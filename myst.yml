@@ -1,9 +1,8 @@
 version: 1
 project:
-  title: My Research Project
+  title: GeoBench
   authors:
-    - name: Jane Doe
-      affiliation: University of Somewhere
+    - name: J. Emmanuel Johnson
   bibliography:
     - references.bib
   # Maths macros from the eman-style-math standard ("Maths notation" in
@@ -29,4 +28,4 @@ project:
         - file: docs/api/capabilities
 site:
   template: book-theme
-  title: My Research Project
+  title: GeoBench

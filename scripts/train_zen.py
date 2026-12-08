@@ -19,10 +19,10 @@ from typing import Any
 
 from hydra_zen import ZenStore, builds, make_config, zen
 
-from myproject.models.baseline import BaselineModel
-from myproject.models.transformer import TransformerModel
-from myproject.trainers.trainer import Trainer
-from myproject.utils.reproducibility import seed_everything
+from geobench.models.baseline import BaselineModel
+from geobench.models.transformer import TransformerModel
+from geobench.trainers.trainer import Trainer
+from geobench.utils.reproducibility import seed_everything
 
 
 # --- Build structured configs from Python classes ---

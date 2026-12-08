@@ -1,6 +1,6 @@
-# My Research Project
+# GeoBench
 
-Welcome to the documentation for My Research Project.
+Welcome to the documentation for GeoBench.
 
 ## Overview
 

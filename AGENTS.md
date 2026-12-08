@@ -4,7 +4,7 @@ Standing instructions for **every** coding agent working in this repository (Cla
 
 The house style (Python, maths notation, prose, pseudocode, reports) comes from the maintainer's personal skills in [jejagents](https://github.com/jejjohnson/jejagents); "House style" and "Personal skills" below say which skill covers what and carry the essentials, so an agent without those skills installed can still follow them. Where a skill and this file disagree, this file wins.
 
-> **Template note.** This repository is a GitHub template for research projects. Passages that describe the bundled example (the `myproject` package, its configs, its DVC stages, its notebooks) start with an HTML comment `<!-- template-example: … -->`; after adopting the template, rewrite each of them from your own code (the `adopt-template` skill walks through the whole adoption). List them with `grep -rnE '(<!--|#) template-example:' --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.pixi .`. Everything without the marker is a rule for every project made from the template.
+> **Template note.** This repository is a GitHub template for research projects. Passages that describe the bundled example (the `geobench` package, its configs, its DVC stages, its notebooks) start with an HTML comment `<!-- template-example: … -->`; after adopting the template, rewrite each of them from your own code (the `adopt-template` skill walks through the whole adoption). List them with `grep -rnE '(<!--|#) template-example:' --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.pixi .`. Everything without the marker is a rule for every project made from the template.
 
 ## What this repo is
 
@@ -14,11 +14,11 @@ A reproducible research project: an installable Python package holds the reusabl
 
 | Path | Owns |
 |---|---|
-| `src/myproject/data/loading.py` | `load_raw_data(data_dir)`, `load_processed_data(data_dir)` (placeholders: return dicts, raise `FileNotFoundError` for a missing directory) |
-| `src/myproject/models/baseline.py` | `BaselineModel(hidden_size, num_layers)` with `forward(x)` |
-| `src/myproject/models/transformer.py` | `TransformerModel(d_model, nhead, num_layers)` with `forward(x)` (a placeholder) |
-| `src/myproject/trainers/trainer.py` | `Trainer(model, lr, epochs).train(train_data, val_data=None)` → `{"train_loss": [...], "val_loss": [...]}` |
-| `src/myproject/utils/reproducibility.py` | `seed_everything(seed)`: seeds `random`, NumPy and, when installed, PyTorch (deterministic cuDNN) |
+| `src/geobench/data/loading.py` | `load_raw_data(data_dir)`, `load_processed_data(data_dir)` (placeholders: return dicts, raise `FileNotFoundError` for a missing directory) |
+| `src/geobench/models/baseline.py` | `BaselineModel(hidden_size, num_layers)` with `forward(x)` |
+| `src/geobench/models/transformer.py` | `TransformerModel(d_model, nhead, num_layers)` with `forward(x)` (a placeholder) |
+| `src/geobench/trainers/trainer.py` | `Trainer(model, lr, epochs).train(train_data, val_data=None)` → `{"train_loss": [...], "val_loss": [...]}` |
+| `src/geobench/utils/reproducibility.py` | `seed_everything(seed)`: seeds `random`, NumPy and, when installed, PyTorch (deterministic cuDNN) |
 | `scripts/` | Entry points: `preprocess.py`, `train.py` (`@hydra.main` over `configs/train.yaml`), `train_zen.py` (the same models and settings with hydra-zen configs; prints the history, writes no pipeline outputs), `evaluate.py`, `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index) |
 | `configs/` | Hydra configs: `train.yaml` (defaults `model: baseline`, `data: small`; `training.*`, `logging.*`), `model/{baseline,transformer}.yaml` (each names its class in `_target_`), `data/{small,full}.yaml` |
 | `dvc.yaml` | The pipeline: `preprocess` (`data/raw` → `data/processed`) → `train` (final losses → metrics `results/metrics/train_metrics.json`; per-epoch losses → plot `results/figures/loss_curve.csv`) |
@@ -67,10 +67,10 @@ Before writing a loader, a model, a training step, a metric or a helper — in t
 
 | You are about to write… | Use instead |
 |---|---|
-| `random.seed(…)`, `np.random.seed(…)`, `torch.manual_seed(…)` at the top of a script | `myproject.utils.reproducibility.seed_everything(cfg.training.seed)` |
+| `random.seed(…)`, `np.random.seed(…)`, `torch.manual_seed(…)` at the top of a script | `geobench.utils.reproducibility.seed_everything(cfg.training.seed)` |
 | File reading from `data/raw` or `data/processed` in a script or notebook | `load_raw_data`, `load_processed_data` (extend them) |
 | An epoch loop in a script | `Trainer.train` |
-| A model class in a script or notebook | `src/myproject/models/` (`BaselineModel` as the pattern) |
+| A model class in a script or notebook | `src/geobench/models/` (`BaselineModel` as the pattern) |
 | A literal learning rate, epoch count, seed or split fraction | a key in `configs/` (`training.lr`, `training.seed`, `configs/data/*.yaml`), overridden on the command line |
 | A config dataclass written by hand | hydra-zen `builds(TheClass, populate_full_signature=True)` |
 | A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
@@ -156,7 +156,7 @@ Step-by-step recipes for the common jobs live as plain Markdown in `.claude/skil
 | Reproduce the results, or debug a pipeline that does not reproduce | `reproduce-results` |
 | Write up methods and results in the MyST docs, cite, update `CITATION.cff` | `write-up-results` |
 | Verify before a PR | `pre-pr-check` |
-| Review a change | `myproject-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`); every reviewer also reads "Review guidelines" below |
+| Review a change | `geobench-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`); every reviewer also reads "Review guidelines" below |
 | Write a squash commit message | `squash-commit` |
 | Link GitHub issues | `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
 
@@ -265,7 +265,7 @@ Maths follows `eman-style-math` in every format: the letter says what kind of ob
 - Markdown prose is never hard-wrapped: one line per paragraph or list item in docs, skills and agent instructions; issue bodies follow `report` (one sentence per line); PR text, one line per paragraph. Don't rewrap untouched text in a file you edit.
 - Write-ups (methods, results, notes, the README) are in the maintainer's voice: `eman-prose-tech`, the academic register for methods and results pages and the notes register for `docs/notes/`. Plain words, "we", parentheses rather than em dashes; never invent a result, a citation or a number.
 - A derivation in the docs follows `derivation` with its `derivation-myst` target (TL;DR, numbered assumptions, prose before and after each step, units and numbers checks).
-- Pseudocode in design notes, issues and the README follows `code-sketch`: a shapes header, the equation above each line, an aligned shape column and a status marker (`today (myproject)`, `proposed (X)`, `user`) on every call into the stack.
+- Pseudocode in design notes, issues and the README follows `code-sketch`: a shapes header, the equation above each line, an aligned shape column and a status marker (`today (geobench)`, `proposed (X)`, `user`) on every call into the stack.
 - Never draw ASCII box-and-arrow diagrams; use Mermaid (MyST renders it). Directory trees stay plain text.
 
 ## Personal skills

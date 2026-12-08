@@ -22,7 +22,7 @@ Before opening a PR, run the full local checks from the repo root:
 pixi run pytest -v
 pixi run lint
 pixi run format-check
-pixi run ty check src/myproject
+pixi run ty check src/geobench
 ```
 
 Equivalent Make targets:

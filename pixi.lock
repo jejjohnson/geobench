@@ -12887,7 +12887,7 @@ packages:
   size: 433413
   timestamp: 1764777166076
 - pypi: ./
-  name: my-research-project
+  name: geobench
   requires_dist:
   - numpy>=1.26
   requires_python: '>=3.12'
