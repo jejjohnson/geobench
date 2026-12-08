@@ -13,14 +13,14 @@
 #   bash .github/scripts/link-issues.sh unblock <issue> <blocking-issue>
 #   bash .github/scripts/link-issues.sh show <issue>
 #
-# All issue arguments are issue numbers (42 or #42) in the current repo; the
+# All issue arguments are issue numbers (e.g. 42) in the current repo; the
 # link endpoints take the issue's numeric `id`, which is resolved for you.
 # Set GH_REPO=owner/repo to act on another repo.
 #
-# Or via the pixi tasks in pyproject.toml (several children in one quoted argument):
-#   pixi run gh-sub 7 "42 43 44"
-#   pixi run gh-block 44 43
-#   pixi run gh-show 44
+# Or via the poe tasks in pyproject.toml:
+#   uv run poe gh-sub 7 42 43 44
+#   uv run poe gh-block 44 43
+#   uv run poe gh-show 44
 #
 # REST rather than GraphQL, because GraphQL is blocked in Claude sessions;
 # on your own machine both work.
@@ -37,19 +37,9 @@ fi
 # `{owner}/{repo}` is filled in by gh from GH_REPO or the git remote.
 REPO="repos/{owner}/{repo}"
 
-normalize_issue_number() {
-  # Accept inputs like "123", "#123", or " #123 " and echo the bare number.
-  local number="$1"
-  number="${number#"${number%%[![:space:]]*}"}"
-  number="${number%"${number##*[![:space:]]}"}"
-  number="${number#\#}"
-  printf '%s\n' "$number"
-}
-
 # Resolve issue number -> numeric issue id (what the link endpoints take).
 id_for() {
-  local number
-  number=$(normalize_issue_number "$1")
+  local number="$1"
   gh api "${REPO}/issues/${number}" --jq '.id' 2>/dev/null \
     || { echo "error: could not resolve issue #${number} — wrong repo or number?" >&2; return 1; }
 }
@@ -130,11 +120,6 @@ usage() {
 }
 
 cmd="${1:-}"; shift || true
-args=()
-for arg in "$@"; do
-  args+=("$(normalize_issue_number "$arg")")
-done
-set -- "${args[@]+"${args[@]}"}"
 case "$cmd" in
   sub)
     [[ $# -ge 2 ]] || usage
