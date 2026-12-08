@@ -221,7 +221,7 @@ making them diff-friendly and importable as regular Python modules.
 
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
-| `ci.yml` | push/PR | pytest on ubuntu + macos |
+| `ci.yml` | push/PR | pytest on ubuntu + macos; on a stack of PRs, only at its bottom and top |
 | `lint.yml` | push/PR | Ruff linting |
 | `typecheck.yml` | push/PR | ty type checking |
 | `pages.yml` | push to main | Build + deploy MyST docs |

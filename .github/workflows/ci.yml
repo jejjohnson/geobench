@@ -1,15 +1,48 @@
 name: CI
 
+# Every pull request triggers this, whatever its base, so the top of a stack
+# is tested. The scope job runs the full suite only at the bottom of a stack
+# (the PR targets main) and at its top; a middle layer gets the fast gates in
+# lint.yml and typecheck.yml. To run it on a middle layer:
+#   gh workflow run ci.yml --ref <branch>
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      full: ${{ steps.position.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - id: position
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: bash .github/scripts/stack-position.sh
+
   test:
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:

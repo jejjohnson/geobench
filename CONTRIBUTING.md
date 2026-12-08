@@ -83,6 +83,16 @@ From Claude Code, the `link-gh-issues` skill (`.claude/skills/`) applies and rea
 
 A field option the project lacks is skipped with a warning, not an error. To add an existing issue by hand, run `.github/scripts/add-to-project.sh` with `OWNER`, `NUMBER`, `ISSUE_ID` and `FIELDS` set, as its header shows.
 
+## CI on stacked pull requests
+
+Every pull request runs the fast gates (`lint.yml`, `typecheck.yml`), whatever its base. The test suite (`ci.yml`) runs in full only at the two ends of a stack: the bottom, which targets `main`, and the top, which holds every change. A middle layer skips it; `.github/scripts/stack-position.sh` decides, and its notice says why.
+
+Open a stack's PRs top-down once every layer is built, so each lower PR already has a child when its first run decides. To run the full suite on a middle layer, for example to debug it:
+
+```bash
+gh workflow run ci.yml --ref <branch>
+```
+
 ## Docs And Examples
 
 - Documentation source lives in [docs](docs/)
