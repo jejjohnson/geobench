@@ -1,0 +1,45 @@
+[project]
+name = "kbbench"
+version = "0.1.0"
+description = "Scenarios with known truth for the plans the GeoStack knowledge base selects."
+requires-python = ">=3.11"
+dependencies = [
+    "cyclopts",
+    "einx",
+    "geokb @ git+https://github.com/jejjohnson/geostack@feat/knowledge-base#subdirectory=knowledge",
+    "jaxtyping",
+    "loguru",
+    "numpy",
+    "pyyaml",
+    "scipy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+# Lets the bench run the linked GeoStack code: python -m kbbench run --backend geostack
+# plumax brings radtrax, gaussx and kernellib with it.
+geostack = ["plumax[geo] @ git+https://github.com/jejjohnson/plumax"]
+
+[tool.setuptools.packages.find]
+include = ["kbbench*"]
+
+[tool.ruff]
+# The repository's rules, with two exceptions for this folder.
+extend = "../pyproject.toml"
+
+[tool.ruff.lint]
+extend-ignore = [
+    # jaxtyping dim names are strings inside annotations.
+    "F821",
+    # Equations in comments and docstrings use the symbols of the maths: σ, ×, −, ′.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kbbench"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["tests", "kbbench"]

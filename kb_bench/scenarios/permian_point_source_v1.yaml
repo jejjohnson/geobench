@@ -1,0 +1,75 @@
+# A bench scenario: a sentence, a truth made by a referee, synthetic observations, and variants.
+# Every variant names what it tests and whether the accepted parse is expected to pass.
+# All numbers are illustrative.
+id: permian_point_source_v1
+layer: domain
+part: scenario
+runner: methane
+sentence: estimate_methane_flux
+parse: retrieve_convert_mask_quantify
+realism: referee
+summary: A steady point source of known rate, seen by a simulated imaging spectrometer.
+
+truth:
+  referee: gaussian_plume
+  # The bench has its own NumPy plume. GeoStack's is plumax.gauss_plume (ColumnPlume, simulate_plume).
+  # 500 kg/h
+  source_rate_kg_per_s: 0.1389
+  wind_speed_m_per_s: 3.0
+  # Air the plume is in. The referee turns kg m-2 into ppm m with these.
+  air_temperature_K: 288.15
+  air_pressure_Pa: 101325.0
+
+grid:
+  along: 200
+  cross: 200
+  cell_size_m: 30.0
+  # The source sits on the upwind edge of this along-wind cell.
+  source_along: 20
+
+observations:
+  generator: linear_spectrometer
+  channels: 50
+  # Noise of the retrieved column, set by scaling the unit absorption spectrum.
+  retrieval_noise_ppm_m: 40.0
+  brightness_variation: 0.05
+  seed: 0
+
+# The referee's measurement model is linear in the column, so this rung cannot test linearisation.
+visible_to_solver: [hyperspectral_scene, unit_absorption_spectrum, wind_estimate]
+
+expected:
+  relative_tolerance: 0.25
+
+variants:
+  - id: baseline
+    expect: pass
+    tests: sentence/estimate_methane_flux
+  - id: wind_estimate_high_by_10pct
+    wind_error: 0.10
+    expect: pass
+    tests: axis/accuracy
+  - id: wind_estimate_low_by_30pct
+    wind_error: -0.30
+    expect: fail
+    tests: axis/accuracy
+  # The mask biases the flux low, so a wind that is too high cancels part of it.
+  # A pass here is two errors cancelling, not evidence of accuracy.
+  - id: wind_estimate_high_by_30pct
+    wind_error: 0.30
+    expect: pass
+    tests: axis/accuracy
+  # The air of the truth is 15 K colder than the conversion clause assumes, so one ppm m
+  # holds 5.5 % more methane than the parse credits it with.
+  - id: air_colder_by_15K
+    air_temperature_K: 273.15
+    expect: pass
+    tests: concept/units_bookkeeping
+  - id: cloud_over_downwind_half
+    hidden: downwind_half
+    expect: pass
+    tests: concept/sampling_adequacy
+  - id: cloud_over_one_side
+    hidden: one_side
+    expect: fail
+    tests: concept/sampling_adequacy

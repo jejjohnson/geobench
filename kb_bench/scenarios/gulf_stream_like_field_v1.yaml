@@ -1,0 +1,74 @@
+# A bench scenario for the sea level mapping sentence.
+# The truth is a random field whose covariance is known exactly, so optimal interpolation
+# with the right covariance must be calibrated. That makes this a toy: it tests the
+# statistics of the mapping and nothing about ocean dynamics. A quasi-geostrophic referee
+# is the next rung and is not built yet.
+# All numbers are illustrative.
+id: gulf_stream_like_field_v1
+layer: domain
+part: scenario
+runner: mapping
+sentence: map_sea_surface_height
+parse: interpolate
+realism: toy
+summary: A Gaussian random field sampled along the tracks of four simulated altimeters, at one instant.
+
+truth:
+  referee: gaussian_random_field
+  covariance: matern32
+  length_scale_m: 100000.0
+  standard_deviation: 0.15
+  value_units: m
+
+grid:
+  cells_per_side: 30
+  cell_size_m: 33000.0
+
+tracks:
+  satellites: 4
+  tracks_per_satellite: 5
+  points_per_track: 60
+
+observations:
+  generator: along_track_sampler
+  noise: 0.03
+  seed: 0
+  # Scores are averaged over this many random draws; one map cannot test calibration.
+  draws: 4
+
+# What the mapping assumes. The variants change it to test what happens when it is wrong.
+mapping:
+  strategy: local_optimal_interpolation
+  length_scale_m: 100000.0
+  neighbours: 60
+
+visible_to_solver: [along_track_sla, regional_grid]
+
+# skill = share of the field's variance the map explains.
+# calibration = mean squared error divided by the stated variance; 1 is perfect.
+expected:
+  min_skill: 0.6
+  calibration: [0.75, 1.35]
+
+variants:
+  - id: baseline
+    expect: pass
+    tests: sentence/map_sea_surface_height
+  - id: assumed_length_scale_twice_too_long
+    length_scale_factor: 2.0
+    expect: fail
+    tests: precondition/prior_covariance_declared
+  - id: leave_one_satellite_out
+    withhold_group: 0
+    # Scored at the withheld satellite's own points, which sit far from the other tracks.
+    min_skill: 0.3
+    expect: pass
+    tests: concept/sampling_adequacy
+  - id: outliers_flagged
+    outliers: {group: 1, fraction: 0.10, offset: 0.5, flagged: true}
+    expect: pass
+    tests: clause/select_valid_tracks
+  - id: outliers_not_flagged
+    outliers: {group: 1, fraction: 0.10, offset: 0.5, flagged: false}
+    expect: fail
+    tests: precondition/noise

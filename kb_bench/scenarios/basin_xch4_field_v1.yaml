@@ -1,0 +1,65 @@
+# A bench scenario for the methane column-mapping sentence.
+# It uses the mapping runner of the sea level scenario unchanged in its maths: a random
+# field of known covariance, scattered measurements, local optimal interpolation.
+# All numbers are illustrative.
+id: basin_xch4_field_v1
+layer: domain
+part: scenario
+runner: mapping
+sentence: map_methane_column
+parse: interpolate
+realism: toy
+summary: A Gaussian random field of methane column, sampled by the scattered soundings of three overpasses.
+
+truth:
+  referee: gaussian_random_field
+  covariance: matern32
+  length_scale_m: 60000.0
+  standard_deviation: 12.0
+  value_units: ppb
+
+grid:
+  cells_per_side: 30
+  cell_size_m: 7000.0
+
+soundings:
+  overpasses: 3
+  points_per_overpass: 250
+
+observations:
+  generator: scattered_sampler
+  noise: 6.0
+  seed: 0
+  draws: 4
+
+mapping:
+  strategy: local_optimal_interpolation
+  length_scale_m: 60000.0
+  neighbours: 60
+
+visible_to_solver: [xch4_soundings, regional_grid]
+
+expected:
+  min_skill: 0.6
+  calibration: [0.75, 1.35]
+
+variants:
+  - id: baseline
+    expect: pass
+    tests: sentence/map_methane_column
+  - id: assumed_length_scale_twice_too_long
+    length_scale_factor: 2.0
+    expect: fail
+    tests: precondition/prior_covariance_declared
+  - id: leave_one_overpass_out
+    withhold_group: 0
+    expect: pass
+    tests: concept/sampling_adequacy
+  - id: outliers_flagged
+    outliers: {group: 1, fraction: 0.10, offset: 60.0, flagged: true}
+    expect: pass
+    tests: clause/select_valid_soundings
+  - id: outliers_not_flagged
+    outliers: {group: 1, fraction: 0.10, offset: 60.0, flagged: false}
+    expect: fail
+    tests: precondition/noise
