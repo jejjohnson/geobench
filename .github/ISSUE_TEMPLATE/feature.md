@@ -48,7 +48,7 @@ labels: ["type:feature"]
 ## Definition of Done
 - [ ] Tests above land and pass
 - [ ] Public names exported and listed in the API docs
-- [ ] `uv run poe check` is green
+- [ ] `pixi run check` is green
 
 ## Related
 <!-- Issues for context only, with a few words on why. Sub-issues and blockers are native links, not lists here. -->

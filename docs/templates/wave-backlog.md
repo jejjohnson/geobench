@@ -18,9 +18,8 @@ How to use:
   3. Fill in the wave-level shared context once at the top, then
      draft each issue body. Review the whole file as a unit.
   4. When ready, open each draft as a real GitHub issue using the
-     matching .github/ISSUE_TEMPLATE — the epic-wave, epic-theme,
-     feature, design, bug, and research templates all take bodies
-     compatible with what this file produces.
+     matching .github/ISSUE_TEMPLATE template (epic, feature, design,
+     bug, refactor, chore, docs or research).
   5. After publishing, either delete this file or replace draft IDs
      with the assigned GitHub issue numbers to keep the record.
 
@@ -327,14 +326,14 @@ When the draft is ready to become real GitHub issues:
 - [ ] Update cross-references (`Parent epic`, `Blocked by`, `Blocks`,
       `Related`) from draft IDs to GH numbers so relationships survive
       in the GH UI.
-- [ ] **Apply native relationships.** The prose `Parent:` / `Blocked
-      by:` / `Blocks:` lines are the human-readable record; they also
-      need the native GitHub sub-issue and dependency links so the UI
-      and automation pick up the hierarchy.
+- [ ] **Apply native relationships.** Parents, children and blockers
+      become native GitHub sub-issue and dependency links, not lists
+      in the issue bodies; only `Related` stays in the body.
       - Sub-issues (wave → themes → features):
         `pixi run gh-sub <parent#> "<child1#> <child2#> ...`"
       - Blocked-by:
         `pixi run gh-block <this#> <other#>`
-      - For bulk application, see `.github/scripts/link-issues.sh`.
+      - For bulk application, see `.github/scripts/link-issues.sh` or
+        the `link-gh-issues` Claude Code skill.
 - [ ] Either delete this file or keep it as historical record in
       `.plans/archive/`.

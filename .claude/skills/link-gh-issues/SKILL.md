@@ -5,7 +5,7 @@ description: Apply native GitHub issue relationships (sub-issues, blocked-by) ov
 
 Apply native GitHub issue relationships (sub-issues and blocked-by) over the REST API.
 
-This is the repo's copy of the linking half of the maintainer's `gh-issue` skill (jejagents), with this repo's helper script, `.github/scripts/link-issues.sh`, which works whether the repo wraps it in poe tasks or make targets (`gh-sub`, `gh-block`, `gh-show`). Parents, children and blockers live only as native links (`docs/contributing.md`, "Relationships"); issue bodies do not list them, and keep only a `## Related` block for context.
+This is the repo's copy of the linking half of the maintainer's `gh-issue` skill (jejagents), with this repo's helper script, `.github/scripts/link-issues.sh`, which the pixi tasks `gh-sub`, `gh-block` and `gh-show` wrap. Parents, children and blockers live only as native links (`CONTRIBUTING.md`, "Relationships"); issue bodies do not list them, and keep only a `## Related` block for context.
 
 Everything here uses `gh api` over REST, because GraphQL (and so `gh issue create`, `gh issue list`, `gh repo view` and `gh project`) is blocked in Claude sessions. On your own machine both work.
 

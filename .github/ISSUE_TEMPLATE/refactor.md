@@ -18,7 +18,7 @@ labels: ["type:refactor"]
 ## Acceptance
 <!-- How you'll know it worked. -->
 - [ ]
-- [ ] `uv run poe check` is green
+- [ ] `pixi run check` is green
 
 ## Related
 <!-- Issues for context only, with a few words on why. Sub-issues and blockers are native links, not lists here. -->

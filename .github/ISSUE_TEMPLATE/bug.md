@@ -42,7 +42,7 @@ labels: ["type:bug"]
 ## Definition of Done
 - [ ] A regression test reproduces the bug, and fails before the fix
 - [ ] The fix lands, and the test is green
-- [ ] `uv run poe check` is green
+- [ ] `pixi run check` is green
 
 ## Related
 <!-- Issues for context only, with a few words on why. Sub-issues and blockers are native links, not lists here. -->

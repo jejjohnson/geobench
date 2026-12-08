@@ -157,7 +157,7 @@ Step-by-step recipes for the common jobs live as plain Markdown in `.claude/skil
 | Verify before a PR | `pre-pr-check` |
 | Review a change | `myproject-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`) |
 | Write a squash commit message | `squash-commit` |
-| Open or link GitHub issues | `create-gh-issue`, `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
+| Link GitHub issues | `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
 
 A research project is not a library other projects build on, so the template ships no downstream plugin or `llms.txt`; the skills above are for work inside the project.
 
@@ -279,8 +279,8 @@ The maintainer's skills live in [jejagents](https://github.com/jejjohnson/jejage
 | Methods, results and notes in the maintainer's voice | `eman-prose-tech` (with `write-up-results` here) |
 | A derivation walkthrough in the docs | `derivation`, then `derivation-myst` |
 | A learning explainer page | `explainer` |
-| Write up a research, feature, bug, design, epic or chore report | `report`, then file it here with `create-gh-issue` |
-| File or link issues in another of the maintainer's repos | `gh-issue` (in this repo, `create-gh-issue` and `link-gh-issues` follow it) |
+| Write up a research, feature, bug, design, epic or chore report | `report`, then file it with `gh-issue` |
+| File or link issues in another of the maintainer's repos | `gh-issue` (in this repo, `link-gh-issues` follows it) |
 | General coding discipline | `karpathy-coding-principles` ("Coding principles" above) |
 
 ## Git, commits and pull requests
