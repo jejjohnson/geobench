@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/jejjohnson/geobench/compare/my-research-project-v0.2.0...my-research-project-v0.2.1) (2026-12-08)
+
+
+### Documentation
+
+* **github:** templates, review guidelines and stack-aware CI from research_template ([#7](https://github.com/jejjohnson/geobench/issues/7)) ([b801720](https://github.com/jejjohnson/geobench/commit/b801720413fcd8ec5e1a00d62037117068814744))
+
 ## [0.2.0](https://github.com/jejjohnson/research_template/compare/my-research-project-v0.1.2...my-research-project-v0.2.0) (2026-11-04)
 
 
