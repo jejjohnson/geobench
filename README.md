@@ -21,7 +21,7 @@
 - 📚 **[MyST-MD](https://mystmd.org)** for publication-quality documentation
 - 🔍 **[Ruff](https://docs.astral.sh/ruff/)** for fast linting and formatting
 - 🔒 **Pre-commit hooks** for code quality enforcement
-- 🚀 **15 GitHub Actions workflows** for CI/CD, reproducibility, and automation
+- 🚀 **16 GitHub Actions workflows** for CI/CD, reproducibility, and automation
 - 🖥️ **Cross-platform** support (Linux x86-64, macOS ARM64)
 - 📝 **[CITATION.cff](https://citation-file-format.github.io/)** for academic citations
 - 🔬 **Hydra multirun** sweeps for hyperparameter optimization
@@ -32,7 +32,7 @@
 
 ```
 research_template/
-├── .github/workflows/    # 15 GitHub Actions workflows
+├── .github/workflows/    # 16 GitHub Actions workflows
 ├── .devcontainer/        # VS Code / Codespaces dev container
 ├── configs/              # Hydra configuration hierarchy
 │   ├── train.yaml        # Main config with defaults
@@ -221,7 +221,7 @@ making them diff-friendly and importable as regular Python modules.
 
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
-| `ci.yml` | push/PR | pytest on ubuntu + macos |
+| `ci.yml` | push/PR | pytest on ubuntu + macos; on a stack of PRs, only at its bottom and top |
 | `lint.yml` | push/PR | Ruff linting |
 | `typecheck.yml` | push/PR | ty type checking |
 | `pages.yml` | push to main | Build + deploy MyST docs |
@@ -236,6 +236,7 @@ making them diff-friendly and importable as regular Python modules.
 | `label-pr.yml` | PR | Auto-label PRs |
 | `pre-commit-autoupdate.yml` | weekly schedule | Update pre-commit hooks |
 | `release-please.yml` | push to main | Open release PRs, tag releases, update `CHANGELOG.md` and versions |
+| `add-to-project.yml` | issue opened | Add the issue to a GitHub Project (off until `PROJECT_NUMBER` is set) |
 
 ## Academic
 
