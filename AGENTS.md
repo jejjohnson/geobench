@@ -130,6 +130,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `tests/test_models.py` | `BaselineModel` and `TransformerModel` defaults, custom parameters, `repr`, `forward` |
 | `tests/test_configs.py` | Every `model=` option composes and builds as `train.py` builds it; `train_zen.py` offers the same options and defaults; `train.py` writes scalar metrics and a per-epoch plots CSV (skips without Hydra, i.e. outside pixi) |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |
+| `tests/test_review_guidelines.py` | Copilot's review instructions carry the current "Review guidelines" of this file |
 | ruff (`pixi run lint`), ty (`pixi run typecheck`) | Lint (`E F I UP B SIM RUF`) and types on `src/` |
 | `.pre-commit-config.yaml` (`pixi run precommit`) | ruff, ruff-format, whitespace, YAML / JSON syntax, files over 5 MB |
 | `notebooks.yml` | `notebooks/*.py` parse; warns on committed `.ipynb` |
@@ -155,7 +156,7 @@ Step-by-step recipes for the common jobs live as plain Markdown in `.claude/skil
 | Reproduce the results, or debug a pipeline that does not reproduce | `reproduce-results` |
 | Write up methods and results in the MyST docs, cite, update `CITATION.cff` | `write-up-results` |
 | Verify before a PR | `pre-pr-check` |
-| Review a change | `myproject-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`) |
+| Review a change | `myproject-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`); every reviewer also reads "Review guidelines" below |
 | Write a squash commit message | `squash-commit` |
 | Link GitHub issues | `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
 
@@ -282,6 +283,49 @@ The maintainer's skills live in [jejagents](https://github.com/jejjohnson/jejage
 | Write up a research, feature, bug, design, epic or chore report | `report`, then file it with `gh-issue` |
 | File or link issues in another of the maintainer's repos | `gh-issue` (in this repo, `link-gh-issues` follows it) |
 | General coding discipline | `karpathy-coding-principles` ("Coding principles" above) |
+
+## Review guidelines
+
+Every reviewer reads this section: the geostack plugin's `review` skill and its seven reviewers, this repository's own reviewers in `.claude/agents/`, Codex, and GitHub Copilot, which gets a copy in `.github/instructions/code-review.instructions.md` (`pixi run review-guidelines` writes it; a test fails when it is stale). When a review misses something that a later review or a person catches, add it here with the PR linked.
+
+### Stack-wide checks
+
+The same in every repository of the stack; the plugin's reviewers hold the full checklists.
+
+- Reuse: nothing the diff adds re-implements a name in this repository, its dependencies or a lower layer of the stack.
+- Behaviour: no caller gets a different result unless the PR says so; edge cases (empty, length one, `None`, batch shapes, dtypes, `jit` / `vmap` / `grad`) are handled.
+- Numerics: the code matches its maths term by term, uses the stable forms (`logsumexp`, `log1p`, solves over inverses), and keeps gradients finite.
+- Tests: each new name, branch and error has a test that would fail on a wrong answer, checked against a known value, and light enough for every push.
+- Docs: docstrings, comments and pages say what the code does, in the `style-python` and `style-math` styles, and the PR body's claims are true of the diff.
+- Style: names, typing, module layout, errors and JAX idioms match the neighbouring code; nothing a linter already reports.
+- API and boundaries: a removed or renamed public name is marked breaking; imports point down the stack; every import is declared.
+
+### Research checks
+
+The same in every project made from the research template; `.claude/agents/reproducibility-reviewer.md` holds the full checklist.
+
+- Settings: every value a script uses comes from `cfg`, with its default in `configs/`; no literal hyperparameter in Python.
+- Seeds and splits: randomness comes from a seed the caller passes; splits are made once, before any fitting, and nothing fitted sees the test split.
+- Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
+- Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
+
+<!-- template-example: one bullet under each heading below shows the form; replace them with this project's own. -->
+
+### Commands a reviewer may run
+
+- `pixi run check` runs lint, format, types and the tests; a single file runs with `pixi run pytest tests/test_<module>.py -o addopts=`, and `pixi run dvc status` shows which stages a change leaves stale.
+
+### Conventions no linter sees
+
+- Every `configs/model/*.yaml` names its class in `_target_` and lists that class's constructor arguments, because `train.py` builds the model with `hydra.utils.instantiate` (`tests/test_configs.py`).
+
+### Known traps
+
+- A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
+
+### Do not flag
+
+- Lint in `notebooks/` and `marimo_notebooks/`: ruff skips them on purpose, and CI only checks that the jupytext notebooks parse.
 
 ## Git, commits and pull requests
 
