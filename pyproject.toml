@@ -1,7 +1,7 @@
 [project]
-name = "my-research-project"
-version = "0.2.0"
-description = "A scientific research project template"
+name = "geobench"
+version = "0.0.1"
+description = "GeoBench research project"
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=1.26",
@@ -12,7 +12,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/myproject"]
+packages = ["src/geobench"]
 
 [tool.ruff]
 target-version = "py312"
@@ -48,12 +48,12 @@ unresolved-import = "ignore"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=src/myproject --cov-report=term-missing --cov-report=xml:coverage.xml"
+addopts = "--cov=src/geobench --cov-report=term-missing --cov-report=xml:coverage.xml"
 filterwarnings = ["error", "ignore::DeprecationWarning"]
 xfail_strict = true
 
 [tool.coverage.run]
-source = ["src/myproject"]
+source = ["src/geobench"]
 omit = ["tests/*"]
 
 [tool.coverage.report]
@@ -83,7 +83,7 @@ dvc = ">=3"
 hydra-core = ">=1.3"
 
 [tool.pixi.pypi-dependencies]
-my-research-project = { path = ".", editable = true }
+geobench = { path = ".", editable = true }
 hydra-zen = ">=0.13"
 omegaconf = ">=2.3"
 

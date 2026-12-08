@@ -1,6 +1,6 @@
 ---
 name: adopt-template
-description: Turn a fresh copy of the research project template into your own project — rename the example package (myproject) and the distribution / project names everywhere, replace the example code, configs, pipeline stages and tests, rewrite every passage marked `template-example:` in the agent files and the example building skills, regenerate the capability index, update the release, citation, docs and label metadata, and verify. Use right after creating a repository from the template, or when asked to rename the package or "make this template mine".
+description: Turn a fresh copy of the research project template into your own project — rename the example package (geobench) and the distribution / project names everywhere, replace the example code, configs, pipeline stages and tests, rewrite every passage marked `template-example:` in the agent files and the example building skills, regenerate the capability index, update the release, citation, docs and label metadata, and verify. Use right after creating a repository from the template, or when asked to rename the package or "make this template mine".
 ---
 
 # Adopt the template
@@ -9,17 +9,17 @@ Work on a branch, step by step, and run the checks at the end; commit when they 
 
 | Name | Example | Where it appears |
 |---|---|---|
-| Import name | `myproject` | `src/myproject/`, imports, `PACKAGE` in `scripts/capabilities.py`, `dvc.yaml` deps, docs |
-| Distribution name | `my-research-project` | `pyproject.toml`, `release-please-config.json`, `pixi.lock` |
-| Title | `My Research Project` | `README.md`, `myst.yml`, `CITATION.cff`, `docs/index.md`, the package docstring |
-| GitHub `owner/repo` | `your-org/your-repo` | README badges and links, `CITATION.cff`, `docs/tutorials/getting_started.md` |
+| Import name | `geobench` | `src/geobench/`, imports, `PACKAGE` in `scripts/capabilities.py`, `dvc.yaml` deps, docs |
+| Distribution name | `geobench` | `pyproject.toml`, `release-please-config.json`, `pixi.lock` |
+| Title | `GeoBench` | `README.md`, `myst.yml`, `CITATION.cff`, `docs/index.md`, the package docstring |
+| GitHub `owner/repo` | `jejjohnson/geobench` | README badges and links, `CITATION.cff`, `docs/tutorials/getting_started.md` |
 | Author | `Jane Doe`, `Your Name` | `myst.yml`, `CITATION.cff`, `LICENSE`, `README.md` |
 
 ## 1. Find every reference
 
 ```bash
 grep -rnI --exclude-dir={.git,.venv,.pixi,_build} \
-  -e myproject -e my-research-project -e "My Research Project" \
+  -e geobench -e geobench -e "GeoBench" \
   -e your-org -e your-repo -e "Jane Doe" -e "Doe, Jane" -e "Your Name" .
 ```
 
@@ -30,19 +30,19 @@ NEW=coastal_sst              # import name
 DIST=coastal-sst             # distribution name
 TITLE="Coastal SST"
 
-git mv src/myproject "src/$NEW"
+git mv src/geobench "src/$NEW"
 files() {
   grep -rlI --exclude-dir={.git,.venv,.pixi,_build} -e "$1" . \
     | grep -v -e '^./CHANGELOG.md$' -e '^./pixi.lock$' -e '^./uv.lock$' -e '^./.claude/skills/adopt-template/'
 }
-files myproject | xargs sed -i "s/myproject/$NEW/g"
-files my-research-project | xargs sed -i "s/my-research-project/$DIST/g"
-files "My Research Project" | xargs sed -i "s/My Research Project/$TITLE/g"
+files geobench | xargs sed -i "s/geobench/$NEW/g"
+files geobench | xargs sed -i "s/geobench/$DIST/g"
+files "GeoBench" | xargs sed -i "s/GeoBench/$TITLE/g"
 ```
 
 (On macOS use `sed -i ''`.) Then by hand:
 
-- `your-org/your-repo`, the author and affiliation in `README.md`, `CITATION.cff`, `myst.yml`, `LICENSE` and `docs/tutorials/getting_started.md`;
+- `jejjohnson/geobench`, the author and affiliation in `README.md`, `CITATION.cff`, `myst.yml`, `LICENSE` and `docs/tutorials/getting_started.md`;
 - `CHANGELOG.md`: empty it (keep the `# Changelog` heading) and set `.release-please-manifest.json` and the versions in `pyproject.toml`, `CITATION.cff` and `src/<NEW>/__init__.py` to your starting version — release-please manages them from then on;
 - `pixi.lock`: regenerate, never edit (`pixi lock`); `uv.lock` is gitignored;
 - `.devcontainer/devcontainer.json` `name`, the README badges and description, `references.bib`.
@@ -66,7 +66,7 @@ The example package, configs, stages and notebooks are placeholders:
 
   Each marks a passage about the example (`AGENTS.md`: the project map, the reuse table, the test table, the project's own review guidelines; `CODE_REVIEW.md`: the examples; `scripts/capabilities.py`: `PACKAGE`; the building skills). Rewrite each from your code, then delete the marker (after editing "Review guidelines", run `pixi run review-guidelines` to refresh Copilot's copy); when the grep prints nothing, also delete the "Template note" at the top of `AGENTS.md` and the template bullet in `CLAUDE.md` and `.github/copilot-instructions.md`.
 - Rewrite the building skills in `.claude/skills/` (`add-experiment`, `add-dataset`, `add-model`, `add-notebook`, `reproduce-results`, `write-up-results`) for your project's extension points: real files, config groups, stages and test files. Add a skill for each new kind of thing people will add; delete the ones that do not apply.
-- Rename `.claude/skills/myproject-review/` to `<your-project>-review/` (and its `name:`), and update the names in the "Recipes" table of `AGENTS.md` and in `CLAUDE.md`.
+- Rename `.claude/skills/geobench-review/` to `<your-project>-review/` (and its `name:`), and update the names in the "Recipes" table of `AGENTS.md` and in `CLAUDE.md`.
 - Point the two subagents in `.claude/agents/` at your domain: add your package's shared helpers to `reuse-reviewer`, and your field's pitfalls (units, leakage patterns, evaluation protocol) to `reproducibility-reviewer`.
 - If you build on libraries from your own stack, list them in `UPSTREAM` in `scripts/capabilities.py`.
 - The house style ("House style" and "Personal skills" in `AGENTS.md`) is a permanent rule, not a template example: keep it. If the project uses JAX, the JAX rules of `python-style` now apply in full.
