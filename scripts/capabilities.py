@@ -48,7 +48,14 @@ UPSTREAM: dict[str, list[str]] = {}
 UPSTREAM_BLURB: dict[str, str] = {}
 
 # Names two homes may share on purpose, and why: {name: reason}.
-ALLOWED_SHARED_NAMES: dict[str, str] = {}
+ALLOWED_SHARED_NAMES: dict[str, str] = {
+    "Outcome": "each runner has its own result of one variant, with its own scores",
+    "run_variant": "each runner runs one variant of its own kind of scenario",
+    "run_scenario": "each runner runs every variant of its own kind of scenario",
+    "local_optimal_interpolation": (
+        "the same step in two backends, NumPy and GeoStack, which the tests compare"
+    ),
+}
 
 _AUTOREF = re.compile(r"\[([^\]]+)\]\[[^\]]*\]")
 # A full stop that ends a sentence (not "e.g." / "i.e." / "etc.").

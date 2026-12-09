@@ -7,7 +7,9 @@
 [![Pixi](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json)](https://pixi.sh)
 [![DVC](https://img.shields.io/badge/data%20versioned%20with-DVC-945DD6)](https://dvc.org)
 
-> GeoBench research project, made from [research_template](https://github.com/jejjohnson/research_template).
+> Scenarios with a known truth, and runners that put geoscience methods to them and score them. Made from [research_template](https://github.com/jejjohnson/research_template).
+
+Its first bench runs the plans that the GeoStack knowledge base (in [geostack](https://github.com/jejjohnson/geostack), `knowledge/`) selects: a methane flux from a simulated plume, plume detection over many scenes, and maps of sea level and of a methane column. The design of where its results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
 
 ## Features
 
@@ -32,27 +34,23 @@
 
 ```
 geobench/
-├── .github/workflows/    # 16 GitHub Actions workflows
-├── .devcontainer/        # VS Code / Codespaces dev container
-├── configs/              # Hydra configuration hierarchy
-│   ├── train.yaml        # Main config with defaults
-│   ├── model/            # Model configs (baseline, transformer)
-│   └── data/             # Data configs (small, full)
-├── data/                 # Data directories (DVC-managed)
-│   ├── raw/
-│   ├── processed/
-│   └── external/
-├── docs/                 # MyST documentation
-├── marimo_notebooks/     # Marimo reactive notebooks
-├── notebooks/            # Jupyter notebooks
-├── results/              # Experiment results (DVC-managed)
-├── scripts/              # Entry point scripts
-├── src/geobench/        # Source package
-│   ├── data/             # Data loading utilities
-│   ├── models/           # Model implementations
-│   ├── trainers/         # Training loops
-│   └── utils/            # Utility functions
-└── tests/                # Test suite
+├── .github/workflows/      # GitHub Actions workflows
+├── configs/scenarios/      # the scenarios: a truth, what the solver sees, variants
+├── references/geostack/    # geostack as a pinned submodule (the knowledge base)
+├── src/geobench/
+│   ├── core/               # what a result is
+│   ├── data/
+│   │   ├── referees/       # the truth: a Gaussian plume, a random field
+│   │   └── observers/      # what an instrument sees: spectrometer, tracks, soundings
+│   └── experiment/
+│       ├── knowledge.py    # reads the knowledge base and the scenarios
+│       ├── runners/        # methane_flux, plume_detection, mapping
+│       └── backends/       # the steps of each plan: numpy/, geostack/
+├── data/, results/         # DVC-managed data and outputs
+├── docs/                   # MyST documentation
+├── notebooks/, marimo_notebooks/
+├── scripts/                # entry points
+└── tests/                  # tests/kb/ holds the bench's tests
 ```
 
 ## Quick Start
@@ -68,32 +66,26 @@ curl -fsSL https://pixi.sh/install.sh | bash
 ### Installation
 
 ```bash
-git clone https://github.com/jejjohnson/geobench
+git clone --recurse-submodules https://github.com/jejjohnson/geobench
 cd geobench
 pixi install
 ```
 
-### Run an Experiment
+### Run the bench
 
 ```bash
-# Preprocess data
-pixi run preprocess
-
-# Train with default config
-pixi run train
-
-# Train with parameter overrides
-pixi run train training.lr=0.001 model=transformer
-
-# Evaluate
-pixi run evaluate
+pixi run dvc repro                          # every scenario, as a DVC stage
+pixi run bench permian_point_source_v1      # one scenario, by hand
+pixi run dvc metrics show                   # what each scenario measured
 ```
+
+Each run writes `results/metrics/kb/<scenario>.json`, committed with `dvc.lock`, so one commit says which code, which scenario, which knowledge base and which libraries produced every number.
 
 ## Environments
 
 | Environment | Features | Use Case |
 |-------------|----------|----------|
-| `default` | dev | Testing, linting, training |
+| `default` | dev | Testing, linting, running the bench |
 | `docs` | docs | Building MyST documentation |
 | `jupyterlab` | dev + jupyterlab | Interactive notebooks |
 | `marimo` | dev + marimo | Reactive notebooks |
@@ -105,40 +97,9 @@ pixi run -e marimo marimo-edit
 pixi run -e docs docs-build
 ```
 
-## Configuration Management
+## Scenarios
 
-This template uses both [Hydra](https://hydra.cc) and [hydra-zen](https://mit-ll-responsible-ai.github.io/hydra-zen/) for configuration management.
-
-### Classic Hydra (YAML-based)
-
-```bash
-# Use default config
-pixi run train
-
-# Override parameters
-pixi run train training.lr=0.001 training.epochs=50
-
-# Use different model config
-pixi run train model=transformer
-
-# Hyperparameter sweep
-pixi run train -m training.lr=0.001,0.01,0.1
-```
-
-### hydra-zen (Python-based, type-safe)
-
-```bash
-pixi run train-zen
-```
-
-hydra-zen eliminates YAML boilerplate by defining configs as Python dataclasses:
-
-```python
-from hydra_zen import builds, make_config, launch
-
-ModelConfig = builds(BaselineModel, hidden_size=64, num_layers=2)
-ExperimentConfig = make_config(model=ModelConfig, seed=42)
-```
+A scenario is a YAML file in `configs/scenarios/`: the sentence of the knowledge base it tests, a truth made by a referee, what the solver may see, and variants that each say what they test and whether the plan should pass. Scenarios are read whole by a runner and are not Hydra configs, since nothing in them is swept.
 
 ## Experiment Tracking
 
@@ -161,9 +122,7 @@ dvc dag
 dvc metrics diff
 ```
 
-The DVC pipeline is defined in `dvc.yaml`:
-1. **preprocess**: Processes raw data → `data/processed/`
-2. **train**: Trains model → final losses in `results/metrics/train_metrics.json` (metrics), per-epoch losses in `results/figures/loss_curve.csv` (plot)
+The DVC pipeline is defined in `dvc.yaml`: one stage per scenario of the bench.
 
 ## Documentation
 

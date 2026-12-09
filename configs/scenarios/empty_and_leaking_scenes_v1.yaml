@@ -1,0 +1,78 @@
+# A bench scenario for a yes-or-no answer: many scenes per variant, and a pass is a rate.
+# All numbers are illustrative.
+id: empty_and_leaking_scenes_v1
+layer: domain
+part: scenario
+runner: detection
+sentence: detect_methane_plume
+parse: retrieve_detect
+realism: referee
+summary: Scenes with no source, and scenes with a steady point source of known rate.
+
+truth:
+  referee: gaussian_plume
+  wind_speed_m_per_s: 3.0
+  air_temperature_K: 288.15
+  air_pressure_Pa: 101325.0
+
+grid:
+  along: 100
+  cross: 100
+  cell_size_m: 30.0
+  source_along: 20
+
+observations:
+  generator: linear_spectrometer
+  channels: 20
+  retrieval_noise_ppm_m: 40.0
+  brightness_variation: 0.05
+  # Scenes per variant; scene s of a variant uses seed s.
+  scenes: 200
+
+visible_to_solver: [hyperspectral_scene, unit_absorption_spectrum]
+
+# A variant passes when its rate of "yes" is on the right side of its limit.
+# The limit for empty scenes is the asked 0.01 plus room for 200 scenes: with a true rate
+# of 0.01, more than 6 alarms in 200 happen less than once in a hundred runs.
+expected:
+  false_alarm_rate_at_most: 0.03
+  detection_rate_at_least: 0.90
+
+# What the knowledge base records under measured_by: the detection rate of each test at
+# several source rates, on scenes 0 to scenes − 1, and its false alarms on empty scenes.
+measure:
+  strategies: [peak_exceedance_test, connected_excess_test]
+  source_rates_kg_per_h: [25, 30, 40, 50, 60]
+  scenes: 100
+  false_alarm_scenes: 200
+
+variants:
+  - id: no_source
+    label: "no source"
+    source_rate_kg_per_h: 0.0
+    expect: pass
+    tests: sentence/detect_methane_plume
+  - id: source_500_kg_per_h
+    label: "500 kg/h"
+    source_rate_kg_per_h: 500.0
+    expect: pass
+    tests: sentence/detect_methane_plume
+  - id: source_60_kg_per_h
+    label: "60 kg/h"
+    source_rate_kg_per_h: 60.0
+    expect: pass
+    tests: concept/detection_limit
+  # Below the limit of the test selection chose: a real source, reported as absent.
+  - id: source_25_kg_per_h
+    label: "25 kg/h"
+    source_rate_kg_per_h: 25.0
+    expect: fail
+    tests: concept/detection_limit
+  # Four times the cells and no source: the threshold must rise with the size of the scene.
+  - id: no_source_large_scene
+    label: "no source, four times the cells"
+    source_rate_kg_per_h: 0.0
+    grid: {along: 200, cross: 200}
+    scenes: 100
+    expect: pass
+    tests: concept/multiple_comparisons

@@ -45,19 +45,18 @@ The same in every project made from the research template; `.claude/agents/repro
 - Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
 - Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
 
-<!-- template-example: one bullet under each heading below shows the form; replace them with this project's own. -->
-
 ### Commands a reviewer may run
 
 - `pixi run check` runs lint, format, types and the tests; a single file runs with `pixi run pytest tests/test_<module>.py -o addopts=`, and `pixi run dvc status` shows which stages a change leaves stale.
 
 ### Conventions no linter sees
 
-- Every `configs/model/*.yaml` names its class in `_target_` and lists that class's constructor arguments, because `train.py` builds the model with `hydra.utils.instantiate` (`tests/test_configs.py`).
+- A runner reads every number it uses from the scenario or from the knowledge base's entries (the plan, the clause's unit factor, a strategy's declared error), never a literal, so a scenario file and the submodule commit say what was run.
 
 ### Known traps
 
 - A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
+- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit, with the same commit in `configs/knowledge_base.yaml` and in the `geokb` line of `[project] dependencies`. DVC does not hash folders inside a submodule reliably, so the stages depend on that file and not on the submodule.
 
 ### Do not flag
 

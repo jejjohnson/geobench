@@ -1,66 +1,56 @@
 # API Reference
 
-<!-- template-example: the modules, signatures and summaries below are the example package's; rewrite them from your own package after adopting the template. -->
+The public API of the `geobench` package, by module. The [capability index](capabilities.md) lists the same names with the first sentence of each docstring and is regenerated from the code (`pixi run capabilities`); this page adds the signatures, without the jaxtyping shapes. The docstrings in `src/geobench/` are the full reference.
 
-The public API of the `geobench` package, by module. The
-[capability index](capabilities.md) lists the same names with the first
-sentence of each docstring and is regenerated from the code
-(`pixi run capabilities`); this page adds the signatures. The docstrings in
-`src/geobench/` are the full reference.
-
-## `geobench.data.loading`
-
-Placeholder data loading functions.
+## The truth: `geobench.data.referees`
 
 ```python
-load_raw_data(data_dir: str | Path) -> dict
+gaussian_plume.ppm_m_to_kg_per_m2(temperature, pressure) -> float
+gaussian_plume.gaussian_plume_column(source_rate, wind_speed, downwind_distance, crosswind_offset, cell_size) -> ndarray
+random_field.matern32_covariance(first, second, length_scale, variance) -> ndarray
 ```
 
-Load raw data from `data_dir`. Returns `{"data": ..., "labels": ...}`;
-raises `FileNotFoundError` if the directory does not exist.
+## What an instrument sees: `geobench.data.observers`
 
 ```python
-load_processed_data(data_dir: str | Path) -> dict
+spectrometer.simulate_scene(column_ppm_m, channels, retrieval_noise, brightness_variation, rng) -> tuple[ndarray, ndarray]
+tracks.make_tracks(satellites, tracks_per_satellite, points_per_track, domain_size, rng) -> tuple[ndarray, ndarray]
+soundings.make_soundings(overpasses, points_per_overpass, domain_size, rng) -> tuple[ndarray, ndarray]
 ```
 
-Load processed data from `data_dir`. Returns the splits
-`{"train": ..., "val": ..., "test": ...}`; raises `FileNotFoundError` if the
-directory does not exist.
-
-## `geobench.models.baseline`
+## The knowledge base: `geobench.experiment.knowledge`
 
 ```python
-class BaselineModel(hidden_size: int = 64, num_layers: int = 2)
+load(root, scenarios) -> dict
 ```
 
-A simple baseline model; `forward(x)` runs the forward pass. Configured by
-`configs/model/baseline.yaml` (`model=baseline`, the default).
+`root` is the `knowledge/kb` folder of geostack (the submodule at `references/geostack/knowledge/kb`), `scenarios` the folder `configs/scenarios`.
 
-## `geobench.models.transformer`
+## Runners: `geobench.experiment.runners`
+
+Each runner runs every variant of one kind of scenario with the plan the knowledge base's selection chose, and returns one `Outcome` per variant with `passed`, `as_expected` and its own scores.
 
 ```python
-class TransformerModel(d_model: int = 256, nhead: int = 8, num_layers: int = 6)
+methane_flux.run_scenario(knowledge_base, scenario, steps=NUMPY_STEPS) -> list[Outcome]
+methane_flux.measure_baseline(knowledge_base, scenario, strategy, seeds=8, steps=NUMPY_STEPS) -> list[float]
+plume_detection.run_scenario(knowledge_base, scenario) -> list[Outcome]
+plume_detection.detection_curve(knowledge_base, scenario, strategy, source_rates, scenes=100) -> list[float]
+mapping.run_scenario(knowledge_base, scenario, interpolate=local_optimal_interpolation) -> list[Outcome]
 ```
 
-A placeholder Transformer encoder; `forward(x)` runs the forward pass.
-Configured by `configs/model/transformer.yaml` (`model=transformer`).
+## Steps: `geobench.experiment.backends`
 
-## `geobench.trainers.trainer`
+`numpy/` writes each step as the knowledge base's notation states it; `geostack/` runs the same step with the library it is linked to (radtrax, plumax, kernellib, gaussx), and needs those libraries installed. `steps.Steps` bundles the four steps of the methane flux plan (retrieve, convert, mask, quantify) so a backend can be swapped whole.
 
 ```python
-class Trainer(model: Any, lr: float = 1e-3, epochs: int = 10)
+numpy.methane.matched_filter(samples, target, valid, passes=3) -> tuple[ndarray, float]
+numpy.methane.threshold_mask(field, valid, k=2.0, dilate=3) -> ndarray
+numpy.methane.ime_flux(column_mass, mask, wind_speed, cell_size) -> tuple[float, float]
+numpy.methane.cross_sectional_flux(column_mass, mask, wind_speed, cell_size, transects=10) -> tuple[float, ndarray]
+numpy.detection.peak_exceedance_test(field, false_alarm_rate) -> bool
+numpy.detection.connected_excess_test(field, false_alarm_rate, k=2.0, draws=200) -> bool
+numpy.mapping.optimal_interpolation(obs_values, obs_locations, grid_locations, length_scale, prior_variance, noise_variance) -> tuple[ndarray, ndarray]
+numpy.mapping.local_optimal_interpolation(obs_values, obs_locations, grid_locations, length_scale, prior_variance, noise_variance, neighbours) -> tuple[ndarray, ndarray]
+geostack.methane.GEOSTACK_STEPS
+geostack.mapping.local_optimal_interpolation(...)  # the same arguments as the NumPy step
 ```
-
-Runs experiments. `Trainer.train(train_data, val_data=None) -> dict` returns
-the per-epoch history `{"train_loss": [...], "val_loss": [...]}`
-(`val_loss` is empty without validation data).
-
-## `geobench.utils.reproducibility`
-
-```python
-seed_everything(seed: int = 42) -> None
-```
-
-Seeds Python's `random`, NumPy and, when it is installed, PyTorch (with
-deterministic cuDNN). Entry points call it once, with the seed from the
-config.

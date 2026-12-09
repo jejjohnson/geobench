@@ -1,5 +1,0 @@
-_target_: geobench.models.transformer.TransformerModel
-name: transformer
-d_model: 256
-nhead: 8
-num_layers: 6
