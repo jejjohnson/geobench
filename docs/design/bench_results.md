@@ -5,7 +5,7 @@ label: "design-bench-results"
 date: "2026-12-09"
 ---
 
-J. Emmanuel Johnson · proposal, 9 Dec 2026 · steps 1 to 4 are built (geobench #10, #11, #12; geostack #414); the GeoStack backend is not yet a stage
+J. Emmanuel Johnson · proposal, 9 Dec 2026 · steps 1 to 4 are built (geobench #10, #11, #12; geostack #414); the GeoStack backend is a stage of its own (`kb_geostack`)
 
 The bench that runs the knowledge base's plans against known truth (`kb_bench/`, on this branch) prints its results and saves nothing.
 This page proposes where its code goes in this repository, where its results are stored, and how the knowledge base in geostack reads them.
@@ -249,12 +249,39 @@ The numbers the knowledge base had copied by hand came back exactly, because the
 | Peak test, detection rate at 25, 30, 40, 50, 60 kg/h | 0.01, 0.09, 0.46, 0.89, 1.0 | the same |
 | Group test, the same | 0.11, 0.30, 0.79, 0.98, 1.0 | the same |
 
-The GeoStack backend is not a stage yet.
-Its libraries are plumax and the fifteen packages under it, most installed from git, which the pixi environment here does not hold; geostack's own environments install them from submodules.
-Until it is a stage, the eight `ran` records of the knowledge base stay hand-recorded, and the GeoStack tests run only where those libraries are installed.
+## The GeoStack backend as a stage
+
+The GeoStack backend runs the same scenarios with radtrax, plumax, kernellib and gaussx doing the steps the knowledge base links them to.
+Its libraries live in a pixi environment of their own, `geostack`, with its own solve group, so the NumPy runs stay light.
+Each library is installed from git at the commit the pinned geostack holds for its submodule: the `dependency-overrides` in `pyproject.toml` are geostack's table of submodule paths written as git sources, and `tests/kb/test_record.py` fails when a commit there and geostack's disagree.
+One geostack commit therefore pins the knowledge base, the selection and the code that runs it.
+
+```yaml
+  kb_geostack:
+    foreach: [permian_point_source_v1, gulf_stream_like_field_v1, basin_xch4_field_v1]
+    do:
+      cmd: pixi run -e geostack python scripts/run_scenario.py ${item} --backend geostack
+      metrics:
+        - results/metrics/kb/geostack/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/geostack/${item}.csv
+```
+
+Only the runners with a GeoStack backend are in the list: the detection runner has none yet.
+The metrics have the same keys as the NumPy ones, under a `geostack/` folder, so the knowledge base copies them with the rest and its `ran` records name them as evidence.
+
+The first run, at geostack 20d9099:
+
+| Scenario | Variants as expected | Against the NumPy notation |
+| --- | --- | --- |
+| `permian_point_source_v1` | 7 of 7 | baseline error over 8 seeds −0.2118 to −0.1463 (IME) and −0.2193 to −0.0857 (cross-section), against −0.2057 to −0.1344 and −0.1779 to −0.0640 |
+| `gulf_stream_like_field_v1` | 5 of 5 | every number the same to 1e-6 |
+| `basin_xch4_field_v1` | 5 of 5 | every number the same to 1e-6 |
+
+The two backends differ on the methane plume because plumax keeps every connected group above a minimum area, measures the plume length differently and reads each transect by interpolation (the `differs` of each implementation entry); the mapping step is the same estimate written as a conditional.
 
 ## Open questions
 
-- Should a run on the GeoStack backend be its own stage (`kb_scenario_geostack`) with its own metrics file, or extra keys in the same file? Separate files keep the NumPy runs light, since the GeoStack ones need plumax and JAX.
 - The scenarios carry `seed: 0`. Eight noise draws are run for some of them today; should the seeds be a list in the scenario, so the spread over draws is part of the record?
 - Should the measured numbers overrule what an entry declares only for the plan they measured (today's rule), or also inform the declared cost of each step?
