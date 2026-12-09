@@ -10,7 +10,7 @@ dependencies = [
     "scipy>=1.11",
     # The knowledge base's tool, at the commit the references/geostack submodule pins;
     # pixi installs it from the submodule instead (dependency-overrides below).
-    "geokb @ git+https://github.com/jejjohnson/geostack@e18da8ff740c7c7210a248415820025860be3264#subdirectory=knowledge",
+    "geokb @ git+https://github.com/jejjohnson/geostack@20d9099c654c51497ed54ad7f4025f43686ee541#subdirectory=knowledge",
 ]
 
 [build-system]
