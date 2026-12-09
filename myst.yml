@@ -18,6 +18,9 @@ project:
     - title: Design
       children:
         - file: docs/design/bench_results
+    - title: Results
+      children:
+        - file: docs/kb/results
     - title: Notes
       children:
         - file: docs/notes/background
