@@ -5,7 +5,7 @@ label: "design-bench-results"
 date: "2026-12-09"
 ---
 
-J. Emmanuel Johnson · proposal, 9 Dec 2026 · steps 1 and 2 are built (geobench #10, #11); the GeoStack backend is not yet a stage
+J. Emmanuel Johnson · proposal, 9 Dec 2026 · steps 1 to 4 are built (geobench #10, #11, #12; geostack #414); the GeoStack backend is not yet a stage
 
 The bench that runs the knowledge base's plans against known truth (`kb_bench/`, on this branch) prints its results and saves nothing.
 This page proposes where its code goes in this repository, where its results are stored, and how the knowledge base in geostack reads them.

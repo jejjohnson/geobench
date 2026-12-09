@@ -180,6 +180,7 @@ notebooks-to-ipynb = { cmd = "python scripts/convert_notebooks.py --verbose", de
 # --- Experiments --------------------------------------------------------------
 
 bench = { cmd = "python scripts/run_scenario.py", description = "Run one scenario of the bench and write its results: pixi run bench permian_point_source_v1" }
+results-tables = { cmd = "python scripts/results_tables.py", description = "Write the tables of docs/kb/results.md from the metrics files" }
 
 # --- GitHub housekeeping ------------------------------------------------------
 

@@ -20,15 +20,15 @@ Its first bench runs the plans that the GeoStack knowledge base (geostack, `know
 | `src/geobench/experiment/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
 | `src/geobench/experiment/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
 | `src/geobench/experiment/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps |
-| `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
+| `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants (each with the `label` the results page shows) and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
 | `references/geostack/` | geostack as a shallow git submodule, pinned; the bench reads `knowledge/kb` from it and installs `geokb` from `knowledge/` |
-| `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
+| `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
 | `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; its deps include `configs/knowledge_base.yaml` (the geostack commit of the submodule) and `pixi.lock`, so one commit pins every number |
 | `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON |
 | `notebooks/` | Jupytext percent-format `.py` notebooks (`01_eda.py`, `02_results.py`) |
 | `marimo_notebooks/` | marimo notebooks (`01_exploration.py`) |
 | `docs/`, `myst.yml`, `references.bib` | MyST documentation (design, notes, tutorials, API pages, capability index) and its bibliography |
-| `docs/kb/results.md` | What the bench measured, in words; its tables are copied by hand until they are generated from `results/metrics/kb/` |
+| `docs/kb/results.md` | What the bench measured: tables written from `results/metrics/kb/` between `<!-- table: <scenario> <kind> -->` markers (`pixi run results-tables`), prose by hand |
 | `CITATION.cff` | How to cite the project |
 
 The scenarios are plain YAML read whole by a runner, not Hydra configs: nothing in them is swept (decision 2 of the design).
@@ -128,6 +128,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `tests/kb/test_*_sentence*.py`, `test_applications.py` | Every variant of every scenario behaves as the scenario expects with the NumPy backend; the steps agree with their closed forms |
 | `tests/kb/test_*_geostack.py` | The GeoStack backend gives what the NumPy one does (skipped where plumax, kernellib or gaussx is not installed) |
 | `tests/kb/conftest.py` | The bench tests skip, with a message, when the `references/geostack` submodule is not checked out |
+| `tests/kb/test_results_page.py` | The results page's tables are what the committed metrics files give |
 | `tests/kb/test_record.py` | Metrics are flat numbers; every scenario has a stage; every committed metrics file has as many variants as expected as it has variants |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |
 | `tests/test_review_guidelines.py` | Copilot's review instructions carry the current "Review guidelines" of this file |

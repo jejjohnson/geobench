@@ -1,0 +1,144 @@
+"""Write the tables of ``docs/kb/results.md`` from the bench's metrics files.
+
+A table sits between ``<!-- table: <scenario> <kind> -->`` and ``<!-- end table -->``;
+everything outside those markers is prose written by hand. ``--check`` fails when a
+table differs from what the metrics files give (``tests/kb/test_results_page.py``).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import cyclopts
+import yaml
+from loguru import logger
+
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+PAGE = REPOSITORY / "docs" / "kb" / "results.md"
+METRICS = REPOSITORY / "results" / "metrics" / "kb"
+SCENARIOS = REPOSITORY / "configs" / "scenarios"
+MARKED = re.compile(
+    r"(<!-- table: (?P<scenario>\w+) (?P<kind>\w+) -->\n)"
+    r"(?P<body>.*?)"
+    r"(<!-- end table -->)",
+    re.DOTALL,
+)
+
+app = cyclopts.App(help="Write the results page's tables from the metrics files.")
+
+
+def _percent(value: float, sign: bool = False) -> str:
+    text = f"{value:+.1%}" if sign else f"{value:.0%}"
+    return text.replace("-", "−").replace("%", " %")
+
+
+def _tests(name: str) -> str:
+    kind, _, what = name.partition("/")
+    return "the sentence" if kind == "sentence" else f"{kind} `{what}`"
+
+
+def _table(header: list[str], rows: list[list[str]]) -> str:
+    lines = [
+        "| " + " | ".join(header) + " |",
+        "| " + " | ".join("---" for _ in header) + " |",
+    ]
+    lines += ["| " + " | ".join(row) + " |" for row in rows]
+    return "\n".join(lines) + "\n"
+
+
+def _outcome(metrics: dict, variant: dict) -> list[str]:
+    passed = metrics[f"{variant['id']}.passed"] == 1.0
+    return ["pass" if passed else "fail", variant["expect"]]
+
+
+def table(scenario: str, kind: str) -> str:
+    """One table of the page, from a scenario's file and its metrics."""
+    entry = yaml.safe_load((SCENARIOS / f"{scenario}.yaml").read_text())
+    metrics = json.loads((METRICS / f"{scenario}.json").read_text())
+    variants = entry["variants"]
+    if kind == "flux":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.relative_error"], sign=True),
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", "Flux error", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind == "map":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.skill']:.2f}",
+                f"{metrics[f'{v["id"]}.calibration']:.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", "Skill", "Calibration", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind == "detection":
+        rows = []
+        for v in variants:
+            scenes = int(metrics[f"{v['id']}.scenes"])
+            said_yes = round(metrics[f"{v['id']}.yes_rate"] * scenes)
+            rows.append(
+                [
+                    v["label"],
+                    f"{said_yes} of {scenes}",
+                    *_outcome(metrics, v),
+                    _tests(v["tests"]),
+                ]
+            )
+        header = ["Variant", "Scenes saying yes", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind == "curve":
+        measure = entry["measure"]
+        rates = [float(rate) for rate in measure["source_rates_kg_per_h"]]
+        rows = []
+        for strategy in measure["strategies"]:
+            prefix = f"measure.{strategy}.detection_rate."
+            shares = [_percent(metrics[f"{prefix}{rate:g}"]) for rate in rates]
+            rows.append([f"`{strategy}`, scenes detected", *shares])
+        header = ["Source rate (kg h⁻¹)", *[f"{rate:g}" for rate in rates]]
+        return _table(header, rows)
+    raise ValueError(f"unknown table kind {kind!r}")
+
+
+@app.default
+def write(check: bool = False) -> None:
+    """Write every marked table of the page, or with ``--check`` only compare.
+
+    Args:
+        check: Fail, and change nothing, when a table is not what the files give.
+    """
+    page = PAGE.read_text()
+    tables = list(MARKED.finditer(page))
+
+    def replace(match: re.Match[str]) -> str:
+        body = table(match["scenario"], match["kind"])
+        return match.group(1) + body + match.group(5)
+
+    written = MARKED.sub(replace, page)
+    if check:
+        if written != page:
+            logger.error(
+                f"{PAGE.relative_to(REPOSITORY)} is stale: run pixi run results-tables"
+            )
+            sys.exit(1)
+        logger.info(f"{len(tables)} tables current")
+        return
+    PAGE.write_text(written)
+    logger.info(f"wrote {len(tables)} tables of {PAGE.relative_to(REPOSITORY)}")
+
+
+if __name__ == "__main__":
+    app()

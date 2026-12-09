@@ -45,21 +45,26 @@ expected:
 
 variants:
   - id: baseline
+    label: "baseline"
     expect: pass
     tests: sentence/map_methane_column
   - id: assumed_length_scale_twice_too_long
+    label: "length scale assumed twice too long"
     length_scale_factor: 2.0
     expect: fail
     tests: precondition/prior_covariance_declared
   - id: leave_one_overpass_out
+    label: "one overpass withheld, scored at its soundings"
     withhold_group: 0
     expect: pass
     tests: concept/sampling_adequacy
   - id: outliers_flagged
+    label: "10 % outliers, flagged"
     outliers: {group: 1, fraction: 0.10, offset: 60.0, flagged: true}
     expect: pass
     tests: clause/select_valid_soundings
   - id: outliers_not_flagged
+    label: "10 % outliers, not flagged"
     outliers: {group: 1, fraction: 0.10, offset: 60.0, flagged: false}
     expect: fail
     tests: precondition/noise
