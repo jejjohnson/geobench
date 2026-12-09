@@ -64,6 +64,9 @@ results/metrics/*
 !results/metrics/kb/
 results/metrics/kb/*
 !results/metrics/kb/*.json
+!results/metrics/kb/geostack/
+results/metrics/kb/geostack/*
+!results/metrics/kb/geostack/*.json
 
 # DVC
 /tmp

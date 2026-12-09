@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import importlib.util
 import json
 import subprocess
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -17,6 +19,17 @@ from geobench.core import record
 REPOSITORY = Path(__file__).resolve().parents[2]
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
+GEOSTACK = REPOSITORY / "references" / "geostack"
+
+
+def _git(checkout: Path, *arguments: str) -> str:
+    done = subprocess.run(
+        ["git", "-C", str(checkout), *arguments],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return done.stdout
 
 
 @dataclasses.dataclass
@@ -63,7 +76,11 @@ def test_every_scenario_has_a_stage():
     assert listed == {path.stem for path in SCENARIOS.glob("*.yaml")}
 
 
-@pytest.mark.parametrize("path", sorted(METRICS.glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize(
+    "path",
+    sorted(METRICS.rglob("*.json")),
+    ids=lambda p: p.relative_to(METRICS).as_posix(),
+)
 def test_committed_metrics_are_flat_and_as_expected(path):
     metrics = json.loads(path.read_text())
     assert all(isinstance(value, int | float) for value in metrics.values())
@@ -82,3 +99,41 @@ def test_the_pinned_commit_is_the_submodule_commit():
         check=True,
     ).stdout.split()
     assert listed[2] == pinned["geostack"]["commit"]
+
+
+def test_the_geostack_stage_runs_every_scenario_with_a_geostack_backend():
+    path = REPOSITORY / "scripts" / "run_scenario.py"
+    spec = importlib.util.spec_from_file_location("run_scenario", path)
+    assert spec is not None and spec.loader is not None
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    runners = {
+        path.stem: yaml.safe_load(path.read_text())["runner"]
+        for path in SCENARIOS.glob("*.yaml")
+    }
+    stages = yaml.safe_load((REPOSITORY / "dvc.yaml").read_text())["stages"]
+    listed = set(stages["kb_geostack"]["foreach"])
+    assert listed == {
+        name for name, runner in runners.items() if runner in script.GEOSTACK
+    }
+
+
+def test_the_stack_sources_are_the_commits_the_pinned_geostack_holds():
+    manifest = tomllib.loads((REPOSITORY / "pyproject.toml").read_text())
+    overrides = manifest["tool"]["pixi"]["pypi-options"]["dependency-overrides"]
+    # The submodules of the pinned geostack, by repository: their gitlinks at HEAD.
+    held = {}
+    for line in _git(
+        GEOSTACK, "config", "-f", ".gitmodules", "--get-regexp", "url$"
+    ).splitlines():
+        key, url = line.split()
+        path = _git(
+            GEOSTACK, "config", "-f", ".gitmodules", key[: -len("url")] + "path"
+        )
+        held[url.removesuffix(".git")] = _git(
+            GEOSTACK, "ls-tree", "HEAD", path.strip()
+        ).split()[2]
+    pinned = {name: spec for name, spec in overrides.items() if "rev" in spec}
+    assert pinned
+    for name, spec in pinned.items():
+        assert spec["rev"] == held[spec["git"]], name

@@ -71,3 +71,22 @@ jobs:
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
+
+  geostack:
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    # The GeoStack backend's tests, skipped in the default environment, run here with
+    # plumax, radtrax, kernellib and gaussx at the commits the pinned geostack holds.
+    name: Test (geostack)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+          environments: geostack
+          cache: true
+      - name: Run tests
+        run: pixi run -e geostack pytest -v -o addopts= tests

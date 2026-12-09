@@ -110,6 +110,56 @@ omegaconf = ">=2.3"
 [tool.pixi.pypi-options.dependency-overrides]
 # One source for the knowledge base: the submodule the bench's results are pinned to.
 geokb = { path = "references/geostack/knowledge", editable = true }
+# The GeoStack libraries, for the geostack environment: each at the commit the pinned
+# geostack's submodule holds (references/geostack/pixi.toml has the same table as paths),
+# so one geostack commit pins the knowledge base and the code that runs it.
+# tests/kb/test_record.py fails when a commit here and geostack's disagree.
+georeader-spaceml = { git = "https://github.com/spaceml-org/georeader", rev = "6065dd4311f63cefce7a7a712cca0b3f0f65e89b" }
+pipekit = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit" }
+pipekit-ops = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-ops" }
+pipekit-array = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-array" }
+pipekit-cycle = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-cycle" }
+pipekit-evaluate = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-evaluate" }
+pipekit-experiment = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-experiment" }
+pipekit-jax = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-jax" }
+pipekit-train = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit-train" }
+geotoolz = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz" }
+geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-ops" }
+geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-array" }
+geotoolz-catalog = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-catalog" }
+geotoolz-cloud = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-cloud" }
+geotoolz-patcher = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-patcher" }
+geotoolz-products = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/geotoolz-products" }
+xrtoolz = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/xrtoolz" }
+xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/xrtoolz-ops" }
+xrtoolz-products = { git = "https://github.com/jejjohnson/geotoolz", rev = "d66f30608ea1e6c9394b67b78811dbf30a3e9fae", subdirectory = "packages/xrtoolz-products" }
+gaussx-sketch = { git = "https://github.com/jejjohnson/gaussx", rev = "977609774a544abd8c4cc4455e99b09e9b1587ac", subdirectory = "packages/gaussx-sketch" }
+gaussx-linalg = { git = "https://github.com/jejjohnson/gaussx", rev = "977609774a544abd8c4cc4455e99b09e9b1587ac", subdirectory = "packages/gaussx-linalg" }
+gaussx-infer = { git = "https://github.com/jejjohnson/gaussx", rev = "977609774a544abd8c4cc4455e99b09e9b1587ac", subdirectory = "packages/gaussx-infer" }
+gaussx = { git = "https://github.com/jejjohnson/gaussx", rev = "977609774a544abd8c4cc4455e99b09e9b1587ac", subdirectory = "packages/gaussx" }
+gridax = { git = "https://github.com/jejjohnson/gridax", rev = "2cf8a41614a919467a82dcadf4097eed6cdce7ea", subdirectory = "packages/gridax" }
+spectraldiffx = { git = "https://github.com/jejjohnson/spectraldiffx", rev = "ffb48487b1b2409da3f0427bd4593901f3030da8" }
+functax = { git = "https://github.com/jejjohnson/functax", rev = "10b76c9164f2381fd867fcf5c58bec3c5ae089b3" }
+argminax = { git = "https://github.com/jejjohnson/argminax", rev = "69d0db17d16ca8e4b00330dfa9bcacd6e5e081be" }
+integrix = { git = "https://github.com/jejjohnson/integrix", rev = "8fe9a486f93dd6e439ed2d5d6af72b279b5304bc" }
+geophysix = { git = "https://github.com/jejjohnson/geophysix", rev = "fd978d0b1c163fe0af0cac6cad4f3ae6cb8cbeda" }
+radiomax = { git = "https://github.com/jejjohnson/radiomax", rev = "aed318f3d625bdb03238d8febf839eade217d6ec" }
+tracerax = { git = "https://github.com/jejjohnson/tracerax", rev = "102c6ded6f72d2dcd3cab9b6313ace710c1743dd" }
+geonnax = { git = "https://github.com/jejjohnson/geonnax", rev = "463beeb13050edadc16cbccded61a3c94a6cf6c6" }
+kernellib = { git = "https://github.com/jejjohnson/kernellib", rev = "85f1b946087606a6d2e0dafd5dffb2d8d623ccc9" }
+filterax = { git = "https://github.com/jejjohnson/filterax", rev = "306fc9279ef9a5e99de9ad739611e611b8d8b3cd" }
+vardax = { git = "https://github.com/jejjohnson/vardax", rev = "03554876a7e98a05007057a85b16ab96bc26ac81" }
+pyrox = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox" }
+pyrox-gp = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-gp" }
+pyrox-lgm = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-lgm" }
+pyrox-nn = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-nn" }
+pyrox-ssm = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-ssm" }
+pyrox-gauss = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-gauss" }
+pyrox-xtreme = { git = "https://github.com/jejjohnson/pyrox", rev = "ef0ce2bf19f53bf4556421b607f30fcc9c36859a", subdirectory = "packages/pyrox-xtreme" }
+# [geo]: the plume mask, the plume length and the transects the backend calls
+plumax = { git = "https://github.com/jejjohnson/plumax", rev = "f7fdc8cefdc8d6a7903275a0136e3199d4e47e35", extras = ["geo"] }
+radtrax = { git = "https://github.com/jejjohnson/radtrax", rev = "8c49ff1da9b6603a3075e43f51f83ff84dd49b62" }
+diagnostix = { git = "https://github.com/jejjohnson/diagnostix", tag = "v0.0.12" }
 
 [tool.pixi.feature.dev.dependencies]
 pytest = ">=8"
@@ -127,6 +177,19 @@ nodejs = ">=18"
 [tool.pixi.feature.docs.pypi-dependencies]
 # the book theme on main needs a recent mystmd; 1.3 hangs on it
 mystmd = ">=1.11"
+
+[tool.pixi.feature.geostack.pypi-dependencies]
+# The libraries the GeoStack backend calls (src/geobench/experiment/backends/geostack);
+# their sources are the dependency-overrides above.
+plumax = "*"
+radtrax = "*"
+kernellib = "*"
+gaussx = "*"
+geotoolz-array = "*"
+affine = "*"
+# plumax imports pipekit_array.arrays, which needs the [numpy,compat] extras
+# plumax does not declare (jejjohnson/plumax).
+array-api-compat = "*"
 
 [tool.pixi.feature.jupyterlab.dependencies]
 jupyterlab = ">=4"
@@ -160,6 +223,8 @@ default = { features = ["dev"], solve-group = "default" }
 docs = { features = ["docs"], solve-group = "default" }
 jupyterlab = { features = ["dev", "jupyterlab"], solve-group = "default" }
 marimo = { features = ["dev", "marimo"], solve-group = "default" }
+# The bench with the GeoStack backend: its own solve, since the stack pins JAX and more.
+geostack = { features = ["dev", "geostack"], solve-group = "geostack" }
 
 # --- Developer loop ----------------------------------------------------------
 

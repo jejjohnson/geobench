@@ -23,7 +23,7 @@ Its first bench runs the plans that the GeoStack knowledge base (geostack, `know
 | `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants (each with the `label` the results page shows) and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
 | `references/geostack/` | geostack as a shallow git submodule, pinned; the bench reads `knowledge/kb` from it and installs `geokb` from `knowledge/` |
 | `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
-| `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; its deps include `configs/knowledge_base.yaml` (the geostack commit of the submodule) and `pixi.lock`, so one commit pins every number |
+| `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; `kb_geostack@<scenario>` runs the scenarios that have a GeoStack backend in the `geostack` environment and writes the same under `geostack/`; their deps include `configs/knowledge_base.yaml` (the geostack commit of the submodule) and `pixi.lock`, so one commit pins every number |
 | `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON |
 | `notebooks/` | Jupytext percent-format `.py` notebooks (`01_eda.py`, `02_results.py`) |
 | `marimo_notebooks/` | marimo notebooks (`01_exploration.py`) |
@@ -126,7 +126,7 @@ The step-by-step for each is a skill (see "Recipes").
 | Check | Enforces |
 |---|---|
 | `tests/kb/test_*_sentence*.py`, `test_applications.py` | Every variant of every scenario behaves as the scenario expects with the NumPy backend; the steps agree with their closed forms |
-| `tests/kb/test_*_geostack.py` | The GeoStack backend gives what the NumPy one does (skipped where plumax, kernellib or gaussx is not installed) |
+| `tests/kb/test_*_geostack.py` | The GeoStack backend gives what the NumPy one does (skipped outside the `geostack` environment; CI runs them in it) |
 | `tests/kb/conftest.py` | The bench tests skip, with a message, when the `references/geostack` submodule is not checked out |
 | `tests/kb/test_results_page.py` | The results page's tables are what the committed metrics files give |
 | `tests/kb/test_record.py` | Metrics are flat numbers; every scenario has a stage; every committed metrics file has as many variants as expected as it has variants |
@@ -141,7 +141,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `citation.yml` | `CITATION.cff` validates |
 | `conventional-commits.yml` | PR titles are Conventional Commits with a lowercase subject |
 
-The runners' scenario-level tests take about a minute; nothing runs the GeoStack backend in CI or in the pipeline yet, since its libraries (plumax and the stack under it) are not in the pixi environment.
+The runners' scenario-level tests take about a minute. The GeoStack backend's libraries (plumax and the stack under it) are only in the `geostack` environment, installed from git at the commits the pinned geostack holds (the `dependency-overrides` in `pyproject.toml`; `tests/kb/test_record.py` checks them); CI's `geostack` job runs every test there.
 
 ## Recipes
 
@@ -321,7 +321,7 @@ The same in every project made from the research template; `.claude/agents/repro
 ### Known traps
 
 - A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
-- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit, with the same commit in `configs/knowledge_base.yaml` and in the `geokb` line of `[project] dependencies`. DVC does not hash folders inside a submodule reliably, so the stages depend on that file and not on the submodule.
+- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit, with the same commit in `configs/knowledge_base.yaml` and in the `geokb` line of `[project] dependencies`. DVC does not hash folders inside a submodule reliably, so the stages depend on that file and not on the submodule. The git sources of the GeoStack libraries in `dependency-overrides` move with it: each is the commit the new geostack holds for that submodule (`test_the_stack_sources_are_the_commits_the_pinned_geostack_holds` names each one that is not), then `pixi lock`.
 
 ### Do not flag
 
