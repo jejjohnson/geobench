@@ -4,7 +4,7 @@ Read [`AGENTS.md`](../AGENTS.md) at the repository root first: it is the single 
 
 The essentials, in case you only read this file:
 
-- This is a research project template. Passages marked `<!-- template-example: … -->` in the agent files describe the bundled example package (`src/myproject/`) and are rewritten after adoption.
+- This is a research project template. Passages marked `<!-- template-example: … -->` in the agent files describe the bundled example package (`src/geobench/`) and are rewritten after adoption.
 - Reusable code lives in the package; `scripts/` are thin Hydra entry points; notebooks import from the package. Search [`docs/api/capabilities.md`](../docs/api/capabilities.md) before writing a loader, model, training step or helper.
 - Every setting lives in `configs/` (Hydra; hydra-zen in `scripts/train_zen.py`), never as a literal in a script.
 - Data and results are DVC-managed, never committed to git; every `dvc.yaml` stage declares its `deps`, `params`, `outs` and `metrics`; commit `dvc.lock`.

@@ -12,8 +12,55 @@ When performing code review, use `/CODE_REVIEW.md` as the source of truth for:
 - Suggestion type emojis and review tone
 
 Key principles:
-- Read "Boundaries", "Reuse before you write" and "The contracts" in `/AGENTS.md` first; the review procedure is `.claude/skills/myproject-review/SKILL.md`, with the checklists in `.claude/agents/reuse-reviewer.md` and `.claude/agents/reproducibility-reviewer.md`.
+- Read "Boundaries", "Reuse before you write" and "The contracts" in `/AGENTS.md` first; the review procedure is `.claude/skills/geobench-review/SKILL.md`, with the checklists in `.claude/agents/reuse-reviewer.md` and `.claude/agents/reproducibility-reviewer.md`.
 - Sacrifice *cleverness* for *clarity*. Sacrifice *brevity* for *explicitness*.
 - Don't worry about formatting — CI (ruff format, pre-commit) handles that automatically.
 - Be **constructive** and **specific**. Acknowledge good patterns with 👍.
 - Every suggestion must include a concrete alternative, not just criticism.
+
+<!-- review-guidelines:start (copied from AGENTS.md by scripts/review_guidelines.py; edit it there) -->
+
+## Review guidelines
+
+Every reviewer reads this section: the geostack plugin's `review` skill and its seven reviewers, this repository's own reviewers in `.claude/agents/`, Codex, and GitHub Copilot, which gets a copy in `.github/instructions/code-review.instructions.md` (`pixi run review-guidelines` writes it; a test fails when it is stale). When a review misses something that a later review or a person catches, add it here with the PR linked.
+
+### Stack-wide checks
+
+The same in every repository of the stack; the plugin's reviewers hold the full checklists.
+
+- Reuse: nothing the diff adds re-implements a name in this repository, its dependencies or a lower layer of the stack.
+- Behaviour: no caller gets a different result unless the PR says so; edge cases (empty, length one, `None`, batch shapes, dtypes, `jit` / `vmap` / `grad`) are handled.
+- Numerics: the code matches its maths term by term, uses the stable forms (`logsumexp`, `log1p`, solves over inverses), and keeps gradients finite.
+- Tests: each new name, branch and error has a test that would fail on a wrong answer, checked against a known value, and light enough for every push.
+- Docs: docstrings, comments and pages say what the code does, in the `style-python` and `style-math` styles, and the PR body's claims are true of the diff.
+- Style: names, typing, module layout, errors and JAX idioms match the neighbouring code; nothing a linter already reports.
+- API and boundaries: a removed or renamed public name is marked breaking; imports point down the stack; every import is declared.
+
+### Research checks
+
+The same in every project made from the research template; `.claude/agents/reproducibility-reviewer.md` holds the full checklist.
+
+- Settings: every value a script uses comes from `cfg`, with its default in `configs/`; no literal hyperparameter in Python.
+- Seeds and splits: randomness comes from a seed the caller passes; splits are made once, before any fitting, and nothing fitted sees the test split.
+- Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
+- Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
+
+<!-- template-example: one bullet under each heading below shows the form; replace them with this project's own. -->
+
+### Commands a reviewer may run
+
+- `pixi run check` runs lint, format, types and the tests; a single file runs with `pixi run pytest tests/test_<module>.py -o addopts=`, and `pixi run dvc status` shows which stages a change leaves stale.
+
+### Conventions no linter sees
+
+- Every `configs/model/*.yaml` names its class in `_target_` and lists that class's constructor arguments, because `train.py` builds the model with `hydra.utils.instantiate` (`tests/test_configs.py`).
+
+### Known traps
+
+- A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
+
+### Do not flag
+
+- Lint in `notebooks/` and `marimo_notebooks/`: ruff skips them on purpose, and CI only checks that the jupytext notebooks parse.
+
+<!-- review-guidelines:end -->

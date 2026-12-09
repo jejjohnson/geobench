@@ -4,7 +4,7 @@ Standing instructions for **every** coding agent working in this repository (Cla
 
 The house style (Python, maths notation, prose, pseudocode, reports) comes from the maintainer's personal skills in [jejagents](https://github.com/jejjohnson/jejagents); "House style" and "Personal skills" below say which skill covers what and carry the essentials, so an agent without those skills installed can still follow them. Where a skill and this file disagree, this file wins.
 
-> **Template note.** This repository is a GitHub template for research projects. Passages that describe the bundled example (the `myproject` package, its configs, its DVC stages, its notebooks) start with an HTML comment `<!-- template-example: … -->`; after adopting the template, rewrite each of them from your own code (the `adopt-template` skill walks through the whole adoption). List them with `grep -rnE '(<!--|#) template-example:' --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.pixi .`. Everything without the marker is a rule for every project made from the template.
+> **Template note.** This repository is a GitHub template for research projects. Passages that describe the bundled example (the `geobench` package, its configs, its DVC stages, its notebooks) start with an HTML comment `<!-- template-example: … -->`; after adopting the template, rewrite each of them from your own code (the `adopt-template` skill walks through the whole adoption). List them with `grep -rnE '(<!--|#) template-example:' --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.pixi .`. Everything without the marker is a rule for every project made from the template.
 
 ## What this repo is
 
@@ -14,11 +14,11 @@ A reproducible research project: an installable Python package holds the reusabl
 
 | Path | Owns |
 |---|---|
-| `src/myproject/data/loading.py` | `load_raw_data(data_dir)`, `load_processed_data(data_dir)` (placeholders: return dicts, raise `FileNotFoundError` for a missing directory) |
-| `src/myproject/models/baseline.py` | `BaselineModel(hidden_size, num_layers)` with `forward(x)` |
-| `src/myproject/models/transformer.py` | `TransformerModel(d_model, nhead, num_layers)` with `forward(x)` (a placeholder) |
-| `src/myproject/trainers/trainer.py` | `Trainer(model, lr, epochs).train(train_data, val_data=None)` → `{"train_loss": [...], "val_loss": [...]}` |
-| `src/myproject/utils/reproducibility.py` | `seed_everything(seed)`: seeds `random`, NumPy and, when installed, PyTorch (deterministic cuDNN) |
+| `src/geobench/data/loading.py` | `load_raw_data(data_dir)`, `load_processed_data(data_dir)` (placeholders: return dicts, raise `FileNotFoundError` for a missing directory) |
+| `src/geobench/models/baseline.py` | `BaselineModel(hidden_size, num_layers)` with `forward(x)` |
+| `src/geobench/models/transformer.py` | `TransformerModel(d_model, nhead, num_layers)` with `forward(x)` (a placeholder) |
+| `src/geobench/trainers/trainer.py` | `Trainer(model, lr, epochs).train(train_data, val_data=None)` → `{"train_loss": [...], "val_loss": [...]}` |
+| `src/geobench/utils/reproducibility.py` | `seed_everything(seed)`: seeds `random`, NumPy and, when installed, PyTorch (deterministic cuDNN) |
 | `scripts/` | Entry points: `preprocess.py`, `train.py` (`@hydra.main` over `configs/train.yaml`), `train_zen.py` (the same models and settings with hydra-zen configs; prints the history, writes no pipeline outputs), `evaluate.py`, `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index) |
 | `configs/` | Hydra configs: `train.yaml` (defaults `model: baseline`, `data: small`; `training.*`, `logging.*`), `model/{baseline,transformer}.yaml` (each names its class in `_target_`), `data/{small,full}.yaml` |
 | `dvc.yaml` | The pipeline: `preprocess` (`data/raw` → `data/processed`) → `train` (final losses → metrics `results/metrics/train_metrics.json`; per-epoch losses → plot `results/figures/loss_curve.csv`) |
@@ -67,10 +67,10 @@ Before writing a loader, a model, a training step, a metric or a helper — in t
 
 | You are about to write… | Use instead |
 |---|---|
-| `random.seed(…)`, `np.random.seed(…)`, `torch.manual_seed(…)` at the top of a script | `myproject.utils.reproducibility.seed_everything(cfg.training.seed)` |
+| `random.seed(…)`, `np.random.seed(…)`, `torch.manual_seed(…)` at the top of a script | `geobench.utils.reproducibility.seed_everything(cfg.training.seed)` |
 | File reading from `data/raw` or `data/processed` in a script or notebook | `load_raw_data`, `load_processed_data` (extend them) |
 | An epoch loop in a script | `Trainer.train` |
-| A model class in a script or notebook | `src/myproject/models/` (`BaselineModel` as the pattern) |
+| A model class in a script or notebook | `src/geobench/models/` (`BaselineModel` as the pattern) |
 | A literal learning rate, epoch count, seed or split fraction | a key in `configs/` (`training.lr`, `training.seed`, `configs/data/*.yaml`), overridden on the command line |
 | A config dataclass written by hand | hydra-zen `builds(TheClass, populate_full_signature=True)` |
 | A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
@@ -130,6 +130,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `tests/test_models.py` | `BaselineModel` and `TransformerModel` defaults, custom parameters, `repr`, `forward` |
 | `tests/test_configs.py` | Every `model=` option composes and builds as `train.py` builds it; `train_zen.py` offers the same options and defaults; `train.py` writes scalar metrics and a per-epoch plots CSV (skips without Hydra, i.e. outside pixi) |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |
+| `tests/test_review_guidelines.py` | Copilot's review instructions carry the current "Review guidelines" of this file |
 | ruff (`pixi run lint`), ty (`pixi run typecheck`) | Lint (`E F I UP B SIM RUF`) and types on `src/` |
 | `.pre-commit-config.yaml` (`pixi run precommit`) | ruff, ruff-format, whitespace, YAML / JSON syntax, files over 5 MB |
 | `notebooks.yml` | `notebooks/*.py` parse; warns on committed `.ipynb` |
@@ -155,9 +156,9 @@ Step-by-step recipes for the common jobs live as plain Markdown in `.claude/skil
 | Reproduce the results, or debug a pipeline that does not reproduce | `reproduce-results` |
 | Write up methods and results in the MyST docs, cite, update `CITATION.cff` | `write-up-results` |
 | Verify before a PR | `pre-pr-check` |
-| Review a change | `myproject-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`) |
+| Review a change | `geobench-review` (+ the read-only `.claude/agents/reuse-reviewer.md` and `reproducibility-reviewer.md`); every reviewer also reads "Review guidelines" below |
 | Write a squash commit message | `squash-commit` |
-| Open or link GitHub issues | `create-gh-issue`, `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
+| Link GitHub issues | `link-gh-issues` (templates in `.github/ISSUE_TEMPLATE/`; `pixi run gh-labels`, `gh-sub`, `gh-block`, `gh-show`) |
 
 A research project is not a library other projects build on, so the template ships no downstream plugin or `llms.txt`; the skills above are for work inside the project.
 
@@ -264,7 +265,7 @@ Maths follows `eman-style-math` in every format: the letter says what kind of ob
 - Markdown prose is never hard-wrapped: one line per paragraph or list item in docs, skills and agent instructions; issue bodies follow `report` (one sentence per line); PR text, one line per paragraph. Don't rewrap untouched text in a file you edit.
 - Write-ups (methods, results, notes, the README) are in the maintainer's voice: `eman-prose-tech`, the academic register for methods and results pages and the notes register for `docs/notes/`. Plain words, "we", parentheses rather than em dashes; never invent a result, a citation or a number.
 - A derivation in the docs follows `derivation` with its `derivation-myst` target (TL;DR, numbered assumptions, prose before and after each step, units and numbers checks).
-- Pseudocode in design notes, issues and the README follows `code-sketch`: a shapes header, the equation above each line, an aligned shape column and a status marker (`today (myproject)`, `proposed (X)`, `user`) on every call into the stack.
+- Pseudocode in design notes, issues and the README follows `code-sketch`: a shapes header, the equation above each line, an aligned shape column and a status marker (`today (geobench)`, `proposed (X)`, `user`) on every call into the stack.
 - Never draw ASCII box-and-arrow diagrams; use Mermaid (MyST renders it). Directory trees stay plain text.
 
 ## Personal skills
@@ -279,9 +280,52 @@ The maintainer's skills live in [jejagents](https://github.com/jejjohnson/jejage
 | Methods, results and notes in the maintainer's voice | `eman-prose-tech` (with `write-up-results` here) |
 | A derivation walkthrough in the docs | `derivation`, then `derivation-myst` |
 | A learning explainer page | `explainer` |
-| Write up a research, feature, bug, design, epic or chore report | `report`, then file it here with `create-gh-issue` |
-| File or link issues in another of the maintainer's repos | `gh-issue` (in this repo, `create-gh-issue` and `link-gh-issues` follow it) |
+| Write up a research, feature, bug, design, epic or chore report | `report`, then file it with `gh-issue` |
+| File or link issues in another of the maintainer's repos | `gh-issue` (in this repo, `link-gh-issues` follows it) |
 | General coding discipline | `karpathy-coding-principles` ("Coding principles" above) |
+
+## Review guidelines
+
+Every reviewer reads this section: the geostack plugin's `review` skill and its seven reviewers, this repository's own reviewers in `.claude/agents/`, Codex, and GitHub Copilot, which gets a copy in `.github/instructions/code-review.instructions.md` (`pixi run review-guidelines` writes it; a test fails when it is stale). When a review misses something that a later review or a person catches, add it here with the PR linked.
+
+### Stack-wide checks
+
+The same in every repository of the stack; the plugin's reviewers hold the full checklists.
+
+- Reuse: nothing the diff adds re-implements a name in this repository, its dependencies or a lower layer of the stack.
+- Behaviour: no caller gets a different result unless the PR says so; edge cases (empty, length one, `None`, batch shapes, dtypes, `jit` / `vmap` / `grad`) are handled.
+- Numerics: the code matches its maths term by term, uses the stable forms (`logsumexp`, `log1p`, solves over inverses), and keeps gradients finite.
+- Tests: each new name, branch and error has a test that would fail on a wrong answer, checked against a known value, and light enough for every push.
+- Docs: docstrings, comments and pages say what the code does, in the `style-python` and `style-math` styles, and the PR body's claims are true of the diff.
+- Style: names, typing, module layout, errors and JAX idioms match the neighbouring code; nothing a linter already reports.
+- API and boundaries: a removed or renamed public name is marked breaking; imports point down the stack; every import is declared.
+
+### Research checks
+
+The same in every project made from the research template; `.claude/agents/reproducibility-reviewer.md` holds the full checklist.
+
+- Settings: every value a script uses comes from `cfg`, with its default in `configs/`; no literal hyperparameter in Python.
+- Seeds and splits: randomness comes from a seed the caller passes; splits are made once, before any fitting, and nothing fitted sees the test split.
+- Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
+- Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
+
+<!-- template-example: one bullet under each heading below shows the form; replace them with this project's own. -->
+
+### Commands a reviewer may run
+
+- `pixi run check` runs lint, format, types and the tests; a single file runs with `pixi run pytest tests/test_<module>.py -o addopts=`, and `pixi run dvc status` shows which stages a change leaves stale.
+
+### Conventions no linter sees
+
+- Every `configs/model/*.yaml` names its class in `_target_` and lists that class's constructor arguments, because `train.py` builds the model with `hydra.utils.instantiate` (`tests/test_configs.py`).
+
+### Known traps
+
+- A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
+
+### Do not flag
+
+- Lint in `notebooks/` and `marimo_notebooks/`: ruff skips them on purpose, and CI only checks that the jupytext notebooks parse.
 
 ## Git, commits and pull requests
 

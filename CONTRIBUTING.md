@@ -22,7 +22,7 @@ Before opening a PR, run the full local checks from the repo root:
 pixi run pytest -v
 pixi run lint
 pixi run format-check
-pixi run ty check src/myproject
+pixi run ty check src/geobench
 ```
 
 Equivalent Make targets:
@@ -37,7 +37,8 @@ pixi run typecheck
 
 This template uses a small label taxonomy for issue planning and PR routing.
 
-- `type:*` identifies the work item kind: `feature`, `bug`, `design`, `research`, `docs`, `chore`, `epic-wave`, `epic-theme`
+- `type:*` identifies the work item kind: `epic`, `feature`, `bug`, `design`, `refactor`, `chore`, `docs`, `research`
+- `docs:*` and `research:*` are the second label on a docs or research issue: `docs:fix`, `docs:tutorial`, `research:survey`, `research:experiment`
 - `area:*` identifies the repo surface: `engineering`, `testing`, `docs`, `data`, `models`, `experiments`, `code`
 - `wave:*` identifies the release wave: `wave:0`, `wave:1`, ...
 - `priority:*` identifies urgency: `p0`, `p1`, `p2`
@@ -48,24 +49,17 @@ Bootstrap the standard label set with:
 pixi run gh-labels
 ```
 
-## Epic Model
+## Epics
 
-The template supports a two-layer epic model:
+An epic (`type:epic`) groups issues that ship together. Its children are native sub-issues, and an epic can sit under another epic, so a roadmap is an epic whose children are epics. The body says why the issues ship together, why they run in the order they do, and the gates between steps; it does not list the children, because the Sub-issues panel already does.
 
-1. Wave epic: a release-scoped container
-2. Theme epic: a parallel-safe slice within that wave
-3. Concrete issues: feature, bug, design, research, docs, or chores
+## Issue Templates
 
-Use consistent issue bodies to keep the structure predictable.
+The templates in `.github/ISSUE_TEMPLATE/` are bug, feature, design, refactor, chore, docs (fix or tutorial), research (survey or experiment) and epic. Each section carries a one-line hint; delete a section the hint marks as optional when it does not apply. Every template ends with `## Related`, for issues that give context. The templates and the pull request template are copied from [pypackage_template](https://github.com/jejjohnson/pypackage_template) by its `scripts/sync_issue_templates.py`.
 
 ## Relationships
 
-Record relationships in the issue body and also apply the matching native GitHub relationship:
-
-- `Parent:` use a sub-issue link
-- `Blocked by:` use a typed dependency
-- `Blocks:` apply the inverse typed dependency on the other issue
-- `Related:` prose only
+Parents, children and blockers are GitHub's native links (sub-issues and blocked-by dependencies), applied after the issue is opened; the body does not repeat them as lists. The body keeps one `## Related` block at the bottom, for issues that give context but are not part of the work.
 
 Helper commands:
 
@@ -77,9 +71,27 @@ pixi run gh-show <issue#>
 
 The underlying helper is [.github/scripts/link-issues.sh](.github/scripts/link-issues.sh).
 
-From Claude Code, the `create-gh-issue` and `link-gh-issues` skills
-(`.claude/skills/`) walk through the same steps: picking the template and
-labels, drafting the body, and applying the native links.
+From Claude Code, the `link-gh-issues` skill (`.claude/skills/`) applies and reads back the same links.
+
+## Projects
+
+`.github/workflows/add-to-project.yml` adds every new issue to a GitHub Project and sets its `Initiative` and `Layer` fields. It stays off until the repository has:
+
+- the variable `PROJECT_NUMBER` (and `PROJECT_OWNER` if the project belongs to someone else);
+- the variable `PROJECT_LAYER`, and `PROJECT_INITIATIVE` when the Initiative is not the repository name;
+- the secret `PROJECT_TOKEN`, a classic token with the `project` scope.
+
+A field option the project lacks is skipped with a warning, not an error. To add an existing issue by hand, run `.github/scripts/add-to-project.sh` with `OWNER`, `NUMBER`, `ISSUE_ID` and `FIELDS` set, as its header shows.
+
+## CI on stacked pull requests
+
+Every pull request runs the fast gates (`lint.yml`, `typecheck.yml`), whatever its base. The test suite (`ci.yml`) runs in full only at the two ends of a stack: the bottom, which targets `main`, and the top, which holds every change. A middle layer skips it; `.github/scripts/stack-position.sh` decides, and its notice says why.
+
+Open a stack's PRs top-down once every layer is built, so each lower PR already has a child when its first run decides. To run the full suite on a middle layer, for example to debug it:
+
+```bash
+gh workflow run ci.yml --ref <branch>
+```
 
 ## Docs And Examples
 

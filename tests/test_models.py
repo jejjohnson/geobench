@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from myproject.models.baseline import BaselineModel
-from myproject.models.transformer import TransformerModel
+from geobench.models.baseline import BaselineModel
+from geobench.models.transformer import TransformerModel
 
 
 def test_baseline_model_init() -> None:

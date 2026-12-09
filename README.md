@@ -1,13 +1,13 @@
-# My Research Project
+# GeoBench
 
-[![CI](https://github.com/your-org/your-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/your-repo/actions/workflows/ci.yml)
-[![Docs](https://github.com/your-org/your-repo/actions/workflows/pages.yml/badge.svg)](https://your-org.github.io/your-repo)
+[![CI](https://github.com/jejjohnson/geobench/actions/workflows/ci.yml/badge.svg)](https://github.com/jejjohnson/geobench/actions/workflows/ci.yml)
+[![Docs](https://github.com/jejjohnson/geobench/actions/workflows/pages.yml/badge.svg)](https://jejjohnson.github.io/geobench)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Pixi](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json)](https://pixi.sh)
 [![DVC](https://img.shields.io/badge/data%20versioned%20with-DVC-945DD6)](https://dvc.org)
 
-> A batteries-included scientific research project template for reproducible experiments.
+> GeoBench research project, made from [research_template](https://github.com/jejjohnson/research_template).
 
 ## Features
 
@@ -21,7 +21,7 @@
 - 📚 **[MyST-MD](https://mystmd.org)** for publication-quality documentation
 - 🔍 **[Ruff](https://docs.astral.sh/ruff/)** for fast linting and formatting
 - 🔒 **Pre-commit hooks** for code quality enforcement
-- 🚀 **15 GitHub Actions workflows** for CI/CD, reproducibility, and automation
+- 🚀 **16 GitHub Actions workflows** for CI/CD, reproducibility, and automation
 - 🖥️ **Cross-platform** support (Linux x86-64, macOS ARM64)
 - 📝 **[CITATION.cff](https://citation-file-format.github.io/)** for academic citations
 - 🔬 **Hydra multirun** sweeps for hyperparameter optimization
@@ -31,8 +31,8 @@
 ## Project Structure
 
 ```
-research_template/
-├── .github/workflows/    # 15 GitHub Actions workflows
+geobench/
+├── .github/workflows/    # 16 GitHub Actions workflows
 ├── .devcontainer/        # VS Code / Codespaces dev container
 ├── configs/              # Hydra configuration hierarchy
 │   ├── train.yaml        # Main config with defaults
@@ -47,7 +47,7 @@ research_template/
 ├── notebooks/            # Jupyter notebooks
 ├── results/              # Experiment results (DVC-managed)
 ├── scripts/              # Entry point scripts
-├── src/myproject/        # Source package
+├── src/geobench/        # Source package
 │   ├── data/             # Data loading utilities
 │   ├── models/           # Model implementations
 │   ├── trainers/         # Training loops
@@ -68,8 +68,8 @@ curl -fsSL https://pixi.sh/install.sh | bash
 ### Installation
 
 ```bash
-git clone https://github.com/your-org/your-repo
-cd your-repo
+git clone https://github.com/jejjohnson/geobench
+cd geobench
 pixi install
 ```
 
@@ -221,7 +221,7 @@ making them diff-friendly and importable as regular Python modules.
 
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
-| `ci.yml` | push/PR | pytest on ubuntu + macos |
+| `ci.yml` | push/PR | pytest on ubuntu + macos; on a stack of PRs, only at its bottom and top |
 | `lint.yml` | push/PR | Ruff linting |
 | `typecheck.yml` | push/PR | ty type checking |
 | `pages.yml` | push to main | Build + deploy MyST docs |
@@ -236,19 +236,20 @@ making them diff-friendly and importable as regular Python modules.
 | `label-pr.yml` | PR | Auto-label PRs |
 | `pre-commit-autoupdate.yml` | weekly schedule | Update pre-commit hooks |
 | `release-please.yml` | push to main | Open release PRs, tag releases, update `CHANGELOG.md` and versions |
+| `add-to-project.yml` | issue opened | Add the issue to a GitHub Project (off until `PROJECT_NUMBER` is set) |
 
 ## Academic
 
 ### Citation
 
-If you use this template, please cite it using the metadata in `CITATION.cff`:
+If you use this project, please cite it using the metadata in `CITATION.cff`:
 
 ```bibtex
-@software{doe2024myresearch,
-  author = {Doe, Jane},
-  title  = {My Research Project},
-  year   = {2024},
-  url    = {https://github.com/your-org/your-repo},
+@software{johnson2026geobench,
+  author = {Johnson, J. Emmanuel},
+  title  = {GeoBench},
+  year   = {2026},
+  url    = {https://github.com/jejjohnson/geobench},
 }
 ```
 
