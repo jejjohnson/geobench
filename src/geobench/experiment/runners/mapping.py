@@ -52,6 +52,10 @@ class Outcome:
         """One line for a report."""
         return f"skill {self.skill:.2f}, calibration {self.calibration:.2f}"
 
+    def scores(self) -> dict[str, float]:
+        """The outcome's numbers, for the run's metrics file."""
+        return {"skill": self.skill, "calibration": self.calibration}
+
 
 def run_variant(
     scenario: Entry,

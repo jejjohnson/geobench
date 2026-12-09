@@ -5,7 +5,7 @@ label: "design-bench-results"
 date: "2026-12-09"
 ---
 
-J. Emmanuel Johnson · proposal, 9 Dec 2026 · nothing on this page is built yet
+J. Emmanuel Johnson · proposal, 9 Dec 2026 · steps 1 and 2 are built (geobench #10, #11); the GeoStack backend is not yet a stage
 
 The bench that runs the knowledge base's plans against known truth (`kb_bench/`, on this branch) prints its results and saves nothing.
 This page proposes where its code goes in this repository, where its results are stored, and how the knowledge base in geostack reads them.
@@ -119,7 +119,7 @@ stages:
         - scripts/run_scenario.py
         - src/geobench
         - configs/scenarios/${item}.yaml
-        - references/geostack/knowledge/kb
+        - configs/knowledge_base.yaml
         - pixi.lock
       metrics:
         - results/metrics/kb/${item}.json:
@@ -150,7 +150,7 @@ What produced it is recorded by what already pins it, so the file carries no com
 | --- | --- |
 | the bench's code and the scenario | `dvc.lock`, which hashes every dep |
 | radtrax, plumax and the other libraries | `pixi.lock`, a dep of the stage |
-| the knowledge base's entries and selection | the `references/geostack` submodule, a dep of the stage |
+| the knowledge base's entries and selection | the `references/geostack` submodule, whose commit is written in `configs/knowledge_base.yaml`, a dep of the stage (DVC does not hash folders inside a submodule reliably) |
 | the seeds | the scenario file |
 | all of it together | the geobench commit that holds `dvc.lock` and the metrics file |
 
@@ -236,6 +236,22 @@ What speaks against it: the prose can still state something the numbers no longe
 3. **Read them in geostack.** `knowledge/evidence/`, `python -m geokb measured`, the test, and the existing `measured_by` and `ran` records replaced by what the files say.
 4. **Generate the tables** of `docs/kb/results.md`.
 5. **Later, decision 1B.** Scenarios name their plan; geobench stops importing `geokb`.
+
+## What the first run found
+
+The first `dvc repro` wrote the four metrics files in under a minute, and every variant of every scenario behaved as expected.
+The numbers the knowledge base had copied by hand came back exactly, because the runs use the same seeds:
+
+| Measured | Hand copy | Metrics file |
+| --- | --- | --- |
+| IME flux, baseline error over 8 seeds | −0.21 to −0.13 | −0.2057 to −0.1344 |
+| Cross-section flux, the same | −0.18 to −0.06 | −0.1779 to −0.0640 |
+| Peak test, detection rate at 25, 30, 40, 50, 60 kg/h | 0.01, 0.09, 0.46, 0.89, 1.0 | the same |
+| Group test, the same | 0.11, 0.30, 0.79, 0.98, 1.0 | the same |
+
+The GeoStack backend is not a stage yet.
+Its libraries are plumax and the fifteen packages under it, most installed from git, which the pixi environment here does not hold; geostack's own environments install them from submodules.
+Until it is a stage, the eight `ran` records of the knowledge base stay hand-recorded, and the GeoStack tests run only where those libraries are installed.
 
 ## Open questions
 

@@ -38,6 +38,13 @@ expected:
   false_alarm_rate_at_most: 0.03
   detection_rate_at_least: 0.90
 
+# What the knowledge base records under measured_by: the detection rate of each test at
+# several source rates, on scenes 0 to scenes − 1.
+measure:
+  strategies: [peak_exceedance_test, connected_excess_test]
+  source_rates_kg_per_h: [25, 30, 40, 50, 60]
+  scenes: 100
+
 variants:
   - id: no_source
     source_rate_kg_per_h: 0.0

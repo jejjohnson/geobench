@@ -179,7 +179,7 @@ notebooks-to-ipynb = { cmd = "python scripts/convert_notebooks.py --verbose", de
 
 # --- Experiments --------------------------------------------------------------
 
-# The bench's stages are added with the results stage (docs/design/bench_results.md).
+bench = { cmd = "python scripts/run_scenario.py", description = "Run one scenario of the bench and write its results: pixi run bench permian_point_source_v1" }
 
 # --- GitHub housekeeping ------------------------------------------------------
 

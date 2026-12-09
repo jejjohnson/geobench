@@ -74,11 +74,12 @@ pixi install
 ### Run the bench
 
 ```bash
-# Every variant of every scenario, as the tests check it
-pixi run test-fast tests/kb
+pixi run dvc repro                          # every scenario, as a DVC stage
+pixi run bench permian_point_source_v1      # one scenario, by hand
+pixi run dvc metrics show                   # what each scenario measured
 ```
 
-The bench's DVC stages, which write one metrics file per scenario, come with the results stage of the design.
+Each run writes `results/metrics/kb/<scenario>.json`, committed with `dvc.lock`, so one commit says which code, which scenario, which knowledge base and which libraries produced every number.
 
 ## Environments
 
@@ -121,7 +122,7 @@ dvc dag
 dvc metrics diff
 ```
 
-The DVC pipeline is defined in `dvc.yaml`; it has no stages yet.
+The DVC pipeline is defined in `dvc.yaml`: one stage per scenario of the bench.
 
 ## Documentation
 
