@@ -32,10 +32,14 @@
   "measure.peak_exceedance_test.detection_rate.50": 0.89,
   "measure.peak_exceedance_test.detection_rate.60": 1.0,
   "measure.peak_exceedance_test.scenes": 100.0,
+  "measure.peak_exceedance_test.false_alarm_rate": 0.0,
+  "measure.peak_exceedance_test.false_alarm_scenes": 200.0,
   "measure.connected_excess_test.detection_rate.25": 0.11,
   "measure.connected_excess_test.detection_rate.30": 0.3,
   "measure.connected_excess_test.detection_rate.40": 0.79,
   "measure.connected_excess_test.detection_rate.50": 0.98,
   "measure.connected_excess_test.detection_rate.60": 1.0,
-  "measure.connected_excess_test.scenes": 100.0
+  "measure.connected_excess_test.scenes": 100.0,
+  "measure.connected_excess_test.false_alarm_rate": 0.01,
+  "measure.connected_excess_test.false_alarm_scenes": 200.0
 }

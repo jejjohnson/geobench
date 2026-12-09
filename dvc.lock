@@ -17,8 +17,8 @@ stages:
       size: 609140
     - path: scripts/run_scenario.py
       hash: md5
-      md5: ee86a570e3ffc72e680b165059518b3e
-      size: 3651
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
     - path: src/geobench
       hash: md5
       md5: 2fe5ca84be538139406139f6ae05c696.dir
@@ -42,16 +42,16 @@ stages:
       size: 409
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
-      md5: ce2c1d6037a357b7389d5ea5b11039b5
-      size: 2198
+      md5: a30ab92b09205e9ace463359c8ef4036
+      size: 2262
     - path: pixi.lock
       hash: md5
       md5: 4bc9869dc89030eda55d4bec10c8e82b
       size: 609140
     - path: scripts/run_scenario.py
       hash: md5
-      md5: ee86a570e3ffc72e680b165059518b3e
-      size: 3651
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
     - path: src/geobench
       hash: md5
       md5: 2fe5ca84be538139406139f6ae05c696.dir
@@ -64,8 +64,8 @@ stages:
       size: 358
     - path: results/metrics/kb/empty_and_leaking_scenes_v1.json
       hash: md5
-      md5: d1ed4c670454aad244ee6850917e13c8
-      size: 1719
+      md5: a48806420891516ff3a0ac27befa249a
+      size: 1954
   kb_scenario@gulf_stream_like_field_v1:
     cmd: python scripts/run_scenario.py gulf_stream_like_field_v1
     deps:
@@ -83,8 +83,8 @@ stages:
       size: 609140
     - path: scripts/run_scenario.py
       hash: md5
-      md5: ee86a570e3ffc72e680b165059518b3e
-      size: 3651
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
     - path: src/geobench
       hash: md5
       md5: 2fe5ca84be538139406139f6ae05c696.dir
@@ -116,8 +116,8 @@ stages:
       size: 609140
     - path: scripts/run_scenario.py
       hash: md5
-      md5: ee86a570e3ffc72e680b165059518b3e
-      size: 3651
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
     - path: src/geobench
       hash: md5
       md5: 2fe5ca84be538139406139f6ae05c696.dir

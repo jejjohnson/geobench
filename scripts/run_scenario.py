@@ -57,6 +57,13 @@ def _measure_detection(knowledge_base: dict, scenario: dict) -> tuple[dict, list
                 {"strategy": strategy, "source_rate_kg_per_h": rate, "rate": share}
             )
         metrics[f"measure.{strategy}.scenes"] = float(measure["scenes"])
+        # False alarms: the same test on scenes with no source at all.
+        empty = measure["false_alarm_scenes"]
+        (false_alarm_rate,) = plume_detection.detection_curve(
+            knowledge_base, scenario, strategy, [0.0], scenes=empty
+        )
+        metrics[f"measure.{strategy}.false_alarm_rate"] = false_alarm_rate
+        metrics[f"measure.{strategy}.false_alarm_scenes"] = float(empty)
     return metrics, rows
 
 
