@@ -48,24 +48,29 @@ measure:
 
 variants:
   - id: no_source
+    label: "no source"
     source_rate_kg_per_h: 0.0
     expect: pass
     tests: sentence/detect_methane_plume
   - id: source_500_kg_per_h
+    label: "500 kg/h"
     source_rate_kg_per_h: 500.0
     expect: pass
     tests: sentence/detect_methane_plume
   - id: source_60_kg_per_h
+    label: "60 kg/h"
     source_rate_kg_per_h: 60.0
     expect: pass
     tests: concept/detection_limit
   # Below the limit of the test selection chose: a real source, reported as absent.
   - id: source_25_kg_per_h
+    label: "25 kg/h"
     source_rate_kg_per_h: 25.0
     expect: fail
     tests: concept/detection_limit
   # Four times the cells and no source: the threshold must rise with the size of the scene.
   - id: no_source_large_scene
+    label: "no source, four times the cells"
     source_rate_kg_per_h: 0.0
     grid: {along: 200, cross: 200}
     scenes: 100

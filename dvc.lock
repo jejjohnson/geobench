@@ -9,8 +9,8 @@ stages:
       size: 409
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
-      md5: 26562a15afbfff03046ae6e49d040e29
-      size: 2610
+      md5: 4d85824087f98c83e61e0b6ec63b6cb8
+      size: 2859
     - path: pixi.lock
       hash: md5
       md5: 4bc9869dc89030eda55d4bec10c8e82b
@@ -42,8 +42,8 @@ stages:
       size: 409
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
-      md5: a30ab92b09205e9ace463359c8ef4036
-      size: 2262
+      md5: 45d4221d624b28ac2e670b94e030a8cb
+      size: 2394
     - path: pixi.lock
       hash: md5
       md5: 4bc9869dc89030eda55d4bec10c8e82b
@@ -75,8 +75,8 @@ stages:
       size: 409
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: c4f86b11f3ddbb2e68396854c029143a
-      size: 2237
+      md5: e7e90f174a2ef04d95fab2457742e2b0
+      size: 2442
     - path: pixi.lock
       hash: md5
       md5: 4bc9869dc89030eda55d4bec10c8e82b
@@ -108,8 +108,8 @@ stages:
       size: 409
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
-      md5: d86190bf4645ed105f8dbe620062aabe
-      size: 1653
+      md5: eb62a9ab2eddde763ac0346d431dc29d
+      size: 1860
     - path: pixi.lock
       hash: md5
       md5: 4bc9869dc89030eda55d4bec10c8e82b

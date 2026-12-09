@@ -52,23 +52,28 @@ expected:
 
 variants:
   - id: baseline
+    label: "baseline"
     expect: pass
     tests: sentence/map_sea_surface_height
   - id: assumed_length_scale_twice_too_long
+    label: "length scale assumed twice too long"
     length_scale_factor: 2.0
     expect: fail
     tests: precondition/prior_covariance_declared
   - id: leave_one_satellite_out
+    label: "one satellite withheld, scored at its points"
     withhold_group: 0
     # Scored at the withheld satellite's own points, which sit far from the other tracks.
     min_skill: 0.3
     expect: pass
     tests: concept/sampling_adequacy
   - id: outliers_flagged
+    label: "10 % outliers, flagged"
     outliers: {group: 1, fraction: 0.10, offset: 0.5, flagged: true}
     expect: pass
     tests: clause/select_valid_tracks
   - id: outliers_not_flagged
+    label: "10 % outliers, not flagged"
     outliers: {group: 1, fraction: 0.10, offset: 0.5, flagged: false}
     expect: fail
     tests: precondition/noise

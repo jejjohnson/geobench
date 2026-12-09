@@ -4,7 +4,7 @@ Moved from the knowledge base's design pages in geostack on 8 Dec 2026.
 Each section is one sentence of the knowledge base, run on its scenario in `configs/scenarios/`.
 
 :::{note}
-The numbers on this page were copied by hand from the bench's log, before it wrote any results. They are replaced by tables generated from `results/metrics/kb/` once the bench's DVC stages exist (see [the design](#design-bench-results)).
+The tables on this page are written from the metrics files in `results/metrics/kb/` by `pixi run results-tables`, and a test fails when they are stale. The prose around them is written by hand (see [the design](#design-bench-results)).
 :::
 
 ## 1. Estimating a methane flux
@@ -13,15 +13,17 @@ The referee is a Gaussian plume from a source of 500 kg/h in a 3 m s⁻¹ wind.
 A linear spectrometer turns it into a scene with noise, and the selected plan runs on that scene.
 A variant passes when the flux is within 25 % of the truth.
 
+<!-- table: permian_point_source_v1 flux -->
 | Variant | Flux error | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- |
 | baseline | −20.6 % | pass | pass | the sentence |
-| wind estimate 10 % high | −12.6 % | pass | pass | accuracy |
-| wind estimate 30 % low | −44.4 % | fail | fail | accuracy |
-| wind estimate 30 % high | +3.3 % | pass | pass | accuracy |
-| air 15 K colder than assumed | −19.2 % | pass | pass | units bookkeeping |
-| cloud over the downwind half | −8.8 % | pass | pass | sampling adequacy |
-| cloud over one side | −64.9 % | fail | fail | sampling adequacy |
+| wind estimate 10 % high | −12.6 % | pass | pass | axis `accuracy` |
+| wind estimate 30 % low | −44.4 % | fail | fail | axis `accuracy` |
+| wind estimate 30 % high | +3.3 % | pass | pass | axis `accuracy` |
+| air 15 K colder than assumed | −19.2 % | pass | pass | concept `units_bookkeeping` |
+| cloud over the downwind half | −8.8 % | pass | pass | concept `sampling_adequacy` |
+| cloud over one side | −64.9 % | fail | fail | concept `sampling_adequacy` |
+<!-- end table -->
 
 What the numbers say:
 
@@ -38,13 +40,15 @@ With known truth there are two scores.
 Skill is the share of the field's variance the map explains.
 Calibration is the mean squared error divided by the variance the map states, and is 1 when the error bars are right.
 
+<!-- table: gulf_stream_like_field_v1 map -->
 | Variant | Skill | Calibration | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- | --- |
 | baseline | 0.80 | 1.09 | pass | pass | the sentence |
-| length scale assumed twice too long | 0.78 | 4.25 | fail | fail | the declared covariance |
-| one satellite withheld, scored at its points | 0.77 | 0.93 | pass | pass | sampling adequacy |
-| 10 % outliers, flagged | 0.80 | 1.10 | pass | pass | the filter clause |
-| 10 % outliers, not flagged | 0.72 | 3.30 | fail | fail | Gaussian noise |
+| length scale assumed twice too long | 0.78 | 4.25 | fail | fail | precondition `prior_covariance_declared` |
+| one satellite withheld, scored at its points | 0.77 | 0.93 | pass | pass | concept `sampling_adequacy` |
+| 10 % outliers, flagged | 0.80 | 1.10 | pass | pass | clause `select_valid_tracks` |
+| 10 % outliers, not flagged | 0.72 | 3.30 | fail | fail | precondition `noise` |
+<!-- end table -->
 
 What the numbers say:
 
@@ -57,22 +61,26 @@ What the numbers say:
 A yes-or-no answer cannot be scored on one scene.
 Each variant is 200 scenes of 100 × 100 cells that differ only in their noise, and it passes when its share of "yes" is on the right side of a limit: at most 3 % when there is no source (the asked 1 %, with room for 200 scenes), at least 90 % when there is one.
 
+<!-- table: empty_and_leaking_scenes_v1 detection -->
 | Variant | Scenes saying yes | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- |
 | no source | 0 of 200 | pass | pass | the sentence |
 | 500 kg/h | 200 of 200 | pass | pass | the sentence |
-| 60 kg/h | 200 of 200 | pass | pass | detection limit |
-| 25 kg/h | 3 of 200 | fail | fail | detection limit |
-| no source, four times the cells | 0 of 100 | pass | pass | multiple comparisons |
+| 60 kg/h | 200 of 200 | pass | pass | concept `detection_limit` |
+| 25 kg/h | 3 of 200 | fail | fail | concept `detection_limit` |
+| no source, four times the cells | 0 of 100 | pass | pass | concept `multiple_comparisons` |
+<!-- end table -->
 
 The variant at 25 kg/h is a real source reported as absent, and it is expected to fail.
 
 The bench also measured what selection could not rank, over 100 scenes per rate:
 
+<!-- table: empty_and_leaking_scenes_v1 curve -->
 | Source rate (kg h⁻¹) | 25 | 30 | 40 | 50 | 60 |
 | --- | --- | --- | --- | --- | --- |
-| peak test, scenes detected | 1 % | 9 % | 46 % | 89 % | 100 % |
-| group test, scenes detected | 11 % | 30 % | 79 % | 98 % | 100 % |
+| `peak_exceedance_test`, scenes detected | 1 % | 9 % | 46 % | 89 % | 100 % |
+| `connected_excess_test`, scenes detected | 11 % | 30 % | 79 % | 98 % | 100 % |
+<!-- end table -->
 
 The group test sees a source about a fifth fainter than the test selection chose.
 It gave two false alarms in 200 empty scenes, and the peak test none.
@@ -83,13 +91,15 @@ These curves are for a 3 m s⁻¹ wind, 30 m cells and 40 ppm m of retrieval noi
 The referee is a random field with a Matérn covariance, 12 ppb in standard deviation over 60 km, sampled by 250 scattered soundings from each of three overpasses with 6 ppb of noise.
 The runner and the scores are those of the sea level scenario.
 
-| Variant | Skill | Calibration | Outcome | Expected |
-| --- | --- | --- | --- | --- |
-| baseline | 0.97 | 1.07 | pass | pass |
-| length scale assumed twice too long | 0.96 | 3.05 | fail | fail |
-| one overpass withheld, scored at its soundings | 0.76 | 1.04 | pass | pass |
-| 10 % outliers, flagged | 0.97 | 1.06 | pass | pass |
-| 10 % outliers, not flagged | 0.89 | 4.01 | fail | fail |
+<!-- table: basin_xch4_field_v1 map -->
+| Variant | Skill | Calibration | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 0.97 | 1.07 | pass | pass | the sentence |
+| length scale assumed twice too long | 0.96 | 3.05 | fail | fail | precondition `prior_covariance_declared` |
+| one overpass withheld, scored at its soundings | 0.76 | 1.04 | pass | pass | concept `sampling_adequacy` |
+| 10 % outliers, flagged | 0.97 | 1.06 | pass | pass | clause `select_valid_soundings` |
+| 10 % outliers, not flagged | 0.89 | 4.01 | fail | fail | precondition `noise` |
+<!-- end table -->
 
 The pattern is the one the sea level scenario showed: a wrong covariance barely changes the map and ruins its error bars.
 
