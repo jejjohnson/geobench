@@ -1,3 +1,23 @@
-# The pipeline. The results stage of the bench (docs/design/bench_results.md) adds
-# one stage per scenario, each writing results/metrics/kb/<scenario>.json.
-stages: {}
+# The pipeline: one stage per scenario of the bench (docs/design/bench_results.md).
+# Each writes its metrics, committed (cache: false), and its per-draw values.
+stages:
+  kb_scenario:
+    foreach:
+      - permian_point_source_v1
+      - empty_and_leaking_scenes_v1
+      - gulf_stream_like_field_v1
+      - basin_xch4_field_v1
+    do:
+      cmd: python scripts/run_scenario.py ${item}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${item}.yaml
+        # The geostack commit the entries and the selection come from.
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${item}.csv

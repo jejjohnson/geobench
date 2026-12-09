@@ -53,6 +53,15 @@ class Outcome:
         error = f"error {self.relative_error:+.1%}"
         return f"{error}, reported ±{self.relative_uncertainty:.1%}"
 
+    def scores(self) -> dict[str, float]:
+        """The outcome's numbers, for the run's metrics file."""
+        return {
+            "relative_error": self.relative_error,
+            "relative_uncertainty": self.relative_uncertainty,
+            "true_flux_kg_per_s": self.true_flux,
+            "estimated_flux_kg_per_s": self.estimated_flux,
+        }
+
 
 def run_variant(
     scenario: Entry,

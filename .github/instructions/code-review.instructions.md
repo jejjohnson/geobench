@@ -56,7 +56,7 @@ The same in every project made from the research template; `.claude/agents/repro
 ### Known traps
 
 - A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
-- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit.
+- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit, with the same commit in `configs/knowledge_base.yaml` and in the `geokb` line of `[project] dependencies`. DVC does not hash folders inside a submodule reliably, so the stages depend on that file and not on the submodule.
 
 ### Do not flag
 

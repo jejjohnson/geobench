@@ -1,0 +1,134 @@
+schema: '2.0'
+stages:
+  kb_scenario@permian_point_source_v1:
+    cmd: python scripts/run_scenario.py permian_point_source_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f47b62df5018e83824fe6476c3629b14
+      size: 409
+    - path: configs/scenarios/permian_point_source_v1.yaml
+      hash: md5
+      md5: 26562a15afbfff03046ae6e49d040e29
+      size: 2610
+    - path: pixi.lock
+      hash: md5
+      md5: 4bc9869dc89030eda55d4bec10c8e82b
+      size: 609140
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
+    - path: src/geobench
+      hash: md5
+      md5: 2fe5ca84be538139406139f6ae05c696.dir
+      size: 70479
+      nfiles: 26
+    outs:
+    - path: results/figures/kb/permian_point_source_v1.csv
+      hash: md5
+      md5: 49d3f96d634a5b3b3fab23e8dbab59ab
+      size: 651
+    - path: results/metrics/kb/permian_point_source_v1.json
+      hash: md5
+      md5: 650faeb84df8a0495ff6e2064681441a
+      size: 2950
+  kb_scenario@empty_and_leaking_scenes_v1:
+    cmd: python scripts/run_scenario.py empty_and_leaking_scenes_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f47b62df5018e83824fe6476c3629b14
+      size: 409
+    - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
+      hash: md5
+      md5: a30ab92b09205e9ace463359c8ef4036
+      size: 2262
+    - path: pixi.lock
+      hash: md5
+      md5: 4bc9869dc89030eda55d4bec10c8e82b
+      size: 609140
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
+    - path: src/geobench
+      hash: md5
+      md5: 2fe5ca84be538139406139f6ae05c696.dir
+      size: 70479
+      nfiles: 26
+    outs:
+    - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
+      hash: md5
+      md5: 51ac2ce81d5796beb5cb2cedec57b9ce
+      size: 358
+    - path: results/metrics/kb/empty_and_leaking_scenes_v1.json
+      hash: md5
+      md5: a48806420891516ff3a0ac27befa249a
+      size: 1954
+  kb_scenario@gulf_stream_like_field_v1:
+    cmd: python scripts/run_scenario.py gulf_stream_like_field_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f47b62df5018e83824fe6476c3629b14
+      size: 409
+    - path: configs/scenarios/gulf_stream_like_field_v1.yaml
+      hash: md5
+      md5: c4f86b11f3ddbb2e68396854c029143a
+      size: 2237
+    - path: pixi.lock
+      hash: md5
+      md5: 4bc9869dc89030eda55d4bec10c8e82b
+      size: 609140
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
+    - path: src/geobench
+      hash: md5
+      md5: 2fe5ca84be538139406139f6ae05c696.dir
+      size: 70479
+      nfiles: 26
+    outs:
+    - path: results/figures/kb/gulf_stream_like_field_v1.csv
+      hash: md5
+      md5: 561c619ea344d42cca9e87b82da9b0d7
+      size: 325
+    - path: results/metrics/kb/gulf_stream_like_field_v1.json
+      hash: md5
+      md5: 1ece1f6d652d4966709e4791d4cd956c
+      size: 1003
+  kb_scenario@basin_xch4_field_v1:
+    cmd: python scripts/run_scenario.py basin_xch4_field_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f47b62df5018e83824fe6476c3629b14
+      size: 409
+    - path: configs/scenarios/basin_xch4_field_v1.yaml
+      hash: md5
+      md5: d86190bf4645ed105f8dbe620062aabe
+      size: 1653
+    - path: pixi.lock
+      hash: md5
+      md5: 4bc9869dc89030eda55d4bec10c8e82b
+      size: 609140
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: fa9afe6ac6f5740f11d85c018fce5d4a
+      size: 4057
+    - path: src/geobench
+      hash: md5
+      md5: 2fe5ca84be538139406139f6ae05c696.dir
+      size: 70479
+      nfiles: 26
+    outs:
+    - path: results/figures/kb/basin_xch4_field_v1.csv
+      hash: md5
+      md5: 61f93001b5705e766a298d2a8cc9268d
+      size: 326
+    - path: results/metrics/kb/basin_xch4_field_v1.json
+      hash: md5
+      md5: d4ef51559d84cde63dc9710162a48ceb
+      size: 1001

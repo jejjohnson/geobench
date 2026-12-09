@@ -41,6 +41,12 @@ visible_to_solver: [hyperspectral_scene, unit_absorption_spectrum, wind_estimate
 expected:
   relative_tolerance: 0.25
 
+# What the knowledge base records under measured_by: the baseline's flux error for each
+# flux strategy, over several noise seeds (seed s draws the scene's noise).
+measure:
+  strategies: [ime_flux, cross_sectional_flux]
+  seeds: 8
+
 variants:
   - id: baseline
     expect: pass

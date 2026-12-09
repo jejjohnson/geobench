@@ -59,6 +59,14 @@ class Outcome:
         count = round(self.yes_rate * self.scenes)
         return f"{kind} in {count} of {self.scenes} scenes ({self.yes_rate:.1%})"
 
+    def scores(self) -> dict[str, float]:
+        """The outcome's numbers, for the run's metrics file."""
+        return {
+            "source_rate_kg_per_h": self.source_rate,
+            "yes_rate": self.yes_rate,
+            "scenes": float(self.scenes),
+        }
+
 
 def retrieved_field(
     scenario: Entry, variant: Entry, seed: int
