@@ -15,6 +15,9 @@ project:
     '\op': '\mathrm{#1}'
   toc:
     - file: docs/index
+    - title: Design
+      children:
+        - file: docs/design/bench_results
     - title: Notes
       children:
         - file: docs/notes/background
