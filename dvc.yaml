@@ -21,3 +21,25 @@ stages:
             cache: false
       plots:
         - results/figures/kb/${item}.csv
+  # The same scenarios with the GeoStack libraries running the steps they are linked
+  # to (docs/design/bench_results.md), in the pixi environment `geostack`. Only the
+  # runners with a GeoStack backend: the detection runner has none yet.
+  kb_geostack:
+    foreach:
+      - permian_point_source_v1
+      - gulf_stream_like_field_v1
+      - basin_xch4_field_v1
+    do:
+      cmd: pixi run -e geostack python scripts/run_scenario.py ${item} --backend geostack
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${item}.yaml
+        - configs/knowledge_base.yaml
+        # The library commits: the dependency-overrides in pyproject.toml, locked here.
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/geostack/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/geostack/${item}.csv

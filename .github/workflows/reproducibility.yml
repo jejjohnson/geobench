@@ -19,6 +19,8 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.8.1
         with:
           pixi-version: latest
+          # kb_geostack runs in the geostack environment
+          environments: default geostack
           cache: true
       - name: Pull DVC data
         run: pixi run dvc pull || echo "DVC pull failed or no remote configured, skipping."

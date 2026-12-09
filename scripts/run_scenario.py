@@ -1,18 +1,22 @@
 """Run one scenario of the bench and write its metrics and its per-draw values.
 
-The DVC stage ``kb_scenario@<scenario>`` runs this; ``pixi run bench <scenario>``
+The DVC stage ``kb_scenario@<scenario>`` runs this with the NumPy backend, and
+``kb_geostack@<scenario>`` with the GeoStack one; ``pixi run bench <scenario>``
 runs it by hand.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any, Literal
 
 import cyclopts
 from loguru import logger
 
 from geobench.core import record
 from geobench.experiment import knowledge
+from geobench.experiment.backends.geostack import mapping as geostack_mapping
+from geobench.experiment.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.experiment.runners import mapping, methane_flux, plume_detection
 
 
@@ -25,13 +29,15 @@ PLOTS = REPOSITORY / "results" / "figures" / "kb"
 app = cyclopts.App(help="Run one scenario of the bench and write its results.")
 
 
-def _measure_methane(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+def _measure_methane(
+    knowledge_base: dict, scenario: dict, **backend: Any
+) -> tuple[dict, list]:
     measure = scenario["measure"]
     metrics: dict[str, float] = {}
     rows: list[dict] = []
     for strategy in measure["strategies"]:
         errors = methane_flux.measure_baseline(
-            knowledge_base, scenario, strategy, seeds=measure["seeds"]
+            knowledge_base, scenario, strategy, seeds=measure["seeds"], **backend
         )
         prefix = f"measure.{strategy}.relative_error"
         metrics |= record.summary_metrics(prefix, errors)
@@ -73,31 +79,49 @@ RUNNERS = {
     "mapping": mapping.run_scenario,
 }
 MEASURES = {"methane": _measure_methane, "detection": _measure_detection}
+# What each runner takes in place of its NumPy steps; the detection runner has no
+# GeoStack backend yet. The libraries come from the pixi environment `geostack`.
+GEOSTACK = {
+    "methane": {"steps": GEOSTACK_STEPS},
+    "mapping": {"interpolate": geostack_mapping.local_optimal_interpolation},
+}
 
 
 @app.default
-def run(scenario: str) -> None:
+def run(scenario: str, backend: Literal["numpy", "geostack"] = "numpy") -> None:
     """Run every variant of a scenario, and its measurements if it asks for any.
 
     Writes ``results/metrics/kb/<scenario>.json`` and
-    ``results/figures/kb/<scenario>.csv``.
+    ``results/figures/kb/<scenario>.csv``, under a ``geostack/`` folder of each for
+    the GeoStack backend.
 
     Args:
         scenario: The scenario's id, the name of its file in ``configs/scenarios``.
+        backend: Who runs the steps: the NumPy notation, or the GeoStack libraries.
+
+    Raises:
+        ValueError: If the scenario's runner has no GeoStack backend.
     """
     knowledge_base = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
     entry = knowledge_base[scenario]
-    outcomes = RUNNERS[entry["runner"]](knowledge_base, entry)
+    steps: dict[str, Any] = {}
+    metrics_folder, plots_folder = METRICS, PLOTS
+    if backend == "geostack":
+        if entry["runner"] not in GEOSTACK:
+            raise ValueError(f"the {entry['runner']} runner has no GeoStack backend")
+        steps = GEOSTACK[entry["runner"]]
+        metrics_folder, plots_folder = METRICS / "geostack", PLOTS / "geostack"
+    outcomes = RUNNERS[entry["runner"]](knowledge_base, entry, **steps)
     for outcome in outcomes:
         note = "" if outcome.as_expected else "  (not as expected)"
         logger.info(f"{outcome.variant}: {outcome.summary}{note}")
     metrics = record.outcome_metrics(outcomes)
     rows = [{"variant": outcome.variant, **outcome.scores()} for outcome in outcomes]
     if "measure" in entry:
-        measured, rows = MEASURES[entry["runner"]](knowledge_base, entry)
+        measured, rows = MEASURES[entry["runner"]](knowledge_base, entry, **steps)
         metrics |= measured
-    record.write_metrics(METRICS / f"{scenario}.json", metrics)
-    record.write_rows(PLOTS / f"{scenario}.csv", rows)
+    record.write_metrics(metrics_folder / f"{scenario}.json", metrics)
+    record.write_rows(plots_folder / f"{scenario}.csv", rows)
     expected = int(metrics["as_expected"])
     logger.info(f"{scenario}: {expected} of {len(outcomes)} variants as expected")
 
