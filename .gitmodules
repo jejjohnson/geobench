@@ -1,0 +1,4 @@
+[submodule "references/geostack"]
+	path = references/geostack
+	url = https://github.com/jejjohnson/geostack
+	shallow = true

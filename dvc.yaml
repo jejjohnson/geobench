@@ -1,25 +1,3 @@
-stages:
-  preprocess:
-    cmd: python scripts/preprocess.py
-    deps:
-      - data/raw
-      - scripts/preprocess.py
-      - src/geobench/data
-    outs:
-      - data/processed
-
-  train:
-    cmd: python scripts/train.py
-    deps:
-      - data/processed
-      - scripts/train.py
-      - configs/  # includes the model/ and data/ group files
-      - src/geobench
-    params:
-      - configs/train.yaml:
-          - training
-    metrics:
-      - results/metrics/train_metrics.json:
-          cache: false
-    plots:
-      - results/figures/loss_curve.csv
+# The pipeline. The results stage of the bench (docs/design/bench_results.md) adds
+# one stage per scenario, each writing results/metrics/kb/<scenario>.json.
+stages: {}

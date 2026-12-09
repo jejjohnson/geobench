@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the knowledge base the bench reads (references/geostack)
+          submodules: true
 
       - uses: prefix-dev/setup-pixi@v0.9.1
         with:

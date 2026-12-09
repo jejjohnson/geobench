@@ -8,27 +8,30 @@ The house style (Python, maths notation, prose, pseudocode, reports) comes from 
 
 ## What this repo is
 
-<!-- template-example: describes the example project; rewrite from your code. -->
+A reproducible benchmark: scenarios with a known truth, runners that put a method to them and score it, and the results each run writes. An installable Python package holds the reusable code, thin scripts run it, a DVC pipeline ties the code, the scenarios and the results together, and MyST docs write it up. The package is the project's library of primitives: a referee, an observer or a backend step written once there is reused by every runner, and anything a script or a notebook needs twice moves into it.
 
-A reproducible research project: an installable Python package holds the reusable code, thin scripts run it, Hydra configs hold every setting, a DVC pipeline ties data, code, configs and results together, notebooks explore and report, and MyST docs write it up. Experiments, notebooks and the docs are built on the package, so **the package is the project's library of primitives**: a loader, a model or a training step written once there is reused everywhere, and anything a script or a notebook needs twice moves into it.
+Its first bench runs the plans that the GeoStack knowledge base (geostack, `knowledge/`) selects, so it reads that knowledge base from the `references/geostack` submodule. The design is [`docs/design/bench_results.md`](docs/design/bench_results.md).
 
 | Path | Owns |
 |---|---|
-| `src/geobench/data/loading.py` | `load_raw_data(data_dir)`, `load_processed_data(data_dir)` (placeholders: return dicts, raise `FileNotFoundError` for a missing directory) |
-| `src/geobench/models/baseline.py` | `BaselineModel(hidden_size, num_layers)` with `forward(x)` |
-| `src/geobench/models/transformer.py` | `TransformerModel(d_model, nhead, num_layers)` with `forward(x)` (a placeholder) |
-| `src/geobench/trainers/trainer.py` | `Trainer(model, lr, epochs).train(train_data, val_data=None)` → `{"train_loss": [...], "val_loss": [...]}` |
-| `src/geobench/utils/reproducibility.py` | `seed_everything(seed)`: seeds `random`, NumPy and, when installed, PyTorch (deterministic cuDNN) |
-| `scripts/` | Entry points: `preprocess.py`, `train.py` (`@hydra.main` over `configs/train.yaml`), `train_zen.py` (the same models and settings with hydra-zen configs; prints the history, writes no pipeline outputs), `evaluate.py`, `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index) |
-| `configs/` | Hydra configs: `train.yaml` (defaults `model: baseline`, `data: small`; `training.*`, `logging.*`), `model/{baseline,transformer}.yaml` (each names its class in `_target_`), `data/{small,full}.yaml` |
-| `dvc.yaml` | The pipeline: `preprocess` (`data/raw` → `data/processed`) → `train` (final losses → metrics `results/metrics/train_metrics.json`; per-epoch losses → plot `results/figures/loss_curve.csv`) |
-| `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON; `data/processed/` is the `preprocess` stage's output and is created by it |
+| `src/geobench/core/` | What a result is, whatever the bench measures (the record of one run; added with the results stage) |
+| `src/geobench/data/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance) |
+| `src/geobench/data/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
+| `src/geobench/experiment/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
+| `src/geobench/experiment/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
+| `src/geobench/experiment/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps |
+| `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants and what each is expected to do; knowledge base entries of the part `scenario` |
+| `references/geostack/` | geostack as a shallow git submodule, pinned; the bench reads `knowledge/kb` from it and installs `geokb` from `knowledge/` |
+| `scripts/` | Entry points: `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
+| `dvc.yaml` | The pipeline (no stages yet; the results stage writes one metrics file per scenario) |
+| `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON |
 | `notebooks/` | Jupytext percent-format `.py` notebooks (`01_eda.py`, `02_results.py`) |
 | `marimo_notebooks/` | marimo notebooks (`01_exploration.py`) |
-| `docs/`, `myst.yml`, `references.bib` | MyST documentation (notes, tutorials, API pages, capability index) and its bibliography |
+| `docs/`, `myst.yml`, `references.bib` | MyST documentation (design, notes, tutorials, API pages, capability index) and its bibliography |
+| `docs/kb/results.md` | What the bench measured, copied by hand from its log until the results stage writes it |
 | `CITATION.cff` | How to cite the project |
 
-`scripts/evaluate.py` writes `results/metrics/eval_metrics.json` but is not a DVC stage yet; `configs/data/*.yaml` and `training.batch_size` / `val_interval` are not read by any script yet.
+The scenarios are plain YAML read whole by a runner, not Hydra configs: nothing in them is swept (decision 2 of the design).
 
 ### Boundaries
 
@@ -63,16 +66,14 @@ Before writing a loader, a model, a training step, a metric or a helper — in t
 3. **If it is missing, add it to the package** in the subpackage that owns the concept (data loading, models, training, utilities), with a test, not inline in the one script or notebook that needs it today.
 4. **One object, one name.** Two modules never export the same name for different things (`tests/test_capabilities.py`); a deliberate exception goes into `ALLOWED_SHARED_NAMES` in `scripts/capabilities.py` with its reason.
 
-<!-- template-example: the names below are the example's; rewrite for your package. -->
-
 | You are about to write… | Use instead |
 |---|---|
-| `random.seed(…)`, `np.random.seed(…)`, `torch.manual_seed(…)` at the top of a script | `geobench.utils.reproducibility.seed_everything(cfg.training.seed)` |
-| File reading from `data/raw` or `data/processed` in a script or notebook | `load_raw_data`, `load_processed_data` (extend them) |
-| An epoch loop in a script | `Trainer.train` |
-| A model class in a script or notebook | `src/geobench/models/` (`BaselineModel` as the pattern) |
-| A literal learning rate, epoch count, seed or split fraction | a key in `configs/` (`training.lr`, `training.seed`, `configs/data/*.yaml`), overridden on the command line |
-| A config dataclass written by hand | hydra-zen `builds(TheClass, populate_full_signature=True)` |
+| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.data.referees` (extend it) |
+| Simulated radiance, tracks or soundings | `geobench.data.observers` |
+| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.experiment.backends.numpy`, or the `geostack` backend for the linked library code |
+| Reading `knowledge/kb` or the scenarios | `geobench.experiment.knowledge.load` |
+| `random.seed(…)`, `np.random.seed(…)` | an explicit `np.random.default_rng(seed)`, with the seed from the scenario |
+| A literal tolerance, seed, grid size or noise level in a runner | a key of the scenario in `configs/scenarios/` |
 | A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
 | A loop calling `jupytext` / `nbconvert` to make `.ipynb` files | `scripts/convert_notebooks.py` (`pixi run notebooks-to-ipynb`) |
 | `os.path.join`, string paths | `pathlib.Path` |
@@ -122,13 +123,11 @@ The step-by-step for each is a skill (see "Recipes").
 
 ## What enforces them
 
-<!-- template-example: the test rows describe the example's tests; rewrite them. -->
-
 | Check | Enforces |
 |---|---|
-| `tests/test_data.py` | The loaders return the documented keys |
-| `tests/test_models.py` | `BaselineModel` and `TransformerModel` defaults, custom parameters, `repr`, `forward` |
-| `tests/test_configs.py` | Every `model=` option composes and builds as `train.py` builds it; `train_zen.py` offers the same options and defaults; `train.py` writes scalar metrics and a per-epoch plots CSV (skips without Hydra, i.e. outside pixi) |
+| `tests/kb/test_*_sentence*.py`, `test_applications.py` | Every variant of every scenario behaves as the scenario expects with the NumPy backend; the steps agree with their closed forms |
+| `tests/kb/test_*_geostack.py` | The GeoStack backend gives what the NumPy one does (skipped where plumax, kernellib or gaussx is not installed) |
+| `tests/kb/conftest.py` | The bench tests skip, with a message, when the `references/geostack` submodule is not checked out |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |
 | `tests/test_review_guidelines.py` | Copilot's review instructions carry the current "Review guidelines" of this file |
 | ruff (`pixi run lint`), ty (`pixi run typecheck`) | Lint (`E F I UP B SIM RUF`) and types on `src/` |
@@ -140,7 +139,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `citation.yml` | `CITATION.cff` validates |
 | `conventional-commits.yml` | PR titles are Conventional Commits with a lowercase subject |
 
-Nothing tests `Trainer`, `seed_everything`, `preprocess.py` or `evaluate.py` yet, and `tests/test_configs.py` covers the `model` group only: review the rest by hand.
+The runners' scenario-level tests take about a minute; nothing runs the GeoStack backend in CI yet.
 
 ## Recipes
 
@@ -309,19 +308,18 @@ The same in every project made from the research template; `.claude/agents/repro
 - Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
 - Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
 
-<!-- template-example: one bullet under each heading below shows the form; replace them with this project's own. -->
-
 ### Commands a reviewer may run
 
 - `pixi run check` runs lint, format, types and the tests; a single file runs with `pixi run pytest tests/test_<module>.py -o addopts=`, and `pixi run dvc status` shows which stages a change leaves stale.
 
 ### Conventions no linter sees
 
-- Every `configs/model/*.yaml` names its class in `_target_` and lists that class's constructor arguments, because `train.py` builds the model with `hydra.utils.instantiate` (`tests/test_configs.py`).
+- A runner reads every number it uses from the scenario or from the knowledge base's entries (the plan, the clause's unit factor, a strategy's declared error), never a literal, so a scenario file and the submodule commit say what was run.
 
 ### Known traps
 
 - A DVC stage whose output directory holds a git-tracked file (a `.gitkeep`) cannot be reproduced; the stage's script creates the directory instead.
+- `references/geostack` is a submodule: a change to the knowledge base reaches the bench only when the submodule's commit is moved, and that move belongs in its own commit.
 
 ### Do not flag
 
