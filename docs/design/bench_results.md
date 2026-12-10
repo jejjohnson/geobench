@@ -285,7 +285,7 @@ The two backends differ on the methane plume because plumax keeps every connecte
 
 The knowledge base in geostack is a language: what methods are, what their names hide, when they apply and how they chain; its contents are true by definition, derivation or citation.
 The bench is an experiment: it chooses a truth, simulates what an instrument would see, runs the plan the knowledge base selected and scores it; its results are true of the world it built, at that world's realism, and no further.
-geostack's [boundaries page](https://github.com/jejjohnson/geostack/blob/main/docs/design/knowledge_base_boundaries.md) sets the rules from the knowledge base's side; from this side they read:
+geostack's knowledge base design sets the rules from its side, under ["The knowledge base and the bench"](https://github.com/jejjohnson/geostack/blob/main/docs/design/knowledge_base.md); from this side they read:
 
 1. **The bench defines no method.** A step the bench needs and the knowledge base lacks is a gap there (or in a library), filed there, not a function written here.
 2. **The bench never writes into the knowledge base.** It reads the entries and the selection from the `references/geostack` submodule; geostack copies the committed metrics files on its side.
