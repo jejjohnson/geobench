@@ -133,7 +133,7 @@ stages:
       md5: d4ef51559d84cde63dc9710162a48ceb
       size: 1001
   kb_geostack@permian_point_source_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       permian_point_source_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -201,7 +201,7 @@ stages:
       md5: ceee9acd740e360007231cfc187d7db0
       size: 998
   kb_geostack@gulf_stream_like_field_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       gulf_stream_like_field_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
