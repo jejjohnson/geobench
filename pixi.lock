@@ -19566,7 +19566,7 @@ packages:
   - jaxtyping>=0.2
   - numpy>=1.26
   - scipy>=1.11
-  - geokb @ git+https://github.com/jejjohnson/geostack@20d9099c654c51497ed54ad7f4025f43686ee541#subdirectory=knowledge
+  - geokb @ git+https://github.com/jejjohnson/geostack@b66c287008ea14cff2c4df88d52f73bc1ce0b97c#subdirectory=knowledge
   requires_python: '>=3.12'
 - pypi: ./references/geostack/knowledge
   name: geokb
