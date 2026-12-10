@@ -66,7 +66,7 @@ variants:
     # Scored at the withheld satellite's own points, which sit far from the other tracks.
     min_skill: 0.3
     expect: pass
-    tests: concept/sampling_adequacy
+    tests: principle/sampling_adequacy
   - id: outliers_flagged
     label: "10 % outliers, flagged"
     outliers: {group: 1, fraction: 0.10, offset: 0.5, flagged: true}

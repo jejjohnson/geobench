@@ -62,8 +62,9 @@ def test_clause_factor_is_the_code_default_air(knowledge_base):
 def test_bench_runs_the_plan_selection_chose(knowledge_base):
     scenario = knowledge_base["permian_point_source_v1"]
     strategy = methane_flux.selected_flux_strategy(knowledge_base, scenario)
-    # Both measured chains are feasible; the mass enhancement is the faster one.
-    assert strategy == "ime_flux"
+    # Selection ranks on declared errors (geostack #424): the mass enhancement's
+    # declared ±50 % is over the tolerance, so the cross-section is chosen.
+    assert strategy == "cross_sectional_flux"
 
 
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):

@@ -41,7 +41,7 @@ visible_to_solver: [hyperspectral_scene, unit_absorption_spectrum, wind_estimate
 expected:
   relative_tolerance: 0.25
 
-# What the knowledge base records under measured_by: the baseline's flux error for each
+# What the knowledge base's exercised_in pointers read: the baseline's flux error for each
 # flux strategy, over several noise seeds (seed s draws the scene's noise).
 measure:
   strategies: [ime_flux, cross_sectional_flux]
@@ -56,33 +56,33 @@ variants:
     label: "wind estimate 10 % high"
     wind_error: 0.10
     expect: pass
-    tests: axis/accuracy
+    tests: criterion/accuracy
   - id: wind_estimate_low_by_30pct
     label: "wind estimate 30 % low"
     wind_error: -0.30
     expect: fail
-    tests: axis/accuracy
+    tests: criterion/accuracy
   # The mask biases the flux low, so a wind that is too high cancels part of it.
   # A pass here is two errors cancelling, not evidence of accuracy.
   - id: wind_estimate_high_by_30pct
     label: "wind estimate 30 % high"
     wind_error: 0.30
     expect: pass
-    tests: axis/accuracy
+    tests: criterion/accuracy
   # The air of the truth is 15 K colder than the conversion clause assumes, so one ppm m
   # holds 5.5 % more methane than the parse credits it with.
   - id: air_colder_by_15K
     label: "air 15 K colder than assumed"
     air_temperature_K: 273.15
     expect: pass
-    tests: concept/units_bookkeeping
+    tests: principle/units_bookkeeping
   - id: cloud_over_downwind_half
     label: "cloud over the downwind half"
     hidden: downwind_half
     expect: pass
-    tests: concept/sampling_adequacy
+    tests: principle/sampling_adequacy
   - id: cloud_over_one_side
     label: "cloud over one side"
     hidden: one_side
     expect: fail
-    tests: concept/sampling_adequacy
+    tests: principle/sampling_adequacy

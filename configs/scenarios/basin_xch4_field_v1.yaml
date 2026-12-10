@@ -57,7 +57,7 @@ variants:
     label: "one overpass withheld, scored at its soundings"
     withhold_group: 0
     expect: pass
-    tests: concept/sampling_adequacy
+    tests: principle/sampling_adequacy
   - id: outliers_flagged
     label: "10 % outliers, flagged"
     outliers: {group: 1, fraction: 0.10, offset: 60.0, flagged: true}

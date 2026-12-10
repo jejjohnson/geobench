@@ -4,4 +4,4 @@
 # submodule; tests/kb/test_record.py fails when it and the submodule disagree.
 geostack:
   repo: jejjohnson/geostack
-  commit: 20d9099c654c51497ed54ad7f4025f43686ee541
+  commit: b66c287008ea14cff2c4df88d52f73bc1ce0b97c

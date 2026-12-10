@@ -179,8 +179,8 @@ def detection_curve(
 ) -> list[float]:
     """Detection rate of one test at each source rate   [kg h⁻¹].
 
-    This is what a ``measured_by`` record of a detection strategy holds: the
-    accuracy no entry could declare.
+    This is what the knowledge base reads, through an ``exercised_in`` pointer,
+    for a detection strategy: the accuracy no entry could declare.
     """
     rates = []
     for source_rate in source_rates:

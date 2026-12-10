@@ -11,25 +11,27 @@ The tables on this page are written from the metrics files in `results/metrics/k
 
 The referee is a Gaussian plume from a source of 500 kg/h in a 3 m s⁻¹ wind.
 A linear spectrometer turns it into a scene with noise, and the selected plan runs on that scene.
+The plan ends in the cross-sectional flux: since geostack #424 selection ranks on declared errors, and the mass enhancement's declared ±50 % is over the tolerance.
+Both flux methods are still measured on the baseline over eight draws (the `measure` block), and the knowledge base shows those numbers beside each plan as caveats.
 A variant passes when the flux is within 25 % of the truth.
 
 <!-- table: permian_point_source_v1 flux -->
 | Variant | Flux error | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- |
-| baseline | −20.6 % | pass | pass | the sentence |
-| wind estimate 10 % high | −12.6 % | pass | pass | axis `accuracy` |
-| wind estimate 30 % low | −44.4 % | fail | fail | axis `accuracy` |
-| wind estimate 30 % high | +3.3 % | pass | pass | axis `accuracy` |
-| air 15 K colder than assumed | −19.2 % | pass | pass | concept `units_bookkeeping` |
-| cloud over the downwind half | −8.8 % | pass | pass | concept `sampling_adequacy` |
-| cloud over one side | −64.9 % | fail | fail | concept `sampling_adequacy` |
+| baseline | −17.7 % | pass | pass | the sentence |
+| wind estimate 10 % high | −9.5 % | pass | pass | criterion `accuracy` |
+| wind estimate 30 % low | −42.4 % | fail | fail | criterion `accuracy` |
+| wind estimate 30 % high | +7.0 % | pass | pass | criterion `accuracy` |
+| air 15 K colder than assumed | −12.9 % | pass | pass | principle `units_bookkeeping` |
+| cloud over the downwind half | −5.3 % | pass | pass | principle `sampling_adequacy` |
+| cloud over one side | −64.5 % | fail | fail | principle `sampling_adequacy` |
 <!-- end table -->
 
 What the numbers say:
 
-- **The error is a bias, and it comes from the mask.** A threshold keeps pixels well above the noise and cuts the plume's faint edges. Growing the mask by three pixels (`dilate: 3`) brought the error from −26 % to between −21 % and −13 % over eight noise draws. It has the same sign every time, so averaging does not remove it.
+- **The error is a bias, and it comes from the mask.** A threshold keeps pixels well above the noise and cuts the plume's faint edges. Growing the mask by three pixels (`dilate: 3`) brought the mass enhancement's error from −26 % to between −21 % and −13 % over eight noise draws. It has the same sign every time, so averaging does not remove it.
 - **A pass can be two errors cancelling.** A wind 30 % too high passes because the mask loses mass; the same error the other way fails. Both variants are kept.
-- **The reported interval is wrong in kind.** The plan reports ±51 %, built from declared errors, and treats the mask's bias as if it were noise.
+- **The reported interval is wrong in kind.** The plan reports ±24 %, built from declared errors, and treats the mask's bias as if it were noise.
 - **Where a transect sits matters more than which method is used.** With two of ten transects on the tips of the mask, the cross-section was −32 % to −25 %. With transects at the middles of ten equal stretches it is −18 % to −6 %.
 - **The unit factor is testable only if the referee has its own air.** With truth 15 K colder than the clause assumes, the flux drops about four points on average over eight draws; the formula gives 5.5 %.
 
@@ -45,7 +47,7 @@ Calibration is the mean squared error divided by the variance the map states, an
 | --- | --- | --- | --- | --- | --- |
 | baseline | 0.80 | 1.09 | pass | pass | the sentence |
 | length scale assumed twice too long | 0.78 | 4.25 | fail | fail | precondition `prior_covariance_declared` |
-| one satellite withheld, scored at its points | 0.77 | 0.93 | pass | pass | concept `sampling_adequacy` |
+| one satellite withheld, scored at its points | 0.77 | 0.93 | pass | pass | principle `sampling_adequacy` |
 | 10 % outliers, flagged | 0.80 | 1.10 | pass | pass | clause `select_valid_tracks` |
 | 10 % outliers, not flagged | 0.72 | 3.30 | fail | fail | precondition `noise` |
 <!-- end table -->
@@ -66,9 +68,9 @@ Each variant is 200 scenes of 100 × 100 cells that differ only in their noise, 
 | --- | --- | --- | --- | --- |
 | no source | 0 of 200 | pass | pass | the sentence |
 | 500 kg/h | 200 of 200 | pass | pass | the sentence |
-| 60 kg/h | 200 of 200 | pass | pass | concept `detection_limit` |
-| 25 kg/h | 3 of 200 | fail | fail | concept `detection_limit` |
-| no source, four times the cells | 0 of 100 | pass | pass | concept `multiple_comparisons` |
+| 60 kg/h | 200 of 200 | pass | pass | principle `detection_limit` |
+| 25 kg/h | 3 of 200 | fail | fail | principle `detection_limit` |
+| no source, four times the cells | 0 of 100 | pass | pass | principle `multiple_comparisons` |
 <!-- end table -->
 
 The variant at 25 kg/h is a real source reported as absent, and it is expected to fail.
@@ -96,7 +98,7 @@ The runner and the scores are those of the sea level scenario.
 | --- | --- | --- | --- | --- | --- |
 | baseline | 0.97 | 1.07 | pass | pass | the sentence |
 | length scale assumed twice too long | 0.96 | 3.05 | fail | fail | precondition `prior_covariance_declared` |
-| one overpass withheld, scored at its soundings | 0.76 | 1.04 | pass | pass | concept `sampling_adequacy` |
+| one overpass withheld, scored at its soundings | 0.76 | 1.04 | pass | pass | principle `sampling_adequacy` |
 | 10 % outliers, flagged | 0.97 | 1.06 | pass | pass | clause `select_valid_soundings` |
 | 10 % outliers, not flagged | 0.89 | 4.01 | fail | fail | precondition `noise` |
 <!-- end table -->
@@ -158,8 +160,8 @@ A variant expected to fail is as useful as one expected to pass: the bench fails
 | Check | Status |
 | --- | --- |
 | Sentences: the selected plan behaves as each variant expects | done for all four, on every change |
-| Accuracy: the error of a chain is measured and stored in `measured_by` | done for two flux chains and two detection tests |
-| Evidence: selection uses what was measured | done |
+| Accuracy: the error of a chain is measured, and the knowledge base points at the file (`exercised_in`) | done for two flux chains and two detection tests |
+| Evidence: selection shows what was measured beside a plan, as a caveat with its realism | done; it ranks on declared errors (rule 3) |
 | Translations: a second notation agrees with the first | done for the methane plan (NumPy against radtrax and plumax) and the sea level mapping (NumPy against kernellib and gaussx) |
 | Verdicts: a strategy rejected as a wrong answer really fails | not done |
 | Time and memory: measured on scenarios of growing size | not done; every such cost is illustrative |

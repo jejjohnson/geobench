@@ -5,15 +5,15 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
-      md5: 4d85824087f98c83e61e0b6ec63b6cb8
-      size: 2859
+      md5: 390b81f355ed6d564dc4a6a852301eb9
+      size: 2883
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -21,8 +21,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
@@ -31,22 +31,22 @@ stages:
       size: 651
     - path: results/metrics/kb/permian_point_source_v1.json
       hash: md5
-      md5: 650faeb84df8a0495ff6e2064681441a
-      size: 2950
+      md5: 3ff4b06200aed9f875ac5b4eddc99064
+      size: 2957
   kb_scenario@empty_and_leaking_scenes_v1:
     cmd: python scripts/run_scenario.py empty_and_leaking_scenes_v1
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
-      md5: 45d4221d624b28ac2e670b94e030a8cb
-      size: 2394
+      md5: 3668637bc7c3c6ca807bb33fdd2b1362
+      size: 2403
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -54,8 +54,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
@@ -71,15 +71,15 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: e7e90f174a2ef04d95fab2457742e2b0
-      size: 2442
+      md5: 5a382132898846b537bc23bd42b0b02a
+      size: 2444
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -87,8 +87,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
@@ -104,15 +104,15 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
-      md5: eb62a9ab2eddde763ac0346d431dc29d
-      size: 1860
+      md5: 849549a03708d428909e116bc8d88839
+      size: 1862
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -120,8 +120,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
@@ -133,20 +133,20 @@ stages:
       md5: d4ef51559d84cde63dc9710162a48ceb
       size: 1001
   kb_geostack@permian_point_source_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py
+    cmd: pixi run -e geostack python scripts/run_scenario.py 
       permian_point_source_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
-      md5: 4d85824087f98c83e61e0b6ec63b6cb8
-      size: 2859
+      md5: 390b81f355ed6d564dc4a6a852301eb9
+      size: 2883
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -154,8 +154,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
@@ -164,23 +164,23 @@ stages:
       size: 649
     - path: results/metrics/kb/geostack/permian_point_source_v1.json
       hash: md5
-      md5: e49675e9446dd204ec2fd18b100a41d1
-      size: 2955
+      md5: 13153bd993b62bfdea00bb0468220566
+      size: 2961
   kb_geostack@basin_xch4_field_v1:
     cmd: pixi run -e geostack python scripts/run_scenario.py basin_xch4_field_v1
       --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
-      md5: eb62a9ab2eddde763ac0346d431dc29d
-      size: 1860
+      md5: 849549a03708d428909e116bc8d88839
+      size: 1862
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -188,8 +188,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
@@ -201,20 +201,20 @@ stages:
       md5: ceee9acd740e360007231cfc187d7db0
       size: 998
   kb_geostack@gulf_stream_like_field_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py
+    cmd: pixi run -e geostack python scripts/run_scenario.py 
       gulf_stream_like_field_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 9d70a9d3bbefb182dabc289be3716d3f
+      md5: d67b00450f1957f1ef53add6b7cc879a
       size: 409
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: e7e90f174a2ef04d95fab2457742e2b0
-      size: 2442
+      md5: 5a382132898846b537bc23bd42b0b02a
+      size: 2444
     - path: pixi.lock
       hash: md5
-      md5: 8ab2343be29b3fdff9520a71e856665b
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
@@ -222,8 +222,8 @@ stages:
       size: 5326
     - path: src/geobench
       hash: md5
-      md5: 2fe5ca84be538139406139f6ae05c696.dir
-      size: 70479
+      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
+      size: 70600
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
