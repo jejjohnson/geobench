@@ -38,7 +38,7 @@ expected:
   false_alarm_rate_at_most: 0.03
   detection_rate_at_least: 0.90
 
-# What the knowledge base records under measured_by: the detection rate of each test at
+# What the knowledge base's exercised_in pointers read: the detection rate of each test at
 # several source rates, on scenes 0 to scenes − 1, and its false alarms on empty scenes.
 measure:
   strategies: [peak_exceedance_test, connected_excess_test]
@@ -61,13 +61,13 @@ variants:
     label: "60 kg/h"
     source_rate_kg_per_h: 60.0
     expect: pass
-    tests: concept/detection_limit
+    tests: principle/detection_limit
   # Below the limit of the test selection chose: a real source, reported as absent.
   - id: source_25_kg_per_h
     label: "25 kg/h"
     source_rate_kg_per_h: 25.0
     expect: fail
-    tests: concept/detection_limit
+    tests: principle/detection_limit
   # Four times the cells and no source: the threshold must rise with the size of the scene.
   - id: no_source_large_scene
     label: "no source, four times the cells"
@@ -75,4 +75,4 @@ variants:
     grid: {along: 200, cross: 200}
     scenes: 100
     expect: pass
-    tests: concept/multiple_comparisons
+    tests: principle/multiple_comparisons

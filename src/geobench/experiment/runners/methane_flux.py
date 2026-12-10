@@ -235,7 +235,8 @@ def measure_baseline(
 ) -> list[float]:
     """Relative error of one flux strategy on the baseline, over several noise seeds.
 
-    This is what a ``measured_by`` record of the strategy holds.
+    This is what the knowledge base reads, through an ``exercised_in`` pointer, for
+    the strategy: a caveat beside its plan, never its declared cost.
     """
     baseline = next(v for v in scenario["variants"] if v["id"] == "baseline")
     wind_uncertainty, method_error = _declared(knowledge_base, scenario, strategy)

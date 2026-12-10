@@ -233,7 +233,7 @@ What speaks against it: the prose can still state something the numbers no longe
 
 1. **Restructure.** Move `kb_bench/` into the layout above, add the submodule, remove the template's examples, run the root tests. No result changes.
 2. **Write results.** `scripts/run_scenario.py`, the DVC stages, the first `dvc repro`, and `dvc.lock` and the four metrics files committed.
-3. **Read them in geostack.** `knowledge/evidence/`, `python -m geokb measured`, the test, and the existing `measured_by` and `ran` records replaced by what the files say.
+3. **Read them in geostack.** `knowledge/evidence/`, `python -m geokb measured`, the test, and the existing `measured_by` and `ran` records replaced by what the files say. (Since geostack #424 the records are `exercised_in` pointers and the command is `python -m geokb evidence`; the numbers stay in the files.)
 4. **Generate the tables** of `docs/kb/results.md`.
 5. **Later, decision 1B.** Scenarios name their plan; geobench stops importing `geokb`.
 
@@ -296,4 +296,4 @@ geostack's knowledge base design sets the rules from its side, under ["The knowl
 ## Open questions
 
 - The scenarios carry `seed: 0`. Eight noise draws are run for some of them today; should the seeds be a list in the scenario, so the spread over draws is part of the record?
-- ~~Should the measured numbers overrule what an entry declares only for the plan they measured, or also inform the declared cost of each step?~~ Answered on 10 Dec 2026: neither. Selection ranks on declared claims, and a bench number is shown beside a plan as a claim with its realism (rule 3 above); the change to geostack's selection is agreed and not built.
+- ~~Should the measured numbers overrule what an entry declares only for the plan they measured, or also inform the declared cost of each step?~~ Answered on 10 Dec 2026: neither. Selection ranks on declared claims, and a bench number is shown beside a plan as a claim with its realism (rule 3 above); geostack built it in [#424](https://github.com/jejjohnson/geostack/pull/424), and the knowledge base's records became pointers (`exercised_in`: scenario, realism, evidence file) that hold no number.
