@@ -281,7 +281,19 @@ The first run, at geostack 20d9099:
 
 The two backends differ on the methane plume because plumax keeps every connected group above a minimum area, measures the plume length differently and reads each transect by interpolation (the `differs` of each implementation entry); the mapping step is the same estimate written as a conditional.
 
+## The boundary with the knowledge base
+
+The knowledge base in geostack is a language: what methods are, what their names hide, when they apply and how they chain; its contents are true by definition, derivation or citation.
+The bench is an experiment: it chooses a truth, simulates what an instrument would see, runs the plan the knowledge base selected and scores it; its results are true of the world it built, at that world's realism, and no further.
+geostack's knowledge base design sets the rules from its side, under ["The knowledge base and the bench"](https://github.com/jejjohnson/geostack/blob/main/docs/design/knowledge_base.md); from this side they read:
+
+1. **The bench defines no method.** A step the bench needs and the knowledge base lacks is a gap there (or in a library), filed there, not a function written here.
+2. **The bench never writes into the knowledge base.** It reads the entries and the selection from the `references/geostack` submodule; geostack copies the committed metrics files on its side.
+3. **A bench number never overrules a claim on its own.** It enters the knowledge base's encyclopedia as a claim labelled with its scenario and realism; a claim changes when a researcher reviews the evidence.
+4. **The bench keeps its own progress.** What it has tested (scenarios per sentence, rungs of realism climbed, strategies exercised) is this repository's results page, not the knowledge base's board.
+5. **Every result carries its realism.** Today's scenarios sit on the first rung, a referee (a steady Gaussian plume, a linear spectrometer with white noise); the next rungs are an independent model (real scenes with injected plumes, full radiative transfer, puff or LES plumes) and real truth (controlled releases).
+
 ## Open questions
 
 - The scenarios carry `seed: 0`. Eight noise draws are run for some of them today; should the seeds be a list in the scenario, so the spread over draws is part of the record?
-- Should the measured numbers overrule what an entry declares only for the plan they measured (today's rule), or also inform the declared cost of each step?
+- ~~Should the measured numbers overrule what an entry declares only for the plan they measured, or also inform the declared cost of each step?~~ Answered on 10 Dec 2026: neither. Selection ranks on declared claims, and a bench number is shown beside a plan as a claim with its realism (rule 3 above); the change to geostack's selection is agreed and not built.
