@@ -50,9 +50,11 @@ The knowledge base's three rungs of realism sit on the lens's twin ladder.
 
 | The knowledge base's rung | The lens's rungs | Today |
 | --- | --- | --- |
-| `referee` | identical twin: the world the method assumes | all four scenarios |
+| `referee` | identical twin: the world the method assumes | `permian_point_source_v1`, `empty_and_leaking_scenes_v1` |
 | `independent_model` | fraternal twin (another model makes the truth) and hybrid (a simulated signal in real data) | none |
 | `real_truth` | observed intervention (controlled releases) and independent data | none |
+
+The two mapping scenarios, `gulf_stream_like_field_v1` and `basin_xch4_field_v1`, sit below the ladder, at `toy`: their truth is a random field whose covariance the method is given exactly, so they test the statistics of the mapping and nothing of the physics.
 
 The worlds here are written independently of the code under test.
 `gaussian_plume.py` is not plumax's plume, on purpose: a truth made by the code under test is the inverse crime, and scores nothing but the inference.
