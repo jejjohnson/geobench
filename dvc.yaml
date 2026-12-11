@@ -48,6 +48,7 @@ stages:
   kb_costs:
     foreach:
       - first_batch
+      - second_batch
     do:
       cmd: python scripts/time_costs.py ${item}
       deps:
