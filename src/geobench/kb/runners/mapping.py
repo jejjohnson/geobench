@@ -11,10 +11,10 @@ import einx
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 
-from geobench.data.observers.soundings import make_soundings
-from geobench.data.observers.tracks import make_tracks
-from geobench.data.referees.random_field import matern32_covariance
-from geobench.experiment.backends.numpy.mapping import local_optimal_interpolation
+from geobench.kb.backends.numpy.mapping import local_optimal_interpolation
+from geobench.worlds.observers.soundings import make_soundings
+from geobench.worlds.observers.tracks import make_tracks
+from geobench.worlds.referees.random_field import matern32_covariance
 
 
 Interpolator = Callable[
@@ -75,7 +75,7 @@ def run_variant(
         interpolate: The mapping step: observation values and positions, cell
             positions, ℓ, σ², σ_ε² and the number of neighbours to the mean and
             variance per cell. Another backend can replace it
-            (``geobench.experiment.backends.geostack.mapping``).
+            (``geobench.kb.backends.geostack.mapping``).
 
     Returns:
         The outcome, with skill and calibration averaged over the draws.

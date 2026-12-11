@@ -9,7 +9,7 @@ import numpy as np
 from jaxtyping import Bool, Float
 from scipy import ndimage
 
-from geobench.experiment.backends.steps import Steps
+from geobench.kb.backends.steps import Steps
 
 
 def matched_filter(

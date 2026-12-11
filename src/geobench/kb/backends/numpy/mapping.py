@@ -7,7 +7,7 @@ import numpy as np
 from jaxtyping import Float
 from scipy import spatial
 
-from geobench.data.referees.random_field import matern32_covariance
+from geobench.worlds.referees.random_field import matern32_covariance
 
 
 def optimal_interpolation(

@@ -23,48 +23,7 @@ The metrics of one run of a bench: flat scalars, keyed by variant and quantity.
 | `write_metrics` | function | Write a metrics file: one JSON object of scalars, keys in a stable order. |
 | `write_rows` | function | Write the per-draw values of a run as CSV, the plots of its DVC stage. |
 
-## `geobench.data.observers.soundings`
-
-Soundings scattered over the domain, as an imaging sounder leaves them after clouds.
-
-| Name | Kind | What it does |
-|---|---|---|
-| `make_soundings` | function | Soundings scattered over the domain, as an imaging sounder leaves after clouds. |
-
-## `geobench.data.observers.spectrometer`
-
-A simulated imaging spectrometer: the radiance of a scene whose only signal is methane.
-
-| Name | Kind | What it does |
-|---|---|---|
-| `simulate_scene` | function | Radiance of a scene whose only signal is a linear methane absorption. |
-
-## `geobench.data.observers.tracks`
-
-Ground tracks of altimeters, as straight lines across the domain.
-
-| Name | Kind | What it does |
-|---|---|---|
-| `make_tracks` | function | Ground tracks as straight lines that cross the domain from south to north. |
-
-## `geobench.data.referees.gaussian_plume`
-
-The referee of the methane scenarios: a steady Gaussian plume, and the unit factor of its column.
-
-| Name | Kind | What it does |
-|---|---|---|
-| `gaussian_plume_column` | function | Column mass of a steady Gaussian plume, averaged over each grid cell. |
-| `ppm_m_to_kg_per_m2` | function | Mass of methane per area in one ppm m of air at a temperature and pressure. |
-
-## `geobench.data.referees.random_field`
-
-The covariance of the random fields the mapping scenarios draw their truth from.
-
-| Name | Kind | What it does |
-|---|---|---|
-| `matern32_covariance` | function | Matérn-3/2 covariance between two sets of points. |
-
-## `geobench.experiment.backends.geostack.mapping`
+## `geobench.kb.backends.geostack.mapping`
 
 The sea level mapping step, run by kernellib and gaussx in place of NumPy.
 
@@ -72,7 +31,7 @@ The sea level mapping step, run by kernellib and gaussx in place of NumPy.
 |---|---|---|
 | `local_optimal_interpolation` | function | Optimal interpolation of each cell from its nearest observations, in GeoStack. |
 
-## `geobench.experiment.backends.geostack.methane`
+## `geobench.kb.backends.geostack.methane`
 
 The methane steps, run by radtrax and plumax in place of NumPy.
 
@@ -84,7 +43,7 @@ The methane steps, run by radtrax and plumax in place of NumPy.
 | `quantify_ime` | function | Flux by ``plumax.geo.IMEEstimate``, and the relative noise of its mass. |
 | `retrieve` | function | Matched-filter column, by radtrax's background estimators and filter. |
 
-## `geobench.experiment.backends.numpy.detection`
+## `geobench.kb.backends.numpy.detection`
 
 The two plume tests, written in NumPy as the knowledge base's notation states them.
 
@@ -95,7 +54,7 @@ The two plume tests, written in NumPy as the knowledge base's notation states th
 | `largest_group_size` | function | Number of cells in the largest group of touching cells above k σ. |
 | `peak_exceedance_test` | function | Whether the largest value is above the threshold for the whole field. |
 
-## `geobench.experiment.backends.numpy.mapping`
+## `geobench.kb.backends.numpy.mapping`
 
 Optimal interpolation and its local form, written in NumPy.
 
@@ -104,7 +63,7 @@ Optimal interpolation and its local form, written in NumPy.
 | `local_optimal_interpolation` | function | Optimal interpolation of each cell from its nearest observations only. |
 | `optimal_interpolation` | function | Best linear unbiased estimate of a zero-mean field, with its error variance. |
 
-## `geobench.experiment.backends.numpy.methane`
+## `geobench.kb.backends.numpy.methane`
 
 The steps of the methane flux parse, written in NumPy as the knowledge base's notation states them.
 
@@ -115,7 +74,7 @@ The steps of the methane flux parse, written in NumPy as the knowledge base's no
 | `matched_filter` | function | Matched-filter column with the background re-estimated away from the plume. |
 | `threshold_mask` | function | Cells above k background standard deviations: largest connected group, then grown. |
 
-## `geobench.experiment.backends.steps`
+## `geobench.kb.backends.steps`
 
 The steps of the methane flux parse, as a backend supplies them.
 
@@ -123,7 +82,7 @@ The steps of the methane flux parse, as a backend supplies them.
 |---|---|---|
 | `Steps` | class | The steps of the parse, as one backend runs them. |
 
-## `geobench.experiment.knowledge`
+## `geobench.kb.knowledge`
 
 The one module that reads the knowledge base: its entries and the scenarios beside them.
 
@@ -131,7 +90,7 @@ The one module that reads the knowledge base: its entries and the scenarios besi
 |---|---|---|
 | `load` | function | Read the knowledge base and add the scenarios to it. |
 
-## `geobench.experiment.runners.mapping`
+## `geobench.kb.runners.mapping`
 
 The mapping scenarios: a random field of known covariance, scattered measurements of it, and the selected map scored against the field.
 
@@ -141,7 +100,7 @@ The mapping scenarios: a random field of known covariance, scattered measurement
 | `run_scenario` | function | Run every variant of the scenario. |
 | `run_variant` | function | Run one variant over several random draws and average the two scores. |
 
-## `geobench.experiment.runners.methane_flux`
+## `geobench.kb.runners.methane_flux`
 
 The methane flux scenario: run the selected plan on a simulated scene and score its flux against the referee.
 
@@ -154,7 +113,7 @@ The methane flux scenario: run the selected plan on a simulated scene and score 
 | `run_variant` | function | Run the accepted parse on one variant and compare with the referee's truth. |
 | `selected_flux_strategy` | function | Flux strategy of the best feasible plan for the scenario's sentence. |
 
-## `geobench.experiment.runners.plume_detection`
+## `geobench.kb.runners.plume_detection`
 
 The detection scenario: many scenes with a known source rate, and the rate at which a test says yes.
 
@@ -166,3 +125,44 @@ The detection scenario: many scenes with a known source rate, and the rate at wh
 | `run_scenario` | function | Run every variant of the scenario with the test selection chose. |
 | `run_variant` | function | Run one test on every scene of a variant and compare its rate with the limit. |
 | `selected_test` | function | Detection strategy of the best feasible plan for the scenario's sentence. |
+
+## `geobench.worlds.observers.soundings`
+
+Soundings scattered over the domain, as an imaging sounder leaves them after clouds.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `make_soundings` | function | Soundings scattered over the domain, as an imaging sounder leaves after clouds. |
+
+## `geobench.worlds.observers.spectrometer`
+
+A simulated imaging spectrometer: the radiance of a scene whose only signal is methane.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `simulate_scene` | function | Radiance of a scene whose only signal is a linear methane absorption. |
+
+## `geobench.worlds.observers.tracks`
+
+Ground tracks of altimeters, as straight lines across the domain.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `make_tracks` | function | Ground tracks as straight lines that cross the domain from south to north. |
+
+## `geobench.worlds.referees.gaussian_plume`
+
+The referee of the methane scenarios: a steady Gaussian plume, and the unit factor of its column.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `gaussian_plume_column` | function | Column mass of a steady Gaussian plume, averaged over each grid cell. |
+| `ppm_m_to_kg_per_m2` | function | Mass of methane per area in one ppm m of air at a temperature and pressure. |
+
+## `geobench.worlds.referees.random_field`
+
+The covariance of the random fields the mapping scenarios draw their truth from.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `matern32_covariance` | function | Matérn-3/2 covariance between two sets of points. |

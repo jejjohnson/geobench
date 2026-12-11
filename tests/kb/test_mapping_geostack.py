@@ -5,14 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from geobench.experiment.backends.numpy import mapping as numpy_mapping
-from geobench.experiment.runners import mapping as mapping_runner
+from geobench.kb.backends.numpy import mapping as numpy_mapping
+from geobench.kb.runners import mapping as mapping_runner
 
 
 pytest.importorskip("gaussx", reason="needs the geostack extra")
 pytest.importorskip("kernellib", reason="needs the geostack extra")
 
-from geobench.experiment.backends.geostack import mapping as geostack_mapping
+from geobench.kb.backends.geostack import mapping as geostack_mapping
 
 
 def test_geostack_and_numpy_give_the_same_map():

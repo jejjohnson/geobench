@@ -12,16 +12,16 @@ from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Float
 
-from geobench.data.observers.spectrometer import simulate_scene
-from geobench.data.referees.gaussian_plume import (
-    gaussian_plume_column,
-    ppm_m_to_kg_per_m2,
-)
-from geobench.experiment.backends.numpy.detection import (
+from geobench.kb.backends.numpy.detection import (
     connected_excess_test,
     peak_exceedance_test,
 )
-from geobench.experiment.backends.numpy.methane import matched_filter
+from geobench.kb.backends.numpy.methane import matched_filter
+from geobench.worlds.observers.spectrometer import simulate_scene
+from geobench.worlds.referees.gaussian_plume import (
+    gaussian_plume_column,
+    ppm_m_to_kg_per_m2,
+)
 
 
 KG_PER_H = 1.0 / 3600.0

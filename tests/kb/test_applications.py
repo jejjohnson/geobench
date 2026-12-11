@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from geobench.experiment.runners import mapping as mapping_runner
+from geobench.kb.runners import mapping as mapping_runner
 
 
 def test_every_variant_of_the_column_map_behaves_as_expected(knowledge_base):

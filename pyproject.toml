@@ -179,7 +179,7 @@ nodejs = ">=18"
 mystmd = ">=1.11"
 
 [tool.pixi.feature.geostack.pypi-dependencies]
-# The libraries the GeoStack backend calls (src/geobench/experiment/backends/geostack);
+# The libraries the GeoStack backend calls (src/geobench/kb/backends/geostack);
 # their sources are the dependency-overrides above.
 plumax = "*"
 radtrax = "*"

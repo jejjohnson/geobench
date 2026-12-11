@@ -6,6 +6,8 @@ layer: domain
 part: scenario
 runner: methane
 sentence: estimate_methane_flux
+# The card this scenario is scored for (docs/design/structure.md).
+card: atm.ch4.emission
 parse: retrieve_convert_mask_quantify
 realism: referee
 summary: A steady point source of known rate, seen by a simulated imaging spectrometer.
