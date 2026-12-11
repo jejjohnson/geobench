@@ -21,8 +21,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
@@ -54,8 +54,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
@@ -87,8 +87,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
@@ -120,8 +120,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
@@ -154,8 +154,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
@@ -188,8 +188,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
@@ -222,8 +222,8 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: 9e649e340eb4b7e26522c891a392c82b.dir
-      size: 90124
+      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
+      size: 106131
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
@@ -259,14 +259,50 @@ stages:
       size: 5141
     - path: src/geobench/kb/backends/numpy/costs.py
       hash: md5
-      md5: e56fc4ee67450f28146ca64fff129f7f
-      size: 14395
+      md5: 1dfc5d3d17ba5043421661b4b2202fd4
+      size: 30402
     outs:
     - path: results/figures/kb/costs/first_batch.csv
       hash: md5
-      md5: 7a6be844bb11e106293701511d5a903a
-      size: 4347
+      md5: c4aa07d81fad5af4cf3c3d63053b05d1
+      size: 4354
     - path: results/metrics/kb/costs/first_batch.json
       hash: md5
-      md5: 9b0d25e578b726662b7ab5d39aae4382
-      size: 13521
+      md5: 2e5f88d59d63595a5c4aa2767268be5d
+      size: 13528
+  kb_costs@second_batch:
+    cmd: python scripts/time_costs.py second_batch
+    deps:
+    - path: configs/costs/second_batch.yaml
+      hash: md5
+      md5: d5b299200ea2f4a815e2519c47eb5521
+      size: 2853
+    - path: pixi.lock
+      hash: md5
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
+      size: 900563
+    - path: scripts/time_costs.py
+      hash: md5
+      md5: 9c6a7fc19312f79f875a27002a1928a2
+      size: 3732
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 688ced33047cc32d11f29dec3ee8c59a
+      size: 5141
+    - path: src/geobench/kb/backends/numpy/costs.py
+      hash: md5
+      md5: 1dfc5d3d17ba5043421661b4b2202fd4
+      size: 30402
+    outs:
+    - path: results/figures/kb/costs/second_batch.csv
+      hash: md5
+      md5: f6b1e66b1585abf8ac93b6a511687e60
+      size: 5532
+    - path: results/metrics/kb/costs/second_batch.json
+      hash: md5
+      md5: 2a5a602d67d6a005b015afadfdc749b2
+      size: 17483
