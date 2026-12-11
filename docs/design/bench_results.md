@@ -92,6 +92,8 @@ The template's example code in `src/geobench/` and its two example stages are re
 
 ### Why four subpackages
 
+Superseded on 11 Dec 2026: the four-package plan is dropped, and [What geobench is, and how it is organised](#design-structure) gives the layout that replaces this one.
+
 GeoBench is planned as four packages: core, experiment, data and suites.
 Today's code is 1,750 lines, which is too little to split into four distributions, but it already falls into the four.
 Naming the subpackages after them now makes the later split a move of folders.
@@ -213,6 +215,8 @@ I recommend plain YAML under `configs/scenarios/`, a DVC dep of its stage, and a
 What speaks against it: it is an exception to the template's rule, and the first sweep over a scenario (eight noise seeds, say) would want Hydra multirun.
 
 ### 3. One package or four now
+
+Decided on 11 Dec 2026: one package, and no split later; the engine goes to pipekit-evaluate ([Structure](#design-structure), decision 2).
 
 I recommend one package with four subpackages (above).
 Four distributions now would mean four `pyproject.toml` files, four sets of extras and a workspace for 1,750 lines.

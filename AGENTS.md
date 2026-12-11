@@ -10,7 +10,7 @@ The house style (Python, maths notation, prose, pseudocode, reports) comes from 
 
 A reproducible benchmark: scenarios with a known truth, runners that put a method to them and score it, and the results each run writes. An installable Python package holds the reusable code, thin scripts run it, a DVC pipeline ties the code, the scenarios and the results together, and MyST docs write it up. The package is the project's library of primitives: a referee, an observer or a backend step written once there is reused by every runner, and anything a script or a notebook needs twice moves into it.
 
-Its first bench runs the plans that the GeoStack knowledge base (geostack, `knowledge/`) selects, so it reads that knowledge base from the `references/geostack` submodule. The design is [`docs/design/bench_results.md`](docs/design/bench_results.md).
+Its first bench runs the plans that the GeoStack knowledge base (geostack, `knowledge/`) selects, so it reads that knowledge base from the `references/geostack` submodule. What geobench is and how it is organised is [`docs/design/structure.md`](docs/design/structure.md) (a bench for methods, with the knowledge base as its first user); where results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
 
 | Path | Owns |
 |---|---|
