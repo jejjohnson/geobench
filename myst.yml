@@ -17,6 +17,7 @@ project:
     - file: docs/index
     - title: Design
       children:
+        - file: docs/design/structure
         - file: docs/design/bench_results
     - title: Results
       children:
