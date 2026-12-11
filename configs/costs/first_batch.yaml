@@ -5,7 +5,7 @@
 # The first batch: strategies that compete in a clause of the knowledge base and run in
 # a few lines of NumPy.
 id: first_batch
-summary: Fifteen strategies that compete in eleven clauses, timed at three or four sizes each.
+summary: Fifteen strategies that compete in eleven clauses, timed at three to five sizes each.
 seed: 0
 # A strategy's time is the shortest of this many runs.
 repeats: 5
@@ -51,7 +51,7 @@ strategies:
     sizes: [{n: 50}, {n: 100}, {n: 200}, {n: 400}]
   singular_value_decomposition:
     check: {m: 40, n: 20}
-    sizes: [{m: 85, n: 85}, {m: 500, n: 100}, {m: 2500, n: 400}]
+    sizes: [{m: 40, n: 40}, {m: 85, n: 85}, {m: 500, n: 100}, {m: 1000, n: 200}, {m: 2500, n: 400}]
   cholesky_solve:
     check: {n: 30}
     sizes: [{n: 50}, {n: 100}, {n: 200}, {n: 400}]
