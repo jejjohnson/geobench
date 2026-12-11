@@ -9,20 +9,20 @@ stages:
       size: 409
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
-      md5: 390b81f355ed6d564dc4a6a852301eb9
-      size: 2883
+      md5: 08726f15eb38f0008db52178d5d19acf
+      size: 2973
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
@@ -42,20 +42,20 @@ stages:
       size: 409
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
-      md5: 3668637bc7c3c6ca807bb33fdd2b1362
-      size: 2403
+      md5: f6fb675b17d862087d78e235255e0ebe
+      size: 2491
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
@@ -75,20 +75,20 @@ stages:
       size: 409
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: 5a382132898846b537bc23bd42b0b02a
-      size: 2444
+      md5: 03b3a1f058861d13698d38f9740309d5
+      size: 2529
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
@@ -108,20 +108,20 @@ stages:
       size: 409
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
-      md5: 849549a03708d428909e116bc8d88839
-      size: 1862
+      md5: 65ed0578ee2adca2c464214404f3f831
+      size: 1947
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
@@ -133,7 +133,7 @@ stages:
       md5: d4ef51559d84cde63dc9710162a48ceb
       size: 1001
   kb_geostack@permian_point_source_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       permian_point_source_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -142,20 +142,20 @@ stages:
       size: 409
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
-      md5: 390b81f355ed6d564dc4a6a852301eb9
-      size: 2883
+      md5: 08726f15eb38f0008db52178d5d19acf
+      size: 2973
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
@@ -176,20 +176,20 @@ stages:
       size: 409
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
-      md5: 849549a03708d428909e116bc8d88839
-      size: 1862
+      md5: 65ed0578ee2adca2c464214404f3f831
+      size: 1947
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
@@ -201,7 +201,7 @@ stages:
       md5: ceee9acd740e360007231cfc187d7db0
       size: 998
   kb_geostack@gulf_stream_like_field_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       gulf_stream_like_field_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -210,20 +210,20 @@ stages:
       size: 409
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: 5a382132898846b537bc23bd42b0b02a
-      size: 2444
+      md5: 03b3a1f058861d13698d38f9740309d5
+      size: 2529
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
       size: 900563
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 9a143b0adfd6d91a1f9b28c3b01dcb75
-      size: 5326
+      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
+      size: 5294
     - path: src/geobench
       hash: md5
-      md5: ad67117df27b121bd5e25e6e1225a0ae.dir
-      size: 70600
+      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
+      size: 70588
       nfiles: 26
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
