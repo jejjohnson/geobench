@@ -1,0 +1,63 @@
+# Costs measured on the machine that runs the stage: how long each strategy's NumPy
+# notation takes, and how many numbers it holds at once, at several sizes. The bench
+# fits nothing: the knowledge base fits the constant of the form each entry cites, and
+# reads the spread of the fit to see whether the form holds.
+# The first batch: strategies that compete in a clause of the knowledge base and run in
+# a few lines of NumPy.
+id: first_batch
+summary: Fifteen strategies that compete in eleven clauses, timed at three or four sizes each.
+seed: 0
+# A strategy's time is the shortest of this many runs.
+repeats: 5
+# The machine's arithmetic rate: w ← x ⊙ y + z over this many numbers.
+rate:
+  size: 4000000
+  repeats: 7
+# Sizes bracket the sizes the knowledge base's clauses ask for, as far as this machine
+# holds them: a constant read at other sizes describes another regime of the same code.
+strategies:
+  bit_packed_mask:
+    check: {n: 1000}
+    sizes: [{n: 4000000}, {n: 16000000}, {n: 64000000}]
+  run_length_encoding:
+    check: {n: 1000}
+    sizes: [{n: 4000000}, {n: 16000000}, {n: 64000000}]
+  running_window_by_prefix_sums:
+    check: {n: 200, w: 7}
+    sizes: [{n: 10000, w: 7}, {n: 100000, w: 31}, {n: 1000000, w: 101}]
+  window_aggregate:
+    check: {n: 200, w: 7}
+    sizes: [{n: 10000, w: 7}, {n: 10000, w: 31}, {n: 100000, w: 31}, {n: 100000, w: 101}]
+  finite_difference_derivative:
+    check: {P: 256}
+    sizes: [{P: 16384}, {P: 65536}, {P: 262144}]
+  spectral_derivative:
+    check: {P: 256}
+    sizes: [{P: 16384}, {P: 65536}, {P: 262144}]
+  convolution:
+    check: {P: 100, w: 9}
+    sizes: [{P: 4096, w: 1001}, {P: 1000000, w: 9}, {P: 1000000, w: 101}, {P: 4000000, w: 101}]
+  fft_convolution:
+    check: {P: 100, w: 9}
+    sizes: [{P: 4096, w: 1001}, {P: 1000000, w: 9}, {P: 1000000, w: 101}, {P: 4000000, w: 101}]
+  binary_search:
+    check: {n: 500, m: 100}
+    sizes: [{n: 100000, m: 1000}, {n: 1000000, m: 10000}, {n: 10000000, m: 100000}]
+  as_of_join:
+    check: {nl: 300, nr: 400}
+    sizes: [{nl: 5000, nr: 8760}, {nl: 10000, nr: 100000}, {nl: 100000, nr: 1000000}, {nl: 1000000, nr: 4000000}]
+  eigen_decomposition:
+    check: {n: 30}
+    sizes: [{n: 50}, {n: 100}, {n: 200}, {n: 400}]
+  singular_value_decomposition:
+    check: {m: 40, n: 20}
+    sizes: [{m: 85, n: 85}, {m: 500, n: 100}, {m: 2500, n: 400}]
+  cholesky_solve:
+    check: {n: 30}
+    sizes: [{n: 50}, {n: 100}, {n: 200}, {n: 400}]
+  radix_sort:
+    check: {n: 1000}
+    sizes: [{n: 1000000}, {n: 4000000}, {n: 16000000}]
+  sort_by_key:
+    check: {n: 1000}
+    sizes: [{n: 1000}, {n: 100000}, {n: 1000000}, {n: 4000000}]
