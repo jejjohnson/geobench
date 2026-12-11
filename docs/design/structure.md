@@ -5,11 +5,11 @@ label: "design-structure"
 date: "2026-12-11"
 ---
 
-J. Emmanuel Johnson · decided 11 Dec 2026 · the layout below is proposed, and the code still has the layout of [Where bench results live](#design-bench-results)
+J. Emmanuel Johnson · decided 11 Dec 2026 (decisions 1 to 3 in the morning, 4 and 5 later that day) · the layout below is proposed, and the code still has the layout of [Where bench results live](#design-bench-results)
 
 Three design pages describe GeoBench, and each describes something different.
 This page records what geobench is, what it owns and what it leaves to other repositories, and how its folders follow from that.
-The three decisions at the end were taken on 11 Dec 2026.
+The five decisions at the end were taken on 11 Dec 2026.
 
 ## In short
 
@@ -146,7 +146,14 @@ When the paper needs an anonymised repository, the scorer, the card files and th
 3. **The first card.** `core/card.py` on pipekit-evaluate's contract once it exists (Report 15, A1), and the first card under `suites/` with the knowledge base's plan as one of its methods and a floor and a bar as baselines.
 4. **MethaneBench's scorer** in `scorer/`, with its import test, by MethaneBench's milestone M1.
 
-## Open questions
+### 4. Scoring code is written in pipekit-evaluate and copied at the freeze
 
-- **Where scoring code is written.** The scorer may not import pipekit-evaluate, yet pipekit-evaluate is where scorers belong. Either the scorer's functions are written in pipekit-evaluate and copied into `scorer/` when the data is frozen, with a test that both give the same numbers, or they are written in `scorer/` and pipekit-evaluate never has them. I lean towards the first, since only the frozen copy needs to stand alone.
-- **Card ids and scenario ids.** The lens names cards `atm.ch4.emission`; scenarios are named `permian_point_source_v1`. Does a scenario's id stay unique across cards, or is it scoped by its card?
+The scorer may not import pipekit-evaluate, yet pipekit-evaluate is where scorers belong.
+So the scoring functions are written and tested in pipekit-evaluate, and copied into `scorer/` when MethaneBench's data is frozen, with a test that the copy and the original give the same numbers on the same prediction files.
+Only the frozen copy has to stand alone, so only it pays for the duplication.
+
+### 5. A scenario's id is unique across the repository
+
+A card has ids like `atm.ch4.emission`, and a scenario keeps an id like `permian_point_source_v1` that no other scenario has, whichever card it belongs to.
+The knowledge base's `exercised_in` pointers and its evidence files name a scenario by its id alone, so an id scoped by its card would break them.
+A scenario names its card in its `card:` field; the card does not rename it.
