@@ -21,9 +21,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
       hash: md5
@@ -54,9 +54,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
       hash: md5
@@ -87,9 +87,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
       hash: md5
@@ -120,9 +120,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
       hash: md5
@@ -133,7 +133,7 @@ stages:
       md5: d4ef51559d84cde63dc9710162a48ceb
       size: 1001
   kb_geostack@permian_point_source_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py
+    cmd: pixi run -e geostack python scripts/run_scenario.py 
       permian_point_source_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -154,9 +154,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
       hash: md5
@@ -188,9 +188,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
       hash: md5
@@ -201,7 +201,7 @@ stages:
       md5: ceee9acd740e360007231cfc187d7db0
       size: 998
   kb_geostack@gulf_stream_like_field_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py
+    cmd: pixi run -e geostack python scripts/run_scenario.py 
       gulf_stream_like_field_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -222,9 +222,9 @@ stages:
       size: 5294
     - path: src/geobench
       hash: md5
-      md5: b1092c10bbb7282865c31e85a54d7d5c.dir
-      size: 70588
-      nfiles: 26
+      md5: 9e649e340eb4b7e26522c891a392c82b.dir
+      size: 90124
+      nfiles: 28
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
       hash: md5
@@ -234,3 +234,39 @@ stages:
       hash: md5
       md5: 999d02baa129271ddfffcf783f6928e6
       size: 1004
+  kb_costs@first_batch:
+    cmd: python scripts/time_costs.py first_batch
+    deps:
+    - path: configs/costs/first_batch.yaml
+      hash: md5
+      md5: bb2647f973c4eacdfc532a497c42177e
+      size: 2626
+    - path: pixi.lock
+      hash: md5
+      md5: 506d26cbcb18fd2a9580591eefbc14a8
+      size: 900563
+    - path: scripts/time_costs.py
+      hash: md5
+      md5: 9c6a7fc19312f79f875a27002a1928a2
+      size: 3732
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 688ced33047cc32d11f29dec3ee8c59a
+      size: 5141
+    - path: src/geobench/kb/backends/numpy/costs.py
+      hash: md5
+      md5: e56fc4ee67450f28146ca64fff129f7f
+      size: 14395
+    outs:
+    - path: results/figures/kb/costs/first_batch.csv
+      hash: md5
+      md5: 1617843629140c9bb8e4d6e01639bc70
+      size: 4172
+    - path: results/metrics/kb/costs/first_batch.json
+      hash: md5
+      md5: d925ca29a11f468b33d7e25203804adf
+      size: 12934
