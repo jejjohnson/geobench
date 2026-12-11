@@ -275,8 +275,8 @@ stages:
     deps:
     - path: configs/costs/second_batch.yaml
       hash: md5
-      md5: b10aeefb7fb980acbd9424bec9d24bc5
-      size: 2852
+      md5: d5b299200ea2f4a815e2519c47eb5521
+      size: 2853
     - path: pixi.lock
       hash: md5
       md5: 506d26cbcb18fd2a9580591eefbc14a8
@@ -300,9 +300,9 @@ stages:
     outs:
     - path: results/figures/kb/costs/second_batch.csv
       hash: md5
-      md5: 11ac17d59c7eae895fbb740a0e119c95
-      size: 5549
+      md5: f6b1e66b1585abf8ac93b6a511687e60
+      size: 5532
     - path: results/metrics/kb/costs/second_batch.json
       hash: md5
-      md5: d31fc075bb9d30e97b768b24a0739177
-      size: 17500
+      md5: 2a5a602d67d6a005b015afadfdc749b2
+      size: 17483
