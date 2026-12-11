@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from geobench.experiment import knowledge
+from geobench.kb import knowledge
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]

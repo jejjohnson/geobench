@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from geobench.experiment.backends.numpy import mapping as numpy_mapping
-from geobench.experiment.runners import mapping as mapping_runner
+from geobench.kb.backends.numpy import mapping as numpy_mapping
+from geobench.kb.runners import mapping as mapping_runner
 
 
 def test_local_interpolation_equals_dense_when_it_uses_every_observation():

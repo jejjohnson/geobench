@@ -6,6 +6,7 @@ import csv
 import dataclasses
 import importlib.util
 import json
+import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -74,6 +75,16 @@ def test_every_scenario_has_a_stage():
     stages = yaml.safe_load((REPOSITORY / "dvc.yaml").read_text())["stages"]
     listed = set(stages["kb_scenario"]["foreach"])
     assert listed == {path.stem for path in SCENARIOS.glob("*.yaml")}
+
+
+@pytest.mark.parametrize("path", sorted(SCENARIOS.glob("*.yaml")), ids=lambda p: p.stem)
+def test_every_scenario_names_its_card_and_keeps_a_repository_wide_id(path):
+    scenario = yaml.safe_load(path.read_text())
+    # The knowledge base names a scenario by its id alone (decision 5 of the structure
+    # page), so the id is the file's name, which no other scenario can have.
+    assert scenario["id"] == path.stem
+    # A card id is a domain, a subject and a task: atm.ch4.emission.
+    assert re.fullmatch(r"[a-z]+\.[a-z0-9]+\.[a-z]+", scenario["card"])
 
 
 @pytest.mark.parametrize(

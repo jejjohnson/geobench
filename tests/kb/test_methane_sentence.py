@@ -7,9 +7,9 @@ import einx
 import numpy as np
 import pytest
 
-from geobench.data.referees import gaussian_plume
-from geobench.experiment.backends.numpy import methane as numpy_methane
-from geobench.experiment.runners import methane_flux
+from geobench.kb.backends.numpy import methane as numpy_methane
+from geobench.kb.runners import methane_flux
+from geobench.worlds.referees import gaussian_plume
 
 
 def test_plume_carries_source_rate_over_wind_per_metre():

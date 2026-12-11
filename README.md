@@ -39,10 +39,10 @@ geobench/
 ├── references/geostack/    # geostack as a pinned submodule (the knowledge base)
 ├── src/geobench/
 │   ├── core/               # what a result is
-│   ├── data/
+│   ├── worlds/
 │   │   ├── referees/       # the truth: a Gaussian plume, a random field
 │   │   └── observers/      # what an instrument sees: spectrometer, tracks, soundings
-│   └── experiment/
+│   └── kb/                 # the knowledge base as a user of the bench
 │       ├── knowledge.py    # reads the knowledge base and the scenarios
 │       ├── runners/        # methane_flux, plume_detection, mapping
 │       └── backends/       # the steps of each plan: numpy/, geostack/

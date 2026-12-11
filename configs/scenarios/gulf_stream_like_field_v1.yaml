@@ -9,6 +9,8 @@ layer: domain
 part: scenario
 runner: mapping
 sentence: map_sea_surface_height
+# The card this scenario is scored for (docs/design/structure.md).
+card: ocn.ssh.map
 parse: interpolate
 realism: toy
 summary: A Gaussian random field sampled along the tracks of four simulated altimeters, at one instant.

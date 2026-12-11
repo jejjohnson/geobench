@@ -14,10 +14,10 @@ import cyclopts
 from loguru import logger
 
 from geobench.core import record
-from geobench.experiment import knowledge
-from geobench.experiment.backends.geostack import mapping as geostack_mapping
-from geobench.experiment.backends.geostack.methane import GEOSTACK_STEPS
-from geobench.experiment.runners import mapping, methane_flux, plume_detection
+from geobench.kb import knowledge
+from geobench.kb.backends.geostack import mapping as geostack_mapping
+from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
+from geobench.kb.runners import mapping, methane_flux, plume_detection
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent

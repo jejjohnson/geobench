@@ -15,11 +15,11 @@ Its first bench runs the plans that the GeoStack knowledge base (geostack, `know
 | Path | Owns |
 |---|---|
 | `src/geobench/core/record.py` | What a run writes, whatever the bench measures: `outcome_metrics` (`<variant>.<quantity>` keys, `variants`, `as_expected`), `summary_metrics` (min, max, mean, count of repeated measurements), `write_metrics`, `write_rows` |
-| `src/geobench/data/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance) |
-| `src/geobench/data/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
-| `src/geobench/experiment/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
-| `src/geobench/experiment/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
-| `src/geobench/experiment/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps |
+| `src/geobench/worlds/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance) |
+| `src/geobench/worlds/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
+| `src/geobench/kb/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
+| `src/geobench/kb/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
+| `src/geobench/kb/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps |
 | `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants (each with the `label` the results page shows) and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
 | `references/geostack/` | geostack as a shallow git submodule, pinned; the bench reads `knowledge/kb` from it and installs `geokb` from `knowledge/` |
 | `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
@@ -68,10 +68,10 @@ Before writing a loader, a model, a training step, a metric or a helper — in t
 
 | You are about to write… | Use instead |
 |---|---|
-| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.data.referees` (extend it) |
-| Simulated radiance, tracks or soundings | `geobench.data.observers` |
-| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.experiment.backends.numpy`, or the `geostack` backend for the linked library code |
-| Reading `knowledge/kb` or the scenarios | `geobench.experiment.knowledge.load` |
+| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.worlds.referees` (extend it) |
+| Simulated radiance, tracks or soundings | `geobench.worlds.observers` |
+| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.kb.backends.numpy`, or the `geostack` backend for the linked library code |
+| Reading `knowledge/kb` or the scenarios | `geobench.kb.knowledge.load` |
 | `random.seed(…)`, `np.random.seed(…)` | an explicit `np.random.default_rng(seed)`, with the seed from the scenario |
 | A literal tolerance, seed, grid size or noise level in a runner | a key of the scenario in `configs/scenarios/` |
 | A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
