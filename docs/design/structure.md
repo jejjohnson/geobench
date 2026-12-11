@@ -5,7 +5,7 @@ label: "design-structure"
 date: "2026-12-11"
 ---
 
-J. Emmanuel Johnson · decided 11 Dec 2026 (decisions 1 to 3 in the morning, 4 and 5 later that day) · the layout below is proposed, and the code still has the layout of [Where bench results live](#design-bench-results)
+J. Emmanuel Johnson · decided 11 Dec 2026 (decisions 1 to 3 in the morning, 4 and 5 later that day) · `worlds/` and `kb/` are built; `suites/`, `scorer/` and `core/card.py` wait for their first file
 
 Three design pages describe GeoBench, and each describes something different.
 This page records what geobench is, what it owns and what it leaves to other repositories, and how its folders follow from that.
@@ -144,7 +144,7 @@ When the paper needs an anonymised repository, the scorer, the card files and th
 ## Steps, each a pull request
 
 1. **This page.** [Where bench results live](#design-bench-results) points here for the layout, and the lens and MethaneBench pages in geostack are updated to match (a geostack pull request).
-2. **Restructure, no result changes.** `data/` becomes `worlds/` and `experiment/` becomes `kb/`; each scenario gains a `card:` field. `dvc repro` reruns every stage and `dvc metrics diff` shows nothing.
+2. **Restructure, no result changes (done).** `data/` becomes `worlds/` and `experiment/` becomes `kb/`; each scenario gains a `card:` field. `dvc repro` reruns every stage and `dvc metrics diff` shows nothing.
 3. **The first card.** `core/card.py` on pipekit-evaluate's contract once it exists (Report 15, A1), and the first card under `suites/` with the knowledge base's plan as one of its methods and a floor and a bar as baselines.
 4. **MethaneBench's scorer** in `scorer/`, with its import test, by MethaneBench's milestone M1.
 
