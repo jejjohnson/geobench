@@ -133,7 +133,7 @@ stages:
       md5: d4ef51559d84cde63dc9710162a48ceb
       size: 1001
   kb_geostack@permian_point_source_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       permian_point_source_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -201,7 +201,7 @@ stages:
       md5: ceee9acd740e360007231cfc187d7db0
       size: 998
   kb_geostack@gulf_stream_like_field_v1:
-    cmd: pixi run -e geostack python scripts/run_scenario.py 
+    cmd: pixi run -e geostack python scripts/run_scenario.py
       gulf_stream_like_field_v1 --backend geostack
     deps:
     - path: configs/knowledge_base.yaml
@@ -241,10 +241,10 @@ stages:
       hash: md5
       md5: 4bdcd04cf560716955fc96bee4cfa1e0
       size: 2812
-    - path: pixi.lock
+    - path: configs/costs/packages.json
       hash: md5
-      md5: 68512cb3cc091315165eb80f697163b4
-      size: 1089056
+      md5: 9f75e358224cb596b60a1acf099419cb
+      size: 67879
     - path: scripts/time_costs.py
       hash: md5
       md5: 85e6e6ee2b59373585e9e12795a012a4
@@ -279,14 +279,14 @@ stages:
   kb_costs@second_batch:
     cmd: python scripts/time_costs.py second_batch
     deps:
+    - path: configs/costs/packages.json
+      hash: md5
+      md5: 9f75e358224cb596b60a1acf099419cb
+      size: 67879
     - path: configs/costs/second_batch.yaml
       hash: md5
       md5: 2358ff4f537ddf48c56451f3cac0e102
       size: 3004
-    - path: pixi.lock
-      hash: md5
-      md5: 68512cb3cc091315165eb80f697163b4
-      size: 1089056
     - path: scripts/time_costs.py
       hash: md5
       md5: 85e6e6ee2b59373585e9e12795a012a4
@@ -321,14 +321,14 @@ stages:
   kb_costs@third_batch:
     cmd: python scripts/time_costs.py third_batch
     deps:
+    - path: configs/costs/packages.json
+      hash: md5
+      md5: 9f75e358224cb596b60a1acf099419cb
+      size: 67879
     - path: configs/costs/third_batch.yaml
       hash: md5
       md5: 736d88d7a9a1944d12c2f62e6d0d441e
       size: 2294
-    - path: pixi.lock
-      hash: md5
-      md5: 68512cb3cc091315165eb80f697163b4
-      size: 1089056
     - path: scripts/time_costs.py
       hash: md5
       md5: 85e6e6ee2b59373585e9e12795a012a4
@@ -367,10 +367,10 @@ stages:
       hash: md5
       md5: cdb6f40b1428b1198f6d2c77e0b577c8
       size: 2303
-    - path: pixi.lock
+    - path: configs/costs/packages.json
       hash: md5
-      md5: 68512cb3cc091315165eb80f697163b4
-      size: 1089056
+      md5: 9f75e358224cb596b60a1acf099419cb
+      size: 67879
     - path: scripts/time_costs.py
       hash: md5
       md5: 85e6e6ee2b59373585e9e12795a012a4
@@ -402,3 +402,19 @@ stages:
       hash: md5
       md5: b87741a6ae42ebb297bbde309e4e581f
       size: 13647
+  cost_packages:
+    cmd: python scripts/cost_packages.py
+    deps:
+    - path: pixi.lock
+      hash: md5
+      md5: 68512cb3cc091315165eb80f697163b4
+      size: 1089056
+    - path: scripts/cost_packages.py
+      hash: md5
+      md5: dafbe96d3160c13ab104ecf8cbebd115
+      size: 2220
+    outs:
+    - path: configs/costs/packages.json
+      hash: md5
+      md5: 9f75e358224cb596b60a1acf099419cb
+      size: 67879
