@@ -1,0 +1,20 @@
+{
+  "baseline.passed": 1.0,
+  "baseline.as_expected": 1.0,
+  "baseline.coverage": 0.8666666666666667,
+  "baseline.median_log_error": -0.02242432839298486,
+  "baseline.records": 60.0,
+  "warming_accelerates.passed": 0.0,
+  "warming_accelerates.as_expected": 1.0,
+  "warming_accelerates.coverage": 0.6,
+  "warming_accelerates.median_log_error": 1.393338242748197,
+  "warming_accelerates.records": 60.0,
+  "variants": 2.0,
+  "as_expected": 2.0,
+  "measure.gev_probability_ratio.log_error.min": -1.2372727064325046,
+  "measure.gev_probability_ratio.log_error.max": 4.146140930737756,
+  "measure.gev_probability_ratio.log_error.mean": 0.03143411910860065,
+  "measure.gev_probability_ratio.log_error.count": 60.0,
+  "measure.gev_probability_ratio.coverage": 0.8666666666666667,
+  "measure.gev_probability_ratio.interval": 0.9
+}

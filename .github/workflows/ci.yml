@@ -109,4 +109,4 @@ jobs:
           environments: libraries
           cache: true
       - name: Run tests
-        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py src/geobench/kb/backends/libraries --doctest-modules
+        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py tests/kb/test_attribution_sentence.py src/geobench/kb/backends/libraries --doctest-modules

@@ -179,6 +179,26 @@ def table(scenario: str, kind: str) -> str:
             "Tests",
         ]
         return _table(header, rows)
+    if kind == "attribution":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.coverage"]),
+                f"{metrics[f'{v["id"]}.median_log_error']:+.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Records held",
+            "Median log error",
+            "Outcome",
+            "Expected",
+            "Tests",
+        ]
+        return _table(header, rows)
     if kind == "currents":
         rows = [
             [

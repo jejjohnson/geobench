@@ -19,6 +19,7 @@ from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.kb.runners import (
     annual_emissions,
+    attribution,
     currents,
     detection_curve,
     detector_comparison,
@@ -149,6 +150,7 @@ RUNNERS = {
     "currents": currents.run_scenario,
     "gap_filling": gap_filling.run_scenario,
     "forecast": forecast.run_scenario,
+    "attribution": attribution.run_scenario,
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -163,11 +165,15 @@ MEASURES = {
 def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
     # A runner whose variants already repeat the plan over many draws: its baseline
     # (the first variant) is what the knowledge base reads, under the strategy's name.
-    if entry["runner"] != "annual_emissions":
-        return {}
     baseline = outcomes[0]
-    prefix = "measure.thinned_marked_point_process"
-    metrics = record.summary_metrics(f"{prefix}.relative_error", baseline.errors)
+    if entry["runner"] == "annual_emissions":
+        prefix = "measure.thinned_marked_point_process"
+        metrics = record.summary_metrics(f"{prefix}.relative_error", baseline.errors)
+    elif entry["runner"] == "attribution":
+        prefix = "measure.gev_probability_ratio"
+        metrics = record.summary_metrics(f"{prefix}.log_error", baseline.errors)
+    else:
+        return {}
     metrics[f"{prefix}.coverage"] = baseline.coverage
     metrics[f"{prefix}.interval"] = float(entry["expected"]["interval"])
     return metrics
