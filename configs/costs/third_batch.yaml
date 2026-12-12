@@ -1,0 +1,43 @@
+# Costs measured on the machine that runs the stage, as in first_batch.yaml: the
+# third batch holds the strategies that compete in a clause whose claims count work
+# their notation now shows in full: the Kalman update with its covariance, optimal
+# interpolation with its error variance, the matched filter with its background
+# statistics, the grid search, the blended currents, and centroid tracking.
+id: third_batch
+summary: Seven strategies that compete in a clause, timed at five sizes each.
+seed: 0
+# A strategy's time is the shortest of this many runs.
+repeats: 5
+# The batch is timed this many times over, minutes apart; a time holds only if its
+# form holds in every round.
+rounds: 3
+# The machine's arithmetic rate, measured before each size: w ← x ⊙ y + z over this
+# many numbers.
+rate:
+  size: 4000000
+  repeats: 7
+# Sizes bracket the sizes the knowledge base's clauses ask for, as far as this machine
+# holds them: a covariance of 40 000 cells (12.8 GB) or a dense solve of 60 000
+# observations is beyond it, and the largest size it holds is the last.
+strategies:
+  kalman_update:
+    check: {N: 60, M: 10}
+    sizes: [{N: 1000, M: 100}, {N: 4000, M: 100}, {N: 1000, M: 500}, {N: 4000, M: 400}, {N: 2000, M: 200}]
+  optimal_interpolation:
+    check: {N: 50, M: 30}
+    sizes: [{N: 2000, M: 500}, {N: 10000, M: 500}, {N: 2000, M: 2000}, {N: 10000, M: 2000}, {N: 5000, M: 1000}]
+  local_optimal_interpolation:
+    check: {N: 20, M: 30, m: 10}
+    sizes: [{N: 500, M: 20000, m: 50}, {N: 2000, M: 20000, m: 50}, {N: 500, M: 20000, m: 200}, {N: 2000, M: 60000, m: 200}, {N: 1000, M: 20000, m: 100}]
+  matched_filter:
+    check: {P: 400, C: 20}
+    sizes: [{P: 10000, C: 285}, {P: 100000, C: 100}, {P: 100000, C: 285}, {P: 200000, C: 100}, {P: 200000, C: 285}]
+  grid_index_search:
+    check: {n: 300, m: 200}
+    sizes: [{n: 4000, m: 30000}, {n: 40000, m: 30000}, {n: 4000, m: 300000}, {n: 40000, m: 300000}, {n: 400000, m: 300000}]
+  blended_beta_plane_geostrophy:
+    check: {N: 6400}
+    sizes: [{N: 10000}, {N: 40000}, {N: 160000}, {N: 640000}, {N: 2560000}]
+  nearest_centroid_tracking:
+    check: {T: 2, N: 400, E: 10}
+    sizes: [{T: 10, N: 40000, E: 300}, {T: 10, N: 400000, E: 300}, {T: 30, N: 40000, E: 3000}, {T: 30, N: 400000, E: 3000}, {T: 10, N: 1000000, E: 1000}]

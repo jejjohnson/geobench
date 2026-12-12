@@ -91,3 +91,22 @@ jobs:
           cache: true
       - name: Run tests
         run: pixi run -e geostack pytest -v -o addopts= tests
+
+  libraries:
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
+    # The cost cases stated with a library (scikit-learn, statsmodels, NumPyro, Optax,
+    # Dask), skipped in the default environment, run here.
+    name: Test (libraries)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+          environments: libraries
+          cache: true
+      - name: Run tests
+        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py src/geobench/kb/backends/libraries --doctest-modules

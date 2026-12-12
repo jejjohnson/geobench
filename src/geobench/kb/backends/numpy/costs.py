@@ -15,8 +15,9 @@ import numpy as np
 import scipy.fft
 import scipy.linalg
 import scipy.ndimage
+import scipy.spatial
 
-from geobench.kb.backends.numpy import detection, methane
+from geobench.kb.backends.numpy import detection, mapping, methane
 
 
 Inputs = dict[str, Any]
@@ -811,6 +812,304 @@ def _truncated_solves(inputs: Inputs, estimate: np.ndarray) -> bool:
     return bool(np.allclose(estimate, expected))
 
 
+# --- third batch: assimilation, mapping and search, written out in full ---
+
+# Earth's rotation rate [s⁻¹] and radius [m], for the Coriolis parameter and β.
+EARTH_ROTATION = 7.2921e-5
+EARTH_RADIUS = 6.371e6
+# A cell key packs a cell's row and column; rows times this stay below any column.
+CELL_STRIDE = 1 << 31
+
+
+def kalman_update(
+    forecast: np.ndarray,
+    covariance: np.ndarray,
+    observed: np.ndarray,
+    obs_index: np.ndarray,
+    obs_noise: np.ndarray,
+) -> np.ndarray:
+    """x_a = x_f + G (y − H x_f), G = P Hᵀ (H P Hᵀ + R)⁻¹, with H selecting cells.
+
+    Examples:
+        >>> P = np.eye(3)
+        >>> kalman_update(
+        ...     np.zeros(3), P, np.array([2.0]), np.array([1]), np.eye(1)
+        ... ).tolist()
+        [0.0, 1.0, 0.0]
+    """
+    # P Hᵀ: the covariance's columns at the observed cells
+    cross = covariance[:, obs_index]
+    # S = H P Hᵀ + R
+    innovation_covariance = cross[obs_index] + obs_noise
+    # G = P Hᵀ S⁻¹
+    gain = np.linalg.solve(innovation_covariance, cross.T).T
+    # d = y − H x_f
+    innovation = observed - forecast[obs_index]
+    return forecast + gain @ innovation
+
+
+def _forecast(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
+    cells = _size(sizes, "N")
+    observed = _size(sizes, "M")
+    # P = exp(−(i − j)² / (2 ℓ²)) + 0.1 I on a line of cells: symmetric, positive
+    position = np.arange(cells, dtype=float)
+    gaps = np.subtract.outer(position, position)
+    covariance = np.exp(-(gaps**2) / (2 * 25.0**2)) + 0.1 * np.eye(cells)
+    return {
+        "forecast": rng.standard_normal(cells),
+        "covariance": covariance,
+        "observed": rng.standard_normal(observed),
+        "obs_index": rng.choice(cells, observed, replace=False),
+        "obs_noise": 0.5 * np.eye(observed),
+    }
+
+
+def _kalman_is(inputs: Inputs, analysis: np.ndarray) -> bool:
+    # the textbook form, with H written out
+    cells = inputs["forecast"].size
+    selection = np.eye(cells)[inputs["obs_index"]]
+    P = inputs["covariance"]
+    gain = (
+        P
+        @ selection.T
+        @ np.linalg.inv(selection @ P @ selection.T + inputs["obs_noise"])
+    )
+    expected = inputs["forecast"] + gain @ (
+        inputs["observed"] - selection @ inputs["forecast"]
+    )
+    return bool(np.allclose(analysis, expected))
+
+
+def _mapped(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
+    cells = _size(sizes, "N")
+    observed = _size(sizes, "M")
+    found = {
+        "obs_values": rng.standard_normal(observed),
+        "obs_locations": rng.random((observed, 2)) * 1.0e5,
+        "grid_locations": rng.random((cells, 2)) * 1.0e5,
+        "length_scale": 2.0e4,
+        "prior_variance": 1.0,
+        "noise_variance": 0.1,
+    }
+    if "m" in sizes:
+        found["neighbours"] = _size(sizes, "m")
+    return found
+
+
+def _variance_bounded(inputs: Inputs, found: tuple[np.ndarray, np.ndarray]) -> bool:
+    # 0 ≤ v ≤ σ², and every estimate finite
+    mean, variance = found
+    bounded = (variance >= -1e-9) & (variance <= inputs["prior_variance"] + 1e-9)
+    return bool(np.isfinite(mean).all() and bounded.all())
+
+
+def _local_is_global(inputs: Inputs, found: tuple[np.ndarray, np.ndarray]) -> bool:
+    # with every observation a neighbour, the local estimate is the global one
+    everything = {**inputs, "neighbours": inputs["obs_values"].size}
+    local_mean, _ = mapping.local_optimal_interpolation(**everything)
+    arguments = {key: value for key, value in inputs.items() if key != "neighbours"}
+    global_mean, _ = mapping.optimal_interpolation(**arguments)
+    return bool(np.allclose(local_mean, global_mean)) and _variance_bounded(
+        inputs, found
+    )
+
+
+def _matched_filter_once(
+    samples: np.ndarray, target: np.ndarray, valid: np.ndarray
+) -> tuple[np.ndarray, float]:
+    # the knowledge base's matched filter estimates μ and Σ once
+    return methane.matched_filter(samples, target, valid, passes=1)
+
+
+def _spectra(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
+    cells = _size(sizes, "P")
+    channels = _size(sizes, "C")
+    target = rng.standard_normal(channels)
+    samples = rng.standard_normal((cells, channels))
+    # a known amount along t in the first cell
+    samples[0] += 5.0 * target
+    return {"samples": samples, "target": target, "valid": np.ones(cells, bool)}
+
+
+def _filter_is(inputs: Inputs, found: tuple[np.ndarray, float]) -> bool:
+    # α̂ = (y − μ)ᵀ Σ⁻¹ t / (tᵀ Σ⁻¹ t), with numpy's covariance and an inverse
+    samples = inputs["samples"]
+    target = inputs["target"]
+    inverse = np.linalg.inv(np.cov(samples, rowvar=False))
+    residual = samples - samples.mean(axis=0)
+    expected = residual @ inverse @ target / (target @ inverse @ target)
+    return bool(np.allclose(found[0], expected))
+
+
+def grid_index_search(
+    points: np.ndarray, queries: np.ndarray, radius: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Every (query, point) pair closer than r, searching the 3 × 3 cells of side r.
+
+    Examples:
+        >>> points = np.array([[0.0, 0.0], [5.0, 5.0]])
+        >>> grid_index_search(points, np.array([[0.5, 0.0]]), 1.0)[1].tolist()
+        [0]
+    """
+    # --- bucket the points by cell ---
+    point_cells = np.floor(points / radius).astype(np.int64)
+    keys = point_cells[:, 0] * CELL_STRIDE + point_cells[:, 1]
+    order = np.argsort(keys)
+    sorted_keys = keys[order]
+    query_cells = np.floor(queries / radius).astype(np.int64)
+    # --- the points of the nine cells around each query ---
+    query_parts = []
+    point_parts = []
+    for row, column in itertools.product((-1, 0, 1), repeat=2):
+        wanted = (query_cells[:, 0] + row) * CELL_STRIDE + query_cells[:, 1] + column
+        first = np.searchsorted(sorted_keys, wanted, side="left")
+        last = np.searchsorted(sorted_keys, wanted, side="right")
+        counts = last - first
+        query_parts.append(np.repeat(np.arange(len(queries)), counts))
+        offsets = np.arange(counts.sum()) - np.repeat(
+            np.cumsum(counts) - counts, counts
+        )
+        point_parts.append(order[np.repeat(first, counts) + offsets])
+    candidate_queries = np.concatenate(query_parts)
+    candidate_points = np.concatenate(point_parts)
+    # --- keep the pairs within r ---
+    gaps = points[candidate_points] - queries[candidate_queries]
+    close = (gaps**2).sum(axis=1) <= radius**2
+    return candidate_queries[close], candidate_points[close]
+
+
+def _points_and_queries(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
+    stored = _size(sizes, "n")
+    asked = _size(sizes, "m")
+    # a square of side √n r: about one point per cell, whatever n
+    side = np.sqrt(stored)
+    return {
+        "points": rng.random((stored, 2)) * side,
+        "queries": rng.random((asked, 2)) * side,
+        "radius": 1.0,
+    }
+
+
+def _pairs_are_all(inputs: Inputs, found: tuple[np.ndarray, np.ndarray]) -> bool:
+    gaps = inputs["queries"][:, None, :] - inputs["points"][None, :, :]
+    close = np.argwhere((gaps**2).sum(axis=2) <= inputs["radius"] ** 2)
+    expected = {tuple(pair) for pair in close.tolist()}
+    return set(zip(found[0].tolist(), found[1].tolist(), strict=True)) == expected
+
+
+def blended_beta_plane_geostrophy(
+    height: np.ndarray, latitude: np.ndarray, spacing: float, blend_width: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Geostrophic currents blended from the f-plane to the β-plane near the equator.
+
+    u = w u_β + (1 − w) u_f with w = exp(−(φ / φ_b)²), u_f = −(g/f) ∂η/∂y and
+    u_β = −(g/β) ∂²η/∂y², and v likewise.
+
+    Examples:
+        >>> height = np.zeros((4, 4))
+        >>> latitude = np.linspace(-1.5, 1.5, 4)[:, None] * np.ones((1, 4))
+        >>> u, v = blended_beta_plane_geostrophy(height, latitude, 1.0e4, 2.0)
+        >>> float(abs(u).max()), float(abs(v).max())
+        (0.0, 0.0)
+
+    References:
+        Lagerloef, Mitchum, Lukas and Niiler (1999), JGR 104(C10), 23313–23326.
+    """
+    radians = np.deg2rad(latitude)
+    # f = 2Ω sin φ, β = 2Ω cos φ / a
+    coriolis = 2 * EARTH_ROTATION * np.sin(radians)
+    beta = 2 * EARTH_ROTATION * np.cos(radians) / EARTH_RADIUS
+    # --- the f-plane currents ---
+    slope_y, slope_x = np.gradient(height, spacing, spacing)
+    u_f = -GRAVITY / coriolis * slope_y
+    v_f = GRAVITY / coriolis * slope_x
+    # --- the β-plane currents ---
+    curvature_y = np.gradient(slope_y, spacing, axis=0)
+    curvature_xy = np.gradient(slope_x, spacing, axis=0)
+    u_beta = -GRAVITY / beta * curvature_y
+    v_beta = GRAVITY / beta * curvature_xy
+    # --- the blend ---
+    weight = np.exp(-((latitude / blend_width) ** 2))
+    u = weight * u_beta + (1 - weight) * u_f
+    v = weight * v_beta + (1 - weight) * v_f
+    return u, v
+
+
+def _equatorial_sea_level(
+    sizes: Mapping[str, float], rng: np.random.Generator
+) -> Inputs:
+    side = int(np.sqrt(_size(sizes, "N")))
+    # half a row off the equator, so f is never zero on a cell
+    rows = (np.arange(side) - side / 2 + 0.5) * 0.25
+    latitude = rows[:, None] * np.ones((1, side))
+    return {
+        "height": rng.standard_normal((side, side)) * 0.1,
+        "latitude": latitude,
+        "spacing": 2.5e4,
+        "blend_width": 2.0,
+    }
+
+
+def _blend_is(inputs: Inputs, found: tuple[np.ndarray, np.ndarray]) -> bool:
+    # far from the equator the weight is zero, and the currents are the f-plane's
+    far = np.abs(inputs["latitude"][:, 0]) > 5 * inputs["blend_width"]
+    f_plane = f_plane_geostrophy(inputs["height"], inputs["spacing"], inputs["spacing"])
+    radians = np.deg2rad(inputs["latitude"])
+    scale = CORIOLIS / (2 * EARTH_ROTATION * np.sin(radians))
+    u_ok = np.allclose(found[0][far], (f_plane[0] * scale)[far])
+    v_ok = np.allclose(found[1][far], (f_plane[1] * scale)[far])
+    return bool(u_ok and v_ok and np.isfinite(found[0]).all())
+
+
+def nearest_centroid_tracking(
+    labels: np.ndarray, kmax: int, side: int, radius: float
+) -> list[np.ndarray]:
+    """Each object's partner in the step before: the nearest centroid within r.
+
+    Examples:
+        >>> steps = np.array([[1, 1, 0, 0], [1, 1, 0, 0]])
+        >>> nearest_centroid_tracking(steps, 2, 2, 1.0)[0].tolist()
+        [0]
+    """
+    cell = np.arange(labels.shape[1])
+    rows, columns = np.divmod(cell, side)
+    links = []
+    previous = None
+    for step in labels:
+        # --- the centroid of each object, from its cells ---
+        counts = np.bincount(step, minlength=kmax)[1:]
+        row_sums = np.bincount(step, weights=rows, minlength=kmax)[1:]
+        column_sums = np.bincount(step, weights=columns, minlength=kmax)[1:]
+        present = counts > 0
+        centroids = np.column_stack(
+            [
+                row_sums[present] / counts[present],
+                column_sums[present] / counts[present],
+            ]
+        )
+        # --- the nearest centroid of the step before ---
+        if previous is not None:
+            _, nearest = scipy.spatial.cKDTree(previous).query(
+                centroids, distance_upper_bound=radius
+            )
+            links.append(nearest)
+        previous = centroids
+    return links
+
+
+def _object_steps(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
+    side = int(np.sqrt(_size(sizes, "N")))
+    found = _labelled_steps({**sizes, "N": side * side}, rng)
+    return {**found, "side": side, "radius": float(side)}
+
+
+def _centroids_linked(inputs: Inputs, links: list[np.ndarray]) -> bool:
+    # every step but the first is linked, each object to one of the step before
+    steps = len(inputs["labels"])
+    in_range = all(((link >= 0) & (link <= inputs["kmax"])).all() for link in links)
+    return len(links) == steps - 1 and in_range
+
+
 CASES: dict[str, CostCase] = {
     "bit_packed_mask": CostCase(bit_packed_mask, _mask, _unpacks),
     "run_length_encoding": CostCase(run_length_encoding, _mask, _repeats),
@@ -875,5 +1174,23 @@ CASES: dict[str, CostCase] = {
     ),
     "truncated_svd_solve": CostCase(
         truncated_svd_solve, _inverse_problem, _truncated_solves, drop=("penalty",)
+    ),
+    # --- third batch ---
+    "kalman_update": CostCase(kalman_update, _forecast, _kalman_is),
+    "optimal_interpolation": CostCase(
+        mapping.optimal_interpolation, _mapped, _variance_bounded
+    ),
+    "local_optimal_interpolation": CostCase(
+        mapping.local_optimal_interpolation, _mapped, _local_is_global
+    ),
+    "matched_filter": CostCase(_matched_filter_once, _spectra, _filter_is),
+    "grid_index_search": CostCase(
+        grid_index_search, _points_and_queries, _pairs_are_all
+    ),
+    "blended_beta_plane_geostrophy": CostCase(
+        blended_beta_plane_geostrophy, _equatorial_sea_level, _blend_is
+    ),
+    "nearest_centroid_tracking": CostCase(
+        nearest_centroid_tracking, _object_steps, _centroids_linked
     ),
 }
