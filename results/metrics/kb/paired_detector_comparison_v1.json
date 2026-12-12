@@ -1,0 +1,22 @@
+{
+  "new_is_better.passed": 1.0,
+  "new_is_better.as_expected": 1.0,
+  "new_is_better.better_rate": 0.975,
+  "new_is_better.studies": 200.0,
+  "equally_good.passed": 1.0,
+  "equally_good.as_expected": 1.0,
+  "equally_good.better_rate": 0.015,
+  "equally_good.studies": 200.0,
+  "forty_labelled_scenes.passed": 0.0,
+  "forty_labelled_scenes.as_expected": 1.0,
+  "forty_labelled_scenes.better_rate": 0.045,
+  "forty_labelled_scenes.studies": 200.0,
+  "variants": 3.0,
+  "as_expected": 3.0,
+  "measure.mcnemar_test.power": 0.975,
+  "measure.mcnemar_test.false_rate": 0.015,
+  "measure.mcnemar_test.studies": 200.0,
+  "measure.two_proportion_z_test.power": 0.69,
+  "measure.two_proportion_z_test.false_rate": 0.0,
+  "measure.two_proportion_z_test.studies": 200.0
+}

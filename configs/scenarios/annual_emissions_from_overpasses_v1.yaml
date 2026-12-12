@@ -1,0 +1,83 @@
+# A bench scenario for an interval: a facility that emits during some overpasses and not
+# others, seen only when the plume test detects it, and how often the plan's interval for
+# its mean rate holds the truth over many simulated years. All numbers are illustrative.
+id: annual_emissions_from_overpasses_v1
+layer: domain
+part: scenario
+runner: annual_emissions
+sentence: estimate_annual_emissions_from_overpasses
+# The sentence whose chosen test decides each overpass.
+detector_sentence: detect_methane_plume
+# The card this scenario is scored for (docs/design/structure.md).
+card: atm.ch4.emission
+parse: thinned_point_process
+realism: referee
+summary: A facility on during some overpasses, seen only when detected, and the interval for its mean rate.
+
+# The world of empty_and_leaking_scenes_v1, with each overpass's own wind.
+truth:
+  referee: gaussian_plume
+  wind_speed_m_per_s: 3.0
+  air_temperature_K: 288.15
+  air_pressure_Pa: 101325.0
+
+grid:
+  along: 100
+  cross: 100
+  cell_size_m: 30.0
+  source_along: 20
+
+observations:
+  generator: linear_spectrometer
+  channels: 20
+  retrieval_noise_ppm_m: 40.0
+  brightness_variation: 0.05
+
+# The facility: on in a share of the overpasses, at a lognormal rate while on, in a wind
+# uniform in the range. Its mean rate over the overpasses is π exp(μ + σ² / 2).
+facility:
+  on_share: 0.6
+  rate_median_kg_per_h: 60.0
+  rate_log_sd: 0.7
+  wind_m_per_s: [2.0, 8.0]
+
+# Simulated years (each as many overpasses as the sentence's O); year y's scenes take the
+# seeds from seed + y O.
+years:
+  count: 30
+  seed: 0
+
+# The sampler's warm-up, and the seed of year y's chain (seed + y).
+sampler:
+  warmup: 1000
+  seed: 0
+
+# The detection curve the sentence is given: the logistic fit to the referee's scenes at
+# these rates over wind, as in detection_curve_from_overpasses_v1.
+reference:
+  rate_over_wind: [4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 20.0, 25.0, 30.0]
+  wind_m_per_s: 4.0
+  scenes: 200
+  seed: 100000
+
+visible_to_solver: [facility_overpasses, detection_probability_curve]
+
+# A run passes when the central interval of this level holds the truth in at least this
+# share of the years: 27 of 30 are expected at 90 %, and 24 of 30 leaves two binomial
+# standard deviations below that.
+expected:
+  interval: 0.9
+  coverage_at_least: 0.8
+
+variants:
+  - id: baseline
+    label: "the curve the referee gives"
+    expect: pass
+    tests: sentence/estimate_annual_emissions_from_overpasses
+  # A curve that says plumes are seen as if they were ten times stronger: an unseen
+  # overpass is read as the facility off, and the mean comes out low.
+  - id: curve_too_optimistic
+    label: "a curve ten times too optimistic"
+    curve_shift: 10.0
+    expect: fail
+    tests: principle/detection_bias

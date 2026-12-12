@@ -7,6 +7,8 @@ stages:
       - empty_and_leaking_scenes_v1
       - gulf_stream_like_field_v1
       - basin_xch4_field_v1
+      - detection_curve_from_overpasses_v1
+      - paired_detector_comparison_v1
     do:
       cmd: python scripts/run_scenario.py ${item}
       deps:
@@ -14,6 +16,24 @@ stages:
         - src/geobench
         - configs/scenarios/${item}.yaml
         # The geostack commit the entries and the selection come from.
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${item}.csv
+  # The scenarios whose plan is stated with a library (NumPyro for the thinned point
+  # process), run the same way in the pixi environment `libraries`.
+  kb_scenario_libraries:
+    foreach:
+      - annual_emissions_from_overpasses_v1
+    do:
+      cmd: pixi run -e libraries python scripts/run_scenario.py ${item}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${item}.yaml
         - configs/knowledge_base.yaml
         - pixi.lock
       metrics:
@@ -67,9 +87,15 @@ stages:
         - src/geobench/core/timing.py
         - src/geobench/core/record.py
         # costs.py, and the methane, detection and mapping steps the third batch times
-        - src/geobench/kb/backends/numpy
+        - src/geobench/kb/backends/numpy/costs.py
+        - src/geobench/kb/backends/numpy/methane.py
+        - src/geobench/kb/backends/numpy/detection.py
+        - src/geobench/kb/backends/numpy/mapping.py
+        # what methane.py and mapping.py import
+        - src/geobench/kb/backends/steps.py
+        - src/geobench/worlds/referees/random_field.py
         # the library cases, which time_costs.py imports alongside
-        - src/geobench/kb/backends/libraries
+        - src/geobench/kb/backends/libraries/costs.py
         - configs/costs/${item}.yaml
         # the packages the batch runs on, not the whole lock
         - configs/costs/packages.json
@@ -89,8 +115,13 @@ stages:
         - scripts/time_costs.py
         - src/geobench/core/timing.py
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy
-        - src/geobench/kb/backends/libraries
+        - src/geobench/kb/backends/numpy/costs.py
+        - src/geobench/kb/backends/numpy/methane.py
+        - src/geobench/kb/backends/numpy/detection.py
+        - src/geobench/kb/backends/numpy/mapping.py
+        - src/geobench/kb/backends/steps.py
+        - src/geobench/worlds/referees/random_field.py
+        - src/geobench/kb/backends/libraries/costs.py
         - configs/costs/${item}.yaml
         # the library versions, read from the lock
         - configs/costs/packages.json

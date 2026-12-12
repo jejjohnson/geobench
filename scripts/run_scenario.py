@@ -17,7 +17,14 @@ from geobench.core import record
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
-from geobench.kb.runners import mapping, methane_flux, plume_detection
+from geobench.kb.runners import (
+    annual_emissions,
+    detection_curve,
+    detector_comparison,
+    mapping,
+    methane_flux,
+    plume_detection,
+)
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -73,12 +80,61 @@ def _measure_detection(knowledge_base: dict, scenario: dict) -> tuple[dict, list
     return metrics, rows
 
 
+def _measure_curves(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = detection_curve.measure_curves(knowledge_base, scenario)
+    metrics: dict[str, float] = {}
+    rows: list[dict] = []
+    for strategy, errors in found.items():
+        metrics |= record.summary_metrics(f"measure.{strategy}.curve_error", errors)
+        rows += [
+            {"strategy": strategy, "year": year, "curve_error": error}
+            for year, error in enumerate(errors)
+        ]
+    return metrics, rows
+
+
+def _measure_comparison(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = detector_comparison.measure_tests(knowledge_base, scenario)
+    metrics: dict[str, float] = {}
+    rows: list[dict] = []
+    studies = float(scenario["studies"]["count"])
+    for strategy, rates in found.items():
+        metrics[f"measure.{strategy}.power"] = rates["power"]
+        metrics[f"measure.{strategy}.false_rate"] = rates["false_rate"]
+        metrics[f"measure.{strategy}.studies"] = studies
+        rows.append({"strategy": strategy, **rates})
+    return metrics, rows
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
     "mapping": mapping.run_scenario,
+    "detection_curve": detection_curve.run_scenario,
+    "detector_comparison": detector_comparison.run_scenario,
+    "annual_emissions": annual_emissions.run_scenario,
 }
-MEASURES = {"methane": _measure_methane, "detection": _measure_detection}
+MEASURES = {
+    "methane": _measure_methane,
+    "detection": _measure_detection,
+    "detection_curve": _measure_curves,
+    "detector_comparison": _measure_comparison,
+}
+
+
+def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
+    # A runner whose variants already repeat the plan over many draws: its baseline
+    # (the first variant) is what the knowledge base reads, under the strategy's name.
+    if entry["runner"] != "annual_emissions":
+        return {}
+    baseline = outcomes[0]
+    prefix = "measure.thinned_marked_point_process"
+    metrics = record.summary_metrics(f"{prefix}.relative_error", baseline.errors)
+    metrics[f"{prefix}.coverage"] = baseline.coverage
+    metrics[f"{prefix}.interval"] = float(entry["expected"]["interval"])
+    return metrics
+
+
 # What each runner takes in place of its NumPy steps; the detection runner has no
 # GeoStack backend yet. The libraries come from the pixi environment `geostack`.
 GEOSTACK = {
@@ -116,6 +172,7 @@ def run(scenario: str, backend: Literal["numpy", "geostack"] = "numpy") -> None:
         note = "" if outcome.as_expected else "  (not as expected)"
         logger.info(f"{outcome.variant}: {outcome.summary}{note}")
     metrics = record.outcome_metrics(outcomes)
+    metrics |= _measured_by_the_variants(entry, outcomes)
     rows = [{"variant": outcome.variant, **outcome.scores()} for outcome in outcomes]
     if "measure" in entry:
         measured, rows = MEASURES[entry["runner"]](knowledge_base, entry, **steps)

@@ -110,6 +110,75 @@ def table(scenario: str, kind: str) -> str:
             rows.append([f"`{strategy}`, scenes detected", *shares])
         header = ["Source rate (kg h⁻¹)", *[f"{rate:g}" for rate in rates]]
         return _table(header, rows)
+    if kind == "fit":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.curve_error']:.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", "Largest gap to the curve", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind == "fits":
+        rows = []
+        for strategy in entry["measure"]["strategies"]:
+            prefix = f"measure.{strategy}.curve_error"
+            rows.append(
+                [
+                    f"`{strategy}`",
+                    f"{metrics[prefix + '.min']:.2f}",
+                    f"{metrics[prefix + '.mean']:.2f}",
+                    f"{metrics[prefix + '.max']:.2f}",
+                ]
+            )
+        header = ["Strategy", "Smallest gap", "Mean gap", "Largest gap"]
+        return _table(header, rows)
+    if kind == "comparison":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.better_rate"]),
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", "Studies saying better", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind == "tests":
+        rows = [
+            [
+                f"`{strategy}`",
+                _percent(metrics[f"measure.{strategy}.power"]),
+                _percent(metrics[f"measure.{strategy}.false_rate"]),
+            ]
+            for strategy in entry["measure"]["strategies"]
+        ]
+        header = ["Strategy", "Says better when it is", "Says better when equal"]
+        return _table(header, rows)
+    if kind == "interval":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.coverage"]),
+                _percent(metrics[f"{v['id']}.median_error"], sign=True),
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Years held",
+            "Median error",
+            "Outcome",
+            "Expected",
+            "Tests",
+        ]
+        return _table(header, rows)
     raise ValueError(f"unknown table kind {kind!r}")
 
 

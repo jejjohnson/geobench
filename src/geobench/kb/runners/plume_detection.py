@@ -120,6 +120,17 @@ def _decide(strategy: str, settings: Entry, sizes: Entry, field: np.ndarray) -> 
     raise KeyError(f"the detection bench has no notation of {strategy}")
 
 
+def decide(knowledge_base: KnowledgeBase, strategy: str, field: np.ndarray) -> bool:
+    """Whether a test says "yes" to a retrieved field, with the settings the detection
+    clause binds for it.
+
+    Raises:
+        KeyError: If the bench has no notation of the test.
+    """
+    binding = knowledge_base["detect_plume"]["bindings"][strategy]
+    return _decide(strategy, binding["settings"], binding.get("sizes", {}), field)
+
+
 def run_variant(
     knowledge_base: KnowledgeBase, scenario: Entry, variant: Entry, strategy: str
 ) -> Outcome:
@@ -128,11 +139,9 @@ def run_variant(
     The false-alarm rate and the other settings come from the clause's binding of
     the strategy, so the bench runs what the entries declare.
     """
-    binding = knowledge_base["detect_plume"]["bindings"][strategy]
-    settings, sizes = binding["settings"], binding.get("sizes", {})
     scenes = variant.get("scenes", scenario["observations"]["scenes"])
     decisions = [
-        _decide(strategy, settings, sizes, retrieved_field(scenario, variant, seed))
+        decide(knowledge_base, strategy, retrieved_field(scenario, variant, seed))
         for seed in range(scenes)
     ]
     yes_rate = float(np.mean(decisions))

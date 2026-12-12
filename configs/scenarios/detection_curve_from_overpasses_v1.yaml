@@ -1,0 +1,78 @@
+# A bench scenario for a curve: a year of overpasses of sources whose rates are known,
+# each detected or not by the plume test the detection sentence chose, and the curve the
+# plan fits against the curve the referee gives. All numbers are illustrative.
+id: detection_curve_from_overpasses_v1
+layer: domain
+part: scenario
+runner: detection_curve
+sentence: estimate_detection_probability
+# The sentence whose chosen test decides each overpass.
+detector_sentence: detect_methane_plume
+# The card this scenario is scored for (docs/design/structure.md).
+card: atm.ch4.detectability
+parse: scale_then_fit
+realism: referee
+summary: Overpasses of sources of known rate in a known wind, and the detection curve fitted to them.
+
+# The world of empty_and_leaking_scenes_v1, with each overpass's own wind.
+truth:
+  referee: gaussian_plume
+  wind_speed_m_per_s: 3.0
+  air_temperature_K: 288.15
+  air_pressure_Pa: 101325.0
+
+grid:
+  along: 100
+  cross: 100
+  cell_size_m: 30.0
+  source_along: 20
+
+observations:
+  generator: linear_spectrometer
+  channels: 20
+  retrieval_noise_ppm_m: 40.0
+  brightness_variation: 0.05
+
+# The year's overpasses (as many as the sentence's O): rates log-uniform, winds uniform.
+overpasses:
+  rate_kg_per_h: [10.0, 200.0]
+  wind_m_per_s: [2.0, 8.0]
+
+# Overpass k of a year uses the seed seed + k.
+seed: 0
+
+visible_to_solver: [known_source_overpasses]
+
+# The referee's curve: in this plume the column scales with Q / U, so the share of scenes
+# detected at each rate over wind, in one wind, is the curve every wind shares.
+reference:
+  rate_over_wind: [4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 20.0, 25.0, 30.0]
+  wind_m_per_s: 4.0
+  scenes: 200
+  seed: 100000
+
+# A curve passes when it is nowhere further than this from the referee's (illustrative).
+# The gap is largest where the curve is steepest, and it holds both the fit's error and
+# the reference's (a share of 200 scenes has a standard error of at most 0.035).
+expected:
+  curve_error_at_most: 0.2
+
+# What the knowledge base's exercised_in pointers read: how far each strategy's curve sits
+# from the referee's, over several years of overpasses.
+measure:
+  strategies: [logistic_regression, binned_detection_fraction]
+  years: 10
+  seed: 200000
+
+variants:
+  - id: baseline
+    label: "a year of sources from 10 to 200 kg/h"
+    expect: pass
+    tests: sentence/estimate_detection_probability
+  # Only sources the test always sees: the rise of the curve is never sampled, and a
+  # curve fitted to detections alone has nothing to say below them.
+  - id: only_strong_sources
+    label: "only sources from 150 to 600 kg/h"
+    overpasses: {rate_kg_per_h: [150.0, 600.0]}
+    expect: fail
+    tests: principle/sampling_adequacy
