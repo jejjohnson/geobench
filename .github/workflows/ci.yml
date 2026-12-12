@@ -27,7 +27,7 @@ jobs:
     outputs:
       full: ${{ steps.position.outputs.full }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
       - id: position
@@ -49,7 +49,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # the knowledge base the bench reads (references/geoknowledge) and the
           # GeoStack libraries it pins (references/geostack)
@@ -81,7 +81,7 @@ jobs:
     name: Test (geostack)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: prefix-dev/setup-pixi@v0.8.1
@@ -100,7 +100,7 @@ jobs:
     name: Test (libraries)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: prefix-dev/setup-pixi@v0.8.1
