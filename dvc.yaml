@@ -31,6 +31,7 @@ stages:
   kb_scenario_libraries:
     foreach:
       - annual_emissions_from_overpasses_v1
+      - heatwave_attribution_v1
     do:
       cmd: pixi run -e libraries python scripts/run_scenario.py ${item}
       deps:

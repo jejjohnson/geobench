@@ -1,0 +1,57 @@
+# A bench scenario for an attribution: records of a region's hottest day a year, drawn
+# from a GEV whose location moves with the global mean temperature, and how often the
+# plan's interval for the probability ratio of the last year's maximum holds the true
+# ratio. All numbers are illustrative.
+id: heatwave_attribution_v1
+layer: domain
+part: scenario
+runner: attribution
+sentence: attribute_heatwave_to_warming
+# The card this scenario is scored for (docs/design/structure.md).
+card: atm.heat.attribution
+parse: fit_then_compare_climates
+realism: referee
+summary: Records of the hottest day a year from a known GEV that warms, and the interval for the probability ratio.
+
+# The hottest day of year i: GEV(μ₀ + μ₁ u_i + μ₂ u_i², σ, ξ), with u the global mean
+# temperature, rising linearly over the record with year-to-year noise.
+truth:
+  referee: generalised_extreme_value
+  location: 30.0
+  slope: 1.5
+  curvature: 0.0
+  scale: 1.5
+  shape: -0.1
+  covariate_range: [0.0, 1.2]
+  covariate_noise: 0.1
+
+# The climate compared with: last year's, this much cooler.
+counterfactual_offset: -1.2
+
+# Simulated records (each the sentence's Y years); record r uses the seed seed + r.
+records:
+  count: 60
+  seed: 0
+
+visible_to_solver: [hottest_day_by_year, reference_level, warming_levels]
+
+# A run passes when the central interval of this level holds the true ratio in at least
+# this share of the records: 54 of 60 are expected at 90 %, and 49 of 60 leaves two
+# binomial standard deviations (2.3 records each) below that.
+expected:
+  interval: 0.9
+  coverage_at_least: 0.81
+
+variants:
+  - id: baseline
+    label: "a location linear in the warming"
+    expect: pass
+    tests: sentence/attribute_heatwave_to_warming
+  # A record that starts already warm, so the cooler climate was never observed, and a
+  # location that rises faster as it warms: a fit linear in the warming reads that
+  # climate off a line that is not the truth's.
+  - id: warming_accelerates
+    label: "a warm record, a location rising faster as it warms"
+    truth: {slope: 0.0, curvature: 2.5, covariate_range: [0.6, 1.2]}
+    expect: fail
+    tests: principle/counterfactual

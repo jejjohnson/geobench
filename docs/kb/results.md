@@ -252,6 +252,24 @@ What the numbers say:
 - **Slow modes are hard to beat, and harder to fit.** The verdict (it does not beat persistence) is the long record's, but two years hold too few of the modes' turns to fit how slowly they decay, and one year puts the skill 0.4 from the long record's.
 - **Six weeks are too few to fit thirty patterns on.** The model learns the noise of its record and does not beat persistence, and the year says so.
 
+## 11. Attributing a heatwave to warming
+
+Sixty records of a region's hottest day a year, each drawn from a GEV whose location moves with the global mean temperature, which rises over the record with year-to-year noise.
+The plan fits that GEV by HMC and reads the probability ratio of the last year's maximum, in last year's climate against one 1.2 °C cooler, off the posterior draws.
+A variant passes when the 90 % interval holds the true ratio in at least 81 % of the records (two binomial standard deviations below the 54 of 60 expected).
+
+<!-- table: heatwave_attribution_v1 attribution -->
+| Variant | Records held | Median log error | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| a location linear in the warming | 87 % | -0.02 | pass | pass | the sentence |
+| a warm record, a location rising faster as it warms | 60 % | +1.39 | fail | fail | principle `counterfactual` |
+<!-- end table -->
+
+What the numbers say:
+
+- **When the location is linear in the warming, the interval holds the ratio.** It held it in 52 of 60 records, within two standard deviations of the 54 a 90 % interval should hold, and in the median record the estimated ratio is 2 % below the truth (a log error of −0.02).
+- **A cooler climate that was never observed is read off the fitted line.** When the record starts warm and the location rises faster as it warms, the fit draws a straight line through the warm years and extends it to the cooler climate; the median ratio comes out about four times the truth (a log error of +1.39) and the interval holds it in 60 % of the records.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

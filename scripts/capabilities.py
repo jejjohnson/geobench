@@ -60,6 +60,14 @@ ALLOWED_SHARED_NAMES: dict[str, str] = {
         "one strategy in two notations: statsmodels' in the cost batch, NumPy's in "
         "the scenarios"
     ),
+    "posterior_sampling": (
+        "one strategy in two uses: the cost batch times NumPyro's HMC on a small "
+        "model, the attribution scenario runs it on the GEV"
+    ),
+    "selected_plan": (
+        "each runner's check of the plan selection chose for its own sentence, "
+        "with the steps that runner can run"
+    ),
     "local_optimal_interpolation": (
         "the same step in two backends, NumPy and GeoStack, which the tests compare"
     ),
