@@ -9,7 +9,11 @@ summary: Fifteen strategies that compete in eleven clauses, timed at three to fi
 seed: 0
 # A strategy's time is the shortest of this many runs.
 repeats: 5
-# The machine's arithmetic rate: w ← x ⊙ y + z over this many numbers.
+# The batch is timed this many times over, minutes apart; a time holds only if its
+# form holds in every round.
+rounds: 3
+# The machine's arithmetic rate, measured before each size: w ← x ⊙ y + z over this
+# many numbers.
 rate:
   size: 4000000
   repeats: 7
