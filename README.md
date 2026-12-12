@@ -1,4 +1,9 @@
-<h1 align="center">GeoBench</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img alt="GeoBench" src="docs/assets/logo-light.svg" width="340">
+  </picture>
+</p>
 
 <p align="center">
   <a href="https://github.com/jejjohnson/geobench/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jejjohnson/geobench/actions/workflows/ci.yml/badge.svg"></a>
