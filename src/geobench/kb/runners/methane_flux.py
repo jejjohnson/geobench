@@ -11,13 +11,13 @@ import numpy as np
 from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
 
-from geobench.data.observers.spectrometer import simulate_scene
-from geobench.data.referees.gaussian_plume import (
+from geobench.kb.backends.numpy.methane import NUMPY_STEPS
+from geobench.kb.backends.steps import Steps
+from geobench.worlds.observers.spectrometer import simulate_scene
+from geobench.worlds.referees.gaussian_plume import (
     gaussian_plume_column,
     ppm_m_to_kg_per_m2,
 )
-from geobench.experiment.backends.numpy.methane import NUMPY_STEPS
-from geobench.experiment.backends.steps import Steps
 
 
 @dataclasses.dataclass(frozen=True)

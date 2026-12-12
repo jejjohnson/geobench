@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from geobench.experiment.backends.numpy import detection as numpy_detection
-from geobench.experiment.runners import plume_detection
+from geobench.kb.backends.numpy import detection as numpy_detection
+from geobench.kb.runners import plume_detection
 
 
 def test_peak_test_holds_its_rate_on_noise():

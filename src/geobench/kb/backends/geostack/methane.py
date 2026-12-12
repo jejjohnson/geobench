@@ -8,7 +8,7 @@ import einx
 import numpy as np
 from jaxtyping import Bool, Float
 
-from geobench.experiment.backends.steps import Steps
+from geobench.kb.backends.steps import Steps
 
 
 # Any projected CRS in metres serves: the bench grid has no place on Earth.

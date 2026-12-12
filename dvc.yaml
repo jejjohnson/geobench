@@ -43,3 +43,23 @@ stages:
             cache: false
       plots:
         - results/figures/kb/geostack/${item}.csv
+  # What each strategy of a batch costs on the machine that runs it, and the machine's
+  # arithmetic rate; the knowledge base fits the constants of the forms it cites.
+  kb_costs:
+    foreach:
+      - first_batch
+      - second_batch
+    do:
+      cmd: python scripts/time_costs.py ${item}
+      deps:
+        - scripts/time_costs.py
+        - src/geobench/core/timing.py
+        - src/geobench/core/record.py
+        - src/geobench/kb/backends/numpy/costs.py
+        - configs/costs/${item}.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/costs/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/costs/${item}.csv

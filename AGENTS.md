@@ -10,20 +10,22 @@ The house style (Python, maths notation, prose, pseudocode, reports) comes from 
 
 A reproducible benchmark: scenarios with a known truth, runners that put a method to them and score it, and the results each run writes. An installable Python package holds the reusable code, thin scripts run it, a DVC pipeline ties the code, the scenarios and the results together, and MyST docs write it up. The package is the project's library of primitives: a referee, an observer or a backend step written once there is reused by every runner, and anything a script or a notebook needs twice moves into it.
 
-Its first bench runs the plans that the GeoStack knowledge base (geostack, `knowledge/`) selects, so it reads that knowledge base from the `references/geostack` submodule. The design is [`docs/design/bench_results.md`](docs/design/bench_results.md).
+Its first bench runs the plans that the GeoStack knowledge base (geostack, `knowledge/`) selects, so it reads that knowledge base from the `references/geostack` submodule. What geobench is and how it is organised is [`docs/design/structure.md`](docs/design/structure.md) (a bench for methods, with the knowledge base as its first user); where results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
 
 | Path | Owns |
 |---|---|
 | `src/geobench/core/record.py` | What a run writes, whatever the bench measures: `outcome_metrics` (`<variant>.<quantity>` keys, `variants`, `as_expected`), `summary_metrics` (min, max, mean, count of repeated measurements), `write_metrics`, `write_rows` |
-| `src/geobench/data/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance) |
-| `src/geobench/data/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
-| `src/geobench/experiment/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
-| `src/geobench/experiment/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
-| `src/geobench/experiment/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps |
+| `src/geobench/core/timing.py` | What a call costs on this machine: `best_seconds`, `peak_bytes`, `arithmetic_rate` (operations per second of `w ← x ⊙ y + z`), `constant_of` (the constant and spread of a cost c·f(n)), `Timed` (one strategy's measurements, as `outcome_metrics` writes them) |
+| `src/geobench/worlds/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance) |
+| `src/geobench/worlds/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
+| `src/geobench/kb/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
+| `src/geobench/kb/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`): run every variant of a scenario with the plan selection chose, and score it against the truth |
+| `src/geobench/kb/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them, `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps; `numpy/costs.py` holds the strategies the cost batches time (`CASES`: the notation, the inputs a size calls for, a check against a reference) |
 | `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants (each with the `label` the results page shows) and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
+| `configs/costs/` | The cost batches: strategies of the knowledge base to time, the sizes for each (bracketing the sizes its clauses ask for), a small size to check the output at, the seed and the repeats |
 | `references/geostack/` | geostack as a shallow git submodule, pinned; the bench reads `knowledge/kb` from it and installs `geokb` from `knowledge/` |
-| `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
-| `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; `kb_geostack@<scenario>` runs the scenarios that have a GeoStack backend in the `geostack` environment and writes the same under `geostack/`; their deps include `configs/knowledge_base.yaml` (the geostack commit of the submodule) and `pixi.lock`, so one commit pins every number |
+| `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `time_costs.py <batch>` (what each strategy of a cost batch costs at each size, and the machine's rate; `pixi run costs`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
+| `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; `kb_geostack@<scenario>` runs the scenarios that have a GeoStack backend in the `geostack` environment and writes the same under `geostack/`; `kb_costs@<batch>` writes `results/metrics/kb/costs/<batch>.json` (committed) and `results/figures/kb/costs/<batch>.csv`, which the knowledge base fits the constants of its cited forms to; their deps include `configs/knowledge_base.yaml` (the geostack commit of the submodule) and `pixi.lock`, so one commit pins every number |
 | `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON |
 | `notebooks/` | Jupytext percent-format `.py` notebooks (`01_eda.py`, `02_results.py`) |
 | `marimo_notebooks/` | marimo notebooks (`01_exploration.py`) |
@@ -68,10 +70,10 @@ Before writing a loader, a model, a training step, a metric or a helper — in t
 
 | You are about to write… | Use instead |
 |---|---|
-| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.data.referees` (extend it) |
-| Simulated radiance, tracks or soundings | `geobench.data.observers` |
-| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.experiment.backends.numpy`, or the `geostack` backend for the linked library code |
-| Reading `knowledge/kb` or the scenarios | `geobench.experiment.knowledge.load` |
+| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.worlds.referees` (extend it) |
+| Simulated radiance, tracks or soundings | `geobench.worlds.observers` |
+| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.kb.backends.numpy`, or the `geostack` backend for the linked library code |
+| Reading `knowledge/kb` or the scenarios | `geobench.kb.knowledge.load` |
 | `random.seed(…)`, `np.random.seed(…)` | an explicit `np.random.default_rng(seed)`, with the seed from the scenario |
 | A literal tolerance, seed, grid size or noise level in a runner | a key of the scenario in `configs/scenarios/` |
 | A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
@@ -128,6 +130,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `tests/kb/test_*_sentence*.py`, `test_applications.py` | Every variant of every scenario behaves as the scenario expects with the NumPy backend; the steps agree with their closed forms |
 | `tests/kb/test_*_geostack.py` | The GeoStack backend gives what the NumPy one does (skipped outside the `geostack` environment; CI runs them in it) |
 | `tests/kb/conftest.py` | The bench tests skip, with a message, when the `references/geostack` submodule is not checked out |
+| `tests/kb/test_costs.py` | The timing helpers; every strategy a cost batch times gives the right answer at its check's size |
 | `tests/kb/test_results_page.py` | The results page's tables are what the committed metrics files give |
 | `tests/kb/test_record.py` | Metrics are flat numbers; every scenario has a stage; every committed metrics file has as many variants as expected as it has variants |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |

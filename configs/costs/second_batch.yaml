@@ -1,0 +1,61 @@
+# Costs measured on the machine that runs the stage, as in first_batch.yaml: the
+# second batch holds the strategies that compete in a clause, whose claims count
+# array arithmetic, and whose NumPy, SciPy or Python notation runs as written.
+id: second_batch
+summary: Fifteen strategies that compete in a clause, timed at three to five sizes each.
+seed: 0
+# A strategy's time is the shortest of this many runs.
+repeats: 5
+# The machine's arithmetic rate: w ← x ⊙ y + z over this many numbers.
+rate:
+  size: 4000000
+  repeats: 7
+# Sizes bracket the sizes the knowledge base's clauses ask for, as far as this machine
+# holds them; where a clause asks for more (10¹⁰ values to count), the largest size
+# this machine holds is the last.
+strategies:
+  peak_exceedance_test:
+    check: {P: 400}
+    sizes: [{P: 100000}, {P: 400000}, {P: 1600000}, {P: 6400000}]
+  connected_excess_test:
+    check: {P: 400, S: 3}
+    sizes: [{P: 100000, S: 20}, {P: 400000, S: 5}, {P: 400000, S: 50}, {P: 1600000, S: 20}, {P: 1600000, S: 100}]
+  ime_flux:
+    check: {P: 400}
+    sizes: [{P: 100000}, {P: 400000}, {P: 1600000}, {P: 6400000}]
+  cross_sectional_flux:
+    check: {P: 400}
+    sizes: [{P: 100000}, {P: 400000}, {P: 1600000}, {P: 6400000}]
+  binned_detection_fraction:
+    check: {n: 2000}
+    sizes: [{n: 2000}, {n: 20000}, {n: 200000}, {n: 2000000}]
+  exact_distinct_count:
+    check: {n: 1000}
+    sizes: [{n: 100000}, {n: 1000000}, {n: 4000000}, {n: 16000000}]
+  exact_membership:
+    check: {n: 1000, m: 500}
+    sizes: [{n: 100000, m: 100000}, {n: 1000000, m: 100000}, {n: 100000, m: 1000000}, {n: 1000000, m: 1000000}, {n: 4000000, m: 1000000}]
+  bloom_filter_membership:
+    check: {n: 10000, m: 10000}
+    sizes: [{n: 10000000, m: 10000}, {n: 10000000, m: 100000}, {n: 10000000, m: 1000000}]
+  sample_mean:
+    check: {n: 1000}
+    sizes: [{n: 4}, {n: 1000}, {n: 100000}, {n: 10000000}, {n: 40000000}]
+  f_plane_geostrophy:
+    check: {N: 400}
+    sizes: [{N: 10000}, {N: 40000}, {N: 160000}, {N: 640000}]
+  overlap_tracking:
+    check: {T: 2, N: 500, E: 10}
+    sizes: [{T: 10, N: 40000, E: 300}, {T: 10, N: 400000, E: 300}, {T: 10, N: 40000, E: 3000}, {T: 30, N: 400000, E: 3000}, {T: 30, N: 40000, E: 1000}]
+  semi_lagrangian_advection:
+    check: {P: 400, T: 2}
+    sizes: [{P: 100000, T: 2}, {P: 400000, T: 2}, {P: 400000, T: 5}, {P: 1000000, T: 2}, {P: 1000000, T: 5}]
+  ordinary_least_squares:
+    check: {n: 100, p: 5}
+    sizes: [{n: 8000, p: 16}, {n: 80000, p: 16}, {n: 80000, p: 40}, {n: 800000, p: 40}, {n: 2000000, p: 40}]
+  tikhonov_regularisation:
+    check: {m: 40, n: 20}
+    sizes: [{m: 500, n: 100}, {m: 1000, n: 200}, {m: 2500, n: 400}, {m: 5000, n: 400}, {m: 5000, n: 800}]
+  truncated_svd_solve:
+    check: {m: 40, n: 20}
+    sizes: [{m: 500, n: 100}, {m: 1000, n: 200}, {m: 2500, n: 400}, {m: 5000, n: 400}, {m: 5000, n: 800}]

@@ -5,14 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from geobench.data.observers import spectrometer
-from geobench.experiment.backends.numpy import methane as numpy_methane
-from geobench.experiment.runners import methane_flux
+from geobench.kb.backends.numpy import methane as numpy_methane
+from geobench.kb.runners import methane_flux
+from geobench.worlds.observers import spectrometer
 
 
 pytest.importorskip("plumax.geo", reason="needs the geostack extra")
 
-from geobench.experiment.backends.geostack.methane import GEOSTACK_STEPS
+from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 
 
 def test_plumax_converts_with_the_clause_factor(knowledge_base):

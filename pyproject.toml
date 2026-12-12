@@ -179,7 +179,7 @@ nodejs = ">=18"
 mystmd = ">=1.11"
 
 [tool.pixi.feature.geostack.pypi-dependencies]
-# The libraries the GeoStack backend calls (src/geobench/experiment/backends/geostack);
+# The libraries the GeoStack backend calls (src/geobench/kb/backends/geostack);
 # their sources are the dependency-overrides above.
 plumax = "*"
 radtrax = "*"
@@ -245,6 +245,7 @@ notebooks-to-ipynb = { cmd = "python scripts/convert_notebooks.py --verbose", de
 
 # --- Experiments --------------------------------------------------------------
 
+costs = { cmd = "python scripts/time_costs.py", description = "Time a batch of the knowledge base's strategies and write what each cost: pixi run costs first_batch" }
 bench = { cmd = "python scripts/run_scenario.py", description = "Run one scenario of the bench and write its results: pixi run bench permian_point_source_v1" }
 results-tables = { cmd = "python scripts/results_tables.py", description = "Write the tables of docs/kb/results.md from the metrics files" }
 

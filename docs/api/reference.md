@@ -2,7 +2,7 @@
 
 The public API of the `geobench` package, by module. The [capability index](capabilities.md) lists the same names with the first sentence of each docstring and is regenerated from the code (`pixi run capabilities`); this page adds the signatures, without the jaxtyping shapes. The docstrings in `src/geobench/` are the full reference.
 
-## The truth: `geobench.data.referees`
+## The truth: `geobench.worlds.referees`
 
 ```python
 gaussian_plume.ppm_m_to_kg_per_m2(temperature, pressure) -> float
@@ -10,7 +10,7 @@ gaussian_plume.gaussian_plume_column(source_rate, wind_speed, downwind_distance,
 random_field.matern32_covariance(first, second, length_scale, variance) -> ndarray
 ```
 
-## What an instrument sees: `geobench.data.observers`
+## What an instrument sees: `geobench.worlds.observers`
 
 ```python
 spectrometer.simulate_scene(column_ppm_m, channels, retrieval_noise, brightness_variation, rng) -> tuple[ndarray, ndarray]
@@ -18,7 +18,7 @@ tracks.make_tracks(satellites, tracks_per_satellite, points_per_track, domain_si
 soundings.make_soundings(overpasses, points_per_overpass, domain_size, rng) -> tuple[ndarray, ndarray]
 ```
 
-## The knowledge base: `geobench.experiment.knowledge`
+## The knowledge base: `geobench.kb.knowledge`
 
 ```python
 load(root, scenarios) -> dict
@@ -26,7 +26,7 @@ load(root, scenarios) -> dict
 
 `root` is the `knowledge/kb` folder of geostack (the submodule at `references/geostack/knowledge/kb`), `scenarios` the folder `configs/scenarios`.
 
-## Runners: `geobench.experiment.runners`
+## Runners: `geobench.kb.runners`
 
 Each runner runs every variant of one kind of scenario with the plan the knowledge base's selection chose, and returns one `Outcome` per variant with `passed`, `as_expected` and its own scores.
 
@@ -38,7 +38,7 @@ plume_detection.detection_curve(knowledge_base, scenario, strategy, source_rates
 mapping.run_scenario(knowledge_base, scenario, interpolate=local_optimal_interpolation) -> list[Outcome]
 ```
 
-## Steps: `geobench.experiment.backends`
+## Steps: `geobench.kb.backends`
 
 `numpy/` writes each step as the knowledge base's notation states it; `geostack/` runs the same step with the library it is linked to (radtrax, plumax, kernellib, gaussx), and needs those libraries installed. `steps.Steps` bundles the four steps of the methane flux plan (retrieve, convert, mask, quantify) so a backend can be swapped whole.
 
