@@ -1,6 +1,6 @@
 [project]
 name = "geobench"
-version = "0.0.1"
+version = "0.0.2"
 description = "Scenarios with known truth, and runners that score geoscience methods against them"
 requires-python = ">=3.12"
 dependencies = [
