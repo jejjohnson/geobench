@@ -1,0 +1,69 @@
+# A bench scenario for an error estimate: a month of daily sea surface temperature maps
+# of a field of a few modes, clouds of random shapes over them, and how well the plan's
+# estimate of its error under the clouds matches the error it made. All numbers are
+# illustrative.
+id: sst_cloud_gaps_v1
+layer: domain
+part: scenario
+runner: gap_filling
+sentence: fill_cloud_gaps_sst
+# The card this scenario is scored for (docs/design/structure.md).
+card: ocn.sst.gapfill
+parse: fill_then_hold_out
+realism: referee
+summary: A month of temperature maps of a few modes under clouds, and the error of their fill.
+
+# The temperature anomaly: modes of Matérn patterns (drawn by random Fourier features),
+# each with an amplitude that follows an AR(1) from day to day, plus white sensor noise.
+truth:
+  referee: random_field
+  modes: 6
+  first_mode_sd_K: 0.8
+  mode_decay: 0.7
+  day_to_day_correlation: 0.9
+  length_scale_m: 60000.0
+  smoothness: 2.5
+  features: 1000
+  sensor_noise_K: 0.05
+
+# A coastal sea of 60 by 120 cells of 5 km (the sentence's T days).
+grid:
+  rows: 60
+  columns: 120
+  spacing_m: 5000.0
+
+# Clouds where a smooth field is highest, over a share of each day's cells; the field
+# leans over cold water by a correlation (0: clouds blind to the sea).
+clouds:
+  cover: 0.4
+  length_scale_m: 30000.0
+  features: 500
+  over_cold_water: 0.0
+
+seed: 0
+
+visible_to_solver: [sst_images]
+
+# An estimate passes when it is within a factor of 1.5 of the error the fill made, either
+# way.
+expected:
+  ratio_between: [0.67, 1.5]
+
+# What the knowledge base's exercised_in pointers read: each strategy's estimate over the
+# true error, with clouds blind to the sea and with clouds over cold water.
+measure:
+  strategies: [cloud_shaped_holdout, random_holdout]
+  variants: [baseline, clouds_over_cold_water]
+
+variants:
+  - id: baseline
+    label: "clouds blind to the sea"
+    expect: pass
+    tests: sentence/fill_cloud_gaps_sst
+  # Clouds over cold water: what is hidden is colder than what is seen, so no clear cell
+  # held out says how far off the fill is under the clouds.
+  - id: clouds_over_cold_water
+    label: "clouds over cold water"
+    clouds: {over_cold_water: 0.7}
+    expect: fail
+    tests: principle/missing_not_at_random

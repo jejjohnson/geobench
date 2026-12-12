@@ -179,6 +179,77 @@ def table(scenario: str, kind: str) -> str:
             "Tests",
         ]
         return _table(header, rows)
+    if kind == "currents":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.skill']:.2f}",
+                f"{metrics[f'{v["id"]}.calibration']:.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", "Skill", "Calibration", "Outcome", "Expected", "Tests"]
+        return _table(header, rows)
+    if kind in ("skills", "ratios"):
+        measure = entry["measure"]
+        quantity = "skill" if kind == "skills" else "ratio"
+        labels = {v["id"]: v["label"] for v in variants}
+        rows = [
+            [
+                f"`{strategy}`",
+                *[
+                    f"{metrics[f'measure.{strategy}.{quantity}.{name}']:.2f}"
+                    for name in measure["variants"]
+                ],
+            ]
+            for strategy in measure["strategies"]
+        ]
+        header = ["Strategy", *[labels[name] for name in measure["variants"]]]
+        return _table(header, rows)
+    if kind == "gaps":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.true_error']:.2f}",
+                f"{metrics[f'{v["id"]}.estimated_error']:.2f}",
+                f"{metrics[f'{v["id"]}.ratio']:.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Error under clouds (K)",
+            "Estimated (K)",
+            "Ratio",
+            "Outcome",
+            "Expected",
+            "Tests",
+        ]
+        return _table(header, rows)
+    if kind == "forecast":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.skill']:+.2f}",
+                f"{metrics[f'{v["id"]}.long_run_skill']:+.2f}",
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Skill, one year",
+            "Skill, long record",
+            "Outcome",
+            "Expected",
+            "Tests",
+        ]
+        return _table(header, rows)
     raise ValueError(f"unknown table kind {kind!r}")
 
 

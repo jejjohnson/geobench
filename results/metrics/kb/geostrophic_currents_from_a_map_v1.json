@@ -1,0 +1,20 @@
+{
+  "baseline.passed": 1.0,
+  "baseline.as_expected": 1.0,
+  "baseline.skill": 0.758061452565716,
+  "baseline.calibration": 1.05810890077065,
+  "across_the_equator.passed": 0.0,
+  "across_the_equator.as_expected": 1.0,
+  "across_the_equator.skill": -31.213423873182144,
+  "across_the_equator.calibration": 3.4110901121376695,
+  "unresolved_field.passed": 0.0,
+  "unresolved_field.as_expected": 1.0,
+  "unresolved_field.skill": 0.6753306076272378,
+  "unresolved_field.calibration": 3.15181654664173,
+  "variants": 3.0,
+  "as_expected": 3.0,
+  "measure.f_plane_geostrophy.skill.baseline": 0.758061452565716,
+  "measure.f_plane_geostrophy.skill.across_the_equator": -31.213423873182144,
+  "measure.blended_beta_plane_geostrophy.skill.baseline": 0.758061452565716,
+  "measure.blended_beta_plane_geostrophy.skill.across_the_equator": 0.5227862700944721
+}

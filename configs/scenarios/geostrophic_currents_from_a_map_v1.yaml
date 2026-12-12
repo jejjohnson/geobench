@@ -1,0 +1,69 @@
+# A bench scenario for derived currents: sea level maps drawn from a Matérn field whose
+# slopes are known exactly, and the currents and error bars a plan derives from them.
+# All numbers are illustrative.
+id: geostrophic_currents_from_a_map_v1
+layer: domain
+part: scenario
+runner: currents
+sentence: derive_geostrophic_currents
+# The card this scenario is scored for (docs/design/structure.md).
+card: ocn.ssh.currents
+parse: balance_the_slope
+realism: referee
+summary: Sea level maps of a Matérn field, and the geostrophic currents and errors derived from them.
+
+# The sea level anomaly: a Matérn-5/2 field drawn by random Fourier features, so that its
+# slopes and curvatures are exact; the map the solver is given adds white noise of the
+# map's error. The ocean balances it by geostrophy away from the equator and the β-plane
+# balance near it, blended over the blend width blended_beta_plane_geostrophy declares.
+truth:
+  referee: random_field
+  sd_m: 0.1
+  length_scale_m: 100000.0
+  smoothness: 2.5
+  features: 2000
+  map_error_m: 0.02
+
+# A regional grid, rows northward from its southern latitude.
+grid:
+  rows: 64
+  columns: 64
+  spacing_m: 25000.0
+  south_latitude: 30.0
+
+# Maps per variant; draw d uses the seed seed + d.
+draws:
+  count: 4
+  seed: 0
+
+visible_to_solver: [sla_map_estimate]
+
+# Error bars are right when the errors in units of them have a root mean square near 1.
+expected:
+  calibration_between: [0.8, 1.25]
+
+# What the knowledge base's exercised_in pointers read: each strategy's skill on the
+# variants named, the second within a few degrees of the equator.
+measure:
+  strategies: [f_plane_geostrophy, blended_beta_plane_geostrophy]
+  variants: [baseline, across_the_equator]
+
+variants:
+  - id: baseline
+    label: "30° N to 44° N"
+    expect: pass
+    tests: sentence/derive_geostrophic_currents
+  # The sentence leaves the equator out; this map straddles it, where f vanishes and the
+  # ocean is not in f-plane balance.
+  - id: across_the_equator
+    label: "8° S to 6° N"
+    grid: {south_latitude: -8.0}
+    expect: fail
+    tests: precondition/away_from_equator
+  # A field whose features are not much larger than the grid: a centred difference of
+  # two cells misses part of the slope, an error the error bars do not count.
+  - id: unresolved_field
+    label: "length scale of 40 km on a 25 km grid"
+    truth: {length_scale_m: 40000.0}
+    expect: fail
+    tests: principle/sampling_adequacy

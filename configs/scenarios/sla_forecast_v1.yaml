@@ -1,0 +1,67 @@
+# A bench scenario for a verdict on forecasts: sea level maps of a linear system whose
+# modes propagate and decay, a year of hindcasts at the sentence's lead, and whether the
+# plan's verdict on beating persistence is the one a long record gives. All numbers are
+# illustrative.
+id: sla_forecast_v1
+layer: domain
+part: scenario
+runner: forecast
+sentence: forecast_sea_level_anomaly
+# The card this scenario is scored for (docs/design/structure.md).
+card: ocn.ssh.forecast
+parse: hindcast_then_score
+realism: referee
+summary: Maps of propagating, decaying modes, a year of ten-day hindcasts, and their verdict against persistence.
+
+# Pairs of modes that turn once a period and keep a factor of their amplitude each day,
+# driven by white noise (z_{t+1} = r R z_t + ξ), each with a Matérn pattern; the map
+# adds white noise of the map's error.
+world:
+  periods_days: [30.0, 45.0, 60.0, 90.0, 120.0]
+  damping: 0.97
+  mode_sd_m: 0.3
+  length_scale_m: 150000.0
+  smoothness: 2.5
+  features: 500
+  map_error_m: 0.01
+
+# A regional grid.
+grid:
+  rows: 40
+  columns: 40
+  spacing_m: 25000.0
+
+# The model is fitted on the training record; the long record, of the same world, says
+# what the model's skill is beyond one year.
+record:
+  training_days: 730
+  long_days: 7300
+
+seed: 0
+
+visible_to_solver: [sla_record]
+
+# A year's verdict passes when it is the long record's and its skill is this close to it.
+expected:
+  skill_within: 0.1
+
+variants:
+  - id: baseline
+    label: "modes of 30 to 120 days, two years to fit on"
+    expect: pass
+    tests: sentence/forecast_sea_level_anomaly
+  # Modes that barely move in ten days: persistence is hard to beat, and two years hold
+  # too few of their turns to fit how slowly they decay, so one year's skill is far
+  # from the long record's.
+  - id: slow_modes
+    label: "modes of 400 to 1200 days"
+    world: {periods_days: [400.0, 600.0, 800.0, 1000.0, 1200.0], damping: 0.995}
+    expect: fail
+    tests: principle/reference_forecast
+  # Six weeks to fit thirty patterns on: the model learns the noise of its record, and
+  # the year says, as the long record does, that it does not beat persistence.
+  - id: six_weeks_to_fit_on
+    label: "six weeks to fit on"
+    record: {training_days: 42}
+    expect: pass
+    tests: principle/sampling_adequacy
