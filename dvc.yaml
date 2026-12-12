@@ -9,6 +9,9 @@ stages:
       - basin_xch4_field_v1
       - detection_curve_from_overpasses_v1
       - paired_detector_comparison_v1
+      - geostrophic_currents_from_a_map_v1
+      - sst_cloud_gaps_v1
+      - sla_forecast_v1
     do:
       cmd: python scripts/run_scenario.py ${item}
       deps:

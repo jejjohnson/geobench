@@ -1,0 +1,163 @@
+"""Filling the gaps of a field observed on some days and cells, and estimating the
+error of the fill, written in NumPy as the knowledge base's notation states them.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import numpy as np
+from jaxtyping import Bool, Float
+
+
+Refill = Callable[[np.ndarray, np.ndarray], np.ndarray]
+
+
+def eof_reconstruction(
+    values: Float[np.ndarray, "time cell"],
+    observed: Bool[np.ndarray, "time cell"],
+    modes: int,
+    iterations: int,
+    tolerance: float,
+) -> Float[np.ndarray, "time cell"]:
+    """X⁽ᵏ⁺¹⁾ = M ⊙ X + (1 − M) ⊙ U_r S_r V_rᵀ, U_r S_r V_rᵀ the rank-r SVD of X⁽ᵏ⁾.
+
+    Algorithm:
+        1. Remove the mean of the observed values and start the gaps at zero.
+        2. Repeat up to I times: take the rank-r truncated SVD of the filled matrix
+           and put its values in the gaps; stop when the gaps change by less than the
+           tolerance, relative to the observed values' spread.
+        3. Add the mean back.
+
+    Args:
+        values: X, the field, with anything where it was not observed.
+        observed: M, true where it was.
+        modes: r, the number of modes kept.
+        iterations: I, the most passes.
+        tolerance: The relative change of the gaps at which to stop.
+
+    Returns:
+        The field with its gaps filled; observed values unchanged.
+
+    Examples:
+        >>> rng = np.random.default_rng(0)
+        >>> truth = np.outer(rng.standard_normal(20), rng.standard_normal(30))
+        >>> seen = rng.random((20, 30)) > 0.3
+        >>> filled = eof_reconstruction(np.where(seen, truth, 0.0), seen, 1, 50, 1e-6)
+        >>> bool(np.allclose(filled[seen], truth[seen]))
+        True
+        >>> gap_error = np.sqrt(np.mean((filled - truth)[~seen] ** 2))
+        >>> bool(gap_error < 0.1 * np.std(truth))
+        True
+    """
+    mean = np.mean(values[observed])
+    spread = np.std(values[observed])
+    filled = np.where(observed, values - mean, 0.0)
+    for _ in range(iterations):
+        left, singular, right = np.linalg.svd(filled, full_matrices=False)
+        # U_r S_r V_rᵀ
+        low_rank = (left[:, :modes] * singular[:modes]) @ right[:modes]
+        change = np.sqrt(np.mean((low_rank[~observed] - filled[~observed]) ** 2))
+        filled = np.where(observed, filled, low_rank)
+        if change < tolerance * spread:
+            break
+    return filled + mean
+
+
+def _held_out_error(
+    values: np.ndarray, observed: np.ndarray, held: np.ndarray, refill: Refill
+) -> tuple[float, int]:
+    # Σ (x̂ − x)² over the held cells, and their number
+    refilled = refill(values, observed & ~held)
+    residual = refilled[held] - values[held]
+    return float(np.sum(residual**2)), int(held.sum())
+
+
+def cloud_shaped_holdout(
+    values: Float[np.ndarray, "time cell"],
+    observed: Bool[np.ndarray, "time cell"],
+    refill: Refill,
+    share: float,
+    repeats: int,
+    rng: np.random.Generator,
+) -> float:
+    """ε² = (1/|H|) Σ_{(t,c) ∈ H} (x̂_{t,c} − x_{t,c})², H the clouds of other days.
+
+    H lays the cloud masks of other days on observed values, day by day in a random
+    order, until it holds a share of the observed values; R such masks, each refilled
+    without its held values, the squared errors pooled.
+
+    Algorithm:
+        1. For repeat k: visit the days in a random order, and on day t hold the
+           observed cells that are cloudy on day t + k (np.roll by k along time).
+        2. Stop adding days once the held cells reach the share of the observed ones.
+        3. Refill without the held cells, and pool the squared errors there.
+
+    Args:
+        values: x, the field.
+        observed: Where it was observed.
+        refill: The gap filler, called with the values and the cells it may see.
+        share: The share of the observed values held out in each repeat.
+        repeats: R, the number of masks.
+        rng: The generator of the order of the days.
+
+    Returns:
+        ε, the estimated error of a fill where clouds were   [value].
+
+    Examples:
+        >>> seen = np.array([[True, False], [True, True], [False, True]])
+        >>> def mean_fill(values, visible):
+        ...     return np.where(visible, values, values[visible].mean())
+        >>> values = np.array([[1.0, 0.0], [3.0, 5.0], [0.0, 7.0]])
+        >>> rng = np.random.default_rng(0)
+        >>> bool(cloud_shaped_holdout(values, seen, mean_fill, 1.0, 1, rng) > 0)
+        True
+    """
+    days = observed.shape[0]
+    wanted = share * observed.sum()
+    squared, count = 0.0, 0
+    for shift in range(1, repeats + 1):
+        # the clouds of day t + k, on the observed cells of day t
+        clouds_elsewhere = observed & np.roll(~observed, -shift, axis=0)
+        held = np.zeros_like(observed)
+        for day in rng.permutation(days):
+            if held.sum() >= wanted:
+                break
+            held[day] = clouds_elsewhere[day]
+        if not held.any():
+            continue
+        found, number = _held_out_error(values, observed, held, refill)
+        squared += found
+        count += number
+    return float(np.sqrt(squared / count))
+
+
+def random_holdout(
+    values: Float[np.ndarray, "time cell"],
+    observed: Bool[np.ndarray, "time cell"],
+    refill: Refill,
+    share: float,
+    repeats: int,
+    rng: np.random.Generator,
+) -> float:
+    """ε² = (1/|H|) Σ_{(t,c) ∈ H} (x̂_{t,c} − x_{t,c})², H drawn at random.
+
+    H is a share of the observed values, drawn R times, the squared errors pooled.
+
+    Examples:
+        >>> values = np.arange(12.0).reshape(3, 4)
+        >>> seen = np.ones((3, 4), dtype=bool)
+        >>> def exact(values, visible):
+        ...     return values
+        >>> random_holdout(values, seen, exact, 0.5, 2, np.random.default_rng(0))
+        0.0
+    """
+    squared, count = 0.0, 0
+    for _ in range(repeats):
+        held = observed & (rng.random(observed.shape) < share)
+        if not held.any():
+            continue
+        found, number = _held_out_error(values, observed, held, refill)
+        squared += found
+        count += number
+    return float(np.sqrt(squared / count))

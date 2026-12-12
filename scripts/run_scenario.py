@@ -19,8 +19,11 @@ from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.kb.runners import (
     annual_emissions,
+    currents,
     detection_curve,
     detector_comparison,
+    forecast,
+    gap_filling,
     mapping,
     methane_flux,
     plume_detection,
@@ -106,6 +109,36 @@ def _measure_comparison(knowledge_base: dict, scenario: dict) -> tuple[dict, lis
     return metrics, rows
 
 
+def _measure_currents(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = currents.measure_skill(knowledge_base, scenario)
+    metrics = {
+        f"measure.{strategy}.skill.{variant}": skill
+        for strategy, by_variant in found.items()
+        for variant, skill in by_variant.items()
+    }
+    rows = [
+        {"strategy": strategy, "variant": variant, "skill": skill}
+        for strategy, by_variant in found.items()
+        for variant, skill in by_variant.items()
+    ]
+    return metrics, rows
+
+
+def _measure_gaps(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = gap_filling.measure_estimates(knowledge_base, scenario)
+    metrics = {
+        f"measure.{strategy}.ratio.{variant}": ratio
+        for strategy, by_variant in found.items()
+        for variant, ratio in by_variant.items()
+    }
+    rows = [
+        {"strategy": strategy, "variant": variant, "ratio": ratio}
+        for strategy, by_variant in found.items()
+        for variant, ratio in by_variant.items()
+    ]
+    return metrics, rows
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -113,12 +146,17 @@ RUNNERS = {
     "detection_curve": detection_curve.run_scenario,
     "detector_comparison": detector_comparison.run_scenario,
     "annual_emissions": annual_emissions.run_scenario,
+    "currents": currents.run_scenario,
+    "gap_filling": gap_filling.run_scenario,
+    "forecast": forecast.run_scenario,
 }
 MEASURES = {
     "methane": _measure_methane,
     "detection": _measure_detection,
     "detection_curve": _measure_curves,
     "detector_comparison": _measure_comparison,
+    "currents": _measure_currents,
+    "gap_filling": _measure_gaps,
 }
 
 

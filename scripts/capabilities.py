@@ -52,6 +52,10 @@ ALLOWED_SHARED_NAMES: dict[str, str] = {
     "Outcome": "each runner has its own result of one variant, with its own scores",
     "run_variant": "each runner runs one variant of its own kind of scenario",
     "run_scenario": "each runner runs every variant of its own kind of scenario",
+    "f_plane_geostrophy": (
+        "one strategy in two notations: one f for the cost batch, f of each cell for "
+        "the scenarios"
+    ),
     "logistic_regression": (
         "one strategy in two notations: statsmodels' in the cost batch, NumPy's in "
         "the scenarios"

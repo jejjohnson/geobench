@@ -17,13 +17,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
       hash: md5
@@ -50,13 +50,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
       hash: md5
@@ -83,13 +83,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
       hash: md5
@@ -116,13 +116,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
       hash: md5
@@ -150,13 +150,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
       hash: md5
@@ -184,13 +184,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
       hash: md5
@@ -218,13 +218,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
       hash: md5
@@ -507,13 +507,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/detection_curve_from_overpasses_v1.csv
       hash: md5
@@ -540,13 +540,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/paired_detector_comparison_v1.csv
       hash: md5
@@ -574,13 +574,13 @@ stages:
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 57c5c540a037661507efd97ffb5ed0e7
-      size: 7414
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
     - path: src/geobench
       hash: md5
-      md5: 6b54a2ffea5ffc1930b375fdc95ce762.dir
-      size: 165574
-      nfiles: 35
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
     outs:
     - path: results/figures/kb/annual_emissions_from_overpasses_v1.csv
       hash: md5
@@ -590,3 +590,102 @@ stages:
       hash: md5
       md5: bd89007608510f1e84250be4050469b9
       size: 898
+  kb_scenario@geostrophic_currents_from_a_map_v1:
+    cmd: python scripts/run_scenario.py geostrophic_currents_from_a_map_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f8c182d48cd741d03c2f20c301206e40
+      size: 646
+    - path: configs/scenarios/geostrophic_currents_from_a_map_v1.yaml
+      hash: md5
+      md5: c9086441c86b464e4536d961e7468c9c
+      size: 2437
+    - path: pixi.lock
+      hash: md5
+      md5: 68512cb3cc091315165eb80f697163b4
+      size: 1089056
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
+    - path: src/geobench
+      hash: md5
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
+    outs:
+    - path: results/figures/kb/geostrophic_currents_from_a_map_v1.csv
+      hash: md5
+      md5: 94f05992ab7d5b4cb5268fc52a165472
+      size: 257
+    - path: results/metrics/kb/geostrophic_currents_from_a_map_v1.json
+      hash: md5
+      md5: 8dad5c60df8a6a18c700253e2e34dcab
+      size: 850
+  kb_scenario@sst_cloud_gaps_v1:
+    cmd: python scripts/run_scenario.py sst_cloud_gaps_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f8c182d48cd741d03c2f20c301206e40
+      size: 646
+    - path: configs/scenarios/sst_cloud_gaps_v1.yaml
+      hash: md5
+      md5: 565a1e0e61be0d567157dc7084b63e62
+      size: 2233
+    - path: pixi.lock
+      hash: md5
+      md5: 68512cb3cc091315165eb80f697163b4
+      size: 1089056
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
+    - path: src/geobench
+      hash: md5
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
+    outs:
+    - path: results/figures/kb/sst_cloud_gaps_v1.csv
+      hash: md5
+      md5: 8044feec25ee685c92c770fa33a299b9
+      size: 241
+    - path: results/metrics/kb/sst_cloud_gaps_v1.json
+      hash: md5
+      md5: 286b63ce2c36ab8082b50cbea3a8fd8d
+      size: 790
+  kb_scenario@sla_forecast_v1:
+    cmd: python scripts/run_scenario.py sla_forecast_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: f8c182d48cd741d03c2f20c301206e40
+      size: 646
+    - path: configs/scenarios/sla_forecast_v1.yaml
+      hash: md5
+      md5: 4b43a2897542233086e70e3387319115
+      size: 2291
+    - path: pixi.lock
+      hash: md5
+      md5: 68512cb3cc091315165eb80f697163b4
+      size: 1089056
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: b45e65e514630ce6ee0e28771b52b571
+      size: 8712
+    - path: src/geobench
+      hash: md5
+      md5: 00991fea84969077540ace86acf8b365.dir
+      size: 210588
+      nfiles: 43
+    outs:
+    - path: results/figures/kb/sla_forecast_v1.csv
+      hash: md5
+      md5: 8a39e29dc1878df646f94f78a51df360
+      size: 193
+    - path: results/metrics/kb/sla_forecast_v1.json
+      hash: md5
+      md5: 3a4b515eaa287998a8d09e787079e727
+      size: 540

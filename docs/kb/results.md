@@ -177,6 +177,81 @@ What the numbers say:
 - **With the right curve the interval is calibrated.** The 90 % interval held the true mean in 29 of 30 years, and the median is unbiased on average.
 - **An optimistic curve turns missed plumes into a facility switched off.** The median falls by a quarter, and the interval held the truth in 22 of 30 years.
 
+## 8. Deriving currents from a sea level map
+
+The referee is a Matérn-5/2 field of 10 cm over 100 km, drawn by random Fourier features so that its slopes and curvatures are exact [@rahimi2007random], on a grid of 64 by 64 cells of 25 km; the map the solver gets adds 2 cm of white noise.
+The ocean balances it by geostrophy away from the equator and by the β-plane balance near it, blended as `blended_beta_plane_geostrophy` states, and each variant is scored over four maps.
+
+<!-- table: geostrophic_currents_from_a_map_v1 currents -->
+| Variant | Skill | Calibration | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| 30° N to 44° N | 0.76 | 1.06 | pass | pass | the sentence |
+| 8° S to 6° N | -31.21 | 3.41 | fail | fail | precondition `away_from_equator` |
+| length scale of 40 km on a 25 km grid | 0.68 | 3.15 | fail | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+The skill of each strategy the clause could run:
+
+<!-- table: geostrophic_currents_from_a_map_v1 skills -->
+| Strategy | 30° N to 44° N | 8° S to 6° N |
+| --- | --- | --- |
+| `f_plane_geostrophy` | 0.76 | -31.21 |
+| `blended_beta_plane_geostrophy` | 0.76 | 0.52 |
+<!-- end table -->
+
+What the numbers say:
+
+- **Away from the equator the error bars are right.** The errors in units of them have a root mean square of 1.06.
+- **Across the equator the f-plane currents are worse than none.** f vanishes there and the ocean is not in f-plane balance, so their squared error is about thirty times the currents' own; the blended balance keeps a skill of 0.52 there, and is the same method as the f-plane away from it.
+- **A field the grid barely resolves keeps its skill and loses its error bars.** A centred difference over two cells of 25 km misses part of a slope that turns over 40 km, an error the bars do not count, so the errors are three times the bars.
+
+## 9. Filling cloud gaps
+
+A month of daily maps of 60 by 120 cells of 5 km, six modes of Matérn patterns whose amplitudes follow an AR(1) from day to day, and clouds over 40 % of each day where a smooth random field is highest.
+The fill is the EOF reconstruction with the binding's ten modes; a variant passes when the estimated error is within a factor of 1.5 of the error the fill made under the clouds.
+
+<!-- table: sst_cloud_gaps_v1 gaps -->
+| Variant | Error under clouds (K) | Estimated (K) | Ratio | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| clouds blind to the sea | 0.33 | 0.49 | 1.48 | pass | pass | the sentence |
+| clouds over cold water | 0.76 | 0.41 | 0.54 | fail | fail | principle `missing_not_at_random` |
+<!-- end table -->
+
+Each estimate the clause could give, over the true error:
+
+<!-- table: sst_cloud_gaps_v1 ratios -->
+| Strategy | clouds blind to the sea | clouds over cold water |
+| --- | --- | --- |
+| `cloud_shaped_holdout` | 1.48 | 0.54 |
+| `random_holdout` | 0.79 | 0.35 |
+<!-- end table -->
+
+What the numbers say:
+
+- **The cloud-shaped hold-out errs on the safe side here.** It says half as much again as the error the fill made under the clouds, within the factor of 1.5 we allow.
+- **A random hold-out says too little.** A single held cell sits among clear neighbours, which a cloud seldom leaves; the clause rules it out for this sentence anyway, since it needs clouds blind to the sea.
+- **Clouds over cold water double the error, and neither hold-out sees it.** Both hold out cells that were clear, and those are warmer than the cells under the clouds, so what the fill gets wrong there is out of their reach.
+
+## 10. Forecasting sea level ten days ahead
+
+Five pairs of modes that turn once a period and decay, each with a Matérn pattern on 40 by 40 cells, driven by white noise.
+The linear inverse model is fitted on the training record, hindcasts the next year at ten days, and is scored against persistence; the same model over twenty years of the same world says what its skill is beyond one year.
+A variant passes when the year's verdict is the long record's and the two skills are within 0.1.
+
+<!-- table: sla_forecast_v1 forecast -->
+| Variant | Skill, one year | Skill, long record | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| modes of 30 to 120 days, two years to fit on | +0.55 | +0.62 | pass | pass | the sentence |
+| modes of 400 to 1200 days | -0.67 | -1.07 | fail | fail | principle `reference_forecast` |
+| six weeks to fit on | -0.11 | -0.06 | pass | pass | principle `sampling_adequacy` |
+<!-- end table -->
+
+What the numbers say:
+
+- **With two years of propagating modes, one year gives the right verdict.** The model beats persistence over the year and over twenty years, by about as much.
+- **Slow modes are hard to beat, and harder to fit.** The verdict (it does not beat persistence) is the long record's, but two years hold too few of the modes' turns to fit how slowly they decay, and one year puts the skill 0.4 from the long record's.
+- **Six weeks are too few to fit thirty patterns on.** The model learns the noise of its record and does not beat persistence, and the year says so.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.
