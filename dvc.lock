@@ -239,16 +239,16 @@ stages:
     deps:
     - path: configs/costs/first_batch.yaml
       hash: md5
-      md5: 6daff96feffb6552dca530dbd2fa93b1
-      size: 2661
+      md5: 4bdcd04cf560716955fc96bee4cfa1e0
+      size: 2812
     - path: pixi.lock
       hash: md5
       md5: 07c0c1b3b4dddfecb62edd3fb22f7462
       size: 900449
     - path: scripts/time_costs.py
       hash: md5
-      md5: 9c6a7fc19312f79f875a27002a1928a2
-      size: 3732
+      md5: 7f8ac2b04c7bc21bdddc7db1e1812a59
+      size: 5775
     - path: src/geobench/core/record.py
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
@@ -264,27 +264,27 @@ stages:
     outs:
     - path: results/figures/kb/costs/first_batch.csv
       hash: md5
-      md5: 160c8e458a022ba22b56d386659109c0
-      size: 4351
+      md5: 1effeaf31da9e404682d1e2918ab02a8
+      size: 4356
     - path: results/metrics/kb/costs/first_batch.json
       hash: md5
-      md5: b54db4e6319320632da913c91f0ed348
-      size: 13525
+      md5: 14507fb12064f6bf600d1b7cf903c120
+      size: 24335
   kb_costs@second_batch:
     cmd: python scripts/time_costs.py second_batch
     deps:
     - path: configs/costs/second_batch.yaml
       hash: md5
-      md5: d5b299200ea2f4a815e2519c47eb5521
-      size: 2853
+      md5: 2358ff4f537ddf48c56451f3cac0e102
+      size: 3004
     - path: pixi.lock
       hash: md5
       md5: 07c0c1b3b4dddfecb62edd3fb22f7462
       size: 900449
     - path: scripts/time_costs.py
       hash: md5
-      md5: 9c6a7fc19312f79f875a27002a1928a2
-      size: 3732
+      md5: 7f8ac2b04c7bc21bdddc7db1e1812a59
+      size: 5775
     - path: src/geobench/core/record.py
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
@@ -300,9 +300,9 @@ stages:
     outs:
     - path: results/figures/kb/costs/second_batch.csv
       hash: md5
-      md5: a352cdb8a06253f8f711a2053672da95
-      size: 5521
+      md5: 8addf5f2741a3de6c7a2a8da57e673b0
+      size: 5533
     - path: results/metrics/kb/costs/second_batch.json
       hash: md5
-      md5: bc2832634430341a6fc61758d9bedb9b
-      size: 17472
+      md5: 8a5f90dac28acc5ebed855c508f322ca
+      size: 31256

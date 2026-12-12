@@ -1,5 +1,5 @@
-"""Time a batch of the knowledge base's strategies on this machine and write what each
-cost at each size, with the machine's arithmetic rate.
+"""Time a batch of the knowledge base's strategies on this machine, in rounds, and write
+what each cost at each size, with the machine's arithmetic rate measured beside it.
 
 The DVC stage ``kb_costs@<batch>`` runs this; ``pixi run costs <batch>`` runs it by
 hand. The knowledge base reads the file to fit the constant of each cost it cites.
@@ -29,10 +29,14 @@ app = cyclopts.App(help="Time a batch of strategies and write what each cost.")
 
 
 def _measure(
-    name: str, settings: dict, rate: float, seed: int, repeats: int
-) -> timing.Timed:
+    name: str, settings: dict, batch: dict, *, memory: bool
+) -> tuple[bool, list[dict[str, float]]]:
+    """One round: check a strategy, then time it at each size beside the machine's rate.
+
+    The inputs come from the batch's seed, so every round times the same inputs.
+    """
     case = CASES[name]
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(batch["seed"])
     # --- check the output at a small size ---
     inputs = case.inputs(settings["check"], rng)
     passed = case.check(inputs, case.run(**case.arguments(inputs)))
@@ -40,46 +44,83 @@ def _measure(
     measurements = []
     for sizes in settings["sizes"]:
         arguments = case.arguments(case.inputs(sizes, rng))
-        held = sum(
-            value.nbytes
-            for value in arguments.values()
-            if isinstance(value, np.ndarray)
-        )
 
         def call(arguments: dict = arguments) -> object:
             return case.run(**arguments)
 
-        seconds = timing.best_seconds(call, repeats)
-        peak = timing.peak_bytes(call)
-        measurements.append(
-            {
-                **{symbol: float(size) for symbol, size in sizes.items()},
-                "seconds": seconds,
-                "operations": seconds * rate,
-                "numbers": (held + peak) / BYTES_PER_NUMBER,
-            }
-        )
-        logger.info(f"{name} {sizes}: {seconds:.4g} s")
+        # the rate just before the call, so a change of the machine's speed during
+        # the batch is in both
+        rate = timing.arithmetic_rate(batch["rate"]["size"], batch["rate"]["repeats"])
+        seconds = timing.best_seconds(call, batch["repeats"])
+        measurement = {
+            **{symbol: float(size) for symbol, size in sizes.items()},
+            "seconds": seconds,
+            "rate": rate,
+            "operations": seconds * rate,
+        }
+        if memory:
+            held = sum(
+                value.nbytes
+                for value in arguments.values()
+                if isinstance(value, np.ndarray)
+            )
+            measurement["numbers"] = (held + timing.peak_bytes(call)) / BYTES_PER_NUMBER
+        measurements.append(measurement)
+        logger.info(f"{name} {sizes}: {seconds:.4g} s at {rate:.3g} per second")
+    return passed, measurements
+
+
+def _combine(
+    name: str, rounds: list[tuple[bool, list[dict[str, float]]]]
+) -> timing.Timed:
+    """The rounds of one strategy: each round's operations, and their median."""
+    measurements = []
+    for index, first in enumerate(rounds[0][1]):
+        timed = [round_measurements[index] for _, round_measurements in rounds]
+        combined = {
+            symbol: value
+            for symbol, value in first.items()
+            if symbol not in ("seconds", "rate", "operations")
+        }
+        combined["seconds"] = float(np.median([one["seconds"] for one in timed]))
+        combined["operations"] = float(np.median([one["operations"] for one in timed]))
+        for number, one in enumerate(timed):
+            combined[f"round{number}.operations"] = one["operations"]
+        measurements.append(combined)
+    passed = all(passed for passed, _ in rounds)
     return timing.Timed(name, passed, tuple(measurements))
 
 
 @app.default
 def main(batch: str) -> None:
-    """Time every strategy of a batch and write its metrics and its rows.
+    """Time every strategy of a batch in rounds, and write its metrics and its rows.
+
+    Each round times every strategy at every size, so the rounds are minutes apart
+    and a change of the machine's speed shows as a difference between them. Memory is
+    measured in the first round only: it is a count, the same in every round.
 
     Args:
         batch: The name of a file in ``configs/costs/``, without ``.yaml``.
     """
     settings = yaml.safe_load((BATCHES / f"{batch}.yaml").read_text())
-    rate = timing.arithmetic_rate(settings["rate"]["size"], settings["rate"]["repeats"])
-    logger.info(f"arithmetic rate {rate:.3g} operations per second")
-    timed = [
-        _measure(name, strategy, rate, settings["seed"], settings["repeats"])
-        for name, strategy in settings["strategies"].items()
+    strategies = settings["strategies"]
+    rounds = {name: [] for name in strategies}
+    for number in range(settings["rounds"]):
+        logger.info(f"{batch}: round {number + 1} of {settings['rounds']}")
+        for name, strategy in strategies.items():
+            measured = _measure(name, strategy, settings, memory=number == 0)
+            rounds[name].append(measured)
+    timed = [_combine(name, rounds[name]) for name in strategies]
+    rates = [
+        one["rate"]
+        for found in rounds.values()
+        for _, measurements in found
+        for one in measurements
     ]
     metrics = record.outcome_metrics(timed)
-    metrics["platform.flops_per_second"] = rate
+    metrics["platform.flops_per_second"] = float(np.median(rates))
     metrics["platform.bytes_per_number"] = float(BYTES_PER_NUMBER)
+    metrics["rounds"] = float(settings["rounds"])
     quantities = ("seconds", "operations", "numbers")
     rows = [
         {
@@ -87,7 +128,7 @@ def main(batch: str) -> None:
             "sizes": " ".join(
                 f"{name}={value:g}"
                 for name, value in measurement.items()
-                if name not in quantities
+                if name not in quantities and "." not in name
             ),
             **{name: measurement[name] for name in quantities},
         }
