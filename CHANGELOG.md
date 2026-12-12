@@ -1,1 +1,38 @@
 # Changelog
+
+## [0.0.2](https://github.com/jejjohnson/geobench/compare/geobench-v0.0.1...geobench-v0.0.2) (2026-12-12)
+
+
+### Features
+
+* add the knowledge-base bench with one dvc stage per scenario ([8967d6b](https://github.com/jejjohnson/geobench/commit/8967d6bc1b60698f8f2e60f5ed20f2a47da29fb8))
+* add the knowledge-base bench with one dvc stage per scenario ([#13](https://github.com/jejjohnson/geobench/issues/13)) ([8967d6b](https://github.com/jejjohnson/geobench/commit/8967d6bc1b60698f8f2e60f5ed20f2a47da29fb8))
+* **kb:** time a second batch of fifteen strategies ([#28](https://github.com/jejjohnson/geobench/issues/28)) ([2ed92bc](https://github.com/jejjohnson/geobench/commit/2ed92bc27b8e2fd77a44ee0d539a62d902f5f89f))
+* **kb:** time the cost batches in rounds, beside the machine's rate ([#30](https://github.com/jejjohnson/geobench/issues/30)) ([fbe63de](https://github.com/jejjohnson/geobench/commit/fbe63de6a83fc1e4b6c785756516a526f9223723))
+* **kb:** time the strategies whose cost claims decide a clause ([#26](https://github.com/jejjohnson/geobench/issues/26)) ([8ccbeac](https://github.com/jejjohnson/geobench/commit/8ccbeac1476f962e60a57520debfad13a17e1551))
+* **kb:** time the SVD at five sizes ([#27](https://github.com/jejjohnson/geobench/issues/27)) ([c16202a](https://github.com/jejjohnson/geobench/commit/c16202af10cfb8da9a3747d2b31be113f105f1df))
+* **kb:** time the third batch, and the library strategies in their own environment ([#31](https://github.com/jejjohnson/geobench/issues/31)) ([02fc27a](https://github.com/jejjohnson/geobench/commit/02fc27a6f82de31ddc205952a52ae38f86533eb4))
+* run the scenarios with the GeoStack backend as a dvc stage ([cbe325d](https://github.com/jejjohnson/geobench/commit/cbe325d158d565d4b1c5b98bc2bc419ee3086f3a))
+* run the scenarios with the GeoStack backend as a dvc stage ([236f6d2](https://github.com/jejjohnson/geobench/commit/236f6d2ba7c9f067c03b36aa2879996c1d766bb0))
+* run the scenarios with the GeoStack backend as a dvc stage ([7700848](https://github.com/jejjohnson/geobench/commit/7700848697884eb59ae6e01bcea5e38ad2a6f254))
+* run the scenarios with the GeoStack backend as a dvc stage ([#17](https://github.com/jejjohnson/geobench/issues/17)) ([236f6d2](https://github.com/jejjohnson/geobench/commit/236f6d2ba7c9f067c03b36aa2879996c1d766bb0))
+* run the scenarios with the GeoStack backend as a dvc stage ([#18](https://github.com/jejjohnson/geobench/issues/18)) ([cbe325d](https://github.com/jejjohnson/geobench/commit/cbe325d158d565d4b1c5b98bc2bc419ee3086f3a))
+* write the bench's results through one dvc stage per scenario ([#11](https://github.com/jejjohnson/geobench/issues/11)) ([9898b42](https://github.com/jejjohnson/geobench/commit/9898b42cec6c5cd652fd891162968874e9deaf5f))
+
+
+### Bug Fixes
+
+* **docs:** lock a mystmd that the book theme supports ([#14](https://github.com/jejjohnson/geobench/issues/14)) ([b3014c1](https://github.com/jejjohnson/geobench/commit/b3014c1fcbafbb67c4d825383dda4fb660fea7fc))
+* move the geostack pin to b66c287 and follow its declared selection ([#21](https://github.com/jejjohnson/geobench/issues/21)) ([0e28210](https://github.com/jejjohnson/geobench/commit/0e282102fc2540d63b8dc486cb3daa50a2d20807))
+
+
+### Documentation
+
+* **design:** propose where bench results live ([27222eb](https://github.com/jejjohnson/geobench/commit/27222eb43d7c153fe9c488416c7f11f035101e03))
+* **design:** say what geobench is and how it is organised ([#23](https://github.com/jejjohnson/geobench/issues/23)) ([ea9f0bb](https://github.com/jejjohnson/geobench/commit/ea9f0bb1f7a1e93d5de390d67e8124db13a143fa))
+* **github:** templates, review guidelines and stack-aware CI from research_template ([#7](https://github.com/jejjohnson/geobench/issues/7)) ([b801720](https://github.com/jejjohnson/geobench/commit/b801720413fcd8ec5e1a00d62037117068814744))
+* merge dev into main (bench boundary) ([8cfa062](https://github.com/jejjohnson/geobench/commit/8cfa062d2086c8543e5c75d439ab89e9886b5fa6))
+* state the bench's boundary with the knowledge base ([#19](https://github.com/jejjohnson/geobench/issues/19)) ([b41efad](https://github.com/jejjohnson/geobench/commit/b41efadd6366aa3f627ce2ed7b01f1da7a867082))
+* write the results page's tables from the metrics files ([#12](https://github.com/jejjohnson/geobench/issues/12)) ([aa6b556](https://github.com/jejjohnson/geobench/commit/aa6b5564e046a6f66fc7d32e7369cc563c1e532b))
+
+## Changelog
