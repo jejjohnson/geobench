@@ -152,22 +152,24 @@ What produced it is recorded by what already pins it, so the file carries no com
 | --- | --- |
 | the bench's code and the scenario | `dvc.lock`, which hashes every dep |
 | radtrax, plumax and the other libraries | `pixi.lock`, a dep of the stage |
-| the knowledge base's entries and selection | the `references/geostack` submodule, whose commit is written in `configs/knowledge_base.yaml`, a dep of the stage (DVC does not hash folders inside a submodule reliably) |
+| the knowledge base's entries and selection | the `references/geoknowledge` submodule, whose commit is written in `configs/knowledge_base.yaml`, a dep of the stage (DVC does not hash folders inside a submodule reliably) |
 | the seeds | the scenario file |
 | all of it together | the geobench commit that holds `dvc.lock` and the metrics file |
 
 So one geobench commit is the whole provenance of every number.
 `dvc repro` reruns only the stages whose deps changed, and `dvc metrics diff` shows what moved.
 
-## How geostack reads it
+## How the knowledge base reads it
+
+Since 12 December 2026 the knowledge base lives in [geoknowledge](https://github.com/jejjohnson/geoknowledge), at the root of that repository, and the steps below run there; they first ran in geostack's `knowledge/` folder.
 
 ```text
 geobench, commit c
   results/metrics/kb/permian_point_source_v1.json
         │
-        │ python -m geokb measured --from <geobench checkout>
+        │ python -m geokb evidence --geobench <geobench checkout>
         ▼
-geostack knowledge/evidence/geobench/permian_point_source_v1.json
+geoknowledge evidence/geobench/permian_point_source_v1.json
   {"source": {"repo": "jejjohnson/geobench", "commit": c, "path": …},
    "metrics": {…the file, unchanged…}}
         │
@@ -192,6 +194,8 @@ If a rerun gives other numbers than the hand copies, the copies were wrong and t
 ### 1. How geobench depends on the knowledge base
 
 The runners ask the knowledge base two things: which plan selection chose for a sentence, and the settings and unit factors its entries hold.
+
+A was taken, with geostack as the submodule; when the knowledge base moved to geoknowledge (12 December 2026), the submodule followed it, to `references/geoknowledge`, and geostack stays a submodule for the commits of the GeoStack libraries.
 
 | | A: submodule (proposed) | B: the scenario names its plan | C: as today |
 | --- | --- | --- | --- |
@@ -258,7 +262,7 @@ The numbers the knowledge base had copied by hand came back exactly, because the
 The GeoStack backend runs the same scenarios with radtrax, plumax, kernellib and gaussx doing the steps the knowledge base links them to.
 Its libraries live in a pixi environment of their own, `geostack`, with its own solve group, so the NumPy runs stay light.
 Each library is installed from git at the commit the pinned geostack holds for its submodule: the `dependency-overrides` in `pyproject.toml` are geostack's table of submodule paths written as git sources, and `tests/kb/test_record.py` fails when a commit there and geostack's disagree.
-One geostack commit therefore pins the knowledge base, the selection and the code that runs it.
+One geostack commit therefore pins the code that runs it, and one geoknowledge commit the knowledge base and its selection; `configs/knowledge_base.yaml` holds both.
 
 ```yaml
   kb_geostack:
@@ -287,12 +291,12 @@ The two backends differ on the methane plume because plumax keeps every connecte
 
 ## The boundary with the knowledge base
 
-The knowledge base in geostack is a language: what methods are, what their names hide, when they apply and how they chain; its contents are true by definition, derivation or citation.
+The knowledge base in geoknowledge is a language: what methods are, what their names hide, when they apply and how they chain; its contents are true by definition, derivation or citation.
 The bench is an experiment: it chooses a truth, simulates what an instrument would see, runs the plan the knowledge base selected and scores it; its results are true of the world it built, at that world's realism, and no further.
-geostack's knowledge base design sets the rules from its side, under ["The knowledge base and the bench"](https://github.com/jejjohnson/geostack/blob/main/docs/design/knowledge_base.md); from this side they read:
+geoknowledge's knowledge base design sets the rules from its side, under ["The knowledge base and the bench"](https://github.com/jejjohnson/geoknowledge/blob/main/docs/design/knowledge_base.md); from this side they read:
 
 1. **The bench defines no method.** A step the bench needs and the knowledge base lacks is a gap there (or in a library), filed there, not a function written here.
-2. **The bench never writes into the knowledge base.** It reads the entries and the selection from the `references/geostack` submodule; geostack copies the committed metrics files on its side.
+2. **The bench never writes into the knowledge base.** It reads the entries and the selection from the `references/geoknowledge` submodule; geoknowledge copies the committed metrics files on its side.
 3. **A bench number never overrules a claim on its own.** It enters the knowledge base's encyclopedia as a claim labelled with its scenario and realism; a claim changes when a researcher reviews the evidence.
 4. **The bench keeps its own progress.** What it has tested (scenarios per sentence, rungs of realism climbed, strategies exercised) is this repository's results page, not the knowledge base's board.
 5. **Every result carries its realism.** Today's scenarios sit on the first rung, a referee (a steady Gaussian plume, a linear spectrometer with white noise); the next rungs are an independent model (real scenes with injected plumes, full radiative transfer, puff or LES plumes) and real truth (controlled releases).

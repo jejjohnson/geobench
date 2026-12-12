@@ -21,7 +21,7 @@ from geobench.kb.runners import mapping, methane_flux, plume_detection
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-KNOWLEDGE_BASE = REPOSITORY / "references" / "geostack" / "knowledge" / "kb"
+KNOWLEDGE_BASE = REPOSITORY / "references" / "geoknowledge" / "kb"
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
 PLOTS = REPOSITORY / "results" / "figures" / "kb"

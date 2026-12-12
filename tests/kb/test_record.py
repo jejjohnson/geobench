@@ -99,17 +99,18 @@ def test_committed_metrics_are_flat_and_as_expected(path):
     assert metrics["as_expected"] == metrics["variants"]
 
 
-def test_the_pinned_commit_is_the_submodule_commit():
+@pytest.mark.parametrize("repository", ["geoknowledge", "geostack"])
+def test_the_pinned_commit_is_the_submodule_commit(repository):
     pin_file = REPOSITORY / "configs" / "knowledge_base.yaml"
     pinned = yaml.safe_load(pin_file.read_text())
     # The commit the repository records for the submodule.
     listed = subprocess.run(
-        ["git", "-C", str(REPOSITORY), "ls-tree", "HEAD", "references/geostack"],
+        ["git", "-C", str(REPOSITORY), "ls-tree", "HEAD", f"references/{repository}"],
         capture_output=True,
         text=True,
         check=True,
     ).stdout.split()
-    assert listed[2] == pinned["geostack"]["commit"]
+    assert listed[2] == pinned[repository]["commit"]
 
 
 def test_the_geostack_stage_runs_every_scenario_with_a_geostack_backend():

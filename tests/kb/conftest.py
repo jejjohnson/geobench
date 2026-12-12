@@ -10,7 +10,7 @@ from geobench.kb import knowledge
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-KNOWLEDGE_BASE = REPOSITORY / "references" / "geostack" / "knowledge" / "kb"
+KNOWLEDGE_BASE = REPOSITORY / "references" / "geoknowledge" / "kb"
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
 
 
@@ -18,7 +18,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     if KNOWLEDGE_BASE.is_dir():
         return
     skip = pytest.mark.skip(
-        reason="run git submodule update --init references/geostack"
+        reason="run git submodule update --init references/geoknowledge"
     )
     for item in items:
         if "tests/kb/" in str(item.path):

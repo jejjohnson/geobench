@@ -82,7 +82,8 @@ geobench/
 ├─ results/metrics/
 │  ├─ kb/                          what the knowledge base's runs wrote; geokb reads this path
 │  └─ <suite>/<card>/              card runs, when there are cards
-├─ references/geostack/            the knowledge base, pinned
+├─ references/geoknowledge/        the knowledge base, pinned
+├─ references/geostack/            the GeoStack libraries' commits, pinned
 └─ tests/                          kb/, suites/, and the scorer's import test
 ```
 
