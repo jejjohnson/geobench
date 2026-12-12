@@ -5,7 +5,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
@@ -13,7 +13,7 @@ stages:
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -38,7 +38,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
@@ -46,7 +46,7 @@ stages:
       size: 2491
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -71,7 +71,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
@@ -79,7 +79,7 @@ stages:
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -104,7 +104,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
@@ -112,7 +112,7 @@ stages:
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -138,7 +138,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
@@ -146,7 +146,7 @@ stages:
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -172,7 +172,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
@@ -180,7 +180,7 @@ stages:
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -206,7 +206,7 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: 059b9cba9617cb074b54e5196d628589
+      md5: f8c182d48cd741d03c2f20c301206e40
       size: 646
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
@@ -214,7 +214,7 @@ stages:
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/run_scenario.py
       hash: md5
@@ -243,7 +243,7 @@ stages:
       size: 2812
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/time_costs.py
       hash: md5
@@ -270,12 +270,12 @@ stages:
     outs:
     - path: results/figures/kb/costs/first_batch.csv
       hash: md5
-      md5: 5e2c4f5aa116f4f78842f4dc97729962
-      size: 4358
+      md5: 20bac6881935d25ed28bacebc9161b12
+      size: 4348
     - path: results/metrics/kb/costs/first_batch.json
       hash: md5
-      md5: eeec3c226c53805cf02a4b59d638cb14
-      size: 24343
+      md5: 676ccbef39e610e33b6e752ef83de511
+      size: 24306
   kb_costs@second_batch:
     cmd: python scripts/time_costs.py second_batch
     deps:
@@ -285,7 +285,7 @@ stages:
       size: 3004
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/time_costs.py
       hash: md5
@@ -312,12 +312,12 @@ stages:
     outs:
     - path: results/figures/kb/costs/second_batch.csv
       hash: md5
-      md5: f8211cadfef68bb4522ad2671b44682e
-      size: 5543
+      md5: 12c8bf033ef4ea4a5ec21d7e1ac9c840
+      size: 5536
     - path: results/metrics/kb/costs/second_batch.json
       hash: md5
-      md5: d52160909d8493fe7285078d9e471d63
-      size: 31267
+      md5: 8a024842023e6f535cc81a2638133299
+      size: 31262
   kb_costs@third_batch:
     cmd: python scripts/time_costs.py third_batch
     deps:
@@ -327,7 +327,7 @@ stages:
       size: 2294
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/time_costs.py
       hash: md5
@@ -354,12 +354,12 @@ stages:
     outs:
     - path: results/figures/kb/costs/third_batch.csv
       hash: md5
-      md5: 48d4a69d245e643a14c27b5119a6205e
-      size: 3095
+      md5: b13de47460754a2f2ccee5b1986fe6a9
+      size: 3106
     - path: results/metrics/kb/costs/third_batch.json
       hash: md5
-      md5: 9c8547a1edeec0f7acd960ee82f02cf8
-      size: 17551
+      md5: f46a74b42dffb511bb210fac821f0213
+      size: 17559
   kb_costs_libraries@fourth_batch:
     cmd: pixi run -e libraries python scripts/time_costs.py fourth_batch
     deps:
@@ -369,7 +369,7 @@ stages:
       size: 2303
     - path: pixi.lock
       hash: md5
-      md5: feee839a1930cd7acf49f4388c459f25
+      md5: 68512cb3cc091315165eb80f697163b4
       size: 1089056
     - path: scripts/time_costs.py
       hash: md5
@@ -396,9 +396,9 @@ stages:
     outs:
     - path: results/figures/kb/costs/fourth_batch.csv
       hash: md5
-      md5: 978a6a8dbdbd74b3dae1de73cbcf6275
-      size: 2371
+      md5: afab85fb1c55d82f43aa74a5aa3a2ff0
+      size: 2375
     - path: results/metrics/kb/costs/fourth_batch.json
       hash: md5
-      md5: 6ab0b4d0e4a9283fe6b0e01c711ab534
-      size: 13636
+      md5: b87741a6ae42ebb297bbde309e4e581f
+      size: 13647
