@@ -1,208 +1,123 @@
-# GeoBench
+<h1 align="center">GeoBench</h1>
 
-[![CI](https://github.com/jejjohnson/geobench/actions/workflows/ci.yml/badge.svg)](https://github.com/jejjohnson/geobench/actions/workflows/ci.yml)
-[![Docs](https://github.com/jejjohnson/geobench/actions/workflows/pages.yml/badge.svg)](https://jejjohnson.github.io/geobench)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![Pixi](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json)](https://pixi.sh)
-[![DVC](https://img.shields.io/badge/data%20versioned%20with-DVC-945DD6)](https://dvc.org)
+<p align="center">
+  <a href="https://github.com/jejjohnson/geobench/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jejjohnson/geobench/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://jejjohnson.github.io/geobench"><img alt="Docs" src="https://github.com/jejjohnson/geobench/actions/workflows/pages.yml/badge.svg"></a>
+  <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue">
+  <a href="https://pixi.sh"><img alt="Pixi" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json"></a>
+  <a href="https://dvc.org"><img alt="DVC" src="https://img.shields.io/badge/data%20versioned%20with-DVC-945DD6"></a>
+  <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
+</p>
 
-> Scenarios with a known truth, and runners that put geoscience methods to them and score them. Made from [research_template](https://github.com/jejjohnson/research_template).
+<p align="center">
+  <a href="https://jejjohnson.github.io/geobench/"><b>Docs</b></a> ·
+  <a href="docs/kb/results.md"><b>Results</b></a> ·
+  <a href="docs/design/structure.md"><b>Design</b></a> ·
+  <a href="https://github.com/jejjohnson/geostack"><b>GeoStack</b></a> ·
+  <a href="https://github.com/jejjohnson/geoknowledge"><b>GeoKnowledge</b></a>
+</p>
 
-Its first bench runs the plans that the GeoStack knowledge base (in [geoknowledge](https://github.com/jejjohnson/geoknowledge), `kb/`) selects: a methane flux from a simulated plume, plume detection over many scenes, and maps of sea level and of a methane column. The design of where its results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
+**Methods put to worlds whose truth we know.**
 
-## Features
+[GeoStack](https://github.com/jejjohnson/geostack) is a set of JAX libraries for geophysical modelling, inference and data assimilation, and [GeoKnowledge](https://github.com/jejjohnson/geoknowledge) holds a knowledge base that, given a problem, chooses which of those methods to run.
+GeoBench is where the choice is tested.
+It builds a world with a known truth, simulates what an instrument sees of it, runs the plan the knowledge base selected on those observations and scores the answer against the truth, so a method's claimed error becomes a measured one.
+The results go back to GeoKnowledge, which shows them beside the plans it selects.
 
-- 🐍 **Python 3.12+** with modern type annotations
-- 📦 **[Pixi](https://pixi.sh)** for reproducible conda-forge environments across platforms
-- 📊 **[DVC](https://dvc.org)** for data versioning and ML pipeline management
-- ⚙️ **[Hydra](https://hydra.cc)** + **[hydra-zen](https://mit-ll-responsible-ai.github.io/hydra-zen/)** for type-safe configuration management
-- 📓 **[JupyterLab](https://jupyterlab.readthedocs.io)** with LSP, Git integration, and MyST rendering
-- 📝 **[Jupytext](https://jupytext.readthedocs.io)** — notebooks stored as diff-friendly `.py` files, convert to `.ipynb` on demand
-- 🌊 **[Marimo](https://marimo.io)** reactive notebook environment
-- 📚 **[MyST-MD](https://mystmd.org)** for publication-quality documentation
-- 🔍 **[Ruff](https://docs.astral.sh/ruff/)** for fast linting and formatting
-- 🔒 **Pre-commit hooks** for code quality enforcement
-- 🚀 **16 GitHub Actions workflows** for CI/CD, reproducibility, and automation
-- 🖥️ **Cross-platform** support (Linux x86-64, macOS ARM64)
-- 📝 **[CITATION.cff](https://citation-file-format.github.io/)** for academic citations
-- 🔬 **Hydra multirun** sweeps for hyperparameter optimization
-- 🤖 **Agent-ready**: [`AGENTS.md`](AGENTS.md) holds the rules every coding agent follows (with the example-specific passages marked for rewriting), [`CODE_REVIEW.md`](CODE_REVIEW.md) the review checklist, [`docs/api/capabilities.md`](docs/api/capabilities.md) indexes every public name in the package (`pixi run capabilities`), and `.claude/` holds step-by-step skills (adopt the template, add an experiment / dataset / model / notebook, reproduce and write up results) and two read-only reviewers
-- ✍️ **House style**: the agent files follow the maintainer's personal skills in [jejagents](https://github.com/jejjohnson/jejagents) (`python-style`, `eman-style-math`, `code-sketch`, `eman-prose-tech`, `report`, `gh-issue`); "House style" and "Personal skills" in `AGENTS.md` carry their essentials, so an agent without them installed follows the same rules
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/geobench_overview/geobench_overview-dark.png">
+    <img alt="One scenario of the bench: a point source of 500 kg/h made by a Gaussian plume referee, observed by a simulated 50-channel spectrometer, run through the plan the knowledge base selected and scored against the true rate; a chart of the error in the source rate for its seven variants on the NumPy and GeoStack backends, against a 25 % tolerance band, every variant as expected; and where the numbers go: a committed metrics file, read back by GeoKnowledge as -18 % to -6 % over 8 seeds, pinned to the commits of geoknowledge and geostack" src="docs/images/readme/geobench_overview/geobench_overview-light.png" width="100%">
+  </picture>
+</p>
 
-## Project Structure
+## How a scenario works
 
-```
-geobench/
-├── .github/workflows/      # GitHub Actions workflows
-├── configs/scenarios/      # the scenarios: a truth, what the solver sees, variants
-├── references/geoknowledge/ # geoknowledge as a pinned submodule (the knowledge base)
-├── references/geostack/    # geostack as a pinned submodule (the GeoStack libraries' commits)
-├── src/geobench/
-│   ├── core/               # what a result is
-│   ├── worlds/
-│   │   ├── referees/       # the truth: a Gaussian plume, a random field
-│   │   └── observers/      # what an instrument sees: spectrometer, tracks, soundings
-│   └── kb/                 # the knowledge base as a user of the bench
-│       ├── knowledge.py    # reads the knowledge base and the scenarios
-│       ├── runners/        # methane_flux, plume_detection, mapping
-│       └── backends/       # the steps of each plan: numpy/, geostack/
-├── data/, results/         # DVC-managed data and outputs
-├── docs/                   # MyST documentation
-├── notebooks/, marimo_notebooks/
-├── scripts/                # entry points
-└── tests/                  # tests/kb/ holds the bench's tests
-```
+Take the methane flux of a point source.
+The scenario [`permian_point_source_v1.yaml`](configs/scenarios/permian_point_source_v1.yaml) sets the truth (a steady 500 kg/h plume in a 3 m/s wind, on 200 × 200 cells of 30 m), what the solver may see (a 50-channel scene with 40 ppm m of retrieval noise, the unit absorption spectrum and a wind estimate) and the tolerance it is held to (25 % on the rate).
+The plume is our own NumPy referee, written apart from plumax on purpose, since a truth made by the code under test would score nothing but the code agreeing with itself.
 
-## Quick Start
+Every scenario comes with variants, each of which names what it tests and whether the plan should pass.
+Here a wind estimate 30 % low and a cloud over one side of the plume should fail, and both do; a wind estimate 10 % high, air 15 K colder than the conversion assumes and a cloud over the downwind half should pass, and they do.
+The wind estimate 30 % high passes too, but only because two errors cancel (the mask biases the flux low and the high wind pushes it back up), and the scenario says so rather than counting it as accuracy.
 
-### Prerequisites
+The same seven variants run on two backends: the steps as the knowledge base writes them, in NumPy, and the same steps by the GeoStack libraries (radtrax's matched filter, plumax's units, mask and flux).
+The two agree on every verdict, and the baseline errors are −17.7 % and −11.7 %.
+Across eight noise seeds the cross-sectional flux lands between −18 % and −6 %, and that range is what GeoKnowledge shows beside the plan.
 
-Install [Pixi](https://pixi.sh):
+## The scenarios
 
-```bash
-curl -fsSL https://pixi.sh/install.sh | bash
-```
+| The world and the question | Application | Variants | Backends |
+| --- | --- | --- | --- |
+| [A steady point source of known rate, seen by a simulated imaging spectrometer](configs/scenarios/permian_point_source_v1.yaml) | methane | 7 | NumPy, GeoStack |
+| [Scenes with no source, and scenes with a steady point source of known rate](configs/scenarios/empty_and_leaking_scenes_v1.yaml) | methane | 5 | NumPy |
+| [Overpasses of sources of known rate in a known wind, and the detection curve fitted to them](configs/scenarios/detection_curve_from_overpasses_v1.yaml) | methane | 2 | NumPy |
+| [A facility on during some overpasses, seen only when detected, and the interval for its mean rate](configs/scenarios/annual_emissions_from_overpasses_v1.yaml) | methane | 2 | NumPyro |
+| [A Gaussian random field of methane column, sampled by the scattered soundings of three overpasses](configs/scenarios/basin_xch4_field_v1.yaml) | methane | 5 | NumPy, GeoStack |
+| [Two plume tests on the same labelled scenes, half with a faint source, compared study by study](configs/scenarios/paired_detector_comparison_v1.yaml) | geo apps | 3 | NumPy |
+| [A Gaussian random field sampled along the tracks of four simulated altimeters, at one instant](configs/scenarios/gulf_stream_like_field_v1.yaml) | ocean | 5 | NumPy, GeoStack |
+| [Sea level maps of a Matérn field, and the geostrophic currents and errors derived from them](configs/scenarios/geostrophic_currents_from_a_map_v1.yaml) | ocean | 3 | NumPy |
+| [A month of temperature maps of a few modes under clouds, and the error of their fill](configs/scenarios/sst_cloud_gaps_v1.yaml) | ocean | 2 | NumPy |
+| [Maps of propagating, decaying modes, a year of ten-day hindcasts, and their verdict against persistence](configs/scenarios/sla_forecast_v1.yaml) | ocean | 3 | NumPy |
+| [Records of the hottest day a year from a known GEV that warms, and the interval for the probability ratio](configs/scenarios/heatwave_attribution_v1.yaml) | extremes | 2 | NumPyro |
 
-### Installation
+All eleven sit at the first rungs of realism: a referee makes the truth, or (for the two mapping scenarios) a random field whose covariance the method is given exactly.
+Every one of the 39 variants behaves as its scenario expects, and `tests/kb/` fails if one stops doing so.
+The results, variant by variant, are on [the results page](docs/kb/results.md).
+
+Besides the scenarios, four cost batches time 43 strategies of the knowledge base at the sizes its clauses ask for ([`configs/costs/`](configs/costs/)), each in rounds minutes apart with the machine's arithmetic rate measured beside it, and GeoKnowledge fits the constants of its cost formulas to them.
+
+## Every number is pinned
+
+The bench reads the knowledge base from the `references/geoknowledge` submodule and runs the GeoStack libraries at the commits the `references/geostack` submodule pins, both recorded in [`configs/knowledge_base.yaml`](configs/knowledge_base.yaml).
+Each scenario is a DVC stage that writes `results/metrics/kb/<scenario>.json`, committed with `dvc.lock`, so one commit says which scenario, which knowledge base and which libraries made every number.
+GeoKnowledge copies those files into its `evidence/geobench/` with the commit they came from.
+
+## Running it
 
 ```bash
 git clone --recurse-submodules https://github.com/jejjohnson/geobench
 cd geobench
 pixi install
+pixi run bench permian_point_source_v1       # one scenario, by hand
+pixi run dvc repro                           # every scenario and cost batch, as DVC stages
+pixi run dvc metrics show                    # what each one measured
+pixi run results-tables                      # rewrite the results page's tables from the metrics
+pixi run check                               # lint, format, types and the tests
 ```
 
-### Run the bench
+The GeoStack backend needs the libraries, which only the `geostack` environment installs (`pixi run -e geostack …`); the NumPyro plans run in the `libraries` environment.
 
-```bash
-pixi run dvc repro                          # every scenario, as a DVC stage
-pixi run bench permian_point_source_v1      # one scenario, by hand
-pixi run dvc metrics show                   # what each scenario measured
+## Layout
+
+```text
+src/geobench/
+  core/              what a run writes (record.py) and what a call costs (timing.py)
+  worlds/
+    referees/        the truth: a Gaussian plume, random fields, linear systems
+    observers/       what an instrument sees: a spectrometer, altimeter tracks, soundings
+  kb/                the knowledge base as the bench's first user
+    knowledge.py     the only module that reads the knowledge base
+    runners/         one per kind of sentence: run every variant, score it
+    backends/        the steps of each plan: numpy/, geostack/, libraries/
+configs/scenarios/   the scenarios: a truth, what the solver sees, the variants
+configs/costs/       the cost batches
+references/          geoknowledge and geostack, as pinned submodules
+results/metrics/kb/  the committed metrics, one file per scenario and batch
+docs/                the site: design, results, notes
 ```
 
-Each run writes `results/metrics/kb/<scenario>.json`, committed with `dvc.lock`, so one commit says which code, which scenario, which knowledge base and which libraries produced every number.
+## Limits
 
-## Environments
+- No scenario yet has a truth from another model or from the real world; the rungs above the referee (a fraternal twin, a controlled release) are designed and not built.
+- Only three scenarios have a GeoStack backend; the rest run the knowledge base's notation in NumPy or NumPyro.
+- The cards and suites of the [design](docs/design/structure.md) wait for their first file.
 
-| Environment | Features | Use Case |
-|-------------|----------|----------|
-| `default` | dev | Testing, linting, running the bench |
-| `docs` | docs | Building MyST documentation |
-| `jupyterlab` | dev + jupyterlab | Interactive notebooks |
-| `marimo` | dev + marimo | Reactive notebooks |
+## Working on it
 
-```bash
-# Activate specific environment
-pixi run -e jupyterlab lab
-pixi run -e marimo marimo-edit
-pixi run -e docs docs-build
-```
+The rules for every agent and contributor are in [AGENTS.md](AGENTS.md); the design is [docs/design/structure.md](docs/design/structure.md), and where results live is [docs/design/bench_results.md](docs/design/bench_results.md).
 
-## Scenarios
-
-A scenario is a YAML file in `configs/scenarios/`: the sentence of the knowledge base it tests, a truth made by a referee, what the solver may see, and variants that each say what they test and whether the plan should pass. Scenarios are read whole by a runner and are not Hydra configs, since nothing in them is swept.
-
-## Experiment Tracking
-
-This template uses [DVC](https://dvc.org) for data and experiment tracking.
-
-```bash
-# Add data to DVC
-dvc add data/raw/dataset.csv
-
-# Run the full pipeline
-dvc repro
-
-# Check pipeline status
-dvc status
-
-# View pipeline DAG
-dvc dag
-
-# Compare metrics across experiments
-dvc metrics diff
-```
-
-The DVC pipeline is defined in `dvc.yaml`: one stage per scenario of the bench.
-
-## Documentation
-
-Documentation is built with [MyST-MD](https://mystmd.org) using the book theme.
-
-```bash
-# Serve locally with live reload
-pixi run -e docs docs-serve
-
-# Build static HTML
-pixi run -e docs docs-build
-```
-
-Docs are automatically deployed to GitHub Pages on every push to `main`.
-
-## Notebook Environments
-
-Notebooks are stored as [Jupytext](https://jupytext.readthedocs.io) percent-format
-`.py` scripts — not `.ipynb` files. This keeps the repository clean, diff-friendly,
-and free of committed cell outputs. Generated `.ipynb` files are gitignored.
-
-### Converting to .ipynb
-
-```bash
-# Convert all notebooks/ scripts to .ipynb
-pixi run notebooks-to-ipynb
-
-# Convert a single file
-pixi run jupytext --to notebook notebooks/01_eda.py
-
-# Keep .py and .ipynb in sync while editing (paired mode)
-pixi run -e jupyterlab jupytext --set-formats py:percent,ipynb notebooks/01_eda.py
-```
-
-### JupyterLab
-
-Full-featured JupyterLab with LSP, Git integration, MyST rendering, and spell checking:
-
-```bash
-pixi run -e jupyterlab lab
-```
-
-### Marimo
-
-Reactive, reproducible notebooks in pure Python:
-
-```bash
-pixi run -e marimo marimo-edit
-```
-
-Marimo notebooks in `marimo_notebooks/` are also stored as `.py` files,
-making them diff-friendly and importable as regular Python modules.
-
-## CI/CD Workflows
-
-| Workflow | Trigger | Description |
-|----------|---------|-------------|
-| `ci.yml` | push/PR | pytest on ubuntu + macos; on a stack of PRs, only at its bottom and top |
-| `lint.yml` | push/PR | Ruff linting |
-| `typecheck.yml` | push/PR | ty type checking |
-| `pages.yml` | push to main | Build + deploy MyST docs |
-| `dvc-check.yml` | DVC file changes | Validate DVC pipeline |
-| `notebooks.yml` | notebook changes | Validate Jupytext .py notebooks |
-| `reproducibility.yml` | weekly schedule | Full `dvc repro` |
-| `experiment-report.yml` | PR | DVC metrics diff comment |
-| `citation.yml` | CITATION.cff changes | Validate citation file |
-| `pixi-update.yml` | monthly schedule | Update pixi lockfile |
-| `codeql.yml` | push/PR/schedule | Security scanning |
-| `conventional-commits.yml` | PR | Validate PR title |
-| `label-pr.yml` | PR | Auto-label PRs |
-| `pre-commit-autoupdate.yml` | weekly schedule | Update pre-commit hooks |
-| `release-please.yml` | push to main | Open release PRs, tag releases, update `CHANGELOG.md` and versions |
-| `add-to-project.yml` | issue opened | Add the issue to a GitHub Project (off until `PROJECT_NUMBER` is set) |
-
-## Academic
-
-### Citation
-
-If you use this project, please cite it using the metadata in `CITATION.cff`:
+## Citation
 
 ```bibtex
 @software{johnson2026geobench,
@@ -212,21 +127,3 @@ If you use this project, please cite it using the metadata in `CITATION.cff`:
   url    = {https://github.com/jejjohnson/geobench},
 }
 ```
-
-### References
-
-Add BibTeX references to `references.bib`. They are automatically available
-in MyST documentation and Jupyter notebooks with the `jupyterlab-myst` extension.
-
-### Zenodo
-
-Connect your GitHub repository to [Zenodo](https://zenodo.org) for automatic
-DOI assignment on releases.
-
-## Acknowledgments
-
-This template was inspired by:
-- [jejjohnson/pypackage_template](https://github.com/jejjohnson/pypackage_template) — library-focused Python package template
-- [DrivenData Cookiecutter Data Science](https://drivendata.github.io/cookiecutter-data-science/)
-- [Hydra documentation](https://hydra.cc/docs/intro/)
-- [DVC documentation](https://dvc.org/doc)
