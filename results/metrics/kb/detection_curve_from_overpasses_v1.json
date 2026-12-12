@@ -1,0 +1,20 @@
+{
+  "baseline.passed": 1.0,
+  "baseline.as_expected": 1.0,
+  "baseline.curve_error": 0.078782963623,
+  "baseline.overpasses": 300.0,
+  "only_strong_sources.passed": 0.0,
+  "only_strong_sources.as_expected": 1.0,
+  "only_strong_sources.curve_error": 1.0,
+  "only_strong_sources.overpasses": 300.0,
+  "variants": 2.0,
+  "as_expected": 2.0,
+  "measure.logistic_regression.curve_error.min": 0.071361352378,
+  "measure.logistic_regression.curve_error.max": 0.171902477076,
+  "measure.logistic_regression.curve_error.mean": 0.12404167605109999,
+  "measure.logistic_regression.curve_error.count": 10.0,
+  "measure.binned_detection_fraction.curve_error.min": 0.289225352113,
+  "measure.binned_detection_fraction.curve_error.max": 0.495909090909,
+  "measure.binned_detection_fraction.curve_error.mean": 0.3855409078463,
+  "measure.binned_detection_fraction.curve_error.count": 10.0
+}

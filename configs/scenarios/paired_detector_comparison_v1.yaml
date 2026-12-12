@@ -1,0 +1,83 @@
+# A bench scenario for a test between two methods: two plume tests run on the same
+# labelled scenes, and how often a test of the pairs says the new one is right more
+# often. All numbers are illustrative.
+id: paired_detector_comparison_v1
+layer: domain
+part: scenario
+runner: detector_comparison
+sentence: compare_two_detectors
+# The card this scenario is scored for (docs/design/structure.md).
+card: atm.ch4.comparison
+parse: paired_test
+realism: referee
+summary: Two plume tests on the same labelled scenes, half with a faint source, compared study by study.
+
+# The world of empty_and_leaking_scenes_v1.
+truth:
+  referee: gaussian_plume
+  wind_speed_m_per_s: 3.0
+  air_temperature_K: 288.15
+  air_pressure_Pa: 101325.0
+
+grid:
+  along: 100
+  cross: 100
+  cell_size_m: 30.0
+  source_along: 20
+
+observations:
+  generator: linear_spectrometer
+  channels: 20
+  retrieval_noise_ppm_m: 40.0
+  brightness_variation: 0.05
+
+# The new test groups excess cells, the old one looks at the peak: the detection scenario
+# measured the groups seeing fainter sources.
+detectors:
+  new: connected_excess_test
+  old: peak_exceedance_test
+
+# Scenes simulated once, half with a source of a rate log-uniform in the range and half
+# empty; scene k uses the seed seed + k, its second retrieval rerun_seed + k.
+pool:
+  scenes: 1200
+  rate_kg_per_h: [20.0, 80.0]
+  seed: 0
+  rerun_seed: 500000
+
+# Each study draws the sentence's number of scenes (S) from the pool.
+studies:
+  count: 200
+  seed: 1
+
+visible_to_solver: [detector_scores]
+
+# What the knowledge base's exercised_in pointers read: each test's share of studies
+# saying "better" when the new test is better (its power) and when the two are equally
+# good (its false rate), at the sentence's number of scenes.
+measure:
+  strategies: [mcnemar_test, two_proportion_z_test]
+
+variants:
+  - id: new_is_better
+    label: "groups against the peak"
+    comparison: new_against_old
+    better_rate_at_least: 0.8
+    expect: pass
+    tests: sentence/compare_two_detectors
+  # The same test on two retrievals of each scene: equally good, so "better" is wrong.
+  # The sentence allows at most 5 % of such studies.
+  - id: equally_good
+    label: "groups against themselves, rerun"
+    comparison: new_against_its_rerun
+    better_rate_at_most: 0.05
+    expect: pass
+    tests: principle/paired_comparison
+  # Forty labelled scenes leave too few disagreements to see the difference.
+  - id: forty_labelled_scenes
+    label: "groups against the peak, 40 scenes"
+    comparison: new_against_old
+    scenes: 40
+    better_rate_at_least: 0.8
+    expect: fail
+    tests: principle/sampling_adequacy

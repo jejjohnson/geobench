@@ -105,6 +105,78 @@ The runner and the scores are those of the sea level scenario.
 
 The pattern is the one the sea level scenario showed: a wrong covariance barely changes the map and ruins its error bars.
 
+## 5. Fitting a detection curve
+
+A year of 300 overpasses of sources from 10 to 200 kg h⁻¹, in winds from 2 to 8 m s⁻¹, each decided by the group test the detection sentence chose.
+The referee's curve is the share of 200 scenes it detects at each of ten rates over wind, in a 4 m s⁻¹ wind: in this plume the column scales with the rate over the wind, so one wind gives the curve every wind shares.
+A variant passes when the fitted curve is nowhere more than 0.2 from the referee's.
+
+<!-- table: detection_curve_from_overpasses_v1 fit -->
+| Variant | Largest gap to the curve | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- |
+| a year of sources from 10 to 200 kg/h | 0.08 | pass | pass | the sentence |
+| only sources from 150 to 600 kg/h | 1.00 | fail | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+Over ten more years of overpasses, the gap of each curve the clause could fit:
+
+<!-- table: detection_curve_from_overpasses_v1 fits -->
+| Strategy | Smallest gap | Mean gap | Largest gap |
+| --- | --- | --- | --- |
+| `logistic_regression` | 0.07 | 0.12 | 0.17 |
+| `binned_detection_fraction` | 0.29 | 0.39 | 0.50 |
+<!-- end table -->
+
+What the numbers say:
+
+- **A year that never samples the rise of the curve has no curve.** Every overpass of a source from 150 kg h⁻¹ was detected, so the logistic fit has no finite maximum, and the gap is scored as 1, the largest a gap between two probabilities can be.
+- **The binned curve is three times further off than the logistic one.** Ten equal bins over rates over wind from about 1 to 100 put the whole rise of the curve in one or two bins. The clause rules it out for this sentence anyway: it needs a well-sampled year, and the sentence declares that a year is not.
+
+## 6. Comparing two detectors
+
+The group test against the peak test, on the same scenes: 1200 scenes simulated once, half of them with a source from 20 to 80 kg h⁻¹, and 200 studies that each draw the sentence's 400 labelled scenes from them.
+Two equally good detectors are the group test against itself run on a second retrieval of each scene, with independent noise.
+
+<!-- table: paired_detector_comparison_v1 comparison -->
+| Variant | Studies saying better | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- |
+| groups against the peak | 98 % | pass | pass | the sentence |
+| groups against themselves, rerun | 2 % | pass | pass | principle `paired_comparison` |
+| groups against the peak, 40 scenes | 4 % | fail | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+Each test the clause could run, on the same studies:
+
+<!-- table: paired_detector_comparison_v1 tests -->
+| Strategy | Says better when it is | Says better when equal |
+| --- | --- | --- |
+| `mcnemar_test` | 98 % | 2 % |
+| `two_proportion_z_test` | 69 % | 0 % |
+<!-- end table -->
+
+What the numbers say:
+
+- **The paired test finds the better detector, and does not invent one.** It says the group test is better in 98 % of studies, and says so of two equally good tests in 2 %, within the 5 % the sentence allows.
+- **Ignoring the pairs costs a third of the studies.** The unpaired test treats the two columns of answers as independent samples, so the scenes both tests get right or both get wrong count as noise, and it finds the difference in 69 % of studies. The clause rules it out for this sentence, which declares its scenes paired.
+- **Forty labelled scenes are too few.** The difference rests on the scenes where the two tests disagree, and forty scenes hold too few of them.
+
+## 7. Estimating a year's emissions
+
+A facility emitting during 60 % of its 50 overpasses a year, at a lognormal rate with a median of 60 kg h⁻¹ while on, seen only when the group test detects its plume; its true mean rate is 46 kg h⁻¹.
+The sentence is given the detection curve fitted to the referee's scenes, and the thinned point process gives a 90 % interval for each of 30 simulated years.
+
+<!-- table: annual_emissions_from_overpasses_v1 interval -->
+| Variant | Years held | Median error | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| the curve the referee gives | 97 % | +0.3 % | pass | pass | the sentence |
+| a curve ten times too optimistic | 73 % | −25.3 % | fail | fail | principle `detection_bias` |
+<!-- end table -->
+
+What the numbers say:
+
+- **With the right curve the interval is calibrated.** The 90 % interval held the true mean in 29 of 30 years, and the median is unbiased on average.
+- **An optimistic curve turns missed plumes into a facility switched off.** The median falls by a quarter, and the interval held the truth in 22 of 30 years.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

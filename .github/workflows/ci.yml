@@ -95,8 +95,8 @@ jobs:
   libraries:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    # The cost cases stated with a library (scikit-learn, statsmodels, NumPyro, Optax,
-    # Dask), skipped in the default environment, run here.
+    # The cost cases and the scenarios stated with a library (scikit-learn,
+    # statsmodels, NumPyro, Optax, Dask), skipped in the default environment, run here.
     name: Test (libraries)
     runs-on: ubuntu-latest
     steps:
@@ -109,4 +109,4 @@ jobs:
           environments: libraries
           cache: true
       - name: Run tests
-        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py src/geobench/kb/backends/libraries --doctest-modules
+        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py src/geobench/kb/backends/libraries --doctest-modules
