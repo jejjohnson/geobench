@@ -49,14 +49,39 @@ stages:
     foreach:
       - first_batch
       - second_batch
+      - third_batch
     do:
       cmd: python scripts/time_costs.py ${item}
       deps:
         - scripts/time_costs.py
         - src/geobench/core/timing.py
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy/costs.py
+        # costs.py, and the methane, detection and mapping steps the third batch times
+        - src/geobench/kb/backends/numpy
+        # the library cases, which time_costs.py imports alongside
+        - src/geobench/kb/backends/libraries
         - configs/costs/${item}.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/costs/${item}.json:
+            cache: false
+      plots:
+        - results/figures/kb/costs/${item}.csv
+  # The strategies the knowledge base states with a library, timed the same way in the
+  # libraries environment.
+  kb_costs_libraries:
+    foreach:
+      - fourth_batch
+    do:
+      cmd: pixi run -e libraries python scripts/time_costs.py ${item}
+      deps:
+        - scripts/time_costs.py
+        - src/geobench/core/timing.py
+        - src/geobench/core/record.py
+        - src/geobench/kb/backends/numpy
+        - src/geobench/kb/backends/libraries
+        - configs/costs/${item}.yaml
+        # the library versions, locked here
         - pixi.lock
       metrics:
         - results/metrics/kb/costs/${item}.json:

@@ -191,6 +191,14 @@ affine = "*"
 # plumax does not declare (jejjohnson/plumax).
 array-api-compat = "*"
 
+[tool.pixi.feature.libraries.dependencies]
+# The libraries whose notation the fourth cost batch times (configs/costs/fourth_batch.yaml)
+scikit-learn = ">=1.4"
+statsmodels = ">=0.14"
+dask = ">=2024.1"
+numpyro = ">=0.15"
+optax = ">=0.2"
+
 [tool.pixi.feature.jupyterlab.dependencies]
 jupyterlab = ">=4"
 ipykernel = ">=6.29"
@@ -225,6 +233,8 @@ jupyterlab = { features = ["dev", "jupyterlab"], solve-group = "default" }
 marimo = { features = ["dev", "marimo"], solve-group = "default" }
 # The bench with the GeoStack backend: its own solve, since the stack pins JAX and more.
 geostack = { features = ["dev", "geostack"], solve-group = "geostack" }
+# The fourth cost batch: scikit-learn, statsmodels, Dask, NumPyro and Optax (and JAX).
+libraries = { features = ["dev", "libraries"], solve-group = "libraries" }
 
 # --- Developer loop ----------------------------------------------------------
 

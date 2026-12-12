@@ -9,7 +9,11 @@ import pytest
 import yaml
 
 from geobench.core import timing
-from geobench.kb.backends.numpy.costs import CASES
+from geobench.kb.backends.libraries.costs import LIBRARY_CASES, REQUIRES
+from geobench.kb.backends.numpy.costs import CASES as NUMPY_CASES
+
+
+CASES = {**NUMPY_CASES, **LIBRARY_CASES}
 
 
 BATCHES = Path(__file__).resolve().parents[2] / "configs" / "costs"
@@ -57,6 +61,9 @@ def test_timed_scores_are_flat_and_numbered():
     ],
 )
 def test_every_timed_strategy_gives_the_right_answer(batch, strategy):
+    # a library's strategy runs in the libraries environment, and skips elsewhere
+    if strategy in REQUIRES:
+        pytest.importorskip(REQUIRES[strategy])
     settings = yaml.safe_load((BATCHES / f"{batch}.yaml").read_text())
     case = CASES[strategy]
     inputs = case.inputs(

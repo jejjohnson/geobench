@@ -1,0 +1,55 @@
+name: Pixi lock
+
+# Regenerate pixi.lock and the capability index on a feature branch whose pixi
+# manifest changed, and commit them back, for sessions where conda-forge's PyPI
+# mapping cannot be reached. Pushes made with GITHUB_TOKEN do not start other
+# workflows, so this job runs the fast tests itself after committing; push again (or
+# re-run the PR's checks) once it has.
+
+on:
+  push:
+    branches-ignore: [main, dev]
+    paths:
+      - pyproject.toml
+      - scripts/capabilities.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pixi-lock-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lock:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          # geoknowledge is installed from its submodule, so the lock needs it
+          submodules: true
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+          run-install: false
+          cache: false
+      - name: Lock
+        run: pixi lock
+      - name: Regenerate the capability index
+        run: pixi run capabilities
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pixi.lock docs/api/capabilities.md
+          if git diff --cached --quiet; then
+            echo "pixi.lock and the index are current"
+          else
+            git commit -m "chore: regenerate pixi.lock and the capability index"
+            git push
+          fi
+      - name: Test
+        run: pixi run test-fast -q

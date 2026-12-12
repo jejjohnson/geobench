@@ -15,7 +15,12 @@ import yaml
 from loguru import logger
 
 from geobench.core import record, timing
-from geobench.kb.backends.numpy.costs import CASES
+from geobench.kb.backends.libraries import costs as library_costs
+from geobench.kb.backends.numpy import costs as numpy_costs
+
+
+# The NumPy cases run in every environment, the library cases in `libraries`.
+CASES = {**numpy_costs.CASES, **library_costs.LIBRARY_CASES}
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent

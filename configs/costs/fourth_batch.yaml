@@ -1,0 +1,37 @@
+# Costs measured on the machine that runs the stage, as in first_batch.yaml: the
+# fourth batch holds the strategies the knowledge base states with a library, run in
+# the libraries environment (scikit-learn, statsmodels, NumPyro, Optax, Dask).
+# NumPyro and Optax run on JAX, whose arrays tracemalloc does not see, so their peak
+# memory is not measured by this batch.
+id: fourth_batch
+summary: Five strategies stated with a library, timed at five sizes each.
+seed: 0
+# A strategy's time is the shortest of this many runs.
+repeats: 5
+# The batch is timed this many times over, minutes apart; a time holds only if its
+# form holds in every round.
+rounds: 3
+# The machine's arithmetic rate, measured before each size: w ← x ⊙ y + z over this
+# many numbers.
+rate:
+  size: 4000000
+  repeats: 7
+# Sizes bracket the sizes the knowledge base's clauses ask for where this machine
+# holds them; a mean over 10¹¹ values or a million steps of descent is beyond a
+# run of minutes, and those sizes are reached by the form, not timed.
+strategies:
+  ball_tree_radius_query:
+    check: {n: 300, m: 200}
+    sizes: [{n: 2000, m: 30000}, {n: 20000, m: 30000}, {n: 2000, m: 300000}, {n: 200000, m: 300000}, {n: 20000, m: 100000}]
+  logistic_regression:
+    check: {n: 4000, p: 3, I: 20}
+    sizes: [{n: 20000, p: 2, I: 10}, {n: 200000, p: 2, I: 10}, {n: 20000, p: 8, I: 10}, {n: 20000, p: 2, I: 50}, {n: 200000, p: 8, I: 50}]
+  posterior_sampling:
+    check: {n: 200, p: 3, K: 200, L: 10}
+    sizes: [{K: 400, L: 10, n: 2000, p: 4}, {K: 400, L: 10, n: 20000, p: 4}, {K: 400, L: 10, n: 2000, p: 32}, {K: 400, L: 40, n: 2000, p: 4}, {K: 800, L: 10, n: 20000, p: 16}]
+  stochastic_gradient_descent:
+    check: {K: 2000, B: 64, p: 3}
+    sizes: [{K: 2000, B: 64, p: 8}, {K: 8000, B: 64, p: 8}, {K: 2000, B: 1024, p: 8}, {K: 2000, B: 64, p: 64}, {K: 8000, B: 1024, p: 64}]
+  distributed_mean:
+    check: {n: 100000, B: 10000}
+    sizes: [{n: 4000000, B: 100000}, {n: 40000000, B: 100000}, {n: 4000000, B: 10000}, {n: 40000000, B: 1000000}, {n: 10000000, B: 100000}]
