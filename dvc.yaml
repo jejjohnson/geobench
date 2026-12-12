@@ -43,6 +43,16 @@ stages:
             cache: false
       plots:
         - results/figures/kb/geostack/${item}.csv
+  # The packages the cost batches run on, read from pixi.lock: the cost stages depend on
+  # this file, so a change of the lock that moves none of them reruns no batch.
+  cost_packages:
+    cmd: python scripts/cost_packages.py
+    deps:
+      - scripts/cost_packages.py
+      - pixi.lock
+    outs:
+      - configs/costs/packages.json:
+          cache: false
   # What each strategy of a batch costs on the machine that runs it, and the machine's
   # arithmetic rate; the knowledge base fits the constants of the forms it cites.
   kb_costs:
@@ -61,7 +71,8 @@ stages:
         # the library cases, which time_costs.py imports alongside
         - src/geobench/kb/backends/libraries
         - configs/costs/${item}.yaml
-        - pixi.lock
+        # the packages the batch runs on, not the whole lock
+        - configs/costs/packages.json
       metrics:
         - results/metrics/kb/costs/${item}.json:
             cache: false
@@ -81,8 +92,8 @@ stages:
         - src/geobench/kb/backends/numpy
         - src/geobench/kb/backends/libraries
         - configs/costs/${item}.yaml
-        # the library versions, locked here
-        - pixi.lock
+        # the library versions, read from the lock
+        - configs/costs/packages.json
       metrics:
         - results/metrics/kb/costs/${item}.json:
             cache: false

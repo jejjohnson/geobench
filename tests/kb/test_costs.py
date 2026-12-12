@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -77,3 +79,32 @@ def test_a_wrong_answer_fails_its_check():
     inputs = case.inputs({"n": 50}, np.random.default_rng(0))
     # the identity order is not descending for random keys
     assert not case.check(inputs, np.arange(50))
+
+
+def _cost_packages_script():
+    script = Path(__file__).resolve().parents[2] / "scripts" / "cost_packages.py"
+    spec = importlib.util.spec_from_file_location("cost_packages", script)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_cost_packages_are_those_the_lock_holds(tmp_path):
+    # the cost stages depend on configs/costs/packages.json, not on pixi.lock, so it
+    # must say what the lock holds (the stage cost_packages writes it)
+    script = _cost_packages_script()
+    committed = json.loads((BATCHES / "packages.json").read_text())
+    if committed["platform"] != script.lock_platform():
+        pytest.skip(f"packages.json was written on {committed['platform']}")
+    out = tmp_path / "packages.json"
+    script.write(out=out)
+    assert json.loads(out.read_text()) == committed
+
+
+def test_a_package_built_from_this_checkout_is_left_out():
+    script = _cost_packages_script()
+    committed = json.loads((BATCHES / "packages.json").read_text())
+    every = committed["default"] + committed["libraries"]
+    assert not [source for source in every if source.startswith(script.LOCAL)]
+    assert not [source for source in every if "geoknowledge" in source]
