@@ -356,7 +356,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zc.lockfile-4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-3.23.1-pyhcf101f3_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
@@ -646,7 +646,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-hed4e4f5_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hbf9d68e_6.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
@@ -975,7 +975,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/yarl-1.23.0-pyh7db6752_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zc.lockfile-4.0-pyhd8ed1ab_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
@@ -1241,7 +1241,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-hed4e4f5_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hbf9d68e_6.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
@@ -1567,7 +1567,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xarray-2026.12.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zc.lockfile-4.1-pyh5ded981_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: git+https://github.com/jejjohnson/argminax?rev=69d0db17d16ca8e4b00330dfa9bcacd6e5e081be#69d0db17d16ca8e4b00330dfa9bcacd6e5e081be
       - pypi: git+https://github.com/jejjohnson/diagnostix?tag=v0.0.12#6bf3c5259bd4af37388d5ced537961134aee670f
       - pypi: git+https://github.com/jejjohnson/functax?rev=10b76c9164f2381fd867fcf5c58bec3c5ae089b3#10b76c9164f2381fd867fcf5c58bec3c5ae089b3
@@ -1878,7 +1878,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: git+https://github.com/jejjohnson/argminax?rev=69d0db17d16ca8e4b00330dfa9bcacd6e5e081be#69d0db17d16ca8e4b00330dfa9bcacd6e5e081be
       - pypi: git+https://github.com/jejjohnson/diagnostix?tag=v0.0.12#6bf3c5259bd4af37388d5ced537961134aee670f
       - pypi: git+https://github.com/jejjohnson/functax?rev=10b76c9164f2381fd867fcf5c58bec3c5ae089b3#10b76c9164f2381fd867fcf5c58bec3c5ae089b3
@@ -2373,7 +2373,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zc.lockfile-4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-3.23.1-pyhcf101f3_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/08/54/b3d575124fa9404ceef40728f205d033fe52cf417a2245c5d108afe728e8/jupyterlab_spellchecker-0.8.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
@@ -2768,7 +2768,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-hed4e4f5_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hbf9d68e_6.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/08/54/b3d575124fa9404ceef40728f205d033fe52cf417a2245c5d108afe728e8/jupyterlab_spellchecker-0.8.4-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
@@ -3201,7 +3201,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zc.lockfile-4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-3.23.1-pyhcf101f3_0.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/d5/81d1403788f072e7d0e2b2fe539a0ae4410f27886ff52df094e5348c99ea/vegafusion-2.0.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
@@ -3572,7 +3572,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-hed4e4f5_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hbf9d68e_6.conda
       - pypi: ./
-      - pypi: ./references/geostack/knowledge
+      - pypi: ./references/geoknowledge
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/10/c3/6a9c678bd2bbaab8a25f339e6cdbdeeb1179ab61dc79e3dddf22eb1088c5/hydra_zen-0.17.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
@@ -19566,17 +19566,15 @@ packages:
   - jaxtyping>=0.2
   - numpy>=1.26
   - scipy>=1.11
-  - geokb @ git+https://github.com/jejjohnson/geostack@b66c287008ea14cff2c4df88d52f73bc1ce0b97c#subdirectory=knowledge
+  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@9555ac21d9fc81e62497e175806a5ce0b498d67e
   requires_python: '>=3.12'
-- pypi: ./references/geostack/knowledge
-  name: geokb
+- pypi: ./references/geoknowledge
+  name: geoknowledge
   requires_dist:
-  - cyclopts
-  - loguru
-  - pyyaml
-  - pytest ; extra == 'dev'
-  - ruff ; extra == 'dev'
-  requires_python: '>=3.11'
+  - cyclopts>=3
+  - loguru>=0.7
+  - pyyaml>=6
+  requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/argminax?rev=69d0db17d16ca8e4b00330dfa9bcacd6e5e081be#69d0db17d16ca8e4b00330dfa9bcacd6e5e081be
   name: argminax
   version: 0.1.1

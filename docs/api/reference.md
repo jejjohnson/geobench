@@ -24,7 +24,7 @@ soundings.make_soundings(overpasses, points_per_overpass, domain_size, rng) -> t
 load(root, scenarios) -> dict
 ```
 
-`root` is the `knowledge/kb` folder of geostack (the submodule at `references/geostack/knowledge/kb`), `scenarios` the folder `configs/scenarios`.
+`root` is the `kb` folder of geoknowledge (the submodule at `references/geoknowledge/kb`), `scenarios` the folder `configs/scenarios`.
 
 ## Runners: `geobench.kb.runners`
 

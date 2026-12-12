@@ -9,7 +9,7 @@
 
 > Scenarios with a known truth, and runners that put geoscience methods to them and score them. Made from [research_template](https://github.com/jejjohnson/research_template).
 
-Its first bench runs the plans that the GeoStack knowledge base (in [geostack](https://github.com/jejjohnson/geostack), `knowledge/`) selects: a methane flux from a simulated plume, plume detection over many scenes, and maps of sea level and of a methane column. The design of where its results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
+Its first bench runs the plans that the GeoStack knowledge base (in [geoknowledge](https://github.com/jejjohnson/geoknowledge), `kb/`) selects: a methane flux from a simulated plume, plume detection over many scenes, and maps of sea level and of a methane column. The design of where its results live is [`docs/design/bench_results.md`](docs/design/bench_results.md).
 
 ## Features
 
@@ -36,7 +36,8 @@ Its first bench runs the plans that the GeoStack knowledge base (in [geostack](h
 geobench/
 ├── .github/workflows/      # GitHub Actions workflows
 ├── configs/scenarios/      # the scenarios: a truth, what the solver sees, variants
-├── references/geostack/    # geostack as a pinned submodule (the knowledge base)
+├── references/geoknowledge/ # geoknowledge as a pinned submodule (the knowledge base)
+├── references/geostack/    # geostack as a pinned submodule (the GeoStack libraries' commits)
 ├── src/geobench/
 │   ├── core/               # what a result is
 │   ├── worlds/

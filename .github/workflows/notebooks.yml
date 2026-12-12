@@ -15,7 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # the knowledge base the bench reads (references/geostack)
+          # the knowledge base the bench reads (references/geoknowledge) and the
+          # GeoStack libraries it pins (references/geostack)
           submodules: true
       - uses: prefix-dev/setup-pixi@v0.8.1
         with:

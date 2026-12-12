@@ -2,3 +2,7 @@
 	path = references/geostack
 	url = https://github.com/jejjohnson/geostack
 	shallow = true
+[submodule "references/geoknowledge"]
+	path = references/geoknowledge
+	url = https://github.com/jejjohnson/geoknowledge
+	shallow = true

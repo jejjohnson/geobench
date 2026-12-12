@@ -15,8 +15,8 @@ def load(root: str | Path, scenarios: str | Path) -> KnowledgeBase:
     """Read the knowledge base and add the scenarios to it.
 
     Args:
-        root: The ``knowledge/kb`` folder of a geostack checkout, such as the
-            submodule at ``references/geostack/knowledge/kb``.
+        root: The ``kb`` folder of a geoknowledge checkout, such as the submodule at
+            ``references/geoknowledge/kb``.
         scenarios: The folder of scenario files, ``configs/scenarios``.
 
     Returns:
@@ -29,7 +29,7 @@ def load(root: str | Path, scenarios: str | Path) -> KnowledgeBase:
         >>> from pathlib import Path
         >>> repository = Path(__file__).resolve().parents[3]
         >>> knowledge_base = load(
-        ...     repository / "references/geostack/knowledge/kb",
+        ...     repository / "references/geoknowledge/kb",
         ...     repository / "configs/scenarios",
         ... )  # doctest: +SKIP
         >>> knowledge_base["permian_point_source_v1"]["part"]  # doctest: +SKIP

@@ -1,7 +1,12 @@
-# The knowledge base the bench runs against: the commit of geostack the
-# references/geostack submodule is pinned to. The bench's DVC stages depend on this
-# file and not on the submodule's folders, which DVC does not hash reliably inside a
-# submodule; tests/kb/test_record.py fails when it and the submodule disagree.
+# What the bench runs against, by commit: the knowledge base (geoknowledge, the
+# references/geoknowledge submodule) and the GeoStack libraries the geostack backend
+# runs (geostack, the references/geostack submodule, whose own submodules pin each
+# library). The bench's DVC stages depend on this file and not on the submodules'
+# folders, which DVC does not hash reliably inside a submodule; tests/kb/test_record.py
+# fails when it and a submodule disagree.
+geoknowledge:
+  repo: jejjohnson/geoknowledge
+  commit: 9555ac21d9fc81e62497e175806a5ce0b498d67e
 geostack:
   repo: jejjohnson/geostack
   commit: b66c287008ea14cff2c4df88d52f73bc1ce0b97c

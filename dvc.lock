@@ -5,24 +5,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
       md5: 08726f15eb38f0008db52178d5d19acf
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
@@ -38,24 +38,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
       hash: md5
       md5: f6fb675b17d862087d78e235255e0ebe
       size: 2491
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
@@ -71,24 +71,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
       md5: 03b3a1f058861d13698d38f9740309d5
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
@@ -104,24 +104,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
       md5: 65ed0578ee2adca2c464214404f3f831
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
@@ -138,24 +138,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/permian_point_source_v1.yaml
       hash: md5
       md5: 08726f15eb38f0008db52178d5d19acf
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
@@ -172,24 +172,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/basin_xch4_field_v1.yaml
       hash: md5
       md5: 65ed0578ee2adca2c464214404f3f831
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
@@ -206,24 +206,24 @@ stages:
     deps:
     - path: configs/knowledge_base.yaml
       hash: md5
-      md5: d67b00450f1957f1ef53add6b7cc879a
-      size: 409
+      md5: 059b9cba9617cb074b54e5196d628589
+      size: 646
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
       md5: 03b3a1f058861d13698d38f9740309d5
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/run_scenario.py
       hash: md5
-      md5: bc03e8bd5a6c4cc80bf9ec6781cf8518
-      size: 5294
+      md5: de4ff03a1f1454fa642e73428b14a678
+      size: 5284
     - path: src/geobench
       hash: md5
-      md5: d86a58bb1a12cab59dc2267e3a13b923.dir
-      size: 106131
+      md5: 6b1eee48e499e0bb233f8ac411508f86.dir
+      size: 106113
       nfiles: 28
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
@@ -243,8 +243,8 @@ stages:
       size: 2661
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/time_costs.py
       hash: md5
       md5: 9c6a7fc19312f79f875a27002a1928a2
@@ -264,12 +264,12 @@ stages:
     outs:
     - path: results/figures/kb/costs/first_batch.csv
       hash: md5
-      md5: c4aa07d81fad5af4cf3c3d63053b05d1
-      size: 4354
+      md5: 160c8e458a022ba22b56d386659109c0
+      size: 4351
     - path: results/metrics/kb/costs/first_batch.json
       hash: md5
-      md5: 2e5f88d59d63595a5c4aa2767268be5d
-      size: 13528
+      md5: b54db4e6319320632da913c91f0ed348
+      size: 13525
   kb_costs@second_batch:
     cmd: python scripts/time_costs.py second_batch
     deps:
@@ -279,8 +279,8 @@ stages:
       size: 2853
     - path: pixi.lock
       hash: md5
-      md5: 506d26cbcb18fd2a9580591eefbc14a8
-      size: 900563
+      md5: 07c0c1b3b4dddfecb62edd3fb22f7462
+      size: 900449
     - path: scripts/time_costs.py
       hash: md5
       md5: 9c6a7fc19312f79f875a27002a1928a2
@@ -300,9 +300,9 @@ stages:
     outs:
     - path: results/figures/kb/costs/second_batch.csv
       hash: md5
-      md5: f6b1e66b1585abf8ac93b6a511687e60
-      size: 5532
+      md5: a352cdb8a06253f8f711a2053672da95
+      size: 5521
     - path: results/metrics/kb/costs/second_batch.json
       hash: md5
-      md5: 2a5a602d67d6a005b015afadfdc749b2
-      size: 17483
+      md5: bc2832634430341a6fc61758d9bedb9b
+      size: 17472

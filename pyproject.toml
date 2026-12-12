@@ -8,9 +8,9 @@ dependencies = [
     "jaxtyping>=0.2",
     "numpy>=1.26",
     "scipy>=1.11",
-    # The knowledge base's tool, at the commit the references/geostack submodule pins;
-    # pixi installs it from the submodule instead (dependency-overrides below).
-    "geokb @ git+https://github.com/jejjohnson/geostack@b66c287008ea14cff2c4df88d52f73bc1ce0b97c#subdirectory=knowledge",
+    # The knowledge base's tool (geokb), at the commit the references/geoknowledge
+    # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@9555ac21d9fc81e62497e175806a5ce0b498d67e",
 ]
 
 [build-system]
@@ -109,10 +109,10 @@ omegaconf = ">=2.3"
 
 [tool.pixi.pypi-options.dependency-overrides]
 # One source for the knowledge base: the submodule the bench's results are pinned to.
-geokb = { path = "references/geostack/knowledge", editable = true }
+geoknowledge = { path = "references/geoknowledge" }
 # The GeoStack libraries, for the geostack environment: each at the commit the pinned
 # geostack's submodule holds (references/geostack/pixi.toml has the same table as paths),
-# so one geostack commit pins the knowledge base and the code that runs it.
+# so one geostack commit pins the code the geostack backend runs.
 # tests/kb/test_record.py fails when a commit here and geostack's disagree.
 georeader-spaceml = { git = "https://github.com/spaceml-org/georeader", rev = "6065dd4311f63cefce7a7a712cca0b3f0f65e89b" }
 pipekit = { git = "https://github.com/jejjohnson/pipekit", rev = "b2f3043b25388484aac58bde956f8eb982ccdf2d", subdirectory = "packages/pipekit" }
