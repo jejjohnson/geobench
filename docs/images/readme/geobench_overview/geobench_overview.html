@@ -14,21 +14,21 @@
 -->
 <style>
   :root {
-    --violet: #7c3aed; --teal: #0d9488; --amber: #f59e0b; --rose: #f43f5e;
-    --np: #8b5cf6; --gs: #14b8a6;
+    --violet: #f59e0b; --teal: #e11d48; --amber: #f59e0b; --rose: #f43f5e; --pass: #0d9488;
+    --np: #f59e0b; --gs: #e11d48;
     --sans: "Inter", "Liberation Sans", system-ui, sans-serif;
     --mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
   }
   .dark {
-    --bg1: #0b1020; --bg2: #111735; --ink: #f1f5f9; --muted: #94a3b8; --faint: #334155;
+    --bg1: #0b1020; --bg2: #1a1220; --ink: #f1f5f9; --muted: #94a3b8; --faint: #334155;
     --card: rgba(255,255,255,0.045); --card-line: rgba(255,255,255,0.10);
-    --glow: 0.55; --wire: #a5b4fc; --band: rgba(20,184,166,0.10); --band-line: rgba(20,184,166,0.45);
+    --glow: 0.55; --wire: #fdba74; --band: rgba(20,184,166,0.10); --band-line: rgba(20,184,166,0.45);
     --grid: rgba(255,255,255,0.07);
   }
   .light {
-    --bg1: #ffffff; --bg2: #f5f3ff; --ink: #0f172a; --muted: #475569; --faint: #cbd5e1;
+    --bg1: #ffffff; --bg2: #fff7ed; --ink: #0f172a; --muted: #475569; --faint: #cbd5e1;
     --card: #ffffff; --card-line: #e2e8f0;
-    --glow: 0.25; --wire: #6366f1; --band: rgba(13,148,136,0.08); --band-line: rgba(13,148,136,0.45);
+    --glow: 0.25; --wire: #ea580c; --band: rgba(13,148,136,0.08); --band-line: rgba(13,148,136,0.45);
     --grid: rgba(15,23,42,0.07);
   }
   * { box-sizing: border-box; }
@@ -37,11 +37,11 @@
     position: relative; width: 1600px; padding: 46px 56px 40px;
     color: var(--ink); border-radius: 28px; overflow: hidden;
     background:
-      radial-gradient(900px 420px at 8% -10%, rgba(124,58,237,0.28), transparent 60%),
-      radial-gradient(800px 420px at 100% 110%, rgba(13,148,136,0.26), transparent 60%),
+      radial-gradient(900px 420px at 8% -10%, rgba(245,158,11,0.24), transparent 60%),
+      radial-gradient(800px 420px at 100% 110%, rgba(225,29,72,0.24), transparent 60%),
       linear-gradient(160deg, var(--bg1), var(--bg2));
   }
-  #diagram.light { border: 1px solid #e9e5f5; }
+  #diagram.light { border: 1px solid #fde6d2; }
   #wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 
   /* --- the scenario --- */
@@ -65,10 +65,10 @@
   .stage .n { font-size: 12px; letter-spacing: .12em; opacity: .82; font-weight: 700; }
   .stage .nm { font-family: var(--mono); font-size: 16px; font-weight: 700; margin-top: 4px; }
   .stage .d { font-size: 13px; opacity: .92; margin-top: 6px; line-height: 1.4; }
-  .s1 { background: linear-gradient(135deg, #7c3aed, #8b5cf6); --rgb: 124,58,237; }
-  .s2 { background: linear-gradient(135deg, #4f46e5, #6366f1); --rgb: 79,70,229; }
-  .s3 { background: linear-gradient(135deg, #0284c7, #0ea5e9); --rgb: 2,132,199; }
-  .s4 { background: linear-gradient(135deg, #0d9488, #14b8a6); --rgb: 13,148,136; }
+  .s1 { background: linear-gradient(135deg, #d97706, #f59e0b); --rgb: 217,119,6; }
+  .s2 { background: linear-gradient(135deg, #ea580c, #f97316); --rgb: 234,88,12; }
+  .s3 { background: linear-gradient(135deg, #e11d48, #f43f5e); --rgb: 225,29,72; }
+  .s4 { background: linear-gradient(135deg, #be123c, #e11d48); --rgb: 190,18,60; }
 
   /* --- the chart --- */
   .chart { margin-top: 30px; border-radius: 20px; padding: 22px 26px 20px; background: var(--card); border: 1px solid var(--card-line); }
@@ -88,7 +88,7 @@
   .bar .val { position: absolute; top: -2px; font-size: 11.5px; font-weight: 600; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
   .row .verdict { display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
   .pill { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-  .pill.pass { color: var(--teal); background: rgba(20,184,166,.14); }
+  .pill.pass { color: var(--pass); background: rgba(20,184,166,.14); }
   .pill.fail { color: var(--rose); background: rgba(244,63,94,.13); }
   .ok { font-size: 12.5px; font-weight: 700; color: #fff; padding: 3px 9px; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--teal)); white-space: nowrap; }
   .plot { position: absolute; top: 0; bottom: 0; left: 250px; right: 210px; pointer-events: none; }
@@ -98,7 +98,7 @@
   .axis { position: relative; margin-left: 250px; margin-right: 210px; height: 22px; margin-top: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .axis span { position: absolute; transform: translateX(-50%); }
   .axis .cap { position: absolute; right: 0; top: 18px; transform: none; font-size: 12px; }
-  .bandlbl { position: absolute; top: -26px; font-size: 12px; font-weight: 600; color: var(--teal); transform: translateX(-50%); white-space: nowrap; }
+  .bandlbl { position: absolute; top: -26px; font-size: 12px; font-weight: 600; color: var(--pass); transform: translateX(-50%); white-space: nowrap; }
 
   /* --- where the numbers go --- */
   .outcome { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; margin-top: 22px; }
@@ -214,7 +214,7 @@
   const svg = document.getElementById("wires");
   const wire = getComputedStyle(document.getElementById("diagram")).getPropertyValue("--wire").trim();
   svg.innerHTML = `<defs>
-    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
     <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${wire}"/></marker>
     <filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
   const rect = (id) => {
