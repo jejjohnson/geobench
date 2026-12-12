@@ -122,7 +122,8 @@ def _sampler(draws: int, steps: int) -> Any:
     # kept, so that a repeat at the same sizes times the sampling and not JAX's
     # compilation of it
     return MCMC(
-        HMC(_regression_model, num_steps=steps),
+        # a fixed L, with no trajectory length, so the step size can still adapt
+        HMC(_regression_model, num_steps=steps, trajectory_length=None),
         num_warmup=draws // 4,
         num_samples=draws,
         progress_bar=False,

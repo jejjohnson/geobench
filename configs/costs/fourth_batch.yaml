@@ -6,8 +6,9 @@
 id: fourth_batch
 summary: Five strategies stated with a library, timed at five sizes each.
 seed: 0
-# A strategy's time is the shortest of this many runs.
-repeats: 5
+# A strategy's time is the shortest of this many runs; three, since a run of the
+# sampler takes seconds.
+repeats: 3
 # The batch is timed this many times over, minutes apart; a time holds only if its
 # form holds in every round.
 rounds: 3
@@ -25,10 +26,12 @@ strategies:
     sizes: [{n: 2000, m: 30000}, {n: 20000, m: 30000}, {n: 2000, m: 300000}, {n: 200000, m: 300000}, {n: 20000, m: 100000}]
   logistic_regression:
     check: {n: 4000, p: 3, I: 20}
-    sizes: [{n: 20000, p: 2, I: 10}, {n: 200000, p: 2, I: 10}, {n: 20000, p: 8, I: 10}, {n: 20000, p: 2, I: 50}, {n: 200000, p: 8, I: 50}]
+    sizes: [{n: 20000, p: 2, I: 10}, {n: 200000, p: 2, I: 10}, {n: 20000, p: 8, I: 10}, {n: 20000, p: 32, I: 10}, {n: 20000, p: 2, I: 50}, {n: 100000, p: 32, I: 20}]
   posterior_sampling:
     check: {n: 200, p: 3, K: 200, L: 10}
-    sizes: [{K: 400, L: 10, n: 2000, p: 4}, {K: 400, L: 10, n: 20000, p: 4}, {K: 400, L: 10, n: 2000, p: 32}, {K: 400, L: 40, n: 2000, p: 4}, {K: 800, L: 10, n: 20000, p: 16}]
+    # data of 2.5 MB and more, past this machine's cache as the clauses' data are, and
+    # 10⁴ leapfrog steps and more, so the steps outweigh what a run costs once
+    sizes: [{K: 250, L: 40, n: 40000, p: 16}, {K: 250, L: 40, n: 80000, p: 16}, {K: 250, L: 80, n: 40000, p: 16}, {K: 500, L: 40, n: 40000, p: 16}, {K: 250, L: 40, n: 40000, p: 64}]
   stochastic_gradient_descent:
     check: {K: 2000, B: 64, p: 3}
     sizes: [{K: 2000, B: 64, p: 8}, {K: 8000, B: 64, p: 8}, {K: 2000, B: 1024, p: 8}, {K: 2000, B: 64, p: 64}, {K: 8000, B: 1024, p: 64}]
