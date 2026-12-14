@@ -20,7 +20,7 @@ jobs:
     # a build that hangs fails here instead of after six hours
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # the knowledge base the bench reads (references/geoknowledge) and the
           # GeoStack libraries it pins (references/geostack)
@@ -33,7 +33,7 @@ jobs:
       - name: Build docs
         run: pixi run -e docs docs-build
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
 
@@ -46,4 +46,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
