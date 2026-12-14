@@ -9,7 +9,7 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # the knowledge base the bench reads (references/geoknowledge) and the
           # GeoStack libraries it pins (references/geostack)
@@ -32,6 +32,6 @@ jobs:
           pixi run dvc status >> report.md || echo "DVC status unavailable." >> report.md
         continue-on-error: true
       - name: Comment on PR
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
           path: report.md
