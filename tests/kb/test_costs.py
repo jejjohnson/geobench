@@ -12,6 +12,7 @@ import yaml
 
 from geobench.core import timing
 from geobench.kb.backends.libraries.costs import LIBRARY_CASES, REQUIRES
+from geobench.kb.backends.numpy import costs as numpy_costs
 from geobench.kb.backends.numpy.costs import CASES as NUMPY_CASES
 
 
@@ -46,6 +47,59 @@ def test_peak_bytes_sees_an_array_the_call_makes():
 
 def test_the_rate_is_positive():
     assert timing.arithmetic_rate(10_000, repeats=2) > 0.0
+
+
+def test_the_rounds_of_a_strategy_combine_to_medians_per_size():
+    first = (True, [{"n": 10.0, "seconds": 1.0, "rate": 2.0, "operations": 2.0}])
+    second = (True, [{"n": 10.0, "seconds": 5.0, "rate": 2.0, "operations": 10.0}])
+    third = (True, [{"n": 10.0, "seconds": 3.0, "rate": 2.0, "operations": 6.0}])
+    timed = timing.combine_rounds("f", [first, second, third])
+    assert timed.measurements == (
+        {
+            "n": 10.0,
+            "seconds": 3.0,
+            "operations": 6.0,
+            "round0.operations": 2.0,
+            "round1.operations": 10.0,
+            "round2.operations": 6.0,
+        },
+    )
+    assert timed.passed
+
+
+def test_one_failed_round_fails_the_strategy():
+    measured = [{"n": 10.0, "seconds": 1.0, "rate": 2.0, "operations": 2.0}]
+    assert not timing.combine_rounds("f", [(True, measured), (False, measured)]).passed
+
+
+def test_rounds_of_different_sizes_do_not_combine():
+    one = {"n": 10.0, "seconds": 1.0, "rate": 2.0, "operations": 2.0}
+    with pytest.raises(timing.TimingError):
+        timing.combine_rounds("f", [(True, [one]), (True, [one, one])])
+
+
+def test_a_buffer_of_bytes_is_held_memory():
+    # a Bloom filter's bits are a bytearray, which the memory count must see
+    held = timing.held_bytes({"bits": bytearray(1000), "queries": np.zeros(10)})
+    assert held == 1000 + 80
+
+
+def test_a_kernel_longer_than_the_field_gives_one_value_per_point():
+    field = np.array([1.0, 2.0, 3.0])
+    kernel = np.array([1.0, 1.0, 1.0, 1.0, 1.0])
+    direct = numpy_costs.convolution(field, kernel)
+    assert direct.shape == (3,)
+    assert np.allclose(direct, numpy_costs.fft_convolution(field, kernel))
+
+
+def test_a_row_on_the_equator_has_finite_blended_currents():
+    side = 5
+    inputs = numpy_costs._equatorial_sea_level(
+        {"N": side * side}, np.random.default_rng(0)
+    )
+    assert (inputs["latitude"] == 0).any()
+    currents = numpy_costs.blended_beta_plane_geostrophy(**inputs)
+    assert all(np.isfinite(part).all() for part in currents)
 
 
 def test_timed_scores_are_flat_and_numbered():
@@ -91,20 +145,39 @@ def _cost_packages_script():
 
 
 def test_the_cost_packages_are_those_the_lock_holds(tmp_path):
-    # the cost stages depend on configs/costs/packages.json, not on pixi.lock, so it
-    # must say what the lock holds (the stage cost_packages writes it)
+    # each cost stage depends on its environment's packages file, not on pixi.lock,
+    # so the files must say what the lock holds (the stage cost_packages writes them)
     script = _cost_packages_script()
-    committed = json.loads((BATCHES / "packages.json").read_text())
-    if committed["platform"] != script.lock_platform():
-        pytest.skip(f"packages.json was written on {committed['platform']}")
-    out = tmp_path / "packages.json"
-    script.write(out=out)
-    assert json.loads(out.read_text()) == committed
+    for environment in script.ENVIRONMENTS:
+        path = script.manifest_path(BATCHES, environment)
+        committed = json.loads(path.read_text())
+        if committed["platform"] != script.lock_platform():
+            pytest.skip(f"{path.name} was written on {committed['platform']}")
+    script.write(out=tmp_path)
+    for environment in script.ENVIRONMENTS:
+        written = script.manifest_path(tmp_path, environment).read_text()
+        assert written == script.manifest_path(BATCHES, environment).read_text()
+
+
+def test_each_environment_has_its_own_packages_file():
+    # a package only one environment holds must not rerun the other's batches
+    script = _cost_packages_script()
+    default, libraries = (
+        json.loads(script.manifest_path(BATCHES, name).read_text())["packages"]
+        for name in script.ENVIRONMENTS
+    )
+    assert set(libraries) - set(default)
+    assert default != libraries
 
 
 def test_a_package_built_from_this_checkout_is_left_out():
     script = _cost_packages_script()
-    committed = json.loads((BATCHES / "packages.json").read_text())
-    every = committed["default"] + committed["libraries"]
+    every = [
+        source
+        for name in script.ENVIRONMENTS
+        for source in json.loads(script.manifest_path(BATCHES, name).read_text())[
+            "packages"
+        ]
+    ]
     assert not [source for source in every if source.startswith(script.LOCAL)]
     assert not [source for source in every if "geoknowledge" in source]

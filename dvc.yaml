@@ -75,7 +75,9 @@ stages:
       - scripts/cost_packages.py
       - pixi.lock
     outs:
-      - configs/costs/packages.json:
+      - configs/costs/packages_default.json:
+          cache: false
+      - configs/costs/packages_libraries.json:
           cache: false
   # What each strategy of a batch costs on the machine that runs it, and the machine's
   # arithmetic rate; the knowledge base fits the constants of the forms it cites.
@@ -95,14 +97,15 @@ stages:
         - src/geobench/kb/backends/numpy/methane.py
         - src/geobench/kb/backends/numpy/detection.py
         - src/geobench/kb/backends/numpy/mapping.py
+        - src/geobench/kb/backends/numpy/statistics.py
         # what methane.py and mapping.py import
         - src/geobench/kb/backends/steps.py
         - src/geobench/worlds/referees/random_field.py
         # the library cases, which time_costs.py imports alongside
         - src/geobench/kb/backends/libraries/costs.py
         - configs/costs/${item}.yaml
-        # the packages the batch runs on, not the whole lock
-        - configs/costs/packages.json
+        # the packages of the default environment, not the whole lock
+        - configs/costs/packages_default.json
       metrics:
         - results/metrics/kb/costs/${item}.json:
             cache: false
@@ -123,12 +126,13 @@ stages:
         - src/geobench/kb/backends/numpy/methane.py
         - src/geobench/kb/backends/numpy/detection.py
         - src/geobench/kb/backends/numpy/mapping.py
+        - src/geobench/kb/backends/numpy/statistics.py
         - src/geobench/kb/backends/steps.py
         - src/geobench/worlds/referees/random_field.py
         - src/geobench/kb/backends/libraries/costs.py
         - configs/costs/${item}.yaml
-        # the library versions, read from the lock
-        - configs/costs/packages.json
+        # the packages of the libraries environment, read from the lock
+        - configs/costs/packages_libraries.json
       metrics:
         - results/metrics/kb/costs/${item}.json:
             cache: false

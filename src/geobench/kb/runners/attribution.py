@@ -11,9 +11,9 @@ from collections.abc import Callable
 import numpy as np
 from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
-from scipy import stats
 
 from geobench.kb.backends.numpy import extremes
+from geobench.worlds.referees import generalised_extreme_value
 
 
 @dataclasses.dataclass(frozen=True)
@@ -57,6 +57,13 @@ class Outcome:
         }
 
 
+def _gev_truth(scenario: Entry, variant: Entry) -> dict:
+    """The parameters of the referee's GEV, the variant's over the scenario's."""
+    truth = {**scenario["truth"], **variant.get("truth", {})}
+    names = ("location", "slope", "curvature", "scale", "shape")
+    return {name: truth[name] for name in names}
+
+
 def draw_record(
     scenario: Entry, variant: Entry, years: int, seed: int
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -70,16 +77,11 @@ def draw_record(
     rng = np.random.default_rng(seed)
     start, end = truth["covariate_range"]
     # u_i rises linearly, with year-to-year noise
-    covariate = np.linspace(start, end, years) + truth[
-        "covariate_noise"
-    ] * rng.standard_normal(years)
-    location = (
-        truth["location"]
-        + truth["slope"] * covariate
-        + truth["curvature"] * covariate**2
-    )
-    maxima = stats.genextreme.rvs(
-        -truth["shape"], loc=location, scale=truth["scale"], random_state=rng
+    trend = np.linspace(start, end, years)
+    noise = truth["covariate_noise"] * rng.standard_normal(years)
+    covariate = trend + noise
+    maxima = generalised_extreme_value.draw_maxima(
+        covariate, **_gev_truth(scenario, variant), rng=rng
     )
     return maxima, covariate
 
@@ -88,22 +90,14 @@ def true_ratio(
     scenario: Entry, variant: Entry, level: float, now: float, then: float
 ) -> float:
     """PR = p₁ / p₀ under the truth's own location, μ₀ + μ₁ u + μ₂ u²."""
-    truth = {**scenario["truth"], **variant.get("truth", {})}
-
-    def chance(covariate: float) -> float:
-        location = (
-            truth["location"]
-            + truth["slope"] * covariate
-            + truth["curvature"] * covariate**2
-        )
-        return float(
-            stats.genextreme.sf(
-                level, -truth["shape"], loc=location, scale=truth["scale"]
-            )
-        )
-
-    then_chance = chance(then)
-    return chance(now) / then_chance if then_chance > 0.0 else float("inf")
+    parameters = _gev_truth(scenario, variant)
+    now_chance = generalised_extreme_value.exceedance_probability(
+        level, now, **parameters
+    )
+    then_chance = generalised_extreme_value.exceedance_probability(
+        level, then, **parameters
+    )
+    return now_chance / then_chance if then_chance > 0.0 else float("inf")
 
 
 def selected_plan(knowledge_base: KnowledgeBase, scenario: Entry) -> tuple[str, ...]:
@@ -132,6 +126,8 @@ def run_variant(
         "posterior_sampling"
     ]
     draws, steps = binding["sizes"]["K"], binding["sizes"]["L"]
+    # the prior scales of (μ₀, μ₁, σ, ξ), in the units of the maxima
+    priors = scenario["priors"]
     years = knowledge_base[scenario["sentence"]]["sizes"]["Y"]
     level_of_interval = scenario["expected"]["interval"]
     records = scenario["records"]
@@ -145,7 +141,9 @@ def run_variant(
         level = float(maxima[-1])
         now = float(covariate[-1])
         then = now + scenario["counterfactual_offset"]
-        parameters = sample(maxima, covariate, draws, steps, records["seed"] + number)
+        parameters = sample(
+            maxima, covariate, draws, steps, records["seed"] + number, priors
+        )
         ratios = extremes.gev_probability_ratio(parameters, level, now, then)
         tail = (1.0 - level_of_interval) / 2.0
         # quantiles that pick draws, so that an infinite ratio is a value, not a NaN

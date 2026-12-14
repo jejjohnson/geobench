@@ -64,36 +64,11 @@ def _measure(
             "operations": seconds * rate,
         }
         if memory:
-            held = sum(
-                value.nbytes
-                for value in arguments.values()
-                if isinstance(value, np.ndarray)
-            )
+            held = timing.held_bytes(arguments)
             measurement["numbers"] = (held + timing.peak_bytes(call)) / BYTES_PER_NUMBER
         measurements.append(measurement)
         logger.info(f"{name} {sizes}: {seconds:.4g} s at {rate:.3g} per second")
     return passed, measurements
-
-
-def _combine(
-    name: str, rounds: list[tuple[bool, list[dict[str, float]]]]
-) -> timing.Timed:
-    """The rounds of one strategy: each round's operations, and their median."""
-    measurements = []
-    for index, first in enumerate(rounds[0][1]):
-        timed = [round_measurements[index] for _, round_measurements in rounds]
-        combined = {
-            symbol: value
-            for symbol, value in first.items()
-            if symbol not in ("seconds", "rate", "operations")
-        }
-        combined["seconds"] = float(np.median([one["seconds"] for one in timed]))
-        combined["operations"] = float(np.median([one["operations"] for one in timed]))
-        for number, one in enumerate(timed):
-            combined[f"round{number}.operations"] = one["operations"]
-        measurements.append(combined)
-    passed = all(passed for passed, _ in rounds)
-    return timing.Timed(name, passed, tuple(measurements))
 
 
 @app.default
@@ -102,7 +77,9 @@ def main(batch: str) -> None:
 
     Each round times every strategy at every size, so the rounds are minutes apart
     and a change of the machine's speed shows as a difference between them. Memory is
-    measured in the first round only: it is a count, the same in every round.
+    measured in the first round only: it is a count, the same in every round. A
+    strategy marked ``memory: false`` has none measured, for an allocator
+    ``tracemalloc`` cannot see (JAX's).
 
     Args:
         batch: The name of a file in ``configs/costs/``, without ``.yaml``.
@@ -113,9 +90,10 @@ def main(batch: str) -> None:
     for number in range(settings["rounds"]):
         logger.info(f"{batch}: round {number + 1} of {settings['rounds']}")
         for name, strategy in strategies.items():
-            measured = _measure(name, strategy, settings, memory=number == 0)
+            counted = number == 0 and strategy.get("memory", True)
+            measured = _measure(name, strategy, settings, memory=counted)
             rounds[name].append(measured)
-    timed = [_combine(name, rounds[name]) for name in strategies]
+    timed = [timing.combine_rounds(name, rounds[name]) for name in strategies]
     rates = [
         one["rate"]
         for found in rounds.values()
@@ -135,7 +113,8 @@ def main(batch: str) -> None:
                 for name, value in measurement.items()
                 if name not in quantities and "." not in name
             ),
-            **{name: measurement[name] for name in quantities},
+            # a strategy whose memory is not measured leaves its cell empty
+            **{name: measurement.get(name, "") for name in quantities},
         }
         for item in timed
         for measurement in item.measurements

@@ -2,16 +2,12 @@
 
 ``geobench_overview.html`` is the editable source; the light and dark PNGs
 next to it, ``geobench_overview-<theme>.png``, are what the README embeds.
-Re-run after editing the HTML, from the repo root::
+Re-run after editing the HTML, from the repo root, in the pixi environment that
+holds Playwright and Chromium's libraries::
 
-    uv run --no-project --with playwright --with loguru --with cyclopts \\
-        python docs/images/readme/geobench_overview/render.py
+    pixi run -e figures readme-figure
 
-Playwright uses its own Chromium (``playwright install chromium``); set
-``CHROMIUM_PATH`` to point it at another build. Where Chromium cannot find
-``libgbm.so.1``, take it from conda-forge without touching the system::
-
-    export LD_LIBRARY_PATH="$(pixi exec -s libgbm -- sh -c 'echo $CONDA_PREFIX')/lib"
+Set ``CHROMIUM_PATH`` to use another Chromium build than Playwright's own.
 """
 
 from __future__ import annotations

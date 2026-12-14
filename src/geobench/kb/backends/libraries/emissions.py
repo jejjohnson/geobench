@@ -21,7 +21,9 @@ QUADRATURE_NODES = 24
 def _model(
     detected: Any, rates: Any, speeds: Any, curve: Any, nodes: Any, weights: Any
 ) -> None:
+    import jax
     import jax.numpy as jnp
+    import jax.scipy.special
     import numpyro
     import numpyro.distributions as dist
 
@@ -31,21 +33,28 @@ def _model(
     location = numpyro.sample("location", dist.Normal(4.0, 2.0))
     scale = numpyro.sample("scale", dist.HalfNormal(1.0))
 
-    def seen(rate: Any, speed: Any) -> Any:
-        # P_d(q / U) = σ(β₀ + β₁ log(q / U))
-        return 1.0 / (1.0 + jnp.exp(-(curve[0] + curve[1] * jnp.log(rate / speed))))
+    def logit(log_rate: Any, speed: Any) -> Any:
+        # z = β₀ + β₁ (log q − log U), so that P_d(q / U) = σ(z)
+        return curve[0] + curve[1] * (log_rate - jnp.log(speed))
 
     # --- a seen plume: on, this rate, and seen ---
     safe_rates = jnp.where(detected > 0, rates, 1.0)
     log_mark = dist.LogNormal(location, scale).log_prob(safe_rates)
-    log_seen = jnp.log(on) + log_mark + jnp.log(seen(safe_rates, speeds))
+    # log P_d = log σ(z), without forming σ(z) and losing it in the tails
+    log_detected = jax.nn.log_sigmoid(logit(jnp.log(safe_rates), speeds))
+    log_seen = jnp.log(on) + log_mark + log_detected
     # --- no plume: off, or on with a rate the instrument missed ---
     # ∫ (1 − P_d(q / U)) LogN(q; μ, σ) dq
     #   = Σ_k w_k (1 − P_d(exp(μ + √2 σ x_k) / U)) / √π
-    marks = jnp.exp(location + jnp.sqrt(2.0) * scale * nodes)
-    missed = 1.0 - seen(marks[None, :], speeds[:, None])
-    missed_share = jnp.sum(weights * missed, axis=1) / jnp.sqrt(jnp.pi)
-    log_unseen = jnp.log((1.0 - on) + on * missed_share)
+    # with log q at each node, so no exp can overflow, and 1 − σ(z) = σ(−z)
+    log_marks = location + jnp.sqrt(2.0) * scale * nodes
+    log_missed = jax.nn.log_sigmoid(-logit(log_marks[None, :], speeds[:, None]))
+    # log Σ_k w_k σ(−z_k) / √π
+    log_missed_share = jax.scipy.special.logsumexp(
+        jnp.log(weights) + log_missed, axis=1
+    ) - 0.5 * jnp.log(jnp.pi)
+    # log((1 − π) + π m)
+    log_unseen = jnp.logaddexp(jnp.log1p(-on), jnp.log(on) + log_missed_share)
     log_likelihood = jnp.where(detected > 0, log_seen, log_unseen)
     numpyro.factor("overpasses", jnp.sum(log_likelihood))
     # E[Q] = π E[q] = π exp(μ + σ² / 2)

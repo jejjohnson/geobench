@@ -168,14 +168,14 @@ The sentence is given the detection curve fitted to the referee's scenes, and th
 <!-- table: annual_emissions_from_overpasses_v1 interval -->
 | Variant | Years held | Median error | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- | --- |
-| the curve the referee gives | 97 % | +0.3 % | pass | pass | the sentence |
-| a curve ten times too optimistic | 73 % | −25.3 % | fail | fail | principle `detection_bias` |
+| the curve the referee gives | 100 % | +2.9 % | pass | pass | the sentence |
+| a curve ten times too optimistic | 77 % | −25.2 % | fail | fail | principle `detection_bias` |
 <!-- end table -->
 
 What the numbers say:
 
-- **With the right curve the interval is calibrated.** The 90 % interval held the true mean in 29 of 30 years, and the median is unbiased on average.
-- **An optimistic curve turns missed plumes into a facility switched off.** The median falls by a quarter, and the interval held the truth in 22 of 30 years.
+- **With the right curve the interval is calibrated.** The 90 % interval held the true mean in all 30 years, and the median is within 3 % of it on average.
+- **An optimistic curve turns missed plumes into a facility switched off.** The median falls by a quarter, and the interval held the truth in 23 of 30 years.
 
 ## 8. Deriving currents from a sea level map
 
@@ -261,13 +261,13 @@ A variant passes when the 90 % interval holds the true ratio in at least 81 % of
 <!-- table: heatwave_attribution_v1 attribution -->
 | Variant | Records held | Median log error | Outcome | Expected | Tests |
 | --- | --- | --- | --- | --- | --- |
-| a location linear in the warming | 87 % | -0.02 | pass | pass | the sentence |
+| a location linear in the warming | 85 % | -0.02 | pass | pass | the sentence |
 | a warm record, a location rising faster as it warms | 60 % | +1.39 | fail | fail | principle `counterfactual` |
 <!-- end table -->
 
 What the numbers say:
 
-- **When the location is linear in the warming, the interval holds the ratio.** It held it in 52 of 60 records, within two standard deviations of the 54 a 90 % interval should hold, and in the median record the estimated ratio is 2 % below the truth (a log error of −0.02).
+- **When the location is linear in the warming, the interval holds the ratio.** It held it in 51 of 60 records, within two standard deviations of the 54 a 90 % interval should hold, and in the median record the estimated ratio is 2 % below the truth (a log error of −0.02).
 - **A cooler climate that was never observed is read off the fitted line.** When the record starts warm and the location rises faster as it warms, the fit draws a straight line through the warm years and extends it to the cooler climate; the median ratio comes out about four times the truth (a log error of +1.39) and the interval holds it in 60 % of the records.
 
 # The bench, as designed
