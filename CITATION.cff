@@ -9,7 +9,7 @@ authors:
 repository-code: https://github.com/jejjohnson/geobench
 url: https://jejjohnson.github.io/geobench
 license: MIT
-version: 0.0.1
+version: 0.0.2
 date-released: '2026-12-08'
 keywords:
   - machine learning
