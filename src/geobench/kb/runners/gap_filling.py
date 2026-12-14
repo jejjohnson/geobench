@@ -120,7 +120,12 @@ def draw_month(knowledge_base: KnowledgeBase, scenario: Entry, variant: Entry) -
     observed = np.zeros(field.shape, dtype=bool)
     for day in range(days):
         cover = matern_fourier_values(
-            points, clouds["length_scale_m"], 1.0, 2.5, clouds["features"], rng
+            points,
+            clouds["length_scale_m"],
+            1.0,
+            clouds["smoothness"],
+            clouds["features"],
+            rng,
         )
         cold = -(field[day] - field[day].mean()) / field[day].std()
         # c = λ · (cold) + √(1 − λ²) · c₀, standardised

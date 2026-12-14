@@ -90,6 +90,27 @@ def logistic_curve(
         return 1.0 / (1.0 + np.exp(-linear))
 
 
+def binned_detection_fraction(
+    predictor: Float[np.ndarray, " sample"],
+    outcome: Float[np.ndarray, " sample"],
+    bins: Float[np.ndarray, " edge"] | int,
+) -> Float[np.ndarray, " bin"]:
+    """P̂_k = Σ_{i ∈ bin k} d_i / n_k, the share of detections in each bin of r.
+
+    A bin with no sample divides zero by zero; the caller says what that means.
+
+    Examples:
+        >>> predictor = np.array([0.1, 0.2, 0.7])
+        >>> outcome = np.array([1, 0, 1])
+        >>> bins = np.array([0.0, 0.5, 1.0])
+        >>> binned_detection_fraction(predictor, outcome, bins).tolist()
+        [0.5, 1.0]
+    """
+    counts, edges = np.histogram(predictor, bins)
+    hits = np.histogram(predictor[outcome == 1], edges)[0]
+    return hits / counts
+
+
 def binned_curve(
     predictor: Float[np.ndarray, " sample"],
     outcome: Float[np.ndarray, " sample"],
@@ -107,10 +128,10 @@ def binned_curve(
         >>> binned_curve(r, d, 2, np.array([1.5, 3.5, 9.0])).tolist()
         [0.0, 1.0, nan]
     """
-    counts, edges = np.histogram(predictor, bins)
-    hits = np.histogram(predictor[outcome == 1], edges)[0]
+    edges = np.histogram_bin_edges(predictor, bins)
+    # an empty bin reads NaN, as the docstring says
     with np.errstate(invalid="ignore", divide="ignore"):
-        shares = hits / counts
+        shares = binned_detection_fraction(predictor, outcome, edges)
     which = np.searchsorted(edges, points, side="right") - 1
     # the last edge belongs to the last bin, as np.histogram counts it
     which = np.where(points == edges[-1], bins - 1, which)

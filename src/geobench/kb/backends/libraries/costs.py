@@ -160,7 +160,8 @@ def _regression_data(sizes: Mapping[str, float], rng: np.random.Generator) -> In
         "observed": observed,
         "draws": _size(sizes, "K"),
         "steps": _size(sizes, "L"),
-        "seed": 0,
+        # the sampler's key comes from the batch's generator, as the data do
+        "seed": int(rng.integers(2**31)),
         "weights": weights,
     }
 
@@ -237,7 +238,8 @@ def _batched_regression(sizes: Mapping[str, float], rng: np.random.Generator) ->
         "observed": covariates @ weights,
         "steps": _size(sizes, "K"),
         "batch": batch,
-        "seed": 0,
+        # the minibatches are drawn from the batch's generator, as the data are
+        "seed": int(rng.integers(2**31)),
         "weights": weights,
     }
 

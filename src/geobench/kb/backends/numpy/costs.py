@@ -17,7 +17,7 @@ import scipy.linalg
 import scipy.ndimage
 import scipy.spatial
 
-from geobench.kb.backends.numpy import detection, mapping, methane
+from geobench.kb.backends.numpy import detection, mapping, methane, statistics
 
 
 Inputs = dict[str, Any]
@@ -185,11 +185,19 @@ def _slopes(inputs: Inputs, derivative: np.ndarray) -> bool:
 def convolution(field: np.ndarray, kernel: np.ndarray) -> np.ndarray:
     """(f ∗ g)ᵢ = ∑ⱼ fᵢ₋ⱼ gⱼ, summed directly, the same length as f.
 
+    The full sum is cropped as ``fft_convolution`` crops it, so a kernel longer than
+    the field still gives one value per point of the field (NumPy's ``same`` would
+    give as many as the kernel has).
+
     Examples:
         >>> convolution(np.array([0.0, 1.0, 0.0]), np.array([1.0, 2.0, 1.0])).tolist()
         [1.0, 2.0, 1.0]
+        >>> convolution(np.ones(3), np.ones(5)).tolist()
+        [3.0, 3.0, 3.0]
     """
-    return np.convolve(field, kernel, mode="same")
+    full = np.convolve(field, kernel, mode="full")
+    start = (kernel.size - 1) // 2
+    return full[start : start + field.size]
 
 
 def fft_convolution(field: np.ndarray, kernel: np.ndarray) -> np.ndarray:
@@ -466,23 +474,6 @@ def _csf(inputs: Inputs, found: tuple[float, np.ndarray]) -> bool:
 
 
 # --- second batch: tables, sets and counts ---
-
-
-def binned_detection_fraction(
-    predictor: np.ndarray, outcome: np.ndarray, bins: np.ndarray
-) -> np.ndarray:
-    """The share of detections in each bin of the predictor.
-
-    Examples:
-        >>> predictor = np.array([0.1, 0.2, 0.7])
-        >>> outcome = np.array([1, 0, 1])
-        >>> bins = np.array([0.0, 0.5, 1.0])
-        >>> binned_detection_fraction(predictor, outcome, bins).tolist()
-        [0.5, 1.0]
-    """
-    counts = np.histogram(predictor, bins)[0]
-    hits = np.histogram(predictor[outcome == 1], bins)[0]
-    return hits / counts
 
 
 def _detections(sizes: Mapping[str, float], rng: np.random.Generator) -> Inputs:
@@ -1012,6 +1003,14 @@ def blended_beta_plane_geostrophy(
         >>> float(abs(u).max()), float(abs(v).max())
         (0.0, 0.0)
 
+        A row on the equator takes the β-plane currents alone:
+
+        >>> latitude = np.linspace(-1.0, 1.0, 3)[:, None] * np.ones((1, 3))
+        >>> height = np.arange(9.0).reshape(3, 3) ** 2
+        >>> u, v = blended_beta_plane_geostrophy(height, latitude, 1.0e4, 2.0)
+        >>> bool(np.isfinite(u).all() and np.isfinite(v).all())
+        True
+
     References:
         Lagerloef, Mitchum, Lukas and Niiler (1999), JGR 104(C10), 23313–23326.
     """
@@ -1021,8 +1020,12 @@ def blended_beta_plane_geostrophy(
     beta = 2 * EARTH_ROTATION * np.cos(radians) / EARTH_RADIUS
     # --- the f-plane currents ---
     slope_y, slope_x = np.gradient(height, spacing, spacing)
-    u_f = -GRAVITY / coriolis * slope_y
-    v_f = GRAVITY / coriolis * slope_x
+    # u_f = −g ∂η/∂y / f, v_f = g ∂η/∂x / f, left at zero where f = 0: there the
+    # blend's weight on them, 1 − exp(0), is zero, and a division would give NaN
+    on_f_plane = coriolis != 0
+    zeros = np.zeros_like(slope_y)
+    u_f = np.divide(-GRAVITY * slope_y, coriolis, out=zeros.copy(), where=on_f_plane)
+    v_f = np.divide(GRAVITY * slope_x, coriolis, out=zeros.copy(), where=on_f_plane)
     # --- the β-plane currents ---
     curvature_y = np.gradient(slope_y, spacing, axis=0)
     curvature_xy = np.gradient(slope_x, spacing, axis=0)
@@ -1039,7 +1042,8 @@ def _equatorial_sea_level(
     sizes: Mapping[str, float], rng: np.random.Generator
 ) -> Inputs:
     side = int(np.sqrt(_size(sizes, "N")))
-    # half a row off the equator, so f is never zero on a cell
+    # an even side straddles the equator; an odd side puts a row on it, where f = 0
+    # and the blend takes the β-plane currents alone
     rows = (np.arange(side) - side / 2 + 0.5) * 0.25
     latitude = rows[:, None] * np.ones((1, side))
     return {
@@ -1151,7 +1155,7 @@ CASES: dict[str, CostCase] = {
         methane.cross_sectional_flux, _uniform_plume, _csf
     ),
     "binned_detection_fraction": CostCase(
-        binned_detection_fraction, _detections, _fractions
+        statistics.binned_detection_fraction, _detections, _fractions
     ),
     "exact_distinct_count": CostCase(exact_distinct_count, _repeated_values, _distinct),
     "exact_membership": CostCase(exact_membership, _keys_and_queries, _members),

@@ -37,6 +37,9 @@ grid:
 clouds:
   cover: 0.4
   length_scale_m: 30000.0
+  # the Matérn smoothness ν of the field whose high values are cloud: it sets how
+  # ragged the cloud edges are
+  smoothness: 2.5
   features: 500
   over_cold_water: 0.0
 

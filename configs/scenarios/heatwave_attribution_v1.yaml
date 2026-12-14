@@ -25,6 +25,16 @@ truth:
   covariate_range: [0.0, 1.2]
   covariate_noise: 0.1
 
+# The prior scales of the sampler, in the units of the maxima (°C): weak normal priors
+# on the location μ₀ and its slope μ₁ with the covariate, a half-normal on the scale σ,
+# and a normal on the shape ξ that keeps it within the range seen in temperature
+# maxima. The coverage the run scores depends on them.
+priors:
+  location: 100.0
+  slope: 10.0
+  scale: 10.0
+  shape: 0.3
+
 # The climate compared with: last year's, this much cooler.
 counterfactual_offset: -1.2
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from geobench.kb.backends.numpy import costs, statistics
+from geobench.kb.backends.numpy import statistics
 from geobench.kb.runners import detection_curve
 
 
@@ -26,7 +26,7 @@ def test_the_binned_curve_is_the_binned_fraction_of_the_cost_batch():
     outcome = (rng.random(500) < ratio / 10.0).astype(float)
     # four equal bins over the range of the ratios, as np.histogram(ratio, 4) makes
     edges = np.histogram_bin_edges(ratio, 4)
-    shares = costs.binned_detection_fraction(ratio, outcome, edges)
+    shares = statistics.binned_detection_fraction(ratio, outcome, edges)
     # the middle of each bin reads that bin's share
     middles = (edges[:-1] + edges[1:]) / 2.0
     assert np.allclose(statistics.binned_curve(ratio, outcome, 4, middles), shares)

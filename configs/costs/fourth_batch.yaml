@@ -1,8 +1,8 @@
 # Costs measured on the machine that runs the stage, as in first_batch.yaml: the
 # fourth batch holds the strategies the knowledge base states with a library, run in
 # the libraries environment (scikit-learn, statsmodels, NumPyro, Optax, Dask).
-# NumPyro and Optax run on JAX, whose arrays tracemalloc does not see, so their peak
-# memory is not measured by this batch.
+# NumPyro and Optax run on JAX, whose arrays tracemalloc does not see, so the two
+# strategies that use them are marked `memory: false` and have no memory count.
 id: fourth_batch
 summary: Five strategies stated with a library, timed at five sizes each.
 seed: 0
@@ -29,11 +29,13 @@ strategies:
     sizes: [{n: 20000, p: 2, I: 10}, {n: 200000, p: 2, I: 10}, {n: 20000, p: 8, I: 10}, {n: 20000, p: 32, I: 10}, {n: 20000, p: 2, I: 50}, {n: 100000, p: 32, I: 20}]
   posterior_sampling:
     check: {n: 200, p: 3, K: 200, L: 10}
+    memory: false
     # data of 2.5 MB and more, past this machine's cache as the clauses' data are, and
     # 10⁴ leapfrog steps and more, so the steps outweigh what a run costs once
     sizes: [{K: 250, L: 40, n: 40000, p: 16}, {K: 250, L: 40, n: 80000, p: 16}, {K: 250, L: 80, n: 40000, p: 16}, {K: 500, L: 40, n: 40000, p: 16}, {K: 250, L: 40, n: 40000, p: 64}]
   stochastic_gradient_descent:
     check: {K: 2000, B: 64, p: 3}
+    memory: false
     sizes: [{K: 2000, B: 64, p: 8}, {K: 8000, B: 64, p: 8}, {K: 2000, B: 1024, p: 8}, {K: 2000, B: 64, p: 64}, {K: 8000, B: 1024, p: 64}]
   distributed_mean:
     check: {n: 100000, B: 10000}

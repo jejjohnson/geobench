@@ -199,6 +199,14 @@ dask = ">=2024.1"
 numpyro = ">=0.15"
 optax = ">=0.2"
 
+# The README overview figure is rendered from HTML by a headless Chromium.
+[tool.pixi.feature.figures.dependencies]
+playwright = "*"
+
+# Chromium's GBM library, which a bare Linux image may lack
+[tool.pixi.feature.figures.target.linux-64.dependencies]
+libgbm = "*"
+
 [tool.pixi.feature.jupyterlab.dependencies]
 jupyterlab = ">=4"
 ipykernel = ">=6.29"
@@ -235,6 +243,8 @@ marimo = { features = ["dev", "marimo"], solve-group = "default" }
 geostack = { features = ["dev", "geostack"], solve-group = "geostack" }
 # The fourth cost batch: scikit-learn, statsmodels, Dask, NumPyro and Optax (and JAX).
 libraries = { features = ["dev", "libraries"], solve-group = "libraries" }
+# its own solve, so that Playwright moves no package of the default environment
+figures = { features = ["figures"], solve-group = "figures" }
 
 # --- Developer loop ----------------------------------------------------------
 
@@ -271,6 +281,9 @@ gh-show = { cmd = "bash .github/scripts/link-issues.sh show {{ issue }}", args =
 [tool.pixi.feature.docs.tasks]
 docs-build = { cmd = "myst build --html", description = "Build the docs into _build/html (what pages.yml runs)" }
 docs-serve = { cmd = "myst start", description = "Serve the docs with live preview" }
+
+[tool.pixi.feature.figures.tasks]
+readme-figure = { cmd = "playwright install chromium && python docs/images/readme/geobench_overview/render.py", description = "Render the README overview figure, light and dark, from its HTML" }
 
 [tool.pixi.feature.jupyterlab.tasks]
 lab = { cmd = "jupyter lab", description = "Start JupyterLab" }

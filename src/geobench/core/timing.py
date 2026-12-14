@@ -6,7 +6,7 @@ from __future__ import annotations
 import dataclasses
 import time
 import tracemalloc
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from statistics import median
 
 import numpy as np
@@ -65,6 +65,78 @@ def peak_bytes(call: Callable[[], object]) -> int:
     finally:
         tracemalloc.stop()
     return peak
+
+
+def held_bytes(arguments: Mapping[str, object]) -> int:
+    """The bytes the inputs of a call hold: its arrays and its byte buffers.
+
+    ``peak_bytes`` sees only what a call allocates, so what it is given is counted
+    here; a buffer of bytes (a Bloom filter's bits, say) counts as much as an array.
+
+    Examples:
+        >>> held_bytes({"x": np.zeros(10), "bits": bytearray(16), "k": 3})
+        96
+    """
+    held = 0
+    for value in arguments.values():
+        if isinstance(value, np.ndarray):
+            held += value.nbytes
+        elif isinstance(value, (bytes, bytearray, memoryview)):
+            held += memoryview(value).nbytes
+    return held
+
+
+def combine_rounds(
+    variant: str, rounds: Sequence[tuple[bool, Sequence[Mapping[str, float]]]]
+) -> Timed:
+    """One strategy's rounds as one measurement per size.
+
+    Each size keeps its symbols, the median of its seconds and operations over the
+    rounds, every round's operations as ``round<r>.operations``, and the memory count
+    of the round that measured it; the strategy passed if it passed in every round.
+
+    Args:
+        variant: The strategy's name in the knowledge base.
+        rounds: Per round, whether the check passed and one measurement per size,
+            the sizes in the same order in every round.
+
+    Returns:
+        The combined measurements.
+
+    Raises:
+        TimingError: If there is no round, or the rounds timed different sizes.
+
+    Examples:
+        >>> first = (True, [{"n": 10.0, "seconds": 1.0, "rate": 2.0,
+        ...                  "operations": 2.0, "numbers": 5.0}])
+        >>> second = (True, [{"n": 10.0, "seconds": 3.0, "rate": 2.0,
+        ...                   "operations": 6.0}])
+        >>> combine_rounds("f", [first, second]).measurements[0]["operations"]
+        4.0
+        >>> combine_rounds("f", [first, (False, second[1])]).passed
+        False
+    """
+    if not rounds:
+        raise TimingError(f"{variant}: no round to combine")
+    counts = {len(measurements) for _, measurements in rounds}
+    if len(counts) != 1:
+        raise TimingError(f"{variant}: the rounds timed different numbers of sizes")
+    combined_measurements = []
+    for index, first in enumerate(rounds[0][1]):
+        timed = [measurements[index] for _, measurements in rounds]
+        # the sizes, and the memory count wherever a round measured it
+        combined = {
+            symbol: value
+            for symbol, value in first.items()
+            if symbol not in ("seconds", "rate", "operations")
+        }
+        combined["seconds"] = float(median(one["seconds"] for one in timed))
+        combined["operations"] = float(median(one["operations"] for one in timed))
+        for number, one in enumerate(timed):
+            combined[f"round{number}.operations"] = one["operations"]
+        combined_measurements.append(combined)
+    passed = all(passed for passed, _ in rounds)
+    return Timed(variant, passed, tuple(combined_measurements))
 
 
 def arithmetic_rate(size: int, repeats: int) -> float:
