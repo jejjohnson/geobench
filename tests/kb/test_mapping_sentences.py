@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import mapping as numpy_mapping
 from geobench.kb.runners import mapping as mapping_runner
@@ -23,6 +24,7 @@ def test_local_interpolation_equals_dense_when_it_uses_every_observation():
     np.testing.assert_allclose(local_variance, dense_variance, rtol=1e-8, atol=1e-10)
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["gulf_stream_like_field_v1"]
     for outcome in mapping_runner.run_scenario(knowledge_base, scenario):

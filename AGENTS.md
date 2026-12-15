@@ -145,7 +145,7 @@ The step-by-step for each is a skill (see "Recipes").
 | `citation.yml` | `CITATION.cff` validates |
 | `conventional-commits.yml` | PR titles are Conventional Commits with a lowercase subject |
 
-The runners' scenario-level tests take about a minute. The GeoStack backend's libraries (plumax and the stack under it) are only in the `geostack` environment, installed from git at the commits the pinned geostack holds (the `dependency-overrides` in `pyproject.toml`; `tests/kb/test_record.py` checks them); CI's `geostack` job runs every test there.
+The runners' scenario-level tests take minutes, so they are marked `slow` ("Test tiers"). The GeoStack backend's libraries (plumax and the stack under it) are only in the `geostack` environment, installed from git at the commits the pinned geostack holds (the `dependency-overrides` in `pyproject.toml`; `tests/kb/test_record.py` checks them); CI's `geostack` job runs `tests/kb/test_*_geostack.py` there.
 
 ## Recipes
 
@@ -176,7 +176,7 @@ pixi install                          # the default environment (-e <env> for an
 pixi run install-hooks                # pre-commit hooks, once per clone
 pixi task list                        # every task with its description
 pixi run test                         # pytest -v with coverage (what CI runs)
-pixi run test-fast                    # pytest -v -o addopts=   (no coverage)
+pixi run test-fast                    # the tests that are not slow, without coverage
 pixi run lint                         # ruff check .   (entire repo; what CI runs)
 pixi run format                       # ruff format . && ruff check --fix .
 pixi run format-check                 # ruff format --check .
@@ -207,9 +207,9 @@ Run one test with `pixi run pytest tests/test_models.py::test_baseline_model_ini
 
 ### Test tiers
 
-- No markers are registered: every test runs everywhere. CI ("CI", `ci.yml`) runs `pixi run test` (`pytest -v` with the coverage `addopts`) on Ubuntu and macOS, uploads `coverage.xml` and gates nothing on it.
+- One marker, `slow`: a test over 5 s, here a whole scenario run through the plan selection chose. CI ("CI", `ci.yml`) leaves the slow tests out on a pull request, which runs on Ubuntu, and runs every test on Ubuntu and macOS on a push to `main`, where a failure files a `ci-failure` issue that the next passing run closes. Before merging a change to a runner, a backend, a world or a scenario, run the slow tests of what you changed (`pixi run pytest -m slow tests/kb/test_<name>.py -o addopts=`), or all of them in CI with `gh workflow run ci.yml --ref <branch>`. The test job uploads `coverage.xml` and gates nothing on it.
 - `filterwarnings = ["error", "ignore::DeprecationWarning"]` turns any other warning into a failure; `xfail_strict = true`.
-- Keep tests fast and offline. A test that needs data, a network or minutes of compute gets a marker: register it under `markers` in `[tool.pytest.ini_options]` first, deselect it in the `test` task, and run it in a separate workflow.
+- Keep tests fast and offline. A test that needs data, a network or minutes of compute gets a marker: `slow` when it is compute, else a new one registered under `markers` in `[tool.pytest.ini_options]`.
 - The pipeline itself is checked by `reproducibility.yml` (`dvc repro`), not by pytest.
 
 ### Tests that assert on random draws

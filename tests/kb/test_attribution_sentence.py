@@ -29,6 +29,7 @@ def test_a_level_beyond_the_cooler_climate_is_an_infinite_ratio():
     assert np.isinf(extremes.gev_probability_ratio(draws, 2.5, 1.0, 0.0)[0])
 
 
+@pytest.mark.slow
 def test_the_scenario_holds_the_ratio_and_misses_it_off_a_wrong_line(knowledge_base):
     # Three records of each variant, from seed 6 (fixed seeds: incidental draws): the
     # linear location holds the true ratio in every one, and the warm, accelerating

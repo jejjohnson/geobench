@@ -4,6 +4,7 @@ scored against the referee's."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import statistics
 from geobench.kb.runners import detection_curve
@@ -32,6 +33,7 @@ def test_the_binned_curve_is_the_binned_fraction_of_the_cost_batch():
     assert np.allclose(statistics.binned_curve(ratio, outcome, 4, middles), shares)
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["detection_curve_from_overpasses_v1"]
     for outcome in detection_curve.run_scenario(knowledge_base, scenario):

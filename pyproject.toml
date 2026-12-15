@@ -62,11 +62,16 @@ unresolved-import = "ignore"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=src/geobench --cov-report=term-missing --cov-report=xml:coverage.xml"
+addopts = "--strict-markers --cov=src/geobench --cov-report=term-missing --cov-report=xml:coverage.xml"
 filterwarnings = ["error", "ignore::DeprecationWarning"]
 xfail_strict = true
+markers = [
+    "slow: a whole scenario, over 5 s; runs on pushes to main, not on pull requests",
+]
 
 [tool.coverage.run]
+# Python 3.12's sys.monitoring: the same lines, at a fraction of the tracer's cost
+core = "sysmon"
 source = ["src/geobench"]
 omit = ["tests/*"]
 
@@ -252,7 +257,7 @@ figures = { features = ["figures"], solve-group = "figures" }
 install-hooks = { cmd = "pre-commit install", description = "Install the git pre-commit hooks" }
 init = { cmd = "python -c \"import pathlib, shutil; p = pathlib.Path('.env'); print('.env already exists, skipping') if p.exists() else (shutil.copy('.env.example', p), print('.env created from .env.example'))\"", description = "Bootstrap .env from .env.example (skip if .env already exists)" }
 test = { cmd = "pytest -v", description = "Run the tests with the coverage report (what CI runs)" }
-test-fast = { cmd = "pytest -v -o addopts=", description = "Run the tests without coverage" }
+test-fast = { cmd = "pytest -v -o addopts= -m 'not slow'", description = "Run the tests that are not slow, without coverage" }
 lint = { cmd = "ruff check .", description = "Lint with ruff, entire repo (what CI runs)" }
 format = { cmd = "ruff format . && ruff check --fix .", description = "Format with ruff and apply auto-fixes" }
 format-check = { cmd = "ruff format --check .", description = "Check formatting without changing files" }

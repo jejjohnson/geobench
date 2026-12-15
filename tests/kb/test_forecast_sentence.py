@@ -4,6 +4,7 @@ verdict against persistence."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import forecast
 from geobench.kb.runners import forecast as forecast_runner
@@ -28,6 +29,7 @@ def test_persistence_scores_zero_against_itself():
     assert forecast.mse_skill_score(starts, starts, verifying) == 0.0
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["sla_forecast_v1"]
     for outcome in forecast_runner.run_scenario(knowledge_base, scenario):
