@@ -122,10 +122,11 @@ jobs:
   failure-issue:
     # A slow test can break main, so a failed run on main files an issue, and the next
     # run that passes every job closes it.
-    needs: [test, geostack, libraries]
+    needs: [scope, test, geostack, libraries]
     if: always() && contains(fromJSON('["push", "schedule"]'), github.event_name) && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
@@ -133,6 +134,7 @@ jobs:
       FAILED: ${{ contains(needs.*.result, 'failure') }}
       PASSED: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'skipped') }}
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      RUN_ID: ${{ github.run_id }}
       COMMIT: ${{ github.sha }}
       # the weekly run has its own issue, so that a push, which leaves macOS out,
       # never closes it
@@ -140,14 +142,15 @@ jobs:
     steps:
       - name: File, update or close the issue
         run: |
+          jobs=$(gh run view "$RUN_ID" --json jobs --jq '[.jobs[] | select(.conclusion == "failure") | .name] | join(", ")')
           issue=$(gh issue list --label ci-failure --state open --json number,title --jq 'map(select(.title == env.TITLE))[0].number // empty')
           if [ "$FAILED" = "true" ]; then
             if [ -n "$issue" ]; then
-              gh issue comment "$issue" --body "Still failing at $COMMIT: $RUN"
+              gh issue comment "$issue" --body "Still failing at $COMMIT, in $jobs: $RUN"
             else
               gh label create ci-failure --force --color b60205 --description "A CI run on main failed"
               gh issue create --label ci-failure --title "$TITLE" \
-                --body "The run at $COMMIT failed: $RUN. Slow tests run only on main, so the change that broke it passed its pull request. This issue closes when a run on main passes."
+                --body "The run at $COMMIT failed in $jobs: $RUN. This issue closes when a later run of the same kind passes."
             fi
           elif [ "$PASSED" = "true" ] && [ -n "$issue" ]; then
             gh issue close "$issue" --comment "Every job passed at $COMMIT: $RUN"
