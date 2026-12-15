@@ -18,6 +18,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  SELECT: ${{ github.event_name == 'pull_request' && 'not slow' || '' }}
+
 jobs:
   scope:
     runs-on: ubuntu-latest
@@ -47,7 +50,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # a pull request runs on Ubuntu and leaves out the slow tests; everything else
+        # runs every test, on macOS too
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,7 +64,7 @@ jobs:
           pixi-version: latest
           cache: true
       - name: Run tests
-        run: pixi run test
+        run: pixi run test -m "$SELECT"
       - name: Upload coverage report
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v7
@@ -76,7 +81,8 @@ jobs:
   geostack:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    # The GeoStack backend's tests, skipped in the default environment, run here with
+    # The GeoStack backend's tests, skipped in the default environment, run here (and only
+    # they: the rest do not touch the stack and run in the job above) with
     # plumax, radtrax, kernellib and gaussx at the commits the pinned geostack holds.
     name: Test (geostack)
     runs-on: ubuntu-latest
@@ -90,7 +96,7 @@ jobs:
           environments: geostack
           cache: true
       - name: Run tests
-        run: pixi run -e geostack pytest -v -o addopts= tests
+        run: pixi run -e geostack pytest -v -o addopts= -m "$SELECT" tests/kb/test_*_geostack.py
 
   libraries:
     needs: scope
@@ -109,4 +115,35 @@ jobs:
           environments: libraries
           cache: true
       - name: Run tests
-        run: pixi run -e libraries pytest -v -o addopts= tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py tests/kb/test_attribution_sentence.py src/geobench/kb/backends/libraries --doctest-modules
+        run: pixi run -e libraries pytest -v -o addopts= -m "$SELECT" tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py tests/kb/test_attribution_sentence.py src/geobench/kb/backends/libraries --doctest-modules
+
+  failure-issue:
+    # A slow test can break main, so a failed run on main files an issue, and the next
+    # run that passes every job closes it.
+    needs: [test, geostack, libraries]
+    if: always() && github.event_name == 'push' && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FAILED: ${{ contains(needs.*.result, 'failure') }}
+      PASSED: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'skipped') }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      COMMIT: ${{ github.sha }}
+    steps:
+      - name: File, update or close the issue
+        run: |
+          issue=$(gh issue list --label ci-failure --state open --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = "true" ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Still failing at $COMMIT: $RUN"
+            else
+              gh label create ci-failure --force --color b60205 --description "A CI run on main failed"
+              gh issue create --label ci-failure --title "The tests fail on main" \
+                --body "The run at $COMMIT failed: $RUN. Slow tests run only on main, so the change that broke it passed its pull request. This issue closes when a run on main passes."
+            fi
+          elif [ "$PASSED" = "true" ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Every job passed at $COMMIT: $RUN"
+          fi

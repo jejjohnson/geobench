@@ -4,6 +4,7 @@ often it says the better one is better and how often it says so of two equal one
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import statistics
 from geobench.kb.runners import detector_comparison
@@ -29,6 +30,7 @@ def test_the_unpaired_test_ignores_which_scenes_agree():
     assert not statistics.two_proportion_z_test(np.arange(400) < 300, second, 0.05)
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["paired_detector_comparison_v1"]
     for outcome in detector_comparison.run_scenario(knowledge_base, scenario):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import detection as numpy_detection
 from geobench.kb.runners import plume_detection
@@ -39,6 +40,7 @@ def test_largest_group_counts_cells_that_touch_over_edges():
     assert numpy_detection.largest_group_size(field, 2.0) == 5
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["empty_and_leaking_scenes_v1"]
     for outcome in plume_detection.run_scenario(knowledge_base, scenario):

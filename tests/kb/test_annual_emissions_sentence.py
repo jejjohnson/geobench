@@ -23,6 +23,7 @@ def test_the_true_mean_rate_is_the_share_on_times_the_mean_mark():
     )
 
 
+@pytest.mark.slow
 def test_the_given_curve_holds_and_an_optimistic_one_reads_low(knowledge_base):
     # Three years of the scenario (its seeds, fewer years). Coverage is the sampler's
     # behaviour, so it is bounded by its own distribution: three calibrated intervals

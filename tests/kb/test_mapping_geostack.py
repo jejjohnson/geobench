@@ -28,6 +28,7 @@ def test_geostack_and_numpy_give_the_same_map():
     np.testing.assert_allclose(code_variance, variance, atol=1e-12)
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_expected_with_geostack(knowledge_base):
     scenario = knowledge_base["gulf_stream_like_field_v1"]
     outcomes = mapping_runner.run_scenario(

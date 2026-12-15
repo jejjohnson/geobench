@@ -13,7 +13,7 @@ Run from the repo root and fix what fails before committing. Report results hone
 pixi run check          # lint (entire repo: tests/, scripts/), format check, ty, the tests with coverage
 ```
 
-These are the commands CI runs (`ci.yml`, `lint.yml`, `typecheck.yml`), on Ubuntu and macOS for the tests. `pixi run test-fast` skips coverage for quick iterations.
+These are the commands CI runs (`ci.yml`, `lint.yml`, `typecheck.yml`), except that CI leaves the `slow` tests to pushes to `main`. `pixi run test-fast` skips them and coverage for quick iterations.
 
 A test that needs Hydra starts with `pytest.importorskip(...)`, so it skips in an environment without it; the pixi default environment has Hydra, so it runs there.
 

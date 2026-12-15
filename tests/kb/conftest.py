@@ -25,6 +25,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
             item.add_marker(skip)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="session")
 def knowledge_base() -> dict:
+    """The entries, read once for the whole run: copy an entry before changing it."""
     return knowledge.load(KNOWLEDGE_BASE, SCENARIOS)

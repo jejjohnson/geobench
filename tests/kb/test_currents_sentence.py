@@ -4,6 +4,7 @@ give it a truth."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import ocean
 from geobench.kb.runners import currents
@@ -49,6 +50,7 @@ def test_geostrophy_of_a_plane_slope_is_a_uniform_current():
     assert np.allclose(v, 0.0)
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["geostrophic_currents_from_a_map_v1"]
     for outcome in currents.run_scenario(knowledge_base, scenario):

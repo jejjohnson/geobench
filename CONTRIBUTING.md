@@ -85,7 +85,7 @@ A field option the project lacks is skipped with a warning, not an error. To add
 
 ## CI on stacked pull requests
 
-Every pull request runs the fast gates (`lint.yml`, `typecheck.yml`), whatever its base. The test suite (`ci.yml`) runs in full only at the two ends of a stack: the bottom, which targets `main`, and the top, which holds every change. A middle layer skips it; `.github/scripts/stack-position.sh` decides, and its notice says why.
+Every pull request runs the fast gates (`lint.yml`, `typecheck.yml`), whatever its base. The test suite (`ci.yml`) runs only at the two ends of a stack, without the `slow` tests: the bottom, which targets `main`, and the top, which holds every change. A middle layer skips it; `.github/scripts/stack-position.sh` decides, and its notice says why.
 
 Open a stack's PRs top-down once every layer is built, so each lower PR already has a child when its first run decides. To run the full suite on a middle layer, for example to debug it:
 

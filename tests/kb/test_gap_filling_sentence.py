@@ -4,6 +4,7 @@ estimate of the error it made there."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from geobench.kb.backends.numpy import gaps
 from geobench.kb.runners import gap_filling
@@ -34,6 +35,7 @@ def test_a_cloud_shaped_hold_out_holds_only_observed_values_under_other_clouds()
     assert held.tolist() == [[True, False], [False, True], [False, False]]
 
 
+@pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["sst_cloud_gaps_v1"]
     for outcome in gap_filling.run_scenario(knowledge_base, scenario):
