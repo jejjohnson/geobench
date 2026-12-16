@@ -54,7 +54,7 @@ No `.ipynb` and no `__marimo__/` in `git status`; figures the docs use are commi
 ## When docs, `myst.yml`, `references.bib` or `CITATION.cff` changed
 
 ```bash
-pixi run -e docs docs-build                                   # read the ⛔️ / ⚠️ lines for your pages
+pixi run docs                                                 # read the ⛔️ / ⚠️ lines for your pages
 uvx cffconvert --validate -i CITATION.cff   # what citation.yml runs
 ```
 
