@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3](https://github.com/jejjohnson/geobench/compare/geobench-v0.0.2...geobench-v0.0.3) (2026-12-16)
+
+
+### Performance Improvements
+
+* **tests:** run whole-scenario tests on main, not on pull requests ([#58](https://github.com/jejjohnson/geobench/issues/58)) ([f39cd00](https://github.com/jejjohnson/geobench/commit/f39cd0035a5290d0c5895384a59259cb09d78a47))
+
 ## [0.0.2](https://github.com/jejjohnson/geobench/compare/geobench-v0.0.1...geobench-v0.0.2) (2026-12-14)
 
 
