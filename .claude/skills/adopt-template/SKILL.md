@@ -83,7 +83,7 @@ pixi run format-check
 pixi run typecheck
 pixi lock && pixi install && pixi run test
 pixi run dvc dag
-pixi run -e docs docs-build
+pixi run docs
 ```
 
 …and the grep of step 1 prints nothing outside `CHANGELOG.md` and this skill.

@@ -124,7 +124,7 @@ htmlcov/
 # uv.lock made by running uv by hand is not committed.
 uv.lock
 
-# MyST build output (pixi run -e docs docs-build)
+# MyST build output (pixi run docs)
 _build/
 
 # Plans and scratch notes (see AGENTS.md)

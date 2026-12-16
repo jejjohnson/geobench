@@ -64,10 +64,10 @@ Keep the BibTeX block in `README.md` consistent with it.
 ## 5. Build and check
 
 ```bash
-pixi run -e docs docs-build                # myst build --html into _build/html (gitignored)
+pixi run docs                              # myst build --html into _build/html (gitignored)
 pixi run -e docs docs-serve          # live preview
 ```
 
 - Read the build output: `⛔️` lines are errors (unknown directives, unresolved toc entries), `⚠️` lines warnings (citation keys that do not link, inferred toc extensions). The build still finishes, so fix the ones on the pages you touched.
 - If the book-theme download is blocked (`403 Forbidden`), clone `https://github.com/myst-templates/book-theme` somewhere outside the repo, point `site.template` in `myst.yml` at that directory **for the build only**, and restore `myst.yml` afterwards (`git diff myst.yml` must be empty).
-- `pixi run -e docs docs-build` is what `pages.yml` runs.
+- `pixi run docs` is what `pages.yml` runs.

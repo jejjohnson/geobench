@@ -193,7 +193,7 @@ pixi run dvc add data/raw/<file>      # track a raw file (commit the .dvc pointe
 pixi run dvc push                     # upload data (dvc pull downloads); needs a remote
 pixi run dvc metrics diff             # compare metrics with the last commit
 pixi run notebooks-to-ipynb           # notebooks/*.py → .ipynb (local only)
-pixi run -e docs docs-build           # myst build --html into _build/html (what pages.yml runs)
+pixi run docs                         # myst build --html into _build/html (what pages.yml runs)
 pixi run -e docs docs-serve           # myst start (live preview)
 pixi run -e jupyterlab lab
 pixi run -e marimo marimo-edit
@@ -225,7 +225,7 @@ All of these must pass, from the repo root:
 2. After changing a public name in the package: `pixi run capabilities`.
 3. After changing `dvc.yaml`, a stage's script or its configs: `pixi run dvc status` and `pixi run dvc dag`, and `pixi run dvc repro` for the stages you touched (commit `dvc.lock`).
 4. After changing a dependency: `pixi lock` and commit `pixi.lock`.
-5. After changing `docs/`, `myst.yml` or `references.bib`: `pixi run -e docs docs-build`.
+5. After changing `docs/`, `myst.yml` or `references.bib`: `pixi run docs`.
 
 ## Coding principles
 
@@ -370,7 +370,7 @@ GraphQL is blocked in Claude sessions; there, and whenever the `gh` CLI is unava
 
 ## Documentation
 
-MyST Markdown built by the `mystmd` CLI from `myst.yml` at the repo root (book theme); `pages.yml` builds it (`pixi run -e docs docs-build`) and deploys `_build/html` to GitHub Pages on every push to `main`. No workflow builds the docs on a pull request, so run `pixi run -e docs docs-build` yourself.
+MyST Markdown built by the `mystmd` CLI from `myst.yml` at the repo root (book theme); `pages.yml` builds it (`pixi run docs`) and deploys `_build/html` to GitHub Pages on every push to `main`. No workflow builds the docs on a pull request, so run `pixi run docs` yourself.
 
 - **Pages** live under `docs/` (`notes/` for background and methods, `tutorials/`, `api/`), each listed in the `toc` of `myst.yml`; a page that is not in the toc is not built into the site.
 - **Citations**: add the BibTeX entry to `references.bib` and cite it with `[@key]` (or `{cite:t}` / `{cite:p}`).
