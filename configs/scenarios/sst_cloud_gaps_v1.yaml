@@ -8,7 +8,7 @@ part: scenario
 runner: gap_filling
 sentence: fill_cloud_gaps_sst
 # The card this scenario is scored for (docs/design/structure.md).
-card: ocn.sst.gapfill
+card: ocn.sst.map
 parse: fill_then_hold_out
 realism: referee
 summary: A month of temperature maps of a few modes under clouds, and the error of their fill.
