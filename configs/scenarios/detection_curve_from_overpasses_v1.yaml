@@ -9,7 +9,7 @@ sentence: estimate_detection_probability
 # The sentence whose chosen test decides each overpass.
 detector_sentence: detect_methane_plume
 # The card this scenario is scored for (docs/design/structure.md).
-card: atm.ch4.detectability
+card: atm.ch4.detect
 parse: scale_then_fit
 realism: referee
 summary: Overpasses of sources of known rate in a known wind, and the detection curve fitted to them.
