@@ -2,6 +2,8 @@
 
 Welcome to the documentation for GeoBench.
 
+GeoBench is the gate between the methods GeoStack implements and what the GeoKnowledge knowledge base may claim about them. How the four repositories (GeoKnowledge, GeoBench, GeoStack and geoapps) fit together is on the [system map](https://jejjohnson.github.io/geostack/system-map), the entry page they share.
+
 ## Overview
 
 This project template demonstrates best practices for reproducible scientific
