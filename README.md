@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://jejjohnson.github.io/geobench/"><b>Docs</b></a> ·
+  <a href="https://jejjohnson.github.io/geostack/system-map"><b>System map</b></a> ·
   <a href="docs/kb/results.md"><b>Results</b></a> ·
   <a href="docs/design/structure.md"><b>Design</b></a> ·
   <a href="https://github.com/jejjohnson/geostack"><b>GeoStack</b></a> ·
@@ -28,6 +29,7 @@
 GeoBench is where the choice is tested.
 It builds a world with a known truth, simulates what an instrument sees of it, runs the plan the knowledge base selected on those observations and scores the answer against the truth, so a method's claimed error becomes a measured one.
 The results go back to GeoKnowledge, which shows them beside the plans it selects.
+How the bench, the knowledge base, the libraries and [geoapps](https://github.com/jejjohnson/geoapps) fit together is on the [system map](https://jejjohnson.github.io/geostack/system-map), the entry page the four repositories share.
 
 <p align="center">
   <picture>
