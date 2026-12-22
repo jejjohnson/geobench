@@ -613,6 +613,52 @@ The score is the CRPS (mm), against a mean of about 700 mm a year.
 - **The temperature helps a little**, 5 %, once position and height are known.
 - **A length scale five times too short costs more than a wrong shape**: the process forgets its neighbours and does worse than the line.
 
+## 19. A box of sea surface temperature: the Gulf Stream
+
+Two questions on one small record: the daily temperature maps of 33 to 43° N and 55 to 65° W, 40 by 40 cells, 2012 to 2019 (NOAA's daily optimum interpolation, OISST v2.1, [Huang et al. 2021](https://doi.org/10.1175/JCLI-D-20-0166.1)).
+The rung is `real_truth`, with a reservation: the product is itself interpolated from satellites, ships and buoys, so it is smoother than the sea.
+"Skill" is 1 − score / rival's score, on squared errors (°C²).
+The limits and the predictions were written before any score was seen; the variants added after the first run say so in the scenario files.
+
+### What is under a cloud
+
+The maps of 2018 and 2019 are hidden wherever MODIS on Aqua had no daytime value on the same day, which is 73 % of the cells: real clouds, and the gaps between passes.
+Each of eight seasons is filled on its own, by the leading patterns of the season (`eof_reconstruction`, the method known as DINEOF), their number chosen by hiding clear values under the clouds of other days.
+The rival draws a straight line in time at each cell, between the clear days on either side.
+The front is the tenth of a season's cells and days with the steepest temperature.
+
+<!-- table: gulf_stream_cloud_gaps_v1 network -->
+<!-- end table -->
+
+<!-- table: gulf_stream_cloud_gaps_v1 degrees -->
+<!-- end table -->
+
+- **The patterns lose to a straight line in time**, in all eight seasons, against the prediction. The temperature of a cell changes slowly, and the patterns are blind to the order of the days: shuffle the days and they give the same answer.
+- **It is not only the empty days.** On days with a fifth of the box clear, and with the season taken out of both, the patterns still lose.
+- **It is not only the smooth product.** An interpolated product might favour a line in time, so the last variant hides some of the satellite's own readings and checks against those. The patterns lose there too.
+- **The claim holds: small features are smoothed away.** Along the hidden front the patterns keep less of the slope than the line does.
+- **More patterns were chosen than was good.** One pattern did better than the number the hidden clear values asked for. Those values lie on days with something to see, and most of the hidden ones do not.
+- **Not tested:** a version that knows the order of the days, by smoothing the patterns' amplitudes in time or by interpolating in space and time at once. That is the one to try before a larger map.
+
+### The map ten days ahead
+
+Each year from 2016 to 2019 is forecast from the four before it, starting from every day.
+The season (a mean and two harmonics of the year in each cell) is taken out first, and the forecast is of the departure from it.
+A linear inverse model finds the 30 leading patterns of the departures and fits the linear map that carries them from one day to the next.
+The first rival keeps today's departure. The second lets it fade, at a rate fitted to each cell on its own, and knows nothing of its neighbours.
+
+<!-- table: gulf_stream_temperature_forecast_v1 network -->
+<!-- end table -->
+
+<!-- table: gulf_stream_temperature_forecast_v1 degrees -->
+<!-- end table -->
+
+- **It beats keeping the departure by 11 %**, in all four years.
+- **It loses to a departure that fades**, in all four years, against the prediction. So the gain came from the fading, which a cell can do alone, and not from the patterns.
+- **The number of patterns is not the reason**: ten and sixty lose as well.
+- **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, since thirty patterns cannot redraw today's map.
+- **Judge a forecast against a rival that fades.** Beating a frozen map says little: here a method with no knowledge of space does it too.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

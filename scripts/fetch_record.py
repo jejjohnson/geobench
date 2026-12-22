@@ -34,11 +34,13 @@ app = cyclopts.App(help="Download a real record and check it against its config.
 def _download(url: str, tries: int = 4) -> bytes:
     for left in reversed(range(tries)):
         try:
-            with urllib.request.urlopen(url, timeout=120) as answer:
+            with urllib.request.urlopen(url, timeout=300) as answer:
                 return answer.read()
-        except urllib.error.HTTPError as error:
-            # 5xx: a server that cuts out what is asked is busy now and then
-            if error.code < 500 or not left:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            # a server that cuts out what is asked is busy now and then (5xx, or
+            # silence); an address that is wrong (4xx) stays wrong
+            wrong = isinstance(error, urllib.error.HTTPError) and error.code < 500
+            if wrong or not left:
                 raise
             time.sleep(5.0)
     raise AssertionError("unreachable: the last try returns or raises")

@@ -22,6 +22,7 @@ from geobench.worlds.observers.gridded import DailyMaps
 
 Maps = Float[np.ndarray, "time cell"]
 Seen = Bool[np.ndarray, "time cell"]
+Filled = tuple[Maps, Maps, list[int]]
 
 
 def _years(maps: DailyMaps) -> np.ndarray:
@@ -103,6 +104,13 @@ def _inside(hidden: Bool[np.ndarray, "time y x"]) -> Bool[np.ndarray, "time y x"
     return inside
 
 
+def _other_clouds(observed: Seen, relaid: Entry, rng: np.random.Generator) -> Seen:
+    # clear cells to hide: on a share of the days, those under the clouds of a later day
+    later = ~np.roll(observed, -relaid["days_later"], axis=0)
+    days = rng.random(observed.shape[0]) < relaid["share_of_days"]
+    return observed & later & days[:, None]
+
+
 def run_clouds(
     knowledge_base: KnowledgeBase, scenario: Entry, maps: DailyMaps, clear: DailyMaps
 ) -> list[Outcome]:
@@ -113,94 +121,116 @@ def run_clouds(
         knowledge_base: The entries.
         scenario: The scenario.
         maps: The temperature, with no gaps   [°C].
-        clear: The satellite's own maps, read only for where they have a value.
+        clear: The satellite's own maps: where they have a value the sky was clear, and
+            one variant is checked against the values themselves   [°C].
     """
     require_plan(knowledge_base, scenario, ("eof_reconstruction",))
     settings = knowledge_base["eof_reconstruction"]["settings"]
-    passes = scenario["iterations"]
     first = int(clear.dates[0] - maps.dates[0])
     window = slice(first, first + clear.dates.size)
     truth = maps.values[window]
     seen = np.isfinite(clear.values)
     slopes = fields.steepness(truth, maps.latitudes, maps.longitudes)
     seasons = np.array_split(np.arange(clear.dates.size), scenario["seasons"])
-    fills: dict[tuple[int, ...], list[tuple[np.ndarray, int]]] = {}
-    lines, lengths = [], []
-    for season in seasons:
-        observed = seen[season].reshape(season.size, -1)
-        lines.append(
-            fields.line_in_time(truth[season].reshape(observed.shape), observed)
+    cells = (clear.dates.size, -1)
+    observed = seen.reshape(cells)
+    # the season of the years before, which a variant takes out of the maps first
+    past = maps.dates < clear.dates[0]
+    known_season = fields.seasonal_cycle(
+        maps.dates[past],
+        maps.values[past].reshape(past.sum(), -1),
+        clear.dates,
+        scenario["harmonics"],
+    )
+    lengths = np.concatenate([fields.gap_lengths(observed[days]) for days in seasons])
+
+    rng = np.random.default_rng(scenario["seed"])
+    relaid = np.concatenate(
+        [_other_clouds(observed[days], scenario["relaid"], rng) for days in seasons]
+    )
+
+    @functools.cache
+    def filled(modes: tuple[int, ...], season_out: bool, readings: bool) -> Filled:
+        # the patterns' maps and the line's; variants that share them share the work
+        rng = np.random.default_rng(scenario["seed"])
+        base = known_season if season_out else np.zeros_like(known_season)
+        # the maps under the day's clouds, or the satellite's readings under others
+        source, shown = (
+            (clear.values, observed & ~relaid) if readings else (truth, observed)
         )
-        lengths.append(fields.gap_lengths(observed))
+        values = source.reshape(cells) - base
+        fills, lines, counts = [], [], []
+        for days in seasons:
+            fill, count = fill_by_patterns(
+                values[days],
+                shown[days],
+                list(modes),
+                scenario["holdout"],
+                scenario["iterations"],
+                settings["tolerance"],
+                rng,
+            )
+            fills.append(fill)
+            lines.append(fields.line_in_time(values[days], shown[days]))
+            counts.append(count)
+        return np.concatenate(fills) + base, np.concatenate(lines) + base, counts
 
-    def filled(modes: list[int]) -> list[tuple[np.ndarray, int]]:
-        # variants that share their patterns share their fill
-        key = tuple(modes)
-        if key not in fills:
-            rng = np.random.default_rng(scenario["seed"])
-            fills[key] = [
-                fill_by_patterns(
-                    truth[season].reshape(season.size, -1),
-                    seen[season].reshape(season.size, -1),
-                    modes,
-                    scenario["holdout"],
-                    passes,
-                    settings["tolerance"],
-                    rng,
-                )
-                for season in seasons
-            ]
-        return fills[key]
+    slope = slopes.reshape(cells)
+    front = np.concatenate(
+        [
+            slope[days] >= np.quantile(slope[days], 1.0 - scenario["front_share"])
+            for days in seasons
+        ]
+    )
+    inside = _inside(~seen).reshape(cells) & front
 
+    def front_kept(estimate: Maps) -> float:
+        # the estimate's mean slope along the hidden front, over the true one
+        found = fields.steepness(
+            estimate.reshape(truth.shape), maps.latitudes, maps.longitudes
+        ).reshape(cells)
+        usable = inside & np.isfinite(found)
+        return float(found[usable].sum() / slope[usable].sum())
+
+    limits = scenario["expected"]
     outcomes = []
     for variant in scenario["variants"]:
-        errors, line_errors, chosen, steep, line_steep = [], [], [], [], []
-        shortest, longest = variant.get("gap_days", [1, np.inf])
-        results = filled(variant.get("modes", scenario["modes"]))
-        for index, season in enumerate(seasons):
-            fill, count = results[index]
-            shape = truth[season].shape
-            x, line = truth[season].reshape(fill.shape), lines[index]
-            # a cell with no clear day all season has nothing to fill it from
-            judged = np.isfinite(line) & ~seen[season].reshape(fill.shape)
-            slope = slopes[season].reshape(fill.shape)
-            front = slope >= np.quantile(slope, 1.0 - scenario["front_share"])
-            judged &= (lengths[index] >= shortest) & (lengths[index] <= longest)
-            if variant.get("only_front"):
-                judged &= front
-            errors.append((fill[judged] - x[judged]) ** 2)
-            line_errors.append((line[judged] - x[judged]) ** 2)
-            chosen.append(count)
-            within = _inside(~seen[season]).reshape(fill.shape) & front
-            for estimate, kept in ((fill, steep), (line, line_steep)):
-                found = fields.steepness(
-                    estimate.reshape(shape), maps.latitudes, maps.longitudes
-                ).reshape(fill.shape)
-                usable = within & np.isfinite(found)
-                kept.append((found[usable].sum(), slope[usable].sum()))
-        steep_share, line_share = (
-            float(np.sum([a for a, _ in kept]) / np.sum([b for _, b in kept]))
-            for kept in (steep, line_steep)
+        readings = variant.get("satellite_readings", False)
+        fill, line, counts = filled(
+            tuple(variant.get("modes", scenario["modes"])),
+            variant.get("season_out", False),
+            readings,
+        )
+        # a cell with no clear day all season has nothing to fill it from
+        judged = np.isfinite(line) & (relaid if readings else ~observed)
+        checked = (clear.values if readings else truth).reshape(cells)
+        if "gap_days" in variant:
+            shortest, longest = variant["gap_days"]
+            judged &= (lengths >= shortest) & (lengths <= longest)
+        share = observed.mean(axis=1, keepdims=True)
+        judged &= share >= variant.get("clear_share_above", 0.0)
+        if variant.get("only_front"):
+            judged &= front
+        errors, line_errors = (
+            [((found - checked) ** 2)[days][judged[days]] for days in seasons]
+            for found in (fill, line)
         )
         extra = {
             "rmse": float(np.sqrt(np.mean(np.concatenate(errors)))),
             "baseline_rmse": float(np.sqrt(np.mean(np.concatenate(line_errors)))),
-            "front_kept": steep_share,
-            "baseline_front_kept": line_share,
-            "patterns": float(np.median(chosen)),
-            "hidden_share": float(1.0 - seen.mean()),
+            "patterns": float(np.median(counts)),
         }
-        limits = scenario["expected"]
+        if not readings:
+            # the satellite's own maps have gaps, and so no slope to compare with
+            extra["front_kept"] = front_kept(fill)
+            extra["baseline_front_kept"] = front_kept(line)
         if variant.get("judge_front"):
-            passed = steep_share >= limits["front_kept_above"]
+            passed = extra["front_kept"] >= limits["front_kept_above"]
             outcome = score_splits(variant, errors, line_errors, passed, extra=extra)
         else:
+            above = limits["skill_above"]
             outcome = score_splits(
-                variant,
-                errors,
-                line_errors,
-                skill_above=limits["skill_above"],
-                extra=extra,
+                variant, errors, line_errors, skill_above=above, extra=extra
             )
         outcomes.append(outcome)
     return outcomes
@@ -229,7 +259,7 @@ def _hindcast(
     values = maps.values.reshape(maps.dates.size, -1)
     lead = variant.get("lead_days", model["lead_days"])
     learned = np.flatnonzero(split.before(years))
-    learned = learned[-variant.get("training_days", scenario["training_days"]) :]
+    learned = learned[-scenario["training_days"] :]
     # every start and the map it is checked against lie in the held-out years
     held = np.flatnonzero(split.held_out(years))
     begin, verify = held[:-lead], held[lead:]
@@ -239,7 +269,9 @@ def _hindcast(
     departures = values - season
     record = departures[learned]
     fitted = forecast.linear_inverse_model(
-        record, model["modes"], model["fit_lag_days"]
+        record[-variant.get("rhythm_days", len(record)) :],
+        variant.get("modes", model["modes"]),
+        model["fit_lag_days"],
     )
     predicted = forecast.forecast(fitted, departures[begin], lead)
     if variant.get("rival") == "fading_departure":

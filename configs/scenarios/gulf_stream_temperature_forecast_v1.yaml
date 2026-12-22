@@ -31,6 +31,8 @@ visible_to_solver: [sst_record]
 expected:
   skill_above: 0.0
 
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "thirty patterns, against keeping today's departure"
@@ -39,7 +41,10 @@ variants:
   - id: against_a_fading_departure
     label: "against a departure that fades at each cell's own rate"
     rival: fading_departure
-    expect: pass
+    # Most of the gain over keeping the departure is that it fades. What the patterns leave
+    # out costs more than their rhythm brings.
+    predicted: pass
+    expect: fail
     tests: principle/reference_forecast
   - id: along_the_front
     label: "the same rival, scored on the steepest tenth"
@@ -54,6 +59,21 @@ variants:
     tests: strategy/linear_inverse_model
   - id: three_months_to_learn_from
     label: "ninety days to learn from"
-    training_days: 90
+    # The first run fitted the season to the ninety days too, which gave nonsense for both
+    # methods; it now comes from the four years, and only the rhythm from the ninety days.
+    rhythm_days: 90
     expect: fail
     tests: principle/sampling_adequacy
+  # Added after the first run, to see whether the number of patterns is what lost.
+  - id: ten_patterns
+    label: "ten patterns, against the fading departure"
+    modes: 10
+    rival: fading_departure
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: sixty_patterns
+    label: "sixty patterns, against the fading departure"
+    modes: 60
+    rival: fading_departure
+    expect: fail
+    tests: strategy/linear_inverse_model

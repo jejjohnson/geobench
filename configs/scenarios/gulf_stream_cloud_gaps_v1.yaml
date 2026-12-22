@@ -25,6 +25,12 @@ modes: [2, 5, 10, 20]
 holdout: {share: 0.05, repeats: 1}
 # The most passes of the reconstruction.
 iterations: 200
+# The season that one variant takes out first: the mean and this many harmonics of the year
+# in each cell, fitted to the years before.
+harmonics: 2
+# For the variant that is checked against the satellite's own readings: on this share of the
+# days, the clear cells under the clouds of a day this many days later are hidden.
+relaid: {days_later: 10, share_of_days: 0.33}
 seed: 0
 # The front: the tenth of a season's cells and days with the steepest temperature.
 front_share: 0.1
@@ -38,10 +44,14 @@ expected:
   skill_above: 0.0
   front_kept_above: 0.9
 
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "a few patterns, against a line in time"
-    expect: pass
+    # The method does not know the order of the days, and the line knows nothing else.
+    predicted: pass
+    expect: fail
     tests: sentence/fill_a_cloudy_season_in_the_gulf_stream
   - id: along_the_front
     label: "the same, scored on the steepest tenth"
@@ -61,10 +71,33 @@ variants:
   - id: hidden_ten_days_or_more
     label: "cells hidden for ten days or more"
     gap_days: [10, 1000]
-    expect: pass
+    # Long gaps come with days when most of the box is hidden, and the patterns have
+    # little to go by either.
+    predicted: pass
+    expect: fail
     tests: strategy/linear_interpolation
   - id: one_pattern
     label: "one pattern only"
     modes: [1]
     expect: fail
     tests: strategy/eof_reconstruction
+  # Both added after the first run, to see whether the way the patterns were given the maps
+  # is what lost: with the season taken out of both, and only on days with something to see.
+  - id: season_taken_out
+    label: "the season of the years before taken out of both"
+    season_out: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: days_with_something_to_see
+    label: "the same, on days with a fifth of the box clear"
+    season_out: true
+    clear_share_above: 0.2
+    expect: fail
+    tests: principle/sampling_adequacy
+  # Added for the same reason: the daily product is itself interpolated in time, which may
+  # favour a line in time. The satellite's readings are not.
+  - id: satellite_readings
+    label: "checked against the satellite's own readings"
+    satellite_readings: true
+    expect: fail
+    tests: sentence/fill_a_cloudy_season_in_the_gulf_stream

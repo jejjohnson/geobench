@@ -149,18 +149,21 @@ def test_the_clouds_runner_tells_the_patterns_from_the_line():
         np.random.default_rng(2).random(values.shape) > 0.4, values, np.nan
     )
     start = datetime.date(2018, 1, 1)
-    # the maps begin before the satellite's record does
-    early = np.concatenate([np.zeros((10, 8, 8)), values])
+    # the maps begin before the satellite's record does, and say what the season is
+    early = np.concatenate([np.full((800, 8, 8), 15.0), values])
     outcomes = sea_temperature.run_clouds(
         knowledge_base,
         scenario,
-        _maps(early, start - datetime.timedelta(days=10)),
+        _maps(early, start - datetime.timedelta(days=800)),
         _maps(clear, start),
     )
     found = {outcome.variant: outcome for outcome in outcomes}
     assert found["baseline"].skill > 0.95
     assert found["baseline"].extra["front_kept"] == pytest.approx(1.0, abs=0.05)
+    # the satellite reads the same maps here, so hiding its own readings says the same
+    assert found["satellite_readings"].skill > 0.9
     assert found["one_pattern"].skill < found["baseline"].skill
+    assert found["season_taken_out"].skill > 0.95
     assert len(found["baseline"].split_skills) == 2
 
 

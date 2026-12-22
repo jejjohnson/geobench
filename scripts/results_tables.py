@@ -414,6 +414,21 @@ def table(scenario: str, kind: str) -> str:
             "Tests",
         ]
         return _table(header, rows)
+    if kind == "degrees":
+        # the same scores as a root mean square, and the slope the front keeps
+        header = ["Variant", "Error (°C)", "The rival's (°C)"]
+        slopes = f"{variants[0]['id']}.front_kept" in metrics
+        if slopes:
+            header += ["Slope kept along the front", "The rival's"]
+        rows = []
+        for v in variants:
+            names = ["rmse", "baseline_rmse"]
+            row = [v["label"], *(f"{metrics[f'{v["id"]}.{n}']:.2f}" for n in names)]
+            for name in ("front_kept", "baseline_front_kept") if slopes else ():
+                kept = metrics.get(f"{v['id']}.{name}")
+                row.append("" if kept is None else _percent(kept))
+            rows.append(row)
+        return _table(header, rows)
     if kind == "claims":
         first = f"{variants[0]['id']}."
         truth = metrics[first + "truth"]

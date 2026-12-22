@@ -752,8 +752,8 @@ stages:
       size: 8348
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 9fcecc7103fa6aa642d3627e7979f486
-      size: 2854
+      md5: 5c8e3513bdb9c016b3d655033650a905
+      size: 3693
     - path: src/geobench/worlds/observers/station.py
       hash: md5
       md5: 866b58d69effb0319aa435442838944d
@@ -811,8 +811,8 @@ stages:
       size: 1155
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 9fcecc7103fa6aa642d3627e7979f486
-      size: 2854
+      md5: 5c8e3513bdb9c016b3d655033650a905
+      size: 3693
     - path: src/geobench/worlds/observers/station.py
       hash: md5
       md5: 866b58d69effb0319aa435442838944d
@@ -1269,8 +1269,8 @@ stages:
       size: 3176
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 9fcecc7103fa6aa642d3627e7979f486
-      size: 2854
+      md5: 5c8e3513bdb9c016b3d655033650a905
+      size: 3693
     - path: src/geobench/worlds/observers/station.py
       hash: md5
       md5: 866b58d69effb0319aa435442838944d
@@ -1281,3 +1281,24 @@ stages:
       md5: 53f9e2eae911adf47477ce02ab9e5673.dir
       size: 35844613
       nfiles: 2
+  record@gulf_stream_sst:
+    cmd: python scripts/fetch_record.py gulf_stream_sst
+    deps:
+    - path: configs/records/gulf_stream_sst.yaml
+      hash: md5
+      md5: eb22ea2973731cf33c19ca7a8cf136e6
+      size: 3707
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: 5c8e3513bdb9c016b3d655033650a905
+      size: 3693
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: 866b58d69effb0319aa435442838944d
+      size: 9744
+    outs:
+    - path: data/raw/gulf_stream_sst
+      hash: md5
+      md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
+      size: 23409184
+      nfiles: 10
