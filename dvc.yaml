@@ -64,6 +64,21 @@ stages:
       deps:
         - scripts/fetch_record.py
         - src/geobench/worlds/observers/indices.py
+        - src/geobench/worlds/observers/plumes.py
+        - src/geobench/worlds/observers/station.py
+        - configs/records/${item}.yaml
+      outs:
+        - data/raw/${item}
+  # The same for a record published as Excel files, which the environment `records` reads.
+  record_sheets:
+    foreach:
+      - permian_plumes
+    do:
+      cmd: pixi run -e records python scripts/fetch_record.py ${item}
+      deps:
+        - scripts/fetch_record.py
+        - src/geobench/worlds/observers/indices.py
+        - src/geobench/worlds/observers/plumes.py
         - src/geobench/worlds/observers/station.py
         - configs/records/${item}.yaml
       outs:

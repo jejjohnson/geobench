@@ -1,0 +1,79 @@
+# The toy model path on the Permian flights: which plumes come from the same source, from
+# their positions alone. The limits below were written before any score was seen.
+id: same_leak_from_position_v1
+layer: domain
+part: scenario
+runner: plume_grouping
+sentence: which_plumes_are_the_same_leak
+card: atm.ch4.sources
+parse: link_by_short_steps
+realism: real_truth
+summary: The plumes seen from aircraft over the Permian Basin in autumn 2019, grouped into sources by position alone, on four parts of the basin held out in turn.
+
+# The real record, from configs/records/permian_plumes.yaml.
+record: permian_plumes
+centre_latitude: 32.0
+
+# What stands for the truth is the authors' own source of each plume. It is no independent
+# truth: no plume of a source lies more than 149 m from the nearest other one of it, so
+# the authors look to have used a distance of 150 m themselves, though not that alone,
+# since 162 pairs of plumes closer than that have different sources.
+
+# Four splits: parts of the basin from west to east, each with a quarter of the plumes.
+# Its radius, and the rival's cell, are the ones that agree best on the other three.
+parts: 4
+radii_m: [25, 50, 75, 100, 125, 150, 200, 300, 500, 1000]
+min_neighbours: 1
+# The rival rounds each position to a square cell. Its score is the mean over this many
+# places to start the grid, along each axis.
+cells_m: [50, 100, 150, 200, 300, 400, 600, 1000]
+grid_starts: 4
+# A plume is in a crowded place when this many others start between these distances of it,
+# further than a well pad is wide, and in a sparse one otherwise. No source is read here.
+crowded: {between_m: [200, 1000], plumes: 1}
+
+visible_to_solver: [plume_detections]
+
+# A variant passes when its score, one minus the adjusted Rand index, beats the rival's
+# and the index is at least this.
+expected:
+  skill_above: 0.0
+  agreement_at_least: 0.8
+
+variants:
+  - id: baseline
+    label: "one radius, against a grid"
+    expect: pass
+    tests: sentence/which_plumes_are_the_same_leak
+  - id: crowded_places
+    label: "the same groups, judged where sources are crowded"
+    judged: crowded
+    expect: fail
+    tests: strategy/density_clustering
+  - id: sparse_places
+    label: "the same groups, judged where they are sparse"
+    judged: sparse
+    expect: pass
+    tests: strategy/density_clustering
+  - id: a_radius_for_crowded_places
+    label: "crowded places with a radius of their own, against the one radius"
+    judged: crowded
+    radius_from: crowded
+    rival: the_one_radius
+    expect: pass
+    tests: strategy/density_clustering
+  - id: radius_of_a_satellite
+    label: "a radius of 1,000 m, which suits a satellite"
+    radius_m: 1000
+    expect: fail
+    tests: strategy/density_clustering
+  - id: five_plumes_make_a_source
+    label: "a source needs five plumes, and the others stay alone"
+    min_neighbours: 5
+    expect: fail
+    tests: strategy/density_clustering
+  - id: later_flights
+    label: "the flights of 2020 and of 2021, with the radius of 2019"
+    held_out: later_years
+    expect: pass
+    tests: sentence/which_plumes_are_the_same_leak

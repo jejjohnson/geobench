@@ -22,6 +22,7 @@ import yaml
 from loguru import logger
 
 from geobench.worlds.observers.indices import kept_years
+from geobench.worlds.observers.plumes import kept_sheet
 from geobench.worlds.observers.station import kept_rows, kept_stations
 
 
@@ -50,6 +51,8 @@ def _download(url: str, tries: int = 4) -> bytes:
 def _kept(content: bytes, keep: dict) -> bytes:
     if "years" in keep:
         return kept_years(content, *keep["years"])
+    if "sheet" in keep:
+        return kept_sheet(content, **keep)
     since = keep.get("since", datetime.date.min)
     return kept_rows(content, keep["elements"], keep["until"], since)
 
