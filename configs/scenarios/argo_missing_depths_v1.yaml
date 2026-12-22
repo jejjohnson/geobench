@@ -1,0 +1,85 @@
+# The toy model path on one Argo float: its temperature profiles, thinned to about sixty
+# levels, and the readings in between given back by a cubic spline or by straight lines.
+# The limits and the predictions below were written before any score was seen.
+id: argo_missing_depths_v1
+layer: domain
+part: scenario
+runner: float_depths
+sentence: argo_profile_at_every_metre
+card: ocn.argo.map
+parse: spline
+realism: real_truth
+summary: The temperature profiles of one Argo float at sixty levels, and the thousand readings between them estimated.
+
+# The real record, from configs/records/argo_4901707.yaml. Its readings are averages over
+# 2 dbar, so they are smoother than the water. Depth is counted in dbar, about a metre.
+record: argo_4901707
+# The flags of the Argo manual that a reading may carry: 1 is good.
+flags: [1]
+# A profile is used when it has this many good readings and no gap wider than this   [dbar].
+profile: {readings: 900, widest_gap: 10.0}
+
+# One reading in this many is kept, which leaves the sixty levels of the sentence; every
+# reading is the first one kept in turn, so that nothing hangs on where the levels fall.
+keep_one_in: 17
+# The float's life is cut into this many stretches, each scored on its own.
+stretches: 4
+# For the error added to the kept readings in one variant.
+seed: 0
+
+visible_to_solver: [argo_temperature_levels, argo_level_depths, target_depths]
+
+# A variant passes when its squared error at the hidden readings beats the rival's. One is
+# judged on what it invents instead: the share of hidden readings put outside the two kept
+# readings around them, by more than `overshoot_beyond`   [K], where the water is not.
+expected:
+  skill_above: 0.0
+  overshoot_beyond: 0.05
+  overshoot_share_below: 0.01
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "a spline, against straight lines"
+    expect: pass
+    tests: sentence/argo_profile_at_every_metre
+  - id: invented_extremes
+    label: "the same, judged on the extremes it invents"
+    judge_overshoot: true
+    # It does overshoot, at the base of the mixed layer, but most readings lie deeper,
+    # where nothing jumps.
+    predicted: fail
+    expect: pass
+    tests: strategy/cubic_spline_interpolation
+  - id: upper_200
+    label: "the upper 200 dbar, with the base of the mixed layer"
+    depths: [0.0, 200.0]
+    # What the overshoot costs there, the curve wins back between other levels.
+    predicted: fail
+    expect: pass
+    tests: strategy/cubic_spline_interpolation
+  - id: below_200
+    label: "below 200 dbar"
+    depths: [200.0, 3000.0]
+    # Steps thinner than the levels are apart are nothing a smooth curve can follow.
+    predicted: pass
+    expect: fail
+    tests: strategy/linear_interpolation
+  - id: ten_levels
+    label: "ten levels in place of sixty"
+    keep_one_in: 100
+    # The long bend of the thermocline is what a straight line misses most.
+    predicted: fail
+    expect: pass
+    tests: principle/sampling_adequacy
+  - id: coarse_thermometer
+    label: "the kept readings with an error of 0.1 °C"
+    reading_error: 0.1
+    expect: fail
+    tests: strategy/cubic_spline_interpolation
+  - id: against_a_monotone_curve
+    label: "against a curve that never leaves its two readings"
+    rival: monotone
+    expect: fail
+    tests: strategy/cubic_spline_interpolation

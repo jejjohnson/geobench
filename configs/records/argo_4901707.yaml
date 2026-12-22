@@ -1,0 +1,10 @@
+# One Argo float, 4901707, in the Gulf Stream and east of it from September 2014 to
+# November 2016: 146 profiles of temperature and salinity from the surface to 2000 dbar,
+# in averages over 2 dbar, checked and adjusted by its data centre (delayed mode). Free to
+# use; cite Argo (2000), https://doi.org/10.17882/42182. scripts/fetch_record.py downloads
+# the one file, about 7 MB, from the copy of the Argo archive on AWS.
+id: argo_4901707
+files:
+  - name: 4901707_prof.nc
+    url: "https://argo-gdac-sandbox.s3.eu-west-3.amazonaws.com/pub/dac/aoml/4901707/4901707_prof.nc"
+    sha256: 3e468ca448525aa957e878fcc14b0be287b57606852cca717987dbc7db35d953

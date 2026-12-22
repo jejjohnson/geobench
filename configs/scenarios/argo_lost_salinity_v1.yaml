@@ -1,0 +1,110 @@
+# The toy model path on one Argo float: the salinity of a third of its life from the
+# temperature and the pressure alone, learnt on the rest, by a Gaussian process or by a
+# cubic polynomial. The limits and the predictions below were written before any score was
+# seen.
+id: argo_lost_salinity_v1
+layer: domain
+part: scenario
+runner: float_salinity
+sentence: salinity_where_the_float_lost_its_sensor
+card: ocn.argo.derive
+parse: regress
+realism: real_truth
+summary: The salinity of each third of an Argo float's good profiles, estimated from its temperature and pressure by what the other two thirds taught.
+
+# The real record, from configs/records/argo_4901707.yaml. The later profiles, whose
+# salinity the data centre rejected, cannot be checked and are left out.
+record: argo_4901707
+# The flags of the Argo manual that a reading may carry: 1 is good.
+flags: [1]
+# A profile is used when it has this many good readings and no gap wider than this   [dbar].
+profile: {readings: 900, widest_gap: 10.0}
+
+# Each third of the float's life is held out in turn, and scored at one level in ten.
+stretches: 3
+score_one_in: 10
+# How many readings are learnt from, drawn at random from the profiles not held out, and
+# over how many draws the scores are averaged: the first run had three, and two verdicts
+# changed with the draw.
+readings: 500
+draws: 8
+seed: 0
+
+# Where the search for the kernel's settings starts, and its limits: the length scale in
+# standard deviations of the inputs, the two variances as shares of the salinity's.
+kernel:
+  length_scale: [1.0, 0.05, 30.0]
+  amplitude: [1.0, 0.01, 1000.0]
+  noise: [0.01, 0.000001, 1.0]
+# The rival: all products of temperature and pressure up to this degree.
+polynomial_degree: 3
+
+visible_to_solver: [salinity_regression_inputs]
+
+# A variant passes when its squared error beats the rival's; the one with more readings has
+# to beat it by a twentieth, since it costs far more. Where a variant is judged on its
+# interval, that has to hold a share of the readings between these two as well.
+expected:
+  skill_above: 0.0
+  worthwhile_gain: 0.05
+  # Added after a review: over all draws together the gain turned with the seed, since a few
+  # draws hold most of the error. So it has to be there in this share of the draws too.
+  draws_won_above: 0.75
+  interval: 0.9
+  coverage_between: [0.85, 0.95]
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "a Gaussian process, against a cubic polynomial"
+    # Near the surface the held-out water is not the water learnt from, and the process is
+    # farther off there than the polynomial.
+    predicted: pass
+    expect: fail
+    tests: sentence/salinity_where_the_float_lost_its_sensor
+  - id: interval_in_other_water
+    label: "the same, judged on its 90 % interval as well"
+    judge_interval: true
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: interval_in_the_same_water
+    label: "judged on its interval, random readings held out"
+    judge_interval: true
+    at_random: true
+    # One noise for the whole column: too wide below, too narrow above, and in all a
+    # little too wide.
+    predicted: pass
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: four_times_the_readings
+    label: "2000 readings, against 500"
+    readings: 2000
+    rival: process
+    worthwhile: true
+    expect: fail
+    tests: strategy/gaussian_process_regression
+  - id: readings_of_eight_profiles
+    label: "500 readings of 8 profiles, against 500 of all"
+    profiles: 8
+    rival: process
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: length_scale_too_short
+    label: "a length scale a tenth of the fitted one"
+    length_scale_times: 0.1
+    expect: fail
+    tests: strategy/gaussian_process_regression
+  # The last two were added after the first run, which put nearly all of the error of both
+  # methods near the surface, where two waters of one temperature differ in salinity.
+  - id: below_200
+    label: "below 200 dbar"
+    depths: [200.0, 3000.0]
+    expect: pass
+    tests: strategy/gaussian_process_regression
+  - id: interval_in_the_upper_200
+    label: "the upper 200 dbar, judged on its interval as well"
+    depths: [0.0, 200.0]
+    judge_interval: true
+    expect: fail
+    tests: principle/sampling_adequacy

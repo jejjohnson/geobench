@@ -57,6 +57,7 @@ stages:
       - madrid_retiro
       - spanish_network
       - gulf_stream_sst
+      - argo_4901707
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
@@ -78,6 +79,8 @@ stages:
       spain_yearly_rain_v1: {record: spanish_network}
       gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
       gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
+      argo_missing_depths_v1: {record: argo_4901707}
+      argo_lost_salinity_v1: {record: argo_4901707}
     do:
       cmd: python scripts/run_scenario.py ${key}
       deps:
@@ -236,6 +239,8 @@ stages:
       madrid_next_day_network_v1: {environment: libraries}
       gulf_stream_cloud_gaps_v1: {environment: default}
       gulf_stream_temperature_forecast_v1: {environment: default}
+      argo_missing_depths_v1: {environment: default}
+      argo_lost_salinity_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:

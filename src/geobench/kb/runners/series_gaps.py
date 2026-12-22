@@ -10,9 +10,8 @@ import numpy as np
 from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float
-from scipy import stats
 
-from geobench.kb.backends.numpy import series
+from geobench.kb.backends.numpy import prediction, series
 from geobench.kb.backends.numpy.forecast import mse_skill_score
 
 
@@ -199,7 +198,6 @@ def run_scenario(
     )
     expected = scenario["expected"]
     low, high = expected["coverage_between"]
-    width = stats.norm.ppf(0.5 + expected["interval"] / 2.0)
     outcomes = []
     for variant in scenario["variants"]:
         assumed = dataclasses.replace(
@@ -211,7 +209,8 @@ def run_scenario(
         # a withheld reading carries the reading error too: v + σ_ε²
         spread = np.sqrt(variance[withheld] + assumed.noise_variance)
         error = float(np.sqrt(np.mean(residual**2)))
-        coverage = float(np.mean(np.abs(residual) <= width * spread))
+        held = prediction.inside_normal_interval(residual, spread, expected["interval"])
+        coverage = float(np.mean(held))
         skill = mse_skill_score(mean[withheld], line, truth)
         # the dense process is cubic, so it is run on the first days only
         window = slice(scenario["dense_check_days"])

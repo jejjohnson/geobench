@@ -29,7 +29,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | [Climate indices and global temperature](https://psl.noaa.gov/data/climateindices/list/) | Niño 3.4, NAO, AO, PDO and the global mean temperature, monthly | under 0.05 MB | Text at NOAA PSL, no account | All start by 1950. In these copies the PDO stops in August 2025 and the global mean in July 2026, so cut them all to the shared months. |
 | [Small SST box](https://registry.opendata.aws/noaa-cdr-oceanic/) | Daily sea surface temperature in the Gulf Stream, 33–43°N, 55–65°W, 40 × 40 cells | 23 MB: eight years, and two of cloud masks | NOAA OISST and NASA MODIS, cut out by NOAA CoastWatch, no account | Already a gap-free map made by interpolation. It is a stand-in for the real ocean, and smoother than it. |
 | [Small SSH and SST box, with drifters](https://data.marine.copernicus.eu/) | The same box with sea surface height added, and the drifting buoys that crossed it | about 1.2 MB a year per variable, by arithmetic | Copernicus Marine, free account; geotoolz has a reader. Drifters from NOAA, no account | The height map is interpolated too, and its long-term mean was built with drifters. Score the changes, not the mean. **Not opened yet.** |
-| [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles, of which 84 have enough good readings of both variables, about 1,000 levels each. |
+| [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles of about 1,000 levels: 131 have a full temperature, and 83 of those a good salinity, whose sensor drifted later. The readings are averages over 2 dbar. |
 | [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
 
 ## The tests
@@ -87,8 +87,8 @@ The claim is shortened from the entry of the knowledge base that is named beside
 
 | Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **18. Refill the missing depths** (`cubic_spline_interpolation`) | It overshoots near a jump. | Keep one reading in twenty and rebuild the rest of each temperature profile. | a straight line between readings | RMSE, inside and outside the thermocline | the readings left out | Ocean 14 | to do |
-| **19. Salinity from temperature** (`gaussian_process_regression`) | Exact training grows with the cube of the number of samples. | Predict salinity from temperature and depth, on a few hundred readings and then on more. | a polynomial in temperature and depth | RMSE | the last third of the profiles | Ocean 14 | to do |
+| **18. Refill the missing depths** (`cubic_spline_interpolation`) | It overshoots near a jump. | Keep one reading in twenty and rebuild the rest of each temperature profile. | a straight line between readings | RMSE, inside and outside the thermocline | the readings left out | Ocean 14 | run |
+| **19. Salinity from temperature** (`gaussian_process_regression`) | Exact training grows with the cube of the number of samples. | Predict salinity from temperature and depth, on a few hundred readings and then on more. | a polynomial in temperature and depth | RMSE | each third of the profiles in turn | Ocean 14 | run |
 
 ### Permian methane sources
 

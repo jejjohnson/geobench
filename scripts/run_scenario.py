@@ -25,6 +25,7 @@ from geobench.kb.runners import (
     detection_curve,
     detector_comparison,
     fast_series,
+    float_profiles,
     forecast,
     gap_filling,
     hidden_path,
@@ -38,6 +39,7 @@ from geobench.kb.runners import (
     series_gaps,
     station_maps,
 )
+from geobench.worlds.observers.argo import Profile, read_float
 from geobench.worlds.observers.cable import read_cable_transport
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.station import (
@@ -263,6 +265,19 @@ def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:
     return sea_temperature.run_forecast(knowledge_base, scenario, maps)
 
 
+def _profiles(scenario: dict) -> list[Profile]:
+    (path,) = (RECORDS / scenario["record"]).glob("*_prof.nc")
+    return read_float(path, scenario["flags"])
+
+
+def _run_float_depths(knowledge_base: dict, scenario: dict) -> list:
+    return float_profiles.run_depths(knowledge_base, scenario, _profiles(scenario))
+
+
+def _run_float_salinity(knowledge_base: dict, scenario: dict) -> list:
+    return float_profiles.run_salinity(knowledge_base, scenario, _profiles(scenario))
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -289,6 +304,8 @@ RUNNERS = {
     "network_rain": _run_network_rain,
     "sea_clouds": _run_sea_clouds,
     "sea_forecast": _run_sea_forecast,
+    "float_depths": _run_float_depths,
+    "float_salinity": _run_float_salinity,
 }
 # The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
@@ -301,6 +318,8 @@ STATION_STRATEGIES = {
     "network_rain": "gaussian_process_regression",
     "sea_clouds": "eof_reconstruction",
     "sea_forecast": "linear_inverse_model",
+    "float_depths": "cubic_spline_interpolation",
+    "float_salinity": "gaussian_process_regression",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -317,6 +336,9 @@ MEASURES = {
 def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
     metrics = {}
     for variant, outcome in zip(entry["variants"], outcomes, strict=True):
+        if variant.get("rival") == "process":
+            # the plan against itself, which says nothing of the strategy's skill
+            continue
         strategy = variant.get("strategy") or STATION_STRATEGIES[entry["runner"]]
         metrics[f"measure.{strategy}.skill.{outcome.variant}"] = outcome.skill
     if "interval" in entry["expected"]:
@@ -341,7 +363,7 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
             f"measure.{o.strategy}.{name}.{o.variant}": o.numbers[score]
             for o in outcomes
         }
-    if entry["runner"].startswith(("station_", "network_", "sea_")):
+    if entry["runner"].startswith(("station_", "network_", "sea_", "float_")):
         return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":
         prefix = "measure.thinned_marked_point_process"
