@@ -4,9 +4,10 @@ held-out errors, and the scores of an interval and of a distribution."""
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 
 import numpy as np
-from jaxtyping import Float
+from jaxtyping import Bool, Float, Int
 
 from geobench.kb.backends.numpy.costs import ordinary_least_squares
 
@@ -35,6 +36,41 @@ def linear_prediction(
     design = np.column_stack([np.ones(len(features)), features])
     weights = ordinary_least_squares(design, targets)
     return np.column_stack([np.ones(len(queries)), queries]) @ weights
+
+
+def normal_linear_prediction(
+    features: Float[np.ndarray, "sample feature"],
+    targets: Float[np.ndarray, " sample"],
+    queries: Float[np.ndarray, "query feature"],
+) -> tuple[Float[np.ndarray, " query"], Float[np.ndarray, " query"]]:
+    """ŷ_* = x_*ᵀ β̂ and the variance of a new value there, s² (1 + x_*ᵀ (XᵀX)⁻¹ x_*).
+
+    Args:
+        features: Inputs of the samples, without a column of ones.
+        targets: Observed targets   [value].
+        queries: Inputs to predict at.
+
+    Returns:
+        The mean   [value] and the variance   [value²] of each query.
+
+    Examples:
+        Two readings at each of two places, the queries at one of them and between:
+
+        >>> x = np.array([[-1.0], [-1.0], [1.0], [1.0]])
+        >>> y = np.array([-1.0, 1.0, -1.0, 1.0])
+        >>> mean, variance = normal_linear_prediction(x, y, np.array([[1.0], [0.0]]))
+        >>> bool(np.allclose(mean, 0.0)), variance.round(6).tolist()
+        (True, [3.0, 2.5])
+    """
+    mean = linear_prediction(features, targets, queries)
+    misfit = targets - linear_prediction(features, targets, features)
+    design = np.column_stack([np.ones(len(features)), features])
+    new = np.column_stack([np.ones(len(queries)), queries])
+    # XᵀX = RᵀR
+    factor = np.linalg.qr(design, mode="r")
+    leverage = np.sum(np.linalg.solve(factor.T, new.T) ** 2, axis=0)
+    residual_variance = misfit @ misfit / (len(targets) - design.shape[1])
+    return mean, residual_variance * (1.0 + leverage)
 
 
 def split_conformal_interval(
@@ -133,3 +169,31 @@ def quantile_crps(
     levels = midpoint_levels(quantiles.shape[1])
     ahead = quantiles - np.expand_dims(truth, 1)
     return 2.0 * np.mean((ahead > 0.0) * ahead - levels * ahead, axis=1)
+
+
+def blocked_cross_validation(
+    row_losses: Callable[[Bool[np.ndarray, " sample"]], Float[np.ndarray, " held"]],
+    block: Int[np.ndarray, " sample"],
+) -> Float[np.ndarray, " block"]:
+    """L_b = the mean loss on block b of the model fitted without it, for each block.
+
+    The score of the knowledge base's entry is the mean of these over the blocks.
+
+    Args:
+        row_losses: Fits on the rows outside a mask, and gives the loss of each row in
+            it.
+        block: The block of each row.
+
+    Returns:
+        L_b, in the order of the block labels.
+
+    Examples:
+        The loss of guessing the mean of the other rows:
+
+        >>> y = np.array([0.0, 0.0, 3.0])
+        >>> def losses(held):
+        ...     return (y[held] - np.mean(y[~held])) ** 2
+        >>> blocked_cross_validation(losses, np.array([0, 0, 1])).tolist()
+        [9.0, 9.0]
+    """
+    return np.array([np.mean(row_losses(block == label)) for label in np.unique(block)])

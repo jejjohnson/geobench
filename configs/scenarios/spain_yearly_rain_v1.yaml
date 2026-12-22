@@ -1,0 +1,79 @@
+# The toy model path on a network of stations: the mean yearly rain where there is no gauge,
+# from position, height and the mean daytime high, by a Gaussian process and by a straight
+# line. The limits below were written before any score was seen.
+id: spain_yearly_rain_v1
+layer: domain
+part: scenario
+runner: network_rain
+sentence: yearly_rain_where_there_is_no_gauge
+card: atm.rain.map
+parse: regress
+realism: real_truth
+summary: The mean yearly rain of 2010 to 2019 at 145 Spanish stations, each square of the country estimated from the stations outside it.
+
+# The real record, from configs/records/spanish_network.yaml.
+record: spanish_network
+network:
+  days_share: 0.9
+  centre_latitude: 40.0
+  west_not_east: [SP000008416, SPE00120584, SPE00119999, SPE00101035, SPE00101043, SPE00120341]
+
+# Each square is held out in turn, and counts once however many stations it has.
+block_km: 200
+# Where a grid of squares starts is arbitrary, and the score moves with it. So the whole is
+# done four times, the grid moved by these distances east and north, half a square each.
+# Added after the first run, which had one grid.
+grid_shifts_km: [[0, 0], [100, 0], [0, 100], [100, 100]]
+# For the variant that holds out random tenths of the stations instead, over several draws.
+random_split: {parts: 10, draws: 5}
+seed: 0
+
+# Where the search for the kernel's settings starts, and its limits: the length scale in
+# standard deviations of the inputs, the two variances as shares of the variance of the
+# logarithm of the rain.
+kernel:
+  length_scale: [1.0, 0.1, 30.0]
+  amplitude: [1.0, 0.01, 100.0]
+  noise: [0.1, 0.001, 1.0]
+# How many levels the CRPS is summed over.
+levels: 200
+
+visible_to_solver: [rain_regression_inputs]
+
+# A variant passes when its CRPS, in mm of rain, beats the baseline's; where it is judged
+# on its interval, that has to hold a share of the stations between these two as well.
+expected:
+  skill_above: 0.0
+  interval: 0.9
+  coverage_between: [0.85, 0.95]
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "a Gaussian process, against a straight line in the same inputs"
+    expect: pass
+    tests: sentence/yearly_rain_where_there_is_no_gauge
+  - id: interval_away
+    label: "the same, judged on its 90 % interval as well"
+    judge_interval: true
+    # The interval widens away from the stations, and holds as many there as nearby.
+    predicted: fail
+    expect: pass
+    tests: principle/sampling_adequacy
+  - id: interval_nearby
+    label: "judged on its interval, random stations held out"
+    judge_interval: true
+    at_random: true
+    expect: pass
+    tests: principle/sampling_adequacy
+  - id: temperature_against_none
+    label: "against the same process without the temperature"
+    baseline_without_temperature: true
+    expect: pass
+    tests: sentence/yearly_rain_where_there_is_no_gauge
+  - id: length_scale_too_short
+    label: "a length scale a fifth of the fitted one"
+    length_scale_times: 0.2
+    expect: fail
+    tests: strategy/gaussian_process_regression

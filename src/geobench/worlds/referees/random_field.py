@@ -7,6 +7,23 @@ import numpy as np
 from jaxtyping import Float
 
 
+def matern32_correlation(
+    distance: Float[np.ndarray, "*shape"], length_scale: float
+) -> Float[np.ndarray, "*shape"]:
+    """ρ(d) = (1 + √3 d / ℓ) exp(−√3 d / ℓ), the Matérn-3/2 correlation at a distance.
+
+    Args:
+        distance: d   [length].
+        length_scale: ℓ   [length].
+
+    Examples:
+        >>> matern32_correlation(np.array([0.0, 3.0]), np.sqrt(3.0)).round(3).tolist()
+        [1.0, 0.199]
+    """
+    scaled = np.sqrt(3.0) * distance / length_scale
+    return (1.0 + scaled) * np.exp(-scaled)
+
+
 def matern32_covariance(
     first: Float[np.ndarray, "row coord"],
     second: Float[np.ndarray, "col coord"],
@@ -39,8 +56,5 @@ def matern32_covariance(
     offset = einx.subtract("row coord, col coord -> row col coord", first, second)
     # d = ‖s − s′‖   [m]
     distance = np.sqrt(einx.sum("row col [coord]", offset**2))
-    # √3 d / ℓ   [1]
-    scaled = np.sqrt(3.0) * distance / length_scale
-    # k = σ² (1 + √3 d / ℓ) exp(−√3 d / ℓ)   [value²]
-    covariance = variance * (1.0 + scaled) * np.exp(-scaled)
-    return covariance
+    # k = σ² ρ(d)   [value²]
+    return variance * matern32_correlation(distance, length_scale)

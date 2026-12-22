@@ -1,0 +1,73 @@
+# The toy model path on a network of stations: which way of holding stations out tells how
+# far off a map is where no station stands? The map is that of spain_mean_high_map_v1. The
+# limits below were written before any score was seen.
+id: spain_error_on_unseen_regions_v1
+layer: domain
+part: scenario
+runner: network_split
+sentence: error_of_a_map_where_no_station_stands
+card: atm.heat.map
+parse: blocked
+realism: real_truth
+summary: The error of a map of Spain's mean daytime high in regions hidden in turn, as two ways of holding stations out claimed it from the stations left.
+
+# The real record, from configs/records/spanish_network.yaml.
+record: spanish_network
+network:
+  days_share: 0.9
+  centre_latitude: 40.0
+  west_not_east: [SP000008416, SPE00120584, SPE00119999, SPE00101035, SPE00101043, SPE00120341]
+
+variogram:
+  largest_distance_km: 500
+  lags: 20
+  # Where the fit of the covariance starts, its lowest and its highest value: the variances
+  # in units of the values' own, the length scale in units of the largest distance.
+  search:
+    variance: [1.0, 1.0e-3, 1.0e+3]
+    length_scale: [0.33, 1.0e-3, 10.0]
+    noise_variance: [0.1, 1.0e-4, 10.0]
+
+# Each region is a square of this side with at least this many stations. It is hidden, a
+# split claims the map's error from the stations left, and the region gives the true one.
+region_km: 400
+region_stations: 5
+# Where a grid of squares starts is arbitrary, and with one start the verdict on squares of
+# 200 km hung on it. So the whole is done four times, the grid moved by these distances
+# east and north, half a region each. Added after the first run, as were the random
+# split's three draws a region instead of ten.
+grid_shifts_km: [[0, 0], [200, 0], [0, 200], [200, 200]]
+
+# The baseline: random tenths of the stations held out, over several draws.
+random_split: {parts: 10, draws: 3}
+seed: 0
+
+visible_to_solver: [network_station_table, station_blocks]
+
+# A variant passes when its claims are closer to the true errors than those of a random
+# split, and on average within a fifth of them.
+expected:
+  skill_above: 0.0
+  claim_over_truth_between: [0.8, 1.2]
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "squares of 200 km"
+    block_km: 200
+    # Closer than a random split, and still a quarter too small: a station in a square of
+    # 200 km is nearer to the next one than a station in the middle of a hidden region.
+    predicted: pass
+    expect: fail
+    tests: sentence/error_of_a_map_where_no_station_stands
+  - id: as_large_as_the_region
+    label: "squares of 400 km, as large as the region asked about"
+    block_km: 400
+    expect: pass
+    tests: strategy/blocked_cross_validation
+  - id: small_squares
+    label: "squares of 25 km, smaller than the reach of the correlation"
+    block_km: 25
+    expect: fail
+    tests: strategy/blocked_cross_validation

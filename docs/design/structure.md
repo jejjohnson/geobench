@@ -52,7 +52,7 @@ The knowledge base's three rungs of realism sit on the lens's twin ladder.
 | --- | --- | --- |
 | `referee` | identical twin: the world the method assumes | `permian_point_source_v1`, `empty_and_leaking_scenes_v1` |
 | `independent_model` | fraternal twin (another model makes the truth) and hybrid (a simulated signal in real data) | none |
-| `real_truth` | observed intervention (controlled releases) and independent data | `florida_current_gaps_v1` (days of the record withheld: the same instrument, so not independent); the five `madrid_*` scenarios (later decades of one station's record) |
+| `real_truth` | observed intervention (controlled releases) and independent data | `florida_current_gaps_v1` (days of the record withheld: the same instrument, so not independent); the five `madrid_*` scenarios (later decades of one station's record); the three `spain_*` scenarios (parts of a network of stations) |
 
 The two mapping scenarios, `gulf_stream_like_field_v1` and `basin_xch4_field_v1`, sit below the ladder, at `toy`: their truth is a random field whose covariance the method is given exactly, so they test the statistics of the mapping and nothing of the physics.
 

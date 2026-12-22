@@ -1,0 +1,88 @@
+# The toy model path on a network of stations: the mean daytime high over Spain, mapped by
+# optimal interpolation (kriging) and by weights that only fall with distance, both once
+# the effect of height is taken out. The limits below were written before any score was
+# seen.
+id: spain_mean_high_map_v1
+layer: domain
+part: scenario
+runner: network_map
+sentence: map_the_mean_daytime_high
+card: atm.heat.map
+parse: interpolate
+realism: real_truth
+summary: The mean daytime high of 2010 to 2019 at 149 Spanish stations, each square of the country mapped from the stations outside it.
+
+# The real record, from configs/records/spanish_network.yaml.
+record: spanish_network
+network:
+  days_share: 0.9
+  centre_latitude: 40.0
+  # The station list gives these six of the south-east coast (Valencia, Castellón,
+  # Alicante, San Javier) a longitude without its minus sign, which puts them in the sea.
+  west_not_east: [SP000008416, SPE00120584, SPE00119999, SPE00101035, SPE00101043, SPE00120341]
+
+# Each square is held out in turn. Half the stations stand in Catalonia, so a square
+# counts once however many stations it has.
+block_km: 200
+# Where a grid of squares starts is arbitrary, and the score moves with it. So the whole is
+# done four times, the grid moved by these distances east and north, half a square each.
+# Added after the first run, which had one grid.
+grid_shifts_km: [[0, 0], [100, 0], [0, 100], [100, 100]]
+
+# The covariance is read from the semivariance of the stations that are left.
+variogram:
+  largest_distance_km: 500
+  lags: 20
+  # Where the fit of the covariance starts, its lowest and its highest value: the variances
+  # in units of the values' own, the length scale in units of the largest distance.
+  search:
+    variance: [1.0, 1.0e-3, 1.0e+3]
+    length_scale: [0.33, 1.0e-3, 10.0]
+    noise_variance: [0.1, 1.0e-4, 10.0]
+
+# The share of the stations farthest from the line in height, warm or cold.
+far_share: 0.1
+
+visible_to_solver: [network_mean_highs, regional_grid]
+
+# A variant passes when its squared error beats that of inverse-distance weights. The last
+# passes when the semivariance is no more than five points worse than its rival.
+expected:
+  skill_above: 0.0
+  rival_skill_above: -0.05
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "covariance read from the semivariance"
+    expect: pass
+    tests: sentence/map_the_mean_daytime_high
+  - id: far_from_the_line
+    label: "the same, at the tenth of the stations farthest from the line in height"
+    only_far: true
+    expect: pass
+    tests: strategy/inverse_distance_weighting
+  - id: range_ten_times_too_short
+    label: "a length scale ten times too short"
+    length_scale_times: 0.1
+    expect: fail
+    tests: precondition/prior_covariance_declared
+  - id: height_left_in
+    label: "the effect of height left in the temperatures"
+    height_left_in: true
+    expect: fail
+    tests: strategy/empirical_variogram
+  # Added after the first run, to see whether the crowd in Catalonia is what beat the
+  # baseline: it weights every station, however far.
+  - id: against_nearest_stations
+    label: "the baseline kept to its twelve nearest stations"
+    rival_neighbours: 12
+    expect: pass
+    tests: strategy/inverse_distance_weighting
+  - id: against_likelihood
+    label: "the semivariance against a covariance fitted by maximum likelihood"
+    strategy: empirical_variogram
+    rival: maximum_likelihood
+    expect: pass
+    tests: sentence/how_alike_are_nearby_stations

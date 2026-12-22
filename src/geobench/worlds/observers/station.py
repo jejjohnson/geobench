@@ -1,5 +1,5 @@
-"""What a weather station read each day, and the global mean temperature of each year:
-the readers of two public records."""
+"""What a weather station read each day, the ten-year means of a network of them, and
+the global mean temperature of each year: the readers of public records."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ import datetime
 import gzip
 import io
 import zipfile
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from pathlib import Path
 
 import numpy as np
-from jaxtyping import Float, Int
+from jaxtyping import Bool, Float, Int
 
 
 # The columns of a GHCN-Daily station file.
@@ -39,7 +39,42 @@ class StationRecord:
     rain: Float[np.ndarray, " time"]
 
 
-def kept_rows(content: bytes, elements: Collection[str], until: datetime.date) -> bytes:
+@dataclasses.dataclass(frozen=True)
+class StationNetwork:
+    """What a network of stations read over some years, one mean per station.
+
+    Args:
+        names: The identifier of each station.
+        positions: East and north on a flat map of the country   [km].
+        heights: Above the sea   [m].
+        highest: The mean of the daily highs   [°C].
+        yearly_rain: The mean precipitation of a year, NaN where too few days were
+            read   [mm].
+    """
+
+    names: tuple[str, ...]
+    positions: Float[np.ndarray, "station coord"]
+    heights: Float[np.ndarray, " station"]
+    highest: Float[np.ndarray, " station"]
+    yearly_rain: Float[np.ndarray, " station"]
+
+    def where(self, keep: Bool[np.ndarray, " station"]) -> StationNetwork:
+        """The network of the stations to keep."""
+        return StationNetwork(
+            tuple(name for name, kept in zip(self.names, keep, strict=True) if kept),
+            self.positions[keep],
+            self.heights[keep],
+            self.highest[keep],
+            self.yearly_rain[keep],
+        )
+
+
+def kept_rows(
+    content: bytes,
+    elements: Collection[str],
+    until: datetime.date,
+    since: datetime.date = datetime.date.min,
+) -> bytes:
     """The rows of a gzipped GHCN-Daily station file a record is pinned on.
 
     NOAA adds the new days to the same file, so only the rows up to a date can be
@@ -49,6 +84,7 @@ def kept_rows(content: bytes, elements: Collection[str], until: datetime.date) -
         content: The gzipped file: station, date, element, value and flags.
         elements: The elements to keep, such as ``TMAX``.
         until: The last day to keep.
+        since: The first day to keep.
 
     Returns:
         The kept rows, as they were written, unzipped.
@@ -58,13 +94,27 @@ def kept_rows(content: bytes, elements: Collection[str], until: datetime.date) -
         >>> kept_rows(gzip.compress(rows), ["TMAX"], datetime.date(2025, 12, 31))
         b'S,20251231,TMAX,119,,,E,\\n'
     """
-    last = until.strftime("%Y%m%d")
+    # isoformat pads the year 1 with zeros, which strftime does not on every platform
+    first, last = (day.isoformat().replace("-", "") for day in (since, until))
     kept = []
     for line in gzip.decompress(content).decode().splitlines(keepends=True):
         fields = line.split(",")
-        if fields[ELEMENT] in elements and fields[DATE] <= last:
+        if fields[ELEMENT] in elements and first <= fields[DATE] <= last:
             kept.append(line)
     return "".join(kept).encode()
+
+
+def kept_stations(content: bytes, stations: Collection[str]) -> bytes:
+    """The rows of GHCN-Daily's station list that are of the given stations.
+
+    Examples:
+        >>> rows = b"AAAAAAAAAAA  40.0\\nBBBBBBBBBBB  41.0\\n"
+        >>> kept_stations(rows, ["BBBBBBBBBBB"])
+        b'BBBBBBBBBBB  41.0\\n'
+    """
+    chosen = set(stations)
+    lines = content.decode().splitlines(keepends=True)
+    return "".join(line for line in lines if line[:11] in chosen).encode()
 
 
 def read_station(path: str | Path) -> StationRecord:
@@ -100,6 +150,101 @@ def read_station(path: str | Path) -> StationRecord:
         series("TMAX"),
         series("TMIN"),
         series("PRCP"),
+    )
+
+
+def read_locations(
+    path: str | Path,
+) -> dict[str, tuple[float, float, float]]:
+    """The latitude, longitude   [degree] and height   [m] of each station, from rows of
+    GHCN-Daily's station list, which has fixed columns."""
+    lines = Path(path).read_text().splitlines()
+    return {
+        line[:11]: (float(line[12:20]), float(line[21:30]), float(line[31:37]))
+        for line in lines
+    }
+
+
+def flat_map(
+    latitudes: Float[np.ndarray, " station"],
+    longitudes: Float[np.ndarray, " station"],
+    centre_latitude: float,
+) -> Float[np.ndarray, "station coord"]:
+    """x = R cos φ₀ λ, y = R φ: a map with true distances along one parallel.
+
+    Args:
+        latitudes: φ   [degree].
+        longitudes: λ   [degree].
+        centre_latitude: φ₀   [degree].
+
+    Returns:
+        East and north   [km].
+
+    Examples:
+        >>> flat_map(np.array([0.0]), np.array([1.0]), 60.0).round(1).tolist()
+        [[55.6, 0.0]]
+    """
+    earth_radius = 6371.0
+    east = np.cos(np.radians(centre_latitude)) * np.radians(longitudes)
+    return earth_radius * np.column_stack([east, np.radians(latitudes)])
+
+
+def read_network(
+    readings: str | Path,
+    locations: str | Path,
+    *,
+    days_share: float,
+    centre_latitude: float,
+    west_not_east: Collection[str] = (),
+) -> StationNetwork:
+    """The ten-year means of a network, the readings that failed a check left out.
+
+    A mean is of the twelve calendar months' means, so that a station that missed some
+    weeks of one season is not tilted by them.
+
+    Args:
+        readings: The rows of every station that ``kept_rows`` kept, in one file.
+        locations: The rows of the station list.
+        days_share: The share of the days a mean needs, or it is NaN.
+        centre_latitude: Where the flat map has true distances   [degree].
+        west_not_east: Stations whose longitude lost its minus sign in the list.
+
+    Raises:
+        ValueError: If a station has too few daily highs.
+    """
+    # the readings of (station, element) by calendar month
+    months: dict[tuple[str, str], list[list[float]]] = {}
+    days: set[str] = set()
+    with Path(readings).open(newline="") as handle:
+        for row in csv.reader(handle):
+            days.add(row[DATE])
+            if row[QUALITY].strip():
+                continue
+            by_month = months.setdefault(
+                (row[STATION], row[ELEMENT]), [[] for _ in range(12)]
+            )
+            by_month[int(row[DATE][4:6]) - 1].append(float(row[VALUE]) / 10.0)
+
+    def mean(name: str, element: str) -> float:
+        by_month = months.get((name, element), [[]])
+        if sum(map(len, by_month)) < days_share * len(days):
+            return np.nan
+        return float(np.mean([np.mean(month) for month in by_month if month]))
+
+    places: Mapping[str, tuple[float, float, float]] = read_locations(locations)
+    names = tuple(sorted(places))
+    latitudes, longitudes, heights = np.array([places[name] for name in names]).T
+    wrong = np.isin(names, list(west_not_east))
+    longitudes = np.where(wrong, -longitudes, longitudes)
+    highest = np.array([mean(name, "TMAX") for name in names])
+    if np.isnan(highest).any():
+        raise ValueError("a station has too few daily highs for its mean")
+    return StationNetwork(
+        names,
+        flat_map(latitudes, longitudes, centre_latitude),
+        heights,
+        highest,
+        365.25 * np.array([mean(name, "PRCP") for name in names]),
     )
 
 
