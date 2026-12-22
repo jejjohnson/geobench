@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from scipy import optimize
 
-from geobench.kb.backends.numpy import kernels, mapping, search
+from geobench.kb.backends.numpy import kernels, scattered, search
 from geobench.kb.runners import station_maps
 from geobench.worlds.observers import station
 from geobench.worlds.referees.random_field import matern32_covariance
@@ -96,17 +96,23 @@ def test_distance_weights_keep_to_the_nearest_when_asked():
     where = np.array([[1.0], [2.0], [100.0]])
     values = np.array([0.0, 5.0, 1e6])
     cell = np.zeros((1, 1))
-    near = mapping.inverse_distance_weighting(values, where, cell, 2.0, neighbours=2)
+    near = scattered.inverse_distance_weighting(values, where, cell, 2.0, neighbours=2)
     # weights 1 and 1/4
     assert near[0] == pytest.approx(1.0)
-    assert mapping.inverse_distance_weighting(values, where, cell, 2.0)[0] > 50.0
+    assert scattered.inverse_distance_weighting(values, where, cell, 2.0)[0] > 50.0
+
+
+def test_the_correlation_is_that_of_the_covariance_the_map_uses():
+    distance = np.linspace(0.0, 500.0, 11)
+    k = matern32_covariance(distance[:, None], np.zeros((1, 1)), 150.0, 1.0)[:, 0]
+    assert np.allclose(scattered._correlation(distance, 150.0), k)
 
 
 def test_the_variogram_fit_gives_back_the_covariance_it_was_drawn_from():
     distance = np.linspace(10.0, 500.0, 25)
-    truth = mapping.MaternCovariance(4.0, 150.0, 0.5)
+    truth = scattered.MaternCovariance(4.0, 150.0, 0.5)
     k = matern32_covariance(distance[:, None], np.zeros((1, 1)), 150.0, 4.0)[:, 0]
-    fitted = mapping.fit_variogram(
+    fitted = scattered.fit_variogram(
         distance,
         4.5 - k,
         np.ones(25),
@@ -124,7 +130,7 @@ def test_the_likeliest_covariance_is_no_less_likely_than_the_truth():
     where = rng.uniform(0.0, 1000.0, (200, 2))
     covariance = matern32_covariance(where, where, 100.0, 4.0) + 0.5 * np.eye(200)
     values = np.linalg.cholesky(covariance) @ rng.normal(size=200)
-    fitted = mapping.likeliest_covariance(
+    fitted = scattered.likeliest_covariance(
         where,
         values,
         variance=(1.0, 0.01, 100.0),

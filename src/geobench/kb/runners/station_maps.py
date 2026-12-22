@@ -11,7 +11,7 @@ from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float, Int
 from scipy import stats
 
-from geobench.kb.backends.numpy import kernels, mapping, prediction
+from geobench.kb.backends.numpy import kernels, mapping, prediction, scattered
 from geobench.kb.backends.numpy.search import Search
 from geobench.kb.runners.held_out_years import Outcome, require_plan, score_splits
 from geobench.worlds.observers.station import StationNetwork
@@ -68,7 +68,7 @@ def _fitted_covariance(
     values: Values,
     settings: Entry,
     by_likelihood: bool,
-) -> mapping.MaternCovariance:
+) -> scattered.MaternCovariance:
     # the scenario states the search in units of the values' variance and of the largest
     # distance
     search, farthest = settings["search"], settings["largest_distance_km"]
@@ -84,11 +84,11 @@ def _fitted_covariance(
         "noise_variance": scaled("noise_variance", spread),
     }
     if by_likelihood:
-        return mapping.likeliest_covariance(positions, values, **limits)
-    variogram = mapping.empirical_variogram(
+        return scattered.likeliest_covariance(positions, values, **limits)
+    variogram = scattered.empirical_variogram(
         positions, values, farthest, settings["lags"]
     )
-    return mapping.fit_variogram(*variogram, **limits)
+    return scattered.fit_variogram(*variogram, **limits)
 
 
 def map_highs(
@@ -159,7 +159,7 @@ def run_map(
     def by_distance(held: Mask, neighbours: int | None = None) -> Values:
         line, left = _departures(network, ~held)
         places = network.positions
-        return line[held] + mapping.inverse_distance_weighting(
+        return line[held] + scattered.inverse_distance_weighting(
             left[~held], places[~held], places[held], power, neighbours
         )
 
