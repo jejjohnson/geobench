@@ -6,7 +6,7 @@
 # fails when it and a submodule disagree.
 geoknowledge:
   repo: jejjohnson/geoknowledge
-  commit: 967a1c06569ce3dc336cbd1b8fec4310e3097f67
+  commit: 911fda34b815dd43764b9941f0817cf00951725e
 geostack:
   repo: jejjohnson/geostack
   commit: b66c287008ea14cff2c4df88d52f73bc1ce0b97c

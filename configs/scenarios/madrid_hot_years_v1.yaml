@@ -1,0 +1,65 @@
+# The toy model path on one station, Madrid Retiro: how often a later year reaches a high
+# temperature, counting a hot spell once or counting each of its days. The limits below
+# were written before any score was seen.
+id: madrid_hot_years_v1
+layer: domain
+part: scenario
+runner: station_hot_years
+sentence: chance_of_a_hot_year
+card: atm.heat.hazard
+parse: peaks_over_threshold
+realism: real_truth
+summary: A century of daily highs at Madrid Retiro, the chance that a later year reaches a level when a hot spell is counted once, on four decades held out in turn.
+
+# The real record, from configs/records/madrid_retiro.yaml.
+record: madrid_retiro
+
+# Four splits: each decade is judged from the years before it alone.
+held_out_years: [[1986, 1995], [1996, 2005], [2006, 2015], [2016, 2024]]
+
+# A year counts when this many of its days were read.
+year_days_at_least: 350
+
+# The peaks: days above this quantile of the earlier years, a run of them ended by this
+# many cooler days.
+peaks:
+  quantile: 0.95
+  separation: 1
+
+# The levels asked about: these quantiles of the hottest days of the earlier years.
+level_quantiles: [0.25, 0.5, 0.75]
+
+# Draws of the fitted parameters from their large-sample error.
+draws: 1000
+seed: 0
+
+visible_to_solver: [regional_daily_temperature, time_in_years]
+
+# A variant passes when the squared error of its chances (the Brier score) beats the same
+# fit with every hot day counted as its own event.
+expected:
+  skill_above: 0.0
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "a cooler day ends a hot spell"
+    # The later years were hotter than the fitted trend says. Every count gives them too
+    # low a chance, and counting each hot day twice over happens to make up for it. In
+    # the years fitted, counting a spell once is the one that is nearly right.
+    predicted: pass
+    expect: fail
+    tests: sentence/chance_of_a_hot_year
+  - id: five_cooler_days
+    label: "five cooler days end a hot spell"
+    peaks: {separation: 5}
+    # The same: the best of all in the years fitted, and too low afterwards.
+    predicted: pass
+    expect: fail
+    tests: strategy/runs_declustering
+  - id: low_threshold
+    label: "half the days are above the threshold"
+    peaks: {quantile: 0.5}
+    expect: fail
+    tests: strategy/gpd_poisson_return_period

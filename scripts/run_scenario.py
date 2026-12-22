@@ -25,12 +25,19 @@ from geobench.kb.runners import (
     detector_comparison,
     forecast,
     gap_filling,
+    hot_extremes,
     mapping,
     methane_flux,
+    next_day,
     plume_detection,
     series_gaps,
 )
 from geobench.worlds.observers.cable import read_cable_transport
+from geobench.worlds.observers.station import (
+    StationRecord,
+    read_global_temperature,
+    read_station,
+)
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -150,6 +157,34 @@ def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
     return series_gaps.run_scenario(knowledge_base, scenario, days, values)
 
 
+def _station(scenario: dict) -> StationRecord:
+    (path,) = (RECORDS / scenario["record"]).glob("*.csv")
+    return read_station(path)
+
+
+def _run_station_interval(knowledge_base: dict, scenario: dict) -> list:
+    return next_day.run_interval(knowledge_base, scenario, _station(scenario))
+
+
+def _run_station_rain(knowledge_base: dict, scenario: dict) -> list:
+    return next_day.run_rain(knowledge_base, scenario, _station(scenario))
+
+
+def _run_station_network(knowledge_base: dict, scenario: dict) -> list:
+    return next_day.run_network(knowledge_base, scenario, _station(scenario))
+
+
+def _run_station_hottest_day(knowledge_base: dict, scenario: dict) -> list:
+    (path,) = (RECORDS / scenario["record"]).glob("*.zip")
+    return hot_extremes.run_hottest_day(
+        knowledge_base, scenario, _station(scenario), *read_global_temperature(path)
+    )
+
+
+def _run_station_hot_years(knowledge_base: dict, scenario: dict) -> list:
+    return hot_extremes.run_hot_years(knowledge_base, scenario, _station(scenario))
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -162,6 +197,18 @@ RUNNERS = {
     "forecast": forecast.run_scenario,
     "attribution": attribution.run_scenario,
     "series_gaps": _run_series_gaps,
+    "station_interval": _run_station_interval,
+    "station_rain": _run_station_rain,
+    "station_network": _run_station_network,
+    "station_hottest_day": _run_station_hottest_day,
+    "station_hot_years": _run_station_hot_years,
+}
+# The strategy each station scenario measures; the rain scenario names one per variant.
+STATION_STRATEGIES = {
+    "station_interval": "split_conformal_interval",
+    "station_network": "multilayer_perceptron_regression",
+    "station_hottest_day": "maximum_likelihood",
+    "station_hot_years": "runs_declustering",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -173,10 +220,24 @@ MEASURES = {
 }
 
 
+def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
+    metrics = {}
+    for variant, outcome in zip(entry["variants"], outcomes, strict=True):
+        strategy = STATION_STRATEGIES.get(entry["runner"]) or variant["strategy"]
+        metrics[f"measure.{strategy}.skill.{outcome.variant}"] = outcome.skill
+    if "interval" in entry["expected"]:
+        prefix = f"measure.{STATION_STRATEGIES[entry['runner']]}"
+        metrics[f"{prefix}.coverage"] = outcomes[0].extra["coverage"]
+        metrics[f"{prefix}.interval"] = float(entry["expected"]["interval"])
+    return metrics
+
+
 def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
     # A runner whose variants already repeat the plan over many draws: its baseline
     # (the first variant) is what the knowledge base reads, under the strategy's name.
     baseline = outcomes[0]
+    if entry["runner"].startswith("station_"):
+        return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":
         prefix = "measure.thinned_marked_point_process"
         metrics = record.summary_metrics(f"{prefix}.relative_error", baseline.errors)

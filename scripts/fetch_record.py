@@ -1,7 +1,9 @@
 """Download a real record the bench reads into ``data/raw/<record>/``.
 
 The DVC stage ``record@<record>`` runs this. Each file is pinned by its sha256 in
-``configs/records/<record>.yaml``, so a file changed at its source stops the run.
+``configs/records/<record>.yaml``, so a file changed at its source stops the run. A
+file that grows every day at its source says which rows to ``keep``, and the pin is of
+those rows, so that a new day changes nothing and a revised one stops the run.
 """
 
 from __future__ import annotations
@@ -13,6 +15,8 @@ from pathlib import Path
 import cyclopts
 import yaml
 from loguru import logger
+
+from geobench.worlds.observers.station import kept_rows
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -38,10 +42,15 @@ def fetch(record: str) -> None:
     for file in entry["files"]:
         with urllib.request.urlopen(file["url"], timeout=60) as answer:
             content = answer.read()
+        name = Path(file["url"]).name
+        if "keep" in file:
+            keep = file["keep"]
+            content = kept_rows(content, keep["elements"], keep["until"])
+            name = name.removesuffix(".gz")
         found = hashlib.sha256(content).hexdigest()
         if found != file["sha256"]:
             raise ValueError(f"{file['url']} has changed: its sha256 is {found}")
-        (folder / Path(file["url"]).name).write_bytes(content)
+        (folder / name).write_bytes(content)
     logger.info(f"{len(entry['files'])} files in {folder.relative_to(REPOSITORY)}")
 
 
