@@ -25037,7 +25037,7 @@ packages:
   - jaxtyping>=0.2
   - numpy>=1.26
   - scipy>=1.11
-  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@967a1c06569ce3dc336cbd1b8fec4310e3097f67
+  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@911fda34b815dd43764b9941f0817cf00951725e
   requires_python: '>=3.12'
 - pypi: ./references/geoknowledge
   name: geoknowledge
