@@ -7,7 +7,7 @@ part: scenario
 runner: currents
 sentence: derive_geostrophic_currents
 # The card this scenario is scored for (docs/design/structure.md).
-card: ocn.ssh.currents
+card: ocn.ssh.derive
 parse: balance_the_slope
 realism: referee
 summary: Sea level maps of a Matérn field, and the geostrophic currents and errors derived from them.

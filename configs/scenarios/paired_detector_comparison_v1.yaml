@@ -7,7 +7,7 @@ part: scenario
 runner: detector_comparison
 sentence: compare_two_detectors
 # The card this scenario is scored for (docs/design/structure.md).
-card: atm.ch4.comparison
+card: atm.ch4.detect
 parse: paired_test
 realism: referee
 summary: Two plume tests on the same labelled scenes, half with a faint source, compared study by study.

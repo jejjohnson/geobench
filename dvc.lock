@@ -519,8 +519,8 @@ stages:
       size: 646
     - path: configs/scenarios/detection_curve_from_overpasses_v1.yaml
       hash: md5
-      md5: f84917a8fae569699c7d29946e1a55e1
-      size: 2696
+      md5: 3f19a89c197a1121c4beecbe84b0d9f1
+      size: 2689
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81
@@ -552,8 +552,8 @@ stages:
       size: 646
     - path: configs/scenarios/paired_detector_comparison_v1.yaml
       hash: md5
-      md5: c1c19401ded265542970961db3413e45
-      size: 2616
+      md5: d8f6219bb935b62a53020dba1e6bc294
+      size: 2612
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81
@@ -586,8 +586,8 @@ stages:
       size: 646
     - path: configs/scenarios/annual_emissions_from_overpasses_v1.yaml
       hash: md5
-      md5: 76e6e19e198040e0d3ed19ac741948c8
-      size: 2738
+      md5: a5e1516b3a0eff70666ba416f249ec3d
+      size: 2741
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81
@@ -619,8 +619,8 @@ stages:
       size: 646
     - path: configs/scenarios/geostrophic_currents_from_a_map_v1.yaml
       hash: md5
-      md5: c9086441c86b464e4536d961e7468c9c
-      size: 2437
+      md5: 65aa0646679449a6f8ed620740a203cb
+      size: 2435
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81
@@ -652,8 +652,8 @@ stages:
       size: 646
     - path: configs/scenarios/sst_cloud_gaps_v1.yaml
       hash: md5
-      md5: f5a436e19360042423da5b73480fe512
-      size: 2366
+      md5: edd27161bf27213d686be3e58ca76a3d
+      size: 2362
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81
@@ -719,8 +719,8 @@ stages:
       size: 646
     - path: configs/scenarios/heatwave_attribution_v1.yaml
       hash: md5
-      md5: 6e336ad41f20104215244b702b420740
-      size: 2546
+      md5: b19ed095f8321b618e0111666eb105f9
+      size: 2539
     - path: pixi.lock
       hash: md5
       md5: 77f71abe8c311d92610d249e8ac54a81

@@ -8,7 +8,7 @@ part: scenario
 runner: attribution
 sentence: attribute_heatwave_to_warming
 # The card this scenario is scored for (docs/design/structure.md).
-card: atm.heat.attribution
+card: lnd.tx.derive
 parse: fit_then_compare_climates
 realism: referee
 summary: Records of the hottest day a year from a known GEV that warms, and the interval for the probability ratio.

@@ -9,7 +9,7 @@ sentence: estimate_annual_emissions_from_overpasses
 # The sentence whose chosen test decides each overpass.
 detector_sentence: detect_methane_plume
 # The card this scenario is scored for (docs/design/structure.md).
-card: atm.ch4.emission
+card: atm.ch4.persistency
 parse: thinned_point_process
 realism: referee
 summary: A facility on during some overpasses, seen only when detected, and the interval for its mean rate.

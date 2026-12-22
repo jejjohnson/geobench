@@ -6,7 +6,6 @@ import csv
 import dataclasses
 import importlib.util
 import json
-import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -21,6 +20,25 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
 GEOSTACK = REPOSITORY / "references" / "geostack"
+
+# The cards a scenario may be scored for: those geoknowledge's application pages name
+# (applications/sources.md, ocean_surface.md, land_extremes.md, sensor_fusion.md,
+# calibration.md) and the four MethaneBench adds (applications/methanebench.md). A card
+# outside this list is a typo or a card the catalogue has not caught up with yet.
+CARDS = {
+    "atm.met.wind", "atm.met.stability", "atm.turb.dispersion",
+    "atm.rtm.forward", "atm.rtm.emulate", "atm.disp.emulate",
+    "atm.ch4.retrieve", "atm.ch4.detect", "atm.ch4.grid", "atm.ch4.emission",
+    "atm.ch4.attribute", "atm.ch4.persistency", "atm.ch4.inventory",
+    "atm.ch4.map", "atm.ch4.flux",
+    "ocn.ssh.map", "ocn.ssh.forecast", "ocn.ssh.derive",
+    "ocn.sst.map", "ocn.sst.forecast", "ocn.sst.derive",
+    "ocn.sss.map", "ocn.oc.map", "ocn.oc.derive", "ocn.qg.emulate",
+    "obs.fusion.spatial", "obs.fusion.temporal", "obs.fusion.spectral",
+    "obs.fusion.spatiospectral", "obs.fusion.support",
+    "lnd.tx.extremes", "lnd.tx.derive", "lnd.precip.pot",
+    "cal.lgss", "cal.l63", "cal.l96",
+}  # fmt: skip
 
 
 def _git(checkout: Path, *arguments: str) -> str:
@@ -89,8 +107,8 @@ def test_every_scenario_names_its_card_and_keeps_a_repository_wide_id(path):
     # The knowledge base names a scenario by its id alone (decision 5 of the structure
     # page), so the id is the file's name, which no other scenario can have.
     assert scenario["id"] == path.stem
-    # A card id is a domain, a subject and a task: atm.ch4.emission.
-    assert re.fullmatch(r"[a-z]+\.[a-z0-9]+\.[a-z]+", scenario["card"])
+    # A card id (domain, subject, task: atm.ch4.emission) from the catalogue.
+    assert scenario["card"] in CARDS
 
 
 @pytest.mark.parametrize(
