@@ -1,0 +1,31 @@
+# Four monthly climate indices, from NOAA's Physical Sciences Laboratory, and the monthly
+# mean surface temperature of the globe, from NOAA's National Centers for Environmental
+# Information (NOAAGlobalTemp). scripts/fetch_record.py downloads them, about 0.25 MB.
+#
+# - nina34: sea surface temperature in the Niño 3.4 box, 5° S to 5° N and 170 to 120° W, from
+#   ERSST v6   [°C].
+# - nao, ao: the North Atlantic and the Arctic Oscillation, from NOAA's Climate Prediction
+#   Center.
+# - pdo: the Pacific Decadal Oscillation, as Nathan Mantua keeps it (JISAO).
+# - NOAAGlobalTemp v6.0.0, the file of its last month (December 2025), which is final. Cite
+#   https://doi.org/10.25921/rzxg-p717.
+#
+# NOAA writes the first four again each month, so their sha256 is of the years kept, and a
+# revision of an old month stops the run. All are free to use, with credit to NOAA.
+id: climate_indices
+files:
+  - url: https://psl.noaa.gov/data/correlation/nina34.data
+    keep: {years: [1950, 2024]}
+    sha256: 3bc7dca9e7c038b8d21018128e24734dbe998cb72f0d4b6b1c5c7bc9b6ab643e
+  - url: https://psl.noaa.gov/data/correlation/nao.data
+    keep: {years: [1950, 2024]}
+    sha256: d4e1243169f6640b23d8d6c83e32bee827df057573a1e83347982a2a88e3ab96
+  - url: https://psl.noaa.gov/data/correlation/ao.data
+    keep: {years: [1950, 2024]}
+    sha256: a4bc5d7de452b01e90a6788983bc4512699cbb257b9b4f55cb7f5dd0645f09d4
+  - url: https://psl.noaa.gov/data/correlation/pdo.data
+    keep: {years: [1950, 2024]}
+    sha256: b04b0a693dea325aa77f15387d33a269bf79917ba72faa8e5178d6fb00465fa1
+  - url: https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6/access/timeseries/aravg.mon.land_ocean.90S.90N.v6.0.0.202512.asc
+    name: global_temperature.asc
+    sha256: 2232d249801f87e2ed93ece1171daab114acf1dc3f19909219a204e9c31bc361
