@@ -219,6 +219,7 @@ def run_clouds(
             "rmse": float(np.sqrt(np.mean(np.concatenate(errors)))),
             "baseline_rmse": float(np.sqrt(np.mean(np.concatenate(line_errors)))),
             "patterns": float(np.median(counts)),
+            "hidden_share": float(1.0 - seen.mean()),
         }
         if not readings:
             # the satellite's own maps have gaps, and so no slope to compare with

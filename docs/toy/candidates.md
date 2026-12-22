@@ -73,7 +73,7 @@ The claim is shortened from the entry of the knowledge base that is named beside
 | Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **13. See under a cloud** (`eof_reconstruction`) | A few patterns hold most of the variation, so small features are smoothed away. | Hide the maps under the clouds a satellite met on the same days, and refill them. | a straight line in time at each cell | RMSE inside the holes | the holes | Ocean 7 and 10 | run |
-| **14. Forecast the map ten days** (`linear_inverse_model`) | A front that moves is smeared over many patterns. | Compress the maps to a few patterns, give each one a rhythm, and run them forward. | today's departure from the season, kept or fading | skill over the baseline | four years, each from the four before it | Ocean 22 | run |
+| **14. Forecast the map ten days** (`linear_inverse_model`) | The future is linear in a few patterns, so a feature they do not hold, such as a new eddy, is not forecast. | Compress the maps to a few patterns, give each one a rhythm, and run them forward. | today's departure from the season, kept or fading | skill over the baseline | four years, each from the four before it | Ocean 22 | run |
 
 ### Small SSH and SST box, with drifters
 
