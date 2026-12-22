@@ -784,6 +784,81 @@ The rival is a cubic polynomial in the same two numbers, fitted to the same read
 - **Which profiles the readings come from matters too.** The same number of readings from 8 profiles does worse than from all, but not in every stretch.
 - **Not tested:** a noise that changes with depth, and the place or the season as further inputs, which could tell the two waters apart. Those are the ones to try before a larger set of floats.
 
+## 21. The monthly climate indices: a joint forecast, and what El Niño does to the globe
+
+Two questions on five monthly series, 1950 to 2024: Niño 3.4, the NAO, the AO and the PDO from [NOAA's Physical Sciences Laboratory](https://psl.noaa.gov/data/climateindices/list/), and the global mean temperature, [NOAAGlobalTemp v6](https://doi.org/10.25921/rzxg-p717).
+The rung is `real_truth`. "Skill" is 1 − score / rival's score, on squared errors.
+The limits and the predictions were written before any score was seen. What was changed after the first run says so in the scenario files: two variants that ask what lost the forecast, the rival of the month read wrong, and an interval that has to hold in every period.
+
+### All the indices three months ahead
+
+Each period of fifteen years from 1965 on is forecast from every month before it.
+Each index is its departure from the mean of its calendar month, divided by its spread, so the five count alike, and a score of 1 is one spread squared.
+A linear inverse model fits the linear map that carries the five from one month to the next, and applies it three times.
+The first rival keeps every index where it is. The second lets each fade at its own rate, and knows nothing of the others.
+
+<!-- table: climate_indices_forecast_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| all five, against each staying where it is | 1.062 | 1.332 | +0.203 | 4 of 4 | pass | pass | the sentence |
+| all five, against each fading at its own rate | 1.062 | 0.924 | -0.149 | 1 of 4 | fail | pass | principle `reference_forecast` |
+| Niño 3.4 alone, against fading | 0.569 | 0.545 | -0.044 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| the PDO alone, against fading | 0.859 | 0.714 | -0.203 | 1 of 4 | fail | pass | strategy `linear_inverse_model` |
+| the global temperature alone, against fading | 1.454 | 0.947 | -0.535 | 1 of 4 | fail | pass | strategy `linear_inverse_model` |
+| the NAO and the AO alone, against fading | 1.213 | 1.207 | -0.006 | 2 of 4 | fail | fail | strategy `linear_inverse_model` |
+| Niño 3.4 from February, March and April, against fading | 0.674 | 0.622 | -0.084 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| a year ahead, against fading | 1.841 | 1.477 | -0.247 | 1 of 4 | fail | fail | strategy `linear_inverse_model` |
+| one pattern of the five, against fading | 1.593 | 0.924 | -0.725 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| five years to learn the rule from, against fading | 1.159 | 0.924 | -0.254 | 0 of 4 | fail | fail | principle `sampling_adequacy` |
+| the global temperature left out, against fading | 0.944 | 0.918 | -0.028 | 2 of 4 | fail | fail | strategy `linear_inverse_model` |
+| the rule fitted over three months at once, against fading | 0.982 | 0.924 | -0.063 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+<!-- end table -->
+
+- **It beats keeping the indices where they are by 20 %**, in every period.
+- **It loses to indices that fade on their own**, against the prediction, as it did on the temperature maps of the Gulf Stream. A joint rule brought nothing at any of the leads and indices tried.
+- **The warming is most of the loss.** The rule takes the climate to stay the same around its mean, while the global temperature moves away from the mean of the past, a little further each year. With that index left out, the loss falls from 15 % to 3 %.
+- **The month it is fitted at matters.** One month of the global temperature is noisy, so a rule fitted from month to month lets its departure fade too fast. Fitted over three months at once, it loses by 6 % in place of 15 %.
+- **The NAO and the AO cannot be forecast this way**: next to nothing of either lasts three months, so both methods all but forecast the mean.
+- **Niño 3.4 is no better with the others beside it**, across spring or not.
+- **Not tested:** a rule that changes with the season, the warming taken out first, and the maps of tropical temperature that such models are usually fitted to in place of one number.
+
+### What moves the global temperature
+
+The monthly temperature of 1970 to 2024 is fitted by least squares on a straight line in time and Niño 3.4 three months before.
+Each of five periods is estimated from the months outside it. The rival is the straight line alone, and for three variants the same fit on the scenario's own months, where the variant has to gain 2 % to pass.
+
+<!-- table: el_nino_and_global_temperature_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| warming and El Niño, against warming alone | 0.019 | 0.023 | +0.172 | 4 of 5 | pass | pass | the sentence |
+| El Niño of the same month | 0.021 | 0.023 | +0.088 | 4 of 5 | pass | pass | strategy `ordinary_least_squares` |
+| El Niño of a year before | 0.023 | 0.023 | +0.005 | 3 of 5 | pass | fail | strategy `ordinary_least_squares` |
+| the two and a half years of Pinatubo left out, against the same fit with them | 0.016 | 0.018 | +0.085 | 3 of 5 | pass | fail | strategy `ordinary_least_squares` |
+| one month read as -99.99, the file's sign for no value, against the fit without it | 0.077 | 0.019 | -2.969 | 0 of 5 | fail | fail | strategy `ordinary_least_squares` |
+| the months since 1950, against the same fit since 1970 | 0.030 | 0.019 | -0.545 | 1 of 5 | fail | fail | strategy `ordinary_least_squares` |
+| judged on its 90 % interval | 0.019 | 0.023 | +0.172 | 4 of 5 | fail | fail | strategy `ordinary_least_squares` |
+<!-- end table -->
+
+<!-- table: el_nino_and_global_temperature_v1 warming -->
+| Variant | Error (°C) | The rival's (°C) | Warming per decade (°C) | Per degree of Niño 3.4 (°C) | Interval held | In the worst period |
+| --- | --- | --- | --- | --- | --- | --- |
+| warming and El Niño, against warming alone | 0.139 | 0.153 | 0.184 | 0.085 | 86 % | 74 % |
+| El Niño of the same month | 0.146 | 0.153 | 0.185 | 0.069 | 85 % | 75 % |
+| El Niño of a year before | 0.153 | 0.153 | 0.189 | 0.031 | 87 % | 77 % |
+| the two and a half years of Pinatubo left out, against the same fit with them | 0.127 | 0.133 | 0.182 | 0.094 | 87 % | 75 % |
+| one month read as -99.99, the file's sign for no value, against the fit without it | 0.277 | 0.139 | 0.022 | 0.164 | 93 % | 74 % |
+| the months since 1950, against the same fit since 1970 | 0.173 | 0.139 | 0.143 | 0.081 | 83 % | 62 % |
+| judged on its 90 % interval | 0.139 | 0.153 | 0.184 | 0.085 | 86 % | 74 % |
+<!-- end table -->
+
+- **El Niño explains 17 % of the squared error the warming leaves**, in four of five periods: 0.085 °C for each degree of Niño 3.4, beside 0.18 °C a decade. The period it fails in is the nineties, with Pinatubo.
+- **The globe follows with a delay.** With Niño 3.4 of the same month the gain is half as large, and with that of a year before it is nothing.
+- **One eruption does pull the fit**, against the prediction. Without the two and a half years of Pinatubo the squared error elsewhere is 8 % smaller, and El Niño counts for a tenth more: the dust cooled the globe while Niño 3.4 was warm.
+- **One wrong month ruins it.** With a single -99.99 left in among some 500 months, the squared error is four times as large, and the warming falls from 0.18 to 0.02 °C a decade. Its interval grows with the error, and still holds: it gives no warning.
+- **The textbook interval is too sure.** It holds 86 % of the months in place of 90 %, and 74 % in the worst period. The misfits of two months in a row are alike (a correlation of 0.6), and the fit takes them as unrelated.
+- **One line cannot follow the warming since 1950**: it was slower before about 1970, and the squared error is half as large again.
+- **Not tested:** a column for volcanic dust, and a fit that gives an outlier less weight. Those are the ones to try next.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

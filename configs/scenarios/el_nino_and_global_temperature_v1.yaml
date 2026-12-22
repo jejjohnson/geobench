@@ -26,13 +26,18 @@ visible_to_solver: [global_monthly_temperature, warming_and_el_nino_basis]
 
 # A variant passes when its squared error is below its rival's by this share. One that
 # changes only the months the fit learns from has to gain two per cent to be worth it. The
-# interval is the textbook one, which takes the misfits of two months as unrelated.
+# interval is the textbook one, which takes the misfits of two months as unrelated. It has
+# to hold its share over all months, and at least the lower limit in every period: over all
+# months alone, the verdict turned with where the periods are cut. This was added after the
+# first run.
 expected:
   skill_above: 0.0
   gain_worth_having: 0.02
   interval: 0.9
   coverage: [0.85, 0.95]
 
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "warming and El Niño, against warming alone"
@@ -46,16 +51,23 @@ variants:
   - id: a_year_late
     label: "El Niño of a year before"
     lag_months: 12
-    expect: fail
+    # It passes by half a per cent, which is nothing.
+    predicted: fail
+    expect: pass
     tests: strategy/ordinary_least_squares
   - id: without_pinatubo
     label: "the two and a half years of Pinatubo left out, against the same fit with them"
     rival: the_plan
     leave_out_the_eruption: true
-    expect: fail
+    # Pinatubo cooled the globe during an El Niño. With those months in, the fit finds a
+    # tenth less warming per degree of El Niño.
+    predicted: fail
+    expect: pass
     tests: strategy/ordinary_least_squares
   - id: one_missing_code
-    label: "one month read as -99.99, the file's sign for no value"
+    label: "one month read as -99.99, the file's sign for no value, against the fit without it"
+    # The first run set it against a rival that had read the same month wrong.
+    rival: the_plan
     # The newest month, which is where the sign stands in the files.
     misread: {month: [2024, 12], value: -99.99}
     expect: fail

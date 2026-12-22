@@ -58,10 +58,12 @@ stages:
       - spanish_network
       - gulf_stream_sst
       - argo_4901707
+      - climate_indices
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/worlds/observers/indices.py
         - src/geobench/worlds/observers/station.py
         - configs/records/${item}.yaml
       outs:
@@ -81,6 +83,8 @@ stages:
       gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
       argo_missing_depths_v1: {record: argo_4901707}
       argo_lost_salinity_v1: {record: argo_4901707}
+      climate_indices_forecast_v1: {record: climate_indices}
+      el_nino_and_global_temperature_v1: {record: climate_indices}
     do:
       cmd: python scripts/run_scenario.py ${key}
       deps:
@@ -241,6 +245,8 @@ stages:
       gulf_stream_temperature_forecast_v1: {environment: default}
       argo_missing_depths_v1: {environment: default}
       argo_lost_salinity_v1: {environment: default}
+      climate_indices_forecast_v1: {environment: default}
+      el_nino_and_global_temperature_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:

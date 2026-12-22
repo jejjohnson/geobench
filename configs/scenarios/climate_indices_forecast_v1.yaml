@@ -40,7 +40,10 @@ variants:
   - id: against_a_fading_departure
     label: "all five, against each fading at its own rate"
     rival: fading_departure
-    expect: pass
+    # The global temperature warms, so its departure from the past mean only grows. A rule
+    # for a climate that stays the same reads that as a signal, and it spoils the others.
+    predicted: pass
+    expect: fail
     tests: principle/reference_forecast
   - id: el_nino
     label: "Niño 3.4 alone, against fading"
@@ -52,13 +55,18 @@ variants:
     label: "the PDO alone, against fading"
     rival: fading_departure
     indices: [pdo]
-    expect: pass
+    # The rule ties the PDO to the warming.
+    predicted: pass
+    expect: fail
     tests: strategy/linear_inverse_model
   - id: global_temperature
     label: "the global temperature alone, against fading"
     rival: fading_departure
     indices: [global_temperature]
-    expect: pass
+    # Beside the warming, one month's noise is large: a rule fitted from month to month
+    # lets the departure fade faster than it does over three months.
+    predicted: pass
+    expect: fail
     tests: strategy/linear_inverse_model
   - id: north_atlantic_and_arctic
     label: "the NAO and the AO alone, against fading"
@@ -91,3 +99,16 @@ variants:
     rule_months: 60
     expect: fail
     tests: principle/sampling_adequacy
+  # Added after the first run, to see what lost.
+  - id: without_global_temperature
+    label: "the global temperature left out, against fading"
+    rival: fading_departure
+    left_out: global_temperature
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: fitted_at_three_months
+    label: "the rule fitted over three months at once, against fading"
+    rival: fading_departure
+    fit_lag_months: 3
+    expect: fail
+    tests: strategy/linear_inverse_model

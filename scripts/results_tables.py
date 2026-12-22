@@ -429,6 +429,37 @@ def table(scenario: str, kind: str) -> str:
                 row.append("" if kept is None else _percent(kept))
             rows.append(row)
         return _table(header, rows)
+    if kind == "warming":
+        # what each fit says of the warming and of El Niño, and what its interval holds
+        header = [
+            "Variant",
+            "Error (°C)",
+            "The rival's (°C)",
+            "Warming per decade (°C)",
+            "Per degree of Niño 3.4 (°C)",
+            "Interval held",
+            "In the worst period",
+        ]
+        rows = [
+            [
+                v["label"],
+                *(
+                    f"{metrics[f'{v["id"]}.{n}']:.3f}"
+                    for n in (
+                        "rmse",
+                        "baseline_rmse",
+                        "warming_per_decade",
+                        "warming_per_nino_degree",
+                    )
+                ),
+                *(
+                    _percent(metrics[f"{v['id']}.{n}"])
+                    for n in ("coverage", "least_coverage")
+                ),
+            ]
+            for v in variants
+        ]
+        return _table(header, rows)
     if kind in ("levels", "salinity"):
         # the same scores as a root mean square, and what else the test looks at
         if kind == "levels":
