@@ -57,9 +57,9 @@ The claim is shortened from the entry of the knowledge base that is named beside
 
 | Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **8. Map the mean daytime high** (`empirical_variogram`, `optimal_interpolation`) | Distance weighting can never show a peak that no station hit. | Remove the effect of height, then interpolate what is left. This is kriging, under its geoknowledge name. | distance weighting | RMSE | whole blocks of stations | Spain 6 | to do |
-| **9. Which test split lies?** (`blocked_cross_validation`) | Where gaps come in large shapes, a random split gives an error that is far too small. | Let each split estimate the error of test 8's map, then look at a region neither one has seen. | the random split | claimed error minus true error | one whole region | every map on every path | to do |
-| **10. Map rain with help from temperature** (`gaussian_process_regression`) | The kernel decides how smooth the answer may be, and the inputs are taken as exact. | Predict yearly rain from position, height and mean temperature at the 144 stations that have both. | linear regression on the same inputs | CRPS | whole blocks of stations | Spain 7 | to do |
+| **8. Map the mean daytime high** (`empirical_variogram`, `optimal_interpolation`) | Distance weighting can never show a peak that no station hit. | Remove the effect of height, then interpolate what is left. This is kriging, under its geoknowledge name. | distance weighting | RMSE | whole blocks of stations | Spain 6 | run |
+| **9. Which test split lies?** (`blocked_cross_validation`) | Where gaps come in large shapes, a random split gives an error that is far too small. | Let each split estimate the error of test 8's map, then look at a region neither one has seen. | the random split | claimed error minus true error | one whole region | every map on every path | run |
+| **10. Map rain with help from temperature** (`gaussian_process_regression`) | The kernel decides how smooth the answer may be, and the inputs are taken as exact. | Predict yearly rain from position, height and mean temperature at the 144 stations that have both. | linear regression on the same inputs | CRPS | whole blocks of stations | Spain 7 | run |
 
 ### Climate indices and global temperature
 
