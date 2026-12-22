@@ -863,6 +863,7 @@ Each of five periods is estimated from the months outside it. The rival is the s
 - **The textbook interval looks right on average and is too sure in places.** It holds 86 % of the months, just inside the limits set before, against the prediction. In the worst period it holds 74 %. The misfits of two months in a row are alike (a correlation of 0.6), and the fit takes them as unrelated.
 - **One line cannot follow the warming since 1950**: it was slower before about 1970, and the squared error is half as large again.
 - **Not tested:** a column for volcanic dust, and a fit that gives an outlier less weight. Those are the ones to try next.
+
 ## 22. The Permian plumes: which are the same leak, and how big the large ones are
 
 Two questions on the methane plumes that aircraft saw over the Permian Basin: 3,067 on 31 days of [autumn 2019](https://doi.org/10.5281/zenodo.5610307), and 1,505 over the same basin in [July 2020, July 2021 and August 2021](https://doi.org/10.5281/zenodo.5606120).
