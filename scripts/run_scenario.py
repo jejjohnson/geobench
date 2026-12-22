@@ -20,14 +20,18 @@ from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.kb.runners import (
     annual_emissions,
     attribution,
+    covariance_features,
     currents,
     detection_curve,
     detector_comparison,
+    fast_series,
     forecast,
     gap_filling,
+    hidden_path,
     hot_extremes,
     mapping,
     methane_flux,
+    model_run,
     next_day,
     plume_detection,
     series_gaps,
@@ -150,6 +154,40 @@ def _measure_gaps(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
     return metrics, rows
 
 
+def _measure_features(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = covariance_features.measure_errors(scenario)
+    metrics = {
+        f"measure.{strategy}.largest_error.{variant}": error
+        for strategy, by_variant in found.items()
+        for variant, error in by_variant.items()
+    }
+    rows = [
+        {"strategy": strategy, "variant": variant, "largest_error": error}
+        for strategy, by_variant in found.items()
+        for variant, error in by_variant.items()
+    ]
+    stated = covariance_features.stated_variance(scenario)
+    prefix = "measure.bayesian_fourier_features.at_the_stated_setting"
+    metrics |= {f"{prefix}.{name}": value for name, value in stated.items()}
+    return metrics, rows
+
+
+def _measure_draws(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
+    found = hidden_path.measure_draws(scenario)
+    metrics = {
+        f"measure.{strategy}.{name}.{days}_days": value
+        for strategy, by_days in found.items()
+        for days, numbers in by_days.items()
+        for name, value in numbers.items()
+    }
+    rows = [
+        {"strategy": strategy, "days": days, **numbers}
+        for strategy, by_days in found.items()
+        for days, numbers in by_days.items()
+    ]
+    return metrics, rows
+
+
 def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
     # a real record, which the stage record@<record> downloads
     folder = RECORDS / scenario["record"]
@@ -197,6 +235,10 @@ RUNNERS = {
     "forecast": forecast.run_scenario,
     "attribution": attribution.run_scenario,
     "series_gaps": _run_series_gaps,
+    "covariance_features": covariance_features.run_scenario,
+    "model_run": model_run.run_scenario,
+    "fast_series": fast_series.run_scenario,
+    "hidden_path": hidden_path.run_scenario,
     "station_interval": _run_station_interval,
     "station_rain": _run_station_rain,
     "station_network": _run_station_network,
@@ -217,6 +259,8 @@ MEASURES = {
     "detector_comparison": _measure_comparison,
     "currents": _measure_currents,
     "gap_filling": _measure_gaps,
+    "covariance_features": _measure_features,
+    "hidden_path": _measure_draws,
 }
 
 
@@ -236,6 +280,17 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
     # A runner whose variants already repeat the plan over many draws: its baseline
     # (the first variant) is what the knowledge base reads, under the strategy's name.
     baseline = outcomes[0]
+    # Where the variants name rival strategies, each is read under its own name.
+    rivals = {
+        "model_run": ("relative_error", "end_error"),
+        "fast_series": ("variance_gap", "variance_gap"),
+    }
+    if entry["runner"] in rivals:
+        score, name = rivals[entry["runner"]]
+        return {
+            f"measure.{o.strategy}.{name}.{o.variant}": o.numbers[score]
+            for o in outcomes
+        }
     if entry["runner"].startswith("station_"):
         return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":

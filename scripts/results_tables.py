@@ -55,6 +55,36 @@ def _outcome(metrics: dict, variant: dict) -> list[str]:
     return ["pass" if passed else "fail", variant["expect"]]
 
 
+# The kinds whose variants name rival strategies: the scores each shows, and how.
+RIVAL_SCORES = {
+    "features": {"largest_error": "small"},
+    "runs": {"relative_error": "small", "updates": "count"},
+    "smoothers": {"mean_gap": "decimal", "variance_gap": "decimal"},
+    "paths": {"coverage": "percent"},
+}
+SCORE_WORDS = {
+    "largest_error": "Largest error",
+    "relative_error": "Error at the end",
+    "updates": "Corrections of the whole run",
+    "mean_gap": "Gap of the estimate (standard deviations)",
+    "variance_gap": "Gap of its variance (share)",
+    "coverage": "Days held",
+}
+
+
+def _score(value: float, shown: str, cut: float = float("inf")) -> str:
+    if shown == "percent":
+        return _percent(value)
+    if shown == "count":
+        return f"{value:.0f}" if value else "stepped"
+    if shown == "decimal":
+        return "ran away" if value >= cut else f"{value:.3f}"
+    # a number that spans decades: 6.3 × 10⁻⁶
+    digits, _, power = f"{value:.1e}".partition("e")
+    raised = str(int(power)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    return f"{digits} × 10{raised}"
+
+
 def _splits_won(metrics: dict, variant: dict) -> str:
     prefix = f"{variant['id']}.skill_split_"
     skills = [value for name, value in metrics.items() if name.startswith(prefix)]
@@ -298,6 +328,64 @@ def table(scenario: str, kind: str) -> str:
             "Outcome",
             "Expected",
             "Tests",
+        ]
+        return _table(header, rows)
+    if kind in RIVAL_SCORES:
+        # what the scenario says stands for an estimate that ran away
+        cut = entry["expected"].get("largest_gap", float("inf"))
+        rows = [
+            [
+                v["label"],
+                *[
+                    _score(metrics[f"{v['id']}.{score}"], shown, cut)
+                    for score, shown in RIVAL_SCORES[kind].items()
+                ],
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = ["Variant", *[SCORE_WORDS[score] for score in RIVAL_SCORES[kind]]]
+        return _table([*header, "Outcome", "Expected", "Tests"], rows)
+    if kind == "feature_errors":
+        measure = entry["measure"]
+        labels = {v["id"]: v["label"] for v in variants}
+        rows = [
+            [
+                f"`{strategy}`",
+                *[
+                    _score(metrics[f"measure.{strategy}.largest_error.{name}"], "small")
+                    for name in measure["variants"]
+                ],
+            ]
+            for strategy in measure["strategies"]
+        ]
+        # a variant's label may name the rule it runs; the column holds them all
+        header = ["Strategy"]
+        for name in measure["variants"]:
+            header.append(measure["labels"].get(name, labels[name]))
+        return _table(header, rows)
+    if kind == "draws":
+        measure = entry["measure"]
+        rows = []
+        for strategy in measure["strategies"]:
+            for days in measure["days"]:
+                numbers = [
+                    metrics[f"measure.{strategy}.{name}.{days}_days"]
+                    for name in (
+                        "draws_per_thousand_passes",
+                        "worst_day_draws",
+                        "steps_per_draw",
+                    )
+                ]
+                shown = [f"{numbers[0]:.1f}", f"{numbers[1]:.2f}", f"{numbers[2]:.0f}"]
+                rows.append([f"`{strategy}`", str(days), *shown])
+        header = [
+            "Strategy",
+            "Days",
+            "Draws per 1000 passes, median day",
+            "Worst day",
+            "Steps for one draw, median day",
         ]
         return _table(header, rows)
     if kind == "station":

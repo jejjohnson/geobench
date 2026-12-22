@@ -1,0 +1,80 @@
+# A bench scenario for a covariance written with few features: how far three rules for
+# choosing the features are from the exact covariance, each at its best setting. It keeps
+# the test that Bayesian Fourier features lost, so that it need not be run again. All
+# numbers are illustrative.
+id: track_covariance_features_v1
+layer: domain
+part: scenario
+runner: covariance_features
+sentence: features_of_a_repeated_track
+card: ocn.ssh.map
+parse: features
+realism: referee
+summary: A covariance along a 1600 km track written with 32 features, by sine waves in a box, evenly spaced frequencies and Bayesian quadrature.
+
+# The exact covariance, of unit variance, at evenly spaced points of the track. The points
+# of a real track only repeat these separations, so a few hundred stand for them all.
+track:
+  covariance: squared_exponential
+  length_km: 1600.0
+  length_scale_km: 100.0
+  points: 200
+  features: 32
+
+# The settings each rule is tried at, evenly spaced in their logarithm; the best is kept,
+# and a test checks that it is never the first or the last. The half widths (over 1/ℓ)
+# serve both rules that cut the spectrum off; a box factor is over half the track.
+search:
+  half_widths: {first: 0.5, last: 40.0, count: 90}
+  box_factors: {first: 1.01, last: 4.0, count: 80}
+  quadrature_scales: {first: 0.1, last: 100.0, count: 20}
+  jitter: 1.0e-10
+
+visible_to_solver: [track_point_distances]
+
+expected:
+  largest_error: 0.001
+
+variants:
+  - id: baseline
+    label: "16 length scales, 32 features"
+    expect: pass
+    tests: sentence/features_of_a_repeated_track
+  # The rule the sentence rules out on its accuracy: does it really miss?
+  - id: bayesian_quadrature
+    label: "the same, weighed by Bayesian quadrature"
+    strategy: bayesian_fourier_features
+    expect: fail
+    tests: criterion/accuracy
+  - id: twice_the_features
+    label: "Bayesian quadrature with 64 features"
+    strategy: bayesian_fourier_features
+    track: {features: 64}
+    expect: pass
+    tests: criterion/accuracy
+  # A longer track, or shorter scales: the same features cover less of it.
+  - id: four_times_the_track
+    label: "64 length scales, 32 features"
+    track: {length_scale_km: 25.0}
+    expect: fail
+    tests: criterion/accuracy
+  # A rough covariance has variance at every frequency, so no rule is accurate with few.
+  - id: rough_covariance
+    label: "a Matérn-3/2 covariance, 64 features"
+    track: {covariance: matern32, features: 64}
+    expect: fail
+    tests: criterion/accuracy
+
+measure:
+  strategies: [hilbert_space_features, midpoint_fourier_features, bayesian_fourier_features]
+  variants: [baseline, twice_the_features, four_times_the_track, rough_covariance]
+  # How the results page heads the columns whose variant names one rule.
+  labels: {twice_the_features: "16 length scales, 64 features"}
+  # What Bayesian quadrature says of its own error, at one setting with 14 frequencies.
+  stated:
+    covariance: squared_exponential
+    length: 16.0
+    points: 400
+    features: 28
+    half_width: 5.65
+    quadrature_scale: 0.54

@@ -1,0 +1,61 @@
+# A bench scenario for the hidden path behind a series of counts: drawn by Hamiltonian
+# Monte Carlo on the kicks that drive it, against an auxiliary Kalman sampler. Both draw
+# from the same posterior; the measurement is what an independent draw costs each. All
+# numbers are illustrative.
+id: cell_count_path_v1
+layer: domain
+part: scenario
+runner: hidden_path
+sentence: hidden_bloom_from_cell_counts
+card: ocn.phytoplankton.smooth
+parse: draw
+realism: referee
+summary: Five hundred daily cell counts, and the log concentration behind them drawn by two samplers of the same posterior.
+seed: 0
+
+# The log of the expected count is a Gaussian series, once differentiable, that forgets
+# over the time scale.
+series:
+  log_mean: 1.0
+  log_variance: 1.0
+  time_scale_days: 10.0
+  spacing_days: 1.0
+  days: 500
+  records: 4
+
+# Each sampler as its entry sets it, with enough draws for the median day's effective
+# number to be told from its noise.
+samplers:
+  hamiltonian_path_sampler:
+    {draws: 500, warmup: 300, acceptance: 0.8, tree_depth: 10}
+  # The step size starts at first_noise; a proposal moves its logarithm by adaptation.
+  auxiliary_kalman_sampler:
+    {draws: 10000, warmup: 2000, acceptance: 0.5, first_noise: 0.25, adaptation: 0.1}
+
+visible_to_solver: [daily_cell_counts]
+
+expected:
+  # The share of days held by the interval, over all records.
+  interval: 0.9
+  coverage_tolerance: 0.05
+
+variants:
+  - id: baseline
+    label: "sampled through its kicks"
+    expect: pass
+    tests: sentence/hidden_bloom_from_cell_counts
+  # The rival is slower, not wrong.
+  - id: auxiliary_sampler
+    label: "the auxiliary Kalman sampler"
+    strategy: auxiliary_kalman_sampler
+    expect: pass
+    tests: strategy/auxiliary_kalman_sampler
+  - id: memory_too_long
+    label: "a memory taken ten times too long"
+    assumed: {time_scale: 100.0}
+    expect: fail
+    tests: precondition/prior_covariance_declared
+
+measure:
+  strategies: [hamiltonian_path_sampler, auxiliary_kalman_sampler]
+  days: [500, 2000]
