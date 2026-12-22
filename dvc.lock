@@ -13,17 +13,17 @@ stages:
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
       hash: md5
@@ -46,17 +46,17 @@ stages:
       size: 2491
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
       hash: md5
@@ -79,17 +79,17 @@ stages:
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
       hash: md5
@@ -112,17 +112,17 @@ stages:
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
       hash: md5
@@ -146,17 +146,17 @@ stages:
       size: 2973
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
       hash: md5
@@ -180,17 +180,17 @@ stages:
       size: 1947
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
       hash: md5
@@ -214,17 +214,17 @@ stages:
       size: 2529
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
       hash: md5
@@ -495,8 +495,8 @@ stages:
     deps:
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/cost_packages.py
       hash: md5
       md5: 5d51ce09c18348aca875cba7895747c1
@@ -523,17 +523,17 @@ stages:
       size: 2696
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/detection_curve_from_overpasses_v1.csv
       hash: md5
@@ -556,17 +556,17 @@ stages:
       size: 2616
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/paired_detector_comparison_v1.csv
       hash: md5
@@ -590,17 +590,17 @@ stages:
       size: 2738
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/annual_emissions_from_overpasses_v1.csv
       hash: md5
@@ -623,17 +623,17 @@ stages:
       size: 2437
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/geostrophic_currents_from_a_map_v1.csv
       hash: md5
@@ -656,17 +656,17 @@ stages:
       size: 2366
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/sst_cloud_gaps_v1.csv
       hash: md5
@@ -689,17 +689,17 @@ stages:
       size: 2291
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/sla_forecast_v1.csv
       hash: md5
@@ -723,17 +723,17 @@ stages:
       size: 2546
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/heatwave_attribution_v1.csv
       hash: md5
@@ -782,17 +782,17 @@ stages:
       nfiles: 40
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/florida_current_gaps_v1.csv
       hash: md5
@@ -841,17 +841,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/madrid_next_day_interval_v1.csv
       hash: md5
@@ -879,17 +879,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/madrid_rain_tomorrow_v1.csv
       hash: md5
@@ -917,17 +917,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/madrid_hottest_day_v1.csv
       hash: md5
@@ -955,17 +955,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/madrid_hot_years_v1.csv
       hash: md5
@@ -994,17 +994,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/madrid_next_day_network_v1.csv
       hash: md5
@@ -1027,17 +1027,17 @@ stages:
       size: 3050
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/track_covariance_features_v1.csv
       hash: md5
@@ -1060,17 +1060,17 @@ stages:
       size: 3320
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/chaotic_trajectory_v1.csv
       hash: md5
@@ -1093,17 +1093,17 @@ stages:
       size: 2255
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/fast_thermistor_v1.csv
       hash: md5
@@ -1126,17 +1126,17 @@ stages:
       size: 2008
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/cell_count_path_v1.csv
       hash: md5
@@ -1164,17 +1164,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/spain_mean_high_map_v1.csv
       hash: md5
@@ -1202,17 +1202,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/spain_yearly_rain_v1.csv
       hash: md5
@@ -1240,17 +1240,17 @@ stages:
       nfiles: 2
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/spain_error_on_unseen_regions_v1.csv
       hash: md5
@@ -1281,6 +1281,1077 @@ stages:
       md5: 53f9e2eae911adf47477ce02ab9e5673.dir
       size: 35844613
       nfiles: 2
+  run_costs@permian_point_source_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      permian_point_source_v1
+    deps:
+    - path: configs/scenarios/permian_point_source_v1.yaml
+      hash: md5
+      md5: 08726f15eb38f0008db52178d5d19acf
+      size: 2973
+    - path: results/metrics/kb/permian_point_source_v1.json
+      hash: md5
+      md5: b3f407414f4a034c61a328a4964f1f4a
+      size: 2965
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/permian_point_source_v1.json
+      hash: md5
+      md5: d64359842c0f4c1471901ca7ba42286a
+      size: 267
+  run_costs@empty_and_leaking_scenes_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      empty_and_leaking_scenes_v1
+    deps:
+    - path: configs/scenarios/empty_and_leaking_scenes_v1.yaml
+      hash: md5
+      md5: f6fb675b17d862087d78e235255e0ebe
+      size: 2491
+    - path: results/metrics/kb/empty_and_leaking_scenes_v1.json
+      hash: md5
+      md5: a48806420891516ff3a0ac27befa249a
+      size: 1954
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/empty_and_leaking_scenes_v1.json
+      hash: md5
+      md5: 3887217d55698c8bf1b66c546fb441f3
+      size: 270
+  run_costs@gulf_stream_like_field_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      gulf_stream_like_field_v1
+    deps:
+    - path: configs/scenarios/gulf_stream_like_field_v1.yaml
+      hash: md5
+      md5: 03b3a1f058861d13698d38f9740309d5
+      size: 2529
+    - path: results/metrics/kb/gulf_stream_like_field_v1.json
+      hash: md5
+      md5: 67513e6472c4c4ad28e0ef6dce8004b6
+      size: 1004
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/gulf_stream_like_field_v1.json
+      hash: md5
+      md5: fdc50341981d0ea7f9c8d91abc13f284
+      size: 273
+  run_costs@basin_xch4_field_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py basin_xch4_field_v1
+    deps:
+    - path: configs/scenarios/basin_xch4_field_v1.yaml
+      hash: md5
+      md5: 65ed0578ee2adca2c464214404f3f831
+      size: 1947
+    - path: results/metrics/kb/basin_xch4_field_v1.json
+      hash: md5
+      md5: 0fd1f094fddba64bcfee51a6350f05e6
+      size: 1000
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/basin_xch4_field_v1.json
+      hash: md5
+      md5: c1281524f79b4506539b62cbf9095058
+      size: 270
+  run_costs@detection_curve_from_overpasses_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      detection_curve_from_overpasses_v1
+    deps:
+    - path: configs/scenarios/detection_curve_from_overpasses_v1.yaml
+      hash: md5
+      md5: f84917a8fae569699c7d29946e1a55e1
+      size: 2696
+    - path: results/metrics/kb/detection_curve_from_overpasses_v1.json
+      hash: md5
+      md5: 36c4c0072d9377d067dfe4c07ec9b170
+      size: 875
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/detection_curve_from_overpasses_v1.json
+      hash: md5
+      md5: ad1c272f7f83c891f9c56cf783dcdb2d
+      size: 269
+  run_costs@paired_detector_comparison_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      paired_detector_comparison_v1
+    deps:
+    - path: configs/scenarios/paired_detector_comparison_v1.yaml
+      hash: md5
+      md5: c1c19401ded265542970961db3413e45
+      size: 2616
+    - path: results/metrics/kb/paired_detector_comparison_v1.json
+      hash: md5
+      md5: 992f78562a211056f8d60f24dd91a8fa
+      size: 761
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/paired_detector_comparison_v1.json
+      hash: md5
+      md5: 954a180e0c225d209ce4655735ef6e69
+      size: 268
+  run_costs@geostrophic_currents_from_a_map_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      geostrophic_currents_from_a_map_v1
+    deps:
+    - path: configs/scenarios/geostrophic_currents_from_a_map_v1.yaml
+      hash: md5
+      md5: c9086441c86b464e4536d961e7468c9c
+      size: 2437
+    - path: results/metrics/kb/geostrophic_currents_from_a_map_v1.json
+      hash: md5
+      md5: 8dad5c60df8a6a18c700253e2e34dcab
+      size: 850
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/geostrophic_currents_from_a_map_v1.json
+      hash: md5
+      md5: 6aed40c71785f27179acd3edf0182a70
+      size: 270
+  run_costs@sst_cloud_gaps_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py sst_cloud_gaps_v1
+    deps:
+    - path: configs/scenarios/sst_cloud_gaps_v1.yaml
+      hash: md5
+      md5: f5a436e19360042423da5b73480fe512
+      size: 2366
+    - path: results/metrics/kb/sst_cloud_gaps_v1.json
+      hash: md5
+      md5: b06a400eab98500abc3615e5afc465bf
+      size: 791
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/sst_cloud_gaps_v1.json
+      hash: md5
+      md5: 4537eb5098220d810d4fe55848f19927
+      size: 271
+  run_costs@sla_forecast_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py sla_forecast_v1
+    deps:
+    - path: configs/scenarios/sla_forecast_v1.yaml
+      hash: md5
+      md5: 4b43a2897542233086e70e3387319115
+      size: 2291
+    - path: results/metrics/kb/sla_forecast_v1.json
+      hash: md5
+      md5: b1e56f8edcb8c631c0eddc1a8e37b732
+      size: 539
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/sla_forecast_v1.json
+      hash: md5
+      md5: f414ef0770947f458faea1d51b3dae5e
+      size: 269
+  run_costs@track_covariance_features_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      track_covariance_features_v1
+    deps:
+    - path: configs/scenarios/track_covariance_features_v1.yaml
+      hash: md5
+      md5: 5fd5c30263553ce3c3f317bf37c55562
+      size: 3050
+    - path: results/metrics/kb/track_covariance_features_v1.json
+      hash: md5
+      md5: cadfdec2a0dc0c8f9957eb80b29d23d8
+      size: 1987
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/track_covariance_features_v1.json
+      hash: md5
+      md5: 205b12908d1afbe0220a72183ef2eb1b
+      size: 271
+  run_costs@chaotic_trajectory_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      chaotic_trajectory_v1
+    deps:
+    - path: configs/scenarios/chaotic_trajectory_v1.yaml
+      hash: md5
+      md5: 248aeb11c519a048b6359111841245c0
+      size: 3320
+    - path: results/metrics/kb/chaotic_trajectory_v1.json
+      hash: md5
+      md5: 1d644ebdd204f62937273b940b8000f2
+      size: 2959
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/chaotic_trajectory_v1.json
+      hash: md5
+      md5: f5b164c635aa49c5dc3da71ee5e912b1
+      size: 272
+  run_costs@fast_thermistor_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py fast_thermistor_v1
+    deps:
+    - path: configs/scenarios/fast_thermistor_v1.yaml
+      hash: md5
+      md5: 9c2aac293544f90ef95462ac300f3ae6
+      size: 2255
+    - path: results/metrics/kb/fast_thermistor_v1.json
+      hash: md5
+      md5: 4557721e1bf3103c1e0c2bb1d139de92
+      size: 1420
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/fast_thermistor_v1.json
+      hash: md5
+      md5: cce3cafcbd2be80813143e187b06650c
+      size: 270
+  run_costs@annual_emissions_from_overpasses_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      annual_emissions_from_overpasses_v1
+    deps:
+    - path: configs/scenarios/annual_emissions_from_overpasses_v1.yaml
+      hash: md5
+      md5: 76e6e19e198040e0d3ed19ac741948c8
+      size: 2738
+    - path: results/metrics/kb/annual_emissions_from_overpasses_v1.json
+      hash: md5
+      md5: cc93b8fcae20cbc0e2ce0c4bbab106d6
+      size: 868
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/annual_emissions_from_overpasses_v1.json
+      hash: md5
+      md5: b66bd1c8cb5b91be59e2e80aecebb01c
+      size: 272
+  run_costs@heatwave_attribution_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      heatwave_attribution_v1
+    deps:
+    - path: configs/scenarios/heatwave_attribution_v1.yaml
+      hash: md5
+      md5: 6e336ad41f20104215244b702b420740
+      size: 2546
+    - path: results/metrics/kb/heatwave_attribution_v1.json
+      hash: md5
+      md5: f4f8de314628bbcf97fe8232651d7bd2
+      size: 796
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/heatwave_attribution_v1.json
+      hash: md5
+      md5: 7295ffdd7320e756dbfaa1f7c2f10ee6
+      size: 272
+  run_costs@cell_count_path_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      cell_count_path_v1
+    deps:
+    - path: configs/scenarios/cell_count_path_v1.yaml
+      hash: md5
+      md5: 4f11630facd4e2eff703bb0c5e4d8e77
+      size: 2008
+    - path: results/metrics/kb/cell_count_path_v1.json
+      hash: md5
+      md5: 7b3c81b479a876513bacdab4a9cb5008
+      size: 1397
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/cell_count_path_v1.json
+      hash: md5
+      md5: ab6fba6fe0e6923e976f0e7baffe489a
+      size: 269
+  run_costs@florida_current_gaps_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      florida_current_gaps_v1
+    deps:
+    - path: configs/scenarios/florida_current_gaps_v1.yaml
+      hash: md5
+      md5: ff0a2e81e77c337c2c9499767f36eee8
+      size: 2259
+    - path: results/metrics/kb/florida_current_gaps_v1.json
+      hash: md5
+      md5: f3ec7b35a54fb0cc840f826565825c9e
+      size: 1456
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/florida_current_gaps_v1.json
+      hash: md5
+      md5: 4baf60434b8b02dfec3735a9b43068ff
+      size: 270
+  run_costs@madrid_next_day_interval_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      madrid_next_day_interval_v1
+    deps:
+    - path: configs/scenarios/madrid_next_day_interval_v1.yaml
+      hash: md5
+      md5: 30461608bd2b2fd5682940ec1e088caf
+      size: 2143
+    - path: results/metrics/kb/madrid_next_day_interval_v1.json
+      hash: md5
+      md5: c48ac8ae6fcdc80d6d222f2a09be944b
+      size: 3031
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/madrid_next_day_interval_v1.json
+      hash: md5
+      md5: da5f99f46db84fda72f28f29057cca10
+      size: 269
+  run_costs@madrid_rain_tomorrow_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      madrid_rain_tomorrow_v1
+    deps:
+    - path: configs/scenarios/madrid_rain_tomorrow_v1.yaml
+      hash: md5
+      md5: fe7518fee994a2048bc9b42bb24c1a20
+      size: 2330
+    - path: results/metrics/kb/madrid_rain_tomorrow_v1.json
+      hash: md5
+      md5: 59bcb0c231c32ae5d875e3e0606fef36
+      size: 2333
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/madrid_rain_tomorrow_v1.json
+      hash: md5
+      md5: 584b354eec556aa9a7d5b34b5307cf1e
+      size: 272
+  run_costs@madrid_hottest_day_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      madrid_hottest_day_v1
+    deps:
+    - path: configs/scenarios/madrid_hottest_day_v1.yaml
+      hash: md5
+      md5: 6fac580fea4ed57c7345c56574f40595
+      size: 1947
+    - path: results/metrics/kb/madrid_hottest_day_v1.json
+      hash: md5
+      md5: 43883d874e618d97ca7bf9d4e2cc9f47
+      size: 1298
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/madrid_hottest_day_v1.json
+      hash: md5
+      md5: fac2161adba3de3e25aa8067db715cd5
+      size: 269
+  run_costs@madrid_hot_years_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py madrid_hot_years_v1
+    deps:
+    - path: configs/scenarios/madrid_hot_years_v1.yaml
+      hash: md5
+      md5: 9aeb6e01b76a79ee6f2634e7444fecbb
+      size: 2453
+    - path: results/metrics/kb/madrid_hot_years_v1.json
+      hash: md5
+      md5: 1c5c9df2a103229031daba900a78c7c2
+      size: 4670
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/madrid_hot_years_v1.json
+      hash: md5
+      md5: afe6cc16b26f217b1fc9718f01a00390
+      size: 269
+  run_costs@spain_mean_high_map_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      spain_mean_high_map_v1
+    deps:
+    - path: configs/scenarios/spain_mean_high_map_v1.yaml
+      hash: md5
+      md5: 76e79c8a07aad7b0bbb559ff53420ec5
+      size: 3642
+    - path: results/metrics/kb/spain_mean_high_map_v1.json
+      hash: md5
+      md5: bfc40bff156cc018090cf0581e111948
+      size: 32995
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/spain_mean_high_map_v1.json
+      hash: md5
+      md5: 3cc81799f91e6f2f577c8481368603ef
+      size: 273
+  run_costs@spain_error_on_unseen_regions_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      spain_error_on_unseen_regions_v1
+    deps:
+    - path: configs/scenarios/spain_error_on_unseen_regions_v1.yaml
+      hash: md5
+      md5: 3502bb8da1335de25bb4dd837114cbcb
+      size: 3016
+    - path: results/metrics/kb/spain_error_on_unseen_regions_v1.json
+      hash: md5
+      md5: 7db2687bef367ef05aab34f2b4f6ebbe
+      size: 6249
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/spain_error_on_unseen_regions_v1.json
+      hash: md5
+      md5: 15ea261c6c99d3147f494f8796017dc2
+      size: 270
+  run_costs@spain_yearly_rain_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      spain_yearly_rain_v1
+    deps:
+    - path: configs/scenarios/spain_yearly_rain_v1.yaml
+      hash: md5
+      md5: cb76b2f776c79efb25bbb70d9b02c9b4
+      size: 3167
+    - path: results/metrics/kb/spain_yearly_rain_v1.json
+      hash: md5
+      md5: e69962eb2049966d6da83632c10ad97d
+      size: 24656
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/spain_yearly_rain_v1.json
+      hash: md5
+      md5: 98dfe76512c38ef7a1729281668636f4
+      size: 270
+  run_costs@madrid_next_day_network_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      madrid_next_day_network_v1
+    deps:
+    - path: configs/scenarios/madrid_next_day_network_v1.yaml
+      hash: md5
+      md5: 7f94acf2c198454440df5240094d2577
+      size: 1709
+    - path: results/metrics/kb/madrid_next_day_network_v1.json
+      hash: md5
+      md5: 5604e8166ce1ee9dd4e1fcc6dd85d6c4
+      size: 1665
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 1f0e973fc828fcb518576fbf9deef601
+      size: 15053
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/madrid_next_day_network_v1.json
+      hash: md5
+      md5: 1e5a6047957463e3f01221bd9fa8ea36
+      size: 271
   record@gulf_stream_sst:
     cmd: python scripts/fetch_record.py gulf_stream_sst
     deps:
@@ -1302,44 +2373,6 @@ stages:
       md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
       size: 23409184
       nfiles: 10
-  kb_scenario_records@gulf_stream_temperature_forecast_v1:
-    cmd: python scripts/run_scenario.py gulf_stream_temperature_forecast_v1
-    deps:
-    - path: configs/knowledge_base.yaml
-      hash: md5
-      md5: 829b1075795520a18580a44977cfd353
-      size: 646
-    - path: configs/scenarios/gulf_stream_temperature_forecast_v1.yaml
-      hash: md5
-      md5: c844c6433cc5f15cb403ffbfa05668fd
-      size: 3280
-    - path: data/raw/gulf_stream_sst
-      hash: md5
-      md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
-      size: 23409184
-      nfiles: 10
-    - path: pixi.lock
-      hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
-    - path: scripts/run_scenario.py
-      hash: md5
-      md5: d7740c8f2720acaeffedc28c555d8466
-      size: 15974
-    - path: src/geobench
-      hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
-    outs:
-    - path: results/figures/kb/gulf_stream_temperature_forecast_v1.csv
-      hash: md5
-      md5: 215cbe2f29dcb4e2ad939603cb713d88
-      size: 1472
-    - path: results/metrics/kb/gulf_stream_temperature_forecast_v1.json
-      hash: md5
-      md5: a621df13836b3b19d39e457beadbf83f
-      size: 4523
   kb_scenario_records@gulf_stream_cloud_gaps_v1:
     cmd: python scripts/run_scenario.py gulf_stream_cloud_gaps_v1
     deps:
@@ -1358,17 +2391,17 @@ stages:
       nfiles: 10
     - path: pixi.lock
       hash: md5
-      md5: 441217dbb6c601d8af69dd9260f8fb02
-      size: 1157377
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
     - path: scripts/run_scenario.py
       hash: md5
       md5: d7740c8f2720acaeffedc28c555d8466
       size: 15974
     - path: src/geobench
       hash: md5
-      md5: 6d3557e42a7bfee1a488eee59013493a.dir
-      size: 406003
-      nfiles: 74
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
     outs:
     - path: results/figures/kb/gulf_stream_cloud_gaps_v1.csv
       hash: md5
@@ -1378,3 +2411,125 @@ stages:
       hash: md5
       md5: e87c78025f7669ddccfe160aaa76e80c
       size: 9401
+  kb_scenario_records@gulf_stream_temperature_forecast_v1:
+    cmd: python scripts/run_scenario.py gulf_stream_temperature_forecast_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: 829b1075795520a18580a44977cfd353
+      size: 646
+    - path: configs/scenarios/gulf_stream_temperature_forecast_v1.yaml
+      hash: md5
+      md5: c844c6433cc5f15cb403ffbfa05668fd
+      size: 3280
+    - path: data/raw/gulf_stream_sst
+      hash: md5
+      md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
+      size: 23409184
+      nfiles: 10
+    - path: pixi.lock
+      hash: md5
+      md5: 696d2e8b2d9b28975f41f0d53cd847db
+      size: 1157393
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: d7740c8f2720acaeffedc28c555d8466
+      size: 15974
+    - path: src/geobench
+      hash: md5
+      md5: 21253e0a5c2c7dfa2a00c51ed0e6ca34.dir
+      size: 413483
+      nfiles: 75
+    outs:
+    - path: results/figures/kb/gulf_stream_temperature_forecast_v1.csv
+      hash: md5
+      md5: 215cbe2f29dcb4e2ad939603cb713d88
+      size: 1472
+    - path: results/metrics/kb/gulf_stream_temperature_forecast_v1.json
+      hash: md5
+      md5: a621df13836b3b19d39e457beadbf83f
+      size: 4523
+  run_costs@gulf_stream_cloud_gaps_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      gulf_stream_cloud_gaps_v1
+    deps:
+    - path: configs/scenarios/gulf_stream_cloud_gaps_v1.yaml
+      hash: md5
+      md5: a4ba942e9cc37f31c3664593099a5786
+      size: 4663
+    - path: results/metrics/kb/gulf_stream_cloud_gaps_v1.json
+      hash: md5
+      md5: e87c78025f7669ddccfe160aaa76e80c
+      size: 9401
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/gulf_stream_cloud_gaps_v1.json
+      hash: md5
+      md5: 81e01aa9e30f0f0fb19144a96f6e0de7
+      size: 272
+  run_costs@gulf_stream_temperature_forecast_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py 
+      gulf_stream_temperature_forecast_v1
+    deps:
+    - path: configs/scenarios/gulf_stream_temperature_forecast_v1.yaml
+      hash: md5
+      md5: c844c6433cc5f15cb403ffbfa05668fd
+      size: 3280
+    - path: results/metrics/kb/gulf_stream_temperature_forecast_v1.json
+      hash: md5
+      md5: a621df13836b3b19d39e457beadbf83f
+      size: 4523
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 444bdfbf4841788003243c72f6ca4f42
+      size: 2842
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/gulf_stream_temperature_forecast_v1.json
+      hash: md5
+      md5: 46f948f90f5de3e361c63812b873ffa2
+      size: 271
