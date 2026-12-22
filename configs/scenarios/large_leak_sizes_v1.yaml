@@ -67,9 +67,10 @@ variants:
     expect: fail
     tests: principle/sampling_adequacy
   - id: same_season
-    label: "judged on 2019 itself, a quarter of the basin at a time"
+    label: "judged on 2019 itself, a third of the basin at a time"
     held_out: parts_of_the_basin
-    parts: 4
+    # four at the first run, with the same verdict; three as the campaigns are three
+    parts: 3
     expect: fail
     tests: sentence/how_big_are_the_large_leaks
   - id: ten_leaks

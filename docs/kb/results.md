@@ -927,7 +927,7 @@ The score is exp(−mean log p) in kg/h, the range of sizes the fit spreads its 
 | leaks above 1,000 kg/h | 2546.868 | 2548.638 | +0.001 | 2 of 3 | fail | fail | principle `sampling_adequacy` |
 | the mean rate of each source in place of its first | 1574.162 | 1572.709 | -0.001 | 1 of 3 | fail | fail | strategy `maximum_likelihood` |
 | only the plumes of the aircraft that flew later | 1618.331 | 1615.718 | -0.002 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
-| judged on 2019 itself, a quarter of the basin at a time | 2244.572 | 2243.990 | -0.000 | 2 of 4 | fail | fail | the sentence |
+| judged on 2019 itself, a third of the basin at a time | 2226.882 | 2226.302 | -0.000 | 0 of 3 | fail | fail | the sentence |
 | fitted to ten of the leaks, the middle of 200 draws | 1831.317 | 1764.293 | -0.038 | 0 of 3 | fail | fail | principle `sampling_adequacy` |
 | fitted to twenty of the leaks, the middle of 200 draws | 1699.625 | 1677.971 | -0.013 | 0 of 3 | fail | added later | principle `sampling_adequacy` |
 <!-- end table -->
@@ -941,7 +941,7 @@ The score is exp(−mean log p) in kg/h, the range of sizes the fit spreads its 
 | leaks above 1,000 kg/h | 256 | 58 | 0.41 | 38 % | 38 % | 45 % | 0 % | 0 % |
 | the mean rate of each source in place of its first | 473 | 150 | 0.39 | 19 % | 19 % | 16 % | 0 % | 0 % |
 | only the plumes of the aircraft that flew later | 183 | 145 | 0.43 | 15 % | 15 % | 18 % | 0 % | 0 % |
-| judged on 2019 itself, a quarter of the basin at a time | 362 | 482 | 0.40 | 20 % | 20 % | 22 % | 0 % | 0 % |
+| judged on 2019 itself, a third of the basin at a time | 322 | 483 | 0.42 | 20 % | 20 % | 22 % | 0 % | 0 % |
 | fitted to ten of the leaks, the middle of 200 draws | 10 | 145 | 0.10 | 22 % | 20 % | 18 % | 16 % | 12 % |
 | fitted to twenty of the leaks, the middle of 200 draws | 20 | 145 | 0.33 | 20 % | 20 % | 18 % | 1 % | 8 % |
 <!-- end table -->

@@ -123,7 +123,8 @@ def share_recovered(
 ) -> float:
     """The share of the true groups of two points or more that a grouping finds whole.
 
-    Such a group is found when its points share a label that no other point has.
+    Such a group is found when its points share a label that no other point has. NaN when
+    there is no such group.
 
     Examples:
         >>> truth = np.array([0, 0, 1, 1, 2])
@@ -138,4 +139,4 @@ def share_recovered(
         for members in (np.flatnonzero(truth == name) for name in np.unique(truth))
         if members.size > 1
     ]
-    return float(np.mean(whole))
+    return float(np.mean(whole)) if whole else np.nan
