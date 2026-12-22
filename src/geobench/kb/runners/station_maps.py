@@ -306,7 +306,6 @@ def run_yearly_rain(
     climate = np.column_stack([gauged.positions, gauged.heights, gauged.highest])
     levels = prediction.midpoint_levels(scenario["levels"])
     expected = scenario["expected"]
-    half_width = stats.norm.ppf(0.5 + expected["interval"] / 2.0)
     low, high = expected["coverage_between"]
     everywhere = np.ones(count, dtype=bool)
 
@@ -337,7 +336,10 @@ def run_yearly_rain(
         return prediction.quantile_crps(quantiles, rain)
 
     def inside(mean: Values, deviation: Values) -> Values:
-        return (np.abs(np.log(rain) - mean) <= half_width * deviation).astype(float)
+        held = prediction.inside_normal_interval(
+            mean - np.log(rain), deviation, expected["interval"]
+        )
+        return held.astype(float)
 
     grids = _grids(gauged, scenario)
     rng = np.random.default_rng(scenario["seed"])

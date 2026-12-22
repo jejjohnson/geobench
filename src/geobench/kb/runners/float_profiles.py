@@ -10,7 +10,6 @@ from collections.abc import Sequence
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Float
-from scipy import stats
 
 from geobench.kb.backends.numpy import kernels, prediction, profiles
 from geobench.kb.runners.held_out_years import (
@@ -140,9 +139,14 @@ def _table(readings: Sequence[Profile]) -> Readings:
     return np.concatenate(columns)
 
 
-def _share_inside(misses: Values, variance: Values, interval: float) -> float:
-    half_width = stats.norm.ppf(0.5 + interval / 2.0)
-    return float(np.mean(np.abs(misses) <= half_width * np.sqrt(variance)))
+def _share_inside(
+    misses: Sequence[Values], variances: Sequence[Values], interval: float
+) -> float:
+    deviation = np.sqrt(np.concatenate(variances))
+    held = prediction.inside_normal_interval(
+        np.concatenate(misses), deviation, interval
+    )
+    return float(np.mean(held))
 
 
 def run_salinity(
@@ -225,6 +229,7 @@ def run_salinity(
     for variant in scenario["variants"]:
         top, bottom = variant.get("depths", (-np.inf, np.inf))
         misses, rival_misses, variances, rival_variances = [], [], [], []
+        draw_skills = []
         for split in range(scenario["stretches"]):
             found = []
             for draw in range(scenario["draws"]):
@@ -247,14 +252,9 @@ def run_salinity(
                     rival = by_polynomial(case)
                 _, pressure, truth = drawn(case)[1].T
                 asked = (pressure >= top) & (pressure < bottom)
-                found.append(
-                    [
-                        (plan[0] - truth)[asked],
-                        (rival[0] - truth)[asked],
-                        plan[1][asked],
-                        rival[1][asked],
-                    ]
-                )
+                miss, rival_miss = (plan[0] - truth)[asked], (rival[0] - truth)[asked]
+                draw_skills.append(1.0 - np.mean(miss**2) / np.mean(rival_miss**2))
+                found.append([miss, rival_miss, plan[1][asked], rival[1][asked]])
             for part, kept in zip(
                 zip(*found, strict=True),
                 (misses, rival_misses, variances, rival_variances),
@@ -263,23 +263,30 @@ def run_salinity(
                 kept.append(np.concatenate(part))
         errors = [miss**2 for miss in misses]
         rival_errors = [miss**2 for miss in rival_misses]
-        every = (np.concatenate(misses), np.concatenate(variances))
-        rival_every = (np.concatenate(rival_misses), np.concatenate(rival_variances))
-        coverage = _share_inside(*every, limits["interval"])
+        coverage = _share_inside(misses, variances, limits["interval"])
+        rival_coverage = _share_inside(
+            rival_misses, rival_variances, limits["interval"]
+        )
+        worthwhile = variant.get("worthwhile", False)
+        above = limits["worthwhile_gain" if worthwhile else "skill_above"]
+        draws_won = float(np.mean(np.array(draw_skills) > above))
         extra = {
             **root_mean_squares(errors, rival_errors),
             "coverage": coverage,
-            "baseline_coverage": _share_inside(*rival_every, limits["interval"]),
+            "baseline_coverage": rival_coverage,
+            "draws_won": draws_won,
             "profiles": float(len(salted)),
         }
-        limit = "worthwhile_gain" if variant.get("worthwhile") else "skill_above"
+        passed = low <= coverage <= high or not variant.get("judge_interval", False)
+        if worthwhile:
+            passed = passed and draws_won >= limits["draws_won_above"]
         outcomes.append(
             score_splits(
                 variant,
                 errors,
                 rival_errors,
-                low <= coverage <= high or not variant.get("judge_interval", False),
-                skill_above=limits[limit],
+                passed,
+                skill_above=above,
                 extra=extra,
             )
         )

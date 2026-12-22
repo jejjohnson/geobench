@@ -170,6 +170,7 @@ def test_salinity_is_found_in_the_water_learnt_from_and_not_in_other():
     assert alike["baseline"].extra["rmse"] < 0.015
     assert alike["baseline"].skill > 0.5
     assert 0.8 < alike["baseline"].extra["coverage"] <= 1.0
+    assert alike["baseline"].extra["draws_won"] == 1.0
     # the last third of the float's life in water a unit saltier above 380 dbar
     other = run([0.0, 0.0, 0.0, 0.0, 1.0, 1.0])
     assert other["baseline"].extra["rmse"] > 0.2

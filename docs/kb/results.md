@@ -705,7 +705,7 @@ Two questions on one small record: float 4901707, in and around the Gulf Stream 
 Of its 146 profiles, 131 have a full temperature from the surface to 2000 dbar, and 83 of those a good salinity: the sensor drifted, and the data centre rejected what came after.
 The rung is `real_truth`, with a reservation: the float sends averages over 2 dbar, so its profiles are smoother than the water.
 "Skill" is 1 − score / rival's score, on squared errors.
-The limits and the predictions were written before any score was seen; the two variants added after the first run say so in the scenario file.
+The limits and the predictions were written before any score was seen; what was added after the first run says so in the scenario file: eight draws in place of three, the last two variants on the salinity, and the share of the draws that more readings have to win.
 
 ### The depths between the readings
 
@@ -738,7 +738,7 @@ Every reading is the first one kept in turn, so nothing hangs on where the level
 <!-- end table -->
 
 - **The spline is hardly better than straight lines**: 3 % less squared error, in three of four stretches. Most of the error of both is in the upper 200 dbar, a tenth of the readings.
-- **The claim holds, and costs less than expected.** The spline does overshoot, by up to 0.7 °C, and in the upper 200 dbar it puts 4 % of the readings outside the two around them. Over the whole profile that is 0.4 %, and what it loses there it wins back elsewhere.
+- **The claim holds, and costs less than expected.** The spline does overshoot, by up to 0.7 °C, and in the upper 200 dbar it puts 4 % of the readings outside the two around them. Over the whole profile that is 0.4 %, and what it loses at a corner it wins back between the other levels near it.
 - **A curve that never leaves its two readings does as well**, and invents no extremes. Where an extreme would matter, as for the depth of a mixed layer, it is the safer choice.
 - **The spline earns its place when readings are few.** With ten levels in place of sixty it has 23 % less squared error than the lines, against the prediction: the thermocline is one long bend, and lines cut it.
 - **It passes on the noise of its readings.** With an error of 0.1 °C on the kept ones, straight lines are better in every stretch.
@@ -755,7 +755,7 @@ The rival is a cubic polynomial in the same two numbers, fitted to the same read
 | a Gaussian process, against a cubic polynomial | 0.025 | 0.013 | -0.965 | 1 of 3 | fail | pass | the sentence |
 | the same, judged on its 90 % interval as well | 0.025 | 0.013 | -0.965 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
 | judged on its interval, random readings held out | 0.006 | 0.007 | +0.210 | 3 of 3 | fail | pass | principle `sampling_adequacy` |
-| 2000 readings, against 500 | 0.020 | 0.025 | +0.188 | 3 of 3 | pass | fail | strategy `gaussian_process_regression` |
+| 2000 readings, against 500 | 0.020 | 0.025 | +0.188 | 3 of 3 | fail | fail | strategy `gaussian_process_regression` |
 | 500 readings of 8 profiles, against 500 of all | 0.029 | 0.025 | -0.167 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
 | a length scale a tenth of the fitted one | 0.095 | 0.013 | -6.505 | 0 of 3 | fail | fail | strategy `gaussian_process_regression` |
 | below 200 dbar | 0.001 | 0.002 | +0.605 | 3 of 3 | pass | pass | strategy `gaussian_process_regression` |
@@ -763,23 +763,24 @@ The rival is a cubic polynomial in the same two numbers, fitted to the same read
 <!-- end table -->
 
 <!-- table: argo_lost_salinity_v1 salinity -->
-| Variant | Error | The rival's | Interval held | The rival's interval held |
-| --- | --- | --- | --- | --- |
-| a Gaussian process, against a cubic polynomial | 0.157 | 0.112 | 92.4 % | 93.1 % |
-| the same, judged on its 90 % interval as well | 0.157 | 0.112 | 92.4 % | 93.1 % |
-| judged on its interval, random readings held out | 0.076 | 0.086 | 95.8 % | 96.2 % |
-| 2000 readings, against 500 | 0.142 | 0.157 | 91.8 % | 92.4 % |
-| 500 readings of 8 profiles, against 500 of all | 0.170 | 0.157 | 86.7 % | 92.4 % |
-| a length scale a tenth of the fitted one | 0.308 | 0.112 | 94.0 % | 93.1 % |
-| below 200 dbar | 0.029 | 0.045 | 98.5 % | 98.9 % |
-| the upper 200 dbar, judged on its interval as well | 0.488 | 0.326 | 38.4 % | 41.6 % |
+| Variant | Error | The rival's | Draws won | Interval held | The rival's interval held |
+| --- | --- | --- | --- | --- | --- |
+| a Gaussian process, against a cubic polynomial | 0.157 | 0.112 | 58.3 % | 92.4 % | 93.1 % |
+| the same, judged on its 90 % interval as well | 0.157 | 0.112 | 58.3 % | 92.4 % | 93.1 % |
+| judged on its interval, random readings held out | 0.076 | 0.086 | 95.8 % | 95.8 % | 96.2 % |
+| 2000 readings, against 500 | 0.142 | 0.157 | 33.3 % | 91.8 % | 92.4 % |
+| 500 readings of 8 profiles, against 500 of all | 0.170 | 0.157 | 41.7 % | 86.7 % | 92.4 % |
+| a length scale a tenth of the fitted one | 0.308 | 0.112 | 0.0 % | 94.0 % | 93.1 % |
+| below 200 dbar | 0.029 | 0.045 | 95.8 % | 98.5 % | 98.9 % |
+| the upper 200 dbar, judged on its interval as well | 0.488 | 0.326 | 54.2 % | 38.4 % | 41.6 % |
 <!-- end table -->
 
 - **Below 200 dbar the process is clearly better**, with 60 % less squared error and in all three stretches: temperature nearly fixes the salinity there, along a curve that a cubic cannot follow.
-- **Above 200 dbar it is worse, and that decides the whole.** Near 18 °C the float crossed two waters, one fresher than the other. In the second stretch it met only the saltier one, while the other two had taught a mix of both, and the process, which follows what it was taught more closely, was four times farther off there in squared error.
+- **Above 200 dbar it is worse, and that decides the whole.** Near 18 °C the float crossed two waters, one fresher than the other. In the second stretch it met only the saltier one, while the other two had taught a mix of both, and the process, which follows what it was taught more closely, had about six times the squared error there.
 - **The interval is right on average and wrong at every depth.** It holds 92 % of all readings, but 38 % in the upper 200 dbar and 98.5 % below. One noise is fitted for the whole column. An average over depth hides this, as an average over seasons did at Madrid.
-- **The same method looks good when random readings are held out**: it wins in all three splits, since every profile it is asked about is one it has partly seen. That is not the question of a lost sensor.
-- **Four times the readings help, against the prediction**, with 19 % less squared error for 64 times the work of the factorisation. They do not make up for the water: the polynomial on 500 readings is still better. All 57 000 readings of two stretches would need a matrix of 26 GB.
+- **The same method looks good when random readings are held out**: it wins in 23 of 24 draws, since every profile it is asked about is one it has partly seen. That is not the question of a lost sensor.
+- **Four times the readings are not worth it**, for 64 times the work of the factorisation. They win by a twentieth in a third of the draws. The score over all draws looks better (+0.188), but it turns with the seed: with thirteen others, tried by hand, it ran from −0.35 to +0.37. All 57 000 readings of two stretches would need a matrix of 26 GB.
+- **The process is a gamble, and the polynomial is not.** The process wins in about half of the draws, and loses by far more than it wins.
 - **Which profiles the readings come from matters too.** The same number of readings from 8 profiles does worse than from all, but not in every stretch.
 - **Not tested:** a noise that changes with depth, and the place or the season as further inputs, which could tell the two waters apart. Those are the ones to try before a larger set of floats.
 

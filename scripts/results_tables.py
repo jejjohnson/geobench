@@ -31,8 +31,8 @@ MARKED = re.compile(
 app = cyclopts.App(help="Write the results page's tables from the metrics files.")
 
 
-def _percent(value: float, sign: bool = False) -> str:
-    text = f"{value:+.1%}" if sign else f"{value:.0%}"
+def _percent(value: float, sign: bool = False, digits: int = 0) -> str:
+    text = f"{value:+.1%}" if sign else f"{value:.{digits}%}"
     return text.replace("-", "−").replace("%", " %")
 
 
@@ -431,21 +431,28 @@ def table(scenario: str, kind: str) -> str:
         return _table(header, rows)
     if kind in ("levels", "salinity"):
         # the same scores as a root mean square, and what else the test looks at
-        header, digits = ["Variant", "Error (°C)", "The rival's (°C)"], 3
-        others = ["overshoot_share"]
         if kind == "levels":
-            header += ["Readings put outside their two neighbours"]
+            header = ["Variant", "Error (°C)", "The rival's (°C)"]
+            shares = {"overshoot_share": "Readings put outside their two neighbours"}
         else:
-            header = ["Variant", "Error", "The rival's", "Interval held"]
-            header += ["The rival's interval held"]
-            others = ["coverage", "baseline_coverage"]
-        rows = []
-        for v in variants:
-            found = {n: metrics[f"{v['id']}.{n}"] for n in ("rmse", "baseline_rmse")}
-            row = [v["label"], *(f"{error:.{digits}f}" for error in found.values())]
-            shares = [metrics[f"{v['id']}.{name}"] for name in others]
-            rows.append(row + [f"{100.0 * share:.1f} %" for share in shares])
-        return _table(header, rows)
+            header = ["Variant", "Error", "The rival's"]
+            shares = {
+                "draws_won": "Draws won",
+                "coverage": "Interval held",
+                "baseline_coverage": "The rival's interval held",
+            }
+        rows = [
+            [
+                v["label"],
+                *(
+                    f"{metrics[f'{v["id"]}.{n}']:.3f}"
+                    for n in ("rmse", "baseline_rmse")
+                ),
+                *(_percent(metrics[f"{v['id']}.{n}"], digits=1) for n in shares),
+            ]
+            for v in variants
+        ]
+        return _table([*header, *shares.values()], rows)
     if kind == "claims":
         first = f"{variants[0]['id']}."
         truth = metrics[first + "truth"]

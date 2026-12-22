@@ -8,6 +8,7 @@ from collections.abc import Callable
 
 import numpy as np
 from jaxtyping import Bool, Float, Int
+from scipy import stats
 
 from geobench.kb.backends.numpy.costs import ordinary_least_squares
 
@@ -133,6 +134,26 @@ def interval_score(
     below = np.maximum(lower - truth, 0.0)
     above = np.maximum(truth - upper, 0.0)
     return (upper - lower) + (2.0 / alpha) * (below + above)
+
+
+def inside_normal_interval(
+    misses: Float[np.ndarray, " case"],
+    deviation: Float[np.ndarray, " case"],
+    interval: float,
+) -> Bool[np.ndarray, " case"]:
+    """Whether |ŷ − y| ≤ Φ⁻¹(½ + p/2) σ, the central interval of a normal.
+
+    Args:
+        misses: ŷ − y   [value].
+        deviation: σ of each case   [value].
+        interval: p, the share the interval should hold.
+
+    Examples:
+        >>> misses, one = np.array([1.6, -1.7]), np.ones(2)
+        >>> inside_normal_interval(misses, one, 0.9).tolist()
+        [True, False]
+    """
+    return np.abs(misses) <= stats.norm.ppf(0.5 + interval / 2.0) * deviation
 
 
 def midpoint_levels(count: int) -> Float[np.ndarray, " level"]:

@@ -336,6 +336,9 @@ MEASURES = {
 def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
     metrics = {}
     for variant, outcome in zip(entry["variants"], outcomes, strict=True):
+        if variant.get("rival") == "process":
+            # the plan against itself, which says nothing of the strategy's skill
+            continue
         strategy = variant.get("strategy") or STATION_STRATEGIES[entry["runner"]]
         metrics[f"measure.{strategy}.skill.{outcome.variant}"] = outcome.skill
     if "interval" in entry["expected"]:
