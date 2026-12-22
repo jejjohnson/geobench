@@ -46,7 +46,7 @@ A new page is added to the `toc` in `myst.yml`, written like the existing entrie
 
 ## 3. Citations
 
-- Add the BibTeX entry to `references.bib` (with a DOI or URL), then cite it: `[@goodfellow2016deep]` (parenthetical), `@goodfellow2016deep` (narrative), or the roles `{cite:p}` / `{cite:t}`. The bibliography is listed in `myst.yml` (`project.bibliography`), so every page can cite.
+- Add the BibTeX entry to `references.bib` (with a DOI or URL), then cite it: `[@rahimi2007random]` (parenthetical), `@rahimi2007random` (narrative), or the roles `{cite:p}` / `{cite:t}`. The bibliography is listed in `myst.yml` (`project.bibliography`), so every page can cite.
 - An unknown key does not fail the build: it is a `⚠️ … Could not link citation with label "<key>"` warning in the output, so read it.
 
 ## 4. Citation metadata (`CITATION.cff`)
