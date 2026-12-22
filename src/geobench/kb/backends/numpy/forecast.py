@@ -101,11 +101,13 @@ def forecast(
 
 
 def mse_skill_score(
-    forecasts: Float[np.ndarray, "start cell"],
-    persisted: Float[np.ndarray, "start cell"],
-    verifying: Float[np.ndarray, "start cell"],
+    forecasts: Float[np.ndarray, "*cells"],
+    persisted: Float[np.ndarray, "*cells"],
+    verifying: Float[np.ndarray, "*cells"],
 ) -> float:
-    """SS = 1 − MSE(forecast) / MSE(persistence); the forecast beats it when SS > 0.
+    """SS = 1 − MSE(forecast) / MSE(reference); the forecast beats it when SS > 0.
+
+    The reference is persistence for a forecast, and any baseline elsewhere.
 
     Examples:
         >>> truth = np.array([[1.0, 1.0]])

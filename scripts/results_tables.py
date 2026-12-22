@@ -250,6 +250,30 @@ def table(scenario: str, kind: str) -> str:
             "Tests",
         ]
         return _table(header, rows)
+    if kind == "series":
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.error']:.2f}",
+                f"{metrics[f'{v["id"]}.baseline_error']:.2f}",
+                f"{metrics[f'{v["id"]}.skill']:+.3f}",
+                _percent(metrics[f"{v['id']}.coverage"]),
+                *_outcome(metrics, v),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Error (Sv)",
+            "Straight line (Sv)",
+            "Skill over the line",
+            "Days held by the 90 % interval",
+            "Outcome",
+            "Expected",
+            "Tests",
+        ]
+        return _table(header, rows)
     if kind == "forecast":
         rows = [
             [

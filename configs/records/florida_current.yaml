@@ -1,0 +1,88 @@
+# The daily transport of the Florida Current from the seabed cable at 27°N, 1982 to 2022,
+# as NOAA's archive (NCEI) holds it: thirteen accessions of the Western Boundary Time
+# Series (Meinen, Volkov; NOAA AOML), each at version 1.1, one file a year, none for
+# 1999. scripts/fetch_record.py downloads them and refuses a file whose sha256 differs.
+# Free to use; acknowledge NOAA's Western Boundary Time Series project and cite the
+# accession, https://www.ncei.noaa.gov/archive/accession/<number>.
+id: florida_current
+files:
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1982.dat
+    sha256: b5eae8be74d8ea397d1dddb31fe0b13a4a38ab6cebb51d0cfb020fa62e2f4162
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1983.dat
+    sha256: 4f3c0964650240725763b2afcde00ee4da7525a213861d0e37f6a44eba8a0b97
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1984.dat
+    sha256: a87a64c25324a844b65512cb0ae6a404b21ed9ac40bef0ee610c55253d4ed3b8
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1985.dat
+    sha256: 94e34c150c9aee4b14006758df128e2d68e808bd99fe490e5a51f843bb04c8f6
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1986.dat
+    sha256: a5dab1f783fe979ed6a08f2ca503f15e098fb09ca768ca9391e3343d548fdef1
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1987.dat
+    sha256: 6ab7f6b7c3f8b941edbb02c8ff7c5116167fffa3712cd59df81706a21f4f2e0b
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1988.dat
+    sha256: bf3f95ac19572407f4117beb3cc926bf5570098518163cc4383d3160c44ddafd
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1989.dat
+    sha256: 9610435807bf1575cf08440c462c953bac102f9c91c76923c317f13abad8d41d
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1990.dat
+    sha256: e24c9a5841a29010ce7d0c2d72e4683334b285a7fb8a03c92d3ee6f258133310
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1991.dat
+    sha256: fbfb498c5e60d3b3c490513bb0f901cb8544a9152c98d1dcefd805647762946e
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1992.dat
+    sha256: c251efcf34012fc49b8bd4bba7764189ba3b65d936dcacff20674f1856c5aabc
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1993.dat
+    sha256: 65cdc8342e7e5ad517101891de4bec4ee26a43ac34a65595c484f41db71573a9
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1994.dat
+    sha256: 593881aa20cfc8ed4732610322862e56b1a1dea08d4b5a4ff45c0c78ab078cca
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1995.dat
+    sha256: 0cfe55c7998b0af3486b25c86a3c19fd21ec43444a5f43cb2bbaf12966b81775
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1996.dat
+    sha256: ed528f91ea81565a80bca53994531f555ba7ecfc83ce6a83c6f3010269a823b7
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1997.dat
+    sha256: fc2fd3262be72ab9c50adef28bc8b1570e801df239706ed078ea557a1befd7ac
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0087879/1.1/data/0-data/FC_cable_transport_1998.dat
+    sha256: f1f9a1dfd5cba7542e6ea1b0c1e4ace056f657036c3443f7563d06847bdf38bb
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2000.dat
+    sha256: ce64c4447c16ff1b3b283f416585f1088a914e24da3cb88d0ec4d9aaadea61eb
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2001.dat
+    sha256: e5dd5d6c238cab1db2c6b73db39b635f0b0c21029b5d474815a9734d3248f475
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2002.dat
+    sha256: 832f3130ff8d5e1c20a29f266d7858bed9b784dd1ef9e48726cc6bd4d46e9cbd
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2003.dat
+    sha256: dc7d528112ea6b4eb35e56c59d8d3c0583e1026f8043698bdd9e0a134992615f
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2004.dat
+    sha256: e163b70e1a7964a35f8de6d90f96bd1f9da534691b1e3f7e26703196b9e0bd43
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2005.dat
+    sha256: b526983fe8f8748a5b9c73379b768192716567e0157eff8250280a8fd8690c0a
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2006.dat
+    sha256: e269e1828695bfbb8f9508a8fe587237c1c26893610806b2a44ce900020ee0de
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2007.dat
+    sha256: 3bbc4358c8c341f59ea627c2616ba18062314550497abe852101739f7b952b1c
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2008.dat
+    sha256: 33f18499884b3e020852f97a8829c879f6530fa933d8e04d396464bbdba4bb45
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2009.dat
+    sha256: 1831686203dc9613083d5dfa8caed75170b60665c19ca7e7ae1582cc7b18fcce
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2010.dat
+    sha256: 93b90d2466e1ccc2f5a92384b3b22c8e4a185ec1de0a1861c2ce35c1b01d364b
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0043/0088016/1.1/data/0-data/daily_mean/FC_cable_transport_2011.dat
+    sha256: b6b97a1e0af3405c1fb842015afd631faddc6a8ba7899d95780bbabb4f337027
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0058/0108045/1.1/data/0-data/FC_cable_transport_2012.dat
+    sha256: 3577220beefd40297b6602fdc6ebca527af16232aec80b78456fe893b70f8706
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0063/0115895/1.1/data/0-data/FC_cable_transport_2013.dat
+    sha256: 405f212ea111a512e06f62974be86d8a9dcc8c8bae164fdf78c57c4410ea7b51
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0072/0125429/1.1/data/0-data/FC_cable_transport_2014.dat
+    sha256: c74d039a21bbf5dd756af9badbca4cc39c2740e16492fc403221231604735af7
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0084/0140278/1.1/data/0-data/FC_cable_transport_2015.dat
+    sha256: 54fe1438698ca7cd065fac48ba4a544d30b445b37895fbc94052dd0afb6ddbc0
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0103/0159429/1.1/data/0-data/FC_cable_transport_2016.dat
+    sha256: 7d30cb4d40496e392f4c42ff1d0ab0b951d29a956ee4959f587b79b62a834d29
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0133/0186271/1.1/data/0-data/FC_cable_transport_2017.dat
+    sha256: 6b0008cbe8978955411976145e96ce439b156a5d540f0b86b0ec3991f9e31a76
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0132/0184924/1.1/data/0-data/FC_cable_transport_2018.dat
+    sha256: 87f7dd28da811f8de2389ef8416a32c44ce26de516a720d91c4a40e10a56c367
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0155/0209243/1.1/data/0-data/FC_cable_transport_2019.dat
+    sha256: cc9057dd5eb2f77ce3959a9b7244872c83dce8b1ab077d606bf8c4a2d5936cac
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0179/0235235/1.1/data/0-data/FC_cable_transport_2020.dat
+    sha256: f7bddf7afd79676b1ff63a949c89b2e4f283f5d3ffa1278c9e3ad4879bf950e4
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0211/0276840/1.1/data/0-data/FC_cable_transport_2021.dat.txt
+    sha256: 0fc576a0d2f2ac2b03bfad492c87ac8902e852c123a821127b0881a0531a8ab5
+  - url: https://www.ncei.noaa.gov/data/oceans/archive/arc0211/0276841/1.1/data/0-data/FC_cable_transport_2022.dat.txt
+    sha256: 0ebddcf855c39b05a319e715cab575fd44e704326a56fed14d3732a10a0bd3d7
