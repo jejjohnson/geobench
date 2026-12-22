@@ -28,7 +28,7 @@ paths:
 
 ## Scenarios and batches
 
-The `add-scenario` skill is the step-by-step.
+The `add-scenario` skill is the step-by-step; `add-toy-test` is the one for a claim tried on a small real record (the protocol is `docs/toy/protocol.md`).
 
 - Every number a run uses is a key of its scenario or batch (seed, grid size, noise, tolerance, draws), or comes from the knowledge base's entries, never a literal in Python: a scenario file and the submodule commit say what was run.
 - They are plain YAML read whole by a runner, not Hydra configs: nothing in them is swept.

@@ -19,6 +19,14 @@ project:
       children:
         - file: docs/design/structure
         - file: docs/design/bench_results
+    - title: Toy tests
+      children:
+        - file: docs/toy/protocol
+        - file: docs/toy/candidates
+        - file: docs/toy/complexity
+        - file: docs/toy/walkthrough_spain
+        - file: docs/toy/walkthrough_methane
+        - file: docs/toy/walkthrough_ocean
     - title: Results
       children:
         - file: docs/kb/results

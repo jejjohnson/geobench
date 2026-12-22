@@ -20,5 +20,6 @@ Every scenario but one still sits on the first rungs of realism: the truth comes
 | See what the bench measured, variant by variant | [What the bench measured](kb/results.md) |
 | Know why the bench exists and what it does not claim | [Background](notes/background.md) |
 | Know how a scenario is built, run and scored | [Methods](notes/methods.md) |
+| Try a method on tiny real data first, or have an agent do it | [Toy tests](toy/protocol.md) |
 | Know how the code is organised, and why | [Structure](design/structure.md) and [Bench results](design/bench_results.md) |
 | Find a function before writing one | [Capability index](api/capabilities.md) |
