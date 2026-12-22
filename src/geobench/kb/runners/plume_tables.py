@@ -68,7 +68,7 @@ def _agreement(
     whole: bool = False,
 ) -> Float[np.ndarray, " score"]:
     # the adjusted Rand index on the plumes judged, once every plume has been grouped,
-    # and the share of their sources found whole, as the mean over the ways to group them
+    # and the share of their sources found whole, as means over the ways to group them
     points = plumes.positions(scenario["centre_latitude"])
     kept = np.full(len(points), True)
     if judged is not None:
