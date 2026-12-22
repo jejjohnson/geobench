@@ -153,6 +153,20 @@ def score_splits(
     return dataclasses.replace(outcome, passed=passed and beats)
 
 
+def root_mean_squares(
+    squares: Sequence[Float[np.ndarray, " case"]],
+    baseline_squares: Sequence[Float[np.ndarray, " case"]],
+) -> dict[str, float]:
+    """The errors behind squared scores, in the units of the values, over every split.
+
+    Examples:
+        >>> root_mean_squares([np.array([9.0])], [np.array([16.0])])
+        {'rmse': 3.0, 'baseline_rmse': 4.0}
+    """
+    both = {"rmse": squares, "baseline_rmse": baseline_squares}
+    return {k: float(np.sqrt(np.mean(np.concatenate(v)))) for k, v in both.items()}
+
+
 def feasible_plans(
     knowledge_base: KnowledgeBase, scenario: Entry
 ) -> list[tuple[str, ...]]:
