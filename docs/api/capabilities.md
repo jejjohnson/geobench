@@ -11,6 +11,21 @@ extend it where it lives. Regenerate with `pixi run capabilities` after
 changing a public API (`tests/test_capabilities.py` checks it is
 current).
 
+## `geobench.core.budget`
+
+Whether a run fits a budget of time and memory: how fast this machine is beside the one a run was timed on, the range its cost then falls in, and what that r...
+
+| Name | Kind | What it does |
+|---|---|---|
+| `Range` | class | A quantity known to lie between two values, the upper one perhaps infinite. |
+| `RunError` | class | A timed command that failed, so its time says nothing. |
+| `Verdict` | class | Whether a run fits, and why. |
+| `machine_speed` | function | Seconds this machine takes for three small jobs, each slow for its own reason. |
+| `run_cost` | function | Seconds a command takes, start-up included, and the most memory it held. |
+| `scaled_bytes` | function | The memory a run may hold here: low = b / (m max(1, c′ / c)), high = b m. |
+| `scaled_seconds` | function | What a run timed on one machine takes on another. |
+| `verdict` | function | Whether a run fits its budgets: only one over at its lowest cost is skipped. |
+
 ## `geobench.core.record`
 
 The metrics of one run of a bench: flat scalars, keyed by variant and quantity.

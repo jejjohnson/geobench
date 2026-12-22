@@ -70,6 +70,10 @@ results/metrics/kb/geostack/*
 !results/metrics/kb/costs/
 results/metrics/kb/costs/*
 !results/metrics/kb/costs/*.json
+# What each scenario cost to run (dvc.yaml, run_costs).
+!results/metrics/run_costs/
+results/metrics/run_costs/*
+!results/metrics/run_costs/*.json
 
 # DVC
 /tmp

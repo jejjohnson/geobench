@@ -7,6 +7,7 @@ dependencies = [
     "einx>=0.3",
     "jaxtyping>=0.2",
     "numpy>=1.26",
+    "psutil>=5.9",
     "scipy>=1.11",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
@@ -94,6 +95,8 @@ platforms = ["linux-64", "osx-arm64"]
 # Hydra 1.3 does not run on Python 3.14 (argparse rejects its help strings).
 python = ">=3.12,<3.14"
 numpy = "*"
+# the memory a run holds, over every process it starts (geobench.core.budget)
+psutil = ">=5.9"
 scipy = "*"
 xarray = "*"
 netcdf4 = "*"
@@ -272,6 +275,7 @@ notebooks-to-ipynb = { cmd = "python scripts/convert_notebooks.py --verbose", de
 
 costs = { cmd = "python scripts/time_costs.py", description = "Time a batch of the knowledge base's strategies and write what each cost: pixi run costs first_batch" }
 bench = { cmd = "python scripts/run_scenario.py", description = "Run one scenario of the bench and write its results: pixi run bench permian_point_source_v1" }
+budget = { cmd = "python scripts/estimate_benches.py", description = "Say which benches fit a budget on this machine, running none: pixi run budget --seconds 60 --memory-gb 8" }
 results-tables = { cmd = "python scripts/results_tables.py", description = "Write the tables of docs/kb/results.md from the metrics files" }
 
 # --- GitHub housekeeping ------------------------------------------------------

@@ -10,13 +10,14 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 
 | Path | Owns |
 |---|---|
-| `src/geobench/core/` | What a run writes (`record`) and what a call costs (`timing`), whatever the bench measures |
+| `src/geobench/core/` | What a run writes (`record`), what a call costs (`timing`) and whether a run fits a budget (`budget`), whatever the bench measures |
 | `src/geobench/worlds/` | The truth of a scenario (`referees/`) and what an instrument sees of it (`observers/`) |
 | `src/geobench/kb/` | The knowledge base's code: `knowledge.py` reads it, `runners/` puts its plans to a scenario and scores them, `backends/` runs the steps |
 | `configs/scenarios/`, `configs/costs/` | The scenarios and the cost batches, as plain YAML |
 | `references/geoknowledge/`, `references/geostack/` | The knowledge base and the GeoStack libraries' commits, as pinned shallow submodules |
 | `scripts/`, `dvc.yaml` | The entry points, and the pipeline that runs them: a stage per scenario and per batch |
 | `results/metrics/kb/` | The committed metrics, one JSON per scenario, which geoknowledge copies as its evidence |
+| `results/metrics/run_costs/` | What each scenario took to run, and the speed of the machine that timed it, which `pixi run budget` predicts from |
 | `docs/` | The site; `docs/kb/results.md` says what the bench measured |
 
 ### Boundaries
@@ -25,7 +26,7 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 - **Side effects live in scripts.** Choosing paths and writing metrics and figures happen in `scripts/`, through `geobench.core.record`; the package computes. A function that a script and a notebook both need belongs in the package.
 - **`core` and `worlds` know nothing of the knowledge base.** Only `kb/` imports `geokb`, and only `kb/knowledge.py` reads the knowledge base's files.
 - **Library code stays behind a backend.** The GeoStack libraries are imported only in `kb/backends/geostack/`, and scikit-learn, statsmodels, NumPyro, Optax and Dask only in `kb/backends/libraries/`, since only the `geostack` and `libraries` environments have them.
-- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/`: they are DVC outputs or `dvc add` pointers.
+- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/` and `results/metrics/run_costs/`: they are DVC outputs or `dvc add` pointers.
 
 ## Rules by path
 
@@ -74,6 +75,7 @@ pixi run precommit                    # pre-commit on every file
 pixi run capabilities                 # regenerate docs/api/capabilities.md
 pixi run bench <scenario>             # one scenario by hand
 pixi run costs <batch>                # one cost batch by hand
+pixi run budget --seconds 60          # which benches fit a budget here (runs none)
 pixi run results-tables               # the tables of docs/kb/results.md
 pixi run dvc repro                    # the whole pipeline (dvc repro <stage>: one stage + upstream)
 pixi run dvc status                   # what changed since dvc.lock

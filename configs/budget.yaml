@@ -1,0 +1,17 @@
+# How the bench's cost is predicted on a machine (scripts/time_scenario.py times each
+# scenario once, scripts/estimate_benches.py reads the times against a budget).
+
+# Each scenario is run this many times, alone on the machine.
+repeats: 2
+
+# The speed test run beside each timing and before each prediction, about two seconds:
+# a Python loop, factorisations of a small matrix, and arrays streamed through memory.
+speed_test:
+  steps: 300000
+  matrix_size: 150
+  solves: 200
+  array_size: 4000000
+  repeats: 9
+
+# How far one run differs from the next on one machine, as a factor. A choice.
+margin: 1.2
