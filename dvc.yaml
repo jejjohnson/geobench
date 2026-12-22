@@ -239,6 +239,8 @@ stages:
       madrid_next_day_network_v1: {environment: libraries}
       gulf_stream_cloud_gaps_v1: {environment: default}
       gulf_stream_temperature_forecast_v1: {environment: default}
+      argo_missing_depths_v1: {environment: default}
+      argo_lost_salinity_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:
