@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "docs" / "api" / "capabilities.md"
 
-# template-example: the import name of your package (src/<PACKAGE>/).
+# The import name of the package (src/<PACKAGE>/).
 PACKAGE = "geobench"
 
 # Libraries you build on whose public API should be listed after yours, as

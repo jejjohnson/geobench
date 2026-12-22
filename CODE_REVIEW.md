@@ -1,6 +1,6 @@
 # Code Review Agent Instructions
 
-Standing instructions for **all** agents performing code reviews on this repository. This is a research project: most defects worth finding are about **reproducibility** (a hard-coded hyperparameter that bypasses the configs, an unseeded draw, a DVC stage that does not declare what it reads, a metric written somewhere the pipeline does not look, statistics leaking from the test split into training) or about **where code lives** (a loader or a training loop re-implemented in a script or a notebook instead of reused from the package), not style. Read "Boundaries", "Reuse before you write" and "The contracts" in [`AGENTS.md`](AGENTS.md) first; this file is the checklist and the report format.
+Standing instructions for **all** agents performing code reviews on this repository. This is a research project: most defects worth finding are about **reproducibility** (a hard-coded tolerance that bypasses the scenario, an unseeded draw, a DVC stage that does not declare what it reads, a plan that sees the truth it is scored on) or about **where code lives** (a referee or a step re-implemented in a runner or a notebook instead of reused from the package), not style. Read "Boundaries" and "Reuse before you write" in [`AGENTS.md`](AGENTS.md), and the [`.claude/rules/`](.claude/rules/) files for what the change touches, first; this file is the checklist and the report format.
 
 ---
 
@@ -10,13 +10,13 @@ Use the following command to get the diff for review:
 
 ```bash
 BASE_BRANCH="$(git rev-parse --verify main >/dev/null 2>&1 && echo main || echo master)"
-git --no-pager diff --no-prefix --unified=100000 --minimal $(git merge-base --fork-point "$BASE_BRANCH")...HEAD
+git --no-pager diff --no-prefix --minimal $(git merge-base --fork-point "$BASE_BRANCH")...HEAD
 ```
 
 If that fails (e.g. detached HEAD, shallow clone), fall back to:
 
 ```bash
-git --no-pager diff --no-prefix --unified=100000 --minimal "$BASE_BRANCH"...HEAD
+git --no-pager diff --no-prefix --minimal "$BASE_BRANCH"...HEAD
 ```
 
 ### Reading the diff
@@ -36,31 +36,29 @@ Skip anything ruff, ty or the tests already enforce (formatting, import order, u
 
 ### 1. Reuse and where code lives
 
-- Every function, class or module the diff **adds** has been checked against [`docs/api/capabilities.md`](docs/api/capabilities.md). A loader, model, training loop, seeding helper or metric re-implemented in a script or a notebook is a **High** finding, with the existing name to use.
-- Reusable logic is in the package (`src/<package>/`), with a test; scripts only read the config, call the package and write outputs; notebooks import from the package.
-- The package does not import Hydra, DVC, a script or a notebook, and does not read a `DictConfig`; it takes plain arguments.
+- Every function, class or module the diff **adds** has been checked against [`docs/api/capabilities.md`](docs/api/capabilities.md). A referee, observer, step or score re-implemented in a runner, a script or a notebook is a **High** finding, with the existing name to use.
+- Reusable logic is in the package (`src/geobench/`), with a test; scripts only read the scenario, call the package and write outputs; notebooks import from the package.
+- The package does not import DVC, a script or a notebook; `core` and `worlds` do not import `geokb`, and the GeoStack and extra libraries are imported only in their backend.
 - A new public name is in the regenerated capability index (`pixi run capabilities`).
 
-### 2. Configs
+### 2. Scenarios and cost batches
 
-- No hyperparameter, seed, split fraction, path or model choice written as a literal in a script or notebook: it is a key in `configs/`, read from `cfg`, with its default in the YAML.
-- A new config group option provides every key the scripts read from that group; a renamed key is renamed everywhere it is read (scripts, `dvc.yaml` `params`, notebooks, docs).
-- The hydra-zen entry point and the YAML configs still configure the same objects with the same defaults.
-- Sweeps (`-m`) do not write every job's result to the same path.
+- No tolerance, seed, grid size, noise level or number of draws written as a literal in a runner or a script: it is a key of the scenario or batch in `configs/`, or comes from the knowledge base's entries.
+- A scenario names its card, its id is its file's name, and each variant states what it is expected to do and what it `tests`. An expectation changed together with the code it tests is a **High** finding unless the PR says why.
+- A renamed key is renamed everywhere it is read (runners, `scripts/`, `results_tables.py`, docs).
 
 ### 3. The DVC pipeline
 
-- Every stage lists as `deps` its script, the package modules it imports and the data it reads; as `params` the config keys it uses (keys that exist in the params file); as `outs` / `metrics` / `plots` exactly what the script writes.
-- No output path contains a file git tracks; no data or result file is committed to git; `.dvc` pointers and `dvc.lock` are committed with the change that produced them.
-- A new script that produces results is a stage, not a manual step.
+- Every scenario and batch is in a stage; every stage lists as `deps` its script, the package code it imports and its config, and as `metrics` / `plots` exactly what the script writes.
+- No output path contains a file git tracks; no data or per-draw file is committed to git; `dvc.lock` and the metrics are committed with the change that produced them.
+- A submodule moves in its own commit, with `configs/knowledge_base.yaml` ("Known traps" in `AGENTS.md`).
 
-### 4. Reproducibility and data hygiene
+### 4. Reproducibility
 
-- One seed per run, from the config (`seed_everything`, or an explicit `np.random.default_rng(seed)` passed down); no unseeded draws, no global-state RNG calls inside the package.
-- Splits are made once, before any fitting, from config fractions and the seed; normalisation statistics, vocabularies, imputers and feature selection are fitted on the training split only; nothing tuned on the test split.
-- Order-dependent operations are deterministic (sorted file listings, stable sorts, `set` iteration not relied on); non-deterministic GPU kernels are called out.
-- Metrics are written as JSON to the path `dvc.yaml` declares, with keys that `dvc metrics diff` and the results notebook read.
-- Paths are `pathlib.Path`, built from the project root (or an argument), never from the current working directory Hydra may change.
+- Draws come from an explicit `np.random.default_rng(seed)` passed down, with the seed from the scenario; no global-state RNG calls.
+- A plan sees only what the scenario lists in `visible_to_solver`.
+- Order-dependent operations are deterministic (sorted file listings, stable sorts, `set` iteration not relied on).
+- Paths are `pathlib.Path`, built from the repository root or an argument, never from the current working directory.
 
 ### 5. Notebooks, docs and citation
 
@@ -77,7 +75,7 @@ Skip anything ruff, ty or the tests already enforce (formatting, import order, u
 
 - Type hints on every public function; `X | None`; specific exceptions with `raise … from …`; guard clauses over deep nesting; Google-style docstrings in the `python-style` layout with the defining equation in Unicode (`σ² = ∑ᵢ (xᵢ − μ)² / N`, `eman-style-math`; `$…$` in a docstring is a finding)
 - `python-style` comments and naming: comments above the line, never beside it; a Unicode equation above each mathematical line; descriptive names, with the symbol only in the comment; one operation per line. In JAX code, its JAX rules too.
-- New non-Hydra CLIs and scripts use `cyclopts` and `loguru`, not argparse, click, typer, `print` progress or stdlib `logging`.
+- New CLIs and scripts use `cyclopts` and `loguru`, not argparse, click, typer, `print` progress or stdlib `logging`.
 - Maths in MyST pages and notebook markdown uses the `eman-style-math` macros, defines every symbol with its shape, keeps each expression on one line and has no spacing macros (`\,`, `\quad`, …); write-ups follow `eman-prose-tech` and never state a number the pipeline did not produce.
 - A new runtime dependency is in `[tool.pixi.dependencies]` with `pixi.lock` regenerated (and in `[project] dependencies` when the package imports it); nothing is installed by hand.
 - No credentials, tokens or DVC remote secrets in the diff (they belong in `.env` or `.dvc/config.local`, both gitignored).
@@ -86,88 +84,25 @@ Skip anything ruff, ty or the tests already enforce (formatting, import order, u
 
 ## Research-Specific Checks
 
-<!-- template-example: the examples use the example package (geobench); keep the patterns, rename the imports. -->
-
-The snippets below run as written from the repo root in the pixi environment, with `cfg` composed from `configs/`:
+### Settings come from the scenario
 
 ```python
-from pathlib import Path
+# ❌ A literal: the scenario file no longer says what was run
+passed = abs(flux / truth - 1.0) < 0.3
 
-from hydra import compose, initialize_config_dir
-
-
-with initialize_config_dir(
-    version_base=None, config_dir=str(Path("configs").resolve())
-):
-    cfg = compose(config_name="train", overrides=["training.epochs=3"])
+# ✅ The scenario states the tolerance
+passed = abs(flux / truth - 1.0) < scenario["expected"]["relative_tolerance"]
 ```
 
-### Settings come from the config
+### One generator, seeded from the scenario
 
 ```python
-from hydra.utils import instantiate
+# ❌ A different scene on every run
+noise = np.random.normal(size=column.shape)
 
-from geobench.models.baseline import BaselineModel
-from geobench.trainers.trainer import Trainer
-
-# ❌ Literals: a run cannot be reproduced or swept from the command line,
-#    and DVC's params tracking never sees them
-model = BaselineModel(hidden_size=128, num_layers=4)
-trainer = Trainer(model=model, lr=0.01, epochs=50)
-
-# ✅ Every value from cfg; override with `training.lr=0.01 model=<name>`
-#    (each configs/model/<name>.yaml names its class in `_target_`)
-model = instantiate({k: v for k, v in cfg.model.items() if k != "name"})
-trainer = Trainer(model=model, lr=cfg.training.lr, epochs=cfg.training.epochs)
-```
-
-### One seed, from the config
-
-```python
-import numpy as np
-
-x = np.arange(10.0)
-
-# ❌ A different split on every run
-idx = np.random.permutation(len(x))
-
-# ✅ The same split for the same config
-rng = np.random.default_rng(cfg.training.seed)
-idx = rng.permutation(len(x))
-```
-
-### No leakage from the test split
-
-```python
-n_train = int(cfg.data.train_split * len(x))
-
-# ❌ The mean and standard deviation include the test samples
-x_std = (x - x.mean()) / x.std()
-train, test = x_std[idx[:n_train]], x_std[idx[n_train:]]
-
-# ✅ Split first; fit the statistics on the training split only
-train, test = x[idx[:n_train]], x[idx[n_train:]]
-mu, sigma = train.mean(), train.std()
-train, test = (train - mu) / sigma, (test - mu) / sigma
-```
-
-### A stage declares what it reads and writes
-
-```yaml
-# ❌ DVC cannot tell when evaluate is stale, and does not track its output
-evaluate:
-  cmd: python scripts/evaluate.py
-
-# ✅
-evaluate:
-  cmd: python scripts/evaluate.py
-  deps:
-    - scripts/evaluate.py
-    - data/processed
-    - results/metrics/train_metrics.json
-  metrics:
-    - results/metrics/eval_metrics.json:
-        cache: false
+# ✅ The same scene for the same scenario
+rng = np.random.default_rng(scenario["seed"])
+noise = rng.normal(size=column.shape)
 ```
 
 ---

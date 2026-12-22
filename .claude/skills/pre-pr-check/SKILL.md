@@ -15,7 +15,7 @@ pixi run check          # lint (entire repo: tests/, scripts/), format check, ty
 
 These are the commands CI runs (`ci.yml`, `lint.yml`, `typecheck.yml`), except that CI leaves the `slow` tests to pushes to `main`. `pixi run test-fast` skips them and coverage for quick iterations.
 
-A test that needs Hydra starts with `pytest.importorskip(...)`, so it skips in an environment without it; the pixi default environment has Hydra, so it runs there.
+The tests of the GeoStack backend and of the library strategies skip outside their environments; after changing one, run its file with `pixi run -e geostack pytest … -o addopts=` or `-e libraries`.
 
 ## When the package's public names changed
 
@@ -26,7 +26,7 @@ pixi run pytest tests/test_capabilities.py -v -o addopts=
 
 …and commit `docs/api/capabilities.md`.
 
-## When configs, scripts or `dvc.yaml` changed
+## When a scenario, a batch, a script or `dvc.yaml` changed
 
 ```bash
 pixi run dvc dag                  # the stage graph still parses and is connected
@@ -35,7 +35,7 @@ pixi run dvc repro <stage>        # rerun the stages you changed
 pixi run dvc metrics diff         # what moved, for the PR description
 ```
 
-Commit `dvc.lock` (and `cache: false` metrics files) with the change; never commit data or outputs. (The unadopted template ships no `dvc.lock`: it has no data; delete the one a check run writes.) `dvc-check.yml` and `experiment-report.yml` run on the PR; `reproducibility.yml` reruns everything weekly. The `reproduce-results` skill lists the usual failures.
+Commit `dvc.lock` (and `cache: false` metrics files) with the change; never commit data or outputs. `dvc-check.yml` and `experiment-report.yml` run on the PR; `reproducibility.yml` reruns everything weekly. The `reproduce-results` skill lists the usual failures.
 
 ## When dependencies changed
 
@@ -62,7 +62,7 @@ If the theme download is blocked, see the `write-up-results` skill.
 
 ## Before pushing
 
-- `git status` shows no stray files (`.plans/`, `_build/`, `outputs/`, `multirun/`, `dvc_plots/`, generated `.ipynb`).
+- `git status` shows no stray files (`.plans/`, `_build/`, `dvc_plots/`, generated `.ipynb`).
 - Conventional Commits title with a lowercase subject; `!` and a `BREAKING CHANGE:` footer for a breaking change.
 - Push only to your feature branch, only when asked.
 - No AI attribution in commits or the PR description (no `Co-Authored-By:` trailer for an AI, no "Generated with …" line) unless the maintainer asks.

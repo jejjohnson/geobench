@@ -26,7 +26,7 @@ Co-authored-by: <every unique human Co-authored-by line from the individual comm
 
 ### Rules
 
-- Conventional Commits types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; a lowercase subject (`conventional-commits.yml` checks PR titles). The scope is usually the area: `data`, `models`, `trainers`, `utils` (the package), `configs`, `pipeline` (`dvc.yaml`, stages), `experiments`, `notebooks`, `docs`, `deps`, `ci`, `agents`. <!-- template-example: the package scopes are the example's subpackages. -->
+- Conventional Commits types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; a lowercase subject (`conventional-commits.yml` checks PR titles). The scope is usually the area: `core`, `worlds`, `kb` (the package), `scenarios`, `costs`, `pipeline` (`dvc.yaml`, stages), `notebooks`, `docs`, `deps`, `ci`, `agents`.
 - release-please (`release-please-config.json`, one Python package at `.`) builds `CHANGELOG.md` and the version bump from these messages: `feat` is a minor bump (a patch bump while the version is below 1.0, since `bump-patch-for-minor-pre-major` is set), `fix` a patch bump, and a breaking change a major bump (minor below 1.0). So the type decides whether and how a change is released.
 - The type/scope reflect the dominant change across all commits; mention the rest in the body.
 - A breaking change keeps its `!` and `BREAKING CHANGE:` footer.
