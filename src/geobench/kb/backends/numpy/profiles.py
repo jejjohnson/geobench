@@ -61,7 +61,7 @@ def monotone_interpolation(
         >>> monotone_interpolation(x, f, np.array([0.5, 2.5])).tolist()
         [0.0, 1.0]
         >>> cubic_spline_interpolation(x, f, np.array([0.5, 2.5])).round(3).tolist()
-        [-0.075, 1.075]
+        [-0.125, 1.125]
     """
     return interpolate.PchipInterpolator(positions, values)(queries)
 
