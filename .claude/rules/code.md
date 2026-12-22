@@ -1,0 +1,58 @@
+---
+paths:
+  - "src/**"
+  - "scripts/**"
+---
+
+# Code
+
+## Module map
+
+| Path | Owns |
+|---|---|
+| `src/geobench/core/record.py` | What a run writes, whatever the bench measures: `outcome_metrics` (`<variant>.<quantity>` keys, `variants`, `as_expected`), `summary_metrics` (min, max, mean, count of repeated measurements), `write_metrics`, `write_rows` |
+| `src/geobench/core/timing.py` | What a call costs on this machine: `best_seconds`, `peak_bytes`, `arithmetic_rate` (operations per second of `w ← x ⊙ y + z`), `constant_of` (the constant and spread of a cost c·f(n)), `held_bytes` (the arrays and byte buffers a call is given), `combine_rounds` (the rounds of a strategy as medians per size), `Timed` (one strategy's measurements, as `outcome_metrics` writes them) |
+| `src/geobench/worlds/referees/` | The truth of a scenario: `gaussian_plume` (a steady plume and its column, the ppm m to kg m⁻² factor), `random_field` (Matérn-3/2 covariance), `fourier_field` (Matérn draws by random Fourier features, with their exact gradient and Hessian), `linear_system` (modes that propagate and decay), `generalised_extreme_value` (yearly maxima whose location moves with a covariate, and their exact tail chances) |
+| `src/geobench/worlds/observers/` | What an instrument sees of the truth: `spectrometer` (a linear methane absorption with noise), `tracks` (altimeter ground tracks), `soundings` (scattered soundings) |
+| `src/geobench/kb/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
+| `src/geobench/kb/runners/` | One runner per kind of sentence (`methane_flux`, `plume_detection`, `mapping`, `detection_curve`, `detector_comparison`, `annual_emissions`, `currents`, `gap_filling`, `forecast`, `attribution`): run every variant of a scenario with the plan selection chose, and score it against the truth |
+| `src/geobench/kb/backends/` | The steps of each plan, as a backend runs them: `numpy/` as the knowledge base's notation states them (`statistics.py`: the curves and tests on yes-or-no outcomes, the binned detection fraction the cost batch times among them; `ocean.py`, `gaps.py`, `forecast.py`: currents, gap filling and forecasts; `extremes.py`: the probability ratio of a GEV), `geostack/` by radtrax, plumax, kernellib and gaussx (needs those libraries); `steps.py` is the interface of the methane steps; `numpy/costs.py` holds the strategies the cost batches time (`CASES`: the notation, the inputs a size calls for, a check against a reference); `libraries/costs.py` holds those the knowledge base states with scikit-learn, statsmodels, NumPyro, Optax or Dask (`LIBRARY_CASES`, run in the `libraries` environment, `REQUIRES` naming the module each imports), `libraries/emissions.py` the thinned point process in NumPyro, and `libraries/extremes.py` the GEV with a moving location, sampled by HMC in NumPyro |
+
+## The package
+
+- Reusable code lives in `src/geobench/`, one concept per subpackage; the public functions and classes have type hints and Google-style docstrings in the `python-style` layout (a one-line summary, the defining equation in Unicode, `Algorithm:` for a method, `Args:` with each name's meaning and symbol, `Returns:`, `Raises:`, `Examples:`) and appear in the capability index.
+- Functions take plain arguments (paths as `str | Path`, numbers, arrays) and return values; they do not read configs, environment variables or global state, and do not write files unless that is their job and the path is an argument.
+- Randomness comes from a seed or generator the caller passes, seeded from the scenario.
+- Every public function or class has a test in `tests/`.
+
+## Reuse before you write
+
+| You are about to write… | Use instead |
+|---|---|
+| A plume, a random field or another truth in a test, a notebook or a runner | `geobench.worlds.referees` (extend it) |
+| Simulated radiance, tracks or soundings | `geobench.worlds.observers` |
+| A matched filter, a mask, a flux, a plume test or an interpolation in a runner | `geobench.kb.backends.numpy`, or the `geostack` backend for the linked library code |
+| Reading the knowledge base's `kb/` or the scenarios | `geobench.kb.knowledge.load` |
+| `random.seed(…)`, `np.random.seed(…)` | an explicit `np.random.default_rng(seed)`, with the seed from the scenario |
+| A literal tolerance, seed, grid size or noise level in a runner | a key of the scenario in `configs/scenarios/` |
+| A shell script that runs the steps in order | a stage in `dvc.yaml`, run with `dvc repro` |
+| A loop calling `jupytext` / `nbconvert` to make `.ipynb` files | `scripts/convert_notebooks.py` (`pixi run notebooks-to-ipynb`) |
+| `os.path.join`, string paths | `pathlib.Path` |
+| A reference typed into a page | an entry in `references.bib`, cited with `[@key]` |
+
+## Python
+
+`python-style` is the house style. Its general rules hold for the package, the scripts and the notebooks:
+
+- Python 3.12+, `from __future__ import annotations` in every module, type hints on every public function, `X | None` over `Optional`, `pathlib.Path` for filesystem work, specific exceptions with `raise … from …`, ruff with line length 88.
+- Every module opens with a docstring saying what it holds, in one or two sentences.
+- Docstrings follow the layout in "The package" above; `Examples:` gives two or three cases (typical, edge, composition), and `References:` names the paper (a `references.bib` key) when one defines the method.
+- Comments go above the line, never beside it. A mathematical line has its Unicode equation above it (`# ŷ = W x + b`), a long function is split into stages with step headers (`# --- whiten ---`), and every other comment says why, not what.
+- Names are descriptive (`posterior_precision`, not `Lam`); the symbol lives only in the equation comment.
+- One operation per line, no nested calls that hide an intermediate result.
+- One package base error; subclasses are named by what failed.
+- Extract only real duplicates (code that must change together); code that merely looks alike stays separate.
+
+Its JAX/Equinox rules apply to code that uses JAX (`kb/backends/geostack/`): jaxtyping with the shared dim vocabulary, einx instead of `axis=` / `.T` / `reshape` / `[:, None]`, lineax for solves, arrays in `eqx.Module`s with `__check_init__` and `eqx.error_if`, `key` keyword-only and last, no silent dtype casts, and the four tests per public forward function (closed-form oracle, hypothesis properties, gradient check, transform invariance).
+
+**CLIs and scripts** use `cyclopts` for arguments and `loguru` for output; never argparse, click, typer, progress `print`s or stdlib `logging`. `scripts/capabilities.py` and `scripts/convert_notebooks.py` still use `argparse`; move them over when you next change them.

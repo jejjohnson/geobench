@@ -1,0 +1,50 @@
+---
+paths:
+  - "configs/**"
+  - "dvc.yaml"
+  - "dvc.lock"
+  - "scripts/**"
+  - "data/**"
+  - "results/**"
+  - "references/**"
+  - "docs/kb/**"
+---
+
+# Scenarios, cost batches, the pipeline and results
+
+## Where things are
+
+| Path | Owns |
+|---|---|
+| `configs/scenarios/` | The scenarios: a sentence, a truth, what the solver may see, the variants (each with the `label` the results page shows) and what each is expected to do, and a `measure` block for what the knowledge base records; knowledge base entries of the part `scenario` |
+| `configs/costs/` | The cost batches: strategies of the knowledge base to time, the sizes for each (bracketing the sizes its clauses ask for), a small size to check the output at, the seed and the repeats; `packages_default.json` and `packages_libraries.json` are the locked packages each environment's batches run on, written by the `cost_packages` stage from `pixi.lock` |
+| `references/geoknowledge/` | geoknowledge as a shallow git submodule, pinned; the bench reads `kb/` from it and installs its tool, `geokb` (the `geoknowledge` distribution), from it |
+| `references/geostack/` | geostack as a shallow git submodule, pinned; its own submodules give the commits of the GeoStack libraries the `geostack` environment installs |
+| `scripts/` | Entry points: `run_scenario.py <scenario>` (one scenario's metrics and per-draw values; `pixi run bench`), `results_tables.py` (the results page's tables; `pixi run results-tables`), `cost_packages.py` (the packages of the cost environments, from `pixi.lock`), `time_costs.py <batch>` (what each strategy of a cost batch costs at each size, timed in rounds minutes apart with the machine's rate measured beside each size, so the knowledge base can keep a time only if its form holds in every round; `pixi run costs`), `convert_notebooks.py` (jupytext → `.ipynb`), `capabilities.py` (the capability index), `review_guidelines.py` (Copilot's copy of the review guidelines) |
+| `dvc.yaml` | The pipeline: `kb_scenario@<scenario>`, one stage per scenario, writes `results/metrics/kb/<scenario>.json` (committed) and `results/figures/kb/<scenario>.csv`; `kb_scenario_libraries@<scenario>` runs those whose plan is stated with a library in the `libraries` environment and writes the same; `kb_geostack@<scenario>` runs the scenarios that have a GeoStack backend in the `geostack` environment and writes the same under `geostack/`; `kb_costs@<batch>` writes `results/metrics/kb/costs/<batch>.json` (committed) and `results/figures/kb/costs/<batch>.csv`, which the knowledge base fits the constants of its cited forms to; `kb_costs_libraries@<batch>` times the library cases the same way in the `libraries` environment; the scenario stages' deps include `configs/knowledge_base.yaml` (the commits of the two submodules) and `pixi.lock`, and the cost stages' deps are the files the batches import (not the whole package) and their environment's `configs/costs/packages_<environment>.json` (written from `pixi.lock` by `cost_packages`) in place of the lock, so one commit pins every number and a lock change that moves no package of theirs reruns no batch |
+| `data/{raw,processed,external}/`, `results/{metrics,figures,tables}/` | DVC-managed data and outputs: gitignored except the `.gitkeep` files, `.dvc` pointers and the `cache: false` metrics JSON |
+| `docs/kb/results.md` | What the bench measured: tables written from `results/metrics/kb/` between `<!-- table: <scenario> <kind> -->` markers (`pixi run results-tables`), prose by hand |
+
+## Scenarios and batches
+
+The `add-scenario` skill is the step-by-step.
+
+- Every number a run uses is a key of its scenario or batch (seed, grid size, noise, tolerance, draws), or comes from the knowledge base's entries, never a literal in Python: a scenario file and the submodule commit say what was run.
+- They are plain YAML read whole by a runner, not Hydra configs: nothing in them is swept.
+- A scenario's id is its file's name and is unique in the repository, because the knowledge base names it by its id alone. It names its card (`atm.ch4.emission`) in `card:`.
+- Each variant says what it is expected to do (`expect: pass` or `fail`) and what it `tests`.
+
+## Stages
+
+- Each stage lists as `deps` its script, the package code it imports, its scenario or batch, and, for a scenario, `configs/knowledge_base.yaml` and `pixi.lock`; as `metrics` and `plots` exactly what it writes.
+- Metrics are flat JSON dicts of numbers, declared with `cache: false` and committed, or `dvc metrics diff` has no `HEAD` to compare with. Per-draw values are plots (CSV) under `results/figures/`.
+- An output path contains no file that git tracks (no `.gitkeep`), or DVC refuses the stage. The script creates the directory.
+- `dvc.lock` is committed after `dvc repro`, with the metrics it wrote. `git check-ignore -v <path>` shows a rule that hides a file DVC expects in git.
+- A stage that needs the `geostack` or `libraries` environment runs in it (`cmd: pixi run -e libraries python …`).
+
+After a change: `pixi run dvc status`, `pixi run dvc dag`, and `pixi run dvc repro <stage>` for the stages you touched.
+
+## Results
+
+- A number or figure in the docs comes from a pipeline output, never from a one-off session. The tables of `docs/kb/results.md` are written by `pixi run results-tables`; the prose around them is by hand.
+- Moving a submodule, or a package of a cost environment, has consequences for the pipeline: read "Known traps" in `AGENTS.md` first.

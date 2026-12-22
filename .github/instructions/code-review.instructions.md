@@ -6,13 +6,13 @@ applyTo: "**"
 
 When performing code review, use `/CODE_REVIEW.md` as the source of truth for:
 
-- The review checklist (reuse and where code lives, configs, the DVC pipeline, reproducibility and data hygiene, notebooks / docs / citation, tests, Python / dependencies / security)
-- The research-specific checks (settings from the config, one seed, no leakage from the test split, complete DVC stages)
+- The review checklist (reuse and where code lives, scenarios and cost batches, the DVC pipeline, reproducibility, notebooks / docs / citation, tests, Python / dependencies / security)
+- The research-specific checks (settings and seed from the scenario)
 - Output format and priority levels
 - Suggestion type emojis and review tone
 
 Key principles:
-- Read "Boundaries", "Reuse before you write" and "The contracts" in `/AGENTS.md` first; the review procedure is `.claude/skills/geobench-review/SKILL.md`, with the checklists in `.claude/agents/reuse-reviewer.md` and `.claude/agents/reproducibility-reviewer.md`.
+- Read "Boundaries" and "Reuse before you write" in `/AGENTS.md`, and the `/.claude/rules/` files for what the change touches, first; the review procedure is `.claude/skills/geobench-review/SKILL.md`, with the checklists in `.claude/agents/reuse-reviewer.md` and `.claude/agents/reproducibility-reviewer.md`.
 - Sacrifice *cleverness* for *clarity*. Sacrifice *brevity* for *explicitness*.
 - Don't worry about formatting — CI (ruff format, pre-commit) handles that automatically.
 - Be **constructive** and **specific**. Acknowledge good patterns with 👍.
@@ -38,10 +38,10 @@ The same in every repository of the stack; the plugin's reviewers hold the full 
 
 ### Research checks
 
-The same in every project made from the research template; `.claude/agents/reproducibility-reviewer.md` holds the full checklist.
+`.claude/agents/reproducibility-reviewer.md` holds the full checklist.
 
-- Settings: every value a script uses comes from `cfg`, with its default in `configs/`; no literal hyperparameter in Python.
-- Seeds and splits: randomness comes from a seed the caller passes; splits are made once, before any fitting, and nothing fitted sees the test split.
+- Settings: every value a run uses comes from its scenario or cost batch in `configs/`, or from the knowledge base's entries; no literal in Python.
+- Seeds and the truth: randomness comes from a generator the caller passes, seeded from the scenario; a plan sees only what the scenario lists in `visible_to_solver`.
 - Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
 - Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
 

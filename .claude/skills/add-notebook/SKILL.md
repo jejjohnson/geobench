@@ -5,7 +5,7 @@ description: Add or update a notebook in the research project — a jupytext per
 
 # Add a notebook
 
-Read contract 5 ("Notebooks") in `AGENTS.md` first. Two kinds, both plain `.py` files; `.ipynb` files are never committed (`*.ipynb` is gitignored).
+Read "Notebooks" in `.claude/rules/docs.md` first. Two kinds, both plain `.py` files; `.ipynb` files are never committed (`*.ipynb` is gitignored).
 
 | Kind | Where | For | Edit with |
 |---|---|---|---|
@@ -17,8 +17,6 @@ Read contract 5 ("Notebooks") in `AGENTS.md` first. Two kinds, both plain `.py` 
 `ls notebooks marimo_notebooks`: extend `01_eda.py` / `02_results.py` (or `01_exploration.py`) when the analysis belongs there. Reusable code a notebook needs goes in the package (`docs/api/capabilities.md`), not in a cell.
 
 ## 2. A jupytext notebook
-
-<!-- template-example: the header and paths follow the example's notebooks; keep the format. -->
 
 Copy the YAML header and layout of `notebooks/01_eda.py`:
 
@@ -48,23 +46,20 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from geobench.utils.reproducibility import seed_everything
 
-
-seed_everything(42)
 rng = np.random.default_rng(42)
 ```
 
 - Cells are `# %%` (code) and `# %% [markdown]` (text, every line starting with `# `).
 - Code cells follow `python-style` (import from the package, comments above the line, the Unicode equation above each mathematical line); maths in markdown cells follows `eman-style-math` (the macros in `myst.yml`, every symbol defined with its shape, one expression per source line); prose follows `eman-prose-tech`.
-- Import from the package; read pipeline outputs (`results/metrics/*.json`, `results/figures/*.csv`, `data/processed/`) by paths relative to the repo root — run the notebook from there. Read the keys the producing script actually writes (open the JSON once rather than assuming its layout).
+- Import from the package; read pipeline outputs (`results/metrics/kb/*.json`, `results/figures/kb/*.csv`) by paths relative to the repo root — run the notebook from there. Read the keys the producing script actually writes (open the JSON once rather than assuming its layout).
 - Seed every random draw (`np.random.default_rng(seed)`).
 - A figure the docs use is saved, then shown:
 
   ```python
-  out = Path("docs/images/03_ablation")
+  out = Path("docs/images/03_flux_errors")
   out.mkdir(parents=True, exist_ok=True)
-  fig.savefig(out / "loss_vs_lr.png", dpi=150, bbox_inches="tight")
+  fig.savefig(out / "error_by_strategy.png", dpi=150, bbox_inches="tight")
   plt.show()
   ```
 

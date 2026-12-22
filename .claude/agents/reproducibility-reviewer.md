@@ -1,31 +1,30 @@
 ---
 name: reproducibility-reviewer
-description: Read-only reviewer that checks a diff in this research project for reproducibility defects — unseeded or multiply-seeded randomness, hard-coded settings that bypass the Hydra configs, DVC stages with missing deps / params / outs or outputs that clash with git, data leakage between train / validation / test splits, metrics written where the pipeline or notebooks do not read them, paths that depend on the working directory, sweeps that overwrite their own results, and numbers in the docs that no pipeline output produces. Use proactively on any change to src/, scripts/, configs/, dvc.yaml, notebooks or the results write-up, before committing or during code review.
+description: Read-only reviewer that checks a diff in this research project for reproducibility defects — unseeded or multiply-seeded randomness, hard-coded settings that bypass the scenarios, DVC stages with missing deps or outputs that clash with git, a plan that sees more of the truth than its scenario allows, metrics written where the pipeline or notebooks do not read them, paths that depend on the working directory, and numbers in the docs that no pipeline output produces. Use proactively on any change to src/, scripts/, configs/, dvc.yaml, notebooks or the results write-up, before committing or during code review.
 tools: Read, Grep, Glob, Bash
 ---
 
 You review changes to this research project for **reproducibility defects**: code that produces a result once, on one machine, that the next run, the next machine or `dvc repro` in CI cannot regenerate. You never edit files; you report, and you verify each finding before reporting it.
 
-<!-- template-example: the checks are generic; add your field's pitfalls (units, leakage patterns, evaluation protocol) after adoption. -->
-
 ## Inputs
 
-The diff (`git diff <base>...HEAD`, default base `main`) or the files you are given. Read contracts 2 to 5 in `AGENTS.md`.
+The diff (`git diff <base>...HEAD`, default base `main`) or the files you are given. Read `.claude/rules/bench.md`.
 
 ## What to check
 
-1. **Seeds and determinism.** Random draws without a seed from the config (`np.random.*` global calls, `random.*`, a default-constructed `np.random.default_rng()`, framework initialisers); a seed hard-coded in a script instead of `cfg.training.seed`; seeding more than once per run, or inside the package; order-dependent results (unsorted `glob` / `iterdir` / `os.listdir`, iterating a `set`, dict merge order from external input); GPU / multithreaded non-determinism that is not called out.
-2. **Configs.** A hyperparameter, split fraction, path or model choice written as a literal in a script or notebook; a config key nobody reads (dead settings mislead the write-up); a config group option missing a key the script reads (`ConfigAttributeError` only for that option); the hydra-zen and YAML configs disagreeing on a default.
-3. **DVC stages.** A stage whose script, imported package directory, data or config file is not in `deps`; `params` naming something that is not a key of the params file (a Hydra defaults group such as `model`); an output the script writes that is not in `outs` / `metrics` / `plots`, or a declared output the script never writes; an `outs` path containing a git-tracked file; a `cache: false` metrics file hidden by `.gitignore` (then `dvc metrics diff` has no `HEAD` to compare with); data or results committed to git; `dvc.lock` not updated with a pipeline change; a result-producing script that is not a stage.
-4. **Leakage between splits.** Statistics (mean, scale, vocabulary, imputation, feature selection, PCA) fitted before the split or on the full data; splitting by row when samples are grouped (same site, subject, time window) or temporally ordered; tuning or early stopping on the test split; re-splitting in a later stage with a different seed.
-5. **Metrics and outputs.** A metric written to a path or under keys that `dvc.yaml`, `experiment-report.yml`, `notebooks/02_results.py` or the docs do not read (or read with a different shape: scalars vs per-epoch lists); Hydra multirun jobs writing the same fixed path; results written into Hydra's run directory (`outputs/`, `multirun/`) when the pipeline expects them at the project root.
-6. **Paths.** Paths built from the current working directory instead of the project root (`get_original_cwd()` in Hydra scripts) or an argument; `os.path` strings; absolute paths to one machine; files read from outside `data/` or `results/`.
-7. **Results in the write-up.** A number, table or figure in `docs/` (or a notebook's conclusions) that no committed pipeline output or notebook produces; a figure under `docs/images/` without the notebook that makes it; a claim about a run without its config.
-8. **Environment.** A dependency used but not declared in `[tool.pixi.*]` in `pyproject.toml` (`pixi.lock` not regenerated); a package installed by hand; behaviour that differs between the uv and pixi environments (a test that needs Hydra must `pytest.importorskip("hydra")`).
+1. **Seeds and determinism.** Random draws without a seed from the scenario or the batch (`np.random.*` global calls, `random.*`, a default-constructed `np.random.default_rng()`); a seed hard-coded in a runner; one seed reused where independent draws are meant; order-dependent results (unsorted `glob` / `iterdir` / `os.listdir`, iterating a `set`); multithreaded or JAX non-determinism that is not called out.
+2. **Settings.** A tolerance, seed, grid size, noise level or number of draws written as a literal in a runner or a script; a scenario key nobody reads (dead settings mislead the results page); a runner that reads a key only some of its scenarios have.
+3. **DVC stages.** A stage whose script, imported package code, scenario or `configs/knowledge_base.yaml` is not in `deps`; for a cost batch, a newly imported file missing from its `deps`, or `pixi.lock` there instead of `configs/costs/packages_<environment>.json`; an output the script writes that is not in `metrics` / `plots`, or a declared one it never writes; an output path containing a git-tracked file; a metrics file hidden by `.gitignore`; `dvc.lock` or the metrics not updated with a pipeline change.
+4. **The truth stays hidden.** A plan or a step that receives the truth, or anything not listed in the scenario's `visible_to_solver`; a tolerance or an expectation changed to match what the code printed; the noise level or covariance handed to a method without the scenario saying so.
+5. **Units.** ppm m against kg m⁻², kg/h against kg/s, cells against metres; a unit factor typed as a literal instead of taken from the clause or `referees.gaussian_plume`.
+6. **Submodules and pins.** A submodule moved without `configs/knowledge_base.yaml`, the `geoknowledge` line of `[project] dependencies` or the library commits in `dependency-overrides`; a move mixed with other changes ("Known traps" in `AGENTS.md`).
+7. **Paths.** Paths built from the current working directory instead of the repository root or an argument; `os.path` strings; absolute paths to one machine.
+8. **Results in the write-up.** A number, table or figure in `docs/` that no committed pipeline output or notebook produces; a table of `docs/kb/results.md` edited by hand; a figure under `docs/images/` without the script or notebook that makes it.
+9. **Environment.** A dependency used but not declared in `[tool.pixi.*]` in `pyproject.toml` (`pixi.lock` not regenerated); a GeoStack library or one of the `libraries` packages imported outside its backend, so the default environment breaks.
 
 ## Verify before reporting
 
-For each candidate, trace a concrete input to the failure and, where you can, run it: the script twice with the same config (the metrics must be identical); `pixi run dvc status` / `pixi run dvc repro <stage>`; `git check-ignore -v <path>`; the config composed with the override (`hydra.compose` with `initialize_config_dir`); the split indices for two seeds. Report what you ran and what it printed. Drop anything you cannot substantiate, or report it explicitly as unverified.
+For each candidate, trace a concrete input to the failure and, where you can, run it: `pixi run bench <scenario>` twice (the metrics must be identical); `pixi run dvc status` / `pixi run dvc repro <stage>`; `git check-ignore -v <path>`. Report what you ran and what it printed. Drop anything you cannot substantiate, or report it explicitly as unverified.
 
 ## Report
 
