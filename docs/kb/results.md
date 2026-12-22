@@ -872,36 +872,36 @@ The authors ask whoever uses the tables in research to contact them and to consi
 
 ### Which plumes come from the same source
 
-Each quarter of the plumes, from west to east, is grouped by position alone.
+Each quarter of the plumes, from west to east, is grouped by position alone; a source is never cut between two quarters.
 Density clustering links the plumes that start within a radius of one another. The rival puts together the plumes of one square cell, averaged over where the grid starts.
 The radius and the side of the cell are the ones that agree best with the authors on the other three quarters.
 The agreement is the adjusted Rand index: 1 when both join the same pairs of plumes, 0 for chance. The score is one minus it, and a variant also needs an agreement of 0.8 to pass.
 
 :::{warning}
-The truth here is the authors' own name for the source of each plume, and it is not independent. The plumes of every source can be linked by steps of at most 149 m, so the names look to rest on a distance of 150 m themselves. They do not rest on it alone: 162 pairs of plumes closer than that have different names. The test says how well position recovers their grouping, not how well it finds real leaks.
+The truth here is the authors' own name for the source of each plume, and it is not independent. The plumes of every source can be linked by steps of at most 149 m, so the names look to rest on a distance of 150 m themselves. They do not rest on it alone: inside the quarters, 152 pairs of plumes closer than that have different names. The test says how well position recovers their grouping, not how well it finds real leaks.
 :::
 
 <!-- table: same_leak_from_position_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| one radius, against a grid | 0.036 | 0.105 | +0.656 | 4 of 4 | pass | pass | the sentence |
-| the same groups, judged where sources are crowded | 0.039 | 0.116 | +0.661 | 4 of 4 | pass | fail | strategy `density_clustering` |
+| one radius, against a grid | 0.036 | 0.105 | +0.657 | 4 of 4 | pass | pass | the sentence |
+| the same groups, judged where sources are crowded | 0.039 | 0.115 | +0.662 | 4 of 4 | pass | fail | strategy `density_clustering` |
 | the same groups, judged where they are sparse | 0.021 | 0.080 | +0.736 | 4 of 4 | pass | pass | strategy `density_clustering` |
-| crowded places with a radius of their own, against the one radius | 0.038 | 0.039 | +0.018 | 2 of 4 | pass | pass | strategy `density_clustering` |
-| a radius of 1,000 m, which suits a satellite | 0.372 | 0.105 | -2.543 | 0 of 4 | fail | fail | strategy `density_clustering` |
-| a source needs five plumes, and the others stay alone | 0.213 | 0.105 | -1.024 | 0 of 4 | fail | fail | strategy `density_clustering` |
+| crowded places with a radius of their own, against the one radius | 0.038 | 0.039 | +0.019 | 2 of 4 | pass | pass | strategy `density_clustering` |
+| a radius of 1,000 m, which suits a satellite | 0.371 | 0.105 | -2.538 | 0 of 4 | fail | fail | strategy `density_clustering` |
+| a source needs five plumes, and the others stay alone | 0.211 | 0.105 | -1.009 | 0 of 4 | fail | fail | strategy `density_clustering` |
 | the flights of 2020 and of 2021, with the radius of 2019 | 0.023 | 0.083 | +0.722 | 2 of 2 | pass | pass | the sentence |
 <!-- end table -->
 
 <!-- table: same_leak_from_position_v1 groups -->
-| Variant | Agreement | The rival's | Sources found whole | By the grid | Radius (m) |
+| Variant | Agreement | The rival's | Sources found whole | By the rival | Radius (m) |
 | --- | --- | --- | --- | --- | --- |
-| one radius, against a grid | 0.96 | 0.89 | 92 % | 76 % | 100 to 125 |
+| one radius, against a grid | 0.96 | 0.90 | 92 % | 76 % | 100 to 125 |
 | the same groups, judged where sources are crowded | 0.96 | 0.88 | 90 % | 68 % | 100 to 125 |
 | the same groups, judged where they are sparse | 0.98 | 0.92 | 96 % | 82 % | 100 to 125 |
-| crowded places with a radius of their own, against the one radius | 0.96 | 0.96 | 87 % | 68 % | 100 to 125 |
-| a radius of 1,000 m, which suits a satellite | 0.63 | 0.89 | 56 % | 76 % | 1000 |
-| a source needs five plumes, and the others stay alone | 0.79 | 0.89 | 14 % | 76 % | 100 to 125 |
+| crowded places with a radius of their own, against the one radius | 0.96 | 0.96 | 87 % | 90 % | 100 to 125 |
+| a radius of 1,000 m, which suits a satellite | 0.63 | 0.90 | 56 % | 76 % | 1000 |
+| a source needs five plumes, and the others stay alone | 0.79 | 0.90 | 15 % | 76 % | 100 to 125 |
 | the flights of 2020 and of 2021, with the radius of 2019 | 0.98 | 0.92 | 95 % | 85 % | 125 |
 <!-- end table -->
 
@@ -914,9 +914,11 @@ The truth here is the authors' own name for the source of each plume, and it is 
 
 ### How big the large leaks are
 
-Each source counts once, with its rate the first time it was seen.
+Each source counts once in 2019 and once in each later campaign, with its rate the first time it was seen then.
 A generalised Pareto distribution is fitted to the 482 of 2019 above 600 kg/h, and judged on the 145 of the three later campaigns. The rival is a lognormal cut off at the same rate.
 The score is exp(−mean log p) in kg/h, the range of sizes the fit spreads its bet over, so a skill of 0.02 makes each leak 2 % more likely on average. Anything less counts as a tie, and as a fail.
+For the fits to ten or twenty leaks, each score is the middle one of 200 draws, and the skill compares the two middles.
+One thing changed after the first run: 2019 is judged a third of the basin at a time, where the first run used quarters. The verdict was the same.
 
 <!-- table: large_leak_sizes_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
@@ -927,28 +929,29 @@ The score is exp(−mean log p) in kg/h, the range of sizes the fit spreads its 
 | leaks above 1,000 kg/h | 2546.868 | 2548.638 | +0.001 | 2 of 3 | fail | fail | principle `sampling_adequacy` |
 | the mean rate of each source in place of its first | 1574.162 | 1572.709 | -0.001 | 1 of 3 | fail | fail | strategy `maximum_likelihood` |
 | only the plumes of the aircraft that flew later | 1618.331 | 1615.718 | -0.002 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
-| judged on 2019 itself, a third of the basin at a time | 2226.882 | 2226.302 | -0.000 | 0 of 3 | fail | fail | the sentence |
+| judged on 2019 itself, a third of the basin at a time | 2227.623 | 2226.933 | -0.000 | 0 of 3 | fail | fail | the sentence |
 | fitted to ten of the leaks, the middle of 200 draws | 1831.317 | 1764.293 | -0.038 | 0 of 3 | fail | fail | principle `sampling_adequacy` |
 | fitted to twenty of the leaks, the middle of 200 draws | 1699.625 | 1677.971 | -0.013 | 0 of 3 | fail | added later | principle `sampling_adequacy` |
 <!-- end table -->
 
 <!-- table: large_leak_sizes_v1 sizes -->
-| Variant | Leaks fitted | Leaks judged | Shape | Expected above 1,800 kg/h | By the rival | Found | Fits with no maximum | Of the rival's |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| leaks above 600 kg/h, against a lognormal cut off there | 482 | 145 | 0.40 | 20 % | 21 % | 18 % | 0 % | 0 % |
-| the same, against an exponential | 482 | 145 | 0.40 | 20 % | 26 % | 18 % | 0 % | 0 % |
-| leaks of every size, against a lognormal | 1756 | 1020 | 0.20 | 6 % | 5 % | 3 % | 0 % | 0 % |
-| leaks above 1,000 kg/h | 256 | 58 | 0.41 | 38 % | 38 % | 45 % | 0 % | 0 % |
-| the mean rate of each source in place of its first | 473 | 150 | 0.39 | 19 % | 19 % | 16 % | 0 % | 0 % |
-| only the plumes of the aircraft that flew later | 183 | 145 | 0.43 | 15 % | 15 % | 18 % | 0 % | 0 % |
-| judged on 2019 itself, a third of the basin at a time | 322 | 483 | 0.42 | 20 % | 20 % | 22 % | 0 % | 0 % |
-| fitted to ten of the leaks, the middle of 200 draws | 10 | 145 | 0.10 | 22 % | 20 % | 18 % | 16 % | 12 % |
-| fitted to twenty of the leaks, the middle of 200 draws | 20 | 145 | 0.33 | 20 % | 20 % | 18 % | 1 % | 8 % |
+| Variant | Leaks fitted | Leaks judged | Shape | Expected above 1,800 kg/h | By the rival | Found | Fits with no maximum | Of the rival's | Fits that rule a leak out |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| leaks above 600 kg/h, against a lognormal cut off there | 482 | 145 | 0.40 | 20 % | 21 % | 18 % | 0 % | 0 % | 0 % |
+| the same, against an exponential | 482 | 145 | 0.40 | 20 % | 26 % | 18 % | 0 % | 0 % | 0 % |
+| leaks of every size, against a lognormal | 1756 | 1020 | 0.20 | 6 % | 5 % | 3 % | 0 % | 0 % | 0 % |
+| leaks above 1,000 kg/h | 256 | 58 | 0.41 | 38 % | 38 % | 45 % | 0 % | 0 % | 0 % |
+| the mean rate of each source in place of its first | 473 | 150 | 0.39 | 19 % | 19 % | 16 % | 0 % | 0 % | 0 % |
+| only the plumes of the aircraft that flew later | 183 | 145 | 0.43 | 15 % | 15 % | 18 % | 0 % | 0 % | 0 % |
+| judged on 2019 itself, a third of the basin at a time | 321 | 482 | 0.42 | 20 % | 20 % | 22 % | 0 % | 0 % | 0 % |
+| fitted to ten of the leaks, the middle of 200 draws | 10 | 145 | 0.10 | 22 % | 20 % | 18 % | 20 % | 12 % | 30 % |
+| fitted to twenty of the leaks, the middle of 200 draws | 20 | 145 | 0.33 | 20 % | 20 % | 18 % | 1 % | 8 % | 6 % |
 <!-- end table -->
 
 - **The heavy tail and the lognormal tie**, as predicted: on the later campaigns, above a higher threshold, for one kind of aircraft, and inside 2019 itself. These flights cannot tell the two apart.
 - **The tail is heavy, though**: against an exponential, the Pareto makes each leak 7 % more likely.
-- **The claim holds for a few leaks.** Fitted to ten, about one fit in six has no maximum: the search runs to the edge of the family, where the largest leak seen becomes the largest there can be. With twenty that is one in a hundred, and with all of them it does not happen.
+- **The claim holds for a few leaks.** Fitted to ten, one fit in five has no maximum among the shapes above −1, the only ones allowed: the likelihood is highest at the edge, where the largest leak seen is the largest there can be. With twenty that is one in a hundred, and with all of them it does not happen.
+- **More of those fits are unusable than that.** Three in ten of the fits to ten leaks, and 6 % of the fits to twenty, end below a leak seen later and so call it impossible. Their score is infinite, which the middle of the draws does not show.
 - **The lognormal is not safe either.** Fitted to ten or to twenty leaks, about one fit in ten has no maximum: it drifts towards a power law.
 - **With no threshold the Pareto loses**, by 6 %.
 - **Not tested:** the error of each rate, about a third of its value, which widens the sizes seen, and the leaks that no flight saw.

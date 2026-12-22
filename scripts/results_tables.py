@@ -469,7 +469,7 @@ def table(scenario: str, kind: str) -> str:
             "Agreement",
             "The rival's",
             "Sources found whole",
-            "By the grid",
+            "By the rival",
             "Radius (m)",
         ]
         rows = []
@@ -483,7 +483,7 @@ def table(scenario: str, kind: str) -> str:
                     f"{metrics[f'{v["id"]}.agreement']:.2f}",
                     f"{metrics[f'{v["id"]}.rival_agreement']:.2f}",
                     _percent(metrics[f"{v['id']}.sources_whole"]),
-                    _percent(metrics[f"{v['id']}.cells_whole"]),
+                    _percent(metrics[f"{v['id']}.rival_sources_whole"]),
                     f"{low:.0f}" if low == high else f"{low:.0f} to {high:.0f}",
                 ]
             )
@@ -495,11 +495,12 @@ def table(scenario: str, kind: str) -> str:
             "Leaks fitted",
             "Leaks judged",
             "Shape",
-            "Expected above 1,800 kg/h",
+            f"Expected above {entry['very_large_kg_per_h']:,} kg/h",
             "By the rival",
             "Found",
             "Fits with no maximum",
             "Of the rival's",
+            "Fits that rule a leak out",
         ]
         shares = (
             "share_very_large",
@@ -507,6 +508,7 @@ def table(scenario: str, kind: str) -> str:
             "found_very_large",
             "no_maximum",
             "rival_no_maximum",
+            "rules_a_leak_out",
         )
         rows = [
             [

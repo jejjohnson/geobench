@@ -17,15 +17,16 @@ centre_latitude: 32.0
 # What stands for the truth is the authors' own source of each plume. It is no independent
 # truth: the plumes of every source can be linked by steps of at most 149 m, so the
 # authors look to have used a distance of 150 m themselves, though not that alone, since
-# 162 pairs of plumes closer than that have different sources.
+# some pairs of plumes closer than that have different sources (the run counts them).
 
-# Four splits: parts of the basin from west to east, each with a quarter of the plumes.
+# Four splits: parts of the basin from west to east, each with about a quarter of the
+# plumes, and every source whole in one of them.
 # Its radius, and the rival's cell, are the ones that agree best on the other three.
 parts: 4
 radii_m: [25, 50, 75, 100, 125, 150, 200, 300, 500, 1000]
 min_neighbours: 1
 # The rival rounds each position to a square cell. Its score is the mean over this many
-# places to start the grid, along each axis.
+# places to start the grid, shifted as much along both axes.
 cells_m: [50, 100, 150, 200, 300, 400, 600, 1000]
 grid_starts: 4
 # A plume is in a crowded place when this many others start between these distances of it,

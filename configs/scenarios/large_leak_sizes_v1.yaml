@@ -17,7 +17,7 @@ record: permian_plumes
 # Three splits: every fit is on the flights of 2019, and is judged on each later campaign.
 later_campaigns: ["2020-07", "2021-07", "2021-08"]
 
-# Each source counts once, with its rate the first time it was seen. Below the threshold a
+# Each source counts once a season, with its rate the first time it was seen then. Below the threshold a
 # leak is often missed: 600 kg/h is what the 2019 flights are complete above, as another
 # survey of the basin found (Kunkel et al. 2023, https://doi.org/10.1021/acs.est.3c00229).
 threshold_kg_per_h: 600

@@ -5,6 +5,7 @@ climates."""
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Callable
 
 import numpy as np
@@ -340,3 +341,72 @@ def gpd_poisson_return_period(
     passed = stats.genpareto.sf(level - threshold, shape, scale=scale)
     with np.errstate(divide="ignore"):
         return 1.0 / (rate * np.expand_dims(passed, 1))
+
+
+@dataclasses.dataclass(frozen=True)
+class SizeFit:
+    """A distribution fitted to the sizes above a threshold.
+
+    Args:
+        log_density: log p(x | x > u) of a size x above the threshold u.
+        share_above: P(X > x | X > u).
+        no_maximum: Whether the likelihood still grows at the edge of the family.
+        shape: The shape ξ of a generalised Pareto distribution, NaN for another.
+    """
+
+    log_density: Callable[[np.ndarray], np.ndarray]
+    share_above: Callable[[float], float]
+    no_maximum: bool = False
+    shape: float = np.nan
+
+
+def fit_pareto(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
+    """The generalised Pareto distribution of x − u, by maximum likelihood.
+
+    Below a shape of −1 the likelihood of any sample has no bound, so the cost allows
+    none. At −1 it is that of sizes spread evenly up to the largest one, and where this
+    edge fits better than what the search found, no shape above it is best.
+    """
+    excess = sizes - threshold
+    unit = float(np.mean(excess))
+    cost = excess_cost(excess / unit)
+    scale, shape = maximum_likelihood(cost, np.array([1.0, 0.1]))
+    edge = excess.size * np.log(np.max(excess) / unit)
+    found = stats.genpareto(shape, loc=threshold, scale=scale * unit)
+    return SizeFit(
+        found.logpdf,
+        lambda x: float(found.sf(x)),
+        # to the precision the search stops at
+        bool(edge < cost(np.array([scale, shape])) + 1e-6),
+        float(shape),
+    )
+
+
+def fit_exponential(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
+    """The exponential distribution of x − u, whose best scale is the mean."""
+    found = stats.expon(loc=threshold, scale=np.mean(sizes - threshold))
+    return SizeFit(found.logpdf, lambda x: float(found.sf(x)))
+
+
+def fit_lognormal(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
+    """The lognormal cut off at u, by maximum likelihood.
+
+    As its centre moves down and its spread grows, a cut lognormal becomes the power
+    law α uᵅ x^(−α−1). Where that limit fits better than every lognormal, none is best.
+    """
+    logs = np.log(sizes)
+    cost = cut_lognormal_cost(sizes, threshold)
+    centre, spread = maximum_likelihood(cost, np.array([np.mean(logs), np.std(logs)]))
+    start = np.log(threshold) if threshold > 0.0 else -np.inf
+    # α̂ = 1 / mean log(x / u), so that −log likelihood = Σ_i (log x_i − log α̂ + 1)
+    steepness = 1.0 / np.mean(logs - start)
+    limit = np.sum(logs - np.log(steepness) + 1.0) if threshold > 0.0 else np.inf
+    # log x is normal, cut off at log u
+    above = stats.truncnorm((start - centre) / spread, np.inf, centre, spread)
+
+    return SizeFit(
+        lambda x: cut_lognormal_log_density(x, threshold, centre, spread),
+        lambda x: float(above.sf(np.log(x))),
+        # to the precision the search stops at
+        bool(limit < cost(np.array([centre, spread])) + 1e-6),
+    )

@@ -102,10 +102,13 @@ def test_the_index_of_a_random_grouping_is_about_nothing():
     assert abs(clustering.adjusted_rand_index(labels, truth)) < 0.01
 
 
-def test_the_cut_lognormal_integrates_to_one():
-    x = np.linspace(2.0, 4000.0, 2_000_001)
-    density = np.exp(extremes.cut_lognormal_log_density(x, 2.0, 0.5, 1.0))
-    assert np.trapezoid(density, x) == pytest.approx(1.0, abs=1e-4)
+def test_the_cut_lognormal_is_a_cut_normal_of_the_logarithm():
+    # log x is a normal cut off at log u, so p(x) = p(log x) / x
+    x = np.geomspace(2.0, 4000.0, 50)
+    for centre, spread in ((0.5, 1.0), (-40.0, 8.0)):
+        logs = stats.truncnorm((np.log(2.0) - centre) / spread, np.inf, centre, spread)
+        density = extremes.cut_lognormal_log_density(x, 2.0, centre, spread)
+        assert density == pytest.approx(logs.logpdf(np.log(x)) - np.log(x))
 
 
 # --- the fits ---
@@ -114,11 +117,11 @@ def test_the_cut_lognormal_integrates_to_one():
 def test_the_fits_find_the_distribution_they_were_drawn_from():
     rng = np.random.default_rng(0)
     pareto = stats.genpareto.rvs(0.4, 600.0, 500.0, size=20000, random_state=rng)
-    fit = plume_tables.fit_pareto(pareto, 600.0)
+    fit = extremes.fit_pareto(pareto, 600.0)
     assert fit.shape == pytest.approx(0.4, abs=0.03)
     assert not fit.no_maximum
     sizes = stats.lognorm.rvs(1.0, scale=400.0, size=40000, random_state=rng)
-    fit = plume_tables.fit_lognormal(sizes[sizes > 600.0], 600.0)
+    fit = extremes.fit_lognormal(sizes[sizes > 600.0], 600.0)
     known = stats.lognorm.sf([1800.0, 600.0], 1.0, scale=400.0)
     assert fit.share_above(1800.0) == pytest.approx(known[0] / known[1], abs=0.01)
     assert not fit.no_maximum
@@ -127,10 +130,10 @@ def test_the_fits_find_the_distribution_they_were_drawn_from():
 def test_a_fit_without_a_maximum_says_so():
     # sizes that crowd at their largest: the Pareto's density there grows without bound
     crowded = np.array([610.0, 1400.0, 1480.0, 1495.0, 1499.0, 1500.0])
-    assert plume_tables.fit_pareto(crowded, 600.0).no_maximum
+    assert extremes.fit_pareto(crowded, 600.0).no_maximum
     # sizes with a tail heavier than a power law's: no lognormal is the best
     heavy = 600.0 * np.exp(np.array([0.001, 0.002, 0.01, 0.05, 0.3, 5.0]))
-    assert plume_tables.fit_lognormal(heavy, 600.0).no_maximum
+    assert extremes.fit_lognormal(heavy, 600.0).no_maximum
 
 
 # --- the runners ---
@@ -178,7 +181,7 @@ def test_sources_far_apart_are_found_and_close_ones_are_not():
     assert found["baseline"].extra["agreement"] == pytest.approx(2400 / 2760, abs=0.02)
     assert found["baseline"].passed
     # the crowded sources touch at this radius, and none has five plumes
-    assert found["radius_of_a_satellite"].extra["agreement"] < 0.2
+    assert not found["radius_of_a_satellite"].passed
     assert found["five_plumes_make_a_source"].extra["sources_whole"] == 0.0
     # one year is one split
     assert len(found["later_flights"].split_skills) == 1
@@ -199,5 +202,8 @@ def test_the_heavy_tail_wins_on_leaks_that_have_one():
     assert found["against_a_light_tail"].passed
     # the score is the geometric mean of 1 / p: above the density's own spread of sizes
     assert baseline.error == pytest.approx(500.0 * np.exp(1.0 + 0.4), rel=0.15)
+    # a tail this heavy seldom looks as if it ended, though it can in ten leaks
+    assert baseline.extra["rules_a_leak_out"] == 0.0
+    assert 0.0 < found["ten_leaks"].extra["rules_a_leak_out"] < 0.7
     # fits to ten leaks are worse than the fit to them all
     assert found["ten_leaks"].error > baseline.error

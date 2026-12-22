@@ -3,13 +3,12 @@ source, and how big the large leaks are."""
 
 from __future__ import annotations
 
-import dataclasses
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float, Int
-from scipy import spatial, stats
+from scipy import cluster, spatial
 
 from geobench.kb.backends.numpy import clustering, extremes
 from geobench.kb.runners.held_out_years import Outcome, require_plan, score_splits
@@ -19,18 +18,23 @@ from geobench.worlds.observers.plumes import PlumeTable
 Positions = Float[np.ndarray, "plume coord"]
 Labels = Int[np.ndarray, " plume"]
 Marks = Bool[np.ndarray, " plume"]
+Group = Callable[[Positions], Labels]
 
 
 def parts_of_the_basin(plumes: PlumeTable, count: int) -> Labels:
-    """The part of each plume, from west to east, each part with as many plumes.
+    """The part of each plume, from west to east, each part with about as many plumes.
+
+    A source is whole in the part of its first plume.
 
     Examples:
         >>> of = np.array([-103.0, -101.0, -104.0, -102.0])
         >>> parts_of_the_basin(PlumeTable(of, of, of, of, of, of), 2).tolist()
         [0, 1, 0, 1]
     """
-    edges = np.quantile(plumes.longitudes, np.arange(1, count) / count)
-    return np.searchsorted(edges, plumes.longitudes, side="right")
+    _, first, source = np.unique(plumes.sources, return_index=True, return_inverse=True)
+    where = plumes.longitudes[first][source]
+    edges = np.quantile(where, np.arange(1, count) / count)
+    return np.searchsorted(edges, where, side="right")
 
 
 # --- which plumes come from the same source ---
@@ -44,18 +48,34 @@ def in_crowded_places(points: Positions, scenario: Entry) -> Marks:
     return within[1] - within[0] >= scenario["crowded"]["plumes"]
 
 
+def _by_radius(radius: float, fewest: int) -> Group:
+    def group(points: Positions) -> Labels:
+        found = clustering.density_clustering(points, radius, fewest)
+        return clustering.alone_as_its_own(found)
+
+    return group
+
+
+def _by_cell(side: float, start: float) -> Group:
+    return lambda points: clustering.square_cells(points, side, start * side)
+
+
 def _agreement(
     plumes: PlumeTable,
     scenario: Entry,
     judged: str | None,
-    group: Callable,
-    score: Callable = clustering.adjusted_rand_index,
-) -> float:
-    # the score on the plumes judged, once every plume has been grouped
+    groups: Sequence[Group],
+    scores: Sequence[Callable] = (clustering.adjusted_rand_index,),
+) -> Float[np.ndarray, " score"]:
+    # each score on the plumes judged, once every plume has been grouped, as the mean
+    # over the ways to group them
     points = plumes.positions(scenario["centre_latitude"])
-    crowded = in_crowded_places(points, scenario)
-    kept = {None: crowded | True, "crowded": crowded, "sparse": ~crowded}[judged]
-    return score(group(points)[kept], plumes.sources[kept])
+    kept = np.full(len(points), True)
+    if judged is not None:
+        kept = in_crowded_places(points, scenario) == (judged == "crowded")
+    found = [group(points)[kept] for group in groups]
+    truth = plumes.sources[kept]
+    return np.mean([[score(z, truth) for score in scores] for z in found], axis=0)
 
 
 def _disagreement(agreement: float) -> Float[np.ndarray, " 1"]:
@@ -63,8 +83,28 @@ def _disagreement(agreement: float) -> Float[np.ndarray, " 1"]:
     return np.array([max(1.0 - agreement, 1e-9)])
 
 
-def _best(sizes: list[float], agreement: Callable[[float], float]) -> float:
+def _best(sizes: list[float], agreement: Callable[[float], np.ndarray]) -> float:
     return sizes[int(np.argmax([agreement(size) for size in sizes]))]
+
+
+def names_by_distance(points: Positions, sources: np.ndarray) -> tuple[float, int]:
+    """How far the names of the sources can be told from distance alone.
+
+    Returns:
+        The longest step it takes to link the plumes of any one source   [m], and how
+        many pairs of plumes no further apart than that have different sources.
+
+    Examples:
+        >>> x = np.array([[0.0], [2.0], [3.0], [9.0]])
+        >>> names_by_distance(x, np.array(["a", "a", "b", "b"]))
+        (6.0, 2)
+    """
+    own = [points[sources == name] for name in np.unique(sources)]
+    # the last two groups that single linkage joins are the longest step apart
+    steps = [cluster.hierarchy.linkage(x)[-1, 2] for x in own if len(x) > 1]
+    longest = float(max(steps, default=0.0))
+    pairs = spatial.cKDTree(points).query_pairs(longest, output_type="ndarray")
+    return longest, int(np.sum(sources[pairs[:, 0]] != sources[pairs[:, 1]]))
 
 
 def _grouping_splits(
@@ -96,87 +136,67 @@ def run_grouping(
     """
     require_plan(knowledge_base, scenario, ("density_clustering",))
     starts = np.arange(scenario["grid_starts"]) / scenario["grid_starts"]
+    both = (clustering.adjusted_rand_index, clustering.share_recovered)
     outcomes = []
     for variant in scenario["variants"]:
         fewest = variant.get("min_neighbours", scenario["min_neighbours"])
         judged = variant.get("judged")
 
-        def by_radius(
-            table: PlumeTable,
-            where: str | None,
-            radius: float,
-            fewest: int = fewest,
-            score: Callable = clustering.adjusted_rand_index,
+        def best_radius(
+            known: PlumeTable, judged: str | None, m: int = fewest
         ) -> float:
-            def group(points: Positions) -> Labels:
-                found = clustering.density_clustering(points, radius, fewest)
-                return clustering.alone_as_its_own(found)
+            return _best(
+                scenario["radii_m"],
+                lambda r: _agreement(known, scenario, judged, [_by_radius(r, m)]),
+            )
 
-            return _agreement(table, scenario, where, group, score)
+        def best_side(known: PlumeTable) -> float:
+            return _best(
+                scenario["cells_m"],
+                lambda a: _agreement(
+                    known, scenario, None, [_by_cell(a, s) for s in starts]
+                ),
+            )
 
-        def by_cell(
-            table: PlumeTable,
-            where: str | None,
-            side: float,
-            score: Callable = clustering.adjusted_rand_index,
-        ) -> float:
-            # the mean over where the grid starts, the same along both axes
-            found = [
-                _agreement(
-                    table,
-                    scenario,
-                    where,
-                    lambda points, s=start: clustering.square_cells(
-                        points, side, s * side
-                    ),
-                    score,
-                )
-                for start in starts
-            ]
-            return float(np.mean(found))
-
-        agreements, rivals, radii, sides, whole = [], [], [], [], []
+        found, rivals, radii, sides, names = [], [], [], [], []
         for known, asked in _grouping_splits(scenario, variant, plumes, later):
-            where = variant.get("radius_from")
-            one = _best(scenario["radii_m"], lambda r, k=known: by_radius(k, None, r))
-            radius = variant.get("radius_m", one)
-            if where is not None:
-                radius = _best(
-                    scenario["radii_m"],
-                    lambda r, k=known, w=where: by_radius(k, w, r),
-                )
-            side = _best(scenario["cells_m"], lambda a, k=known: by_cell(k, None, a))
-            agreements.append(by_radius(asked, judged, radius))
-            rivals.append(
-                by_radius(asked, judged, one)
-                if variant.get("rival") == "the_one_radius"
-                else by_cell(asked, judged, side)
+            radius = variant.get("radius_m") or best_radius(
+                known, variant.get("radius_from")
             )
-            whole.append(
-                (
-                    by_radius(asked, judged, radius, score=clustering.share_recovered),
-                    by_cell(asked, judged, side, clustering.share_recovered),
-                )
+            side = best_side(known)
+            cells = [_by_cell(side, s) for s in starts]
+            found.append(
+                _agreement(asked, scenario, judged, [_by_radius(radius, fewest)], both)
             )
+            if variant.get("rival") == "the_one_radius":
+                cells = [_by_radius(best_radius(known, None), fewest)]
+            rivals.append(_agreement(asked, scenario, judged, cells, both))
             radii.append(radius)
             sides.append(side)
+            points = asked.positions(scenario["centre_latitude"])
+            names.append(names_by_distance(points, asked.sources))
+        agreements, whole = np.transpose(found)
+        rival_agreements, rival_whole = np.transpose(rivals)
+        steps, close = np.transpose(names)
         extra = {
             "agreement": float(np.mean(agreements)),
-            "rival_agreement": float(np.mean(rivals)),
-            "least_agreement": float(min(agreements)),
-            "sources_whole": float(np.mean(whole, axis=0)[0]),
-            "cells_whole": float(np.mean(whole, axis=0)[1]),
+            "rival_agreement": float(np.mean(rival_agreements)),
+            "least_agreement": float(np.min(agreements)),
+            "sources_whole": float(np.mean(whole)),
+            "rival_sources_whole": float(np.mean(rival_whole)),
             "radius_min": float(min(radii)),
             "radius_max": float(max(radii)),
             "cell_min": float(min(sides)),
             "cell_max": float(max(sides)),
+            "longest_step_m": float(np.max(steps)),
+            "close_pairs_named_apart": float(np.sum(close)),
         }
         expected = scenario["expected"]
         outcomes.append(
             score_splits(
                 variant,
                 [_disagreement(value) for value in agreements],
-                [_disagreement(value) for value in rivals],
+                [_disagreement(value) for value in rival_agreements],
                 passed=extra["agreement"] >= expected["agreement_at_least"],
                 skill_above=expected["skill_above"],
                 extra=extra,
@@ -188,75 +208,10 @@ def run_grouping(
 # --- how big the large leaks are ---
 
 
-@dataclasses.dataclass(frozen=True)
-class SizeFit:
-    """A distribution fitted to the leaks above a threshold.
-
-    Args:
-        log_density: log p(x | x > u) of a size x above the threshold u.
-        share_above: P(X > x | X > u).
-        no_maximum: Whether the likelihood still grows at the edge of the family.
-        shape: The shape ξ of a generalised Pareto distribution, NaN for another.
-    """
-
-    log_density: Callable[[np.ndarray], np.ndarray]
-    share_above: Callable[[float], float]
-    no_maximum: bool = False
-    shape: float = np.nan
-
-
-def fit_pareto(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
-    """The generalised Pareto distribution of x − u, by maximum likelihood.
-
-    A shape of −1 is the edge of what the cost allows: a search that ends there was
-    still climbing, towards a density without bound at the largest leak.
-    """
-    excess = sizes - threshold
-    unit = float(np.mean(excess))
-    scale, shape = extremes.maximum_likelihood(
-        extremes.excess_cost(excess / unit), np.array([1.0, 0.1])
-    )
-    found = stats.genpareto(shape, loc=threshold, scale=scale * unit)
-    return SizeFit(
-        found.logpdf, lambda x: float(found.sf(x)), bool(shape < -0.999), float(shape)
-    )
-
-
-def fit_exponential(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
-    """The exponential distribution of x − u, whose best scale is the mean."""
-    found = stats.expon(loc=threshold, scale=np.mean(sizes - threshold))
-    return SizeFit(found.logpdf, lambda x: float(found.sf(x)))
-
-
-def fit_lognormal(sizes: Float[np.ndarray, " leak"], threshold: float) -> SizeFit:
-    """The lognormal cut off at u, by maximum likelihood.
-
-    As its centre moves down and its spread grows, a cut lognormal becomes the power
-    law α uᵅ x^(−α−1). Where that limit fits better than every lognormal, none is best.
-    """
-    logs = np.log(sizes)
-    cost = extremes.cut_lognormal_cost(sizes, threshold)
-    centre, spread = extremes.maximum_likelihood(
-        cost, np.array([np.mean(logs), np.std(logs)])
-    )
-    start = np.log(threshold) if threshold > 0.0 else -np.inf
-    # α̂ = 1 / mean log(x / u), so that −log likelihood = Σ_i (log x_i − log α̂ + 1)
-    steepness = 1.0 / np.mean(logs - start)
-    limit = np.sum(logs - np.log(steepness) + 1.0) if threshold > 0.0 else np.inf
-
-    def share_above(size: float) -> float:
-        above = stats.norm.logsf([np.log(size), start], centre, spread)
-        return float(np.exp(above[0] - above[1]))
-
-    return SizeFit(
-        lambda x: extremes.cut_lognormal_log_density(x, threshold, centre, spread),
-        share_above,
-        # to the precision the search stops at
-        bool(limit < cost(np.array([centre, spread])) + 1e-6),
-    )
-
-
-RIVALS = {"lognormal": fit_lognormal, "exponential": fit_exponential}
+RIVALS = {
+    "lognormal": extremes.fit_lognormal,
+    "exponential": extremes.fit_exponential,
+}
 
 
 def _sizes(plumes: PlumeTable, variant: Entry, threshold: float) -> np.ndarray:
@@ -307,7 +262,9 @@ def run_sizes(
 
     A score is exp(−mean log p) of the leaks held out, in kg/h, so a skill is by how
     much more likely the plan makes each of them than the rival does. A variant with
-    ``leaks`` fits that many, drawn again and again, and keeps the middle score.
+    ``leaks`` fits that many, drawn again and again, and keeps the middle score of each
+    fit. The middle hides the draws whose score is infinite, since the Pareto they give
+    ends below a leak held out: ``rules_a_leak_out`` is the share of those.
     """
     require_plan(knowledge_base, scenario, ("maximum_likelihood",))
     outcomes = []
@@ -316,7 +273,7 @@ def run_sizes(
             variant.get("threshold_kg_per_h", scenario["threshold_kg_per_h"])
         )
         rng = np.random.default_rng(scenario["seed"])
-        fits = (fit_pareto, RIVALS[variant.get("rival", "lognormal")])
+        fits = (extremes.fit_pareto, RIVALS[variant.get("rival", "lognormal")])
         samples = _size_splits(scenario, variant, plumes, later, threshold)
         very_large = scenario["very_large_kg_per_h"]
         few = variant.get("leaks")
@@ -362,6 +319,8 @@ def run_sizes(
                     "found_very_large": float(np.mean(held > very_large)),
                     "no_maximum": float(no_maximum[0]),
                     "rival_no_maximum": float(no_maximum[1]),
+                    # the plan's score on all the leaks held out
+                    "rules_a_leak_out": float(np.mean(np.isinf(scores), axis=0)[-1, 0]),
                 },
             )
         )
