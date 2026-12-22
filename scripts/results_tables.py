@@ -429,6 +429,23 @@ def table(scenario: str, kind: str) -> str:
                 row.append("" if kept is None else _percent(kept))
             rows.append(row)
         return _table(header, rows)
+    if kind in ("levels", "salinity"):
+        # the same scores as a root mean square, and what else the test looks at
+        header, digits = ["Variant", "Error (°C)", "The rival's (°C)"], 3
+        others = ["overshoot_share"]
+        if kind == "levels":
+            header += ["Readings put outside their two neighbours"]
+        else:
+            header = ["Variant", "Error", "The rival's", "Interval held"]
+            header += ["The rival's interval held"]
+            others = ["coverage", "baseline_coverage"]
+        rows = []
+        for v in variants:
+            found = {n: metrics[f"{v['id']}.{n}"] for n in ("rmse", "baseline_rmse")}
+            row = [v["label"], *(f"{error:.{digits}f}" for error in found.values())]
+            shares = [metrics[f"{v['id']}.{name}"] for name in others]
+            rows.append(row + [f"{100.0 * share:.1f} %" for share in shares])
+        return _table(header, rows)
     if kind == "claims":
         first = f"{variants[0]['id']}."
         truth = metrics[first + "truth"]

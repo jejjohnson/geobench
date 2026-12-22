@@ -37,6 +37,8 @@ expected:
   overshoot_beyond: 0.05
   overshoot_share_below: 0.01
 
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "a spline, against straight lines"
@@ -45,22 +47,31 @@ variants:
   - id: invented_extremes
     label: "the same, judged on the extremes it invents"
     judge_overshoot: true
-    expect: fail
+    # It does overshoot, at the base of the mixed layer, but most readings lie deeper,
+    # where nothing jumps.
+    predicted: fail
+    expect: pass
     tests: strategy/cubic_spline_interpolation
   - id: upper_200
     label: "the upper 200 dbar, with the base of the mixed layer"
     depths: [0.0, 200.0]
-    expect: fail
+    # What the overshoot costs there, the curve wins back between other levels.
+    predicted: fail
+    expect: pass
     tests: strategy/cubic_spline_interpolation
   - id: below_200
     label: "below 200 dbar"
     depths: [200.0, 3000.0]
-    expect: pass
+    # Steps thinner than the levels are apart are nothing a smooth curve can follow.
+    predicted: pass
+    expect: fail
     tests: strategy/linear_interpolation
   - id: ten_levels
     label: "ten levels in place of sixty"
     keep_one_in: 100
-    expect: fail
+    # The long bend of the thermocline is what a straight line misses most.
+    predicted: fail
+    expect: pass
     tests: principle/sampling_adequacy
   - id: coarse_thermometer
     label: "the kept readings with an error of 0.1 °C"

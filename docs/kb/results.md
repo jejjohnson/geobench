@@ -699,6 +699,90 @@ The first rival keeps today's departure. The second lets it fade, at a rate fitt
 - **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, most likely since thirty patterns cannot redraw today's map.
 - **Judge a forecast against a rival that fades.** Beating a frozen map says little: here a method with no knowledge of space does it too.
 
+## 20. One Argo float: the depths it skipped and the salinity it lost
+
+Two questions on one small record: float 4901707, in and around the Gulf Stream from September 2014 to November 2016 ([Argo 2000](https://doi.org/10.17882/42182)).
+Of its 146 profiles, 131 have a full temperature from the surface to 2000 dbar, and 83 of those a good salinity: the sensor drifted, and the data centre rejected what came after.
+The rung is `real_truth`, with a reservation: the float sends averages over 2 dbar, so its profiles are smoother than the water.
+"Skill" is 1 − score / rival's score, on squared errors.
+The limits and the predictions were written before any score was seen; the two variants added after the first run say so in the scenario file.
+
+### The depths between the readings
+
+Each temperature profile is thinned to one reading in 17, every 34 dbar, which leaves the sixty levels of the sentence.
+A natural cubic spline (`cubic_spline_interpolation`) and straight lines then give back the readings in between.
+Every reading is the first one kept in turn, so nothing hangs on where the levels fall, and the float's life is scored in four stretches.
+
+<!-- table: argo_missing_depths_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a spline, against straight lines | 0.009 | 0.009 | +0.028 | 3 of 4 | pass | pass | the sentence |
+| the same, judged on the extremes it invents | 0.009 | 0.009 | +0.028 | 3 of 4 | pass | fail | strategy `cubic_spline_interpolation` |
+| the upper 200 dbar, with the base of the mixed layer | 0.072 | 0.075 | +0.039 | 3 of 4 | pass | fail | strategy `cubic_spline_interpolation` |
+| below 200 dbar | 0.002 | 0.002 | -0.015 | 1 of 4 | fail | pass | strategy `linear_interpolation` |
+| ten levels in place of sixty | 0.062 | 0.080 | +0.226 | 4 of 4 | pass | fail | principle `sampling_adequacy` |
+| the kept readings with an error of 0.1 °C | 0.017 | 0.015 | -0.122 | 0 of 4 | fail | fail | strategy `cubic_spline_interpolation` |
+| against a curve that never leaves its two readings | 0.009 | 0.009 | -0.016 | 2 of 4 | fail | fail | strategy `cubic_spline_interpolation` |
+<!-- end table -->
+
+<!-- table: argo_missing_depths_v1 levels -->
+| Variant | Error (°C) | The rival's (°C) | Readings put outside their two neighbours |
+| --- | --- | --- | --- |
+| a spline, against straight lines | 0.093 | 0.095 | 0.4 % |
+| the same, judged on the extremes it invents | 0.093 | 0.095 | 0.4 % |
+| the upper 200 dbar, with the base of the mixed layer | 0.269 | 0.274 | 3.8 % |
+| below 200 dbar | 0.046 | 0.046 | 0.0 % |
+| ten levels in place of sixty | 0.248 | 0.282 | 0.3 % |
+| the kept readings with an error of 0.1 °C | 0.132 | 0.124 | 0.3 % |
+| against a curve that never leaves its two readings | 0.093 | 0.093 | 0.4 % |
+<!-- end table -->
+
+- **The spline is hardly better than straight lines**: 3 % less squared error, in three of four stretches. Most of the error of both is in the upper 200 dbar, a tenth of the readings.
+- **The claim holds, and costs less than expected.** The spline does overshoot, by up to 0.7 °C, and in the upper 200 dbar it puts 4 % of the readings outside the two around them. Over the whole profile that is 0.4 %, and what it loses there it wins back elsewhere.
+- **A curve that never leaves its two readings does as well**, and invents no extremes. Where an extreme would matter, as for the depth of a mixed layer, it is the safer choice.
+- **The spline earns its place when readings are few.** With ten levels in place of sixty it has 23 % less squared error than the lines, against the prediction: the thermocline is one long bend, and lines cut it.
+- **It passes on the noise of its readings.** With an error of 0.1 °C on the kept ones, straight lines are better in every stretch.
+
+### The salinity from the temperature
+
+The 83 profiles with a good salinity are cut into three stretches of the float's life.
+The salinity of each is estimated from temperature and pressure, by what 500 readings drawn from the other two taught, over eight draws.
+The rival is a cubic polynomial in the same two numbers, fitted to the same readings.
+
+<!-- table: argo_lost_salinity_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a Gaussian process, against a cubic polynomial | 0.025 | 0.013 | -0.965 | 1 of 3 | fail | pass | the sentence |
+| the same, judged on its 90 % interval as well | 0.025 | 0.013 | -0.965 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
+| judged on its interval, random readings held out | 0.006 | 0.007 | +0.210 | 3 of 3 | fail | pass | principle `sampling_adequacy` |
+| 2000 readings, against 500 | 0.020 | 0.025 | +0.188 | 3 of 3 | pass | fail | strategy `gaussian_process_regression` |
+| 500 readings of 8 profiles, against 500 of all | 0.029 | 0.025 | -0.167 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
+| a length scale a tenth of the fitted one | 0.095 | 0.013 | -6.505 | 0 of 3 | fail | fail | strategy `gaussian_process_regression` |
+| below 200 dbar | 0.001 | 0.002 | +0.605 | 3 of 3 | pass | pass | strategy `gaussian_process_regression` |
+| the upper 200 dbar, judged on its interval as well | 0.238 | 0.106 | -1.235 | 1 of 3 | fail | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+<!-- table: argo_lost_salinity_v1 salinity -->
+| Variant | Error | The rival's | Interval held | The rival's interval held |
+| --- | --- | --- | --- | --- |
+| a Gaussian process, against a cubic polynomial | 0.157 | 0.112 | 92.4 % | 93.1 % |
+| the same, judged on its 90 % interval as well | 0.157 | 0.112 | 92.4 % | 93.1 % |
+| judged on its interval, random readings held out | 0.076 | 0.086 | 95.8 % | 96.2 % |
+| 2000 readings, against 500 | 0.142 | 0.157 | 91.8 % | 92.4 % |
+| 500 readings of 8 profiles, against 500 of all | 0.170 | 0.157 | 86.7 % | 92.4 % |
+| a length scale a tenth of the fitted one | 0.308 | 0.112 | 94.0 % | 93.1 % |
+| below 200 dbar | 0.029 | 0.045 | 98.5 % | 98.9 % |
+| the upper 200 dbar, judged on its interval as well | 0.488 | 0.326 | 38.4 % | 41.6 % |
+<!-- end table -->
+
+- **Below 200 dbar the process is clearly better**, with 60 % less squared error and in all three stretches: temperature nearly fixes the salinity there, along a curve that a cubic cannot follow.
+- **Above 200 dbar it is worse, and that decides the whole.** Near 18 °C the float crossed two waters, one fresher than the other. In the second stretch it met only the saltier one, while the other two had taught a mix of both, and the process, which follows what it was taught more closely, was four times farther off there in squared error.
+- **The interval is right on average and wrong at every depth.** It holds 92 % of all readings, but 38 % in the upper 200 dbar and 98.5 % below. One noise is fitted for the whole column. An average over depth hides this, as an average over seasons did at Madrid.
+- **The same method looks good when random readings are held out**: it wins in all three splits, since every profile it is asked about is one it has partly seen. That is not the question of a lost sensor.
+- **Four times the readings help, against the prediction**, with 19 % less squared error for 64 times the work of the factorisation. They do not make up for the water: the polynomial on 500 readings is still better. All 57 000 readings of two stretches would need a matrix of 26 GB.
+- **Which profiles the readings come from matters too.** The same number of readings from 8 profiles does worse than from all, but not in every stretch.
+- **Not tested:** a noise that changes with depth, and the place or the season as further inputs, which could tell the two waters apart. Those are the ones to try before a larger set of floats.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.
