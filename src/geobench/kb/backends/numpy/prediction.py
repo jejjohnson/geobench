@@ -1,0 +1,135 @@
+"""Predictions of numbers not yet seen: a straight-line fit, an interval sized from
+held-out errors, and the scores of an interval and of a distribution."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from jaxtyping import Float
+
+from geobench.kb.backends.numpy.costs import ordinary_least_squares
+
+
+def linear_prediction(
+    features: Float[np.ndarray, "sample feature"],
+    targets: Float[np.ndarray, " sample"],
+    queries: Float[np.ndarray, "query feature"],
+) -> Float[np.ndarray, " query"]:
+    """ŷ = [1, X_*] β̂, with β̂ = argmin_β ‖y − [1, X] β‖².
+
+    Args:
+        features: X, one row per sample.
+        targets: y   [value].
+        queries: X_*, the rows to predict at.
+
+    Returns:
+        ŷ   [value].
+
+    Examples:
+        >>> x = np.array([[0.0], [1.0], [2.0]])
+        >>> line = linear_prediction(x, 1.0 + 2.0 * x[:, 0], np.array([[5.0]]))
+        >>> line.round(6).tolist()
+        [11.0]
+    """
+    design = np.column_stack([np.ones(len(features)), features])
+    weights = ordinary_least_squares(design, targets)
+    return np.column_stack([np.ones(len(queries)), queries]) @ weights
+
+
+def split_conformal_interval(
+    predicted: Float[np.ndarray, " element"],
+    calibration_errors: Float[np.ndarray, " sample"],
+    alpha: float,
+) -> tuple[Float[np.ndarray, " element"], Float[np.ndarray, " element"]]:
+    """ŷ ± q, q the ⌈(n + 1)(1 − α)⌉-th smallest of the held-out |e_i|.
+
+    Args:
+        predicted: ŷ   [value].
+        calibration_errors: e, the errors on n held-out cases   [value].
+        alpha: α, the share of new cases the interval may miss.
+
+    Returns:
+        The lower and the upper end; infinite when n is too small for the level.
+
+    Examples:
+        >>> errors = np.arange(1.0, 10.0)
+        >>> lower, upper = split_conformal_interval(np.zeros(1), errors, 0.2)
+        >>> lower.tolist(), upper.tolist()
+        ([-8.0], [8.0])
+        >>> split_conformal_interval(np.zeros(1), errors, 0.05)[1].tolist()
+        [inf]
+    """
+    size = calibration_errors.size
+    # rounded first: (9 + 1)(1 − 0.2) is a hair above 8 in floating point
+    rank = math.ceil(round((size + 1) * (1.0 - alpha), 9))
+    half_width = np.inf
+    if rank <= size:
+        half_width = np.sort(np.abs(calibration_errors))[rank - 1]
+    return predicted - half_width, predicted + half_width
+
+
+def interval_score(
+    lower: Float[np.ndarray, " element"],
+    upper: Float[np.ndarray, " element"],
+    truth: Float[np.ndarray, " element"],
+    alpha: float,
+) -> Float[np.ndarray, " element"]:
+    """S_α = (u − l) + (2 / α) (l − y)₊ + (2 / α) (y − u)₊, smaller is better.
+
+    The width, and a penalty for each case outside. A narrower interval wins only if it
+    still holds its cases.
+
+    Args:
+        lower: l   [value].
+        upper: u   [value].
+        truth: y   [value].
+        alpha: α, the share of cases the interval may miss.
+
+    References:
+        Gneiting and Raftery (2007), J. Am. Stat. Assoc. 102, 359-378, eq. 43.
+
+    Examples:
+        >>> low, high = np.zeros(2), np.ones(2)
+        >>> interval_score(low, high, np.array([0.5, 1.5]), 0.1).tolist()
+        [1.0, 11.0]
+    """
+    below = np.maximum(lower - truth, 0.0)
+    above = np.maximum(truth - upper, 0.0)
+    return (upper - lower) + (2.0 / alpha) * (below + above)
+
+
+def midpoint_levels(count: int) -> Float[np.ndarray, " level"]:
+    """p_k = (k − ½) / K, the levels ``quantile_crps`` takes its quantiles at.
+
+    Examples:
+        >>> midpoint_levels(2).tolist()
+        [0.25, 0.75]
+    """
+    return (np.arange(count) + 0.5) / count
+
+
+def quantile_crps(
+    quantiles: Float[np.ndarray, "case level"], truth: Float[np.ndarray, " case"]
+) -> Float[np.ndarray, " case"]:
+    """CRPS = 2 ∫₀¹ (1{y < q_p} − p) (q_p − y) dp, over evenly spaced levels.
+
+    The score of a whole distribution against one value, in the value's units, smaller
+    is better. A value beyond a distribution's end costs its distance, where a log
+    score would be infinite.
+
+    Args:
+        quantiles: q_p at the K levels of ``midpoint_levels``   [value].
+        truth: y   [value].
+
+    Returns:
+        The score of each case   [value].
+
+    Examples:
+        >>> # a distribution that is one point scores the distance to it
+        >>> quantile_crps(np.full((1, 4), 3.0), np.array([5.0])).tolist()
+        [2.0]
+    """
+    levels = midpoint_levels(quantiles.shape[1])
+    ahead = quantiles - np.expand_dims(truth, 1)
+    return 2.0 * np.mean((ahead > 0.0) * ahead - levels * ahead, axis=1)

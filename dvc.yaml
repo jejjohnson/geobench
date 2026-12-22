@@ -50,10 +50,12 @@ stages:
   record:
     foreach:
       - florida_current
+      - madrid_retiro
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/worlds/observers/station.py
         - configs/records/${item}.yaml
       outs:
         - data/raw/${item}
@@ -61,8 +63,30 @@ stages:
   kb_scenario_records:
     foreach:
       florida_current_gaps_v1: {record: florida_current}
+      madrid_next_day_interval_v1: {record: madrid_retiro}
+      madrid_rain_tomorrow_v1: {record: madrid_retiro}
+      madrid_hottest_day_v1: {record: madrid_retiro}
+      madrid_hot_years_v1: {record: madrid_retiro}
     do:
       cmd: python scripts/run_scenario.py ${key}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${key}.yaml
+        - data/raw/${item.record}
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/${key}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${key}.csv
+  # The same, for a plan stated with a library, in the libraries environment.
+  kb_scenario_records_libraries:
+    foreach:
+      madrid_next_day_network_v1: {record: madrid_retiro}
+    do:
+      cmd: pixi run -e libraries python scripts/run_scenario.py ${key}
       deps:
         - scripts/run_scenario.py
         - src/geobench

@@ -1,0 +1,61 @@
+# The toy model path on one station, Madrid Retiro: the chance of rain tomorrow from how
+# far apart today's highest and lowest temperatures are, against how often it rains in
+# that calendar month. The limits below were written before any score was seen.
+id: madrid_rain_tomorrow_v1
+layer: domain
+part: scenario
+runner: station_rain
+sentence: chance_of_rain_tomorrow
+card: atm.rain.forecast
+parse: chance
+realism: real_truth
+summary: A century of days at Madrid Retiro, the chance of rain tomorrow from today's temperature range, on four decades held out in turn.
+
+# The real record, from configs/records/madrid_retiro.yaml.
+record: madrid_retiro
+
+# Four splits: each decade is forecast from the years before it alone.
+held_out_years: [[1986, 1995], [1996, 2005], [2006, 2015], [2016, 2024]]
+
+# A wet day, as the World Meteorological Organization counts one.
+wet_day_mm: 1.0
+
+# The two ends of the curve: this share of the days with the smallest temperature range,
+# and the same share with the largest.
+end_share: 0.05
+
+visible_to_solver: [rain_next_day_flags, day_temperature_range]
+
+# A variant passes when its squared error (the Brier score) beats the month's share of
+# wet days; the third also needs its chance at both ends within this of what happened.
+expected:
+  skill_above: 0.0
+  end_gap_at_most: 0.05
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "an S-shaped curve"
+    strategy: logistic_regression
+    expect: pass
+    tests: sentence/chance_of_rain_tomorrow
+  - id: binned
+    label: "the share of rainy days in each of ten bins"
+    strategy: binned_detection_fraction
+    expect: pass
+    tests: sentence/chance_of_rain_tomorrow
+  - id: at_its_ends
+    label: "the S-shaped curve, judged at its two ends as well"
+    strategy: logistic_regression
+    at_the_ends: true
+    expect: fail
+    tests: strategy/logistic_regression
+  - id: fitted_in_winter
+    label: "the S-shaped curve fitted to winter days, used all year"
+    strategy: logistic_regression
+    fit_months: [12, 1, 2]
+    # A narrow range means cloud in any season, so winter's curve serves the year.
+    predicted: fail
+    expect: pass
+    tests: strategy/logistic_regression

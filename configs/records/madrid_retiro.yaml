@@ -1,0 +1,19 @@
+# The daily record of the Madrid Retiro station, 1920 to 2024, from NOAA's Global
+# Historical Climatology Network Daily (GHCN-Daily, SP000003195), and the global mean
+# surface temperature of each year from the Indicators of Global Climate Change 2025
+# (Zenodo, CC BY 4.0). scripts/fetch_record.py downloads both.
+#
+# NOAA adds each new day to the same file, so the first sha256 is of the rows kept: these
+# elements, up to the last complete year (in December 2026 the temperatures of October and
+# November 2025 were still missing). A revision of an old day stops the run. GHCN-Daily is
+# free to use; cite Menne et al. (2012), https://doi.org/10.7289/V5D21VHZ. The global
+# temperature is https://doi.org/10.5281/zenodo.21494229.
+id: madrid_retiro
+files:
+  - url: https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/SP000003195.csv.gz
+    keep:
+      elements: [TMAX, TMIN, PRCP]
+      until: 2024-12-31
+    sha256: 36adc9c4a07cd8892ad361617530aed0a2c3fe5f510a4810b5bf40dd39d5b2e3
+  - url: https://zenodo.org/records/21494229/files/ClimateIndicator/data-IGCC-2025a.zip
+    sha256: 04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd

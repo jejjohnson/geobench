@@ -1,0 +1,57 @@
+# The toy model path on one station, Madrid Retiro: an interval that promises to hold
+# 90 % of the days, sized from the errors of the ten years before, and how many days of
+# the next ten years it holds. The limits below were written before any score was seen.
+id: madrid_next_day_interval_v1
+layer: domain
+part: scenario
+runner: station_interval
+sentence: intervals_around_next_day_temperature
+card: atm.heat.forecast
+parse: conformal
+realism: real_truth
+summary: A century of daily highs at Madrid Retiro, a 90 % interval around tomorrow's, judged on four decades held out in turn.
+
+# The real record, from configs/records/madrid_retiro.yaml.
+record: madrid_retiro
+
+# Four splits: each decade is forecast from the years before it alone.
+held_out_years: [[1986, 1995], [1996, 2005], [2006, 2015], [2016, 2024]]
+
+# The forecast is a straight line in the last seven days. It is fitted to the years before
+# the calibration years, so that their errors are errors on days it has not seen.
+past_days: 7
+calibration_years: 10
+
+seasons:
+  winter: [12, 1, 2]
+  spring: [3, 4, 5]
+  summer: [6, 7, 8]
+  autumn: [9, 10, 11]
+
+visible_to_solver: [next_day_forecasts, held_out_day_errors]
+
+# A variant passes when the interval holds its days within three points of the promise:
+# over all of them, or in every season when the variant says so.
+expected:
+  interval: 0.9
+  coverage_between: [0.87, 0.93]
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "one width, judged over all days"
+    expect: pass
+    tests: sentence/intervals_around_next_day_temperature
+  - id: each_season
+    label: "the same width, judged in each season"
+    each_season: true
+    expect: fail
+    tests: strategy/split_conformal_interval
+  - id: calibrated_in_summer
+    label: "width sized on summer days, used all year"
+    calibrate_months: [6, 7, 8]
+    # Summer errors are about as large as the year's; spring's are the large ones.
+    predicted: fail
+    expect: pass
+    tests: precondition/exchangeable

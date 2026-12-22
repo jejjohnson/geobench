@@ -1,0 +1,50 @@
+# The toy model path on one station, Madrid Retiro: tomorrow's highest temperature from
+# the last seven days, by a small network and by a straight line. The limits below were
+# written before any score was seen.
+id: madrid_next_day_network_v1
+layer: domain
+part: scenario
+runner: station_network
+sentence: forecast_next_day_temperature
+card: atm.heat.forecast
+parse: network
+realism: real_truth
+summary: A century of daily highs at Madrid Retiro, tomorrow's from the last week by a small network against a straight line, on four decades held out in turn.
+
+# The real record, from configs/records/madrid_retiro.yaml.
+record: madrid_retiro
+
+# Four splits: each decade is forecast from the years before it alone.
+held_out_years: [[1986, 1995], [1996, 2005], [2006, 2015], [2016, 2024]]
+
+past_days: 7
+# scikit-learn's own defaults, written out. The four seeds were set after a first run with
+# one, on the same decades, because the verdict changed with the seed.
+network:
+  hidden_layers: [64, 64]
+  learning_rate: 0.001
+  batch_size: 200
+  weight_penalty: 0.0001
+  tolerance: 0.0001
+  passes_at_most: 200
+  seeds: [0, 1, 2, 3]
+
+# The hottest days of each split, whose error is also reported apart.
+hottest_quantile: 0.95
+
+visible_to_solver: [latest_weeks_temperatures, past_weeks_and_day_after]
+
+# A variant passes when the network's squared error beats the straight line's.
+expected:
+  skill_above: 0.0
+
+variants:
+  - id: baseline
+    label: "trained on every earlier week"
+    expect: pass
+    tests: sentence/forecast_next_day_temperature
+  - id: never_saw_heat
+    label: "trained on weeks below 30 °C, asked about hotter ones"
+    train_below_c: 30.0
+    expect: fail
+    tests: precondition/exchangeable

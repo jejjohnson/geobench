@@ -1,0 +1,47 @@
+# The toy model path on one station, Madrid Retiro: how hot the hottest day of a later
+# year is, from an extreme-value fit that moves with global warming and from one that does
+# not. The limits below were written before any score was seen.
+id: madrid_hottest_day_v1
+layer: domain
+part: scenario
+runner: station_hottest_day
+sentence: fit_hottest_day_of_the_year
+card: atm.heat.hazard
+parse: fit
+realism: real_truth
+summary: The hottest day of each year at Madrid Retiro since 1920, its distribution in later years with and without global warming, on four decades held out in turn.
+
+# The real record, from configs/records/madrid_retiro.yaml.
+record: madrid_retiro
+
+# Four splits: each decade is judged from the years before it alone. The global mean
+# temperature of the held-out years is given, as it would be from a scenario of warming.
+held_out_years: [[1986, 1995], [1996, 2005], [2006, 2015], [2016, 2024]]
+
+# A year counts when this many of its days were read.
+year_days_at_least: 350
+# The global mean temperature is smoothed over a year and the three before it.
+warming_mean_years: 4
+# The distribution is scored at this many evenly spaced levels.
+score_levels: 1000
+
+visible_to_solver: [hottest_day_by_year]
+
+# A variant passes when its score (the CRPS, in degrees) beats the fit without warming.
+expected:
+  skill_above: 0.0
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "every earlier year, moving with global warming"
+    expect: pass
+    tests: sentence/fit_hottest_day_of_the_year
+  - id: last_fifteen_years
+    label: "the last fifteen years alone, moving with global warming"
+    last_years: 15
+    # Fifteen recent years beat a fit without warming, though not the one on every year.
+    predicted: fail
+    expect: pass
+    tests: principle/sampling_adequacy

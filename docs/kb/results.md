@@ -292,6 +292,119 @@ What the numbers say:
 - **The interval is only as good as the time scale.** Assumed ten times too long, the time scale hardly moves the estimate, and the interval holds 39 % of the days.
 - **The filter is not the smoother.** The smoother equals the Gaussian process given every reading; the filter equals one given only the past, and the scenario checks the two apart.
 
+## 13. One station: Madrid Retiro
+
+Five questions on one real record: the daily temperatures and rain at Madrid Retiro from 1920 to 2024 (GHCN-Daily, [Menne et al. 2012](https://doi.org/10.7289/V5D21VHZ)), with the global mean temperature of each year from the [Indicators of Global Climate Change 2025](https://doi.org/10.5281/zenodo.21494229).
+Each question is scored on four periods called decades here (1986–1995, 1996–2005, 2006–2015 and the nine years 2016–2024), each forecast from the station's earlier years alone.
+The rung is `real_truth`: the truth is what the station read, its own errors included.
+
+The limits and the predictions were written before any score was seen. Three things were changed after a first run on the same decades: the network is scored over four random starts instead of one, the record stops at its last complete year, and the mean chances of the hot-spell question were added.
+Five predictions were wrong. The tables keep them in the column "Predicted", and the scenario files say why the record showed otherwise.
+"Skill" is 1 − score / baseline score, so 0 is no better than the baseline, and "Decades won" counts the decades in which it was better.
+
+### An interval that promises 90 %
+
+A straight line in the last seven days forecasts tomorrow's high, and split conformal prediction sizes the interval from the errors of the ten years before.
+The score is the interval score (°C): the width, and a penalty for each day outside. The baseline is the interval of a bell curve with the same errors' mean and spread.
+A variant passes when the interval holds between 87 % and 93 % of the days.
+
+<!-- table: madrid_next_day_interval_v1 station -->
+| Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| one width, judged over all days | 10.556 | 10.575 | +0.002 | 4 of 4 | pass | pass | the sentence |
+| the same width, judged in each season | 10.556 | 10.575 | +0.002 | 4 of 4 | fail | fail | strategy `split_conformal_interval` |
+| width sized on summer days, used all year | 10.567 | 10.884 | +0.029 | 4 of 4 | pass | fail | precondition `exchangeable` |
+<!-- end table -->
+
+<!-- table: madrid_next_day_interval_v1 seasons -->
+| Variant | All days | Winter | Spring | Summer | Autumn |
+| --- | --- | --- | --- | --- | --- |
+| one width, judged over all days | 90 % | 92 % | 85 % | 91 % | 92 % |
+| width sized on summer days, used all year | 89 % | 92 % | 84 % | 90 % | 91 % |
+<!-- end table -->
+
+- **The promise is kept on average, in every decade.** The share held stays between 89 % and 91 % from one decade to the next.
+- **It is not kept in spring.** One width for the whole year is too narrow for spring and a little too wide for winter and autumn. This is what the knowledge base says the method hides: the guarantee is on average, not for each kind of day.
+- **A bell curve does as well here.** The errors are close enough to one that the two intervals score alike.
+- **Sizing on summer days alone did no harm**, against the prediction: summer's errors are about as large as the year's.
+
+### Rain tomorrow, yes or no
+
+The chance of rain (1 mm or more) tomorrow from how far apart today's highest and lowest temperatures are.
+The score is the Brier score, the squared error of the chance; the baseline is how often it rains in that calendar month.
+
+<!-- table: madrid_rain_tomorrow_v1 station -->
+| Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| an S-shaped curve | 0.129 | 0.134 | +0.036 | 4 of 4 | pass | pass | the sentence |
+| the share of rainy days in each of ten bins | 0.128 | 0.134 | +0.045 | 4 of 4 | pass | pass | the sentence |
+| the S-shaped curve, judged at its two ends as well | 0.129 | 0.134 | +0.036 | 4 of 4 | fail | fail | strategy `logistic_regression` |
+| the S-shaped curve fitted to winter days, used all year | 0.129 | 0.134 | +0.035 | 4 of 4 | pass | fail | strategy `logistic_regression` |
+<!-- end table -->
+
+- **One number already beats the calendar**, by about 4 %, in all four decades.
+- **Fitted to the whole year, the S-shaped curve is wrong at an end.** Among the twentieth of the days with the smallest or the largest ranges, its mean chance is off by up to 10 points, against 2 for the bins.
+- **Ten plain bins do better than the S-shaped curve.** With thirty thousand days there is no need to assume a shape. Selection puts the bins first as well, because they are cheaper.
+- **A curve fitted to winter days serves the whole year**, against the prediction, and is off by only 4 points at its ends. So the misfit at the ends is of this fit, not of every S shape.
+
+### A small network against a straight line
+
+Tomorrow's high from the last seven days, by a network of two layers of 64 and by a straight line. The score is the squared error (°C²), averaged over four networks from different starts.
+
+<!-- table: madrid_next_day_network_v1 station -->
+| Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| trained on every earlier week | 5.927 | 6.009 | +0.014 | 4 of 4 | pass | pass | the sentence |
+| trained on weeks below 30 °C, asked about hotter ones | 6.367 | 6.132 | -0.038 | 0 of 4 | fail | fail | precondition `exchangeable` |
+<!-- end table -->
+
+- **The network wins by about 1 %, which is hardly a win.** Its error is 2.43 °C against 2.45 °C, one of the four networks was no better than the line, and on the hottest twentieth of the days the line is the better one (2.09 °C against 2.16 °C).
+- **Asked about heat it never saw, it loses to the line over all those days**, whichever of the four starts it had, and gives no warning. On the hottest twentieth of them it is the better one (2.00 °C against 2.42 °C), so the loss is on the milder of the hot days, and in 1996–2005 it is close to a tie.
+
+### The hottest day of the year
+
+A generalised extreme value distribution of each later year's hottest day. The plan's location moves with the global mean temperature; the baseline, fitted by L-moments, has no place for it.
+The plan is given the global mean temperature that the later years turned out to have, as a warming scenario would supply it, so its skill is that of the link to warming and not of a forecast of the warming.
+The score is the CRPS (°C), which for a single number is the distance to it. A log score would be infinite for a year hotter than a fitted distribution allows.
+
+<!-- table: madrid_hottest_day_v1 station -->
+| Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| every earlier year, moving with global warming | 0.844 | 1.329 | +0.365 | 3 of 4 | pass | pass | the sentence |
+| the last fifteen years alone, moving with global warming | 1.110 | 1.329 | +0.165 | 2 of 4 | pass | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+- **Knowing the warming removes a third of the error**, and most of the gain is in the last two decades. In 1996–2005 it made the forecast worse.
+- **Fifteen recent years beat a century without warming**, against the prediction, and are worse than the century with it: the fitted slope runs from −4 to +7 °C per degree of global warming, against +0.5 to +3 on all the years.
+
+### How often a later year reaches a level
+
+The chance that a year reaches three levels, from the peaks over a threshold. The plan counts a hot spell once; the baseline counts every hot day as its own event. The score is the Brier score.
+
+<!-- table: madrid_hot_years_v1 station -->
+| Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a cooler day ends a hot spell | 0.167 | 0.128 | -0.302 | 1 of 4 | fail | pass | the sentence |
+| five cooler days end a hot spell | 0.221 | 0.128 | -0.725 | 1 of 4 | fail | pass | strategy `runs_declustering` |
+| half the days are above the threshold | 0.384 | 0.128 | -2.003 | 0 of 4 | fail | fail | strategy `gpd_poisson_return_period` |
+<!-- end table -->
+
+The mean chance each count gives, beside how often the levels were reached:
+
+<!-- table: madrid_hot_years_v1 counts -->
+| Count | Years fitted | Years held out |
+| --- | --- | --- |
+| a cooler day ends a hot spell | 58 % | 61 % |
+| five cooler days end a hot spell | 50 % | 51 % |
+| half the days are above the threshold | 30 % | 33 % |
+| every hot day its own event | 77 % | 80 % |
+| what happened | 48 % | 83 % |
+<!-- end table -->
+
+- **The plan lost to the wrong count, and the wrong count is still wrong.** In the years it was fitted to, counting every hot day gives a chance 29 points too high, counting a spell once 10 points, and ending a spell only after five cooler days 2 points.
+- **Three of the four later decades were hotter than the trend.** The fit lets only the rate of peaks change with time, not their size, and gives those decades too low a chance (68 % for 2016–2024, when every level was reached every year). Counting every day raises the chance, and the two errors partly cancel. In 1996–2005, when the trend was right (61 % against 60 %), counting a spell once won. A better score here is not a better method.
+- **A threshold that half the days pass is too low.** The chance comes out far too low in both periods.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.
