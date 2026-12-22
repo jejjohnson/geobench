@@ -628,9 +628,31 @@ The rival draws a straight line in time at each cell, between the clear days on 
 The front is the tenth of a season's cells and days with the steepest temperature.
 
 <!-- table: gulf_stream_cloud_gaps_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a few patterns, against a line in time | 2.513 | 1.137 | -1.210 | 0 of 8 | fail | pass | the sentence |
+| the same, scored on the steepest tenth | 5.921 | 3.190 | -0.856 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the same, judged on how steep the front stays | 2.513 | 1.137 | -1.210 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| cells hidden for one or two days | 0.615 | 0.077 | -6.938 | 0 of 8 | fail | fail | strategy `linear_interpolation` |
+| cells hidden for ten days or more | 4.474 | 2.375 | -0.883 | 0 of 8 | fail | pass | strategy `linear_interpolation` |
+| one pattern only | 2.095 | 1.137 | -0.843 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the season of the years before taken out of both | 1.412 | 0.962 | -0.468 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the same, on days with a fifth of the box clear | 0.962 | 0.568 | -0.694 | 0 of 8 | fail | fail | principle `sampling_adequacy` |
+| checked against the satellite's own readings | 2.505 | 1.517 | -0.652 | 0 of 8 | fail | fail | the sentence |
 <!-- end table -->
 
 <!-- table: gulf_stream_cloud_gaps_v1 degrees -->
+| Variant | Error (°C) | The rival's (°C) | Slope kept along the front | The rival's |
+| --- | --- | --- | --- | --- |
+| a few patterns, against a line in time | 1.59 | 1.07 | 79 % | 96 % |
+| the same, scored on the steepest tenth | 2.43 | 1.79 | 79 % | 96 % |
+| the same, judged on how steep the front stays | 1.59 | 1.07 | 79 % | 96 % |
+| cells hidden for one or two days | 0.78 | 0.28 |  |  |
+| cells hidden for ten days or more | 2.12 | 1.54 |  |  |
+| one pattern only | 1.45 | 1.07 | 70 % | 96 % |
+| the season of the years before taken out of both | 1.19 | 0.98 | 75 % | 94 % |
+| the same, on days with a fifth of the box clear | 0.98 | 0.75 |  |  |
+| checked against the satellite's own readings | 1.58 | 1.23 |  |  |
 <!-- end table -->
 
 - **The patterns lose to a straight line in time**, in all eight seasons, against the prediction. The temperature of a cell changes slowly, and the patterns are blind to the order of the days: for a given number of patterns, shuffling the days gives the same fill.
@@ -648,9 +670,27 @@ A linear inverse model finds the 30 leading patterns of the departures and fits 
 The first rival keeps today's departure. The second lets it fade, at a rate fitted to each cell on its own, and knows nothing of its neighbours.
 
 <!-- table: gulf_stream_temperature_forecast_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| thirty patterns, against keeping today's departure | 1.639 | 1.847 | +0.113 | 4 of 4 | pass | pass | the sentence |
+| against a departure that fades at each cell's own rate | 1.639 | 1.492 | -0.098 | 0 of 4 | fail | pass | principle `reference_forecast` |
+| the same rival, scored on the steepest tenth | 4.160 | 3.818 | -0.089 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| one day ahead, against keeping today's departure | 0.632 | 0.186 | -2.399 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| ninety days to learn from | 2.982 | 1.847 | -0.614 | 0 of 4 | fail | fail | principle `sampling_adequacy` |
+| ten patterns, against the fading departure | 1.695 | 1.492 | -0.136 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| sixty patterns, against the fading departure | 1.785 | 1.492 | -0.196 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
 <!-- end table -->
 
 <!-- table: gulf_stream_temperature_forecast_v1 degrees -->
+| Variant | Error (°C) | The rival's (°C) |
+| --- | --- | --- |
+| thirty patterns, against keeping today's departure | 1.28 | 1.36 |
+| against a departure that fades at each cell's own rate | 1.28 | 1.22 |
+| the same rival, scored on the steepest tenth | 2.04 | 1.95 |
+| one day ahead, against keeping today's departure | 0.80 | 0.43 |
+| ninety days to learn from | 1.73 | 1.36 |
+| ten patterns, against the fading departure | 1.30 | 1.22 |
+| sixty patterns, against the fading departure | 1.34 | 1.22 |
 <!-- end table -->
 
 - **It beats keeping the departure by 11 %**, in all four years.
