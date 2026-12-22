@@ -200,3 +200,51 @@ stages:
             cache: false
       plots:
         - results/figures/kb/costs/${item}.csv
+  # What a scenario costs to run, start-up included, and the speed of the machine that
+  # timed it: `pixi run budget` predicts from it. It depends on the scenario's metrics and
+  # not on the package, so that it runs after the scenario, with its record downloaded, and
+  # is timed again only when a metric moves, if by rounding alone. Run it alone.
+  run_costs:
+    foreach:
+      permian_point_source_v1: {environment: default}
+      empty_and_leaking_scenes_v1: {environment: default}
+      gulf_stream_like_field_v1: {environment: default}
+      basin_xch4_field_v1: {environment: default}
+      detection_curve_from_overpasses_v1: {environment: default}
+      paired_detector_comparison_v1: {environment: default}
+      geostrophic_currents_from_a_map_v1: {environment: default}
+      sst_cloud_gaps_v1: {environment: default}
+      sla_forecast_v1: {environment: default}
+      track_covariance_features_v1: {environment: default}
+      chaotic_trajectory_v1: {environment: default}
+      fast_thermistor_v1: {environment: default}
+      annual_emissions_from_overpasses_v1: {environment: libraries}
+      heatwave_attribution_v1: {environment: libraries}
+      cell_count_path_v1: {environment: libraries}
+      florida_current_gaps_v1: {environment: default}
+      madrid_next_day_interval_v1: {environment: default}
+      madrid_rain_tomorrow_v1: {environment: default}
+      madrid_hottest_day_v1: {environment: default}
+      madrid_hot_years_v1: {environment: default}
+      spain_mean_high_map_v1: {environment: default}
+      spain_error_on_unseen_regions_v1: {environment: default}
+      spain_yearly_rain_v1: {environment: default}
+      madrid_next_day_network_v1: {environment: libraries}
+    do:
+      cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
+      deps:
+        - scripts/time_scenario.py
+        - scripts/run_scenario.py
+        - src/geobench/core/budget.py
+        - src/geobench/core/timing.py
+        - src/geobench/core/record.py
+        - configs/scenarios/${key}.yaml
+        - results/metrics/kb/${key}.json
+      # not the margin, which only the prediction reads
+      params:
+        - configs/budget.yaml:
+            - repeats
+            - speed_test
+      metrics:
+        - results/metrics/run_costs/${key}.json:
+            cache: false

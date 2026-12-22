@@ -47,6 +47,11 @@ flowchart LR
 | Hold-out | one way of holding data out, repeated over several splits | one split can give a verdict that another would turn round |
 | Write-up | one section on [the results page](../kb/results.md), and no page per method | the comparison is the point |
 
+Whether the tests already in the bench fit your machine, `pixi run budget --seconds 60 --memory-gb 8` says without running them: each is labelled `run`, `unsure` or `skip`, with the reason.
+It scales what each test took when it was last timed by how fast your machine is, and it only advises.
+A test that was never timed is `unsure`: the knowledge base's formulas are for the size its sentence asks about, not the smaller one a test runs.
+Downloading a record is not counted.
+
 A test that will not fit is made smaller (fewer years, a smaller box, fewer random starts), and the scenario says what was cut.
 If it still does not fit, it is not a toy test, and it goes to the person who asked before anything is built.
 

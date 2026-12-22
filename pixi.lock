@@ -25036,6 +25036,7 @@ packages:
   - einx>=0.3
   - jaxtyping>=0.2
   - numpy>=1.26
+  - psutil>=5.9
   - scipy>=1.11
   - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@2cdf60c787064a7291305d63893e7b43413c785f
   requires_python: '>=3.12'
