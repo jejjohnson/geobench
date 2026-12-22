@@ -1,6 +1,7 @@
 """Extremes, written with NumPy and SciPy as the knowledge base's notation states them:
-the fits of the largest value of a year and of the peaks over a threshold, the return
-period, and the probability ratio between two climates."""
+the fits of the largest value of a year, of the peaks over a threshold and of a
+lognormal cut off at one, the return period, and the probability ratio between two
+climates."""
 
 from __future__ import annotations
 
@@ -163,6 +164,50 @@ def excess_cost(excess: Float[np.ndarray, " peak"]) -> Cost:
         if scale <= 0.0 or shape <= -1.0:
             return np.inf
         return -float(np.sum(stats.genpareto.logpdf(excess, shape, scale=scale)))
+
+    return cost
+
+
+def cut_lognormal_log_density(
+    values: Float[np.ndarray, " value"], lower: float, centre: float, spread: float
+) -> Float[np.ndarray, " value"]:
+    """log p(x | x > u) of a lognormal: log φ((log x − m) / s) − log (s x P(x > u)).
+
+    Args:
+        values: x, above u   [value].
+        lower: u, where it is cut off; 0 for the whole lognormal   [value].
+        centre: m, the mean of log x.
+        spread: s, the standard deviation of log x.
+
+    Examples:
+        >>> # cut at its median, the density doubles
+        >>> x = np.array([2.0])
+        >>> cut = cut_lognormal_log_density(x, 1.0, 0.0, 1.0)
+        >>> whole = cut_lognormal_log_density(x, 0.0, 0.0, 1.0)
+        >>> float(np.exp(cut - whole).round(6)[0])
+        2.0
+    """
+    logs = np.log(values)
+    above = stats.norm.logsf(np.log(lower), centre, spread) if lower > 0.0 else 0.0
+    return stats.norm.logpdf(logs, centre, spread) - logs - above
+
+
+def cut_lognormal_cost(values: Float[np.ndarray, " value"], lower: float) -> Cost:
+    """𝒥(m, s) = −Σ_i log p(x_i | x_i > u; m, s), p a lognormal cut off at u.
+
+    Examples:
+        >>> # with nothing cut off, the best fit is the mean and the spread of log x
+        >>> cost = cut_lognormal_cost(np.exp(np.array([-1.0, 1.0])), 0.0)
+        >>> cost(np.array([0.0, 1.0])) < cost(np.array([0.1, 1.1]))
+        True
+    """
+
+    def cost(parameters: Float[np.ndarray, " param"]) -> float:
+        centre, spread = parameters
+        if spread <= 0.0:
+            return np.inf
+        density = cut_lognormal_log_density(values, lower, centre, spread)
+        return -float(np.sum(density))
 
     return cost
 

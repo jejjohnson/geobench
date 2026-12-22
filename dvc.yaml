@@ -100,6 +100,8 @@ stages:
       argo_lost_salinity_v1: {record: argo_4901707}
       climate_indices_forecast_v1: {record: climate_indices}
       el_nino_and_global_temperature_v1: {record: climate_indices}
+      same_leak_from_position_v1: {record: permian_plumes}
+      large_leak_sizes_v1: {record: permian_plumes}
     do:
       cmd: python scripts/run_scenario.py ${key}
       deps:
@@ -262,6 +264,8 @@ stages:
       argo_lost_salinity_v1: {environment: default}
       climate_indices_forecast_v1: {environment: default}
       el_nino_and_global_temperature_v1: {environment: default}
+      same_leak_from_position_v1: {environment: default}
+      large_leak_sizes_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:

@@ -6,7 +6,7 @@ layer: domain
 part: scenario
 runner: plume_sizes
 sentence: how_big_are_the_large_leaks
-card: atm.ch4.sources
+card: atm.ch4.inventory
 parse: fit_the_tail
 realism: real_truth
 summary: The sizes of the large methane leaks of the Permian Basin in autumn 2019, fitted by a generalised Pareto distribution and by a lognormal, and read on three later campaigns.
@@ -19,7 +19,7 @@ later_campaigns: ["2020-07", "2021-07", "2021-08"]
 
 # Each source counts once, with its rate the first time it was seen. Below the threshold a
 # leak is often missed: 600 kg/h is what the 2019 flights are complete above, as another
-# survey of the basin found (Kunkel et al. 2023, https://pmc.ncbi.nlm.nih.gov/articles/PMC10448715/).
+# survey of the basin found (Kunkel et al. 2023, https://doi.org/10.1021/acs.est.3c00229).
 threshold_kg_per_h: 600
 # The share of the large leaks that are larger than this is compared as well.
 very_large_kg_per_h: 1800
@@ -76,5 +76,11 @@ variants:
     label: "fitted to ten of the leaks, the middle of 200 draws"
     leaks: 10
     # some of these fits should have no maximum at all
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: twenty_leaks
+    label: "fitted to twenty of the leaks, the middle of 200 draws"
+    leaks: 20
+    added_later: true
     expect: fail
     tests: principle/sampling_adequacy

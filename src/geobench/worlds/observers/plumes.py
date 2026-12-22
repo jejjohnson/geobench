@@ -1,4 +1,4 @@
-"""The methane plumes seen from aircraft, one row a plume, as Excel files publish them."""
+"""The methane plumes seen from aircraft, one row a plume, published as Excel files."""
 
 from __future__ import annotations
 
