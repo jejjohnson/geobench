@@ -1,0 +1,63 @@
+# A bench scenario for a series read so often that it can be treated as one signal: the
+# Kalman smoother against stepping the estimate's own rates of change. It says on which
+# records the second is as good, and on which it runs away. All numbers are illustrative.
+id: fast_thermistor_v1
+layer: domain
+part: scenario
+runner: fast_series
+sentence: smooth_a_fast_thermistor
+card: ocn.temperature.map
+parse: smooth
+realism: referee
+summary: Forty seconds of a noisy thermistor read 100 times a second, smoothed from reading to reading and as one unbroken signal.
+seed: 0
+
+# The temperature is a Gaussian series that forgets over the time scale; the noise is
+# independent from reading to reading.
+record:
+  mean_K: 285.0
+  spread_K: 0.05
+  time_scale_s: 5.0
+  noise_over_spread: 2.0
+  readings_per_s: 100
+  length_s: 40.0
+
+visible_to_solver: [thermistor_record]
+
+expected:
+  # Both gaps to the exact posterior: of the mean, in standard deviations, which changes
+  # with the draw of the noise, and of the variance, as a share of it, which does not. A
+  # fifth of a standard deviation moves the 90 % interval's coverage by under a hundredth.
+  mean_gap: 0.2
+  variance_gap: 0.05
+  # What stands for an estimate that ran away.
+  largest_gap: 1000.0
+
+variants:
+  - id: baseline
+    label: "100 readings a second, noise twice the spread"
+    expect: pass
+    tests: sentence/smooth_a_fast_thermistor
+  - id: as_one_signal
+    label: "the same, as one signal"
+    strategy: continuous_time_smoother
+    expect: pass
+    tests: precondition/near_continuous_record
+  # One reading now moves the estimate most of the way, so the readings are no signal.
+  - id: precise_readings_as_one_signal
+    label: "noise a tenth of the spread, as one signal"
+    strategy: continuous_time_smoother
+    record: {noise_over_spread: 0.1}
+    expect: fail
+    tests: precondition/near_continuous_record
+  - id: slow_readings_as_one_signal
+    label: "one reading a second, as one signal"
+    strategy: continuous_time_smoother
+    record: {readings_per_s: 1}
+    expect: fail
+    tests: precondition/near_continuous_record
+  - id: precise_readings
+    label: "noise a tenth of the spread"
+    record: {noise_over_spread: 0.1}
+    expect: pass
+    tests: strategy/kalman_smoother

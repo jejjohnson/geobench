@@ -12,6 +12,9 @@ stages:
       - geostrophic_currents_from_a_map_v1
       - sst_cloud_gaps_v1
       - sla_forecast_v1
+      - track_covariance_features_v1
+      - chaotic_trajectory_v1
+      - fast_thermistor_v1
     do:
       cmd: python scripts/run_scenario.py ${item}
       deps:
@@ -32,6 +35,7 @@ stages:
     foreach:
       - annual_emissions_from_overpasses_v1
       - heatwave_attribution_v1
+      - cell_count_path_v1
     do:
       cmd: pixi run -e libraries python scripts/run_scenario.py ${item}
       deps:

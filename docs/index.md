@@ -6,11 +6,11 @@ It is the gate between the methods GeoStack implements and what the GeoKnowledge
 
 ## What is here today
 
-- **Eleven scenarios** (methane plumes and columns, sea level maps, currents, cloud gaps, forecasts, heatwaves), each with a known truth and a few variants that say in advance whether the method should pass. All 39 variants behave as their scenario expects.
+- **Sixteen scenarios** (methane plumes and columns, sea level maps, currents, cloud gaps, forecasts, heatwaves, and four that put a new method to its rival), each with a known truth and a few variants that say in advance whether the method should pass. All 63 variants behave as their scenario expects.
 - **Four cost batches** that time 43 strategies of the knowledge base at the sizes its problems ask for.
 - **Every number pinned to a commit**: each scenario is a DVC stage that writes a committed metrics file, so one commit says which scenario, which knowledge base and which libraries made it.
 
-Every scenario still sits on the first rungs of realism: the truth comes from a simple referee or a random field, never yet from another model or from the real world.
+Every scenario but one still sits on the first rungs of realism: the truth comes from a simple referee or a random field. The one on the Florida Current withholds days from a real record.
 
 ## Where to go
 

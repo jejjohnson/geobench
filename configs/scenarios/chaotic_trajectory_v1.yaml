@@ -1,0 +1,92 @@
+# A bench scenario for a run of a chaotic model: stepping it, against solving for every
+# step at once by Newton's method. It keeps the windows on which the parallel method
+# converged and the ones on which it blew up, so that they need not be found again.
+id: chaotic_trajectory_v1
+layer: domain
+part: scenario
+runner: model_run
+sentence: truth_run_of_a_chaotic_model
+card: ocn.convection.forecast
+parse: step
+realism: referee
+summary: Lorenz's convection model stepped for eight time units, and the same run solved for all of its steps at once.
+
+run:
+  system: lorenz_convection
+  start: [-5.0, -6.0, 22.0]
+  length: 8.0
+  step: 0.005
+
+# When the parallel method stops, and the stride of the coarse run it may start from.
+newton:
+  tolerance: 1.0e-10
+  most_updates: 30
+  coarse_stride: 10
+
+visible_to_solver: [convection_start_state]
+
+expected:
+  relative_error: 0.001
+
+variants:
+  - id: baseline
+    label: "eight time units, stepped"
+    expect: pass
+    tests: sentence/truth_run_of_a_chaotic_model
+  # An error made early grows by about a thousand, so a scheme's own error is not enough.
+  - id: twice_the_step
+    label: "the same, in steps twice as long"
+    run: {step: 0.01}
+    expect: fail
+    tests: criterion/accuracy
+  # The method the sentence rejects because errors grow: does it really fail?
+  - id: all_at_once
+    label: "all steps at once, from the start state"
+    strategy: parallel_newton_integration
+    guess: start_state
+    expect: fail
+    tests: precondition/nearby_trajectories_converge
+  - id: all_at_once_from_a_coarse_run
+    label: "all steps at once, from a coarse run"
+    strategy: parallel_newton_integration
+    guess: coarse_run
+    expect: fail
+    tests: precondition/nearby_trajectories_converge
+  # A window about as long as the time an error takes to grow threefold.
+  - id: one_time_unit_at_once
+    label: "one time unit at once, from the start state"
+    strategy: parallel_newton_integration
+    guess: start_state
+    run: {length: 1.0}
+    expect: pass
+    tests: precondition/nearby_trajectories_converge
+  - id: two_time_units_at_once
+    label: "two time units at once, from the start state"
+    strategy: parallel_newton_integration
+    guess: start_state
+    run: {length: 2.0}
+    expect: fail
+    tests: precondition/nearby_trajectories_converge
+  - id: four_time_units_from_a_coarse_run
+    label: "four time units at once, from a coarse run"
+    strategy: parallel_newton_integration
+    guess: coarse_run
+    run: {length: 4.0}
+    expect: pass
+    tests: precondition/nearby_trajectories_converge
+  # An oscillator whose trajectories close in on one cycle: the case the method is for.
+  - id: settling_oscillator_from_a_coarse_run
+    label: "a settling oscillator, ten time units at once, from a coarse run"
+    strategy: parallel_newton_integration
+    guess: coarse_run
+    run: {system: van_der_pol, start: [0.0, 1.0], length: 10.0}
+    expect: pass
+    tests: precondition/nearby_trajectories_converge
+  # At the start state errors still grow, and a guess that stays there makes them.
+  - id: settling_oscillator
+    label: "the same, from the start state"
+    strategy: parallel_newton_integration
+    guess: start_state
+    run: {system: van_der_pol, start: [0.0, 1.0], length: 10.0}
+    expect: fail
+    tests: strategy/parallel_newton_integration

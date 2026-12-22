@@ -67,9 +67,14 @@ Across eight noise seeds the cross-sectional flux lands between −18 % and −6
 | [A month of temperature maps of a few modes under clouds, and the error of their fill](configs/scenarios/sst_cloud_gaps_v1.yaml) | ocean | 2 | NumPy |
 | [Maps of propagating, decaying modes, a year of ten-day hindcasts, and their verdict against persistence](configs/scenarios/sla_forecast_v1.yaml) | ocean | 3 | NumPy |
 | [Records of the hottest day a year from a known GEV that warms, and the interval for the probability ratio](configs/scenarios/heatwave_attribution_v1.yaml) | extremes | 2 | NumPyro |
+| [Days withheld from the Florida Current's cable record, and their fill](configs/scenarios/florida_current_gaps_v1.yaml) | ocean | 2 | NumPy |
+| [A covariance along a track, written with few features by three rules](configs/scenarios/track_covariance_features_v1.yaml) | ocean | 5 | NumPy |
+| [A chaotic convection model, stepped and solved for every step at once](configs/scenarios/chaotic_trajectory_v1.yaml) | ocean | 9 | NumPy |
+| [Daily cell counts from a hidden log concentration, drawn by two samplers](configs/scenarios/cell_count_path_v1.yaml) | ocean | 3 | NumPyro |
+| [A noisy thermistor read a hundred times a second, smoothed two ways](configs/scenarios/fast_thermistor_v1.yaml) | ocean | 5 | NumPy |
 
-All eleven sit at the first rungs of realism: a referee makes the truth, or (for the two mapping scenarios) a random field whose covariance the method is given exactly.
-Every one of the 39 variants behaves as its scenario expects, and `tests/kb/` fails if one stops doing so.
+All but the Florida Current record, which is a real one, sit at the first rungs of realism: a referee makes the truth, or (for the two mapping scenarios) a random field whose covariance the method is given exactly.
+Every one of the 63 variants behaves as its scenario expects, and `tests/kb/` fails if one stops doing so.
 The results, variant by variant, are on [the results page](docs/kb/results.md).
 
 Besides the scenarios, four cost batches time 43 strategies of the knowledge base at the sizes its clauses ask for ([`configs/costs/`](configs/costs/)), each in rounds minutes apart with the machine's arithmetic rate measured beside it, and GeoKnowledge fits the constants of its cost formulas to them.

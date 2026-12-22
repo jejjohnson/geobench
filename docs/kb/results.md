@@ -292,6 +292,125 @@ What the numbers say:
 - **The interval is only as good as the time scale.** Assumed ten times too long, the time scale hardly moves the estimate, and the interval holds 39 % of the days.
 - **The filter is not the smoother.** The smoother equals the Gaussian process given every reading; the filter equals one given only the past, and the scenario checks the two apart.
 
+## 13. Writing a covariance with few features
+
+Sections 13 to 16 put four methods from the papers of Särkkä's group to the rivals a problem would otherwise use.
+They are kept here, the losers too, so that nobody has to run the comparison again.
+
+A covariance along a 1600 km altimeter track is written as a product of 32 features a point, so that a long record can be mapped without its full matrix.
+Three rules choose the features: sine waves in a box (`hilbert_space_features`), evenly spaced frequencies (`midpoint_fourier_features`) and frequencies weighed by Bayesian quadrature (`bayesian_fourier_features`, Galvis-Florez et al., 2026).
+Each rule is searched for its best setting against the exact covariance, so none loses for its tuning.
+A variant passes when no element of the covariance is off by more than a thousandth of the variance.
+
+<!-- table: track_covariance_features_v1 features -->
+| Variant | Largest error | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- |
+| 16 length scales, 32 features | 3.0 × 10⁻⁶ | pass | pass | the sentence |
+| the same, weighed by Bayesian quadrature | 2.6 × 10⁻³ | fail | fail | criterion `accuracy` |
+| Bayesian quadrature with 64 features | 1.1 × 10⁻⁷ | pass | pass | criterion `accuracy` |
+| 64 length scales, 32 features | 1.7 × 10⁻¹ | fail | fail | criterion `accuracy` |
+| a Matérn-3/2 covariance, 64 features | 3.1 × 10⁻³ | fail | fail | criterion `accuracy` |
+<!-- end table -->
+
+The largest error of each rule, over the variance:
+
+<!-- table: track_covariance_features_v1 feature_errors -->
+| Strategy | 16 length scales, 32 features | 16 length scales, 64 features | 64 length scales, 32 features | a Matérn-3/2 covariance, 64 features |
+| --- | --- | --- | --- | --- |
+| `hilbert_space_features` | 3.0 × 10⁻⁶ | 3.4 × 10⁻¹⁵ | 1.7 × 10⁻¹ | 3.1 × 10⁻³ |
+| `midpoint_fourier_features` | 4.2 × 10⁻⁶ | 1.0 × 10⁻¹⁵ | 1.4 × 10⁻¹ | 2.4 × 10⁻³ |
+| `bayesian_fourier_features` | 2.6 × 10⁻³ | 1.1 × 10⁻⁷ | 3.2 × 10⁻¹ | 7.7 × 10⁻³ |
+<!-- end table -->
+
+What the numbers say:
+
+- **Bayesian quadrature is the least accurate of the three on every variant.** For a smooth covariance it is hundreds of times off the other two at 32 features; for a rough one (Matérn-3/2) two to three times.
+- **It works, with more features.** At 64 features it is far inside the tolerance. The other two are at round-off there.
+- **Its own error estimate is too small when it matters.** With 14 frequencies on a track of 16 length scales it states an error of 0.002 and makes one of 0.99: the variance it reports is the same at every separation, and does not see how fast the integrand turns.
+- **What decides is how many length scales the record has per feature.** Over 64 length scales no rule is of use with 32 features.
+- **Not tested:** frequencies that cannot be placed freely (fixed by an instrument, or by an earlier fit), where neither rival applies as it is.
+
+## 14. Running a chaotic model
+
+Lorenz's three-variable convection model is stepped for eight time units, the truth run of an assimilation test.
+Its rival solves for every step of the run at once by Newton's method, so that the work can be spread over time (`parallel_newton_integration`, Iacob et al., 2025).
+The truth is an eighth-order scheme run to round-off.
+A variant passes when the state at the end is within a thousandth of it, and the method converged.
+
+<!-- table: chaotic_trajectory_v1 runs -->
+| Variant | Error at the end | Corrections of the whole run | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| eight time units, stepped | 3.2 × 10⁻⁵ | stepped | pass | pass | the sentence |
+| the same, in steps twice as long | 1.4 × 10⁻³ | stepped | fail | fail | criterion `accuracy` |
+| all steps at once, from the start state | 2.4 × 10² | 2 | fail | fail | precondition `nearby_trajectories_converge` |
+| all steps at once, from a coarse run | 2.2 × 10⁷ | 4 | fail | fail | precondition `nearby_trajectories_converge` |
+| one time unit at once, from the start state | 1.6 × 10⁻⁷ | 10 | pass | pass | precondition `nearby_trajectories_converge` |
+| two time units at once, from the start state | 2.8 × 10⁴ | 7 | fail | fail | precondition `nearby_trajectories_converge` |
+| four time units at once, from a coarse run | 5.8 × 10⁻⁷ | 4 | pass | pass | precondition `nearby_trajectories_converge` |
+| a settling oscillator, ten time units at once, from a coarse run | 5.5 × 10⁻¹⁰ | 2 | pass | pass | precondition `nearby_trajectories_converge` |
+| the same, from the start state | 4.5 × 10¹ | 2 | fail | fail | strategy `parallel_newton_integration` |
+<!-- end table -->
+
+What the numbers say:
+
+- **Where it converges, it lands on the stepped run**, in two to ten corrections of the whole run here. It is no more accurate, and each correction costs several times a run, so it pays only with many processors.
+- **In a chaotic model the window decides.** One time unit converges and two do not; a guess from a run at ten times the step carries it to four, and not to eight.
+- **A model that settles still needs a fair guess.** The van der Pol oscillator converges from a coarse run and blows up from a guess that stays at the start state, where errors still grow.
+- **A chaotic run needs a shorter step than its scheme's order suggests.** Steps of 0.01 miss the thousandth at eight time units, because the early errors have grown about a thousandfold by then.
+
+## 15. Drawing a hidden bloom from cell counts
+
+The log concentration behind 500 daily cell counts is drawn by the no-U-turn sampler on the independent kicks that drive it (`hamiltonian_path_sampler`), and by an auxiliary Kalman sampler (`auxiliary_kalman_sampler`, Corenflos and Särkkä, 2023), which smooths a noisy copy of the last path and accepts or refuses the result.
+A variant passes when the 90 % interval holds between 85 % and 95 % of the days, over four records.
+
+<!-- table: cell_count_path_v1 paths -->
+| Variant | Days held | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- |
+| sampled through its kicks | 90 % | pass | pass | the sentence |
+| the auxiliary Kalman sampler | 90 % | pass | pass | strategy `auxiliary_kalman_sampler` |
+| a memory taken ten times too long | 22 % | fail | fail | precondition `prior_covariance_declared` |
+<!-- end table -->
+
+Both draw from the same posterior, so what separates them is the work: independent draws for a thousand passes through the series, forward or back, without the warm-up.
+
+<!-- table: cell_count_path_v1 draws -->
+| Strategy | Days | Draws per 1000 passes, median day | Worst day | Steps for one draw, median day |
+| --- | --- | --- | --- | --- |
+| `hamiltonian_path_sampler` | 500 | 10.2 | 5.81 | 49 |
+| `hamiltonian_path_sampler` | 2000 | 4.8 | 2.48 | 104 |
+| `auxiliary_kalman_sampler` | 500 | 7.3 | 0.82 | 45 |
+| `auxiliary_kalman_sampler` | 2000 | 2.2 | 0.17 | 149 |
+<!-- end table -->
+
+What the numbers say:
+
+- **The auxiliary sampler is right, and gives fewer independent draws for its work.** The gap is modest at the median day and large at the worst one, and grows with the length of the series.
+- **A pass is not a unit of time.** One of its passes is a Kalman filter, with matrix products at every step, against one product with a vector for a pass of the rival, so on one processor the gap in time is wider than in the table.
+- **The longer series costs both of them more steps a draw.**
+- **Not tested:** a graphics card, where both kinds of pass can be split over time, which is the case the auxiliary sampler was made for.
+
+## 16. Smoothing a fast thermistor
+
+Forty seconds of a noisy thermistor, read 100 times a second, are smoothed from reading to reading by the Kalman smoother, and as one unbroken signal by stepping the rates of change of the estimate and its variance forward and back (`continuous_time_smoother`, after Razavi et al., 2025).
+Both are held against the exact posterior from the dense covariance matrix.
+A variant passes when the estimate is within a fifth of a standard deviation of the exact one and its variance within 5 %.
+
+<!-- table: fast_thermistor_v1 smoothers -->
+| Variant | Gap of the estimate (standard deviations) | Gap of its variance (share) | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- |
+| 100 readings a second, noise twice the spread | 0.000 | 0.000 | pass | pass | the sentence |
+| the same, as one signal | 0.064 | 0.018 | pass | pass | precondition `near_continuous_record` |
+| noise a tenth of the spread, as one signal | ran away | ran away | fail | fail | precondition `near_continuous_record` |
+| one reading a second, as one signal | 0.250 | 0.146 | fail | fail | precondition `near_continuous_record` |
+| noise a tenth of the spread | 0.000 | 0.000 | pass | pass | strategy `kalman_smoother` |
+<!-- end table -->
+
+What the numbers say:
+
+- **The Kalman smoother is exact at any spacing**, and costs no more.
+- **As one signal the answer is close only when no single reading matters much**: readings a five-hundredth of the time scale apart, with noise twice the spread. With precise readings the stepping runs away, and with one reading a second its variance is off by 15 %.
+- **Not tested:** a model that is only written as a rate of change, nonlinear or driven by a signal, where the Kalman smoother does not apply as it is. That is where the continuous form may be worth its trouble.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.
