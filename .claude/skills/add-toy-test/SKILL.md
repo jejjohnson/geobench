@@ -30,14 +30,15 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 - `realism: real_truth`, the `record`, the way of holding out with several splits, and `expected` with the card's pass limits.
 - `variants`: the method as the baseline variant, and at least one with a broken assumption and `expect: fail`.
 - Commit the file locally before the first run, so that the history shows what was predicted.
-- Add the id with its record to `kb_scenario_records` in `dvc.yaml`.
+- Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro).
 
 `configs/scenarios/madrid_rain_tomorrow_v1.yaml` is the one to copy. `held_out_years.score_splits` turns the scores of each split into an outcome.
 
 ## 5. Run it and time it
 
 ```bash
-/usr/bin/time -v pixi run bench <scenario>      # run time and peak memory
+/usr/bin/time -v pixi run python scripts/run_scenario.py <scenario>               # run time and peak memory
+/usr/bin/time -v pixi run -e libraries python scripts/run_scenario.py <scenario>  # a plan from the libraries environment
 ```
 
 - Where a variant does the opposite of its prediction, find out why. If the code was wrong, fix it. If the prediction was, keep it in `predicted:`, set `expect:` to what happened, and give the reason in a comment.
