@@ -2,13 +2,13 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
 - name: osx-arm64
   virtual-packages:
-  - __unix=0
+  - __unix=0=0
   - __osx=13.0
   - __archspec=0=m1
 environments:
@@ -25037,7 +25037,7 @@ packages:
   - jaxtyping>=0.2
   - numpy>=1.26
   - scipy>=1.11
-  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@f1dd8bf87690a6452c3700fe3e45256945647b07
+  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@967a1c06569ce3dc336cbd1b8fec4310e3097f67
   requires_python: '>=3.12'
 - pypi: ./references/geoknowledge
   name: geoknowledge
