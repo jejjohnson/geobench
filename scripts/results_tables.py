@@ -85,6 +85,12 @@ def _score(value: float, shown: str, cut: float = float("inf")) -> str:
     return f"{digits} × 10{raised}"
 
 
+def _splits_won(metrics: dict, variant: dict) -> str:
+    prefix = f"{variant['id']}.skill_split_"
+    skills = [value for name, value in metrics.items() if name.startswith(prefix)]
+    return f"{sum(skill > 0.0 for skill in skills)} of {len(skills)}"
+
+
 def table(scenario: str, kind: str) -> str:
     """One table of the page, from a scenario's file and its metrics."""
     entry = yaml.safe_load((SCENARIOS / f"{scenario}.yaml").read_text())
@@ -382,6 +388,69 @@ def table(scenario: str, kind: str) -> str:
             "Steps for one draw, median day",
         ]
         return _table(header, rows)
+    if kind == "station":
+        # a prediction made before the first run, where the record showed otherwise
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.error']:.3f}",
+                f"{metrics[f'{v["id"]}.baseline_error']:.3f}",
+                f"{metrics[f'{v["id"]}.skill']:+.3f}",
+                _splits_won(metrics, v),
+                _outcome(metrics, v)[0],
+                v.get("predicted", v["expect"]),
+                _tests(v["tests"]),
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Score",
+            "Baseline",
+            "Skill",
+            "Decades won",
+            "Outcome",
+            "Predicted",
+            "Tests",
+        ]
+        return _table(header, rows)
+    if kind == "seasons":
+        parts = ["", *[f"_{season}" for season in entry["seasons"]]]
+        rows = [
+            [
+                v["label"],
+                *[_percent(metrics[f"{v['id']}.coverage{part}"]) for part in parts],
+            ]
+            for v in variants
+            if "each_season" not in v
+        ]
+        header = ["Variant", "All days", *[s.capitalize() for s in entry["seasons"]]]
+        return _table(header, rows)
+    if kind == "counts":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.fitted_chance"]),
+                _percent(metrics[f"{v['id']}.mean_chance"]),
+            ]
+            for v in variants
+        ]
+        first = variants[0]["id"]
+        rows.append(
+            [
+                "every hot day its own event",
+                _percent(metrics[f"{first}.fitted_chance_every_day"]),
+                _percent(metrics[f"{first}.mean_chance_every_day"]),
+            ]
+        )
+        rows.append(
+            [
+                "what happened",
+                _percent(metrics[f"{first}.fitted_share_reached"]),
+                _percent(metrics[f"{first}.share_reached"]),
+            ]
+        )
+        return _table(["Count", "Years fitted", "Years held out"], rows)
     raise ValueError(f"unknown table kind {kind!r}")
 
 

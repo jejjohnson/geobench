@@ -73,7 +73,12 @@ def test_written_files_read_back(tmp_path):
 
 def test_every_scenario_has_a_stage():
     stages = yaml.safe_load((REPOSITORY / "dvc.yaml").read_text())["stages"]
-    names = ("kb_scenario", "kb_scenario_libraries", "kb_scenario_records")
+    names = (
+        "kb_scenario",
+        "kb_scenario_libraries",
+        "kb_scenario_records",
+        "kb_scenario_records_libraries",
+    )
     listed = {scenario for name in names for scenario in stages[name]["foreach"]}
     assert listed == {path.stem for path in SCENARIOS.glob("*.yaml")}
 

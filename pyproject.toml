@@ -10,7 +10,7 @@ dependencies = [
     "scipy>=1.11",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
-    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@5c9c58f4f6da9c9ca605cb1f60a03a1a6e7b1a43",
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@f8c436e39d75589491f465b2592c373af3b70320",
 ]
 
 [build-system]
