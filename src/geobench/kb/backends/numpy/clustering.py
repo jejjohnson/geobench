@@ -108,6 +108,9 @@ def adjusted_rand_index(
     def joined(counts: Int[np.ndarray, " group"]) -> float:
         return float(np.sum(counts * (counts - 1) / 2))
 
+    if len(labels) < 2:
+        # no pair to agree on
+        return 1.0
     _, mine = np.unique(labels, return_inverse=True)
     _, theirs = np.unique(truth, return_inverse=True)
     both = np.unique(np.column_stack([mine, theirs]), axis=0, return_counts=True)[1]
@@ -123,8 +126,8 @@ def share_recovered(
 ) -> float:
     """The share of the true groups of two points or more that a grouping finds whole.
 
-    Such a group is found when its points share a label that no other point has. NaN when
-    there is no such group.
+    Such a group is found when its points share a label that no other point has.
+    NaN when there is no such group.
 
     Examples:
         >>> truth = np.array([0, 0, 1, 1, 2])

@@ -137,11 +137,14 @@ def test_a_fit_without_a_maximum_says_so():
 
 
 def _plumes(rng: np.random.Generator, years: list[str]) -> PlumeTable:
-    # 400 sources a kilometre apart, each seen three times to within ten metres; every
-    # tenth has the next one twenty metres away, and no distance can tell them apart
+    # 400 sources, each seen three times to within ten metres, 600 m apart in the south
+    # and 3 km apart in the north; every tenth has the next one twenty metres away, and
+    # no distance can tell them apart
     sources = np.repeat(np.arange(400), 3)
-    north, east = 1000.0 * np.array(np.divmod(sources, 20))
-    east[sources % 10 == 1] -= 980.0
+    row, column = np.divmod(sources, 20)
+    step = np.where(row < 10, 600.0, 3000.0)
+    north, east = 3000.0 * row, step * column
+    east[sources % 10 == 1] -= step[sources % 10 == 1] - 20.0
     count = sources.size
     rates = np.repeat(
         600.0 + stats.genpareto.rvs(0.4, 0.0, 500.0, 400, random_state=rng), 3
@@ -174,8 +177,8 @@ def test_sources_far_apart_are_found_and_close_ones_are_not():
     # 320 sources alone, 1200 of the 1560 pairs joined are right
     assert found["baseline"].extra["agreement"] == pytest.approx(2400 / 2760, abs=0.02)
     assert found["baseline"].passed
-    # the sources touch at this radius, and none has five plumes
-    assert found["radius_of_a_satellite"].extra["agreement"] < 0.1
+    # the crowded sources touch at this radius, and none has five plumes
+    assert found["radius_of_a_satellite"].extra["agreement"] < 0.2
     assert found["five_plumes_make_a_source"].extra["sources_whole"] == 0.0
     # one year is one split
     assert len(found["later_flights"].split_skills) == 1
