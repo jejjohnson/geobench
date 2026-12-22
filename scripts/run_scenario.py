@@ -282,12 +282,12 @@ def _run_float_salinity(knowledge_base: dict, scenario: dict) -> list:
 
 def _run_climate_forecast(knowledge_base: dict, scenario: dict) -> list:
     record = read_indices(RECORDS / scenario["record"])
-    return climate_indices.run_forecast(knowledge_base, scenario, record)
+    return climate_indices.run_index_forecast(knowledge_base, scenario, record)
 
 
 def _run_climate_response(knowledge_base: dict, scenario: dict) -> list:
     record = read_indices(RECORDS / scenario["record"])
-    return climate_indices.run_response(knowledge_base, scenario, record)
+    return climate_indices.run_index_response(knowledge_base, scenario, record)
 
 
 RUNNERS = {

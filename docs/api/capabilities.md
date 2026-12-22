@@ -417,8 +417,8 @@ The scenarios on the monthly climate indices: all of them forecast together by o
 
 | Name | Kind | What it does |
 |---|---|---|
-| `run_forecast` | function | Forecast every index from the months before each held-out period, and compare with each index left to itself. |
-| `run_response` | function | Estimate the global temperature of each held-out period from the months outside it, and compare with a straight line in time or with the scenario's own fit. |
+| `run_index_forecast` | function | Forecast every index from the months before each held-out period, and compare with each index left to itself. |
+| `run_index_response` | function | Estimate the global temperature of each held-out period from the months outside it, and compare with a straight line in time or with the scenario's own fit. |
 
 ## `geobench.kb.runners.covariance_features`
 

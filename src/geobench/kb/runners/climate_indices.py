@@ -62,7 +62,7 @@ def _hindcast(
     )
 
 
-def run_forecast(
+def run_index_forecast(
     knowledge_base: KnowledgeBase, scenario: Entry, record: MonthlyIndices
 ) -> list[Outcome]:
     """Forecast every index from the months before each held-out period, and compare
@@ -113,7 +113,7 @@ def _successive_correlation(misses: Series) -> float:
     return float(np.corrcoef(misses[:-1], misses[1:])[0, 1])
 
 
-def run_response(
+def run_index_response(
     knowledge_base: KnowledgeBase, scenario: Entry, record: MonthlyIndices
 ) -> list[Outcome]:
     """Estimate the global temperature of each held-out period from the months outside

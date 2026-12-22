@@ -97,7 +97,7 @@ def test_the_rule_wins_where_one_index_drives_another():
     knowledge_base = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
     scenario = knowledge_base["climate_indices_forecast_v1"]
     found = _by_variant(
-        climate_indices.run_forecast(knowledge_base, scenario, _record(values))
+        climate_indices.run_index_forecast(knowledge_base, scenario, _record(values))
     )
     assert found["pacific_decadal"].skill > 0.05
     assert found["baseline"].passed
@@ -118,7 +118,7 @@ def test_the_fit_finds_the_warming_and_the_delayed_response():
     knowledge_base = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
     scenario = knowledge_base["el_nino_and_global_temperature_v1"]
     found = _by_variant(
-        climate_indices.run_response(knowledge_base, scenario, _record(values))
+        climate_indices.run_index_response(knowledge_base, scenario, _record(values))
     )
     baseline = found["baseline"]
     assert baseline.passed
