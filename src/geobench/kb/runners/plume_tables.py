@@ -65,22 +65,21 @@ def _agreement(
     scenario: Entry,
     judged: str | None,
     groups: Sequence[Group],
-    scores: Sequence[Callable] = (clustering.adjusted_rand_index,),
+    whole: bool = False,
 ) -> Float[np.ndarray, " score"]:
-    # each score on the plumes judged, once every plume has been grouped, as the mean
-    # over the ways to group them
+    # the adjusted Rand index on the plumes judged, once every plume has been grouped,
+    # and the share of their sources found whole, as the mean over the ways to group them
     points = plumes.positions(scenario["centre_latitude"])
     kept = np.full(len(points), True)
     if judged is not None:
         kept = in_crowded_places(points, scenario) == (judged == "crowded")
-    found = [group(points)[kept] for group in groups]
-    truth = plumes.sources[kept]
-    return np.mean([[score(z, truth) for score in scores] for z in found], axis=0)
-
-
-def _disagreement(agreement: float) -> Float[np.ndarray, " 1"]:
-    # never quite nothing, so that two perfect groupings are a tie
-    return np.array([max(1.0 - agreement, 1e-9)])
+    scores = []
+    for group in groups:
+        labels, truth = group(points), plumes.sources
+        scores.append([clustering.adjusted_rand_index(labels[kept], truth[kept])])
+        if whole:
+            scores[-1].append(clustering.share_recovered(labels, truth, kept))
+    return np.mean(scores, axis=0)
 
 
 def _best(sizes: list[float], agreement: Callable[[float], np.ndarray]) -> float:
@@ -136,7 +135,6 @@ def run_grouping(
     """
     require_plan(knowledge_base, scenario, ("density_clustering",))
     starts = np.arange(scenario["grid_starts"]) / scenario["grid_starts"]
-    both = (clustering.adjusted_rand_index, clustering.share_recovered)
     outcomes = []
     for variant in scenario["variants"]:
         fewest = variant.get("min_neighbours", scenario["min_neighbours"])
@@ -166,11 +164,11 @@ def run_grouping(
             side = best_side(known)
             cells = [_by_cell(side, s) for s in starts]
             found.append(
-                _agreement(asked, scenario, judged, [_by_radius(radius, fewest)], both)
+                _agreement(asked, scenario, judged, [_by_radius(radius, fewest)], True)
             )
             if variant.get("rival") == "the_one_radius":
                 cells = [_by_radius(best_radius(known, None), fewest)]
-            rivals.append(_agreement(asked, scenario, judged, cells, both))
+            rivals.append(_agreement(asked, scenario, judged, cells, True))
             radii.append(radius)
             sides.append(side)
             points = asked.positions(scenario["centre_latitude"])
@@ -192,11 +190,13 @@ def run_grouping(
             "close_pairs_named_apart": float(np.sum(close)),
         }
         expected = scenario["expected"]
+        # never quite nothing, so that two perfect groupings are a tie
+        least = expected["least_score"]
         outcomes.append(
             score_splits(
                 variant,
-                [_disagreement(value) for value in agreements],
-                [_disagreement(value) for value in rival_agreements],
+                [np.array([max(1.0 - value, least)]) for value in agreements],
+                [np.array([max(1.0 - value, least)]) for value in rival_agreements],
                 passed=extra["agreement"] >= expected["agreement_at_least"],
                 skill_above=expected["skill_above"],
                 extra=extra,

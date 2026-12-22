@@ -5,7 +5,7 @@ groupings agree."""
 from __future__ import annotations
 
 import numpy as np
-from jaxtyping import Float, Int, Shaped
+from jaxtyping import Bool, Float, Int, Shaped
 from scipy import sparse, spatial
 
 
@@ -122,24 +122,28 @@ def adjusted_rand_index(
 
 
 def share_recovered(
-    labels: Shaped[np.ndarray, " element"], truth: Shaped[np.ndarray, " element"]
+    labels: Shaped[np.ndarray, " element"],
+    truth: Shaped[np.ndarray, " element"],
+    judged: Bool[np.ndarray, " element"],
 ) -> float:
     """The share of the true groups of two points or more that a grouping finds whole.
 
-    Such a group is found when its points share a label that no other point has.
-    NaN when there is no such group.
+    Such a group is found when its points share a label that no other point has, judged
+    or not. Only the groups with a point judged count; NaN when there is none.
 
     Examples:
         >>> truth = np.array([0, 0, 1, 1, 2])
-        >>> share_recovered(np.array([5, 5, 6, 7, 8]), truth)
+        >>> every = np.full(5, True)
+        >>> share_recovered(np.array([5, 5, 6, 7, 8]), truth, every)
         0.5
-        >>> share_recovered(np.array([5, 5, 6, 6, 6]), truth)
-        0.5
+        >>> # the last point spoils the second group, also when it is not judged itself
+        >>> share_recovered(np.array([5, 5, 6, 6, 6]), truth, truth == 1)
+        0.0
     """
     _, mine, size = np.unique(labels, return_inverse=True, return_counts=True)
     whole = [
         size[mine[members[0]]] == members.size and np.ptp(mine[members]) == 0
         for members in (np.flatnonzero(truth == name) for name in np.unique(truth))
-        if members.size > 1
+        if members.size > 1 and judged[members].any()
     ]
     return float(np.mean(whole)) if whole else np.nan

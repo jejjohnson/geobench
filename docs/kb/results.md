@@ -898,9 +898,9 @@ The truth here is the authors' own name for the source of each plume, and it is 
 | Variant | Agreement | The rival's | Sources found whole | By the rival | Radius (m) |
 | --- | --- | --- | --- | --- | --- |
 | one radius, against a grid | 0.96 | 0.90 | 92 % | 76 % | 100 to 125 |
-| the same groups, judged where sources are crowded | 0.96 | 0.88 | 90 % | 68 % | 100 to 125 |
-| the same groups, judged where they are sparse | 0.98 | 0.92 | 96 % | 82 % | 100 to 125 |
-| crowded places with a radius of their own, against the one radius | 0.96 | 0.96 | 87 % | 90 % | 100 to 125 |
+| the same groups, judged where sources are crowded | 0.96 | 0.88 | 88 % | 68 % | 100 to 125 |
+| the same groups, judged where they are sparse | 0.98 | 0.92 | 95 % | 81 % | 100 to 125 |
+| crowded places with a radius of their own, against the one radius | 0.96 | 0.96 | 86 % | 88 % | 100 to 125 |
 | a radius of 1,000 m, which suits a satellite | 0.63 | 0.90 | 56 % | 76 % | 1000 |
 | a source needs five plumes, and the others stay alone | 0.79 | 0.90 | 15 % | 76 % | 100 to 125 |
 | the flights of 2020 and of 2021, with the radius of 2019 | 0.98 | 0.92 | 95 % | 85 % | 125 |
@@ -908,7 +908,7 @@ The truth here is the authors' own name for the source of each plume, and it is 
 
 - **Linking by distance beats a grid**, in every quarter: of the sources seen more than once, it finds 92 % whole, and the grid 76 %. A grid cuts in two the sources on the edge of a cell, and joins neighbours in the middle of one.
 - **The radius carries over.** The 125 m chosen on 2019 does as well on the flights of 2020 and 2021.
-- **Crowded places are harder, but not by much**, against the prediction: 90 % of the sources whole, against 96 % in sparse ones. The claim that one radius cannot serve both was not confirmed. A radius chosen for crowded places alone is a tie, though it passes: the index gains 0.001, and fewer sources are found whole.
+- **Crowded places are harder, but not by much**, against the prediction: 88 % of the sources whole, against 95 % in sparse ones. The claim that one radius cannot serve both was not confirmed. A radius chosen for crowded places alone is a tie, though it passes: the index gains 0.001, and fewer sources are found whole.
 - **A test on these names cannot settle that claim**, because one distance looks to be part of how they were made. It takes a truth from the ground, such as a map of the well pads.
 - **The radius belongs to the instrument.** At 1,000 m, which suits a satellite, the method does worse than the grid.
 - **Asking for five plumes loses most sources**, since two thirds of them were seen once.

@@ -42,6 +42,8 @@ visible_to_solver: [plume_detections]
 expected:
   skill_above: 0.0
   agreement_at_least: 0.8
+  # a perfect grouping scores this, so that two of them are a tie
+  least_score: 1.0e-9
 
 variants:
   - id: baseline
