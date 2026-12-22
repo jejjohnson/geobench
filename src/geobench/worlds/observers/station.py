@@ -205,7 +205,8 @@ def read_network(
     Args:
         readings: The rows of every station that ``kept_rows`` kept, in one file.
         locations: The rows of the station list.
-        days_share: The share of the days a mean needs, or it is NaN.
+        days_share: The share of the days a mean needs, or it is NaN, as it is when a
+            calendar month has no reading.
         centre_latitude: Where the flat map has true distances   [degree].
         west_not_east: Stations whose longitude lost its minus sign in the list.
 
@@ -227,9 +228,11 @@ def read_network(
 
     def mean(name: str, element: str) -> float:
         by_month = months.get((name, element), [[]])
-        if sum(map(len, by_month)) < days_share * len(days):
+        enough = sum(map(len, by_month)) >= days_share * len(days)
+        # a month with no reading at all would tilt the mean, however many days are left
+        if not enough or not all(by_month):
             return np.nan
-        return float(np.mean([np.mean(month) for month in by_month if month]))
+        return float(np.mean([np.mean(month) for month in by_month]))
 
     places: Mapping[str, tuple[float, float, float]] = read_locations(locations)
     names = tuple(sorted(places))

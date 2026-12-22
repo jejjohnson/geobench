@@ -40,15 +40,17 @@ def network() -> station.StationNetwork:
 
 
 def test_a_network_is_read_as_the_mean_of_its_months(tmp_path):
-    # station A: 10 °C in January, 20 °C in February; B's longitude lost its sign
+    # station A: 10 °C up to June, 20 °C after; B's longitude lost its sign, and its
+    # rain was read on every day of the year but those of February
     rows = []
-    for day in range(59):
+    for day in range(365):
         date = datetime.date(2010, 1, 1) + datetime.timedelta(days=day)
-        value = 100 if date.month == 1 else 200
+        value = 100 if date.month <= 6 else 200
         rows.append(f"AAAAAAAAAAA,{date:%Y%m%d},TMAX,{value},,,E,")
         rows.append(f"BBBBBBBBBBB,{date:%Y%m%d},TMAX,150,,,E,")
         rows.append(f"AAAAAAAAAAA,{date:%Y%m%d},PRCP,20,,,E,")
-    rows.append("BBBBBBBBBBB,20100101,PRCP,20,,,E,")
+        if date.month != 2:
+            rows.append(f"BBBBBBBBBBB,{date:%Y%m%d},PRCP,20,,,E,")
     readings, places = tmp_path / "stations.csv", tmp_path / "list.txt"
     readings.write_text("\n".join(rows) + "\n")
     places.write_text(
@@ -69,7 +71,7 @@ def test_a_network_is_read_as_the_mean_of_its_months(tmp_path):
     assert read.highest.tolist() == [15.0, 15.0]
     assert read.heights.tolist() == [600.0, 10.0]
     assert read.positions[1, 0] == pytest.approx(read.positions[0, 0] / 3.0)
-    # one day of rain is too few for a yearly mean
+    # nine days in ten are there, and still a month is missing
     assert read.yearly_rain[0] == pytest.approx(2.0 * 365.25)
     assert np.isnan(read.yearly_rain[1])
 
