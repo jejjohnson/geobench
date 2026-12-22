@@ -45,6 +45,36 @@ stages:
             cache: false
       plots:
         - results/figures/kb/${item}.csv
+  # A real record a scenario reads, downloaded from its archive and checked against the
+  # sha256 its config pins.
+  record:
+    foreach:
+      - florida_current
+    do:
+      cmd: python scripts/fetch_record.py ${item}
+      deps:
+        - scripts/fetch_record.py
+        - configs/records/${item}.yaml
+      outs:
+        - data/raw/${item}
+  # The scenarios whose truth is a real record: the same script, with the record beside.
+  kb_scenario_records:
+    foreach:
+      florida_current_gaps_v1: {record: florida_current}
+    do:
+      cmd: python scripts/run_scenario.py ${key}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${key}.yaml
+        - data/raw/${item.record}
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/${key}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${key}.csv
   # The same scenarios with the GeoStack libraries running the steps they are linked
   # to (docs/design/bench_results.md), in the pixi environment `geostack`. Only the
   # runners with a GeoStack backend: the detection runner has none yet.

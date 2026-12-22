@@ -270,6 +270,28 @@ What the numbers say:
 - **When the location is linear in the warming, the interval holds the ratio.** It held it in 51 of 60 records, within two standard deviations of the 54 a 90 % interval should hold, and in the median record the estimated ratio is 2 % below the truth (a log error of −0.02).
 - **A cooler climate that was never observed is read off the fitted line.** When the record starts warm and the location rises faster as it warms, the fit draws a straight line through the warm years and extends it to the cooler climate; the median ratio comes out about four times the truth (a log error of +1.39) and the interval holds it in 60 % of the records.
 
+## 12. Filling a gap in the Florida Current record
+
+The first scenario on a real record: the daily transport of the Florida Current from the seabed cable at 27°N, 1982 to 2022, from NOAA's archive (made freely available by NOAA's Western Boundary Time Series project).
+A tenth of the measured days is withheld in blocks of ten, and the plan (a Kalman smoother with an exponential covariance, fitted to the days left) fills them.
+The truth is the cable's own reading on those days, so its error is in the score; the rung is `real_truth`, but the withheld days come from the same instrument.
+A variant passes when it beats a straight line across the gap, its 90 % interval holds between 85 % and 95 % of the withheld days, and it equals a dense Gaussian process with the same kernel; these limits were written before the data were opened.
+
+<!-- table: florida_current_gaps_v1 series -->
+| Variant | Error (Sv) | Straight line (Sv) | Skill over the line | Days held by the 90 % interval | Outcome | Expected | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| covariance fitted to the visible days | 2.03 | 2.07 | +0.036 | 89 % | pass | pass | the sentence |
+| time scale assumed ten times too long | 2.07 | 2.07 | +0.001 | 39 % | fail | fail | precondition `prior_covariance_declared` |
+<!-- end table -->
+
+What the numbers say:
+
+- **The smoother is right, and here it is barely better than a straight line.** Its error is 2 % smaller. Across a short gap both draw nearly the same curve: the fitted covariance forgets with a time scale of 14 days, and most of the gaps last ten (a few, where two blocks meet, last twenty).
+- **The fit finds no reading noise.** The cable's daily means are already filtered, and the noise variance ends at the lowest value the scenario allows.
+- **What it adds is the interval.** The straight line says nothing of its error; the smoother's 90 % interval holds 89 % of the withheld days.
+- **The interval is only as good as the time scale.** Assumed ten times too long, the time scale hardly moves the estimate, and the interval holds 39 % of the days.
+- **The filter is not the smoother.** The smoother equals the Gaussian process given every reading; the filter equals one given only the past, and the scenario checks the two apart.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

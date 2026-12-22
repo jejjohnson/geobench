@@ -28,7 +28,9 @@ from geobench.kb.runners import (
     mapping,
     methane_flux,
     plume_detection,
+    series_gaps,
 )
+from geobench.worlds.observers.cable import read_cable_transport
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -36,6 +38,7 @@ KNOWLEDGE_BASE = REPOSITORY / "references" / "geoknowledge" / "kb"
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
 PLOTS = REPOSITORY / "results" / "figures" / "kb"
+RECORDS = REPOSITORY / "data" / "raw"
 
 app = cyclopts.App(help="Run one scenario of the bench and write its results.")
 
@@ -140,6 +143,13 @@ def _measure_gaps(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
     return metrics, rows
 
 
+def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
+    # a real record, which the stage record@<record> downloads
+    folder = RECORDS / scenario["record"]
+    days, values = read_cable_transport(sorted(folder.iterdir()))
+    return series_gaps.run_scenario(knowledge_base, scenario, days, values)
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -151,6 +161,7 @@ RUNNERS = {
     "gap_filling": gap_filling.run_scenario,
     "forecast": forecast.run_scenario,
     "attribution": attribution.run_scenario,
+    "series_gaps": _run_series_gaps,
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -172,6 +183,9 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
     elif entry["runner"] == "attribution":
         prefix = "measure.gev_probability_ratio"
         metrics = record.summary_metrics(f"{prefix}.log_error", baseline.errors)
+    elif entry["runner"] == "series_gaps":
+        prefix = "measure.kalman_smoother"
+        metrics = {f"{prefix}.skill.{o.variant}": o.skill for o in outcomes}
     else:
         return {}
     metrics[f"{prefix}.coverage"] = baseline.coverage
