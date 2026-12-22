@@ -51,6 +51,8 @@ The table of what to use instead of the usual hand-written code is in [`.claude/
 
 ## Recipes
 
+A method or a claim is tried on tiny real data before anything large is built on it: the protocol is [`docs/toy/protocol.md`](docs/toy/protocol.md), and its recipe is `add-toy-test`.
+
 The step-by-step recipes for the common jobs are the skills in `.claude/skills/<name>/SKILL.md`, plain Markdown that any agent can follow; the read-only reviewers are in `.claude/agents/`. The maintainer's personal skills ([jejagents](https://github.com/jejjohnson/jejagents)) carry the house style in full; where one disagrees with a rule here, the rule wins.
 
 ## Working in the repo

@@ -1,0 +1,104 @@
+---
+title: "Tiny real datasets, and what to test on them"
+short_title: "Toy datasets"
+label: "toy-candidates"
+date: "2026-12-22"
+---
+
+8 real datasets under 50 MB, and 21 [toy tests](#design-toy-tests) that share them.
+We load a dataset once and run all of its tests.
+The choices, rivals, scores and splits are proposals until a test has run.
+
+## The map: shape of the data against number of variables
+
+| Shape | One variable | Several variables |
+| --- | --- | --- |
+| **Time series**: one place, many days | Florida Current transport; Madrid Retiro station (tests 1, 2, 3, 5) | Climate indices and global temperature; Madrid Retiro station (tests 4, 11, 12) |
+| **Spatial field**: one moment, many places | Spanish station network (tests 8, 9) | Spanish station network (test 10) |
+| **Space and time**: a map for every day | Small SST box (tests 13, 14) | Small SSH and SST box, with drifters (tests 15, 16, 17) |
+| **Profile**: one column, many depths | One Argo float, 4901707 (test 18) | One Argo float, 4901707 (test 19) |
+| **Events**: when, how many, how big | Madrid Retiro station (tests 6, 7) | Permian methane sources (tests 20, 21) |
+
+## The datasets
+
+| Dataset | What it holds | Size | Access | Look out for |
+| --- | --- | --- | --- | --- |
+| [Florida Current transport](https://www.aoml.noaa.gov/phod/floridacurrent/data_access.php) | Water carried north past Florida each day, in millions of m³/s, from a seabed cable | 0.6 MB for all 40 yearly files | NOAA, no account. Free, acknowledge NOAA | 1999 has no data. From 2008 a flag marks days filled in by pressure gauges instead of the cable: keep them out of the score. |
+| [Madrid Retiro station](https://registry.opendata.aws/noaa-ghcn/) | Daily highest and lowest temperature and rain, 1920 to now | 0.5 MB | GHCN-Daily on AWS, no account | 38,778 good daily highs and 102 nearly full years. Drop values that carry a quality flag. |
+| [Spanish station network](https://registry.opendata.aws/noaa-ghcn/) | The same variables at 206 stations | 35 MB for 149 stations, 2010 to 2019 | GHCN-Daily on AWS, no account | 148 stations on the mainland, the Balearics and the north African coast are at least 90% full for 2010–2019, not the 300 we first guessed. AEMET has more, but needs a key. Two traps: 77 of them crowd into the north-east, around Catalonia, and six on the south-east coast (Valencia, Alicante, Castellón, San Javier) have the wrong sign on their longitude, which puts them in the sea. |
+| [Climate indices and global temperature](https://psl.noaa.gov/data/climateindices/list/) | Niño 3.4, NAO, AO, PDO and the global mean temperature, monthly | under 0.05 MB | Text at NOAA PSL, no account | All start by 1950. In these copies the PDO stops in August 2025 and the global mean in July 2026, so cut them all to the shared months. |
+| [Small SST box](https://registry.opendata.aws/noaa-cdr-oceanic/) | Daily sea surface temperature in the Gulf Stream, 33–43°N, 55–65°W, 40 × 40 cells | 1.2 MB a year | NOAA OISST on AWS, no account | Already a gap-free map made by interpolation. It is a stand-in for the real ocean, and smoother than it. |
+| [Small SSH and SST box, with drifters](https://data.marine.copernicus.eu/) | The same box with sea surface height added, and the drifting buoys that crossed it | about 1.2 MB a year per variable, by arithmetic | Copernicus Marine, free account; geotoolz has a reader. Drifters from NOAA, no account | The height map is interpolated too, and its long-term mean was built with drifters. Score the changes, not the mean. **Not opened yet.** |
+| [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles, of which 84 have enough good readings of both variables, about 1,000 levels each. |
+| [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
+
+## The tests
+
+The claim is shortened from the entry of the knowledge base that is named beside it. "Leads to" names the steps of the [Spain](#toy-spain), [methane](#toy-methane) and [ocean](#toy-ocean) walkthroughs that build on it. A test marked "run" has its numbers on [the results page](../kb/results.md).
+
+### Florida Current transport
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **1. Fill the hidden days** (`kalman_smoother`) | The interval is only as good as the covariance fitted to the readings. Across a short gap the estimate is close to a straight line. | Hide days, fill them with a Kalman filter, then check it against a Gaussian process with the matching kernel. The two should agree. | a straight line across the gap | error on the hidden days | the hidden days | Spain 5 and 19 | run |
+| **2. Forecast ten days** (`exponential_smoothing`) | It lags any trend by the length of its memory. | Predict the transport 1 to 10 days ahead. | tomorrow equals today | skill over the baseline | the last five years | Ocean 1 and 6 | to do |
+
+### Madrid Retiro station
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **3. Promise 90%, deliver 90%?** (`split_conformal_interval`) | The promise holds on average over all days, not for each kind of day, and only if new days resemble old ones. | Put a 90% interval around a simple forecast of tomorrow's high. | a bell curve fitted to past errors | share of days inside, by season | four periods in turn: 1986–95, 1996–2005, 2006–15, 2016–24 | Methane 9 | run |
+| **4. Rain tomorrow, yes or no** (`logistic_regression`, `binned_detection_fraction`) | The S shape is assumed, and the fit is poor at the two ends, where few cases sit. | Predict rain from today's gap between high and low temperature. | how often it rains in that month | Brier score | four periods in turn: 1986–95, 1996–2005, 2006–15, 2016–24 | Ocean 18 | run |
+| **5. Does a small network beat a line?** (`multilayer_perceptron_regression`) | An input unlike the training data gets an answer with no warning. | Predict tomorrow's high from the last seven days. | linear regression on the same seven days | squared error, over four random starts | four periods in turn: 1986–95, 1996–2005, 2006–15, 2016–24 | every learned method | run |
+| **6. The hottest day of the year** (`maximum_likelihood`) | L-moments has no place for a covariate: every year is a draw from one distribution. | Fit yearly maxima, letting the distribution shift with global temperature (yearly means from the Indicators of Global Climate Change). | one fixed distribution, fitted with L-moments | CRPS, in °C | four periods in turn: 1986–95, 1996–2005, 2006–15, 2016–24 | Spain 10 and 11 | run |
+| **7. Count the hot spells** (`runs_declustering`, `gpd_poisson_return_period`) | A longer gap between spells leaves fewer, more independent peaks. A threshold set too low breaks the method, too high starves it. | Group hot days into spells, then predict how often a year reaches a level. | treat every hot day as its own event | Brier score of reaching three levels | four periods in turn: 1986–95, 1996–2005, 2006–15, 2016–24 | Spain 15 | run |
+
+### Spanish station network
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **8. Map the mean daytime high** (`empirical_variogram`, `optimal_interpolation`) | Distance weighting can never show a peak that no station hit. | Remove the effect of height, then interpolate what is left. This is kriging, under its geoknowledge name. | distance weighting | RMSE | whole blocks of stations | Spain 6 | to do |
+| **9. Which test split lies?** (`blocked_cross_validation`) | Where gaps come in large shapes, a random split gives an error that is far too small. | Let each split estimate the error of test 8's map, then look at a region neither one has seen. | the random split | claimed error minus true error | one whole region | every map on every path | to do |
+| **10. Map rain with help from temperature** (`gaussian_process_regression`) | The kernel decides how smooth the answer may be, and the inputs are taken as exact. | Predict yearly rain from position, height and mean temperature at the 144 stations that have both. | linear regression on the same inputs | CRPS | whole blocks of stations | Spain 7 | to do |
+
+### Climate indices and global temperature
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **11. Forecast the indices together** (`linear_inverse_model`) | The future is linear in a few patterns, and the rest is noise. | Fit one linear equation that carries all the indices three months ahead. This is the linear ODE of the first list. | each index stays where it is | skill over the baseline | the last 15 years | Spain 3 | to do |
+| **12. What moves global temperature?** (`ordinary_least_squares`) | Every observation is trusted equally, so one outlier pulls the fit. | Explain the monthly global mean with a trend and a lagged Niño 3.4, with and without the years after the 1991 Pinatubo eruption. | the trend alone | RMSE | the last 10 years | Spain 4 and 14 | to do |
+
+### Small SST box
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **13. See under a cloud** (`eof_reconstruction`) | A few patterns hold most of the variation, so small features are smoothed away. | Cut cloud-shaped holes in the maps and refill them. | a straight line in time at each cell | RMSE inside the holes | the holes | Ocean 7 and 10 | to do |
+| **14. Forecast the map ten days** (`principal_components`, `dynamic_mode_decomposition`) | A front that moves is smeared over many patterns. | Compress the maps to a few patterns, give each one a rhythm, and run them forward. | the map stays as it is | skill over the baseline | the last of five years | Ocean 22 | to do |
+
+### Small SSH and SST box, with drifters
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **15. Turn height into currents** (`f_plane_geostrophy`) | It leaves out the wind-driven flow and anything faster than a few days. | Compute the current from the slope of the sea surface and compare it with drifting buoys. | the mean current of the box | RMSE of the current's changes about its mean | the drifters | Ocean 19 | to do |
+| **16. Let currents carry the temperature** (`semi_lagrangian_advection`) | Each interpolation smooths, so many small steps blur more than a few large ones. | Move the temperature map with the currents for three days. | the map stays as it is | RMSE | four months, one per season | Ocean 21 | to do |
+| **17. Does temperature help fill height?** (`eof_reconstruction`) | The number of patterns is only as good as the values held out to choose it. | Fill holes in the height maps, once alone and once stacked with temperature. | the same method, height alone | RMSE inside the holes | the holes | Ocean 11 | to do |
+
+### One Argo float, 4901707
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **18. Refill the missing depths** (`cubic_spline_interpolation`) | It overshoots near a jump. | Keep one reading in twenty and rebuild the rest of each temperature profile. | a straight line between readings | RMSE, inside and outside the thermocline | the readings left out | Ocean 14 | to do |
+| **19. Salinity from temperature** (`gaussian_process_regression`) | Exact training grows with the cube of the number of samples. | Predict salinity from temperature and depth, on a few hundred readings and then on more. | a polynomial in temperature and depth | RMSE | the last third of the profiles | Ocean 14 | to do |
+
+### Permian methane sources
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **20. How big are the leaks?** (`maximum_likelihood`) | For a heavy-tailed family the best fit may not exist. | Fit the sizes of the 2019 sources with a heavy-tailed distribution. | a lognormal | log score | the 2020–21 Permian flights | Methane 18 | to do |
+| **21. Which plumes are the same leak?** (`density_clustering`) | One radius serves the whole set, so groups of different density cannot both be found. | Group the 3,067 plumes by position alone, then compare with the authors' own source names. | round each position to a fixed grid cell | adjusted Rand index against the source names | the eastern half of the basin, after tuning the radius on the western half | Methane 11 | to do |
+
+## What these cannot test yet
+
+- **Methods the knowledge base has no entry for** (autoregressive models, geographically weighted regression, kriging of two variables together): there is no claim to test until someone writes the entry.
+- **"Seen k times in n looks"** (`persistence_weighted_mean`): it needs the flights that saw nothing, and the Permian table lists plumes only.
+- **Methods that real data would not help** (sorting, hashing, joins, caching, changes of coordinates, numerical schemes): their right answer can be computed, so a unit test is faster and stricter.
