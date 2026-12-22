@@ -524,6 +524,95 @@ What the numbers say:
 - **As one signal the answer is close only when no single reading matters much**: readings a five-hundredth of the time scale apart, with noise twice the spread. With precise readings the stepping runs away, and with one reading a second its variance is off by 15 %.
 - **Not tested:** a model that is only written as a rate of change, nonlinear or driven by a signal, where the Kalman smoother does not apply as it is. That is where the continuous form may be worth its trouble.
 
+## 18. A network of stations: Spain
+
+Three questions on one real record: the mean daytime high and the mean yearly rain of 2010 to 2019 at 149 stations of Spain (GHCN-Daily, [Menne et al. 2012](https://doi.org/10.7289/V5D21VHZ)); 145 of them have enough days of rain.
+The rung is `real_truth`: the truth is what the held-out stations read.
+
+Half the stations stand in Catalonia.
+So the country is cut into squares of 200 km, each square is estimated from the stations outside it, and a square counts once in a score however many stations it has.
+"Skill" is 1 − score / baseline score, and "Parts won" counts the squares, regions or random draws in which it was above 0.
+Where a grid of squares starts is arbitrary, and the scores move with it, so each test is done four times with the grid moved by half a square. The parts of different grids overlap, and are not independent.
+The limits and the predictions were written before any score was seen. The four grids, the map's baseline of twelve nearest stations, and the averaging of the rain test's random split over five draws were added after a first run.
+
+### A map of the mean daytime high
+
+A straight line in height is fitted to the stations that are left, and what it does not explain is interpolated: by optimal interpolation (kriging), its covariance read from the stations' semivariance, and in the baseline by weights of one over the squared distance.
+The score is the squared error (°C²).
+
+<!-- table: spain_mean_high_map_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| covariance read from the semivariance | 1.291 | 2.825 | +0.543 | 65 of 95 | pass | pass | the sentence |
+| the same, at the tenth of the stations farthest from the line in height | 1.703 | 7.863 | +0.783 | 33 of 35 | pass | pass | strategy `inverse_distance_weighting` |
+| a length scale ten times too short | 3.008 | 2.825 | -0.065 | 48 of 95 | fail | fail | precondition `prior_covariance_declared` |
+| the effect of height left in the temperatures | 13.289 | 2.825 | -3.703 | 22 of 95 | fail | fail | strategy `empirical_variogram` |
+| the baseline kept to its twelve nearest stations | 1.291 | 1.948 | +0.338 | 68 of 95 | pass | pass | strategy `inverse_distance_weighting` |
+| the semivariance against a covariance fitted by maximum likelihood | 1.291 | 1.307 | +0.012 | 38 of 95 | pass | pass | the sentence |
+<!-- end table -->
+
+- **Kriging is worth it here.** Its error is 1.1 °C against 1.7 °C for distance weights, and against 1.4 °C when those keep to their twelve nearest stations.
+- **It gains most where the baseline cannot follow**: at the fifteen stations farthest from the line in height, 1.3 °C against 2.8 °C.
+- **The covariance matters.** With a length scale ten times too short the advantage is gone. With the effect of height left in, the semivariance describes the mountains, and the error is 3.6 °C.
+- **Reading the covariance off the semivariance is as good as maximum likelihood** for this map.
+
+### Which way of holding stations out tells the truth
+
+A region of 400 km is hidden, the map's error there is claimed from the stations left, and the region then gives the error made. A region needs five stations to be asked about, and the squares held out inside a claim do not.
+The score is the distance between the claim and the error made (°C), and the baseline claims it from random tenths of the stations.
+A variant passes when it beats the random tenths, and its claim over all the regions, as a root mean square, is within a fifth of the error made.
+
+<!-- table: spain_error_on_unseen_regions_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| squares of 200 km | 0.475 | 0.501 | +0.052 | 13 of 27 | fail | pass | the sentence |
+| squares of 400 km, as large as the region asked about | 0.497 | 0.501 | +0.008 | 15 of 27 | pass | pass | strategy `blocked_cross_validation` |
+| squares of 25 km, smaller than the reach of the correlation | 0.478 | 0.501 | +0.045 | 22 of 27 | fail | fail | strategy `blocked_cross_validation` |
+<!-- end table -->
+
+<!-- table: spain_error_on_unseen_regions_v1 claims -->
+| Held out | Error claimed (°C) | Error made (°C) | Difference |
+| --- | --- | --- | --- |
+| random stations | 1.02 | 1.56 | −34.5 % |
+| squares of 200 km | 1.16 | 1.56 | −25.6 % |
+| squares of 400 km, as large as the region asked about | 1.54 | 1.56 | −0.9 % |
+| squares of 25 km, smaller than the reach of the correlation | 1.06 | 1.56 | −31.8 % |
+<!-- end table -->
+
+- **A random split claims an error a third too small.** A station held out at random keeps its neighbours, which the middle of an empty region does not have.
+- **The larger the squares, the larger the claim.** At 25 km they are hardly better than random stations, and at 200 km the claim is still a quarter too small, against the prediction. Squares as large as the region asked about are right over all the regions.
+- **Right on average is not right each time.** For a single region every split misses by about 0.5 °C, the largest squares as much as random stations, because regions differ. The split says what error to expect of such regions, not which one this region will have.
+
+### Yearly rain where there is no gauge
+
+The logarithm of the yearly rain from position, height and the mean daytime high, by a Gaussian process with a squared-exponential kernel, and by a straight line in the same four numbers.
+The score is the CRPS (mm), against a mean of about 700 mm a year.
+
+<!-- table: spain_yearly_rain_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a Gaussian process, against a straight line in the same inputs | 113.977 | 140.026 | +0.186 | 55 of 92 | pass | pass | the sentence |
+| the same, judged on its 90 % interval as well | 113.977 | 140.026 | +0.186 | 55 of 92 | pass | fail | principle `sampling_adequacy` |
+| judged on its interval, random stations held out | 79.543 | 110.365 | +0.279 | 5 of 5 | pass | pass | principle `sampling_adequacy` |
+| against the same process without the temperature | 113.977 | 120.149 | +0.051 | 54 of 92 | pass | pass | the sentence |
+| a length scale a fifth of the fitted one | 211.239 | 140.026 | -0.509 | 21 of 92 | fail | fail | strategy `gaussian_process_regression` |
+<!-- end table -->
+
+<!-- table: spain_yearly_rain_v1 coverage -->
+| Variant | Interval held | The baseline's held | Standard deviation of the logarithm |
+| --- | --- | --- | --- |
+| a Gaussian process, against a straight line in the same inputs | 87 % | 77 % | 0.25 |
+| the same, judged on its 90 % interval as well | 87 % | 77 % | 0.25 |
+| judged on its interval, random stations held out | 86 % | 89 % | 0.17 |
+| against the same process without the temperature | 87 % | 85 % | 0.25 |
+| a length scale a fifth of the fitted one | 89 % | 77 % | 0.46 |
+<!-- end table -->
+
+- **The process beats the line by 19 %** in squares it had no station in, and by 28 % when random stations are held out, which is the kinder question. Both have the temperature read at the held-out station, which a place without a thermometer would not.
+- **Its 90 % interval holds 87 % away from the stations and 86 % beside them**, against the prediction that it would fail away from them: it is 40 % wider there, in the logarithm of the rain. The line's holds 77 % there.
+- **The temperature helps a little**, 5 %, once position and height are known.
+- **A length scale five times too short costs more than a wrong shape**: the process forgets its neighbours and does worse than the line.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

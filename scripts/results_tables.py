@@ -388,7 +388,7 @@ def table(scenario: str, kind: str) -> str:
             "Steps for one draw, median day",
         ]
         return _table(header, rows)
-    if kind == "station":
+    if kind in ("station", "network"):
         # a prediction made before the first run, where the record showed otherwise
         rows = [
             [
@@ -408,10 +408,38 @@ def table(scenario: str, kind: str) -> str:
             "Score",
             "Baseline",
             "Skill",
-            "Decades won",
+            "Decades won" if kind == "station" else "Parts won",
             "Outcome",
             "Predicted",
             "Tests",
+        ]
+        return _table(header, rows)
+    if kind == "claims":
+        first = f"{variants[0]['id']}."
+        truth = metrics[first + "truth"]
+        claims = [("random stations", metrics[first + "random_claim"])]
+        claims += [(v["label"], metrics[f"{v['id']}.claim"]) for v in variants]
+        rows = [
+            [label, f"{claim:.2f}", f"{truth:.2f}", _percent(claim / truth - 1.0, True)]
+            for label, claim in claims
+        ]
+        header = ["Held out", "Error claimed (°C)", "Error made (°C)", "Difference"]
+        return _table(header, rows)
+    if kind == "coverage":
+        rows = [
+            [
+                v["label"],
+                _percent(metrics[f"{v['id']}.coverage"]),
+                _percent(metrics[f"{v['id']}.baseline_coverage"]),
+                f"{metrics[f'{v["id"]}.log_deviation']:.2f}",
+            ]
+            for v in variants
+        ]
+        header = [
+            "Variant",
+            "Interval held",
+            "The baseline's held",
+            "Standard deviation of the logarithm",
         ]
         return _table(header, rows)
     if kind == "seasons":

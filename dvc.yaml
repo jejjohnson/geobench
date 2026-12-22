@@ -55,6 +55,7 @@ stages:
     foreach:
       - florida_current
       - madrid_retiro
+      - spanish_network
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
@@ -71,6 +72,9 @@ stages:
       madrid_rain_tomorrow_v1: {record: madrid_retiro}
       madrid_hottest_day_v1: {record: madrid_retiro}
       madrid_hot_years_v1: {record: madrid_retiro}
+      spain_mean_high_map_v1: {record: spanish_network}
+      spain_error_on_unseen_regions_v1: {record: spanish_network}
+      spain_yearly_rain_v1: {record: spanish_network}
     do:
       cmd: python scripts/run_scenario.py ${key}
       deps:

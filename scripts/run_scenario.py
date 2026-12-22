@@ -35,11 +35,14 @@ from geobench.kb.runners import (
     next_day,
     plume_detection,
     series_gaps,
+    station_maps,
 )
 from geobench.worlds.observers.cable import read_cable_transport
 from geobench.worlds.observers.station import (
+    StationNetwork,
     StationRecord,
     read_global_temperature,
+    read_network,
     read_station,
 )
 
@@ -223,6 +226,25 @@ def _run_station_hot_years(knowledge_base: dict, scenario: dict) -> list:
     return hot_extremes.run_hot_years(knowledge_base, scenario, _station(scenario))
 
 
+def _network(scenario: dict) -> StationNetwork:
+    folder = RECORDS / scenario["record"]
+    return read_network(
+        folder / "stations.csv", folder / "ghcnd-stations.txt", **scenario["network"]
+    )
+
+
+def _run_network_map(knowledge_base: dict, scenario: dict) -> list:
+    return station_maps.run_map(knowledge_base, scenario, _network(scenario))
+
+
+def _run_network_split(knowledge_base: dict, scenario: dict) -> list:
+    return station_maps.run_split(knowledge_base, scenario, _network(scenario))
+
+
+def _run_network_rain(knowledge_base: dict, scenario: dict) -> list:
+    return station_maps.run_yearly_rain(knowledge_base, scenario, _network(scenario))
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -244,13 +266,19 @@ RUNNERS = {
     "station_network": _run_station_network,
     "station_hottest_day": _run_station_hottest_day,
     "station_hot_years": _run_station_hot_years,
+    "network_map": _run_network_map,
+    "network_split": _run_network_split,
+    "network_rain": _run_network_rain,
 }
-# The strategy each station scenario measures; the rain scenario names one per variant.
+# The strategy each station scenario measures, unless a variant names its own.
 STATION_STRATEGIES = {
     "station_interval": "split_conformal_interval",
     "station_network": "multilayer_perceptron_regression",
     "station_hottest_day": "maximum_likelihood",
     "station_hot_years": "runs_declustering",
+    "network_map": "optimal_interpolation",
+    "network_split": "blocked_cross_validation",
+    "network_rain": "gaussian_process_regression",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -267,7 +295,7 @@ MEASURES = {
 def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
     metrics = {}
     for variant, outcome in zip(entry["variants"], outcomes, strict=True):
-        strategy = STATION_STRATEGIES.get(entry["runner"]) or variant["strategy"]
+        strategy = variant.get("strategy") or STATION_STRATEGIES[entry["runner"]]
         metrics[f"measure.{strategy}.skill.{outcome.variant}"] = outcome.skill
     if "interval" in entry["expected"]:
         prefix = f"measure.{STATION_STRATEGIES[entry['runner']]}"
@@ -291,7 +319,7 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
             f"measure.{o.strategy}.{name}.{o.variant}": o.numbers[score]
             for o in outcomes
         }
-    if entry["runner"].startswith("station_"):
+    if entry["runner"].startswith(("station_", "network_")):
         return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":
         prefix = "measure.thinned_marked_point_process"

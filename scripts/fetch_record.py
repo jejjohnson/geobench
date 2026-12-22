@@ -4,19 +4,22 @@ The DVC stage ``record@<record>`` runs this. Each file is pinned by its sha256 i
 ``configs/records/<record>.yaml``, so a file changed at its source stops the run. A
 file that grows every day at its source says which rows to ``keep``, and the pin is of
 those rows, so that a new day changes nothing and a revised one stops the run.
+A network of stations is one entry, whose address names the ``{station}`` to fill in.
 """
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cyclopts
 import yaml
 from loguru import logger
 
-from geobench.worlds.observers.station import kept_rows
+from geobench.worlds.observers.station import kept_rows, kept_stations
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -24,6 +27,16 @@ RECORDS = REPOSITORY / "configs" / "records"
 RAW = REPOSITORY / "data" / "raw"
 
 app = cyclopts.App(help="Download a real record and check it against its config.")
+
+
+def _download(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=60) as answer:
+        return answer.read()
+
+
+def _kept(content: bytes, keep: dict) -> bytes:
+    since = keep.get("since", datetime.date.min)
+    return kept_rows(content, keep["elements"], keep["until"], since)
 
 
 @app.default
@@ -40,13 +53,22 @@ def fetch(record: str) -> None:
     folder = RAW / record
     folder.mkdir(parents=True, exist_ok=True)
     for file in entry["files"]:
-        with urllib.request.urlopen(file["url"], timeout=60) as answer:
-            content = answer.read()
         name = Path(file["url"]).name
-        if "keep" in file:
-            keep = file["keep"]
-            content = kept_rows(content, keep["elements"], keep["until"])
-            name = name.removesuffix(".gz")
+        keep = file.get("keep", {})
+        if "{station}" in file["url"]:
+            # one file per station: their kept rows go into one, in the config's order
+            urls = [file["url"].format(station=name) for name in keep["stations"]]
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                parts = list(pool.map(_download, urls))
+            content = b"".join(_kept(part, keep) for part in parts)
+            name = "stations.csv"
+        elif "stations" in keep:
+            content = kept_stations(_download(file["url"]), keep["stations"])
+        else:
+            content = _download(file["url"])
+            if keep:
+                content = _kept(content, keep)
+                name = name.removesuffix(".gz")
         found = hashlib.sha256(content).hexdigest()
         if found != file["sha256"]:
             raise ValueError(f"{file['url']} has changed: its sha256 is {found}")

@@ -370,7 +370,7 @@ Radiance in; out come each source's rate, how often it is on, and the basin's ye
 - **Tune on 2022, score on 2025.** The 2025 flow data is public now, so the test is no longer blind. Freeze the method and note its commit before opening those releases, and say how many times you scored.
 - **Print the count beside the score.** MARS-S2L found 5 of 13 mid-sized releases. That is 38%, but anything from 18% to 65% fits 13 tries. On its 1,813 test plumes the same kind of interval is 77% to 81%.
 - **Always include empty scenes.** A detector that says yes to everything has perfect recall. The 265 blanks from 2025 and the empty MARS-S2L scenes are as useful as the plumes.
-- **Score totals for a group, not one site.** In geoknowledge's sizing simulation, with about 15 looks a year, one site's yearly total is off by 155% even with perfect rates. For 200 sites it is 12%.
+- **Score totals for a group, not one site.** With a few looks a year, one site's yearly total is mostly luck, because most of its leaks fall between the looks. Over many sites that averages out.
 - **Keep two data bundles.** The release data, Permian flights, METER-ML, the well pads, OGIM and the EPA grid are CC BY and can be shipped together. STARCOP, MethaneSET, MARS-S2L and Carbon Mapper are non-commercial, so ship a script that fetches them.
 
 ## The datasets
