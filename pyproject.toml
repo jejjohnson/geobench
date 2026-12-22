@@ -207,6 +207,11 @@ dask = ">=2024.1"
 numpyro = ">=0.15"
 optax = ">=0.2"
 
+# Reads the plume tables, which are published as Excel files: only the stage that
+# downloads them needs it, so the packages the cost batches run on stay as they are.
+[tool.pixi.feature.records.dependencies]
+xlrd = ">=2.0"
+
 # The README overview figure is rendered from HTML by a headless Chromium.
 [tool.pixi.feature.figures.dependencies]
 playwright = "*"
@@ -253,6 +258,7 @@ geostack = { features = ["dev", "geostack"], solve-group = "geostack" }
 libraries = { features = ["dev", "libraries"], solve-group = "libraries" }
 # its own solve, so that Playwright moves no package of the default environment
 figures = { features = ["figures"], solve-group = "figures" }
+records = { features = ["records"], solve-group = "default" }
 
 # --- Developer loop ----------------------------------------------------------
 
