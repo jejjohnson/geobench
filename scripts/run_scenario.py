@@ -20,6 +20,7 @@ from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.kb.runners import (
     annual_emissions,
     attribution,
+    climate_indices,
     covariance_features,
     currents,
     detection_curve,
@@ -42,6 +43,7 @@ from geobench.kb.runners import (
 from geobench.worlds.observers.argo import Profile, read_float
 from geobench.worlds.observers.cable import read_cable_transport
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
+from geobench.worlds.observers.indices import read_indices
 from geobench.worlds.observers.station import (
     StationNetwork,
     StationRecord,
@@ -278,6 +280,16 @@ def _run_float_salinity(knowledge_base: dict, scenario: dict) -> list:
     return float_profiles.run_salinity(knowledge_base, scenario, _profiles(scenario))
 
 
+def _run_climate_forecast(knowledge_base: dict, scenario: dict) -> list:
+    record = read_indices(RECORDS / scenario["record"])
+    return climate_indices.run_index_forecast(knowledge_base, scenario, record)
+
+
+def _run_climate_response(knowledge_base: dict, scenario: dict) -> list:
+    record = read_indices(RECORDS / scenario["record"])
+    return climate_indices.run_index_response(knowledge_base, scenario, record)
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -306,7 +318,11 @@ RUNNERS = {
     "sea_forecast": _run_sea_forecast,
     "float_depths": _run_float_depths,
     "float_salinity": _run_float_salinity,
+    "climate_forecast": _run_climate_forecast,
+    "climate_response": _run_climate_response,
 }
+# The runners on a real record that share one outcome, by the start of their names.
+STATION_RUNNERS = ("station_", "network_", "sea_", "float_", "climate_")
 # The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
     "station_interval": "split_conformal_interval",
@@ -320,6 +336,8 @@ STATION_STRATEGIES = {
     "sea_forecast": "linear_inverse_model",
     "float_depths": "cubic_spline_interpolation",
     "float_salinity": "gaussian_process_regression",
+    "climate_forecast": "linear_inverse_model",
+    "climate_response": "ordinary_least_squares",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -336,7 +354,7 @@ MEASURES = {
 def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
     metrics = {}
     for variant, outcome in zip(entry["variants"], outcomes, strict=True):
-        if variant.get("rival") == "process":
+        if variant.get("rival") in ("process", "the_plan"):
             # the plan against itself, which says nothing of the strategy's skill
             continue
         strategy = variant.get("strategy") or STATION_STRATEGIES[entry["runner"]]
@@ -363,7 +381,7 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
             f"measure.{o.strategy}.{name}.{o.variant}": o.numbers[score]
             for o in outcomes
         }
-    if entry["runner"].startswith(("station_", "network_", "sea_", "float_")):
+    if entry["runner"].startswith(STATION_RUNNERS):
         return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":
         prefix = "measure.thinned_marked_point_process"

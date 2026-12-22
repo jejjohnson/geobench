@@ -13,6 +13,21 @@ from scipy import stats
 from geobench.kb.backends.numpy.costs import ordinary_least_squares
 
 
+def line_weights(
+    features: Float[np.ndarray, "sample feature"],
+    targets: Float[np.ndarray, " sample"],
+) -> Float[np.ndarray, " weight"]:
+    """β̂ = argmin_β ‖y − [1, X] β‖², the constant first.
+
+    Examples:
+        >>> x = np.array([[0.0], [1.0], [2.0]])
+        >>> line_weights(x, 1.0 + 2.0 * x[:, 0]).round(6).tolist()
+        [1.0, 2.0]
+    """
+    design = np.column_stack([np.ones(len(features)), features])
+    return ordinary_least_squares(design, targets)
+
+
 def linear_prediction(
     features: Float[np.ndarray, "sample feature"],
     targets: Float[np.ndarray, " sample"],
@@ -34,8 +49,7 @@ def linear_prediction(
         >>> line.round(6).tolist()
         [11.0]
     """
-    design = np.column_stack([np.ones(len(features)), features])
-    weights = ordinary_least_squares(design, targets)
+    weights = line_weights(features, targets)
     return np.column_stack([np.ones(len(queries)), queries]) @ weights
 
 

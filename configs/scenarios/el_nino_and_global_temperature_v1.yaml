@@ -1,0 +1,91 @@
+# The toy model path on the monthly global temperature: a steady warming and the response to
+# El Niño fitted at once by least squares, with the eruption of Pinatubo in the record. The
+# limits and the predictions below were written before any score was seen.
+id: el_nino_and_global_temperature_v1
+layer: domain
+part: scenario
+runner: climate_response
+sentence: how_much_el_nino_warms_the_globe
+card: ocn.sst.derive
+parse: fit_both_at_once
+realism: real_truth
+summary: The monthly global temperature of 1970 to 2024 from a straight line in time and Niño 3.4 three months before.
+
+# The real record, from configs/records/climate_indices.yaml.
+record: climate_indices
+# Before about 1970 the warming was not steady, and one line cannot follow it.
+since: 1970
+# Each period is estimated from what every other month taught.
+held_out_years: [[1970, 1979], [1980, 1989], [1990, 1999], [2000, 2009], [2010, 2024]]
+# The globe follows the tropical Pacific after a few months.
+lag_months: 3
+# The months the dust of Pinatubo cooled: June 1991 to December 1993.
+eruption: [[1991, 6], [1993, 12]]
+
+visible_to_solver: [global_monthly_temperature, warming_and_el_nino_basis]
+
+# A variant passes when its squared error is below its rival's by this share. One that
+# changes only the months the fit learns from has to gain two per cent to be worth it. The
+# interval is the textbook one, which takes the misfits of two months as unrelated.
+expected:
+  skill_above: 0.0
+  gain_worth_having: 0.02
+  interval: 0.9
+  coverage: [0.85, 0.95]
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "warming and El Niño, against warming alone"
+    expect: pass
+    tests: sentence/how_much_el_nino_warms_the_globe
+  - id: no_delay
+    label: "El Niño of the same month"
+    lag_months: 0
+    expect: pass
+    tests: strategy/ordinary_least_squares
+  - id: a_year_late
+    label: "El Niño of a year before"
+    lag_months: 12
+    # It passes by half a per cent, which is nothing.
+    predicted: fail
+    expect: pass
+    tests: strategy/ordinary_least_squares
+  - id: without_pinatubo
+    label: "the two and a half years of Pinatubo left out, against the same fit with them"
+    rival: the_plan
+    leave_out_the_eruption: true
+    # Pinatubo cooled the globe during an El Niño. With those months in, the fit finds a
+    # tenth less warming per degree of El Niño.
+    predicted: fail
+    expect: pass
+    tests: strategy/ordinary_least_squares
+  - id: one_missing_code
+    label: "one month read as -99.99, the file's sign for no value, against the fit without it"
+    # The first run set it against a rival that had read the same month wrong.
+    rival: the_plan
+    # The newest month, which is where the sign stands in the files.
+    misread: {month: [2024, 12], value: -99.99}
+    expect: fail
+    tests: strategy/ordinary_least_squares
+  - id: from_1950
+    label: "the months since 1950, against the same fit since 1970"
+    rival: the_plan
+    since: 1950
+    expect: fail
+    tests: strategy/ordinary_least_squares
+  - id: textbook_interval
+    label: "judged on its 90 % interval"
+    judge_interval: all_months
+    # It stays just inside the limits.
+    predicted: fail
+    expect: pass
+    tests: strategy/ordinary_least_squares
+  # Added after the first run, since an average can hide a period.
+  - id: textbook_interval_in_every_period
+    label: "judged on its 90 % interval in the worst period"
+    added_later: true
+    judge_interval: worst_period
+    expect: fail
+    tests: strategy/ordinary_least_squares

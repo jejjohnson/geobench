@@ -1,0 +1,138 @@
+# The toy model path on five monthly climate indices: one linear rule that carries them all
+# three months ahead, against each index left to itself. The limits and the predictions
+# below were written before any score was seen.
+id: climate_indices_forecast_v1
+layer: domain
+part: scenario
+runner: climate_forecast
+sentence: forecast_climate_indices_together
+card: ocn.sst.forecast
+parse: forecast_the_indices
+realism: real_truth
+summary: Niño 3.4, the NAO, the AO, the PDO and the global mean temperature three months ahead, 1965 to 2024.
+
+# The real record, from configs/records/climate_indices.yaml.
+record: climate_indices
+
+# Each period is forecast from every month before it, from 1950 on. The mean of each
+# calendar month and the spread of each index come from those months too.
+held_out_years: [[1965, 1979], [1980, 1994], [1995, 2009], [2010, 2024]]
+# The rule is fitted from one month to the next, on every pattern of the five indices, and
+# applied as many times as the lead has months.
+patterns: 5
+fit_lag_months: 1
+lead_months: 3
+
+visible_to_solver: [climate_index_record]
+
+# A variant passes when its squared error beats its rival's, each index in units of its own
+# spread, so that the five count alike.
+expected:
+  skill_above: 0.0
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "all five, against each staying where it is"
+    expect: pass
+    tests: sentence/forecast_climate_indices_together
+  - id: against_a_fading_departure
+    label: "all five, against each fading at its own rate"
+    rival: fading_departure
+    # A rule fitted from month to month takes one month's noise for a loss of memory, so
+    # what lasts fades too fast; the global temperature loses most by it.
+    predicted: pass
+    expect: fail
+    tests: principle/reference_forecast
+  - id: el_nino
+    label: "Niño 3.4 alone, against fading"
+    rival: fading_departure
+    indices: [nina34]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: pacific_decadal
+    label: "the PDO alone, against fading"
+    rival: fading_departure
+    indices: [pdo]
+    # Mostly the same: fitted over three months at once, it loses by far less.
+    predicted: pass
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: global_temperature
+    label: "the global temperature alone, against fading"
+    rival: fading_departure
+    indices: [global_temperature]
+    # Beside the warming, one month's noise is large.
+    predicted: pass
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: north_atlantic_and_arctic
+    label: "the NAO and the AO alone, against fading"
+    rival: fading_departure
+    indices: [nao, ao]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: el_nino_across_spring
+    label: "Niño 3.4 from February, March and April, against fading"
+    rival: fading_departure
+    indices: [nina34]
+    start_months: [2, 3, 4]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: a_year_ahead
+    label: "a year ahead, against fading"
+    rival: fading_departure
+    lead_months: 12
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: one_pattern
+    label: "one pattern of the five, against fading"
+    rival: fading_departure
+    patterns: 1
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: five_years_to_learn_from
+    label: "five years to learn the rule from, against fading"
+    rival: fading_departure
+    rule_months: 60
+    expect: fail
+    tests: principle/sampling_adequacy
+  # Added after the first run, to see what lost.
+  - id: fitted_at_three_months
+    label: "all five, the rule fitted over three months at once"
+    added_later: true
+    rival: fading_departure
+    fit_lag_months: 3
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: global_temperature_at_three_months
+    label: "the global temperature alone, by that rule"
+    added_later: true
+    rival: fading_departure
+    fit_lag_months: 3
+    indices: [global_temperature]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: pacific_decadal_at_three_months
+    label: "the PDO alone, by that rule"
+    added_later: true
+    rival: fading_departure
+    fit_lag_months: 3
+    indices: [pdo]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: the_other_four
+    label: "the four others, by the first rule"
+    added_later: true
+    rival: fading_departure
+    indices: [nina34, nao, ao, pdo]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: without_global_temperature
+    label: "the four others, by a rule without the global temperature"
+    added_later: true
+    rival: fading_departure
+    left_out: global_temperature
+    expect: fail
+    tests: strategy/linear_inverse_model

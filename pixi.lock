@@ -25038,7 +25038,7 @@ packages:
   - numpy>=1.26
   - psutil>=5.9
   - scipy>=1.11
-  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@5eb70046ec42c10ef1b98ea29dc8db6a9301a922
+  - geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@7d82cd023f65f51bb228c715ca48b62856d7a11b
   requires_python: '>=3.12'
 - pypi: ./references/geoknowledge
   name: geoknowledge
