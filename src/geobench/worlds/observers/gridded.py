@@ -1,5 +1,9 @@
 """Daily maps on a regular grid of latitude and longitude, as an ERDDAP server sends
-them: what a satellite, or the product made from several, says of the sea surface."""
+them: what a satellite, or the product made from several, says of the sea surface.
+
+The files are in its ``.dods`` format and not in netCDF, since the server writes the
+time of the request into a netCDF file, and the record is pinned by its sha256.
+"""
 
 from __future__ import annotations
 
@@ -34,6 +38,12 @@ class DailyMaps:
     latitudes: Float[np.ndarray, " y"]
     longitudes: Float[np.ndarray, " x"]
     values: Float[np.ndarray, "time y x"]
+
+    @property
+    def years(self) -> Int[np.ndarray, " time"]:
+        """The calendar year of each map."""
+        days = (self.dates - _EPOCH).astype("datetime64[D]")
+        return days.astype("datetime64[Y]").astype(int) + 1970
 
 
 def _arrays(content: bytes) -> dict[str, np.ndarray]:

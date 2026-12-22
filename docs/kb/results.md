@@ -633,16 +633,16 @@ The front is the tenth of a season's cells and days with the steepest temperatur
 <!-- table: gulf_stream_cloud_gaps_v1 degrees -->
 <!-- end table -->
 
-- **The patterns lose to a straight line in time**, in all eight seasons, against the prediction. The temperature of a cell changes slowly, and the patterns are blind to the order of the days: shuffle the days and they give the same answer.
-- **It is not only the empty days.** On days with a fifth of the box clear, and with the season taken out of both, the patterns still lose.
+- **The patterns lose to a straight line in time**, in all eight seasons, against the prediction. The temperature of a cell changes slowly, and the patterns are blind to the order of the days: for a given number of patterns, shuffling the days gives the same fill.
+- **It is not only the empty days.** On days with a fifth of the box clear, and with the season of the six years before taken out of both, the patterns still lose.
 - **It is not only the smooth product.** An interpolated product might favour a line in time, so the last variant hides some of the satellite's own readings and checks against those. The patterns lose there too.
 - **The claim holds: small features are smoothed away.** Along the hidden front the patterns keep less of the slope than the line does.
-- **More patterns were chosen than was good.** One pattern did better than the number the hidden clear values asked for. Those values lie on days with something to see, and most of the hidden ones do not.
+- **More patterns were chosen than was good.** Over all seasons together, one pattern did better than the number the hidden clear values asked for, though not in every season. A likely reason is that those values lie on days with something to see, and many of the hidden ones do not.
 - **Not tested:** a version that knows the order of the days, by smoothing the patterns' amplitudes in time or by interpolating in space and time at once. That is the one to try before a larger map.
 
 ### The map ten days ahead
 
-Each year from 2016 to 2019 is forecast from the four before it, starting from every day.
+Each year from 2016 to 2019 is forecast from the four before it, starting from every day whose target lies in the same year.
 The season (a mean and two harmonics of the year in each cell) is taken out first, and the forecast is of the departure from it.
 A linear inverse model finds the 30 leading patterns of the departures and fits the linear map that carries them from one day to the next.
 The first rival keeps today's departure. The second lets it fade, at a rate fitted to each cell on its own, and knows nothing of its neighbours.
@@ -656,7 +656,7 @@ The first rival keeps today's departure. The second lets it fade, at a rate fitt
 - **It beats keeping the departure by 11 %**, in all four years.
 - **It loses to a departure that fades**, in all four years, against the prediction. So the gain came from the fading, which a cell can do alone, and not from the patterns.
 - **The number of patterns is not the reason**: ten and sixty lose as well.
-- **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, since thirty patterns cannot redraw today's map.
+- **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, most likely since thirty patterns cannot redraw today's map.
 - **Judge a forecast against a rival that fades.** Beating a frozen map says little: here a method with no knowledge of space does it too.
 
 # The bench, as designed

@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 from geobench.kb import knowledge
-from geobench.kb.backends.numpy import fields
+from geobench.kb.backends.numpy import fields, gaps
 from geobench.kb.runners import sea_temperature
 from geobench.worlds.observers import gridded
 
@@ -64,6 +64,7 @@ def test_files_are_read_as_one_record_from_south_to_north(tmp_path):
     np.testing.assert_array_equal(maps.values[0], values[0, ::-1])
     assert np.isnan(maps.values[3, 1, 0])
     assert np.isnan(maps.values).sum() == 1
+    assert maps.years.tolist() == [2018, 2018, 2019, 2019]
 
 
 def test_a_missing_day_and_another_grid_are_refused(tmp_path):
@@ -127,8 +128,8 @@ def test_two_patterns_are_filled_exactly_and_enough_are_chosen():
     rng = np.random.default_rng(1)
     observed = rng.random(values.shape) > 0.3
     hidden = np.where(observed, values, 1e6)
-    filled, chosen = sea_temperature.fill_by_patterns(
-        hidden, observed, [1, 3], {"share": 0.1, "repeats": 1}, 500, 1e-7, rng
+    filled, chosen = gaps.fill_by_patterns(
+        hidden, observed, [1, 3], 500, 1e-7, 0.1, 1, rng
     )
     # the third holds what the mean of the clear days missed of the true mean
     assert chosen == 3

@@ -4,6 +4,7 @@ error of the fill, written in NumPy as the knowledge base's notation states them
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 
 import numpy as np
@@ -83,6 +84,20 @@ def _held_out_error(
     return float(np.sum(residual**2)), int(held.sum())
 
 
+def clouds_of_later_days(
+    observed: Bool[np.ndarray, "time cell"], shift: int
+) -> Bool[np.ndarray, "time cell"]:
+    """The observed cells of each day that are hidden ``shift`` days later, the first
+    days following the last.
+
+    Examples:
+        >>> seen = np.array([[True, True], [True, False], [True, True]])
+        >>> clouds_of_later_days(seen, 1).tolist()
+        [[False, True], [False, False], [False, False]]
+    """
+    return observed & np.roll(~observed, -shift, axis=0)
+
+
 def cloud_shaped_holdout(
     values: Float[np.ndarray, "time cell"],
     observed: Bool[np.ndarray, "time cell"],
@@ -128,7 +143,7 @@ def cloud_shaped_holdout(
     squared, count = 0.0, 0
     for shift in range(1, repeats + 1):
         # the clouds of day t + k, on the observed cells of day t
-        clouds_elsewhere = observed & np.roll(~observed, -shift, axis=0)
+        clouds_elsewhere = clouds_of_later_days(observed, shift)
         held = np.zeros_like(observed)
         for day in rng.permutation(days):
             if held.sum() >= wanted:
@@ -171,3 +186,61 @@ def random_holdout(
         squared += found
         count += number
     return float(np.sqrt(squared / count))
+
+
+def fill_by_patterns(
+    values: Float[np.ndarray, "time cell"],
+    observed: Bool[np.ndarray, "time cell"],
+    modes: list[int],
+    iterations: int,
+    tolerance: float,
+    share: float,
+    repeats: int,
+    rng: np.random.Generator,
+) -> tuple[Float[np.ndarray, "time cell"], int]:
+    """Fill the gaps of a season with its leading patterns, as many as best predict
+    values hidden under the clouds of other days.
+
+    Args:
+        values: The maps; a value that was not observed is never read.
+        observed: Where the sky was clear.
+        modes: The numbers of patterns to choose from; one number is not chosen.
+        iterations: The most passes of the reconstruction.
+        tolerance: The relative change of the gaps at which to stop.
+        share: The share of the clear values hidden to choose.
+        repeats: How many times they are hidden.
+        rng: The generator of the order of the days in the holdout.
+
+    Returns:
+        The filled maps, and how many patterns filled them.
+    """
+    known = np.where(observed, values, 0.0)
+    # each cell's departure from the mean of its own clear days, zero if it had none
+    mean = known.sum(axis=0) / np.maximum(observed.sum(axis=0), 1)
+    departures = np.where(observed, values - mean, 0.0)
+
+    def refill(count: int) -> Refill:
+        return functools.partial(
+            eof_reconstruction,
+            modes=count,
+            iterations=iterations,
+            tolerance=tolerance,
+        )
+
+    chosen = modes[0]
+    if len(modes) > 1:
+        # the same hidden cells for every number of patterns
+        seed = int(rng.integers(2**32))
+        errors = [
+            cloud_shaped_holdout(
+                departures,
+                observed,
+                refill(count),
+                share,
+                repeats,
+                np.random.default_rng(seed),
+            )
+            for count in modes
+        ]
+        chosen = modes[int(np.argmin(errors))]
+    return refill(chosen)(departures, observed) + mean, chosen

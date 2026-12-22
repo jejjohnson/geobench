@@ -16,15 +16,20 @@ summary: Eight seasons of daily temperature maps in the Gulf Stream, hidden unde
 # product, which is itself interpolated, so they are smoother than the sea. The clouds are
 # where MODIS on Aqua has no daytime value: cloud, and the gaps between its passes.
 record: gulf_stream_sst
+# Below this stand the archives' signs for no value: no sea is so cold   [°C].
+lowest: -5.0
 
 # The two years are cut into this many seasons, each filled on its own.
 seasons: 8
 # The numbers of patterns to choose from, by hiding clear values under the clouds of other
 # days; the knowledge base allows up to 20.
 modes: [2, 5, 10, 20]
-holdout: {share: 0.05, repeats: 1}
-# The most passes of the reconstruction.
-iterations: 200
+# The choice moves with the cells that are hidden, so they are hidden three times (once in
+# the first run).
+holdout: {share: 0.05, repeats: 3}
+# The most passes of the reconstruction, as the knowledge base sizes it (the first run
+# allowed 200, which took three times as long and changed no verdict).
+iterations: 50
 # The season that one variant takes out first: the mean and this many harmonics of the year
 # in each cell, fitted to the years before.
 harmonics: 2
@@ -35,6 +40,7 @@ seed: 0
 # The front: the tenth of a season's cells and days with the steepest temperature.
 front_share: 0.1
 
+# Two variants also use the years before, 2012 to 2017, for the season; both methods do.
 visible_to_solver: [sst_images]
 
 # A variant passes when its squared error under the clouds beats that of the line in time.

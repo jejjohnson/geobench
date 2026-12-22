@@ -248,9 +248,8 @@ def _run_network_rain(knowledge_base: dict, scenario: dict) -> list:
 
 
 def _sea_maps(scenario: dict, product: str, variable: str) -> DailyMaps:
-    # no sea is colder than -5 °C: below it stand the archives' signs for no value
     paths = (RECORDS / scenario["record"]).glob(f"{product}_*.dods")
-    return read_daily_maps(paths, variable, lowest=-5.0)
+    return read_daily_maps(paths, variable, lowest=scenario["lowest"])
 
 
 def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:

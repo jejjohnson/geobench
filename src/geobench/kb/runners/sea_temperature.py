@@ -14,6 +14,7 @@ from geobench.kb.runners.held_out_years import (
     Outcome,
     Split,
     require_plan,
+    root_mean_squares,
     score_splits,
     splits,
 )
@@ -25,69 +26,7 @@ Seen = Bool[np.ndarray, "time cell"]
 Filled = tuple[Maps, Maps, list[int]]
 
 
-def _years(maps: DailyMaps) -> np.ndarray:
-    days = maps.dates.astype("datetime64[D]") - np.timedelta64(719163, "D")
-    return days.astype("datetime64[Y]").astype(int) + 1970
-
-
 # --- what is under the clouds ---
-
-
-def fill_by_patterns(
-    values: Maps,
-    observed: Seen,
-    modes: list[int],
-    holdout: Entry,
-    iterations: int,
-    tolerance: float,
-    rng: np.random.Generator,
-) -> tuple[Maps, int]:
-    """Fill the gaps of a season with its leading patterns, as many as best predict
-    values hidden under the clouds of other days.
-
-    Args:
-        values: The maps; a value that was not observed is never read.
-        observed: Where the sky was clear.
-        modes: The numbers of patterns to choose from; one number is not chosen.
-        holdout: The ``share`` of the clear values hidden to choose, and how many
-            ``repeats``.
-        iterations: The most passes of the reconstruction.
-        tolerance: The relative change of the gaps at which to stop.
-        rng: The generator of the order of the days in the holdout.
-
-    Returns:
-        The filled maps, and how many patterns filled them.
-    """
-    known = np.where(observed, values, 0.0)
-    # each cell's departure from the mean of its own clear days, zero if it had none
-    mean = known.sum(axis=0) / np.maximum(observed.sum(axis=0), 1)
-    departures = np.where(observed, values - mean, 0.0)
-
-    def refill(count: int) -> gaps.Refill:
-        return functools.partial(
-            gaps.eof_reconstruction,
-            modes=count,
-            iterations=iterations,
-            tolerance=tolerance,
-        )
-
-    chosen = modes[0]
-    if len(modes) > 1:
-        # the same hidden cells for every number of patterns
-        seed = int(rng.integers(2**32))
-        errors = [
-            gaps.cloud_shaped_holdout(
-                departures,
-                observed,
-                refill(count),
-                holdout["share"],
-                holdout["repeats"],
-                np.random.default_rng(seed),
-            )
-            for count in modes
-        ]
-        chosen = modes[int(np.argmin(errors))]
-    return refill(chosen)(departures, observed) + mean, chosen
 
 
 def _inside(hidden: Bool[np.ndarray, "time y x"]) -> Bool[np.ndarray, "time y x"]:
@@ -104,11 +43,10 @@ def _inside(hidden: Bool[np.ndarray, "time y x"]) -> Bool[np.ndarray, "time y x"
     return inside
 
 
-def _other_clouds(observed: Seen, relaid: Entry, rng: np.random.Generator) -> Seen:
+def _relaid(observed: Seen, relaid: Entry, rng: np.random.Generator) -> Seen:
     # clear cells to hide: on a share of the days, those under the clouds of a later day
-    later = ~np.roll(observed, -relaid["days_later"], axis=0)
     days = rng.random(observed.shape[0]) < relaid["share_of_days"]
-    return observed & later & days[:, None]
+    return gaps.clouds_of_later_days(observed, relaid["days_later"]) & days[:, None]
 
 
 def run_clouds(
@@ -146,7 +84,7 @@ def run_clouds(
 
     rng = np.random.default_rng(scenario["seed"])
     relaid = np.concatenate(
-        [_other_clouds(observed[days], scenario["relaid"], rng) for days in seasons]
+        [_relaid(observed[days], scenario["relaid"], rng) for days in seasons]
     )
 
     @functools.cache
@@ -161,14 +99,14 @@ def run_clouds(
         values = source.reshape(cells) - base
         fills, lines, counts = [], [], []
         for days in seasons:
-            fill, count = fill_by_patterns(
+            fill, count = gaps.fill_by_patterns(
                 values[days],
                 shown[days],
                 list(modes),
-                scenario["holdout"],
                 scenario["iterations"],
                 settings["tolerance"],
-                rng,
+                **scenario["holdout"],
+                rng=rng,
             )
             fills.append(fill)
             lines.append(fields.line_in_time(values[days], shown[days]))
@@ -216,12 +154,12 @@ def run_clouds(
             for found in (fill, line)
         )
         extra = {
-            "rmse": float(np.sqrt(np.mean(np.concatenate(errors)))),
-            "baseline_rmse": float(np.sqrt(np.mean(np.concatenate(line_errors)))),
+            **root_mean_squares(errors, line_errors),
             "patterns": float(np.median(counts)),
             "hidden_share": float(1.0 - seen.mean()),
         }
-        if not readings:
+        if not readings and not {"gap_days", "clear_share_above"} & variant.keys():
+            # the slope is of the whole hidden front, and not of a choice of its cells;
             # the satellite's own maps have gaps, and so no slope to compare with
             extra["front_kept"] = front_kept(fill)
             extra["baseline_front_kept"] = front_kept(line)
@@ -240,23 +178,11 @@ def run_clouds(
 # --- the map ten days ahead ---
 
 
-def fading_departure(record: Maps, starts: Maps, lead: int) -> Maps:
-    """x̂_{t+τ} = ρ x_t in each cell, ρ = Σ_t x_{t+τ} x_t / Σ_t x_t² over the record.
-
-    Examples:
-        >>> record = np.array([[4.0], [2.0], [1.0]])
-        >>> fading_departure(record, np.array([[6.0]]), 1).tolist()
-        [[3.0]]
-    """
-    before, after = record[:-lead], record[lead:]
-    return starts * np.sum(before * after, axis=0) / np.sum(before**2, axis=0)
-
-
 def _hindcast(
     maps: DailyMaps, scenario: Entry, variant: Entry, split: Split, model: Entry
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     # squared errors of the plan and of its rival, start by cell, and the true slopes
-    years = _years(maps)
+    years = maps.years
     values = maps.values.reshape(maps.dates.size, -1)
     lead = variant.get("lead_days", model["lead_days"])
     learned = np.flatnonzero(split.before(years))
@@ -276,7 +202,7 @@ def _hindcast(
     )
     predicted = forecast.forecast(fitted, departures[begin], lead)
     if variant.get("rival") == "fading_departure":
-        rival = fading_departure(record, departures[begin], lead)
+        rival = forecast.fading_departure(record, departures[begin], lead)
     else:
         rival = departures[begin]
     slopes = fields.steepness(maps.values[verify], maps.latitudes, maps.longitudes)
@@ -305,10 +231,7 @@ def run_forecast(
                 plan, rival = plan[front], rival[front]
             errors.append(plan.ravel())
             rival_errors.append(rival.ravel())
-        extra = {
-            "rmse": float(np.sqrt(np.mean(np.concatenate(errors)))),
-            "baseline_rmse": float(np.sqrt(np.mean(np.concatenate(rival_errors)))),
-        }
+        extra = root_mean_squares(errors, rival_errors)
         outcomes.append(
             score_splits(
                 variant,
