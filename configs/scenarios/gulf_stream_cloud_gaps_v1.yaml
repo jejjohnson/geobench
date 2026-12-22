@@ -1,0 +1,109 @@
+# The toy model path on a small box of sea surface temperature: two years of daily maps in
+# the Gulf Stream, hidden where a satellite met cloud on the same day, and filled from a few
+# patterns in space and time or by a straight line in time at each cell. The limits and the
+# predictions below were written before any score was seen.
+id: gulf_stream_cloud_gaps_v1
+layer: domain
+part: scenario
+runner: sea_clouds
+sentence: fill_a_cloudy_season_in_the_gulf_stream
+card: ocn.sst.gapfill
+parse: fill
+realism: real_truth
+summary: Eight seasons of daily temperature maps in the Gulf Stream, hidden under the clouds of the same days and filled again.
+
+# The real record, from configs/records/gulf_stream_sst.yaml: the maps are NOAA's daily
+# product, which is itself interpolated, so they are smoother than the sea. The clouds are
+# where MODIS on Aqua has no daytime value: cloud, and the gaps between its passes.
+record: gulf_stream_sst
+# Below this stand the archives' signs for no value: no sea is so cold   [°C].
+lowest: -5.0
+
+# The two years are cut into this many seasons, each filled on its own.
+seasons: 8
+# The numbers of patterns to choose from, by hiding clear values under the clouds of other
+# days; the knowledge base allows up to 20.
+modes: [2, 5, 10, 20]
+# The choice moves with the cells that are hidden, so they are hidden three times (once in
+# the first run).
+holdout: {share: 0.05, repeats: 3}
+# The most passes of the reconstruction, as the knowledge base sizes it (the first run
+# allowed 200, which took three times as long and changed no verdict).
+iterations: 50
+# The season that one variant takes out first: the mean and this many harmonics of the year
+# in each cell, fitted to the years before.
+harmonics: 2
+# For the variant that is checked against the satellite's own readings: on this share of the
+# days, the clear cells under the clouds of a day this many days later are hidden.
+relaid: {days_later: 10, share_of_days: 0.33}
+seed: 0
+# The front: the tenth of a season's cells and days with the steepest temperature.
+front_share: 0.1
+
+# Two variants also use the years before, 2012 to 2017, for the season; both methods do.
+visible_to_solver: [sst_images]
+
+# A variant passes when its squared error under the clouds beats that of the line in time.
+# One is judged on the slope it keeps instead: the fill's mean slope along the front, over
+# the true one.
+expected:
+  skill_above: 0.0
+  front_kept_above: 0.9
+
+# Where the first run did not do what was predicted before it, the variant keeps that
+# prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+variants:
+  - id: baseline
+    label: "a few patterns, against a line in time"
+    # The method does not know the order of the days, and the line knows nothing else.
+    predicted: pass
+    expect: fail
+    tests: sentence/fill_a_cloudy_season_in_the_gulf_stream
+  - id: along_the_front
+    label: "the same, scored on the steepest tenth"
+    only_front: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: slope_of_the_front
+    label: "the same, judged on how steep the front stays"
+    judge_front: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: hidden_two_days_at_most
+    label: "cells hidden for one or two days"
+    gap_days: [1, 2]
+    expect: fail
+    tests: strategy/linear_interpolation
+  - id: hidden_ten_days_or_more
+    label: "cells hidden for ten days or more"
+    gap_days: [10, 1000]
+    # Long gaps come with days when most of the box is hidden, and the patterns have
+    # little to go by either.
+    predicted: pass
+    expect: fail
+    tests: strategy/linear_interpolation
+  - id: one_pattern
+    label: "one pattern only"
+    modes: [1]
+    expect: fail
+    tests: strategy/eof_reconstruction
+  # Both added after the first run, to see whether the way the patterns were given the maps
+  # is what lost: with the season taken out of both, and only on days with something to see.
+  - id: season_taken_out
+    label: "the season of the years before taken out of both"
+    season_out: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: days_with_something_to_see
+    label: "the same, on days with a fifth of the box clear"
+    season_out: true
+    clear_share_above: 0.2
+    expect: fail
+    tests: principle/sampling_adequacy
+  # Added for the same reason: the daily product is itself interpolated in time, which may
+  # favour a line in time. The satellite's readings are not.
+  - id: satellite_readings
+    label: "checked against the satellite's own readings"
+    satellite_readings: true
+    expect: fail
+    tests: sentence/fill_a_cloudy_season_in_the_gulf_stream

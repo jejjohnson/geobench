@@ -1,0 +1,41 @@
+# A box in the Gulf Stream, 33 to 43° N and 55 to 65° W, 40 by 40 cells a day. Two records,
+# both from NOAA CoastWatch's ERDDAP server, which cuts out the box:
+# - the temperature maps of 2012 to 2019, NOAA's daily optimum interpolation (OISST v2.1),
+#   a product with no gaps, made from satellites, ships and buoys on a quarter degree. Free
+#   to use; cite Huang et al. (2021), https://doi.org/10.1175/JCLI-D-20-0166.1;
+# - the daytime temperature of 2018 and 2019 from MODIS on Aqua (NASA OBPG, R2019), every
+#   sixth cell of its 4 km grid, which has a value only where the sky was clear. Free to
+#   use; cite NASA OBPG, https://doi.org/10.5067/AQUA/MODIS/L3M/SST/2014.
+# scripts/fetch_record.py downloads both, about 23 MB.
+id: gulf_stream_sst
+files:
+  - name: oisst_2012.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2012-01-01T12:00:00Z):1:(2012-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 823e1d2fa4976ff0dada9c19cf138e773978e6ed3cb1a0214f4208461b731e80
+  - name: oisst_2013.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2013-01-01T12:00:00Z):1:(2013-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 8d2b5aa8d1fa8c68a7df438c4f6f362c7f503a0e8e2207c2926d480ca4b7b0cc
+  - name: oisst_2014.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2014-01-01T12:00:00Z):1:(2014-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 1febe1609b99f659bcd778c00950850c70d7e4552401a47c22e5ce49f841c9ba
+  - name: oisst_2015.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2015-01-01T12:00:00Z):1:(2015-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 23c8531a3fb086fca505b2287b0ec43f62cdcce14eb1dcbdc070108c519538ab
+  - name: oisst_2016.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2016-01-01T12:00:00Z):1:(2016-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: d1c0fabc3fe71eed527d0a08501a9dbcfe289dfe097e5e2dcbc7ff4fbcc0fe71
+  - name: oisst_2017.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2017-01-01T12:00:00Z):1:(2017-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 94e07a1440e88604ce20877bdc85fcb7bbc535e2f44b695918fec048ec3ad885
+  - name: oisst_2018.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2018-01-01T12:00:00Z):1:(2018-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: b43c99f99bbf51ad9196b3cdc927337d08c13c58b48a60adec2f53b7604bf8d8
+  - name: oisst_2019.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.dods?sst[(2019-01-01T12:00:00Z):1:(2019-12-31T12:00:00Z)][(0.0)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 3b8d108f28ce21a0274d4f437892dcce3f6c29b6d231a1bdbcc2e170d978f367
+  - name: modis_2018.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/erdMH1sstd1dayR20190SQ.dods?sstMasked[(2018-01-01T12:00:00Z):1:(2018-12-31T12:00:00Z)][(42.875):6:(33.125)][(-64.875):6:(-55.125)]"
+    sha256: f7f49f83c86748dd22d302e2ad8b0fa91adbdd98d4b83dda06899eda92527692
+  - name: modis_2019.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/erdMH1sstd1dayR20190SQ.dods?sstMasked[(2019-01-01T12:00:00Z):1:(2019-12-31T12:00:00Z)][(42.875):6:(33.125)][(-64.875):6:(-55.125)]"
+    sha256: 4bb9c2da0dd6cc9a5d93e46597ecbd361d706aa4ee1625a93e7f4aecac198fb7

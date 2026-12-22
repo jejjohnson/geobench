@@ -100,6 +100,22 @@ def forecast(
     )
 
 
+def fading_departure(
+    record: Float[np.ndarray, "time cell"],
+    starts: Float[np.ndarray, "start cell"],
+    lead: int,
+) -> Float[np.ndarray, "start cell"]:
+    """x̂_{t+τ} = ρ x_t in each cell, ρ = Σ_t x_{t+τ} x_t / Σ_t x_t² over the record.
+
+    Examples:
+        >>> record = np.array([[4.0], [2.0], [1.0]])
+        >>> fading_departure(record, np.array([[6.0]]), 1).tolist()
+        [[3.0]]
+    """
+    before, after = record[:-lead], record[lead:]
+    return starts * np.sum(before * after, axis=0) / np.sum(before**2, axis=0)
+
+
 def mse_skill_score(
     forecasts: Float[np.ndarray, "*cells"],
     persisted: Float[np.ndarray, "*cells"],

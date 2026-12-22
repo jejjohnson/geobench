@@ -613,6 +613,92 @@ The score is the CRPS (mm), against a mean of about 700 mm a year.
 - **The temperature helps a little**, 5 %, once position and height are known.
 - **A length scale five times too short costs more than a wrong shape**: the process forgets its neighbours and does worse than the line.
 
+## 19. A box of sea surface temperature: the Gulf Stream
+
+Two questions on one small record: the daily temperature maps of 33 to 43° N and 55 to 65° W, 40 by 40 cells, 2012 to 2019 (NOAA's daily optimum interpolation, OISST v2.1, [Huang et al. 2021](https://doi.org/10.1175/JCLI-D-20-0166.1)).
+The rung is `real_truth`, with a reservation: the product is itself interpolated from satellites, ships and buoys, so it is smoother than the sea.
+"Skill" is 1 − score / rival's score, on squared errors (°C²).
+The limits and the predictions were written before any score was seen; the variants added after the first run say so in the scenario files.
+
+### What is under a cloud
+
+The maps of 2018 and 2019 are hidden wherever MODIS on Aqua had no daytime value on the same day, which is 73 % of the cells: real clouds, and the gaps between passes.
+Each of eight seasons is filled on its own, by the leading patterns of the season (`eof_reconstruction`, the method known as DINEOF), their number chosen by hiding clear values under the clouds of other days.
+The rival draws a straight line in time at each cell, between the clear days on either side.
+The front is the tenth of a season's cells and days with the steepest temperature.
+
+<!-- table: gulf_stream_cloud_gaps_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a few patterns, against a line in time | 2.513 | 1.137 | -1.210 | 0 of 8 | fail | pass | the sentence |
+| the same, scored on the steepest tenth | 5.921 | 3.190 | -0.856 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the same, judged on how steep the front stays | 2.513 | 1.137 | -1.210 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| cells hidden for one or two days | 0.615 | 0.077 | -6.938 | 0 of 8 | fail | fail | strategy `linear_interpolation` |
+| cells hidden for ten days or more | 4.474 | 2.375 | -0.883 | 0 of 8 | fail | pass | strategy `linear_interpolation` |
+| one pattern only | 2.095 | 1.137 | -0.843 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the season of the years before taken out of both | 1.412 | 0.962 | -0.468 | 0 of 8 | fail | fail | strategy `eof_reconstruction` |
+| the same, on days with a fifth of the box clear | 0.962 | 0.568 | -0.694 | 0 of 8 | fail | fail | principle `sampling_adequacy` |
+| checked against the satellite's own readings | 2.505 | 1.517 | -0.652 | 0 of 8 | fail | fail | the sentence |
+<!-- end table -->
+
+<!-- table: gulf_stream_cloud_gaps_v1 degrees -->
+| Variant | Error (°C) | The rival's (°C) | Slope kept along the front | The rival's |
+| --- | --- | --- | --- | --- |
+| a few patterns, against a line in time | 1.59 | 1.07 | 79 % | 96 % |
+| the same, scored on the steepest tenth | 2.43 | 1.79 | 79 % | 96 % |
+| the same, judged on how steep the front stays | 1.59 | 1.07 | 79 % | 96 % |
+| cells hidden for one or two days | 0.78 | 0.28 |  |  |
+| cells hidden for ten days or more | 2.12 | 1.54 |  |  |
+| one pattern only | 1.45 | 1.07 | 70 % | 96 % |
+| the season of the years before taken out of both | 1.19 | 0.98 | 75 % | 94 % |
+| the same, on days with a fifth of the box clear | 0.98 | 0.75 |  |  |
+| checked against the satellite's own readings | 1.58 | 1.23 |  |  |
+<!-- end table -->
+
+- **The patterns lose to a straight line in time**, in all eight seasons, against the prediction. The temperature of a cell changes slowly, and the patterns are blind to the order of the days: for a given number of patterns, shuffling the days gives the same fill.
+- **It is not only the empty days.** On days with a fifth of the box clear, and with the season of the six years before taken out of both, the patterns still lose.
+- **It is not only the smooth product.** An interpolated product might favour a line in time, so the last variant hides some of the satellite's own readings and checks against those. The patterns lose there too.
+- **The claim holds: small features are smoothed away.** Along the hidden front the patterns keep less of the slope than the line does.
+- **More patterns were chosen than was good.** Over all seasons together, one pattern did better than the number the hidden clear values asked for, though not in every season. A likely reason is that those values lie on days with something to see, and many of the hidden ones do not.
+- **Not tested:** a version that knows the order of the days, by smoothing the patterns' amplitudes in time or by interpolating in space and time at once. That is the one to try before a larger map.
+
+### The map ten days ahead
+
+Each year from 2016 to 2019 is forecast from the four before it, starting from every day whose target lies in the same year.
+The season (a mean and two harmonics of the year in each cell) is taken out first, and the forecast is of the departure from it.
+A linear inverse model finds the 30 leading patterns of the departures and fits the linear map that carries them from one day to the next.
+The first rival keeps today's departure. The second lets it fade, at a rate fitted to each cell on its own, and knows nothing of its neighbours.
+
+<!-- table: gulf_stream_temperature_forecast_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| thirty patterns, against keeping today's departure | 1.639 | 1.847 | +0.113 | 4 of 4 | pass | pass | the sentence |
+| against a departure that fades at each cell's own rate | 1.639 | 1.492 | -0.098 | 0 of 4 | fail | pass | principle `reference_forecast` |
+| the same rival, scored on the steepest tenth | 4.160 | 3.818 | -0.089 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| one day ahead, against keeping today's departure | 0.632 | 0.186 | -2.399 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| ninety days to learn from | 2.982 | 1.847 | -0.614 | 0 of 4 | fail | fail | principle `sampling_adequacy` |
+| ten patterns, against the fading departure | 1.695 | 1.492 | -0.136 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+| sixty patterns, against the fading departure | 1.785 | 1.492 | -0.196 | 0 of 4 | fail | fail | strategy `linear_inverse_model` |
+<!-- end table -->
+
+<!-- table: gulf_stream_temperature_forecast_v1 degrees -->
+| Variant | Error (°C) | The rival's (°C) |
+| --- | --- | --- |
+| thirty patterns, against keeping today's departure | 1.28 | 1.36 |
+| against a departure that fades at each cell's own rate | 1.28 | 1.22 |
+| the same rival, scored on the steepest tenth | 2.04 | 1.95 |
+| one day ahead, against keeping today's departure | 0.80 | 0.43 |
+| ninety days to learn from | 1.73 | 1.36 |
+| ten patterns, against the fading departure | 1.30 | 1.22 |
+| sixty patterns, against the fading departure | 1.34 | 1.22 |
+<!-- end table -->
+
+- **It beats keeping the departure by 11 %**, in all four years.
+- **It loses to a departure that fades**, in all four years, against the prediction. So the gain came from the fading, which a cell can do alone, and not from the patterns.
+- **The number of patterns is not the reason**: ten and sixty lose as well.
+- **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, most likely since thirty patterns cannot redraw today's map.
+- **Judge a forecast against a rival that fades.** Beating a frozen map says little: here a method with no knowledge of space does it too.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.
