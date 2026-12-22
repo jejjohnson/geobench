@@ -1,26 +1,24 @@
 # GeoBench
 
-Welcome to the documentation for GeoBench.
+GeoBench puts methods to worlds whose truth we know. It builds a world, simulates what an instrument sees of it, runs a method on those observations and scores the answer against the truth, so a method's claimed error becomes a measured one.
 
-GeoBench is the gate between the methods GeoStack implements and what the GeoKnowledge knowledge base may claim about them. How the four repositories (GeoKnowledge, GeoBench, GeoStack and geoapps) fit together is on the [system map](https://jejjohnson.github.io/geostack/system-map), the entry page they share.
+It is the gate between the methods GeoStack implements and what the GeoKnowledge knowledge base may claim about them. How the four repositories (GeoKnowledge, GeoBench, GeoStack and geoapps) fit together is on the [system map](https://jejjohnson.github.io/geostack/system-map), the entry page they share.
 
-## Overview
+## What is here today
 
-This project template demonstrates best practices for reproducible scientific
-research using Python. It integrates modern tools for experiment tracking,
-configuration management, and documentation.
+- **Eleven scenarios** (methane plumes and columns, sea level maps, currents, cloud gaps, forecasts, heatwaves), each with a known truth and a few variants that say in advance whether the method should pass. All 39 variants behave as their scenario expects.
+- **Four cost batches** that time 43 strategies of the knowledge base at the sizes its problems ask for.
+- **Every number pinned to a commit**: each scenario is a DVC stage that writes a committed metrics file, so one commit says which scenario, which knowledge base and which libraries made it.
 
-## Features
+Every scenario still sits on the first rungs of realism: the truth comes from a simple referee or a random field, never yet from another model or from the real world.
 
-- **Pixi** environment management with conda-forge packages
-- **DVC** for data versioning and pipeline management
-- **Hydra** + **hydra-zen** for configuration management
-- **MyST** for scientific documentation
-- **JupyterLab** and **Marimo** notebook environments
-- **Agent-ready**: `AGENTS.md` and `CODE_REVIEW.md` for coding agents, and a
-  [capability index](api/capabilities.md) of the package
+## Where to go
 
-## Getting Started
-
-See the [Getting Started tutorial](tutorials/getting_started.md) to set up
-your environment and run your first experiment.
+| You want to… | Read |
+| --- | --- |
+| Run a scenario yourself | [Getting started](tutorials/getting_started.md) |
+| See what the bench measured, variant by variant | [What the bench measured](kb/results.md) |
+| Know why the bench exists and what it does not claim | [Background](notes/background.md) |
+| Know how a scenario is built, run and scored | [Methods](notes/methods.md) |
+| Know how the code is organised, and why | [Structure](design/structure.md) and [Bench results](design/bench_results.md) |
+| Find a function before writing one | [Capability index](api/capabilities.md) |
