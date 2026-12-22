@@ -34,10 +34,12 @@ from geobench.kb.runners import (
     model_run,
     next_day,
     plume_detection,
+    sea_temperature,
     series_gaps,
     station_maps,
 )
 from geobench.worlds.observers.cable import read_cable_transport
+from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.station import (
     StationNetwork,
     StationRecord,
@@ -245,6 +247,23 @@ def _run_network_rain(knowledge_base: dict, scenario: dict) -> list:
     return station_maps.run_yearly_rain(knowledge_base, scenario, _network(scenario))
 
 
+def _sea_maps(scenario: dict, product: str, variable: str) -> DailyMaps:
+    # no sea is colder than -5 °C: below it stand the archives' signs for no value
+    paths = (RECORDS / scenario["record"]).glob(f"{product}_*.dods")
+    return read_daily_maps(paths, variable, lowest=-5.0)
+
+
+def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
+    maps = _sea_maps(scenario, "oisst", "sst")
+    clear = _sea_maps(scenario, "modis", "sstMasked")
+    return sea_temperature.run_clouds(knowledge_base, scenario, maps, clear)
+
+
+def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:
+    maps = _sea_maps(scenario, "oisst", "sst")
+    return sea_temperature.run_forecast(knowledge_base, scenario, maps)
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -269,8 +288,10 @@ RUNNERS = {
     "network_map": _run_network_map,
     "network_split": _run_network_split,
     "network_rain": _run_network_rain,
+    "sea_clouds": _run_sea_clouds,
+    "sea_forecast": _run_sea_forecast,
 }
-# The strategy each station scenario measures, unless a variant names its own.
+# The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
     "station_interval": "split_conformal_interval",
     "station_network": "multilayer_perceptron_regression",
@@ -279,6 +300,8 @@ STATION_STRATEGIES = {
     "network_map": "optimal_interpolation",
     "network_split": "blocked_cross_validation",
     "network_rain": "gaussian_process_regression",
+    "sea_clouds": "eof_reconstruction",
+    "sea_forecast": "linear_inverse_model",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -319,7 +342,7 @@ def _measured_by_the_variants(entry: dict, outcomes: list) -> dict[str, float]:
             f"measure.{o.strategy}.{name}.{o.variant}": o.numbers[score]
             for o in outcomes
         }
-    if entry["runner"].startswith(("station_", "network_")):
+    if entry["runner"].startswith(("station_", "network_", "sea_")):
         return _station_skills(entry, outcomes)
     if entry["runner"] == "annual_emissions":
         prefix = "measure.thinned_marked_point_process"

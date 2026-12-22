@@ -1,0 +1,70 @@
+# The toy model path on a small box of sea surface temperature: two years of daily maps in
+# the Gulf Stream, hidden where a satellite met cloud on the same day, and filled from a few
+# patterns in space and time or by a straight line in time at each cell. The limits and the
+# predictions below were written before any score was seen.
+id: gulf_stream_cloud_gaps_v1
+layer: domain
+part: scenario
+runner: sea_clouds
+sentence: fill_a_cloudy_season_in_the_gulf_stream
+card: ocn.sst.gapfill
+parse: fill
+realism: real_truth
+summary: Eight seasons of daily temperature maps in the Gulf Stream, hidden under the clouds of the same days and filled again.
+
+# The real record, from configs/records/gulf_stream_sst.yaml: the maps are NOAA's daily
+# product, which is itself interpolated, so they are smoother than the sea. The clouds are
+# where MODIS on Aqua has no daytime value: cloud, and the gaps between its passes.
+record: gulf_stream_sst
+
+# The two years are cut into this many seasons, each filled on its own.
+seasons: 8
+# The numbers of patterns to choose from, by hiding clear values under the clouds of other
+# days; the knowledge base allows up to 20.
+modes: [2, 5, 10, 20]
+holdout: {share: 0.05, repeats: 1}
+# The most passes of the reconstruction.
+iterations: 200
+seed: 0
+# The front: the tenth of a season's cells and days with the steepest temperature.
+front_share: 0.1
+
+visible_to_solver: [sst_images]
+
+# A variant passes when its squared error under the clouds beats that of the line in time.
+# One is judged on the slope it keeps instead: the fill's mean slope along the front, over
+# the true one.
+expected:
+  skill_above: 0.0
+  front_kept_above: 0.9
+
+variants:
+  - id: baseline
+    label: "a few patterns, against a line in time"
+    expect: pass
+    tests: sentence/fill_a_cloudy_season_in_the_gulf_stream
+  - id: along_the_front
+    label: "the same, scored on the steepest tenth"
+    only_front: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: slope_of_the_front
+    label: "the same, judged on how steep the front stays"
+    judge_front: true
+    expect: fail
+    tests: strategy/eof_reconstruction
+  - id: hidden_two_days_at_most
+    label: "cells hidden for one or two days"
+    gap_days: [1, 2]
+    expect: fail
+    tests: strategy/linear_interpolation
+  - id: hidden_ten_days_or_more
+    label: "cells hidden for ten days or more"
+    gap_days: [10, 1000]
+    expect: pass
+    tests: strategy/linear_interpolation
+  - id: one_pattern
+    label: "one pattern only"
+    modes: [1]
+    expect: fail
+    tests: strategy/eof_reconstruction

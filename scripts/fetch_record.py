@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -29,14 +31,46 @@ RAW = REPOSITORY / "data" / "raw"
 app = cyclopts.App(help="Download a real record and check it against its config.")
 
 
-def _download(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=60) as answer:
-        return answer.read()
+def _download(url: str, tries: int = 4) -> bytes:
+    for left in reversed(range(tries)):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as answer:
+                return answer.read()
+        except urllib.error.HTTPError as error:
+            # 5xx: a server that cuts out what is asked is busy now and then
+            if error.code < 500 or not left:
+                raise
+            time.sleep(5.0)
+    raise AssertionError("unreachable: the last try returns or raises")
 
 
 def _kept(content: bytes, keep: dict) -> bytes:
     since = keep.get("since", datetime.date.min)
     return kept_rows(content, keep["elements"], keep["until"], since)
+
+
+def _file(file: dict) -> tuple[str, bytes]:
+    # what one entry of the config keeps, and the name to keep it under
+    name = file.get("name") or Path(file["url"]).name
+    keep = file.get("keep", {})
+    if "{station}" in file["url"]:
+        # one file per station: their kept rows go into one, in the config's order
+        urls = [file["url"].format(station=name) for name in keep["stations"]]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            parts = list(pool.map(_download, urls))
+        content = b"".join(_kept(part, keep) for part in parts)
+        name = "stations.csv"
+    elif "stations" in keep:
+        content = kept_stations(_download(file["url"]), keep["stations"])
+    else:
+        content = _download(file["url"])
+        if keep:
+            content = _kept(content, keep)
+            name = name.removesuffix(".gz")
+    found = hashlib.sha256(content).hexdigest()
+    if found != file["sha256"]:
+        raise ValueError(f"{file['url']} has changed: its sha256 is {found}")
+    return name, content
 
 
 @app.default
@@ -52,27 +86,10 @@ def fetch(record: str) -> None:
     entry = yaml.safe_load((RECORDS / f"{record}.yaml").read_text())
     folder = RAW / record
     folder.mkdir(parents=True, exist_ok=True)
-    for file in entry["files"]:
-        name = Path(file["url"]).name
-        keep = file.get("keep", {})
-        if "{station}" in file["url"]:
-            # one file per station: their kept rows go into one, in the config's order
-            urls = [file["url"].format(station=name) for name in keep["stations"]]
-            with ThreadPoolExecutor(max_workers=8) as pool:
-                parts = list(pool.map(_download, urls))
-            content = b"".join(_kept(part, keep) for part in parts)
-            name = "stations.csv"
-        elif "stations" in keep:
-            content = kept_stations(_download(file["url"]), keep["stations"])
-        else:
-            content = _download(file["url"])
-            if keep:
-                content = _kept(content, keep)
-                name = name.removesuffix(".gz")
-        found = hashlib.sha256(content).hexdigest()
-        if found != file["sha256"]:
-            raise ValueError(f"{file['url']} has changed: its sha256 is {found}")
-        (folder / name).write_bytes(content)
+    # two at a time, since a server that cuts out a box takes its time over each
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for name, content in pool.map(_file, entry["files"]):
+            (folder / name).write_bytes(content)
     logger.info(f"{len(entry['files'])} files in {folder.relative_to(REPOSITORY)}")
 
 

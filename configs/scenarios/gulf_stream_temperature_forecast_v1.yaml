@@ -1,0 +1,59 @@
+# The toy model path on a small box of sea surface temperature: the map ten days ahead in
+# the Gulf Stream, from a rhythm fitted to the leading patterns, or by keeping today's
+# departure from the season. The limits and the predictions below were written before any
+# score was seen.
+id: gulf_stream_temperature_forecast_v1
+layer: domain
+part: scenario
+runner: sea_forecast
+sentence: forecast_gulf_stream_temperature
+card: ocn.sst.forecast
+parse: forecast_the_map
+realism: real_truth
+summary: The temperature map of the Gulf Stream ten days ahead, for every day of 2016 to 2019, each year from the four before it.
+
+# The real record, from configs/records/gulf_stream_sst.yaml: NOAA's daily product, which is
+# itself interpolated, so it is smoother than the sea and easier to forecast.
+record: gulf_stream_sst
+
+# Each year is forecast from the days just before it.
+held_out_years: [[2016, 2016], [2017, 2017], [2018, 2018], [2019, 2019]]
+training_days: 1461
+# The season: the mean and this many harmonics of the year, in each cell, fitted to the
+# training days. Both methods forecast the departure from it.
+harmonics: 2
+# The front: the tenth of a year's cells and days with the steepest temperature.
+front_share: 0.1
+
+visible_to_solver: [sst_record]
+
+# A variant passes when its squared error beats its rival's.
+expected:
+  skill_above: 0.0
+
+variants:
+  - id: baseline
+    label: "thirty patterns, against keeping today's departure"
+    expect: pass
+    tests: sentence/forecast_gulf_stream_temperature
+  - id: against_a_fading_departure
+    label: "against a departure that fades at each cell's own rate"
+    rival: fading_departure
+    expect: pass
+    tests: principle/reference_forecast
+  - id: along_the_front
+    label: "the same rival, scored on the steepest tenth"
+    rival: fading_departure
+    only_front: true
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: one_day_ahead
+    label: "one day ahead, against keeping today's departure"
+    lead_days: 1
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: three_months_to_learn_from
+    label: "ninety days to learn from"
+    training_days: 90
+    expect: fail
+    tests: principle/sampling_adequacy
