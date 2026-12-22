@@ -398,7 +398,9 @@ def table(scenario: str, kind: str) -> str:
                 f"{metrics[f'{v["id"]}.skill']:+.3f}",
                 _splits_won(metrics, v),
                 _outcome(metrics, v)[0],
-                v.get("predicted", v["expect"]),
+                "added later"
+                if v.get("added_later")
+                else v.get("predicted", v["expect"]),
                 _tests(v["tests"]),
             ]
             for v in variants

@@ -100,3 +100,25 @@ def steepness(
     east = np.gradient(maps, longitudes * degree, axis=2)
     east = east / np.cos(np.deg2rad(latitudes))[:, None]
     return np.hypot(north, east)
+
+
+def monthly_departures(
+    values: Float[np.ndarray, "time index"],
+    months: Int[np.ndarray, " time"],
+    learned: Bool[np.ndarray, " time"],
+) -> Float[np.ndarray, "time index"]:
+    """Each value less the mean of its calendar month over the learned months.
+
+    Examples:
+        >>> values = np.array([[1.0], [5.0], [3.0], [6.0]])
+        >>> learned = np.array([True, True, True, False])
+        >>> months = np.array([1, 2, 1, 2])
+        >>> monthly_departures(values, months, learned)[:, 0].tolist()
+        [-1.0, 0.0, 1.0, 1.0]
+    """
+    departures = np.empty_like(values)
+    for month in np.unique(months):
+        of_month = months == month
+        mean = np.mean(values[of_month & learned], axis=0)
+        departures[of_month] = values[of_month] - mean
+    return departures

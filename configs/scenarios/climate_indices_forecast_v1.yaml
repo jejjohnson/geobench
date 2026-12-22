@@ -40,8 +40,8 @@ variants:
   - id: against_a_fading_departure
     label: "all five, against each fading at its own rate"
     rival: fading_departure
-    # The global temperature warms, so its departure from the past mean only grows. A rule
-    # for a climate that stays the same reads that as a signal, and it spoils the others.
+    # A rule fitted from month to month takes one month's noise for a loss of memory, so
+    # what lasts fades too fast; the global temperature loses most by it.
     predicted: pass
     expect: fail
     tests: principle/reference_forecast
@@ -55,7 +55,7 @@ variants:
     label: "the PDO alone, against fading"
     rival: fading_departure
     indices: [pdo]
-    # The rule ties the PDO to the warming.
+    # Mostly the same: fitted over three months at once, it loses by far less.
     predicted: pass
     expect: fail
     tests: strategy/linear_inverse_model
@@ -63,8 +63,7 @@ variants:
     label: "the global temperature alone, against fading"
     rival: fading_departure
     indices: [global_temperature]
-    # Beside the warming, one month's noise is large: a rule fitted from month to month
-    # lets the departure fade faster than it does over three months.
+    # Beside the warming, one month's noise is large.
     predicted: pass
     expect: fail
     tests: strategy/linear_inverse_model
@@ -100,15 +99,40 @@ variants:
     expect: fail
     tests: principle/sampling_adequacy
   # Added after the first run, to see what lost.
-  - id: without_global_temperature
-    label: "the global temperature left out, against fading"
-    rival: fading_departure
-    left_out: global_temperature
-    expect: fail
-    tests: strategy/linear_inverse_model
   - id: fitted_at_three_months
-    label: "the rule fitted over three months at once, against fading"
+    label: "all five, the rule fitted over three months at once"
+    added_later: true
     rival: fading_departure
     fit_lag_months: 3
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: global_temperature_at_three_months
+    label: "the global temperature alone, by that rule"
+    added_later: true
+    rival: fading_departure
+    fit_lag_months: 3
+    indices: [global_temperature]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: pacific_decadal_at_three_months
+    label: "the PDO alone, by that rule"
+    added_later: true
+    rival: fading_departure
+    fit_lag_months: 3
+    indices: [pdo]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: the_other_four
+    label: "the four others, by the first rule"
+    added_later: true
+    rival: fading_departure
+    indices: [nina34, nao, ao, pdo]
+    expect: fail
+    tests: strategy/linear_inverse_model
+  - id: without_global_temperature
+    label: "the four others, by a rule without the global temperature"
+    added_later: true
+    rival: fading_departure
+    left_out: global_temperature
     expect: fail
     tests: strategy/linear_inverse_model

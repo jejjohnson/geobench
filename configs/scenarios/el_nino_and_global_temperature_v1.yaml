@@ -26,10 +26,7 @@ visible_to_solver: [global_monthly_temperature, warming_and_el_nino_basis]
 
 # A variant passes when its squared error is below its rival's by this share. One that
 # changes only the months the fit learns from has to gain two per cent to be worth it. The
-# interval is the textbook one, which takes the misfits of two months as unrelated. It has
-# to hold its share over all months, and at least the lower limit in every period: over all
-# months alone, the verdict turned with where the periods are cut. This was added after the
-# first run.
+# interval is the textbook one, which takes the misfits of two months as unrelated.
 expected:
   skill_above: 0.0
   gain_worth_having: 0.02
@@ -80,6 +77,15 @@ variants:
     tests: strategy/ordinary_least_squares
   - id: textbook_interval
     label: "judged on its 90 % interval"
-    judge_interval: true
+    judge_interval: all_months
+    # It stays just inside the limits.
+    predicted: fail
+    expect: pass
+    tests: strategy/ordinary_least_squares
+  # Added after the first run, since an average can hide a period.
+  - id: textbook_interval_in_every_period
+    label: "judged on its 90 % interval in the worst period"
+    added_later: true
+    judge_interval: worst_period
     expect: fail
     tests: strategy/ordinary_least_squares

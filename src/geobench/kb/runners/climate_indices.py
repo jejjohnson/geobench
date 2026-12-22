@@ -5,10 +5,9 @@ from __future__ import annotations
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
-from jaxtyping import Bool, Float, Int
+from jaxtyping import Bool, Float
 
-from geobench.kb.backends.numpy import forecast, prediction
-from geobench.kb.backends.numpy.costs import ordinary_least_squares
+from geobench.kb.backends.numpy import fields, forecast, prediction
 from geobench.kb.runners.held_out_years import (
     Outcome,
     Split,
@@ -26,26 +25,6 @@ Series = Float[np.ndarray, " time"]
 Months = Bool[np.ndarray, " time"]
 
 
-def monthly_departures(
-    values: Table, months: Int[np.ndarray, " time"], learned: Months
-) -> Table:
-    """Each value less the mean of its calendar month over the learned months.
-
-    Examples:
-        >>> values = np.array([[1.0], [5.0], [3.0], [6.0]])
-        >>> learned = np.array([True, True, True, False])
-        >>> months = np.array([1, 2, 1, 2])
-        >>> monthly_departures(values, months, learned)[:, 0].tolist()
-        [-1.0, 0.0, 1.0, 1.0]
-    """
-    departures = np.empty_like(values)
-    for month in np.unique(months):
-        of_month = months == month
-        mean = np.mean(values[of_month & learned], axis=0)
-        departures[of_month] = values[of_month] - mean
-    return departures
-
-
 # --- all the indices three months ahead ---
 
 
@@ -56,7 +35,7 @@ def _hindcast(
     lead = variant.get("lead_months", scenario["lead_months"])
     learned = split.before(record.years)
     names = [name for name in INDICES if name != variant.get("left_out")]
-    departures = monthly_departures(record.table(names), record.months, learned)
+    departures = fields.monthly_departures(record.table(names), record.months, learned)
     departures /= np.std(departures[learned], axis=0)
     past = departures[learned]
     # every start and the month it is checked against lie in the held-out years
@@ -115,7 +94,9 @@ def run_forecast(
 def _basis(record: MonthlyIndices, learned: Months, lag: int) -> Table:
     # decades from the middle of the record, and Niño 3.4 `lag` months before
     decades = (record.years + (record.months - 0.5) / MONTHS) / 10.0
-    nino = monthly_departures(record.table(["nina34"]), record.months, learned)[:, 0]
+    nino = fields.monthly_departures(record.table(["nina34"]), record.months, learned)[
+        :, 0
+    ]
     earlier = np.full_like(nino, np.nan)
     earlier[lag:] = nino[: len(nino) - lag]
     return np.stack([decades - np.mean(decades), earlier], axis=1)
@@ -126,12 +107,6 @@ def _between(record: MonthlyIndices, period: list[list[int]]) -> Months:
     counted = MONTHS * record.years + record.months
     first, last = (MONTHS * year + month for year, month in period)
     return (counted >= first) & (counted <= last)
-
-
-def _weights(basis: Table, target: Series) -> Float[np.ndarray, " feature"]:
-    # per decade and per degree of Niño 3.4, without the constant   [°C]
-    design = np.column_stack([np.ones(len(basis)), basis])
-    return ordinary_least_squares(design, target)[1:]
 
 
 def _successive_correlation(misses: Series) -> float:
@@ -186,8 +161,10 @@ def run_response(
                     misses, np.sqrt(variance), limits["interval"]
                 )
             )
-            weights.append(_weights(basis[learned], read[learned]))
-            rival_weights.append(_weights(basis[usual], truth[usual]))
+            weights.append(prediction.line_weights(basis[learned], read[learned])[1:])
+            rival_weights.append(
+                prediction.line_weights(basis[usual], truth[usual])[1:]
+            )
         coverage = float(np.mean(np.concatenate(held_shares)))
         # how alike the misfits of one month and the next are, within each period
         memory = float(np.mean([_successive_correlation(part) for part in signed]))
@@ -206,7 +183,9 @@ def run_response(
         }
         if variant.get("judge_interval"):
             lowest, highest = limits["coverage"]
-            inside = extra["least_coverage"] >= lowest and coverage <= highest
+            worst = variant["judge_interval"] == "worst_period"
+            share = extra["least_coverage" if worst else "coverage"]
+            inside = lowest <= share <= highest
             outcome = score_splits(variant, errors, rival_errors, inside, extra=extra)
         else:
             above = limits["gain_worth_having" if against_the_plan else "skill_above"]

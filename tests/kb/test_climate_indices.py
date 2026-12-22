@@ -126,6 +126,7 @@ def test_the_fit_finds_the_warming_and_the_delayed_response():
     assert baseline.extra["warming_per_nino_degree"] == pytest.approx(0.1, abs=0.01)
     # misfits with no memory, for which the textbook interval is right
     assert found["textbook_interval"].passed
+    assert found["textbook_interval_in_every_period"].passed
     assert baseline.extra["misfit_memory"] == pytest.approx(0.0, abs=0.1)
     # Niño 3.4 of the wrong month says nothing, and one wrong month ruins the fit
     assert found["no_delay"].skill < 0.05
