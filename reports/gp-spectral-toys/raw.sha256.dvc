@@ -1,0 +1,5 @@
+outs:
+- md5: 6c070c0d354034758595a136b4b669fb
+  size: 268313
+  hash: md5
+  path: raw.sha256

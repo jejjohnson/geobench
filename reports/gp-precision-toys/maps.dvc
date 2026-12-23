@@ -1,0 +1,6 @@
+outs:
+- md5: 8cf8eae5b3276c3a80cf446e2a03a00d.dir
+  size: 6984738
+  nfiles: 6
+  hash: md5
+  path: maps

@@ -1,0 +1,5 @@
+outs:
+- md5: ae5ae7d5433d0af5b29400d74a945c9e
+  size: 507823
+  hash: md5
+  path: land.npz

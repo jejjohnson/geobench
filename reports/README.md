@@ -1,0 +1,17 @@
+# Reports
+
+One folder per report: its scripts and a README that says what each file is and links to the report. The tables, the saved fits and the maps are on Azure, and git holds their DVC pointers (`<name>.dvc`).
+
+| Folder | Report |
+|---|---|
+| `gp-likelihood-toys/` | GP likelihoods on 149 Spanish stations (moment form) |
+| `gp-precision-toys/` | US stations and Gulf Stream temperature (precision form) |
+| `gp-spectral-toys/` | Sea level, rain, storm births and the hottest sea (spectral form) |
+| `gp-state-space-toys/` | Real series with gaps (state-space form) |
+
+```bash
+pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
+pixi run data-pull --recursive reports                 # every report
+```
+
+After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.

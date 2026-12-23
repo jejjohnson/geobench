@@ -30,7 +30,8 @@ allow-direct-references = true
 [tool.ruff]
 target-version = "py312"
 line-length = 88
-exclude = ["notebooks/", "marimo_notebooks/"]
+# reports/: the scripts of finished reports, kept as they were run
+exclude = ["notebooks/", "marimo_notebooks/", "reports/"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

@@ -1,0 +1,6 @@
+outs:
+- md5: dcaf87cf410deda83e85346db7038657.dir
+  size: 57085926
+  nfiles: 118
+  hash: md5
+  path: fits
