@@ -1,0 +1,78 @@
+# The toy model path, the Florida Current again: is an average that forgets a better forecast
+# than the last reading? The limits and predictions below were written before any score was
+# seen.
+id: florida_current_days_ahead_v1
+layer: domain
+part: scenario
+runner: cable_forecast
+sentence: florida_current_in_the_days_ahead
+card: ocn.transport.map
+parse: follow
+# The truth is the cable's own reading on the days ahead, its error included.
+realism: real_truth
+summary: The daily transport of the Florida Current forecast one to ten days ahead by an average that forgets, in four periods from 2001 to 2022.
+
+# The real record, from configs/records/florida_current.yaml. NOAA filters the cable's
+# voltages before it takes a daily mean, so a reading shares something with its neighbours,
+# which flatters a forecast that repeats the last one.
+record: florida_current
+
+# Four splits: each period is forecast from the years before it.
+held_out_years: [[2001, 2005], [2006, 2010], [2011, 2015], [2016, 2022]]
+
+# A forecast is made on every day with a reading, for each of these days ahead that has one
+# as well. It is the same for all of them, and so is the weight on the newest reading: the
+# one of these with the least squared error on the years before.
+leads_d: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+alphas: [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+visible_to_solver: [transport_as_it_arrives]
+
+# The score is the squared error [Sv²], and the rival repeats the last reading. A smaller
+# gain than this is a tie.
+expected:
+  skill_above: 0.02
+
+variants:
+  - id: baseline
+    label: "one to ten days ahead"
+    expect: pass
+    tests: sentence/florida_current_in_the_days_ahead
+  - id: tomorrow
+    label: "tomorrow alone, with a weight of its own"
+    leads_d: [1]
+    # one day changes little, so the best average should be the last reading itself
+    expect: fail
+    tests: strategy/exponential_smoothing
+  - id: in_ten_days
+    label: "the tenth day alone, with a weight of its own"
+    leads_d: [10]
+    expect: pass
+    tests: strategy/exponential_smoothing
+  - id: in_thirty_days
+    label: "the thirtieth day alone, with a weight of its own"
+    leads_d: [30]
+    expect: pass
+    tests: strategy/exponential_smoothing
+  - id: against_a_fading_departure
+    label: "against a departure from the season that fades"
+    rival: fading_departure
+    # it knows the season, and how fast this current forgets at each lead
+    expect: fail
+    tests: principle/reference_forecast
+  - id: against_the_season
+    label: "against the usual transport of the calendar month"
+    rival: season
+    expect: pass
+    tests: principle/reference_forecast
+  - id: memory_of_ten_days
+    label: "a memory of ten days, the entry's own setting"
+    alpha: 0.1
+    expect: pass
+    tests: strategy/exponential_smoothing
+  - id: memory_of_a_hundred_days
+    label: "a memory of a hundred days"
+    alpha: 0.01
+    # the claim: it follows the season late, by about the length of its memory
+    expect: fail
+    tests: strategy/exponential_smoothing
