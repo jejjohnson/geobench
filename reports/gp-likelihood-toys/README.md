@@ -27,6 +27,11 @@ the posterior (`weights`, `site_precision`, `latent_mean`, `latent_variance`), t
 `stations`, `inputs` and `y`, `log_evidence` and `converged`. Four Gumbel fits (all.0, random.0,
 squares.0, squares.3) and one damped-Laplace Student-t fold did not converge.
 
+The `gaussian` fits and map were redone on 23 December 2026, after day and month were put right in some
+dates of the record. That moves the mean high by at most 0.06 °C at one station, and every error by less
+than 0.002 °C. The other targets do not change. The Student-t cases keep the wrong date on purpose: the
+reading at 8 March 2016 is that of 3 August.
+
 Fitted with pyrox a17ed06 (pyrox-gp 0.4.2, pyrox-xtreme 0.0.5), numpyro 0.21.0, jax 0.10.2,
 in 64-bit precision, with Laplace sites (or the method named) and the best single kernel (MAP).
 Ground height: Terrain Tiles on AWS (s3.amazonaws.com/elevation-tiles-prod). Border: Natural Earth 1:50m.
