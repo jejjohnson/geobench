@@ -10,6 +10,7 @@ The report is https://claude.ai/artifact/BWVjAxo9scurHg4tPDvpEz . Do not refit: 
 | `saved_fits.py` | Predicts at any time from a saved fit, with numpy and scipy alone |
 | `compare.py` | The log scores, the share inside the band and the wrong-date test, from the saved fits (seconds) |
 | `draw_series.py`, `figures/` | The figures, drawn from the saved fits (seconds) |
+| `draw_html.py`, `html/` | The same figures as interactive pages, one HTML file each, drawn from the saved fits: `pixi run dvc repro reports/gp-state-space-toys/dvc.yaml` |
 | `try_series.py` | The fits. A fit whose file exists is read, not run; delete the file to redo it |
 | `check_dates.py` | Shows that 69 Spanish stations have month and day swapped in some dates |
 

@@ -9,7 +9,8 @@ The report is https://claude.ai/artifact/CeWtDSumNRgJbwdqEc1qrQ . Do not refit: 
 | `fits/<case>.<split>.<fold>.npz` | One fit. Split `all` uses every reading (for maps); `blocks` hides whole squares, or what another day's clouds cover for the sea; `random` hides a fifth |
 | `fits/<case>.<split>.predictions.csv.gz` | Held-out predictions of the GP, the 12-neighbour average and the training mean |
 | `saved_fits.py` | Predicts anywhere from a saved fit, with numpy and scipy alone |
-| `draw_maps.py`, `maps/` | The smooth maps, drawn from the saved fits; `maps/sst_student.png` is the cloudy pass, where the Student-t does not help |
+| `draw_maps.py`, `maps/` | The smooth maps, drawn from the saved fits as PNG; `maps/sst_student.png` is the cloudy pass, where the Student-t does not help |
+| `draw_html.py`, `html/` | The same figures as interactive pages, one HTML file each, drawn from the saved fits: `pixi run dvc repro reports/gp-precision-toys/dvc.yaml` |
 | `fit_toys.py`, `fit_student.py` | The fits. A fit whose file exists is read, not run; delete the file to redo it |
 
 ```python

@@ -1,0 +1,25 @@
+# The figures, as PNG and as HTML, from the saved fits: `pixi run dvc repro reports/gp-precision-toys/dvc.yaml`
+stages:
+  png:
+    cmd: python draw_maps.py hottest_gev wet_bernoulli heavy_poisson sst faults doubtful
+    deps:
+      - data
+      - draw_maps.py
+      - fits
+      - saved_fits.py
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - maps
+  html:
+    cmd: python draw_html.py
+    deps:
+      - data
+      - draw_html.py
+      - draw_maps.py
+      - fits
+      - saved_fits.py
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - html

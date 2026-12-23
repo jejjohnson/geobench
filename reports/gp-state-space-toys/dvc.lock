@@ -1,0 +1,76 @@
+schema: '2.0'
+stages:
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: ../../src/geobench/figures/interactive.html
+      hash: md5
+      md5: 6bb1188d5e1acaa8e850ab17d0262406
+      size: 32581
+    - path: ../../src/geobench/figures/interactive.py
+      hash: md5
+      md5: 2e984e701d1b4221adaa77ed98b0514a
+      size: 8515
+    - path: draw_html.py
+      hash: md5
+      md5: f84bc18b3472f9438be5c9bbf4c73566
+      size: 9059
+    - path: draw_series.py
+      hash: md5
+      md5: e83bb56e281166cfd32c97fd24635f2b
+      size: 11702
+    - path: fits
+      hash: md5
+      md5: 95f21258344c4b855f2bc46bc8109586.dir
+      size: 18219863
+      nfiles: 155
+    - path: saved_fits.py
+      hash: md5
+      md5: 828df1d5ef6c2948f6cff6d362fd1631
+      size: 2868
+    - path: series
+      hash: md5
+      md5: 421ce7c1a1cdfd044ac87bfb92cd6a8b.dir
+      size: 726059
+      nfiles: 7
+    outs:
+    - path: html
+      hash: md5
+      md5: 535d63ea399f7e721d2f343431db0859.dir
+      size: 506577
+      nfiles: 7
+  png:
+    cmd: python draw_series.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: draw_series.py
+      hash: md5
+      md5: e83bb56e281166cfd32c97fd24635f2b
+      size: 11702
+    - path: fits
+      hash: md5
+      md5: 95f21258344c4b855f2bc46bc8109586.dir
+      size: 18219863
+      nfiles: 155
+    - path: saved_fits.py
+      hash: md5
+      md5: 828df1d5ef6c2948f6cff6d362fd1631
+      size: 2868
+    - path: series
+      hash: md5
+      md5: 421ce7c1a1cdfd044ac87bfb92cd6a8b.dir
+      size: 726059
+      nfiles: 7
+    outs:
+    - path: figures
+      hash: md5
+      md5: e535cd4f2ac954cb24f461f1f8bdc614.dir
+      size: 610449
+      nfiles: 7

@@ -15,7 +15,8 @@ The report is https://claude.ai/artifact/WHWBBD558na3iSXxFrA4ti . Do not refit: 
 | `fits_wider_box/` | Storm births (40 x 22 functions, half-widths 9.5 and 3.8) and hottest sea (23 x 17, 2.9 and 2.0) in a wider box |
 | `saved_fits.py` | Predicts anywhere from a saved fit, with numpy (and scipy for the variance) |
 | `fit_targets.py` | The fits. A saved result is read, not run; delete its files to redo it |
-| `draw_maps.py`, `maps/` | The smooth maps, drawn from the saved fits |
+| `draw_maps.py`, `maps/` | The smooth maps, drawn from the saved fits as PNG |
+| `draw_html.py`, `html/` | The same figures as interactive pages, one HTML file each, drawn from the saved fits: `pixi run dvc repro reports/gp-spectral-toys/dvc.yaml` |
 
 ```python
 from saved_fits import load, predict_latent

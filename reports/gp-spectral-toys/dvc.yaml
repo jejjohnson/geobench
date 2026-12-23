@@ -1,0 +1,31 @@
+# The figures, as PNG and as HTML, from the saved fits: `pixi run dvc repro reports/gp-spectral-toys/dvc.yaml`
+stages:
+  png:
+    cmd: python draw_maps.py
+    deps:
+      - draw_maps.py
+      - fits
+      - hottest_sea.csv
+      - land.npz
+      - saved_fits.py
+      - storms.csv
+      - tracks.csv
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - maps
+  html:
+    cmd: python draw_html.py
+    deps:
+      - draw_html.py
+      - draw_maps.py
+      - fits
+      - hottest_sea.csv
+      - land.npz
+      - saved_fits.py
+      - storms.csv
+      - tracks.csv
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - html

@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: ../../src/geobench/figures/interactive.html
+      hash: md5
+      md5: 6bb1188d5e1acaa8e850ab17d0262406
+      size: 32581
+    - path: ../../src/geobench/figures/interactive.py
+      hash: md5
+      md5: 2e984e701d1b4221adaa77ed98b0514a
+      size: 8515
+    - path: draw_html.py
+      hash: md5
+      md5: 323744f0a014732753a62aefc2cf733c
+      size: 7838
+    - path: draw_maps.py
+      hash: md5
+      md5: ac25250ebafd547696df504314566e6d
+      size: 10379
+    - path: fits
+      hash: md5
+      md5: b55deccbddc45701fc4a7e24100a5bf4.dir
+      size: 22308171
+      nfiles: 130
+    - path: hottest_sea.csv
+      hash: md5
+      md5: f9616d1bbb4467b09281613a3e3cbc27
+      size: 381304
+    - path: land.npz
+      hash: md5
+      md5: ae5ae7d5433d0af5b29400d74a945c9e
+      size: 507823
+    - path: saved_fits.py
+      hash: md5
+      md5: aa6f81d21c1523d04c67d54160df99cf
+      size: 2557
+    - path: storms.csv
+      hash: md5
+      md5: 3c1668561b38311d1ad8b3ce17265925
+      size: 89413
+    - path: tracks.csv
+      hash: md5
+      md5: 0fee871b29b5b23871db2c3f7b36072c
+      size: 930332
+    outs:
+    - path: html
+      hash: md5
+      md5: 8e3369915a2e55949a05d15b3ad4998e.dir
+      size: 651353
+      nfiles: 5
+  png:
+    cmd: python draw_maps.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: draw_maps.py
+      hash: md5
+      md5: ac25250ebafd547696df504314566e6d
+      size: 10379
+    - path: fits
+      hash: md5
+      md5: b55deccbddc45701fc4a7e24100a5bf4.dir
+      size: 22308171
+      nfiles: 130
+    - path: hottest_sea.csv
+      hash: md5
+      md5: f9616d1bbb4467b09281613a3e3cbc27
+      size: 381304
+    - path: land.npz
+      hash: md5
+      md5: ae5ae7d5433d0af5b29400d74a945c9e
+      size: 507823
+    - path: saved_fits.py
+      hash: md5
+      md5: aa6f81d21c1523d04c67d54160df99cf
+      size: 2557
+    - path: storms.csv
+      hash: md5
+      md5: 3c1668561b38311d1ad8b3ce17265925
+      size: 89413
+    - path: tracks.csv
+      hash: md5
+      md5: 0fee871b29b5b23871db2c3f7b36072c
+      size: 930332
+    outs:
+    - path: maps
+      hash: md5
+      md5: ab90cc568dc948a97e5845094e553c24.dir
+      size: 1224670
+      nfiles: 5

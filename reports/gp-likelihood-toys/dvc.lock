@@ -1,0 +1,86 @@
+schema: '2.0'
+stages:
+  png:
+    cmd: python draw_maps.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: draw_maps.py
+      hash: md5
+      md5: ff618b83f2bb69ac43fcff7738bc16be
+      size: 8627
+    - path: fits
+      hash: md5
+      md5: f3ca0de6d189662ce448d67774fe1d9c.dir
+      size: 3029842
+      nfiles: 172
+    - path: saved_fits.py
+      hash: md5
+      md5: 92a2211e515497d2bd4f816b6aae1d5c
+      size: 1545
+    - path: spain_grid.npz
+      hash: md5
+      md5: f8373d46ef972d5ae91dcbbe028636ed
+      size: 141173
+    - path: targets.csv
+      hash: md5
+      md5: 118a42a2dd38aedd0836051f5bda062a
+      size: 16185
+    outs:
+    - path: five_targets.png
+      hash: md5
+      md5: ca176f07ea171088f843e21f65dc3d67
+      size: 133550
+    - path: maps
+      hash: md5
+      md5: 72a3a8fff14dafd863f63b9b1fa2bd48.dir
+      size: 1006467
+      nfiles: 5
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: ../../src/geobench/figures/interactive.html
+      hash: md5
+      md5: 6bb1188d5e1acaa8e850ab17d0262406
+      size: 32581
+    - path: ../../src/geobench/figures/interactive.py
+      hash: md5
+      md5: 2e984e701d1b4221adaa77ed98b0514a
+      size: 8515
+    - path: draw_html.py
+      hash: md5
+      md5: f4711c69e1654b6acf24d162624b0033
+      size: 5667
+    - path: draw_maps.py
+      hash: md5
+      md5: ff618b83f2bb69ac43fcff7738bc16be
+      size: 8627
+    - path: fits
+      hash: md5
+      md5: f3ca0de6d189662ce448d67774fe1d9c.dir
+      size: 3029842
+      nfiles: 172
+    - path: saved_fits.py
+      hash: md5
+      md5: 92a2211e515497d2bd4f816b6aae1d5c
+      size: 1545
+    - path: spain_grid.npz
+      hash: md5
+      md5: f8373d46ef972d5ae91dcbbe028636ed
+      size: 141173
+    - path: targets.csv
+      hash: md5
+      md5: 118a42a2dd38aedd0836051f5bda062a
+      size: 16185
+    outs:
+    - path: html
+      hash: md5
+      md5: 553f1e18763ac394425e07a9cdf9ee31.dir
+      size: 930360
+      nfiles: 6

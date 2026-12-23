@@ -1,0 +1,77 @@
+schema: '2.0'
+stages:
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: ../../src/geobench/figures/interactive.html
+      hash: md5
+      md5: 6bb1188d5e1acaa8e850ab17d0262406
+      size: 32581
+    - path: ../../src/geobench/figures/interactive.py
+      hash: md5
+      md5: 2e984e701d1b4221adaa77ed98b0514a
+      size: 8515
+    - path: data
+      hash: md5
+      md5: d512f0de8b846bf35afe8e8b296a27b8.dir
+      size: 13301007
+      nfiles: 10
+    - path: draw_html.py
+      hash: md5
+      md5: 52393692cc38bcf2e2bd572128ccbef6
+      size: 10977
+    - path: draw_maps.py
+      hash: md5
+      md5: f20c99c910c281b6939fcd551cc95264
+      size: 15608
+    - path: fits
+      hash: md5
+      md5: 468e7014ef86b46f42839b86e1760ccc.dir
+      size: 57068989
+      nfiles: 118
+    - path: saved_fits.py
+      hash: md5
+      md5: fa627b6bea0a484d04418fdf58b7dc76
+      size: 3583
+    outs:
+    - path: html
+      hash: md5
+      md5: c23400a528b6bdbc279bbf7a5a94b3f7.dir
+      size: 2751126
+      nfiles: 6
+  png:
+    cmd: python draw_maps.py hottest_gev wet_bernoulli heavy_poisson sst faults 
+      doubtful
+    deps:
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: data
+      hash: md5
+      md5: d512f0de8b846bf35afe8e8b296a27b8.dir
+      size: 13301007
+      nfiles: 10
+    - path: draw_maps.py
+      hash: md5
+      md5: f20c99c910c281b6939fcd551cc95264
+      size: 15608
+    - path: fits
+      hash: md5
+      md5: 468e7014ef86b46f42839b86e1760ccc.dir
+      size: 57068989
+      nfiles: 118
+    - path: saved_fits.py
+      hash: md5
+      md5: fa627b6bea0a484d04418fdf58b7dc76
+      size: 3583
+    outs:
+    - path: maps
+      hash: md5
+      md5: db6a4e9d9d33064f1b4f55d860eec2af.dir
+      size: 2422917
+      nfiles: 6
