@@ -64,6 +64,13 @@ variants:
     # it knows the season, and how fast this current forgets at each lead
     expect: fail
     tests: principle/reference_forecast
+  - id: season_apart
+    label: "the average of the departures from the season, against one that fades"
+    season_apart: true
+    rival: fading_departure
+    added_later: true
+    expect: fail
+    tests: principle/reference_forecast
   - id: against_the_season
     label: "against the season alone"
     rival: season

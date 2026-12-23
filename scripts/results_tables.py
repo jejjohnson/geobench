@@ -521,6 +521,34 @@ def table(scenario: str, kind: str) -> str:
             for v in variants
         ]
         return _table(header, rows)
+    if kind == "days_ahead":
+        # the errors in the units of the readings, the weight, and what it costs in days
+        header = [
+            "Variant",
+            "Typical error (Sv)",
+            "The rival's",
+            "Weight on the newest",
+            "Season late by (days)",
+            "First day ahead won",
+            "Days ahead won",
+        ]
+        rows = []
+        for v in variants:
+            low, high = (metrics[f"{v['id']}.{n}"] for n in ("alpha_min", "alpha_max"))
+            won = metrics[f"{v['id']}.first_lead_won_d"]
+            leads = v.get("leads_d", entry["leads_d"])
+            rows.append(
+                [
+                    v["label"],
+                    f"{metrics[f'{v["id"]}.rmse']:.2f}",
+                    f"{metrics[f'{v["id"]}.baseline_rmse']:.2f}",
+                    f"{low:g}" if low == high else f"{low:g} to {high:g}",
+                    f"{abs(metrics[f'{v["id"]}.days_late']):.0f}",
+                    f"{won:.0f}" if won else "none",
+                    f"{metrics[f'{v["id"]}.leads_won']:.0f} of {len(leads)}",
+                ]
+            )
+        return _table(header, rows)
     if kind in ("levels", "salinity"):
         # the same scores as a root mean square, and what else the test looks at
         if kind == "levels":

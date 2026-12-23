@@ -59,8 +59,8 @@ def test_the_average_trails_a_yearly_wave_as_its_filter_does():
 
 @needs_the_knowledge_base
 def test_the_average_wins_on_a_level_that_wanders_under_noise():
-    # a random walk read with noise, for which this average is the best forecast there is,
-    # with the weight α where α² / (1 − α) is the walk's variance over the noise's
+    # a random walk read with noise, for which this average is the best forecast there
+    # is, with the weight α where α² / (1 − α) is the walk's variance over the noise's
     rng = np.random.default_rng(0)
     dates = np.arange(np.datetime64("1982-01-01"), np.datetime64("2023-01-01"))
     walk = np.cumsum(rng.normal(0.0, np.sqrt(0.05), dates.size))

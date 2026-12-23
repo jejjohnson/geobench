@@ -60,35 +60,35 @@ def days_late(dates: Dates, values: Series, level: Series) -> float:
     )
     mean = (waves[0] + waves[2]) / 2.0
     phase = np.arctan2(waves[1] - mean, waves[0] - mean)
-    turned = (phase[1] - phase[0]) % (2.0 * np.pi)
+    # within half a year either way
+    turned = (phase[1] - phase[0] + np.pi) % (2.0 * np.pi) - np.pi
     return float(turned / (2.0 * np.pi) * 365.2425)
 
 
-def _rival(
-    name: str | None,
+def _season(
     day: Int[np.ndarray, " time"],
     values: Series,
     learned: Days,
     leads: list[int],
     harmonics: int,
-) -> Cases:
-    # the forecast of the variant's rival, made on each day for each lead
-    if name is None:
-        return np.broadcast_to(values, (len(leads), values.size))
+) -> tuple[Series, Cases]:
+    # the season on each day and on the days ahead of it, fitted to the learned readings
     known = learned & np.isfinite(values)
-    ahead = np.concatenate([day + lead for lead in leads])
-    season = fields.seasonal_cycle(
-        day[known], values[known, None], np.concatenate([day, ahead]), harmonics
-    )[:, 0]
-    today, season = season[: day.size], season[day.size :].reshape(len(leads), -1)
-    if name == "season":
-        return season
-    departure = np.where(known, values - today, np.nan)
-    later = days_ahead(departure, leads)
-    # x̂_{t+τ} = ρ_τ x_t, with ρ_τ fitted to the pairs of days that both have a reading
-    pairs = np.where(np.isfinite(later), departure, np.nan)
+    ahead = [day + lead for lead in leads]
+    fitted = fields.seasonal_cycle(
+        day[known], values[known, None], np.concatenate([day, *ahead]), harmonics
+    )
+    today, *later = fitted.reshape(1 + len(leads), day.size)
+    return today, np.array(later)
+
+
+def _faded(departure: Series, learned: Days, leads: list[int]) -> Cases:
+    # x̂_{t+τ} = ρ_τ x_t, with ρ_τ fitted to the learned pairs that both have a reading
+    past = np.where(learned, departure, np.nan)
+    later = days_ahead(past, leads)
+    pairs = np.where(np.isfinite(later), past, np.nan)
     fade = np.nansum(pairs * later, axis=1) / np.nansum(pairs**2, axis=1)
-    return season + fade[:, None] * (values - today)
+    return fade[:, None] * departure
 
 
 def run_scenario(
@@ -107,35 +107,40 @@ def run_scenario(
     """
     require_plan(knowledge_base, scenario, ("exponential_smoothing",))
     years = dates.astype("datetime64[Y]").astype(int) + 1970
-    levels = {alpha: followed(values, alpha) for alpha in scenario["alphas"]}
     outcomes = []
     for variant in scenario["variants"]:
         leads = variant.get("leads_d", scenario["leads_d"])
         truth = days_ahead(values, leads)
-        squares = {alpha: (level - truth) ** 2 for alpha, level in levels.items()}
         errors, rival_errors, alphas, late, by_lead = [], [], [], [], []
         for split in splits(scenario):
             learned, held = split.before(years), split.held_out(years)
             # both the day of the forecast and the day it is for
             known = learned & (days_ahead(np.where(learned, 1.0, 0.0), leads) == 1.0)
             asked = held & (days_ahead(np.where(held, 1.0, 0.0), leads) == 1.0)
-            alpha = variant.get("alpha") or min(
-                squares, key=lambda a, of=known: np.nanmean(squares[a][of])
+            today, ahead = _season(
+                dates.astype(int), values, learned, leads, scenario["harmonics"]
             )
-            rival = _rival(
-                variant.get("rival"),
-                dates.astype(int),
-                values,
-                learned,
-                leads,
-                scenario["harmonics"],
-            )
+            # what the average leaves to the season, if anything
+            apart = variant.get("season_apart", False)
+            base, base_ahead = (today, ahead) if apart else (0.0 * today, 0.0 * ahead)
+            given = [variant["alpha"]] if "alpha" in variant else scenario["alphas"]
+            levels = {alpha: followed(values - base, alpha) for alpha in given}
+            squares = {
+                alpha: (base_ahead + level - truth) ** 2
+                for alpha, level in levels.items()
+            }
+            alpha = min(squares, key=lambda a: np.nanmean(squares[a][known]))
+            rivals = {
+                "last_reading": np.broadcast_to(values, truth.shape),
+                "season": ahead,
+                "fading_departure": ahead + _faded(values - today, learned, leads),
+            }
+            misses = (rivals[variant.get("rival", "last_reading")] - truth) ** 2
             asked &= np.isfinite(squares[alpha])
-            misses = (rival - truth) ** 2
             errors.append(squares[alpha][asked])
             rival_errors.append(misses[asked])
             alphas.append(alpha)
-            late.append(days_late(dates, values, levels[alpha]))
+            late.append(days_late(dates, values, base + levels[alpha]))
             by_lead.append(
                 [np.sum(of, axis=1, where=asked) for of in (squares[alpha], misses)]
             )
