@@ -108,12 +108,14 @@ src/geobench/
   worlds/
     referees/        the truth: a Gaussian plume, random fields, linear systems
     observers/       what an instrument sees: a spectrometer, altimeter tracks, soundings
+  scores/            what a saved forecast looks like, and rules for a verdict
   kb/                the knowledge base as the bench's first user
     knowledge.py     the only module that reads the knowledge base
     runners/         one per kind of sentence: run every variant, score it
     backends/        the steps of each plan: numpy/, geostack/, libraries/
 configs/scenarios/   the scenarios: a truth, what the solver sees, the variants
 configs/costs/       the cost batches
+configs/scores/      the diagnostics of saved maps, and the rules compared
 references/          geoknowledge and geostack, as pinned submodules
 results/metrics/kb/  the committed metrics, one file per scenario and batch
 docs/                the site: design, results, notes

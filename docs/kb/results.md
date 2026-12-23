@@ -4,7 +4,7 @@ Moved from the knowledge base's design pages in geostack on 8 Dec 2026.
 Each section is one sentence of the knowledge base, run on its scenario in `configs/scenarios/`.
 
 :::{note}
-The tables on this page are written from the metrics files in `results/metrics/kb/` by `pixi run results-tables`, and a test fails when they are stale. The prose around them is written by hand (see [the design](#design-bench-results)).
+The tables on this page are written from the metrics files in `results/metrics/kb/` and `results/metrics/diagnostics/` by `pixi run results-tables`, and a test fails when they are stale. The prose around them is written by hand (see [the design](#design-bench-results)).
 :::
 
 ## 1. Estimating a methane flux
@@ -698,6 +698,60 @@ The first rival keeps today's departure. The second lets it fade, at a rate fitt
 - **The number of patterns is not the reason**: ten and sixty lose as well.
 - **What the patterns leave out is lost at once.** One day ahead the error is almost twice that of keeping the map, most likely since thirty patterns cannot redraw today's map.
 - **Judge a forecast against a rival that fades.** Beating a frozen map says little: here a method with no knowledge of space does it too.
+
+#### What the forecasts look like
+
+One number says who was closer, and not why.
+So the maps of six variants are kept and scored again, without running the methods: how far the front lies from its place (the whole-cell shift that best lines up the two maps' slopes), how sharp the map is (the slope at its 90th percentile over the true map's), and the error by wavelength, in bands whose squares add up to the squared error.
+Each cell gives the method's number against its rival's, and the predictions are in `configs/scores/gulf_stream_temperature_forecast_v1.yaml`.
+None of these numbers changes an outcome above.
+
+<!-- table: gulf_stream_temperature_forecast_v1 diagnostics -->
+| Variant | Front from its place (km) | Sharpness (1 is right) | Error above 400 km (°C) | Error 150 to 400 km (°C) | Error below 150 km (°C) |
+| --- | --- | --- | --- | --- | --- |
+| thirty patterns, against keeping today's departure | 22 against 0 | 0.70 against 1.00 | 0.86 against 0.87 | 0.88 against 0.97 | 0.35 against 0.40 |
+| against a departure that fades at each cell's own rate | 22 against 0 | 0.70 against 0.70 | 0.86 against 0.83 | 0.88 against 0.83 | 0.35 against 0.34 |
+| one day ahead, against keeping today's departure | 0 against 0 | 0.81 against 1.00 | 0.38 against 0.27 | 0.62 against 0.30 | 0.33 against 0.13 |
+| ninety days to learn from | 88 against 0 | 0.87 against 1.00 | 1.19 against 0.87 | 1.16 against 0.97 | 0.46 against 0.40 |
+| ten patterns, against the fading departure | 22 against 0 | 0.67 against 0.70 | 0.85 against 0.83 | 0.92 against 0.83 | 0.36 against 0.34 |
+| sixty patterns, against the fading departure | 22 against 0 | 0.72 against 0.70 | 0.91 against 0.83 | 0.91 against 0.83 | 0.36 against 0.34 |
+<!-- end table -->
+
+- **The variant that passes gives the flatter map.** Thirty patterns beat the frozen departure by 11 % on squared error, in all four years, and keep 70 % of the true slope. The frozen departure keeps all of it, since it is a real map ten days old. This was predicted.
+- **Fading flattens a map just as much.** The departure that fades keeps 70 % too, against a predicted 75 %. A forecast with a small squared error gives up what it cannot place, so a flat map is the price of a low score and not a fault of the patterns.
+- **The patterns lose at every scale.** Against the fading departure we predicted a tie above 400 km and a loss below. They lose above it as well, by 0.03 °C.
+- **Most of the error is not in one band.** The band from 150 to 400 km was predicted to hold the most. It does for thirty patterns, by little: the wavelengths above 400 km hold almost as much, and more when the patterns have ninety days to learn from or number sixty.
+- **The front hardly moves in ten days**, by a cell at most for all but one variant. With ninety days to learn from it is 88 km off, against a prediction of 28 km or less for every method.
+
+What these diagnostics cannot say: the reference is itself an interpolated product, so 1 is as sharp as that product and not as the sea; the shift is one for the whole map, in cells of 28 by 22 km; and the bands take the box as periodic, so its edges add some error to each.
+
+#### Which rule should decide
+
+Today a method passes when its squared error is below its rival's.
+We put that rule and five others to three tests: two copies of one method that differ only in their noise (how often does one pass?), pairs of made-up fronts of which one answer is better by construction, and the six variants above.
+The rules, their limits and how to choose were written down before any result (`configs/scores/deciding_rules_v1.yaml`).
+The margin asks that the gain, averaged over the years, exceeds its standard deviation between years; the guard, that the map is at most 10 % flatter than the rival's.
+
+<!-- table: deciding_rules_v1 rules -->
+| Rule | Passes a copy by chance | Passes the better answer | Passes the worse one, in the worst case | Passes the blur over the moved front (added later) | Real variants passed |
+| --- | --- | --- | --- | --- | --- |
+| one score | 51 % | 100 % | 0 % | 100 % | 1 of 6 |
+| one score with a guard | 51 % | 100 % | 0 % | 0 % | 0 of 6 |
+| one score with a margin | 7 % | 100 % | 0 % | 100 % | 1 of 6 |
+| one score with a guard and a margin | 7 % | 100 % | 0 % | 0 % | 0 of 6 |
+| all scores | 27 % | 63 % | 0 % | 0 % | 0 of 6 |
+| any score | 100 % | 100 % | 100 % | 100 % | 4 of 6 |
+<!-- end table -->
+
+- **One score alone lets a copy pass half the time.** Of two copies, one is always a little ahead.
+- **The margin repairs that, and costs nothing here.** A copy passes 7 % of the time, and every better answer still does. By the choice fixed in advance, one score with a margin is the rule the evidence supports. At half a standard deviation a copy passes 19 % of the time and no rule qualifies.
+- **It changes no outcome above.** The one variant that passes gains 11 % on average, with 5 % between years.
+- **The guard is a question about the purpose, which these tests cannot settle.** No pair written down in advance had a squared error that preferred the worse answer, so we added one afterwards: a front moved by three cells against one blurred until its slope is 0.62 of the true one. The squared error prefers the blur every time, and the guard refuses it. Someone who looks for the front wants that; someone who wants the heat in the box does not, since the blurred map is the closer one.
+- **On the real record the guard would turn the one pass into a fail**, although the map is as flat as that of the fading departure, which has a lower squared error still.
+- **More scores did not help.** Asking for all three refuses more than a third of the better answers, and letting a method claim any one of them lets every copy win something.
+- **Two predictions about the rules were wrong.** The guard was expected to refuse a mildly blurred front against a sharp one in the wrong place, and did so only when it allowed 5 % in place of 10. Claiming any one score was expected to let three copies in four pass, and lets all of them.
+
+So the bench keeps one deciding score, with these numbers beside it. What is missing before a guard is added: a sentence that asks for the front, and a second record.
 
 ## 20. One Argo float: the depths it skipped and the salinity it lost
 
