@@ -431,6 +431,54 @@ def table(scenario: str, kind: str) -> str:
                 row.append("" if kept is None else _percent(kept))
             rows.append(row)
         return _table(header, rows)
+    if kind == "buoys":
+        # the errors in the units of a current, and how the two currents go together
+        header = [
+            "Variant",
+            "Cases",
+            "Buoys",
+            "Typical error (m/s)",
+            "The mean current's",
+            "Correlation",
+            "Buoy per unit of height's current",
+        ]
+        rows = [
+            [
+                v["label"],
+                *(f"{metrics[f'{v["id"]}.{n}']:,.0f}" for n in ("cases", "buoys")),
+                *(
+                    f"{metrics[f'{v["id"]}.{n}']:.2f}"
+                    for n in (
+                        "rmse",
+                        "baseline_rmse",
+                        "correlation",
+                        "buoy_over_height",
+                    )
+                ),
+            ]
+            for v in variants
+        ]
+        return _table(header, rows)
+    if kind == "holes":
+        header = [
+            "Variant",
+            "Typical error (cm)",
+            "The rival's (cm)",
+            "Spread of the hidden height (cm)",
+            "Patterns, typically",
+        ]
+        rows = [
+            [
+                v["label"],
+                *(
+                    f"{100.0 * metrics[f'{v["id"]}.{n}']:.1f}"
+                    for n in ("rmse", "baseline_rmse", "spread_in_the_holes")
+                ),
+                f"{metrics[f'{v["id"]}.patterns']:g}",
+            ]
+            for v in variants
+        ]
+        return _table(header, rows)
     if kind == "warming":
         # what each fit says of the warming and of El Niño, and what its interval holds
         header = [

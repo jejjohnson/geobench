@@ -63,20 +63,24 @@ stages:
       cmd: python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/worlds/observers/drifters.py
         - src/geobench/worlds/observers/indices.py
         - src/geobench/worlds/observers/plumes.py
         - src/geobench/worlds/observers/station.py
         - configs/records/${item}.yaml
       outs:
         - data/raw/${item}
-  # The same for a record published as Excel files, which the environment `records` reads.
+  # The same for a record published as Excel files or in compressed chunks, which the
+  # environment `records` reads.
   record_sheets:
     foreach:
       - permian_plumes
+      - gulf_stream_height
     do:
       cmd: pixi run -e records python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/worlds/observers/drifters.py
         - src/geobench/worlds/observers/indices.py
         - src/geobench/worlds/observers/plumes.py
         - src/geobench/worlds/observers/station.py
@@ -103,6 +107,7 @@ stages:
       el_nino_and_global_temperature_v1: {record: climate_indices}
       same_leak_from_position_v1: {record: permian_plumes}
       large_leak_sizes_v1: {record: permian_plumes}
+      currents_seen_by_buoys_v1: {record: gulf_stream_height}
     do:
       cmd: python scripts/run_scenario.py ${key}
       deps:
@@ -110,6 +115,28 @@ stages:
         - src/geobench
         - configs/scenarios/${key}.yaml
         - data/raw/${item.record}
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      metrics:
+        - results/metrics/kb/${key}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${key}.csv
+  # The same, for a scenario that reads a second record beside the first.
+  kb_scenario_two_records:
+    foreach:
+      temperature_carried_three_days_v1: &height_and_temperature
+        record: gulf_stream_height
+        beside: gulf_stream_sst
+      height_helped_by_temperature_v1: *height_and_temperature
+    do:
+      cmd: python scripts/run_scenario.py ${key}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench
+        - configs/scenarios/${key}.yaml
+        - data/raw/${item.record}
+        - data/raw/${item.beside}
         - configs/knowledge_base.yaml
         - pixi.lock
       metrics:
@@ -268,6 +295,9 @@ stages:
       el_nino_and_global_temperature_v1: {environment: default}
       same_leak_from_position_v1: {environment: default}
       large_leak_sizes_v1: {environment: default}
+      currents_seen_by_buoys_v1: {environment: default}
+      temperature_carried_three_days_v1: {environment: default}
+      height_helped_by_temperature_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:

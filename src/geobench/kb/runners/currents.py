@@ -20,9 +20,6 @@ from geobench.kb.backends.numpy import costs, ocean
 from geobench.worlds.referees.fourier_field import matern_fourier_draw
 
 
-METRES_PER_DEGREE = 111_195.0
-
-
 @dataclasses.dataclass(frozen=True)
 class Draw:
     """One map and the currents the truth balances it with.
@@ -97,7 +94,7 @@ def draw_map(
         rng,
     )
     shape = (rows, columns)
-    latitude = grid["south_latitude"] + north_grid / METRES_PER_DEGREE
+    latitude = grid["south_latitude"] + north_grid / ocean.METRES_PER_DEGREE
     slope_x = field.gradient[:, 0].reshape(shape)
     slope_y = field.gradient[:, 1].reshape(shape)
     curvature_yy = field.hessian[:, 1, 1].reshape(shape)

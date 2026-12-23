@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import datetime
 import io
 import json
 from collections.abc import Callable, Sequence
@@ -15,10 +16,10 @@ from pathlib import Path
 import numpy as np
 from jaxtyping import Bool, Float, Int
 
+from geobench.worlds.observers.station import flat_map
 
-# 1 January 1970, as datetime.date counts days
-_EPOCH = 719163
-_EARTH_RADIUS = 6.371e6
+
+_EPOCH = datetime.date(1970, 1, 1).toordinal()
 
 
 @dataclasses.dataclass(frozen=True)
@@ -156,14 +157,15 @@ def read_drift(path: str | Path, hours: int) -> Drift:
     ]
     last = first + steps
     middle = 0.5 * (latitudes[first] + latitudes[last])
-    north = np.deg2rad(latitudes[last] - latitudes[first]) * _EARTH_RADIUS
-    east = np.deg2rad(longitudes[last] - longitudes[first]) * _EARTH_RADIUS
-    east = east * np.cos(np.deg2rad(middle))
+    # kilometres made good, eastward and northward
+    made_good = flat_map(
+        latitudes[last] - latitudes[first], longitudes[last] - longitudes[first], middle
+    )
     return Drift(
         buoys=buoys[first],
         dates=seconds[first] // 86400 + _EPOCH,
         latitudes=middle,
         longitudes=0.5 * (longitudes[first] + longitudes[last]),
-        currents=np.column_stack([east, north]) / length,
+        currents=1e3 * made_good / length,
         drogued=drogued[first] & drogued[last],
     )

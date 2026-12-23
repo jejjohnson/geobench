@@ -1004,6 +1004,144 @@ The rival repeats the last reading. The limits and the predictions were written 
 - **What flatters the last reading:** NOAA's files mark some days "estimated without filter", so the others are filtered over several days. Two days in a row then share something, and tomorrow looks easier than it is.
 - **Not tested:** the error of each forecast, which this average does not give.
 
+## 24. The height of the sea in the Gulf Stream: currents, temperature and holes
+
+Three questions on one box, 33 to 43° N and 55 to 65° W, in 2018 and 2019: do the currents that the sea's height gives match drifting buoys, do they carry the temperature to where it will be, and does temperature help to fill holes in the height?
+The height is NOAA CoastWatch's daily map from several radar altimeters, on a quarter degree. The temperature is the daily product of section 19, on the same cells.
+The rung is `real_truth`, with the reservation of section 19: both maps are interpolated, so they are smoother than the sea.
+"Skill" is 1 − score / rival's score, on squared errors. The two years are cut into eight seasons, and "parts won" counts them.
+The predictions were written before any score was seen, and a variant added after the first run says so in the table. So were the limits of the first two questions; the third changed its limit and some settings after its first run, as told there.
+
+### Height into currents
+
+The slope of the height gives a current by geostrophy (`f_plane_geostrophy`). The height is a departure from a mean, so the current is too, and both sides of the comparison get the mean current of the place, which the product takes from an older mean height of the sea.
+The truth is the distance each of 69 buoys made good in a day. The rival is the mean current alone. A pass needs a gain of a tenth.
+
+<!-- table: currents_seen_by_buoys_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the day's height, against the mean current of the place | 0.120 | 0.212 | +0.433 | 8 of 8 | pass | pass | the sentence |
+| only buoys that still have their drogue | 0.124 | 0.227 | +0.453 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| only buoys that lost it, which the wind pushes | 0.118 | 0.204 | +0.421 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| the buoys' current over six hours, tides and all | 0.153 | 0.266 | +0.425 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| the tenth of the days when the buoy was fastest | 0.353 | 1.000 | +0.647 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| the tenth of the days when the height says the current is fastest | 0.366 | 0.766 | +0.523 | 8 of 8 | pass | added later | strategy `f_plane_geostrophy` |
+| the height of ten days before | 0.305 | 0.213 | -0.434 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the height of thirty days before | 0.426 | 0.215 | -0.980 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the day's height alone, with no mean current | 0.145 | 0.212 | +0.317 | 8 of 8 | pass | pass | the sentence |
+<!-- end table -->
+
+<!-- table: currents_seen_by_buoys_v1 buoys -->
+| Variant | Cases | Buoys | Typical error (m/s) | The mean current's | Correlation | Buoy per unit of height's current |
+| --- | --- | --- | --- | --- | --- | --- |
+| the day's height, against the mean current of the place | 5,745 | 69 | 0.35 | 0.46 | 0.70 | 0.74 |
+| only buoys that still have their drogue | 1,973 | 32 | 0.35 | 0.48 | 0.73 | 0.72 |
+| only buoys that lost it, which the wind pushes | 3,772 | 49 | 0.34 | 0.45 | 0.69 | 0.75 |
+| the buoys' current over six hours, tides and all | 23,731 | 70 | 0.39 | 0.52 | 0.68 | 0.79 |
+| the tenth of the days when the buoy was fastest | 575 | 59 | 0.59 | 1.00 | 0.79 | 1.00 |
+| the tenth of the days when the height says the current is fastest | 575 | 58 | 0.60 | 0.88 | 0.77 | 0.72 |
+| the height of ten days before | 5,686 | 68 | 0.55 | 0.46 | 0.31 | 0.30 |
+| the height of thirty days before | 5,560 | 68 | 0.65 | 0.46 | 0.07 | 0.07 |
+| the day's height alone, with no mean current | 5,745 | 69 | 0.38 | 0.46 | 0.70 | 0.74 |
+<!-- end table -->
+
+- **The claim holds up well: the day's height takes 43 % off the squared error**, in all eight seasons. A typical error falls from 0.46 to 0.35 m/s.
+- **It helps more where the current is strong.** On the tenth of the days when the height says the current is fastest, it takes off 52 %. Choosing the days by the buoy's own speed gives 65 %, but that looks at the answer.
+- **The height has to be of the day.** A map ten days old is worse than no map, and one thirty days old says almost nothing.
+- **Buoys that lost their drogue, the sail that holds them in the water, agree almost as well** as those that kept it: 42 % against 45 %. The push of the wind is small beside these currents.
+- **Faster motion is left out, as the entry says.** Over six hours instead of a day the buoys also feel the tides and the turning after a change of wind, and the typical error grows from 0.35 to 0.39 m/s.
+- **The height says more than the buoys do:** for each m/s of its departure the buoys show 0.74. Errors in the map alone would do that, so it is no proof that the currents are too strong.
+- **A buoy is not quite independent of the mean current**, which was made with buoys of earlier years. It is independent of the daily height.
+- **All eight predictions held**, and one variant was added after a review.
+
+### The temperature the currents carry
+
+Each day's temperature map is moved for three days with the current of its first day, in steps of six hours (`semi_lagrangian_advection`), and compared with the map that came. The rival is the map as it was.
+Cells within a degree of the edge are not scored, since the water there came from outside.
+
+<!-- table: temperature_carried_three_days_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| moved with the currents, against the map as it is | 1.598 | 0.743 | -1.151 | 0 of 8 | fail | pass | the sentence |
+| the same, scored on the steepest tenth | 5.455 | 2.188 | -1.493 | 0 of 8 | fail | pass | strategy `semi_lagrangian_advection` |
+| against a departure from the season that fades at each cell's own rate | 1.598 | 0.650 | -1.458 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the season kept in place, and only the departure moved | 1.470 | 0.714 | -1.057 | 0 of 8 | fail | pass | the sentence |
+| one step of three days | 3.621 | 0.743 | -3.874 | 0 of 8 | fail | fail | strategy `semi_lagrangian_advection` |
+| steps of one hour, judged on how steep the front stays | 1.685 | 0.743 | -1.268 | 0 of 8 | pass | pass | strategy `semi_lagrangian_advection` |
+| the mean current, with nothing from the day's height | 1.213 | 0.743 | -0.633 | 0 of 8 | fail | fail | the sentence |
+| ten days ahead, with the currents of the first day | 5.648 | 2.206 | -1.561 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the height of each day on the way, which a forecast does not have | 1.543 | 0.743 | -1.077 | 0 of 8 | fail | pass | strategy `semi_lagrangian_advection` |
+| the same currents, turned round | 1.705 | 0.743 | -1.295 | 0 of 8 | fail | added later | principle `reference_forecast` |
+| only the share of the move that did best in the other seasons | 0.700 | 0.743 | +0.058 | 8 of 8 | pass | added later | strategy `semi_lagrangian_advection` |
+| the same share, learned for the currents turned round | 0.723 | 0.743 | +0.027 | 8 of 8 | pass | added later | principle `reference_forecast` |
+| checked against a satellite's own readings | 1.882 | 1.509 | -0.247 | 0 of 8 | fail | added later | the sentence |
+<!-- end table -->
+
+<!-- table: temperature_carried_three_days_v1 degrees -->
+| Variant | Error (°C) | The rival's (°C) | Slope kept along the front | The rival's |
+| --- | --- | --- | --- | --- |
+| moved with the currents, against the map as it is | 1.26 | 0.86 | 99 % | 86 % |
+| the same, scored on the steepest tenth | 2.34 | 1.48 | 99 % | 86 % |
+| against a departure from the season that fades at each cell's own rate | 1.26 | 0.81 | 99 % | 73 % |
+| the season kept in place, and only the departure moved | 1.21 | 0.85 | 86 % | 86 % |
+| one step of three days | 1.90 | 0.86 | 109 % | 86 % |
+| steps of one hour, judged on how steep the front stays | 1.30 | 0.86 | 105 % | 86 % |
+| the mean current, with nothing from the day's height | 1.10 | 0.86 | 78 % | 86 % |
+| ten days ahead, with the currents of the first day | 2.38 | 1.49 | 126 % | 69 % |
+| the height of each day on the way, which a forecast does not have | 1.24 | 0.86 | 99 % | 86 % |
+| the same currents, turned round | 1.31 | 0.86 | 80 % | 86 % |
+| only the share of the move that did best in the other seasons | 0.84 | 0.86 | 84 % | 86 % |
+| the same share, learned for the currents turned round | 0.85 | 0.86 | 82 % | 86 % |
+| checked against a satellite's own readings | 1.37 | 1.23 | 99 % | 86 % |
+<!-- end table -->
+
+- **Moving the map makes it worse, against the prediction:** the squared error more than doubles, in all eight seasons, from 0.86 to 1.26 °C. Along the front it costs the most.
+- **The currents themselves are not the mistake**: they are the ones that match the buoys above. But a typical error of 0.35 m/s, if it lasts, is 90 km in three days, and the front changes by 6.6 °C over 100 km. The front itself stays nearly where it is, while the water runs along it.
+- **Only a fifth of the move does any good.** The share that does best in the other seasons is 18 %, and with it the forecast wins by 6 %, in all eight. Turned round, the same currents win by 3 % that way, so about half of the gain is only from blurring the map.
+- **It is not that the height is out of date.** With the height of each day on the way, which no forecast has, it still loses.
+- **It is not only the smooth product.** Checked against the satellite's own readings, under a clear sky, it loses by 25 %.
+- **The claim about steps is not settled here.** The entry says many small steps blur more than a few large ones. Hourly steps leave the front as steep as it was (105 %), and so do steps of six hours (99 %): the stirring steepens it as much as the interpolation blurs it. One step of three days is far worse than either, because water turns in an eddy and a straight line does not.
+- **Four predictions of the nine did not hold**, all for the same reason, and one of the four variants added later did the opposite of what was expected.
+- **Not tested:** the heat the sea gains and loses on the way, and a model that corrects the currents with the temperature it sees.
+
+### Holes in the height, with the help of temperature
+
+Eight square holes of three degrees, each lasting twenty days, are cut into the height of every season, at random and four times over. They are filled from the leading patterns of the season (`eof_reconstruction`), once from the height alone, which is the rival, and once from the patterns the height shares with the temperature of the same days, which has no holes.
+The number of patterns is the one that best fills a second set of such holes. A pass needs a gain of a tenth.
+
+<!-- table: height_helped_by_temperature_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| patterns shared with temperature, against the height's own | 0.060 | 0.062 | +0.024 | 5 of 8 | fail | pass | the sentence |
+| the temperature of 45 days later, which knows nothing of the day | 0.061 | 0.062 | +0.015 | 3 of 8 | fail | fail | principle `reference_forecast` |
+| the temperature given a third of the weight | 0.062 | 0.062 | +0.002 | 6 of 8 | fail | pass | the sentence |
+| only the two summers | 0.055 | 0.056 | +0.004 | 1 of 2 | fail | fail | the sentence |
+| against a straight line in time at each cell | 0.060 | 0.032 | -0.871 | 0 of 8 | fail | fail | strategy `linear_interpolation` |
+| holes that last sixty days, against the same line | 0.091 | 0.069 | -0.317 | 1 of 8 | fail | pass | strategy `linear_interpolation` |
+| the temperature of the day, against that of 45 days later | 0.060 | 0.061 | +0.009 | 6 of 8 | fail | added later | principle `reference_forecast` |
+| the number of patterns chosen on the day before each hole | 0.072 | 0.062 | -0.171 | 1 of 8 | fail | added later | strategy `eof_reconstruction` |
+<!-- end table -->
+
+<!-- table: height_helped_by_temperature_v1 holes -->
+| Variant | Typical error (cm) | The rival's (cm) | Spread of the hidden height (cm) | Patterns, typically |
+| --- | --- | --- | --- | --- |
+| patterns shared with temperature, against the height's own | 24.6 | 24.9 | 27.2 | 2 |
+| the temperature of 45 days later, which knows nothing of the day | 24.7 | 24.9 | 27.2 | 5 |
+| the temperature given a third of the weight | 24.8 | 24.9 | 27.2 | 2 |
+| only the two summers | 23.6 | 23.6 | 25.9 | 5 |
+| against a straight line in time at each cell | 24.6 | 18.0 | 27.2 | 2 |
+| holes that last sixty days, against the same line | 30.1 | 26.3 | 26.8 | 5 |
+| the temperature of the day, against that of 45 days later | 24.6 | 24.7 | 27.2 | 2 |
+| the number of patterns chosen on the day before each hole | 26.9 | 24.9 | 27.2 | 20 |
+<!-- end table -->
+
+- **Temperature does not help, against the prediction.** The gain is 2 %, and the temperature of 45 days later, which knows nothing of the day, gains 1.5 %. From one draw of the holes to another the gain runs from −6 % to +15 %, and that of the wrong day from −10 % to +11 %. With one draw, and without the second comparison, a gain could have looked real.
+- **The two do go together**, which is why the prediction was plausible: within a season, height and temperature at one place have a correlation of 0.38. But the few patterns of a season do not carry that over into a hole.
+- **A straight line in time beats the patterns again**, as in section 19: 18 cm against 25 cm, where the hidden height varies by 27 cm. It wins even across holes of sixty days, against the prediction.
+- **The claim about choosing the number of patterns holds, and it caught us first.** The first run chose the number by hiding cells on the day next to each hole, as the bench does under clouds. That is a far easier test than a hole of twenty days. It typically chooses twenty patterns, where two do better, and that costs 17 % (the last row).
+- **The limit was changed after the first run**, from any gain to a gain of a tenth, because the sign of the gain moves with the draw of the holes. Under the first limit the gain of 2 % would count as a pass, and so would that of the wrong day. The run also changed to every second cell, four draws in place of three, at most 30 passes in place of 50, and the better way of choosing the number of patterns. Three of the six predictions did not hold.
+- **What is worth trying next:** a method that knows the order of the days and the link between the two variables at each place, such as a Gaussian process over both.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

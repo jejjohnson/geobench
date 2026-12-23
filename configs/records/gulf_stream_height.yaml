@@ -10,7 +10,7 @@
 # - the fixes of NOAA's Global Drifter Program, every six hours, Lumpkin and Centurioni
 #   (2019), https://doi.org/10.25921/7ntx-z961, freely available. The store holds the
 #   whole ocean; of the 39 chunks with a buoy in the box in these years, the 20 that hold
-#   the most of its fixes are read: 73 buoys of 101, and nine fixes of ten.
+#   the most of its fixes are read: 71 buoys of about 100, and nine fixes of ten.
 # scripts/fetch_record.py downloads the maps, about 11 MB, and reads about 50 MB of chunks
 # to keep about 1 MB of fixes, in the environment `records`.
 id: gulf_stream_height

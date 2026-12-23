@@ -19,6 +19,8 @@ record: gulf_stream_height
 beside: gulf_stream_sst
 # Below these stand the archives' signs for no value   [m, °C].
 lowest: -10.0
+# The full current of the product, which the mean is read off, is kept this often   [d].
+full_current_every_days: 7
 lowest_temperature: -5.0
 
 lead_days: 3
@@ -44,12 +46,16 @@ expected:
 variants:
   - id: baseline
     label: "moved with the currents, against the map as it is"
-    expect: pass
+    # The currents move the front too far: only a fifth of the move does any good.
+    predicted: pass
+    expect: fail
     tests: sentence/temperature_carried_for_three_days
   - id: along_the_front
     label: "the same, scored on the steepest tenth"
     only_front: true
-    expect: pass
+    # The same, and the front is where it costs the most.
+    predicted: pass
+    expect: fail
     tests: strategy/semi_lagrangian_advection
   - id: against_a_fading_departure
     label: "against a departure from the season that fades at each cell's own rate"
@@ -60,7 +66,9 @@ variants:
     label: "the season kept in place, and only the departure moved"
     carried: departure
     rival: departure
-    expect: pass
+    # The same.
+    predicted: pass
+    expect: fail
     tests: sentence/temperature_carried_for_three_days
   - id: one_long_step
     label: "one step of three days"
@@ -87,5 +95,38 @@ variants:
   - id: the_height_of_each_day
     label: "the height of each day on the way, which a forecast does not have"
     follow_the_height: true
+    # The currents were not late, then: knowing them on each day hardly helps.
+    predicted: pass
+    expect: fail
+    tests: strategy/semi_lagrangian_advection
+  # These four were added after the first run, to see whether the currents know anything of where the
+  # temperature goes, or only do harm by moving it too far.
+  - id: currents_reversed
+    label: "the same currents, turned round"
+    added_later: true
+    direction: -1.0
+    expect: fail
+    tests: principle/reference_forecast
+  - id: a_share_of_the_move
+    label: "only the share of the move that did best in the other seasons"
+    added_later: true
+    share_of_the_move: true
     expect: pass
     tests: strategy/semi_lagrangian_advection
+  - id: a_share_of_the_reversed_move
+    label: "the same share, learned for the currents turned round"
+    added_later: true
+    direction: -1.0
+    share_of_the_move: true
+    # Half the gain comes from blurring the map, whichever way it is moved.
+    predicted: fail
+    expect: pass
+    tests: principle/reference_forecast
+  # The daily product is interpolated in time, which may favour the map as it is. The
+  # readings of MODIS on Aqua, where the sky was clear, are not.
+  - id: satellite_readings
+    label: "checked against a satellite's own readings"
+    added_later: true
+    satellite_readings: true
+    expect: fail
+    tests: sentence/temperature_carried_for_three_days

@@ -9,7 +9,7 @@ sentence: derive_geostrophic_currents
 card: ocn.ssh.currents
 parse: balance_the_slope
 realism: real_truth
-summary: The currents that daily height maps of the Gulf Stream give, against 73 buoys that drifted through in 2018 and 2019.
+summary: The currents that daily height maps of the Gulf Stream give, against 69 buoys that drifted through in 2018 and 2019.
 
 # The real record, from configs/records/gulf_stream_height.yaml. The height is a departure
 # from a mean, so its slope gives a departure from the mean current; the mean itself is
@@ -17,15 +17,18 @@ summary: The currents that daily height maps of the Gulf Stream give, against 73
 record: gulf_stream_height
 # Below this stand the archives' signs for no value: no anomaly is so low   [m].
 lowest: -10.0
+# The full current of the product, which the mean is read off, is kept this often   [d].
+full_current_every_days: 7
 # The buoys' current: the distance made good over this long, against the map of that day.
 # A day takes out most of the tides and of the turning that a change of wind sets off.
 hours: 24
 # The two years are cut into this many seasons, whose buoys are mostly not the same.
 seasons: 8
-# One variant keeps this share of the cases, those where the buoy was fastest.
+# Two variants keep this share of the cases, those with the fastest current.
 fast_share: 0.1
 
-visible_to_solver: [sla_map_estimate]
+# The mean current is given to both sides.
+visible_to_solver: [sla_map_estimate, mean_current]
 
 # A variant passes when its squared error, both components together, beats that of the
 # mean current at the same place by this much.
@@ -54,7 +57,14 @@ variants:
     tests: strategy/f_plane_geostrophy
   - id: the_fastest_tenth
     label: "the tenth of the days when the buoy was fastest"
-    only_fast: true
+    fastest_by: buoy
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  # Added after a review: choosing by the buoy's own speed looks at the answer.
+  - id: where_the_height_says_fast
+    label: "the tenth of the days when the height says the current is fastest"
+    added_later: true
+    fastest_by: height
     expect: pass
     tests: strategy/f_plane_geostrophy
   - id: height_of_ten_days_before
