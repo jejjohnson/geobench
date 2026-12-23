@@ -46,6 +46,15 @@ def test_an_array_that_never_changes_or_is_all_missing_comes_back(tmp_path):
     assert np.isnan(dots["values"]).all()
 
 
+@pytest.mark.parametrize("values", [[], [1.0], [np.nan], [1.0, np.nan]])
+def test_a_layer_of_few_dots_comes_back(tmp_path, values):
+    figure = _map()
+    figure["panels"][0]["layers"][1]["values"] = np.array(values)
+    write_figure(tmp_path / "a.html", "t", "n", **figure)
+    dots = read_figure(tmp_path / "a.html")["panels"][0]["layers"][1]
+    np.testing.assert_array_equal(dots["values"], values)
+
+
 def test_an_outline_keeps_its_ends_and_loses_what_no_one_can_see(tmp_path):
     ring = np.array([[0, 0], [1e-5, 0], [1, 0], [1, 1], [np.nan, np.nan], [2, 1]])
     write_figure(tmp_path / "a.html", "t", "n", **_map(outline=ring))

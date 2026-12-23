@@ -173,7 +173,7 @@ def _pack(node: Any, blob: bytearray, kept: dict, place: bool = False) -> Any:
         return node.item()
     if not isinstance(node, np.ndarray):
         return node
-    if node.size < 3:
+    if node.size < 3 and not np.isnan(node).any():
         return node.tolist()
     key = (node.shape, place, node.tobytes())
     if key not in kept:

@@ -310,6 +310,7 @@ function series(fig) {
     const value = make("div", box, "value"), legend = make("div", box, "legend");
     let low = Infinity, high = -Infinity;
     for (const l of p.layers) for (const x of l.x) if (!Number.isNaN(x)) { low = Math.min(low, x); high = Math.max(high, x); }
+    if (!(high > low)) { low = Number.isFinite(low) ? low - 1 : 0; high = low + 2; }   // one position, or none
     const whole = [low - (high - low) * 0.01, high + (high - low) * 0.01];
     for (const l of p.layers) {
       l.on = true; const b = make("button", legend); b.setAttribute("aria-pressed", "true");
@@ -384,7 +385,7 @@ function series(fig) {
       const near = (l) => { let k = from(l.x, spot.x); if (k > 0 && (k === l.x.length || spot.x - l.x[k - 1] < l.x[k] - spot.x)) k--; return k; };
       const reach = Math.max(((p.view[1] - p.view[0]) / m.w) * 12, fig.dates ? 0.5 : 0);
       for (const l of p.layers) {
-        if (!l.on) continue; const k = near(l), x = l.x[k]; if (Math.abs(x - spot.x) > reach) continue;
+        if (!l.on || !l.x.length) continue; const k = near(l), x = l.x[k]; if (Math.abs(x - spot.x) > reach) continue;
         const d = digitsFor(p.range[1] - p.range[0]);
         if (l.kind === "band") { if (!Number.isNaN(l.low[k])) { snap ??= x; said.push([`${show(l.low[k], d)} to ${show(l.high[k], d)}`, l.name]); } }
         else if (!Number.isNaN(l.y[k])) { if (l.kind === "points" || snap === null) snap = x; said.push([show(l.y[k], d), l.name]); g.fillStyle = ink(l.kind === "line" ? stroke[l.style][0] : l.style); g.strokeStyle = ink("page"); g.lineWidth = 2; g.beginPath(); g.arc(m.x(x), m.y(l.y[k]), 5, 0, 7); g.fill(); g.stroke(); }

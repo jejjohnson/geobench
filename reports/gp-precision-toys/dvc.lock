@@ -9,12 +9,12 @@ stages:
       size: 2392
     - path: ../../src/geobench/figures/interactive.html
       hash: md5
-      md5: 9c1ae197c784a6b576dae0cc40ec82cd
-      size: 32454
+      md5: 6bb1188d5e1acaa8e850ab17d0262406
+      size: 32581
     - path: ../../src/geobench/figures/interactive.py
       hash: md5
-      md5: 17bedbba3c3d5e8bace604d60c4b3950
-      size: 8486
+      md5: 2e984e701d1b4221adaa77ed98b0514a
+      size: 8515
     - path: data
       hash: md5
       md5: d512f0de8b846bf35afe8e8b296a27b8.dir
@@ -40,8 +40,8 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 7956b3d3f32b52afd738a3ebb9273b03.dir
-      size: 2750364
+      md5: c23400a528b6bdbc279bbf7a5a94b3f7.dir
+      size: 2751126
       nfiles: 6
   png:
     cmd: python draw_maps.py hottest_gev wet_bernoulli heavy_poisson sst faults 
