@@ -30,6 +30,12 @@ project:
     - title: Results
       children:
         - file: docs/kb/results
+    - title: Reports
+      children:
+        - file: docs/reports/gp_likelihood
+        - file: docs/reports/gp_precision
+        - file: docs/reports/gp_spectral
+        - file: docs/reports/gp_state_space
     - title: Notes
       children:
         - file: docs/notes/background

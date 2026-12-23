@@ -4,10 +4,10 @@ One folder per report: its scripts and a README that says what each file is and 
 
 | Folder | Report |
 |---|---|
-| `gp-likelihood-toys/` | GP likelihoods on 149 Spanish stations (moment form) |
-| `gp-precision-toys/` | US stations and Gulf Stream temperature (precision form) |
-| `gp-spectral-toys/` | Sea level, rain, storm births and the hottest sea (spectral form) |
-| `gp-state-space-toys/` | Real series with gaps (state-space form) |
+| `gp-likelihood-toys/` | [Report](../docs/reports/gp_likelihood.md): GP likelihoods on 149 Spanish stations (moment form) |
+| `gp-precision-toys/` | [Report](../docs/reports/gp_precision.md): US stations and Gulf Stream temperature (precision form) |
+| `gp-spectral-toys/` | [Report](../docs/reports/gp_spectral.md): Sea level, rain, storm births and the hottest sea (spectral form) |
+| `gp-state-space-toys/` | [Report](../docs/reports/gp_state_space.md): Real series with gaps (state-space form) |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
