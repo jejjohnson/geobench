@@ -41,7 +41,7 @@ The claim is shortened from the entry of the knowledge base that is named beside
 | Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **1. Fill the hidden days** (`kalman_smoother`) | The interval is only as good as the covariance fitted to the readings. Across a short gap the estimate is close to a straight line. | Hide days, fill them with a Kalman filter, then check it against a Gaussian process with the matching kernel. The two should agree. | a straight line across the gap | error on the hidden days | the hidden days | Spain 5 and 19 | run |
-| **2. Forecast ten days** (`exponential_smoothing`) | It lags any trend by the length of its memory. | Predict the transport 1 to 10 days ahead. | tomorrow equals today | skill over the baseline | the last five years | Ocean 1 and 6 | to do |
+| **2. Forecast ten days** (`exponential_smoothing`) | It lags any trend by the length of its memory. | Predict the transport 1 to 10 days ahead. | tomorrow equals today | skill over the baseline | four periods in turn, 2001 to 2022, each from the years before it | Ocean 1 and 6 | run |
 
 ### Madrid Retiro station
 

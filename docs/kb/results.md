@@ -957,6 +957,53 @@ One thing changed after the first run: 2019 is judged a third of the basin at a 
 - **With no threshold the Pareto loses**, by 6 %.
 - **Not tested:** the error of each rate, about a third of its value, which widens the sizes seen, and the leaks that no flight saw.
 
+## 23. The Florida Current again: the days ahead
+
+One question on the daily transport of section 12: what to expect one to ten days ahead, from an average that gives each older reading less weight (exponential smoothing).
+It is made on every day with a reading, and is the same for every day ahead.
+The rung is `real_truth`. The score is the squared error in Sv², and "skill" is 1 − score / rival's score. A gain under 2 % is a tie, and counts as a fail.
+Four periods (2001 to 2005, 2006 to 2010, 2011 to 2015, 2016 to 2022) are forecast from the years before each one, which also choose the weight.
+The rival repeats the last reading. The limits and the predictions were written before any score was seen, and a variant added after the first run says so in the table.
+
+<!-- table: florida_current_days_ahead_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| one to ten days ahead | 8.590 | 9.317 | +0.078 | 4 of 4 | pass | pass | the sentence |
+| tomorrow alone, with a weight of its own | 1.563 | 1.563 | +0.000 | 0 of 4 | fail | fail | strategy `exponential_smoothing` |
+| the tenth day alone, with a weight of its own | 10.658 | 13.332 | +0.201 | 4 of 4 | pass | pass | strategy `exponential_smoothing` |
+| the thirtieth day alone, with a weight of its own | 12.926 | 18.811 | +0.313 | 4 of 4 | pass | pass | strategy `exponential_smoothing` |
+| against a departure from the season that fades | 8.590 | 6.992 | -0.228 | 0 of 4 | fail | fail | principle `reference_forecast` |
+| the average of the departures from the season, against one that fades | 8.542 | 6.992 | -0.222 | 0 of 4 | fail | added later | principle `reference_forecast` |
+| the same average, fading as well | 6.996 | 6.992 | -0.000 | 0 of 4 | fail | added later | principle `reference_forecast` |
+| against the season alone | 8.590 | 10.739 | +0.200 | 4 of 4 | pass | pass | principle `reference_forecast` |
+| a memory of ten days, the entry's own setting | 8.714 | 9.317 | +0.065 | 4 of 4 | pass | pass | strategy `exponential_smoothing` |
+| a memory of a hundred days | 10.976 | 9.317 | -0.178 | 0 of 4 | fail | fail | strategy `exponential_smoothing` |
+<!-- end table -->
+
+<!-- table: florida_current_days_ahead_v1 days_ahead -->
+| Variant | Typical error (Sv) | The rival's | Weight on the newest | Season late by (days) | First day ahead won | Days ahead won | Lost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| one to ten days ahead | 2.93 | 3.05 | 0.2 | 4 | 4 | 7 of 10 | 2 |
+| tomorrow alone, with a weight of its own | 1.25 | 1.25 | 1 | 0 | none | 0 of 1 | 0 |
+| the tenth day alone, with a weight of its own | 3.26 | 3.65 | 0.1 | 9 | 10 | 1 of 1 | 0 |
+| the thirtieth day alone, with a weight of its own | 3.60 | 4.34 | 0.01 | 58 | 30 | 1 of 1 | 0 |
+| against a departure from the season that fades | 2.93 | 2.64 | 0.2 | 4 | none | 0 of 10 | 10 |
+| the average of the departures from the season, against one that fades | 2.92 | 2.64 | 0.15 to 0.2 | 0 | none | 0 of 10 | 10 |
+| the same average, fading as well | 2.64 | 2.64 | 0.9 to 1 | 0 | none | 0 of 10 | 0 |
+| against the season alone | 2.93 | 3.28 | 0.2 | 4 | 1 | 8 of 10 | 1 |
+| a memory of ten days, the entry's own setting | 2.95 | 3.05 | 0.1 | 9 | 4 | 7 of 10 | 3 |
+| a memory of a hundred days | 3.31 | 3.05 | 0.01 | 58 | 7 | 4 of 10 | 5 |
+<!-- end table -->
+
+- **The average helps from the fourth day on.** Over one to ten days it takes 8 % off the squared error, in every period. The last reading is the better forecast for the first two days, and the third is a tie. For tomorrow alone, the best average is the last reading itself.
+- **The further ahead, the longer the memory and the larger the gain:** 20 % on the tenth day, with a weight of 0.1, and 31 % on the thirtieth, with 0.01. That is the longest memory tried, and every period chose it, so a longer one may gain more.
+- **It loses to a departure that fades**, as predicted: 23 % more squared error, in every period. That rival returns to the season as the days pass, and starts from the last reading.
+- **What the average lacks is the fading.** Taking the season out first does not rescue it. Letting it fade as well makes a tie, and then the best weight on the newest reading is 0.9 to 1: once a forecast fades, averaging adds nothing.
+- **It lags, as claimed.** Over the whole record, the yearly wave of the average comes 9 days late with a memory of ten days, and 58 days late with a memory of a hundred. A wave turns back before a memory that long has caught up, so there the lag is shorter than the memory.
+- **All eight predictions held**, and the two variants added after the first run are marked. The season was first stated as the mean of the calendar month, and became two waves a year before any score was seen.
+- **What flatters the last reading:** NOAA's files mark some days "estimated without filter", so the others are filtered over several days. Two days in a row then share something, and tomorrow looks easier than it is.
+- **Not tested:** the error of each forecast, which this average does not give.
+
 # The bench, as designed
 
 The section of the knowledge base's design page that described the bench, unchanged.

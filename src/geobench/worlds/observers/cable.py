@@ -7,12 +7,12 @@ from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
-from jaxtyping import Float
+from jaxtyping import Float, Shaped
 
 
-def read_cable_transport(
+def read_dated_transport(
     paths: Iterable[str | Path],
-) -> tuple[Float[np.ndarray, " time"], Float[np.ndarray, " time"]]:
+) -> tuple[Shaped[np.ndarray, " time"], Float[np.ndarray, " time"]]:
     """NOAA's yearly files as one series with every day in it.
 
     A file has comment lines that start with ``%``, then year, month, day, transport
@@ -23,25 +23,34 @@ def read_cable_transport(
         paths: The yearly files, in any order.
 
     Returns:
-        Every day from the first reading to the last, counted from the first   [d], and
-        the transport, NaN where there is none   [Sv].
+        The date of every day from the first reading to the last, and the transport, NaN
+        where there is none   [Sv].
 
     Raises:
         ValueError: If the files hold no reading, or two for one day.
     """
-    readings: dict[int, float] = {}
+    readings: dict[datetime.date, float] = {}
     for path in paths:
         for line in Path(path).read_text().splitlines():
             if not line.strip() or line.lstrip().startswith("%"):
                 continue
             year, month, day, transport = line.split()[:4]
-            date = datetime.date(int(year), int(month), int(day)).toordinal()
+            date = datetime.date(int(year), int(month), int(day))
             if date in readings:
                 raise ValueError(f"two readings for {year}-{month}-{day}")
             readings[date] = float(transport)
     read = [date for date, value in readings.items() if np.isfinite(value)]
     if not read:
         raise ValueError("no readings in these files")
-    dates = np.arange(min(read), max(read) + 1)
-    values = np.array([readings.get(int(date), np.nan) for date in dates])
+    first, last = np.datetime64(min(read)), np.datetime64(max(read))
+    dates = np.arange(first, last + 1)
+    values = np.array([readings.get(date, np.nan) for date in dates.tolist()])
+    return dates, values
+
+
+def read_cable_transport(
+    paths: Iterable[str | Path],
+) -> tuple[Float[np.ndarray, " time"], Float[np.ndarray, " time"]]:
+    """The series of ``read_dated_transport``, its days counted from the first   [d]."""
+    dates, values = read_dated_transport(paths)
     return (dates - dates[0]).astype(float), values
