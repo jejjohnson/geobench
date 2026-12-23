@@ -110,8 +110,6 @@ xarray = "*"
 netcdf4 = "*"
 matplotlib = "*"
 dvc = ">=3"
-# the DVC remote is a folder of an Azure storage container
-dvc-azure = ">=3"
 hydra-core = ">=1.3"
 pyyaml = ">=6"
 # scripts: the bench's entry point and scripts/review_guidelines.py
@@ -297,6 +295,10 @@ costs = { cmd = "python scripts/time_costs.py", description = "Time a batch of t
 bench = { cmd = "python scripts/run_scenario.py", description = "Run one scenario of the bench and write its results: pixi run bench permian_point_source_v1" }
 budget = { cmd = "python scripts/estimate_benches.py", description = "Say which benches fit a budget on this machine, running none: pixi run budget --seconds 60 --memory-gb 8" }
 results-tables = { cmd = "python scripts/results_tables.py", description = "Write the tables of docs/kb/results.md from the metrics files" }
+# DVC with its Azure plugin, outside the environments: the plugin brings some 25
+# packages, and in the default one they would make every cost batch stale.
+data-push = { cmd = "pixi exec --spec 'dvc=3.67' --spec 'dvc-azure=3.1' dvc push", description = "Upload what DVC tracks to the Azure folder (arguments go to dvc push)" }
+data-pull = { cmd = "pixi exec --spec 'dvc=3.67' --spec 'dvc-azure=3.1' dvc pull", description = "Download what DVC tracks from the Azure folder (arguments go to dvc pull)" }
 
 # --- GitHub housekeeping ------------------------------------------------------
 

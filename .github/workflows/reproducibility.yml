@@ -32,7 +32,7 @@ jobs:
           if [ -z "$AZURE_STORAGE_SAS_TOKEN" ]; then
             echo "No token for the DVC remote, skipping: the pipeline rebuilds everything."
           else
-            pixi run dvc pull
+            pixi run data-pull
           fi
         continue-on-error: true
       - name: Reproduce pipeline
