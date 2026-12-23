@@ -752,8 +752,12 @@ stages:
       size: 8348
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -764,8 +768,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/florida_current
       hash: md5
@@ -819,8 +823,12 @@ stages:
       size: 1155
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -831,8 +839,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/madrid_retiro
       hash: md5
@@ -1285,8 +1293,12 @@ stages:
       size: 3176
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -1297,8 +1309,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/spanish_network
       hash: md5
@@ -2385,8 +2397,12 @@ stages:
       size: 3707
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -2397,8 +2413,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/gulf_stream_sst
       hash: md5
@@ -2734,8 +2750,12 @@ stages:
       size: 653
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -2746,8 +2766,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/argo_4901707
       hash: md5
@@ -2763,8 +2783,12 @@ stages:
       size: 1815
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -2775,8 +2799,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/climate_indices
       hash: md5
@@ -2952,8 +2976,12 @@ stages:
       size: 1447
     - path: scripts/fetch_record.py
       hash: md5
-      md5: 40743a2d623ea6357ccbf61152806818
-      size: 3948
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
     - path: src/geobench/worlds/observers/indices.py
       hash: md5
       md5: 4c5797facbcdc53964bc95d92ab783f6
@@ -2964,8 +2992,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: 866b58d69effb0319aa435442838944d
-      size: 9744
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
     outs:
     - path: data/raw/permian_plumes
       hash: md5
@@ -3211,3 +3239,36 @@ stages:
       hash: md5
       md5: ec9cfbe2fabb9d763acabc94da3032f9
       size: 270
+  record_sheets@gulf_stream_height:
+    cmd: pixi run -e records python scripts/fetch_record.py gulf_stream_height
+    deps:
+    - path: configs/records/gulf_stream_height.yaml
+      hash: md5
+      md5: 6acc9daaa4a23c3045917fb293d5c372
+      size: 2627
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4d87d65c59a46200c9153f2196325cdf
+      size: 6372
+    - path: src/geobench/worlds/observers/indices.py
+      hash: md5
+      md5: 4c5797facbcdc53964bc95d92ab783f6
+      size: 3630
+    - path: src/geobench/worlds/observers/plumes.py
+      hash: md5
+      md5: 0e57a272edf9090bfb3a72d97de4b8ca
+      size: 3871
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: ad3ed99cc87de9bb1846e646af3b07b5
+      size: 9837
+    outs:
+    - path: data/raw/gulf_stream_height
+      hash: md5
+      md5: b51787485ae794635415c11dbcb2a78c.dir
+      size: 11509752
+      nfiles: 5
