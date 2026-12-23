@@ -9,12 +9,12 @@ stages:
       size: 2392
     - path: ../../src/geobench/figures/interactive.html
       hash: md5
-      md5: 82d0cbb7943b1c3375270bfa3869a35c
-      size: 32367
+      md5: 9c1ae197c784a6b576dae0cc40ec82cd
+      size: 32454
     - path: ../../src/geobench/figures/interactive.py
       hash: md5
-      md5: 474bb1611fdff751963bda1b2f7857e5
-      size: 8448
+      md5: 17bedbba3c3d5e8bace604d60c4b3950
+      size: 8486
     - path: draw_html.py
       hash: md5
       md5: 323744f0a014732753a62aefc2cf733c
@@ -51,8 +51,8 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 10f92243c402dc7e1d45a42866f7f6b9.dir
-      size: 650283
+      md5: 25b81a74b9bd48f187a03e5bfd59e3a1.dir
+      size: 650718
       nfiles: 5
   png:
     cmd: python draw_maps.py

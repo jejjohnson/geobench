@@ -180,7 +180,7 @@ function maps(fig) {
     make("div", bar, "unit", s.unit);
     for (const f of p.layers) {
       if (f.kind === "field") f.image = paint(f, s);
-      if (f.kind === "dots") { const tint = colour(s); f.fill = Array.from(f.values, (v) => `rgb(${tint(v).map(Math.round).join()})`); }
+      if (f.kind === "dots") { const tint = colour(s); f.fill = Array.from(f.values, (v) => (Number.isNaN(v) ? null : `rgb(${tint(v).map(Math.round).join()})`)); }
     }
     return { ...p, stage, under, top, value, needle, digits: digitsFor(s.high - s.low) };
   });
@@ -215,7 +215,7 @@ function maps(fig) {
       for (const d of p.layers) {
         if (d.kind === "dots" && (readings || !fields.length)) {
           const size = d.size * grow * clamp(m.w / 560, 0.7, 1.3); g.lineWidth = 0.6; g.strokeStyle = "#333";
-          for (let k = 0; k < d.x.length; k++) { const x = m.x(d.x[k]), y = m.y(d.y[k]); if (x < -9 || y < -9 || x > m.w + 60 || y > m.h + 30) continue;
+          for (let k = 0; k < d.x.length; k++) { if (!d.fill[k]) continue; const x = m.x(d.x[k]), y = m.y(d.y[k]); if (x < -9 || y < -9 || x > m.w + 60 || y > m.h + 30) continue;
             g.beginPath(); g.arc(x, y, size, 0, 7); g.fillStyle = d.fill[k]; g.fill(); if (d.edge) g.stroke(); }
         }
         if (d.kind === "rings") { g.lineWidth = 1.8; g.strokeStyle = ink("mark"); for (let k = 0; k < d.x.length; k++) { g.beginPath(); g.arc(m.x(d.x[k]), m.y(d.y[k]), 5 + 2 * grow, 0, 7); g.stroke(); } }
@@ -253,7 +253,7 @@ function maps(fig) {
         const free = l.kind === "dots" && (readings || !p.layers.some((q) => q.kind === "field"));
         if (free || (l.kind === "rings" && l.labels)) {
           let best = 14 ** 2, k = -1;
-          for (let q = 0; q < l.x.length; q++) { const d = (m.x(l.x[q]) - x) ** 2 + (m.y(l.y[q]) - y) ** 2; if (d < best) { best = d; k = q; } }
+          for (let q = 0; q < l.x.length; q++) { if (free && !l.fill[q]) continue; const d = (m.x(l.x[q]) - x) ** 2 + (m.y(l.y[q]) - y) ** 2; if (d < best) { best = d; k = q; } }
           if (k < 0) continue;
           if (free) { said.push([show(l.values[k], p.digits), l.name]); shown = l.values[k]; }
           if (l.labels?.[k]) said.push([l.labels[k], ""]);

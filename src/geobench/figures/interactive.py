@@ -16,7 +16,7 @@ off it). A panel has a `scale` from `colour_scale`. Its layers, by `kind`:
 - `field`: `values (H, W)`, `x` and `y` (the first and last centre), `name`;
   `cells=True` draws the cells unsmoothed.
 - `dots`: `x`, `y`, `values`, `size` (radius in pixels at the first view), `name`,
-  `labels`; `edge=True` draws a rim.
+  `labels`; `edge=True` draws a rim. A dot whose value is NaN is left out.
 - `rings`: `x`, `y`, `name`, `labels`: hollow circles that mark places.
 
 **Series** (`kind="series"`) take `dates` (True when x is in days since 1970), `linked`
