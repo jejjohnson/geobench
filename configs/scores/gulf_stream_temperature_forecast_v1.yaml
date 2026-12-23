@@ -1,0 +1,39 @@
+# The diagnostics of one scenario, computed from the maps it saved: why a method won or
+# lost. They never change `passed`, which the scenario's own score decides. The variants
+# and the predictions below were written before any map or diagnostic was seen; the
+# squared errors of the scenario, by year, were already known.
+scenario: gulf_stream_temperature_forecast_v1
+# The variants scored here, each marked `save_fields` in the scenario. The one along the
+# front has the maps of `against_a_fading_departure`.
+variants:
+  - baseline
+  - against_a_fading_departure
+  - one_day_ahead
+  - three_months_to_learn_from
+  - ten_patterns
+  - sixty_patterns
+
+diagnostics:
+  # How far the front is from its true place: the whole-cell shift that best lines up the
+  # sizes of the two temperature gradients, the median over the maps   [km].
+  front_displacement:
+    family: representation
+    predicted: >-
+      28 km or less for every method, since the stream's mean path is fixed by the season;
+      the patterns no nearer than either rival.
+  # A high quantile of the forecast's gradient over the true map's; 1 is right.
+  sharpness_ratio:
+    family: representation
+    quantile: 0.9
+    predicted: >-
+      Near 1 for the frozen departure, which is a real map ten days old; about 0.75 for the
+      fading one; about 0.65 for thirty patterns, lower for ten and higher for sixty. So the
+      variant that passes today is flatter than the rival it beats.
+  # The error in bands of wavelength   [°C].
+  error_by_scale:
+    family: scale
+    # the wavelengths that separate the bands   [km]
+    edges_km: [400, 150]
+    predicted: >-
+      The largest error lies between 150 and 400 km, the size of the eddies. The patterns
+      lose to the fading departure in that band and in the one below it, and tie above.
