@@ -74,6 +74,13 @@ results/metrics/kb/costs/*
 !results/metrics/run_costs/
 results/metrics/run_costs/*
 !results/metrics/run_costs/*.json
+# What the saved maps say of a method, and of the rules for a verdict, outside kb/ for the
+# same reason.
+!results/metrics/diagnostics/
+results/metrics/diagnostics/*
+!results/metrics/diagnostics/*.json
+# The maps themselves, a DVC output.
+results/predictions/
 
 # DVC
 /tmp

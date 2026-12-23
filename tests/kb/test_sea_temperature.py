@@ -180,7 +180,10 @@ def test_the_forecast_runner_finds_a_rhythm_that_persistence_misses():
     values += 0.01 * rng.standard_normal(values.shape)
     maps = _maps(values.reshape(days, 8, 8), datetime.date(2012, 1, 1))
     scenario = _scenario("gulf_stream_temperature_forecast_v1")
-    outcomes = sea_temperature.run_forecast(knowledge_base, scenario, maps)
+    kept = {}
+    outcomes = sea_temperature.run_forecast(
+        knowledge_base, scenario, maps, kept.__setitem__
+    )
     found = {outcome.variant: outcome for outcome in outcomes}
     assert found["baseline"].skill > 0.95
     assert len(found["baseline"].split_skills) == 4
@@ -188,3 +191,15 @@ def test_the_forecast_runner_finds_a_rhythm_that_persistence_misses():
     # rival's squared error is half that of keeping it
     ratio = found["against_a_fading_departure"].baseline_error
     assert ratio / found["baseline"].baseline_error == pytest.approx(0.5, abs=0.02)
+    # the maps kept are the temperature itself, and score as the run does
+    assert "along_the_front" not in kept
+    saved = kept["against_a_fading_departure"]
+    np.testing.assert_allclose(
+        saved.reference, maps.values[saved.targets - maps.dates[0]], atol=1e-12
+    )
+    assert set(saved.targets - saved.starts) == {10}
+    assert np.unique(saved.splits).tolist() == [1, 2, 3, 4]
+    for name, maps_of in (("rmse", "prediction"), ("baseline_rmse", "rival")):
+        errors = getattr(saved, maps_of) - saved.reference
+        rmse = np.sqrt(np.mean(errors**2))
+        assert rmse == pytest.approx(found["against_a_fading_departure"].extra[name])

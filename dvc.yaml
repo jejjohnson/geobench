@@ -19,7 +19,9 @@ stages:
       cmd: python scripts/run_scenario.py ${item}
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${item}.yaml
         # The geostack commit the entries and the selection come from.
         - configs/knowledge_base.yaml
@@ -40,7 +42,9 @@ stages:
       cmd: pixi run -e libraries python scripts/run_scenario.py ${item}
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${item}.yaml
         - configs/knowledge_base.yaml
         - pixi.lock
@@ -100,7 +104,6 @@ stages:
       spain_error_on_unseen_regions_v1: {record: spanish_network}
       spain_yearly_rain_v1: {record: spanish_network}
       gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
-      gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
       argo_missing_depths_v1: {record: argo_4901707}
       argo_lost_salinity_v1: {record: argo_4901707}
       climate_indices_forecast_v1: {record: climate_indices}
@@ -112,7 +115,9 @@ stages:
       cmd: python scripts/run_scenario.py ${key}
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${key}.yaml
         - data/raw/${item.record}
         - configs/knowledge_base.yaml
@@ -122,6 +127,69 @@ stages:
             cache: false
       plots:
         - results/figures/kb/${key}.csv
+  # The same, for a scenario that saves the maps of its variants, to be scored again.
+  kb_scenario_fields:
+    foreach:
+      gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
+    do:
+      cmd: python scripts/run_scenario.py ${key}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
+        - configs/scenarios/${key}.yaml
+        - data/raw/${item.record}
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      outs:
+        - results/predictions/kb/${key}
+      metrics:
+        - results/metrics/kb/${key}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${key}.csv
+  # The diagnostics of the maps a scenario saved: why a method won or lost. A new one needs
+  # this stage only, and the method does not run again. They stay out of results/metrics/kb,
+  # all of which geoknowledge copies.
+  kb_scores:
+    foreach:
+      - gulf_stream_temperature_forecast_v1
+    do:
+      cmd: pixi run -e geostack python scripts/score_scenario.py ${item}
+      deps:
+        - scripts/score_scenario.py
+        - src/geobench/scores/fronts.py
+        - src/geobench/core/fields.py
+        - src/geobench/core/record.py
+        - src/geobench/kb/backends/numpy
+        - configs/scores/${item}.yaml
+        - results/predictions/kb/${item}
+        - pixi.lock
+      metrics:
+        - results/metrics/diagnostics/${item}.json:
+            cache: false
+  # Which rule should turn scores into a verdict: the candidates on made-up fronts, on
+  # copies of one method, and on the diagnostics of a scenario. It changes no verdict.
+  score_rules:
+    foreach:
+      deciding_rules_v1: {scenario: gulf_stream_temperature_forecast_v1}
+    do:
+      cmd: pixi run -e geostack python scripts/compare_rules.py ${key}
+      deps:
+        - scripts/compare_rules.py
+        - src/geobench/scores
+        - src/geobench/core/record.py
+        - src/geobench/kb/backends/numpy
+        - src/geobench/worlds/referees/front.py
+        - src/geobench/worlds/referees/random_field.py
+        - configs/scores/${key}.yaml
+        - configs/scores/${item.scenario}.yaml
+        - results/metrics/diagnostics/${item.scenario}.json
+        - pixi.lock
+      metrics:
+        - results/metrics/diagnostics/${key}.json:
+            cache: false
   # The same, for a scenario that reads a second record beside the first.
   kb_scenario_two_records:
     foreach:
@@ -133,7 +201,9 @@ stages:
       cmd: python scripts/run_scenario.py ${key}
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${key}.yaml
         - data/raw/${item.record}
         - data/raw/${item.beside}
@@ -152,7 +222,9 @@ stages:
       cmd: pixi run -e libraries python scripts/run_scenario.py ${key}
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${key}.yaml
         - data/raw/${item.record}
         - configs/knowledge_base.yaml
@@ -174,7 +246,9 @@ stages:
       cmd: pixi run -e geostack python scripts/run_scenario.py ${item} --backend geostack
       deps:
         - scripts/run_scenario.py
-        - src/geobench
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
         - configs/scenarios/${item}.yaml
         - configs/knowledge_base.yaml
         # The library commits: the dependency-overrides in pyproject.toml, locked here.

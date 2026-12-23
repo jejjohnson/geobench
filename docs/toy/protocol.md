@@ -11,7 +11,7 @@ It is written for people and for coding agents alike; the commands, step by step
 
 ## In short
 
-- **One claim, one dataset, one rival, one score.** A test that needs two of any of these is two tests.
+- **One claim, one dataset, one rival, one score.** A test that needs two of any of these is two tests. The one score decides; how the answer looks (where the front is, how sharp, at which scale it is wrong) is reported beside it and decides nothing.
 - **Small on purpose:** under 50 MB of data, and under a minute on a laptop.
 - **Real data, never a simulated toy.** The knowledge base already has simulated results. What it lacks is what happens on a record someone measured.
 - **The prediction is written before the score is seen**, and a wrong one stays on the record.

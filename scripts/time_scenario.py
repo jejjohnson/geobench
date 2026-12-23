@@ -50,6 +50,7 @@ def once(scenario: str, folder: Path) -> None:
 
     run_scenario.METRICS = folder / "metrics"
     run_scenario.PLOTS = folder / "figures"
+    run_scenario.PREDICTIONS = folder / "predictions"
     run_scenario.run(scenario)
 
 

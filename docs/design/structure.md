@@ -91,6 +91,7 @@ geobench/
 | --- | --- | --- | --- |
 | `core/` | the record of a run; later the card schema, built on pipekit-evaluate's contract | pipekit-evaluate | geokb, any suite, any library under test |
 | `worlds/` | referees and observers | NumPy, SciPy, einx | geokb, any library under test |
+| `scores/` | the diagnostics of the maps a scenario saves, and the rules that could turn scores into a verdict (built 23 Dec 2026) | `core`, `worlds`, the NumPy steps of `kb/backends/`, and diagnostix, no other library of the stack | geokb, any suite |
 | `suites/<suite>/` | the cards of one suite: which scenarios, which references, which scores, which baselines | `core`, `worlds`, the libraries that own a forward model or an oracle | geokb |
 | `kb/` | reading the knowledge base, running a selected plan, the backends of its steps | `core`, `worlds`, geokb, and the GeoStack libraries in the `geostack` environment | the suites |
 | `scorer/` | scoring prediction files on disk for MethaneBench | NumPy, xarray, a Parquet or Zarr reader | anything else in the repository or the stack |

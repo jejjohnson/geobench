@@ -3,12 +3,15 @@ under a cloud, and the map they forecast."""
 
 from __future__ import annotations
 
+import dataclasses
 import functools
+from collections.abc import Callable
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float
 
+from geobench.core.fields import ForecastMaps
 from geobench.kb.backends.numpy import fields, forecast, gaps
 from geobench.kb.runners.held_out_years import (
     Outcome,
@@ -178,10 +181,21 @@ def run_clouds(
 # --- the map ten days ahead ---
 
 
+@dataclasses.dataclass(frozen=True)
+class _Hindcast:
+    # the forecasts of one split, start by cell: departures from the season of the day
+    # each is for, that season, and which days they start from and are for
+    predicted: Maps
+    rival: Maps
+    truth: Maps
+    season: Maps
+    begin: np.ndarray
+    verify: np.ndarray
+
+
 def _hindcast(
     maps: DailyMaps, scenario: Entry, variant: Entry, split: Split, model: Entry
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    # squared errors of the plan and of its rival, start by cell, and the true slopes
+) -> _Hindcast:
     years = maps.years
     values = maps.values.reshape(maps.dates.size, -1)
     lead = variant.get("lead_days", model["lead_days"])
@@ -205,28 +219,63 @@ def _hindcast(
         rival = forecast.fading_departure(record, departures[begin], lead)
     else:
         rival = departures[begin]
-    slopes = fields.steepness(maps.values[verify], maps.latitudes, maps.longitudes)
     truth = departures[verify]
-    return (
-        (predicted - truth) ** 2,
-        (rival - truth) ** 2,
-        slopes.reshape(truth.shape),
+    return _Hindcast(predicted, rival, truth, season[verify], begin, verify)
+
+
+def _full_maps(maps: DailyMaps, hindcasts: list[_Hindcast]) -> ForecastMaps:
+    # the season of the target day goes back in: a front is a feature of the temperature
+    def joined(name: str) -> np.ndarray:
+        parts = [getattr(cast, name) + cast.season for cast in hindcasts]
+        return np.concatenate(parts).reshape(-1, *maps.values.shape[1:])
+
+    counts = [cast.begin.size for cast in hindcasts]
+    return ForecastMaps(
+        starts=maps.dates[np.concatenate([cast.begin for cast in hindcasts])],
+        targets=maps.dates[np.concatenate([cast.verify for cast in hindcasts])],
+        splits=np.repeat(np.arange(1, len(counts) + 1), counts),
+        latitudes=maps.latitudes,
+        longitudes=maps.longitudes,
+        prediction=joined("predicted"),
+        rival=joined("rival"),
+        reference=joined("truth"),
     )
 
 
 def run_forecast(
-    knowledge_base: KnowledgeBase, scenario: Entry, maps: DailyMaps
+    knowledge_base: KnowledgeBase,
+    scenario: Entry,
+    maps: DailyMaps,
+    keep: Callable[[str, ForecastMaps], None] | None = None,
 ) -> list[Outcome]:
     """Forecast every map of the held-out years from the years before them, and compare
-    with keeping today's departure from the season."""
+    with keeping today's departure from the season.
+
+    Args:
+        knowledge_base: The entries.
+        scenario: The scenario.
+        maps: The temperature, with no gaps   [°C].
+        keep: Called with the name and the maps of every variant marked
+            ``save_fields``, to save them.
+    """
     require_plan(knowledge_base, scenario, ("linear_inverse_model",))
     model = knowledge_base["linear_inverse_model"]["settings"]
     outcomes = []
     for variant in scenario["variants"]:
         errors, rival_errors = [], []
-        for split in splits(scenario):
-            plan, rival, slopes = _hindcast(maps, scenario, variant, split, model)
+        hindcasts = [
+            _hindcast(maps, scenario, variant, split, model)
+            for split in splits(scenario)
+        ]
+        if keep is not None and variant.get("save_fields"):
+            keep(variant["id"], _full_maps(maps, hindcasts))
+        for cast in hindcasts:
+            plan = (cast.predicted - cast.truth) ** 2
+            rival = (cast.rival - cast.truth) ** 2
             if variant.get("only_front"):
+                true_maps = maps.values[cast.verify]
+                slopes = fields.steepness(true_maps, maps.latitudes, maps.longitudes)
+                slopes = slopes.reshape(plan.shape)
                 front = slopes >= np.quantile(slopes, 1.0 - scenario["front_share"])
                 plan, rival = plan[front], rival[front]
             errors.append(plan.ravel())

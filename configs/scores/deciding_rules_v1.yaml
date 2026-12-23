@@ -1,0 +1,138 @@
+# Which rule should decide whether a method passes? Candidate rules, their limits and the
+# tests they are put to, all written before any result was seen (what was known: the
+# squared errors by year of gulf_stream_temperature_forecast_v1, and the trial in the
+# proposal, where a front moved by three cells had an RMSE of 1.99 °C and a smoothed one
+# 1.05 °C). Nothing here changes a verdict of the bench.
+scenario: gulf_stream_temperature_forecast_v1
+seed: 20261223
+
+# Every rule reads the same numbers of a method and its rival, over all the maps and in
+# each held-out year: the squared error, the front's displacement, the sharpness ratio.
+#   beats       the squared error over all the maps is below the rival's
+#   guard       |ln sharpness| is at most the rival's plus ln(1 + guard_share)
+#   margin      the mean over the years of the skill, 1 − error / rival's error, is above
+#               margin_spreads times its standard deviation between years
+#   sharper     |ln sharpness| is below the rival's
+#   placed      the front's displacement is no larger than the rival's (it comes in whole
+#               cells, so a tie is allowed)
+rules:
+  one_score: [beats]
+  one_score_with_a_guard: [beats, guard]
+  one_score_with_a_margin: [beats, margin]
+  one_score_with_a_guard_and_a_margin: [beats, guard, margin]
+  all_scores: [beats, sharper, placed]
+  # no verdict: a method reports its profile, and can claim whichever score it wins
+  any_score: {any: [beats, sharper, placed]}
+limits:
+  guard_share: 0.10
+  margin_spreads: 1.0
+# Both limits are choices. The tests are repeated with these, and a rule whose result
+# turns with its limit is reported as doing so.
+other_limits:
+  guard_share: [0.05, 0.20]
+  margin_spreads: [0.5, 2.0]
+
+# Made-up fronts on the box of the record: a step in temperature across a line that
+# meanders, on a background of eddies, in four years of thirty maps. Thirty is about how
+# many independent maps a year of ten-day forecasts holds.
+truth:
+  cells: 40
+  spacing_km: [27.8, 21.9]
+  years: 4
+  maps_per_year: 30
+  # temperature across the front   [°C], and the width of the step   [cells]
+  step: 8.0
+  front_width: 1.5
+  # the meander: its standard deviation and its length along the front   [cells]
+  meander: 3.0
+  meander_length: 6.0
+  # the eddies: standard deviation   [°C] and length   [cells]
+  eddies: 0.7
+  eddy_length: 3.0
+  # how much harder one year is than another, the same for both methods: the standard
+  # deviation of the logarithm of the size of every noise
+  year_spread: 0.2
+
+# Each answer starts from the truth: `move` the front by whole cells, `smooth` it with a
+# Gaussian of this width in cells, or `other_front` (a front drawn on its own, so sharp
+# and in the wrong place), then add noise of this size   [°C] with the eddies' length.
+known_cases:
+  draws: 200
+  # the first answer is the better one by construction, or by what a forecaster would keep
+  cases:
+    moved_a_little_against_heavily_smoothed:
+      better: {move: 1, noise: 0.3}
+      worse: {smooth: 4.0, noise: 0.3}
+    moved_a_little_against_moved_far:
+      better: {move: 1, noise: 0.3}
+      worse: {move: 5, noise: 0.3}
+    lightly_against_heavily_smoothed:
+      better: {smooth: 1.0, noise: 0.3}
+      worse: {smooth: 4.0, noise: 0.3}
+    # a guard on sharpness may refuse the better answer here
+    smoothed_against_a_sharp_front_elsewhere:
+      better: {smooth: 2.0, noise: 0.3}
+      worse: {other_front: true, noise: 0.3}
+    # a small gain that is real: does a margin still see it?
+    ten_percent_less_noise:
+      better: {smooth: 1.0, noise: 0.63}
+      worse: {smooth: 1.0, noise: 0.7}
+
+# Added after the first run, which every rule that reads the squared error passed without a
+# mistake: no case above has a squared error that prefers the wrong answer. This one does,
+# and has the proposal's trial for a model: a front three cells (83 km) off, and one so
+# smooth that the ratio is 0.62. It is an error only to someone who looks for the front;
+# for the heat in the box the smooth map is the better one. So it is kept apart: the
+# choice is made without it, and then once more with it.
+added_later:
+  draws: 200
+  cases:
+    moved_front_against_a_smoothed_one:
+      better: {move: 3, noise: 0.3}
+      worse: {smooth: 4.0, noise: 0.3}
+
+# Two copies of one method that differ only in their noise: how often does one pass?
+chance:
+  draws: 1000
+  copy: {smooth: 1.0, noise: 0.7}
+
+# How the rule is chosen, fixed in advance.
+choice:
+  # a rule may let a copy pass by chance at most this often, and a worse answer pass
+  # against the better one at most this often in any known case
+  chance_at_most: 0.10
+  wrong_at_most: 0.10
+  # of the rules left, the one that passes the better answer most often, averaged over
+  # the cases; within this much of it, the rule with fewer conditions
+  tie_within: 0.05
+  # a change is worth asking for only if the real record shows the need: on at least one
+  # variant a diagnostic prefers another method than the squared error does, in at least
+  # this many of the four years, by more than the spread between years
+  years_that_agree: 3
+  disagreement_spreads: 1.0
+
+predictions:
+  scores_disagree: >-
+    Yes, on `baseline`: the patterns win on squared error and lose on sharpness in all four
+    years. The five variants that lose on squared error lose on sharpness as well.
+  one_score: >-
+    Passes a copy by chance half the time, and prefers the heavily smoothed front to the one
+    moved by a cell only if the smoothing is mild; at four cells it should choose right.
+  one_score_with_a_guard: >-
+    Does nothing about chance (half the time), and refuses the smoothed map that is better
+    than a sharp front elsewhere.
+  one_score_with_a_margin: >-
+    About 7 % by chance, which is what a mean above one standard deviation of four values
+    gives. It may miss the ten percent gain in some draws.
+  one_score_with_a_guard_and_a_margin: >-
+    The same 7 %, but it inherits the guard's refusal, so it should come second to the
+    margin alone. It is the rule expected to win when this work was planned.
+  all_scores: >-
+    About a quarter by chance, and it refuses good answers most often.
+  any_score: >-
+    Lets a copy claim a win about three times in four, and lets the worse answer do so in
+    most cases.
+  what_would_change_my_mind: >-
+    For the margin: missing the small gain in more than half the draws. For the guard: a
+    known case where the squared error passes the worse answer and the guard stops it. For
+    one score as it is: a chance rate under 10 %, or no disagreement on the real record.

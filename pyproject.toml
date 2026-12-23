@@ -7,8 +7,11 @@ dependencies = [
     "einx>=0.3",
     "jaxtyping>=0.2",
     "numpy>=1.26",
+    # saved maps (geobench.core.fields); xarray writes compressed files through netcdf4
+    "netcdf4>=1.6",
     "psutil>=5.9",
     "scipy>=1.11",
+    "xarray>=2024.1",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
     "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@902e6951f249beb9948d0277aa7160b53e079d36",
@@ -64,7 +67,12 @@ unresolved-import = "ignore"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers --cov=src/geobench --cov-report=term-missing --cov-report=xml:coverage.xml"
-filterwarnings = ["error", "ignore::DeprecationWarning"]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    # netCDF4 built against an older NumPy: harmless, and NumPy itself silences it
+    "ignore:numpy.ndarray size changed:RuntimeWarning",
+]
 xfail_strict = true
 markers = [
     "slow: a whole scenario, over 5 s; runs on pushes to main, not on pull requests",
@@ -198,6 +206,8 @@ affine = "*"
 # plumax imports pipekit_array.arrays, which needs the [numpy,compat] extras
 # plumax does not declare (jejjohnson/plumax).
 array-api-compat = "*"
+# The diagnostics of saved maps (src/geobench/scores).
+diagnostix = "*"
 
 [tool.pixi.feature.libraries.dependencies]
 # The libraries whose notation the fourth cost batch times (configs/costs/fourth_batch.yaml)
