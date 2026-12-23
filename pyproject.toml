@@ -11,7 +11,7 @@ dependencies = [
     "scipy>=1.11",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
-    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@406e9d8230010d3d14872de19131ceccf2f1d5cd",
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@902e6951f249beb9948d0277aa7160b53e079d36",
 ]
 
 [build-system]
@@ -207,9 +207,11 @@ dask = ">=2024.1"
 numpyro = ">=0.15"
 optax = ">=0.2"
 
-# Reads the plume tables, which are published as Excel files: only the stage that
-# downloads them needs it, so the packages the cost batches run on stay as they are.
+# Reads the plume tables, which are published as Excel files, and the drifting buoys,
+# which are published in compressed chunks: only the stage that downloads them needs
+# either, so the packages the cost batches run on stay as they are.
 [tool.pixi.feature.records.dependencies]
+numcodecs = ">=0.13"
 xlrd = ">=2.0"
 
 # The README overview figure is rendered from HTML by a headless Chromium.

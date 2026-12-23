@@ -244,3 +244,32 @@ def fill_by_patterns(
         ]
         chosen = modes[int(np.argmin(errors))]
     return refill(chosen)(departures, observed) + mean, chosen
+
+
+def cut_holes(
+    shape: tuple[int, int, int],
+    count: int,
+    side: int,
+    days: int,
+    rng: np.random.Generator,
+) -> Bool[np.ndarray, "time y x"]:
+    """Where a season is hidden: square blocks, each for some days in a row, at places
+    and days drawn at random.
+
+    Examples:
+        >>> holes = cut_holes((9, 5, 5), 1, 2, 3, np.random.default_rng(0))
+        >>> int(holes.sum())
+        12
+    """
+    hidden = np.zeros(shape, bool)
+    for _ in range(count):
+        lengths = (days, side, side)
+        corner = [
+            int(rng.integers(size - length + 1))
+            for size, length in zip(shape, lengths, strict=True)
+        ]
+        block = tuple(
+            slice(at, at + length) for at, length in zip(corner, lengths, strict=True)
+        )
+        hidden[block] = True
+    return hidden

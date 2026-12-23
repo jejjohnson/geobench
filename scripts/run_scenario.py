@@ -38,12 +38,14 @@ from geobench.kb.runners import (
     next_day,
     plume_detection,
     plume_tables,
+    sea_height,
     sea_temperature,
     series_gaps,
     station_maps,
 )
 from geobench.worlds.observers.argo import Profile, read_float
 from geobench.worlds.observers.cable import read_cable_transport, read_dated_transport
+from geobench.worlds.observers.drifters import read_drift
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
 from geobench.worlds.observers.plumes import PlumeTable, read_plumes
@@ -260,9 +262,11 @@ def _run_network_rain(knowledge_base: dict, scenario: dict) -> list:
     return station_maps.run_yearly_rain(knowledge_base, scenario, _network(scenario))
 
 
-def _sea_maps(scenario: dict, product: str, variable: str) -> DailyMaps:
+def _sea_maps(
+    scenario: dict, product: str, variable: str, days_apart: int = 1
+) -> DailyMaps:
     paths = (RECORDS / scenario["record"]).glob(f"{product}_*.dods")
-    return read_daily_maps(paths, variable, lowest=scenario["lowest"])
+    return read_daily_maps(paths, variable, scenario["lowest"], days_apart)
 
 
 def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
@@ -274,6 +278,48 @@ def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
 def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "oisst", "sst")
     return sea_temperature.run_forecast(knowledge_base, scenario, maps)
+
+
+def _height_box(scenario: dict) -> sea_height.HeightBox:
+    apart = scenario["full_current_every_days"]
+    return sea_height.HeightBox(
+        _sea_maps(scenario, "sla", "sla"),
+        _sea_maps(scenario, "ugos", "ugos", apart),
+        _sea_maps(scenario, "vgos", "vgos", apart),
+    )
+
+
+def _temperature_beside(scenario: dict, product: str, variable: str) -> DailyMaps:
+    beside = {"record": scenario["beside"], "lowest": scenario["lowest_temperature"]}
+    return _sea_maps(beside, product, variable)
+
+
+def _run_sea_buoys(knowledge_base: dict, scenario: dict) -> list:
+    path = RECORDS / scenario["record"] / "drifters.csv"
+    lengths = {
+        variant.get("hours", scenario["hours"]) for variant in scenario["variants"]
+    }
+    drifts = {hours: read_drift(path, hours) for hours in lengths}
+    return sea_height.run_buoys(knowledge_base, scenario, _height_box(scenario), drifts)
+
+
+def _run_sea_carried(knowledge_base: dict, scenario: dict) -> list:
+    return sea_height.run_carried(
+        knowledge_base,
+        scenario,
+        _height_box(scenario),
+        _temperature_beside(scenario, "oisst", "sst"),
+        _temperature_beside(scenario, "modis", "sstMasked"),
+    )
+
+
+def _run_sea_shared_patterns(knowledge_base: dict, scenario: dict) -> list:
+    return sea_height.run_shared_patterns(
+        knowledge_base,
+        scenario,
+        _height_box(scenario),
+        _temperature_beside(scenario, "oisst", "sst"),
+    )
 
 
 def _profiles(scenario: dict) -> list[Profile]:
@@ -341,6 +387,9 @@ RUNNERS = {
     "network_rain": _run_network_rain,
     "sea_clouds": _run_sea_clouds,
     "sea_forecast": _run_sea_forecast,
+    "sea_buoys": _run_sea_buoys,
+    "sea_carried": _run_sea_carried,
+    "sea_shared_patterns": _run_sea_shared_patterns,
     "float_depths": _run_float_depths,
     "float_salinity": _run_float_salinity,
     "climate_forecast": _run_climate_forecast,
@@ -369,6 +418,9 @@ STATION_STRATEGIES = {
     "network_rain": "gaussian_process_regression",
     "sea_clouds": "eof_reconstruction",
     "sea_forecast": "linear_inverse_model",
+    "sea_buoys": "f_plane_geostrophy",
+    "sea_carried": "semi_lagrangian_advection",
+    "sea_shared_patterns": "eof_reconstruction",
     "float_depths": "cubic_spline_interpolation",
     "float_salinity": "gaussian_process_regression",
     "climate_forecast": "linear_inverse_model",

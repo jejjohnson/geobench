@@ -77,6 +77,7 @@ def test_every_scenario_has_a_stage():
         "kb_scenario",
         "kb_scenario_libraries",
         "kb_scenario_records",
+        "kb_scenario_two_records",
         "kb_scenario_records_libraries",
     )
     listed = {scenario for name in names for scenario in stages[name]["foreach"]}

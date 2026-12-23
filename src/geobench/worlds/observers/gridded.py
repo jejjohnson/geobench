@@ -25,7 +25,7 @@ _ARRAY = re.compile(r"(Float32|Float64) (\w+)((?:\[\w+ = \d+\])+);")
 
 @dataclasses.dataclass(frozen=True)
 class DailyMaps:
-    """One map a day.
+    """One map a day, or one every few days.
 
     Args:
         dates: The day of each map, as ``datetime.date.toordinal`` counts them   [d].
@@ -63,7 +63,7 @@ def _arrays(content: bytes) -> dict[str, np.ndarray]:
 
 
 def read_daily_maps(
-    paths: Iterable[str | Path], variable: str, lowest: float
+    paths: Iterable[str | Path], variable: str, lowest: float, days_apart: int = 1
 ) -> DailyMaps:
     """The maps of several files as one record, day after day.
 
@@ -71,10 +71,11 @@ def read_daily_maps(
         paths: Files in the ``.dods`` format (DAP 2), one variable on a grid each.
         variable: The variable's name.
         lowest: A value below this is the archive's sign for no reading.
+        days_apart: How far one map is from the next: 1 unless only some were asked for.
 
     Raises:
-        ValueError: If the files' days, put in order, are not one after the other, or
-            their grids differ.
+        ValueError: If the files' days, put in order, are not that far apart, or their
+            grids differ.
     """
     parts = [_arrays(Path(path).read_bytes()) for path in paths]
     parts.sort(key=lambda part: part["time"][0])
@@ -86,7 +87,7 @@ def read_daily_maps(
     # seconds since 1970
     seconds = np.concatenate([part["time"] for part in parts])
     dates = np.floor(seconds / 86400.0).astype(int) + _EPOCH
-    if np.any(np.diff(dates) != 1):
+    if np.any(np.diff(dates) != days_apart):
         raise ValueError("a day is missing, or there twice")
     rows, columns = np.argsort(first["latitude"]), np.argsort(first["longitude"])
     size = (-1, rows.size, columns.size)

@@ -1,0 +1,116 @@
+# The toy model path on a small box of sea surface height and temperature: holes cut into
+# two years of daily height maps in the Gulf Stream, and filled from the patterns of the
+# height alone or from those it shares with the temperature. The predictions below were
+# written before any score was seen. The limit, the grid, the number of draws and passes,
+# and the way the number of patterns is chosen changed after the first run, each for the
+# reason given beside it.
+id: height_helped_by_temperature_v1
+layer: domain
+part: scenario
+runner: sea_shared_patterns
+sentence: height_with_the_help_of_temperature
+card: ocn.ssh.gapfill
+parse: fill
+realism: real_truth
+summary: Holes in eight seasons of daily height maps of the Gulf Stream, filled with and without the temperature of the same days.
+
+# The real records, on the same grid. Both products are interpolated already, so they are
+# smoother than the sea.
+record: gulf_stream_height
+beside: gulf_stream_sst
+# Below these stand the archives' signs for no value   [m, °C].
+lowest: -10.0
+# The full current of the product, which the mean is read off, is kept this often   [d].
+full_current_every_days: 7
+lowest_temperature: -5.0
+
+# The two years are cut into this many seasons, each filled on its own.
+seasons: 8
+# Every second cell both ways: half a degree, which is still finer than what the
+# altimeters see (the first run kept every cell, and took four times as long).
+every: 2
+# The holes of a season: square blocks of this many of those cells a side, each hidden for
+# this many days in a row, at places and days drawn at random; the whole is drawn anew
+# `repeats` times (three times in the first run, whose verdict moved with the draw). Six
+# cells are three degrees, about the size of a large eddy.
+holes: {count: 8, side: 6, days: 20, repeats: 4}
+seed: 0
+# The numbers of patterns to choose from, by cutting a second set of such holes and
+# filling them too, for each way of filling on its own.
+modes: [2, 5, 10, 20]
+# The first run chose them the way the bench chooses under clouds: by hiding this share of
+# the height under the holes of the next day and the one after. A hole that stays put for
+# twenty days leaves only the day before it to hide that way, which is too easy a test: it
+# chose twenty patterns, and those filled the holes no better than the mean. One variant
+# keeps that choice.
+holdout: {share: 0.05, repeats: 2}
+# The most passes of the reconstruction (the first run allowed 50, which changed no verdict).
+iterations: 30
+# Temperature loses its season first, the mean and this many harmonics of the year in each
+# cell, fitted to 2012 to 2017: within three months it would be the first pattern.
+harmonics: 2
+# How much later the temperature is that knows nothing of the day   [d].
+another_day: 45
+
+visible_to_solver: [height_and_temperature_maps]
+
+# A variant passes when its squared error in the holes beats its rival's. The rival is the
+# same method given the height alone, unless the variant names another. In the first run
+# any gain passed; but the sign of the gain moved with the draw of the holes, and a
+# temperature of another day gained as much, so a gain under a tenth is none.
+expected:
+  skill_above: 0.1
+
+variants:
+  - id: baseline
+    label: "patterns shared with temperature, against the height's own"
+    # A temperature of another day fills the holes almost as well.
+    predicted: pass
+    expect: fail
+    tests: sentence/height_with_the_help_of_temperature
+  - id: temperature_of_another_day
+    label: "the temperature of 45 days later, which knows nothing of the day"
+    another_day: true
+    expect: fail
+    tests: principle/reference_forecast
+  - id: temperature_counts_a_third
+    label: "the temperature given a third of the weight"
+    temperature_weight: 0.33
+    # The same.
+    predicted: pass
+    expect: fail
+    tests: sentence/height_with_the_help_of_temperature
+  # In summer the sun warms a thin layer that hides what lies below.
+  - id: july_to_september
+    label: "only the two summers"
+    only_seasons: [3, 7]
+    expect: fail
+    tests: sentence/height_with_the_help_of_temperature
+  - id: against_a_line_in_time
+    label: "against a straight line in time at each cell"
+    rival: line_in_time
+    expect: fail
+    tests: strategy/linear_interpolation
+  - id: holes_of_sixty_days
+    label: "holes that last sixty days, against the same line"
+    hole_days: 60
+    rival: line_in_time
+    # The patterns do not know the order of the days, and the line does.
+    predicted: pass
+    expect: fail
+    tests: strategy/linear_interpolation
+  # Added when the temperature of another day turned out to help as much: what the right day
+  # is worth.
+  - id: against_the_temperature_of_another_day
+    label: "the temperature of the day, against that of 45 days later"
+    added_later: true
+    rival: temperature_of_another_day
+    expect: fail
+    tests: principle/reference_forecast
+  # Added after the first run, which chose the patterns this way everywhere.
+  - id: patterns_chosen_on_the_day_before
+    label: "the number of patterns chosen on the day before each hole"
+    added_later: true
+    chosen_next_door: true
+    expect: fail
+    tests: strategy/eof_reconstruction

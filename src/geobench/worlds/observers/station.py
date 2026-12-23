@@ -168,14 +168,14 @@ def read_locations(
 def flat_map(
     latitudes: Float[np.ndarray, " station"],
     longitudes: Float[np.ndarray, " station"],
-    centre_latitude: float,
+    centre_latitude: float | Float[np.ndarray, " station"],
 ) -> Float[np.ndarray, "station coord"]:
     """x = R cos φ₀ λ, y = R φ: a map with true distances along one parallel.
 
     Args:
         latitudes: φ   [degree].
         longitudes: λ   [degree].
-        centre_latitude: φ₀   [degree].
+        centre_latitude: φ₀, one for all or one for each   [degree].
 
     Returns:
         East and north   [km].
@@ -194,7 +194,7 @@ def read_network(
     locations: str | Path,
     *,
     days_share: float,
-    centre_latitude: float,
+    centre_latitude: float | Float[np.ndarray, " station"],
     west_not_east: Collection[str] = (),
 ) -> StationNetwork:
     """The ten-year means of a network, the readings that failed a check left out.

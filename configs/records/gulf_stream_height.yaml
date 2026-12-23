@@ -1,0 +1,36 @@
+# The height of the sea in the same box of the Gulf Stream as gulf_stream_sst, 33 to 43° N
+# and 55 to 65° W, on the same quarter degree, for 2018 and 2019, and the buoys that
+# drifted through it:
+# - sea level anomaly, NOAA CoastWatch's daily map from several radar altimeters, which it
+#   marks as experimental. Free to use. 312 of 1.17 million values are missing;
+# - the full geostrophic current of the same product, every seventh day from April 2019
+#   (before March 2019 it holds none), from which the mean current is taken: it adds the
+#   mean height of the sea of CNES-CLS13, which was made with drifters of the years before
+#   these;
+# - the fixes of NOAA's Global Drifter Program, every six hours, Lumpkin and Centurioni
+#   (2019), https://doi.org/10.25921/7ntx-z961, freely available. The store holds the
+#   whole ocean; of the 39 chunks with a buoy in the box in these years, the 20 that hold
+#   the most of its fixes are read: 71 buoys of about 100, and nine fixes of ten.
+# scripts/fetch_record.py downloads the maps, about 11 MB, and reads about 50 MB of chunks
+# to keep about 1 MB of fixes, in the environment `records`.
+id: gulf_stream_height
+files:
+  - name: sla_2018.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.dods?sla[(2018-01-01):1:(2018-12-31)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 9c4db00ff5a3a19809d9c3e035ce66ead2aeadf6241776561499ebd52fe67174
+  - name: sla_2019.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.dods?sla[(2019-01-01):1:(2019-12-31)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 99a43bae4ac19ea16481cda48c1a5f33df51b03f510ba788c7c652a21bd772a7
+  - name: ugos_2019.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.dods?ugos[(2019-04-01):7:(2019-12-30)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: e275c6783397cf60080b030d5dccf1d58f790f2fb11387e3392b894a6bf453a4
+  - name: vgos_2019.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.dods?vgos[(2019-04-01):7:(2019-12-30)][(33.125):1:(42.875)][(-64.875):1:(-55.125)]"
+    sha256: 7c0870a101f627d6ab9b02b85c6f8bb4bf0c6407a6edb73f96eab78fdb5cb617
+  - name: drifters.csv
+    url: https://noaa-oar-hourly-gdp-pds.s3.amazonaws.com/experimental/gdp6h_ragged_may25.zarr
+    keep:
+      chunks: [177, 178, 179, 180, 181, 187, 189, 190, 191, 196, 197, 198, 200, 202, 205, 207, 209, 212, 213, 214]
+      box: {lat: [33.125, 42.875], lon: [-64.875, -55.125]}
+      days: ["2018-01-01", "2020-01-01"]
+    sha256: 9efa08cb8e389f4ccc94a681749451bed7c7bbe3b58b05e90e67673c8180383a

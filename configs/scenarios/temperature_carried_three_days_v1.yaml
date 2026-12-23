@@ -1,0 +1,132 @@
+# The toy model path on a small box of sea surface height and temperature: every map of
+# temperature of two years in the Gulf Stream, moved for three days with the currents that
+# the height of the first day gives. The limits and the predictions below were written
+# before any score was seen.
+id: temperature_carried_three_days_v1
+layer: domain
+part: scenario
+runner: sea_carried
+sentence: temperature_carried_for_three_days
+card: ocn.sst.forecast
+parse: carry
+realism: real_truth
+summary: The temperature map of the Gulf Stream three days ahead in 2018 and 2019, moved with the currents from altimetry.
+
+# The real records: the height and the mean current of configs/records/gulf_stream_height.yaml,
+# and NOAA's daily temperature of configs/records/gulf_stream_sst.yaml, on the same grid.
+# The temperature is itself interpolated, so it is smoother and slower than the sea.
+record: gulf_stream_height
+beside: gulf_stream_sst
+# Below these stand the archives' signs for no value   [m, °C].
+lowest: -10.0
+# The full current of the product, which the mean is read off, is kept this often   [d].
+full_current_every_days: 7
+lowest_temperature: -5.0
+
+lead_days: 3
+hours_per_step: 6
+# The two years are cut into this many seasons by the day a forecast starts.
+seasons: 8
+# The cells this close to the edge are not scored: the water there came from outside.
+margin_cells: 4
+# The season, for the variants that need it: the mean and this many harmonics of the year
+# in each cell, fitted to 2012 to 2017.
+harmonics: 2
+# The front: the tenth of a season's cells and days with the steepest temperature.
+front_share: 0.1
+
+visible_to_solver: [sst_map_today, surface_currents_grid]
+
+# A variant passes when its squared error beats its rival's. One is judged on the slope it
+# keeps instead: the mean slope along the true front, over the true one.
+expected:
+  skill_above: 0.0
+  front_kept_above: 0.9
+
+variants:
+  - id: baseline
+    label: "moved with the currents, against the map as it is"
+    # The currents move the front too far: only a fifth of the move does any good.
+    predicted: pass
+    expect: fail
+    tests: sentence/temperature_carried_for_three_days
+  - id: along_the_front
+    label: "the same, scored on the steepest tenth"
+    only_front: true
+    # The same, and the front is where it costs the most.
+    predicted: pass
+    expect: fail
+    tests: strategy/semi_lagrangian_advection
+  - id: against_a_fading_departure
+    label: "against a departure from the season that fades at each cell's own rate"
+    rival: fading_departure
+    expect: fail
+    tests: principle/reference_forecast
+  - id: only_the_departure_moved
+    label: "the season kept in place, and only the departure moved"
+    carried: departure
+    rival: departure
+    # The same.
+    predicted: pass
+    expect: fail
+    tests: sentence/temperature_carried_for_three_days
+  - id: one_long_step
+    label: "one step of three days"
+    hours_per_step: 72
+    # The water turns in the eddies meanwhile, and one straight line does not.
+    expect: fail
+    tests: strategy/semi_lagrangian_advection
+  - id: hourly_steps
+    label: "steps of one hour, judged on how steep the front stays"
+    hours_per_step: 1
+    judge_front: true
+    expect: pass
+    tests: strategy/semi_lagrangian_advection
+  - id: the_mean_current_alone
+    label: "the mean current, with nothing from the day's height"
+    anomaly: false
+    expect: fail
+    tests: sentence/derive_geostrophic_currents
+  - id: ten_days_ahead
+    label: "ten days ahead, with the currents of the first day"
+    lead_days: 10
+    expect: fail
+    tests: principle/reference_forecast
+  - id: the_height_of_each_day
+    label: "the height of each day on the way, which a forecast does not have"
+    follow_the_height: true
+    # The currents were not late, then: knowing them on each day hardly helps.
+    predicted: pass
+    expect: fail
+    tests: strategy/semi_lagrangian_advection
+  # These four were added after the first run, to see whether the currents know anything of where the
+  # temperature goes, or only do harm by moving it too far.
+  - id: currents_reversed
+    label: "the same currents, turned round"
+    added_later: true
+    direction: -1.0
+    expect: fail
+    tests: principle/reference_forecast
+  - id: a_share_of_the_move
+    label: "only the share of the move that did best in the other seasons"
+    added_later: true
+    share_of_the_move: true
+    expect: pass
+    tests: strategy/semi_lagrangian_advection
+  - id: a_share_of_the_reversed_move
+    label: "the same share, learned for the currents turned round"
+    added_later: true
+    direction: -1.0
+    share_of_the_move: true
+    # Half the gain comes from blurring the map, whichever way it is moved.
+    predicted: fail
+    expect: pass
+    tests: principle/reference_forecast
+  # The daily product is interpolated in time, which may favour the map as it is. The
+  # readings of MODIS on Aqua, where the sky was clear, are not.
+  - id: satellite_readings
+    label: "checked against a satellite's own readings"
+    added_later: true
+    satellite_readings: true
+    expect: fail
+    tests: sentence/temperature_carried_for_three_days

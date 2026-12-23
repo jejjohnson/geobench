@@ -1,0 +1,85 @@
+# The toy model path on a small box of sea surface height: two years of daily height maps
+# in the Gulf Stream, turned into currents and compared with the buoys that drifted
+# through. The limits and the predictions below were written before any score was seen.
+id: currents_seen_by_buoys_v1
+layer: domain
+part: scenario
+runner: sea_buoys
+sentence: derive_geostrophic_currents
+card: ocn.ssh.currents
+parse: balance_the_slope
+realism: real_truth
+summary: The currents that daily height maps of the Gulf Stream give, against 69 buoys that drifted through in 2018 and 2019.
+
+# The real record, from configs/records/gulf_stream_height.yaml. The height is a departure
+# from a mean, so its slope gives a departure from the mean current; the mean itself is
+# read off the product's full currents, and both sides of the comparison get it.
+record: gulf_stream_height
+# Below this stand the archives' signs for no value: no anomaly is so low   [m].
+lowest: -10.0
+# The full current of the product, which the mean is read off, is kept this often   [d].
+full_current_every_days: 7
+# The buoys' current: the distance made good over this long, against the map of that day.
+# A day takes out most of the tides and of the turning that a change of wind sets off.
+hours: 24
+# The two years are cut into this many seasons, whose buoys are mostly not the same.
+seasons: 8
+# Two variants keep this share of the cases, those with the fastest current.
+fast_share: 0.1
+
+# The mean current is given to both sides.
+visible_to_solver: [sla_map_estimate, mean_current]
+
+# A variant passes when its squared error, both components together, beats that of the
+# mean current at the same place by this much.
+expected:
+  skill_above: 0.1
+
+variants:
+  - id: baseline
+    label: "the day's height, against the mean current of the place"
+    expect: pass
+    tests: sentence/derive_geostrophic_currents
+  - id: buoys_with_their_drogue
+    label: "only buoys that still have their drogue"
+    buoys: drogued
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  - id: buoys_without_a_drogue
+    label: "only buoys that lost it, which the wind pushes"
+    buoys: undrogued
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  - id: six_hours_at_a_time
+    label: "the buoys' current over six hours, tides and all"
+    hours: 6
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  - id: the_fastest_tenth
+    label: "the tenth of the days when the buoy was fastest"
+    fastest_by: buoy
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  # Added after a review: choosing by the buoy's own speed looks at the answer.
+  - id: where_the_height_says_fast
+    label: "the tenth of the days when the height says the current is fastest"
+    added_later: true
+    fastest_by: height
+    expect: pass
+    tests: strategy/f_plane_geostrophy
+  - id: height_of_ten_days_before
+    label: "the height of ten days before"
+    days_old: 10
+    expect: fail
+    tests: principle/reference_forecast
+  - id: height_of_thirty_days_before
+    label: "the height of thirty days before"
+    days_old: 30
+    expect: fail
+    tests: principle/reference_forecast
+  # What the sentence leaves out: a map of departures knows nothing of the mean current.
+  - id: without_the_mean_current
+    label: "the day's height alone, with no mean current"
+    mean_current: false
+    expect: pass
+    tests: sentence/derive_geostrophic_currents
