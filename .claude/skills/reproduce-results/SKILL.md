@@ -49,6 +49,7 @@ Commit `dvc.lock` (and the `cache: false` metrics) after a run you keep; `pixi r
 | `bad DVC file name … is git-ignored` on `dvc add` | A `.gitignore` rule hides the `.dvc` pointer | Add a `!<dir>/*.dvc` exception (`data/raw/` and `data/external/` have one) |
 | Metrics change between identical runs | An unseeded draw, a global RNG used across stages, unordered file listings, threads / GPU non-determinism | The `reproducibility-reviewer` subagent; seed from the scenario, sort listings |
 | `data-pull` or `data-push` ends in `Forbidden` or an authorization error | The SAS token has expired (its `se=` date), lacks a permission (`sp=`), or is for another folder | Set a new token in `AZURE_STORAGE_SAS_TOKEN`; what is stored is not affected |
+| `data-pull` skips a target without saying so | DVC 3.67 drops some targets when stage names (`record@madrid_retiro`) and output paths are mixed in one command | Pull the stages in one command and the paths in another |
 | A stage reruns every time | A dependency changes on every run (a timestamp, a log) | Narrow the `deps`, keep run directories out of them |
 | A stage never reruns after a code change | The changed file is not in its `deps` | Add the script / package directory / config file |
 
