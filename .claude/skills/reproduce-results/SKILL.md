@@ -11,12 +11,12 @@ Read `.claude/rules/bench.md` first. The pipeline is `dvc.yaml`; `dvc.lock` reco
 
 ```bash
 pixi install                      # the environment pixi.lock pins (what CI uses)
-pixi run dvc pull                 # the data and cached outputs, from the DVC remote
+pixi run data-pull                # the data and cached outputs, from the DVC remote
 pixi run dvc status               # what differs from dvc.lock (nothing, after a pull)
 pixi run dvc dag                  # the stages and their order
 ```
 
-`dvc pull` needs a configured remote (`pixi run dvc remote list`; add one with `pixi run dvc remote add -d <name> <url>`, credentials in `.dvc/config.local`). Without a remote, `dvc repro` rebuilds everything from the raw data in `data/raw/`.
+The DVC remote is one folder of an Azure storage container. `pixi run data-pull` and `pixi run data-push` are `dvc pull` and `dvc push` with the Azure plugin, which the environments do not hold. They read four variables, never a committed file: `AZURE_STORAGE_ACCOUNT`, `AZURE_STORAGE_SAS_TOKEN` (without its leading `?`), `AZURE_STORAGE_CONTAINER` and `AZURE_STORAGE_FOLDER` (the path below the container). The token needs the permissions read and list to pull, and write as well to push. Without a token, skip the pull: `dvc repro` downloads the records again and rebuilds everything.
 
 ## 2. Run
 
@@ -39,7 +39,7 @@ pixi run dvc exp show                     # experiments run from this commit
 
 A reproduction matches when `dvc status` is clean after the run, and the metrics equal the committed ones (the cost batches excepted: they are timings of the machine that ran them; exactly for deterministic CPU code; within a stated tolerance where GPU kernels or threads are non-deterministic — say which in the write-up). `dvc metrics diff` compares with `HEAD` only for `cache: false` metrics files committed to git; a `.gitignore` rule that hides them (check `git check-ignore -v results/metrics/kb/<file>.json`) leaves `HEAD` empty.
 
-Commit `dvc.lock` (and the `cache: false` metrics) after a run you keep; `pixi run dvc push` uploads the cached outputs.
+Commit `dvc.lock` (and the `cache: false` metrics) after a run you keep; `pixi run data-push` uploads the cached outputs.
 
 ## 4. If it does not reproduce
 
@@ -48,6 +48,8 @@ Commit `dvc.lock` (and the `cache: false` metrics) after a run you keep; `pixi r
 | `output '<path>' is already tracked by SCM` | A file inside an output directory is in git (a `.gitkeep`) | `git rm --cached <path>/.gitkeep`; the stage creates the directory |
 | `bad DVC file name … is git-ignored` on `dvc add` | A `.gitignore` rule hides the `.dvc` pointer | Add a `!<dir>/*.dvc` exception (`data/raw/` and `data/external/` have one) |
 | Metrics change between identical runs | An unseeded draw, a global RNG used across stages, unordered file listings, threads / GPU non-determinism | The `reproducibility-reviewer` subagent; seed from the scenario, sort listings |
+| `data-pull` or `data-push` ends in `Forbidden` or an authorization error | The SAS token has expired (its `se=` date), lacks a permission (`sp=`), or is for another folder | Set a new token in `AZURE_STORAGE_SAS_TOKEN`; what is stored is not affected |
+| `data-pull` skips a target without saying so | DVC 3.67 drops some targets when stage names (`record@madrid_retiro`) and output paths are mixed in one command | Pull the stages in one command and the paths in another |
 | A stage reruns every time | A dependency changes on every run (a timestamp, a log) | Narrow the `deps`, keep run directories out of them |
 | A stage never reruns after a code change | The changed file is not in its `deps` | Add the script / package directory / config file |
 

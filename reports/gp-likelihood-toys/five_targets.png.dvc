@@ -1,0 +1,5 @@
+outs:
+- md5: 4a99313cb12ab09c155d483b44fe2b01
+  size: 379077
+  hash: md5
+  path: five_targets.png
