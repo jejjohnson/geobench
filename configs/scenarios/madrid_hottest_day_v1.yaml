@@ -27,7 +27,8 @@ score_levels: 1000
 
 visible_to_solver: [hottest_day_by_year]
 
-# A variant passes when its score (the CRPS, in degrees) beats the fit without warming.
+# A variant passes when its score (the CRPS, in degrees) beats the fit without warming,
+# by the margin below.
 expected:
   skill_above: 0.0
   # The gain, averaged over the parts, above this many of its standard deviations

@@ -13,7 +13,7 @@ Since December 2026 a method that is scored on several held-out parts of a recor
 Before, any gain passed, and of two copies of one method one passes half the time that way ([the comparison of rules](#results-deciding-rule)).
 Eight passes became fails: two on the hottest day at Madrid, two on the depths an Argo float skipped, three on El Niño and the global temperature, and one on the Permian plumes. No error or skill changed.
 The Spanish station maps are the exception and keep the rule of any gain, because their parts are map squares that share stations, and in one of a few stations the ratio of two errors explodes.
-A variant judged on something else, such as its interval or the extremes it invents, claims no win and needs no margin.
+A variant judged only on something else, such as the extremes it invents, claims no win and needs no margin.
 :::
 
 ## 1. Estimating a methane flux
@@ -892,7 +892,7 @@ The first rival keeps every index where it is. The second lets each fade at its 
 ### What moves the global temperature
 
 The monthly temperature of 1970 to 2024 is fitted by least squares on a straight line in time and Niño 3.4 three months before.
-Each of five periods is estimated from the months outside it. The rival is the straight line alone, and for three variants the same fit on the scenario's own months, where the variant has to gain 2 % to pass.
+Each of five periods is estimated from the months outside it. The rival is the straight line alone, and for three variants the same fit on the scenario's own months, where the variant has to gain 2 %, and by [the margin](#results-margin), to pass.
 
 <!-- table: el_nino_and_global_temperature_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |

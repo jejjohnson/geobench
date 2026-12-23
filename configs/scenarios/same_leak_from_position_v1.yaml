@@ -38,7 +38,7 @@ visible_to_solver: [plume_detections]
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 # A variant passes when its score, one minus the adjusted Rand index, beats the rival's
-# and the index is at least this.
+# by the margin below, and the index is at least this.
 expected:
   skill_above: 0.0
   # The gain, averaged over the parts, above this many of its standard deviations

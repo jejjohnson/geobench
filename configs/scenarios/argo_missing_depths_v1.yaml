@@ -29,9 +29,10 @@ seed: 0
 
 visible_to_solver: [argo_temperature_levels, argo_level_depths, target_depths]
 
-# A variant passes when its squared error at the hidden readings beats the rival's. One is
-# judged on what it invents instead: the share of hidden readings put outside the two kept
-# readings around them, by more than `overshoot_beyond`   [K], where the water is not.
+# A variant passes when its squared error at the hidden readings beats the rival's, by the
+# margin below. One is judged on what it invents instead: the share of hidden readings put
+# outside the two kept readings around them, by more than `overshoot_beyond`   [K], where
+# the water is not.
 expected:
   skill_above: 0.0
   # The gain, averaged over the parts, above this many of its standard deviations

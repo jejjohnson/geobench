@@ -176,8 +176,8 @@ def test_a_committed_win_is_beyond_the_margin_its_scenario_states(scenario, metr
     # The Spanish maps are the one exception, until their parts can be compared.
     assert (spreads is None) == (scenario["record"] == "spanish_network")
     for variant in scenario["variants"]:
-        # a variant judged on its front or its interval claims no win
-        if spreads is None or any(key.startswith("judge_") for key in variant):
+        # a variant judged only on its front or its overshoot claims no win
+        if spreads is None or {"judge_front", "judge_overshoot"} & set(variant):
             continue
         pattern = re.compile(re.escape(variant["id"]) + r"\.skill_split_\d+")
         gains = [value for name, value in metrics.items() if pattern.fullmatch(name)]

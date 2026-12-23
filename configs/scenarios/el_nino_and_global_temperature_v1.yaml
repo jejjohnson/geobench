@@ -24,9 +24,10 @@ eruption: [[1991, 6], [1993, 12]]
 
 visible_to_solver: [global_monthly_temperature, warming_and_el_nino_basis]
 
-# A variant passes when its squared error is below its rival's by this share. One that
-# changes only the months the fit learns from has to gain two per cent to be worth it. The
-# interval is the textbook one, which takes the misfits of two months as unrelated.
+# A variant passes when its squared error is below its rival's by this share, and by
+# the margin below. One that changes only the months the fit learns from has to gain two
+# per cent to be worth it. The interval is the textbook one, which takes the misfits of
+# two months as unrelated.
 expected:
   skill_above: 0.0
   # The gain, averaged over the parts, above this many of its standard deviations
