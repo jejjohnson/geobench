@@ -20,6 +20,7 @@ from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
 from geobench.kb.runners import (
     annual_emissions,
     attribution,
+    cable_forecast,
     climate_indices,
     covariance_features,
     currents,
@@ -42,7 +43,7 @@ from geobench.kb.runners import (
     station_maps,
 )
 from geobench.worlds.observers.argo import Profile, read_float
-from geobench.worlds.observers.cable import read_cable_transport
+from geobench.worlds.observers.cable import read_cable_transport, read_dated_transport
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
 from geobench.worlds.observers.plumes import PlumeTable, read_plumes
@@ -206,6 +207,12 @@ def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
     return series_gaps.run_scenario(knowledge_base, scenario, days, values)
 
 
+def _run_cable_forecast(knowledge_base: dict, scenario: dict) -> list:
+    folder = RECORDS / scenario["record"]
+    dates, values = read_dated_transport(sorted(folder.iterdir()))
+    return cable_forecast.run_scenario(knowledge_base, scenario, dates, values)
+
+
 def _station(scenario: dict) -> StationRecord:
     (path,) = (RECORDS / scenario["record"]).glob("*.csv")
     return read_station(path)
@@ -319,6 +326,7 @@ RUNNERS = {
     "forecast": forecast.run_scenario,
     "attribution": attribution.run_scenario,
     "series_gaps": _run_series_gaps,
+    "cable_forecast": _run_cable_forecast,
     "covariance_features": covariance_features.run_scenario,
     "model_run": model_run.run_scenario,
     "fast_series": fast_series.run_scenario,
@@ -341,7 +349,15 @@ RUNNERS = {
     "plume_sizes": _run_plume_sizes,
 }
 # The runners on a real record that share one outcome, by the start of their names.
-STATION_RUNNERS = ("station_", "network_", "sea_", "float_", "climate_", "plume_")
+STATION_RUNNERS = (
+    "station_",
+    "network_",
+    "sea_",
+    "float_",
+    "climate_",
+    "plume_",
+    "cable_",
+)
 # The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
     "station_interval": "split_conformal_interval",
@@ -359,6 +375,7 @@ STATION_STRATEGIES = {
     "climate_response": "ordinary_least_squares",
     "plume_grouping": "density_clustering",
     "plume_sizes": "maximum_likelihood",
+    "cable_forecast": "exponential_smoothing",
 }
 MEASURES = {
     "methane": _measure_methane,

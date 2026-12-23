@@ -87,6 +87,7 @@ stages:
   kb_scenario_records:
     foreach:
       florida_current_gaps_v1: {record: florida_current}
+      florida_current_days_ahead_v1: {record: florida_current}
       madrid_next_day_interval_v1: {record: madrid_retiro}
       madrid_rain_tomorrow_v1: {record: madrid_retiro}
       madrid_hottest_day_v1: {record: madrid_retiro}
@@ -250,6 +251,7 @@ stages:
       heatwave_attribution_v1: {environment: libraries}
       cell_count_path_v1: {environment: libraries}
       florida_current_gaps_v1: {environment: default}
+      florida_current_days_ahead_v1: {environment: default}
       madrid_next_day_interval_v1: {environment: default}
       madrid_rain_tomorrow_v1: {environment: default}
       madrid_hottest_day_v1: {environment: default}

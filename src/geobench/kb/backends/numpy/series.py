@@ -1,5 +1,6 @@
-"""Filling the gaps of one series, written in NumPy as the knowledge base's notation
-states it, and the fit and the dense check the bench needs beside it.
+"""Filling the gaps of one series and following it, written in NumPy as the knowledge
+base's notation states them, and the fit and the dense check the bench needs beside the
+first.
 """
 
 from __future__ import annotations
@@ -8,7 +9,7 @@ import dataclasses
 
 import numpy as np
 from jaxtyping import Float
-from scipy import linalg, optimize
+from scipy import linalg, optimize, signal
 
 
 @dataclasses.dataclass(frozen=True)
@@ -197,3 +198,22 @@ def fit_covariance(
     if not found.success:
         raise RuntimeError(f"the covariance fit did not converge: {found.message}")
     return prior_of(found.x)
+
+
+def exponential_smoothing(
+    series: Float[np.ndarray, " time"], alpha: float
+) -> Float[np.ndarray, " time"]:
+    """s_t = α x_t + (1 − α) s_{t−1}, from s_0 = x_0.
+
+    Args:
+        series: x, with no gap   [value].
+        alpha: α, the weight on the newest value.
+
+    Examples:
+        >>> exponential_smoothing(np.array([4.0, 0.0, 0.0]), 0.5).tolist()
+        [4.0, 2.0, 1.0]
+    """
+    if series.size == 0:
+        return series
+    before = [(1.0 - alpha) * series[0]]
+    return signal.lfilter([alpha], [1.0, alpha - 1.0], series, zi=before)[0]

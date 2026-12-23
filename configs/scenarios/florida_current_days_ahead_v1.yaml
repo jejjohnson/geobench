@@ -26,6 +26,10 @@ held_out_years: [[2001, 2005], [2006, 2010], [2011, 2015], [2016, 2022]]
 leads_d: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 alphas: [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 
+# The season of the last two rivals, as waves of a year and of half a year fitted to the
+# years before.
+harmonics: 2
+
 visible_to_solver: [transport_as_it_arrives]
 
 # The score is the squared error [Sv²], and the rival repeats the last reading. A smaller
@@ -61,7 +65,7 @@ variants:
     expect: fail
     tests: principle/reference_forecast
   - id: against_the_season
-    label: "against the usual transport of the calendar month"
+    label: "against the season alone"
     rival: season
     expect: pass
     tests: principle/reference_forecast
