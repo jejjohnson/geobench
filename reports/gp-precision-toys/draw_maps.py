@@ -3,7 +3,8 @@
     python draw_maps.py [target ...]     # reads data/ and fits/, writes maps/
 
 Needs numpy, scipy, pandas and matplotlib. A field on the lattice is drawn through a cubic
-spline, so the map is smooth between nodes that are 5 to 50 km apart. The hottest reading
+spline, so the map is smooth between nodes that are 5 to 50 km apart; its spread is the one
+the fit gives at each place, which dips between the nodes. The hottest reading
 follows the height of the ground, so its map was computed on a 10 km grid with the fit.
 """
 
@@ -20,7 +21,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import PathPatch
 from matplotlib.path import Path as Outline
-from saved_fits import load
+from saved_fits import load, posterior_precision, projector
 from scipy.interpolate import RectBivariateSpline
 
 
@@ -38,10 +39,25 @@ def smooth_field(fit, values, east, north):
     return RectBivariateSpline(*axes, values.reshape(fit["shape"]))(east, north).T
 
 
+def latent_spread(fit, east, north):
+    """The sd of `saved_fits.predict_latent` on a whole map, by one dense inverse.
+
+    A place reads the four nodes around it, so its variance needs their covariances too: the
+    variances of the nodes alone, interpolated, come out too large between them.
+    """
+    place = np.stack(np.meshgrid(east, north), axis=-1).reshape(-1, 2)
+    a = projector(fit, place)
+    column, weight = a.indices.reshape(-1, 4), a.data.reshape(-1, 4)
+    covariance = np.linalg.inv(posterior_precision(fit).toarray())
+    near = covariance[column[:, :, None], column[:, None, :]]
+    variance = np.einsum("pi,pij,pj->p", weight, near, weight)
+    return np.sqrt(variance).reshape(len(north), len(east))
+
+
 def surface(fit, link, east, north, height=0.0):
     """Mean and standard deviation of the predicted quantity on a map."""
     mean = smooth_field(fit, fit["latent_mean"], east, north) + fit["mean_level"] + fit["mean_slope"] * height
-    sd = np.sqrt(np.maximum(smooth_field(fit, fit["latent_variance"], east, north), 0))
+    sd = latent_spread(fit, east, north)
     values = link(mean[..., None] + sd[..., None] * nodes, fit)
     centre = values @ weights
     return centre, np.sqrt(np.maximum((values - centre[..., None]) ** 2 @ weights, 0))

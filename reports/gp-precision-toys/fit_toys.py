@@ -319,7 +319,8 @@ def folds(name):
 
 
 def main():
-    wanted = sys.argv[2:] or ["all", "blocks"] + ([] if case.startswith(("sst", "faults")) else ["random"])
+    hidden = ["blocks"] if case.startswith("sst") else ["random"] if case.startswith("faults") else ["blocks", "random"]
+    wanted = sys.argv[2:] or ["all", *hidden]
     print(f"{case}: {len(y)} readings, {np.prod(shape)} nodes {shape}, {spacing} km", flush=True)
     if "all" in wanted:
         saved_fit("all", 0, np.arange(len(y)), np.array([], int))
