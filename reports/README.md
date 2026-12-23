@@ -23,7 +23,7 @@ Every figure comes in two light versions, drawn from the saved fits:
 | PNG | `gp-*-toys/maps/`, or `figures/` for the state-space report | Papers, slides, a quick look. 256 colours, 35 to 490 KB |
 | HTML | `gp-*-toys/html/` | Point to read values, zoom, switch layers off. One file each, 40 to 580 KB, that needs no network: open it, or put it in an `<iframe>` |
 
-The moment-form report (`gp-likelihood-toys/`) has only its first, heavier PNGs so far. In the others, DVC redraws the figures whose fits, script or page changed:
+DVC redraws the figures whose fits, script or page changed:
 
 ```bash
 pixi run data-pull --recursive reports
@@ -40,6 +40,6 @@ sea_level = figure["panels"][0]["layers"][0]["values"]   # (81, 311), cm, from 2
 
 Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `src/geobench/figures/interactive.py` lists the layers a figure can have. It needs only NumPy to read, so another project can install geobench or copy that file and the page beside it.
 
-The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one). The data is kept as the archive published it; `gp-state-space-toys/check_dates.py` shows the fault.
+The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one); `gp-state-space-toys/check_dates.py` shows the fault. The raw record is kept as the archive published it, and geobench's reader puts the dates right (`rows_with_true_dates`). Two examples keep a wrong date on purpose, as a real outlier: the Student-t case of `gp-likelihood-toys/` and the `gap_*` cases of `gp-state-space-toys/`.
 
 After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.

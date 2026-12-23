@@ -3,26 +3,26 @@ stages:
   html:
     cmd: python draw_html.py
     deps:
-    - path: ../html_figure.html
+    - path: ../../src/geobench/figures/compact.py
+      hash: md5
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
+    - path: ../../src/geobench/figures/interactive.html
       hash: md5
       md5: 82d0cbb7943b1c3375270bfa3869a35c
       size: 32367
-    - path: ../html_figure.py
+    - path: ../../src/geobench/figures/interactive.py
       hash: md5
-      md5: c970c2baa9877580726965ef7ecc43d1
-      size: 6977
-    - path: ../small_png.py
-      hash: md5
-      md5: 0f8e94358c30dfd12d1b760194dffb90
-      size: 1515
+      md5: 474bb1611fdff751963bda1b2f7857e5
+      size: 8448
     - path: draw_html.py
       hash: md5
-      md5: 6cf0be53c950343729c6cb2c4f88e169
-      size: 7747
+      md5: 323744f0a014732753a62aefc2cf733c
+      size: 7838
     - path: draw_maps.py
       hash: md5
-      md5: 0c6673734c906cfc817a1730993824ed
-      size: 10380
+      md5: ac25250ebafd547696df504314566e6d
+      size: 10379
     - path: fits
       hash: md5
       md5: b55deccbddc45701fc4a7e24100a5bf4.dir
@@ -57,14 +57,14 @@ stages:
   png:
     cmd: python draw_maps.py
     deps:
-    - path: ../small_png.py
+    - path: ../../src/geobench/figures/compact.py
       hash: md5
-      md5: 0f8e94358c30dfd12d1b760194dffb90
-      size: 1515
+      md5: e04192b7a9c14b996f6e0ca4fc3b803e
+      size: 2392
     - path: draw_maps.py
       hash: md5
-      md5: 0c6673734c906cfc817a1730993824ed
-      size: 10380
+      md5: ac25250ebafd547696df504314566e6d
+      size: 10379
     - path: fits
       hash: md5
       md5: b55deccbddc45701fc4a7e24100a5bf4.dir

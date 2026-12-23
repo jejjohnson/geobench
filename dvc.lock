@@ -35,8 +35,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/permian_point_source_v1.csv
@@ -82,8 +82,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/empty_and_leaking_scenes_v1.csv
@@ -129,14 +129,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/gulf_stream_like_field_v1.csv
       hash: md5
-      md5: 7cbe59d05464b434171ccbe107fa213e
-      size: 325
+      md5: c82c08b2843b5af4cd18275ffbd241f8
+      size: 326
     - path: results/metrics/kb/gulf_stream_like_field_v1.json
       hash: md5
       md5: 67513e6472c4c4ad28e0ef6dce8004b6
@@ -176,14 +176,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/basin_xch4_field_v1.csv
       hash: md5
-      md5: bdf1d91f018171f93aea4d081e082062
-      size: 324
+      md5: 3e1e629725191a86629f280fd2c12c64
+      size: 325
     - path: results/metrics/kb/basin_xch4_field_v1.json
       hash: md5
       md5: 0fd1f094fddba64bcfee51a6350f05e6
@@ -224,8 +224,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/geostack/permian_point_source_v1.csv
@@ -272,14 +272,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/geostack/basin_xch4_field_v1.csv
       hash: md5
-      md5: 1c497733fadd9dc4f9daa697bea627d1
-      size: 325
+      md5: 53425c45c361aa49411b5b036aefe5b5
+      size: 322
     - path: results/metrics/kb/geostack/basin_xch4_field_v1.json
       hash: md5
       md5: 148bb6239c55c1c86b96918f82175f38
@@ -320,14 +320,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/geostack/gulf_stream_like_field_v1.csv
       hash: md5
-      md5: a59fab219d70cc38a6c5ab42f7154214
-      size: 325
+      md5: ff26d207acc182a7195cb8be3aedf62d
+      size: 327
     - path: results/metrics/kb/geostack/gulf_stream_like_field_v1.json
       hash: md5
       md5: e379241b60dfc5192a033fe11d8aa6c9
@@ -643,8 +643,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/detection_curve_from_overpasses_v1.csv
@@ -690,8 +690,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/paired_detector_comparison_v1.csv
@@ -738,8 +738,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/annual_emissions_from_overpasses_v1.csv
@@ -785,8 +785,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/geostrophic_currents_from_a_map_v1.csv
@@ -832,8 +832,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/sst_cloud_gaps_v1.csv
@@ -879,14 +879,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/sla_forecast_v1.csv
       hash: md5
-      md5: 6dbf6bb929cb5c531a513bcef13d1193
-      size: 191
+      md5: 20a859ade8dd2c290895c3ad03c7d4e3
+      size: 192
     - path: results/metrics/kb/sla_forecast_v1.json
       hash: md5
       md5: b1e56f8edcb8c631c0eddc1a8e37b732
@@ -927,8 +927,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/heatwave_attribution_v1.csv
@@ -964,8 +964,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/florida_current
       hash: md5
@@ -1012,8 +1012,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/florida_current_gaps_v1.csv
@@ -1049,8 +1049,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/madrid_retiro
       hash: md5
@@ -1097,8 +1097,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/madrid_next_day_interval_v1.csv
@@ -1149,8 +1149,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/madrid_rain_tomorrow_v1.csv
@@ -1201,8 +1201,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/madrid_hottest_day_v1.csv
@@ -1253,8 +1253,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/madrid_hot_years_v1.csv
@@ -1306,8 +1306,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/madrid_next_day_network_v1.csv
@@ -1353,8 +1353,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/track_covariance_features_v1.csv
@@ -1400,8 +1400,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/chaotic_trajectory_v1.csv
@@ -1447,14 +1447,14 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/fast_thermistor_v1.csv
       hash: md5
-      md5: 0b627c4a462cd31a3568e7f514070617
-      size: 319
+      md5: f2b747fb0009413f724a667afc8a1ece
+      size: 317
     - path: results/metrics/kb/fast_thermistor_v1.json
       hash: md5
       md5: 4557721e1bf3103c1e0c2bb1d139de92
@@ -1494,8 +1494,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/cell_count_path_v1.csv
@@ -1546,18 +1546,18 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/spain_mean_high_map_v1.csv
       hash: md5
-      md5: 9a26d9f25e45bdd1a4b6c47fdbe91fe4
-      size: 12236
+      md5: de16508f3f6db7d35e14c3c8f0cfcff6
+      size: 12244
     - path: results/metrics/kb/spain_mean_high_map_v1.json
       hash: md5
-      md5: bfc40bff156cc018090cf0581e111948
-      size: 32995
+      md5: 3d8043caa1198e30ffd21edeba2823c3
+      size: 33003
   kb_scenario_records@spain_yearly_rain_v1:
     cmd: python scripts/run_scenario.py spain_yearly_rain_v1
     deps:
@@ -1598,18 +1598,18 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/spain_yearly_rain_v1.csv
       hash: md5
-      md5: 1350442a07e4db52e69e2d67ad016b9e
-      size: 9716
+      md5: 8daac448d14765e1bdea9d48870bd536
+      size: 9745
     - path: results/metrics/kb/spain_yearly_rain_v1.json
       hash: md5
-      md5: e69962eb2049966d6da83632c10ad97d
-      size: 24656
+      md5: 9133158396c2c454cbf747a2958958af
+      size: 24686
   kb_scenario_records@spain_error_on_unseen_regions_v1:
     cmd: python scripts/run_scenario.py spain_error_on_unseen_regions_v1
     deps:
@@ -1650,18 +1650,18 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/spain_error_on_unseen_regions_v1.csv
       hash: md5
-      md5: a7ff6288a96e44e039269ca52bd1a2d2
-      size: 2595
+      md5: 905e5ff45b17f84db570245dea2e7a43
+      size: 2601
     - path: results/metrics/kb/spain_error_on_unseen_regions_v1.json
       hash: md5
-      md5: 7db2687bef367ef05aab34f2b4f6ebbe
-      size: 6249
+      md5: 57c60fb80ca39dee07caeb78366095fe
+      size: 6255
   record@spanish_network:
     cmd: python scripts/fetch_record.py spanish_network
     deps:
@@ -1687,8 +1687,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/spanish_network
       hash: md5
@@ -2540,8 +2540,8 @@ stages:
       size: 3835
     - path: results/metrics/kb/spain_mean_high_map_v1.json
       hash: md5
-      md5: bfc40bff156cc018090cf0581e111948
-      size: 32995
+      md5: 3d8043caa1198e30ffd21edeba2823c3
+      size: 33003
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -2570,8 +2570,8 @@ stages:
     outs:
     - path: results/metrics/run_costs/spain_mean_high_map_v1.json
       hash: md5
-      md5: 756b1d06a8223ec7d3da2bb42ceebc0a
-      size: 269
+      md5: 5d9a006905a847b0467ecfd4da1220f1
+      size: 272
   run_costs@spain_error_on_unseen_regions_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
       spain_error_on_unseen_regions_v1
@@ -2582,8 +2582,8 @@ stages:
       size: 3209
     - path: results/metrics/kb/spain_error_on_unseen_regions_v1.json
       hash: md5
-      md5: 7db2687bef367ef05aab34f2b4f6ebbe
-      size: 6249
+      md5: 57c60fb80ca39dee07caeb78366095fe
+      size: 6255
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -2612,8 +2612,8 @@ stages:
     outs:
     - path: results/metrics/run_costs/spain_error_on_unseen_regions_v1.json
       hash: md5
-      md5: 3a515ba5de0b7560a434224aaa25db13
-      size: 272
+      md5: 380d4dac225b8502eed52bd1b50d417e
+      size: 269
   run_costs@spain_yearly_rain_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
       spain_yearly_rain_v1
@@ -2624,8 +2624,8 @@ stages:
       size: 3360
     - path: results/metrics/kb/spain_yearly_rain_v1.json
       hash: md5
-      md5: e69962eb2049966d6da83632c10ad97d
-      size: 24656
+      md5: 9133158396c2c454cbf747a2958958af
+      size: 24686
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -2654,8 +2654,8 @@ stages:
     outs:
     - path: results/metrics/run_costs/spain_yearly_rain_v1.json
       hash: md5
-      md5: 0ac6623b53879be0d32e1097a8acb6db
-      size: 269
+      md5: dc8a73239b7cdffa1ee9e9e59c1ecd89
+      size: 270
   run_costs@madrid_next_day_network_v1:
     cmd: pixi run -e libraries python scripts/time_scenario.py 
       madrid_next_day_network_v1
@@ -2723,8 +2723,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/gulf_stream_sst
       hash: md5
@@ -2740,8 +2740,8 @@ stages:
       size: 646
     - path: configs/scenarios/gulf_stream_cloud_gaps_v1.yaml
       hash: md5
-      md5: a4ba942e9cc37f31c3664593099a5786
-      size: 4663
+      md5: 8a054b99758a072f11af88e008eb3141
+      size: 4807
     - path: data/raw/gulf_stream_sst
       hash: md5
       md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
@@ -2749,17 +2749,31 @@ stages:
       nfiles: 10
     - path: pixi.lock
       hash: md5
-      md5: 6f9f56a1c7e7428cd91896b785b1324a
-      size: 1212792
+      md5: e8399c36c6bd1937736b178c072e79c9
+      size: 1212828
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 6b02f6ea3e74736fc4bfe43ab31601f5
-      size: 20807
-    - path: src/geobench
+      md5: 16498b41f23aedb25aa799df99279720
+      size: 21070
+    - path: src/geobench/core
       hash: md5
-      md5: a4dd37d51e1238e5dea814e99c881bc0.dir
-      size: 509302
-      nfiles: 86
+      md5: b961108f71b398b5677a0ae1a43295b2.dir
+      size: 22573
+      nfiles: 5
+    - path: src/geobench/kb
+      hash: md5
+      md5: 1572114e04e30be52e069cf96c78957b.dir
+      size: 435932
+      nfiles: 61
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
+      nfiles: 21
     outs:
     - path: results/figures/kb/gulf_stream_cloud_gaps_v1.csv
       hash: md5
@@ -2931,8 +2945,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/argo_missing_depths_v1.csv
@@ -2983,8 +2997,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/argo_lost_salinity_v1.csv
@@ -3104,8 +3118,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/argo_4901707
       hash: md5
@@ -3137,8 +3151,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/climate_indices
       hash: md5
@@ -3185,8 +3199,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/el_nino_and_global_temperature_v1.csv
@@ -3237,8 +3251,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/climate_indices_forecast_v1.csv
@@ -3358,8 +3372,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/permian_plumes
       hash: md5
@@ -3406,8 +3420,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/same_leak_from_position_v1.csv
@@ -3458,8 +3472,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/large_leak_sizes_v1.csv
@@ -3593,8 +3607,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/florida_current_days_ahead_v1.csv
@@ -3672,8 +3686,8 @@ stages:
       size: 3871
     - path: src/geobench/worlds/observers/station.py
       hash: md5
-      md5: ad3ed99cc87de9bb1846e646af3b07b5
-      size: 9837
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
     outs:
     - path: data/raw/gulf_stream_height
       hash: md5
@@ -3689,8 +3703,8 @@ stages:
       size: 646
     - path: configs/scenarios/temperature_carried_three_days_v1.yaml
       hash: md5
-      md5: 4ee2cb7690b4fb2de9556caa87226d4b
-      size: 5146
+      md5: 35eecd48376f57b77956436f8a14fa43
+      size: 5290
     - path: data/raw/gulf_stream_height
       hash: md5
       md5: b51787485ae794635415c11dbcb2a78c.dir
@@ -3703,17 +3717,31 @@ stages:
       nfiles: 10
     - path: pixi.lock
       hash: md5
-      md5: 6f9f56a1c7e7428cd91896b785b1324a
-      size: 1212792
+      md5: e8399c36c6bd1937736b178c072e79c9
+      size: 1212828
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 6b02f6ea3e74736fc4bfe43ab31601f5
-      size: 20807
-    - path: src/geobench
+      md5: 16498b41f23aedb25aa799df99279720
+      size: 21070
+    - path: src/geobench/core
       hash: md5
-      md5: a4dd37d51e1238e5dea814e99c881bc0.dir
-      size: 509302
-      nfiles: 86
+      md5: b961108f71b398b5677a0ae1a43295b2.dir
+      size: 22573
+      nfiles: 5
+    - path: src/geobench/kb
+      hash: md5
+      md5: 1572114e04e30be52e069cf96c78957b.dir
+      size: 435932
+      nfiles: 61
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
+      nfiles: 21
     outs:
     - path: results/figures/kb/temperature_carried_three_days_v1.csv
       hash: md5
@@ -3732,8 +3760,8 @@ stages:
       size: 646
     - path: configs/scenarios/height_helped_by_temperature_v1.yaml
       hash: md5
-      md5: 266acf767bc0449f4f6e5c4c65a70343
-      size: 5206
+      md5: bb72187d2db028113ab15f33e2f090f2
+      size: 5350
     - path: data/raw/gulf_stream_height
       hash: md5
       md5: b51787485ae794635415c11dbcb2a78c.dir
@@ -3746,17 +3774,31 @@ stages:
       nfiles: 10
     - path: pixi.lock
       hash: md5
-      md5: 6f9f56a1c7e7428cd91896b785b1324a
-      size: 1212792
+      md5: e8399c36c6bd1937736b178c072e79c9
+      size: 1212828
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 6b02f6ea3e74736fc4bfe43ab31601f5
-      size: 20807
-    - path: src/geobench
+      md5: 16498b41f23aedb25aa799df99279720
+      size: 21070
+    - path: src/geobench/core
       hash: md5
-      md5: a4dd37d51e1238e5dea814e99c881bc0.dir
-      size: 509302
-      nfiles: 86
+      md5: b961108f71b398b5677a0ae1a43295b2.dir
+      size: 22573
+      nfiles: 5
+    - path: src/geobench/kb
+      hash: md5
+      md5: 1572114e04e30be52e069cf96c78957b.dir
+      size: 435932
+      nfiles: 61
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
+      nfiles: 21
     outs:
     - path: results/figures/kb/height_helped_by_temperature_v1.csv
       hash: md5
@@ -3775,8 +3817,8 @@ stages:
       size: 646
     - path: configs/scenarios/currents_seen_by_buoys_v1.yaml
       hash: md5
-      md5: 3c8e0557af6417d851553757881509f2
-      size: 3391
+      md5: 137f8b6042cd46ddff4f5add94d62ff7
+      size: 3535
     - path: data/raw/gulf_stream_height
       hash: md5
       md5: b51787485ae794635415c11dbcb2a78c.dir
@@ -3784,17 +3826,31 @@ stages:
       nfiles: 5
     - path: pixi.lock
       hash: md5
-      md5: 6f9f56a1c7e7428cd91896b785b1324a
-      size: 1212792
+      md5: e8399c36c6bd1937736b178c072e79c9
+      size: 1212828
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 6b02f6ea3e74736fc4bfe43ab31601f5
-      size: 20807
-    - path: src/geobench
+      md5: 16498b41f23aedb25aa799df99279720
+      size: 21070
+    - path: src/geobench/core
       hash: md5
-      md5: a4dd37d51e1238e5dea814e99c881bc0.dir
-      size: 509302
-      nfiles: 86
+      md5: b961108f71b398b5677a0ae1a43295b2.dir
+      size: 22573
+      nfiles: 5
+    - path: src/geobench/kb
+      hash: md5
+      md5: 1572114e04e30be52e069cf96c78957b.dir
+      size: 435932
+      nfiles: 61
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
+      nfiles: 21
     outs:
     - path: results/figures/kb/currents_seen_by_buoys_v1.csv
       hash: md5
@@ -3943,9 +3999,9 @@ stages:
       size: 3669
     - path: data/raw/gulf_stream_sst
       hash: md5
-      md5: 426dc44be273044ade81feced9de04b5.dir
-      size: 18729464
-      nfiles: 8
+      md5: 5b4b0ad2b03a8cf14a16dc7702bedf43.dir
+      size: 23409184
+      nfiles: 10
     - path: pixi.lock
       hash: md5
       md5: e8399c36c6bd1937736b178c072e79c9
@@ -3970,8 +4026,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: ab2353f14e70d3e206e8961678b6c95c.dir
-      size: 62649
+      md5: 68ac57a23e47acd526a047a3d804ac0b.dir
+      size: 64768
       nfiles: 21
     outs:
     - path: results/figures/kb/gulf_stream_temperature_forecast_v1.csv

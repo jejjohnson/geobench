@@ -9,7 +9,8 @@ The report is https://claude.ai/artifact/Xcxse1weNtafXnu4pxPzka . Do not refit: 
 | `fits/<case>.<split>.predictions.csv` | Held-out predictions of the GP, the 12-neighbour average and the training mean |
 | `saved_fits.py` | Predicts anywhere from a saved fit, with numpy alone |
 | `spain_grid.npz`, `build_grid.py` | Longitude, latitude, ground height and a mask of Spain on a 0.04 degree grid |
-| `draw_maps.py`, `maps/` | The smooth maps, drawn from the saved fits in 6 s |
+| `draw_maps.py`, `maps/`, `five_targets.png` | The smooth maps, drawn from the saved fits as PNG, and the readings of the five targets |
+| `draw_html.py`, `html/` | The same figures as interactive pages, one HTML file each, drawn from the saved fits: `pixi run dvc repro reports/gp-likelihood-toys/dvc.yaml` |
 | `try_likelihoods.py`, `try_student_t.py` | The fits. A fit whose file exists is read, not run; delete the file to redo it |
 
 ```python
@@ -25,7 +26,12 @@ Each file holds the kernel (`variance`, `lengthscales`), the line in height (`me
 `mean_slope`), the likelihood settings (`scale`, `shape`, used only by the cases that have them),
 the posterior (`weights`, `site_precision`, `latent_mean`, `latent_variance`), the training
 `stations`, `inputs` and `y`, `log_evidence` and `converged`. Four Gumbel fits (all.0, random.0,
-squares.0, squares.3) and one damped-Laplace Student-t fold did not converge.
+squares.0, squares.3) and two damped-Laplace Student-t fits (all.0, random.9) did not converge.
+
+The `gaussian` fits and map were redone on 23 December 2026, after day and month were put right in some
+dates of the record. That moves the mean high by at most 0.06 °C at one station, and every RMSE by less
+than 0.002 °C. The other targets do not change. The Student-t cases keep the wrong date on purpose: the
+reading at 8 March 2016 is that of 3 August.
 
 Fitted with pyrox a17ed06 (pyrox-gp 0.4.2, pyrox-xtreme 0.0.5), numpyro 0.21.0, jax 0.10.2,
 in 64-bit precision, with Laplace sites (or the method named) and the best single kernel (MAP).

@@ -12,7 +12,7 @@ The report is https://claude.ai/artifact/BWVjAxo9scurHg4tPDvpEz . Do not refit: 
 | `draw_series.py`, `figures/` | The figures, drawn from the saved fits (seconds) |
 | `draw_html.py`, `html/` | The same figures as interactive pages, one HTML file each, drawn from the saved fits: `pixi run dvc repro reports/gp-state-space-toys/dvc.yaml` |
 | `try_series.py` | The fits. A fit whose file exists is read, not run; delete the file to redo it |
-| `check_dates.py` | Shows that 70 Spanish stations have month and day swapped in some dates |
+| `check_dates.py` | Shows that 69 Spanish stations have month and day swapped in some dates |
 
 ```python
 from saved_fits import load, predict_latent

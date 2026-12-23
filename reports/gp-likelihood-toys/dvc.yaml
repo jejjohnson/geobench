@@ -1,0 +1,28 @@
+# The figures, as PNG and as HTML, from the saved fits: `pixi run dvc repro reports/gp-likelihood-toys/dvc.yaml`
+stages:
+  png:
+    cmd: python draw_maps.py
+    deps:
+      - draw_maps.py
+      - fits
+      - saved_fits.py
+      - spain_grid.npz
+      - targets.csv
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - five_targets.png
+      - maps
+  html:
+    cmd: python draw_html.py
+    deps:
+      - draw_html.py
+      - draw_maps.py
+      - fits
+      - saved_fits.py
+      - spain_grid.npz
+      - targets.csv
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+      - ../../src/geobench/figures/compact.py
+    outs:
+      - html
