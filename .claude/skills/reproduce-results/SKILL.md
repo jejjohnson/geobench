@@ -16,7 +16,7 @@ pixi run dvc status               # what differs from dvc.lock (nothing, after a
 pixi run dvc dag                  # the stages and their order
 ```
 
-The DVC remote is one folder of an Azure storage container (`pixi run dvc remote list`), and `pixi run data-pull` and `pixi run data-push` (`dvc pull` and `dvc push` with the Azure plugin, which the environments do not hold) read the account and a SAS token from the environment: `AZURE_STORAGE_ACCOUNT` and `AZURE_STORAGE_SAS_TOKEN` (without its leading `?`), never from a committed file. The token needs the permissions read and list to pull, and write as well to push. Without a token, skip the pull (DVC tries every other Azure login first, for minutes): `dvc repro` downloads the records again and rebuilds everything.
+The DVC remote is one folder of an Azure storage container. `pixi run data-pull` and `pixi run data-push` are `dvc pull` and `dvc push` with the Azure plugin, which the environments do not hold. They read four variables, never a committed file: `AZURE_STORAGE_ACCOUNT`, `AZURE_STORAGE_SAS_TOKEN` (without its leading `?`), `AZURE_STORAGE_CONTAINER` and `AZURE_STORAGE_FOLDER` (the path below the container). The token needs the permissions read and list to pull, and write as well to push. Without a token, skip the pull: `dvc repro` downloads the records again and rebuilds everything.
 
 ## 2. Run
 
