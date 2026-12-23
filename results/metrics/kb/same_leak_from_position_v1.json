@@ -59,7 +59,7 @@
   "sparse_places.cell_max": 400.0,
   "sparse_places.longest_step_m": 148.4872994009614,
   "sparse_places.close_pairs_named_apart": 152.0,
-  "a_radius_for_crowded_places.passed": 1.0,
+  "a_radius_for_crowded_places.passed": 0.0,
   "a_radius_for_crowded_places.as_expected": 1.0,
   "a_radius_for_crowded_places.error": 0.03828356162024851,
   "a_radius_for_crowded_places.baseline_error": 0.03900578548895364,

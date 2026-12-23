@@ -3,7 +3,7 @@
   "seconds.max": 49.67682818600042,
   "bytes": 394739712.0,
   "cores": 4.0,
-  "scenario_crc32": 2085863604.0,
+  "scenario_crc32": 970807325.0,
   "speed.python": 0.009467092999329907,
   "speed.matrices": 0.038332762000209186,
   "speed.arrays": 0.009354351999718347

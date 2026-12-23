@@ -48,6 +48,9 @@ visible_to_solver: [network_station_table, station_blocks]
 # split, and on average within a fifth of them.
 expected:
   skill_above: 0.0
+  # No margin yet: the parts are map squares on shifted grids, which share stations and
+  # number dozens, and in one of a few stations the ratio of two errors explodes.
+  margin_spreads: null
   claim_over_truth_between: [0.8, 1.2]
 
 # Where the first run did not do what was predicted before it, the variant keeps that

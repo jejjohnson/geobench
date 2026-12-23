@@ -33,6 +33,9 @@ visible_to_solver: [sst_record]
 # A variant passes when its squared error beats its rival's.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.

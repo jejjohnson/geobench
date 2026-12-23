@@ -34,6 +34,9 @@ visible_to_solver: [argo_temperature_levels, argo_level_depths, target_depths]
 # readings around them, by more than `overshoot_beyond`   [K], where the water is not.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   overshoot_beyond: 0.05
   overshoot_share_below: 0.01
 
@@ -42,7 +45,9 @@ expected:
 variants:
   - id: baseline
     label: "a spline, against straight lines"
-    expect: pass
+    # It wins in total, by 3 %, but by less than the gain changes between the stretches.
+    predicted: pass
+    expect: fail
     tests: sentence/argo_profile_at_every_metre
   - id: invented_extremes
     label: "the same, judged on the extremes it invents"
@@ -55,9 +60,9 @@ variants:
   - id: upper_200
     label: "the upper 200 dbar, with the base of the mixed layer"
     depths: [0.0, 200.0]
-    # What the overshoot costs there, the curve wins back between other levels.
-    predicted: fail
-    expect: pass
+    # What the overshoot costs there, the curve wins back between other levels, but not in
+    # every stretch: the gain is within the margin.
+    expect: fail
     tests: strategy/cubic_spline_interpolation
   - id: below_200
     label: "below 200 dbar"

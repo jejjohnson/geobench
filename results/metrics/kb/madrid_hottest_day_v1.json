@@ -1,5 +1,5 @@
 {
-  "baseline.passed": 1.0,
+  "baseline.passed": 0.0,
   "baseline.as_expected": 1.0,
   "baseline.error": 0.8440250435170629,
   "baseline.baseline_error": 1.3290493133010712,
@@ -11,7 +11,7 @@
   "baseline.years": 39.0,
   "baseline.slope_min": 0.45811597247147007,
   "baseline.slope_max": 3.1732749035414054,
-  "last_fifteen_years.passed": 1.0,
+  "last_fifteen_years.passed": 0.0,
   "last_fifteen_years.as_expected": 1.0,
   "last_fifteen_years.error": 1.109787889878519,
   "last_fifteen_years.baseline_error": 1.3290493133010712,

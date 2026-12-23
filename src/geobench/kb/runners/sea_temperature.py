@@ -172,7 +172,12 @@ def run_clouds(
         else:
             above = limits["skill_above"]
             outcome = score_splits(
-                variant, errors, line_errors, skill_above=above, extra=extra
+                variant,
+                errors,
+                line_errors,
+                skill_above=above,
+                margin_spreads=limits["margin_spreads"],
+                extra=extra,
             )
         outcomes.append(outcome)
     return outcomes
@@ -287,6 +292,7 @@ def run_forecast(
                 errors,
                 rival_errors,
                 skill_above=scenario["expected"]["skill_above"],
+                margin_spreads=scenario["expected"]["margin_spreads"],
                 extra=extra,
             )
         )

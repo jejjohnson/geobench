@@ -41,6 +41,9 @@ visible_to_solver: [sst_map_today, surface_currents_grid]
 # keeps instead: the mean slope along the true front, over the true one.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   front_kept_above: 0.9
 
 variants:

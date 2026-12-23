@@ -29,6 +29,9 @@ visible_to_solver: [global_monthly_temperature, warming_and_el_nino_basis]
 # interval is the textbook one, which takes the misfits of two months as unrelated.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   gain_worth_having: 0.02
   interval: 0.9
   coverage: [0.85, 0.95]
@@ -43,23 +46,23 @@ variants:
   - id: no_delay
     label: "El Niño of the same month"
     lag_months: 0
-    expect: pass
+    # It wins in total, by 9 %, but by less than the gain changes between the periods.
+    predicted: pass
+    expect: fail
     tests: strategy/ordinary_least_squares
   - id: a_year_late
     label: "El Niño of a year before"
     lag_months: 12
-    # It passes by half a per cent, which is nothing.
-    predicted: fail
-    expect: pass
+    # It wins by half a per cent, which the margin counts as nothing.
+    expect: fail
     tests: strategy/ordinary_least_squares
   - id: without_pinatubo
     label: "the two and a half years of Pinatubo left out, against the same fit with them"
     rival: the_plan
     leave_out_the_eruption: true
     # Pinatubo cooled the globe during an El Niño. With those months in, the fit finds a
-    # tenth less warming per degree of El Niño.
-    predicted: fail
-    expect: pass
+    # tenth less warming per degree of El Niño. The gain is within the margin all the same.
+    expect: fail
     tests: strategy/ordinary_least_squares
   - id: one_missing_code
     label: "one month read as -99.99, the file's sign for no value, against the fit without it"

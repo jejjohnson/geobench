@@ -163,6 +163,7 @@ def run_scenario(
                 errors,
                 rival_errors,
                 skill_above=limit,
+                margin_spreads=scenario["expected"]["margin_spreads"],
                 extra={
                     **root_mean_squares(errors, rival_errors),
                     "alpha_min": float(min(alphas)),

@@ -34,6 +34,9 @@ visible_to_solver: [sla_map_estimate, mean_current]
 # mean current at the same place by this much.
 expected:
   skill_above: 0.1
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 variants:
   - id: baseline

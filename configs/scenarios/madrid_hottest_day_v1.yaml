@@ -30,18 +30,23 @@ visible_to_solver: [hottest_day_by_year]
 # A variant passes when its score (the CRPS, in degrees) beats the fit without warming.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "every earlier year, moving with global warming"
-    expect: pass
+    # It wins in total, by 37 %, but by less than the gain changes between the decades.
+    predicted: pass
+    expect: fail
     tests: sentence/fit_hottest_day_of_the_year
   - id: last_fifteen_years
     label: "the last fifteen years alone, moving with global warming"
     last_years: 15
-    # Fifteen recent years beat a fit without warming, though not the one on every year.
-    predicted: fail
-    expect: pass
+    # Fifteen recent years beat a fit without warming in total, but lose to it on average
+    # over the decades.
+    expect: fail
     tests: principle/sampling_adequacy

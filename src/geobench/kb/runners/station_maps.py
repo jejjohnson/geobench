@@ -207,6 +207,7 @@ def run_map(
                 plan,
                 baseline,
                 skill_above=scenario["expected"][limit],
+                margin_spreads=scenario["expected"]["margin_spreads"],
                 extra=extra,
             )
         )
@@ -283,6 +284,7 @@ def run_split(
                 [np.array([gap]) for gap in np.abs(random_claim - truth)],
                 low <= ratio <= high,
                 skill_above=expected["skill_above"],
+                margin_spreads=expected["margin_spreads"],
                 extra=extra,
             )
         )
@@ -384,6 +386,7 @@ def run_yearly_rain(
                 baseline,
                 low <= coverage <= high or not variant.get("judge_interval", False),
                 skill_above=expected["skill_above"],
+                margin_spreads=expected["margin_spreads"],
                 extra=extra,
             )
         )

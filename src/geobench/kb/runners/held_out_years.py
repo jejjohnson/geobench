@@ -11,6 +11,8 @@ from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float, Int
 
+from geobench.scores.rules import beyond_spread
+
 
 @dataclasses.dataclass(frozen=True)
 class Split:
@@ -112,12 +114,42 @@ def splits(scenario: Entry) -> list[Split]:
     return [Split(first, last) for first, last in scenario["held_out_years"]]
 
 
+def wins(
+    skill: float,
+    split_skills: Sequence[float],
+    skill_above: float,
+    margin_spreads: float | None,
+) -> bool:
+    """Whether a skill is a win, and not what the luck of a few splits can give.
+
+    Args:
+        skill: The skill over all the cases together.
+        split_skills: The skill in each split.
+        skill_above: The skill has to be above this.
+        margin_spreads: And the mean skill of the splits above this many of their
+            standard deviations, which one split alone cannot show; ``None`` asks for
+            no margin.
+
+    Examples:
+        >>> wins(0.1, (0.1, 0.1, 0.2), 0.0, 1.0), wins(0.1, (0.8, -0.5, 0.1), 0.0, 1.0)
+        (True, False)
+        >>> wins(0.1, (0.8, -0.5, 0.1), 0.0, None), wins(0.1, (0.1,), 0.0, 1.0)
+        (True, False)
+    """
+    beats = skill > skill_above
+    if margin_spreads is None:
+        return beats
+    enough = len(split_skills) > 1
+    return beats and enough and beyond_spread(split_skills, margin_spreads)
+
+
 def score_splits(
     variant: Entry,
     scores: Sequence[Float[np.ndarray, " case"]],
     baseline_scores: Sequence[Float[np.ndarray, " case"]],
     passed: bool = True,
     skill_above: float | None = None,
+    margin_spreads: float | None = None,
     extra: Mapping[str, float] | None = None,
 ) -> Outcome:
     """The outcome of a variant from the score of every held-out case, split by split.
@@ -128,6 +160,7 @@ def score_splits(
         baseline_scores: The baseline's score of the same cases.
         passed: Whether the scenario's other limits hold.
         skill_above: The skill over all the cases has to be above this, when given.
+        margin_spreads: The margin over luck of `wins`, read only with ``skill_above``.
         extra: Other numbers to keep.
 
     Examples:
@@ -149,7 +182,7 @@ def score_splits(
     )
     if skill_above is None:
         return outcome
-    beats = outcome.skill > skill_above
+    beats = wins(outcome.skill, split_skills, skill_above, margin_spreads)
     return dataclasses.replace(outcome, passed=passed and beats)
 
 
