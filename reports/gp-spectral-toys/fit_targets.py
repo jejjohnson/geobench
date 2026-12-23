@@ -304,6 +304,9 @@ def judge(saved, rows):
     s = {k: float(saved[k]) for k in ("scale", "shape")}
     f = mean[:, None] + np.sqrt(variance)[:, None] * NODES
     score = logsumexp(np.asarray(log_lik(y[rows][:, None], f, s, area[rows][:, None])) + LOG_WEIGHTS, axis=1)
+    if GAUSS:  # exact: quadrature misses noise much smaller than the spread of f
+        spread = variance + s["scale"] ** 2
+        return mean, -0.5 * (np.log(2 * np.pi * spread) + (y[rows] - mean) ** 2 / spread), variance
     if LABEL:
         return 1 / (1 + np.exp(-f)) @ np.exp(LOG_WEIGHTS), score, variance
     if COUNT:

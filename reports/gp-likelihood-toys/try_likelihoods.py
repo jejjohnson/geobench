@@ -163,6 +163,9 @@ def predict(split, fold, train, test):
     law = make_dist(jnp.asarray(f), s, None)
     log_weights = np.log(weights / weights.sum())
     score = logsumexp(np.asarray(law.log_prob(y[test][:, None])) + log_weights, axis=1)
+    if case in ("gaussian", "max_gaussian"):  # exact: quadrature misses noise much smaller than the spread of f
+        spread = variance + float(s["scale"]) ** 2
+        score = -0.5 * (np.log(2 * np.pi * spread) + (y[test] - mean) ** 2 / spread)
     # the median of f, through the link
     guess = 1 / (1 + np.exp(-f)) @ np.exp(log_weights) if LABEL else mean
     guess = np.exp(guess) if COUNT else guess

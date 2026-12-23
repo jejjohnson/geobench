@@ -23,6 +23,7 @@ from matplotlib.patches import PathPatch
 from matplotlib.path import Path as Outline
 from saved_fits import load, posterior_precision, projector
 from scipy.interpolate import RectBivariateSpline
+from scipy.sparse.linalg import splu
 
 
 HERE = Path(__file__).resolve().parent
@@ -40,17 +41,24 @@ def smooth_field(fit, values, east, north):
 
 
 def latent_spread(fit, east, north):
-    """The sd of `saved_fits.predict_latent` on a whole map, by one dense inverse.
+    """The sd of `saved_fits.predict_latent` on a whole map, solving once per node, not per place.
 
     A place reads the four nodes around it, so its variance needs their covariances too: the
-    variances of the nodes alone, interpolated, come out too large between them.
+    variances of the nodes alone, interpolated, come out too large between them. The map has
+    far more places than nodes. The solves go in batches, so no dense matrix is formed.
     """
     place = np.stack(np.meshgrid(east, north), axis=-1).reshape(-1, 2)
     a = projector(fit, place)
-    column, weight = a.indices.reshape(-1, 4), a.data.reshape(-1, 4)
-    covariance = np.linalg.inv(posterior_precision(fit).toarray())
-    near = covariance[column[:, :, None], column[:, None, :]]
-    variance = np.einsum("pi,pij,pj->p", weight, near, weight)
+    column, weight, by_node = a.indices.reshape(-1, 4), a.data.reshape(-1, 4), a.tocsc()
+    factor = splu(posterior_precision(fit), permc_spec="MMD_AT_PLUS_A", options={"SymmetricMode": True}, diag_pivot_thresh=0.0)
+    variance = np.zeros(len(place))
+    for start in range(0, a.shape[1], 500):
+        part = by_node[:, start : start + 500].tocoo()
+        units = np.zeros((a.shape[1], part.shape[1]))
+        units[start + np.arange(part.shape[1]), np.arange(part.shape[1])] = 1.0
+        covariance = factor.solve(units)  # of every node with the nodes of this batch
+        with_place = (weight[part.row] * covariance[column[part.row], part.col[:, None]]).sum(1)
+        variance += np.bincount(part.row, part.data * with_place, minlength=len(place))
     return np.sqrt(variance).reshape(len(north), len(east))
 
 
