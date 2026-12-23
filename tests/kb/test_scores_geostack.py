@@ -15,7 +15,8 @@ import yaml
 pytest.importorskip("diagnostix", reason="needs the geostack environment")
 
 from geobench.core.fields import ForecastMaps, write_fields
-from geobench.scores import fronts
+from geobench.scores import fronts, rules
+from geobench.scores.made_up import MadeUpYears
 from geobench.worlds.referees.front import FrontWorld
 
 
@@ -110,8 +111,7 @@ def test_a_variant_is_scored_whole_and_by_part_with_its_rival(fronts_drawn):
     entry = yaml.safe_load(
         (ROOT / "configs/scores/gulf_stream_temperature_forecast_v1.yaml").read_text()
     )
-    script = _script("score_scenario")
-    found = script.diagnose_variant(fields, entry["diagnostics"])
+    found = fronts.diagnose_variant(fields, entry["diagnostics"])
     assert found["front_displacement"] == found["front_displacement_split_2"] > 0.0
     assert found["baseline_front_displacement"] == 0.0
     assert found["baseline_sharpness_ratio_split_1"] < found["sharpness_ratio_split_1"]
@@ -137,7 +137,6 @@ def test_a_gap_names_the_variant(fronts_drawn, tmp_path, monkeypatch):
 
 
 def test_a_diagnostic_that_prefers_the_rival_every_year_is_counted():
-    script = _script("compare_rules")
     # the method wins on error and is flatter than its rival, in each of three years
     metrics = {"a.rmse": 1.0, "a.baseline_rmse": 2.0}
     metrics |= {"a.sharpness_ratio": 0.6, "a.baseline_sharpness_ratio": 0.9}
@@ -145,8 +144,21 @@ def test_a_diagnostic_that_prefers_the_rival_every_year_is_counted():
         metrics |= {f"a.rmse_split_{year}": 1.0, f"a.baseline_rmse_split_{year}": 2.0}
         metrics[f"a.sharpness_ratio_split_{year}"] = sharpness
         metrics[f"a.baseline_sharpness_ratio_split_{year}"] = 0.9
-    found = script.disagreements(metrics, "a", 3)
+    found = rules.disagreements(metrics, "a", 3, 1.0)
     assert found == {
         "sharpness_ratio.years_against": 3.0,
         "sharpness_ratio.beyond_spread": 1.0,
     }
+
+
+def test_a_year_of_made_up_fronts_scores_each_answer_as_it_was_made():
+    path = ROOT / "configs" / "scores" / "deciding_rules_v1.yaml"
+    truth = yaml.safe_load(path.read_text())["truth"]
+    moved, smoothed = {"move": 2, "noise": 0.3}, {"smooth": 3.0, "noise": 0.3}
+    years = MadeUpYears(truth, [moved, smoothed], 0.9)
+    first, second = years.pair(moved, smoothed, np.random.default_rng(0))
+    assert first.displacement == pytest.approx(2 * truth["spacing_km"][0])
+    assert second.displacement == 0.0
+    assert second.sharpness < first.sharpness == pytest.approx(1.0, abs=0.1)
+    assert first.error == pytest.approx(np.mean(first.errors_by_year))
+    assert len(first.errors_by_year) == truth["years"]

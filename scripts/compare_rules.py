@@ -16,10 +16,9 @@ import yaml
 from loguru import logger
 
 from geobench.core import record
-from geobench.kb.backends.numpy.fields import steepness
-from geobench.scores import fronts, rules
+from geobench.scores import rules
+from geobench.scores.made_up import MadeUpYears
 from geobench.scores.rules import Rule, RuleRecord, Scores
-from geobench.worlds.referees.front import FrontWorld
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -32,60 +31,6 @@ Limits = dict[str, float]
 
 
 # --- made-up fronts ---
-
-
-class MadeUpYears:
-    """Pairs of answers to the same made-up years, scored as a rule reads them."""
-
-    def __init__(self, truth: dict, cases: list[dict], quantile: float) -> None:
-        moves = [answer.get("move", 0) for answer in cases]
-        shape = ["cells", "step", "front_width", "meander", "meander_length"]
-        shape += ["eddies", "eddy_length"]
-        self.world = FrontWorld(
-            spare=max(moves), **{name: truth[name] for name in shape}
-        )
-        self.years = truth["years"]
-        self.maps_per_year = truth["maps_per_year"]
-        self.year_spread = truth["year_spread"]
-        self.spacing = tuple(truth["spacing_km"])
-        self.quantile = quantile
-        # degrees on the equator that give the spacing, for the steepness
-        cells = np.arange(truth["cells"], dtype=float)
-        degree = fronts.cell_size(np.array([0.0, 1.0]), np.array([0.0, 1.0]))[0]
-        centred = cells - cells.mean()
-        self.latitudes = centred * self.spacing[0] / degree
-        self.longitudes = centred * self.spacing[1] / degree
-
-    def _slopes(self, maps: np.ndarray) -> np.ndarray:
-        return steepness(maps, self.latitudes, self.longitudes)
-
-    def pair(
-        self, first: dict, second: dict, rng: np.random.Generator
-    ) -> tuple[Scores, Scores]:
-        """The scores of two answers to one draw of the years."""
-        maps = self.world.draw(self.years * self.maps_per_year, rng)
-        truth = self.world.seen(maps)
-        true_slopes = self._slopes(truth)
-        # a hard year is hard for both
-        hardness = np.exp(self.year_spread * rng.standard_normal(self.years))
-        hardness = np.repeat(hardness, self.maps_per_year)
-        scored = []
-        for entry in (first, second):
-            changes = {name: v for name, v in entry.items() if name != "noise"}
-            noise = entry["noise"] * hardness
-            answer = self.world.answer(maps, noise, rng, **changes)
-            slopes = self._slopes(answer)
-            errors = np.mean((answer - truth) ** 2, axis=(1, 2))
-            by_year = errors.reshape(self.years, -1).mean(axis=1)
-            scored.append(
-                Scores(
-                    float(errors.mean()),
-                    tuple(by_year.tolist()),
-                    fronts.front_displacement(slopes, true_slopes, self.spacing),
-                    fronts.sharpness_ratio(slopes, true_slopes, self.quantile),
-                )
-            )
-        return scored[0], scored[1]
 
 
 def _pass_shares(
@@ -113,37 +58,6 @@ def _real_scores(metrics: dict, prefix: str) -> Scores:
         metrics[f"{prefix}front_displacement"],
         metrics[f"{prefix}sharpness_ratio"],
     )
-
-
-def _gains(metrics: dict, variant: str, name: str, years: int) -> list[float]:
-    # how much better the method is than its rival in each year, by one score
-    def badness(prefix: str, year: int) -> float:
-        value = metrics[f"{variant}.{prefix}{name}_split_{year}"]
-        return abs(np.log(value)) if name == "sharpness_ratio" else value
-
-    span = range(1, years + 1)
-    return [badness("baseline_", year) - badness("", year) for year in span]
-
-
-def disagreements(metrics: dict, variant: str, years: int) -> dict[str, float]:
-    """For each diagnostic, in how many years it prefers the other method than the
-    squared error does, and whether that is beyond the spread between years."""
-    whole = f"{variant}.baseline_"
-    skip = len(whole)
-    names = [
-        key[skip:] for key in metrics if key.startswith(whole) and "_split_" not in key
-    ]
-    by_error = np.sign(_gains(metrics, variant, "rmse", years))
-    found = {}
-    for name in names:
-        if name == "rmse":
-            continue
-        gains = np.array(_gains(metrics, variant, name, years))
-        against = int(np.sum(np.sign(gains) * by_error < 0))
-        beyond = rules.beyond_spread((np.sign(gains.mean()) * gains).tolist(), 1.0)
-        found[f"{name}.years_against"] = float(against)
-        found[f"{name}.beyond_spread"] = float(beyond)
-    return found
 
 
 # --- the comparison ---
@@ -254,7 +168,9 @@ def compare(comparison: str) -> None:
         for name, rule in named.items():
             passed = rules.passes(rule, met)
             metrics[f"real.{variant}.{name}.passed"] = float(passed)
-        found = disagreements(real, variant, len(method.errors_by_year))
+        found = rules.disagreements(
+            real, variant, len(method.errors_by_year), choice["disagreement_spreads"]
+        )
         metrics |= {f"real.{variant}.{name}": v for name, v in found.items()}
         needed |= any(
             value >= choice["years_that_agree"]

@@ -117,3 +117,23 @@ def test_a_timed_scenario_brackets_what_it_took(estimate):
     assert seconds.high == pytest.approx(2.0 * timed["seconds.max"] * 1.2)
     assert held.low == pytest.approx(timed["bytes"] / 2.4)
     assert held.high == pytest.approx(timed["bytes"] * 1.2)
+
+
+def test_a_timed_scenario_writes_nothing_into_the_results(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(REPOSITORY / "scripts")
+    import run_scenario
+    import time_scenario
+
+    results = REPOSITORY / "results"
+
+    def folders() -> dict[str, Path]:
+        paths = vars(run_scenario).items()
+        return {k: v for k, v in paths if isinstance(v, Path) and results in v.parents}
+
+    seen = []
+    for name, path in folders().items():
+        # so that the folders come back after the test
+        monkeypatch.setattr(run_scenario, name, path)
+    monkeypatch.setattr(run_scenario, "run", lambda scenario: seen.append(folders()))
+    time_scenario.once("any", tmp_path)
+    assert seen == [{}]

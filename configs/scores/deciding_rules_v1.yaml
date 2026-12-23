@@ -109,6 +109,7 @@ choice:
   # variant a diagnostic prefers another method than the squared error does, in at least
   # this many of the four years, by more than the spread between years
   years_that_agree: 3
+  disagreement_spreads: 1.0
 
 predictions:
   scores_disagree: >-

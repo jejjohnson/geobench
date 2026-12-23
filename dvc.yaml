@@ -162,7 +162,7 @@ stages:
         - src/geobench/scores/fronts.py
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy/fields.py
+        - src/geobench/kb/backends/numpy
         - configs/scores/${item}.yaml
         - results/predictions/kb/${item}
         - pixi.lock
@@ -180,7 +180,7 @@ stages:
         - scripts/compare_rules.py
         - src/geobench/scores
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy/fields.py
+        - src/geobench/kb/backends/numpy
         - src/geobench/worlds/referees/front.py
         - src/geobench/worlds/referees/random_field.py
         - configs/scores/${key}.yaml

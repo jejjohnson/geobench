@@ -9,6 +9,16 @@ from collections.abc import Mapping, Sequence
 import numpy as np
 
 
+def flatness(sharpness: float) -> float:
+    """|ln r|: how far a sharpness ratio is from 1, too flat or too sharp.
+
+    Examples:
+        >>> flatness(2.0) == flatness(0.5), flatness(1.0)
+        (True, 0.0)
+    """
+    return abs(math.log(sharpness))
+
+
 @dataclasses.dataclass(frozen=True)
 class Scores:
     """What a rule reads of one method.
@@ -27,8 +37,8 @@ class Scores:
 
     @property
     def flatness(self) -> float:
-        """|ln r|: how far the sharpness ratio is from 1, too flat or too sharp."""
-        return abs(math.log(self.sharpness))
+        """|ln r|, of its sharpness ratio."""
+        return flatness(self.sharpness)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -153,3 +163,45 @@ def choose_rule(
     best = max(shares.values())
     tied = [name for name, share in shares.items() if share >= best - tie_within]
     return min(tied, key=lambda name: (records[name].conditions, -shares[name]))
+
+
+def _gains(
+    metrics: Mapping[str, float], variant: str, name: str, years: int
+) -> list[float]:
+    # how much better the method is than its rival in each year, by one score
+    def badness(prefix: str, year: int) -> float:
+        value = metrics[f"{variant}.{prefix}{name}_split_{year}"]
+        return flatness(value) if name == "sharpness_ratio" else value
+
+    span = range(1, years + 1)
+    return [badness("baseline_", year) - badness("", year) for year in span]
+
+
+def disagreements(
+    metrics: Mapping[str, float], variant: str, years: int, spreads: float
+) -> dict[str, float]:
+    """For each diagnostic, in how many years it prefers the other method than the
+    squared error does, and whether that is beyond the spread between years.
+
+    Args:
+        metrics: The diagnostics, as ``scripts/score_scenario.py`` writes them.
+        variant: The variant's id.
+        years: How many held-out years there are.
+        spreads: How many standard deviations between years count as beyond them.
+    """
+    whole = f"{variant}.baseline_"
+    skip = len(whole)
+    names = [
+        key[skip:] for key in metrics if key.startswith(whole) and "_split_" not in key
+    ]
+    by_error = np.sign(_gains(metrics, variant, "rmse", years))
+    found = {}
+    for name in names:
+        if name == "rmse":
+            continue
+        gains = np.array(_gains(metrics, variant, name, years))
+        against = int(np.sum(np.sign(gains) * by_error < 0))
+        beyond = beyond_spread((np.sign(gains.mean()) * gains).tolist(), spreads)
+        found[f"{name}.years_against"] = float(against)
+        found[f"{name}.beyond_spread"] = float(beyond)
+    return found

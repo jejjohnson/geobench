@@ -9,12 +9,13 @@ from collections.abc import Sequence
 import numpy as np
 from jaxtyping import Float
 
+from geobench.core.fields import ForecastMaps
 from geobench.kb.backends.numpy.fields import steepness
+from geobench.kb.backends.numpy.ocean import METRES_PER_DEGREE
 
 
 Maps = Float[np.ndarray, "time y x"]
-# a degree of latitude   [km]
-_DEGREE = 111.195
+KM_PER_DEGREE = METRES_PER_DEGREE / 1000
 
 
 def cell_size(
@@ -26,8 +27,8 @@ def cell_size(
         >>> cell_size(np.array([59.0, 60.0, 61.0]), np.array([0.0, 1.0]))
         (111.195, 55.5975)
     """
-    north = float(np.mean(np.diff(latitudes))) * _DEGREE
-    east = float(np.mean(np.diff(longitudes))) * _DEGREE
+    north = float(np.mean(np.diff(latitudes))) * KM_PER_DEGREE
+    east = float(np.mean(np.diff(longitudes))) * KM_PER_DEGREE
     return north, float(round(east * np.cos(np.deg2rad(np.mean(latitudes))), 9))
 
 
@@ -133,3 +134,37 @@ def diagnose(
         "sharpness_ratio": sharpness_ratio(slopes, true_slopes, quantile),
         **dict(zip(band_names(edges_km), by_scale, strict=True)),
     }
+
+
+def diagnose_variant(fields: ForecastMaps, diagnostics: dict) -> dict[str, float]:
+    """The diagnostics of the method and, as ``baseline_…``, of its rival, over all the
+    maps and in each held-out part.
+
+    Args:
+        fields: The maps a scenario saved for the variant.
+        diagnostics: The block of that name in ``configs/scores/<scenario>.yaml``.
+
+    Raises:
+        ValueError: If a map has a gap.
+    """
+    settings = {
+        "quantile": diagnostics["sharpness_ratio"]["quantile"],
+        "edges_km": diagnostics["error_by_scale"]["edges_km"],
+    }
+    parts = {"": slice(None)}
+    parts |= {
+        f"_split_{split}": fields.splits == split
+        for split in sorted(set(fields.splits.tolist()))
+    }
+    found = {}
+    for prefix, maps in (("", fields.prediction), ("baseline_", fields.rival)):
+        for suffix, chosen in parts.items():
+            values = diagnose(
+                maps[chosen],
+                fields.reference[chosen],
+                fields.latitudes,
+                fields.longitudes,
+                **settings,
+            )
+            found |= {f"{prefix}{name}{suffix}": v for name, v in values.items()}
+    return found
