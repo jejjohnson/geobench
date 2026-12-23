@@ -27,7 +27,8 @@ leads_d: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 alphas: [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 
 # The season of the last two rivals, as waves of a year and of half a year fitted to the
-# years before.
+# years before. This form of the season was settled after the predictions were written and
+# before any score was seen: they spoke of the usual transport of the calendar month.
 harmonics: 2
 
 visible_to_solver: [transport_as_it_arrives]
@@ -71,6 +72,15 @@ variants:
     added_later: true
     expect: fail
     tests: principle/reference_forecast
+  - id: season_apart_and_fading
+    label: "the same average, fading as well"
+    season_apart: true
+    fades: true
+    rival: fading_departure
+    added_later: true
+    # a tie: the best weight is nearly the whole of it on the last reading
+    expect: fail
+    tests: principle/reference_forecast
   - id: against_the_season
     label: "against the season alone"
     rival: season
@@ -78,6 +88,7 @@ variants:
     tests: principle/reference_forecast
   - id: memory_of_ten_days
     label: "a memory of ten days, the entry's own setting"
+    # the setting of exponential_smoothing in the knowledge base on 23 Dec 2026
     alpha: 0.1
     expect: pass
     tests: strategy/exponential_smoothing

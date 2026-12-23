@@ -8,7 +8,7 @@ from jaxtyping import Bool, Float, Int
 
 
 def _harmonics(
-    dates: Int[np.ndarray, " time"], count: int
+    dates: Float[np.ndarray, " time"] | Int[np.ndarray, " time"], count: int
 ) -> Float[np.ndarray, "time term"]:
     # 1, then cos and sin of each multiple of the year
     phase = 2.0 * np.pi * dates / 365.2425
@@ -19,7 +19,7 @@ def _harmonics(
 def seasonal_cycle(
     dates: Int[np.ndarray, " time"],
     values: Float[np.ndarray, "time cell"],
-    at: Int[np.ndarray, " day"],
+    at: Float[np.ndarray, " day"] | Int[np.ndarray, " day"],
     harmonics: int,
 ) -> Float[np.ndarray, "day cell"]:
     """x̄(t) = a₀ + Σ_k (a_k cos 2πkt/Y + b_k sin 2πkt/Y), fitted to each cell.

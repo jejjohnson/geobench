@@ -79,3 +79,38 @@ def test_the_average_wins_on_a_level_that_wanders_under_noise():
     assert found["baseline"].extra["first_lead_won_d"] == 1
     # too long a memory cannot keep up with the walk
     assert found["memory_of_a_hundred_days"].error > found["baseline"].error
+
+
+@needs_the_knowledge_base
+def test_no_setting_is_chosen_on_the_years_ahead():
+    # a season and a departure that fades; the years held out are then replaced
+    rng = np.random.default_rng(1)
+    dates = np.arange(np.datetime64("1990-01-01"), np.datetime64("2006-01-01"))
+    departure = np.zeros(dates.size)
+    for day in range(1, dates.size):
+        departure[day] = 0.8 * departure[day - 1] + rng.standard_normal()
+    values = 30.0 + 3.0 * np.sin(2.0 * np.pi * np.arange(dates.size) / YEAR) + departure
+    knowledge_base = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
+    entry = knowledge_base["florida_current_days_ahead_v1"]
+    scenario = {**entry, "held_out_years": [[2001, 2005]]}
+    ahead = dates >= np.datetime64("2001-01-01")
+    garbled = np.where(ahead, 100.0 + 50.0 * rng.standard_normal(dates.size), values)
+    found, other = (
+        {
+            outcome.variant: outcome
+            for outcome in cable_forecast.run_scenario(
+                knowledge_base, scenario, dates, readings
+            )
+        }
+        for readings in (values, garbled)
+    )
+    for variant in found:
+        assert found[variant].extra["alpha_min"] == other[variant].extra["alpha_min"]
+    # Σ_τ (1 − 0.64^τ) / 10 of the variance 1 / 0.36, the best a forecast can do here
+    best = np.mean(1.0 - 0.64 ** np.arange(1, 11)) / 0.36
+    fading = found["season_apart_and_fading"]
+    assert fading.baseline_error == pytest.approx(best, rel=0.1)
+    assert fading.error == pytest.approx(best, rel=0.1)
+    # the season alone misses by all of the departure
+    season = found["against_the_season"]
+    assert season.baseline_error == pytest.approx(1.0 / 0.36, rel=0.1)

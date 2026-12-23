@@ -531,6 +531,7 @@ def table(scenario: str, kind: str) -> str:
             "Season late by (days)",
             "First day ahead won",
             "Days ahead won",
+            "Lost",
         ]
         rows = []
         for v in variants:
@@ -546,6 +547,7 @@ def table(scenario: str, kind: str) -> str:
                     f"{abs(metrics[f'{v["id"]}.days_late']):.0f}",
                     f"{won:.0f}" if won else "none",
                     f"{metrics[f'{v["id"]}.leads_won']:.0f} of {len(leads)}",
+                    f"{metrics[f'{v["id"]}.leads_lost']:.0f}",
                 ]
             )
         return _table(header, rows)

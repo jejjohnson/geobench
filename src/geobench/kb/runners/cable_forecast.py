@@ -50,7 +50,10 @@ def days_ahead(values: Series, leads: list[int]) -> Cases:
 
 
 def days_late(dates: Dates, values: Series, level: Series) -> float:
-    """How far the yearly wave of the average trails that of the readings   [d]."""
+    """How far the yearly wave of the average trails that of the readings   [d].
+
+    Both waves are fitted to the whole of the record given.
+    """
     read = np.isfinite(values)
     day = dates.astype(int)
     # the wave a quarter of a year apart is its cosine and its sine
@@ -59,10 +62,9 @@ def days_late(dates: Dates, values: Series, level: Series) -> float:
         day[read], np.column_stack([values, level])[read], at, 1
     )
     mean = (waves[0] + waves[2]) / 2.0
-    phase = np.arctan2(waves[1] - mean, waves[0] - mean)
+    readings, average = (waves[0] - mean) + 1j * (waves[1] - mean)
     # within half a year either way
-    turned = (phase[1] - phase[0] + np.pi) % (2.0 * np.pi) - np.pi
-    return float(turned / (2.0 * np.pi) * 365.2425)
+    return float(np.angle(average * np.conj(readings)) / (2.0 * np.pi) * 365.2425)
 
 
 def _season(
@@ -82,13 +84,13 @@ def _season(
     return today, np.array(later)
 
 
-def _faded(departure: Series, learned: Days, leads: list[int]) -> Cases:
-    # x̂_{t+τ} = ρ_τ x_t, with ρ_τ fitted to the learned pairs that both have a reading
-    past = np.where(learned, departure, np.nan)
-    later = days_ahead(past, leads)
-    pairs = np.where(np.isfinite(later), past, np.nan)
+def _faded(today: Series, departure: Series, learned: Days, leads: list[int]) -> Cases:
+    # ρ_τ s_t, with ρ_τ = Σ_t x_{t+τ} s_t / Σ_t s_t² over the learned pairs of days that
+    # both have a reading; s is the last departure x itself, or an average of them
+    later = days_ahead(np.where(learned, departure, np.nan), leads)
+    pairs = np.where(np.isfinite(later) & learned, today, np.nan)
     fade = np.nansum(pairs * later, axis=1) / np.nansum(pairs**2, axis=1)
-    return fade[:, None] * departure
+    return fade[:, None] * today
 
 
 def run_scenario(
@@ -115,8 +117,8 @@ def run_scenario(
         for split in splits(scenario):
             learned, held = split.before(years), split.held_out(years)
             # both the day of the forecast and the day it is for
-            known = learned & (days_ahead(np.where(learned, 1.0, 0.0), leads) == 1.0)
-            asked = held & (days_ahead(np.where(held, 1.0, 0.0), leads) == 1.0)
+            known = learned & (days_ahead(learned.astype(float), leads) == 1.0)
+            asked = held & (days_ahead(held.astype(float), leads) == 1.0)
             today, ahead = _season(
                 dates.astype(int), values, learned, leads, scenario["harmonics"]
             )
@@ -125,15 +127,22 @@ def run_scenario(
             base, base_ahead = (today, ahead) if apart else (0.0 * today, 0.0 * ahead)
             given = [variant["alpha"]] if "alpha" in variant else scenario["alphas"]
             levels = {alpha: followed(values - base, alpha) for alpha in given}
+            expected = levels
+            if variant.get("fades", False):
+                expected = {
+                    alpha: _faded(level, values - base, learned, leads)
+                    for alpha, level in levels.items()
+                }
             squares = {
                 alpha: (base_ahead + level - truth) ** 2
-                for alpha, level in levels.items()
+                for alpha, level in expected.items()
             }
             alpha = min(squares, key=lambda a: np.nanmean(squares[a][known]))
             rivals = {
                 "last_reading": np.broadcast_to(values, truth.shape),
                 "season": ahead,
-                "fading_departure": ahead + _faded(values - today, learned, leads),
+                "fading_departure": ahead
+                + _faded(values - today, values - today, learned, leads),
             }
             misses = (rivals[variant.get("rival", "last_reading")] - truth) ** 2
             asked &= np.isfinite(squares[alpha])
@@ -145,13 +154,15 @@ def run_scenario(
                 [np.sum(of, axis=1, where=asked) for of in (squares[alpha], misses)]
             )
         ours, theirs = np.sum(by_lead, axis=0)
-        won = np.flatnonzero(ours < theirs)
+        by_lead_skill = 1.0 - ours / theirs
+        limit = scenario["expected"]["skill_above"]
+        won = np.flatnonzero(by_lead_skill > limit)
         outcomes.append(
             score_splits(
                 variant,
                 errors,
                 rival_errors,
-                skill_above=scenario["expected"]["skill_above"],
+                skill_above=limit,
                 extra={
                     **root_mean_squares(errors, rival_errors),
                     "alpha_min": float(min(alphas)),
@@ -160,6 +171,7 @@ def run_scenario(
                     # 0 when it beats the rival at none of them
                     "first_lead_won_d": float(leads[won[0]]) if won.size else 0.0,
                     "leads_won": float(won.size),
+                    "leads_lost": float(np.sum(by_lead_skill < -limit)),
                     "forecasts": float(sum(of.size for of in errors)),
                 },
             )
