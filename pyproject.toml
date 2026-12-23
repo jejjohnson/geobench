@@ -110,6 +110,8 @@ xarray = "*"
 netcdf4 = "*"
 matplotlib = "*"
 dvc = ">=3"
+# the DVC remote is a folder of an Azure storage container
+dvc-azure = ">=3"
 hydra-core = ">=1.3"
 pyyaml = ">=6"
 # scripts: the bench's entry point and scripts/review_guidelines.py

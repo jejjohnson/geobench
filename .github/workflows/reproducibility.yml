@@ -24,7 +24,16 @@ jobs:
           environments: default geostack
           cache: true
       - name: Pull DVC data
-        run: pixi run dvc pull || echo "DVC pull failed or no remote configured, skipping."
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_SAS_TOKEN: ${{ secrets.AZURE_STORAGE_SAS_TOKEN }}
+        # Without a token DVC tries every other Azure login in turn, for minutes.
+        run: |
+          if [ -z "$AZURE_STORAGE_SAS_TOKEN" ]; then
+            echo "No token for the DVC remote, skipping: the pipeline rebuilds everything."
+          else
+            pixi run dvc pull
+          fi
         continue-on-error: true
       - name: Reproduce pipeline
         run: pixi run dvc repro

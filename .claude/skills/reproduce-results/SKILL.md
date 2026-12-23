@@ -16,7 +16,7 @@ pixi run dvc status               # what differs from dvc.lock (nothing, after a
 pixi run dvc dag                  # the stages and their order
 ```
 
-`dvc pull` needs a configured remote (`pixi run dvc remote list`; add one with `pixi run dvc remote add -d <name> <url>`, credentials in `.dvc/config.local`). Without a remote, `dvc repro` rebuilds everything from the raw data in `data/raw/`.
+The DVC remote is one folder of an Azure storage container (`pixi run dvc remote list`), and `dvc pull` and `dvc push` read the account and a SAS token from the environment: `AZURE_STORAGE_ACCOUNT` and `AZURE_STORAGE_SAS_TOKEN` (without its leading `?`), never from a committed file. The token needs the permissions read and list to pull, and write as well to push. Without a token, skip the pull (DVC tries every other Azure login first, for minutes): `dvc repro` downloads the records again and rebuilds everything.
 
 ## 2. Run
 
@@ -48,6 +48,7 @@ Commit `dvc.lock` (and the `cache: false` metrics) after a run you keep; `pixi r
 | `output '<path>' is already tracked by SCM` | A file inside an output directory is in git (a `.gitkeep`) | `git rm --cached <path>/.gitkeep`; the stage creates the directory |
 | `bad DVC file name … is git-ignored` on `dvc add` | A `.gitignore` rule hides the `.dvc` pointer | Add a `!<dir>/*.dvc` exception (`data/raw/` and `data/external/` have one) |
 | Metrics change between identical runs | An unseeded draw, a global RNG used across stages, unordered file listings, threads / GPU non-determinism | The `reproducibility-reviewer` subagent; seed from the scenario, sort listings |
+| `dvc pull` or `dvc push` ends in `Forbidden` or an authorization error | The SAS token has expired (its `se=` date), lacks a permission (`sp=`), or is for another folder | Set a new token in `AZURE_STORAGE_SAS_TOKEN`; what is stored is not affected |
 | A stage reruns every time | A dependency changes on every run (a timestamp, a log) | Narrow the `deps`, keep run directories out of them |
 | A stage never reruns after a code change | The changed file is not in its `deps` | Add the script / package directory / config file |
 

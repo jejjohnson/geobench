@@ -83,7 +83,7 @@ pixi run dvc repro                    # the whole pipeline (dvc repro <stage>: o
 pixi run dvc status                   # what changed since dvc.lock
 pixi run dvc dag                      # the stage graph
 pixi run dvc add data/raw/<file>      # track a raw file (commit the .dvc pointer)
-pixi run dvc push                     # upload data (dvc pull downloads); needs a remote
+pixi run dvc push                     # upload data (dvc pull downloads); needs AZURE_STORAGE_ACCOUNT and AZURE_STORAGE_SAS_TOKEN
 pixi run dvc metrics diff             # compare metrics with the last commit
 pixi run notebooks-to-ipynb           # notebooks/*.py → .ipynb (local only)
 pixi run docs                         # myst build --html into _build/html (what pages.yml runs)
