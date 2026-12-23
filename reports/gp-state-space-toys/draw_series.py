@@ -8,6 +8,7 @@ chance, a rate or a level, nine in ten curves), grey dots were seen by the fit a
 orange dots were hidden from it.
 """
 
+import sys
 from math import gamma
 from pathlib import Path
 
@@ -21,6 +22,9 @@ import pandas as pd
 from saved_fits import load, predict_latent
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from small_png import save as small  # noqa: E402
+
 OUT = HERE / "figures"
 OUT.mkdir(exist_ok=True)
 BLUE, ORANGE, AQUA, INK, GREY, RULE = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e4e4e4"
@@ -49,7 +53,7 @@ def dots(ax, x, y, hidden, seen_size=9):
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.png", dpi=170, facecolor="white", bbox_inches="tight")
+    small(fig, OUT / f"{name}.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -234,8 +238,6 @@ def station_gap():
 
 
 if __name__ == "__main__":
-    import sys
-
     for name in sys.argv[1:] or ["transport", "co2", "wet_day", "hot_days", "heavy_rain", "hottest", "station_gap"]:
         globals()[name]()
         print(name, flush=True)

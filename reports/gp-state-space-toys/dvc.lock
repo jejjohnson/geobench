@@ -1,0 +1,76 @@
+schema: '2.0'
+stages:
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../html_figure.html
+      hash: md5
+      md5: 82d0cbb7943b1c3375270bfa3869a35c
+      size: 32367
+    - path: ../html_figure.py
+      hash: md5
+      md5: c970c2baa9877580726965ef7ecc43d1
+      size: 6977
+    - path: ../small_png.py
+      hash: md5
+      md5: 0f8e94358c30dfd12d1b760194dffb90
+      size: 1515
+    - path: draw_html.py
+      hash: md5
+      md5: 2b66ab6e033c36981844f4e14a6352f9
+      size: 9977
+    - path: draw_series.py
+      hash: md5
+      md5: 57254dc67ef582dfcc180b1a63f3e25a
+      size: 11747
+    - path: fits
+      hash: md5
+      md5: 95f21258344c4b855f2bc46bc8109586.dir
+      size: 18219863
+      nfiles: 155
+    - path: saved_fits.py
+      hash: md5
+      md5: 828df1d5ef6c2948f6cff6d362fd1631
+      size: 2868
+    - path: series
+      hash: md5
+      md5: 421ce7c1a1cdfd044ac87bfb92cd6a8b.dir
+      size: 726059
+      nfiles: 7
+    outs:
+    - path: html
+      hash: md5
+      md5: 53c7806639c118a895be8543a883490a.dir
+      size: 505079
+      nfiles: 7
+  png:
+    cmd: python draw_series.py
+    deps:
+    - path: ../small_png.py
+      hash: md5
+      md5: 0f8e94358c30dfd12d1b760194dffb90
+      size: 1515
+    - path: draw_series.py
+      hash: md5
+      md5: 57254dc67ef582dfcc180b1a63f3e25a
+      size: 11747
+    - path: fits
+      hash: md5
+      md5: 95f21258344c4b855f2bc46bc8109586.dir
+      size: 18219863
+      nfiles: 155
+    - path: saved_fits.py
+      hash: md5
+      md5: 828df1d5ef6c2948f6cff6d362fd1631
+      size: 2868
+    - path: series
+      hash: md5
+      md5: 421ce7c1a1cdfd044ac87bfb92cd6a8b.dir
+      size: 726059
+      nfiles: 7
+    outs:
+    - path: figures
+      hash: md5
+      md5: e535cd4f2ac954cb24f461f1f8bdc614.dir
+      size: 610449
+      nfiles: 7

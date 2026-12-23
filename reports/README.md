@@ -14,6 +14,33 @@ pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one repor
 pixi run data-pull --recursive reports                 # every report
 ```
 
+## Figures
+
+Every figure comes in two light versions, drawn from the saved fits:
+
+| | Where | What for |
+|---|---|---|
+| PNG | `gp-*-toys/maps/`, or `figures/` for the state-space report | Papers, slides, a quick look. 256 colours, 35 to 490 KB |
+| HTML | `gp-*-toys/html/` | Point to read values, zoom, switch layers off. One file each, 40 to 580 KB, that needs no network: open it, or put it in an `<iframe>` |
+
+The moment-form report (`gp-likelihood-toys/`) has only its first, heavier PNGs so far. In the others, DVC redraws the figures whose fits, script or page changed:
+
+```bash
+pixi run data-pull --recursive reports
+pixi run dvc repro reports/gp-precision-toys/dvc.yaml   # then: pixi run data-push reports/gp-precision-toys/dvc.yaml
+```
+
+To build another figure on one of them, read its panels back as numpy arrays, or write a new one with the same two functions:
+
+```python
+import sys; sys.path.insert(0, "reports")
+from html_figure import read, write
+figure = read("reports/gp-spectral-toys/html/sla_gaussian.html")
+sea_level = figure["panels"][0]["layers"][0]["values"]   # (81, 311), cm, from 20°S to 20°N
+```
+
+Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `html_figure.py` lists the layers a figure can have, and `html_figure.html` is the page they are drawn on.
+
 The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one). The data is kept as the archive published it; `gp-state-space-toys/check_dates.py` shows the fault.
 
 After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.

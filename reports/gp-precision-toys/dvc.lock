@@ -1,0 +1,77 @@
+schema: '2.0'
+stages:
+  html:
+    cmd: python draw_html.py
+    deps:
+    - path: ../html_figure.html
+      hash: md5
+      md5: 82d0cbb7943b1c3375270bfa3869a35c
+      size: 32367
+    - path: ../html_figure.py
+      hash: md5
+      md5: c970c2baa9877580726965ef7ecc43d1
+      size: 6977
+    - path: ../small_png.py
+      hash: md5
+      md5: 0f8e94358c30dfd12d1b760194dffb90
+      size: 1515
+    - path: data
+      hash: md5
+      md5: d512f0de8b846bf35afe8e8b296a27b8.dir
+      size: 13301007
+      nfiles: 10
+    - path: draw_html.py
+      hash: md5
+      md5: 748fc98bf5d5b319484598c473728478
+      size: 10852
+    - path: draw_maps.py
+      hash: md5
+      md5: 840057bca0ffebcd39af14191961bf3f
+      size: 15569
+    - path: fits
+      hash: md5
+      md5: 468e7014ef86b46f42839b86e1760ccc.dir
+      size: 57068989
+      nfiles: 118
+    - path: saved_fits.py
+      hash: md5
+      md5: fa627b6bea0a484d04418fdf58b7dc76
+      size: 3583
+    outs:
+    - path: html
+      hash: md5
+      md5: 2c6cb2233866979b3fc28e68975f925d.dir
+      size: 2749842
+      nfiles: 6
+  png:
+    cmd: python draw_maps.py hottest_gev wet_bernoulli heavy_poisson sst faults 
+      doubtful
+    deps:
+    - path: ../small_png.py
+      hash: md5
+      md5: 0f8e94358c30dfd12d1b760194dffb90
+      size: 1515
+    - path: data
+      hash: md5
+      md5: d512f0de8b846bf35afe8e8b296a27b8.dir
+      size: 13301007
+      nfiles: 10
+    - path: draw_maps.py
+      hash: md5
+      md5: 840057bca0ffebcd39af14191961bf3f
+      size: 15569
+    - path: fits
+      hash: md5
+      md5: 468e7014ef86b46f42839b86e1760ccc.dir
+      size: 57068989
+      nfiles: 118
+    - path: saved_fits.py
+      hash: md5
+      md5: fa627b6bea0a484d04418fdf58b7dc76
+      size: 3583
+    outs:
+    - path: maps
+      hash: md5
+      md5: db6a4e9d9d33064f1b4f55d860eec2af.dir
+      size: 2422917
+      nfiles: 6

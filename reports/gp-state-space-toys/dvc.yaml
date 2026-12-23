@@ -1,0 +1,25 @@
+# The figures, as PNG and as HTML, from the saved fits: `pixi run dvc repro reports/gp-state-space-toys/dvc.yaml`
+stages:
+  png:
+    cmd: python draw_series.py
+    deps:
+      - draw_series.py
+      - fits
+      - saved_fits.py
+      - series
+      - ../small_png.py
+    outs:
+      - figures
+  html:
+    cmd: python draw_html.py
+    deps:
+      - draw_html.py
+      - draw_series.py
+      - fits
+      - saved_fits.py
+      - series
+      - ../html_figure.html
+      - ../html_figure.py
+      - ../small_png.py
+    outs:
+      - html
