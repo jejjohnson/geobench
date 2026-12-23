@@ -79,8 +79,9 @@ def student(split, k):
 
 def main():
     student("all", 0)
-    nodes, w = np.polynomial.hermite_e.hermegauss(40)
-    logw, parts = np.log(w / w.sum()), []
+    # an even grid over f: over the sea its spread is up to 30 times the scale, and 40 Gauss-Hermite nodes miss the peak
+    nodes = np.linspace(-8, 8, 2001)
+    logw, parts = -0.5 * nodes**2 - logsumexp(-0.5 * nodes**2), []
     for k in range(5):
         fit = student(SPLIT, k)
         test, s = fit["test"], float(fit["lik.scale"])

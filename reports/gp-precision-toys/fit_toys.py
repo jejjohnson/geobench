@@ -280,7 +280,9 @@ def score(fit, test):
         density = np.where(inside > 0, -np.log(s) - (1 + 1 / xi) * t - np.exp(-t / xi), -np.inf)
         return (f + s * (gamma(1 - xi) - 1) / xi) @ np.exp(logw), logsumexp(density + logw, axis=1)
     else:
-        law, guess = dist.Normal(f, float(fit["lik.prec"]) ** -0.5), f
+        # Gaussian: exact, since quadrature misses noise much smaller than the spread of f
+        mean, variance = fit["test_mean"], fit["test_variance"] + 1 / float(fit["lik.prec"])
+        return mean, -0.5 * (np.log(2 * np.pi * variance) + (y[test] - mean) ** 2 / variance)
     return np.asarray(guess) @ np.exp(logw), logsumexp(np.asarray(law.log_prob(at)) + logw, axis=1)
 
 
