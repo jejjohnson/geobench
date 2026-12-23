@@ -159,13 +159,16 @@ def compare(comparison: str) -> None:
     entry = yaml.safe_load((SCORES / f"{comparison}.yaml").read_text())
     scenario = entry["scenario"]
     scores = yaml.safe_load((SCORES / f"{scenario}.yaml").read_text())
+    real = json.loads((METRICS / f"{scenario}.json").read_text())
     quantile = scores["diagnostics"]["sharpness_ratio"]["quantile"]
     named = {name: rules.parse_rule(rule) for name, rule in entry["rules"].items()}
     limits: Limits = entry["limits"]
     known, copies = entry["known_cases"], entry["chance"]
 
     # --- the draws, scored once for every rule and limit ---
-    answers = [case[side] for case in known["cases"].values() for side in case]
+    added = entry["added_later"]
+    cases = known["cases"] | added["cases"]
+    answers = [case[side] for case in cases.values() for side in case]
     made_up = MadeUpYears(entry["truth"], [*answers, copies["copy"]], quantile)
     rng = np.random.default_rng(entry["seed"])
     pairs = {
@@ -177,8 +180,15 @@ def compare(comparison: str) -> None:
     }
     copy = copies["copy"]
     chance = [made_up.pair(copy, copy, rng) for _ in range(copies["draws"])]
+    later = {
+        name: [
+            made_up.pair(case["better"], case["worse"], rng)
+            for _ in range(added["draws"])
+        ]
+        for name, case in added["cases"].items()
+    }
 
-    def judge(limits: Limits) -> dict[str, Record]:
+    def judge(limits: Limits, pairs: dict = pairs) -> dict[str, Record]:
         right = {name: _pass_shares(p, named, limits) for name, p in pairs.items()}
         wrong = {
             name: _pass_shares([(worse, better) for better, worse in p], named, limits)
@@ -214,6 +224,16 @@ def compare(comparison: str) -> None:
             f"wrong at worst {max(held.wrong):.1%}"
             + ("  <- chosen" if name == chosen else "")
         )
+    # the same choice, had the cases added later been among them
+    with_later = judge(limits, pairs | later)
+    chosen_later = rules.choose_rule(with_later, **allowed)
+    for name, held in with_later.items():
+        metrics[f"{name}.chosen_with_added_later"] = float(name == chosen_later)
+        shares = zip(pairs | later, held.right, held.wrong, strict=True)
+        for case, right, wrong in shares:
+            if case in later:
+                metrics[f"{name}.right.{case}"] = right
+                metrics[f"{name}.wrong.{case}"] = wrong
     for limit, values in entry["other_limits"].items():
         for value in values:
             others = judge(limits | {limit: value})
@@ -226,7 +246,6 @@ def compare(comparison: str) -> None:
                 metrics[f"{key}.chosen"] = float(name == other)
 
     # --- the real record ---
-    real = json.loads((METRICS / f"{scenario}.json").read_text())
     needed = False
     for variant in scores["variants"]:
         method = _real_scores(real, f"{variant}.")
@@ -244,7 +263,10 @@ def compare(comparison: str) -> None:
             if name.endswith("years_against")
         )
     metrics["real.scores_disagree"] = float(needed)
-    logger.info(f"supported: {chosen}; the real scores disagree: {needed}")
+    logger.info(
+        f"supported: {chosen}, or {chosen_later} with the cases added later; "
+        f"the real scores disagree: {needed}"
+    )
     record.write_metrics(METRICS / f"{comparison}.json", metrics)
 
 

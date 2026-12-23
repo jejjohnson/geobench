@@ -78,6 +78,19 @@ known_cases:
       better: {smooth: 1.0, noise: 0.63}
       worse: {smooth: 1.0, noise: 0.7}
 
+# Added after the first run, which every rule that reads the squared error passed without a
+# mistake: no case above has a squared error that prefers the wrong answer. This one does,
+# and has the proposal's trial for a model: a front three cells (83 km) off, and one so
+# smooth that the ratio is 0.62. It is an error only to someone who looks for the front;
+# for the heat in the box the smooth map is the better one. So it is kept apart: the
+# choice is made without it, and then once more with it.
+added_later:
+  draws: 200
+  cases:
+    moved_front_against_a_smoothed_one:
+      better: {move: 3, noise: 0.3}
+      worse: {smooth: 4.0, noise: 0.3}
+
 # Two copies of one method that differ only in their noise: how often does one pass?
 chance:
   draws: 1000
