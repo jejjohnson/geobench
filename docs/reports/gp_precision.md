@@ -110,14 +110,14 @@ The hottest reading of 2017. The Pacific coast has the largest errors. The faint
 :label: fig-gp-precision-wet-bernoulli
 :alt: Four maps of the United States: wet and dry gauges, the predicted chance of a wet day, its uncertainty and the errors
 
-Chance of a wet day on 23 May 2017.
+Chance of a wet day on 23 May 2017. The faint grid in the uncertainty map is the model's 50 km lattice.
 ```
 
 ```{figure} ../images/reports/precision/heavy_poisson.webp
 :label: fig-gp-precision-heavy-poisson
 :alt: Four maps of the United States: observed heavy-rain days, the predicted number, its uncertainty and the errors
 
-Days with 50 mm of rain or more in 2017.
+Days with 50 mm of rain or more in 2017. The faint grid in the uncertainty map is the model's 50 km lattice.
 ```
 
 ```{figure} ../images/reports/precision/faults_student.webp
