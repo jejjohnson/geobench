@@ -20,7 +20,9 @@ from loguru import logger
 REPOSITORY = Path(__file__).resolve().parent.parent
 PAGE = REPOSITORY / "docs" / "kb" / "results.md"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
+DIAGNOSTICS = REPOSITORY / "results" / "metrics" / "diagnostics"
 SCENARIOS = REPOSITORY / "configs" / "scenarios"
+SCORES = REPOSITORY / "configs" / "scores"
 MARKED = re.compile(
     r"(<!-- table: (?P<scenario>\w+) (?P<kind>\w+) -->\n)"
     r"(?P<body>.*?)"
@@ -691,6 +693,74 @@ def table(scenario: str, kind: str) -> str:
     raise ValueError(f"unknown table kind {kind!r}")
 
 
+def _diagnostics_table(scenario: str) -> str:
+    # each diagnostic of the method, with the rival's after "against"
+    metrics = json.loads((DIAGNOSTICS / f"{scenario}.json").read_text())
+    scored = yaml.safe_load((SCORES / f"{scenario}.yaml").read_text())["variants"]
+    entry = yaml.safe_load((SCENARIOS / f"{scenario}.yaml").read_text())
+    labels = {v["id"]: v["label"] for v in entry["variants"]}
+    first = f"{scored[0]}."
+    bands = [
+        key.removeprefix(first)
+        for key in metrics
+        if key.startswith(f"{first}error_") and "_split_" not in key
+    ]
+
+    def both(variant: str, name: str, digits: int) -> str:
+        method = metrics[f"{variant}.{name}"]
+        rival = metrics[f"{variant}.baseline_{name}"]
+        return f"{method:.{digits}f} against {rival:.{digits}f}"
+
+    header = ["Variant", "Front from its place (km)", "Sharpness (1 is right)"]
+    for band in bands:
+        words = band.removeprefix("error_").replace("_", " ")
+        header.append(f"Error {words} (°C)")
+    rows = [
+        [
+            labels[variant],
+            both(variant, "front_displacement", 0),
+            both(variant, "sharpness_ratio", 2),
+            *(both(variant, band, 2) for band in bands),
+        ]
+        for variant in scored
+    ]
+    return _table(header, rows)
+
+
+def _rules_table(comparison: str) -> str:
+    # what each rule for a verdict did on the made-up fronts and on the real record
+    metrics = json.loads((DIAGNOSTICS / f"{comparison}.json").read_text())
+    entry = yaml.safe_load((SCORES / f"{comparison}.yaml").read_text())
+    scored = yaml.safe_load((SCORES / f"{entry['scenario']}.yaml").read_text())
+    (later,) = entry["added_later"]["cases"]
+    rows = []
+    for name in entry["rules"]:
+        passed = [metrics[f"real.{v}.{name}.passed"] for v in scored["variants"]]
+        rows.append(
+            [
+                name.replace("_", " "),
+                _percent(metrics[f"{name}.chance"]),
+                _percent(metrics[f"{name}.right"]),
+                _percent(metrics[f"{name}.wrong"]),
+                _percent(metrics[f"{name}.wrong.{later}"]),
+                f"{sum(passed):.0f} of {len(passed)}",
+            ]
+        )
+    header = [
+        "Rule",
+        "Passes a copy by chance",
+        "Passes the better answer",
+        "Passes the worse one, in the worst case",
+        "Passes the blur over the moved front (added later)",
+        "Real variants passed",
+    ]
+    return _table(header, rows)
+
+
+# The tables read from results/metrics/diagnostics, and what each is of.
+DIAGNOSTIC_TABLES = {"diagnostics": _diagnostics_table, "rules": _rules_table}
+
+
 @app.default
 def write(check: bool = False) -> None:
     """Write every marked table of the page, or with ``--check`` only compare.
@@ -702,7 +772,9 @@ def write(check: bool = False) -> None:
     tables = list(MARKED.finditer(page))
 
     def replace(match: re.Match[str]) -> str:
-        body = table(match["scenario"], match["kind"])
+        written = DIAGNOSTIC_TABLES.get(match["kind"])
+        name = match["scenario"]
+        body = written(name) if written else table(name, match["kind"])
         return match.group(1) + body + match.group(5)
 
     written = MARKED.sub(replace, page)

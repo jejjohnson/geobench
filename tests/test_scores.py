@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,7 @@ import yaml
 
 from geobench.core.fields import ForecastMaps, read_fields, write_fields
 from geobench.scores import rules
-from geobench.scores.rules import Record, Rule, Scores
+from geobench.scores.rules import Rule, RuleRecord, Scores
 from geobench.worlds.referees.front import FrontWorld
 
 
@@ -67,8 +68,8 @@ def test_a_rule_asks_for_all_or_for_any():
 
 def test_a_rule_that_errs_in_one_case_is_never_chosen():
     records = {
-        "best_on_average": Record(0.0, (1.0, 1.0), (0.0, 0.2), 1),
-        "second": Record(0.0, (0.5, 0.5), (0.0, 0.1), 3),
+        "best_on_average": RuleRecord(0.0, (1.0, 1.0), (0.0, 0.2), 1),
+        "second": RuleRecord(0.0, (0.5, 0.5), (0.0, 0.1), 3),
     }
     assert rules.choose_rule(records, 0.1, 0.1, 0.05) == "second"
 
@@ -111,3 +112,21 @@ def test_every_variant_scored_is_one_whose_maps_are_saved(path):
     variants = yaml.safe_load(scenario.read_text())["variants"]
     saved = [v["id"] for v in variants if v.get("save_fields")]
     assert entry["variants"] == saved
+
+
+# --- the committed results ---
+
+
+@pytest.mark.parametrize(
+    "scenario", ["gulf_stream_temperature_forecast_v1"], ids=lambda name: name
+)
+def test_the_saved_maps_have_the_error_the_scenario_reported(scenario):
+    # the scenario scores double-precision maps, the diagnostics the saved ones
+    metrics = ROOT / "results" / "metrics"
+    reported = json.loads((metrics / "kb" / f"{scenario}.json").read_text())
+    scored = json.loads((metrics / "diagnostics" / f"{scenario}.json").read_text())
+    entry = yaml.safe_load((ROOT / f"configs/scores/{scenario}.yaml").read_text())
+    for variant in entry["variants"]:
+        for name in ("rmse", "baseline_rmse"):
+            key = f"{variant}.{name}"
+            assert scored[key] == pytest.approx(reported[key], rel=1e-5), key

@@ -102,7 +102,7 @@ def passes(rule: Rule, met: Mapping[str, bool]) -> bool:
 
 
 @dataclasses.dataclass(frozen=True)
-class Record:
+class RuleRecord:
     """How a rule did on the made-up cases, as shares of the draws.
 
     Args:
@@ -119,7 +119,7 @@ class Record:
 
 
 def choose_rule(
-    records: Mapping[str, Record],
+    records: Mapping[str, RuleRecord],
     chance_at_most: float,
     wrong_at_most: float,
     tie_within: float,
@@ -136,9 +136,9 @@ def choose_rule(
 
     Examples:
         >>> records = {
-        ...     "coin": Record(0.5, (1.0,), (0.0,), 1),
-        ...     "margin": Record(0.07, (0.90,), (0.0,), 2),
-        ...     "both": Record(0.07, (0.92,), (0.0,), 3),
+        ...     "coin": RuleRecord(0.5, (1.0,), (0.0,), 1),
+        ...     "margin": RuleRecord(0.07, (0.90,), (0.0,), 2),
+        ...     "both": RuleRecord(0.07, (0.92,), (0.0,), 3),
         ... }
         >>> choose_rule(records, 0.1, 0.1, 0.05), choose_rule(records, 0.01, 0.1, 0.05)
         ('margin', None)

@@ -38,7 +38,7 @@ Skip anything ruff, ty or the tests already enforce (formatting, import order, u
 
 - Every function, class or module the diff **adds** has been checked against [`docs/api/capabilities.md`](docs/api/capabilities.md). A referee, observer, step or score re-implemented in a runner, a script or a notebook is a **High** finding, with the existing name to use.
 - Reusable logic is in the package (`src/geobench/`), with a test; scripts only read the scenario, call the package and write outputs; notebooks import from the package.
-- The package does not import DVC, a script or a notebook; `core` and `worlds` do not import `geokb`, and the GeoStack and extra libraries are imported only in their backend.
+- The package does not import DVC, a script or a notebook; `core` and `worlds` do not import `geokb`, and the GeoStack and extra libraries are imported only in their backend (`scores` may import diagnostix, and no other).
 - A new public name is in the regenerated capability index (`pixi run capabilities`).
 
 ### 2. Scenarios and cost batches

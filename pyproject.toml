@@ -64,7 +64,12 @@ unresolved-import = "ignore"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers --cov=src/geobench --cov-report=term-missing --cov-report=xml:coverage.xml"
-filterwarnings = ["error", "ignore::DeprecationWarning"]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    # netCDF4 built against an older NumPy: harmless, and NumPy itself silences it
+    "ignore:numpy.ndarray size changed:RuntimeWarning",
+]
 xfail_strict = true
 markers = [
     "slow: a whole scenario, over 5 s; runs on pushes to main, not on pull requests",

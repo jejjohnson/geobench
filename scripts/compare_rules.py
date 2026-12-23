@@ -18,7 +18,7 @@ from loguru import logger
 from geobench.core import record
 from geobench.kb.backends.numpy.fields import steepness
 from geobench.scores import fronts, rules
-from geobench.scores.rules import Record, Rule, Scores
+from geobench.scores.rules import Rule, RuleRecord, Scores
 from geobench.worlds.referees.front import FrontWorld
 
 
@@ -188,7 +188,7 @@ def compare(comparison: str) -> None:
         for name, case in added["cases"].items()
     }
 
-    def judge(limits: Limits, pairs: dict = pairs) -> dict[str, Record]:
+    def judge(limits: Limits, pairs: dict = pairs) -> dict[str, RuleRecord]:
         right = {name: _pass_shares(p, named, limits) for name, p in pairs.items()}
         wrong = {
             name: _pass_shares([(worse, better) for better, worse in p], named, limits)
@@ -196,7 +196,7 @@ def compare(comparison: str) -> None:
         }
         by_chance = _pass_shares(chance, named, limits)
         return {
-            name: Record(
+            name: RuleRecord(
                 by_chance[name],
                 tuple(right[case][name] for case in pairs),
                 tuple(wrong[case][name] for case in pairs),

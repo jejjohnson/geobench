@@ -125,7 +125,7 @@ predictions:
     gives. It may miss the ten percent gain in some draws.
   one_score_with_a_guard_and_a_margin: >-
     The same 7 %, but it inherits the guard's refusal, so it should come second to the
-    margin alone. It is the rule the coordinator of this work expected to win.
+    margin alone. It is the rule expected to win when this work was planned.
   all_scores: >-
     About a quarter by chance, and it refuses good answers most often.
   any_score: >-
