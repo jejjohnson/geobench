@@ -1,0 +1,135 @@
+"""Three diagnostics of a map with a front: where the front lies, how sharp the map is,
+and which wavelengths hold the error."""
+
+from __future__ import annotations
+
+import itertools
+from collections.abc import Sequence
+
+import numpy as np
+from jaxtyping import Float
+
+from geobench.kb.backends.numpy.fields import steepness
+
+
+Maps = Float[np.ndarray, "time y x"]
+# a degree of latitude   [km]
+_DEGREE = 111.195
+
+
+def cell_size(
+    latitudes: Float[np.ndarray, " y"], longitudes: Float[np.ndarray, " x"]
+) -> tuple[float, float]:
+    """(Δy, Δx) of a regular grid, Δx at its middle latitude   [km].
+
+    Examples:
+        >>> cell_size(np.array([59.0, 60.0, 61.0]), np.array([0.0, 1.0]))
+        (111.195, 55.5975)
+    """
+    north = float(np.mean(np.diff(latitudes))) * _DEGREE
+    east = float(np.mean(np.diff(longitudes))) * _DEGREE
+    return north, float(round(east * np.cos(np.deg2rad(np.mean(latitudes))), 9))
+
+
+def front_displacement(
+    slopes: Maps, true_slopes: Maps, spacing: tuple[float, float]
+) -> float:
+    """d = medianₜ ‖sₜ ⊙ (Δy, Δx)‖, sₜ the shift that best lines up |∇T̂| with |∇T|.
+
+    The shift is in whole cells, one for the whole map. It is taken on the slopes and
+    not on the temperature, whose contrast across the box hides a shift.
+
+    Args:
+        slopes: |∇T̂|, the steepness of the forecast maps.
+        true_slopes: |∇T|, that of the true ones.
+        spacing: (Δy, Δx)   [km].
+
+    Returns:
+        The median displacement over the maps   [km].
+    """
+    from diagnostix import skill
+
+    # s, in cells (time, 2)
+    shift = skill.phase_shift_error(slopes, true_slopes, axes=(-2, -1)).shift
+    distances = np.hypot(shift[:, 0] * spacing[0], shift[:, 1] * spacing[1])
+    return float(np.median(distances))
+
+
+def sharpness_ratio(slopes: Maps, true_slopes: Maps, quantile: float) -> float:
+    """r = Q_q(|∇T̂|) / Q_q(|∇T|), wherever the steep cells lie; 1 is right.
+
+    Examples:
+        >>> true = np.arange(8.0).reshape(1, 2, 4)
+        >>> sharpness_ratio(0.5 * true[..., ::-1], true, 0.9)
+        0.5
+    """
+    found = np.quantile(slopes, quantile)
+    return float(found / np.quantile(true_slopes, quantile))
+
+
+def error_by_scale(
+    prediction: Maps,
+    reference: Maps,
+    spacing: tuple[float, float],
+    edges_km: Sequence[float],
+) -> list[float]:
+    """The root mean square error in bands of wavelength, longest first   [unit of T].
+
+    The squares of the bands add up to the mean squared error. The box is taken as
+    periodic, so its edges add some error to every band.
+
+    Args:
+        prediction: T̂.
+        reference: T.
+        spacing: (Δy, Δx)   [km].
+        edges_km: The wavelengths that separate the bands, longest first   [km].
+    """
+    from diagnostix import skill
+
+    # wavenumbers in cycles per km
+    edges = [0.0, *(1.0 / edge for edge in edges_km), np.inf]
+    bands = list(itertools.pairwise(edges))
+    by_map = skill.band_rmse(prediction, reference, spacing, bands)
+    return np.sqrt(np.mean(by_map**2, axis=0)).tolist()
+
+
+def band_names(edges_km: Sequence[float]) -> list[str]:
+    """The key of each band of ``error_by_scale``.
+
+    Examples:
+        >>> band_names([400, 150])
+        ['error_above_400_km', 'error_150_to_400_km', 'error_below_150_km']
+    """
+    between = zip(edges_km[1:], edges_km[:-1], strict=True)
+    return [
+        f"error_above_{edges_km[0]}_km",
+        *(f"error_{short}_to_{long}_km" for short, long in between),
+        f"error_below_{edges_km[-1]}_km",
+    ]
+
+
+def diagnose(
+    prediction: Maps,
+    reference: Maps,
+    latitudes: Float[np.ndarray, " y"],
+    longitudes: Float[np.ndarray, " x"],
+    quantile: float,
+    edges_km: Sequence[float],
+) -> dict[str, float]:
+    """Every diagnostic of one set of maps, and their root mean square error.
+
+    Raises:
+        ValueError: If a map has a gap, which no diagnostic here can see past.
+    """
+    if not (np.isfinite(prediction).all() and np.isfinite(reference).all()):
+        raise ValueError("a map has a gap")
+    spacing = cell_size(latitudes, longitudes)
+    slopes = steepness(prediction, latitudes, longitudes)
+    true_slopes = steepness(reference, latitudes, longitudes)
+    by_scale = error_by_scale(prediction, reference, spacing, edges_km)
+    return {
+        "rmse": float(np.sqrt(np.mean((prediction - reference) ** 2))),
+        "front_displacement": front_displacement(slopes, true_slopes, spacing),
+        "sharpness_ratio": sharpness_ratio(slopes, true_slopes, quantile),
+        **dict(zip(band_names(edges_km), by_scale, strict=True)),
+    }

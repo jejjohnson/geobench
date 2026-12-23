@@ -198,6 +198,8 @@ affine = "*"
 # plumax imports pipekit_array.arrays, which needs the [numpy,compat] extras
 # plumax does not declare (jejjohnson/plumax).
 array-api-compat = "*"
+# The diagnostics of saved maps (src/geobench/scores).
+diagnostix = "*"
 
 [tool.pixi.feature.libraries.dependencies]
 # The libraries whose notation the fourth cost batch times (configs/costs/fourth_batch.yaml)

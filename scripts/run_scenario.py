@@ -14,6 +14,7 @@ import cyclopts
 from loguru import logger
 
 from geobench.core import record
+from geobench.core.fields import ForecastMaps, write_fields
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
@@ -64,6 +65,7 @@ SCENARIOS = REPOSITORY / "configs" / "scenarios"
 METRICS = REPOSITORY / "results" / "metrics" / "kb"
 PLOTS = REPOSITORY / "results" / "figures" / "kb"
 RECORDS = REPOSITORY / "data" / "raw"
+PREDICTIONS = REPOSITORY / "results" / "predictions" / "kb"
 
 app = cyclopts.App(help="Run one scenario of the bench and write its results.")
 
@@ -277,7 +279,11 @@ def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
 
 def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "oisst", "sst")
-    return sea_temperature.run_forecast(knowledge_base, scenario, maps)
+
+    def keep(variant: str, fields: ForecastMaps) -> None:
+        write_fields(PREDICTIONS / scenario["id"] / f"{variant}.nc", fields)
+
+    return sea_temperature.run_forecast(knowledge_base, scenario, maps, keep)
 
 
 def _height_box(scenario: dict) -> sea_height.HeightBox:

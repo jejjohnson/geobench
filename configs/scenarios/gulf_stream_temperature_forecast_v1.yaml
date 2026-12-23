@@ -36,13 +36,17 @@ expected:
 
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+# The maps of a variant marked `save_fields` are kept, and scored again by the diagnostics
+# in configs/scores/.
 variants:
   - id: baseline
     label: "thirty patterns, against keeping today's departure"
+    save_fields: true
     expect: pass
     tests: sentence/forecast_gulf_stream_temperature
   - id: against_a_fading_departure
     label: "against a departure that fades at each cell's own rate"
+    save_fields: true
     rival: fading_departure
     # Most of the gain over keeping the departure is that it fades. What the patterns leave
     # out costs more than their rhythm brings.
@@ -57,11 +61,13 @@ variants:
     tests: strategy/linear_inverse_model
   - id: one_day_ahead
     label: "one day ahead, against keeping today's departure"
+    save_fields: true
     lead_days: 1
     expect: fail
     tests: strategy/linear_inverse_model
   - id: three_months_to_learn_from
     label: "ninety days to learn from"
+    save_fields: true
     # The first run fitted the season to the ninety days too, which gave nonsense for both
     # methods; it now comes from the four years, and only the rhythm from the ninety days.
     rhythm_days: 90
@@ -70,12 +76,14 @@ variants:
   # Added after the first run, to see whether the number of patterns is what lost.
   - id: ten_patterns
     label: "ten patterns, against the fading departure"
+    save_fields: true
     modes: 10
     rival: fading_departure
     expect: fail
     tests: strategy/linear_inverse_model
   - id: sixty_patterns
     label: "sixty patterns, against the fading departure"
+    save_fields: true
     modes: 60
     rival: fading_departure
     expect: fail
