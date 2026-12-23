@@ -536,6 +536,7 @@ What the numbers say:
 ## 18. A network of stations: Spain
 
 Three questions on one real record: the mean daytime high and the mean yearly rain of 2010 to 2019 at 149 stations of Spain (GHCN-Daily, [Menne et al. 2012](https://doi.org/10.7289/V5D21VHZ)); 145 of them have enough days of rain.
+In some dates of the record day and month are swapped: January to June 2019 at 69 stations, and copies of later days in January to June 2016 at one. The reader puts them right (`rows_with_true_dates`); before it did, no score below differed by more than 0.5 % and no outcome differed.
 The rung is `real_truth`: the truth is what the held-out stations read.
 
 Half the stations stand in Catalonia.
@@ -552,12 +553,12 @@ The score is the squared error (°C²).
 <!-- table: spain_mean_high_map_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| covariance read from the semivariance | 1.291 | 2.825 | +0.543 | 65 of 95 | pass | pass | the sentence |
+| covariance read from the semivariance | 1.292 | 2.827 | +0.543 | 65 of 95 | pass | pass | the sentence |
 | the same, at the tenth of the stations farthest from the line in height | 1.703 | 7.863 | +0.783 | 33 of 35 | pass | pass | strategy `inverse_distance_weighting` |
-| a length scale ten times too short | 3.008 | 2.825 | -0.065 | 48 of 95 | fail | fail | precondition `prior_covariance_declared` |
-| the effect of height left in the temperatures | 13.289 | 2.825 | -3.703 | 22 of 95 | fail | fail | strategy `empirical_variogram` |
-| the baseline kept to its twelve nearest stations | 1.291 | 1.948 | +0.338 | 68 of 95 | pass | pass | strategy `inverse_distance_weighting` |
-| the semivariance against a covariance fitted by maximum likelihood | 1.291 | 1.307 | +0.012 | 38 of 95 | pass | pass | the sentence |
+| a length scale ten times too short | 3.019 | 2.827 | -0.068 | 47 of 95 | fail | fail | precondition `prior_covariance_declared` |
+| the effect of height left in the temperatures | 13.292 | 2.827 | -3.702 | 22 of 95 | fail | fail | strategy `empirical_variogram` |
+| the baseline kept to its twelve nearest stations | 1.292 | 1.950 | +0.337 | 68 of 95 | pass | pass | strategy `inverse_distance_weighting` |
+| the semivariance against a covariance fitted by maximum likelihood | 1.292 | 1.308 | +0.012 | 38 of 95 | pass | pass | the sentence |
 <!-- end table -->
 
 - **Kriging is worth it here.** Its error is 1.1 °C against 1.7 °C for distance weights, and against 1.4 °C when those keep to their twelve nearest stations.
@@ -574,9 +575,9 @@ A variant passes when it beats the random tenths, and its claim over all the reg
 <!-- table: spain_error_on_unseen_regions_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| squares of 200 km | 0.475 | 0.501 | +0.052 | 13 of 27 | fail | pass | the sentence |
+| squares of 200 km | 0.476 | 0.501 | +0.051 | 13 of 27 | fail | pass | the sentence |
 | squares of 400 km, as large as the region asked about | 0.497 | 0.501 | +0.008 | 15 of 27 | pass | pass | strategy `blocked_cross_validation` |
-| squares of 25 km, smaller than the reach of the correlation | 0.478 | 0.501 | +0.045 | 22 of 27 | fail | fail | strategy `blocked_cross_validation` |
+| squares of 25 km, smaller than the reach of the correlation | 0.479 | 0.501 | +0.045 | 22 of 27 | fail | fail | strategy `blocked_cross_validation` |
 <!-- end table -->
 
 <!-- table: spain_error_on_unseen_regions_v1 claims -->
@@ -600,11 +601,11 @@ The score is the CRPS (mm), against a mean of about 700 mm a year.
 <!-- table: spain_yearly_rain_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| a Gaussian process, against a straight line in the same inputs | 113.977 | 140.026 | +0.186 | 55 of 92 | pass | pass | the sentence |
-| the same, judged on its 90 % interval as well | 113.977 | 140.026 | +0.186 | 55 of 92 | pass | fail | principle `sampling_adequacy` |
-| judged on its interval, random stations held out | 79.543 | 110.365 | +0.279 | 5 of 5 | pass | pass | principle `sampling_adequacy` |
-| against the same process without the temperature | 113.977 | 120.149 | +0.051 | 54 of 92 | pass | pass | the sentence |
-| a length scale a fifth of the fitted one | 211.239 | 140.026 | -0.509 | 21 of 92 | fail | fail | strategy `gaussian_process_regression` |
+| a Gaussian process, against a straight line in the same inputs | 114.041 | 140.028 | +0.186 | 55 of 92 | pass | pass | the sentence |
+| the same, judged on its 90 % interval as well | 114.041 | 140.028 | +0.186 | 55 of 92 | pass | fail | principle `sampling_adequacy` |
+| judged on its interval, random stations held out | 79.615 | 110.360 | +0.279 | 5 of 5 | pass | pass | principle `sampling_adequacy` |
+| against the same process without the temperature | 114.041 | 120.160 | +0.051 | 54 of 92 | pass | pass | the sentence |
+| a length scale a fifth of the fitted one | 211.209 | 140.028 | -0.508 | 21 of 92 | fail | fail | strategy `gaussian_process_regression` |
 <!-- end table -->
 
 <!-- table: spain_yearly_rain_v1 coverage -->

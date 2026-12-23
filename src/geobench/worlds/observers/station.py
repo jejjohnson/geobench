@@ -9,7 +9,7 @@ import datetime
 import gzip
 import io
 import zipfile
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +117,58 @@ def kept_stations(content: bytes, stations: Collection[str]) -> bytes:
     return "".join(line for line in lines if line[:11] in chosen).encode()
 
 
+def rows_with_true_dates(path: str | Path) -> Iterator[list[str]]:
+    """The rows of a GHCN-Daily station file, swapped days and months put right.
+
+    Some stations have a year in which every reading dated January to June falls on the
+    days 1 to 12. Those dates are year-day-month: 2019-02-05 is 2 May. A station and an
+    element are taken to be so when each of the six months has a reading and none is
+    after day 12. A reading whose true date already has one is a second copy, and is
+    dropped. A quality flag stays with its reading.
+
+    The file is read twice, and never held whole.
+
+    Args:
+        path: Station, date, element, value and flags, of any number of stations.
+
+    Yields:
+        Each row in the file's order, with its true date.
+    """
+
+    def rows() -> Iterator[list[str]]:
+        with Path(path).open(newline="") as handle:
+            yield from csv.reader(handle)
+
+    # by station, element and year: the months of January to June with a reading up to
+    # day 12, and the years with a later one, whose dates are right
+    months: dict[tuple[str, str, str], set[str]] = {}
+    right: set[tuple[str, str, str]] = set()
+    # the readings a swapped date of July to December could be a copy of
+    taken: set[tuple[str, str, str]] = set()
+    for row in rows():
+        date = row[DATE]
+        month, day = date[4:6], date[6:]
+        if month > "06":
+            if day <= "06":
+                taken.add((row[STATION], row[ELEMENT], date))
+        elif day > "12":
+            right.add((row[STATION], row[ELEMENT], date[:4]))
+        else:
+            key = (row[STATION], row[ELEMENT], date[:4])
+            months.setdefault(key, set()).add(month)
+    swapped = {
+        key for key, read in months.items() if len(read) == 6 and key not in right
+    }
+
+    for row in rows():
+        date = row[DATE]
+        if date[4:6] <= "06" and (row[STATION], row[ELEMENT], date[:4]) in swapped:
+            row[DATE] = date[:4] + date[6:] + date[4:6]
+            if (row[STATION], row[ELEMENT], row[DATE]) in taken:
+                continue
+        yield row
+
+
 def read_station(path: str | Path) -> StationRecord:
     """A station's file of GHCN-Daily, the readings that failed a check left out.
 
@@ -200,7 +252,8 @@ def read_network(
     """The ten-year means of a network, the readings that failed a check left out.
 
     A mean is of the twelve calendar months' means, so that a station that missed some
-    weeks of one season is not tilted by them.
+    weeks of one season is not tilted by them. Dates with day and month swapped are put
+    right first (``rows_with_true_dates``).
 
     Args:
         readings: The rows of every station that ``kept_rows`` kept, in one file.
@@ -216,15 +269,14 @@ def read_network(
     # the readings of (station, element) by calendar month
     months: dict[tuple[str, str], list[list[float]]] = {}
     days: set[str] = set()
-    with Path(readings).open(newline="") as handle:
-        for row in csv.reader(handle):
-            days.add(row[DATE])
-            if row[QUALITY].strip():
-                continue
-            by_month = months.setdefault(
-                (row[STATION], row[ELEMENT]), [[] for _ in range(12)]
-            )
-            by_month[int(row[DATE][4:6]) - 1].append(float(row[VALUE]) / 10.0)
+    for row in rows_with_true_dates(readings):
+        days.add(row[DATE])
+        if row[QUALITY].strip():
+            continue
+        by_month = months.setdefault(
+            (row[STATION], row[ELEMENT]), [[] for _ in range(12)]
+        )
+        by_month[int(row[DATE][4:6]) - 1].append(float(row[VALUE]) / 10.0)
 
     def mean(name: str, element: str) -> float:
         by_month = months.get((name, element), [[]])

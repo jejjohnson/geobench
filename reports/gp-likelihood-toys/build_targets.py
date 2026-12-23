@@ -6,7 +6,9 @@ Run from the root of a geobench checkout, after downloading the record:
     PYTHONPATH=src python build_targets.py targets.csv
 
 Needs numpy, pandas, pyyaml and jaxtyping. Every rule that picks a day or a year is
-written below, so that nothing was picked by looking at a map.
+written below, so that nothing was picked by looking at a map. Some dates of the record
+have day and month swapped; the reader puts them right. Only the Student-t target keeps
+the dates as published, since its faulty reading is one of them.
 """
 
 import sys
@@ -16,7 +18,11 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from geobench.worlds.observers.station import read_locations, read_network
+from geobench.worlds.observers.station import (
+    read_locations,
+    read_network,
+    rows_with_true_dates,
+)
 
 
 RAW = Path("data/raw/spanish_network")
@@ -26,7 +32,7 @@ YEAR = 2017  # the last year with a full summer at nearly every station
 WET_MM = 1.0  # a wet day, the usual climate-index threshold
 HOT_C = 35.0  # a hot day
 HEAVY_MM = 20.0  # a day of heavy rain, another usual climate-index threshold
-FAULTY_DAY = "2016-03-08"  # the day with the largest fault: 26 °C too warm at one station
+FAULTY_DAY = "2016-03-08"  # as published; the day with the largest fault: 26 °C too warm at one station
 
 
 def main(out: str) -> None:
@@ -38,14 +44,16 @@ def main(out: str) -> None:
     wrong = SCENARIO["network"]["west_not_east"]
     longitude = [-places[n][1] if n in wrong else places[n][1] for n in names]
 
-    rows = pd.read_csv(
-        RAW / "stations.csv",
-        header=None,
-        dtype=str,
-        names=["station", "date", "element", "value", "measure", "flag", "source", "time"],
-    )
-    rows["date"] = pd.to_datetime(rows["date"])
-    rows["value"] = rows["value"].astype(float) / 10.0  # tenths of °C and of mm
+    columns = ["station", "date", "element", "value", "measure", "flag", "source", "time"]
+
+    def tidy(table: pd.DataFrame) -> pd.DataFrame:
+        table["flag"] = table["flag"].replace("", None)
+        table["date"] = pd.to_datetime(table["date"])
+        table["value"] = table["value"].astype(float) / 10.0  # tenths of °C and of mm
+        return table
+
+    rows = tidy(pd.DataFrame(rows_with_true_dates(RAW / "stations.csv"), columns=columns))
+    published = tidy(pd.read_csv(RAW / "stations.csv", header=None, dtype=str, names=columns))
 
     def wide(table: pd.DataFrame, element: str) -> pd.DataFrame:
         kept = table[table["element"] == element]
@@ -72,7 +80,8 @@ def main(out: str) -> None:
     heavy_days = (year >= HEAVY_MM).sum().where(year.notna().mean() >= 0.95)
 
     # Student-t: one day's highs with the readings that failed a check left in
-    faulty = rows[(rows["date"] == FAULTY_DAY) & (rows["element"] == "TMAX")]
+    # and the dates as published: the fault is the reading of 3 August 2016
+    faulty = published[(published["date"] == FAULTY_DAY) & (published["element"] == "TMAX")]
     faulty = faulty.set_index("station").reindex(names)
 
     table = pd.DataFrame(
