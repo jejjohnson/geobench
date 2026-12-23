@@ -31,7 +31,6 @@ sys.path.insert(0, str(HERE.parent))
 from small_png import save  # noqa: E402
 
 OUT = HERE / "maps"
-OUT.mkdir(exist_ok=True)
 nodes, weights = np.polynomial.hermite_e.hermegauss(30)
 weights = weights / weights.sum()
 US = np.load(HERE / "data/us_grid.npz")
@@ -288,5 +287,6 @@ DRAW = {
     "doubtful": doubtful,
 }
 if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
     for one in sys.argv[1:] or DRAW:
         DRAW[one]()

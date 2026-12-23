@@ -26,7 +26,6 @@ sys.path.insert(0, str(HERE.parent))
 from small_png import save as small  # noqa: E402
 
 OUT = HERE / "figures"
-OUT.mkdir(exist_ok=True)
 BLUE, ORANGE, AQUA, INK, GREY, RULE = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e4e4e4"
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": RULE, "axes.labelcolor": GREY, "text.color": INK,
@@ -174,32 +173,34 @@ def yearly(case, link, ylabel, title, output=None):
     return fig, axes
 
 
+def hot_day_band(m, s, fit):
+    # nine new counts in ten: the Poisson spread on top of the spread of the rate
+    rng = np.random.default_rng(0)
+    s = np.sqrt(s**2 + fit["P_inf"][2, 2])  # the change from one year to the next
+    draws = rng.poisson(np.exp(m + s * rng.standard_normal((4000, 1))).clip(max=1e4))
+    low, high = np.quantile(draws, [0.05, 0.95], axis=0)
+    smooth = lambda q: pd.Series(q).rolling(9, center=True, min_periods=1).mean().to_numpy()
+    return smooth(low), np.exp(m), smooth(high)
+
+
 def hot_days():
     # the line is the slow part of the kernel; the band adds the jump of a single year
-    def link(m, s, fit):
-        # nine new counts in ten: the Poisson spread on top of the spread of the rate
-        rng = np.random.default_rng(0)
-        s = np.sqrt(s**2 + fit["P_inf"][2, 2])  # the change from one year to the next
-        draws = rng.poisson(np.exp(m + s * rng.standard_normal((4000, 1))).clip(max=1e4))
-        low, high = np.quantile(draws, [0.05, 0.95], axis=0)
-        smooth = lambda q: pd.Series(q).rolling(9, center=True, min_periods=1).mean().to_numpy()
-        return smooth(low), np.exp(m), smooth(high)
-
-    fig, axes = yearly("hot_days", link, "days at 35 °C or more", "Fitted to every year", output=[1, 0, 0])
+    fig, axes = yearly("hot_days", hot_day_band, "days at 35 °C or more", "Fitted to every year", output=[1, 0, 0])
     axes[0].set_ylim(0, 100)
     save(fig, "hot_days")
 
 
-def hottest():
-    def link(m, s, fit):
-        xi, scale = float(fit["shape"]), float(fit["scale"])
-        rng = np.random.default_rng(0)
-        g = (-np.log(rng.uniform(size=(4000, 1)))) ** (-xi)
-        draws = m + s * rng.standard_normal((4000, 1)) + scale * (g - 1) / xi
-        low, high = np.quantile(draws, [0.05, 0.95], axis=0)
-        return low, m + scale * (gamma(1 - xi) - 1) / xi, high
+def hottest_band(m, s, fit):
+    xi, scale = float(fit["shape"]), float(fit["scale"])
+    rng = np.random.default_rng(0)
+    g = (-np.log(rng.uniform(size=(4000, 1)))) ** (-xi)
+    draws = m + s * rng.standard_normal((4000, 1)) + scale * (g - 1) / xi
+    low, high = np.quantile(draws, [0.05, 0.95], axis=0)
+    return low, m + scale * (gamma(1 - xi) - 1) / xi, high
 
-    fig, _ = yearly("hottest", link, "hottest reading of the year (°C)", "Fitted to every year")
+
+def hottest():
+    fig, _ = yearly("hottest", hottest_band, "hottest reading of the year (°C)", "Fitted to every year")
     save(fig, "hottest")
 
 
@@ -238,6 +239,7 @@ def station_gap():
 
 
 if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
     for name in sys.argv[1:] or ["transport", "co2", "wet_day", "hot_days", "heavy_rain", "hottest", "station_gap"]:
         globals()[name]()
         print(name, flush=True)

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from draw_maps import KM, PACIFIC, SARGASSO, STORMS, binned, blank_other_seas, held, points, same, surface
+from draw_maps import KM, PACIFIC, RINGS, SARGASSO, STORMS, binned, blank_other_seas, held, same, surface
 
 
 HERE = Path(__file__).resolve().parent
@@ -24,9 +24,8 @@ def frame(area):
     """The box of the figure and the coasts inside it, on longitudes that run from 0 to 360 or -180 to 180."""
     (west, east), (south, north), _, stretch = area
     gap = np.full((1, 2), np.nan)
-    rings = np.split(points, np.flatnonzero(np.isnan(points[:, 0])))
-    rings = [r[~np.isnan(r[:, 0])] + [shift, 0] for r in rings for shift in (0, 360)]
-    near = [r for r in rings if len(r) > 2 and r[:, 0].max() > west and r[:, 0].min() < east and r[:, 1].max() > south and r[:, 1].min() < north]
+    rings = [r + [shift, 0] for r in RINGS for shift in (0, 360)]
+    near = [r for r in rings if r[:, 0].max() > west and r[:, 0].min() < east and r[:, 1].max() > south and r[:, 1].min() < north]
     return dict(
         kind="maps", box=[west, east, south, north], aspect=1 / stretch, axes="lonlat", columns=1 if east - west > 100 else 3,
         outline=np.concatenate([np.concatenate([r, gap]) for r in near]),

@@ -24,7 +24,6 @@ sys.path.insert(0, str(HERE.parent))
 from small_png import save  # noqa: E402
 
 OUT = HERE / "maps"
-OUT.mkdir(exist_ok=True)
 KM = 0.11119  # 1000 km in a degree
 points = np.load(HERE / "land.npz")["rings"]
 RINGS = [r[~np.isnan(r[:, 0])] for r in np.split(points, np.flatnonzero(np.isnan(points[:, 0])))]
@@ -194,5 +193,6 @@ def bad_readings():
 
 
 if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
     for draw in (sea_level, rain, storms, hottest, bad_readings):
         draw()

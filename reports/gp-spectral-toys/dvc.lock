@@ -17,12 +17,12 @@ stages:
       size: 1515
     - path: draw_html.py
       hash: md5
-      md5: d68b96e5cd35b05e1fdf4cc1500291bf
-      size: 7852
+      md5: 6cf0be53c950343729c6cb2c4f88e169
+      size: 7747
     - path: draw_maps.py
       hash: md5
-      md5: 10353ff33c2c1191c5477f59f409e478
-      size: 10376
+      md5: 0c6673734c906cfc817a1730993824ed
+      size: 10380
     - path: fits
       hash: md5
       md5: b55deccbddc45701fc4a7e24100a5bf4.dir
@@ -63,8 +63,8 @@ stages:
       size: 1515
     - path: draw_maps.py
       hash: md5
-      md5: 10353ff33c2c1191c5477f59f409e478
-      size: 10376
+      md5: 0c6673734c906cfc817a1730993824ed
+      size: 10380
     - path: fits
       hash: md5
       md5: b55deccbddc45701fc4a7e24100a5bf4.dir

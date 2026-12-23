@@ -8,12 +8,11 @@ stretch shown there; the page is `../html_figure.html`.
 """
 
 import sys
-from math import gamma
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from draw_series import Z, decade_pieces, gaussian_band, series
+from draw_series import Z, decade_pieces, gaussian_band, hot_day_band, hottest_band, series
 from saved_fits import load, predict_latent
 
 
@@ -146,29 +145,13 @@ def yearly(case, link, title, note, unit, under, output=None):
 
 
 def hot_days():
-    def link(m, s, fit):  # nine new counts in ten, as in draw_series.py
-        rng = np.random.default_rng(0)
-        s = np.sqrt(s**2 + fit["P_inf"][2, 2])  # the change from one year to the next
-        draws = rng.poisson(np.exp(m + s * rng.standard_normal((4000, 1))).clip(max=1e4))
-        low, high = np.quantile(draws, [0.05, 0.95], axis=0)
-        smooth = lambda q: pd.Series(q).rolling(9, center=True, min_periods=1).mean().to_numpy()
-        return smooth(low), np.exp(m), smooth(high)
-
-    yearly("hot_days", link, "Days at 35 °C or more in each year, with a Poisson likelihood",
+    yearly("hot_days", hot_day_band, "Days at 35 °C or more in each year, with a Poisson likelihood",
            "The line is the slow part of the model. The band adds the jump of a single year, and holds nine new counts in ten.",
            "days a year", "Days a year.", output=[1, 0, 0])
 
 
 def hottest():
-    def link(m, s, fit):  # nine new maxima in ten, as in draw_series.py
-        xi, scale = float(fit["shape"]), float(fit["scale"])
-        rng = np.random.default_rng(0)
-        g = (-np.log(rng.uniform(size=(4000, 1)))) ** (-xi)
-        draws = m + s * rng.standard_normal((4000, 1)) + scale * (g - 1) / xi
-        low, high = np.quantile(draws, [0.05, 0.95], axis=0)
-        return low, m + scale * (gamma(1 - xi) - 1) / xi, high
-
-    yearly("hottest", link, "Hottest reading of each year, with a GEV likelihood",
+    yearly("hottest", hottest_band, "Hottest reading of each year, with a GEV likelihood",
            "The line is the mean of the GEV. The band holds nine new readings in ten.", "°C", "Highest temperature of the year, in °C.")
 
 

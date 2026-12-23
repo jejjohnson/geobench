@@ -26,8 +26,8 @@ stages:
       size: 10852
     - path: draw_maps.py
       hash: md5
-      md5: 840057bca0ffebcd39af14191961bf3f
-      size: 15569
+      md5: 6361e99e040c5ffc694e54994d84fd71
+      size: 15573
     - path: fits
       hash: md5
       md5: 468e7014ef86b46f42839b86e1760ccc.dir
@@ -58,8 +58,8 @@ stages:
       nfiles: 10
     - path: draw_maps.py
       hash: md5
-      md5: 840057bca0ffebcd39af14191961bf3f
-      size: 15569
+      md5: 6361e99e040c5ffc694e54994d84fd71
+      size: 15573
     - path: fits
       hash: md5
       md5: 468e7014ef86b46f42839b86e1760ccc.dir
