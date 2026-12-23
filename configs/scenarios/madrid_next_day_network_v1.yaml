@@ -37,6 +37,9 @@ visible_to_solver: [latest_weeks_temperatures, past_weeks_and_day_after]
 # A variant passes when the network's squared error beats the straight line's.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 variants:
   - id: baseline

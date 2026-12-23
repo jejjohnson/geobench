@@ -113,7 +113,12 @@ def run_depths(
         else:
             above = limits["skill_above"]
             outcome = score_splits(
-                variant, errors, rival_errors, skill_above=above, extra=extra
+                variant,
+                errors,
+                rival_errors,
+                skill_above=above,
+                margin_spreads=limits["margin_spreads"],
+                extra=extra,
             )
         outcomes.append(outcome)
     return outcomes
@@ -287,6 +292,7 @@ def run_salinity(
                 rival_errors,
                 passed,
                 skill_above=above,
+                margin_spreads=limits["margin_spreads"],
                 extra=extra,
             )
         )

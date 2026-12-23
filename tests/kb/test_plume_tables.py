@@ -179,7 +179,9 @@ def test_sources_far_apart_are_found_and_close_ones_are_not():
     # a pair taken for one joins 15 pairs of plumes where 6 are right: with 40 pairs and
     # 320 sources alone, 1200 of the 1560 pairs joined are right
     assert found["baseline"].extra["agreement"] == pytest.approx(2400 / 2760, abs=0.02)
-    assert found["baseline"].passed
+    # sources this far apart suit a grid as well, so the gain is a tie and no win
+    assert 0.0 < found["baseline"].skill < 0.01
+    assert not found["baseline"].passed
     # the crowded sources touch at this radius, and none has five plumes
     assert not found["radius_of_a_satellite"].passed
     assert found["five_plumes_make_a_source"].extra["sources_whole"] == 0.0

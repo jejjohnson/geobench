@@ -49,6 +49,9 @@ visible_to_solver: [network_mean_highs, regional_grid]
 # passes when the semivariance is no more than five points worse than its rival.
 expected:
   skill_above: 0.0
+  # No margin yet: the parts are map squares on shifted grids, which share stations and
+  # number dozens, and in one of a few stations the ratio of two errors explodes.
+  margin_spreads: null
   rival_skill_above: -0.05
 
 # Where the first run did not do what was predicted before it, the variant keeps that

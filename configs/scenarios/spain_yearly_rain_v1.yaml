@@ -44,6 +44,9 @@ visible_to_solver: [rain_regression_inputs]
 # on its interval, that has to hold a share of the stations between these two as well.
 expected:
   skill_above: 0.0
+  # No margin yet: the parts are map squares on shifted grids, which share stations and
+  # number dozens, and in one of a few stations the ratio of two errors explodes.
+  margin_spreads: null
   interval: 0.9
   coverage_between: [0.85, 0.95]
 

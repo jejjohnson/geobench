@@ -82,6 +82,7 @@ def run_index_forecast(
                 errors,
                 rival_errors,
                 skill_above=scenario["expected"]["skill_above"],
+                margin_spreads=scenario["expected"]["margin_spreads"],
                 extra=root_mean_squares(errors, rival_errors),
             )
         )
@@ -190,7 +191,12 @@ def run_index_response(
         else:
             above = limits["gain_worth_having" if against_the_plan else "skill_above"]
             outcome = score_splits(
-                variant, errors, rival_errors, skill_above=above, extra=extra
+                variant,
+                errors,
+                rival_errors,
+                skill_above=above,
+                margin_spreads=limits["margin_spreads"],
+                extra=extra,
             )
         outcomes.append(outcome)
     return outcomes

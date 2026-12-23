@@ -36,6 +36,7 @@ The `add-scenario` skill is the step-by-step; `add-toy-test` is the one for a cl
 - They are plain YAML read whole by a runner, not Hydra configs: nothing in them is swept.
 - A scenario's id is its file's name and is unique in the repository, because the knowledge base names it by its id alone. It names its card (`atm.ch4.emission`) in `card:`.
 - Each variant says what it is expected to do (`expect: pass` or `fail`) and what it `tests`.
+- A win needs a margin: a scenario scored on held-out parts states `margin_spreads` beside `skill_above`, and the gain averaged over the parts has to exceed that many of its standard deviations between them. It is 1.0; `null` asks for none, with the reason in a comment (`docs/toy/protocol.md`).
 
 ## Stages
 

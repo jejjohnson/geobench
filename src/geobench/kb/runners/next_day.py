@@ -173,7 +173,12 @@ def run_network(
         above = scenario["expected"]["skill_above"]
         outcomes.append(
             score_splits(
-                variant, scores, baseline_scores, skill_above=above, extra=extra
+                variant,
+                scores,
+                baseline_scores,
+                skill_above=above,
+                margin_spreads=scenario["expected"]["margin_spreads"],
+                extra=extra,
             )
         )
     return outcomes
@@ -283,6 +288,7 @@ def run_rain(
                 baseline_scores,
                 passed,
                 skill_above=expected["skill_above"],
+                margin_spreads=expected["margin_spreads"],
                 extra=extra,
             )
         )

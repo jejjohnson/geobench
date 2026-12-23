@@ -11,7 +11,7 @@ from jaxtyping import Bool, Float, Int
 from scipy import cluster, spatial
 
 from geobench.kb.backends.numpy import clustering, extremes
-from geobench.kb.runners.held_out_years import Outcome, require_plan, score_splits
+from geobench.kb.runners.held_out_years import Outcome, require_plan, score_splits, wins
 from geobench.worlds.observers.plumes import PlumeTable
 
 
@@ -199,6 +199,7 @@ def run_grouping(
                 [np.array([max(1.0 - value, least)]) for value in rival_agreements],
                 passed=extra["agreement"] >= expected["agreement_at_least"],
                 skill_above=expected["skill_above"],
+                margin_spreads=expected["margin_spreads"],
                 extra=extra,
             )
         )
@@ -302,14 +303,21 @@ def run_sizes(
         shares_above = np.median(shares, axis=0)
         no_maximum = np.mean(unbounded, axis=0)
         fitted = float(np.mean([known.size for known, _ in samples]))
+        expected = scenario["expected"]
+        split_skills = tuple(float(1.0 - mine / its) for mine, its in middle[:-1])
         outcomes.append(
             Outcome(
                 variant["id"],
                 variant["expect"],
                 float(plan),
                 float(rival),
-                tuple(float(1.0 - mine / its) for mine, its in middle[:-1]),
-                bool(1.0 - plan / rival > scenario["expected"]["skill_above"]),
+                split_skills,
+                wins(
+                    float(1.0 - plan / rival),
+                    split_skills,
+                    expected["skill_above"],
+                    expected["margin_spreads"],
+                ),
                 {
                     "leaks_fitted": float(few or fitted),
                     "leaks_held_out": float(held.size),

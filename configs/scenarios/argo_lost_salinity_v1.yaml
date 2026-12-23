@@ -46,6 +46,9 @@ visible_to_solver: [salinity_regression_inputs]
 # interval, that has to hold a share of the readings between these two as well.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   worthwhile_gain: 0.05
   # Added after a review: over all draws together the gain turned with the seed, since a few
   # draws hold most of the error. So it has to be there in this share of the draws too.

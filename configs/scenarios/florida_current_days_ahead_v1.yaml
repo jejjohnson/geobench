@@ -37,6 +37,9 @@ visible_to_solver: [transport_as_it_arrives]
 # gain than this is a tie.
 expected:
   skill_above: 0.02
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 variants:
   - id: baseline

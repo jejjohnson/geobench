@@ -30,6 +30,9 @@ visible_to_solver: [rain_next_day_flags, day_temperature_range]
 # wet days; the third also needs its chance at both ends within this of what happened.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   end_gap_at_most: 0.05
 
 # Where the first run did not do what was predicted before it, the variant keeps that

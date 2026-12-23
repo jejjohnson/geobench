@@ -38,9 +38,12 @@ visible_to_solver: [plume_detections]
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 # A variant passes when its score, one minus the adjusted Rand index, beats the rival's
-# and the index is at least this.
+# by the margin below, and the index is at least this.
 expected:
   skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
   agreement_at_least: 0.8
   # a perfect grouping scores this, so that two of them are a tie
   least_score: 1.0e-9
@@ -68,7 +71,9 @@ variants:
     judged: crowded
     radius_from: crowded
     rival: the_one_radius
-    expect: pass
+    # It wins in total, by 2 %, but by less than the gain changes between the parts.
+    predicted: pass
+    expect: fail
     tests: strategy/density_clustering
   - id: radius_of_a_satellite
     label: "a radius of 1,000 m, which suits a satellite"

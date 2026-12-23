@@ -7,6 +7,15 @@ Each section is one sentence of the knowledge base, run on its scenario in `conf
 The tables on this page are written from the metrics files in `results/metrics/kb/` and `results/metrics/diagnostics/` by `pixi run results-tables`, and a test fails when they are stale. The prose around them is written by hand (see [the design](#design-bench-results)).
 :::
 
+(results-margin)=
+:::{important} A win needs a margin
+Since December 2026 a method that is scored on several held-out parts of a record (decades, years, stretches, areas) has to beat its rival by a margin: its gain, averaged over the parts, exceeds the gain's standard deviation between them.
+Before, any gain passed, and of two copies of one method one passes half the time that way ([the comparison of rules](#results-deciding-rule)).
+Eight passes became fails: two on the hottest day at Madrid, two on the depths an Argo float skipped, three on El Niño and the global temperature, and one on the Permian plumes. No error or skill changed.
+The Spanish station maps are the exception and keep the rule of any gain, because their parts are map squares that share stations, and in one of a few stations the ratio of two errors explodes.
+A variant judged only on something else, such as the extremes it invents, claims no win and needs no margin.
+:::
+
 ## 1. Estimating a methane flux
 
 The referee is a Gaussian plume from a source of 500 kg/h in a 3 m s⁻¹ wind.
@@ -370,12 +379,12 @@ The score is the CRPS (°C), which for a single number is the distance to it. A 
 <!-- table: madrid_hottest_day_v1 station -->
 | Variant | Score | Baseline | Skill | Decades won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| every earlier year, moving with global warming | 0.844 | 1.329 | +0.365 | 3 of 4 | pass | pass | the sentence |
-| the last fifteen years alone, moving with global warming | 1.110 | 1.329 | +0.165 | 2 of 4 | pass | fail | principle `sampling_adequacy` |
+| every earlier year, moving with global warming | 0.844 | 1.329 | +0.365 | 3 of 4 | fail | pass | the sentence |
+| the last fifteen years alone, moving with global warming | 1.110 | 1.329 | +0.165 | 2 of 4 | fail | fail | principle `sampling_adequacy` |
 <!-- end table -->
 
-- **Knowing the warming removes a third of the error**, and most of the gain is in the last two decades. In 1996–2005 it made the forecast worse.
-- **Fifteen recent years beat a century without warming**, against the prediction, and are worse than the century with it: the fitted slope runs from −4 to +7 °C per degree of global warming, against +0.5 to +3 on all the years.
+- **Knowing the warming removes a third of the error, and that is not yet a win.** Most of the gain is in the last two decades, and in 1996–2005 it made the forecast worse. The skill averages 0.25 over the decades and varies by 0.37 between them, so it is within [the margin](#results-margin). Four decades of one station cannot tell it from luck.
+- **Fifteen recent years beat a century without warming in total, but not decade by decade**: on average over the decades they lose to it. They are also worse than the century with it: the fitted slope runs from −4 to +7 °C per degree of global warming, against +0.5 to +3 on all the years.
 
 ### How often a later year reaches a level
 
@@ -725,9 +734,10 @@ None of these numbers changes an outcome above.
 
 What these diagnostics cannot say: the reference is itself an interpolated product, so 1 is as sharp as that product and not as the sea; the shift is one for the whole map, in cells of 28 by 22 km; and the bands take the box as periodic, so its edges add some error to each.
 
+(results-deciding-rule)=
 #### Which rule should decide
 
-Today a method passes when its squared error is below its rival's.
+Until this comparison a method passed when its squared error was below its rival's.
 We put that rule and five others to three tests: two copies of one method that differ only in their noise (how often does one pass?), pairs of made-up fronts of which one answer is better by construction, and the six variants above.
 The rules, their limits and how to choose were written down before any result (`configs/scores/deciding_rules_v1.yaml`).
 The margin asks that the gain, averaged over the years, exceeds its standard deviation between years; the guard, that the map is at most 10 % flatter than the rival's.
@@ -751,7 +761,7 @@ The margin asks that the gain, averaged over the years, exceeds its standard dev
 - **More scores did not help.** Asking for all three refuses more than a third of the better answers, and letting a method claim any one of them lets every copy win something.
 - **Two predictions about the rules were wrong.** The guard was expected to refuse a mildly blurred front against a sharp one in the wrong place, and did so only when it allowed 5 % in place of 10. Claiming any one score was expected to let three copies in four pass, and lets all of them.
 
-So the bench keeps one deciding score, with these numbers beside it. What is missing before a guard is added: a sentence that asks for the front, and a second record.
+So the bench keeps one deciding score, with these numbers beside it, and a win now needs [the margin](#results-margin). What is missing before a guard is added: a sentence that asks for the front, and a second record.
 
 ## 20. One Argo float: the depths it skipped and the salinity it lost
 
@@ -770,9 +780,9 @@ Every reading is the first one kept in turn, so nothing hangs on where the level
 <!-- table: argo_missing_depths_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| a spline, against straight lines | 0.009 | 0.009 | +0.028 | 3 of 4 | pass | pass | the sentence |
+| a spline, against straight lines | 0.009 | 0.009 | +0.028 | 3 of 4 | fail | pass | the sentence |
 | the same, judged on the extremes it invents | 0.009 | 0.009 | +0.028 | 3 of 4 | pass | fail | strategy `cubic_spline_interpolation` |
-| the upper 200 dbar, with the base of the mixed layer | 0.072 | 0.075 | +0.039 | 3 of 4 | pass | fail | strategy `cubic_spline_interpolation` |
+| the upper 200 dbar, with the base of the mixed layer | 0.072 | 0.075 | +0.039 | 3 of 4 | fail | fail | strategy `cubic_spline_interpolation` |
 | below 200 dbar | 0.002 | 0.002 | -0.015 | 1 of 4 | fail | pass | strategy `linear_interpolation` |
 | ten levels in place of sixty | 0.062 | 0.080 | +0.226 | 4 of 4 | pass | fail | principle `sampling_adequacy` |
 | the kept readings with an error of 0.1 °C | 0.017 | 0.015 | -0.122 | 0 of 4 | fail | fail | strategy `cubic_spline_interpolation` |
@@ -791,8 +801,8 @@ Every reading is the first one kept in turn, so nothing hangs on where the level
 | against a curve that never leaves its two readings | 0.093 | 0.093 | 0.4 % |
 <!-- end table -->
 
-- **The spline is hardly better than straight lines**: 3 % less squared error, in three of four stretches. Most of the error of both is in the upper 200 dbar, a tenth of the readings.
-- **The claim holds, and costs less than expected.** The spline does overshoot, by up to 0.7 °C, and in the upper 200 dbar it puts 4 % of the readings outside the two around them. Over the whole profile that is 0.4 %, and what it loses at a corner it wins back between the other levels near it.
+- **The spline is hardly better than straight lines**: 3 % less squared error, in three of four stretches, which is within [the margin](#results-margin) and so counts as a tie. Most of the error of both is in the upper 200 dbar, a tenth of the readings.
+- **The claim holds, and costs less than expected.** The spline does overshoot, by up to 0.7 °C, and in the upper 200 dbar it puts 4 % of the readings outside the two around them. Over the whole profile that is 0.4 %, and what it loses at a corner it wins back between the other levels near it. The gain in the upper 200 dbar, 4 %, is within the margin too.
 - **A curve that never leaves its two readings does as well**, and invents no extremes. Where an extreme would matter, as for the depth of a mixed layer, it is the safer choice.
 - **The spline earns its place when readings are few.** With ten levels in place of sixty it has 23 % less squared error than the lines, against the prediction: the thermocline is one long bend, and lines cut it.
 - **It passes on the noise of its readings.** With an error of 0.1 °C on the kept ones, straight lines are better in every stretch.
@@ -882,15 +892,15 @@ The first rival keeps every index where it is. The second lets each fade at its 
 ### What moves the global temperature
 
 The monthly temperature of 1970 to 2024 is fitted by least squares on a straight line in time and Niño 3.4 three months before.
-Each of five periods is estimated from the months outside it. The rival is the straight line alone, and for three variants the same fit on the scenario's own months, where the variant has to gain 2 % to pass.
+Each of five periods is estimated from the months outside it. The rival is the straight line alone, and for three variants the same fit on the scenario's own months, where the variant has to gain 2 %, and by [the margin](#results-margin), to pass.
 
 <!-- table: el_nino_and_global_temperature_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | warming and El Niño, against warming alone | 0.019 | 0.023 | +0.172 | 4 of 5 | pass | pass | the sentence |
-| El Niño of the same month | 0.021 | 0.023 | +0.088 | 4 of 5 | pass | pass | strategy `ordinary_least_squares` |
-| El Niño of a year before | 0.023 | 0.023 | +0.005 | 3 of 5 | pass | fail | strategy `ordinary_least_squares` |
-| the two and a half years of Pinatubo left out, against the same fit with them | 0.016 | 0.018 | +0.085 | 3 of 5 | pass | fail | strategy `ordinary_least_squares` |
+| El Niño of the same month | 0.021 | 0.023 | +0.088 | 4 of 5 | fail | pass | strategy `ordinary_least_squares` |
+| El Niño of a year before | 0.023 | 0.023 | +0.005 | 3 of 5 | fail | fail | strategy `ordinary_least_squares` |
+| the two and a half years of Pinatubo left out, against the same fit with them | 0.016 | 0.018 | +0.085 | 3 of 5 | fail | fail | strategy `ordinary_least_squares` |
 | one month read as -99.99, the file's sign for no value, against the fit without it | 0.077 | 0.019 | -2.969 | 0 of 5 | fail | fail | strategy `ordinary_least_squares` |
 | the months since 1950, against the same fit since 1970 | 0.030 | 0.019 | -0.545 | 1 of 5 | fail | fail | strategy `ordinary_least_squares` |
 | judged on its 90 % interval | 0.019 | 0.023 | +0.172 | 4 of 5 | pass | fail | strategy `ordinary_least_squares` |
@@ -911,8 +921,8 @@ Each of five periods is estimated from the months outside it. The rival is the s
 <!-- end table -->
 
 - **El Niño explains 17 % of the squared error the warming leaves**, in four of five periods: 0.085 °C for each degree of Niño 3.4, beside 0.18 °C a decade. The period it fails in is the nineties, with Pinatubo.
-- **The globe follows with a delay.** With Niño 3.4 of the same month the gain is half as large, and with that of a year before it is nothing.
-- **One eruption does pull the fit**, against the prediction. Without the two and a half years of Pinatubo the squared error elsewhere is 8 % smaller, and El Niño counts for a tenth more: the dust cooled the globe while Niño 3.4 was warm.
+- **The globe follows with a delay.** With Niño 3.4 of the same month the gain is half as large and within [the margin](#results-margin), and with that of a year before it is nothing.
+- **One eruption seems to pull the fit, but five periods cannot show it.** Without the two and a half years of Pinatubo the squared error elsewhere is 8 % smaller, and El Niño counts for a tenth more: the dust cooled the globe while Niño 3.4 was warm. The gain is 5 % on average and varies by 10 % between periods.
 - **One wrong month ruins it.** The month is in the last period, so the four fits for the other periods learn from it: one −99.99 among some 500 months makes the squared error over all periods four times as large. In those four the interval grows so wide that it holds every month, which looks like caution and is an error.
 - **The textbook interval looks right on average and is too sure in places.** It holds 86 % of the months, just inside the limits set before, against the prediction. In the worst period it holds 74 %. The misfits of two months in a row are alike (a correlation of 0.6), and the fit takes them as unrelated.
 - **One line cannot follow the warming since 1950**: it was slower before about 1970, and the squared error is half as large again.
@@ -942,7 +952,7 @@ The truth here is the authors' own name for the source of each plume, and it is 
 | one radius, against a grid | 0.036 | 0.105 | +0.657 | 4 of 4 | pass | pass | the sentence |
 | the same groups, judged where sources are crowded | 0.039 | 0.115 | +0.662 | 4 of 4 | pass | fail | strategy `density_clustering` |
 | the same groups, judged where they are sparse | 0.021 | 0.080 | +0.736 | 4 of 4 | pass | pass | strategy `density_clustering` |
-| crowded places with a radius of their own, against the one radius | 0.038 | 0.039 | +0.019 | 2 of 4 | pass | pass | strategy `density_clustering` |
+| crowded places with a radius of their own, against the one radius | 0.038 | 0.039 | +0.019 | 2 of 4 | fail | pass | strategy `density_clustering` |
 | a radius of 1,000 m, which suits a satellite | 0.371 | 0.105 | -2.538 | 0 of 4 | fail | fail | strategy `density_clustering` |
 | a source needs five plumes, and the others stay alone | 0.211 | 0.105 | -1.009 | 0 of 4 | fail | fail | strategy `density_clustering` |
 | the flights of 2020 and of 2021, with the radius of 2019 | 0.023 | 0.083 | +0.722 | 2 of 2 | pass | pass | the sentence |
@@ -962,7 +972,7 @@ The truth here is the authors' own name for the source of each plume, and it is 
 
 - **Linking by distance beats a grid**, in every quarter: of the sources seen more than once, it finds 92 % whole, and the grid 76 %. A grid cuts in two the sources on the edge of a cell, and joins neighbours in the middle of one.
 - **The radius carries over.** The 125 m chosen on 2019 does as well on the flights of 2020 and 2021.
-- **Crowded places are harder, but not by much**, against the prediction: 88 % of the sources whole, against 95 % in sparse ones. The claim that one radius cannot serve both was not confirmed. A radius chosen for crowded places alone is a tie, though it passes: the index gains 0.001, and fewer sources are found whole.
+- **Crowded places are harder, but not by much**, against the prediction: 88 % of the sources whole, against 95 % in sparse ones. The claim that one radius cannot serve both was not confirmed. A radius chosen for crowded places alone is a tie: the index gains 0.001, and fewer sources are found whole.
 - **A test on these names cannot settle that claim**, because one distance looks to be part of how they were made. It takes a truth from the ground, such as a map of the well pads.
 - **The radius belongs to the instrument.** At 1,000 m, which suits a satellite, the method does worse than the grid.
 - **Asking for five plumes loses most sources**, since two thirds of them were seen once.

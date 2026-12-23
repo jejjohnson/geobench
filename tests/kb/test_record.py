@@ -11,6 +11,7 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
@@ -157,3 +158,28 @@ def test_the_stack_sources_are_the_commits_the_pinned_geostack_holds():
     assert pinned
     for name, spec in pinned.items():
         assert spec["rev"] == held[spec["git"]], name
+
+
+def _judged_on_parts():
+    # the scenarios whose committed skill is also kept part by part, and their metrics
+    for path in sorted(SCENARIOS.glob("*.yaml")):
+        scenario = yaml.safe_load(path.read_text())
+        metrics = json.loads((METRICS / f"{path.stem}.json").read_text())
+        in_parts = any(".skill_split_" in name for name in metrics)
+        if in_parts and "skill_above" in scenario["expected"]:
+            yield pytest.param(scenario, metrics, id=path.stem)
+
+
+@pytest.mark.parametrize("scenario, metrics", _judged_on_parts())
+def test_a_committed_win_is_beyond_the_margin_its_scenario_states(scenario, metrics):
+    spreads = scenario["expected"]["margin_spreads"]
+    # The Spanish maps are the one exception, until their parts can be compared.
+    assert (spreads is None) == (scenario["record"] == "spanish_network")
+    for variant in scenario["variants"]:
+        # a variant judged only on its front or its overshoot claims no win
+        if spreads is None or {"judge_front", "judge_overshoot"} & set(variant):
+            continue
+        pattern = re.compile(re.escape(variant["id"]) + r"\.skill_split_\d+")
+        gains = [value for name, value in metrics.items() if pattern.fullmatch(name)]
+        if metrics[f"{variant['id']}.passed"]:
+            assert np.mean(gains) > spreads * np.std(gains, ddof=1), variant["id"]

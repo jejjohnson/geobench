@@ -34,6 +34,9 @@ visible_to_solver: [large_leaks]
 # likely than the rival does, on average, and a smaller gain is a tie.
 expected:
   skill_above: 0.02
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 variants:
   - id: baseline

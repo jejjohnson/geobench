@@ -11,7 +11,7 @@ It is written for people and for coding agents alike; the commands, step by step
 
 ## In short
 
-- **One claim, one dataset, one rival, one score.** A test that needs two of any of these is two tests. The one score decides; how the answer looks (where the front is, how sharp, at which scale it is wrong) is reported beside it and decides nothing.
+- **One claim, one dataset, one rival, one score.** A test that needs two of any of these is two tests. The one score decides, and a win needs [a margin](#toy-margin); how the answer looks (where the front is, how sharp, at which scale it is wrong) is reported beside it and decides nothing.
 - **Small on purpose:** under 50 MB of data, and under a minute on a laptop.
 - **Real data, never a simulated toy.** The knowledge base already has simulated results. What it lacks is what happens on a record someone measured.
 - **The prediction is written before the score is seen**, and a wrong one stays on the record.
@@ -28,7 +28,7 @@ It is written for people and for coding agents alike; the commands, step by step
 flowchart LR
   A["geoknowledge<br/>a claim about a method"] --> B["the test card<br/>rival, score, limits, prediction"]
   B --> C["geobench<br/>a scenario on a small real record"]
-  C --> D{"beats the rival<br/>on data held out?"}
+  C --> D{"beats the rival by a margin<br/>on data held out?"}
   D -->|yes| E["may move to a larger model"]
   D -->|no| F["stays here<br/>until we know why"]
   D -->|either way| G["the result, as evidence<br/>beside the claim"]
@@ -106,10 +106,26 @@ A sea surface temperature map with random pixels removed is an easy exercise, si
 
 | Outcome | For the method | For the knowledge base |
 | --- | --- | --- |
-| Beats the rival, and the broken variants fail | it may move to a larger problem | the claim gains a result on real data |
-| Ties with the rival | the rival is used, because it is cheaper, unless the method gives something the rival cannot (an interval, say) | the size of the difference is recorded |
+| Beats the rival by the margin, and the broken variants fail | it may move to a larger problem | the claim gains a result on real data |
+| Ties with the rival (a gain within the margin is a tie, and the variant fails) | the rival is used, because it is cheaper, unless the method gives something the rival cannot (an interval, say) | the size of the difference is recorded |
 | Loses | it does not move on until we know why | the failure is recorded beside the claim |
 | Wins for the wrong reason (a broken variant passes too) | nothing is decided, and the test is redesigned | nothing changes yet |
+
+(toy-margin)=
+### The margin a win needs
+
+With s₁, …, sₙ the skills on the n held-out parts (decades, years, stretches, areas), a win asks for two things: a skill above the scenario's limit over all the cases together, and
+
+$$
+\bar{s} > k \, \mathrm{sd}(s_1, \dots, s_n),
+$$
+
+with sd their sample standard deviation and k = 1 (`margin_spreads` under `expected:` in the scenario).
+Take a forecast of sea surface temperature that beats persistence by 11 % on average over four years. If the gain varies by 5 % from year to year it is a win; if it varies by 15 % it may be the luck of the years.
+Without the margin, one of two copies of the same method passes half the time; with it, 7 % of the time ([the comparison](#results-deciding-rule)).
+
+The margin needs a few parts that can be compared. Where they cannot, as for map squares that share stations, the scenario says `margin_spreads: null` and why, and any gain passes.
+It says nothing about a scenario whose skill is one number, with no parts.
 
 A number never rewrites a claim on its own: it is recorded beside it as evidence, and a person decides whether the claim changes (see [the design](#design-bench-results)).
 

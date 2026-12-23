@@ -60,6 +60,9 @@ visible_to_solver: [height_and_temperature_maps]
 # temperature of another day gained as much, so a gain under a tenth is none.
 expected:
   skill_above: 0.1
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
 
 variants:
   - id: baseline

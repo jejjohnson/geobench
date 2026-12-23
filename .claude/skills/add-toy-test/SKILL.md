@@ -27,7 +27,7 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 
 ## 4. Write the scenario before seeing a score
 
-- `realism: real_truth`, the `record`, the way of holding out with several splits, and `expected` with the card's pass limits.
+- `realism: real_truth`, the `record`, the way of holding out with several splits, and `expected` with the card's pass limits: `skill_above`, and `margin_spreads: 1.0`, the margin a win needs between the held-out parts.
 - `variants`: the method as the baseline variant, and at least one with a broken assumption and `expect: fail`.
 - Commit the file locally before the first run, so that the history shows what was predicted.
 - Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro).

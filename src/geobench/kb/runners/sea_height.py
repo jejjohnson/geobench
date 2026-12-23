@@ -153,7 +153,12 @@ def run_buoys(
         above = scenario["expected"]["skill_above"]
         outcomes.append(
             score_splits(
-                variant, squares, rival_squares, skill_above=above, extra=extra
+                variant,
+                squares,
+                rival_squares,
+                skill_above=above,
+                margin_spreads=scenario["expected"]["margin_spreads"],
+                extra=extra,
             )
         )
     return outcomes
@@ -295,6 +300,7 @@ def run_carried(
                 rival_errors,
                 passed=steep_enough or not judge_front,
                 skill_above=None if judge_front else limits["skill_above"],
+                margin_spreads=limits["margin_spreads"],
                 extra=extra,
             )
         )
@@ -426,6 +432,13 @@ def run_shared_patterns(
         }
         above = scenario["expected"]["skill_above"]
         outcomes.append(
-            score_splits(variant, errors, rival_errors, skill_above=above, extra=extra)
+            score_splits(
+                variant,
+                errors,
+                rival_errors,
+                skill_above=above,
+                margin_spreads=scenario["expected"]["margin_spreads"],
+                extra=extra,
+            )
         )
     return outcomes
