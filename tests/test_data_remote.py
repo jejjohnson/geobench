@@ -30,7 +30,7 @@ ENVIRONMENT = {
 def test_the_data_sits_in_its_own_folder(folder: str) -> None:
     environment = ENVIRONMENT | {"AZURE_STORAGE_FOLDER": folder}
     url = data_remote.remote_url(environment)
-    assert url == "azure://box/someone/personal/geobench"
+    assert url == "azure://box/someone/personal/geobench/dvc"
 
 
 @pytest.mark.parametrize("name", sorted(ENVIRONMENT))
@@ -52,6 +52,6 @@ def test_the_remote_stays_out_of_the_committed_config(
         monkeypatch.setenv(name, value)
     data_remote.write(tmp_path)
     local = (tmp_path / ".dvc" / "config.local").read_text()
-    assert "azure://box/someone/personal/geobench" in local
+    assert "azure://box/someone/personal/geobench/dvc" in local
     assert "sp=rwl" not in local
     assert "azure" not in (tmp_path / ".dvc" / "config").read_text()

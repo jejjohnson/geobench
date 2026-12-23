@@ -14,4 +14,6 @@ pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one repor
 pixi run data-pull --recursive reports                 # every report
 ```
 
+The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one). The data is kept as the archive published it; `gp-state-space-toys/check_dates.py` shows the fault.
+
 After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.

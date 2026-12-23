@@ -28,7 +28,7 @@ app = cyclopts.App()
 
 
 def remote_url(environment: Mapping[str, str]) -> str:
-    """The address of this repository's data, a ``geobench`` folder in the one named.
+    """The address of this repository's data, ``geobench/dvc`` in the folder named.
 
     Raises:
         ValueError: If a variable is missing or empty; the message names each one.
@@ -37,7 +37,7 @@ def remote_url(environment: Mapping[str, str]) -> str:
     if missing:
         raise ValueError(f"set {', '.join(missing)} to reach the data on Azure")
     container, folder = (environment[name].strip("/ ") for name in (CONTAINER, FOLDER))
-    return f"azure://{container}/{folder}/geobench"
+    return f"azure://{container}/{folder}/geobench/dvc"
 
 
 @app.default
