@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from geobench.figures.compact import save_compact_png
 from matplotlib.patches import PathPatch
 from matplotlib.path import Path as Outline
 from saved_fits import load, posterior_precision, projector
@@ -27,9 +28,6 @@ from scipy.sparse.linalg import splu
 
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from small_png import save  # noqa: E402
-
 OUT = HERE / "maps"
 nodes, weights = np.polynomial.hermite_e.hermegauss(30)
 weights = weights / weights.sum()
@@ -151,7 +149,7 @@ def stations(name, file, column, link, what, unit, cmap, size, chance=False):
     top = np.percentile(spread[land], 99.5)
     bar(fig, ax[2], picture(ax[2], spread, east, north, cut, cmap="Purples", vmin=0, vmax=top), unit, "max")
     errors(fig, ax[3], name, unit, "Whole 200 km squares hidden.", box, size, True, 1 if chance else None)
-    save(fig, OUT / f"{name}.png", dpi=130)
+    save_compact_png(fig, OUT / f"{name}.png", dpi=130)
     plt.close(fig)
 
 
@@ -181,7 +179,7 @@ def sources():
     top = np.nanpercentile(spread, 99.5)
     bar(fig, ax[2], picture(ax[2], spread, east, north, cmap="Purples", vmin=0, vmax=top), unit, "max")
     errors(fig, ax[3], "sources_poisson", "sources", "Whole 25 km squares hidden.", box, 22, False, 4)
-    save(fig, OUT / "sources_poisson.png", dpi=130)
+    save_compact_png(fig, OUT / "sources_poisson.png", dpi=130)
     plt.close(fig)
 
 
@@ -222,7 +220,7 @@ def sea():
     miss = fit["test_mean"] - hidden.sst_c.to_numpy()
     frame(ax[3], "Error at the readings that were hidden", f"Typical error (RMSE) {np.sqrt((miss**2).mean()):.2f} °C.", box)
     bar(fig, ax[3], mesh(ax[3], hidden, miss, cmap="RdBu_r", vmin=-3, vmax=3), "predicted minus observed, °C")
-    save(fig, OUT / "sst_gaussian.png", dpi=120)
+    save_compact_png(fig, OUT / "sst_gaussian.png", dpi=120)
     plt.close(fig)
 
 
@@ -247,7 +245,7 @@ def faults():
         bar(fig, a, picture(a, maps[n] - maps["good_only"], US["east_km"], US["north_km"], cut, cmap="RdBu_r", vmin=-5, vmax=5), "°C")
     for a in (ax[0], ax[2], ax[3]):
         a.scatter(failed["east_km"], failed["north_km"], s=90, facecolor="none", edgecolor="#0a7", lw=1.4, zorder=5)
-    save(fig, OUT / "faults_student.png", dpi=130)
+    save_compact_png(fig, OUT / "faults_student.png", dpi=130)
     plt.close(fig)
 
 
@@ -273,7 +271,7 @@ def doubtful(k=0):
         wrong = mesh(ax[1, c], check, miss, cmap="RdBu_r", vmin=-3, vmax=3)
     bar(fig, ax[0, 2], shown, "°C")
     bar(fig, ax[1, 2], wrong, "predicted minus observed, °C")
-    save(fig, OUT / "sst_student.png", dpi=110)
+    save_compact_png(fig, OUT / "sst_student.png", dpi=110)
     plt.close(fig)
 
 

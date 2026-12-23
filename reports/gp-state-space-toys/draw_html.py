@@ -4,7 +4,7 @@
     python draw_html.py [target ...]                            # reads series/ and fits/, writes html/
 
 The curves and bands are those of `draw_series.py`, over the whole series and not only the
-stretch shown there; the page is `../html_figure.html`.
+stretch shown there; the page is that of `geobench.figures.interactive`.
 """
 
 import sys
@@ -12,13 +12,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from geobench.figures.interactive import write_figure
 from draw_series import Z, decade_pieces, gaussian_band, hot_day_band, hottest_band, series
 from saved_fits import load, predict_latent
 
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from html_figure import write  # noqa: E402
 
 
 BAND = "90 % band"
@@ -50,7 +49,7 @@ def panel(title, under, unit, layers, **more):
 
 
 def save(name, title, note, panels, **settings):
-    write(HERE / f"html/{name}.html", title, note, kind="series", panels=panels, **settings)
+    write_figure(HERE / f"html/{name}.html", title, note, kind="series", panels=panels, **settings)
 
 
 def transport():

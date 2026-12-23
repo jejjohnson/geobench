@@ -3,7 +3,7 @@
     pixi run dvc repro reports/gp-precision-toys/dvc.yaml     # draws what is out of date
     python draw_html.py [target ...]                          # reads data/ and fits/, writes html/
 
-The predictions are those of `draw_maps.py`; the page is `../html_figure.html`.
+The predictions are those of `draw_maps.py`; the page is that of `geobench.figures.interactive`.
 """
 
 import sys
@@ -11,14 +11,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from geobench.figures.interactive import colour_scale, write_figure
 from draw_maps import US, gev_mean, pixels, same, sea_map, smooth_field, surface
 from saved_fits import load
 from scipy.ndimage import distance_transform_edt
 
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from html_figure import colours, rmse, write  # noqa: E402
 
 
 COUNTRY = dict(
@@ -42,12 +41,16 @@ def dots(table, values, name, labels, size=1.9):
     return dict(kind="dots", x=x, y=y, values=np.asarray(values, float), size=size, name=name, labels=labels)
 
 
+def rmse(miss):
+    return np.sqrt(np.mean(np.square(miss)))
+
+
 def panel(title, line, scale, *layers):
     return dict(title=title, line=line, scale=scale, layers=list(layers))
 
 
 def spread_scale(values, unit):
-    return colours("Purples", 0, np.nanpercentile(values, 99.5), unit, "max")
+    return colour_scale("Purples", 0, np.nanpercentile(values, 99.5), unit, "max")
 
 
 def stations(name, file, column, link, title, what, unit, cmap, note, chance=False):
@@ -61,12 +64,12 @@ def stations(name, file, column, link, title, what, unit, cmap, note, chance=Fal
     else:
         centre, spread = surface(fit, link, US["east_km"], US["north_km"])
     low, high = (0, 1) if chance else np.percentile(centre[land], [0.5, 99.5])
-    scale = colours(cmap, low, high, unit, "neither" if chance else "both")
+    scale = colour_scale(cmap, low, high, unit, "neither" if chance else "both")
     hidden = pd.read_csv(HERE / f"fits/{name}.blocks.predictions.csv.gz")
     miss = hidden["gp"] - hidden["observed"]
     reach = 1 if chance else np.percentile(np.abs(miss), 97)
     told = [f"observed {o:g}, predicted {p:.2f}" for o, p in zip(hidden["observed"], hidden["gp"])]
-    write(
+    write_figure(
         HERE / f"html/{name}.html", title, note, **COUNTRY,
         panels=[
             panel(f"Observed: {what}", f"{len(table):,} stations, one dot each.", scale,
@@ -76,7 +79,7 @@ def stations(name, file, column, link, title, what, unit, cmap, note, chance=Fal
             panel("How unsure the map is", "One standard deviation of the predicted value.", spread_scale(spread[land], unit),
                   field(on_land(spread), "standard deviation")),
             panel("Error where readings were hidden", f"Whole 200 km squares hidden. Typical error (RMSE) {rmse(miss):.2f}.",
-                  colours("RdBu_r", -reach, reach, f"predicted minus observed, {unit}", "neither" if chance else "both"),
+                  colour_scale("RdBu_r", -reach, reach, f"predicted minus observed, {unit}", "neither" if chance else "both"),
                   dots(hidden, miss, "error", told)),
         ],
     )
@@ -117,8 +120,8 @@ def faults():
     failed = table[table["failed"] == 1]
     ring = dict(kind="rings", x=failed["east_km"].to_numpy(), y=failed["north_km"].to_numpy(), name="failed a check",
                 labels=[f"{s} failed, read {v:g} °C" for s, v in zip(failed["station"], failed["high_c"])])
-    scale, gap = colours("inferno", -15, 28, "°C"), colours("RdBu_r", -5, 5, "°C")
-    write(
+    scale, gap = colour_scale("inferno", -15, 28, "°C"), colour_scale("RdBu_r", -5, 5, "°C")
+    write_figure(
         HERE / "html/faults_student.html", "High of 15 January 2017, with broken thermometers left in",
         "With Gaussian noise the broken thermometers leave spots on the map, and with Student-t noise they do not.", **COUNTRY,
         panels=[
@@ -153,8 +156,8 @@ def sea():
     centre, spread = surface(fit, same, east, north)
     lon, lat = degrees(east, north)
     miss = fit["test_mean"] - hidden.sst_c.to_numpy()
-    scale = colours("inferno", *np.percentile(table.sst_c, [0.5, 99.5]), "°C")
-    write(
+    scale = colour_scale("inferno", *np.percentile(table.sst_c, [0.5, 99.5]), "°C")
+    write_figure(
         HERE / "html/sst_gaussian.html", "Gulf Stream surface temperature on 25 May 2018, with a Gaussian likelihood",
         "The clouds of another day were laid over the clearest satellite pass, and the model filled them in.", **SEA,
         panels=[
@@ -164,7 +167,7 @@ def sea():
             panel("How unsure the map is", "One standard deviation of the temperature.", spread_scale(spread, "°C"),
                   field(spread, "standard deviation", lon, lat)),
             panel("Error at the readings that were hidden", f"Typical error (RMSE) {rmse(miss):.2f} °C.",
-                  colours("RdBu_r", -3, 3, "predicted minus observed, °C"), seen(hidden, miss, "error")),
+                  colour_scale("RdBu_r", -3, 3, "predicted minus observed, °C"), seen(hidden, miss, "error")),
         ],
     )
 
@@ -175,7 +178,7 @@ def doubtful(k=0):
     lon, lat = degrees(east, north)
     fits = {n: load(HERE / f"fits/sst_cloudy_{n}.blocks.{k}.npz") for n in ("gaussian", "student")}
     given, check = table.loc[fits["gaussian"]["train"]], table.loc[fits["gaussian"]["test"]]
-    scale = colours("inferno", *np.percentile(table.sst_c, [1, 99.5]), "°C")
+    scale = colour_scale("inferno", *np.percentile(table.sst_c, [1, 99.5]), "°C")
     above = [panel("What the models were given", f"{len(given):,} readings, many of them cloud.", scale, seen(given, given.sst_c, "observed"))]
     below = [panel("Good readings that were hidden", f"{len(check):,} readings to check against.", scale, seen(check, check.sst_c, "observed"))]
     for name, noise in (("gaussian", "Gaussian noise"), ("student", "Student-t noise")):
@@ -184,8 +187,8 @@ def doubtful(k=0):
         miss = fit["test_mean"] - check.sst_c.to_numpy()
         above.append(panel(f"Predicted with {noise}", "The mean of the field.", scale, field(centre, "predicted", lon, lat)))
         below.append(panel(f"Error with {noise}", f"At the hidden good readings. Typical error (RMSE) {rmse(miss):.2f} °C.",
-                           colours("RdBu_r", -3, 3, "predicted minus observed, °C"), seen(check, miss, "error")))
-    write(
+                           colour_scale("RdBu_r", -3, 3, "predicted minus observed, °C"), seen(check, miss, "error")))
+    write_figure(
         HERE / "html/sst_student.html", "Gulf Stream surface temperature on 14 April 2018, with cloudy pixels left in",
         "A case where the Student-t does not help: it can reject a lone bad reading, but not a whole cold patch of cloud.",
         **SEA | {"columns": 3}, panels=above + below,

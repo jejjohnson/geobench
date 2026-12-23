@@ -30,16 +30,15 @@ pixi run data-pull --recursive reports
 pixi run dvc repro reports/gp-precision-toys/dvc.yaml   # then: pixi run data-push reports/gp-precision-toys/dvc.yaml
 ```
 
-To build another figure on one of them, read its panels back as numpy arrays, or write a new one with the same two functions:
+To build another figure on one of them, read its panels back as numpy arrays, or write a new one with `write_figure`:
 
 ```python
-import sys; sys.path.insert(0, "reports")
-from html_figure import read, write
-figure = read("reports/gp-spectral-toys/html/sla_gaussian.html")
+from geobench.figures.interactive import read_figure
+figure = read_figure("reports/gp-spectral-toys/html/sla_gaussian.html")
 sea_level = figure["panels"][0]["layers"][0]["values"]   # (81, 311), cm, from 20°S to 20°N
 ```
 
-Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `html_figure.py` lists the layers a figure can have, and `html_figure.html` is the page they are drawn on.
+Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `src/geobench/figures/interactive.py` lists the layers a figure can have. It needs only NumPy to read, so another project can install geobench or copy that file and the page beside it.
 
 The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one). The data is kept as the archive published it; `gp-state-space-toys/check_dates.py` shows the fault.
 

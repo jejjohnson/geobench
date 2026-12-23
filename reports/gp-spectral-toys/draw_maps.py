@@ -15,14 +15,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from geobench.figures.compact import save_compact_png
 from matplotlib.collections import PolyCollection
 
 from saved_fits import load, predict_latent
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from small_png import save  # noqa: E402
-
 OUT = HERE / "maps"
 KM = 0.11119  # 1000 km in a degree
 points = np.load(HERE / "land.npz")["rings"]
@@ -125,7 +123,7 @@ def three(name, area, step, link, what, unit, cmap, seen, missed, how, factor=1.
     frame(ax[2], area, "Error where the data was hidden", missed.attrs["line"])
     reach = np.percentile(np.abs(missed.value), 97)
     bar(fig, ax[2], dots(ax[2], missed, missed.value, size=22, cmap="RdBu_r", vmin=-reach, vmax=reach), f"predicted − observed, {missed_unit or unit}")
-    save(fig, OUT / f"{name}.png", dpi=130)
+    save_compact_png(fig, OUT / f"{name}.png", dpi=130)
     plt.close(fig)
 
 
@@ -187,7 +185,7 @@ def bad_readings():
     frame(ax[2], area, "Gaussian minus Student-t", f"Rings: the {len(bad)} unchecked readings more than 60 cm from the middle value.")
     bar(fig, ax[2], smooth(ax[2], area, gap, step, cmap="RdBu_r", vmin=-reach, vmax=reach), "cm")
     ax[2].scatter(bad.longitude, bad.latitude, s=26, facecolor="none", edgecolor="#008080", lw=1.1, zorder=4)
-    save(fig, OUT / "raw_student.png", dpi=130)
+    save_compact_png(fig, OUT / "raw_student.png", dpi=130)
     plt.close(fig)
     print("bad", len(bad), "largest pull", np.nanmax(np.abs(gap)).round(1), "cm")
 

@@ -109,6 +109,7 @@ src/geobench/
     referees/        the truth: a Gaussian plume, random fields, linear systems
     observers/       what an instrument sees: a spectrometer, altimeter tracks, soundings
   scores/            what a saved forecast looks like, and rules for a verdict
+  figures/           light figures: HTML pages that hold their data, and small PNGs
   kb/                the knowledge base as the bench's first user
     knowledge.py     the only module that reads the knowledge base
     runners/         one per kind of sentence: run every variant, score it

@@ -18,13 +18,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from geobench.figures.compact import save_compact_png
 
 from saved_fits import load, predict_latent
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from small_png import save as small  # noqa: E402
-
 OUT = HERE / "figures"
 BLUE, ORANGE, AQUA, INK, GREY, RULE = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e4e4e4"
 plt.rcParams.update({
@@ -52,7 +50,7 @@ def dots(ax, x, y, hidden, seen_size=9):
 
 
 def save(fig, name):
-    small(fig, OUT / f"{name}.png", dpi=170, bbox_inches="tight")
+    save_compact_png(fig, OUT / f"{name}.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
 
 

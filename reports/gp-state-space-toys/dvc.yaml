@@ -7,7 +7,7 @@ stages:
       - fits
       - saved_fits.py
       - series
-      - ../small_png.py
+      - ../../src/geobench/figures/compact.py
     outs:
       - figures
   html:
@@ -18,8 +18,8 @@ stages:
       - fits
       - saved_fits.py
       - series
-      - ../html_figure.html
-      - ../html_figure.py
-      - ../small_png.py
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+      - ../../src/geobench/figures/compact.py
     outs:
       - html

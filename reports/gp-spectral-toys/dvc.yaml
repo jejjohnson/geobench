@@ -10,7 +10,7 @@ stages:
       - saved_fits.py
       - storms.csv
       - tracks.csv
-      - ../small_png.py
+      - ../../src/geobench/figures/compact.py
     outs:
       - maps
   html:
@@ -24,8 +24,8 @@ stages:
       - saved_fits.py
       - storms.csv
       - tracks.csv
-      - ../html_figure.html
-      - ../html_figure.py
-      - ../small_png.py
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+      - ../../src/geobench/figures/compact.py
     outs:
       - html

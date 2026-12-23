@@ -3,7 +3,7 @@
     pixi run dvc repro reports/gp-spectral-toys/dvc.yaml     # draws what is out of date
     python draw_html.py [target ...]                         # reads the tables and fits/, writes html/
 
-The predictions are those of `draw_maps.py`; the page is `../html_figure.html`.
+The predictions are those of `draw_maps.py`; the page is that of `geobench.figures.interactive`.
 """
 
 import sys
@@ -12,12 +12,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from geobench.figures.interactive import colour_scale, write_figure
 from draw_maps import KM, PACIFIC, RINGS, SARGASSO, STORMS, binned, blank_other_seas, held, same, surface
 
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from html_figure import colours, rmse, write  # noqa: E402
 
 
 def frame(area):
@@ -41,6 +40,10 @@ def dots(table, values, name, labels=None, size=3.4):
     return dict(kind="dots", x=x, y=y, values=np.asarray(values, float), size=size, name=name, labels=labels, edge=True)
 
 
+def rmse(miss):
+    return np.sqrt(np.mean(np.square(miss)))
+
+
 def panel(title, line, scale, *layers):
     return dict(title=title, line=line, scale=scale, layers=list(layers))
 
@@ -55,15 +58,15 @@ def three(name, area, step, link, title, note, unit, cmap, seen, hidden, how, li
     miss = hidden.gp - hidden.observed
     reach = np.percentile(np.abs(miss), 97)
     told = [f"observed {o:.{digits + 1}f}, predicted {p:.{digits + 1}f}" for o, p in zip(hidden.observed, hidden.gp)]
-    write(
+    write_figure(
         HERE / f"html/{name}.html", title, note, **frame(area),
         panels=[
-            panel("Prediction", f"Dots: {how}, same colours.", colours(cmap, low, high, unit, "both" if low else "max"),
+            panel("Prediction", f"Dots: {how}, same colours.", colour_scale(cmap, low, high, unit, "both" if low else "max"),
                   field(area, centre, "predicted"), dots(seen, seen.value, "observed")),
             panel("How unsure the map is", "One standard deviation of the predicted value.",
-                  colours("Purples", 0, np.nanpercentile(spread, 98), unit, "max"), field(area, spread, "standard deviation")),
+                  colour_scale("Purples", 0, np.nanpercentile(spread, 98), unit, "max"), field(area, spread, "standard deviation")),
             panel("Error where the data was hidden", f"{line} Typical error (RMSE) {rmse(miss):.{digits}f}.",
-                  colours("RdBu_r", -reach, reach, f"predicted minus observed, {missed_unit or unit}"), dots(hidden, miss, "error", told, 3.8)),
+                  colour_scale("RdBu_r", -reach, reach, f"predicted minus observed, {missed_unit or unit}"), dots(hidden, miss, "error", told, 3.8)),
         ],
     )
 
@@ -121,15 +124,15 @@ def bad_readings():
     bad = t[(t.raw_passes_checks == 0) & t.raw_cm.notna() & ((t.raw_cm - t.raw_cm.median()).abs() > 60)]
     ring = dict(kind="rings", x=bad.longitude.to_numpy(), y=bad.latitude.to_numpy(), name="bad reading", labels=[f"bad reading, {v:.0f} cm" for v in bad.raw_cm])
     reach, pull = np.nanpercentile(np.abs(b), 99.5), np.nanpercentile(np.abs(a - b), 99.5)
-    scale, line = colours("RdBu_r", -reach, reach, "cm"), "Sea level above normal, from single readings that no one has checked."
-    write(
+    scale, line = colour_scale("RdBu_r", -reach, reach, "cm"), "Sea level above normal, from single readings that no one has checked."
+    write_figure(
         HERE / "html/raw_student.html", "Sea level from unchecked readings: Gaussian or Student-t noise",
         "Single readings of the Jason-2 altimeter, 11 October to 9 December 2015, with the bad ones left in.", **frame(PACIFIC),
         panels=[
             panel("Gaussian: bends to the bad readings", line, scale, field(PACIFIC, a, "predicted")),
             panel("Student-t: ignores them", line, scale, field(PACIFIC, b, "predicted")),
             panel("Gaussian minus Student-t", f"Rings: the {len(bad)} unchecked readings more than 60 cm from the middle value.",
-                  colours("RdBu_r", -pull, pull, "cm"), field(PACIFIC, a - b, "difference"), ring),
+                  colour_scale("RdBu_r", -pull, pull, "cm"), field(PACIFIC, a - b, "difference"), ring),
         ],
     )
 
