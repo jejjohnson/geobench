@@ -21,6 +21,7 @@ import cyclopts
 import yaml
 from loguru import logger
 
+from geobench.worlds.observers.drifters import kept_fixes
 from geobench.worlds.observers.indices import kept_years
 from geobench.worlds.observers.plumes import kept_sheet
 from geobench.worlds.observers.station import kept_rows, kept_stations
@@ -68,6 +69,9 @@ def _file(file: dict) -> tuple[str, bytes]:
             parts = list(pool.map(_download, urls))
         content = b"".join(_kept(part, keep) for part in parts)
         name = "stations.csv"
+    elif "chunks" in keep:
+        # a store of many small files: the rows kept from the chunks named go into one
+        content = kept_fixes(_download, file["url"], **keep)
     elif "stations" in keep:
         content = kept_stations(_download(file["url"]), keep["stations"])
     else:
