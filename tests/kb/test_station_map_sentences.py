@@ -76,6 +76,76 @@ def test_a_network_is_read_as_the_mean_of_its_months(tmp_path):
     assert np.isnan(read.yearly_rain[1])
 
 
+def _row(date: str, value: int, flag: str = "", station: str = "S") -> list[str]:
+    return [station, date, "TMAX", str(value), "", flag, "E", ""]
+
+
+def _true_dates(folder, rows: list[list[str]]) -> list[list[str]]:
+    path = folder / "stations.csv"
+    path.write_text("".join(",".join(row) + "\n" for row in rows))
+    return list(station.rows_with_true_dates(path))
+
+
+def test_swapped_days_and_months_are_put_right(tmp_path):
+    # as in 2019: January to June hold days 1 to 6 alone, and 5 February is 2 May
+    halves = [
+        _row(f"2019{month:02d}{day:02d}", 10 * day + month, "I" if day == 3 else "")
+        for month in range(1, 7)
+        for day in range(1, 7)
+    ]
+    july = [_row("20190704", 300), _row("20190720", 310)]
+    fixed = _true_dates(tmp_path, halves + july)
+    assert len(fixed) == 38
+    # each reading was written as 10 · true month + true day
+    for row in fixed[:36]:
+        assert int(row[3]) == 10 * int(row[1][4:6]) + int(row[1][6:])
+        assert row[5] == ("I" if row[1][4:6] == "03" else "")
+    assert fixed[36:] == july
+
+
+def test_a_swapped_copy_of_a_reading_is_dropped(tmp_path):
+    # as in 2016: days 7 to 12 of January to June repeat July to December
+    true = [
+        _row(f"2016{m:02d}{d:02d}", m + d) for m in range(7, 13) for d in range(1, 31)
+    ]
+    copies = [
+        _row(f"2016{d:02d}{m:02d}", m + d) for m in range(7, 13) for d in range(1, 7)
+    ]
+    assert _true_dates(tmp_path, copies + true) == true
+
+
+@pytest.mark.parametrize("extra", ["20190313", None])
+def test_right_dates_are_left_alone(tmp_path, extra):
+    # one reading after day 12, or a month without any, and nothing is moved; nor is
+    # another station's year
+    months = range(1, 7) if extra else range(1, 6)
+    rows = [_row(f"2019{month:02d}02", month) for month in months]
+    rows += [_row(extra, 9)] if extra else []
+    other = [_row(f"2019{m:02d}03", m, station="T") for m in range(1, 7)]
+    fixed = _true_dates(tmp_path, rows + other)
+    assert fixed[: len(rows)] == rows
+    assert [row[1] for row in fixed[len(rows) :]][:2] == ["20190301", "20190302"]
+
+
+def test_a_network_is_read_with_its_true_dates(tmp_path):
+    # 2019 as it should be read: 10 °C in January, 11 °C in February and so on
+    rows = []
+    for day in range(365):
+        date = datetime.date(2019, 1, 1) + datetime.timedelta(days=day)
+        value = 90 + 10 * date.month
+        if date.month > 6:
+            rows.append(f"AAAAAAAAAAA,{date:%Y%m%d},TMAX,{value},,,E,")
+        elif date.day <= 6:
+            rows.append(f"AAAAAAAAAAA,{date:%Y%d%m},TMAX,{value},,,E,")
+    # with one flagged day, January's mean still has to be 10 °C
+    rows[1] = rows[1].replace(",,,E,", ",,I,E,")
+    readings, places = tmp_path / "stations.csv", tmp_path / "list.txt"
+    readings.write_text("\n".join(rows) + "\n")
+    places.write_text("AAAAAAAAAAA  40.0000   -3.0000  600.0    A\n")
+    read = station.read_network(readings, places, days_share=0.9, centre_latitude=40.0)
+    assert read.highest[0] == pytest.approx(np.mean(9.0 + np.arange(1, 13)))
+
+
 def test_a_station_with_too_few_highs_is_refused(tmp_path):
     readings, places = tmp_path / "stations.csv", tmp_path / "list.txt"
     readings.write_text("AAAAAAAAAAA,20100101,PRCP,20,,,E,\n")

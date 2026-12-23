@@ -536,6 +536,7 @@ What the numbers say:
 ## 18. A network of stations: Spain
 
 Three questions on one real record: the mean daytime high and the mean yearly rain of 2010 to 2019 at 149 stations of Spain (GHCN-Daily, [Menne et al. 2012](https://doi.org/10.7289/V5D21VHZ)); 145 of them have enough days of rain.
+In some dates of the record day and month are swapped: January to June 2019 at 69 stations, and copies of later days in January to June 2016 at one. The reader puts them right (`rows_with_true_dates`); before it did, no score below differed by more than 0.5 % and no outcome differed.
 The rung is `real_truth`: the truth is what the held-out stations read.
 
 Half the stations stand in Catalonia.
