@@ -7,8 +7,11 @@ dependencies = [
     "einx>=0.3",
     "jaxtyping>=0.2",
     "numpy>=1.26",
+    # saved maps (geobench.core.fields); xarray writes compressed files through netcdf4
+    "netcdf4>=1.6",
     "psutil>=5.9",
     "scipy>=1.11",
+    "xarray>=2024.1",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
     "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@902e6951f249beb9948d0277aa7160b53e079d36",
