@@ -462,6 +462,65 @@ def table(scenario: str, kind: str) -> str:
             for v in variants
         ]
         return _table(header, rows)
+    if kind == "groups":
+        # how far the groups agree with the authors' sources, on pairs and one by one
+        header = [
+            "Variant",
+            "Agreement",
+            "The rival's",
+            "Sources found whole",
+            "By the rival",
+            "Radius (m)",
+        ]
+        rows = []
+        for v in variants:
+            low, high = (
+                metrics[f"{v['id']}.{n}"] for n in ("radius_min", "radius_max")
+            )
+            rows.append(
+                [
+                    v["label"],
+                    f"{metrics[f'{v["id"]}.agreement']:.2f}",
+                    f"{metrics[f'{v["id"]}.rival_agreement']:.2f}",
+                    _percent(metrics[f"{v['id']}.sources_whole"]),
+                    _percent(metrics[f"{v['id']}.rival_sources_whole"]),
+                    f"{low:.0f}" if low == high else f"{low:.0f} to {high:.0f}",
+                ]
+            )
+        return _table(header, rows)
+    if kind == "sizes":
+        # what each fit says of the largest leaks, and whether it was a maximum at all
+        header = [
+            "Variant",
+            "Leaks fitted",
+            "Leaks judged",
+            "Shape",
+            f"Expected above {entry['very_large_kg_per_h']:,} kg/h",
+            "By the rival",
+            "Found",
+            "Fits with no maximum",
+            "Of the rival's",
+            "Fits that rule a leak out",
+        ]
+        shares = (
+            "share_very_large",
+            "rival_share_very_large",
+            "found_very_large",
+            "no_maximum",
+            "rival_no_maximum",
+            "rules_a_leak_out",
+        )
+        rows = [
+            [
+                v["label"],
+                f"{metrics[f'{v["id"]}.leaks_fitted']:.0f}",
+                f"{metrics[f'{v["id"]}.leaks_held_out']:.0f}",
+                f"{metrics[f'{v["id"]}.shape']:.2f}",
+                *(_percent(metrics[f"{v['id']}.{n}"]) for n in shares),
+            ]
+            for v in variants
+        ]
+        return _table(header, rows)
     if kind in ("levels", "salinity"):
         # the same scores as a root mean square, and what else the test looks at
         if kind == "levels":

@@ -30,7 +30,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | [Small SST box](https://registry.opendata.aws/noaa-cdr-oceanic/) | Daily sea surface temperature in the Gulf Stream, 33–43°N, 55–65°W, 40 × 40 cells | 23 MB: eight years, and two of cloud masks | NOAA OISST and NASA MODIS, cut out by NOAA CoastWatch, no account | Already a gap-free map made by interpolation. It is a stand-in for the real ocean, and smoother than it. |
 | [Small SSH and SST box, with drifters](https://data.marine.copernicus.eu/) | The same box with sea surface height added, and the drifting buoys that crossed it | about 1.2 MB a year per variable, by arithmetic | Copernicus Marine, free account; geotoolz has a reader. Drifters from NOAA, no account | The height map is interpolated too, and its long-term mean was built with drifters. Score the changes, not the mean. **Not opened yet.** |
 | [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles of about 1,000 levels: 131 have a full temperature, and 83 of those a good salinity, whose sensor drifted later. The readings are averages over 2 dbar. |
-| [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
+| [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. The source names look to rest on a distance of 150 m, so they are no independent truth. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
 
 ## The tests
 
@@ -94,8 +94,8 @@ The claim is shortened from the entry of the knowledge base that is named beside
 
 | Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **20. How big are the leaks?** (`maximum_likelihood`) | For a heavy-tailed family the best fit may not exist. | Fit the sizes of the 2019 sources with a heavy-tailed distribution. | a lognormal | log score | the 2020–21 Permian flights | Methane 18 | to do |
-| **21. Which plumes are the same leak?** (`density_clustering`) | One radius serves the whole set, so groups of different density cannot both be found. | Group the 3,067 plumes by position alone, then compare with the authors' own source names. | round each position to a fixed grid cell | adjusted Rand index against the source names | the eastern half of the basin, after tuning the radius on the western half | Methane 11 | to do |
+| **20. How big are the leaks?** (`maximum_likelihood`) | For a heavy-tailed family the best fit may not exist. | Fit the sizes of the 2019 sources with a heavy-tailed distribution. | a lognormal | log score | three campaigns of 2020 and 2021 | Methane 18 | run |
+| **21. Which plumes are the same leak?** (`density_clustering`) | One radius serves the whole set, so groups of different density cannot both be found. | Group the 3,067 plumes by position alone, then compare with the authors' own source names. | round each position to a fixed grid cell | adjusted Rand index against the source names | four parts of the basin in turn, the radius tuned on the others | Methane 11 | run |
 
 ## What these cannot test yet
 

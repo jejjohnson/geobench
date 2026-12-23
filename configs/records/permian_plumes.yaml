@@ -1,0 +1,24 @@
+# The methane plumes that two airborne imaging spectrometers saw over the Permian Basin:
+# 31 days of September to November 2019 (Cusworth et al. 2021, Environmental Science &
+# Technology Letters 8, 567-573, https://doi.org/10.1021/acs.estlett.1c00173), and the
+# part of the 2020 and 2021 surveys of the United States that lies over the same basin.
+# https://doi.org/10.5281/zenodo.5610307 and https://doi.org/10.5281/zenodo.5606120, both
+# CC BY 4.0. The files ask whoever uses them in research to contact the authors and to
+# consider coauthorship.
+# Each is an Excel file: scripts/fetch_record.py keeps the rows inside `box` of the named
+# sheet as text, in the environment `records`, and refuses them when their sha256 differs.
+id: permian_plumes
+files:
+  - url: https://zenodo.org/api/records/5610307/files/permian_2019_plume_list.xls/content
+    name: flights_2019.csv
+    keep: &plumes
+      sheet: permian_2019_plumes
+      columns: [source_id, candidate_id, plume_lat, plume_lon, date, qplume, sigma_qplume]
+      box: {plume_lat: [30.5, 34.5], plume_lon: [-105.2, -101.0]}
+    sha256: f779975c44405be6cb734eb5f1db3127c9d158c92fd0fbbea08ab5c317ecafa1
+  - url: https://zenodo.org/api/records/5606120/files/carbonmapper_ch4_plumelist_2020_2021.xls/content
+    name: flights_2020_2021.csv
+    keep:
+      <<: *plumes
+      sheet: carbonmapper_ch4_plumelist_2020
+    sha256: a7e5c35189154e8031d291c326189397ab1525206fcf62c80e1479e203c5aa97

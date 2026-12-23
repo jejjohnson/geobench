@@ -36,6 +36,7 @@ from geobench.kb.runners import (
     model_run,
     next_day,
     plume_detection,
+    plume_tables,
     sea_temperature,
     series_gaps,
     station_maps,
@@ -44,6 +45,7 @@ from geobench.worlds.observers.argo import Profile, read_float
 from geobench.worlds.observers.cable import read_cable_transport
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
+from geobench.worlds.observers.plumes import PlumeTable, read_plumes
 from geobench.worlds.observers.station import (
     StationNetwork,
     StationRecord,
@@ -290,6 +292,21 @@ def _run_climate_response(knowledge_base: dict, scenario: dict) -> list:
     return climate_indices.run_index_response(knowledge_base, scenario, record)
 
 
+def _plumes(scenario: dict) -> tuple[PlumeTable, PlumeTable]:
+    folder = RECORDS / scenario["record"]
+    names = ("flights_2019.csv", "flights_2020_2021.csv")
+    first, later = (read_plumes(folder / name) for name in names)
+    return first, later
+
+
+def _run_plume_grouping(knowledge_base: dict, scenario: dict) -> list:
+    return plume_tables.run_grouping(knowledge_base, scenario, *_plumes(scenario))
+
+
+def _run_plume_sizes(knowledge_base: dict, scenario: dict) -> list:
+    return plume_tables.run_sizes(knowledge_base, scenario, *_plumes(scenario))
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -320,9 +337,11 @@ RUNNERS = {
     "float_salinity": _run_float_salinity,
     "climate_forecast": _run_climate_forecast,
     "climate_response": _run_climate_response,
+    "plume_grouping": _run_plume_grouping,
+    "plume_sizes": _run_plume_sizes,
 }
 # The runners on a real record that share one outcome, by the start of their names.
-STATION_RUNNERS = ("station_", "network_", "sea_", "float_", "climate_")
+STATION_RUNNERS = ("station_", "network_", "sea_", "float_", "climate_", "plume_")
 # The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
     "station_interval": "split_conformal_interval",
@@ -338,6 +357,8 @@ STATION_STRATEGIES = {
     "float_salinity": "gaussian_process_regression",
     "climate_forecast": "linear_inverse_model",
     "climate_response": "ordinary_least_squares",
+    "plume_grouping": "density_clustering",
+    "plume_sizes": "maximum_likelihood",
 }
 MEASURES = {
     "methane": _measure_methane,
@@ -354,7 +375,7 @@ MEASURES = {
 def _station_skills(entry: dict, outcomes: list) -> dict[str, float]:
     metrics = {}
     for variant, outcome in zip(entry["variants"], outcomes, strict=True):
-        if variant.get("rival") in ("process", "the_plan"):
+        if variant.get("rival") in ("process", "the_plan", "the_one_radius"):
             # the plan against itself, which says nothing of the strategy's skill
             continue
         strategy = variant.get("strategy") or STATION_STRATEGIES[entry["runner"]]

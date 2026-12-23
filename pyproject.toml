@@ -11,7 +11,7 @@ dependencies = [
     "scipy>=1.11",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
-    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@7d82cd023f65f51bb228c715ca48b62856d7a11b",
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@da28655e44844c4898334ab0c39a109656989fb6",
 ]
 
 [build-system]
@@ -207,6 +207,11 @@ dask = ">=2024.1"
 numpyro = ">=0.15"
 optax = ">=0.2"
 
+# Reads the plume tables, which are published as Excel files: only the stage that
+# downloads them needs it, so the packages the cost batches run on stay as they are.
+[tool.pixi.feature.records.dependencies]
+xlrd = ">=2.0"
+
 # The README overview figure is rendered from HTML by a headless Chromium.
 [tool.pixi.feature.figures.dependencies]
 playwright = "*"
@@ -253,6 +258,7 @@ geostack = { features = ["dev", "geostack"], solve-group = "geostack" }
 libraries = { features = ["dev", "libraries"], solve-group = "libraries" }
 # its own solve, so that Playwright moves no package of the default environment
 figures = { features = ["figures"], solve-group = "figures" }
+records = { features = ["records"], solve-group = "default" }
 
 # --- Developer loop ----------------------------------------------------------
 

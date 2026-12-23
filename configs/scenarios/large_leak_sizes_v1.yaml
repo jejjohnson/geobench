@@ -1,0 +1,87 @@
+# The toy model path on the Permian flights: how big the large leaks are, from a
+# heavy-tailed distribution and from a lognormal. The limits below were written before any
+# score was seen.
+id: large_leak_sizes_v1
+layer: domain
+part: scenario
+runner: plume_sizes
+sentence: how_big_are_the_large_leaks
+card: atm.ch4.inventory
+parse: fit_the_tail
+realism: real_truth
+summary: The sizes of the large methane leaks of the Permian Basin in autumn 2019, fitted by a generalised Pareto distribution and by a lognormal, and read on three later campaigns.
+
+# The real record, from configs/records/permian_plumes.yaml.
+record: permian_plumes
+
+# Three splits: every fit is on the flights of 2019, and is judged on each later campaign.
+later_campaigns: ["2020-07", "2021-07", "2021-08"]
+
+# Each source counts once a season, with its rate the first time it was seen then. Below the threshold a
+# leak is often missed: 600 kg/h is what the 2019 flights are complete above, as another
+# survey of the basin found (Kunkel et al. 2023, https://doi.org/10.1021/acs.est.3c00229).
+threshold_kg_per_h: 600
+# The share of the large leaks that are larger than this is compared as well.
+very_large_kg_per_h: 1800
+# For the variant that draws a few leaks.
+seed: 0
+draws: 200
+
+visible_to_solver: [large_leaks]
+
+# The score is exp(−mean log p) of the leaks held out, in kg/h: how wide a range of sizes
+# the fit spreads its bet over. A skill of 0.02 says that the plan makes each leak 2 % more
+# likely than the rival does, on average, and a smaller gain is a tie.
+expected:
+  skill_above: 0.02
+
+variants:
+  - id: baseline
+    label: "leaks above 600 kg/h, against a lognormal cut off there"
+    # a tie, so a fail
+    expect: fail
+    tests: sentence/how_big_are_the_large_leaks
+  - id: against_a_light_tail
+    label: "the same, against an exponential"
+    rival: exponential
+    expect: pass
+    tests: strategy/maximum_likelihood
+  - id: every_size
+    label: "leaks of every size, against a lognormal"
+    threshold_kg_per_h: 0
+    expect: fail
+    tests: strategy/maximum_likelihood
+  - id: higher_threshold
+    label: "leaks above 1,000 kg/h"
+    threshold_kg_per_h: 1000
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: mean_of_each_source
+    label: "the mean rate of each source in place of its first"
+    size: mean
+    expect: fail
+    tests: strategy/maximum_likelihood
+  - id: same_aircraft
+    label: "only the plumes of the aircraft that flew later"
+    aircraft: GAO
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: same_season
+    label: "judged on 2019 itself, a third of the basin at a time"
+    held_out: parts_of_the_basin
+    # four at the first run, with the same verdict; three as the campaigns are three
+    parts: 3
+    expect: fail
+    tests: sentence/how_big_are_the_large_leaks
+  - id: ten_leaks
+    label: "fitted to ten of the leaks, the middle of 200 draws"
+    leaks: 10
+    # some of these fits should have no maximum at all
+    expect: fail
+    tests: principle/sampling_adequacy
+  - id: twenty_leaks
+    label: "fitted to twenty of the leaks, the middle of 200 draws"
+    leaks: 20
+    added_later: true
+    expect: fail
+    tests: principle/sampling_adequacy
