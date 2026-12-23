@@ -118,6 +118,8 @@ def test_a_day_counts_only_with_a_fix_at_both_ends(tmp_path):
     fixes = [(7, i, 36.0 + 0.1 * i, i < 3) for i in range(8)]
     # another starts where the first stopped
     fixes += [(9, i, 40.0, True) for i in range(5)]
+    # a third misses a fix in the middle of its day, which changes neither end
+    fixes += [(11, i, 38.0, True) for i in (0, 1, 3, 4)]
     lines = ["buoy,seconds,latitude,longitude,drogued"]
     lines += [
         f"{b},{MIDNIGHT + 21600 * i},{y},{-60.0},{int(d)}" for b, i, y, d in fixes
@@ -125,14 +127,14 @@ def test_a_day_counts_only_with_a_fix_at_both_ends(tmp_path):
     path = tmp_path / "drifters.csv"
     path.write_text("\n".join(lines))
     day = drifters.read_drift(path, 24)
-    assert day.buoys.tolist() == [7, 9]
-    assert day.dates.tolist() == [START, START]
-    assert day.latitudes.tolist() == pytest.approx([36.2, 40.0])
+    assert day.buoys.tolist() == [7, 9, 11]
+    assert day.dates.tolist() == [START, START, START]
+    assert day.latitudes.tolist() == pytest.approx([36.2, 40.0, 38.0])
     # 0.4° of latitude are 44.48 km
     np.testing.assert_allclose(day.currents[0], [0.0, 44478.0 / 86400.0], rtol=1e-3)
     # the drogue has to be on at both ends
-    assert day.drogued.tolist() == [False, True]
-    assert drifters.read_drift(path, 6).dates.size == 7 + 4
+    assert day.drogued.tolist() == [False, True, True]
+    assert drifters.read_drift(path, 6).dates.size == 7 + 4 + 2
 
 
 # --- the steps ---

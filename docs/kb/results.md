@@ -1021,28 +1021,28 @@ The truth is the distance each of 69 buoys made good in a day. The rival is the 
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | the day's height, against the mean current of the place | 0.120 | 0.212 | +0.433 | 8 of 8 | pass | pass | the sentence |
-| only buoys that still have their drogue | 0.124 | 0.227 | +0.453 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
-| only buoys that lost it, which the wind pushes | 0.118 | 0.204 | +0.421 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| only buoys that still have their drogue | 0.125 | 0.228 | +0.453 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| only buoys that lost it, which the wind pushes | 0.118 | 0.204 | +0.422 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
 | the buoys' current over six hours, tides and all | 0.153 | 0.266 | +0.425 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
-| the tenth of the days when the buoy was fastest | 0.353 | 1.000 | +0.647 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
-| the tenth of the days when the height says the current is fastest | 0.366 | 0.766 | +0.523 | 8 of 8 | pass | added later | strategy `f_plane_geostrophy` |
-| the height of ten days before | 0.305 | 0.213 | -0.434 | 0 of 8 | fail | fail | principle `reference_forecast` |
-| the height of thirty days before | 0.426 | 0.215 | -0.980 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the tenth of the days when the buoy was fastest | 0.354 | 1.003 | +0.647 | 8 of 8 | pass | pass | strategy `f_plane_geostrophy` |
+| the tenth of the days when the height says the current is fastest | 0.368 | 0.769 | +0.522 | 8 of 8 | pass | added later | strategy `f_plane_geostrophy` |
+| the height of ten days before | 0.305 | 0.213 | -0.432 | 0 of 8 | fail | fail | principle `reference_forecast` |
+| the height of thirty days before | 0.426 | 0.216 | -0.977 | 0 of 8 | fail | fail | principle `reference_forecast` |
 | the day's height alone, with no mean current | 0.145 | 0.212 | +0.317 | 8 of 8 | pass | pass | the sentence |
 <!-- end table -->
 
 <!-- table: currents_seen_by_buoys_v1 buoys -->
 | Variant | Cases | Buoys | Typical error (m/s) | The mean current's | Correlation | Buoy per unit of height's current |
 | --- | --- | --- | --- | --- | --- | --- |
-| the day's height, against the mean current of the place | 5,745 | 69 | 0.35 | 0.46 | 0.70 | 0.74 |
-| only buoys that still have their drogue | 1,973 | 32 | 0.35 | 0.48 | 0.73 | 0.72 |
-| only buoys that lost it, which the wind pushes | 3,772 | 49 | 0.34 | 0.45 | 0.69 | 0.75 |
+| the day's height, against the mean current of the place | 5,754 | 69 | 0.35 | 0.46 | 0.70 | 0.74 |
+| only buoys that still have their drogue | 1,977 | 32 | 0.35 | 0.48 | 0.73 | 0.72 |
+| only buoys that lost it, which the wind pushes | 3,777 | 49 | 0.34 | 0.45 | 0.69 | 0.75 |
 | the buoys' current over six hours, tides and all | 23,731 | 70 | 0.39 | 0.52 | 0.68 | 0.79 |
-| the tenth of the days when the buoy was fastest | 575 | 59 | 0.59 | 1.00 | 0.79 | 1.00 |
-| the tenth of the days when the height says the current is fastest | 575 | 58 | 0.60 | 0.88 | 0.77 | 0.72 |
-| the height of ten days before | 5,686 | 68 | 0.55 | 0.46 | 0.31 | 0.30 |
-| the height of thirty days before | 5,560 | 68 | 0.65 | 0.46 | 0.07 | 0.07 |
-| the day's height alone, with no mean current | 5,745 | 69 | 0.38 | 0.46 | 0.70 | 0.74 |
+| the tenth of the days when the buoy was fastest | 576 | 59 | 0.59 | 1.00 | 0.79 | 1.00 |
+| the tenth of the days when the height says the current is fastest | 576 | 58 | 0.61 | 0.88 | 0.77 | 0.72 |
+| the height of ten days before | 5,695 | 68 | 0.55 | 0.46 | 0.31 | 0.30 |
+| the height of thirty days before | 5,569 | 68 | 0.65 | 0.46 | 0.07 | 0.07 |
+| the day's height alone, with no mean current | 5,754 | 69 | 0.38 | 0.46 | 0.70 | 0.74 |
 <!-- end table -->
 
 - **The claim holds up well: the day's height takes 43 % off the squared error**, in all eight seasons. A typical error falls from 0.46 to 0.35 m/s.

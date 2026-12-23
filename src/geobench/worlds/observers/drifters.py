@@ -147,15 +147,14 @@ def read_drift(path: str | Path, hours: int) -> Drift:
     longitudes = np.array([float(row["longitude"]) for row in rows])
     drogued = np.array([row["drogued"] == "1" for row in rows])
     length = hours * 3600
-    steps = hours // 6
-    first = np.arange(max(seconds.size - steps, 0))
-    last = first + steps
-    first = first[
-        (buoys[first] == buoys[last])
-        & (seconds[last] - seconds[first] == length)
-        & (seconds[first] % length == 0)
+    # by time and not by row, since a fix between the two ends may be missing
+    at = {fix: row for row, fix in enumerate(zip(buoys, seconds, strict=True))}
+    pairs = [
+        (row, at[buoy, start + length])
+        for (buoy, start), row in at.items()
+        if start % length == 0 and (buoy, start + length) in at
     ]
-    last = first + steps
+    first, last = np.array(pairs, int).reshape(-1, 2).T
     middle = 0.5 * (latitudes[first] + latitudes[last])
     # kilometres made good, eastward and northward
     made_good = flat_map(
