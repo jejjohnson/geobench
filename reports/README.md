@@ -11,6 +11,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-fully-bayesian/` | The figures of the four GP tutorial pages, and fits that average over the kernel's settings |
 | `gp-four-forms/` | The introduction to the GP tutorials: one ring of sea level in all four forms |
 | `gp-three-approximations/` | The opening of Part II of the GP tutorials: one box of sea level, exactly and approximated in three ways |
+| `gp-every-unknown/` | The opening of Part III of the GP tutorials: the temperature under the winter ice, with the mean, the settings, the places and the noise unknown |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

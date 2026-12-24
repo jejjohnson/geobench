@@ -1,0 +1,179 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: data/floor.csv
+      hash: md5
+      md5: 53aea21b046a430925efbe0f7d20ce8a
+      size: 258608
+    - path: fit.py
+      hash: md5
+      md5: d0743cb5e7df87cffb87741aee324c9c
+      size: 8010
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    outs:
+    - path: fits/drift.csv
+      hash: md5
+      md5: 065881308a0a56e053dbad1a5a38d1aa
+      size: 185
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+  ridge:
+    cmd: python ridge.py
+    deps:
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    - path: ridge.py
+      hash: md5
+      md5: da77cf915cd48292adfe2a535cfde41c
+      size: 1076
+    outs:
+    - path: fits/ridge.npz
+      hash: md5
+      md5: e5741f39d4e5553c8da54d45324981d5
+      size: 21596
+  gaps:
+    cmd: python gaps.py
+    deps:
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: gaps.py
+      hash: md5
+      md5: 0fae414251b6fad7b5283151946aa75d
+      size: 5047
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    outs:
+    - path: fits/gaps.csv
+      hash: md5
+      md5: aac06d7f20e23c972d0a0ee532adbb3a
+      size: 10335
+    - path: fits/when.csv
+      hash: md5
+      md5: 2a020375624d6e337e34a633fd639391
+      size: 11018
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: hide.py
+      hash: md5
+      md5: b2b7fdd20fba3f73afcc5e4d70bd7bbb
+      size: 2680
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: d75206467ede3427fc5ef662aa232e12
+      size: 1991
+  left_out:
+    cmd: python left_out.py
+    deps:
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: fit.py
+      hash: md5
+      md5: d0743cb5e7df87cffb87741aee324c9c
+      size: 8010
+    - path: left_out.py
+      hash: md5
+      md5: 0a380966c81eb289830982ebd5597380
+      size: 2420
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    outs:
+    - path: fits/left_out.csv
+      hash: md5
+      md5: e2ad887cb54c046c4411b55255250c16
+      size: 16841
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: data/floor.csv
+      hash: md5
+      md5: 53aea21b046a430925efbe0f7d20ce8a
+      size: 258608
+    - path: draw.py
+      hash: md5
+      md5: 9ed31ca9111a0f70ef1cb91bc2076da0
+      size: 7162
+    - path: fits/gaps.csv
+      hash: md5
+      md5: aac06d7f20e23c972d0a0ee532adbb3a
+      size: 10335
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+    - path: fits/ridge.npz
+      hash: md5
+      md5: e5741f39d4e5553c8da54d45324981d5
+      size: 21596
+    - path: fits/when.csv
+      hash: md5
+      md5: 2a020375624d6e337e34a633fd639391
+      size: 11018
+    - path: model.py
+      hash: md5
+      md5: a4f02d3ad7cec78511318233d5417f11
+      size: 10461
+    - path: unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    outs:
+    - path: html
+      hash: md5
+      md5: 8d066e9bc71aaab55bc9afde25c9e605.dir
+      size: 4142591
+      nfiles: 10

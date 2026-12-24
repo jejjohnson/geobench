@@ -1,0 +1,64 @@
+# The figures of the page on every unknown: `pixi run dvc repro reports/gp-every-unknown/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/floats.csv
+      - data/floor.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/drift.csv
+      - fits/maps.npz
+  ridge:
+    cmd: python ridge.py
+    deps:
+      - data/floats.csv
+      - fits/maps.npz
+      - model.py
+      - ridge.py
+    outs:
+      - fits/ridge.npz
+  gaps:
+    cmd: python gaps.py
+    deps:
+      - data/floats.csv
+      - gaps.py
+      - model.py
+    outs:
+      - fits/gaps.csv
+      - fits/when.csv
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/floats.csv
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+  left_out:
+    cmd: python left_out.py
+    deps:
+      - data/floats.csv
+      - fit.py
+      - left_out.py
+      - model.py
+    outs:
+      - fits/left_out.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/floats.csv
+      - data/floor.csv
+      - draw.py
+      - fits/gaps.csv
+      - fits/maps.npz
+      - fits/ridge.npz
+      - fits/when.csv
+      - model.py
+      - unknowns.js
+    outs:
+      - html
