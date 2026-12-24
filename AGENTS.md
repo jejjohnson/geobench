@@ -13,7 +13,7 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 | `src/geobench/core/` | What a run writes (`record`), what a call costs (`timing`) and whether a run fits a budget (`budget`), whatever the bench measures |
 | `src/geobench/worlds/` | The truth of a scenario (`referees/`) and what an instrument sees of it (`observers/`) |
 | `src/geobench/scores/` | What a saved forecast looked like (`fronts`) and which rule turns scores into a verdict (`rules`) |
-| `src/geobench/figures/` | Light figures: HTML pages that hold their own data (`interactive`), and PNGs in 256 colours (`compact`) |
+| `src/geobench/figures/` | Light figures: HTML pages that hold their own data (`interactive`), PNGs in 256 colours (`compact`), and the standard plots (`standard/`) |
 | `src/geobench/kb/` | The knowledge base's code: `knowledge.py` reads it, `runners/` puts its plans to a scenario and scores them, `backends/` runs the steps |
 | `configs/scenarios/`, `configs/costs/` | The scenarios and the cost batches, as plain YAML |
 | `references/geoknowledge/`, `references/geostack/` | The knowledge base and the GeoStack libraries' commits, as pinned shallow submodules |

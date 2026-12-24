@@ -4120,9 +4120,9 @@ stages:
       nfiles: 21
     - path: src/geobench/scores
       hash: md5
-      md5: 3384a2bbbd3c7362a29da8d9c9061297.dir
-      size: 16158
-      nfiles: 4
+      md5: 336d86886824714e80aa61e1cd98bb5a.dir
+      size: 20220
+      nfiles: 5
     - path: src/geobench/worlds/referees/front.py
       hash: md5
       md5: 88fbc789cbba1661b3cf69d03d3646b5
