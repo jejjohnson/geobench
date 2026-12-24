@@ -1,0 +1,83 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/tracks.csv
+      hash: md5
+      md5: f0882788ff7882ac784f57a789c7742d
+      size: 193284
+    - path: fit.py
+      hash: md5
+      md5: 75b74c61ffd968e71f596bac85de6599
+      size: 9016
+    outs:
+    - path: fits/maps.npz
+      hash: md5
+      md5: 83491f20c527e0980f31e39ba57649fc
+      size: 1776518
+  retune:
+    cmd: python retune.py
+    deps:
+    - path: data/tracks.csv
+      hash: md5
+      md5: f0882788ff7882ac784f57a789c7742d
+      size: 193284
+    - path: fit.py
+      hash: md5
+      md5: 75b74c61ffd968e71f596bac85de6599
+      size: 9016
+    - path: retune.py
+      hash: md5
+      md5: 5ee24204f5e5753b402f7cbc4de14a50
+      size: 1973
+    outs:
+    - path: fits/retuned.csv
+      hash: md5
+      md5: 43c3c162f04401143f02bcabcaf18868
+      size: 483
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: approx.js
+      hash: md5
+      md5: a738965cc781992a20ac7170264bc51a
+      size: 27779
+    - path: data/times.csv
+      hash: md5
+      md5: 3cf6059fbf0968bdb57b27c31be761ad
+      size: 362
+    - path: data/tracks.csv
+      hash: md5
+      md5: f0882788ff7882ac784f57a789c7742d
+      size: 193284
+    - path: draw.py
+      hash: md5
+      md5: 67c78b9c30e40a0d4d49ede262406696
+      size: 5619
+    - path: fits/maps.npz
+      hash: md5
+      md5: 83491f20c527e0980f31e39ba57649fc
+      size: 1776518
+    - path: fits/retuned.csv
+      hash: md5
+      md5: e434be99d4dccea28dad43c8e810e33f
+      size: 480
+    outs:
+    - path: html
+      hash: md5
+      md5: 9a678860cd9cc51661822f90b6442b77.dir
+      size: 1689863
+      nfiles: 10
