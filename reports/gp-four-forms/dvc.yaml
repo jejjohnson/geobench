@@ -1,0 +1,20 @@
+# The figures of the introduction to the GP tutorials: `pixi run dvc repro reports/gp-four-forms/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/crossings.csv
+      - fit.py
+    outs:
+      - fits
+  draw:
+    cmd: python draw.py
+    deps:
+      - data/land.json
+      - data/times.csv
+      - draw.py
+      - fits
+      - start.css
+      - start.js
+    outs:
+      - html
