@@ -1,0 +1,72 @@
+# The figures of the four tutorial pages, from the saved fits: `pixi run dvc repro reports/gp-fully-bayesian/dvc.yaml`
+stages:
+  moment:
+    cmd: python draw_moment.py
+    deps:
+      - charts/moment.js
+      - data/spain_8km.npz
+      - draw_moment.py
+      - figure.html
+      - figures.py
+      - fits/moment
+      - viewer.js
+      - ../gp-likelihood-toys/targets.csv
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+    outs:
+      - html/moment
+  precision:
+    cmd: python draw_precision.py
+    deps:
+      - charts/precision.js
+      - data/co2_monthly.csv
+      - draw_precision.py
+      - figure.html
+      - figures.py
+      - fits/precision
+      - viewer.js
+      - ../gp-precision-toys/data
+      - ../gp-precision-toys/fits
+      - ../gp-precision-toys/html
+      - ../gp-precision-toys/saved_fits.py
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+    outs:
+      - html/precision
+  spectral:
+    cmd: python draw_spectral.py
+    deps:
+      - charts/spectral.js
+      - data/co2_monthly.csv
+      - draw_spectral.py
+      - figure.html
+      - figures.py
+      - fits/spectral
+      - viewer.js
+      - ../gp-spectral-toys/fits
+      - ../gp-spectral-toys/html
+      - ../gp-spectral-toys/hottest_sea.csv
+      - ../gp-spectral-toys/land.npz
+      - ../gp-spectral-toys/saved_fits.py
+      - ../gp-spectral-toys/storms.csv
+      - ../gp-spectral-toys/tracks.csv
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+    outs:
+      - html/spectral
+  state-space:
+    cmd: python draw_state_space.py
+    deps:
+      - charts/state-space.js
+      - data/co2_monthly.csv
+      - draw_state_space.py
+      - figure.html
+      - figures.py
+      - fits/state-space
+      - viewer.js
+      - ../gp-state-space-toys/fits
+      - ../gp-state-space-toys/series
+      - ../../src/geobench/figures/interactive.html
+      - ../../src/geobench/figures/interactive.py
+    outs:
+      - html/state-space
