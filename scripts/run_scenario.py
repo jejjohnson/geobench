@@ -38,6 +38,7 @@ from geobench.kb.runners import (
     model_run,
     next_day,
     plume_detection,
+    plume_sightings,
     plume_tables,
     sea_height,
     sea_temperature,
@@ -49,6 +50,7 @@ from geobench.worlds.observers.cable import read_cable_transport, read_dated_tra
 from geobench.worlds.observers.drifters import read_drift
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
+from geobench.worlds.observers.looks import read_next_looks
 from geobench.worlds.observers.plumes import PlumeTable, read_plumes
 from geobench.worlds.observers.station import (
     StationNetwork,
@@ -366,6 +368,19 @@ def _run_plume_sizes(knowledge_base: dict, scenario: dict) -> list:
     return plume_tables.run_sizes(knowledge_base, scenario, *_plumes(scenario))
 
 
+def _run_plume_seen_again(knowledge_base: dict, scenario: dict) -> list:
+    folder = RECORDS / scenario["record"]
+    distances = {
+        variant.get("grouped_within_m", scenario["grouped_within_m"])
+        for variant in scenario["variants"]
+    }
+    looks = {
+        distance: read_next_looks(folder, distance, scenario["kept_plumes"])
+        for distance in distances
+    }
+    return plume_sightings.run_seen_again(knowledge_base, scenario, looks)
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -402,6 +417,7 @@ RUNNERS = {
     "climate_response": _run_climate_response,
     "plume_grouping": _run_plume_grouping,
     "plume_sizes": _run_plume_sizes,
+    "plume_seen_again": _run_plume_seen_again,
 }
 # The runners on a real record that share one outcome, by the start of their names.
 STATION_RUNNERS = (

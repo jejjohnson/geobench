@@ -67,6 +67,7 @@ stages:
       - gulf_stream_sst
       - argo_4901707
       - climate_indices
+      - permian_looks
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
@@ -114,6 +115,7 @@ stages:
       el_nino_and_global_temperature_v1: {record: climate_indices}
       same_leak_from_position_v1: {record: permian_plumes}
       large_leak_sizes_v1: {record: permian_plumes}
+      leak_seen_again_v1: {record: permian_looks}
       currents_seen_by_buoys_v1: {record: gulf_stream_height}
     do:
       cmd: python scripts/run_scenario.py ${key}
@@ -383,6 +385,7 @@ stages:
       el_nino_and_global_temperature_v1: {environment: default}
       same_leak_from_position_v1: {environment: default}
       large_leak_sizes_v1: {environment: default}
+      leak_seen_again_v1: {environment: default}
       currents_seen_by_buoys_v1: {environment: default}
       temperature_carried_three_days_v1: {environment: default}
       height_helped_by_temperature_v1: {environment: default}

@@ -1,0 +1,94 @@
+# The toy model path on the Permian flights of spring 2024: a leak was seen, so will the
+# next flight see it? The chance as a function of the hours between the two, against the
+# same chance at any wait. Cusworth et al. (2026) bound how long each leak lasts from the
+# same flights; the question and the method here are ours.
+#
+# The limits and the predictions below were written before any score was seen. How often a
+# leak was seen again had been counted by wait, though, on the whole record: 0.74 within an
+# hour, 0.73 within six, 0.61 within two days, 0.55 after that. The chance of missing a leak
+# that is on was put in the method because of the first number, which a chain that never
+# misses cannot give.
+id: leak_seen_again_v1
+layer: domain
+part: scenario
+runner: plume_seen_again
+sentence: will_the_leak_still_be_on
+card: atm.ch4.persistency
+parse: chance
+realism: real_truth
+summary: Looks at 497 Permian methane sources over 18 days, the chance that a leak just seen is seen again, from the hours in between, on four parts of the basin in turn.
+
+# The real record, from configs/records/permian_looks.yaml.
+record: permian_looks
+
+# The plumes the authors kept, and how near one another those of a source lie   [m].
+kept_plumes: [publish_ready, valid]
+grouped_within_m: 250
+
+# From west to east, each with about as many looks. A source is whole in one of them.
+parts: 4
+
+# The search for the method's three numbers: from each of these memories, within limits.
+fit:
+  memory_starts_h: [1.0, 10.0, 100.0]
+  memory_limits_h: [0.1, 1000.0]
+  lowest_share: 0.01
+
+# How many looks the usual share counts for beside a source's own, chosen on the parts
+# that are not held out.
+own_share_weights: [0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+
+visible_to_solver: [seen_again_flags, hours_since_sighting]
+
+# A variant passes when its squared error (the Brier score) beats its rival's.
+expected:
+  skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
+
+variants:
+  - id: baseline
+    label: "an on-off source, some of whose plumes are missed"
+    strategy: two_state_markov_chain
+    # a gain of about 3 %
+    expect: pass
+    tests: sentence/will_the_leak_still_be_on
+  - id: s_shaped_curve
+    label: "an S-shaped curve of the wait"
+    strategy: logistic_regression
+    expect: pass
+    tests: sentence/will_the_leak_still_be_on
+  - id: against_the_s_shaped_curve
+    label: "the on-off source against the S-shaped curve"
+    strategy: two_state_markov_chain
+    rival: logistic
+    # two smooth curves through the same looks: a tie
+    expect: fail
+    tests: strategy/two_state_markov_chain
+  - id: against_its_own_record
+    label: "the on-off source against each leak's own share of sightings so far"
+    strategy: two_state_markov_chain
+    rival: own_share
+    # one pair of rates for every leak, when leaks differ
+    expect: fail
+    tests: strategy/two_state_markov_chain
+  - id: never_missed
+    label: "an on-off source whose plume is seen whenever it is on"
+    strategy: two_state_markov_chain
+    misses: false
+    # the memory shrinks to minutes to explain the misses, and says nothing of days
+    expect: fail
+    tests: strategy/two_state_markov_chain
+  - id: fitted_within_six_hours
+    label: "fitted to waits under six hours, used at any wait"
+    strategy: two_state_markov_chain
+    fit_within_h: 6.0
+    expect: fail
+    tests: strategy/two_state_markov_chain
+  - id: grouped_within_500_m
+    label: "the plumes grouped within 500 m instead of 250 m"
+    strategy: two_state_markov_chain
+    grouped_within_m: 500
+    expect: pass
+    tests: sentence/will_the_leak_still_be_on
