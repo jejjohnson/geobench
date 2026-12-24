@@ -93,6 +93,10 @@ def _splits_won(metrics: dict, variant: dict) -> str:
     return f"{sum(skill > 0.0 for skill in skills)} of {len(skills)}"
 
 
+def _is_of(name: str, variant: dict) -> bool:
+    return name.startswith(f"{variant['id']}.")
+
+
 def table(scenario: str, kind: str) -> str:
     """One table of the page, from a scenario's file and its metrics."""
     entry = yaml.safe_load((SCENARIOS / f"{scenario}.yaml").read_text())
@@ -479,6 +483,85 @@ def table(scenario: str, kind: str) -> str:
                 f"{metrics[f'{v["id"]}.patterns']:g}",
             ]
             for v in variants
+        ]
+        return _table(header, rows)
+    if kind == "noises":
+        # the noise each box was given, and what the filter says of its own error
+        header = [
+            "Variant",
+            "Error (cm)",
+            "The rival's (cm)",
+            "Error the filter reports (cm)",
+            "Noise of a box, least to most (cm)",
+            "Off the full maps' noise by a factor",
+            "The rival's",
+        ]
+        rows = []
+        for v in variants:
+            of = {n.split(".")[1]: x for n, x in metrics.items() if _is_of(n, v)}
+            rows.append(
+                [
+                    v["label"],
+                    *(
+                        f"{of[n]:.1f}"
+                        for n in ("rmse", "baseline_rmse", "reported_rmse")
+                    ),
+                    f"{of['smallest_noise']:.0f} to {of['largest_noise']:.0f}",
+                    *(
+                        f"{of[n]:.2f}"
+                        for n in ("noise_off_by", "baseline_noise_off_by")
+                    ),
+                ]
+            )
+        return _table(header, rows)
+    if kind == "visits":
+        # where the filter went, and what its misfits there would make one believe
+        header = [
+            "Variant",
+            "Error (cm)",
+            "The rival's (cm)",
+            "Forecast error where it looked (cm)",
+            "Over the whole section (cm)",
+            "Visits to its ten favourite boxes",
+            "Boxes never visited, of 20",
+        ]
+        rows = []
+        for v in variants:
+            of = {n.split(".")[1]: x for n, x in metrics.items() if _is_of(n, v)}
+            errors = (
+                "rmse",
+                "baseline_rmse",
+                "misfit_where_it_looked",
+                "misfit_everywhere",
+            )
+            rows.append(
+                [
+                    v["label"],
+                    *(f"{of[n]:.1f}" for n in errors),
+                    _percent(of["share_to_the_busy_half"]),
+                    f"{of['boxes_never_visited']:.0f}",
+                ]
+            )
+        return _table(header, rows)
+    if kind == "learn_and_choose":
+        # the four filters that learn, choose, do both or neither, from the variants
+        # that hold them
+        even, chosen = (
+            "against_a_rota_that_spreads_out",
+            "against_choosing_with_one_size",
+        )
+        header = ["Error (cm)", "On the round that spreads out", "Choosing its visits"]
+        cells = [
+            (
+                "one_size_against_a_rota_that_spreads_out.baseline_rmse",
+                f"{chosen}.baseline_rmse",
+            ),
+            (f"{even}.baseline_rmse", f"{chosen}.rmse"),
+        ]
+        names = ("One size of noise for every box", "The noise of each box learned")
+        rows = [
+            [name, *(f"{metrics[cell]:.1f}" for cell in row)]
+            for name, row in zip(names, cells, strict=True)
         ]
         return _table(header, rows)
     if kind == "warming":

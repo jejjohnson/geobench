@@ -5,7 +5,7 @@ label: "toy-candidates"
 date: "2026-12-22"
 ---
 
-8 real datasets under 50 MB, and 21 [toy tests](#design-toy-tests) that share them.
+9 real datasets under 50 MB, and 23 [toy tests](#design-toy-tests) that share them.
 We load a dataset once and run all of its tests.
 The choices, rivals, scores and splits are proposals until a test has run.
 
@@ -15,7 +15,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | --- | --- | --- |
 | **Time series**: one place, many days | Florida Current transport; Madrid Retiro station (tests 1, 2, 3, 5) | Climate indices and global temperature; Madrid Retiro station (tests 4, 11, 12) |
 | **Spatial field**: one moment, many places | Spanish station network (tests 8, 9) | Spanish station network (test 10) |
-| **Space and time**: a map for every day | Small SST box (tests 13, 14) | Small SSH and SST box, with drifters (tests 15, 16, 17) |
+| **Space and time**: a map for every day | Small SST box (tests 13, 14); sections across the Gulf Stream (tests 22, 23) | Small SSH and SST box, with drifters (tests 15, 16, 17) |
 | **Profile**: one column, many depths | One Argo float, 4901707 (test 18) | One Argo float, 4901707 (test 19) |
 | **Events**: when, how many, how big | Madrid Retiro station (tests 6, 7) | Permian methane sources (tests 20, 21) |
 
@@ -29,6 +29,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | [Climate indices and global temperature](https://psl.noaa.gov/data/climateindices/list/) | Niño 3.4, NAO, AO, PDO and the global mean temperature, monthly | 0.25 MB | Text at NOAA PSL and NCEI, no account | All start by 1950, and the PDO stops in August 2025. NOAA writes these files again each month, and the global mean changes in every year when it does: the bench keeps 1950 to 2024, and takes the global mean from a file that is final. |
 | [Small SST box](https://registry.opendata.aws/noaa-cdr-oceanic/) | Daily sea surface temperature in the Gulf Stream, 33–43°N, 55–65°W, 40 × 40 cells | 23 MB: eight years, and two of cloud masks | NOAA OISST and NASA MODIS, cut out by NOAA CoastWatch, no account | Already a gap-free map made by interpolation. It is a stand-in for the real ocean, and smoother than it. |
 | [Small SSH and SST box, with drifters](https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.html) | The same box with sea surface height added, and 71 drifting buoys that crossed it, 2018 and 2019 | 11 MB; the buoys are 1 MB, cut out of 50 MB of chunks | NOAA CoastWatch, and NOAA's Global Drifter Program on AWS, no account | The height map is interpolated too, is marked experimental, and is a departure from a mean: the mean current has to come from elsewhere. Two buoys of three have lost their drogue. |
+| [Sections across the Gulf Stream](https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.html) | Sea surface height every tenth day along four longitudes, 55–65°W, March 2017 to December 2025 | 0.4 MB | NOAA CoastWatch, no account | The same interpolated, experimental product. The archive lacks some days, so 21 of the 319 steps are 11 to 14 days long. |
 | [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles of about 1,000 levels: 131 have a full temperature, and 83 of those a good salinity, whose sensor drifted later. The readings are averages over 2 dbar. |
 | [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. The source names look to rest on a distance of 150 m, so they are no independent truth. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
 
@@ -82,6 +83,13 @@ The claim is shortened from the entry of the knowledge base that is named beside
 | **15. Turn height into currents** (`f_plane_geostrophy`) | It leaves out the wind-driven flow and anything faster than a few days. | Compute the current from the slope of the sea surface and compare it with drifting buoys. | the mean current of the place | squared error of both components, over a day | the drifters, in eight seasons | Ocean 19 | run |
 | **16. Let currents carry the temperature** (`semi_lagrangian_advection`) | Each interpolation smooths, so many small steps blur more than a few large ones. | Move the temperature map with the currents of the day for three days. | the map stays as it is | squared error | every day of 2018 and 2019, in eight seasons | Ocean 21 | run |
 | **17. Does temperature help fill height?** (`eof_reconstruction`) | The number of patterns is only as good as the values held out to choose it. | Fill holes in the height maps, once alone and once stacked with temperature. | the same method, height alone | squared error inside the holes | the holes, in eight seasons | Ocean 11 | run |
+
+### Sections across the Gulf Stream
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **22. Learn how unpredictable each box is** (`noise_from_misfits`) | The noise under which past forecast errors were most probable stands in for whatever the model gets wrong. | Visit 3 of 20 boxes every ten days, and learn the noise of each box from the filter's own forecast errors. | one size of noise for every box | squared error of the whole map | five years in turn, 2021 to 2025, each from the years before it | a filter that improves with experience | run |
+| **23. Choose where to look next** (`visits_that_shrink_the_error`) | The error map is all it goes by, so with equal noise the choices are close to ties. | Send the three visits where they shrink the filter's error the most. | the same filter on a fixed round | squared error of the whole map | the same five years | a filter that improves with experience | run |
 
 ### One Argo float, 4901707
 
