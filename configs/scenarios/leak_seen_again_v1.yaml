@@ -5,7 +5,8 @@
 #
 # The limits and the predictions below were written before any score was seen. How often a
 # leak was seen again had been counted by wait, though, on the whole record: 0.74 within an
-# hour, 0.73 within six, 0.61 within two days, 0.55 after that. The chance of missing a leak
+# hour, 0.73 within six, 0.61 within two days, 0.55 after that (the results page has the
+# final counts, which differ by up to 0.03). The chance of missing a leak
 # that is on was put in the method because of the first number, which a chain that never
 # misses cannot give.
 id: leak_seen_again_v1
@@ -37,6 +38,10 @@ fit:
 # How many looks the usual share counts for beside a source's own, chosen on the parts
 # that are not held out.
 own_share_weights: [0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+
+# The waits the results are also shown by: no verdict looks at them. Added after the first
+# run.
+wait_edges_h: [1.0, 6.0, 48.0]
 
 visible_to_solver: [seen_again_flags, hours_since_sighting]
 
@@ -77,8 +82,11 @@ variants:
     label: "an on-off source whose plume is seen whenever it is on"
     strategy: two_state_markov_chain
     misses: false
-    # the memory shrinks to minutes to explain the misses, and says nothing of days
-    expect: fail
+    # The memory shrinks to about ten minutes to explain the misses, so past the first hour
+    # it is one share at any wait. That it holds the first pairs apart is worth half of the
+    # full method's gain, which is still a win.
+    predicted: fail
+    expect: pass
     tests: strategy/two_state_markov_chain
   - id: fitted_within_six_hours
     label: "fitted to waits under six hours, used at any wait"

@@ -7,6 +7,7 @@ table differs from what the metrics files give (``tests/kb/test_results_page.py`
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import sys
@@ -537,6 +538,44 @@ def table(scenario: str, kind: str) -> str:
                     f"{low:.0f}" if low == high else f"{low:.0f} to {high:.0f}",
                 ]
             )
+        return _table(header, rows)
+    if kind == "waits":
+        # what was seen after each wait, and the chance each method gave it
+        edges = entry["wait_edges_h"]
+        names = [
+            f"up to {edges[0]:g} h",
+            *(f"{a:g} to {b:g} h" for a, b in itertools.pairwise(edges)),
+            f"over {edges[-1]:g} h",
+        ]
+        shown = [
+            v for v in variants if "rival" not in v and "grouped_within_m" not in v
+        ]
+        first = variants[0]["id"]
+        header = ["Wait", "Looks", "Seen again", *(v["label"] for v in shown)]
+        rows = [
+            [
+                name,
+                f"{metrics[f'{first}.wait_{g}_looks']:.0f}",
+                _percent(metrics[f"{first}.wait_{g}_seen"]),
+                *(_percent(metrics[f"{v['id']}.wait_{g}_chance"]) for v in shown),
+            ]
+            for g, name in enumerate(names, start=1)
+        ]
+        return _table(header, rows)
+    if kind == "switching":
+        # the three numbers of each on-off source, over the parts held out
+        header = ["Variant", "Seen while on", "Share of the time on", "Memory (h)"]
+        rows = []
+        for v in variants:
+            if f"{v['id']}.memory_h_min" not in metrics or "rival" in v:
+                continue
+            row = [v["label"]]
+            for name in ("seen_while_on", "share_on", "memory_h"):
+                ends = [metrics[f"{v['id']}.{name}_{end}"] for end in ("min", "max")]
+                hours = name == "memory_h"
+                shown = [f"{float(f'{end:.2g}'):g}" if hours else _percent(end) for end in ends]
+                row.append(" to ".join(dict.fromkeys(shown)))
+            rows.append(row)
         return _table(header, rows)
     if kind == "sizes":
         # what each fit says of the largest leaks, and whether it was a maximum at all

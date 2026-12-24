@@ -5,7 +5,7 @@ label: "toy-candidates"
 date: "2026-12-22"
 ---
 
-8 real datasets under 50 MB, and 21 [toy tests](#design-toy-tests) that share them.
+9 real datasets under 50 MB, and 22 [toy tests](#design-toy-tests) that share them.
 We load a dataset once and run all of its tests.
 The choices, rivals, scores and splits are proposals until a test has run.
 
@@ -17,7 +17,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | **Spatial field**: one moment, many places | Spanish station network (tests 8, 9) | Spanish station network (test 10) |
 | **Space and time**: a map for every day | Small SST box (tests 13, 14) | Small SSH and SST box, with drifters (tests 15, 16, 17) |
 | **Profile**: one column, many depths | One Argo float, 4901707 (test 18) | One Argo float, 4901707 (test 19) |
-| **Events**: when, how many, how big | Madrid Retiro station (tests 6, 7) | Permian methane sources (tests 20, 21) |
+| **Events**: when, how many, how big | Madrid Retiro station (tests 6, 7) | Permian methane sources (tests 20, 21), and the looks at them (test 22) |
 
 ## The datasets
 
@@ -31,6 +31,7 @@ The choices, rivals, scores and splits are proposals until a test has run.
 | [Small SSH and SST box, with drifters](https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.html) | The same box with sea surface height added, and 71 drifting buoys that crossed it, 2018 and 2019 | 11 MB; the buoys are 1 MB, cut out of 50 MB of chunks | NOAA CoastWatch, and NOAA's Global Drifter Program on AWS, no account | The height map is interpolated too, is marked experimental, and is a departure from a mean: the mean current has to come from elsewhere. Two buoys of three have lost their drogue. |
 | [One Argo float, 4901707](https://registry.opendata.aws/argo-gdac-marinedata/) | Temperature and salinity from the surface to 2,000 m, in the same box | 6.9 MB | Argo on AWS, no account | 146 profiles of about 1,000 levels: 131 have a full temperature, and 83 of those a good salinity, whose sensor drifted later. The readings are averages over 2 dbar. |
 | [Permian methane sources](https://zenodo.org/records/5610307) | 3,067 plumes from 1,756 sources, seen from aircraft on 31 days in autumn 2019; the 2020–21 flights as the test set | 0.5 MB and 0.7 MB | Two tables on Zenodo, CC BY 4.0 | Each row has a source name, place, date, rate and error. The source names look to rest on a distance of 150 m, so they are no independent truth. Flights that saw nothing are not in it. The authors ask you to contact them and consider coauthorship if you use it in research. |
+| [Looks at Permian sources](https://doi.org/10.5281/zenodo.17862304) | 497 sources, with every look an aircraft took at them from 30 April to 17 May 2024, the ones that saw nothing among them | 3.8 MB | Two tables and one JSON file on Zenodo, CC BY 4.0; the pickled files beside them are left out | Only sources seen at least once are listed. The file holds each source twice, with its plumes grouped within 250 m and within 500 m. Some plumes are marked hidden by the authors. |
 
 ## The tests
 
@@ -97,8 +98,14 @@ The claim is shortened from the entry of the knowledge base that is named beside
 | **20. How big are the leaks?** (`maximum_likelihood`) | For a heavy-tailed family the best fit may not exist. | Fit the sizes of the 2019 sources with a heavy-tailed distribution. | a lognormal | log score | three campaigns of 2020 and 2021 | Methane 18 | run |
 | **21. Which plumes are the same leak?** (`density_clustering`) | One radius serves the whole set, so groups of different density cannot both be found. | Group the 3,067 plumes by position alone, then compare with the authors' own source names. | round each position to a fixed grid cell | adjusted Rand index against the source names | four parts of the basin in turn, the radius tuned on the others | Methane 11 | run |
 
+### Looks at Permian sources
+
+| Test | Claim | What is done | Rival | Score | Held out | Leads to | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **22. Will the leak still be on?** (`two_state_markov_chain`) | One pair of rates for every source hides that sources differ. | Give the look after a sighting its chance of another, from the hours in between. | one chance at any wait | squared error of the chance | four parts of the basin in turn | Methane 17 | run |
+
 ## What these cannot test yet
 
 - **Methods the knowledge base has no entry for** (autoregressive models, geographically weighted regression, kriging of two variables together): there is no claim to test until someone writes the entry.
-- **"Seen k times in n looks"** (`persistence_weighted_mean`): it needs the flights that saw nothing, and the Permian table lists plumes only.
+- **"Seen k times in n looks"** (`persistence_weighted_mean`): it needs the flights that saw nothing. The table of 2019 lists plumes only; the looks of 2024 have those flights, but no truth for how often a source is on.
 - **Methods that real data would not help** (sorting, hashing, joins, caching, changes of coordinates, numerical schemes): their right answer can be computed, so a unit test is faster and stricter.

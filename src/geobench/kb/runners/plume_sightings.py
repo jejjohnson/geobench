@@ -64,6 +64,21 @@ def _own_share(known: NextLooks, weights: Sequence[float]) -> Forecast:
     return lambda asked: own_share(asked, usual, best)
 
 
+def _by_wait(
+    hours: Chances, seen: Chances, chances: Chances, edges: Sequence[float]
+) -> dict[str, float]:
+    # what was seen, and the mean chance given, for the waits between each two edges
+    group = np.searchsorted(edges, hours)
+    found = {}
+    for g in range(len(edges) + 1):
+        found |= {
+            f"wait_{g + 1}_looks": float(np.sum(group == g)),
+            f"wait_{g + 1}_seen": float(np.mean(seen[group == g])),
+            f"wait_{g + 1}_chance": float(np.mean(chances[group == g])),
+        }
+    return found
+
+
 def run_seen_again(
     knowledge_base: KnowledgeBase, scenario: Entry, looks: Mapping[int, NextLooks]
 ) -> list[Outcome]:
@@ -94,6 +109,7 @@ def run_seen_again(
         table = looks[variant.get("grouped_within_m", scenario["grouped_within_m"])]
         part = parts_of_the_basin(table, scenario["parts"])
         scores, rival_scores, fitted = [], [], []
+        chances = np.empty(table.seen.size)
         for held in range(scenario["parts"]):
             known, asked = table.where(part != held), table.where(part == held)
             longest = variant.get("fit_within_h", np.inf)
@@ -111,9 +127,11 @@ def run_seen_again(
                     known, scenario["own_share_weights"]
                 ),
             }[variant.get("rival", "same_share")]()
-            scores.append((forecast(asked) - asked.seen) ** 2)
+            chances[part == held] = forecast(asked)
+            scores.append((chances[part == held] - asked.seen) ** 2)
             rival_scores.append((rival(asked) - asked.seen) ** 2)
         extra = {"looks": float(table.seen.size), "seen": float(np.mean(table.seen))}
+        extra |= _by_wait(table.hours, table.seen, chances, scenario["wait_edges_h"])
         if fitted:
             for name, of in zip(
                 ("seen_while_on", "share_on", "memory_h"),

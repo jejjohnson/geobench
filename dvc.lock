@@ -4136,3 +4136,129 @@ stages:
       hash: md5
       md5: d3a89603def8fee43fc17be70f5c8238
       size: 17334
+  record@permian_looks:
+    cmd: python scripts/fetch_record.py permian_looks
+    deps:
+    - path: configs/records/permian_looks.yaml
+      hash: md5
+      md5: f3a46795739e3cffd1559b977d58cf3a
+      size: 1260
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: cde013c5a1c075732051aec65af3b9e0
+      size: 4181
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4ad20ea4450e13efbfb424c9df5366bb
+      size: 6473
+    - path: src/geobench/worlds/observers/indices.py
+      hash: md5
+      md5: 4c5797facbcdc53964bc95d92ab783f6
+      size: 3630
+    - path: src/geobench/worlds/observers/plumes.py
+      hash: md5
+      md5: 0e57a272edf9090bfb3a72d97de4b8ca
+      size: 3871
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
+    outs:
+    - path: data/raw/permian_looks
+      hash: md5
+      md5: 592f7412dfaf273c99dcb37b1db89814.dir
+      size: 3787875
+      nfiles: 3
+  kb_scenario_records@leak_seen_again_v1:
+    cmd: python scripts/run_scenario.py leak_seen_again_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: 2b1526ebf7e146ee8a303a6fe84afd3b
+      size: 646
+    - path: configs/scenarios/leak_seen_again_v1.yaml
+      hash: md5
+      md5: ee4ef8e8848e86eb44ea85909e5dc33f
+      size: 4067
+    - path: data/raw/permian_looks
+      hash: md5
+      md5: 592f7412dfaf273c99dcb37b1db89814.dir
+      size: 3787875
+      nfiles: 3
+    - path: pixi.lock
+      hash: md5
+      md5: d022cd76bc7b93a74cb1dd81460d162d
+      size: 1212828
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 949cc6371432d50ffde419896a33f06f
+      size: 21659
+    - path: src/geobench/core
+      hash: md5
+      md5: b961108f71b398b5677a0ae1a43295b2.dir
+      size: 22573
+      nfiles: 5
+    - path: src/geobench/kb
+      hash: md5
+      md5: ded6739f426026a52e868b3ed42486d1.dir
+      size: 445269
+      nfiles: 63
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: c0d0f4362e94515deda80cb11fd5fc7a.dir
+      size: 68838
+      nfiles: 22
+    outs:
+    - path: results/figures/kb/leak_seen_again_v1.csv
+      hash: md5
+      md5: 0fca8bb1a3bd62c43b137026b7c8d193
+      size: 3541
+    - path: results/metrics/kb/leak_seen_again_v1.json
+      hash: md5
+      md5: c1b31836643776272e7ec97f522b039d
+      size: 11058
+  run_costs@leak_seen_again_v1:
+    cmd: pixi run -e default python scripts/time_scenario.py leak_seen_again_v1
+    deps:
+    - path: configs/scenarios/leak_seen_again_v1.yaml
+      hash: md5
+      md5: 3a3446801fa8d61b76f1f70d10fdbf6a
+      size: 3997
+    - path: results/metrics/kb/leak_seen_again_v1.json
+      hash: md5
+      md5: c1b31836643776272e7ec97f522b039d
+      size: 11058
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 10edaa11c55cf6ff6e45a171c081a24d
+      size: 2896
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/leak_seen_again_v1.json
+      hash: md5
+      md5: 36fff1204926dc565e5517fc382cf06b
+      size: 272
