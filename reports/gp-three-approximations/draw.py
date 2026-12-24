@@ -22,6 +22,7 @@ SATELLITES = ("c2n", "h2b", "j3n", "s3a", "s3b", "s6a-lr", "swon")
 PASS = ("c2n", 8)  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
 FIGURES = {
     "tracks": ("tracks", "Ten days of seven satellites", None),
+    "cuts": ("cuts", "Where each approximation cuts", None),
     "exact": ("exact", "The exact map", None),
     "solver": ("ways", "Approximate the solver", "solver"),
     "model": ("ways", "Approximate the model", "model"),
