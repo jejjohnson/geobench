@@ -33,6 +33,8 @@ model: {memory: 0.6, mean_cm: 8.0, noise_reaches_boxes: 1.2, jitter: 1.0e-6}
 visits: 3
 rota_step: 7
 repeats: 4
+# The boxes with the most noise that a rival's rota goes over, half of them.
+noisy_boxes: 10
 # The map has no error of its own that we know, so a reading is its value plus a normal
 # error of this size   [cm].
 reading_error_cm: 2.0
@@ -93,9 +95,10 @@ variants:
     tests: strategy/visits_that_shrink_the_error
   - id: against_a_rota_of_the_noisy_half
     label: "against a rota over the half of the boxes with the most noise"
-    rival: rota_of_the_noisy_half
-    # most of what there is to gain is in knowing which half. Knowing it gained most, and
-    # the filter then kept to the six or so noisiest boxes, which gained more.
+    rival: rota_of_the_noisy_boxes
+    # most of what there is to gain is in knowing which half. Round these ten the steps of
+    # 7 read neighbours one cycle after the other again, and lose by a little: see the last
+    # variant.
     predicted: fail
     expect: pass
     tests: strategy/visits_that_shrink_the_error
@@ -124,3 +127,12 @@ variants:
     rival: same_rule
     expect: pass
     tests: strategy/noise_from_misfits
+  # Added after a review, which found that the round of the noisy half was the poor one too.
+  - id: against_the_noisy_half_spread_out
+    label: "against a rota of the noisy half that spreads out"
+    added_later: true
+    rival: rota_of_the_noisy_boxes
+    rival_rota_step: 3
+    # as predicted for the noisy half: the gain is not the same from year to year
+    expect: fail
+    tests: strategy/visits_that_shrink_the_error

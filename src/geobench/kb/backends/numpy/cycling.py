@@ -12,6 +12,8 @@ from collections.abc import Callable
 import numpy as np
 from jaxtyping import Bool, Float, Int
 
+from geobench.kb.backends.numpy import kernels
+
 
 Covariances = Float[np.ndarray, "run cell cell"]
 Boxes = Int[np.ndarray, "run visit"]
@@ -69,9 +71,9 @@ def nearby_correlation(
         >>> nearby_correlation(2, 1.0).round(2).tolist()
         [[1.0, 0.61], [0.61, 1.0]]
     """
-    box = np.arange(cells)
-    apart = box[:, None] - box
-    return np.exp(-0.5 * (apart / reach) ** 2) + jitter * np.eye(cells)
+    box = np.arange(cells, dtype=float)[:, None]
+    kernel = kernels.SquaredExponential(amplitude=1.0, length_scale=reach, noise=0.0)
+    return kernel.between(box, box) + jitter * np.eye(cells)
 
 
 def rota(cycles: int, visits: int, cells: int, step: int, start: int = 0) -> np.ndarray:
@@ -88,6 +90,22 @@ def rota(cycles: int, visits: int, cells: int, step: int, start: int = 0) -> np.
         raise ValueError(f"steps of {step} never reach some of {cells} boxes")
     visit = np.arange(cycles * visits).reshape(cycles, visits)
     return (start + visit * step) % cells
+
+
+def _one_after_the_other(
+    covariance: Float[np.ndarray, "cell cell"],
+    visits: int,
+    noise_variance: float,
+    score: Callable[[np.ndarray], np.ndarray],
+) -> Bool[np.ndarray, " cell"]:
+    # the box with the best score of P, then P as if it had been read, and so on:
+    # P ← P − P_{:j} P_{:j}ᵀ / (P_jj + σ_ε²)
+    P, chosen = covariance.copy(), np.zeros(len(covariance), bool)
+    for _ in range(visits):
+        j = np.where(chosen, -np.inf, score(P)).argmax()
+        chosen[j] = True
+        P -= np.outer(P[:, j], P[:, j]) / (P[j, j] + noise_variance)
+    return chosen
 
 
 def visits_that_shrink_the_error(
@@ -108,14 +126,11 @@ def visits_that_shrink_the_error(
         >>> visits_that_shrink_the_error(np.diag([1.0, 3.0, 2.0]), 2, 1.0).tolist()
         [False, True, True]
     """
-    P, chosen = covariance.copy(), np.zeros(len(covariance), bool)
-    for _ in range(visits):
-        expected = P.diagonal() + noise_variance
-        drop = np.where(chosen, -np.inf, (P**2).sum(axis=0) / expected)
-        j = drop.argmax()
-        chosen[j] = True
-        P -= np.outer(P[:, j], P[:, j]) / expected[j]
-    return chosen
+
+    def error_removed(P: np.ndarray) -> np.ndarray:
+        return (P**2).sum(axis=0) / (P.diagonal() + noise_variance)
+
+    return _one_after_the_other(covariance, visits, noise_variance, error_removed)
 
 
 def largest_error_bars(
@@ -128,12 +143,7 @@ def largest_error_bars(
         >>> largest_error_bars(pair, 2, 0.1).tolist()
         [False, True, True]
     """
-    P, chosen = covariance.copy(), np.zeros(len(covariance), bool)
-    for _ in range(visits):
-        j = np.where(chosen, -np.inf, P.diagonal()).argmax()
-        chosen[j] = True
-        P -= np.outer(P[:, j], P[:, j]) / (P[j, j] + noise_variance)
-    return chosen
+    return _one_after_the_other(covariance, visits, noise_variance, np.diagonal)
 
 
 def cycle_filter(

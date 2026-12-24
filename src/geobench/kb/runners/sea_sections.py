@@ -35,8 +35,7 @@ def section_boxes(maps: DailyMaps, cells_per_box: int) -> np.ndarray:
         An array of (section, time, box), the boxes from south to north.
     """
     count = maps.dates.size
-    flat = maps.values.reshape(count, -1)
-    whole = fields.line_in_time(flat, np.isfinite(flat)).reshape(maps.values.shape)
+    whole = fields.without_gaps(maps.values)
     grouped = whole.reshape(count, -1, cells_per_box, maps.longitudes.size)
     return CM_PER_M * np.moveaxis(grouped.mean(axis=2), 2, 0)
 
@@ -188,7 +187,8 @@ class Laboratory:
 
     def spread_of_readings(self) -> Noise:
         """√(1 − φ²) times the standard deviation of the past readings of a box: the
-        noise that keeps up that spread   [cm]."""
+        noise that keeps up that spread. The reading error stays in it: it adds 3 % to
+        a box whose spread is four times as large   [cm]."""
         runs = self.runs
         read = np.zeros(runs.readable.shape, bool)
         np.put_along_axis(read, runs.rota, True, axis=2)
@@ -341,14 +341,17 @@ def run_visits(
         rival_noise = noises[
             variant.get("rival_noise", variant.get("noise", "learned"))
         ]
-        noisy = np.argsort(-noise, axis=1)[:, : lab.cells // 2]
+        # the boxes with the most noise, from south to north
+        noisy = np.sort(
+            np.argsort(-noise, axis=1)[:, : scenario["noisy_boxes"]], axis=1
+        )
         # each run's line of boxes, from the one its rota starts at
         line = (runs.rota[:, 0, :1] + np.arange(lab.cells)) % lab.cells
         step = variant.get("rival_rota_step", scenario["rota_step"])
         rivals = {
             "rota": lab.on_the_rota,
             "another_rota": round_of(line, step),
-            "rota_of_the_noisy_half": round_of(noisy, step),
+            "rota_of_the_noisy_boxes": round_of(noisy, step),
             "largest_error_bar": chosen_by(cycling.largest_error_bars),
             "same_rule": shrinks_the_error,
         }
