@@ -10,6 +10,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-state-space-toys/` | Real series with gaps (state-space form) |
 | `gp-fully-bayesian/` | The figures of the four GP tutorial pages, and fits that average over the kernel's settings |
 | `gp-four-forms/` | The introduction to the GP tutorials: one ring of sea level in all four forms |
+| `gp-three-approximations/` | The opening of Part II of the GP tutorials: one box of sea level, exactly and approximated in three ways |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

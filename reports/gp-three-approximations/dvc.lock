@@ -1,0 +1,75 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/tracks.csv
+      hash: md5
+      md5: f0882788ff7882ac784f57a789c7742d
+      size: 193284
+    - path: fit.py
+      hash: md5
+      md5: 75b74c61ffd968e71f596bac85de6599
+      size: 9016
+    outs:
+    - path: fits/maps.npz
+      hash: md5
+      md5: 83491f20c527e0980f31e39ba57649fc
+      size: 1776518
+  retune:
+    cmd: python retune.py
+    deps:
+    - path: data/tracks.csv
+      hash: md5
+      md5: f0882788ff7882ac784f57a789c7742d
+      size: 193284
+    - path: fit.py
+      hash: md5
+      md5: 75b74c61ffd968e71f596bac85de6599
+      size: 9016
+    - path: retune.py
+      hash: md5
+      md5: 5ee24204f5e5753b402f7cbc4de14a50
+      size: 1973
+    outs:
+    - path: fits/retuned.csv
+      hash: md5
+      md5: 43c3c162f04401143f02bcabcaf18868
+      size: 483
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: data/times.csv
+      hash: md5
+      md5: 3cf6059fbf0968bdb57b27c31be761ad
+      size: 362
+    - path: draw.py
+      hash: md5
+      md5: 6b3ac21f0e227888352b4d30375709ea
+      size: 5680
+    - path: fits/maps.npz
+      hash: md5
+      md5: 83491f20c527e0980f31e39ba57649fc
+      size: 1776518
+    outs:
+    - path: html
+      hash: md5
+      md5: 91d4e1d9452ebcc5432e1963ea4d1c4b.dir
+      size: 1860625
+      nfiles: 11

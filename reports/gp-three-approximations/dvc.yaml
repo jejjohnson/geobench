@@ -1,0 +1,29 @@
+# The figures of the page on the three approximations: `pixi run dvc repro reports/gp-three-approximations/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/tracks.csv
+      - fit.py
+    outs:
+      - fits/maps.npz
+  retune:
+    cmd: python retune.py
+    deps:
+      - data/tracks.csv
+      - fit.py
+      - retune.py
+    outs:
+      - fits/retuned.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - approx.js
+      - data/times.csv
+      - draw.py
+      - fits/maps.npz
+    outs:
+      - html
