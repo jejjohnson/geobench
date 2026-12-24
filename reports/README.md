@@ -8,6 +8,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-precision-toys/` | US stations and Gulf Stream temperature (precision form) |
 | `gp-spectral-toys/` | Sea level, rain, storm births and the hottest sea (spectral form) |
 | `gp-state-space-toys/` | Real series with gaps (state-space form) |
+| `gp-fully-bayesian/` | The figures of the four GP tutorial pages, and fits that average over the kernel's settings |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
