@@ -27,8 +27,16 @@ RANK, STEPS, NEAR, BUOYS = 400, 28, 12, 400
 
 
 def kernel(one, two):
-    a = jnp.sqrt(((one[:, None, :2] - two[None, :, :2]) ** 2).sum(-1) + 1e-30) * 3**0.5 / LENGTH
-    return SD**2 * (1 + a) * jnp.exp(-a - jnp.abs(one[:, None, 2] - two[None, :, 2]) / MEMORY)
+    a = (
+        jnp.sqrt(((one[:, None, :2] - two[None, :, :2]) ** 2).sum(-1) + 1e-30)
+        * 3**0.5
+        / LENGTH
+    )
+    return (
+        SD**2
+        * (1 + a)
+        * jnp.exp(-a - jnp.abs(one[:, None, 2] - two[None, :, 2]) / MEMORY)
+    )
 
 
 @jax.jit
@@ -44,11 +52,19 @@ def solver(x, y):
     """The weights of the readings: prepare, then 28 steps. No score, and the table is never stored."""
 
     def product(v):
-        return jax.lax.map(lambda place: kernel(place[None], x)[0] @ v, x, batch_size=256)
+        return jax.lax.map(
+            lambda place: kernel(place[None], x)[0] @ v, x, batch_size=256
+        )
 
-    k = lx.FunctionLinearOperator(product, jax.eval_shape(lambda: y), lx.positive_semidefinite_tag)
+    k = lx.FunctionLinearOperator(
+        product, jax.eval_shape(lambda: y), lx.positive_semidefinite_tag
+    )
     ready = gl.PartialCholeskyPreconditioner.from_operator(
-        k, rank=RANK, shift=NOISE**2, diagonal=jnp.full(len(y), SD**2), column=lambda i: kernel(x[i][None], x)[0]
+        k,
+        rank=RANK,
+        shift=NOISE**2,
+        diagonal=jnp.full(len(y), SD**2),
+        column=lambda i: kernel(x[i][None], x)[0],
     )
 
     def step(state, _):
@@ -71,7 +87,9 @@ def neighbours(x, y):
         related = jnp.where(jnp.arange(len(y)) < i, kernel(x[i][None], x)[0], -1.0)
         closest, near = jax.lax.top_k(related, NEAR)
         known = closest >= 0
-        c = kernel(x[near], x[near]) * known[:, None] * known[None] + jnp.diag(jnp.where(known, NOISE**2, 1.0))
+        c = kernel(x[near], x[near]) * known[:, None] * known[None] + jnp.diag(
+            jnp.where(known, NOISE**2, 1.0)
+        )
         w = jnp.linalg.solve(c, closest * known)
         s = SD**2 - w @ (closest * known) + NOISE**2
         return -0.5 * ((y[i] - w @ y[near]) ** 2 / s + jnp.log(2 * jnp.pi * s))
@@ -83,7 +101,9 @@ def neighbours(x, y):
 def buoys(x, y):
     """The bound from 400 buoys, at readings already chosen."""
     z = x[:BUOYS]
-    return gi.collapsed_elbo(y, jnp.full(len(y), SD**2), kernel(x, z), kernel(z, z), NOISE**2)
+    return gi.collapsed_elbo(
+        y, jnp.full(len(y), SD**2), kernel(x, z), kernel(z, z), NOISE**2
+    )
 
 
 if __name__ == "__main__":
@@ -101,4 +121,6 @@ if __name__ == "__main__":
                 spent.append(time.perf_counter() - start)
             rows.append((way.__name__, n, min(spent)))
             print(*rows[-1], flush=True)
-    pd.DataFrame(rows, columns=["way", "readings", "seconds"]).to_csv(HERE / "data/times.csv", index=False, float_format="%.6f")
+    pd.DataFrame(rows, columns=["way", "readings", "seconds"]).to_csv(
+        HERE / "data/times.csv", index=False, float_format="%.6f"
+    )

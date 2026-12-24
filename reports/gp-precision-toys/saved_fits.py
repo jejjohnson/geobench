@@ -58,7 +58,9 @@ def projector(fit, place, height_km=0.0):
         shape=(m, int(np.prod(fit["shape"]))),
     )
     if fit["slope_field"]:
-        a = sparse.hstack([a, sparse.diags(np.broadcast_to(height_km, m)) @ a], format="csr")
+        a = sparse.hstack(
+            [a, sparse.diags(np.broadcast_to(height_km, m)) @ a], format="csr"
+        )
     return a
 
 
@@ -71,10 +73,19 @@ def posterior_precision(fit):
 def predict_latent(fit, place, height_km=0.0, sd=True):
     """Mean and standard deviation of η at `place`; the sd costs one sparse factor."""
     a = projector(fit, place, height_km)
-    mean = fit["mean_level"] + fit["mean_slope"] * np.asarray(height_km) + a @ fit["latent_mean"]
+    mean = (
+        fit["mean_level"]
+        + fit["mean_slope"] * np.asarray(height_km)
+        + a @ fit["latent_mean"]
+    )
     if not sd:
         return mean, None
-    factor = splu(posterior_precision(fit), permc_spec="MMD_AT_PLUS_A", options={"SymmetricMode": True}, diag_pivot_thresh=0.0)
+    factor = splu(
+        posterior_precision(fit),
+        permc_spec="MMD_AT_PLUS_A",
+        options={"SymmetricMode": True},
+        diag_pivot_thresh=0.0,
+    )
     variance = np.empty(len(mean))
     for start in range(0, len(mean), 500):
         part = a[start : start + 500]

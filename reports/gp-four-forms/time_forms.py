@@ -15,14 +15,23 @@ import jax
 import pandas as pd
 
 
-SIZES = {"moment": (508, 1016, 2032, 4064), "precision": (508, 2032, 8128), "spectral": (508, 2032, 8128, 32512), "state": (508, 2032, 8128, 32512)}
+SIZES = {
+    "moment": (508, 1016, 2032, 4064),
+    "precision": (508, 2032, 8128),
+    "spectral": (508, 2032, 8128, 32512),
+    "state": (508, 2032, 8128, 32512),
+}
 
 
 def page_code(folder):
     """What the first two pages define: the readings, the prior and the four forms."""
     names = {}
     for page in ("gp_start.md", "gp_start_forms.md"):
-        for block in re.findall(r"^```python\n(.*?)^```$", (folder / page).read_text(encoding="utf-8"), re.S | re.M):
+        for block in re.findall(
+            r"^```python\n(.*?)^```$",
+            (folder / page).read_text(encoding="utf-8"),
+            re.S | re.M,
+        ):
             exec(compile(block, page, "exec"), names)
     return names
 
@@ -35,11 +44,17 @@ def scores(p, n):
 
     def spectral(y):
         variance = jnp.fft.fft(kernel(x[:, None], x[:1, None])[:, 0]).real
-        noisy = gl.circulant_from_symbol(variance + noise, real_output=True, tags=lx.positive_semidefinite_tag)
+        noisy = gl.circulant_from_symbol(
+            variance + noise, real_output=True, tags=lx.positive_semidefinite_tag
+        )
         return gi.log_marginal_likelihood(jnp.zeros(n), noisy, y)
 
     return {
-        "moment": lambda y: p["px"].GPPrior(kernel, x[:, None], jitter=0.0).log_marginal(y, jnp.asarray(noise)),
+        "moment": lambda y: (
+            p["px"]
+            .GPPrior(kernel, x[:, None], jitter=0.0)
+            .log_marginal(y, jnp.asarray(noise))
+        ),
         "precision": lambda y: p["by_precision"](x, y, jnp.ones(n))[0],
         "spectral": spectral,
         "state": lambda y: p["by_walking"](x, y, jnp.ones(n))[0],
@@ -64,6 +79,10 @@ if __name__ == "__main__":
     for form, sizes in SIZES.items():
         for n in sizes:
             p["RING"] = ring * n / 508
-            rows.append((form, n, seconds(scores(p, n)[form], p["jnp"].resize(p["y"], n))))
+            rows.append(
+                (form, n, seconds(scores(p, n)[form], p["jnp"].resize(p["y"], n)))
+            )
             print(*rows[-1], flush=True)
-    pd.DataFrame(rows, columns=["form", "readings", "seconds"]).to_csv(sys.argv[2], index=False)
+    pd.DataFrame(rows, columns=["form", "readings", "seconds"]).to_csv(
+        sys.argv[2], index=False
+    )

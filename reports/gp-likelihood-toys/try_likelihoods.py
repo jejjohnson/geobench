@@ -41,7 +41,10 @@ CASES = {
     "gaussian": ("mean_high_c", lambda f, th, _: dist.Normal(f, th["scale"])),
     "bernoulli": ("wet_day", lambda f, th, _: dist.Bernoulli(logits=f)),
     "poisson": ("hot_days", lambda f, th, _: dist.Poisson(jnp.exp(f))),
-    "negbin": ("hot_days", lambda f, th, _: dist.NegativeBinomial2(jnp.exp(f), th["scale"])),
+    "negbin": (
+        "hot_days",
+        lambda f, th, _: dist.NegativeBinomial2(jnp.exp(f), th["scale"]),
+    ),
     "heavy_poisson": ("heavy_rain_days", lambda f, th, _: dist.Poisson(jnp.exp(f))),
     "heavy_negbin": (
         "heavy_rain_days",
@@ -69,7 +72,10 @@ WIDTH = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 3.0 * spread, 3.0 * spread])
 
 
 def settings(p):
-    return {"scale": jnp.exp(p[3]), "shape": -0.2 + 0.3 * jnp.tanh(p[4])}  # in (-0.5, 0.1)
+    return {
+        "scale": jnp.exp(p[3]),
+        "shape": -0.2 + 0.3 * jnp.tanh(p[4]),
+    }  # in (-0.5, 0.1)
 
 
 def fit(p, X, y):
@@ -92,7 +98,9 @@ def fit(p, X, y):
 @jax.jit
 @jax.value_and_grad
 def loss(p, X, y):
-    return -fit(p, X, y)[0].log_marginal_approx + 0.5 * jnp.sum(((p - START) / WIDTH) ** 2)
+    return -fit(p, X, y)[0].log_marginal_approx + 0.5 * jnp.sum(
+        ((p - START) / WIDTH) ** 2
+    )
 
 
 def search(train):
@@ -101,7 +109,9 @@ def search(train):
     def objective(p):
         # a step can try settings under which some value is impossible, or a solve fails
         try:
-            value, slope = (np.asarray(a, float) for a in loss(jnp.asarray(p), X[train], y[train]))
+            value, slope = (
+                np.asarray(a, float) for a in loss(jnp.asarray(p), X[train], y[train])
+            )
         except Exception:
             return 1e6, np.zeros_like(p)
         good = np.isfinite(value) and np.isfinite(slope).all()
@@ -109,13 +119,22 @@ def search(train):
 
     # A bounded tail can make a start impossible for some stations, which leaves the
     # search stuck there, so the GEV starts from a wide law as well and keeps the best.
-    starts = [START, START + np.array([0, 0, 0, 0.7, 0.4, 0, 0])] if case == "gev" else [START]
+    starts = (
+        [START, START + np.array([0, 0, 0, 0.7, 0.4, 0, 0])]
+        if case == "gev"
+        else [START]
+    )
     options = {"maxiter": 80}
-    runs = [minimize(objective, s, jac=True, method="L-BFGS-B", options=options) for s in starts]
+    runs = [
+        minimize(objective, s, jac=True, method="L-BFGS-B", options=options)
+        for s in starts
+    ]
     found = min(runs, key=lambda run: run.fun)
     if found.fun >= 1e6:
         raise RuntimeError(f"{case}: every start was impossible for these stations")
-    post, stretch, _ = fit(jnp.asarray(found.x), jnp.asarray(X[train]), jnp.asarray(y[train]))
+    post, stretch, _ = fit(
+        jnp.asarray(found.x), jnp.asarray(X[train]), jnp.asarray(y[train])
+    )
     return found.x, float(found.fun), post, stretch
 
 
@@ -163,7 +182,10 @@ def predict(split, fold, train, test):
     law = make_dist(jnp.asarray(f), s, None)
     log_weights = np.log(weights / weights.sum())
     score = logsumexp(np.asarray(law.log_prob(y[test][:, None])) + log_weights, axis=1)
-    if case in ("gaussian", "max_gaussian"):  # exact: quadrature misses noise much smaller than the spread of f
+    if case in (
+        "gaussian",
+        "max_gaussian",
+    ):  # exact: quadrature misses noise much smaller than the spread of f
         spread = variance + float(s["scale"]) ** 2
         score = -0.5 * (np.log(2 * np.pi * spread) + (y[test] - mean) ** 2 / spread)
     # the median of f, through the link
@@ -185,7 +207,9 @@ def nearby(train, test):  # inverse-distance weights of the 12 nearest stations
     distance = np.hypot(*(place[test][:, None] - place[train][None]).transpose(2, 0, 1))
     order = np.argsort(distance, axis=1)[:, :12]
     weight = 1 / np.maximum(np.take_along_axis(distance, order, 1), 1.0) ** 2
-    return np.polyval(line, height[test]) + (weight * values[order]).sum(1) / weight.sum(1)
+    return np.polyval(line, height[test]) + (weight * values[order]).sum(
+        1
+    ) / weight.sum(1)
 
 
 def main():
@@ -209,7 +233,9 @@ def main():
             train, test = np.flatnonzero(fold != part), np.flatnonzero(fold == part)
             if name == "random stations":  # equal sizes, so that jax compiles once
                 train = train[: len(y) - -(-len(y) // 5)]
-            guess[test], score[test], ok, p = predict(name.split()[0 if "random" in name else -1], part, train, test)
+            guess[test], score[test], ok, p = predict(
+                name.split()[0 if "random" in name else -1], part, train, test
+            )
             rival[test], base[test] = nearby(train, test), y[train].mean()
             converged.append(ok), found.append(p)
         pd.DataFrame(
@@ -222,7 +248,11 @@ def main():
                 "training_mean": base,
                 "log_score": score,
             }
-        ).to_csv(FITS / f"{case}.{name.split()[0 if 'random' in name else -1]}.predictions.csv", index=False)
+        ).to_csv(
+            FITS
+            / f"{case}.{name.split()[0 if 'random' in name else -1]}.predictions.csv",
+            index=False,
+        )
         error = [np.sqrt(np.mean((g - y) ** 2)) for g in (guess, rival, base)]
         p = np.median(found, axis=0)
         print(

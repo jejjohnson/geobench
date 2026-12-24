@@ -17,7 +17,12 @@ import pandas as pd
 
 RADIUS = 6371.0  # km
 CENTRE = (37.5, -96.0)  # the map is Albers equal-area with parallels 29.5 and 45.5 °N
-MORNING = ["0600", "0700", "0800", "0900"]  # gauges read then share nearly the same 24 h
+MORNING = [
+    "0600",
+    "0700",
+    "0800",
+    "0900",
+]  # gauges read then share nearly the same 24 h
 
 
 def albers(lat, lon):
@@ -34,8 +39,12 @@ def albers(lat, lon):
 def main(year_file, station_file, out):
     names = ["station", "date", "element", "value", "measure", "flag", "source", "time"]
     parts = []
-    for part in pd.read_csv(year_file, header=None, names=names, dtype=str, chunksize=2_000_000):
-        us = part["station"].str.startswith("US") & part["element"].isin(["TMAX", "PRCP"])
+    for part in pd.read_csv(
+        year_file, header=None, names=names, dtype=str, chunksize=2_000_000
+    ):
+        us = part["station"].str.startswith("US") & part["element"].isin(
+            ["TMAX", "PRCP"]
+        )
         parts.append(part[us])
     rows = pd.concat(parts)
     rows["value"] = rows["value"].astype(float) / 10  # tenths of °C and of mm
@@ -43,16 +52,24 @@ def main(year_file, station_file, out):
 
     spans = [(0, 11), (12, 20), (21, 30), (31, 37), (38, 40)]
     places = pd.read_fwf(
-        station_file, colspecs=spans, header=None,
+        station_file,
+        colspecs=spans,
+        header=None,
         names=["station", "latitude", "longitude", "height_m", "state"],
     ).set_index("station")
-    lower48 = places["latitude"].between(24.5, 49.5) & places["longitude"].between(-125, -66.5)
-    places = places[lower48 & (places["height_m"] > -100)]  # -999.9 stands for no height
+    lower48 = places["latitude"].between(24.5, 49.5) & places["longitude"].between(
+        -125, -66.5
+    )
+    places = places[
+        lower48 & (places["height_m"] > -100)
+    ]  # -999.9 stands for no height
     rows = rows[rows["station"].isin(places.index) & rows["flag"].isna()]
 
     def table(target):
         found = places.join(target, how="inner").reset_index()
-        found["east_km"], found["north_km"] = albers(found["latitude"], found["longitude"])
+        found["east_km"], found["north_km"] = albers(
+            found["latitude"], found["longitude"]
+        )
         return found.drop_duplicates(["latitude", "longitude"])
 
     # GEV: the hottest reading of 2017 where 95 % of the days of May to September were read
@@ -60,7 +77,11 @@ def main(year_file, station_file, out):
     summer = highs[highs["date"].dt.month.between(5, 9)].groupby("station").size()
     highs = highs[highs["station"].isin(summer.index[summer >= 0.95 * 153])]
     at = highs.loc[highs.groupby("station")["value"].idxmax()].set_index("station")
-    hottest = table(at.rename(columns={"value": "hottest_c", "date": "hottest_day"})[["hottest_c", "hottest_day"]])
+    hottest = table(
+        at.rename(columns={"value": "hottest_c", "date": "hottest_day"})[
+            ["hottest_c", "hottest_day"]
+        ]
+    )
 
     # Bernoulli: the day of 2017 closest to half wet, at gauges read in the morning
     rain = rows[(rows["element"] == "PRCP") & rows["time"].isin(MORNING)]
@@ -71,15 +92,31 @@ def main(year_file, station_file, out):
 
     # Poisson: days of 50 mm or more, at gauges that read 95 % of the year
     rain = rows[rows["element"] == "PRCP"].groupby("station")["value"]
-    heavy = table(pd.DataFrame({"heavy_days": rain.agg(lambda v: (v >= 50).sum()), "days_read": rain.size()}).query("days_read >= 347"))
+    heavy = table(
+        pd.DataFrame(
+            {
+                "heavy_days": rain.agg(lambda v: (v >= 50).sum()),
+                "days_read": rain.size(),
+            }
+        ).query("days_read >= 347")
+    )
 
     heavy.to_csv(f"{out}/us_heavy_days_2017.csv", index=False, float_format="%.4f")
-    print(len(heavy), heavy["heavy_days"].value_counts().sort_index().to_dict(), heavy["heavy_days"].var() / heavy["heavy_days"].mean())
+    print(
+        len(heavy),
+        heavy["heavy_days"].value_counts().sort_index().to_dict(),
+        heavy["heavy_days"].var() / heavy["heavy_days"].mean(),
+    )
     hottest.to_csv(f"{out}/us_hottest_2017.csv", index=False, float_format="%.4f")
     wet.to_csv(f"{out}/us_wet_day.csv", index=False, float_format="%.4f")
     print(len(hottest), hottest["hottest_c"].describe().round(1).to_dict())
     print(hottest["hottest_day"].value_counts().head(3))
-    print(day.date(), len(wet), int(wet["wet"].sum()), wet["station"].str[:3].value_counts().to_dict())
+    print(
+        day.date(),
+        len(wet),
+        int(wet["wet"].sum()),
+        wet["station"].str[:3].value_counts().to_dict(),
+    )
 
 
 if __name__ == "__main__":

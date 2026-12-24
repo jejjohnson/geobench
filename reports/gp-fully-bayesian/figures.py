@@ -22,7 +22,9 @@ REPORTS = HERE.parent
 
 def saved_fits(report):
     """The `saved_fits.py` of another report: each has its own, under the same name."""
-    spec = importlib.util.spec_from_file_location(f"saved_fits_{report}", REPORTS / report / "saved_fits.py")
+    spec = importlib.util.spec_from_file_location(
+        f"saved_fits_{report}", REPORTS / report / "saved_fits.py"
+    )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -69,7 +71,13 @@ def panel(title, *layers, line="", **more):
 
 
 def line(x, y, name, colour, width=1.8, dash=()):
-    return dict(kind="line", x=np.asarray(x, float), y=np.asarray(y, float), name=name, pen=[colour, width, list(dash)])
+    return dict(
+        kind="line",
+        x=np.asarray(x, float),
+        y=np.asarray(y, float),
+        name=name,
+        pen=[colour, width, list(dash)],
+    )
 
 
 def band(x, low, high, name, colour):
@@ -78,7 +86,15 @@ def band(x, low, high, name, colour):
 
 def points(x, y, name, colour, style="seen", **more):
     keep = np.isfinite(y)
-    return dict(kind="points", x=x[keep], y=y[keep], name=name, style=style, colour=colour, **more)
+    return dict(
+        kind="points",
+        x=x[keep],
+        y=y[keep],
+        name=name,
+        style=style,
+        colour=colour,
+        **more,
+    )
 
 
 def density(draws, at, weights=None, logs=True):
@@ -92,7 +108,11 @@ def density(draws, at, weights=None, logs=True):
         scale = np.sqrt(weights @ (u - weights @ u) ** 2)
         effective = min(1 / (weights**2).sum(), 3000)
     width = 1.06 * scale * effective**-0.2
-    curve = np.exp(-0.5 * ((v[:, None] - u) / width) ** 2) @ weights / (width * np.sqrt(2 * np.pi))
+    curve = (
+        np.exp(-0.5 * ((v[:, None] - u) / width) ** 2)
+        @ weights
+        / (width * np.sqrt(2 * np.pi))
+    )
     return curve / at if logs else curve
 
 
@@ -102,7 +122,9 @@ def rounded(values, digits=0):
 
 def co2_record():
     """Monthly CO₂ at Mauna Loa to February 2019: years, ppm, and how many months were learned from."""
-    table = np.genfromtxt(HERE / "data/co2_monthly.csv", delimiter=",", skip_header=1, usecols=(1, 2))[:732]
+    table = np.genfromtxt(
+        HERE / "data/co2_monthly.csv", delimiter=",", skip_header=1, usecols=(1, 2)
+    )[:732]
     return table[:, 0], table[:, 1], 545
 
 
@@ -117,7 +139,9 @@ def co2_figure(title, later, pen):
 
 def _write(page, name, title, note, **parts):
     text = (HERE / "figure.html").read_text(encoding="utf-8")
-    parts |= dict(title=html.escape(title, quote=False), note=html.escape(note, quote=False))
+    parts |= dict(
+        title=html.escape(title, quote=False), note=html.escape(note, quote=False)
+    )
     for key, value in parts.items():
         text = text.replace("{{" + key + "}}", value)
     path = HERE / "html" / page / f"{name}.html"
@@ -128,11 +152,23 @@ def _write(page, name, title, note, **parts):
 def save(page, name, title, figure, note=""):
     """One figure with panels, as `html/<page>/<name>.html`."""
     path = HERE / "html" / page / f"{name}.html"
-    write_figure(path, title, note, **figure)  # packs the numbers, into GeoBench's own page
+    write_figure(
+        path, title, note, **figure
+    )  # packs the numbers, into GeoBench's own page
     data = path.read_text(encoding="utf-8").split('id="data">')[1].split("</script>")[0]
     script = (HERE / "viewer.js").read_text(encoding="utf-8")
     place = '<div class="gb" id="figure"></div>'
-    _write(page, name, title, note, figure=place, script=script, type="application/octet-stream", data=data, width="64rem")
+    _write(
+        page,
+        name,
+        title,
+        note,
+        figure=place,
+        script=script,
+        type="application/octet-stream",
+        data=data,
+        width="64rem",
+    )
 
 
 def save_chart(page, name, title, numbers, note=""):
@@ -140,4 +176,14 @@ def save_chart(page, name, title, numbers, note=""):
     script = (HERE / f"charts/{page}.js").read_text(encoding="utf-8")
     place = f'<div class="ex-b"><svg id="{name}" role="img" aria-label="{html.escape(title)}"></svg></div>'
     data = json.dumps(numbers, separators=(",", ":"), allow_nan=False)
-    _write(page, name, title, note, figure=place, script=script, type="application/json", data=data, width="34rem")
+    _write(
+        page,
+        name,
+        title,
+        note,
+        figure=place,
+        script=script,
+        type="application/json",
+        data=data,
+        width="34rem",
+    )
