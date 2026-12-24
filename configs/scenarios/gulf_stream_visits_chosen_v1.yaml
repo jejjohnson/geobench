@@ -68,8 +68,11 @@ variants:
   - id: one_size_of_noise
     label: "one size of noise for every box, against the rota"
     noise: one_size
-    # the claim: the visits are then close to ties, and do little better than a rota
-    expect: fail
+    # the claim: the visits are then close to ties, and do little better than a rota.
+    # They did better than this rota, which is a poor one: three steps of 7 round 20 boxes
+    # end one box further on, so each cycle reads the neighbours of the boxes just read.
+    predicted: fail
+    expect: pass
     tests: strategy/visits_that_shrink_the_error
   - id: noise_the_wrong_way_round
     label: "the learned noise turned end to end along the section"
@@ -91,6 +94,33 @@ variants:
   - id: against_a_rota_of_the_noisy_half
     label: "against a rota over the half of the boxes with the most noise"
     rival: rota_of_the_noisy_half
-    # most of what there is to gain is in knowing which half
+    # most of what there is to gain is in knowing which half. Knowing it gained most, and
+    # the filter then kept to the six or so noisiest boxes, which gained more.
+    predicted: fail
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  # Added after the first run, when the rota turned out to be a poor one. Of the steps 3, 7,
+  # 9, 11 and 13 this one gave the smallest error, so it is the hardest of them to beat.
+  - id: against_a_rota_that_spreads_out
+    label: "against a rota of three boxes at a time, the best of five"
+    added_later: true
+    rival: another_rota
+    rival_rota_step: 3
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  - id: one_size_against_a_rota_that_spreads_out
+    label: "one size of noise, against that rota"
+    added_later: true
+    noise: one_size
+    rival: another_rota
+    rival_rota_step: 3
     expect: fail
     tests: strategy/visits_that_shrink_the_error
+  # What the learned noise is worth to a filter that chooses its visits.
+  - id: against_choosing_with_one_size
+    label: "the learned noise against one size, both choosing their visits"
+    added_later: true
+    rival_noise: one_size
+    rival: same_rule
+    expect: pass
+    tests: strategy/noise_from_misfits

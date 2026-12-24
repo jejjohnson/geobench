@@ -62,7 +62,10 @@ expected:
 variants:
   - id: baseline
     label: "the noise of each box, against one size for all"
-    expect: pass
+    # The noise was learned well, and the map of a fixed rota hardly uses it: the noise
+    # measured on the full maps gains as little.
+    predicted: pass
+    expect: fail
     tests: sentence/learn_the_noise_of_an_ocean_section
   # The simplest way to a noise for each box: how much its past readings varied, times
   # √(1 − memory²).
@@ -93,7 +96,9 @@ variants:
     label: "a first guess of 4 cm, the entry's own setting"
     # the setting of noise_from_misfits in the knowledge base on 24 Dec 2026
     first_guess_cm: 4.0
-    expect: pass
+    # the same noise is found from here, and so the same small gain
+    predicted: pass
+    expect: fail
     tests: strategy/noise_from_misfits
   - id: one_year_of_readings
     label: "learned from the last year alone"

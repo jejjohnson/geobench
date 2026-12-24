@@ -67,6 +67,7 @@ stages:
       - gulf_stream_sst
       - argo_4901707
       - climate_indices
+      - gulf_stream_sections
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
@@ -228,6 +229,8 @@ stages:
   kb_scenario_records_libraries:
     foreach:
       madrid_next_day_network_v1: {record: madrid_retiro}
+      gulf_stream_noise_learned_v1: {record: gulf_stream_sections}
+      gulf_stream_visits_chosen_v1: {record: gulf_stream_sections}
     do:
       cmd: pixi run -e libraries python scripts/run_scenario.py ${key}
       deps:
@@ -386,6 +389,8 @@ stages:
       currents_seen_by_buoys_v1: {environment: default}
       temperature_carried_three_days_v1: {environment: default}
       height_helped_by_temperature_v1: {environment: default}
+      gulf_stream_noise_learned_v1: {environment: libraries}
+      gulf_stream_visits_chosen_v1: {environment: libraries}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}
       deps:
