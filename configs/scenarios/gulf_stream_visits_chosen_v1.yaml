@@ -1,0 +1,138 @@
+# The toy model path on four sections across the Gulf Stream: a Kalman filter chooses the
+# three boxes to visit every ten days from its own error map, against a rota.
+# The limits and the predictions below were written before any score was seen.
+id: gulf_stream_visits_chosen_v1
+layer: domain
+part: scenario
+runner: sea_visits
+sentence: choose_the_next_boxes_to_visit
+card: ocn.ssh.visits
+parse: one_step_ahead
+# The truth is a map interpolated between the altimeters' tracks, smoother than the sea.
+realism: real_truth
+summary: Four sections of sea level across the Gulf Stream mapped every ten days from three visits, sent where they shrink the filter's error the most or round a rota.
+
+# The real record, from configs/records/gulf_stream_sections.yaml. Below `lowest` stands
+# the archive's sign for no value   [m].
+record: gulf_stream_sections
+lowest: -10.0
+# Two cells of a quarter degree make a box, so a section has 20 boxes of about 55 km.
+cells_per_box: 2
+
+# Five splits: each year is mapped by a filter that learned from the years before it.
+held_out_years: [[2021, 2021], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025]]
+
+# The filter's model: each box keeps `memory` of its departure from `mean_cm` from one
+# cycle to the next, and takes new noise whose correlation between boxes d apart is
+# exp(−½ (d / noise_reaches_boxes)²). The three were read off the full maps of 2017 to
+# 2020, before the first year held out, and are the same for every box; so was the choice
+# of the sections. What each box's noise is, the filter is not told.
+model: {memory: 0.6, mean_cm: 8.0, noise_reaches_boxes: 1.2, jitter: 1.0e-6}
+# Three boxes a cycle, as in the sentence. The rota visits them `rota_step` boxes apart,
+# round and round; a repeat starts it at another box and draws other reading errors.
+visits: 3
+rota_step: 7
+repeats: 4
+# The boxes with the most noise that a rival's rota goes over, half of them.
+noisy_boxes: 10
+# The map has no error of its own that we know, so a reading is its value plus a normal
+# error of this size   [cm].
+reading_error_cm: 2.0
+seed: 0
+
+# The one size of noise for every box is the size of these under which the readings of
+# the years before were most probable   [cm].
+sizes_cm: [1, 1.5, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 40]
+# The prior on the log of each box's noise over that size, from the page the method comes
+# from: its standard deviation, over how many boxes it is alike, and a part of each box's own.
+noise_prior: {spread: 0.7, alike_over_boxes: 2.0, own: 0.1}
+# The most steps of the search for the noise, and the slope it stops at.
+search: {steps: 2000, slope: 1.0e-3}
+
+visible_to_solver: [section_forecast_covariance]
+
+# The score is the squared error of the map after each cycle's visits, over every box
+# [cm²]. Plan and rival are the same filter, and differ only in where it looks in the year
+# held out; before that both followed the rota. The noise of each box is learned from the
+# readings of the rota, as in gulf_stream_noise_learned_v1, unless a variant says
+# otherwise. A smaller gain than this is a tie.
+expected:
+  skill_above: 0.02
+  # The gain, averaged over the years, above this many of its standard deviations between
+  # them, or it counts as luck.
+  margin_spreads: 1.0
+
+variants:
+  - id: baseline
+    label: "the noise of each box learned, against a rota"
+    expect: pass
+    tests: sentence/choose_the_next_boxes_to_visit
+  - id: one_size_of_noise
+    label: "one size of noise for every box, against the rota"
+    noise: one_size
+    # the claim: the visits are then close to ties, and do little better than a rota.
+    # They did better than this rota, which is a poor one: three steps of 7 round 20 boxes
+    # end one box further on, so each cycle reads the neighbours of the boxes just read.
+    predicted: fail
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  - id: noise_the_wrong_way_round
+    label: "the learned noise turned end to end along the section"
+    noise: turned_round
+    # the claim: the error map is all it goes by
+    expect: fail
+    tests: strategy/visits_that_shrink_the_error
+  - id: noise_of_the_full_maps
+    label: "the noise measured on the full maps, which no filter has"
+    noise: full_maps
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  - id: against_the_largest_error_bar
+    label: "against going where the error bar is largest"
+    rival: largest_error_bar
+    # it leaves out what a reading says of the boxes beside it, which is little: a tie
+    expect: fail
+    tests: strategy/visits_that_shrink_the_error
+  - id: against_a_rota_of_the_noisy_half
+    label: "against a rota over the half of the boxes with the most noise"
+    rival: rota_of_the_noisy_boxes
+    # most of what there is to gain is in knowing which half. Round these ten the steps of
+    # 7 read neighbours one cycle after the other again, and lose by a little: see the last
+    # variant.
+    predicted: fail
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  # Added after the first run, when the rota turned out to be a poor one. Of the steps 3, 7,
+  # 9, 11 and 13 this one gave the smallest error, so it is the hardest of them to beat.
+  - id: against_a_rota_that_spreads_out
+    label: "against a rota of three boxes at a time, the best of five"
+    added_later: true
+    rival: another_rota
+    rival_rota_step: 3
+    expect: pass
+    tests: strategy/visits_that_shrink_the_error
+  - id: one_size_against_a_rota_that_spreads_out
+    label: "one size of noise, against that rota"
+    added_later: true
+    noise: one_size
+    rival: another_rota
+    rival_rota_step: 3
+    expect: fail
+    tests: strategy/visits_that_shrink_the_error
+  # What the learned noise is worth to a filter that chooses its visits.
+  - id: against_choosing_with_one_size
+    label: "the learned noise against one size, both choosing their visits"
+    added_later: true
+    rival_noise: one_size
+    rival: same_rule
+    expect: pass
+    tests: strategy/noise_from_misfits
+  # Added after a review, which found that the round of the noisy half was the poor one too.
+  - id: against_the_noisy_half_spread_out
+    label: "against a rota of the noisy half that spreads out"
+    added_later: true
+    rival: rota_of_the_noisy_boxes
+    rival_rota_step: 3
+    # as predicted for the noisy half: the gain is not the same from year to year
+    expect: fail
+    tests: strategy/visits_that_shrink_the_error

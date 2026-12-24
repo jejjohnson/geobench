@@ -20,7 +20,7 @@ It is written for people and for coding agents alike; the commands, step by step
 
 | To find | See |
 | --- | --- |
-| a small real dataset, and a test to run on it | [Toy datasets](#toy-candidates): 8 datasets on a map of data shape against number of variables, with 21 tests |
+| a small real dataset, and a test to run on it | [Toy datasets](#toy-candidates): 9 datasets on a map of data shape against number of variables, with 23 tests |
 | how hard a problem is, and why | [Complexity scale](#toy-complexity): five reasons rated 1 to 4, and 59 rated problems |
 | what the questions become as a problem grows | three walkthroughs: [extremes over Spain](#toy-spain), 20 steps from one station to a dynamical model, [methane](#toy-methane), 21 steps from one curve to one basin, and [the ocean surface](#toy-ocean), 25 steps from one mooring to a forecast |
 

@@ -1284,3 +1284,99 @@ Everything so far is on the referee rung, and it is too kind in known ways: the 
 
 GeoBench is the bench for the geoscience domain.
 The bench itself is general, and another domain would bring its own referees.
+
+## 25. A filter that learns from its own errors: four sections across the Gulf Stream
+
+A small ship crosses the Gulf Stream every ten days and has time to read the sea level in three boxes out of twenty. A Kalman filter carries the map from one crossing to the next. Two things in it can improve with experience: how unpredictable it believes each box to be (`noise_from_misfits`), and which boxes it sends the ship to (`visits_that_shrink_the_error`).
+The truth is NOAA CoastWatch's daily height map, every tenth day from March 2017 to December 2025, along four longitudes between 55 and 65° W. Two cells make a box of about 55 km. A reading is the map's value plus a made-up error of 2 cm. The rung is `real_truth`, with the reservation of section 24: the map is interpolated, so it is smoother than the sea.
+Each year from 2021 to 2025 is held out in turn, and the filter learns from the years before it only. "Parts won" counts those five years. A pass needs a gain of 2 % on the squared error of the whole map, and the margin.
+The limits and predictions were written before any score was seen. A variant added after the first run says so in the table.
+
+Together the two help a lot, and apart they hardly do. The error of the map, in cm:
+
+<!-- table: gulf_stream_visits_chosen_v1 learn_and_choose -->
+| Error (cm) | On the round that spreads out | Choosing its visits |
+| --- | --- | --- |
+| One size of noise for every box | 17.3 | 17.2 |
+| The noise of each box learned | 17.1 | 14.9 |
+<!-- end table -->
+
+A filter that believes every box is alike has no reason to prefer one, so its choices are no better than a good fixed round. A filter that knows the boxes but follows a fixed round cannot act on what it knows. Only the filter that does both sends the ship to the meandering front, where the height changes most.
+
+### Learning the noise
+
+The filter replays the years before and finds the noise of each box under which its own forecast errors were most probable. The rival has one size of noise for every box, fitted to the same readings. Both read the same boxes.
+
+<!-- table: gulf_stream_noise_learned_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the noise of each box, against one size for all | 345.701 | 349.779 | +0.012 | 5 of 5 | fail | pass | the sentence |
+| against how much each box's readings varied | 345.701 | 347.443 | +0.005 | 5 of 5 | fail | fail | strategy `noise_from_misfits` |
+| against the noise measured on the full maps, which no filter has | 345.701 | 344.844 | -0.002 | 0 of 5 | fail | fail | principle `reference_forecast` |
+| one size, chosen for the smallest error bars | 471.723 | 349.779 | -0.349 | 0 of 5 | fail | fail | principle `marking_its_own_work` |
+| the model wrong: every departure kept whole | 641.704 | 644.565 | +0.004 | 4 of 5 | fail | fail | strategy `noise_from_misfits` |
+| a first guess of 4 cm, the entry's own setting | 345.705 | 349.779 | +0.012 | 5 of 5 | fail | pass | strategy `noise_from_misfits` |
+| learned from the last year alone | 347.265 | 349.779 | +0.007 | 5 of 5 | fail | fail | principle `sampling_adequacy` |
+<!-- end table -->
+
+<!-- table: gulf_stream_noise_learned_v1 noises -->
+| Variant | Error (cm) | The rival's (cm) | Error the filter reports (cm) | Noise of a box, least to most (cm) | Off the full maps' noise by a factor | The rival's |
+| --- | --- | --- | --- | --- | --- | --- |
+| the noise of each box, against one size for all | 18.6 | 18.7 | 19.3 | 7 to 34 | 1.14 | 1.76 |
+| against how much each box's readings varied | 18.6 | 18.6 | 19.3 | 7 to 34 | 1.14 | 1.21 |
+| against the noise measured on the full maps, which no filter has | 18.6 | 18.6 | 19.3 | 7 to 34 | 1.14 | 1.00 |
+| one size, chosen for the smallest error bars | 21.7 | 18.7 | 1.2 | 1 to 1 | 16.76 | 1.76 |
+| the model wrong: every departure kept whole | 25.3 | 25.4 | 22.5 | 4 to 27 | 1.40 | 1.70 |
+| a first guess of 4 cm, the entry's own setting | 18.6 | 18.7 | 19.2 | 6 to 34 | 1.14 | 1.76 |
+| learned from the last year alone | 18.6 | 18.7 | 18.4 | 6 to 33 | 1.29 | 1.76 |
+<!-- end table -->
+
+- **The noise is learned well.** It is typically within 14 % of the noise measured on the full maps, which the filter never sees. One size for every box is off by 76 %.
+- **On a fixed round the map gains 1.2 %, in every year, and that is below the limit.** We predicted a pass. It could not have been one: the noise measured on the full maps, the best there is to learn, gains 1.4 %. What a box's noise changes, on a fixed round, is mostly the error bar.
+- **A simpler way does nearly as well.** The spread of each box's past readings gives a map within 0.5 %, with no search.
+- **Tuned on its own error bars, the filter fools itself.** It takes the smallest noise it is offered, reports an error of 1.2 cm and makes one of 21.7 cm. This is the principle `marking_its_own_work` on real data.
+- **A wrong model is not repaired.** When the filter is told that no departure ever fades, the learned noise gains nothing and the error is 25.3 cm instead of 18.6.
+- **The first guess does not matter:** from 4 cm, the entry's own setting, the search finds the same noise.
+- **Five of the seven predictions held.** Run by hand with other reading errors, and with another round, it gained 1.5 % and 1.8 %, and the verdicts were the same.
+
+### Choosing where to look
+
+Before each crossing the filter picks the three boxes whose readings would shrink its total error the most. The rival is the same filter on a fixed round. Both learned the noise of the boxes on that round, and they differ only in the year held out.
+
+<!-- table: gulf_stream_visits_chosen_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the noise of each box learned, against a rota | 222.553 | 345.701 | +0.356 | 5 of 5 | pass | pass | the sentence |
+| one size of noise for every box, against the rota | 296.913 | 349.779 | +0.151 | 5 of 5 | pass | fail | strategy `visits_that_shrink_the_error` |
+| the learned noise turned end to end along the section | 380.356 | 351.019 | -0.084 | 1 of 5 | fail | fail | strategy `visits_that_shrink_the_error` |
+| the noise measured on the full maps, which no filter has | 216.321 | 344.844 | +0.373 | 5 of 5 | pass | pass | strategy `visits_that_shrink_the_error` |
+| against going where the error bar is largest | 222.553 | 223.951 | +0.006 | 2 of 5 | fail | fail | strategy `visits_that_shrink_the_error` |
+| against a rota over the half of the boxes with the most noise | 222.553 | 237.374 | +0.062 | 4 of 5 | pass | fail | strategy `visits_that_shrink_the_error` |
+| against a rota of three boxes at a time, the best of five | 222.553 | 293.490 | +0.242 | 5 of 5 | pass | added later | strategy `visits_that_shrink_the_error` |
+| one size of noise, against that rota | 296.913 | 298.170 | +0.004 | 3 of 5 | fail | added later | strategy `visits_that_shrink_the_error` |
+| the learned noise against one size, both choosing their visits | 222.553 | 296.913 | +0.250 | 5 of 5 | pass | added later | strategy `noise_from_misfits` |
+| against a rota of the noisy half that spreads out | 222.553 | 231.069 | +0.037 | 4 of 5 | fail | added later | strategy `visits_that_shrink_the_error` |
+<!-- end table -->
+
+<!-- table: gulf_stream_visits_chosen_v1 visits -->
+| Variant | Error (cm) | The rival's (cm) | Forecast error where it looked (cm) | Over the whole section (cm) | Visits to its ten favourite boxes | Boxes never visited, of 20 |
+| --- | --- | --- | --- | --- | --- | --- |
+| the noise of each box learned, against a rota | 14.9 | 18.6 | 30.3 | 21.9 | 100 % | 14 |
+| one size of noise for every box, against the rota | 17.2 | 18.7 | 23.8 | 22.1 | 69 % | 2 |
+| the learned noise turned end to end along the section | 19.5 | 18.7 | 21.4 | 22.8 | 100 % | 14 |
+| the noise measured on the full maps, which no filter has | 14.7 | 18.6 | 30.2 | 21.8 | 100 % | 14 |
+| against going where the error bar is largest | 14.9 | 15.0 | 30.3 | 21.9 | 100 % | 14 |
+| against a rota over the half of the boxes with the most noise | 14.9 | 15.4 | 30.3 | 21.9 | 100 % | 14 |
+| against a rota of three boxes at a time, the best of five | 14.9 | 17.1 | 30.3 | 21.9 | 100 % | 14 |
+| one size of noise, against that rota | 17.2 | 17.3 | 23.8 | 22.1 | 69 % | 2 |
+| the learned noise against one size, both choosing their visits | 14.9 | 17.2 | 30.3 | 21.9 | 100 % | 14 |
+| against a rota of the noisy half that spreads out | 14.9 | 15.2 | 30.3 | 21.9 | 100 % | 14 |
+<!-- end table -->
+
+- **Choosing takes 36 % off the squared error, but a third of that is our rival's fault.** The fixed round we wrote down steps seven boxes at a time, and three steps of seven round twenty boxes end one box further on: each crossing reads the neighbours of the boxes just read. The best of five rounds steps three boxes at a time. Against that one the gain is 24 %, a typical error of 14.9 cm instead of 17.1, in all five years.
+- **With one size of noise the choice is worth nothing**, 0.4 % against the good round. We predicted this failure, and the first run seemed to contradict it, with 15 % against the poor round.
+- **Most of the gain is in knowing which half of the section is restless.** A fixed round over the ten boxes with the most noise comes close: the filter's choice beats it by 6 %, or by 4 % when that round spreads out, which is inside the margin. The verdict turns on the round, so we call this a tie, as predicted.
+- **Going where the error bar is largest is as good** on this record, 0.6 % apart. Run by hand with another round to learn from, the gap was 4 %.
+- **Wrong knowledge does harm.** With the learned noise turned end to end, the map is 8 % worse than on the poor round.
+- **It never looks at 14 of the 20 boxes in a year.** The six it keeps to are the hardest to forecast: its forecast is off by 30 cm there, and by 22 cm over the section. Judged on the boxes it visits, this filter would look worse than it is; if it chose quiet boxes it would look better. Scores have to come from boxes chosen without the filter.
+- **Four of the six predictions held**, and both misses come from the poor round. Four variants were added later, two of them harder rivals.

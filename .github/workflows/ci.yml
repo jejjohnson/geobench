@@ -117,7 +117,7 @@ jobs:
           environments: libraries
           cache: true
       - name: Run tests
-        run: pixi run -e libraries pytest -v -o addopts= -m "$SELECT" tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py tests/kb/test_attribution_sentence.py tests/kb/test_hidden_path_sentence.py src/geobench/kb/backends/libraries --doctest-modules
+        run: pixi run -e libraries pytest -v -o addopts= -m "$SELECT" tests/kb/test_costs.py tests/kb/test_annual_emissions_sentence.py tests/kb/test_attribution_sentence.py tests/kb/test_hidden_path_sentence.py tests/kb/test_sea_sections.py src/geobench/kb/backends/libraries --doctest-modules
 
   failure-issue:
     # A slow test can break main, so a failed run on main files an issue, and the next

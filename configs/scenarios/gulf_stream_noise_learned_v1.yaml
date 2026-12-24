@@ -1,0 +1,108 @@
+# The toy model path on four sections across the Gulf Stream: a Kalman filter that visits
+# three boxes every ten days learns from its own misfits how unpredictable each box is.
+# The limits and the predictions below were written before any score was seen.
+id: gulf_stream_noise_learned_v1
+layer: domain
+part: scenario
+runner: sea_noise
+sentence: learn_the_noise_of_an_ocean_section
+card: ocn.ssh.noise
+parse: replay_the_filter
+# The truth is a map interpolated between the altimeters' tracks, smoother than the sea.
+realism: real_truth
+summary: Four sections of sea level across the Gulf Stream mapped every ten days from three visits, by a filter that learned the noise of each box from the years before.
+
+# The real record, from configs/records/gulf_stream_sections.yaml. Below `lowest` stands
+# the archive's sign for no value   [m].
+record: gulf_stream_sections
+lowest: -10.0
+# Two cells of a quarter degree make a box, so a section has 20 boxes of about 55 km.
+cells_per_box: 2
+
+# Five splits: each year is mapped by a filter that learned from the years before it.
+held_out_years: [[2021, 2021], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025]]
+
+# The filter's model: each box keeps `memory` of its departure from `mean_cm` from one
+# cycle to the next, and takes new noise whose correlation between boxes d apart is
+# exp(−½ (d / noise_reaches_boxes)²). The three were read off the full maps of 2017 to
+# 2020, before the first year held out, and are the same for every box; so was the choice
+# of the sections. What each box's noise is, the filter is not told.
+model: {memory: 0.6, mean_cm: 8.0, noise_reaches_boxes: 1.2, jitter: 1.0e-6}
+# Three boxes a cycle, as in the sentence. The rota visits them `rota_step` boxes apart,
+# round and round; a repeat starts it at another box and draws other reading errors.
+visits: 3
+rota_step: 7
+repeats: 4
+# The map has no error of its own that we know, so a reading is its value plus a normal
+# error of this size   [cm].
+reading_error_cm: 2.0
+seed: 0
+
+# The one size of noise for every box is the size of these under which the readings of
+# the years before were most probable   [cm].
+sizes_cm: [1, 1.5, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 30, 40]
+# The prior on the log of each box's noise over that size, from the page the method comes
+# from: its standard deviation, over how many boxes it is alike, and a part of each box's own.
+noise_prior: {spread: 0.7, alike_over_boxes: 2.0, own: 0.1}
+# The most steps of the search for the noise, and the slope it stops at.
+search: {steps: 2000, slope: 1.0e-3}
+
+visible_to_solver: [section_visit_record]
+
+# The score is the squared error of the map after each cycle's visits, over every box
+# [cm²]. Plan and rival are the same filter with the same visits, and differ only in the
+# noise. The rival has one size for every box, fitted to the same readings. A smaller gain
+# than this is a tie.
+expected:
+  skill_above: 0.02
+  # The gain, averaged over the years, above this many of its standard deviations between
+  # them, or it counts as luck.
+  margin_spreads: 1.0
+
+variants:
+  - id: baseline
+    label: "the noise of each box, against one size for all"
+    # The noise was learned well, and the map of a fixed rota hardly uses it: the noise
+    # measured on the full maps gains as little.
+    predicted: pass
+    expect: fail
+    tests: sentence/learn_the_noise_of_an_ocean_section
+  # The simplest way to a noise for each box: how much its past readings varied, times
+  # √(1 − memory²).
+  - id: against_the_spread_of_the_readings
+    label: "against how much each box's readings varied"
+    rival: spread_of_readings
+    # each box is read every seventh cycle, which should be enough to see its spread
+    expect: fail
+    tests: strategy/noise_from_misfits
+  - id: against_the_noise_of_the_full_maps
+    label: "against the noise measured on the full maps, which no filter has"
+    rival: full_maps
+    expect: fail
+    tests: principle/reference_forecast
+  - id: tuned_on_its_own_error_bars
+    label: "one size, chosen for the smallest error bars"
+    noise: smallest_error_bars
+    # the claim: tuned on those, a filter reports a small error and makes a large one
+    expect: fail
+    tests: principle/marking_its_own_work
+  - id: a_model_that_forgets_nothing
+    label: "the model wrong: every departure kept whole"
+    memory: 1.0
+    # the claim: whatever the model gets wrong is booked as noise, which buys nothing
+    expect: fail
+    tests: strategy/noise_from_misfits
+  - id: first_guess_of_4_cm
+    label: "a first guess of 4 cm, the entry's own setting"
+    # the setting of noise_from_misfits in the knowledge base on 24 Dec 2026
+    first_guess_cm: 4.0
+    # the same noise is found from here, and so the same small gain
+    predicted: pass
+    expect: fail
+    tests: strategy/noise_from_misfits
+  - id: one_year_of_readings
+    label: "learned from the last year alone"
+    learned_cycles: 36
+    # five readings a box
+    expect: fail
+    tests: principle/sampling_adequacy

@@ -1,0 +1,13 @@
+# The height of the sea along four sections across the Gulf Stream, 33 to 43° N on a
+# quarter degree, at 64.9, 61.6, 58.4 and 55.1° W, every tenth map from March 2017 to
+# December 2025: sea level anomaly, NOAA CoastWatch's daily map from several radar
+# altimeters, which it marks as experimental. Free to use. It is the product of
+# gulf_stream_height, longer and thinner.
+# The archive lacks a few dozen days, and counts maps and not days: 21 of the 319 steps
+# are 11 to 14 days long and the others 10. 21 of 51,200 values are missing.
+# scripts/fetch_record.py downloads it, 0.4 MB.
+id: gulf_stream_sections
+files:
+  - name: sla_sections.dods
+    url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.dods?sla[(2017-03-01):10:(2025-12-31)][(33.125):1:(42.875)][(-64.875):13:(-55.125)]"
+    sha256: 70805858d8c49e32551746746b4a8377ceaa0a9cbf4c9e3db9a2ccc30e41a134

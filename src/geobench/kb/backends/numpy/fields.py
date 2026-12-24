@@ -61,6 +61,17 @@ def line_in_time(
     return filled
 
 
+def without_gaps(maps: Float[np.ndarray, "time y x"]) -> Float[np.ndarray, "time y x"]:
+    """Maps whose few missing values are filled by a line in time, cell by cell.
+
+    Examples:
+        >>> without_gaps(np.array([[[1.0]], [[np.nan]], [[3.0]]])).ravel().tolist()
+        [1.0, 2.0, 3.0]
+    """
+    flat = maps.reshape(len(maps), -1)
+    return line_in_time(flat, np.isfinite(flat)).reshape(maps.shape)
+
+
 def gap_lengths(
     observed: Bool[np.ndarray, "time cell"],
 ) -> Int[np.ndarray, "time cell"]:
