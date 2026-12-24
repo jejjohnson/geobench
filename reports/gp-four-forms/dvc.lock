@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/crossings.csv
+      hash: md5
+      md5: d3ba0f4210e28e069f1331f826cee049
+      size: 68513
+    - path: fit.py
+      hash: md5
+      md5: 0aff89004561294e97c8d126c2bc913b
+      size: 4434
+    outs:
+    - path: fits
+      hash: md5
+      md5: d36b8b59d2dde97cde4d606c2c69559b.dir
+      size: 137926
+      nfiles: 2
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: data/land.json
+      hash: md5
+      md5: d5b4f243ed25158c3c45a6ba0cfa59df
+      size: 710259
+    - path: data/times.csv
+      hash: md5
+      md5: 250c9d00201fea076b6b4071418991ea
+      size: 393
+    - path: draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: fits
+      hash: md5
+      md5: d36b8b59d2dde97cde4d606c2c69559b.dir
+      size: 137926
+      nfiles: 2
+    - path: start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    outs:
+    - path: html
+      hash: md5
+      md5: 045f16750ac8bf9468eae50590f1ba85.dir
+      size: 870752
+      nfiles: 12
