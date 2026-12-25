@@ -308,7 +308,7 @@ def video(name: str, *runs: str, store: bool = False) -> None:
             images.append((image, level.values))
             ours = index > 0 or not reference_of(settings)
         if ours:
-                dots.append(axes.scatter([], [], s=5, c="white", lw=0))
+            dots.append(axes.scatter([], [], s=5, c="white", lw=0))
         bar = figure.add_axes((0.92, 0.36, 0.012, 0.48))
         figure.colorbar(image, cax=bar, label="sea level (m)")
         axes = figure.add_subplot(grid[1, :])
