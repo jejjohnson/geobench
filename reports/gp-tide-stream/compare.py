@@ -20,6 +20,7 @@ LEADS = [0.25, 10, 60, 120, 180, 360]  # minutes
 CUBIC_CM = 3.0  # NOAA's threshold
 EPICENTRES = {"9 March": (38.424, 142.836), "11 March": (38.297, 142.373)}
 FAR = 2 * HOUR  # the shaking is over two hours after the earthquake, and no wave is here yet
+FASTEST = 250.0  # m/s, for the wave: an ocean of 6.4 km everywhere
 JOIN = 6 * HOUR  # alarms closer than this belong together
 WAVE = 12 * HOUR
 WINDOW = (-180, 300)  # readings around the alarm, for the figure
@@ -87,14 +88,26 @@ def quiet_errors(stations, y, table, model, means, plan):
 
 
 def all_rings(stations, rings, km):
-    """Every group of alarms, with its cause: a wave if it comes when a wave can, from 9 March or from 11 March."""
-    rows = []
+    """Every group of alarms, with its cause.
+
+    The shaking is the first two hours after the earthquake of 11 March, and its tsunami the first alarm after the
+    fastest wave could be here. A method that rings already in the hour before either of them has not found it. An
+    alarm between the two is for nothing, and so is one on a quiet day, unless it comes when the wave of 9 March can."""
+    rows, at, big = [], np.arange(END), BIG * HOUR
     for method, ring in rings.items():
         for i, station in enumerate(stations):
-            big = [(k, n) for k, n in groups(ring[i] & (np.arange(END) >= (BIG * HOUR) + FAR))][:1]
-            quiet = groups(ring[i] & (np.arange(END) < BIG * HOUR) & (np.arange(END) >= 24 * HOUR))
-            shake = groups(ring[i] & (np.arange(END) >= BIG * HOUR) & (np.arange(END) < BIG * HOUR + FAR))
-            for cause, found in (("tsunami of 11 March", big), ("shaking of 11 March", shake), ("quiet", quiet)):
+            wave = big + km[i] * 1000 / FASTEST / 3600 * HOUR
+            spans = {
+                "quiet": (24 * HOUR, big),
+                "shaking of 11 March": (big, big + FAR),
+                "before the wave": (big + FAR, wave),
+                "tsunami of 11 March": (wave, END),
+            }
+            for cause, (start, stop) in spans.items():
+                found = groups(ring[i] & (at >= start) & (at < stop))
+                if cause.endswith("11 March"):
+                    busy = ring[i, (at >= start - HOUR) & (at < start)].any()
+                    found = [] if busy else found[:1]
                 rows += [(method, station, km[i], cause, k * STEP, n) for k, n in found]
     table = pd.DataFrame(rows, columns=["method", "station", "distance_km", "cause", "hour", "readings"])
     delay = table[(table["method"] == "filter") & (table["cause"] == "tsunami of 11 March")].set_index("station")["hour"] - BIG

@@ -1,13 +1,15 @@
 # A tide, one reading at a time
 
-The data, fits and figures of tutorial 6.1 of the GP series in pyrox (`docs/gp/gp_stream.md`): a Kalman filter listens to deep-ocean pressure recorders of NOAA's DART network, one reading every 15 seconds, from 1 to 20 March 2011. It keeps the tide as a note of 30 numbers, and rings when the readings leave it. The settings are fitted on ten quiet days at one recorder, and tested on 19.
+The data, fits and figures of tutorial 6.1 of the GP series in pyrox (`docs/gp/gp_stream.md`): a Kalman filter listens to deep-ocean pressure recorders of NOAA's DART network, one reading every 15 seconds, from 1 to 20 March 2011. It keeps the tide as a note of 30 numbers, and rings when the readings leave it. The settings are fitted on ten quiet days at one recorder, 46411, and tested on 19 (it is one of them). The two settings of the wave are fitted on the 12 hours after the alarm of 11 March at the same recorder.
+
+A method that rings already in the hour before the shaking or the wave has not found it. This is why the tide table finds so few.
 
 | Recorders that ring, out of 19 | Tide table | NOAA's cubic rule | Filter |
 |---|--:|--:|--:|
-| For the shaking of 11 March, magnitude 9.1 | 16 | 13 | 0 |
-| For the tsunami of 11 March | 19 | 19 | 19, 9 minutes before the cubic rule in the median |
+| For the shaking of 11 March, magnitude 9.1 | 6 | 13 | 0 |
+| For the tsunami of 11 March | 8 | 19 | 19, 9 minutes before the cubic rule in the median |
 | For the tsunami of 9 March, magnitude 7.3 (5 to 7 mm) | 1 | 0 | 6 |
-| For nothing, all recorders together, 175 days | 90 times | 0 | 3 times, two of them a jump of the sensor |
+| For nothing, all recorders together | 103 times in 100 days | 0 in 175 days | 3 times in 175 days, two of them a jump of the sensor |
 | Error of the first crest, median | 1.5 cm | 7.7 cm | 0.4 cm |
 
 | Typical error of a forecast on quiet days, median | Tide table | NOAA's cubic rule | Filter |

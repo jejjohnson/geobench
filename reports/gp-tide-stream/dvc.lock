@@ -33,8 +33,8 @@ stages:
     deps:
     - path: compare.py
       hash: md5
-      md5: c4092a1b5d466e2c88f6d7e0d05b8608
-      size: 10409
+      md5: cc1586494f1eea2b3a6a001222ebe681
+      size: 10983
     - path: data/dart.npz
       hash: md5
       md5: da040257edf24ac1a9897c86f18a2fd2
@@ -70,8 +70,8 @@ stages:
       size: 17887
     - path: fits/rings.csv
       hash: md5
-      md5: 4ee04e26000fa6b8c44ca604bb823631
-      size: 15192
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
   draw:
     cmd: python draw.py
     deps:
@@ -117,8 +117,8 @@ stages:
       size: 9848
     - path: fits/rings.csv
       hash: md5
-      md5: 4ee04e26000fa6b8c44ca604bb823631
-      size: 15192
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
     - path: fits/settle.csv
       hash: md5
       md5: 158aea198e5e421286e1483fb5d17cb6
