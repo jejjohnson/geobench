@@ -1785,12 +1785,12 @@ stages:
     deps:
     - path: configs/scenarios/gulf_stream_like_field_v1.yaml
       hash: md5
-      md5: 03b3a1f058861d13698d38f9740309d5
-      size: 2529
+      md5: a83a62ce40512bcfc6944bdedeef69d1
+      size: 2633
     - path: results/metrics/kb/gulf_stream_like_field_v1.json
       hash: md5
-      md5: 67513e6472c4c4ad28e0ef6dce8004b6
-      size: 1004
+      md5: 4a2b18eca829eba6398bdb48804ce1ff
+      size: 1003
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -1819,7 +1819,7 @@ stages:
     outs:
     - path: results/metrics/run_costs/gulf_stream_like_field_v1.json
       hash: md5
-      md5: fdc50341981d0ea7f9c8d91abc13f284
+      md5: 8c303ea4163c94d81589eb75a08b78ef
       size: 273
   run_costs@basin_xch4_field_v1:
     cmd: pixi run -e default python scripts/time_scenario.py basin_xch4_field_v1
@@ -2034,12 +2034,12 @@ stages:
     deps:
     - path: configs/scenarios/sla_forecast_v1.yaml
       hash: md5
-      md5: 4b43a2897542233086e70e3387319115
-      size: 2291
+      md5: f45c953095b6060f813e7b175d2bf046
+      size: 2377
     - path: results/metrics/kb/sla_forecast_v1.json
       hash: md5
-      md5: b1e56f8edcb8c631c0eddc1a8e37b732
-      size: 539
+      md5: 0b4baf0e72a533ec2dcfe52efc0e2050
+      size: 538
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -2068,8 +2068,8 @@ stages:
     outs:
     - path: results/metrics/run_costs/sla_forecast_v1.json
       hash: md5
-      md5: f414ef0770947f458faea1d51b3dae5e
-      size: 269
+      md5: 2f6858e6c6274a53160279ea70a598cb
+      size: 270
   run_costs@track_covariance_features_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
       track_covariance_features_v1

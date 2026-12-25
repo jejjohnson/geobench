@@ -1,10 +1,10 @@
 {
-  "seconds.min": 5.047974711999814,
-  "seconds.max": 5.048953405999782,
-  "bytes": 577548288.0,
+  "seconds.min": 5.326711352001439,
+  "seconds.max": 5.326906334999876,
+  "bytes": 649011200.0,
   "cores": 4.0,
-  "scenario_crc32": 1763716568.0,
-  "speed.python": 0.00944790900030057,
-  "speed.matrices": 0.03900844599957054,
-  "speed.arrays": 0.009945294000317517
+  "scenario_crc32": 1947255078.0,
+  "speed.python": 0.008902663999833749,
+  "speed.matrices": 0.03780798200023128,
+  "speed.arrays": 0.006662525000137975
 }
