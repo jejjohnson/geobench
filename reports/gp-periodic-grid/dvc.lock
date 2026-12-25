@@ -1,0 +1,139 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/runs.npz
+      hash: md5
+      md5: c02ebede364addc4a9578e55af6fc05a
+      size: 8812622
+    - path: fit.py
+      hash: md5
+      md5: 42b59120bf65e993956f0570d4d12756
+      size: 3047
+    - path: model.py
+      hash: md5
+      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
+      size: 6156
+    outs:
+    - path: fits/settings.csv
+      hash: md5
+      md5: 92cdf4633081fbfa5d9be1a01d8084bb
+      size: 913
+    - path: fits/spectrum.csv
+      hash: md5
+      md5: d2dab27ec1ae80b8878cf19f45daee2a
+      size: 1282
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: ../../src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    - path: data/runs.npz
+      hash: md5
+      md5: c02ebede364addc4a9578e55af6fc05a
+      size: 8812622
+    - path: model.py
+      hash: md5
+      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
+      size: 6156
+    - path: timing.py
+      hash: md5
+      md5: 618d09218f81351d2779aa06eacf9996
+      size: 1854
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: ef0d7c58656be71b43105da32067f4c6
+      size: 239
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/runs.npz
+      hash: md5
+      md5: c02ebede364addc4a9578e55af6fc05a
+      size: 8812622
+    - path: draw.py
+      hash: md5
+      md5: 8ee7e64a7996b11a9d74dc1b9cebbf23
+      size: 4116
+    - path: fft.js
+      hash: md5
+      md5: 5c4192067bb123409e54cbdecf0bd351
+      size: 18959
+    - path: fit.py
+      hash: md5
+      md5: 42b59120bf65e993956f0570d4d12756
+      size: 3047
+    - path: fits/settings.csv
+      hash: md5
+      md5: 92cdf4633081fbfa5d9be1a01d8084bb
+      size: 913
+    - path: fits/spectrum.csv
+      hash: md5
+      md5: d2dab27ec1ae80b8878cf19f45daee2a
+      size: 1282
+    - path: model.py
+      hash: md5
+      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
+      size: 6156
+    outs:
+    - path: html
+      hash: md5
+      md5: b02d9ebdae56529cba212e4a621a42a9.dir
+      size: 431783
+      nfiles: 8
+  check:
+    cmd: python check.py
+    deps:
+    - path: check.py
+      hash: md5
+      md5: 3b21c37baa87ba74d79cb4e8999a13c4
+      size: 4024
+    - path: data/crossings.csv
+      hash: md5
+      md5: d75ef50ddcf6bc8babdd76fc2f498f52
+      size: 848018
+    - path: data/runs.npz
+      hash: md5
+      md5: c02ebede364addc4a9578e55af6fc05a
+      size: 8812622
+    - path: fit.py
+      hash: md5
+      md5: 42b59120bf65e993956f0570d4d12756
+      size: 3047
+    - path: fits/settings.csv
+      hash: md5
+      md5: 92cdf4633081fbfa5d9be1a01d8084bb
+      size: 913
+    - path: model.py
+      hash: md5
+      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
+      size: 6156
+    outs:
+    - path: fits/crossings.csv
+      hash: md5
+      md5: fe7a86c009e390d64a5505cfdc35b481
+      size: 1001
+    - path: fits/ends.csv
+      hash: md5
+      md5: cfef4572b1342d8c500f2cdfc3888a66
+      size: 294
