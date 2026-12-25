@@ -3,6 +3,9 @@ sesmax and kernellib, which the `mapping` environment has."""
 
 from __future__ import annotations
 
+import importlib.util
+from pathlib import Path
+
 import numpy as np
 import pytest
 import xarray as xr
@@ -130,3 +133,34 @@ def test_a_fit_moves_towards_the_scales_that_made_the_passes():
     for name, value in truth.items():
         assert found[name] == pytest.approx(value, rel=0.3)
     assert noise == pytest.approx(0.03, rel=0.3)
+
+
+@pytest.fixture
+def script(tmp_path, monkeypatch):
+    """`map_altimeters.py` on an experiment of three days whose maps are zero."""
+    path = Path(__file__).resolve().parents[2] / "scripts" / "map_altimeters.py"
+    spec = importlib.util.spec_from_file_location("map_altimeters", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    settings = {"days": ["2017-01-30", "2017-02-01"], "runs": {"one": {"noise": 1.0}}}
+    monkeypatch.setattr(module, "MAPS", tmp_path)
+    monkeypatch.setattr(module, "experiment", lambda _: settings)
+    (tmp_path / "test" / "one").mkdir(parents=True)
+    days = np.array(["2017-01-30", "2017-01-31"], dtype="datetime64[ns]")
+    level = xr.Dataset({"ssh": ("time", [0.0, 0.0])}, {"time": days})
+    level.to_netcdf(tmp_path / "test" / "one" / "2017-01.nc")
+    return module
+
+
+def test_a_run_with_missing_days_gets_no_score(script):
+    with pytest.raises(ValueError, match="2 of 3 days"):
+        script.score("test", "one")
+
+
+def test_a_run_never_mixes_settings(script):
+    folder = script.MAPS / "test" / "one"
+    before = {"runs": {"one": {"noise": 1.0}}, "labels": "a"}
+    (folder / "resolved.yaml").write_text(str(before))
+    script._check_settings(folder, {**before, "labels": "b"})
+    with pytest.raises(ValueError, match="other runs"):
+        script._check_settings(folder, {"runs": {"one": {"noise": 2.0}}})

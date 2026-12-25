@@ -278,7 +278,16 @@ def score(name: str, run: str, *, store: bool = False) -> None:
 
     settings = experiment(name)
     level = read_maps(name, run)["ssh"]
-    metrics = {"days": float(level.sizes["time"])}
+    # a missing day would be interpolated from its neighbours, and score badly
+    asked = sum(
+        int((last - first) / np.timedelta64(1, "D")) + 1
+        for first, last in periods(settings).values()
+    )
+    if level.sizes["time"] != asked:
+        raise ValueError(
+            f"{run} has {level.sizes['time']} of {asked} days: map the rest"
+        )
+    metrics = {"days": float(asked)}
     if "windows" in settings:
         parts = {key: days for key, days in periods(settings).items()}
         rows = {
