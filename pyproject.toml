@@ -242,10 +242,10 @@ kernellib = "*"
 sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-core" }
 sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-param" }
 sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-experiment" }
-xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "c1975d126afb7f060e02847aefeb4aab07de3ebe", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
-geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "c1975d126afb7f060e02847aefeb4aab07de3ebe", subdirectory = "packages/geotoolz-ops" }
-geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "c1975d126afb7f060e02847aefeb4aab07de3ebe", subdirectory = "packages/geotoolz-array" }
-geotoolz-contracts = { git = "https://github.com/jejjohnson/geotoolz", rev = "c1975d126afb7f060e02847aefeb4aab07de3ebe", subdirectory = "packages/geotoolz-contracts", extras = ["xarray"] }
+xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
+geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }
+geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-array" }
+geotoolz-contracts = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-contracts", extras = ["xarray"] }
 pipekit-ops = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-ops" }
 pipekit-cycle = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-cycle" }
 pipekit-jax = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-jax" }

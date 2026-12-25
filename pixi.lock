@@ -4436,10 +4436,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&tag=gaussx-v0.10.0#fc1a57e4e11bf6a52cbf7f9ed86b2b6b12ac1b33
       - pypi: git+https://github.com/jejjohnson/geoknowledge?rev=902e6951f249beb9948d0277aa7160b53e079d36#902e6951f249beb9948d0277aa7160b53e079d36
       - pypi: git+https://github.com/jejjohnson/geophysix?tag=v0.0.14#95b72a60d89c363ac04f62554711812ebcd6ccdb
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
       - pypi: git+https://github.com/jejjohnson/kernellib?tag=v0.0.25#c4384590cf07021986970ae0f8ebe5e25495d62a
@@ -4725,10 +4725,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&tag=gaussx-v0.10.0#fc1a57e4e11bf6a52cbf7f9ed86b2b6b12ac1b33
       - pypi: git+https://github.com/jejjohnson/geoknowledge?rev=902e6951f249beb9948d0277aa7160b53e079d36#902e6951f249beb9948d0277aa7160b53e079d36
       - pypi: git+https://github.com/jejjohnson/geophysix?tag=v0.0.14#95b72a60d89c363ac04f62554711812ebcd6ccdb
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
       - pypi: git+https://github.com/jejjohnson/kernellib?tag=v0.0.25#c4384590cf07021986970ae0f8ebe5e25495d62a
@@ -29518,22 +29518,6 @@ packages:
   - jax>=0.4.30 ; extra == 'jax'
   - xarray>=2024.6 ; extra == 'xarray'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-  name: geotoolz-array
-  version: 0.6.1
-  requires_dist:
-  - numpy>=1.26
-  - pyproj>=3.6
-  - affine>=2.4
-  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
-  - pipekit-array @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
-  - functax @ git+https://github.com/jejjohnson/functax@v0.0.20
-  - jax>=0.4.30 ; extra == 'jax'
-  - xarray>=2024.10 ; extra == 'xarray'
-  - shapely>=2.0 ; extra == 'vector'
-  - georeader-spaceml>=2.1 ; extra == 'georeader'
-  - typing-extensions>=4.0 ; extra == 'georeader'
-  requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=d66f30608ea1e6c9394b67b78811dbf30a3e9fae#d66f30608ea1e6c9394b67b78811dbf30a3e9fae
   name: geotoolz-array
   version: 0.6.1
@@ -29550,55 +29534,29 @@ packages:
   - georeader-spaceml>=2.1 ; extra == 'georeader'
   - typing-extensions>=4.0 ; extra == 'georeader'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+  name: geotoolz-array
+  version: 0.6.2
+  requires_dist:
+  - numpy>=1.26
+  - pyproj>=3.6
+  - affine>=2.4
+  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
+  - pipekit-array @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
+  - functax @ git+https://github.com/jejjohnson/functax@v0.0.20
+  - jax>=0.4.30 ; extra == 'jax'
+  - xarray>=2024.10 ; extra == 'xarray'
+  - shapely>=2.0 ; extra == 'vector'
+  - georeader-spaceml>=2.1 ; extra == 'georeader'
+  - typing-extensions>=4.0 ; extra == 'georeader'
+  requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
   name: geotoolz-contracts
-  version: 0.0.0
+  version: 0.1.0
   requires_dist:
   - numpy>=1.26
   - pandas>=2.1
   - xarray>=2024.10 ; extra == 'xarray'
-  requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
-  name: geotoolz-ops
-  version: 0.20.1
-  requires_dist:
-  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-array
-  - functax[scipy] @ git+https://github.com/jejjohnson/functax@v0.0.20
-  - numpy>=1.26
-  - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
-  - gridax @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.8#subdirectory=packages/gridax
-  - radiomax @ git+https://github.com/jejjohnson/radiomax@v0.0.18
-  - jaxtyping>=0.2.36
-  - scipy>=1.11
-  - affine>=2.4
-  - pyproj>=3.6
-  - pandas>=2.1
-  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
-  - pipekit-array @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
-  - einx>=0.4
-  - rasterio>=1.3 ; extra == 'raster'
-  - geopandas>=0.14 ; extra == 'vector'
-  - shapely>=2.0 ; extra == 'vector'
-  - scikit-image>=0.25 ; extra == 'morph'
-  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-array ; extra == 'sensors'
-  - georeader-spaceml>=2.1 ; extra == 'sensors'
-  - typing-extensions>=4.0 ; extra == 'sensors'
-  - matplotlib>=3.10.8 ; extra == 'viz'
-  - scikit-learn>=1.4 ; extra == 'learn'
-  - joblib>=1.3 ; extra == 'learn'
-  - hydra-zen>=0.14 ; extra == 'hydra'
-  - geotoolz-patcher[pipekit] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-patcher ; extra == 'patch'
-  - xvec>=0.4 ; extra == 'vector-cube'
-  - geotoolz-cloud @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-cloud ; extra == 'cloud'
-  - geotoolz-cloud[hdf5] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-cloud ; extra == 'hdf5'
-  - geotoolz-cloud[hdf4] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-cloud ; extra == 'hdf4'
-  - geotoolz-cloud[netcdf] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-cloud ; extra == 'netcdf'
-  - zarr>=3 ; extra == 'zarr'
-  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-array ; extra == 'zarr'
-  - geotoolz-cloud[icechunk] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-cloud ; extra == 'icechunk'
-  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-array ; extra == 'icechunk'
-  - functax[jax,scipy] @ git+https://github.com/jejjohnson/functax@v0.0.20 ; extra == 'interp'
-  - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,icechunk,interp] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-ops ; extra == 'all'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=d66f30608ea1e6c9394b67b78811dbf30a3e9fae#d66f30608ea1e6c9394b67b78811dbf30a3e9fae
   name: geotoolz-ops
@@ -29638,9 +29596,51 @@ packages:
   - functax[jax,scipy] @ git+https://github.com/jejjohnson/functax@v0.0.16 ; extra == 'interp'
   - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,interp] @ git+https://github.com/jejjohnson/geotoolz@d66f30608ea1e6c9394b67b78811dbf30a3e9fae#subdirectory=packages/geotoolz-ops ; extra == 'all'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=c1975d126afb7f060e02847aefeb4aab07de3ebe#c1975d126afb7f060e02847aefeb4aab07de3ebe
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+  name: geotoolz-ops
+  version: 0.21.0
+  requires_dist:
+  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array
+  - functax[scipy] @ git+https://github.com/jejjohnson/functax@v0.0.20
+  - numpy>=1.26
+  - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
+  - gridax @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.8#subdirectory=packages/gridax
+  - radiomax @ git+https://github.com/jejjohnson/radiomax@v0.0.18
+  - jaxtyping>=0.2.36
+  - scipy>=1.11
+  - affine>=2.4
+  - pyproj>=3.6
+  - pandas>=2.1
+  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
+  - pipekit-array @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
+  - einx>=0.4
+  - rasterio>=1.3 ; extra == 'raster'
+  - geopandas>=0.14 ; extra == 'vector'
+  - shapely>=2.0 ; extra == 'vector'
+  - scikit-image>=0.25 ; extra == 'morph'
+  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array ; extra == 'sensors'
+  - georeader-spaceml>=2.1 ; extra == 'sensors'
+  - typing-extensions>=4.0 ; extra == 'sensors'
+  - matplotlib>=3.10.8 ; extra == 'viz'
+  - scikit-learn>=1.4 ; extra == 'learn'
+  - joblib>=1.3 ; extra == 'learn'
+  - hydra-zen>=0.14 ; extra == 'hydra'
+  - geotoolz-patcher[pipekit] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-patcher ; extra == 'patch'
+  - xvec>=0.4 ; extra == 'vector-cube'
+  - geotoolz-cloud @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'cloud'
+  - geotoolz-cloud[hdf5] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'hdf5'
+  - geotoolz-cloud[hdf4] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'hdf4'
+  - geotoolz-cloud[netcdf] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'netcdf'
+  - zarr>=3 ; extra == 'zarr'
+  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array ; extra == 'zarr'
+  - geotoolz-cloud[icechunk] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'icechunk'
+  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array ; extra == 'icechunk'
+  - functax[jax,scipy] @ git+https://github.com/jejjohnson/functax@v0.0.20 ; extra == 'interp'
+  - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,icechunk,interp] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-ops ; extra == 'all'
+  requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
   name: xrtoolz-ops
-  version: 0.9.0
+  version: 0.10.0
   requires_dist:
   - numpy>=1.26
   - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
@@ -29657,11 +29657,11 @@ packages:
   - regionmask>=0.12
   - numpy-groupies>=0.11
   - pipekit-array[xarray] @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
-  - geotoolz-ops @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-ops
-  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-array
+  - geotoolz-ops @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-ops
+  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array
   - matplotlib>=3.8
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
-  - geotoolz-contracts[xarray] @ git+https://github.com/jejjohnson/geotoolz@c1975d126afb7f060e02847aefeb4aab07de3ebe#subdirectory=packages/geotoolz-contracts
+  - geotoolz-contracts[xarray] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-contracts
   - netcdf4>=1.6
   - pywavelets>=1.4 ; extra == 'wavelets'
   - scikit-image>=0.21 ; extra == 'image'
