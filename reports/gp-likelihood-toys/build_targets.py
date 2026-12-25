@@ -26,9 +26,7 @@ from geobench.worlds.observers.station import (
 
 
 RAW = Path("data/raw/spanish_network")
-SCENARIO = yaml.safe_load(
-    Path("configs/scenarios/spain_mean_high_map_v1.yaml").read_text()
-)
+SCENARIO = yaml.safe_load(Path("configs/scenarios/spain_mean_high_map_v1.yaml").read_text())
 
 YEAR = 2017  # the last year with a full summer at nearly every station
 WET_MM = 1.0  # a wet day, the usual climate-index threshold
@@ -46,16 +44,7 @@ def main(out: str) -> None:
     wrong = SCENARIO["network"]["west_not_east"]
     longitude = [-places[n][1] if n in wrong else places[n][1] for n in names]
 
-    columns = [
-        "station",
-        "date",
-        "element",
-        "value",
-        "measure",
-        "flag",
-        "source",
-        "time",
-    ]
+    columns = ["station", "date", "element", "value", "measure", "flag", "source", "time"]
 
     def tidy(table: pd.DataFrame) -> pd.DataFrame:
         table["flag"] = table["flag"].replace("", None)
@@ -63,12 +52,8 @@ def main(out: str) -> None:
         table["value"] = table["value"].astype(float) / 10.0  # tenths of °C and of mm
         return table
 
-    rows = tidy(
-        pd.DataFrame(rows_with_true_dates(RAW / "stations.csv"), columns=columns)
-    )
-    published = tidy(
-        pd.read_csv(RAW / "stations.csv", header=None, dtype=str, names=columns)
-    )
+    rows = tidy(pd.DataFrame(rows_with_true_dates(RAW / "stations.csv"), columns=columns))
+    published = tidy(pd.read_csv(RAW / "stations.csv", header=None, dtype=str, names=columns))
 
     def wide(table: pd.DataFrame, element: str) -> pd.DataFrame:
         kept = table[table["element"] == element]
@@ -96,9 +81,7 @@ def main(out: str) -> None:
 
     # Student-t: one day's highs with the readings that failed a check left in
     # and the dates as published: the fault is the reading of 3 August 2016
-    faulty = published[
-        (published["date"] == FAULTY_DAY) & (published["element"] == "TMAX")
-    ]
+    faulty = published[(published["date"] == FAULTY_DAY) & (published["element"] == "TMAX")]
     faulty = faulty.set_index("station").reindex(names)
 
     table = pd.DataFrame(

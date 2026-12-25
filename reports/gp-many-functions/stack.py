@@ -41,9 +41,7 @@ class Stack:
         self.var, self.at, self.day, self.r = var, at, day, apart(at, at[: self.n])
 
     def own(self, t, some, use):
-        K = matern52(self.r[some][:, use], t["own_wide"]) * memory(
-            self.day[some], self.day[: self.n][use], t["own_days"]
-        )
+        K = matern52(self.r[some][:, use], t["own_wide"]) * memory(self.day[some], self.day[: self.n][use], t["own_days"])
         return LEVEL_C**2 + t["own"] ** 2 * K
 
     def curve(self, t, some, use, how):
@@ -51,33 +49,19 @@ class Stack:
         if how == "plug":
             return t["curve"] ** 2 * np.exp(-0.5 * (gap / t["curve_wide"]) ** 2)
         error = np.sqrt(self.gap_var[some][:, use])
-        return t["curve"] ** 2 * sum(
-            w * np.exp(-0.5 * ((gap + error * x) / t["curve_wide"]) ** 2)
-            for x, w in zip(POINTS, WEIGHTS, strict=True)
-        )
+        return t["curve"] ** 2 * sum(w * np.exp(-0.5 * ((gap + error * x) / t["curve_wide"]) ** 2) for x, w in zip(POINTS, WEIGHTS, strict=True))
 
     def fit(self, use, how, start=START[PICK]):
         some = np.flatnonzero(use)
 
         def loss(u):
             t = dict(zip(WARM, np.exp(u), strict=True))
-            L = cholesky(
-                self.own(t, some, use)
-                + self.curve(t, some, use, how)
-                + t["noise_warmth"] ** 2 * np.eye(len(some)),
-                lower=True,
-            )
+            L = cholesky(self.own(t, some, use) + self.curve(t, some, use, how) + t["noise_warmth"] ** 2 * np.eye(len(some)), lower=True)
             z = solve_triangular(L, self.y[use], lower=True)
-            score = (
-                -0.5 * z @ z
-                - np.log(np.diag(L)).sum()
-                - 0.5 * len(z) * np.log(2 * np.pi)
-            )
+            score = -0.5 * z @ z - np.log(np.diag(L)).sum() - 0.5 * len(z) * np.log(2 * np.pi)
             return -score + 0.5 * np.sum(((u - START[PICK]) / SPREAD[PICK]) ** 2), score
 
-        found = minimize(
-            lambda u: loss(u)[0], start, method="L-BFGS-B", options=dict(maxiter=60)
-        )
+        found = minimize(lambda u: loss(u)[0], start, method="L-BFGS-B", options=dict(maxiter=60))
         return found.x, loss(found.x)[1]
 
     def predict(self, u, use, some, how):
@@ -85,58 +69,29 @@ class Stack:
         if how == "draws":
             return self.predict_draws(u, use, some)
         t, few = dict(zip(WARM, np.exp(u), strict=True)), np.flatnonzero(use)
-        A = (
-            self.own(t, few, use)
-            + self.curve(t, few, use, how)
-            + t["noise_warmth"] ** 2 * np.eye(len(few))
-        )
+        A = self.own(t, few, use) + self.curve(t, few, use, how) + t["noise_warmth"] ** 2 * np.eye(len(few))
         cross = self.own(t, some, use) + self.curve(t, some, use, how)
         gain = np.linalg.solve(A, cross.T)
-        return gain.T @ self.y[use], LEVEL_C**2 + t["own"] ** 2 + t[
-            "curve"
-        ] ** 2 - np.einsum("ij,ji->i", cross, gain)
+        return gain.T @ self.y[use], LEVEL_C**2 + t["own"] ** 2 + t["curve"] ** 2 - np.einsum("ij,ji->i", cross, gain)
 
     def predict_draws(self, u, use, some, count=DRAWS, seed=0):
         """One solve per drawn height map. A row's height is drawn given the drawn heights of the readings."""
-        t, few, rng = (
-            dict(zip(WARM, np.exp(u), strict=True)),
-            np.flatnonzero(use),
-            np.random.default_rng(seed),
-        )
+        t, few, rng = dict(zip(WARM, np.exp(u), strict=True)), np.flatnonzero(use), np.random.default_rng(seed)
         inner = self.cov[few][:, use] + 1e-3 * np.eye(len(few))
         L = cholesky(inner, lower=True)
         reach = np.linalg.solve(inner, self.cov[some][:, use].T).T
-        rest = np.sqrt(
-            np.maximum(
-                self.var[some] - np.einsum("ij,ij->i", reach, self.cov[some][:, use]), 0
-            )
-        )
-        base, cross0 = (
-            self.own(t, few, use) + t["noise_warmth"] ** 2 * np.eye(len(few)),
-            self.own(t, some, use),
-        )
+        rest = np.sqrt(np.maximum(self.var[some] - np.einsum("ij,ij->i", reach, self.cov[some][:, use]), 0))
+        base, cross0 = self.own(t, few, use) + t["noise_warmth"] ** 2 * np.eye(len(few)), self.own(t, some, use)
         means, variances, logs = [], [], []
         for _ in range(count):
             step = L @ rng.standard_normal(len(few))
-            z, z_new = (
-                self.mean[few] + step,
-                self.mean[some] + reach @ step + rest * rng.standard_normal(len(some)),
-            )
-            C = cholesky(
-                base
-                + t["curve"] ** 2
-                * np.exp(-0.5 * ((z[:, None] - z[None]) / t["curve_wide"]) ** 2),
-                lower=True,
-            )
-            cross = cross0 + t["curve"] ** 2 * np.exp(
-                -0.5 * ((z_new[:, None] - z[None]) / t["curve_wide"]) ** 2
-            )
+            z, z_new = self.mean[few] + step, self.mean[some] + reach @ step + rest * rng.standard_normal(len(some))
+            C = cholesky(base + t["curve"] ** 2 * np.exp(-0.5 * ((z[:, None] - z[None]) / t["curve_wide"]) ** 2), lower=True)
+            cross = cross0 + t["curve"] ** 2 * np.exp(-0.5 * ((z_new[:, None] - z[None]) / t["curve_wide"]) ** 2)
             white = solve_triangular(C, self.y[use], lower=True)
             half = solve_triangular(C, cross.T, lower=True)
             means.append(half.T @ white)
-            variances.append(
-                LEVEL_C**2 + t["own"] ** 2 + t["curve"] ** 2 - (half**2).sum(0)
-            )
+            variances.append(LEVEL_C**2 + t["own"] ** 2 + t["curve"] ** 2 - (half**2).sum(0))
             logs.append(-0.5 * white @ white - np.log(np.diag(C)).sum())
         w = np.exp(np.array(logs) - max(logs))
         w /= w.sum()
@@ -148,31 +103,18 @@ class Stack:
     def line(self, u, use, how, heights):
         """The curve itself, on known heights: mean and error of f₂ with the overall level."""
         t, few = dict(zip(WARM, np.exp(u), strict=True)), np.flatnonzero(use)
-        A = (
-            self.own(t, few, use)
-            + self.curve(t, few, use, how)
-            + t["noise_warmth"] ** 2 * np.eye(len(few))
-        )
-        gap, var = (
-            heights[:, None] - self.mean[: self.n][use][None],
-            0 if how == "plug" else self.var[: self.n][use][None],
-        )
+        A = self.own(t, few, use) + self.curve(t, few, use, how) + t["noise_warmth"] ** 2 * np.eye(len(few))
+        gap, var = heights[:, None] - self.mean[: self.n][use][None], 0 if how == "plug" else self.var[: self.n][use][None]
         wide = t["curve_wide"] ** 2 + var
-        cross = LEVEL_C**2 + t["curve"] ** 2 * np.sqrt(
-            t["curve_wide"] ** 2 / wide
-        ) * np.exp(-0.5 * gap**2 / wide)
+        cross = LEVEL_C**2 + t["curve"] ** 2 * np.sqrt(t["curve_wide"] ** 2 / wide) * np.exp(-0.5 * gap**2 / wide)
         gain = np.linalg.solve(A, cross.T)
-        return gain.T @ self.y[use], LEVEL_C**2 + t["curve"] ** 2 - np.einsum(
-            "ij,ji->i", cross, gain
-        )
+        return gain.T @ self.y[use], LEVEL_C**2 + t["curve"] ** 2 - np.einsum("ij,ji->i", cross, gain)
 
 
 def first_layer(model, n, m, use):
     """The height at the buoys and on the map, after the satellites and the currents of the buoys in `use`."""
     flow = np.concatenate([np.zeros(n, bool), use, use])
-    some = np.concatenate(
-        [np.arange(n), 3 * n + np.arange(m)]
-    )  # the rows that read a height
+    some = np.concatenate([np.arange(n), 3 * n + np.arange(m)])  # the rows that read a height
     p, _ = model.fit((0, 1), np.tile(use, 3))
     _, _, cross, noise = model.parts(p, (0, 1), flow)
     A = cross[: 3 * n][flow] + np.diag(noise[flow] ** 2)
@@ -180,14 +122,7 @@ def first_layer(model, n, m, use):
     gain = np.linalg.solve(A, C.T)
     mean = model.mean[some] + gain.T @ (model.y[flow] - model.mean[: 3 * n][flow])
     var = model.var[some] - np.einsum("ij,ji->i", C, gain)
-    return Stack(
-        mean,
-        model.cov[some][:, :n] - C @ gain[:, :n],
-        var,
-        model.at[some],
-        model.day[some],
-        model.y[:n],
-    )
+    return Stack(mean, model.cov[some][:, :n] - C @ gain[:, :n], var, model.at[some], model.day[some], model.y[:n])
 
 
 def one_group(model, n, use, starts):
@@ -209,58 +144,23 @@ if __name__ == "__main__":
     stack = first_layer(model, n, m, everyone)
     mean, var = stack.mean, stack.var
     kept, scores, left, starts = {}, [], [], {}
-    (
-        kept["height"],
-        kept["height_sd"],
-        kept["height_at_buoys"],
-        kept["height_at_buoys_sd"],
-    ) = mean[n:], np.sqrt(var[n:]), mean[:n], np.sqrt(var[:n])
+    kept["height"], kept["height_sd"], kept["height_at_buoys"], kept["height_at_buoys_sd"] = mean[n:], np.sqrt(var[n:]), mean[:n], np.sqrt(var[:n])
     for how in ("plug", "sigma", "draws"):
         u, score = stack.fit(everyone, "plug" if how == "plug" else "sigma")
         starts[how] = u
         guess, spread = stack.predict(u, everyone, on_map, how)
         kept[how], kept[how + "_sd"] = guess, np.sqrt(spread)
-        scores.append(
-            dict(
-                how=how,
-                score=np.nan if how == "draws" else score,
-                worth=getattr(stack, "worth", np.nan),
-                **dict(zip(WARM, np.exp(u), strict=True)),
-            )
-        )
+        scores.append(dict(how=how, score=np.nan if how == "draws" else score, worth=getattr(stack, "worth", np.nan), **dict(zip(WARM, np.exp(u), strict=True))))
         if how != "draws":
             kept["line_" + how], spread = stack.line(u, everyone, how, heights)
             kept["line_" + how + "_sd"] = np.sqrt(spread)
     names = np.unique(group)
     with ProcessPoolExecutor(4) as pool:
-        hidden = list(
-            pool.map(
-                one_group,
-                *zip(*[(model, n, group != g, starts) for g in names], strict=True),
-            )
-        )
+        hidden = list(pool.map(one_group, *zip(*[(model, n, group != g, starts) for g in names], strict=True)))
     for how in starts:
         for g, found in zip(names, hidden, strict=True):
             out, (guess, sd) = group == g, found[how]
-            left.append(
-                pd.DataFrame(
-                    dict(
-                        how=how,
-                        buoy=buoys["buoy"][out],
-                        group=g,
-                        truth=stack.y[out],
-                        guess=guess,
-                        sd=sd,
-                    )
-                )
-            )
-    np.savez_compressed(
-        HERE / "fits/stack.npz",
-        **{key: value.astype(np.float32) for key, value in kept.items()},
-    )
-    pd.DataFrame(scores).to_csv(
-        HERE / "fits/stack.csv", index=False, float_format="%.5g"
-    )
-    pd.concat(left).to_csv(
-        HERE / "fits/stack_left_out.csv", index=False, float_format="%.5f"
-    )
+            left.append(pd.DataFrame(dict(how=how, buoy=buoys["buoy"][out], group=g, truth=stack.y[out], guess=guess, sd=sd)))
+    np.savez_compressed(HERE / "fits/stack.npz", **{key: value.astype(np.float32) for key, value in kept.items()})
+    pd.DataFrame(scores).to_csv(HERE / "fits/stack.csv", index=False, float_format="%.5g")
+    pd.concat(left).to_csv(HERE / "fits/stack_left_out.csv", index=False, float_format="%.5f")

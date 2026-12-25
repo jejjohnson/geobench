@@ -27,26 +27,10 @@ EVERY = 3  # one reading in three, about 20 km apart
 def in_the_box(satellite):
     """One satellite's readings in the box: km east and north of its centre, days, cm, and the pass."""
     day, latitude, longitude, height = along_track(satellite)
-    east = (
-        ((longitude - CENTRE + 180) % 360 - 180) * DEGREE * np.cos(np.radians(latitude))
-    )
+    east = ((longitude - CENTRE + 180) % 360 - 180) * DEGREE * np.cos(np.radians(latitude))
     north = (latitude - LATITUDE) * DEGREE
-    inside = (
-        (np.abs(east) < HALF_WIDTH)
-        & (np.abs(north) < HALF_HEIGHT)
-        & (day >= 0)
-        & (day < DAYS)
-        & np.isfinite(height)
-    )
-    table = pd.DataFrame(
-        dict(
-            satellite=satellite,
-            day=day,
-            east_km=east,
-            north_km=north,
-            height_cm=100 * height,
-        )
-    )[inside]
+    inside = (np.abs(east) < HALF_WIDTH) & (np.abs(north) < HALF_HEIGHT) & (day >= 0) & (day < DAYS) & np.isfinite(height)
+    table = pd.DataFrame(dict(satellite=satellite, day=day, east_km=east, north_km=north, height_cm=100 * height))[inside]
     table.insert(1, "track", (table["day"].diff() > 0.01).cumsum())
     return table[table.groupby("track").cumcount() % EVERY == 0]
 
@@ -55,9 +39,5 @@ if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
     readings = pd.concat([in_the_box(satellite) for satellite in SATELLITES])
     readings.to_csv(HERE / "data/tracks.csv", index=False, float_format="%.6f")
-    print(
-        readings.groupby("satellite").agg(
-            readings=("day", "size"), tracks=("track", "nunique")
-        )
-    )
+    print(readings.groupby("satellite").agg(readings=("day", "size"), tracks=("track", "nunique")))
     print(readings.describe())

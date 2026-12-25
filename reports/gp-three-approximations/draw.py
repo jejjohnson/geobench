@@ -19,10 +19,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 INTRO = HERE.parent / "gp-four-forms"
 SATELLITES = ("c2n", "h2b", "j3n", "s3a", "s3b", "s6a-lr", "swon")
-PASS = (
-    "c2n",
-    8,
-)  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
+PASS = ("c2n", 8)  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
 FIGURES = {
     "tracks": ("tracks", "Ten days of seven satellites", None),
     "cuts": ("cuts", "Where each approximation cuts", None),
@@ -39,9 +36,7 @@ FIGURES = {
 
 def pack(values, scale, kind=np.int16):
     """Whole numbers in base64: `values` times `scale`."""
-    return base64.b64encode(
-        np.round(np.asarray(values, float) * scale).astype(kind).tobytes()
-    ).decode()
+    return base64.b64encode(np.round(np.asarray(values, float) * scale).astype(kind).tobytes()).decode()
 
 
 def errors(maps, exact):
@@ -49,13 +44,7 @@ def errors(maps, exact):
     found = []
     for wrong in np.asarray(maps, float) - exact:
         step = max(np.abs(wrong).max() / 127, 1e-6)
-        found.append(
-            dict(
-                e=pack(wrong, 1 / step, np.int8),
-                s=float(f"{step:.4g}"),
-                off=round(float(np.sqrt(np.mean(wrong**2))), 4),
-            )
-        )
+        found.append(dict(e=pack(wrong, 1 / step, np.int8), s=float(f"{step:.4g}"), off=round(float(np.sqrt(np.mean(wrong**2))), 4)))
     return found
 
 
@@ -88,32 +77,15 @@ def source():
     colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
     tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
     tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    solves = "\n".join(
-        re.search(rf"^{start}.*$", intro, re.M)[0]
-        for start in (r"function cholesky\(", "const forward")
-    )
-    render = intro[intro.index("export default") :].replace(
-        'model.get("solved")', 'model.get("way")'
-    )
+    solves = "\n".join(re.search(rf"^{start}.*$", intro, re.M)[0] for start in (r"function cholesky\(", "const forward"))
+    render = intro[intro.index("export default") :].replace('model.get("solved")', 'model.get("way")')
     top = "// The figures of the 'gp_approx*.md' pages: written by geobench's reports/gp-three-approximations/draw.py.\n"
     mine = (HERE / "approx.js").read_text(encoding="utf-8")
-    return "\n".join(
-        [
-            top + "const DATA = JSON.parse(`__DATA__`);",
-            colours,
-            tools + solves,
-            mine,
-            render,
-        ]
-    )
+    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools + solves, mine, render])
 
 
 if __name__ == "__main__":
-    shell = re.search(
-        r'^PAGE = """(.*?)"""$',
-        (INTRO / "draw.py").read_text(encoding="utf-8"),
-        re.S | re.M,
-    )[1]
+    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
     data, blank = figure_data(), source()
 
     def module(shown):
@@ -125,18 +97,6 @@ if __name__ == "__main__":
     (folder / "approx.mjs").write_text(module(data), encoding="utf-8")
     for name, (figure, title, way) in FIGURES.items():
         model = json.dumps([["figure", figure], ["alt", title], ["way", way]])
-        script = module(
-            data
-            | {
-                "ways": {
-                    key: value for key, value in data["ways"].items() if key == way
-                }
-            }
-        )  # no file carries the rest
-        page = shell.format(
-            title=title,
-            css=style,
-            script=script.replace("export default", "const figures ="),
-            model=model,
-        )
+        script = module(data | {"ways": {key: value for key, value in data["ways"].items() if key == way}})  # no file carries the rest
+        page = shell.format(title=title, css=style, script=script.replace("export default", "const figures ="), model=model)
         (folder / f"{name}.html").write_text(page, encoding="utf-8")

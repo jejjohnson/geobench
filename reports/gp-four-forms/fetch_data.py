@@ -29,9 +29,7 @@ NAMES = ("time", "latitude", "longitude", "sla_unfiltered")
 
 def along_track(satellite):
     """Time (days from START), latitude, longitude and height (m) of every reading, 4 to 15 February."""
-    with urllib.request.urlopen(
-        f"{STORE}?list-type=2&prefix={FOLDER.format(satellite)}"
-    ) as answer:
+    with urllib.request.urlopen(f"{STORE}?list-type=2&prefix={FOLDER.format(satellite)}") as answer:
         keys = sorted(re.findall(r"<Key>(.*?)</Key>", answer.read().decode()))
     days = []
     with tempfile.TemporaryDirectory() as folder:
@@ -39,9 +37,7 @@ def along_track(satellite):
             file = Path(folder) / Path(key).name
             urllib.request.urlretrieve(f"{STORE}/{key}", file)
             with xr.open_dataset(file, decode_times=False) as day:
-                days.append(
-                    np.stack([day[name].values.astype(float) for name in NAMES])
-                )
+                days.append(np.stack([day[name].values.astype(float) for name in NAMES]))
     time, *rest = np.concatenate(days, axis=1)
     return time - (START - pd.Timestamp("1950-01-01")).days, *rest
 
@@ -49,9 +45,7 @@ def along_track(satellite):
 def crossings(satellite):
     """Where one satellite crosses the ring, between two readings a second apart."""
     time, latitude, longitude, height = along_track(satellite)
-    k = np.flatnonzero(
-        (np.diff(np.sign(latitude - LATITUDE)) != 0) & (np.diff(time) * 86400 < 3)
-    )
+    k = np.flatnonzero((np.diff(np.sign(latitude - LATITUDE)) != 0) & (np.diff(time) * 86400 < 3))
     w = (LATITUDE - latitude[k]) / (latitude[k + 1] - latitude[k])
     turn = (longitude[k + 1] - longitude[k] + 180) % 360 - 180
     table = pd.DataFrame(
@@ -63,9 +57,7 @@ def crossings(satellite):
             northward=latitude[k + 1] > latitude[k],
         )
     )
-    return table[
-        (table["day"] >= 0) & (table["day"] < DAYS) & table["height_cm"].notna()
-    ]
+    return table[(table["day"] >= 0) & (table["day"] < DAYS) & table["height_cm"].notna()]
 
 
 def coastlines():
@@ -74,14 +66,8 @@ def coastlines():
         features = json.load(answer)["features"]
     rings = []
     for shape in (feature["geometry"] for feature in features):
-        polygons = (
-            shape["coordinates"]
-            if shape["type"] == "MultiPolygon"
-            else [shape["coordinates"]]
-        )
-        rings += [
-            polygon[0] for polygon in polygons if min(p[1] for p in polygon[0]) <= -22
-        ]
+        polygons = shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]
+        rings += [polygon[0] for polygon in polygons if min(p[1] for p in polygon[0]) <= -22]
     return rings
 
 
