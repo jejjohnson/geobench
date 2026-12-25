@@ -147,7 +147,7 @@ def passes_span(
 
     if "physics" in run:
         days = covered_days(days, **run["windows"])
-    if "flow" in run:
+    if "flow" in run or "nudging" in run:
         days = _widened(days, run["pad"])
     if "around" in run:
         run = settings["runs"][run["around"]]
@@ -159,8 +159,8 @@ def method_of(
 ) -> Any:
     """The mapping method of a run.
 
-    It is a 4D-Var if the run has `physics`, DYMOST if it has `flow`, wave packets if it
-    has `packets`, and Gaussian scales otherwise.
+    It is a 4D-Var if the run has `physics`, DYMOST if it has `flow`, BFN-QG if it has
+    `nudging`, wave packets if it has `packets`, and Gaussian scales otherwise.
     """
     from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
     from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
@@ -169,6 +169,8 @@ def method_of(
         return _assimilation(settings, run, days)
     if "flow" in run:
         return _carried(settings, run, days)
+    if "nudging" in run:
+        return _nudged(settings, run, days)
     shared = {
         "noise": run["noise"],
         "reach": run["reach"],
@@ -244,6 +246,26 @@ def _carried(
     if "error" in run:
         return DynamicInterpolation(**run["error"], **shared)
     return FlowSmoother(scales=run["scales"], repeats=run["repeats"], **shared)
+
+
+def _nudged(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.nudged_maps import NudgedQG
+
+    first = settings["runs"][run["around"]]
+    if run["average"] != 1:
+        raise ValueError("a run with nudging averages its points by itself")
+    wide = {**settings, "grid": run["wide"]}
+    return NudgedQG(
+        around=method_of(wide, first, _widened(days, run["pad"])),
+        topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        average={"around": first["average"], "pull": run["points"]},
+        **run["nudging"],
+        days=days,
+        lon=settings["grid"]["lon"],
+        lat=settings["grid"]["lat"],
+    )
 
 
 @app.command
