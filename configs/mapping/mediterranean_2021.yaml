@@ -39,7 +39,14 @@ score:
   skip: ["2021-01-23"]
 
 # how the figures are drawn: metres for the level and centimetres for the error
-drawn: {name: Western Mediterranean, judge: CryoSat-2, day: "2021-02-15", level: [-0.25, 0.15], contour: 0.05, error: 5}
+drawn:
+  name: Western Mediterranean
+  judge: CryoSat-2
+  day: "2021-02-15"
+  level: [-0.15, 0.25]
+  contour: 0.05
+  error: 5
+  land: data/processed/mediterranean_land.nc  # left empty, whatever a run has there
 
 # Every setting is frozen in mediterranean_tuning.yaml, on two other winters and another
 # judge, before a run here is scored. `group`, how many days share a solve, is smaller

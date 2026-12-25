@@ -28,7 +28,7 @@ from geobench.core.store import store_folder
 from geobench.figures import altimeters as draw
 from geobench.figures.compact import save_compact_png
 from geobench.kb.backends.geostack.published_maps import along_track_report
-from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
+from geobench.kb.backends.geostack.sea_level_qg import at_sea, to_the_shore
 
 
 matplotlib.use("Agg")
@@ -96,8 +96,12 @@ def figures(name: str, *runs: str, day: str | None = None, store: bool = False) 
 
     # ours and the first published maps; the table has them all
     drawn = [*reference_of(settings), *(settings["labels"][run] for run in runs)]
+    shown = {key: maps[key] for key in drawn}
+    if "land" in settings["drawn"]:
+        land = xr.load_dataarray(settings["drawn"]["land"])
+        shown = {key: at_sea(level, land) for key, level in shown.items()}
     with plt.rc_context(draw.STYLE):
-        _maps(folder, settings, runs[-1], {key: maps[key] for key in drawn}, track, day)
+        _maps(folder, settings, runs[-1], shown, track, day)
         _resolution(folder, settings, reports, colours)
         _pass(folder, settings, {key: reports[key] for key in drawn}, colours, day)
         _error(folder, settings, {key: reports[key] for key in drawn})
@@ -133,18 +137,19 @@ def _maps(folder, settings, run, maps, track, day) -> None:
         lon, lat = one["lon"].values, one["lat"].values
         limits, contour = settings["drawn"]["level"], settings["drawn"]["contour"]
         image = draw.draw_level(axes, lon, lat, one.values, limits, key, contour)
-        if index or not reference_of(settings):
+        ours = index > 0 or not reference_of(settings)
+        if ours:
             axes.scatter(used["lon"], used["lat"], s=3, c="white", lw=0, alpha=0.8)
         else:
             axes.scatter(seen["lon"], seen["lat"], s=2, c=draw.INK, lw=0)
-        note = "white: tracks used" if index else f"black: {judge}, for the score"
+        note = "white: tracks used" if ours else f"black: {judge}, for the score"
         axes.text(
             0.02,
             0.02,
             f"{note}, ±3 days",
             transform=axes.transAxes,
             fontsize=8,
-            bbox={"fc": "#bbbbbb" if index else "white", "ec": "none", "alpha": 0.9},
+            bbox={"fc": "#bbbbbb" if ours else "white", "ec": "none", "alpha": 0.9},
         )
         arrays |= {f"map_{index}": one.values, f"lon_{index}": lon, f"lat_{index}": lat}
     figure.colorbar(image, ax=panels, shrink=0.8, label="sea level (m)")
@@ -301,7 +306,8 @@ def video(name: str, *runs: str, store: bool = False) -> None:
             axes.xaxis.set_major_formatter(draw.longitude)
             axes.yaxis.set_major_formatter(draw.latitude)
             images.append((image, level.values))
-            if index or not reference_of(settings):
+            ours = index > 0 or not reference_of(settings)
+        if ours:
                 dots.append(axes.scatter([], [], s=5, c="white", lw=0))
         bar = figure.add_axes((0.92, 0.36, 0.012, 0.48))
         figure.colorbar(image, cax=bar, label="sea level (m)")
