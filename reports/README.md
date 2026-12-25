@@ -23,6 +23,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-equatorial-waves/` | Tutorial 5.3 of the GP series: 38 years of clouds around the equator as travelling waves, a slow part and red noise, with one FFT |
 | `gp-tide-stream/` | Tutorial 6.1 of the GP series: a Kalman filter listens to 19 deep-ocean recorders, one reading every 15 seconds, and finds the tsunami of 11 March 2011 in the tide |
 | `gp-coast-state-space/` | Tutorial 6.3 of the GP series: 20 years of sea level at twelve tide gauges, with waves that travel up the coast through a Kalman filter, and a search for gauges that jumped |
+| `gp-matheron-rule/` | Tutorial 7.2 of the GP series: 1,000 possible sea floors of the Samoan Passage from six ship crossings, how deep their sills are, and the same in 57 other pieces of the ocean |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
