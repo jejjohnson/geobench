@@ -106,6 +106,17 @@ def at_sea(maps: xr.DataArray, land: xr.DataArray) -> xr.DataArray:
     return maps.where(~xr.DataArray(on_land, dims=("lat", "lon")))
 
 
+def to_the_shore(maps: xr.DataArray) -> xr.DataArray:
+    """Maps on `lat` and `lon` whose missing cells take the value of the nearest sea.
+
+    A point between a cell of sea and one of land has no value otherwise, and would not
+    count in a score.
+    """
+    from xrops.interpolate import fillnan_spatial
+
+    return fillnan_spatial(maps, method="nearest")
+
+
 def flat_grid(
     box: Mapping[str, Sequence[float]], start: np.datetime64, spacing: float
 ) -> FlatGrid:
