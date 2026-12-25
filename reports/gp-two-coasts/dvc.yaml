@@ -1,0 +1,49 @@
+# The figures of the page on two coasts: `pixi run dvc repro reports/gp-two-coasts/dvc.yaml`
+# One thread a process: `fit` runs three at a time and `hide` four; `times` runs alone, and its seconds are this machine's
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/sst.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/sst.npz
+      - fit.py
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.json
+  times:
+    cmd: env OPENBLAS_NUM_THREADS=1 python times.py
+    deps:
+      - ../../src/geobench/core/timing.py
+      - data/sst.npz
+      - fits/settings.json
+      - model.py
+      - times.py
+    outs:
+      - fits/times.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/sst.npz
+      - draw.py
+      - fit.py
+      - fits/hidden.json
+      - fits/settings.json
+      - fits/times.csv
+      - graph.js
+      - model.py
+    outs:
+      - html
