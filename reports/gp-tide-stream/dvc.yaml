@@ -1,4 +1,5 @@
 # The figures of the page on streaming: `pixi run dvc repro reports/gp-tide-stream/dvc.yaml`
+# `explain` runs in its own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
 stages:
   fit:
     cmd: python fit.py
@@ -24,6 +25,21 @@ stages:
       - fits/hours.csv
       - fits/quiet.csv
       - fits/rings.csv
+  explain:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python explain.py
+    deps:
+      - compare.py
+      - data/dart.npz
+      - explain.py
+      - fetch_data.py
+      - fits/rings.csv
+      - fits/settings.csv
+      - model.py
+      - needs.txt
+    outs:
+      - fits/jumps.csv
+      - fits/named.csv
+      - fits/named.npz
   timing:
     cmd: python timing.py
     deps:
@@ -46,6 +62,7 @@ stages:
       - fits/crests.csv
       - fits/figure.npz
       - fits/hours.csv
+      - fits/named.npz
       - fits/rings.csv
       - fits/settle.csv
       - model.py
