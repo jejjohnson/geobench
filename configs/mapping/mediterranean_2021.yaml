@@ -34,15 +34,16 @@ score:
   level: {sla_filtered: 1, mdt: 1}
   # the challenge's segments: 300 km with a sample every 0.9434 s at 6.77 km/s
   spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
-  # 12 points at the edge of the box, fewer than the 10 a day needs in the challenge's
-  # file: its scores do not hold this day
-  skip: ["2021-01-22"]
+  # 11 points at the edge of the box, all within 9 km. The challenge's own scores have no
+  # value for this day, whose points in its older file were fewer than the 10 it asks for
+  skip: ["2021-01-23"]
 
 # how the figures are drawn: metres for the level and centimetres for the error
 drawn: {name: Western Mediterranean, judge: CryoSat-2, day: "2021-02-15", level: [-0.25, 0.15], contour: 0.05, error: 5}
 
 # Every setting is frozen in mediterranean_tuning.yaml, on two other winters and another
-# judge, before a run here is scored.
+# judge, before a run here is scored. `group`, how many days share a solve, is smaller
+# where the fifth satellite would not fit in memory.
 runs:
   # the settings of the challenge's own optimal interpolation
   plain:
@@ -144,7 +145,7 @@ runs:
     error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
     noise: 0.01
     flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
-  # what the tuning kept
+  # what the tuning kept, `dymost_fine` there
   dymost_improved:
     level: *level
     average: 3

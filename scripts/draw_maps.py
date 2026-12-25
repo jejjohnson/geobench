@@ -21,7 +21,6 @@ from map_altimeters import (
     left_out,
     passes_of,
     read_maps,
-    to_the_shore,
 )
 
 from geobench.core import record
@@ -29,6 +28,7 @@ from geobench.core.store import store_folder
 from geobench.figures import altimeters as draw
 from geobench.figures.compact import save_compact_png
 from geobench.kb.backends.geostack.published_maps import along_track_report
+from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
 
 
 matplotlib.use("Agg")
@@ -228,7 +228,7 @@ def _error(folder, settings, reports) -> None:
         axes.set_title(f"{key}\n{100 * np.sqrt(np.mean(error[known] ** 2)):.1f} cm")
         axes.set_aspect(1.0 / np.cos(np.radians(np.mean(lat))))
         axes.xaxis.set_major_formatter(draw.longitude)
-        axes.yaxis.set_major_formatter(lambda value, _: f"{value:.0f}°N")
+        axes.yaxis.set_major_formatter(draw.latitude)
         arrays[f"rmse_{index}"] = spread
     figure.colorbar(image, ax=panels, shrink=0.8, label="typical error (cm)")
     _save(figure, folder, "error", labels=np.array(list(reports)), **arrays)
@@ -299,9 +299,9 @@ def video(name: str, *runs: str, store: bool = False) -> None:
             axes.set_title(key, fontsize=14)
             axes.set(xlim=lon[[0, -1]], ylim=lat[[0, -1]])
             axes.xaxis.set_major_formatter(draw.longitude)
-            axes.yaxis.set_major_formatter(lambda value, _: f"{value:.0f}°N")
+            axes.yaxis.set_major_formatter(draw.latitude)
             images.append((image, level.values))
-            if index:
+            if index or not reference_of(settings):
                 dots.append(axes.scatter([], [], s=5, c="white", lw=0))
         bar = figure.add_axes((0.92, 0.36, 0.012, 0.48))
         figure.colorbar(image, cax=bar, label="sea level (m)")

@@ -57,9 +57,6 @@ fit:
   packet_spread: 0.5
   max_steps: 60
 
-# how the figures are drawn: metres for the level and centimetres for the error
-drawn: {name: Western Mediterranean, judge: SARAL/AltiKa, day: "2020-02-05", level: [-0.25, 0.15], contour: 0.05, error: 5}
-
 runs:
   # the settings of the challenge's own optimal interpolation, exp(−(lag/L)²) with 1° and
   # 7 days; a length L here enters as exp(−½ (lag/L)²)

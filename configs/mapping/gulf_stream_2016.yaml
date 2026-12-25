@@ -41,9 +41,6 @@ fit:
   packet_spread: 1.0
   max_steps: 100
 
-# how the figures are drawn: metres for the level and centimetres for the error
-drawn: {name: Gulf Stream, judge: SARAL/AltiKa, day: "2016-08-15", level: [-0.8, 1.2], contour: 0.2, error: 20}
-
 runs:
   # the challenge's settings, as in gulf_stream_2017.yaml
   plain:

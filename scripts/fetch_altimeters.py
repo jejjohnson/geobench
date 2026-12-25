@@ -48,8 +48,11 @@ def tracks(mission: str, year: int = 2016) -> None:
         )
         for path in sorted(Path(raw).glob("*.nc")):
             with xr.open_dataset(path) as day:
-                lon, lat = day["longitude"].values % 360, day["latitude"].values
-                inside = (lon >= 285) & (lon <= 315) & (lat >= 23) & (lat <= 53)
+                inside = _inside(
+                    day["longitude"].values,
+                    day["latitude"].values,
+                    {"lon": [285, 315], "lat": [23, 53]},
+                )
                 parts.append(day.isel(time=np.flatnonzero(inside)).load())
     folder = DATA / "raw" / f"tracks_{year}"
     folder.mkdir(parents=True, exist_ok=True)

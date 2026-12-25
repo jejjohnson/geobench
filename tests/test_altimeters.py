@@ -14,7 +14,6 @@ import xarray as xr
 from geobench.core.store import VARIABLES, store_folder
 from geobench.worlds.observers.altimeters import (
     average_passes,
-    fill_land,
     gridded_topography,
     read_passes,
 )
@@ -155,16 +154,3 @@ def test_a_topography_is_gridded_from_the_points_that_repeat_a_track():
     np.testing.assert_allclose(inside, expected.transpose("lat", "lon"), atol=2e-3)
     # beyond the points it is that of the nearest, and not missing
     assert np.isfinite(found.isel(lon=3)).all()
-
-
-def test_land_takes_the_value_of_the_nearest_sea():
-    level = np.array([[1.0, np.nan, np.nan], [np.nan, np.nan, 5.0]])
-    found = fill_land(xr.DataArray(level, dims=("lat", "lon")))
-    assert np.isfinite(found).all()
-    # the cells of the sea keep theirs, and the corners are one cell from one of them
-    assert found.values[0, 0] == 1.0
-    assert found.values[1, 2] == 5.0
-    assert found.values[1, 0] == 1.0
-    assert found.values[0, 2] == 5.0
-    with pytest.raises(ValueError, match="no value"):
-        fill_land(xr.DataArray(np.full((2, 2), np.nan), dims=("lat", "lon")))

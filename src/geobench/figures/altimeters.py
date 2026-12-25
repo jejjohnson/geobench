@@ -88,6 +88,16 @@ def longitude(value: float, _: Any = None) -> str:
     return f"{abs(east):.0f}°{'W' if east < 0 else 'E'}"
 
 
+def latitude(value: float, _: Any = None) -> str:
+    """A latitude for the ticks of an axis, such as 38°N.
+
+    Examples:
+        >>> latitude(38.0), latitude(-5.0)
+        ('38°N', '5°S')
+    """
+    return f"{abs(value):.0f}°{'S' if value < 0 else 'N'}"
+
+
 def draw_level(
     axes: Axes,
     lon: Float[np.ndarray, " lon"],
@@ -108,7 +118,7 @@ def draw_level(
     axes.set_aspect(1.0 / np.cos(np.radians(float(np.mean(lat)))))
     axes.set(xlim=(lon.min(), lon.max()), ylim=(lat.min(), lat.max()))
     axes.xaxis.set_major_formatter(longitude)
-    axes.yaxis.set_major_formatter(lambda value, _: f"{value:.0f}°N")
+    axes.yaxis.set_major_formatter(latitude)
     return image
 
 

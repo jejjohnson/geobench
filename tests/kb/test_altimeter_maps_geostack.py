@@ -269,8 +269,17 @@ def test_the_coast_of_an_experiment(script, tmp_path, monkeypatch):
 
 
 def test_a_map_without_land_is_scored_up_to_the_shore(script):
-    level = xr.DataArray([[[1.0, 2.0, np.nan]]] * 2, dims=("time", "lat", "lon"))
-    assert script.to_the_shore(level).values.tolist() == [[[1.0, 2.0, 2.0]]] * 2
+    day = [[1.0, 2.0, np.nan], [np.nan, np.nan, np.nan], [np.nan, np.nan, 5.0]]
+    level = xr.DataArray(
+        [day, day],
+        {"time": [0, 1], "lat": [30.0, 31.0, 32.0], "lon": [1.0, 2.0, 3.0]},
+        ("time", "lat", "lon"),
+    )
+    found = script.to_the_shore(level).values
+    assert np.isfinite(found).all()
+    # the sea keeps its values, and land beside one cell of sea alone takes that
+    assert found[1][0].tolist() == [1.0, 2.0, 2.0]
+    assert found[1][2, 1:].tolist() == [5.0, 5.0]
 
 
 def test_a_kernel_by_rows_is_the_same_kernel():
@@ -483,7 +492,12 @@ def made_up(script, monkeypatch, tmp_path):
 
     def score(maps, track, spectrum=None):
         error = maps.interp({k: seen[k] for k in ("time", "lat", "lon")}) - level[1]
-        return {"mu": 1.0 - float(error.std()), "sigma": 0.1, "wavelength": 100.0}
+        return {
+            "mu": 1.0 - float(error.std()),
+            "sigma": 0.1,
+            "wavelength": 100.0,
+            "rmse": 1.0,
+        }
 
     monkeypatch.setattr(script, "left_out", lambda *_: None)
     from geobench.kb.backends.geostack import published_maps

@@ -37,9 +37,9 @@ from loguru import logger
 
 from geobench.core.store import fetch_folder, store_folder
 from geobench.core.task import Task, task_of
+from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
 from geobench.worlds.observers.altimeters import (
     average_passes,
-    fill_land,
     gridded_topography,
     read_passes,
 )
@@ -88,7 +88,7 @@ def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
         first = total.isel(time=0, missing_dims="ignore").drop_vars(
             "time", errors="ignore"
         )
-        mean = fill_land(first.transpose("lat", "lon").load())
+        mean = to_the_shore(first.transpose("lat", "lon").load())
     # the reference of a gridded file may lie above that of the passes
     mean = mean + source.get("offset", 0.0)
     # a cell on the edge of the box takes the nearest value
@@ -695,16 +695,6 @@ def read_maps(folder: Path) -> xr.Dataset:
     if not paths:
         raise FileNotFoundError(f"no maps in {folder} yet: make them with `maps`")
     return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
-
-
-def to_the_shore(level: xr.DataArray) -> xr.DataArray:
-    """Maps that have no value on land, with that of the nearest sea there.
-
-    A point between a cell of sea and one of land would otherwise not count.
-    """
-    if not level.isnull().any():
-        return level
-    return xr.concat([fill_land(day) for day in level], "time")
 
 
 @app.command

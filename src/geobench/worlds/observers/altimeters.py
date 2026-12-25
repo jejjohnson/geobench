@@ -155,31 +155,3 @@ def gridded_topography(
         name="mdt",
         attrs={"units": "m"},
     )
-
-
-def fill_land(field: xr.DataArray) -> xr.DataArray:
-    """A map whose missing cells take the value of the nearest cell that has one.
-
-    A map that is read between its cells needs a value on the land beside the coast.
-    Nearest is counted in cells, not in km.
-
-    Args:
-        field: A map on two dimensions, with at least one value.
-
-    Returns:
-        The map without missing cells.
-
-    Examples:
-        >>> coast = xr.DataArray([[1.0, 2.0, np.nan, np.nan]], dims=("lat", "lon"))
-        >>> fill_land(coast).values.tolist()
-        [[1.0, 2.0, 2.0, 2.0]]
-    """
-    from scipy.ndimage import distance_transform_edt
-
-    missing = np.isnan(field.values)
-    if missing.all():
-        raise ValueError("fill_land: the map has no value")
-    nearest = distance_transform_edt(
-        missing, return_distances=False, return_indices=True
-    )
-    return field.copy(data=field.values[tuple(nearest)])
