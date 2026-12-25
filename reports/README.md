@@ -29,6 +29,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-lost-buoy/` | Tutorial 8.2 of the GP series: a drifting buoy in the Tasman Sea sends its last message, and where it can be up to 20 days later, from samples of the sea level that seven satellites measured |
 | `gp-prediction-caches/` | Tutorial 8.3 of the GP series: the salinity that 1,440 Argo floats sent from the deep Pacific, which of their sensors drift, and how good error bars from Lanczos steps and random probes are |
 | `gp-grid-holes/` | Tutorial 8.4 of the GP series: the spring bloom of 2021 in the Bay of Biscay with two thirds of the cells under clouds, solved through a mask over the full table of days and places, and clear days hidden under the clouds of other days |
+| `gp-ship-lane/` | Tutorial 8.5 of the GP series: a shipping lane in 138,770 noisy pixels of nitrogen dioxide, solved from a few hundred random rows of the covariance at a time, and raced against conjugate gradients |
 | `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
 
 ```bash

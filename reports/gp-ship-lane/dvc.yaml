@@ -1,0 +1,110 @@
+# The figures of the page on stochastic dual descent: `pixi run dvc repro reports/gp-ship-lane/dvc.yaml`
+# `race` and `lane` solve with all 138,770 readings and take about three hours on four cores; the rest takes minutes.
+# They run in their own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
+vars:
+  - run: uv run --no-project --python 3.13 --with-requirements needs.txt python
+stages:
+  fit:
+    cmd: ${run} fit.py
+    deps:
+      - data/no2.npy
+      - fit.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/settings.json
+  small:
+    cmd: ${run} small.py
+    deps:
+      - data/no2.npy
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - small.py
+      - solve.py
+    outs:
+      - fits/small.json
+  reach:
+    cmd: ${run} reach.py
+    deps:
+      - data/no2.npy
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - reach.py
+      - solve.py
+    outs:
+      - fits/reach.json
+  race:
+    foreach:
+      - month
+      - days
+    do:
+      cmd: ${run} solve.py race ${item}
+      deps:
+        - data/no2.npy
+        - fits/settings.json
+        - model.py
+        - needs.txt
+        - solve.py
+      outs:
+        - fits/maps_${item}.npz
+        - fits/race_${item}.json
+  more:
+    cmd: ${run} solve.py more days
+    deps:
+      - data/no2.npy
+      - fits/maps_days.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - solve.py
+    outs:
+      - fits/more_days.json
+  lane:
+    foreach:
+      - month
+      - days
+    do:
+      cmd: ${run} solve.py lane ${item}
+      deps:
+        - data/no2.npy
+        - fits/settings.json
+        - model.py
+        - needs.txt
+        - solve.py
+      outs:
+        - fits/lane_${item}.npz
+  judge:
+    cmd: ${run} judge.py
+    deps:
+      - data/no2.npy
+      - fits/lane_days.npz
+      - fits/lane_month.npz
+      - fits/settings.json
+      - judge.py
+      - model.py
+      - needs.txt
+      - solve.py
+    outs:
+      - fits/answers.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/land.json
+      - data/no2.npy
+      - draw.py
+      - fits/answers.json
+      - fits/lane_days.npz
+      - fits/maps_days.npz
+      - fits/maps_month.npz
+      - fits/race_days.json
+      - fits/race_month.json
+      - fits/settings.json
+      - lane.js
+    outs:
+      - html
