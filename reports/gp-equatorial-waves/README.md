@@ -1,6 +1,6 @@
 # Equatorial waves
 
-The data, fits and figures of tutorial 5.3 of the GP series in pyrox (`docs/gp/gp_spectral_grids.md`): 38 years of daily cloudiness around the equator (outgoing longwave radiation, the mean from 15° S to 15° N), 13,880 days in 120 boxes of 3°. The 1,665,600 readings are a sum of the Madden-Julian oscillation (MJO), Kelvin waves, Rossby waves, a slow part (El Niño) and red noise, and one FFT solves it.
+The data, fits and figures of tutorial 5.3 of the GP series in pyrox (`docs/gp/gp_waves.md`): 38 years of daily cloudiness around the equator (outgoing longwave radiation, the mean from 15° S to 15° N), 13,880 days in 120 boxes of 3°. The 1,665,600 readings are a sum of the Madden-Julian oscillation (MJO), Kelvin waves, Rossby waves, a slow part (El Niño) and red noise, and one FFT solves it.
 
 What came out:
 
@@ -24,7 +24,7 @@ Two choices came from looking at a first set of made-up fields (0 to 7). The bac
 | `fits/made_up.csv` | Eight fields with a known truth |
 | `fits/hidden.csv`, `hidden.npz` | The forecasts from 200 days, and the one of 16 March 2015 |
 | `html/<figure>.html` | One figure a file, that needs no network |
-| `html/spectral-grids.mjs` | Every figure in one module: what the tutorial's page loads |
+| `html/waves.mjs` | Every figure in one module: what the tutorial's page loads |
 | `waves.js` | The drawing code, without the numbers. The small tools and the styles are the introduction's, in [`gp-four-forms/`](../gp-four-forms/) |
 | `model.py` | The spectra, the score, the fit, the parts with their error bars, forecasts, and the boxes |
 | `check.py` | Compares `model.py` with the dense covariance on a small grid; run it after a change there |
@@ -38,5 +38,5 @@ pixi run dvc repro reports/gp-equatorial-waves/dvc.yaml      # the fits (about 3
 pyrox holds a copy of the module. After a change here, copy it over:
 
 ```bash
-cp reports/gp-equatorial-waves/html/spectral-grids.mjs ../pyrox/docs/gp/figures/
+cp reports/gp-equatorial-waves/html/waves.mjs ../pyrox/docs/gp/figures/
 ```

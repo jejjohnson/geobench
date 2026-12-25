@@ -2,8 +2,8 @@
 
     pixi run dvc repro reports/gp-equatorial-waves/dvc.yaml:draw
 
-Writes `html/<figure>.html`, one figure a file, and `html/spectral-grids.mjs`, the module with every figure that
-pyrox's page loads (`docs/gp/figures/spectral-grids.mjs`). The small tools that draw a plot or a legend, and the
+Writes `html/<figure>.html`, one figure a file, and `html/waves.mjs`, the module with every figure that
+pyrox's page loads (`docs/gp/figures/waves.mjs`). The small tools that draw a plot or a legend, and the
 styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
@@ -82,7 +82,7 @@ def source():
     colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
     tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
     tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    top = "// The figures of 'gp_spectral_grids.md': written by geobench's reports/gp-equatorial-waves/draw.py.\n"
+    top = "// The figures of 'gp_waves.md': written by geobench's reports/gp-equatorial-waves/draw.py.\n"
     mine = (HERE / "waves.js").read_text(encoding="utf-8")
     return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, mine, intro[intro.index("export default") :]])
 
@@ -93,7 +93,7 @@ if __name__ == "__main__":
     style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
     folder = HERE / "html"
     folder.mkdir(exist_ok=True)
-    (folder / "spectral-grids.mjs").write_text(module, encoding="utf-8")
+    (folder / "waves.mjs").write_text(module, encoding="utf-8")
     for name, title in FIGURES.items():
         page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
         (folder / f"{name}.html").write_text(page, encoding="utf-8")

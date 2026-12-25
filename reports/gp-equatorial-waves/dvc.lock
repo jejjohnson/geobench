@@ -101,8 +101,8 @@ stages:
       size: 4041754
     - path: draw.py
       hash: md5
-      md5: d7fac0bd9c03333e2dc4eb31e5925cac
-      size: 5109
+      md5: 23c6dbb15fd5462afc0af85f55a18ba8
+      size: 5073
     - path: fit.py
       hash: md5
       md5: 2d7b3e5c6613b0d59c0f4b007873b0a7
@@ -138,6 +138,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 2c69540a9527af11c1ecff058a1ee0bb.dir
-      size: 2872490
+      md5: aceca8e372fd38a3538ba5fab35d4cca.dir
+      size: 2872436
       nfiles: 6
