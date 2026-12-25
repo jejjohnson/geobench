@@ -481,7 +481,7 @@ def made_up(script, monkeypatch, tmp_path):
     monkeypatch.setattr(script, "passes_of", lambda *_: seen)
     monkeypatch.setattr(script, "topography", lambda *_: 0.0)
 
-    def score(maps, track):
+    def score(maps, track, spectrum=None):
         error = maps.interp({k: seen[k] for k in ("time", "lat", "lon")}) - level[1]
         return {"mu": 1.0 - float(error.std()), "sigma": 0.1, "wavelength": 100.0}
 
