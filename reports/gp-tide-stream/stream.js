@@ -122,6 +122,19 @@ function under(box, alt) {
   const go = choose(box, [["listen", "Keep listening"], ["stop", "Stop listening"], ["own", "Give the wave its own part"], ["back", "Look back later"]], "own", (k) => { how = k; p.redraw(); if (out) say(out, SAY[k], "First crest: ", [cm(U.crest[k])], ` (NOAA ${cm(U.crest.noaa)}). Typical distance from NOAA's version, 9 to 12 hours later: `, [cm(U.late[k])], "."); }); const out = make("div", box, "say"); out.style.minHeight = "4.2em"; go();
 }
 
+// ---- what the alarm was (real)
+const WHAT = [["muted", "nothing"], ["f2", "bad reading"], ["f1", "jump of the sensor"], ["f3", "wave"]];
+function named(box, alt) {
+  const N = {}; for (const [k, q] of Object.entries(DATA.named)) N[k] = { height: [...unpack(q.height, Int16Array)].map((v) => v / 100), chance: q.chance.map((c) => [...unpack(c, Int16Array)].map((v) => v / 1000)) };
+  let which = "wave", i = 48; const T = range(0, 159, 1).map((k) => (k - 39) / 4), ticks = [-10, 0, 10, 20, 30].map((v) => [v, num(v, 0)]), rule = (f, x, top, bottom, c) => `<line x1="${f.X(x)}" x2="${f.X(x)}" y1="${top}" y2="${bottom}" stroke="var(--${c})" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  const row = make("div", box), a = plot(row, alt, (W) => { const v = N[which].height, lo = Math.min(0, ...v), hi = Math.max(0, ...v), pad = (hi - lo) * 0.1, step = [0.2, 0.5, 1, 5, 10].find((s) => (hi - lo) / s < 5) || 20, f = frame(W, 180, [-10, 30], [lo - pad, hi + pad], { yticks: range(Math.ceil((lo - pad) / step) * step, hi + pad, step), digits: step < 1 ? 1 : 0, xticks: ticks, x: " ", y: "reading minus the forecast of the tide, cm" }); return [180, f.s + rule(f, 0, 18, 146, "muted") + line(path(T.map(f.X), v.map(f.Y)), "f4", 1.6) + dot(f.X(T[i]), f.Y(v[i]), "ink", 4.5)]; });
+  const b = plot(row, "The chance of each explanation after every reading", (W) => { const f = frame(W, 180, [-10, 30], [-0.03, 1.05], { yticks: [0, 0.5, 1], digits: 1, xticks: ticks, x: "minutes from the alarm", y: "chance of each explanation, with the readings so far" }); return [180, f.s + rule(f, 0, 18, 146, "muted") + N[which].chance.map((c, j) => line(path(T.map(f.X), c.map(f.Y)), WHAT[j][0], 2.2)).join("") + N[which].chance.map((c, j) => dot(f.X(T[i]), f.Y(c[i]), WHAT[j][0], 4)).join("")]; });
+  key(box, WHAT); const SAY = { wave: "The wave of 11 March at 46411. ", jump: "Recorder 21415 on 6 March: the reading jumps and stays there. ", small: "The wave of 9 March at 21414, about 5 mm high. The bank gets it wrong. " };
+  const draw = () => { a.redraw(); b.redraw(); const c = N[which].chance.map((q) => q[i]), t = T[i], when = t === 0 ? "At the alarm" : `${num(Math.abs(t), Number.isInteger(t) ? 0 : 2)} minutes ${t < 0 ? "before" : "after"} the alarm`; say(out, SAY[which], `${when}: `, ...WHAT.flatMap(([, w], j) => [`${w} `, [`${num(100 * c[j], 0)} %`], j < 3 ? ", " : "."])); };
+  const go = choose(box, [["wave", "A large wave"], ["jump", "A sensor that jumps"], ["small", "A tiny wave"]], "wave", (k) => { which = k; if (out) draw(); }), out = make("div", box, "say"); out.style.minHeight = "4.2em";
+  for (const p of [a, b]) hover(p.svg, (px) => { const W = p.svg.clientWidth, f = frame(W, 180, [-10, 30], [0, 1], { yticks: [0], xticks: [], x: " ", y: " " }), x0 = f.X(-10), x1 = f.X(30); i = clamp(Math.round(((px - x0) / (x1 - x0)) * 160 - 1), 0, 159); draw(); }, () => {}); go();
+}
+
 // ---- 19 recorders and two earthquakes (real)
 function stations(box, alt) {
   const S = DATA.stations, LONG = { "11 March": [-30, 60], "9 March": [-30, 40] }; let day = "11 March", pick = "46411", at = [];
@@ -133,4 +146,4 @@ function stations(box, alt) {
   const draw = () => { a.redraw(); b.redraw(); const q = S[day][pick]; say(out, `Recorder ${pick}, ${count(q.km)} km away: the alarm rings `, [`${num(q.hours, 1)} hours`], " after the earthquake", ...(day === "11 March" ? (q.cubic > 0 ? [", ", [q.cubic >= 90 ? `${num(q.cubic / 60, 1)} hours` : `${num(q.cubic, 0)} minutes`], " before the rule with 3 cm."] : [", ", [`${num(-q.cubic * 60, 0)} seconds`], " after the rule with 3 cm."]) : [". The wave is only about ", [`${num(10 * q.top, 0)} mm`], " high, so the rule with 3 cm never sees it."])); };
   hover(a.svg, (x, y) => { let best = null, d = 900; for (const [s, u, v] of at) { const r = (u - x) ** 2 + (v - y) ** 2; if (r < d) { d = r; best = s; } } if (best && best !== pick) { pick = best; draw(); } }, () => {}); go();
 }
-const FIGURES = { data, hands, correct, stream, settle, surprise, under, stations };
+const FIGURES = { data, hands, correct, stream, settle, surprise, under, named, stations };

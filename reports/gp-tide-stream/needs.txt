@@ -1,0 +1,12 @@
+gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@29e9b7430869c8ccb0670d1538ca6d55e91def83#subdirectory=packages/gaussx-sketch
+gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@29e9b7430869c8ccb0670d1538ca6d55e91def83#subdirectory=packages/gaussx-linalg
+gaussx-infer @ git+https://github.com/jejjohnson/gaussx@29e9b7430869c8ccb0670d1538ca6d55e91def83#subdirectory=packages/gaussx-infer
+einx==0.4.3
+equinox==0.13.8
+jax==0.12.2
+jaxtyping==0.3.11
+lineax==0.1.1
+matfree==0.6.3
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3

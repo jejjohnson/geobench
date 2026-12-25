@@ -439,6 +439,7 @@ stages:
       - dymost_improved
       - qg_plain
       - qg_improved
+      - qg_longer
       - bfn_plain
       - bfn_improved
     do:
@@ -480,7 +481,7 @@ stages:
     cmd: >-
       pixi run -e mapping python scripts/map_altimeters.py table gulf_stream_2017
       plain improved miost_plain miost_improved dymost_plain dymost_improved
-      qg_plain qg_improved bfn_plain bfn_improved
+      qg_plain qg_improved qg_longer bfn_plain bfn_improved
     deps:
       - scripts/map_altimeters.py
       - results/predictions/mapping/gulf_stream_2017

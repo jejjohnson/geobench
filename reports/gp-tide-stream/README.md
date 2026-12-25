@@ -18,6 +18,18 @@ A method that rings already in the hour before the shaking or the wave has not f
 | 1 hour | 2.2 cm | 3.1 cm | 0.58 cm |
 | 6 hours | 2.2 cm | 256 cm | 3.3 cm |
 
+After an alarm, `explain.py` asks what it was. A bank of 64 filters (gaussx's `filter_bank_step`) starts from the note of ten minutes before, and 30 minutes after the alarm it names one of four explanations, if it is 99 % sure.
+
+| Alarm of the filter | A wave | A jump of the sensor | Not sure |
+|---|--:|--:|--:|
+| Tsunami of 11 March | 19 | 0 | 0 |
+| Tsunami of 9 March (5 to 7 mm) | 1 | 4 | 1 |
+| The sensor jumps | 0 | 2 | 0 |
+| Unknown | 0 | 0 | 1 |
+| 152 added jumps of 1 to 8 cm that take one minute | 6 | 146 | 0 |
+
+A jump may take 8 readings at most. In the first version it could take as long as it wanted, and three waves of 11 March were called jumps; the added jumps were drawn after this change. A jump of 8 cm that takes three minutes is always called a wave (38 of 38).
+
 Two parts of the model decide the result. Ripples of half a minute (0.08 cm) are worth 13,000 nats: without them the surprises of the filter are correlated (0.57) and it rings for nothing 7 times. And after an alarm the tsunami needs two numbers of its own in the state. If the filter goes on without them, the wave ends up in the tide, and if it stops listening, the tide is lost after a few hours. For six hours ahead the tide table is better than the filter.
 
 | File | What it is |
@@ -29,17 +41,21 @@ Two parts of the model decide the result. Ripples of half a minute (0.08 cm) are
 | `fits/quiet.csv` | The error of each method on 6 to 10 March, by recorder and lead time |
 | `fits/rings.csv` | Every alarm of every method, and its cause |
 | `fits/crests.csv`, `hours.csv` | The first crest, and the distance from NOAA's version for 12 hours |
-| `fits/figure.npz` | What the figures show |
+| `fits/named.csv` | What each alarm of the filter was, with the chance of each explanation after 30 minutes |
+| `fits/jumps.csv` | The same for jumps added to quiet readings, and the error one hour ahead after them |
+| `fits/figure.npz`, `named.npz` | What the figures show |
 | `fits/timing.csv` | Seconds for one reading and for 19 days, on the machine that ran it |
 | `html/<figure>.html` | One figure a file, that needs no network |
 | `html/stream.mjs` | Every figure in one module: what the tutorial's page loads |
 | `stream.js` | The drawing code, without the numbers. The small tools and the styles are from [`gp-four-forms/`](../gp-four-forms/) and [`gp-many-functions/`](../gp-many-functions/) |
 | `model.py` | The sea as a state, the filter, the way back and the alarm |
+| `explain.py` | The bank of filters that names an alarm |
+| `needs.txt` | The environment of `explain.py`, apart from the default one: gaussx and JAX |
 | `fetch_data.py` | How `data/` was made: NOAA's NCEI, without an account |
 
 ```bash
 pixi run data-pull --recursive reports/gp-tide-stream
-pixi run dvc repro reports/gp-tide-stream/dvc.yaml      # the fits (four minutes on four cores) and every figure
+pixi run dvc repro reports/gp-tide-stream/dvc.yaml      # the fits (four minutes on four cores, and ten for `explain`) and every figure
 ```
 
 pyrox holds a copy of the module. After a change here, copy it over:

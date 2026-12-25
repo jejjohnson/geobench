@@ -71,6 +71,15 @@
     "wavelength": 122.64801708806826,
     "git_commit": "ea0c2805bea4572ae51ec616ac71bc635387212e"
   },
+  "qg_longer": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8989101123473089,
+    "sigma": 0.06863816457882727,
+    "wavelength": 119.51070841345047,
+    "git_commit": "810390fd2fa645bb2115ab04c16979cf26babcf5, 935e947d90c362dee046bead85b1770a365f906d"
+  },
   "bfn_plain": {
     "task": "reanalysis",
     "lead_days": null,
