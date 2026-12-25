@@ -4,6 +4,7 @@ sesmax and kernellib, which the `mapping` environment has."""
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -143,6 +144,7 @@ def script(tmp_path, monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     settings = {"days": ["2017-01-30", "2017-02-01"], "runs": {"one": {"noise": 1.0}}}
+    settings["task"] = "reanalysis"
     monkeypatch.setattr(module, "MAPS", tmp_path)
     monkeypatch.setattr(module, "experiment", lambda _: settings)
     (tmp_path / "test" / "one").mkdir(parents=True)
@@ -194,3 +196,256 @@ def test_a_broad_part_covers_every_point_that_its_run_reads(script):
         script.method_of(settings, {**run, "broad": "oi"}, days)
     with pytest.raises(ValueError, match="to the run itself"):
         script.passes_span(settings, {**shared, "around": "oi"}, days)
+
+
+def test_a_run_never_mixes_tasks(script):
+    folder = script.MAPS / "test" / "one"
+    # maps from before the setting existed
+    (folder / "resolved.yaml").write_text(str({"runs": {}}))
+    script._check_settings(folder, {"runs": {}, "task": "reanalysis"})
+    with pytest.raises(ValueError, match="other task"):
+        script._check_settings(folder, {"runs": {}, "task": "analysis"})
+
+
+def test_runs_of_different_tasks_do_not_compare(script):
+    runs = script.experiment("test")["runs"]
+    runs["late"] = {**runs["one"], "task": "forecast", "lead_days": 3}
+    with pytest.raises(ValueError, match="a forecast, 3 days ahead"):
+        script.compare("test", "one", "late")
+
+
+#: What every run of the made-up experiment has.
+OI = {
+    "level": "l3",
+    "average": 1,
+    "reach": 6.0,
+    "noise": 0.02,
+    "scales": [{"std": 0.2, "days": 6.0, "north": 80.0, "east": 80.0}],
+}
+FLOW = {"wave_speed": 2.7, "beta": True, "spacing": 40.0, "shortest": 200.0}
+RUNS = {
+    "scales": OI,
+    "packets": {
+        **{key: value for key, value in OI.items() if key != "scales"},
+        "packets": [{"km": 300.0, "std": 0.05, "days": 6.0}],
+    },
+    "beside a broad part": {**OI, "broad": "oi"},
+    "4D-Var": {
+        **{key: OI[key] for key in ("level", "average", "noise")},
+        "around": "oi",
+        "windows": {"window": 5, "overlap": 2, "pad": 1},
+        "prior": {
+            "km": [300.0],
+            "flux": 0.02,
+            "days": 5.0,
+            "start": 0.01,
+            "slope": 1.0,
+        },
+        "physics": {
+            "follow": 0.5,
+            "wave_speed": 2.7,
+            "beta": True,
+            "spacing": 40.0,
+            "substeps": 2,
+        },
+        "descent": {"steps": 1, "cg_steps": 3},
+    },
+    "one fit that the flow carries": {
+        **OI,
+        "around": "oi",
+        "pad": 2,
+        "repeats": 0,
+        "flow": FLOW,
+    },
+    "a fit a day that the flow carries": {
+        **{key: OI[key] for key in ("level", "average", "noise")},
+        "around": "oi",
+        "pad": 2,
+        "flow": FLOW,
+        "error": {
+            "std": 0.2,
+            "length": 80.0,
+            "trust": 10.0,
+            "lasting": 10.0,
+            "reach": 2,
+        },
+    },
+    "nudging": {
+        "level": "l3",
+        "average": 1,
+        "points": 1,
+        "around": "oi",
+        "pad": 3,
+        "nudging": {
+            "pull": {"length": 60.0, "noise": 0.3},
+            "window": 4,
+            "every": 2,
+            "sweeps": 1,
+            "follow": [0.5],
+            "wave_speed": 2.7,
+            "beta": True,
+            "spacing": 40.0,
+            "substeps": 2,
+        },
+    },
+}
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        pytest.param(name, marks=pytest.mark.slow if "around" in run else ())
+        for name, run in RUNS.items()
+    ],
+)
+@pytest.mark.parametrize("lead", [None, 2])
+def test_no_map_knows_a_pass_that_its_task_leaves_out(
+    script, monkeypatch, tmp_path, name, lead
+):
+    if name not in ("scales", "4D-Var") and lead:
+        pytest.skip("the cut is the same for every method")
+    lon, lat = np.linspace(297.0, 303.0, 25), np.linspace(35.0, 41.0, 25)
+    zero = xr.DataArray(np.zeros((25, 25)), {"lat": lat, "lon": lon}, ("lat", "lon"))
+    zero.to_netcdf(tmp_path / "mdt.nc")
+    wide = {
+        "lon": [297.5, 302.5, 0.25],
+        "lat": [35.5, 40.5, 0.25],
+        "topography": str(tmp_path / "mdt.nc"),
+    }
+    day = np.datetime64("2017-02-10")
+    end = day - np.timedelta64(lead or 0, "D")
+    rng = np.random.default_rng(0)
+    # some points are a few hours after the last that the task allows
+    hours = np.sort(np.append(rng.uniform(-240, 240, 300), [1.0, 5.0, 11.0]))
+    time = end.astype("M8[ns]") + (3.6e12 * hours).astype("m8[ns]")
+    level = 0.1 * rng.normal(size=303)
+    place = {
+        "lat": ("points", rng.uniform(36.0, 40.0, 303)),
+        "lon": ("points", rng.uniform(298.0, 302.0, 303)),
+    }
+    settings = {
+        "box": {"lon": [297.5, 302.5], "lat": [35.5, 40.5]},
+        "grid": {"lon": [299.0, 301.0, 0.5], "lat": [37.0, 39.0, 0.5]},
+        "runs": {"oi": OI},
+        "task": "forecast" if lead else "analysis",
+        "lead_days": lead,
+    }
+    run = RUNS[name] if "around" not in RUNS[name] else {**RUNS[name], "wide": wide}
+
+    def maps_with(change: float) -> np.ndarray:
+        moved = level + change * (hours > 0)
+
+        def passes_of(settings, run, days):
+            first, last = (np.datetime64(each) for each in days)
+            held = (time >= first) & (time < last + np.timedelta64(1, "D"))
+            seen = xr.Dataset({"level": ("points", moved)}, {"time": ("points", time)})
+            return seen.assign_coords(place).isel(points=held)
+
+        monkeypatch.setattr(script, "passes_of", passes_of)
+        return script.anomaly_maps(settings, run, (str(day),) * 2)
+
+    maps = maps_with(0.0)
+    assert maps.sizes["time"] == 1 and maps["time"].values[0] == day
+    assert np.std(maps.values) > 1e-3
+    np.testing.assert_array_equal(maps_with(0.5), maps)
+    if name == "scales" and not lead:
+        settings["task"] = "reanalysis"
+        assert np.max(np.abs(maps_with(0.5) - maps)) > 0.1
+
+
+@pytest.fixture
+def made_up(script, monkeypatch, tmp_path):
+    """The script on three days, or two windows, of passes over a tilted sea."""
+    rng = np.random.default_rng(0)
+    settings = {
+        "record": "none",
+        "task": "reanalysis",
+        "days": ["2017-01-30", "2017-02-01"],
+        "box": {"lon": [298.0, 302.0], "lat": [36.0, 40.0]},
+        "grid": {"lon": [299.0, 301.0, 0.25], "lat": [37.0, 39.0, 0.25]},
+        "score": {},
+        "runs": {"oi": OI},
+    }
+    time = np.datetime64("2017-01-20", "ns") + (
+        8.64e13 * np.sort(rng.uniform(0.0, 26.0, 400))
+    ).astype("m8[ns]")
+    place = {
+        "time": ("points", time),
+        "lat": ("points", rng.uniform(37.0, 39.0, 400)),
+        "lon": ("points", rng.uniform(299.0, 301.0, 400)),
+    }
+    level = ("points", 0.2 * (place["lat"][1] - 38.0))
+    seen = xr.Dataset({"level": level}, place)
+    monkeypatch.setattr(script, "METRICS", tmp_path / "metrics")
+    monkeypatch.setattr(script, "experiment", lambda _: settings)
+    monkeypatch.setattr(script, "passes_of", lambda *_: seen)
+    monkeypatch.setattr(script, "topography", lambda *_: 0.0)
+
+    def score(maps, track):
+        error = maps.interp({k: seen[k] for k in ("time", "lat", "lon")}) - level[1]
+        return {"mu": 1.0 - float(error.std()), "sigma": 0.1, "wavelength": 100.0}
+
+    monkeypatch.setattr(script, "left_out", lambda *_: None)
+    from geobench.kb.backends.geostack import published_maps
+
+    monkeypatch.setattr(published_maps, "score_along_track", score)
+    return script, settings
+
+
+def test_three_days_go_through_the_stages_and_are_made_once(made_up, monkeypatch):
+    script, _ = made_up
+    script.maps("made_up", "oi")
+    script.score("made_up", "oi")
+    script.table("made_up", "oi")
+    row = json.loads((script.METRICS / "made_up.json").read_text())["oi"]
+    assert (row["task"], row["days"], row["git_commit"]) == (
+        "reanalysis",
+        3.0,
+        script.commit(),
+    )
+    assert row["mu"] > 0.98
+
+    # nothing is made again, and what an older version wrote down stays
+    monkeypatch.setattr(script, "anomaly_maps", None)
+    folder = script.MAPS / "made_up" / "oi"
+    (folder / "manifest.json").write_text(json.dumps({"git_commit": "old"}))
+    script.maps("made_up", "oi")
+    assert script.commits_of(folder) == ["old"]
+
+
+def test_a_sweep_that_stops_makes_only_the_rest(made_up, monkeypatch):
+    script, settings = made_up
+    with pytest.raises(ValueError, match="not made for tuning"):
+        script.sweep("made_up", "sizes")
+
+    settings["windows"] = {"winter": settings["days"]}
+    grid = {"noise": [0.01, 0.02, 0.05], "reach": [4.0]}
+    settings["sweeps"] = {"sizes": {"run": "oi", "grid": grid}}
+    make, tried = script.anomaly_maps, []
+
+    def stops(settings, run, days):
+        if len(tried) == 2:
+            raise KeyboardInterrupt
+        tried.append(run["noise"])
+        return make(settings, run, days)
+
+    monkeypatch.setattr(script, "anomaly_maps", stops)
+    with pytest.raises(KeyboardInterrupt):
+        script.sweep("made_up", "sizes")
+    assert tried == [0.01, 0.02]
+    tried.clear()
+    script.sweep("made_up", "sizes")
+    assert tried == [0.05]
+    path = script.MAPS / "made_up" / "sweeps" / "sizes" / "table.json"
+    rows = json.loads(path.read_text())
+    assert [row["settings"]["noise"] for row in rows] == [0.01, 0.02, 0.05]
+    assert all(row["winter.mu"] > 0.9 for row in rows)
+
+
+def test_a_sweep_refuses_a_setting_that_the_run_does_not_have(script):
+    run = {"prior": {"days": 10.0}, "noise": 0.02}
+    found = script.with_values(run, {"prior.days": 20.0})
+    assert found == {"prior": {"days": 20.0}, "noise": 0.02}
+    assert run["prior"]["days"] == 10.0
+    with pytest.raises(KeyError, match=r"prior\.day"):
+        script.with_values(run, {"prior.day": 20.0})

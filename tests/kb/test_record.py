@@ -16,6 +16,7 @@ import pytest
 import yaml
 
 from geobench.core import record
+from geobench.core.task import task_of
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -94,6 +95,19 @@ def test_every_scenario_names_its_card_and_keeps_a_repository_wide_id(path):
     assert scenario["id"] == path.stem
     # A card id is a domain, a subject and a task: atm.ch4.emission.
     assert re.fullmatch(r"[a-z]+\.[a-z0-9]+\.[a-z]+", scenario["card"])
+
+
+@pytest.mark.parametrize("path", sorted(SCENARIOS.glob("*.yaml")), ids=lambda p: p.stem)
+def test_every_scenario_of_sea_level_maps_names_its_task(path):
+    scenario = yaml.safe_load(path.read_text())
+    if scenario["card"] not in ("ocn.ssh.map", "ocn.ssh.forecast"):
+        assert "task" not in scenario
+    elif scenario["runner"] == "covariance_features":
+        # it scores a covariance, and makes no map
+        assert "task" not in scenario
+    else:
+        task = task_of(scenario)
+        assert (task.name == "forecast") == (scenario["card"] == "ocn.ssh.forecast")
 
 
 @pytest.mark.parametrize(

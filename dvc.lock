@@ -4262,3 +4262,44 @@ stages:
       hash: md5
       md5: b4b81cdcefb962be595cff8bee3a45ca
       size: 268
+  mapping_topography:
+    cmd: pixi run -e mapping python scripts/map_altimeters.py topography 
+      gulf_stream_2017 data/processed/gulf_stream_mdt.nc
+    deps:
+    - path: data/raw/mapping_challenge_2021a
+      hash: md5
+      md5: 4d63e72e86bc77b7dd0a251838de44f2.dir
+      size: 179715573
+      nfiles: 8
+    - path: scripts/map_altimeters.py
+      hash: md5
+      md5: dc3bb0d52a77fc3dbe3a9350740237f1
+      size: 30954
+    - path: src/geobench/worlds/observers/altimeters.py
+      hash: md5
+      md5: 602402cd5604c4749ec148dff3258091
+      size: 6011
+    params:
+      configs/mapping/gulf_stream_2017.yaml:
+        box:
+          lon:
+          - 294.0
+          - 306.0
+          lat:
+          - 32.0
+          - 44.0
+        missions:
+        - alg
+        - j3
+        - s3a
+        - h2g
+        - j2g
+        - j2n
+        passes: 
+          dt_gulfstream_{mission}_phy_l3_20161201-20180131_285-315_23-53.nc
+        record: mapping_challenge_2021a
+    outs:
+    - path: data/processed/gulf_stream_mdt.nc
+      hash: md5
+      md5: 85f56c9a759990cac64b4f05dd4729c6
+      size: 84686

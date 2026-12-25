@@ -4449,6 +4449,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-experiment&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-jax&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
+      - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-train&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
@@ -4743,6 +4744,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-experiment&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-jax&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
+      - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-train&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
@@ -29897,6 +29899,36 @@ packages:
   version: 0.4.4
   requires_dist:
   - rich>=13 ; extra == 'rich'
+  requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-train&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
+  name: pipekit-train
+  version: 0.5.1
+  requires_dist:
+  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
+  - pipekit-experiment @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-experiment
+  - equinox>=0.11 ; extra == 'equinox'
+  - optax>=0.2 ; extra == 'equinox'
+  - jax>=0.4.30 ; extra == 'equinox'
+  - orbax-checkpoint>=0.6 ; extra == 'equinox'
+  - jaxtyping>=0.2 ; extra == 'equinox'
+  - keras>=3.11 ; extra == 'keras'
+  - jax>=0.4.30 ; extra == 'keras'
+  - orbax-checkpoint>=0.6 ; extra == 'keras'
+  - numpy ; extra == 'keras'
+  - numpyro>=0.15 ; extra == 'numpyro'
+  - optax>=0.2 ; extra == 'numpyro'
+  - blackjax>=1.2 ; extra == 'blackjax'
+  - numpyro>=0.15 ; extra == 'blackjax'
+  - optax>=0.2 ; extra == 'blackjax'
+  - pipekit-cycle @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-cycle ; extra == 'cycle'
+  - pipekit-experiment @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-experiment ; extra == 'experiment'
+  - zarr>=2.18 ; extra == 'cache'
+  - zarr>=2.18 ; extra == 's3'
+  - fsspec>=2024.0 ; extra == 's3'
+  - s3fs>=2024.0 ; extra == 's3'
+  - zarr>=2.18 ; extra == 'gcs'
+  - fsspec>=2024.0 ; extra == 'gcs'
+  - gcsfs>=2024.0 ; extra == 'gcs'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/plumax?rev=f7fdc8cefdc8d6a7903275a0136e3199d4e47e35#f7fdc8cefdc8d6a7903275a0136e3199d4e47e35
   name: plumax

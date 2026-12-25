@@ -241,6 +241,8 @@ geotoolz-ops = "*"
 geotoolz-patcher = "*"
 xrtoolz-ops = "*"
 pipekit-ops = "*"
+# the list of settings of a sweep
+pipekit-train = "*"
 kernellib = "*"
 
 [tool.pixi.feature.mapping.pypi-options.dependency-overrides]
@@ -257,6 +259,7 @@ pipekit-ops = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-ar
 pipekit-cycle = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-cycle" }
 pipekit-jax = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-jax" }
 pipekit-experiment = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-experiment" }
+pipekit-train = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-train" }
 pipekit-evaluate = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-evaluate" }
 pipekit-array = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-array", extras = ["numpy", "compat", "xarray"] }
 gaussx-sketch = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-sketch" }
