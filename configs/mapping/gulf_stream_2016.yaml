@@ -35,6 +35,8 @@ fit:
   spread: 0.7
   # and of a drift, in km/day
   drift_spread: 3.0
+  # the same prior for the sizes and lifetimes of wave packets, which start further off
+  packet_spread: 1.0
   max_steps: 100
 
 runs:
@@ -112,6 +114,120 @@ runs:
     noise: 0.027698
     reach: 14.0
 
+  # wave packets, as in MIOST: the sizes and lifetimes that the example of 2020a of MASSH
+  # printed, averaged over the box, with its error of 1 cm
+  packets_plain:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 6
+  packets_sizes:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0046182, days: 2.2}
+      - {km: 114.4, std: 0.0064894, days: 4.3}
+      - {km: 163.6, std: 0.011356, days: 7.8}
+      - {km: 233.9, std: 0.023917, days: 14}
+      - {km: 334.5, std: 0.035415, days: 16}
+      - {km: 478.4, std: 0.037803, days: 15}
+      - {km: 684.1, std: 0.0071791, days: 16}
+      - {km: 978.3, std: 0.062368, days: 15}
+    noise: 0.022412
+    reach: 15.0
+    group: 6
+  packets_lifetimes:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0037645, days: 2.7151}
+      - {km: 114.4, std: 0.0063171, days: 3.976}
+      - {km: 163.6, std: 0.01105, days: 6.7224}
+      - {km: 233.9, std: 0.020961, days: 8.9941}
+      - {km: 334.5, std: 0.032453, days: 13.634}
+      - {km: 478.4, std: 0.040779, days: 20.771}
+      - {km: 684.1, std: 0.010875, days: 10.982}
+      - {km: 978.3, std: 0.080837, days: 55.243}
+    noise: 0.021255
+    reach: 15.0
+    group: 6
+  packets_closer:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.0031501, days: 3.0903}
+      - {km: 114.4, std: 0.0063665, days: 3.6087}
+      - {km: 163.6, std: 0.010907, days: 6.5392}
+      - {km: 233.9, std: 0.019344, days: 8.5489}
+      - {km: 334.5, std: 0.034676, days: 13.519}
+      - {km: 478.4, std: 0.031401, days: 29.605}
+      - {km: 684.1, std: 0.01568, days: 11.885}
+      - {km: 978.3, std: 0.093944, days: 109.5}
+    noise: 0.02068
+    reach: 15.0
+    group: 6
+  # `packets_closer` with points from three weeks around a map, as the Gaussian maps have
+  packets_reach:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.0031501, days: 3.0903}
+      - {km: 114.4, std: 0.0063665, days: 3.6087}
+      - {km: 163.6, std: 0.010907, days: 6.5392}
+      - {km: 233.9, std: 0.019344, days: 8.5489}
+      - {km: 334.5, std: 0.034676, days: 13.519}
+      - {km: 478.4, std: 0.031401, days: 29.605}
+      - {km: 684.1, std: 0.01568, days: 11.885}
+      - {km: 978.3, std: 0.093944, days: 109.5}
+    noise: 0.02068
+    reach: 21.0
+    group: 2
+  packets_jet:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.023714, days: 1.9239}
+      - {km: 114.4, std: 0.024409, days: 3.8367}
+      - {km: 163.6, std: 0.053178, days: 6.0886}
+      - {km: 233.9, std: 0.092938, days: 12.715}
+      - {km: 334.5, std: 0.13556, days: 12.19}
+      - {km: 478.4, std: 0.14323, days: 35.908}
+      - {km: 684.1, std: 0.071536, days: 11.524}
+      - {km: 978.3, std: 0.75818, days: 149.69}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.017297
+    reach: 15.0
+    group: 6
+  packets_short:
+    level: *level
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.0026364, days: 2.5689}
+      - {km: 114.4, std: 0.0060058, days: 3.4572}
+      - {km: 163.6, std: 0.010345, days: 5.354}
+      - {km: 233.9, std: 0.018444, days: 8.5114}
+      - {km: 334.5, std: 0.034175, days: 13.66}
+      - {km: 478.4, std: 0.033537, days: 31.277}
+      - {km: 684.1, std: 0.013927, days: 11.207}
+      - {km: 978.3, std: 0.065436, days: 96.528}
+    noise: 0.019534
+    reach: 15.0
+    group: 6
+
 # What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
 # standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to
 # the west, and a slow, broad part.
@@ -169,3 +285,49 @@ starts:
     amplitude: data/processed/gulf_stream_glorys_std.nc
     noise: 0.03
     reach: 21.0
+  # the packets of `packets_plain`, five times larger, which is about the variance of the
+  # tracks
+  packets_sizes: &packets
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0105, days: 2.2}
+      - {km: 114.4, std: 0.0140, days: 4.3}
+      - {km: 163.6, std: 0.0205, days: 7.8}
+      - {km: 233.9, std: 0.0350, days: 14.0}
+      - {km: 334.5, std: 0.0415, days: 16.0}
+      - {km: 478.4, std: 0.0295, days: 15.0}
+      - {km: 684.1, std: 0.0230, days: 16.0}
+      - {km: 978.3, std: 0.0110, days: 15.0}
+    fit_lifetimes: false
+    noise: 0.02
+    reach: 15.0
+    group: 6
+  packets_lifetimes:
+    <<: *packets
+    fit_lifetimes: true
+  # packets half as far apart, so that their variance is the same everywhere
+  packets_closer:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2}
+  # relative to the amplitude, which is GLORYS's standard deviation by place, about 0.25 m
+  packets_jet:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.042, days: 2.2}
+      - {km: 114.4, std: 0.056, days: 4.3}
+      - {km: 163.6, std: 0.082, days: 7.8}
+      - {km: 233.9, std: 0.140, days: 14.0}
+      - {km: 334.5, std: 0.166, days: 16.0}
+      - {km: 478.4, std: 0.118, days: 15.0}
+      - {km: 684.1, std: 0.092, days: 16.0}
+      - {km: 978.3, std: 0.044, days: 15.0}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+  # shorter packets, of 2.5 wavelengths instead of 3.5, which mix more wavelengths
+  packets_short:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2, cycles: 2.5}

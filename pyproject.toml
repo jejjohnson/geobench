@@ -239,9 +239,9 @@ pipekit-ops = "*"
 kernellib = "*"
 
 [tool.pixi.feature.mapping.pypi-options.dependency-overrides]
-sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-core" }
-sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-param" }
-sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-experiment" }
+sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "cdb880165c1321f55a03a77499a09741345e9a18", subdirectory = "packages/sesmax-core" }
+sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "cdb880165c1321f55a03a77499a09741345e9a18", subdirectory = "packages/sesmax-param" }
+sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "cdb880165c1321f55a03a77499a09741345e9a18", subdirectory = "packages/sesmax-experiment" }
 xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
 geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }
 geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-array" }
