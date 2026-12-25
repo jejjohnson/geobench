@@ -241,7 +241,8 @@ runs:
     wide: &wide
       lon: [294.0, 306.0, 0.125]
       lat: [32.0, 44.0, 0.125]
-      # the mean topography that the passes of 2017 carry, on the wider box
+      # the mean topography that the passes of 2017 carry, on the wider box, from
+      # `map_altimeters.py topography gulf_stream_2017 <path>`
       topography: data/processed/gulf_stream_mdt.nc
     windows: &windows {window: 15, overlap: 5, pad: 3}
     prior:

@@ -26,7 +26,11 @@ from loguru import logger
 
 from geobench.core import record
 from geobench.core.store import store_folder
-from geobench.worlds.observers.altimeters import average_passes, read_passes
+from geobench.worlds.observers.altimeters import (
+    average_passes,
+    gridded_topography,
+    read_passes,
+)
 
 
 jax.config.update("jax_enable_x64", True)
@@ -364,6 +368,38 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         logger.warning(f"{start} stopped after {found.n_steps} steps, not converged")
     if store:
         store_folder(folder, f"{name}/fits")
+
+
+@app.command(name="topography")
+def grid_topography(name: str, path: Path, *, step: float = 0.125) -> None:
+    """Grid the mean topography that the passes of an experiment carry, over their box.
+
+    The runs around QG need it on a box wider than the file of the challenge.
+
+    Args:
+        name: The experiment, such as ``gulf_stream_2017``.
+        path: Where it goes, the file that the runs name.
+        step: The step of the grid [degrees].
+    """
+    settings = experiment(name)
+    folder, box = RAW / settings["record"], settings["box"]
+    # the points a little outside keep the edges from being extrapolated
+    around = {axis: [low - 0.3, high + 0.3] for axis, (low, high) in box.items()}
+    parts = [
+        read_passes(
+            folder / settings["passes"].format(mission=mission),
+            {"mdt": 1},
+            box=around,
+            days=("1990-01-01", "2100-01-01"),
+        )
+        for mission in settings["missions"]
+    ]
+    lon, lat = (
+        np.linspace(low, high, round((high - low) / step) + 1)
+        for low, high in (box["lon"], box["lat"])
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    gridded_topography(xr.concat(parts, "points"), lon, lat).to_netcdf(path)
 
 
 def read_maps(name: str, run: str) -> xr.Dataset:

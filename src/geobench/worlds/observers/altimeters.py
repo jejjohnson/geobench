@@ -114,3 +114,43 @@ def average_passes(
         {"time": ("points", when)}
         | {name: ("points", values) for name, values in places.items()},
     )
+
+
+def gridded_topography(
+    passes: xr.Dataset, lon: np.ndarray, lat: np.ndarray, *, cell: float = 0.0625
+) -> xr.DataArray:
+    """The mean topography that the points of passes carry, on a grid.
+
+    The points of a cell are averaged first, since the satellites repeat their tracks.
+    Between the means it is linear, and beyond the last of them it is the nearest.
+
+    Args:
+        passes: `mdt` [m] over `points`, with the coordinates `lon` and `lat`.
+        lon: The longitudes of the grid [degrees].
+        lat: The latitudes of the grid [degrees].
+        cell: The width of a cell [degrees].
+
+    Returns:
+        The topography on `(lat, lon)`, named `mdt`.
+    """
+    from scipy.interpolate import griddata
+
+    known = passes.isel(points=np.isfinite(passes["mdt"].values))
+    places = np.column_stack([known["lon"].values, known["lat"].values])
+    _, cells = np.unique(np.round(places / cell), axis=0, return_inverse=True)
+    count = np.bincount(cells)
+    lon_mean, lat_mean, level = (
+        np.bincount(cells, weights=values) / count
+        for values in (*places.T, known["mdt"].values)
+    )
+    at, grid = (lon_mean, lat_mean), tuple(np.meshgrid(lon, lat))
+    linear, nearest = (
+        griddata(at, level, grid, kind) for kind in ("linear", "nearest")
+    )
+    return xr.DataArray(
+        np.where(np.isfinite(linear), linear, nearest),
+        {"lat": lat, "lon": lon},
+        ("lat", "lon"),
+        name="mdt",
+        attrs={"units": "m"},
+    )

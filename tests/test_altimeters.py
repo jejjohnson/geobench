@@ -12,7 +12,11 @@ import pytest
 import xarray as xr
 
 from geobench.core.store import VARIABLES, store_folder
-from geobench.worlds.observers.altimeters import average_passes, read_passes
+from geobench.worlds.observers.altimeters import (
+    average_passes,
+    gridded_topography,
+    read_passes,
+)
 
 
 def test_a_file_is_read_in_the_box_and_the_days_with_its_signed_level(tmp_path):
@@ -118,3 +122,27 @@ def test_a_store_needs_its_variables_and_stays_in_its_folder(
     monkeypatch.delenv("AZURE_STORAGE_FOLDER")
     with pytest.raises(ValueError, match="AZURE_STORAGE_FOLDER"):
         store_folder(tmp_path, "study")
+
+
+def test_a_topography_is_gridded_from_the_points_that_repeat_a_track():
+    rng = np.random.default_rng(0)
+    # every place is seen twice, 2 cm above and below a plane, once without a value
+    lon, lat = np.repeat(rng.uniform([[0.0], [0.0]], [[4.0], [4.0]], (2, 900)), 2, 1)
+    plane = 0.5 + 0.1 * lon - 0.2 * lat
+    level = plane + 0.02 * np.tile([1.0, -1.0], 900)
+    passes = xr.Dataset(
+        {"mdt": ("points", np.append(level, np.nan))},
+        {
+            "lon": ("points", np.append(lon, 2.0)),
+            "lat": ("points", np.append(lat, 2.0)),
+        },
+    )
+    axis = np.array([1.0, 2.0, 3.0, 9.0])
+    found = gridded_topography(passes, axis, axis[:3])
+
+    assert found.dims == ("lat", "lon")
+    inside = found.isel(lon=slice(3))
+    expected = 0.5 + 0.1 * inside["lon"] - 0.2 * inside["lat"]
+    np.testing.assert_allclose(inside, expected.transpose("lat", "lon"), atol=2e-3)
+    # beyond the points it is that of the nearest, and not missing
+    assert np.isfinite(found.isel(lon=3)).all()
