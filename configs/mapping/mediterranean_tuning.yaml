@@ -287,13 +287,14 @@ runs:
   # `qg_improved` of gulf_stream_2017.yaml, with sizes shifted as the eddies are: 0.3 cm
   # and 29 days at 160 km. The small eddies are in `broad_fine`, so there are no packets
   # under 123 km. Those of 60 and 86 km would be a tenth and a sixth as large as the
-  # largest, and take 11 GB and 20 minutes for each window
+  # largest, and take 11 GB and 20 minutes for each window. No land in QG, since it
+  # doubles the time and made no difference to DYMOST (`dymost_open`)
   qg_improved: &qg
     level: *level
     average: 3
     broad: broad_fine
     around: eddies_fine
-    land: *land
+    land: null
     wide: *coarse
     windows: {window: 15, overlap: 5, pad: 5}
     prior: {km: [123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
@@ -303,6 +304,10 @@ runs:
   qg_still:
     <<: *qg
     physics: {follow: 0.5, wave_speed: 0.02, beta: true, spacing: 15.0, substeps: 3}
+  # twice the steps of the solver, to see whether the fit had ended
+  qg_long:
+    <<: *qg
+    descent: {steps: 3, cg_steps: 30, workers: 1}
 
 starts:
   packets: *packets
@@ -336,4 +341,5 @@ labels:
   dymost_whole: GeoStack DYMOST (improved, all in one fit)
   qg_plain: GeoStack 4DVarQG (plain)
   qg_improved: GeoStack 4DVarQG (improved)
+  qg_long: GeoStack 4DVarQG (improved, twice the solver steps)
   qg_still: GeoStack 4DVarQG (improved, QG off)

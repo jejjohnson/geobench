@@ -171,7 +171,20 @@ runs:
     prior: {km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3], flux: 0.021, days: 5.0, start: 0.0, slope: 2.0}
     noise: 0.01
     physics: {follow: 0.0, wave_speed: 0.9, beta: false, spacing: 15.0, substeps: 3}
-    descent: {steps: 3, cg_steps: 15, workers: 1}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # what the tuning kept
+  qg_improved:
+    level: *level
+    average: 3
+    broad: broad
+    around: eddies
+    land: null
+    wide: *coarse
+    windows: {window: 15, overlap: 5, pad: 5}
+    prior: {km: [123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
+    noise: 0.015996
+    physics: {follow: 0.5, wave_speed: 0.9, beta: true, spacing: 15.0, substeps: 3}
+    descent: *descent
 
 labels:
   plain: GeoStack OI (plain)
@@ -182,3 +195,4 @@ labels:
   dymost_plain: GeoStack DYMOST (plain)
   dymost_improved: GeoStack DYMOST (improved)
   qg_plain: GeoStack 4DVarQG (plain)
+  qg_improved: GeoStack 4DVarQG (improved)
