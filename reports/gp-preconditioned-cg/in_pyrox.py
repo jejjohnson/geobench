@@ -65,7 +65,11 @@ if __name__ == "__main__":
         lon, lat = (part.ravel() for part in np.meshgrid(LON, LAT))
         grid = jnp.asarray(places(lon, lat, np.full(len(lon), DAYS["aug"])))
         prior = px.GPPrior(covariance(*s[:8]), where, solver=strategy, matrix_free=True, jitter=0.0)
-        out = prior.condition(y, jnp.asarray(s.noise**2)).predict_mean(grid)
+        posterior = prior.condition(y, jnp.asarray(s.noise**2))
+        jax.block_until_ready(posterior.cache.alpha)
+        print("solved", round(time.perf_counter() - start, 1), flush=True)
+        # in pieces, because the table between the map and the readings is large too
+        out = jnp.concatenate([posterior.predict_mean(grid[i : i + 500]) for i in range(0, len(grid), 500)])
         value = float(out[(len(out) + len(LON)) // 2])  # one place of the map
     elif what == "score":
         value = float(score_of(jnp.array(s), where, y, strategy))
