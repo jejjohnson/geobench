@@ -12,7 +12,7 @@ Stop and ask the person when the test cannot meet a limit, the data needs an acc
 ## 1. Fill in the card
 
 - Find the claim: `python -m geokb lookup <words>` in geoknowledge, then the strategy's `hides:` line. Check `docs/kb/results.md` for a result that already answers it.
-- Look first in `docs/toy/candidates.md`, which has eight small datasets and tests for each, with their claims and rivals. A larger problem with its rating is in `docs/toy/complexity.md`, and full chains of steps are in `docs/toy/walkthrough_spain.md`, `walkthrough_methane.md` and `walkthrough_ocean.md`.
+- Look first in `docs/toy/candidates.md`, which has nine small datasets and tests for each, with their claims and rivals. A larger problem with its rating is in `docs/toy/complexity.md`, and full chains of steps are in `docs/toy/walkthrough_spain.md`, `walkthrough_methane.md` and `walkthrough_ocean.md`.
 - Prefer a record that is already in `configs/records/`. A new one is real and under 50 MB: never a simulated system.
 - Fill in the ten lines of the card, with the rating (Data and Engineering at 2 or less). The rival is a strategy of the knowledge base where one exists.
 - Show the card to the person, then carry on. It is cheap to change until the scenario has run.

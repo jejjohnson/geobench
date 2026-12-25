@@ -216,6 +216,18 @@ def feasible_plans(
     return feasible
 
 
+def require_admitted(
+    knowledge_base: KnowledgeBase, scenario: Entry, strategy: str
+) -> None:
+    """Check that selection admits the one strategy a variant names.
+
+    Raises:
+        LookupError: If no feasible plan is that strategy alone.
+    """
+    if (strategy,) not in feasible_plans(knowledge_base, scenario):
+        raise LookupError(f"selection does not admit {strategy}")
+
+
 def require_plan(
     knowledge_base: KnowledgeBase, scenario: Entry, expected: tuple[str, ...]
 ) -> None:

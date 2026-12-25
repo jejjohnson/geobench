@@ -38,6 +38,25 @@ def score_against_truth(maps: xr.DataArray, truth: xr.DataArray) -> dict[str, fl
     return {name: float(scores[theirs]) for name, theirs in names.items()}
 
 
+def along_track_report(maps: xr.DataArray, track: xr.Dataset) -> xr.Dataset:
+    """What the score of `score_along_track` is made of.
+
+    Args:
+        maps: Sea level on `(time, lat, lon)` [m].
+        track: The altimeter, as for `score_along_track`.
+
+    Returns:
+        The scores of xrops by day and by wavenumber, with `sampled` and `seen`, the
+        maps and the altimeter [m], over `points`.
+    """
+    from xrops.interpolate import along_track
+    from xrops.metrics import along_track_scores
+
+    sampled = along_track(maps, track)
+    scores = along_track_scores(sampled, track["ssh"])
+    return scores.assign(sampled=sampled, seen=track["ssh"])
+
+
 def score_along_track(maps: xr.DataArray, track: xr.Dataset) -> dict[str, float]:
     """The row of the 2021a challenge: maps against an altimeter they did not use.
 
@@ -52,9 +71,6 @@ def score_along_track(maps: xr.DataArray, track: xr.Dataset) -> dict[str, float]
         `mu` (the mean of daily ratios), `sigma`, and the shortest `wavelength` [km]
         that the maps resolve, NaN if there is none.
     """
-    from xrops.interpolate import along_track
-    from xrops.metrics import along_track_scores
-
-    scores = along_track_scores(along_track(maps, track), track["ssh"])
+    scores = along_track_report(maps, track)
     names = {"mu": "mu", "sigma": "sigma", "wavelength": "lambda_x"}
     return {name: float(scores[theirs]) for name, theirs in names.items()}

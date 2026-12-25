@@ -1,0 +1,303 @@
+"""Daily maps of sea level from the passes of altimeters, by optimal interpolation.
+
+The covariance is a sum of scales, each a Gaussian in time and space that may drift, and
+its size may vary with place. sesmax does the solve and the fit, kernellib the kernels.
+Points and maps are in days and kilometres around the middle of the box.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+import xarray as xr
+from jaxtyping import Float
+
+from geobench.worlds.observers.station import flat_map
+
+
+try:
+    from pipekit_ops import Operator
+except ImportError:
+    # the default environment reads this module for the index of names, and runs none
+    Operator = object
+
+
+if TYPE_CHECKING:
+    import kernellib as kl
+    from jax import Array
+    from jax.tree_util import Partial
+    from sesmax_experiment.mapping import CovarianceFit
+    from sesmax_experiment.problem import PointObservations
+
+
+#: The columns of a scale: its standard deviation [m], time [days] and lengths [km].
+SCALE = ("std", "days", "north", "east")
+
+
+@dataclasses.dataclass(frozen=True)
+class Plane:
+    """Days and kilometres (t, y, x) around the middle of a box.
+
+    `flat_map` from (lat₀, lon₀): lengths east are right at lat₀, and 7 % off at 5° from
+    it at 38° N.
+    """
+
+    start: np.datetime64
+    lon: float
+    lat: float
+
+    def places(
+        self, lon: Float[np.ndarray, " n"], lat: Float[np.ndarray, " n"]
+    ) -> Float[np.ndarray, "n 2"]:
+        """The (y, x) of some places [km]."""
+        return flat_map(lat - self.lat, lon - self.lon, self.lat)[:, ::-1]
+
+    def days(self, time: np.ndarray) -> Float[np.ndarray, "*n"]:
+        """The days since the start."""
+        return (time - self.start) / np.timedelta64(1, "D")
+
+
+def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
+    """a(s): a map read between its cells, held at its edge outside.
+
+    Args:
+        field: The map, on evenly spaced `lat` and `lon`, without missing cells.
+        plane: The coordinates of the points it is read at.
+
+    Returns:
+        A function of a point (t, y, x), and a pytree that holds the map.
+    """
+    import jax.numpy as jnp
+    from jax.scipy.ndimage import map_coordinates
+    from jax.tree_util import Partial
+
+    def read(
+        values: Float[Array, "y x"],
+        origin: Float[Array, " 2"],
+        step: Float[Array, " 2"],
+        point: Float[Array, " 3"],
+    ) -> Float[Array, ""]:
+        cell = (point[1:] - origin) / step
+        return map_coordinates(values, list(cell), order=1, mode="nearest")
+
+    corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
+    values = jnp.asarray(field.transpose("lat", "lon").values, float)
+    return Partial(
+        read, values, jnp.asarray(corners[0]), jnp.asarray(corners[1] - corners[0])
+    )
+
+
+def sea_level_covariance(
+    scales: Float[Array, "scale 4"],
+    drift: Float[Array, "scale 2"] | None = None,
+    amplitude: Partial | None = None,
+) -> kl.AbstractKernel:
+    """The covariance of sea level as a sum of drifting Gaussians.
+
+        k(s, s′) = a(s) a(s′) ∑ᵢ σᵢ² exp(−½ [(Δt/τᵢ)² + ∑_d ((Δd − vᵢ_d Δt)/ℓᵢ_d)²])
+
+    Args:
+        scales: σ [m, or 1 with an amplitude], τ [days], ℓ_y and ℓ_x [km] of each scale.
+        drift: v, north and east [km/day] of each scale; `None` is no drift.
+        amplitude: a(s) [m]; `None` is one everywhere.
+
+    Returns:
+        The kernel, on points (t, y, x) in days and km.
+    """
+    import jax.numpy as jnp
+    import kernellib as kl
+
+    total = None
+    for index, (std, days, north, east) in enumerate(scales):
+        variance = std**2
+        if drift is None:
+            each = kl.RBF(lengthscale=jnp.stack([days, north, east]), variance=variance)
+        else:
+            shape = kl.RBF(lengthscale=jnp.stack([north, east]), variance=variance)
+            # Advected reads the time from the last column
+            moving = kl.Advected(shape, velocity=drift[index]).select((1, 2, 0))
+            each = moving * kl.RBF(lengthscale=days).select((0,))
+        total = each if total is None else total + each
+    if total is None:
+        raise ValueError("sea_level_covariance: give at least one scale")
+    return total if amplitude is None else kl.Modulated(total, amplitude=amplitude)
+
+
+def scale_table(scales: Sequence[Mapping[str, float]]) -> Float[Array, "scale 4"]:
+    """The rows of `sea_level_covariance` from a list of settings."""
+    import jax.numpy as jnp
+
+    return jnp.array([[float(each[name]) for name in SCALE] for each in scales])
+
+
+def as_observations(passes: xr.Dataset, plane: Plane, std: float) -> PointObservations:
+    """The points of altimeters, in days and km."""
+    import jax.numpy as jnp
+    from sesmax_experiment.problem import PointObservations
+
+    return PointObservations(
+        values=jnp.asarray(passes["level"].values),
+        std=std,
+        coords=jnp.asarray(plane.places(passes["lon"].values, passes["lat"].values)),
+        times=jnp.asarray(plane.days(passes["time"].values)),
+        valid=jnp.ones(passes.sizes["points"], dtype=bool),
+        observable="ssh",
+    )
+
+
+class OptimalInterpolation(Operator):
+    """Passes of altimeters in, daily maps of the sea level anomaly out.
+
+    Args:
+        scales: The scales of the covariance, each with `std` [m, or 1 with an
+            amplitude], `days`, `north` and `east` [km].
+        noise: The standard deviation of the error of a point [m, or 1 with scales of
+            a relative size].
+        reach: How far in time from its map a point may be [days].
+        days: The first and the last day to map.
+        lon: The first and the last longitude of the grid, and its step [degrees].
+        lat: The same for the latitude.
+        drift: The drift of each scale, north and east [km/day].
+        amplitude: a(s) on `(lat, lon)` [m].
+    """
+
+    def __init__(
+        self,
+        *,
+        scales: Sequence[Mapping[str, float]],
+        noise: float,
+        reach: float,
+        days: Sequence[str],
+        lon: Sequence[float],
+        lat: Sequence[float],
+        drift: Sequence[Sequence[float]] | None = None,
+        amplitude: xr.DataArray | None = None,
+    ) -> None:
+        self.scales = [dict(each) for each in scales]
+        self.noise, self.reach = noise, reach
+        self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
+        self.drift = drift
+        self.amplitude = amplitude
+
+    def plane(self) -> Plane:
+        """The coordinates of the solve, around the middle of the grid."""
+        start = np.datetime64(self.days[0], "ns")
+        lon, lat = (0.5 * (axis[0] + axis[1]) for axis in (self.lon, self.lat))
+        return Plane(start, lon, lat)
+
+    def kernel(self) -> kl.AbstractKernel:
+        """The covariance."""
+        import jax.numpy as jnp
+
+        level = self.amplitude
+        return sea_level_covariance(
+            scale_table(self.scales),
+            None if self.drift is None else jnp.asarray(self.drift, float),
+            None if level is None else amplitude_map(level, self.plane()),
+        )
+
+    def _apply(self, passes: xr.Dataset) -> xr.DataArray:
+        from sesmax_experiment.mapping import optimal_interpolation
+
+        plane = self.plane()
+        lon, lat = (
+            np.linspace(first, last, round((last - first) / step) + 1)
+            for first, last, step in (self.lon, self.lat)
+        )
+        first, last = (np.datetime64(day, "D") for day in self.days)
+        dates = np.arange(first, last + 1).astype("datetime64[ns]")
+        east, north = np.meshgrid(lon, lat)
+        maps = optimal_interpolation(
+            as_observations(passes, plane, self.noise),
+            self.kernel(),
+            plane.places(east.ravel(), north.ravel()),
+            plane.days(dates),
+            reach=self.reach,
+        )
+        return xr.DataArray(
+            maps.reshape(len(dates), len(lat), len(lon)),
+            {"time": dates, "lat": lat, "lon": lon},
+            ("time", "lat", "lon"),
+            name="sla",
+            attrs={"units": "m"},
+        )
+
+    def get_config(self) -> dict[str, Any]:
+        """What the maps are identified by, the amplitude by its values."""
+        level = self.amplitude
+        return {
+            "scales": self.scales,
+            "noise": self.noise,
+            "reach": self.reach,
+            "days": self.days,
+            "lon": self.lon,
+            "lat": self.lat,
+            "drift": self.drift,
+            "amplitude": None if level is None else level.values.tolist(),
+        }
+
+
+def fit_scales(
+    windows: Sequence[xr.Dataset],
+    plane: Plane,
+    *,
+    scales: Sequence[Mapping[str, float]],
+    noise: float,
+    spread: float,
+    drift: Sequence[Sequence[float]] | None = None,
+    drift_spread: float = 5.0,
+    amplitude: Partial | None = None,
+    max_steps: int,
+) -> tuple[list[dict[str, float]], list[list[float]] | None, float, CovarianceFit]:
+    """The scales, drifts and noise under which the passes of some windows are likely.
+
+    It maximises the evidence of the windows plus a prior, in which the logarithm of
+    each scale is normal around its start, and each drift around its own.
+
+    Args:
+        windows: The passes of each window.
+        plane: The coordinates.
+        scales: The scales to start from.
+        noise: The standard deviation of the error to start from.
+        spread: The standard deviation of the prior of a logarithm.
+        drift: The drifts to start from [km/day]; `None` fits none.
+        drift_spread: The standard deviation of the prior of a drift [km/day].
+        amplitude: a(s), which is not fitted.
+        max_steps: The most steps of the minimiser.
+
+    Returns:
+        The scales, the drifts, the noise, and sesmax's record of the fit.
+    """
+    import jax
+    import jax.numpy as jnp
+    from sesmax_experiment.mapping import fit_covariance
+
+    start = {"log_scales": jnp.log(scale_table(scales))}
+    if drift is not None:
+        start["drift"] = jnp.asarray(drift, float)
+
+    def kernel_of(unknowns: dict[str, Array]) -> kl.AbstractKernel:
+        moved = unknowns.get("drift")
+        return sea_level_covariance(jnp.exp(unknowns["log_scales"]), moved, amplitude)
+
+    def log_prior(unknowns: dict[str, Array]) -> Float[Array, ""]:
+        away = jax.tree.map(jnp.subtract, unknowns, start)
+        total = -0.5 * jnp.sum((away["log_scales"] / spread) ** 2)
+        if drift is not None:
+            total = total - 0.5 * jnp.sum((away["drift"] / drift_spread) ** 2)
+        return total
+
+    fit = fit_covariance(
+        kernel_of,
+        start,
+        [as_observations(each, plane, noise) for each in windows],
+        log_prior=log_prior,
+        max_steps=max_steps,
+    )
+    rows = np.exp(np.asarray(fit.scales["log_scales"]))
+    fitted = [dict(zip(SCALE, map(float, row), strict=True)) for row in rows]
+    moved = None if drift is None else np.asarray(fit.scales["drift"]).tolist()
+    return fitted, moved, noise * float(fit.noise), fit
