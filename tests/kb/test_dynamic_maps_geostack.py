@@ -45,17 +45,12 @@ def _eddy(x: float, height: float = 0.4) -> np.ndarray:
     return height * np.exp(-((EAST - x) ** 2 + NORTH**2) / 80.0**2)
 
 
-@pytest.mark.parametrize("kind", ["gaussian", "third order"])
-def test_the_variances_of_the_sines_give_the_covariance_far_from_the_edges(kind):
+def test_the_variances_of_the_sines_give_the_covariance_far_from_the_edges():
     modes = sines(WIDE, 90.0)
     places = np.column_stack([np.linspace(0.0, 200.0, 6), np.linspace(0.0, 100.0, 6)])
     lag = np.hypot(*places.T)
-    if kind == "gaussian":
-        variance = modes.variance(std=0.2, north=100.0, east=100.0)
-        expected = 0.04 * np.exp(-0.5 * (lag / 100.0) ** 2)
-    else:
-        variance = third_order_variance(modes, std=0.2, length=80.0)
-        expected = 0.04 * third_order(lag / 80.0)
+    variance = third_order_variance(modes, std=0.2, length=80.0)
+    expected = 0.04 * third_order(lag / 80.0)
     phi = modes.at(places)
     np.testing.assert_allclose(phi @ (variance * phi[0]), expected, atol=8e-4)
 

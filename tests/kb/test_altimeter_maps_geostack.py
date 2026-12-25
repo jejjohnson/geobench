@@ -393,7 +393,7 @@ def made_up(script, monkeypatch, tmp_path):
 
 
 def test_three_days_go_through_the_stages_and_are_made_once(made_up, monkeypatch):
-    script, _ = made_up
+    script, settings = made_up
     script.maps("made_up", "oi")
     script.score("made_up", "oi")
     script.table("made_up", "oi")
@@ -411,6 +411,38 @@ def test_three_days_go_through_the_stages_and_are_made_once(made_up, monkeypatch
     (folder / "manifest.json").write_text(json.dumps({"git_commit": "old"}))
     script.maps("made_up", "oi")
     assert script.commits_of(folder) == ["old"]
+    # a month of other days, and maps from elsewhere, never mix with those of today
+    with pytest.raises(ValueError, match="move it away to fetch"):
+        script.maps("made_up", "oi", fetch=True)
+    settings["days"] = ["2017-01-29", "2017-02-01"]
+    with pytest.raises(ValueError, match="2017-01-30 to 2017-01-31, not 2017-01-29"):
+        script.maps("made_up", "oi")
+
+
+def test_a_run_that_makes_no_map_leaves_no_settings_behind(made_up, monkeypatch):
+    script, _ = made_up
+
+    def stops(*_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(script, "anomaly_maps", stops)
+    with pytest.raises(KeyboardInterrupt):
+        script.maps("made_up", "oi")
+    assert not list((script.MAPS / "made_up" / "oi").iterdir())
+
+
+def test_fetched_maps_arrive_whole_or_not_at_all(made_up, monkeypatch):
+    script, _ = made_up
+
+    def fetch(study, folder):
+        folder.mkdir(parents=True)
+        (folder / "2017-01.nc").touch()
+        raise OSError("not fetched in full")
+
+    monkeypatch.setattr(script, "fetch_folder", fetch)
+    with pytest.raises(OSError, match="in full"):
+        script.maps("made_up", "oi", fetch=True)
+    assert not (script.MAPS / "made_up" / "oi").exists()
 
 
 def test_a_sweep_that_stops_makes_only_the_rest(made_up, monkeypatch):
@@ -440,6 +472,12 @@ def test_a_sweep_that_stops_makes_only_the_rest(made_up, monkeypatch):
     rows = json.loads(path.read_text())
     assert [row["settings"]["noise"] for row in rows] == [0.01, 0.02, 0.05]
     assert all(row["winter.mu"] > 0.9 for row in rows)
+
+    # a window more is scored for the settings that were done, too
+    monkeypatch.setattr(script, "anomaly_maps", make)
+    settings["windows"]["spring"] = ["2017-02-03", "2017-02-04"]
+    script.sweep("made_up", "sizes")
+    assert all(row["spring.mu"] > 0.9 for row in json.loads(path.read_text()))
 
 
 def test_a_sweep_refuses_a_setting_that_the_run_does_not_have(script):

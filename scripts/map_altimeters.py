@@ -22,7 +22,6 @@ them, so the maps that a method starts from do not know the future either.
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import os
 import subprocess
@@ -113,13 +112,21 @@ def periods(settings: dict[str, Any]) -> dict[str, tuple[np.datetime64, np.datet
     }
 
 
+#: What decides what a map looks like. DVC writes to other files while it runs.
+CODE = ("src", "scripts", "configs", "pyproject.toml", "pixi.lock")
+
+
 def commit() -> str:
-    """The commit of this repository, marked when files differ from it."""
-    command = ["git", "describe", "--always", "--dirty", "--abbrev=40"]
-    found = subprocess.run(
-        command, cwd=REPOSITORY, check=True, capture_output=True, text=True
-    )
-    return found.stdout.strip()
+    """The commit of this repository, marked when code or settings differ from it."""
+
+    def git(*words: str) -> str:
+        found = subprocess.run(
+            ["git", *words], cwd=REPOSITORY, check=True, capture_output=True, text=True
+        )
+        return found.stdout.strip()
+
+    changed = git("status", "--porcelain", "--", *CODE)
+    return git("rev-parse", "HEAD") + ("-dirty" if changed else "")
 
 
 #: The settings that change a map. The rest is about scores and figures.
@@ -368,6 +375,8 @@ def anomaly_maps(
         logger.info(f"{day}: {passes.sizes['points']} points up to {end}")
         found = method_of(settings, run, fitted)(passes)
         maps.append(found.sel(time=[day.astype("M8[ns]")]))
+        # every day compiles its own code, which holds arrays
+        jax.clear_caches()
     return xr.concat(maps, "time")
 
 
@@ -401,10 +410,17 @@ def maps(
         only: Only these months or windows, such as ``2017-01,2017-02``.
         store: Whether to copy each file to Azure when it is made.
         fetch: Whether to take the files that Azure has first, and make only the rest.
+            It needs a run without maps here, so that two sets never mix.
     """
     folder, study = MAPS / name / run, f"{name}/runs/{run}"
     if fetch:
-        fetched = fetch_folder(study, folder)
+        if folder.exists():
+            raise ValueError(f"{folder} is here already: move it away to fetch it")
+        # under another name until all of it is here
+        arriving = folder.with_name(f"{run}.partial")
+        fetched = fetch_folder(study, arriving)
+        if fetched:
+            arriving.rename(folder)
         logger.info(f"{name}/{run}: {len(fetched)} files from Azure")
     make_maps(
         experiment(name),
@@ -443,10 +459,14 @@ def make_maps(
     resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "resolved.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False))
+    # the code that runs, whatever is committed in the hours until it ends
+    code = commit()
     for period, (start, end) in periods(settings).items():
         path = folder / f"{period}.nc"
-        if path.exists() or (only is not None and period not in only):
+        if path.exists():
+            _check_days(path, start, end)
+            continue
+        if only is not None and period not in only:
             continue
         anomaly = anomaly_maps(settings, chosen, (str(start), str(end)))
         if (land := _land(settings)) is not None:
@@ -456,13 +476,26 @@ def make_maps(
         # a run that is stopped while it writes leaves no half file behind
         partial = path.with_suffix(".partial")
         made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+        # the settings of the maps go first, and only with a map to come
+        text = yaml.safe_dump(resolved, sort_keys=False)
+        (folder / "resolved.yaml").write_text(text)
+        _note(folder, period, run, task, code)
         os.replace(partial, path)
-        _note(folder, period, run, task)
         logger.info(f"{folder.name} {period}: {task}")
         if study is not None:
             store_folder(folder, study)
         # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
         jax.clear_caches()
+
+
+def _check_days(path: Path, start: np.datetime64, end: np.datetime64) -> None:
+    """Refuse a file whose days are not those that the experiment gives its name."""
+    with xr.open_dataset(path) as made:
+        first, last = made["time"].values[[0, -1]].astype("M8[D]")
+    if (first, last) != (start, end):
+        raise ValueError(
+            f"{path} holds {first} to {last}, not {start} to {end}: move it away"
+        )
 
 
 def _manifest(folder: Path) -> dict[str, Any]:
@@ -471,7 +504,7 @@ def _manifest(folder: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def _note(folder: Path, period: str, run: str, task: Task) -> None:
+def _note(folder: Path, period: str, run: str, task: Task, code: str) -> None:
     """Write down which commit made a file of maps, beside those of the others."""
     before = _manifest(folder)
     # `git_commit` is of the files from before each had its own
@@ -480,7 +513,7 @@ def _note(folder: Path, period: str, run: str, task: Task) -> None:
         "run": run,
         "task": task.name,
         "lead_days": task.lead_days,
-        "made_by": {**before.get("made_by", {}), period: commit()},
+        "made_by": {**before.get("made_by", {}), period: code},
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
 
@@ -723,6 +756,7 @@ def sweep(name: str, which: str, *, store: bool = False) -> None:
     Raises:
         ValueError: If the experiment has no tuning windows.
     """
+    from pipekit_train.data import hash_config
     from pipekit_train.sweep import ParameterGrid
 
     settings = experiment(name)
@@ -732,18 +766,15 @@ def sweep(name: str, which: str, *, store: bool = False) -> None:
     run, folder, rows = chosen["run"], MAPS / name / "sweeps" / which, []
     for values in ParameterGrid(chosen["grid"]):
         moved = {**settings["runs"], run: with_values(settings["runs"][run], values)}
-        text = json.dumps([run, values], sort_keys=True)
-        here = folder / hashlib.sha256(text.encode()).hexdigest()[:10]
+        here = folder / hash_config(run, values)[:10]
         study = f"{name}/sweeps/{which}/{here.name}" if store else None
         tried = {**settings, "runs": moved}
         # also for a setting that is done, since it refuses maps of other settings
         make_maps(tried, run, here, study=study)
-        path = here / "scores.json"
-        if not path.exists():
-            score_maps(tried, run, here)
-            if study is not None:
-                store_folder(here, study)
-        scores = json.loads(path.read_text(encoding="utf-8"))
+        # always, since it is cheap beside the maps, and those may be new
+        scores = score_maps(tried, run, here)
+        if study is not None:
+            store_folder(here, study)
         commits = ", ".join(commits_of(here))
         rows.append({"settings": values, **scores, "git_commit": commits})
         logger.info(f"{which} {values}: mu {scores['mu']:.4f}")

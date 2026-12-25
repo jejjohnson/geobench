@@ -21,7 +21,6 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 import numpy as np
 import xarray as xr
 from jaxtyping import Float, Int
-from scipy.interpolate import make_interp_spline
 from scipy.linalg import cho_factor, cho_solve
 from scipy.ndimage import map_coordinates
 
@@ -92,23 +91,6 @@ class Sines:
         phi = self.on_nodes()
         held = phi * inside.ravel()[:, None]
         return held / np.sum(held * phi, axis=0)
-
-    def variance(
-        self, *, std: float, north: float, east: float
-    ) -> Float[np.ndarray, " mode"]:
-        """The variance of each amplitude [m²] for a Gaussian covariance in place.
-
-        It is the spectrum of σ² exp(−½ [(y/ℓ_y)² + (x/ℓ_x)²]) at the waves of the sine,
-
-            4/(L_y L_x) · 2π ℓ_y ℓ_x σ² exp(−½ [(ℓ_y k_y)² + (ℓ_x k_x)²]).
-        """
-        import jax.numpy as jnp
-        import kernellib as kl
-
-        height, width = self.lengths
-        kernel = kl.RBF(lengthscale=jnp.array([north, east]), variance=std**2)
-        spectrum = kernel.spectral_density(jnp.column_stack(self.waves))
-        return 4.0 / (height * width) * np.asarray(spectrum)
 
 
 def sines(grid: FlatGrid, shortest: float) -> Sines:
@@ -255,12 +237,6 @@ def _condition(
     seen = covariance + noise**2 * np.eye(len(residual))
     factor = cho_factor(seen, lower=True, overwrite_a=True)
     return cross @ cho_solve(factor, residual)
-
-
-def _between_days(maps: Float[np.ndarray, "day ..."]) -> Float[np.ndarray, "time ..."]:
-    """Daily values at the start of every block, on straight lines."""
-    when = np.arange(BLOCKS * (len(maps) - 1) + 1) / BLOCKS
-    return make_interp_spline(np.arange(len(maps)), maps, k=1)(when)
 
 
 class _AroundMaps(Operator):
@@ -613,8 +589,7 @@ class FlowSmoother(_AroundMaps):
             if self.land is None
             else lambda level, substeps: self._qg(grid, level, substeps, land=False),
         )
-        # the same sines as those of `modes`, with another norm
-        inside = np.asarray(found.on_nodes()) - edges
-        return (
-            inside[wanted.start : wanted.stop].reshape(len(wanted), -1) @ modes.dual()
-        )
+        # the same sines as those of `modes`, whose norm is 2/√(HW)
+        height, width = modes.lengths
+        amplitudes = np.asarray(found.amplitudes)[wanted.start : wanted.stop]
+        return 2.0 / np.sqrt(height * width) * amplitudes
