@@ -719,7 +719,7 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    level = to_the_shore(read_maps(folder)["ssh"])
+    level = read_maps(folder)["ssh"]
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
         int((last - first) / np.timedelta64(1, "D")) + 1
@@ -729,6 +729,7 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
         raise ValueError(
             f"{run} has {level.sizes['time']} of {asked} days: map the rest"
         )
+    level = to_the_shore(level)
     metrics = {"days": float(asked)}
     if "windows" in settings:
         rows = {
