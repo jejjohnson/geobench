@@ -234,6 +234,7 @@ ffmpeg = "*"
 [tool.pixi.feature.mapping.pypi-dependencies]
 geobench = { path = ".", editable = true }
 sesmax-experiment = "*"
+sesmax-ocean = "*"
 xrtoolz-ops = "*"
 pipekit-ops = "*"
 kernellib = "*"
@@ -242,6 +243,7 @@ kernellib = "*"
 sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-core" }
 sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-param" }
 sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-experiment" }
+sesmax-ocean = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-ocean" }
 xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
 geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }
 geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-array" }

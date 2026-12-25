@@ -4451,6 +4451,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
@@ -4740,6 +4741,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
@@ -30009,6 +30011,30 @@ packages:
   - zarr>=3.1.6 ; extra == 'sim'
   - matplotlib>=3.11.2 ; extra == 'figures'
   - pillow>=12.0 ; extra == 'figures'
+  requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+  name: sesmax-ocean
+  version: 0.1.0
+  requires_dist:
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-param
+  - jax>=0.10.2
+  - jaxtyping>=0.3.9
+  - equinox>=0.13.8
+  - einx>=0.4.3
+  - scipy>=1.14
+  - paramax>=0.0.5
+  - optimistix>=0.1
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-linalg
+  - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
+  - diagnostix @ git+https://github.com/jejjohnson/diagnostix@v0.0.12
+  - contourpy>=1.3 ; extra == 'mesh'
+  - meshax[jax,scipy] @ git+https://github.com/jejjohnson/meshax@v0.1.0 ; extra == 'mesh'
+  - cyclopts>=4.0 ; extra == 'data'
+  - loguru>=0.7.3 ; extra == 'data'
+  - xarray>=2026.4.0 ; extra == 'data'
+  - zarr>=3.1.6 ; extra == 'data'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
   name: sesmax-param
