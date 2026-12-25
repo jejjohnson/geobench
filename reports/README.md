@@ -16,6 +16,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-linear-observations/` | Tutorial 3.2 of the GP tutorials: microwave pixels as averages, the edge of the ice as a known value and fronts as slopes, off Labrador |
 | `gp-full-grid/` | Tutorial 3.3 of the GP tutorials: ten thermometers at the equator through the El Niño of 1997, solved from two small matrices |
 | `gp-trend-season-space/` | Tutorial 3.4 of the GP series: 43 years of temperature in the Mediterranean as a trend, a season and the weather |
+| `gp-space-time/` | Tutorial 4.3 of the GP series: 60 days of sea level south of Africa, from two sparse precisions and seven satellites |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
