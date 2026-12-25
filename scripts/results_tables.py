@@ -547,9 +547,8 @@ def table(scenario: str, kind: str) -> str:
             *(f"{a:g} to {b:g} h" for a, b in itertools.pairwise(edges)),
             f"over {edges[-1]:g} h",
         ]
-        shown = [
-            v for v in variants if "rival" not in v and "grouped_within_m" not in v
-        ]
+        others = {"rival", "grouped_within_m", "cut_along", "waits_from_h"}
+        shown = [v for v in variants if not others & set(v)]
         first = variants[0]["id"]
         header = ["Wait", "Looks", "Seen again", *(v["label"] for v in shown)]
         rows = [
@@ -567,13 +566,18 @@ def table(scenario: str, kind: str) -> str:
         header = ["Variant", "Seen while on", "Share of the time on", "Memory (h)"]
         rows = []
         for v in variants:
-            if f"{v['id']}.memory_h_min" not in metrics or "rival" in v:
+            if f"{v['id']}.memory_h_min" not in metrics or {"rival", "cut_along"} & set(
+                v
+            ):
                 continue
             row = [v["label"]]
             for name in ("seen_while_on", "share_on", "memory_h"):
                 ends = [metrics[f"{v['id']}.{name}_{end}"] for end in ("min", "max")]
                 hours = name == "memory_h"
-                shown = [f"{float(f'{end:.2g}'):g}" if hours else _percent(end) for end in ends]
+                shown = [
+                    f"{float(f'{end:.2g}'):g}" if hours else _percent(end)
+                    for end in ends
+                ]
                 row.append(" to ".join(dict.fromkeys(shown)))
             rows.append(row)
         return _table(header, rows)

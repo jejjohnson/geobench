@@ -24,6 +24,7 @@ class NextLooks:
     Args:
         sources: The source looked at.
         longitudes: Where it is   [degree].
+        latitudes: Where it is   [degree].
         hours: The time since the look before, which saw a plume   [h].
         seen: 1 where the look saw a plume again.
         looks_so_far: How many looks the source had had, up to that sighting.
@@ -32,6 +33,7 @@ class NextLooks:
 
     sources: np.ndarray
     longitudes: Float[np.ndarray, " look"]
+    latitudes: Float[np.ndarray, " look"]
     hours: Float[np.ndarray, " look"]
     seen: Float[np.ndarray, " look"]
     looks_so_far: Float[np.ndarray, " look"]
@@ -96,10 +98,8 @@ def read_next_looks(
         for i, (before, after) in enumerate(itertools.pairwise(scenes)):
             if seen[i]:
                 wait = (scene_time(after) - scene_time(before)) / np.timedelta64(1, "h")
-                longitude = source["geometry"]["coordinates"][0]
-                rows.append(
-                    (source["id"], longitude, wait, seen[i + 1], i + 1, so_far[i])
-                )
+                place = source["geometry"]["coordinates"][:2]
+                rows.append((source["id"], *place, wait, seen[i + 1], i + 1, so_far[i]))
     sources, *numbers = zip(*rows, strict=True)
     return NextLooks(
         np.array(sources), *(np.array(column, dtype=float) for column in numbers)

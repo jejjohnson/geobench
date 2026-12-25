@@ -17,7 +17,7 @@ sentence: will_the_leak_still_be_on
 card: atm.ch4.persistency
 parse: chance
 realism: real_truth
-summary: Looks at 497 Permian methane sources over 18 days, the chance that a leak just seen is seen again, from the hours in between, on four parts of the basin in turn.
+summary: 1,028 looks at 379 Permian methane sources over 18 days, the chance that a leak just seen is seen again, from the hours in between, on four parts of the basin in turn.
 
 # The real record, from configs/records/permian_looks.yaml.
 record: permian_looks
@@ -29,11 +29,15 @@ grouped_within_m: 250
 # From west to east, each with about as many looks. A source is whole in one of them.
 parts: 4
 
-# The search for the method's three numbers: from each of these memories, within limits.
+# The search for the method's three numbers: from every combination of these starts, within
+# the limits. The first run started from a share of 0.5 alone.
 fit:
+  seen_starts: [0.8]
+  share_starts: [0.2, 0.5, 0.8]
   memory_starts_h: [1.0, 10.0, 100.0]
+  seen_limits: [0.01, 0.999999999]
+  share_limits: [0.01, 0.999999999]
   memory_limits_h: [0.1, 1000.0]
-  lowest_share: 0.01
 
 # How many looks the usual share counts for beside a source's own, chosen on the parts
 # that are not held out.
@@ -98,5 +102,21 @@ variants:
     label: "the plumes grouped within 500 m instead of 250 m"
     strategy: two_state_markov_chain
     grouped_within_m: 500
+    expect: pass
+    tests: sentence/will_the_leak_still_be_on
+  # Added after the first run: whether the verdicts hang on how the basin is cut, or on the
+  # looks a few minutes apart, which may be two passes of one flight.
+  - id: from_south_to_north
+    label: "the on-off source, on quarters from south to north"
+    strategy: two_state_markov_chain
+    cut_along: latitudes
+    added_later: true
+    expect: pass
+    tests: sentence/will_the_leak_still_be_on
+  - id: half_an_hour_apart
+    label: "only looks half an hour apart or more"
+    strategy: two_state_markov_chain
+    waits_from_h: 0.5
+    added_later: true
     expect: pass
     tests: sentence/will_the_leak_still_be_on

@@ -1024,13 +1024,14 @@ One thing changed after the first run: 2019 is judged a third of the basin at a 
 
 ### Whether a leak seen once is seen again
 
-An aircraft saw a plume at a source. Will its next flight over that source see one too, given the hours in between?
+An aircraft saw a plume at a source. Will the next look at that source see one too, given the hours in between?
 [Cusworth et al. (2026)](https://doi.org/10.1038/s41467-026-68804-7) used these flights, 30 April to 17 May 2024, to bound how long each leak lasts. The question and the method here are ours, not theirs.
 
 The method is a source that switches on and off at random and keeps its state for a memory T, with some plumes missed while it is on. The chance of a second sighting after r hours is p[π + (1 − π)e^(−r/T)], with p the chance of seeing a source that is on and π the share of the time it is on.
 Its rival gives every look the same chance, at any wait.
 The score is the squared error of the chance (the Brier score), over the 1,028 looks that follow a sighting. Each quarter of the basin, from west to east, is judged with everything fitted on the other three.
-Only looks that follow a sighting count, because a source is in the file only if it was seen at least once.
+Only looks that follow a sighting count, because a source is in the file only if it was seen at least once. They come from 379 of its sources.
+Three in ten of them come within an hour of the sighting, most a few minutes after it, which may be two passes of one flight.
 
 <!-- table: leak_seen_again_v1 network -->
 | Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
@@ -1040,8 +1041,10 @@ Only looks that follow a sighting count, because a source is in the file only if
 | the on-off source against the S-shaped curve | 0.214 | 0.214 | +0.002 | 3 of 4 | fail | fail | strategy `two_state_markov_chain` |
 | the on-off source against each leak's own share of sightings so far | 0.214 | 0.208 | -0.028 | 0 of 4 | fail | fail | strategy `two_state_markov_chain` |
 | an on-off source whose plume is seen whenever it is on | 0.218 | 0.221 | +0.015 | 4 of 4 | pass | fail | strategy `two_state_markov_chain` |
-| fitted to waits under six hours, used at any wait | 0.244 | 0.221 | -0.102 | 1 of 4 | fail | fail | strategy `two_state_markov_chain` |
+| fitted to waits under six hours, used at any wait | 0.253 | 0.221 | -0.143 | 1 of 4 | fail | fail | strategy `two_state_markov_chain` |
 | the plumes grouped within 500 m instead of 250 m | 0.213 | 0.220 | +0.032 | 3 of 4 | pass | pass | the sentence |
+| the on-off source, on quarters from south to north | 0.214 | 0.222 | +0.034 | 4 of 4 | pass | added later | the sentence |
+| only looks half an hour apart or more | 0.226 | 0.232 | +0.026 | 4 of 4 | pass | added later | the sentence |
 <!-- end table -->
 
 <!-- table: leak_seen_again_v1 waits -->
@@ -1049,8 +1052,8 @@ Only looks that follow a sighting count, because a source is in the file only if
 | --- | --- | --- | --- | --- | --- | --- |
 | up to 1 h | 306 | 76 % | 77 % | 78 % | 75 % | 76 % |
 | 1 to 6 h | 237 | 75 % | 75 % | 71 % | 64 % | 75 % |
-| 6 to 48 h | 154 | 64 % | 60 % | 61 % | 63 % | 60 % |
-| over 48 h | 331 | 55 % | 57 % | 58 % | 64 % | 41 % |
+| 6 to 48 h | 154 | 64 % | 60 % | 61 % | 63 % | 59 % |
+| over 48 h | 331 | 55 % | 57 % | 58 % | 64 % | 30 % |
 <!-- end table -->
 
 <!-- table: leak_seen_again_v1 switching -->
@@ -1058,16 +1061,18 @@ Only looks that follow a sighting count, because a source is in the file only if
 | --- | --- | --- | --- |
 | an on-off source, some of whose plumes are missed | 75 % to 79 % | 71 % to 76 % | 15 to 28 |
 | an on-off source whose plume is seen whenever it is on | 100 % | 63 % to 65 % | 0.14 to 0.17 |
-| fitted to waits under six hours, used at any wait | 74 % to 79 % | 1 % to 100 % | 17 to 200 |
+| fitted to waits under six hours, used at any wait | 74 % to 79 % | 1 % to 100 % | 56 to 1000 |
 | the plumes grouped within 500 m instead of 250 m | 75 % to 80 % | 71 % to 76 % | 13 to 24 |
+| only looks half an hour apart or more | 77 % to 100 % | 55 % to 72 % | 2.4 to 27 |
 <!-- end table -->
 
-- **The wait helps, a little**: 3 % less error than one chance for every wait, in all four quarters. The margin also holds with three, five, six or eight parts in place of four, which was tried by hand after the run.
+- **The wait helps, a little**: 3 % less error than one chance for every wait, in all four quarters. It holds with the basin cut from south to north, and without the looks less than half an hour apart.
 - **The chance falls slowly.** It is about three in four within six hours, and still more than half after two days or more. The fitted memory is 15 to 28 hours.
 - **One leak's own record is worth more than the wait.** The share of sightings each source had so far, pulled towards the usual share, beats the on-off source by 3 %. Leaks differ from one another, and one pair of rates for all of them cannot say so. A method that uses both is the next thing to try.
 - **An S-shaped curve does as well**, so these scores do not show that leaks switch on and off. What the on-off source adds is numbers with a meaning.
-- **Plumes are missed.** With no misses allowed, the memory shrinks to about ten minutes and the curve is flat after the first hour. It still beats one chance for all, against the prediction, with half the gain.
-- **Six hours cannot tell of days.** Fitted to the short waits alone, the share of the time on comes out anywhere from 1 % to 100 %, and the forecast is worse than one chance for all.
+- **Plumes look to be missed, but that rests on the looks minutes apart.** Without them the fit no longer settles whether a leak that is on is always seen: the chance runs from 77 % to 100 %, and the memory from 2 to 27 hours.
+- **A chain that never misses does worse, not badly.** With no misses allowed, the memory shrinks to about ten minutes and the curve is flat after the first hour. It still beats one chance for all, against the prediction, with half the gain.
+- **Six hours cannot tell of days.** Fitted to the short waits alone, the search runs to its limits, 1 % and 100 % for the share of the time on and 1,000 hours for the memory: the looks do not settle either. The forecast is worse than one chance for all.
 
 :::{warning}
 The 71 % to 76 % of the time on is not the share for the leaks of the basin. A look counts only after a sighting, so the leaks that are on most give the most looks, and leaks never seen give none.

@@ -7,7 +7,7 @@ from collections.abc import Sequence
 import numpy as np
 from jaxtyping import Float
 
-from geobench.kb.backends.numpy.search import Search, least_in_logs
+from geobench.kb.backends.numpy.search import least_in_logs
 
 
 Waits = Float[np.ndarray, " sample"]
@@ -32,8 +32,8 @@ def on_off_curve(weights: Float[np.ndarray, " param"], waits: Waits) -> Waits:
 def two_state_markov_chain(
     outcome: Waits,
     waits: Waits,
-    memories: Sequence[Search],
-    lowest: float,
+    starts: Sequence[Sequence[float]],
+    limits: Sequence[tuple[float, float]],
     misses: bool = True,
 ) -> Float[np.ndarray, " param"]:
     """β̂ = argmax_β Σ_i [d_i log P(r_i) + (1 − d_i) log(1 − P(r_i))], P of on_off_curve.
@@ -45,8 +45,9 @@ def two_state_markov_chain(
     Args:
         outcome: d, 1 where it was seen again.
         waits: r, the time since the sighting before, positive.
-        memories: Where each search for T starts, and its limits.
-        lowest: The lowest p and π looked for; the highest is 1.
+        starts: Where each search for (p, π, T) starts.
+        limits: The lowest and the highest p, π and T looked for. Those of p and π lie
+            inside (0, 1), where the logarithms are finite.
         misses: Whether p is fitted. If not, p = 1: it is seen whenever it is on.
 
     Returns:
@@ -57,8 +58,9 @@ def two_state_markov_chain(
         >>> r = rng.uniform(0.1, 30.0, 40000)
         >>> chance = on_off_curve(np.array([0.8, 0.5, 5.0]), r)
         >>> d = (rng.random(40000) < chance).astype(float)
-        >>> starts = [(1.0, 0.1, 100.0), (10.0, 0.1, 100.0)]
-        >>> found = two_state_markov_chain(d, r, starts, 0.01)
+        >>> starts = [(0.9, 0.3, 1.0), (0.9, 0.3, 10.0)]
+        >>> limits = [(0.01, 0.99), (0.01, 0.99), (0.1, 100.0)]
+        >>> found = two_state_markov_chain(d, r, starts, limits)
         >>> bool(np.allclose(found, [0.8, 0.5, 5.0], rtol=0.1))
         True
     """
@@ -69,8 +71,12 @@ def two_state_markov_chain(
         # the mean of −log P where it was seen, and of −log(1 − P) where it was not
         return -float(np.mean(np.log(np.where(outcome == 1.0, chance, 1.0 - chance))))
 
-    share = (0.5, lowest, 1.0 - 1e-9)
-    others = [(0.8, lowest, 1.0 - 1e-9), share] if misses else [share]
-    found = [least_in_logs(cost, [*others, memory]) for memory in memories]
+    # without misses only π and T are searched for
+    first = 0 if misses else 1
+    searches = [
+        [(at, *limit) for at, limit in zip(start, limits, strict=True)][first:]
+        for start in starts
+    ]
+    found = [least_in_logs(cost, search) for search in searches]
     best = min(found, key=cost)
     return best if misses else np.array([1.0, *best])

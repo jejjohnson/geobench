@@ -18,7 +18,8 @@ from geobench.worlds.observers.looks import NextLooks, read_next_looks
 ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_BASE = ROOT / "references" / "geoknowledge" / "kb"
 SCENARIOS = ROOT / "configs" / "scenarios"
-STARTS = [(start, 0.1, 1000.0) for start in (1.0, 10.0, 100.0)]
+STARTS = [(0.9, 0.5, start) for start in (1.0, 10.0, 100.0)]
+LIMITS = [(0.01, 0.999), (0.01, 0.999), (0.1, 1000.0)]
 needs_the_knowledge_base = pytest.mark.skipif(
     not KNOWLEDGE_BASE.exists(), reason="the geoknowledge submodule is not checked out"
 )
@@ -65,6 +66,7 @@ def test_only_looks_that_follow_a_sighting_are_read(record):
     assert looks.looks_so_far.tolist() == [1.0, 2.0]
     assert looks.sightings_so_far.tolist() == [1.0, 2.0]
     assert looks.longitudes.tolist() == [-103.5, -103.5]
+    assert looks.latitudes.tolist() == [32.2, 32.2]
 
 
 def test_a_hidden_plume_counts_once_its_mark_is_kept(record):
@@ -77,16 +79,23 @@ def test_the_coarser_grouping_is_read_by_itself(record):
     assert looks.hours.tolist() == [73.5]
 
 
-def _switching_leaks(seed: int, sources: int = 1500, looks: int = 8) -> NextLooks:
+def _switching_leaks(
+    seed: int,
+    shares: tuple[float, ...] = (0.4,),
+    waits: tuple[float, ...] = (0.5, 5.0, 30.0),
+    sources: int = 1500,
+    looks: int = 8,
+) -> NextLooks:
     # leaks simulated step by step from their two rates, not from the curve: on 40 % of
     # the time with a memory of 10 h, a plume seen on 8 looks of 10 while on
-    share, memory, seen_while_on = 0.4, 10.0, 0.8
+    memory, seen_while_on = 10.0, 0.8
     rng = np.random.default_rng(seed)
     rows = []
     for source in range(sources):
+        share = shares[source % len(shares)]
         on, before, count, hits = rng.random() < share, None, 0, 0
         for _ in range(looks):
-            wait = rng.choice([0.5, 5.0, 30.0]) * rng.uniform(0.5, 1.5)
+            wait = rng.choice(waits) * rng.uniform(0.5, 1.5)
             # the chance of having switched, from the two rates a and b
             back = (1 - share) if on else share
             if rng.random() < back * -np.expm1(-wait / memory):
@@ -96,19 +105,19 @@ def _switching_leaks(seed: int, sources: int = 1500, looks: int = 8) -> NextLook
                 rows.append((source, wait, sighted, count, hits))
             count, hits, before = count + 1, hits + sighted, sighted
     names, waits, seen, counts, all_hits = np.array(rows, dtype=float).T
-    return NextLooks(names, names, waits, seen, counts, all_hits)
+    return NextLooks(names, names, -names, waits, seen, counts, all_hits)
 
 
 def test_the_chain_finds_the_rates_of_leaks_that_switch():
     looks = _switching_leaks(0)
-    found = switching.two_state_markov_chain(looks.seen, looks.hours, STARTS, 0.01)
+    found = switching.two_state_markov_chain(looks.seen, looks.hours, STARTS, LIMITS)
     np.testing.assert_allclose(found, [0.8, 0.4, 10.0], rtol=0.15)
 
 
 def test_a_chain_that_never_misses_starts_at_one():
     looks = _switching_leaks(0)
     found = switching.two_state_markov_chain(
-        looks.seen, looks.hours, STARTS, 0.01, misses=False
+        looks.seen, looks.hours, STARTS, LIMITS, misses=False
     )
     assert found[0] == 1.0
     # the misses are taken for a shorter memory
@@ -130,6 +139,37 @@ def test_the_runner_on_leaks_that_do_switch():
     assert found["against_its_own_record"].passed
     assert found["never_missed"].skill < found["baseline"].skill
     assert found["baseline"].extra["memory_h_min"] > 5.0
+    # fitted to the short waits, but asked about every look
+    short = found["fitted_within_six_hours"].extra
+    assert short["looks"] == found["baseline"].extra["looks"] == table.seen.size
+    # and the looks half an hour apart leave out the others
+    apart = found["half_an_hour_apart"].extra["looks"]
+    assert apart == np.sum(table.hours >= 0.5)
+
+
+@needs_the_knowledge_base
+def test_a_record_of_its_own_wins_where_leaks_differ():
+    knowledge_base = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
+    scenario = dict(knowledge_base["leak_seen_again_v1"])
+    (against,) = (
+        v for v in scenario["variants"] if v["id"] == "against_its_own_record"
+    )
+    scenario["variants"] = [against]
+    # so long apart that the wait says nothing
+    table = _switching_leaks(2, shares=(0.1, 0.9), waits=(400.0,))
+    (outcome,) = plume_sightings.run_seen_again(knowledge_base, scenario, {250: table})
+    assert outcome.skill < -0.02
+
+
+def test_the_waits_are_told_apart():
+    hours, seen = np.array([0.5, 1.0, 3.0, 90.0]), np.array([1.0, 0.0, 1.0, 1.0])
+    chances = np.array([0.8, 0.6, 0.5, 0.4])
+    found = plume_sightings._by_wait(hours, seen, chances, [1.0, 6.0, 48.0])
+    assert [found[f"wait_{g}_looks"] for g in (1, 2, 4)] == [2, 1, 1]
+    assert [found[f"wait_{g}_seen"] for g in (1, 2, 4)] == [0.5, 1.0, 1.0]
+    assert [found[f"wait_{g}_chance"] for g in (1, 2, 4)] == [0.7, 0.5, 0.4]
+    # nothing waited between 6 and 48 h, so there is no share to give
+    assert "wait_3_seen" not in found
 
 
 @needs_the_knowledge_base

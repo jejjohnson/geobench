@@ -4178,8 +4178,8 @@ stages:
       size: 646
     - path: configs/scenarios/leak_seen_again_v1.yaml
       hash: md5
-      md5: ee4ef8e8848e86eb44ea85909e5dc33f
-      size: 4067
+      md5: 3e7b932faaa6d19df55eb4cbbc4d6252
+      size: 4865
     - path: data/raw/permian_looks
       hash: md5
       md5: 592f7412dfaf273c99dcb37b1db89814.dir
@@ -4200,8 +4200,8 @@ stages:
       nfiles: 5
     - path: src/geobench/kb
       hash: md5
-      md5: ded6739f426026a52e868b3ed42486d1.dir
-      size: 445269
+      md5: 416d65c216815dfdaab04fc2a3bf0f5e.dir
+      size: 446082
       nfiles: 63
     - path: src/geobench/scores/rules.py
       hash: md5
@@ -4209,29 +4209,29 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: c0d0f4362e94515deda80cb11fd5fc7a.dir
-      size: 68838
+      md5: 325e8722dbabd2a67352050b47d17288.dir
+      size: 68879
       nfiles: 22
     outs:
     - path: results/figures/kb/leak_seen_again_v1.csv
       hash: md5
-      md5: 0fca8bb1a3bd62c43b137026b7c8d193
-      size: 3541
+      md5: 79708f5d16d6ec154dfd6c1d3be5305c
+      size: 4463
     - path: results/metrics/kb/leak_seen_again_v1.json
       hash: md5
-      md5: c1b31836643776272e7ec97f522b039d
-      size: 11058
+      md5: f97d2d18f1b7c5dd57157636a66f74d6
+      size: 14310
   run_costs@leak_seen_again_v1:
     cmd: pixi run -e default python scripts/time_scenario.py leak_seen_again_v1
     deps:
     - path: configs/scenarios/leak_seen_again_v1.yaml
       hash: md5
-      md5: 3a3446801fa8d61b76f1f70d10fdbf6a
-      size: 3997
+      md5: 3e7b932faaa6d19df55eb4cbbc4d6252
+      size: 4865
     - path: results/metrics/kb/leak_seen_again_v1.json
       hash: md5
-      md5: c1b31836643776272e7ec97f522b039d
-      size: 11058
+      md5: f97d2d18f1b7c5dd57157636a66f74d6
+      size: 14310
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -4260,5 +4260,5 @@ stages:
     outs:
     - path: results/metrics/run_costs/leak_seen_again_v1.json
       hash: md5
-      md5: 36fff1204926dc565e5517fc382cf06b
-      size: 272
+      md5: b4b81cdcefb962be595cff8bee3a45ca
+      size: 268

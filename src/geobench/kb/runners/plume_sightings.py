@@ -3,6 +3,8 @@ next look, from the time between the two."""
 
 from __future__ import annotations
 
+import dataclasses
+import itertools
 from collections.abc import Callable, Mapping, Sequence
 
 import numpy as np
@@ -10,7 +12,7 @@ from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Float
 
 from geobench.kb.backends.numpy import statistics, switching
-from geobench.kb.runners.held_out_years import Outcome, feasible_plans, score_splits
+from geobench.kb.runners.held_out_years import Outcome, require_admitted, score_splits
 from geobench.kb.runners.plume_tables import parts_of_the_basin
 from geobench.worlds.observers.looks import NextLooks
 
@@ -23,9 +25,14 @@ def _on_off(
     known: NextLooks, scenario: Entry, misses: bool
 ) -> tuple[Forecast, Float[np.ndarray, " param"]]:
     fit = scenario["fit"]
-    memories = [(start, *fit["memory_limits_h"]) for start in fit["memory_starts_h"]]
+    starts = list(
+        itertools.product(
+            fit["seen_starts"], fit["share_starts"], fit["memory_starts_h"]
+        )
+    )
+    limits = [fit["seen_limits"], fit["share_limits"], fit["memory_limits_h"]]
     weights = switching.two_state_markov_chain(
-        known.seen, known.hours, memories, fit["lowest_share"], misses
+        known.seen, known.hours, starts, limits, misses
     )
     return lambda asked: switching.on_off_curve(weights, asked.hours), weights
 
@@ -50,7 +57,7 @@ def own_share(looks: NextLooks, usual: float, weight: float) -> Chances:
 
     Examples:
         >>> one = np.ones(1)
-        >>> own_share(NextLooks(one, one, one, one, 4 * one, one), 0.5, 2.0).tolist()
+        >>> own_share(NextLooks(*[one] * 5, 4 * one, one), 0.5, 2.0).tolist()
         [0.3333333333333333]
     """
     hits = looks.sightings_so_far + weight * usual
@@ -70,7 +77,7 @@ def _by_wait(
     # what was seen, and the mean chance given, for the waits between each two edges
     group = np.searchsorted(edges, hours)
     found = {}
-    for g in range(len(edges) + 1):
+    for g in np.unique(group):
         found |= {
             f"wait_{g + 1}_looks": float(np.sum(group == g)),
             f"wait_{g + 1}_seen": float(np.mean(seen[group == g])),
@@ -97,17 +104,19 @@ def run_seen_again(
     Raises:
         LookupError: If a variant names a strategy that selection does not admit.
     """
-    admitted = {strategy for (strategy,) in feasible_plans(knowledge_base, scenario)}
     binding = knowledge_base["chance_seen_again_by_wait"]["bindings"]
     iterations = binding["logistic_regression"]["sizes"]["I"]
     expected = scenario["expected"]
     outcomes = []
     for variant in scenario["variants"]:
         strategy = variant["strategy"]
-        if strategy not in admitted:
-            raise LookupError(f"selection does not admit {strategy}")
+        require_admitted(knowledge_base, scenario, strategy)
         table = looks[variant.get("grouped_within_m", scenario["grouped_within_m"])]
-        part = parts_of_the_basin(table, scenario["parts"])
+        table = table.where(table.hours >= variant.get("waits_from_h", 0.0))
+        # cut along the longitude, or for a variant that says so along the latitude
+        across = variant.get("cut_along", "longitudes")
+        cut = dataclasses.replace(table, longitudes=getattr(table, across))
+        part = parts_of_the_basin(cut, scenario["parts"])
         scores, rival_scores, fitted = [], [], []
         chances = np.empty(table.seen.size)
         for held in range(scenario["parts"]):
