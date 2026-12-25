@@ -961,7 +961,6 @@ Sea level along the passes of real altimeters, from the files of DUACS.
 | Name | Kind | What it does |
 |---|---|---|
 | `average_passes` | function | The means of `count` neighbouring points, which never join two passes. |
-| `fill_land` | function | A map whose missing cells take the value of the nearest cell that has one. |
 | `gridded_topography` | function | The mean topography that the points of passes carry, on a grid. |
 | `read_passes` | function | The sea level that one altimeter saw in a box, over some days. |
 
