@@ -13,6 +13,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-three-approximations/` | The opening of Part II of the GP tutorials: one box of sea level, exactly and approximated in three ways |
 | `gp-every-unknown/` | The opening of Part III of the GP tutorials: the temperature under the winter ice, with the mean, the settings, the places and the noise unknown |
 | `gp-many-functions/` | The opening of Part IV of the GP tutorials: height, current and temperature in the Kuroshio, tied by a shared map, by physics and by a curve |
+| `gp-linear-observations/` | Tutorial 3.2 of the GP tutorials: microwave pixels as averages, the edge of the ice as a known value and fronts as slopes, off Labrador |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

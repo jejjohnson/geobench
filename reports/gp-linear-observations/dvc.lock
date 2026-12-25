@@ -1,0 +1,223 @@
+schema: '2.0'
+stages:
+  calibrate:
+    cmd: python calibrate.py
+    deps:
+    - path: calibrate.py
+      hash: md5
+      md5: b3d58076ada7893f0024f51d0bfe7a5c
+      size: 4718
+    - path: data/edge.csv.gz
+      hash: md5
+      md5: d33437ea3ecbad99dbc81dbc151ad959
+      size: 28031
+    - path: data/ice.csv.gz
+      hash: md5
+      md5: 549980d5f1a1851af6326f515ab0c32d
+      size: 296060
+    - path: data/infrared.csv.gz
+      hash: md5
+      md5: 492e4de3d2bd39f69951b401c377d36e
+      size: 749008
+    - path: data/pixels.csv.gz
+      hash: md5
+      md5: dad9eea16c22faf61615fbc5ff1e0cf6
+      size: 226433
+    - path: model.py
+      hash: md5
+      md5: f801f0223e653576122dcaaaeb95e30f
+      size: 10372
+    outs:
+    - path: fits/blur.csv
+      hash: md5
+      md5: 516381160f7ff041b4168c4d5a4dc9c0
+      size: 2695
+    - path: fits/shared.csv
+      hash: md5
+      md5: ebe208f0557ad3b0a1fadf73f7208473
+      size: 487
+    - path: fits/shared_by_distance.csv
+      hash: md5
+      md5: 6a23ea34d1bb1be5c574db2ac54add21
+      size: 915
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: calibrate.py
+      hash: md5
+      md5: b3d58076ada7893f0024f51d0bfe7a5c
+      size: 4718
+    - path: data/edge.csv.gz
+      hash: md5
+      md5: d33437ea3ecbad99dbc81dbc151ad959
+      size: 28031
+    - path: data/ice.csv.gz
+      hash: md5
+      md5: 549980d5f1a1851af6326f515ab0c32d
+      size: 296060
+    - path: data/infrared.csv.gz
+      hash: md5
+      md5: 492e4de3d2bd39f69951b401c377d36e
+      size: 749008
+    - path: data/pixels.csv.gz
+      hash: md5
+      md5: dad9eea16c22faf61615fbc5ff1e0cf6
+      size: 226433
+    - path: fit.py
+      hash: md5
+      md5: 68dc21b1157103a6460ec5d59f00d702
+      size: 5400
+    - path: fits/shared.csv
+      hash: md5
+      md5: ebe208f0557ad3b0a1fadf73f7208473
+      size: 487
+    - path: model.py
+      hash: md5
+      md5: f801f0223e653576122dcaaaeb95e30f
+      size: 10372
+    outs:
+    - path: fits/edge.csv
+      hash: md5
+      md5: 4ae9fe1de6a576b4c478588fa2702eb5
+      size: 787
+    - path: fits/line.npz
+      hash: md5
+      md5: 93d0153b1bd65950e264ece94a4bc426
+      size: 37426
+    - path: fits/maps.npz
+      hash: md5
+      md5: 98a8ae9d3b8841b9b4916f8cfa568211
+      size: 342933
+    - path: fits/scores.csv
+      hash: md5
+      md5: f54d2a28943f223b28dc2a8b9eb4697a
+      size: 10601
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: calibrate.py
+      hash: md5
+      md5: b3d58076ada7893f0024f51d0bfe7a5c
+      size: 4718
+    - path: data/edge.csv.gz
+      hash: md5
+      md5: d33437ea3ecbad99dbc81dbc151ad959
+      size: 28031
+    - path: data/ice.csv.gz
+      hash: md5
+      md5: 549980d5f1a1851af6326f515ab0c32d
+      size: 296060
+    - path: data/infrared.csv.gz
+      hash: md5
+      md5: 492e4de3d2bd39f69951b401c377d36e
+      size: 749008
+    - path: data/pixels.csv.gz
+      hash: md5
+      md5: dad9eea16c22faf61615fbc5ff1e0cf6
+      size: 226433
+    - path: draw.py
+      hash: md5
+      md5: b2da3675949a4bb20d0f0b463f1ad94e
+      size: 7624
+    - path: fit.py
+      hash: md5
+      md5: 68dc21b1157103a6460ec5d59f00d702
+      size: 5400
+    - path: fits/blur.csv
+      hash: md5
+      md5: 516381160f7ff041b4168c4d5a4dc9c0
+      size: 2695
+    - path: fits/edge.csv
+      hash: md5
+      md5: 4ae9fe1de6a576b4c478588fa2702eb5
+      size: 787
+    - path: fits/line.npz
+      hash: md5
+      md5: 93d0153b1bd65950e264ece94a4bc426
+      size: 37426
+    - path: fits/maps.npz
+      hash: md5
+      md5: 98a8ae9d3b8841b9b4916f8cfa568211
+      size: 342933
+    - path: fits/scores.csv
+      hash: md5
+      md5: f54d2a28943f223b28dc2a8b9eb4697a
+      size: 10601
+    - path: fits/shared.csv
+      hash: md5
+      md5: ebe208f0557ad3b0a1fadf73f7208473
+      size: 487
+    - path: linear.js
+      hash: md5
+      md5: 180491ffce0e17d8e2d867c3b455b677
+      size: 16441
+    - path: model.py
+      hash: md5
+      md5: f801f0223e653576122dcaaaeb95e30f
+      size: 10372
+    outs:
+    - path: html
+      hash: md5
+      md5: 0198170747933df92c411c249ee0def6.dir
+      size: 3713802
+      nfiles: 7
+  twin:
+    cmd: python twin.py
+    deps:
+    - path: calibrate.py
+      hash: md5
+      md5: b3d58076ada7893f0024f51d0bfe7a5c
+      size: 4718
+    - path: data/edge.csv.gz
+      hash: md5
+      md5: d33437ea3ecbad99dbc81dbc151ad959
+      size: 28031
+    - path: data/ice.csv.gz
+      hash: md5
+      md5: 549980d5f1a1851af6326f515ab0c32d
+      size: 296060
+    - path: data/infrared.csv.gz
+      hash: md5
+      md5: 492e4de3d2bd39f69951b401c377d36e
+      size: 749008
+    - path: data/pixels.csv.gz
+      hash: md5
+      md5: dad9eea16c22faf61615fbc5ff1e0cf6
+      size: 226433
+    - path: fit.py
+      hash: md5
+      md5: 68dc21b1157103a6460ec5d59f00d702
+      size: 5400
+    - path: fits/shared.csv
+      hash: md5
+      md5: ebe208f0557ad3b0a1fadf73f7208473
+      size: 487
+    - path: model.py
+      hash: md5
+      md5: f801f0223e653576122dcaaaeb95e30f
+      size: 10372
+    - path: twin.py
+      hash: md5
+      md5: 635aabb24f8a01ff807559b59a979b0f
+      size: 3010
+    outs:
+    - path: fits/twin.csv
+      hash: md5
+      md5: a8c163e8a87facb8b7c98e732f5bc472
+      size: 3777
