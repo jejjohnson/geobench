@@ -18,7 +18,7 @@ The GP is a yearly rhythm, a weather of some weeks and a detail of some hours. I
 |---|---|
 | `data/hourly.npz` | One mean per ship and hour, from `fetch_ships.py` |
 | `data/land.json` | The coast for the maps, from `cut_coast.js` |
-| `data/times.csv` | Seconds and memory of pyrox-gp, from `in_pyrox.py`: the map, the score and its slopes on the first 10,000 readings. A measurement, run once |
+| `data/times.csv` | Seconds and memory of pyrox-gp, from `in_pyrox.py`: the map, the score and its slopes on the first 10,000 readings, and the map on all. A measurement, run once |
 | `fits/settings.json` | The settings, and those from whole cruises and from single years only. The two agree on the size of the rhythm, the detail and the noise, but not on the reach of the rhythm (1,450 and 930 km), nor on the weather: from single years its memory stops at the lower limit, one day |
 | `fits/explain.json`, `explain.npz` | 2016 alone against the dense solve: steps, condition numbers, errors of the map and probes of the log-determinant |
 | `fits/hidden.json`, `hidden.csv` | The 110 hidden cruises, by method and by reading |
