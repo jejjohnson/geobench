@@ -89,7 +89,8 @@ def average_passes(
         return passes
     time = passes["time"].values
     # --- number the blocks: a new one at each pass, and after every `count` points ---
-    starts = np.r_[True, np.diff(time) > max_gap]
+    # the time also jumps back, where the passes of the next satellite begin
+    starts = np.r_[True, np.abs(np.diff(time)) > max_gap]
     first = np.maximum.accumulate(np.where(starts, np.arange(len(time)), 0))
     within = np.arange(len(time)) - first
     block = np.cumsum(within % count == 0) - 1

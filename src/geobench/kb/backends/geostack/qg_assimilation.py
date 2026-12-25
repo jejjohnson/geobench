@@ -28,6 +28,7 @@ from geobench.kb.backends.geostack.sea_level_qg import (
     DAY,
     FlatGrid,
     flat_grid,
+    following_flux,
     sea_level_qg,
 )
 
@@ -145,9 +146,7 @@ def window_problem(
         The problem, whose clock is in seconds.
     """
     import equinox as eqx
-    import jax
     import jax.numpy as jnp
-    from sesmax_core.forcing import InterpolatedForcing
     from sesmax_experiment.problem import Problem, TimeWindow
     from sesmax_ocean.qg import SeaLevelQGState
     from sesmax_param import SumForcing, priors, wave_packet_forcing
@@ -166,16 +165,7 @@ def window_problem(
     )
     forcings = packets.forcings
     if follow:
-        starts = step * jnp.arange(count)
-
-        def missed(start: Array) -> Array:
-            here, there = (
-                model.background(t, model.grid) for t in (start, start + step)
-            )
-            moved = model.step(SeaLevelQGState(sea_level=here), step, t0=start)
-            return follow * (there - moved.sea_level) / step
-
-        held = InterpolatedForcing.from_data(starts, jax.lax.map(missed, starts))
+        held = following_flux(model, count, step, follow)
         forcings = (*forcings, held)
     model = eqx.tree_at(
         lambda tree: tree.flux,
