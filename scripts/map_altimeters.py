@@ -129,13 +129,33 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
+def passes_span(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> tuple[str, str]:
+    """The days whose passes a run needs for the maps of some days."""
+    from geobench.kb.backends.geostack.qg_assimilation import covered_days
+
+    if "physics" in run:
+        days = covered_days(days, **run["windows"])
+        run = settings["runs"][run["around"]]
+    margin = np.timedelta64(int(np.ceil(run["reach"])), "D")
+    first, last = (np.datetime64(day, "D") for day in days)
+    return str(first - margin), str(last + margin)
+
+
 def method_of(
     settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
 ) -> Any:
-    """The mapping method of a run: wave packets if it has them, or Gaussian scales."""
+    """The mapping method of a run.
+
+    It is a 4D-Var if the run has `physics`, wave packets if it has `packets`, and
+    Gaussian scales otherwise.
+    """
     from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
     from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
 
+    if "physics" in run:
+        return _assimilation(settings, run, days)
     shared = {
         "noise": run["noise"],
         "reach": run["reach"],
@@ -155,6 +175,36 @@ def method_of(
         scales=run.get("scales", ()),
         box=settings["box"],
         **shared,
+    )
+
+
+def _assimilation(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.qg_assimilation import (
+        ReducedOrderQG,
+        covered_days,
+    )
+
+    first = settings["runs"][run["around"]]
+    for key in ("level", "average", "missions"):
+        if run.get(key) != first.get(key):
+            raise ValueError(f"a run and the one it is around need the same {key}")
+    windows = run["windows"]
+    wide = {**settings, "grid": run["wide"]}
+    around = method_of(wide, first, covered_days(days, **windows))
+    return ReducedOrderQG(
+        around=around,
+        topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        prior=run["prior"],
+        noise=run["noise"],
+        window=windows["window"],
+        overlap=windows["overlap"],
+        **run["physics"],
+        **run["descent"],
+        days=days,
+        lon=settings["grid"]["lon"],
+        lat=settings["grid"]["lat"],
     )
 
 
@@ -179,7 +229,9 @@ def maps(
     folder = MAPS / name / run
     folder.mkdir(parents=True, exist_ok=True)
     kept = {key: value for key, value in settings.items() if key != "starts"}
-    resolved = {**kept, "runs": {run: chosen}}
+    # a 4D-Var starts from the maps of another run, whose settings change it too
+    names = [run, *([chosen["around"]] if "around" in chosen else [])]
+    resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
     manifest = {"git_commit": commit(), "experiment": name, "run": run}
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -189,9 +241,9 @@ def maps(
         path = folder / f"{period}.nc"
         if path.exists() or (wanted is not None and period not in wanted):
             continue
-        margin = np.timedelta64(int(np.ceil(chosen["reach"])), "D")
-        passes = passes_of(settings, chosen, (str(start - margin), str(end + margin)))
-        anomaly = method_of(settings, chosen, (str(start), str(end)))(passes)
+        days = (str(start), str(end))
+        passes = passes_of(settings, chosen, passes_span(settings, chosen, days))
+        anomaly = method_of(settings, chosen, days)(passes)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
         made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
         # a run that is stopped while it writes leaves no half file behind
@@ -201,6 +253,8 @@ def maps(
         logger.info(f"{name}/{run} {period}: {passes.sizes['points']} points")
         if store:
             store_folder(folder, f"{name}/runs/{run}")
+        # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
+        jax.clear_caches()
 
 
 @app.command

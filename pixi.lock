@@ -4439,6 +4439,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
@@ -4451,6 +4452,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
@@ -4474,6 +4476,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/62/ce/3dee4536276bedf119b7393d9e37d864e080718d2c5dffdfdff52a5030fe/netcdf4-1.7.6-cp311-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/63/53/6a81a6ebb1739f19c32002139719d4ee021a349d5bdbe066910feed327a1/optimistix-0.1.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/64/15/ef270b7eafe972ea07419ac77b2a33d28f5088183c9d791bad62291012d2/georeader_spaceml-2.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/6c/48/c42f657f3d6b4d9d9674c9bc48e763d024511ea4cc1d6e0c68c7b4380c43/diffrax-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/71/e7/40fb618334dcdf7c5a316c0e7343c5cd82d3d866edc100d98e29bc945ecd/partd-1.4.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/74/7e/2bfa9e23353796bd3a2bae1056916de6bcf03eeef7f1dde9d01964d36f22/pandas-3.1.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
@@ -4486,6 +4489,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/a3/b8/0d8eeb5a9fd7d34ba84f8a55753a0a3e2b5b51b2a5a0ade648a8db4a62f7/scikit_image-0.26.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ae/d6/69a76c8ccdef14af687c497040292a46e59fc7a0ab24724b60e50ca61030/equinox-0.13.8-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/b2/d6/de0cc74f8d36976aeca0dd2e9cbf711882ff8e177495115fd82459afdc4d/mercantile-1.2.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b4/a1/49cd0780d5a1adffc29d0062eafcc2447156a2d64d49634f201ef19e7497/dask-2026.11.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b4/cf/bda249534e750513bc88d060ab3d5d1f3ce3b3667702a0cddd1d89a4e14a/numpy_groupies-0.18.0-py3-none-any.whl
@@ -4728,6 +4732,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
       - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
@@ -4740,6 +4745,7 @@ environments:
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
@@ -4763,6 +4769,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/60/98/0902e074fb777b4064594a3a18773a50d661dbb8d73b7487fdf63ba088cc/frozendict-2.5.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/63/53/6a81a6ebb1739f19c32002139719d4ee021a349d5bdbe066910feed327a1/optimistix-0.1.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/64/15/ef270b7eafe972ea07419ac77b2a33d28f5088183c9d791bad62291012d2/georeader_spaceml-2.4.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/b9/b792c577cea2c1e94cda83b135a656924fc57c428e8a6d302cd69aac1b60/scikit_image-0.26.0-cp313-cp313-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/6c/48/c42f657f3d6b4d9d9674c9bc48e763d024511ea4cc1d6e0c68c7b4380c43/diffrax-0.7.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/71/e7/40fb618334dcdf7c5a316c0e7343c5cd82d3d866edc100d98e29bc945ecd/partd-1.4.2-py3-none-any.whl
@@ -4776,6 +4783,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ae/d6/69a76c8ccdef14af687c497040292a46e59fc7a0ab24724b60e50ca61030/equinox-0.13.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b2/19/b6681ee5642d6ac2b3b40cc7599c14cd518238b14b7d94d67d8e1ab1f3ff/ty-1.5.0-py3-none-macosx_11_0_arm64.whl
+      - pypi: https://files.pythonhosted.org/packages/b2/d6/de0cc74f8d36976aeca0dd2e9cbf711882ff8e177495115fd82459afdc4d/mercantile-1.2.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b4/a1/49cd0780d5a1adffc29d0062eafcc2447156a2d64d49634f201ef19e7497/dask-2026.11.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/b4/cf/bda249534e750513bc88d060ab3d5d1f3ce3b3667702a0cddd1d89a4e14a/numpy_groupies-0.18.0-py3-none-any.whl
@@ -29637,6 +29645,45 @@ packages:
   - functax[jax,scipy] @ git+https://github.com/jejjohnson/functax@v0.0.20 ; extra == 'interp'
   - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,icechunk,interp] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-ops ; extra == 'all'
   requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
+  name: geotoolz-patcher
+  version: 0.17.0
+  requires_dist:
+  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array
+  - georeader-spaceml>=2.1
+  - numpy>=1.26
+  - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
+  - scipy>=1.11
+  - typing-extensions>=4.0
+  - rasterio>=1.3
+  - pyproj>=3.6
+  - pipekit-array @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
+  - xarray>=2024.1 ; extra == 'grid'
+  - geopandas>=0.14 ; extra == 'vector'
+  - shapely>=2.0 ; extra == 'vector'
+  - xvec>=0.4 ; extra == 'point'
+  - rioxarray>=0.15 ; extra == 'xarray-raster'
+  - xarray>=2024.1 ; extra == 'xarray-raster'
+  - zarr>=3.0 ; extra == 'streaming'
+  - dask[bag]>=2024.8.3 ; extra == 'dask'
+  - xarray>=2024.1 ; extra == 'dask'
+  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array ; extra == 'jax'
+  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'cog'
+  - xarray>=2024.1 ; extra == 'patch-full'
+  - geopandas>=0.14 ; extra == 'patch-full'
+  - shapely>=2.0 ; extra == 'patch-full'
+  - xvec>=0.4 ; extra == 'patch-full'
+  - rioxarray>=0.15 ; extra == 'patch-full'
+  - zarr>=3.0 ; extra == 'patch-full'
+  - dask[bag]>=2024.8.3 ; extra == 'patch-full'
+  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-array ; extra == 'patch-full'
+  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#subdirectory=packages/geotoolz-cloud ; extra == 'patch-full'
+  - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops ; extra == 'pipekit'
+  - pipekit-train[equinox] @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-train ; extra == 'train'
+  - grain>=0.2 ; extra == 'train'
+  - xarray>=2024.1 ; extra == 'train'
+  - zarr>=3.0 ; extra == 'train'
+  requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a#e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a
   name: xrtoolz-ops
   version: 0.10.0
@@ -30009,6 +30056,30 @@ packages:
   - zarr>=3.1.6 ; extra == 'sim'
   - matplotlib>=3.11.2 ; extra == 'figures'
   - pillow>=12.0 ; extra == 'figures'
+  requires_python: '>=3.12'
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+  name: sesmax-ocean
+  version: 0.1.0
+  requires_dist:
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-param
+  - jax>=0.10.2
+  - jaxtyping>=0.3.9
+  - equinox>=0.13.8
+  - einx>=0.4.3
+  - scipy>=1.14
+  - paramax>=0.0.5
+  - optimistix>=0.1
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-linalg
+  - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
+  - diagnostix @ git+https://github.com/jejjohnson/diagnostix@v0.0.12
+  - contourpy>=1.3 ; extra == 'mesh'
+  - meshax[jax,scipy] @ git+https://github.com/jejjohnson/meshax@v0.1.0 ; extra == 'mesh'
+  - cyclopts>=4.0 ; extra == 'data'
+  - loguru>=0.7.3 ; extra == 'data'
+  - xarray>=2026.4.0 ; extra == 'data'
+  - zarr>=3.1.6 ; extra == 'data'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
   name: sesmax-param
@@ -30833,6 +30904,19 @@ packages:
   - kubernetes ; extra == 'k8s'
   - xprof ; extra == 'xprof'
   requires_python: '>=3.12'
+- pypi: https://files.pythonhosted.org/packages/64/15/ef270b7eafe972ea07419ac77b2a33d28f5088183c9d791bad62291012d2/georeader_spaceml-2.4.3-py3-none-any.whl
+  name: georeader-spaceml
+  version: 2.4.3
+  sha256: 7fd858806aa8809e7d8293c51775753f07d9f12e14d17b03bafa7d5ab53bcea4
+  requires_dist:
+  - geopandas>=1
+  - mercantile>=1
+  - numpy>=1
+  - pydantic>=2 ; extra == 'carbonmapper'
+  - rasterio>=1
+  - requests>=2 ; extra == 'carbonmapper'
+  - shapely>=2
+  requires_python: '>=3.11,<4.0'
 - pypi: https://files.pythonhosted.org/packages/67/b9/b792c577cea2c1e94cda83b135a656924fc57c428e8a6d302cd69aac1b60/scikit_image-0.26.0-cp313-cp313-macosx_11_0_arm64.whl
   name: scikit-image
   version: 0.26.0

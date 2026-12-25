@@ -117,7 +117,7 @@ jobs:
           environments: mapping
           cache: true
       - name: Run tests
-        run: pixi run -e mapping pytest -v -o addopts= -m "$SELECT" tests/kb/test_altimeter_maps_geostack.py tests/kb/test_packet_maps_geostack.py tests/kb/test_published_maps_geostack.py
+        run: pixi run -e mapping pytest -v -o addopts= -m "$SELECT" tests/kb/test_altimeter_maps_geostack.py tests/kb/test_packet_maps_geostack.py tests/kb/test_sea_level_qg_geostack.py tests/kb/test_qg_assimilation_geostack.py tests/kb/test_published_maps_geostack.py
 
   libraries:
     needs: scope

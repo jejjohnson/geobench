@@ -77,12 +77,47 @@ runs:
     reach: 15.0
     group: 6
 
+  # reduced-order 4D-Var around quasi-geostrophic flow (4DVarQG), from the maps of `plain`,
+  # with nothing fitted: QG is free between its edges, as in the published method
+  qg_plain:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: plain
+    wide: &wide
+      lon: [294.0, 306.0, 0.125]
+      lat: [32.0, 44.0, 0.125]
+      # the mean topography that the passes carry, on the wider box
+      topography: data/processed/gulf_stream_mdt.nc
+    windows: &windows {window: 15, overlap: 5, pad: 3}
+    prior:
+      km: &wavelengths [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3]
+      flux: 0.021
+      days: 5.0
+      start: 0.0
+      slope: 2.0
+    noise: 0.01
+    physics: {follow: 0.0, wave_speed: 2.7, beta: false, spacing: 11.0, substeps: 8}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # what the tuning on 2016 kept: `qg_loud` of gulf_stream_2016.yaml
+  qg_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: *descent
+
 # The names that figures and tables give the runs, and the published maps beside them.
 labels:
   plain: GeoStack OI (plain)
   improved: GeoStack OI (improved)
   miost_plain: GeoStack MIOST (plain)
   miost_improved: GeoStack MIOST (improved)
+  qg_plain: GeoStack 4DVarQG (plain)
+  qg_improved: GeoStack 4DVarQG (improved)
 published:
   DUACS (published): OSE_ssh_mapping_DUACS.nc
   MIOST (published): OSE_ssh_mapping_MIOST.nc
