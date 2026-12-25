@@ -29,14 +29,12 @@ from geobench.kb.backends.geostack.sea_level_qg import (
     DAY,
     FlatGrid,
     flat_grid,
-    following_flux,
     sea_level_qg,
 )
 from geobench.worlds.observers.altimeters import average_passes
 
 
 if TYPE_CHECKING:
-    from jax import Array
     from sesmax_experiment.problem import PointObservations
     from sesmax_ocean.qg import SeaLevelQG
 
@@ -84,8 +82,9 @@ def held_to(model: SeaLevelQG, count: int, follow: float) -> SeaLevelQG:
         The model with the flux.
     """
     import equinox as eqx
+    from sesmax_ocean.qg import following_flux
 
-    flux = following_flux(model, count, DAY / BLOCKS, follow)
+    flux = following_flux(model, n_blocks=count, dt=DAY / BLOCKS, share=follow)
     return eqx.tree_at(lambda m: m.flux, model, flux, is_leaf=lambda leaf: leaf is None)
 
 
@@ -151,37 +150,10 @@ def nudge_window(
         pulled = CovariancePull(model, nodes, kernel, noise)
     step = DAY / BLOCKS
     start = SeaLevelQGState(sea_level=model.background(0.0, model.grid))
-    path = back_and_forth(pulled, start, pulls, dt=step, sweeps=sweeps).sea_level
-    if both_ways:
-        path = 0.5 * (path + _run_back(pulled, path[-1], pulls, step))
-    return np.asarray(path[::BLOCKS])
-
-
-def _run_back(model: Any, end: Array, pulls: Any, step: float) -> Array:
-    """The maps of a run back from the end of a window, under the same pull.
-
-    `back_and_forth` ends on a run forth and does not return the maps of a run back.
-    """
-    import equinox as eqx
-    import jax
-    import jax.numpy as jnp
-    from sesmax_ocean.qg import SeaLevelQGState
-
-    @eqx.filter_jit
-    def run(model: Any, end: Array, pulls: Any) -> Array:
-        fields = jax.tree.leaves(pulls)
-
-        def back(state: Any, block: Array) -> tuple[Any, Array]:
-            moved = model.step_back(state, step, t0=block * step)
-            state = model.nudged(moved, *(field[block - 1] for field in fields))
-            return state, state.sea_level
-
-        blocks = jnp.arange(1, len(fields[0]))
-        start = SeaLevelQGState(sea_level=end)
-        _, path = jax.lax.scan(back, start, blocks, reverse=True)
-        return jnp.concatenate([path, end[None]])
-
-    return run(model, end, pulls)
+    path = back_and_forth(
+        pulled, start, pulls, dt=step, sweeps=sweeps, both_ways=both_ways
+    )
+    return np.asarray(path.sea_level[::BLOCKS])
 
 
 def blended(

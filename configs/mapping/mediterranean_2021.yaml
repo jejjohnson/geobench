@@ -6,6 +6,8 @@
 # mediterranean_tuning.yaml, on the winters of 2018 and 2020.
 
 record: tracks_med_2021
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
 # The challenge's own files are gone from its server (404 on 2026-12-25); these are the
 # same satellites in Copernicus Marine's SEALEVEL_EUR_PHY_L3_MY_008_061, version 202411.
 fetch: &fetch

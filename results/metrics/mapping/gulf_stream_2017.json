@@ -1,0 +1,92 @@
+{
+  "plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8743565967189392,
+    "sigma": 0.07602883971741593,
+    "wavelength": 140.14147046070357,
+    "git_commit": "aad4788a493421e30169663ebfa2e919881f54af-dirty"
+  },
+  "improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8901204891663428,
+    "sigma": 0.07294081252232329,
+    "wavelength": 133.62272821018607,
+    "git_commit": "cd08805e13ee5392cf998386c9004c2aa781ef96"
+  },
+  "miost_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8795829775181093,
+    "sigma": 0.07163035921545963,
+    "wavelength": 143.76216421507218,
+    "git_commit": "de96a60deb2597823125d081b9c77822cd1f8e62-dirty"
+  },
+  "miost_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8910697919680616,
+    "sigma": 0.06914560034054319,
+    "wavelength": 131.92144136574504,
+    "git_commit": "f88ee3b134139ee33c2c4ce2c6a48ae4c505edc1-dirty"
+  },
+  "dymost_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8765069564808673,
+    "sigma": 0.07602393390798771,
+    "wavelength": 137.74167699792778,
+    "git_commit": "ac3c1af8758ed949878d0481b1867fc69a0c7327"
+  },
+  "dymost_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.9022971924124873,
+    "sigma": 0.06623478016769718,
+    "wavelength": 114.98359405905377,
+    "git_commit": "ac3c1af8758ed949878d0481b1867fc69a0c7327"
+  },
+  "qg_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8883359971641629,
+    "sigma": 0.07577803160499727,
+    "wavelength": 132.47127251996125,
+    "git_commit": "ea0c2805bea4572ae51ec616ac71bc635387212e"
+  },
+  "qg_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8977751474454138,
+    "sigma": 0.06721630814623607,
+    "wavelength": 122.64801708806826,
+    "git_commit": "ea0c2805bea4572ae51ec616ac71bc635387212e"
+  },
+  "bfn_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8757314341362382,
+    "sigma": 0.07241382769495881,
+    "wavelength": 140.29777277194512,
+    "git_commit": "1bb1e0f4738ae0960119b932a3d979caa781e0b6"
+  },
+  "bfn_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.8999752471210698,
+    "sigma": 0.06290805681522513,
+    "wavelength": 116.6019016998924,
+    "git_commit": "1bb1e0f4738ae0960119b932a3d979caa781e0b6"
+  }
+}

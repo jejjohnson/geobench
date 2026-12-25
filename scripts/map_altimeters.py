@@ -12,10 +12,16 @@ Two settings are for seas with a coast. ``land`` of an experiment names a netCDF
 that is true on land, where QG does not run and no map has a value. ``broad`` of a run
 names another run of the experiment, an optimal interpolation of long scales: it maps
 the rise and fall of the whole basin, and the run maps what is left of the passes.
+
+``task`` of an experiment, or of one run, says which passes the map of a day may use
+(`geobench.core.task`). A reanalysis makes the maps of a month at once. For an analysis
+or a forecast each day is a fit of its own, whose passes are cut before anything reads
+them, so the maps that a method starts from do not know the future either.
 """
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import subprocess
@@ -29,8 +35,8 @@ import xarray as xr
 import yaml
 from loguru import logger
 
-from geobench.core import record
-from geobench.core.store import store_folder
+from geobench.core.store import fetch_folder, store_folder
+from geobench.core.task import Task, task_of
 from geobench.worlds.observers.altimeters import (
     average_passes,
     fill_land,
@@ -45,6 +51,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 CONFIGS = REPOSITORY / "configs" / "mapping"
 RAW = REPOSITORY / "data" / "raw"
 MAPS = REPOSITORY / "results" / "predictions" / "mapping"
+METRICS = REPOSITORY / "results" / "metrics" / "mapping"
 
 app = cyclopts.App(help="Map sea level from real altimeters, and score the maps.")
 
@@ -112,13 +119,21 @@ def periods(settings: dict[str, Any]) -> dict[str, tuple[np.datetime64, np.datet
     }
 
 
+#: What decides what a map looks like. DVC writes to other files while it runs.
+CODE = ("src", "scripts", "configs", "pyproject.toml", "pixi.lock")
+
+
 def commit() -> str:
-    """The commit of this repository, marked when files differ from it."""
-    command = ["git", "describe", "--always", "--dirty", "--abbrev=40"]
-    found = subprocess.run(
-        command, cwd=REPOSITORY, check=True, capture_output=True, text=True
-    )
-    return found.stdout.strip()
+    """The commit of this repository, marked when code or settings differ from it."""
+
+    def git(*words: str) -> str:
+        found = subprocess.run(
+            ["git", *words], cwd=REPOSITORY, check=True, capture_output=True, text=True
+        )
+        return found.stdout.strip()
+
+    changed = git("status", "--porcelain", "--", *CODE)
+    return git("rev-parse", "HEAD") + ("-dirty" if changed else "")
 
 
 #: The settings that change a map. The rest is about scores and figures.
@@ -130,6 +145,8 @@ OF_A_MAP = (
     "missions",
     "topography",
     "land",
+    "task",
+    "lead_days",
     "runs",
 )
 
@@ -140,6 +157,8 @@ def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
     if not path.exists() or not any(folder.glob("*.nc")):
         return
     before = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # maps from before the setting existed are a reanalysis
+    before, resolved = ({"task": "reanalysis", **each} for each in (before, resolved))
     changed = [key for key in OF_A_MAP if before.get(key) != resolved.get(key)]
     if changed:
         raise ValueError(
@@ -348,6 +367,44 @@ def _nudged(
     )
 
 
+def anomaly_maps(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> xr.DataArray:
+    """The maps of the anomaly of some days, each from the passes its task allows."""
+    task = task_of(run, settings)
+    if task.name == "reanalysis":
+        passes = passes_of(settings, run, passes_span(settings, run, days))
+        logger.info(f"{days[0]} to {days[1]}: {passes.sizes['points']} points")
+        return method_of(settings, run, days)(passes)
+    first, last = (np.datetime64(day, "D") for day in days)
+    maps = []
+    for day in np.arange(first, last + 1):
+        end = task.last(day)
+        fitted = (str(day - _days_before(run)), str(day))
+        start, _ = passes_span(settings, run, fitted)
+        passes = passes_of(settings, run, (start, str(end)))
+        passes = passes.isel(points=passes["time"].values <= end)
+        logger.info(f"{day}: {passes.sizes['points']} points up to {end}")
+        found = method_of(settings, run, fitted)(passes)
+        maps.append(found.sel(time=[day.astype("M8[ns]")]))
+        # every day compiles its own code, which holds arrays
+        jax.clear_caches()
+    return xr.concat(maps, "time")
+
+
+def _days_before(run: dict[str, Any]) -> int:
+    """The days to map before the one that is asked for, when none may come after.
+
+    Windows of 4D-Var lie around the days to map. With as many days before the last as
+    one window holds, the last is as near the end of its window as `pad` allows, and
+    the window is filled with days that have passes.
+    """
+    if "physics" not in run:
+        return 0
+    windows = run["windows"]
+    return max(0, windows["window"] - 2 * windows["pad"])
+
+
 @app.command
 def maps(
     name: str,
@@ -355,6 +412,7 @@ def maps(
     *,
     only: str | None = None,
     store: bool = False,
+    fetch: bool = False,
 ) -> None:
     """Make the daily maps of a run, one file per month or window.
 
@@ -363,29 +421,66 @@ def maps(
         run: One of its runs.
         only: Only these months or windows, such as ``2017-01,2017-02``.
         store: Whether to copy each file to Azure when it is made.
+        fetch: Whether to take the files that Azure has first, and make only the rest.
+            It needs a run without maps here, so that two sets never mix.
+    """
+    folder, study = MAPS / name / run, f"{name}/runs/{run}"
+    if fetch:
+        if folder.exists():
+            raise ValueError(f"{folder} is here already: move it away to fetch it")
+        # under another name until all of it is here
+        arriving = folder.with_name(f"{run}.partial")
+        fetched = fetch_folder(study, arriving)
+        if fetched:
+            arriving.rename(folder)
+        logger.info(f"{name}/{run}: {len(fetched)} files from Azure")
+    make_maps(
+        experiment(name),
+        run,
+        folder,
+        only=None if only is None else only.split(","),
+        study=study if store else None,
+    )
+
+
+def make_maps(
+    settings: dict[str, Any],
+    run: str,
+    folder: Path,
+    *,
+    only: list[str] | None = None,
+    study: str | None = None,
+) -> None:
+    """Make the maps of a run that its folder does not have yet.
+
+    Args:
+        settings: The experiment.
+        run: One of its runs.
+        folder: Where the maps go, with the settings and the commit of each file.
+        only: Only these months or windows.
+        study: Where each file is copied to on Azure when it is made.
     """
     from geobench.kb.backends.geostack.sea_level_qg import at_sea
 
-    settings = experiment(name)
     chosen = settings["runs"][run]
-    folder = MAPS / name / run
-    folder.mkdir(parents=True, exist_ok=True)
-    kept = {key: value for key, value in settings.items() if key != "starts"}
+    task = task_of(chosen, settings)
+    left_aside = ("starts", "sweeps")
+    kept = {key: value for key, value in settings.items() if key not in left_aside}
     # a run with QG starts from the maps of another, whose settings change it too
     names = [run, *(chosen[key] for key in ("around", "broad") if key in chosen)]
     resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
-    manifest = {"git_commit": commit(), "experiment": name, "run": run}
-    (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    (folder / "resolved.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False))
-    wanted = None if only is None else only.split(",")
+    folder.mkdir(parents=True, exist_ok=True)
+    # the code that runs, whatever is committed in the hours until it ends
+    code = commit()
     for period, (start, end) in periods(settings).items():
         path = folder / f"{period}.nc"
-        if path.exists() or (wanted is not None and period not in wanted):
+        if path.exists():
+            _check_days(path, start, end)
             continue
-        days = (str(start), str(end))
-        passes = passes_of(settings, chosen, passes_span(settings, chosen, days))
-        anomaly = method_of(settings, chosen, days)(passes)
+        if only is not None and period not in only:
+            continue
+        anomaly = anomaly_maps(settings, chosen, (str(start), str(end)))
         if (land := _land(settings, chosen)) is not None:
             anomaly = at_sea(anomaly, land)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
@@ -393,12 +488,53 @@ def maps(
         # a run that is stopped while it writes leaves no half file behind
         partial = path.with_suffix(".partial")
         made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+        # the settings of the maps go first, and only with a map to come
+        text = yaml.safe_dump(resolved, sort_keys=False)
+        (folder / "resolved.yaml").write_text(text)
+        _note(folder, period, run, task, code)
         os.replace(partial, path)
-        logger.info(f"{name}/{run} {period}: {passes.sizes['points']} points")
-        if store:
-            store_folder(folder, f"{name}/runs/{run}")
+        logger.info(f"{folder.name} {period}: {task}")
+        if study is not None:
+            store_folder(folder, study)
         # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
         jax.clear_caches()
+
+
+def _check_days(path: Path, start: np.datetime64, end: np.datetime64) -> None:
+    """Refuse a file whose days are not those that the experiment gives its name."""
+    with xr.open_dataset(path) as made:
+        first, last = made["time"].values[[0, -1]].astype("M8[D]")
+    if (first, last) != (start, end):
+        raise ValueError(
+            f"{path} holds {first} to {last}, not {start} to {end}: move it away"
+        )
+
+
+def _manifest(folder: Path) -> dict[str, Any]:
+    """What is known of how the maps of a folder were made."""
+    path = folder / "manifest.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _note(folder: Path, period: str, run: str, task: Task, code: str) -> None:
+    """Write down which commit made a file of maps, beside those of the others."""
+    before = _manifest(folder)
+    # `git_commit` is of the files from before each had its own
+    manifest = {
+        **before,
+        "run": run,
+        "task": task.name,
+        "lead_days": task.lead_days,
+        "made_by": {**before.get("made_by", {}), period: code},
+    }
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
+
+
+def commits_of(folder: Path) -> list[str]:
+    """The commits that made the maps of a folder."""
+    manifest = _manifest(folder)
+    known, whole = manifest.get("made_by", {}), manifest.get("git_commit", "unknown")
+    return sorted({known.get(path.stem, whole) for path in folder.glob("*.nc")})
 
 
 @app.command
@@ -547,11 +683,17 @@ def coast(name: str, mean: Path, land: Path) -> None:
         field.to_netcdf(REPOSITORY / path)
 
 
-def read_maps(name: str, run: str) -> xr.Dataset:
+def task_of_maps(settings: dict[str, Any], run: str, folder: Path) -> Task:
+    """The task that the maps of a run were made for."""
+    # maps from before the manifest named a task go by the settings
+    return task_of(_manifest(folder), settings["runs"][run], settings)
+
+
+def read_maps(folder: Path) -> xr.Dataset:
     """The maps of a run that are made so far."""
-    paths = sorted((MAPS / name / run).glob("*.nc"))
+    paths = sorted(folder.glob("*.nc"))
     if not paths:
-        raise FileNotFoundError(f"no maps of {run} yet: run `maps {name} {run}` first")
+        raise FileNotFoundError(f"no maps in {folder} yet: make them with `maps`")
     return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
 
 
@@ -576,10 +718,18 @@ def score(name: str, run: str, *, store: bool = False) -> None:
         run: One of its runs.
         store: Whether to copy the scores to Azure.
     """
+    folder = MAPS / name / run
+    scores = score_maps(experiment(name), run, folder)
+    logger.info(f"{name}/{run}: {scores}")
+    if store:
+        store_folder(folder, f"{name}/runs/{run}")
+
+
+def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, Any]:
+    """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    settings = experiment(name)
-    level = to_the_shore(read_maps(name, run)["ssh"])
+    level = to_the_shore(read_maps(folder)["ssh"])
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
         int((last - first) / np.timedelta64(1, "D")) + 1
@@ -591,14 +741,13 @@ def score(name: str, run: str, *, store: bool = False) -> None:
         )
     metrics = {"days": float(asked)}
     if "windows" in settings:
-        parts = {key: days for key, days in periods(settings).items()}
         rows = {
             key: score_along_track(
                 level.sel(time=slice(*days)),
                 left_out(settings, days),
                 settings["score"].get("spectrum"),
             )
-            for key, days in parts.items()
+            for key, days in periods(settings).items()
         }
         metrics |= {
             f"{key}.{n}": v for key, row in rows.items() for n, v in row.items()
@@ -610,11 +759,103 @@ def score(name: str, run: str, *, store: bool = False) -> None:
     else:
         spectrum = settings["score"].get("spectrum")
         metrics |= score_along_track(level, left_out(settings), spectrum)
-    folder = MAPS / name / run
-    record.write_metrics(folder / "scores.json", metrics)
-    logger.info(f"{name}/{run}: {metrics}")
-    if store:
-        store_folder(folder, f"{name}/runs/{run}")
+    task = task_of_maps(settings, run, folder)
+    scores = {"task": task.name, "lead_days": task.lead_days, **metrics}
+    (folder / "scores.json").write_text(json.dumps(scores, indent=2) + "\n")
+    return scores
+
+
+@app.command
+def table(name: str, *runs: str) -> None:
+    """Gather the scores of some runs, with the task and the commits of their maps.
+
+    It writes ``results/metrics/mapping/<experiment>.json``, which is committed.
+
+    Args:
+        name: The experiment.
+        runs: The runs, in the order of the table.
+    """
+    rows = {}
+    for run in runs:
+        folder = MAPS / name / run
+        path = folder / "scores.json"
+        if not path.exists():
+            raise FileNotFoundError(f"no scores of {run} yet: run `score {name} {run}`")
+        scores = json.loads(path.read_text(encoding="utf-8"))
+        rows[run] = {**scores, "git_commit": ", ".join(commits_of(folder))}
+    path = METRICS / f"{name}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rows, indent=2) + "\n")
+    for run, row in rows.items():
+        logger.info(
+            f"{run:16} {row['task']:10} mu {row['mu']:.3f}, sigma {row['sigma']:.3f}, "
+            f"{row['wavelength']:.0f} km"
+        )
+
+
+@app.command
+def sweep(name: str, which: str, *, store: bool = False) -> None:
+    """Map and score a run at every setting of a grid, and skip those that are done.
+
+    An experiment lists its sweeps, each with a ``run`` and a ``grid`` of settings::
+
+        sweeps:
+          lifetimes: {run: qg_loud, grid: {prior.days: [10.0, 20.0]}}
+
+    Every setting has a folder with its maps, its settings and its scores, named by a
+    digest of the settings, and ``table.json`` gathers them. A sweep that is stopped
+    goes on where it was. Only an experiment with tuning ``windows`` can be swept: a
+    satellite that scores a benchmark is looked at once for each method.
+
+    Args:
+        name: The experiment.
+        which: One of its ``sweeps``.
+        store: Whether to copy each file to Azure when it is made.
+
+    Raises:
+        ValueError: If the experiment has no tuning windows.
+    """
+    from pipekit_train.data import hash_config
+    from pipekit_train.sweep import ParameterGrid
+
+    settings = experiment(name)
+    if "windows" not in settings:
+        raise ValueError(f"{name} is a benchmark, not made for tuning: sweep another")
+    chosen = settings["sweeps"][which]
+    run, folder, rows = chosen["run"], MAPS / name / "sweeps" / which, []
+    for values in ParameterGrid(chosen["grid"]):
+        moved = {**settings["runs"], run: with_values(settings["runs"][run], values)}
+        here = folder / hash_config(run, values)[:10]
+        study = f"{name}/sweeps/{which}/{here.name}" if store else None
+        tried = {**settings, "runs": moved}
+        # also for a setting that is done, since it refuses maps of other settings
+        make_maps(tried, run, here, study=study)
+        # always, since it is cheap beside the maps, and those may be new
+        scores = score_maps(tried, run, here)
+        if study is not None:
+            store_folder(here, study)
+        commits = ", ".join(commits_of(here))
+        rows.append({"settings": values, **scores, "git_commit": commits})
+        logger.info(f"{which} {values}: mu {scores['mu']:.4f}")
+        (folder / "table.json").write_text(json.dumps(rows, indent=1) + "\n")
+
+
+def with_values(run: dict[str, Any], values: dict[str, Any]) -> dict[str, Any]:
+    """A run with some settings changed, each named by its keys with dots between.
+
+    Raises:
+        KeyError: If the run has no such setting, which a spelling mistake would make.
+    """
+    changed = copy.deepcopy(run)
+    for name, value in values.items():
+        *path, last = name.split(".")
+        inner = changed
+        for key in path:
+            inner = inner[key]
+        if last not in inner:
+            raise KeyError(f"the run has no setting {name}")
+        inner[last] = value
+    return changed
 
 
 @app.command
@@ -625,11 +866,22 @@ def compare(name: str, first: str, second: str) -> None:
         name: The experiment.
         first: One of its runs, such as the one without a change.
         second: Another, such as the one with it.
+
+    Raises:
+        ValueError: If the two were made for different tasks.
     """
     from geobench.kb.backends.geostack.published_maps import along_track_report
 
     settings = experiment(name)
-    levels = [to_the_shore(read_maps(name, run)["ssh"]) for run in (first, second)]
+    tasks = [task_of_maps(settings, run, MAPS / name / run) for run in (first, second)]
+    if tasks[0] != tasks[1]:
+        raise ValueError(
+            f"{first} is a {tasks[0]} and {second} a {tasks[1]}: their maps know "
+            "different passes, so their scores do not compare"
+        )
+    levels = [
+        to_the_shore(read_maps(MAPS / name / run)["ssh"]) for run in (first, second)
+    ]
     for period, days in periods(settings).items():
         track = left_out(settings, days)
         before, after = (

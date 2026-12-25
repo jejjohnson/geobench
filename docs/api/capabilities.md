@@ -54,7 +54,17 @@ Copies of a run on Azure, in the folder that the environment names.
 
 | Name | Kind | What it does |
 |---|---|---|
+| `fetch_folder` | function | Copy the files of a study that are not here yet from ``geobench/browse``. |
 | `store_folder` | function | Copy the files of a folder that are new or have changed to ``geobench/browse``. |
+
+## `geobench.core.task`
+
+What a map may know of the passes around its day: its task.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `Task` | class | Which observations the map of a day may use. |
+| `task_of` | function | The task that settings name, the first that has one, such as a run's. |
 
 ## `geobench.core.timing`
 
@@ -139,7 +149,6 @@ Daily maps of sea level that quasi-geostrophic flow carries to the passes: DYMOS
 
 | Name | Kind | What it does |
 |---|---|---|
-| `Chain` | class | A period as steps of a block: w ↦ ρ (P w + c + Δ g) + noise, g ↦ ρ g + noise. |
 | `DynamicInterpolation` | class | Passes of altimeters in, daily maps of the sea level anomaly out, by DYMOST. |
 | `FlowSmoother` | class | Passes of altimeters in, daily maps of the sea level anomaly out, by one fit. |
 | `Passes` | class | The points inside the box of a period. |
@@ -147,7 +156,6 @@ Daily maps of sea level that quasi-geostrophic flow carries to the passes: DYMOS
 | `day_blocks` | function | How QG around the maps at its edges moves each sine in a block, for each day. |
 | `edges_only` | function | L: maps with the edges of others, that fade over 80 km inside the box. |
 | `sines` | function | The sines of a box whose wavelength is at least `shortest` [km]. |
-| `smooth_chain` | function | The amplitudes at every block given the points of all of them. |
 | `third_order` | function | (1 + r + r²/6 − r³/6) e⁻ʳ, after Arhan and Colin de Verdière (1985). |
 | `third_order_variance` | function | The variance of each amplitude [m²] for `third_order` over a length [km]. |
 
@@ -228,7 +236,6 @@ Quasi-geostrophic flow on a box of real sea level, with maps at its edges.
 | `FlatGrid` | class | The nodes of `SeaLevelQG` on a box in degrees. |
 | `at_sea` | function | Maps on `lat` and `lon`, without a value where the nearest cell is land. |
 | `flat_grid` | function | The nodes of a box, whose cells are as near to square as whole numbers allow. |
-| `following_flux` | function | A share a of the flux that would keep QG on the maps at its edges. |
 | `land_at` | function | Which places of a grid are land, each by the nearest cell of a map. |
 | `sea_level_qg` | function | QG on the nodes of a box, whose edges follow daily maps. |
 

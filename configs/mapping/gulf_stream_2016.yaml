@@ -7,6 +7,8 @@
 # repeats one every 10 days, and says nothing of the water between its tracks.
 
 record: tracks_2016
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
 box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
 grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
 passes: dt_gulfstream_{mission}_2016.nc
@@ -377,6 +379,13 @@ runs:
       beta: true
       spacing: 11.0
       substeps: 8
+
+# Grids of settings for `map_altimeters.py sweep`, on the windows above.
+sweeps:
+  # do longer windows, or corrections that live longer, bring 4DVarQG closer to DYMOST?
+  qg_memory:
+    run: qg_loud
+    grid: {windows.window: [15, 30], prior.days: [10.0, 20.0]}
 
 # What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
 # standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to

@@ -5,6 +5,8 @@
 # scripts/map_altimeters.py reads this file. CryoSat-2 is the score and nothing else.
 
 record: mapping_challenge_2021a
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
 days: ["2017-01-01", "2017-12-31"]
 # the passes come from a margin around the grid, in space and in time
 box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}

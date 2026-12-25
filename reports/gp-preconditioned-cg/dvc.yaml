@@ -1,0 +1,71 @@
+# The figures of the page on preconditioned conjugate gradients: `pixi run dvc repro reports/gp-preconditioned-cg/dvc.yaml`
+# One BLAS thread a process: every stage but `draw` runs its own four at a time
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/hourly.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  explain:
+    cmd: python explain.py
+    deps:
+      - data/hourly.npz
+      - explain.py
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/explain.json
+      - fits/explain.npz
+  maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 python maps.py
+    deps:
+      - data/hourly.npz
+      - fits/settings.json
+      - maps.py
+      - model.py
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/hourly.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.json
+  quiet:
+    cmd: env OPENBLAS_NUM_THREADS=1 python quiet.py
+    deps:
+      - data/hourly.npz
+      - fit.py
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - quiet.py
+    outs:
+      - fits/quiet.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - cg.js
+      - data/hourly.npz
+      - data/land.json
+      - draw.py
+      - fits/explain.npz
+      - fits/hidden.csv
+      - fits/maps.npz
+      - fits/settings.json
+      - model.py
+    outs:
+      - html

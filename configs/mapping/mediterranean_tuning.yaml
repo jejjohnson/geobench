@@ -8,6 +8,8 @@
 # shifted by what the tracks of January and March 2022 say of this sea.
 
 record: tracks_med
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
 fetch:
   dataset: cmems_obs-sl_eur_phy-ssh_my_{mission}-l3-duacs_PT1S
   topography: cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y
