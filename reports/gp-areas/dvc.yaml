@@ -1,0 +1,44 @@
+# The figures of the page on areas: `pixi run dvc repro reports/gp-areas/dvc.yaml`
+# One thread a process: `fit` and `twin` run four at a time
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/buoys.csv.gz
+      - data/satellite.csv.gz
+      - data/seas.json
+      - fit.py
+      - model.py
+    outs:
+      - fits/scores.csv
+      - fits/seas.csv
+      - fits/settings.csv
+      - fits/sources.csv
+  twin:
+    cmd: env OPENBLAS_NUM_THREADS=1 python twin.py
+    deps:
+      - data/buoys.csv.gz
+      - data/satellite.csv.gz
+      - data/seas.json
+      - fit.py
+      - model.py
+      - twin.py
+    outs:
+      - fits/twin.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - areas.js
+      - data/buoys.csv.gz
+      - data/satellite.csv.gz
+      - data/seas.json
+      - draw.py
+      - fit.py
+      - fits/seas.csv
+      - model.py
+    outs:
+      - html

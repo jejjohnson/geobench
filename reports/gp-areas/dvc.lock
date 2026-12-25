@@ -1,0 +1,131 @@
+schema: '2.0'
+stages:
+  twin:
+    cmd: env OPENBLAS_NUM_THREADS=1 python twin.py
+    deps:
+    - path: data/buoys.csv.gz
+      hash: md5
+      md5: dac58b7040350d9a882222f226c65f33
+      size: 709969
+    - path: data/satellite.csv.gz
+      hash: md5
+      md5: 41df75a45ff87d13d94f20ea1c4e707f
+      size: 142654
+    - path: data/seas.json
+      hash: md5
+      md5: 384ea1d1137c241f07a8e496d1dce389
+      size: 56837
+    - path: fit.py
+      hash: md5
+      md5: acd9676ecf79f7886f5ceaffec043468
+      size: 4597
+    - path: model.py
+      hash: md5
+      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
+      size: 6441
+    - path: twin.py
+      hash: md5
+      md5: 7b099d12fc125fcfc2d5109f2c39a49d
+      size: 1610
+    outs:
+    - path: fits/twin.csv
+      hash: md5
+      md5: 2a5b4ff1af41e61e2f58d98654c90106
+      size: 38957
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/buoys.csv.gz
+      hash: md5
+      md5: dac58b7040350d9a882222f226c65f33
+      size: 709969
+    - path: data/satellite.csv.gz
+      hash: md5
+      md5: 41df75a45ff87d13d94f20ea1c4e707f
+      size: 142654
+    - path: data/seas.json
+      hash: md5
+      md5: 384ea1d1137c241f07a8e496d1dce389
+      size: 56837
+    - path: fit.py
+      hash: md5
+      md5: acd9676ecf79f7886f5ceaffec043468
+      size: 4597
+    - path: model.py
+      hash: md5
+      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
+      size: 6441
+    outs:
+    - path: fits/scores.csv
+      hash: md5
+      md5: 62d17a90cc8eb5a7fd6f8493550dc447
+      size: 6551
+    - path: fits/seas.csv
+      hash: md5
+      md5: 5dd6cae83e64f110aed3254c2df2e2b9
+      size: 35678
+    - path: fits/settings.csv
+      hash: md5
+      md5: e893a15ae6e1ba00d69414b1ed7bca84
+      size: 969
+    - path: fits/sources.csv
+      hash: md5
+      md5: dfb03a0a1e48a391dd9844deb0f834b2
+      size: 310
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: areas.js
+      hash: md5
+      md5: 8f7ba0a70db21eddae60c7901bc53943
+      size: 16649
+    - path: data/buoys.csv.gz
+      hash: md5
+      md5: dac58b7040350d9a882222f226c65f33
+      size: 709969
+    - path: data/satellite.csv.gz
+      hash: md5
+      md5: 41df75a45ff87d13d94f20ea1c4e707f
+      size: 142654
+    - path: data/seas.json
+      hash: md5
+      md5: 384ea1d1137c241f07a8e496d1dce389
+      size: 56837
+    - path: draw.py
+      hash: md5
+      md5: 550afa426707895861fe2a2d38e8ed4b
+      size: 4061
+    - path: fit.py
+      hash: md5
+      md5: acd9676ecf79f7886f5ceaffec043468
+      size: 4597
+    - path: fits/seas.csv
+      hash: md5
+      md5: 5dd6cae83e64f110aed3254c2df2e2b9
+      size: 35678
+    - path: model.py
+      hash: md5
+      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
+      size: 6441
+    outs:
+    - path: html
+      hash: md5
+      md5: 6e9fc989c5872604a4bf59f49a6fead4.dir
+      size: 1411942
+      nfiles: 8
