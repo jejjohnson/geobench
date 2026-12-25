@@ -1,0 +1,66 @@
+# The figures of the page on a grid with holes: `pixi run dvc repro reports/gp-grid-holes/dvc.yaml`
+# `fit` and `hide` take half an hour each. `times` runs alone, and its seconds are this machine's
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/bay.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/map.npz
+      - fits/settings.json
+  dineof:
+    cmd: env OPENBLAS_NUM_THREADS=1 python dineof.py
+    deps:
+      - data/bay.npz
+      - dineof.py
+      - model.py
+    outs:
+      - fits/dineof.npz
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/bay.npz
+      - dineof.py
+      - fits/dineof.npz
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+      - fits/hidden.npz
+  line:
+    cmd: python line.py
+    deps:
+      - data/bay.npz
+      - fits/settings.json
+      - line.py
+      - model.py
+    outs:
+      - fits/line.json
+  times:
+    cmd: python times.py
+    deps:
+      - data/bay.npz
+      - fits/settings.json
+      - model.py
+      - times.py
+    outs:
+      - fits/times.csv
+      - fits/times.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/bay.npz
+      - draw.py
+      - fits/hidden.json
+      - fits/settings.json
+      - fits/times.csv
+      - holes.js
+      - model.py
+    outs:
+      - html
