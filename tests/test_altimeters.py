@@ -102,6 +102,14 @@ def azure(monkeypatch):
     return FakeAzure
 
 
+def test_an_average_never_joins_the_passes_of_two_satellites():
+    # the second satellite passed an hour before the first
+    seconds = np.array([3600, 3601, 3602, 0, 1, 2], "datetime64[s]").astype("M8[ns]")
+    level = ("points", np.array([1.0, 1.0, 1.0, 5.0, 5.0, 5.0]))
+    passes = xr.Dataset({"level": level}, {"time": ("points", seconds)})
+    assert average_passes(passes, 2)["level"].values.tolist() == [1.0, 1.0, 5.0, 5.0]
+
+
 def test_only_new_and_changed_files_are_stored(tmp_path, azure):
     (tmp_path / "part").mkdir()
     (tmp_path / "part" / "a.nc").write_text("one")

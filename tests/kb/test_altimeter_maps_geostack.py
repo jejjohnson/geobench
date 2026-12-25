@@ -164,3 +164,11 @@ def test_a_run_never_mixes_settings(script):
     script._check_settings(folder, {**before, "labels": "b"})
     with pytest.raises(ValueError, match="other runs"):
         script._check_settings(folder, {"runs": {"one": {"noise": 2.0}}})
+
+
+def test_nudging_needs_the_passes_of_the_run_it_is_around(script):
+    shared = {"level": "l3", "average": 1}
+    runs = {"oi": {**shared, "missions": ["j3"]}}
+    run = {**shared, "nudging": {}, "around": "oi"}
+    with pytest.raises(ValueError, match="same missions"):
+        script.method_of({"runs": runs}, run, ("2017-01-30", "2017-02-01"))
