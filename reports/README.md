@@ -27,40 +27,5 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-matheron-rule/` | Tutorial 7.2 of the GP series: 1,000 possible sea floors of the Samoan Passage from six ship crossings, how deep their sills are, and the same in 57 other pieces of the ocean |
 | `gp-prediction-caches/` | Tutorial 8.3 of the GP series: the salinity that 1,440 Argo floats sent from the deep Pacific, which of their sensors drift, and how good error bars from Lanczos steps and random probes are |
 | `gp-grid-holes/` | Tutorial 8.4 of the GP series: the spring bloom of 2021 in the Bay of Biscay with two thirds of the cells under clouds, solved through a mask over the full table of days and places, and clear days hidden under the clouds of other days |
-| `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
 | `gp-ship-lane/` | Tutorial 8.5 of the GP series: a shipping lane in 138,770 noisy pixels of nitrogen dioxide, solved from a few hundred random rows of the covariance at a time, and raced against conjugate gradients |
-
-```bash
-pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
-pixi run data-pull --recursive reports                 # every report
-```
-
-## Figures
-
-Every figure comes in two light versions, drawn from the saved fits:
-
-| | Where | What for |
-|---|---|---|
-| PNG | `gp-*-toys/maps/`, or `figures/` for the state-space report | Papers, slides, a quick look. 256 colours, 35 to 490 KB |
-| HTML | `gp-*-toys/html/` | Point to read values, zoom, switch layers off. One file each, 40 to 580 KB, that needs no network: open it, or put it in an `<iframe>` |
-
-DVC redraws the figures whose fits, script or page changed:
-
-```bash
-pixi run data-pull --recursive reports
-pixi run dvc repro reports/gp-precision-toys/dvc.yaml   # then: pixi run data-push reports/gp-precision-toys/dvc.yaml
-```
-
-To build another figure on one of them, read its panels back as numpy arrays, or write a new one with `write_figure`:
-
-```python
-from geobench.figures.interactive import read_figure
-figure = read_figure("reports/gp-spectral-toys/html/sla_gaussian.html")
-sea_level = figure["panels"][0]["layers"][0]["values"]   # (81, 311), cm, from 20°S to 20°N
-```
-
-Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `src/geobench/figures/interactive.py` lists the layers a figure can have. It needs only NumPy to read, so another project can install geobench or copy that file and the page beside it.
-
-The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one); `gp-state-space-toys/check_dates.py` shows the fault. The raw record is kept as the archive published it, and geobench's reader puts the dates right (`rows_with_true_dates`). Two examples keep a wrong date on purpose, as a real outlier: the Student-t case of `gp-likelihood-toys/` and the `gap_*` cases of `gp-state-space-toys/`.
-
-After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.
+| `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
