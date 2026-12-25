@@ -1,0 +1,48 @@
+# The figures of the page on the FFT solve: `pixi run dvc repro reports/gp-periodic-grid/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/runs.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.csv
+      - fits/spectrum.csv
+  check:
+    cmd: python check.py
+    deps:
+      - check.py
+      - data/crossings.csv
+      - data/runs.npz
+      - fit.py
+      - fits/settings.csv
+      - model.py
+    outs:
+      - fits/crossings.csv
+      - fits/ends.csv
+  timing:
+    cmd: python timing.py
+    deps:
+      - ../../src/geobench/core/timing.py
+      - data/runs.npz
+      - model.py
+      - timing.py
+    outs:
+      - fits/timing.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/runs.npz
+      - draw.py
+      - fft.js
+      - fit.py
+      - fits/settings.csv
+      - fits/spectrum.csv
+      - model.py
+    outs:
+      - html
