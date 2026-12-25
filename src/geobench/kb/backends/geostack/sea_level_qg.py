@@ -19,8 +19,6 @@ from geobench.kb.backends.geostack.altimeter_maps import Plane
 
 
 if TYPE_CHECKING:
-    from jax import Array
-    from sesmax_core.forcing import InterpolatedForcing
     from sesmax_ocean.qg import SeaLevelQG
 
 #: Seconds in a day.
@@ -181,33 +179,3 @@ def sea_level_qg(
         mask=None if land is None else gridax.Mask2D.from_mask(~land),
         substeps=substeps,
     )
-
-
-def following_flux(
-    model: SeaLevelQG, count: int, step: float, follow: float
-) -> InterpolatedForcing:
-    """A share a of the flux that would keep QG on the maps at its edges.
-
-        F_k = a (η_b,k+1 − QG(η_b,k)) / Δt
-
-    Args:
-        model: QG without a flux, whose `background` is η_b.
-        count: The blocks of the window.
-        step: Δt, the length of a block [s].
-        follow: a, from 0 (QG is free) to 1 (it carries only what differs from η_b).
-
-    Returns:
-        The flux [m/s], one map for each block.
-    """
-    import jax
-    import jax.numpy as jnp
-    from sesmax_core.forcing import InterpolatedForcing
-    from sesmax_ocean.qg import SeaLevelQGState
-
-    def missed(start: Array) -> Array:
-        here, there = (model.background(t, model.grid) for t in (start, start + step))
-        moved = model.step(SeaLevelQGState(sea_level=here), step, t0=start)
-        return follow * (there - moved.sea_level) / step
-
-    starts = step * jnp.arange(count, dtype=jnp.result_type(float))
-    return InterpolatedForcing.from_data(starts, jax.lax.map(missed, starts))

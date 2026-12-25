@@ -550,121 +550,6 @@ class DynamicInterpolation(_AroundMaps):
         return np.stack(found)
 
 
-class Chain(NamedTuple):
-    """A period as steps of a block: w ↦ ρ (P w + c + Δ g) + noise, g ↦ ρ g + noise.
-
-    w are the amplitudes of the map and g their error's rate. Without P and c each
-    amplitude is a Matérn-3/2 process in time.
-
-    Attributes:
-        carry: P, how the flow moves the sines in a block, one per day.
-        shift: c, what QG makes of the map it is linearised around, beyond P.
-        variance: The variance of each amplitude [m²].
-        rate: λ, one over how long the error lasts [1/day].
-    """
-
-    carry: Float[np.ndarray, "day mode mode"]
-    shift: Float[np.ndarray, "block mode"]
-    variance: Float[np.ndarray, " mode"]
-    rate: Float[np.ndarray, " mode"]
-
-
-class _Seen(NamedTuple):
-    """What the backward pass needs of a block with points."""
-
-    points: Float[np.ndarray, "point mode"]
-    factor: tuple[np.ndarray, bool]
-    weights: Float[np.ndarray, " point"]
-    level: Float[np.ndarray, "mode point"]
-    rate: Float[np.ndarray, "mode point"]
-
-
-def smooth_chain(
-    chain: Chain,
-    points: Sequence[
-        tuple[Float[np.ndarray, "point mode"], Float[np.ndarray, " point"]]
-    ],
-    noise: float,
-) -> Float[np.ndarray, "time mode"]:
-    """The amplitudes at every block given the points of all of them.
-
-    A Kalman filter forward and the adjoint pass of Bryson and Frazier back. Only the
-    amplitudes are seen and only they are carried, so the covariance of (w, g) is kept
-    as its three blocks, which costs a third of a filter on the whole state.
-
-    Args:
-        chain: The steps.
-        points: H and y − L for each block, from the start of the first.
-        noise: r, the standard deviation of the error of a point [m].
-
-    Returns:
-        w, at the start of every block and the end of the last.
-    """
-    delta, size = 1.0 / BLOCKS, chain.variance.size
-    keep = np.exp(-chain.rate * delta).astype(np.float32)
-    kept = np.outer(keep, keep)
-    diagonal = np.diag_indices(size)
-    # the covariance of (w, g) at rest, and what a block without flow would forget
-    rest_w, rest_wg = chain.variance, chain.rate * chain.variance
-    rest_g = 2.0 * chain.rate**2 * chain.variance
-    added_w = rest_w - keep**2 * (rest_w + 2 * delta * rest_wg + delta**2 * rest_g)
-    added_wg = rest_wg - keep**2 * (rest_wg + delta * rest_g)
-    added_g = (1.0 - keep**2) * rest_g
-
-    level, rate = np.zeros(size), np.zeros(size)
-    cov_w, cov_wg, cov_g = (
-        np.diag(each).astype(np.float32) for each in (rest_w, rest_wg, rest_g)
-    )
-    kept_states: list[tuple[np.ndarray, np.ndarray, np.ndarray, _Seen | None]] = []
-    for block, (sines_at, residual) in enumerate(points):
-        if block:
-            carry = chain.carry[(block - 1) // BLOCKS]
-            level = keep * (carry @ level + chain.shift[block - 1] + delta * rate)
-            rate = keep * rate
-            moved = carry @ cov_wg
-            cov_w = (
-                carry @ cov_w @ carry.T + delta * (moved + moved.T) + delta**2 * cov_g
-            )
-            cov_w = kept * cov_w
-            cov_wg, cov_g = kept * (moved + delta * cov_g), kept * cov_g
-            cov_w[diagonal] += added_w
-            cov_wg[diagonal] += added_wg
-            cov_g[diagonal] += added_g
-            cov_w = 0.5 * (cov_w + cov_w.T)
-        before = (level, cov_w, cov_wg)
-        if not residual.size:
-            kept_states.append((*before, None))
-            continue
-        seen_w, seen_g = cov_w @ sines_at.T, cov_wg.T @ sines_at.T
-        inner = (sines_at @ seen_w).astype(float) + noise**2 * np.eye(residual.size)
-        factor = cho_factor(inner, lower=True)
-        weights = cho_solve(factor, residual - sines_at @ level)
-        kept_states.append((*before, _Seen(sines_at, factor, weights, seen_w, seen_g)))
-        level, rate = level + seen_w @ weights, rate + seen_g @ weights
-        gain_w, gain_g = (
-            cho_solve(factor, each.T).astype(np.float32) for each in (seen_w, seen_g)
-        )
-        cov_w = cov_w - seen_w @ gain_w
-        cov_wg = cov_wg - seen_w @ gain_g
-        cov_g = cov_g - seen_g @ gain_g
-
-    found = np.zeros((len(points), size))
-    back_w, back_g = np.zeros(size), np.zeros(size)
-    for block in range(len(points) - 1, -1, -1):
-        level, cov_w, cov_wg, seen = kept_states[block]
-        if seen is not None:
-            told = seen.level.T @ back_w + seen.rate.T @ back_g
-            back_w = back_w + seen.points.T @ (
-                seen.weights - cho_solve(seen.factor, told)
-            )
-        found[block] = level + cov_w @ back_w + cov_wg @ back_g
-        if block:
-            back_w, back_g = keep * back_w, keep * back_g
-            back_g = delta * back_w + back_g
-            back_w = chain.carry[(block - 1) // BLOCKS].T @ back_w
-    return found
-
-
 class FlowSmoother(_AroundMaps):
     """Passes of altimeters in, daily maps of the sea level anomaly out, by one fit.
 
@@ -686,56 +571,50 @@ class FlowSmoother(_AroundMaps):
         self.scales, self.repeats = [dict(each) for each in scales], repeats
 
     def _fit(self, modes, mean, maps, edges, seen, wanted):
-        import jax
         import jax.numpy as jnp
+        import kernellib as kl
+        from sesmax_experiment.mapping import box_sines, flow_smoother
+        from sesmax_experiment.problem import PointObservations
         from sesmax_ocean.qg import SeaLevelQGState
 
         grid = modes.grid
-        phi, dual = modes.on_nodes(), modes.dual()
-        sizes = np.stack(
-            [
-                modes.variance(std=e["std"], north=e["north"], east=e["east"])
-                for e in self.scales
-            ]
+        observations = PointObservations(
+            values=jnp.asarray(seen.level),
+            std=self.noise,
+            coords=jnp.asarray(seen.places),
+            times=DAY * jnp.asarray(seen.days),
+            valid=jnp.ones(seen.level.size, dtype=bool),
+            observable="ssh",
         )
-        # a sine far shorter than every scale has a variance that rounds to zero
-        sizes = np.maximum(sizes, 1e-12 * sizes.max())
-        variance = sizes.sum(axis=0)
-        # λ² is the curvature at lag zero, so the scales add up by their variance
-        curvature = np.array([e["days"] ** -2.0 for e in self.scales]) @ sizes
-        rate = np.sqrt(curvature / variance)
-
-        # --- the points of each block, less the edges ---
-        between = _between_days(edges)
-        nearest = np.round(BLOCKS * seen.days).astype(int)
-        nodes, at_points = grid.nodes_of(seen.places).T, modes.at(seen.places)
-        points = []
-        for block, level in enumerate(between):
-            rows = np.flatnonzero(nearest == block)
-            held = map_coordinates(level, nodes[:, rows], order=1)
-            points.append((at_points[rows].astype(np.float32), seen.level[rows] - held))
-
-        for _ in range(self.repeats + 1):
-            carry = self._blocks(modes, mean + maps)
-            model = self._qg(grid, mean + maps, STEPS)
-
-            @jax.jit
-            def step(level: Array, block: Array, model=model) -> Array:
-                state = SeaLevelQGState(sea_level=level)
-                length = DAY / BLOCKS
-                return model.step(state, length, t0=block * length).sea_level
-
-            around = (_between_days(maps) - between).reshape(len(between), -1) @ dual
-            shift = np.zeros((len(between) - 1, variance.size))
-            for block in range(len(shift)):
-                level = mean + between[block]
-                level = level + (phi @ around[block]).reshape(mean.shape)
-                moved = np.asarray(step(jnp.asarray(level), jnp.asarray(float(block))))
-                missed = (moved - mean - between[block + 1]).ravel() @ dual
-                shift[block] = missed - carry[block // BLOCKS] @ around[block]
-            found = smooth_chain(
-                Chain(carry, shift, variance, rate), points, self.noise
+        scales = [
+            (
+                kl.RBF(
+                    lengthscale=jnp.array([each["north"], each["east"]]),
+                    variance=each["std"] ** 2,
+                ),
+                DAY * each["days"],
             )
-            daily = found[::BLOCKS]
-            maps = edges + (daily @ phi.T).reshape(maps.shape)
-        return daily[wanted.start : wanted.stop]
+            for each in self.scales
+        ]
+        found = flow_smoother(
+            lambda level, substeps: self._qg(grid, level, substeps),
+            observations,
+            box_sines(jnp.asarray(grid.y), jnp.asarray(grid.x), shortest=self.shortest),
+            jnp.asarray(maps),
+            scales,
+            state_of=lambda level: SeaLevelQGState(sea_level=level),
+            dt=DAY / BLOCKS,
+            blocks=BLOCKS,
+            substeps=STEPS,
+            repeats=self.repeats,
+            fade=RIM,
+            mean=jnp.asarray(mean),
+            model_on_open_water=None
+            if self.land is None
+            else lambda level, substeps: self._qg(grid, level, substeps, land=False),
+        )
+        # the same sines as those of `modes`, with another norm
+        inside = np.asarray(found.on_nodes()) - edges
+        return (
+            inside[wanted.start : wanted.stop].reshape(len(wanted), -1) @ modes.dual()
+        )

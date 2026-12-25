@@ -18,13 +18,11 @@ from sesmax_ocean.qg import SeaLevelQGState
 from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
 from geobench.kb.backends.geostack.dynamic_maps import (
     BLOCKS,
-    Chain,
     DynamicInterpolation,
     FlowSmoother,
     day_blocks,
     edges_only,
     sines,
-    smooth_chain,
     third_order,
     third_order_variance,
 )
@@ -101,59 +99,6 @@ def test_a_block_moves_the_sines_as_qg_does(back):
         expected = change.ravel() @ modes.dual()
         far = np.linalg.norm(expected - still[mode])
         assert np.linalg.norm(block[:, mode] - expected) < 0.1 * far
-
-
-def _dense(chain: Chain, points, noise: float) -> np.ndarray:
-    """The mean of the amplitudes, from the covariance of all the blocks at once."""
-    delta, size = 1.0 / BLOCKS, chain.variance.size
-    zero, one = np.zeros((size, size)), np.eye(size)
-    keep = np.diag(np.exp(-chain.rate * delta))
-    rate = np.diag(chain.rate)
-    rest = np.kron([[1.0, 0.0], [0.0, 0.0]], np.diag(chain.variance))
-    rest += np.kron([[0.0, 1.0], [1.0, 0.0]], rate @ np.diag(chain.variance))
-    rest += np.kron([[0.0, 0.0], [0.0, 2.0]], rate**2 @ np.diag(chain.variance))
-    still = np.block([[keep, delta * keep], [zero, keep]])
-    added = rest - still @ rest @ still.T
-
-    mean, cov = [np.zeros(2 * size)], {(0, 0): rest}
-    for t in range(1, len(points)):
-        carry = chain.carry[(t - 1) // BLOCKS]
-        step = np.block([[keep @ carry, delta * keep], [zero, keep]])
-        shift = np.concatenate([keep @ chain.shift[t - 1], np.zeros(size)])
-        mean.append(step @ mean[-1] + shift)
-        for s in range(t):
-            cov[t, s] = step @ cov[t - 1, s]
-            cov[s, t] = cov[t, s].T
-        cov[t, t] = step @ cov[t - 1, t - 1] @ step.T + added
-    level = np.hstack([one, zero])
-    count = range(len(points))
-    prior = np.block([[level @ cov[t, s] @ level.T for s in count] for t in count])
-    first = np.concatenate([level @ each for each in mean])
-    seen = np.zeros((sum(len(y) for _, y in points), first.size))
-    row = 0
-    for t, (at, y) in enumerate(points):
-        seen[row : row + len(y), t * size : (t + 1) * size] = at
-        row += len(y)
-    inner = seen @ prior @ seen.T + noise**2 * np.eye(row)
-    missed = np.concatenate([y for _, y in points]) - seen @ first
-    found = first + prior @ seen.T @ np.linalg.solve(inner, missed)
-    return found.reshape(len(points), size)
-
-
-def test_the_smoother_is_the_dense_solve_of_the_whole_period():
-    rng = np.random.default_rng(1)
-    size, blocks = 3, 2 * BLOCKS
-    chain = Chain(
-        carry=np.eye(size) + 0.3 * rng.normal(size=(2, size, size)),
-        shift=0.1 * rng.normal(size=(blocks, size)),
-        variance=np.array([1.0, 0.5, 0.2]),
-        rate=np.array([0.2, 0.5, 1.0]),
-    )
-    # some blocks have no points
-    counts = [2, 0, 1, 3, 0, 0, 2, 1, 1]
-    points = [(rng.normal(size=(n, size)), rng.normal(size=n)) for n in counts]
-    found = smooth_chain(chain, points, 0.3)
-    np.testing.assert_allclose(found, _dense(chain, points, 0.3), atol=2e-5)
 
 
 @pytest.mark.parametrize("kind", ["one fit a day", "one fit"])

@@ -32,7 +32,6 @@ if TYPE_CHECKING:
     from jax import Array
     from jax.tree_util import Partial
     from sesmax_experiment.mapping import CovarianceFit
-    from sesmax_experiment.problem import PointObservations
 
 
 class PacketLayout(NamedTuple):
@@ -131,25 +130,6 @@ def packet_covariance(
     )
 
 
-def _windows(
-    layout: PacketLayout,
-    shortest: float,
-    lifetime: Float[Array, ""],
-    points: Float[Array, "point 3"],
-) -> Float[Array, "point point"]:
-    """T(t, t′) = ∑_k w((t − t_k)/τ) w((t′ − t_k)/τ), with the windows of sesmax."""
-    import jax.numpy as jnp
-    import kernellib as kl
-    from functax.basis.local import raised_cosine
-
-    first, last = layout.days
-    step = 0.5 * shortest
-    centres = jnp.asarray(np.arange(first - step, last + step, step))
-    return kl.FeatureKernel(
-        lambda point: raised_cosine((point[0] - centres) / lifetime)
-    )(points, points)
-
-
 class PacketInterpolation(OptimalInterpolation):
     """Passes of altimeters in, daily maps of a sum of wave packets out.
 
@@ -236,8 +216,7 @@ def fit_packets(
     """The sizes, lifetimes and noise under which the passes of some windows are likely.
 
     With one size and one lifetime per wavelength, what the packets do in place does not
-    depend on either, so it is computed once: that makes a step about ten times faster
-    than sesmax's `fit_covariance`, which this does the work of.
+    depend on either, so sesmax's `fit_covariance` computes it once.
 
     It maximises the evidence of the windows plus a prior, in which the logarithm of
     each size, and of what each lifetime has above half of its start, is normal around
@@ -259,15 +238,11 @@ def fit_packets(
     Returns:
         The packets, the scales, the noise, and sesmax's record of the fit.
     """
-    import einx
-    import equinox as eqx
     import jax
     import jax.numpy as jnp
-    import lineax as lx
-    from gaussx_infer import log_marginal_likelihood
-    from jax.flatten_util import ravel_pytree
-    from scipy.optimize import minimize
-    from sesmax_experiment.mapping import CovarianceFit
+    import kernellib as kl
+    from functax.basis.local import raised_cosine
+    from sesmax_experiment.mapping import SeparableParts, fit_covariance
 
     wavelengths = [float(each["km"]) for each in packets]
     given = np.array([each["days"] for each in packets], float)
@@ -301,93 +276,57 @@ def fit_packets(
             return jnp.asarray(given)
         return jnp.asarray(shortest) + jnp.exp(unknowns["log_extra"])
 
-    def in_place(points: Float[Array, "point 3"]) -> Float[Array, "wave point point"]:
-        """S_j(s, s′), the packets of each wavelength without their windows."""
-        # at one time the windows are a constant, which is the same for every place
-        here = points.at[:, 0].set(0.5 * longest)
-        size = jnp.ones(1)
-        parts = [
-            packet_covariance([km], size, np.array([days]), layout)(here, here)
-            / _windows(layout, days, jnp.asarray(days), here[:1])[0, 0]
-            for km, days in zip(wavelengths, shortest, strict=True)
-        ]
-        return jnp.stack(parts)
+    def in_windows(least: float, days: Array, variance: Array) -> kl.AbstractKernel:
+        """σ² ∑_k w((t − t_k)/τ) w((t′ − t_k)/τ), with the windows of sesmax."""
+        first, last = layout.days
+        step = 0.5 * least
+        middles = jnp.asarray(np.arange(first - step, last + step, step))
+        return kl.FeatureKernel(
+            lambda point: (
+                jnp.sqrt(variance) * raised_cosine((point[0] - middles) / days)
+            )
+        )
 
-    def covariance(
-        unknowns: dict[str, Array],
-        points: Float[Array, "point 3"],
-        fixed: Float[Array, "wave point point"],
-    ) -> Float[Array, "point point"]:
-        # K = ∑_j σ_j² (shortest_j/τ_j) S_j ⊙ T_j(τ_j)
+    def in_place(km: float, least: float) -> kl.AbstractKernel:
+        """What the packets of a wavelength do in place, without their windows."""
+        packet = packet_covariance([km], jnp.ones(1), np.array([least]), layout)
+        middle = 0.5 * longest
+        # at one time the windows are a constant, which is the same for every place
+        here = jnp.array([[middle, 0.0, 0.0]])
+        one = in_windows(least, jnp.asarray(least), jnp.ones(()))(here, here)[0, 0]
+        still = kl.Warped(packet, lambda point: point.at[0].set(middle))
+        return kl.Scaled(still, 1.0 / one)
+
+    def in_time(unknowns: dict[str, Array]) -> tuple[kl.AbstractKernel, ...]:
+        # σ_j² (shortest_j/τ_j) T_j(τ_j)
         days = days_of(unknowns)
         sizes = jnp.exp(2.0 * unknowns["log_std"]) * jnp.asarray(shortest) / days
-        total = 0.0
-        for index, least in enumerate(shortest):
-            times = _windows(layout, least, days[index], points)
-            total = total + sizes[index] * fixed[index] * times
-        if scales:
-            broad = sea_level_covariance(jnp.exp(unknowns["log_scales"]))
-            total = total + broad(points, points)
-        if amplitude is None:
-            return total
-        level = jax.vmap(amplitude)(points)
-        return einx.multiply("n, n m, m -> n m", level, total, level)
-
-    @eqx.filter_jit
-    def evidence(
-        unknowns: tuple[dict[str, Array], Array],
-        window: PointObservations,
-        fixed: Float[Array, "wave point point"],
-    ) -> Float[Array, ""]:
-        moved, log_noise = unknowns
-        points = jnp.column_stack([window.times, window.coords])
-        errors = jnp.exp(2.0 * log_noise) * jnp.square(window.std)
-        noisy = covariance(moved, points, fixed) + errors * jnp.eye(len(points))
-        operator = lx.MatrixLinearOperator(noisy, lx.positive_semidefinite_tag)
-        return log_marginal_likelihood(
-            jnp.zeros_like(window.values), operator, window.values
+        parts = tuple(
+            in_windows(least, days[index], sizes[index])
+            for index, least in enumerate(shortest)
         )
+        if scales:
+            parts += (sea_level_covariance(jnp.exp(unknowns["log_scales"])),)
+        return parts
+
+    patterns = tuple(
+        in_place(km, least) for km, least in zip(wavelengths, shortest, strict=True)
+    )
+    if scales:
+        patterns += (kl.Constant(),)
+    if amplitude is not None:
+        patterns = tuple(kl.Modulated(k, amplitude=amplitude) for k in patterns)
 
     def log_prior(unknowns: dict[str, Array]) -> Float[Array, ""]:
         away = jax.tree.map(jnp.subtract, unknowns, start)
         return -0.5 * sum(jnp.sum((each / spread) ** 2) for each in away.values())
 
-    fixed = [
-        eqx.filter_jit(in_place)(jnp.column_stack([each.times, each.coords]))
-        for each in observed
-    ]
-    slope = eqx.filter_jit(eqx.filter_value_and_grad(evidence))
-    prior_slope = jax.jit(jax.value_and_grad(log_prior))
-    count = sum(each.values.size for each in observed)
-    flat, unravel = ravel_pytree((start, jnp.zeros(())))
-
-    def cost(at: Float[np.ndarray, " unknown"]) -> tuple[float, np.ndarray]:
-        unknowns = unravel(jnp.asarray(at))
-        # one window at a time, each on every core
-        parts = [slope(unknowns, *each) for each in zip(observed, fixed, strict=True)]
-        prior, pull = prior_slope(unknowns[0])
-        value = prior + sum(each[0] for each in parts)
-        down = sum(ravel_pytree(each[1])[0] for each in parts)
-        down = down + ravel_pytree((pull, jnp.zeros(())))[0]
-        return -float(value) / count, -np.asarray(down) / count
-
-    found = minimize(
-        cost,
-        np.asarray(flat),
-        jac=True,
-        method="L-BFGS-B",
-        options={"maxiter": max_steps, "ftol": 1e-7, "gtol": 1e-4},
-    )
-    best = unravel(jnp.asarray(found.x))
-    fit = CovarianceFit(
-        scales=best[0],
-        noise=jnp.exp(best[1]),
-        log_evidence=jnp.array(
-            [evidence(best, *each) for each in zip(observed, fixed, strict=True)]
-        ),
-        log_prior=log_prior(best[0]),
-        converged=jnp.asarray(found.success),
-        n_steps=int(found.nit),
+    fit = fit_covariance(
+        SeparableParts(patterns, in_time),
+        start,
+        observed,
+        log_prior=log_prior,
+        max_steps=max_steps,
     )
     sizes = np.exp(np.asarray(fit.scales["log_std"])).tolist()
     alive = np.asarray(days_of(fit.scales)).tolist()
