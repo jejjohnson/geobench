@@ -212,6 +212,9 @@ runs:
     noise: 0.017297
     reach: 15.0
     group: 6
+  # the fits of packets had windows for 32 days around their passes, where they now have
+  # 160. Fitted again, this run is within 6 % of the numbers below, but for 978 km, which
+  # lasts 112 days; the maps differ by 0.7 cm. The scores are of the numbers below.
   packets_short:
     level: *level
     average: 5
