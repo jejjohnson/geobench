@@ -256,6 +256,9 @@ def _nudged(
     first = settings["runs"][run["around"]]
     if run["average"] != 1:
         raise ValueError("a run with nudging averages its points by itself")
+    for key in ("level", "missions"):
+        if run.get(key) != first.get(key):
+            raise ValueError(f"a run and the one it is around need the same {key}")
     wide = {**settings, "grid": run["wide"]}
     return NudgedQG(
         around=method_of(wide, first, _widened(days, run["pad"])),

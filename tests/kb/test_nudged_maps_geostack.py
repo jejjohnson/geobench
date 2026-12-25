@@ -106,7 +106,7 @@ def test_a_window_finds_an_eddy_that_its_first_map_misplaces(pull, both_ways):
 def test_room_for_more_points_changes_nothing():
     maps = np.stack([_eddy(0.0)] * 3)
     seen = as_observations(_passes(maps + 0.1, 30), GRID.plane, 1.0)
-    one, two = (
+    one, less, more = (
         nudge_window(
             sea_level_qg(GRID, maps, **PHYSICS),
             seen,
@@ -117,9 +117,11 @@ def test_room_for_more_points_changes_nothing():
             both_ways=False,
             most=most,
         )
-        for most in (None, 25)
+        for most in (None, 1, 25)
     )
-    np.testing.assert_allclose(one, two, atol=1e-12)
+    # 32 bits can put more points in a block than were counted in 64
+    np.testing.assert_allclose(less, one, atol=1e-12)
+    np.testing.assert_allclose(more, one, atol=1e-12)
 
 
 def test_a_map_near_the_end_of_a_window_counts_least():
@@ -129,13 +131,13 @@ def test_a_map_near_the_end_of_a_window_counts_least():
         firsts.append(first)
         return np.full((4, 1, 1), float(first))
 
-    maps = blended(7, 3, 2, maps_of)[:, 0, 0]
+    maps = blended(np.zeros((7, 1, 1)), 3, 2, maps_of)[:, 0, 0]
     assert firsts == [0, 2, 3]
     # day 3 ends the first window, is second in the next, and starts the last
     np.testing.assert_allclose(maps[3], (1 * 0 + 2 * 2 + 1 * 3) / 4)
     np.testing.assert_allclose(maps[[0, 6]], [0.0, 3.0])
     with pytest.raises(ValueError, match="do not cover"):
-        blended(3, 3, 1, maps_of)
+        blended(np.zeros((3, 1, 1)), 3, 1, maps_of)
 
 
 @pytest.mark.slow

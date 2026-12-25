@@ -29,6 +29,7 @@ from geobench.kb.backends.geostack.sea_level_qg import (
     DAY,
     FlatGrid,
     flat_grid,
+    following_flux,
     sea_level_qg,
 )
 from geobench.worlds.observers.altimeters import average_passes
@@ -83,20 +84,8 @@ def held_to(model: SeaLevelQG, count: int, follow: float) -> SeaLevelQG:
         The model with the flux.
     """
     import equinox as eqx
-    import jax
-    import jax.numpy as jnp
-    from sesmax_core.forcing import InterpolatedForcing
-    from sesmax_ocean.qg import SeaLevelQGState
 
-    step = DAY / BLOCKS
-
-    def missed(start: Array) -> Array:
-        here, there = (model.background(t, model.grid) for t in (start, start + step))
-        moved = model.step(SeaLevelQGState(sea_level=here), step, t0=start)
-        return follow * (there - moved.sea_level) / step
-
-    starts = step * jnp.arange(count, dtype=jnp.result_type(float))
-    flux = InterpolatedForcing.from_data(starts, jax.lax.map(missed, starts))
+    flux = following_flux(model, count, DAY / BLOCKS, follow)
     return eqx.tree_at(lambda m: m.flux, model, flux, is_leaf=lambda leaf: leaf is None)
 
 
@@ -149,7 +138,8 @@ def nudge_window(
         pulled = model
     else:
         pulls = pass_pulls(seen, blocks)
-        more = 0 if most is None else most - pulls.held.shape[1]
+        # 32 bits can round a time over the end of a block, and so fill one past `most`
+        more = max(0, (most or 0) - pulls.held.shape[1])
         pulls = jax.tree.map(
             lambda leaf: jnp.pad(
                 leaf, [(0, 0), (0, more)] + [(0, 0)] * (leaf.ndim - 2)
@@ -195,7 +185,7 @@ def _run_back(model: Any, end: Array, pulls: Any, step: float) -> Array:
 
 
 def blended(
-    days: int, window: int, every: int, maps_of: Any
+    maps: Float[np.ndarray, "day y x"], window: int, every: int, maps_of: Any
 ) -> Float[np.ndarray, "day y x"]:
     """Daily maps from windows that overlap, each worth least at its ends.
 
@@ -203,7 +193,7 @@ def blended(
     windows may share a day, which sesmax's `blend_windows` does not allow.
 
     Args:
-        days: The number of maps.
+        maps: The maps that the windows start from.
         window: The days of a window, which holds one map more.
         every: The days from the start of a window to that of the next. The last window
             ends on the last map, and may start sooner after the one before.
@@ -215,21 +205,35 @@ def blended(
     Raises:
         ValueError: If there are fewer days than a window holds, or a day in no window.
     """
+    from geoops.patch_ops import TriangularWindow
+    from geopatcher import SpatialPatcher, spatial
+    from geopatcher.fields import XarrayField
+    from geopatcher.run import parallel_map
+
+    days, *shape = maps.shape
     if not 0 < every <= window + 1 <= days:
         raise ValueError(
             f"windows of {window} days, one every {every}, do not cover {days} maps"
         )
     last = days - window - 1
-    ends = np.arange(window + 1)
-    ramp = 1.0 + np.minimum(ends, ends[::-1])
-    total, weight = 0.0, np.zeros(days)
-    for first in sorted({*range(0, last, every), last}):
-        maps = maps_of(first)
-        if weight.sum() == 0.0:
-            total = np.zeros((days, *maps.shape[1:]))
-        total[first : first + window + 1] += ramp[:, None, None] * maps
-        weight[first : first + window + 1] += ramp
-    return total / weight[:, None, None]
+    firsts = sorted({*range(0, last, every), last})
+    patcher = SpatialPatcher(
+        geometry=spatial.geometry.Rectangular(size=(window + 1, *shape)),
+        sampler=spatial.sampler.Explicit(
+            [{"day": first, "y": 0, "x": 0} for first in firsts]
+        ),
+        window=TriangularWindow(width=(window + 2) // 2),
+        aggregation=spatial.aggregation.OverlapAdd(),
+    )
+    each = {
+        name: np.arange(n)
+        for name, n in zip(("day", "y", "x"), maps.shape, strict=True)
+    }
+    field = XarrayField(xr.DataArray(maps, each, tuple(each)))
+    patches = parallel_map(
+        patcher, field, lambda part: maps_of(int(part["day"][0])), n_workers=1
+    )
+    return np.asarray(patcher.merge(patches, field.domain))
 
 
 class NudgedQG(Operator):
@@ -374,7 +378,7 @@ class NudgedQG(Operator):
 
         # QG in 32 bits: the maps are the same to well under a millimetre
         with jax.enable_x64(False):
-            return blended(len(maps), width, self.every, maps_of)
+            return blended(maps, width, self.every, maps_of)
 
     def _left_at(self, path: xr.DataArray, seen: xr.Dataset) -> xr.DataArray:
         """What the maps miss at the passes, interpolated to the cells."""
