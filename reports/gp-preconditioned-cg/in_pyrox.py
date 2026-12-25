@@ -1,10 +1,10 @@
 """The map, the score and its slopes with pyrox-gp and gaussx, as the page writes them. A measurement, run once.
 
-    cd ../pyrox && uv run python ../geobench/reports/gp-preconditioned-cg/in_pyrox.py map
+    cd ../pyrox && uv run python ../geobench/reports/gp-preconditioned-cg/in_pyrox.py map 55456 4000
 
 Needs an environment with pyrox-gp. The first argument is `map`, `score` or `slopes`, one a process, because the
-memory is the peak of the process. The second is the number of readings, all of them by default. Appends a row to
-`data/times.csv`; the seconds include the compilation.
+memory is the peak of the process. Then the number of readings, and
+how many of them prepare. Appends a row to `data/times.csv`; the seconds include the compilation.
 """
 
 import json
@@ -24,7 +24,7 @@ from model import HERE, Settings, around, places, ships, trend
 
 
 jax.config.update("jax_enable_x64", True)
-RANK, TOLERANCE, PROBES, LANCZOS = 1600, 1e-2, 50, 30
+TOLERANCE, PROBES, LANCZOS = 1e-2, 50, 30
 
 
 def passing(size, reach, memory):
@@ -36,11 +36,11 @@ def covariance(size_s, far_s, size_w, far_w, long_w, size_d, far_d, long_d):
     return rhythm + passing(size_w, far_w, long_w) + passing(size_d, far_d, long_d)
 
 
-def prepare(kernel, noise, where):
-    """The preparation from the diagonal and RANK columns of the kernel, without one full product."""
+def prepare(kernel, noise, where, rank):
+    """The preparation from the diagonal and `rank` columns of the kernel, without one full product."""
     table = kl.ImplicitKernelOperator(kernel, where)
     return gl.PartialCholeskyPreconditioner.from_operator(
-        table, RANK, shift=noise**2, diagonal=kernel.diag(where), column=lambda n: kernel(where, where[n][None])[:, 0]
+        table, rank, shift=noise**2, diagonal=kernel.diag(where), column=lambda n: kernel(where, where[n][None])[:, 0]
     )
 
 
@@ -51,14 +51,14 @@ def score_of(settings, where, y, strategy):
 
 
 if __name__ == "__main__":
-    what, count = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None
+    what, count, rank = sys.argv[1], *(int(number) for number in sys.argv[2:4])
     s = Settings(**json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"])
     sea = ships()
     y, where = jnp.asarray(around(sea, trend(sea))[:count]), jnp.asarray(sea.where[:count])
     atol = TOLERANCE * float(jnp.sqrt(jnp.mean(y**2)))
     start = time.perf_counter()
     solver = gl.CGSolver(rtol=0.0, atol=atol, max_steps=1000)
-    ready = prepare(covariance(*s[:8]), s.noise, where)
+    ready = prepare(covariance(*s[:8]), s.noise, where, rank)
     strategy = gl.compose_solver(solver, preconditioner=ready, logdet=gl.SLQLogdet(num_probes=PROBES, lanczos_order=LANCZOS, seed=0))
     print("prepared", round(time.perf_counter() - start, 1), flush=True)
     if what == "map":
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         print("slopes", slopes)
     seconds = time.perf_counter() - start
     memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
-    row = pd.DataFrame([dict(what=what, readings=len(y), rank=RANK, seconds=round(seconds, 1), memory_gb=round(memory, 2), value=round(value, 3), threads=4)])
+    row = pd.DataFrame([dict(what=what, readings=len(y), rank=rank, seconds=round(seconds, 1), memory_gb=round(memory, 2), value=round(value, 3), threads=4)])
     print(row.to_string(index=False))
     file = HERE / "data/times.csv"
     row.to_csv(file, mode="a", header=not file.exists(), index=False)
