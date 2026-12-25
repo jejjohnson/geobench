@@ -251,6 +251,8 @@ def maps(
         logger.info(f"{name}/{run} {period}: {passes.sizes['points']} points")
         if store:
             store_folder(folder, f"{name}/runs/{run}")
+        # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
+        jax.clear_caches()
 
 
 @app.command
