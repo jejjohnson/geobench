@@ -22,6 +22,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-periodic-grid/` | Tutorial 5.1 of the GP series: one gap-free satellite pass from Kamchatka to Antarctica, solved with one division per wave, and a whole summer of them against five other satellites |
 | `gp-equatorial-waves/` | Tutorial 5.3 of the GP series: 38 years of clouds around the equator as travelling waves, a slow part and red noise, with one FFT |
 | `gp-tide-stream/` | Tutorial 6.1 of the GP series: a Kalman filter listens to 19 deep-ocean recorders, one reading every 15 seconds, and finds the tsunami of 11 March 2011 in the tide |
+| `gp-coast-state-space/` | Tutorial 6.3 of the GP series: 20 years of sea level at twelve tide gauges, with waves that travel up the coast through a Kalman filter, and a search for gauges that jumped |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
