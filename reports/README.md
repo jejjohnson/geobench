@@ -13,6 +13,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-three-approximations/` | The opening of Part II of the GP tutorials: one box of sea level, exactly and approximated in three ways |
 | `gp-every-unknown/` | The opening of Part III of the GP tutorials: the temperature under the winter ice, with the mean, the settings, the places and the noise unknown |
 | `gp-many-functions/` | The opening of Part IV of the GP tutorials: height, current and temperature in the Kuroshio, tied by a shared map, by physics and by a curve |
+| `gp-full-grid/` | Tutorial 3.3 of the GP tutorials: ten thermometers at the equator through the El Niño of 1997, solved from two small matrices |
 | `gp-trend-season-space/` | Tutorial 3.4 of the GP series: 43 years of temperature in the Mediterranean as a trend, a season and the weather |
 
 ```bash
