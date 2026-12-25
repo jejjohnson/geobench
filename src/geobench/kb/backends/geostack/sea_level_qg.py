@@ -1,8 +1,8 @@
 """Quasi-geostrophic flow on a box of real sea level, with maps at its edges.
 
-sesmax's `SeaLevelQG` lives on a flat box in metres and seconds. This module puts it on a
-box in degrees, with daily maps of the sea level at its edges, and moves maps between the
-two.
+sesmax's `SeaLevelQG` lives on a flat box in metres and seconds. This module puts it on
+a box in degrees, with daily maps of the sea level at its edges, and moves maps between
+the two.
 """
 
 from __future__ import annotations
@@ -63,11 +63,13 @@ class FlatGrid:
         from scipy.interpolate import RectBivariateSpline
 
         maps = maps.transpose("time", "lat", "lon")
-        axes = [maps[name].values for name in ("lat", "lon")]
-        lat = np.clip(self.lat, axes[0][0], axes[0][-1])
-        lon = np.clip(self.lon, axes[1][0], axes[1][-1])
-        rows = maps.values.astype(float)
-        return np.stack([RectBivariateSpline(*axes, each)(lat, lon) for each in rows])
+        north, east = maps["lat"].values, maps["lon"].values
+        lat = np.clip(self.lat, north[0], north[-1])
+        lon = np.clip(self.lon, east[0], east[-1])
+        days = maps.values.astype(float)
+        return np.stack(
+            [RectBivariateSpline(north, east, each)(lat, lon) for each in days]
+        )
 
     def nodes_of(self, places: Float[np.ndarray, "n 2"]) -> Float[np.ndarray, "n 2"]:
         """The fractional row and column of some places (y, x) [km]."""
