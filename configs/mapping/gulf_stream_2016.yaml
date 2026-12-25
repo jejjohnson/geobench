@@ -287,6 +287,48 @@ runs:
     physics: *physics
     descent: *descent
 
+  # dynamic interpolation (DYMOST) with the settings of Ubelmann et al.: QG carries the
+  # map of a day to the passes of ten days before and after, around the maps of `plain`
+  dymost_plain:
+    level: *level
+    average: 5
+    around: plain
+    pad: 10
+    wide: &coarse
+      lon: [294.0, 306.0, 0.2]
+      lat: [32.0, 44.0, 0.2]
+      topography: data/processed/gulf_stream_mdt.nc
+    error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
+    noise: 0.01
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 100.0}
+  # one fit for the whole window, in which the flow carries the error of QG too, with the
+  # first two scales of `three_scales` and 1.4 times their lifetimes
+  dymost_once:
+    level: *level
+    average: 5
+    around: three_scales
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 0
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+  # `dymost_once`, with QG run again around its own maps
+  dymost_improved:
+    level: *level
+    average: 5
+    around: three_scales
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 1
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+
 # What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
 # standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to
 # the west, and a slow, broad part.

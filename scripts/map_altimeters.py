@@ -129,6 +129,12 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
+def _widened(days: tuple[str, str], more: float) -> tuple[str, str]:
+    margin = np.timedelta64(int(np.ceil(more)), "D")
+    first, last = (np.datetime64(day, "D") for day in days)
+    return str(first - margin), str(last + margin)
+
+
 def passes_span(
     settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
 ) -> tuple[str, str]:
@@ -137,10 +143,11 @@ def passes_span(
 
     if "physics" in run:
         days = covered_days(days, **run["windows"])
+    if "flow" in run:
+        days = _widened(days, run["pad"])
+    if "around" in run:
         run = settings["runs"][run["around"]]
-    margin = np.timedelta64(int(np.ceil(run["reach"])), "D")
-    first, last = (np.datetime64(day, "D") for day in days)
-    return str(first - margin), str(last + margin)
+    return _widened(days, run["reach"])
 
 
 def method_of(
@@ -148,14 +155,16 @@ def method_of(
 ) -> Any:
     """The mapping method of a run.
 
-    It is a 4D-Var if the run has `physics`, wave packets if it has `packets`, and
-    Gaussian scales otherwise.
+    It is a 4D-Var if the run has `physics`, DYMOST if it has `flow`, wave packets if it
+    has `packets`, and Gaussian scales otherwise.
     """
     from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
     from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
 
     if "physics" in run:
         return _assimilation(settings, run, days)
+    if "flow" in run:
+        return _carried(settings, run, days)
     shared = {
         "noise": run["noise"],
         "reach": run["reach"],
@@ -206,6 +215,31 @@ def _assimilation(
     )
 
 
+def _carried(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.dynamic_maps import (
+        DynamicInterpolation,
+        FlowSmoother,
+    )
+
+    wide = {**settings, "grid": run["wide"]}
+    shared = {
+        "around": method_of(
+            wide, settings["runs"][run["around"]], _widened(days, run["pad"])
+        ),
+        "topography": xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        "noise": run["noise"],
+        "days": days,
+        "lon": settings["grid"]["lon"],
+        "lat": settings["grid"]["lat"],
+        **run["flow"],
+    }
+    if "error" in run:
+        return DynamicInterpolation(**run["error"], **shared)
+    return FlowSmoother(scales=run["scales"], repeats=run["repeats"], **shared)
+
+
 @app.command
 def maps(
     name: str,
@@ -227,7 +261,7 @@ def maps(
     folder = MAPS / name / run
     folder.mkdir(parents=True, exist_ok=True)
     kept = {key: value for key, value in settings.items() if key != "starts"}
-    # a 4D-Var starts from the maps of another run, whose settings change it too
+    # a run with QG starts from the maps of another, whose settings change it too
     names = [run, *([chosen["around"]] if "around" in chosen else [])]
     resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
