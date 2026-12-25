@@ -117,8 +117,8 @@ stages:
       size: 30780
     - path: chain.js
       hash: md5
-      md5: 247c1a0b606f1b147c64e34a476f062e
-      size: 19217
+      md5: 36001b2046e92989bf60bfcc620fd14a
+      size: 19216
     - path: data/buoy.csv
       hash: md5
       md5: 94138ba40e8f30b9f7ae1c64bd7f4157
@@ -154,6 +154,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 7a5e2d3a443a389c0c58aa794a9b6a00.dir
-      size: 478072
+      md5: d3749afe4aa81d9e76c844b4121ddb86.dir
+      size: 478063
       nfiles: 9
