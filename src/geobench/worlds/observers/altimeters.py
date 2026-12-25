@@ -47,7 +47,7 @@ def read_passes(
             inside &= (place >= low) & (place <= high)
         kept = np.flatnonzero(inside)
         seen = {name: file[name].values[kept].astype(float) for name in {*level, "mdt"}}
-    total = sum(sign * seen[name] for name, sign in level.items())
+    total = np.sum([sign * seen[name] for name, sign in level.items()], axis=0)
     known = np.isfinite(total)
     order = np.argsort(time[kept][known], kind="stable")
     columns = {"time": time[kept], "lon": lon[kept], "lat": lat[kept]}
