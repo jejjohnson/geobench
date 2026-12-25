@@ -21,14 +21,14 @@ from jax.scipy.ndimage import map_coordinates
 from jaxtyping import Array, Float
 from pipekit_ops import Operator
 
+from geobench.worlds.observers.station import flat_map
+
 
 if TYPE_CHECKING:
     from sesmax_experiment.mapping import CovarianceFit
     from sesmax_experiment.problem import PointObservations
 
 
-#: A degree of latitude [km].
-DEGREE = 111.195
 #: The columns of a scale: its standard deviation [m], time [days] and lengths [km].
 SCALE = ("std", "days", "north", "east")
 
@@ -37,8 +37,8 @@ SCALE = ("std", "days", "north", "east")
 class Plane:
     """Days and kilometres (t, y, x) around the middle of a box.
 
-    y = 111.195 (lat − lat₀) and x = 111.195 cos(lat₀) (lon − lon₀): lengths east are
-    right at lat₀, and 7 % off at 5° from it at 38° N.
+    `flat_map` from (lat₀, lon₀): lengths east are right at lat₀, and 7 % off at 5° from
+    it at 38° N.
     """
 
     start: np.datetime64
@@ -46,11 +46,10 @@ class Plane:
     lat: float
 
     def places(
-        self, lon: Float[np.ndarray, "*n"], lat: Float[np.ndarray, "*n"]
-    ) -> Float[np.ndarray, "*n 2"]:
+        self, lon: Float[np.ndarray, " n"], lat: Float[np.ndarray, " n"]
+    ) -> Float[np.ndarray, "n 2"]:
         """The (y, x) of some places [km]."""
-        east = DEGREE * np.cos(np.radians(self.lat)) * (lon - self.lon)
-        return np.stack([DEGREE * (lat - self.lat), east], axis=-1)
+        return flat_map(lat - self.lat, lon - self.lon, self.lat)[:, ::-1]
 
     def days(self, time: np.ndarray) -> Float[np.ndarray, "*n"]:
         """The days since the start."""
@@ -238,7 +237,7 @@ def fit_scales(
     drift: Sequence[Sequence[float]] | None = None,
     drift_spread: float = 5.0,
     amplitude: Amplitude | None = None,
-    max_steps: int = 100,
+    max_steps: int,
 ) -> tuple[list[dict[str, float]], list[list[float]] | None, float, CovarianceFit]:
     """The scales, drifts and noise under which the passes of some windows are likely.
 

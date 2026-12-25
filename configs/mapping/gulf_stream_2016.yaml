@@ -35,6 +35,7 @@ fit:
   spread: 0.7
   # and of a drift, in km/day
   drift_spread: 3.0
+  max_steps: 100
 
 runs:
   # the challenge's settings, as in gulf_stream_2017.yaml
@@ -78,6 +79,7 @@ runs:
     drift: [[-0.055422, -0.48342], [0.19664, 0.34147]]
     noise: 0.03572
     reach: 21.0
+  # stopped at 100 steps before it converged; `jet` without drift is likelier by 122
   jet_drift:
     level: *level
     average: 5

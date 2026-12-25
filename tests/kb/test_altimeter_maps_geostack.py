@@ -12,7 +12,6 @@ pytest.importorskip("sesmax_experiment.mapping", reason="needs sesmax")
 jax = pytest.importorskip("jax")
 
 from geobench.kb.backends.geostack.altimeter_maps import (
-    DEGREE,
     OptimalInterpolation,
     fit_scales,
     sea_level_covariance,
@@ -25,6 +24,8 @@ def _double():
         yield
 
 
+#: A degree of latitude [km].
+DEGREE = np.radians(6371.0)
 SCALES = [
     {"std": 0.3, "days": 7.0, "north": 80.0, "east": 60.0},
     {"std": 0.1, "days": 40.0, "north": 400.0, "east": 500.0},
@@ -122,7 +123,7 @@ def test_a_fit_moves_towards_the_scales_that_made_the_passes():
     ).plane()
     start = {"std": 0.2, "days": 14.0, "north": 150.0, "east": 150.0}
     (found,), drift, noise, _ = fit_scales(
-        windows, plane, scales=[start], noise=0.06, spread=1.0
+        windows, plane, scales=[start], noise=0.06, spread=1.0, max_steps=100
     )
     assert drift is None
     # 450 points of some tens of eddies tell a scale to about 15 %, taken twice

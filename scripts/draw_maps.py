@@ -232,7 +232,10 @@ def video(name: str, *runs: str, store: bool = False) -> None:
     colours = colours_of(settings, list(maps))
     track = left_out(settings)
     scores = {key: along_track_report(level, track) for key, level in maps.items()}
-    dates = next(iter(maps.values()))["time"].values
+    dates = np.unique(np.concatenate([level["time"].values for level in maps.values()]))
+    for key, level in maps.items():
+        if level.sizes["time"] != dates.size:
+            raise ValueError(f"{key} has {level.sizes['time']} of {dates.size} days")
     first, last = (str(date)[:10] for date in dates[[0, -1]])
     used = passes_of(settings, settings["runs"][runs[-1]], (first, last))
 

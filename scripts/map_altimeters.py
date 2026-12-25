@@ -105,6 +105,24 @@ def commit() -> str:
     return found.stdout.strip()
 
 
+#: The settings that change a map. The rest is about scores and figures.
+OF_A_MAP = ("record", "box", "grid", "passes", "missions", "topography", "runs")
+
+
+def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
+    """Refuse to add maps to a folder whose maps were made with other settings."""
+    path = folder / "resolved.yaml"
+    if not path.exists() or not any(folder.glob("*.nc")):
+        return
+    before = yaml.safe_load(path.read_text(encoding="utf-8"))
+    changed = [key for key in OF_A_MAP if before.get(key) != resolved.get(key)]
+    if changed:
+        raise ValueError(
+            f"the maps in {folder} were made with other {', '.join(changed)}: "
+            "move them away, or give the run another name"
+        )
+
+
 def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     if run.get("amplitude") is None:
         return None
@@ -133,12 +151,12 @@ def maps(
     chosen = settings["runs"][run]
     folder = MAPS / name / run
     folder.mkdir(parents=True, exist_ok=True)
+    kept = {key: value for key, value in settings.items() if key != "starts"}
+    resolved = {**kept, "runs": {run: chosen}}
+    _check_settings(folder, resolved)
     manifest = {"git_commit": commit(), "experiment": name, "run": run}
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    kept = {key: value for key, value in settings.items() if key != "starts"}
-    (folder / "resolved.yaml").write_text(
-        yaml.safe_dump({**kept, "runs": {run: chosen}}, sort_keys=False)
-    )
+    (folder / "resolved.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False))
     wanted = None if only is None else only.split(",")
     for period, (start, end) in periods(settings).items():
         path = folder / f"{period}.nc"
@@ -211,6 +229,7 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         spread=options["spread"],
         drift=first.get("drift"),
         drift_spread=options["drift_spread"],
+        max_steps=options["max_steps"],
         amplitude=None if level is None else amplitude_map(level, plane),
     )
     fitted = {**first, "scales": scales, "noise": noise}
@@ -230,6 +249,8 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{start}.json").write_text(json.dumps(told, indent=1))
     logger.info(f"{start}: log evidence {sum(log_evidence):.1f}, {fitted}")
+    if not found.converged:
+        logger.warning(f"{start} stopped after {found.n_steps} steps, not converged")
     if store:
         store_folder(folder, f"{name}/fits")
 
