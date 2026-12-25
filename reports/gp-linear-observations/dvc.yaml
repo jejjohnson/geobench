@@ -1,0 +1,69 @@
+# The figures of the page on linear observations: `pixi run dvc repro reports/gp-linear-observations/dvc.yaml`
+stages:
+  calibrate:
+    cmd: python calibrate.py
+    deps:
+      - calibrate.py
+      - data/edge.csv.gz
+      - data/ice.csv.gz
+      - data/infrared.csv.gz
+      - data/pixels.csv.gz
+      - model.py
+    outs:
+      - fits/blur.csv
+      - fits/shared.csv
+      - fits/shared_by_distance.csv
+  fit:
+    cmd: python fit.py
+    deps:
+      - calibrate.py
+      - data/edge.csv.gz
+      - data/ice.csv.gz
+      - data/infrared.csv.gz
+      - data/pixels.csv.gz
+      - fit.py
+      - fits/shared.csv
+      - model.py
+    outs:
+      - fits/edge.csv
+      - fits/line.npz
+      - fits/maps.npz
+      - fits/scores.csv
+  twin:
+    cmd: python twin.py
+    deps:
+      - calibrate.py
+      - data/edge.csv.gz
+      - data/ice.csv.gz
+      - data/infrared.csv.gz
+      - data/pixels.csv.gz
+      - fit.py
+      - fits/shared.csv
+      - model.py
+      - twin.py
+    outs:
+      - fits/twin.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - calibrate.py
+      - data/edge.csv.gz
+      - data/ice.csv.gz
+      - data/infrared.csv.gz
+      - data/pixels.csv.gz
+      - draw.py
+      - fit.py
+      - fits/blur.csv
+      - fits/edge.csv
+      - fits/line.npz
+      - fits/maps.npz
+      - fits/scores.csv
+      - fits/shared.csv
+      - linear.js
+      - model.py
+    outs:
+      - html
