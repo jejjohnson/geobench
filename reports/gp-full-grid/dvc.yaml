@@ -1,0 +1,37 @@
+# The figures of the page on a full grid: `pixi run dvc repro reports/gp-full-grid/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/temperature.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/alike.csv
+      - fits/hidden.csv
+      - fits/kernels.csv
+      - fits/map.npz
+      - fits/settings.json
+  timing:
+    cmd: python timing.py
+    deps:
+      - data/temperature.csv
+      - fits/settings.json
+      - model.py
+      - timing.py
+    outs:
+      - fits/timing.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/temperature.csv
+      - draw.py
+      - fits/hidden.csv
+      - fits/map.npz
+      - grid.js
+      - model.py
+    outs:
+      - html
