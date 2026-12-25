@@ -265,6 +265,7 @@ integrix = { git = "https://github.com/jejjohnson/integrix", tag = "v0.0.19" }
 geophysix = { git = "https://github.com/jejjohnson/geophysix", tag = "v0.0.14" }
 functax = { git = "https://github.com/jejjohnson/functax", tag = "v0.0.21", extras = ["jax", "scipy"] }
 geonnax = { git = "https://github.com/jejjohnson/geonnax", tag = "v0.1.0" }
+radiomax = { git = "https://github.com/jejjohnson/radiomax", tag = "v0.0.18" }
 
 # Reads the plume tables, which are published as Excel files, and the drifting buoys,
 # which are published in compressed chunks: only the stage that downloads them needs

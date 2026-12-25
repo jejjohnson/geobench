@@ -11,20 +11,24 @@ import dataclasses
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
-import equinox as eqx
-import jax
-import jax.numpy as jnp
-import kernellib as kl
 import numpy as np
 import xarray as xr
-from jax.scipy.ndimage import map_coordinates
-from jaxtyping import Array, Float
-from pipekit_ops import Operator
+from jaxtyping import Float
 
 from geobench.worlds.observers.station import flat_map
 
 
+try:
+    from pipekit_ops import Operator
+except ImportError:
+    # the default environment reads this module for the index of names, and runs none
+    Operator = object
+
+
 if TYPE_CHECKING:
+    import kernellib as kl
+    from jax import Array
+    from jax.tree_util import Partial
     from sesmax_experiment.mapping import CovarianceFit
     from sesmax_experiment.problem import PointObservations
 
@@ -56,39 +60,40 @@ class Plane:
         return (time - self.start) / np.timedelta64(1, "D")
 
 
-class Amplitude(eqx.Module):
+def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
     """a(s): a map read between its cells, held at its edge outside.
 
-    Attributes:
-        field: The map, on evenly spaced `y` and `x`.
-        origin: The place of its first cell [km].
-        step: The size of a cell [km].
+    Args:
+        field: The map, on evenly spaced `lat` and `lon`, without missing cells.
+        plane: The coordinates of the points it is read at.
+
+    Returns:
+        A function of a point (t, y, x), and a pytree that holds the map.
     """
+    import jax.numpy as jnp
+    from jax.scipy.ndimage import map_coordinates
+    from jax.tree_util import Partial
 
-    field: Float[Array, "y x"]
-    origin: Float[Array, " 2"]
-    step: Float[Array, " 2"]
+    def read(
+        values: Float[Array, "y x"],
+        origin: Float[Array, " 2"],
+        step: Float[Array, " 2"],
+        point: Float[Array, " 3"],
+    ) -> Float[Array, ""]:
+        cell = (point[1:] - origin) / step
+        return map_coordinates(values, list(cell), order=1, mode="nearest")
 
-    def __call__(self, point: Float[Array, " 3"]) -> Float[Array, ""]:
-        cell = (point[1:] - self.origin) / self.step
-        return map_coordinates(self.field, list(cell), order=1, mode="nearest")
-
-
-def amplitude_map(field: xr.DataArray, plane: Plane) -> Amplitude:
-    """a(s) from a map on evenly spaced `lat` and `lon`, without missing cells."""
-    lat, lon = field["lat"].values, field["lon"].values
-    corners = plane.places(lon[:2], lat[:2])
-    return Amplitude(
-        field=jnp.asarray(field.transpose("lat", "lon").values, float),
-        origin=jnp.asarray(corners[0]),
-        step=jnp.asarray(corners[1] - corners[0]),
+    corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
+    values = jnp.asarray(field.transpose("lat", "lon").values, float)
+    return Partial(
+        read, values, jnp.asarray(corners[0]), jnp.asarray(corners[1] - corners[0])
     )
 
 
 def sea_level_covariance(
     scales: Float[Array, "scale 4"],
     drift: Float[Array, "scale 2"] | None = None,
-    amplitude: Amplitude | None = None,
+    amplitude: Partial | None = None,
 ) -> kl.AbstractKernel:
     """The covariance of sea level as a sum of drifting Gaussians.
 
@@ -102,6 +107,9 @@ def sea_level_covariance(
     Returns:
         The kernel, on points (t, y, x) in days and km.
     """
+    import jax.numpy as jnp
+    import kernellib as kl
+
     total = None
     for index, (std, days, north, east) in enumerate(scales):
         variance = std**2
@@ -120,11 +128,14 @@ def sea_level_covariance(
 
 def scale_table(scales: Sequence[Mapping[str, float]]) -> Float[Array, "scale 4"]:
     """The rows of `sea_level_covariance` from a list of settings."""
+    import jax.numpy as jnp
+
     return jnp.array([[float(each[name]) for name in SCALE] for each in scales])
 
 
 def as_observations(passes: xr.Dataset, plane: Plane, std: float) -> PointObservations:
     """The points of altimeters, in days and km."""
+    import jax.numpy as jnp
     from sesmax_experiment.problem import PointObservations
 
     return PointObservations(
@@ -179,6 +190,8 @@ class OptimalInterpolation(Operator):
 
     def kernel(self) -> kl.AbstractKernel:
         """The covariance."""
+        import jax.numpy as jnp
+
         level = self.amplitude
         return sea_level_covariance(
             scale_table(self.scales),
@@ -236,7 +249,7 @@ def fit_scales(
     spread: float,
     drift: Sequence[Sequence[float]] | None = None,
     drift_spread: float = 5.0,
-    amplitude: Amplitude | None = None,
+    amplitude: Partial | None = None,
     max_steps: int,
 ) -> tuple[list[dict[str, float]], list[list[float]] | None, float, CovarianceFit]:
     """The scales, drifts and noise under which the passes of some windows are likely.
@@ -258,6 +271,8 @@ def fit_scales(
     Returns:
         The scales, the drifts, the noise, and sesmax's record of the fit.
     """
+    import jax
+    import jax.numpy as jnp
     from sesmax_experiment.mapping import fit_covariance
 
     start = {"log_scales": jnp.log(scale_table(scales))}
