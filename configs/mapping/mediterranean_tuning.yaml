@@ -228,6 +228,11 @@ runs:
   dymost_still:
     <<: *dymost
     flow: {wave_speed: 0.02, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+  # errors of QG that last as long as the eddies of the OI, not 1.4 times longer
+  dymost_shorter:
+    <<: *dymost
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.5, east: 44.5}
   dymost_open:
     <<: *dymost
     land: null
@@ -306,6 +311,7 @@ labels:
   dymost_plain: GeoStack DYMOST (plain)
   dymost_improved: GeoStack DYMOST (improved)
   dymost_still: GeoStack DYMOST (improved, QG off)
+  dymost_shorter: GeoStack DYMOST (improved, errors of 26 days)
   dymost_open: GeoStack DYMOST (improved, no land)
   dymost_whole: GeoStack DYMOST (improved, all in one fit)
   qg_plain: GeoStack 4DVarQG (plain)

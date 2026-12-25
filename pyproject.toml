@@ -244,10 +244,10 @@ pipekit-ops = "*"
 kernellib = "*"
 
 [tool.pixi.feature.mapping.pypi-options.dependency-overrides]
-sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-core" }
-sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-param" }
-sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-experiment" }
-sesmax-ocean = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-ocean" }
+sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-core" }
+sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-param" }
+sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-experiment" }
+sesmax-ocean = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-ocean" }
 xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
 geotoolz-patcher = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-patcher" }
 geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }

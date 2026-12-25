@@ -4450,10 +4450,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-jax&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/18/3ebc9263daccd4c41a5d90785f467eb24d450355f8c7089906d154677797/optax-0.2.9-py3-none-any.whl
@@ -4743,10 +4743,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-jax&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/1f/d727aa8417952326e5af9f5306d294449b9e85511a53c6c52e6012057149/jaxlib-0.12.2-cp313-cp313-macosx_11_0_arm64.whl
@@ -29992,7 +29992,7 @@ packages:
   - tqdm>=4 ; extra == 'geo'
   - typing-extensions>=4 ; extra == 'geo'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
   name: sesmax-core
   version: 0.4.0
   requires_dist:
@@ -30021,11 +30021,11 @@ packages:
   - xarray>=2026.4.0 ; extra == 'xarray'
   - zarr>=3.1.6 ; extra == 'xarray'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
   name: sesmax-experiment
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
@@ -30035,7 +30035,7 @@ packages:
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-ops
   - pipekit-cycle @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-cycle
   - pipekit-experiment @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-experiment
-  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-param
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-param
   - optimistix>=0.1
   - kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.25
   - gaussx-infer @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-infer
@@ -30046,7 +30046,8 @@ packages:
   - functax[jax] @ git+https://github.com/jejjohnson/functax@v0.0.21
   - integrix @ git+https://github.com/jejjohnson/integrix@v0.0.19
   - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
-  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core ; extra == 'da'
+  - spectraldiffx @ git+https://github.com/jejjohnson/spectraldiffx.git@0.1.2
+  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core ; extra == 'da'
   - vardax @ git+https://github.com/jejjohnson/vardax@v0.5.2 ; extra == 'da'
   - orbax-checkpoint>=0.11.37 ; extra == 'checkpoint'
   - cyclopts>=4.0 ; extra == 'sim'
@@ -30057,12 +30058,12 @@ packages:
   - matplotlib>=3.11.2 ; extra == 'figures'
   - pillow>=12.0 ; extra == 'figures'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
   name: sesmax-ocean
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core
-  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-param
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-param
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
@@ -30081,11 +30082,11 @@ packages:
   - xarray>=2026.4.0 ; extra == 'data'
   - zarr>=3.1.6 ; extra == 'data'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=b88814519c0a182d0fc097ed04beefbe1fe10158#b88814519c0a182d0fc097ed04beefbe1fe10158
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
   name: sesmax-param
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
@@ -30097,7 +30098,7 @@ packages:
   - gaussx-infer @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-infer
   - lineax>=0.1.1
   - scipy>=1.14
-  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@b88814519c0a182d0fc097ed04beefbe1fe10158#subdirectory=packages/sesmax-core ; extra == 'da'
+  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core ; extra == 'da'
   - vardax @ git+https://github.com/jejjohnson/vardax@v0.5.2 ; extra == 'da'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
