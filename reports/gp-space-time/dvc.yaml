@@ -1,0 +1,58 @@
+# The figures of the page on space × time: `pixi run dvc repro reports/gp-space-time/dvc.yaml`
+# One thread a process: every stage runs four fits at a time, and `fits/cost.json` is for one core
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/heights.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/cost.json
+      - fits/maps.npz
+      - fits/memory.csv
+      - fits/offsets.csv
+      - fits/settings.json
+  trials:
+    cmd: env OPENBLAS_NUM_THREADS=1 python trials.py
+    deps:
+      - data/heights.csv
+      - model.py
+      - trials.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden_passes.csv
+  drift:
+    cmd: env OPENBLAS_NUM_THREADS=1 python drift.py
+    deps:
+      - data/heights.csv
+      - drift.py
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/drift.csv
+  count:
+    cmd: python count.py
+    deps:
+      - count.py
+      - data/heights.csv
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/entries.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/heights.csv
+      - draw.py
+      - fits/hidden_passes.csv
+      - fits/maps.npz
+      - fits/memory.csv
+      - fits/settings.json
+      - model.py
+      - spacetime.js
+    outs:
+      - html
