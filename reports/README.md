@@ -21,6 +21,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-space-time/` | Tutorial 4.3 of the GP series: 60 days of sea level south of Africa, from two sparse precisions and seven satellites |
 | `gp-periodic-grid/` | Tutorial 5.1 of the GP series: one gap-free satellite pass from Kamchatka to Antarctica, solved with one division per wave, and a whole summer of them against five other satellites |
 | `gp-equatorial-waves/` | Tutorial 5.3 of the GP series: 38 years of clouds around the equator as travelling waves, a slow part and red noise, with one FFT |
+| `gp-coast-state-space/` | Tutorial 6.3 of the GP series: 20 years of sea level at twelve tide gauges, with waves that travel up the coast through a Kalman filter, and a search for gauges that jumped |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
