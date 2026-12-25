@@ -1,0 +1,179 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/boxes.csv
+      hash: md5
+      md5: d3c9b14130eb9c608a6664f1a2859648
+      size: 3451
+    - path: data/monthly.csv
+      hash: md5
+      md5: ccdab89b34fd243de3bafb27d03f6570
+      size: 1119614
+    - path: fit.py
+      hash: md5
+      md5: 557854548b6b0c95ac6d8bf024e95da5
+      size: 3198
+    - path: model.py
+      hash: md5
+      md5: 20c267f19414a444049f519a06348e11
+      size: 13684
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: 1a4a9cc65b79592d690d1e7a241f0fae
+      size: 94
+    - path: fits/draws.npz
+      hash: md5
+      md5: 813b7c331d2270129c17295ecc2a7df3
+      size: 191400
+    - path: fits/parts.npz
+      hash: md5
+      md5: 09f8b3d57bedaec4361cbd078d42b38a
+      size: 2612552
+    - path: fits/settings.json
+      hash: md5
+      md5: 3af2f408c4fb81158649c1131078dfa1
+      size: 588
+    - path: fits/warming.csv
+      hash: md5
+      md5: 56d296d73cf5327ae407a820f190403d
+      size: 10269
+  trials:
+    cmd: env OPENBLAS_NUM_THREADS=1 python trials.py
+    deps:
+    - path: data/boxes.csv
+      hash: md5
+      md5: d3c9b14130eb9c608a6664f1a2859648
+      size: 3451
+    - path: data/monthly.csv
+      hash: md5
+      md5: ccdab89b34fd243de3bafb27d03f6570
+      size: 1119614
+    - path: fit.py
+      hash: md5
+      md5: 557854548b6b0c95ac6d8bf024e95da5
+      size: 3198
+    - path: model.py
+      hash: md5
+      md5: 20c267f19414a444049f519a06348e11
+      size: 13684
+    - path: trials.py
+      hash: md5
+      md5: cb2f7fcae5dea2e0b25b2de7a4ee3955
+      size: 4523
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 58d181ab7e292fc2b5386d7f609d0b8c
+      size: 777
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 2899399cbb44bbf343efc95994d4df76
+      size: 202637
+    - path: fits/made_up.csv
+      hash: md5
+      md5: 78149f9beeac276b26a9729b5545613c
+      size: 1331
+  compare:
+    cmd: env OPENBLAS_NUM_THREADS=1 python compare.py
+    deps:
+    - path: compare.py
+      hash: md5
+      md5: 46a5c220dac02f236a89bb8e15209377
+      size: 2451
+    - path: data/boxes.csv
+      hash: md5
+      md5: d3c9b14130eb9c608a6664f1a2859648
+      size: 3451
+    - path: data/monthly.csv
+      hash: md5
+      md5: ccdab89b34fd243de3bafb27d03f6570
+      size: 1119614
+    - path: fit.py
+      hash: md5
+      md5: 557854548b6b0c95ac6d8bf024e95da5
+      size: 3198
+    - path: model.py
+      hash: md5
+      md5: 20c267f19414a444049f519a06348e11
+      size: 13684
+    outs:
+    - path: fits/alternatives.csv
+      hash: md5
+      md5: e30bcc53fe9fe102a60dcc286f6be587
+      size: 1123
+    - path: fits/leak.npz
+      hash: md5
+      md5: 7e567c184d64f3e8dbc508117eba1970
+      size: 3320
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/boxes.csv
+      hash: md5
+      md5: d3c9b14130eb9c608a6664f1a2859648
+      size: 3451
+    - path: data/monthly.csv
+      hash: md5
+      md5: ccdab89b34fd243de3bafb27d03f6570
+      size: 1119614
+    - path: draw.py
+      hash: md5
+      md5: e31b4ac1aec658b8bc6055242d038390
+      size: 6123
+    - path: fit.py
+      hash: md5
+      md5: 557854548b6b0c95ac6d8bf024e95da5
+      size: 3198
+    - path: fits/draws.npz
+      hash: md5
+      md5: 813b7c331d2270129c17295ecc2a7df3
+      size: 191400
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 2899399cbb44bbf343efc95994d4df76
+      size: 202637
+    - path: fits/leak.npz
+      hash: md5
+      md5: 7e567c184d64f3e8dbc508117eba1970
+      size: 3320
+    - path: fits/parts.npz
+      hash: md5
+      md5: 09f8b3d57bedaec4361cbd078d42b38a
+      size: 2612552
+    - path: fits/settings.json
+      hash: md5
+      md5: 3af2f408c4fb81158649c1131078dfa1
+      size: 588
+    - path: fits/warming.csv
+      hash: md5
+      md5: 56d296d73cf5327ae407a820f190403d
+      size: 10269
+    - path: model.py
+      hash: md5
+      md5: 20c267f19414a444049f519a06348e11
+      size: 13684
+    - path: sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    outs:
+    - path: html
+      hash: md5
+      md5: ac29964ed20482f5b7e90e1b434a4456.dir
+      size: 3352322
+      nfiles: 8
