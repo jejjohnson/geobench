@@ -1,0 +1,103 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: fit.py
+      hash: md5
+      md5: 62c19860c6ca9810e7c39deaa08386d2
+      size: 4392
+    - path: model.py
+      hash: md5
+      md5: 4faa65d4f0ffc7d9186cee81a30a5c78
+      size: 6572
+    outs:
+    - path: fits/passage.json
+      hash: md5
+      md5: 4dfe158a25eef02aa5ae0db9757ae42b
+      size: 2065
+    - path: fits/passage.npz
+      hash: md5
+      md5: cce5613f896d497ce4106f45b918585a
+      size: 74331
+  boxes:
+    cmd: env OPENBLAS_NUM_THREADS=1 python boxes.py
+    deps:
+    - path: boxes.py
+      hash: md5
+      md5: 739e2272c752c6d06b8317159648eb4f
+      size: 3548
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: model.py
+      hash: md5
+      md5: 4faa65d4f0ffc7d9186cee81a30a5c78
+      size: 6572
+    outs:
+    - path: fits/boxes.csv
+      hash: md5
+      md5: c65a660acad80d029fe8b5cf7b4741d0
+      size: 38373
+    - path: fits/boxes.json
+      hash: md5
+      md5: 3854aabb6d5679c10adab81c2e34cd54
+      size: 2181
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: draw.py
+      hash: md5
+      md5: 10cc0e269a36819bcb1138db67fe3ab7
+      size: 3895
+    - path: fits/boxes.csv
+      hash: md5
+      md5: c65a660acad80d029fe8b5cf7b4741d0
+      size: 38373
+    - path: fits/passage.json
+      hash: md5
+      md5: 4dfe158a25eef02aa5ae0db9757ae42b
+      size: 2065
+    - path: fits/passage.npz
+      hash: md5
+      md5: cce5613f896d497ce4106f45b918585a
+      size: 74331
+    - path: matheron.js
+      hash: md5
+      md5: ce82e7ccabdeb1147e2f1d60c792b489
+      size: 29022
+    - path: model.py
+      hash: md5
+      md5: 4faa65d4f0ffc7d9186cee81a30a5c78
+      size: 6572
+    outs:
+    - path: html
+      hash: md5
+      md5: d6412eb9f0460321a785586709c1b7d9.dir
+      size: 924558
+      nfiles: 10
