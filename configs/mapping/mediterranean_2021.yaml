@@ -35,3 +35,84 @@ score:
   # 12 points at the edge of the box, fewer than the 10 a day needs in the challenge's
   # file: its scores do not hold this day
   skip: ["2021-01-22"]
+
+# how the figures are drawn: metres for the level and centimetres for the error
+drawn: {name: Western Mediterranean, judge: CryoSat-2, day: "2021-02-15", level: [-0.25, 0.15], contour: 0.05, error: 5}
+
+# Every setting is frozen in mediterranean_tuning.yaml, on two other winters and another
+# judge, before a run here is scored.
+runs:
+  # the settings of the challenge's own optimal interpolation
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # what the tuning in the Gulf Stream kept, unchanged
+  gulf_stream:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+    group: 5
+  # what the tuning kept: fitted on the tracks of 2018 and 2020, points every 20 km
+  improved:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.015996
+    reach: 16.0
+    group: 2
+  # the published wave packets, unchanged
+  packets_plain:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 5
+  # what the tuning kept
+  packets_improved:
+    level: *level
+    average: 3
+    packets:
+      - {km: 60.0, std: 0.0014957, days: 9.2604}
+      - {km: 86.0, std: 0.0023258, days: 10.702}
+      - {km: 123.0, std: 0.0035829, days: 15.658}
+      - {km: 175.0, std: 0.0047242, days: 28.111}
+      - {km: 251.0, std: 0.0025569, days: 61.120}
+      - {km: 359.0, std: 0.0041593, days: 63.625}
+    shape: {overlap: 2, cycles: 2.5}
+    scales:
+      - {std: 0.024245, days: 6.9554, north: 264.99, east: 296.31}
+      - {std: 0.063509, days: 6.8481, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.024886, days: 90.803, north: 1857.5, east: 1407.8}
+    noise: 0.016882
+    reach: 16.0
+    group: 3
+
+labels:
+  plain: GeoStack OI (plain)
+  gulf_stream: GeoStack OI (Gulf Stream settings)
+  improved: GeoStack OI (improved)
+  packets_plain: GeoStack MIOST (plain)
+  packets_improved: GeoStack MIOST (improved)

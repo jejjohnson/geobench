@@ -154,6 +154,7 @@ def day_blocks(
     *,
     back: bool = False,
     without_land: SeaLevelQG | None = None,
+    every: int = 1,
 ) -> Float[np.ndarray, "day mode mode"]:
     """How QG around the maps at its edges moves each sine in a block, for each day.
 
@@ -173,6 +174,8 @@ def day_blocks(
         days: The days, from map to map.
         back: Whether the blocks go back in time.
         without_land: The same model on open water, which a model with land needs.
+        every: How many days in a row share the block of the day in their middle, where
+            the flow changes slowly. The cost falls by as much.
 
     Returns:
         P, one per day, in 32 bits.
@@ -218,8 +221,13 @@ def day_blocks(
         flown = moved(model, day, jnp.asarray(short)) - beside_all
         return beside_edges + jnp.linalg.matrix_power(flown, STEPS)
 
-    blocks = [of_a_day(jnp.asarray(float(day))) for day in range(days)]
-    return np.stack([np.asarray(each, np.float32) for each in blocks])
+    blocks = [
+        np.asarray(of_a_day(jnp.asarray(float(middle))), np.float32)
+        for middle in (
+            min(first + (every - 1) // 2, days - 1) for first in range(0, days, every)
+        )
+    ]
+    return np.stack([blocks[day // every] for day in range(days)])
 
 
 class Passes(NamedTuple):
@@ -275,6 +283,7 @@ class _AroundMaps(Operator):
         spacing: The distance between the nodes of QG [km].
         shortest: The shortest wavelength of the sines [km].
         noise: The standard deviation of the error of a point [m].
+        every: How many days share one derivative of QG, as in `day_blocks`.
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
         lat: The same for the latitude.
@@ -296,9 +305,10 @@ class _AroundMaps(Operator):
         lon: Sequence[float],
         lat: Sequence[float],
         land: xr.DataArray | None = None,
+        every: int = 1,
     ) -> None:
         self.around, self.topography, self.land = around, topography, land
-        self.wave_speed, self.beta = wave_speed, beta
+        self.wave_speed, self.beta, self.every = wave_speed, beta, every
         self.spacing, self.shortest, self.noise = spacing, shortest, noise
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
 
@@ -359,7 +369,14 @@ class _AroundMaps(Operator):
         """`day_blocks` around some maps, from one to the next."""
         model = self._qg(modes.grid, level, 1)
         sea = None if self.land is None else self._qg(modes.grid, level, 1, land=False)
-        return day_blocks(model, modes, len(level) - 1, back=back, without_land=sea)
+        return day_blocks(
+            model,
+            modes,
+            len(level) - 1,
+            back=back,
+            without_land=sea,
+            every=self.every,
+        )
 
     def _qg(
         self,

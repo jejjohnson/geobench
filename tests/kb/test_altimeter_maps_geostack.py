@@ -16,7 +16,9 @@ jax = pytest.importorskip("jax")
 
 from geobench.kb.backends.geostack.altimeter_maps import (
     OptimalInterpolation,
+    by_rows,
     fit_scales,
+    scale_table,
     sea_level_covariance,
 )
 
@@ -237,3 +239,58 @@ def test_a_broad_part_covers_every_point_that_its_run_reads(script):
         script.method_of(settings, {**run, "broad": "oi"}, days)
     with pytest.raises(ValueError, match="to the run itself"):
         script.passes_span(settings, {**shared, "around": "oi"}, days)
+
+
+def test_the_coast_of_an_experiment(script, tmp_path, monkeypatch):
+    # sea in the west with a mean of 0.1 m, land in the east, 5 cm above the passes
+    lat, lon = np.arange(30.0, 33.1, 0.5), np.arange(0.0, 4.1, 0.5)
+    mean = np.where(lon < 2.2, 0.15, np.nan) * np.ones((lat.size, 1))
+    (tmp_path / "raw").mkdir()
+    xr.Dataset({"mdt": (("lat", "lon"), mean)}, {"lat": lat, "lon": lon}).to_netcdf(
+        tmp_path / "raw" / "mdt.nc"
+    )
+    settings = {
+        "record": "raw",
+        "topography": {"file": "mdt.nc", "level": {"mdt": 1}, "offset": -0.05},
+        "box": {"lon": [0.0, 4.0], "lat": [30.0, 33.0]},
+        "grid": {"lon": [1.0, 3.0, 1.0], "lat": [31.0, 32.0, 1.0]},
+    }
+    monkeypatch.setattr(script, "RAW", tmp_path)
+    monkeypatch.setattr(script, "REPOSITORY", tmp_path)
+    monkeypatch.setattr(script, "experiment", lambda _: settings)
+    script.coast("test", "mean.nc", "land.nc")
+    np.testing.assert_allclose(xr.load_dataarray(tmp_path / "mean.nc"), 0.1)
+    land = script._land({"land": "land.nc"}, {})
+    assert land.sel(lat=31.0).values.tolist() == [False, False, False, True, True]
+    # a run may leave the land out
+    assert script._land({"land": "land.nc"}, {"land": None}) is None
+
+
+def test_a_map_without_land_is_scored_up_to_the_shore(script):
+    level = xr.DataArray([[[1.0, 2.0, np.nan]]] * 2, dims=("time", "lat", "lon"))
+    assert script.to_the_shore(level).values.tolist() == [[[1.0, 2.0, 2.0]]] * 2
+
+
+def test_a_kernel_by_rows_is_the_same_kernel():
+    kernel = sea_level_covariance(scale_table(SCALES))
+    points = np.random.default_rng(4).normal(size=(7, 3)) * [5.0, 100.0, 100.0]
+    rowwise = by_rows(kernel, rows=3)
+    np.testing.assert_allclose(rowwise.gram(points), kernel.gram(points), rtol=1e-6)
+    np.testing.assert_allclose(rowwise(points[:2], points), kernel(points[:2], points))
+    assert rowwise.is_stationary == kernel.is_stationary
+
+
+def test_the_maps_of_the_parts_add_up():
+    passes = _passes(np.random.default_rng(5), 40, 12.0)
+    shared = {
+        "scales": SCALES,
+        "noise": 0.03,
+        "reach": 9.0,
+        "days": ("2017-01-10", "2017-01-11"),
+        **GRID,
+    }
+    whole, *parts = (
+        OptimalInterpolation(part=part, **shared)(passes) for part in (None, [0], [1])
+    )
+    np.testing.assert_allclose(parts[0] + parts[1], whole, atol=1e-7)
+    assert np.abs(parts[1]).max() > 1e-3

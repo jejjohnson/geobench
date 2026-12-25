@@ -25,6 +25,9 @@ score:
 # Each run is one covariance. A length L here enters as exp(−½ (lag/L)²), so the
 # challenge's exp(−(lag/L)²) with 1° and 7 days is 1°/√2 = 78.6 km north, 62.0 km east
 # at 38° N, and 4.95 days.
+# how the figures are drawn: metres for the level and centimetres for the error
+drawn: {name: Gulf Stream, judge: CryoSat-2, day: "2017-06-15", level: [-0.8, 1.2], contour: 0.2, error: 20}
+
 runs:
   plain:
     # the settings of the challenge's own optimal interpolation (BASELINE)

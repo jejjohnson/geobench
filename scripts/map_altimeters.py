@@ -154,11 +154,13 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
-def _land(settings: dict[str, Any]) -> xr.DataArray | None:
-    """Where there is land, True on `(lat, lon)`, or `None` without a file of it."""
-    if settings.get("land") is None:
-        return None
-    return xr.load_dataarray(REPOSITORY / settings["land"])
+def _land(settings: dict[str, Any], run: dict[str, Any]) -> xr.DataArray | None:
+    """Where there is land, True on `(lat, lon)`, or `None` without a file of it.
+
+    A run may name its own, such as `null` to give QG open water everywhere.
+    """
+    path = run.get("land", settings.get("land"))
+    return None if path is None else xr.load_dataarray(REPOSITORY / path)
 
 
 def _widened(days: tuple[str, str], more: float) -> tuple[str, str]:
@@ -221,7 +223,10 @@ def method_of(
     }
     if "packets" not in run:
         return OptimalInterpolation(
-            scales=run["scales"], drift=run.get("drift"), **shared
+            scales=run["scales"],
+            drift=run.get("drift"),
+            part=run.get("part"),
+            **shared,
         )
     return PacketInterpolation(
         packets=run["packets"],
@@ -289,7 +294,7 @@ def _assimilation(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
-        land=_land(settings),
+        land=_land(settings, run),
     )
 
 
@@ -311,7 +316,7 @@ def _carried(
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
-        "land": _land(settings),
+        "land": _land(settings, run),
         **run["flow"],
     }
     if "error" in run:
@@ -339,7 +344,7 @@ def _nudged(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
-        land=_land(settings),
+        land=_land(settings, run),
     )
 
 
@@ -381,7 +386,7 @@ def maps(
         days = (str(start), str(end))
         passes = passes_of(settings, chosen, passes_span(settings, chosen, days))
         anomaly = method_of(settings, chosen, days)(passes)
-        if (land := _land(settings)) is not None:
+        if (land := _land(settings, chosen)) is not None:
             anomaly = at_sea(anomaly, land)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
         made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
@@ -509,12 +514,55 @@ def grid_topography(name: str, path: Path, *, step: float = 0.125) -> None:
     gridded_topography(xr.concat(parts, "points"), lon, lat).to_netcdf(path)
 
 
+@app.command
+def coast(name: str, mean: Path, land: Path) -> None:
+    """Write the mean topography and the land of an experiment, for the runs with QG.
+
+    Both come from the gridded topography of the experiment, which has no value on land,
+    and cover its box with the step of its maps.
+
+    Args:
+        name: The experiment, such as ``mediterranean_2021``.
+        mean: Where the topography goes in this repository. It has the value of the
+            nearest sea on land.
+        land: Where the land goes, 1 on land and 0 at sea.
+    """
+    settings = experiment(name)
+    source, box = settings["topography"], settings["box"]
+    lat, lon = (
+        np.linspace(low, high, round((high - low) / settings["grid"][axis][2]) + 1)
+        for axis, (low, high) in (("lat", box["lat"]), ("lon", box["lon"]))
+    )
+    like = xr.DataArray(
+        np.zeros((lat.size, lon.size)), {"lat": lat, "lon": lon}, ("lat", "lon")
+    )
+    level = topography(settings, like)
+    with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
+        first = file[next(iter(source["level"]))]
+        first = first.isel(time=0, missing_dims="ignore").transpose(..., "lat", "lon")
+        missing = first.isnull().reindex_like(like, method="nearest").load()
+    written = {mean: level.rename("mdt"), land: missing.rename("land")}
+    for path, field in written.items():
+        (REPOSITORY / path).parent.mkdir(parents=True, exist_ok=True)
+        field.to_netcdf(REPOSITORY / path)
+
+
 def read_maps(name: str, run: str) -> xr.Dataset:
     """The maps of a run that are made so far."""
     paths = sorted((MAPS / name / run).glob("*.nc"))
     if not paths:
         raise FileNotFoundError(f"no maps of {run} yet: run `maps {name} {run}` first")
     return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
+
+
+def to_the_shore(level: xr.DataArray) -> xr.DataArray:
+    """Maps that have no value on land, with that of the nearest sea there.
+
+    A point between a cell of sea and one of land would otherwise not count.
+    """
+    if not level.isnull().any():
+        return level
+    return xr.concat([fill_land(day) for day in level], "time")
 
 
 @app.command
@@ -531,7 +579,7 @@ def score(name: str, run: str, *, store: bool = False) -> None:
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
     settings = experiment(name)
-    level = read_maps(name, run)["ssh"]
+    level = to_the_shore(read_maps(name, run)["ssh"])
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
         int((last - first) / np.timedelta64(1, "D")) + 1
@@ -581,7 +629,7 @@ def compare(name: str, first: str, second: str) -> None:
     from geobench.kb.backends.geostack.published_maps import along_track_report
 
     settings = experiment(name)
-    levels = [read_maps(name, run)["ssh"] for run in (first, second)]
+    levels = [to_the_shore(read_maps(name, run)["ssh"]) for run in (first, second)]
     for period, days in periods(settings).items():
         track = left_out(settings, days)
         before, after = (
