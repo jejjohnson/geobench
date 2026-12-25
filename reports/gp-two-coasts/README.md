@@ -8,7 +8,7 @@ What came out:
 
 - Settings of the graph: range 504 km, size 2.1 °C, noise 0.09 °C.
 - Under a large hidden cloud (400 km of coast, 300 km out), the coast is predicted with an error of 1.22 °C by water and 2.30 °C by the straight distance, better on all 20 nights.
-- Under a small strip (200 km of coast, 100 km out) the graph helps on the Pacific side (0.86 against 1.14 °C) and not in the Gulf (0.87 for both).
+- Under a small strip (200 km of coast, 100 km out) the graph helps on the Pacific side (0.86 against 1.13 °C) and not in the Gulf (0.87 for both).
 - Two separate maps of the straight distance are better than the graph at the coast (clouds 1.09 °C, on 19 of 20 nights; strips 0.78 against 0.86 °C) and worse in the open sea (0.58 against 0.49 °C), where the cut runs from the cape to the mainland. The graph cut at the same line, with a mean for each side, is as good as the graph in one piece (1.22 °C), so the difference is how the graph treats a coast: its nodes vary more there.
 - Patterns: 38 of them keep 95 % of the variance and are far too few (clouds 1.94 °C, strips 1.02 °C). 194 (99 %) come close (1.30 and 0.92 °C), and 1,101 of the 1,656 (99.9 %) are as good as all. What is cut away acts as noise, and the readings are so exact that even 1 % of the variance is larger than their noise.
 - One score takes 13 ms with the neighbours at 25 km and 0.76 s at 5 km. With 194 patterns it takes about half a millisecond at every spacing, after 0.6 s and 26 s for the patterns themselves.
