@@ -236,6 +236,8 @@ geobench = { path = ".", editable = true }
 sesmax-experiment = "*"
 sesmax-ocean = "*"
 argminax = "*"
+optimistix = "*"
+geotoolz-ops = "*"
 geotoolz-patcher = "*"
 xrtoolz-ops = "*"
 pipekit-ops = "*"

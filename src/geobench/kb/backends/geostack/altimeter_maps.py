@@ -148,6 +148,12 @@ def as_observations(passes: xr.Dataset, plane: Plane, std: float) -> PointObserv
     )
 
 
+def centers(axis: Sequence[float]) -> Float[np.ndarray, " cell"]:
+    """The centres of the cells along an axis, from its first, last and step."""
+    first, last, step = axis
+    return np.linspace(first, last, round((last - first) / step) + 1)
+
+
 class OptimalInterpolation(Operator):
     """Passes of altimeters in, daily maps of the sea level anomaly out.
 
@@ -207,10 +213,7 @@ class OptimalInterpolation(Operator):
         from sesmax_experiment.mapping import optimal_interpolation
 
         plane = self.plane()
-        lon, lat = (
-            np.linspace(first, last, round((last - first) / step) + 1)
-            for first, last, step in (self.lon, self.lat)
-        )
+        lon, lat = centers(self.lon), centers(self.lat)
         first, last = (np.datetime64(day, "D") for day in self.days)
         dates = np.arange(first, last + 1).astype("datetime64[ns]")
         east, north = np.meshgrid(lon, lat)

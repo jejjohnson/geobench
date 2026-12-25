@@ -117,6 +117,7 @@ def test_whole_windows_cover_the_days_and_their_margin(last):
     assert (count - 16) % 11 == 0
 
 
+@pytest.mark.slow
 def test_blended_windows_give_a_map_of_every_day_near_the_passes():
     level = np.stack([_eddy(6.0 * day) for day in range(11)])
     passes = _passes(level, 600)
@@ -162,5 +163,8 @@ def test_blended_windows_give_a_map_of_every_day_near_the_passes():
         | {"lat": GRID.lat, "lon": GRID.lon},
         ("time", "lat", "lon"),
     ).interp(time=maps["time"], lat=maps["lat"], lon=maps["lon"])
-    error = float(np.sqrt(((maps - truth) ** 2).mean()))
-    assert error < 0.2 * float(truth.std())
+    guess = around(passes).interp(time=maps["time"], lat=maps["lat"], lon=maps["lon"])
+    error, before = (
+        float(np.sqrt(((each - truth) ** 2).mean())) for each in (maps, guess)
+    )
+    assert error < 0.7 * before

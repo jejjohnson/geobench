@@ -186,11 +186,13 @@ def _assimilation(
         covered_days,
     )
 
+    first = settings["runs"][run["around"]]
+    for key in ("level", "average", "missions"):
+        if run.get(key) != first.get(key):
+            raise ValueError(f"a run and the one it is around need the same {key}")
     windows = run["windows"]
     wide = {**settings, "grid": run["wide"]}
-    around = method_of(
-        wide, settings["runs"][run["around"]], covered_days(days, **windows)
-    )
+    around = method_of(wide, first, covered_days(days, **windows))
     return ReducedOrderQG(
         around=around,
         topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),

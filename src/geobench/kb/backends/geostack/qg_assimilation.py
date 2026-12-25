@@ -22,6 +22,7 @@ from geobench.kb.backends.geostack.altimeter_maps import (
     Operator,
     OptimalInterpolation,
     as_observations,
+    centers,
 )
 from geobench.kb.backends.geostack.sea_level_qg import (
     DAY,
@@ -218,20 +219,33 @@ def solve_window(
     Returns:
         The maps, the first at the start of the window.
     """
+    import equinox as eqx
+    import jax.numpy as jnp
+    import optimistix as optx
     from argminax.solve import GaussNewtonCG
-    from sesmax_experiment.problem import LeastSquares, estimate
 
     solver = GaussNewtonCG(
         rtol=1e-3, atol=1e-3, max_cg_steps=cg_steps, cg_rtol=1e-3, cg_atol=1e-3
     )
-    # the solver counts the look at its start as a step
-    method = LeastSquares(solver, max_steps=steps + 1, posterior=False)
-    white = estimate(problem, method=method).white
-    _, start = problem.apply(white)
-    path = np.asarray(problem.run(white).sea_level)
-    return np.concatenate(
-        [np.asarray(start.sea_level)[None], path[blocks - 1 :: blocks]]
-    )
+
+    # What `estimate` does with `LeastSquares`, compiled as one function of the problem.
+    # `estimate` compiles each of its diagnostics again in every window, and what it
+    # compiles keeps the arrays of the window, 0.5 GB in the box of the Gulf Stream.
+    @eqx.filter_jit
+    def descend(problem: Problem) -> tuple[Array, Array]:
+        found = optx.least_squares(
+            lambda white, _: problem.residual(white),
+            solver,
+            jnp.zeros(problem.size),
+            # the solver counts the look at its start as a step
+            max_steps=steps + 1,
+            throw=False,
+        )
+        _, start = problem.apply(found.value)
+        return start.sea_level, problem.run(found.value).sea_level
+
+    start, path = (np.asarray(each) for each in descend(problem))
+    return np.concatenate([start[None], path[blocks - 1 :: blocks]])
 
 
 @dataclasses.dataclass(frozen=True)
@@ -264,12 +278,6 @@ class _Window:
                 **self.physics,
             )
             return solve_window(problem, **self.descent)
-
-
-def _fade(length: int, shared: int) -> Float[np.ndarray, " day"]:
-    """The weight of the days of a window: one, and a slope over what it shares."""
-    rise = np.arange(1, length + 1) / (shared + 1)
-    return np.minimum(1.0, np.minimum(rise, rise[::-1]))
 
 
 def covered_days(
@@ -368,6 +376,7 @@ class ReducedOrderQG(Operator):
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
 
     def _apply(self, passes: xr.Dataset) -> xr.DataArray:
+        from geoops.patch_ops import TriangularWindow
         from geopatcher import SpatialPatcher, spatial
         from geopatcher.fields import XarrayField
         from geopatcher.run import parallel_map
@@ -389,15 +398,14 @@ class ReducedOrderQG(Operator):
         # --- cut the days into windows, fit each, and blend them ---
         length = self.window + 1
         shape = (length, *maps.shape[1:])
-        fade = _fade(length, self.overlap)
         patcher = SpatialPatcher(
             geometry=spatial.geometry.Rectangular(size=shape),
             sampler=spatial.sampler.RegularStride(
                 step=(length - self.overlap, *shape[1:]), check_full_scan=True
             ),
-            window=spatial.window.Custom(
-                lambda _: np.broadcast_to(fade[:, None, None], shape)
-            ),
+            # a slope over the maps that two windows share. In space it changes nothing:
+            # each window is the whole box, with the same weights
+            window=TriangularWindow(width=self.overlap + 1),
             aggregation=spatial.aggregation.OverlapAdd(),
         )
         field = XarrayField(maps)
@@ -407,10 +415,7 @@ class ReducedOrderQG(Operator):
         patches = parallel_map(patcher, field, fit, n_workers=self.workers)
         merged = maps.copy(data=np.asarray(patcher.merge(patches, field.domain)))
 
-        lon, lat = (
-            np.arange(round((last - first) / step) + 1) * step + first
-            for first, last, step in (self.lon, self.lat)
-        )
+        lon, lat = centers(self.lon), centers(self.lat)
         cells = merged.sel(time=slice(*self.days)).interp(lat=lat, lon=lon)
         return cells - self.topography.interp(lat=lat, lon=lon)
 
