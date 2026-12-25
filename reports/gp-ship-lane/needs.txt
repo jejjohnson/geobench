@@ -1,0 +1,10 @@
+gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@gaussx-linalg-v0.11.2#subdirectory=packages/gaussx-sketch
+gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-linalg-v0.11.2#subdirectory=packages/gaussx-linalg
+jax==0.11.2
+lineax==0.1.1
+numpy==2.5.3
+scipy==1.18.1
+einx==0.4.3
+equinox==0.13.8
+jaxtyping==0.3.11
+matfree==0.6.3
