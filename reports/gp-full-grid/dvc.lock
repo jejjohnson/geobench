@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: fit.py
+      hash: md5
+      md5: 4b4f69caf3c456e5de2f762787dca1ab
+      size: 6367
+    - path: model.py
+      hash: md5
+      md5: e61a65c12b2b1abdabaf4a3caef52de8
+      size: 7783
+    outs:
+    - path: fits/alike.csv
+      hash: md5
+      md5: 54e9492ae4e4f5b077081a8e906813aa
+      size: 301
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3b096daf835a5958bde93e44f58ad56f
+      size: 253741
+    - path: fits/kernels.csv
+      hash: md5
+      md5: 9a934679e89b4600bad137069c6cad5f
+      size: 184
+    - path: fits/map.npz
+      hash: md5
+      md5: daf8eb0a159b7f2ef1fe095428f2881a
+      size: 591847
+    - path: fits/settings.json
+      hash: md5
+      md5: 67174bab22d0ada98117a0e2127ad6d4
+      size: 1868
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: draw.py
+      hash: md5
+      md5: 566f4bfb2ae87ab771f9a5c2603865ad
+      size: 4880
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3b096daf835a5958bde93e44f58ad56f
+      size: 253741
+    - path: fits/map.npz
+      hash: md5
+      md5: daf8eb0a159b7f2ef1fe095428f2881a
+      size: 591847
+    - path: grid.js
+      hash: md5
+      md5: 521731129c5518c55b23a70667e099c7
+      size: 19209
+    - path: model.py
+      hash: md5
+      md5: e61a65c12b2b1abdabaf4a3caef52de8
+      size: 7783
+    outs:
+    - path: html
+      hash: md5
+      md5: 22313d80f5bbea10c8fedd39100dd0c6.dir
+      size: 2272398
+      nfiles: 10
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: fits/settings.json
+      hash: md5
+      md5: 67174bab22d0ada98117a0e2127ad6d4
+      size: 1868
+    - path: model.py
+      hash: md5
+      md5: e61a65c12b2b1abdabaf4a3caef52de8
+      size: 7783
+    - path: timing.py
+      hash: md5
+      md5: 98522d9d48d15cdd91831554c0110ca4
+      size: 2229
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: 0ffc65d071e09a9bb52e625ba973b02b
+      size: 198
