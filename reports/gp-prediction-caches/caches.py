@@ -3,7 +3,17 @@
 import json
 
 import numpy as np
-from model import FIT_MONTH, HERE, cached_variance, covariance, kernel, lanczos, load, sea
+from model import (
+    FIT_MONTH,
+    HERE,
+    cached_variance,
+    covariance,
+    kernel,
+    lanczos,
+    load,
+    sea,
+)
+from months import per_float, without_floats
 from scipy.linalg import cho_factor, cho_solve, cholesky
 
 
@@ -64,21 +74,38 @@ def from_random_numbers(data, theta, places, factor, cross, exact):
     rng = np.random.default_rng(SEED)
     n, m, most = len(data["y"]), len(places), max(SOLVES)
     both = np.concatenate([places, data["where"]])
-    root = cholesky(kernel(both, both, theta) + 1e-8 * theta["size"] ** 2 * np.eye(m + n), lower=True)
+    root = cholesky(
+        kernel(both, both, theta) + 1e-8 * theta["size"] ** 2 * np.eye(m + n),
+        lower=True,
+    )
     explained = cross.T @ cho_solve(factor, cross)
     signs = rng.choice([-1.0, 1.0], (m, most))
     first = signs * (explained @ signs)
-    second = (cross.T @ cho_solve(factor, np.tril(factor[0]) @ rng.normal(size=(n, most)))) ** 2
+    second = (
+        cross.T @ cho_solve(factor, np.tril(factor[0]) @ rng.normal(size=(n, most)))
+    ) ** 2
     pretend = root @ rng.normal(size=(m + n, most))
     floats, index = np.unique(data["name"], return_inverse=True)
-    read = pretend[m:] + theta["own"] * rng.normal(size=(len(floats), most))[index] + theta["noise"] * rng.normal(size=(n, most))
+    read = (
+        pretend[m:]
+        + theta["own"] * rng.normal(size=(len(floats), most))[index]
+        + theta["noise"] * rng.normal(size=(n, most))
+    )
     third = (pretend[:m] - cross.T @ cho_solve(factor, read)) ** 2
     size, table = theta["size"] ** 2, {}
     out = dict(signs=[], draws=[], misses=[])
     for S in SOLVES:
-        new = dict(signs=size - first[:, :S].mean(1), draws=size - second[:, :S].mean(1), misses=third[:, :S].mean(1))
-        table[S] = {k: np.sqrt(np.mean((v - exact) ** 2)) for k, v in new.items()} | {f"{k}_negative": (v < 0).mean() for k, v in new.items()}
-        table[S]["misses_relative"] = np.sqrt(np.mean((np.sqrt(new["misses"] / exact) - 1) ** 2))
+        new = dict(
+            signs=size - first[:, :S].mean(1),
+            draws=size - second[:, :S].mean(1),
+            misses=third[:, :S].mean(1),
+        )
+        table[S] = {k: np.sqrt(np.mean((v - exact) ** 2)) for k, v in new.items()} | {
+            f"{k}_negative": (v < 0).mean() for k, v in new.items()
+        }
+        table[S]["misses_relative"] = np.sqrt(
+            np.mean((np.sqrt(new["misses"] / exact) - 1) ** 2)
+        )
         for k, v in new.items():
             out[k].append(v)
     return {k: np.array(v) for k, v in out.items()}, table
@@ -87,26 +114,29 @@ def from_random_numbers(data, theta, places, factor, cross, exact):
 def left_out(data, theta, inverse, v, K):
     """Every float with everything in, without the reading, and without all of its readings."""
     names, index = np.unique(data["name"], return_inverse=True)
-    rows = []
-    for i, name in enumerate(names):
-        S = np.flatnonzero(index == i)
-        C = np.linalg.inv(inverse[np.ix_(S, S)])
-        alone = np.diag(inverse)[S]
-        miss = (data["y"][S] - K[S] @ v).mean(), (v[S] / alone).mean(), (C @ v[S]).mean()
-        rows.append([name, len(S), data["lat"][S].mean(), data["lon"][S].mean(), *miss, np.sqrt(1 / alone).mean(), np.sqrt(C.mean() - theta["own"] ** 2)])
-    return np.array(rows)
+    alone = np.diag(inverse)
+    miss, var = without_floats(inverse, v, index, theta["own"])
+    each = data["y"] - K @ v, v / alone, np.sqrt(1 / alone)
+    everything, one, one_sd = (per_float(index, x) for x in each)
+    return np.stack([names, everything, one, one_sd, miss, np.sqrt(var)], axis=1)
 
 
 if __name__ == "__main__":
     theta = json.loads((HERE / "fits/settings.json").read_text())["offset"]["settings"]
     data, (places, _) = load(FIT_MONTH), sea()
-    A, K, cross = covariance(data, theta), kernel(data["where"], data["where"], theta), kernel(data["where"], places, theta)
+    A, K, cross = (
+        covariance(data, theta),
+        kernel(data["where"], data["where"], theta),
+        kernel(data["where"], places, theta),
+    )
     factor = cho_factor(A, lower=True)
     v, inverse = cho_solve(factor, data["y"]), cho_solve(factor, np.eye(len(A)))
     exact = theta["size"] ** 2 - (cross * (inverse @ cross)).sum(0)
     values = np.linalg.eigvalsh(A)
 
-    ready = preconditioner(A - theta["noise"] ** 2 * np.eye(len(A)), theta["noise"] ** 2, RANK)
+    ready = preconditioner(
+        A - theta["noise"] ** 2 * np.eye(len(A)), theta["noise"] ** 2, RANK
+    )
     over, love = from_lanczos(A, data["y"], cross, exact, theta, inverse)
     random, solves = from_random_numbers(data, theta, places, factor, cross, exact)
     out = dict(
@@ -116,4 +146,10 @@ if __name__ == "__main__":
         love=love, solves=solves,
     )  # fmt: skip
     (HERE / "fits/caches.json").write_text(json.dumps(out, indent=1, default=float))
-    np.savez_compressed(HERE / "fits/caches.npz", bar=np.sqrt(exact), over=over, floats=left_out(data, theta, inverse, v, K), **random)
+    np.savez_compressed(
+        HERE / "fits/caches.npz",
+        bar=np.sqrt(exact),
+        over=over,
+        floats=left_out(data, theta, inverse, v, K),
+        **random,
+    )

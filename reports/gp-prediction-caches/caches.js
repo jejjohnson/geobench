@@ -4,7 +4,6 @@ const LAND = bits(DATA.land), F = new Int16Array(bytes(DATA.floats).buffer), FLO
 const NX = 85, NY = 50, INDEX = (() => { const b = bits(DATA.sea), at_ = new Int32Array(NX * NY).fill(-1); let n = 0; for (let i = 0; i < NX * NY; i++) if (b(i)) at_[i] = n++; at_.n = n; return at_; })(), M = INDEX.n;
 const table = (s) => Float32Array.from(new Uint16Array(bytes(s).buffer), (v) => v / 500), SD = table(DATA.sd), OVER = table(DATA.over), STEPS = DATA.J;
 const mix = (a, b, u) => a.map((p, k) => p + clamp(u, 0, 1) * (b[k] - p)), css = (c) => `rgb(${c.map(Math.round)})`;
-const dark = () => document.documentElement.classList.contains("dark"), PAPER = () => (dark() ? [28, 25, 23] : [255, 255, 255]);
 const ramp = (stops) => (u) => { const v = clamp(u, 0, 1) * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(v)); return mix(stops[k], stops[k + 1], v - k); };
 const salty = ramp([[22, 48, 110], [42, 120, 170], [139, 190, 190], [240, 214, 150], [214, 108, 48]]), blur = ramp([[247, 243, 226], [178, 208, 196], [86, 154, 176], [44, 84, 140], [30, 28, 74]]);
 const change = (v) => mix(dark() ? [90, 86, 82] : [214, 210, 204], v > 0 ? [235, 84, 32] : [42, 120, 214], Math.abs(v) / 40);
@@ -13,7 +12,6 @@ function picture(x, y, w, h, nx, ny, colour) { const c = document.createElement(
 const chart = (W) => { const L = 30, w = W - L - 4, h = (w * 100) / 170; return { L, w, h, H: h + 28, X: (lon) => L + ((lon - 120) / 170) * w, Y: (lat) => 6 + ((60 - lat) / 100) * h, back: ([x, y]) => [60 - ((y - 6) / h) * 100, 120 + ((x - L) / w) * 170] }; };
 const land = (b) => picture(b.L, 6, b.w, b.h, 340, 200, (i, j) => (LAND(j * 340 + i) ? (dark() ? [70, 66, 62] : [205, 202, 196]) : null));
 const lines = (b) => `<rect x="${b.L}" y="6" width="${b.w}" height="${b.h}" fill="none" stroke="var(--rule)"/>` + [[150, "150° E"], [180, "180°"], [210, "150° W"], [240, "120° W"], [270, "90° W"]].map(([v, t]) => text(b.X(v), b.h + 22, t)).join("") + [-30, 0, 30].map((v) => text(b.L - 4, b.Y(v) + 4, `${Math.abs(v)}°`, "end")).join("");
-function legend(box, low, high, colour) { const row = make("div", box, "say"), b = document.createElement("span"), paint = () => (b.style.background = `linear-gradient(90deg, ${range(0, 8, 1).map((u) => css(colour(u / 8))).join(",")})`); Object.assign(b.style, { display: "inline-block", width: "9rem", height: "9px", margin: "0 0.5rem", border: "1px solid var(--rule)" }); row.append(low, b, high); paint(); new MutationObserver(paint).observe(document.documentElement, { attributeFilter: ["class"] }); return row; }
 const repaint = (p) => new MutationObserver(() => p.redraw()).observe(document.documentElement, { attributeFilter: ["class"] });
 const pressed = (box, words) => box.querySelectorAll("button[aria-pressed]").forEach((b) => b.setAttribute("aria-pressed", b.textContent === words));
 

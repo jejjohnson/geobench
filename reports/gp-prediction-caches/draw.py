@@ -1,7 +1,7 @@
 """Every figure of tutorial 8.3, as `html/<name>.html`, one figure a file, and `html/caches.mjs`, the module
 with every figure that pyrox's page loads (`docs/gp/figures/caches.mjs`). The small tools that draw a plot or a
 key, and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`), and a few
-more come from `../gp-many-functions/many.js`.
+more come from `../gp-many-functions/many.js` and `../gp-matheron-rule/matheron.js`.
 """
 
 import base64
@@ -13,8 +13,15 @@ import pandas as pd
 from model import FIT_MONTH, HERE
 
 
-INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("range", "spaced", "choose")  # of many.js
+INTRO, KUROSHIO, SAMOA = (
+    HERE.parent / "gp-four-forms",
+    HERE.parent / "gp-many-functions",
+    HERE.parent / "gp-matheron-rule",
+)
+BORROWED = {
+    KUROSHIO / "many.js": ("range", "spaced", "choose"),
+    SAMOA / "matheron.js": ("dark", "legend"),
+}
 FIGURES = {
     "data": "Salinity in the deep Pacific, and what was wrong with it",
     "cost": "What each way costs",
@@ -25,7 +32,14 @@ FIGURES = {
 }
 STEPS = (10, 40, 100, 200, 300, 400, 600, 1000)  # of the ones in `caches.py`
 LINE = 30  # the column of the map at 179° W
-EXAMPLES = (4902402, 3901291, 5903825, 5903805, 4903286, 4902368)  # four that drift, a good one and a false alarm
+EXAMPLES = (
+    4902402,
+    3901291,
+    5903825,
+    5903805,
+    4903286,
+    4902368,
+)  # four that drift, a good one and a false alarm
 WAYS = ("median of twenty", "without the float", "without suspicious floats")
 
 
@@ -34,7 +48,9 @@ def pack(values, kind="<i2"):
 
 
 def bits(mask):
-    return base64.b64encode(np.packbits(mask.ravel(), bitorder="little").tobytes()).decode()
+    return base64.b64encode(
+        np.packbits(mask.ravel(), bitorder="little").tobytes()
+    ).decode()
 
 
 def figure_data():
@@ -44,18 +60,44 @@ def figure_data():
     with np.load(HERE / "fits/caches.npz") as file:
         fit = dict(file)
     floats = pd.read_csv(HERE / "fits/floats.csv").query("month == @FIT_MONTH")
-    left = pd.DataFrame(fit["floats"][:, 4:], index=fit["floats"][:, 0].astype(int), columns=["all", "one", "float", "one_sd", "float_sd"])
+    left = pd.DataFrame(
+        fit["floats"][:, 1:],
+        index=fit["floats"][:, 0].astype(int),
+        columns=["all", "one", "one_sd", "float", "float_sd"],
+    )
 
     # -99.99: no correction yet, -99.98: the expert threw it away
-    drift = floats["drift"].clip(-90, 300).fillna(floats["useless"].map({True: -99.98, False: -99.99}))
+    drift = (
+        floats["drift"]
+        .clip(-90, 300)
+        .fillna(floats["useless"].map({True: -99.98, False: -99.99}))
+    )
     column = np.full(sea.shape, -1)
     column[sea] = np.arange(sea.sum())
     along = column[:, LINE]
     rows = along[along >= 0]
     judged = floats[floats["drift"].notna()]
-    scale = [judged["drift"], *(judged[f"{w} | {k}"] for k in ("miss", "score") for w in WAYS)]
+    scale = [
+        judged["drift"],
+        *(judged[f"{w} | {k}"] for k in ("miss", "score") for w in WAYS),
+    ]
     named = floats.set_index("name").join(left).loc[list(EXAMPLES)].reset_index()
-    six = named[["name", "readings", "lat", "lon", "all", "one", "one_sd", "float", "float_sd", "without suspicious floats | miss", "spread", "drift"]]
+    six = named[
+        [
+            "name",
+            "readings",
+            "lat",
+            "lon",
+            "all",
+            "one",
+            "one_sd",
+            "float",
+            "float_sd",
+            "without suspicious floats | miss",
+            "spread",
+            "drift",
+        ]
+    ]
     return dict(
         land=bits(land), sea=bits(sea), ids=floats["name"].tolist(),
         floats=pack(np.stack([100 * floats["lat"], 100 * floats["lon"], floats["sent"] - 34_000, 100 * drift], axis=1)),
@@ -76,21 +118,46 @@ def source():
     colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
     tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
     tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    many = (KUROSHIO / "many.js").read_text(encoding="utf-8")
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", many, re.M)[0] for name in BORROWED)
+    borrowed = "\n".join(
+        re.search(
+            rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M
+        )[0]
+        for file, names in BORROWED.items()
+        for name in names
+    )
     top = "// The figures of 'gp_caches.md': written by geobench's reports/gp-prediction-caches/draw.py.\n"
     mine = (HERE / "caches.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
+    return "\n".join(
+        [
+            top + "const DATA = JSON.parse(`__DATA__`);",
+            colours,
+            tools,
+            borrowed,
+            mine,
+            intro[intro.index("export default") :],
+        ]
+    )
 
 
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
+    shell = re.search(
+        r'^PAGE = """(.*?)"""$',
+        (INTRO / "draw.py").read_text(encoding="utf-8"),
+        re.S | re.M,
+    )[1]
+    module = source().replace(
+        "__DATA__", json.dumps(figure_data(), separators=(",", ":"))
+    )
     style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
     folder = HERE / "html"
     folder.mkdir(exist_ok=True)
     (folder / "caches.mjs").write_text(module, encoding="utf-8")
     for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
+        page = shell.format(
+            title=title,
+            css=style,
+            script=module.replace("export default", "const figures ="),
+            model=json.dumps([["figure", name], ["alt", title]]),
+        )
         (folder / f"{name}.html").write_text(page, encoding="utf-8")
     print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})

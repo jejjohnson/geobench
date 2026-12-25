@@ -1,4 +1,7 @@
-"""Seconds on one core for error bars at every quarter degree of the map, from the factor, the Lanczos steps and the misses."""
+"""Seconds on one core for error bars at every quarter degree of the map, from the factor, the Lanczos steps and the misses.
+
+For the misses this is a lower bound: the pretend oceans on the map are not drawn here, since their cost depends on how.
+"""
 
 import json
 from time import perf_counter
@@ -46,21 +49,38 @@ if __name__ == "__main__":
 
     W, lanczos_once = clock(lanczos_cache)
     pretend = L @ rng.normal(size=(len(A), MISSES))
-    (V, steps), misses_once = clock(lambda: solve_all(A, pretend, preconditioner(A - theta["noise"] ** 2 * np.eye(len(A)), theta["noise"] ** 2, RANK)))
+    (V, steps), misses_once = clock(
+        lambda: solve_all(
+            A,
+            pretend,
+            preconditioner(
+                A - theta["noise"] ** 2 * np.eye(len(A)), theta["noise"] ** 2, RANK
+            ),
+        )
+    )
     v = cho_solve((L, True), data["y"])
 
-    total = dict.fromkeys(("covariances", "best guess", "factor", "lanczos", "misses"), 0.0)
+    total = dict.fromkeys(
+        ("covariances", "best guess", "factor", "lanczos", "misses"), 0.0
+    )
     for part in parts:
         cross, seconds = clock(lambda part=part: kernel(data["where"], part, theta))
         total["covariances"] += seconds
         ways = {
             "best guess": lambda cross=cross: cross.T @ v,
-            "factor": lambda cross=cross: size - (solve_triangular(L, cross, lower=True) ** 2).sum(0),
+            "factor": lambda cross=cross: (
+                size - (solve_triangular(L, cross, lower=True) ** 2).sum(0)
+            ),
             "lanczos": lambda cross=cross: size - ((W.T @ cross) ** 2).sum(0),
             "misses": lambda cross=cross: cross.T @ V,
         }
         for way, f in ways.items():
             total[way] += clock(f)[1]
-    out = dict(places=len(places), once=dict(factor=factor_once, lanczos=lanczos_once, misses=misses_once), cg_steps=steps, every_place=total)
+    out = dict(
+        places=len(places),
+        once=dict(factor=factor_once, lanczos=lanczos_once, misses=misses_once),
+        cg_steps=steps,
+        every_place=total,
+    )
     (HERE / "fits/times.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

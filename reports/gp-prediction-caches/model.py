@@ -2,7 +2,7 @@
 
     y = f(X) + b[float] + ε,   f ~ GP(0, Matérn-3/2),   b ~ N(0, own²),   ε ~ N(0, noise²)
 
-The page uses `own = 0`. An offset per float is the model it is compared with.
+Without `own` in the settings there are no offsets, which is the model that the page's one is compared with.
 """
 
 from pathlib import Path
@@ -17,13 +17,17 @@ FIT_MONTH = 202001
 NAMES = ("size", "reach", "noise", "own")
 # where the search starts, and how far it may go
 START = dict(size=40.0, reach=1000.0, noise=12.0, own=8.0)
-BOUNDS = dict(size=(5.0, 200.0), reach=(100.0, 10_000.0), noise=(0.5, 50.0), own=(0.5, 50.0))
+BOUNDS = dict(
+    size=(5.0, 200.0), reach=(100.0, 10_000.0), noise=(0.5, 50.0), own=(0.5, 50.0)
+)
 
 
 def on_sphere(lat, lon):
     """Degrees north and east to a point on the sphere, km, (n, 3)."""
     lat, lon = np.radians(lat), np.radians(lon)
-    return 6371.0 * np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=-1)
+    return 6371.0 * np.stack(
+        [np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=-1
+    )
 
 
 def load(month):
@@ -39,7 +43,9 @@ def load(month):
 
 def distance(a, b):
     """Straight through the Earth, km."""
-    return np.sqrt(np.maximum(0.0, (a**2).sum(1)[:, None] + (b**2).sum(1) - 2 * a @ b.T))
+    return np.sqrt(
+        np.maximum(0.0, (a**2).sum(1)[:, None] + (b**2).sum(1) - 2 * a @ b.T)
+    )
 
 
 def kernel(a, b, theta):
@@ -71,7 +77,11 @@ def score(data, theta):
     v = cho_solve(factor, y)
     value = -0.5 * (y @ v + n * np.log(2 * np.pi)) - np.log(np.diag(factor[0])).sum()
     inside = np.outer(v, v) - cho_solve(factor, np.eye(n))
-    slope = [np.vdot(inside, K), 0.5 * np.vdot(inside, smooth * q**2), theta["noise"] ** 2 * np.trace(inside)]
+    slope = [
+        np.vdot(inside, K),
+        0.5 * np.vdot(inside, smooth * q**2),
+        theta["noise"] ** 2 * np.trace(inside),
+    ]
     if "own" in theta:
         slope.append(theta["own"] ** 2 * inside[same].sum())
     return value, np.array(slope)
@@ -86,8 +96,19 @@ def fit(data, own=False):
         return -value, -slope
 
     start = np.log([START[n] for n in names])
-    found = minimize(loss, start, jac=True, method="L-BFGS-B", bounds=[np.log(BOUNDS[n]) for n in names], options=dict(ftol=1e-10, gtol=1e-2))
-    return {n: float(v) for n, v in zip(names, np.exp(found.x), strict=True)}, float(-found.fun), int(found.nfev)
+    found = minimize(
+        loss,
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[np.log(BOUNDS[n]) for n in names],
+        options=dict(ftol=1e-10, gtol=1e-2),
+    )
+    return (
+        {n: float(v) for n, v in zip(names, np.exp(found.x), strict=True)},
+        float(-found.fun),
+        int(found.nfev),
+    )
 
 
 def lanczos(A, start, steps):
@@ -118,7 +139,11 @@ def sea(name="coarse"):
     with np.load(HERE / "data/sea.npz") as file:
         mask = file[name]
     step = 100 / mask.shape[0]
-    lat, lon = np.meshgrid(np.arange(-40 + step / 2, 60, step), np.arange(120 + step / 2, 290, step), indexing="ij")
+    lat, lon = np.meshgrid(
+        np.arange(-40 + step / 2, 60, step),
+        np.arange(120 + step / 2, 290, step),
+        indexing="ij",
+    )
     return on_sphere(lat[mask], lon[mask]), mask
 
 

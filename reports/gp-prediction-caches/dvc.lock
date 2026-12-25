@@ -13,20 +13,20 @@ stages:
       size: 625
     - path: model.py
       hash: md5
-      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
-      size: 5000
+      md5: 65db8adc5442ae55f48b89b31ed996a5
+      size: 5214
     outs:
     - path: fits/settings.json
       hash: md5
       md5: 5a7a7bd092de1e73aacdbf5c42a99536
       size: 382
   caches:
-    cmd: python caches.py
+    cmd: env OPENBLAS_NUM_THREADS=4 python caches.py
     deps:
     - path: caches.py
       hash: md5
-      md5: 97d861bab39dc75d98d31de5f8f9bf2c
-      size: 6118
+      md5: e0922ffb6a690a056631da902519a9fb
+      size: 6309
     - path: data
       hash: md5
       md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
@@ -38,8 +38,12 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
-      size: 5000
+      md5: 65db8adc5442ae55f48b89b31ed996a5
+      size: 5214
+    - path: months.py
+      hash: md5
+      md5: be02793fb591393beb862bbb1d735bf6
+      size: 11140
     outs:
     - path: fits/caches.json
       hash: md5
@@ -47,15 +51,15 @@ stages:
       size: 3902
     - path: fits/caches.npz
       hash: md5
-      md5: 330ceea7ec394586523febe1cf243b12
-      size: 701738
+      md5: 1dd448483538d6fde0a23da538c4069e
+      size: 682019
   times:
     cmd: env OPENBLAS_NUM_THREADS=1 python times.py
     deps:
     - path: caches.py
       hash: md5
-      md5: 97d861bab39dc75d98d31de5f8f9bf2c
-      size: 6118
+      md5: e0922ffb6a690a056631da902519a9fb
+      size: 6309
     - path: data
       hash: md5
       md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
@@ -67,17 +71,21 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
-      size: 5000
+      md5: 65db8adc5442ae55f48b89b31ed996a5
+      size: 5214
+    - path: months.py
+      hash: md5
+      md5: be02793fb591393beb862bbb1d735bf6
+      size: 11140
     - path: times.py
       hash: md5
-      md5: df61b66ff92b93b8f50237943e513b2d
-      size: 2759
+      md5: db64de4c9fb40a41956960492c4e748f
+      size: 3058
     outs:
     - path: fits/times.json
       hash: md5
-      md5: 70f611a06bb665859087a50ebd710d34
-      size: 333
+      md5: 0323aa22076ce417116b0f0e85067740
+      size: 336
   months:
     cmd: env OPENBLAS_NUM_THREADS=2 python months.py
     deps:
@@ -91,12 +99,12 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
-      size: 5000
+      md5: 65db8adc5442ae55f48b89b31ed996a5
+      size: 5214
     - path: months.py
       hash: md5
-      md5: 06883cf111b21121c23c7256632ca593
-      size: 8483
+      md5: be02793fb591393beb862bbb1d735bf6
+      size: 11140
     outs:
     - path: fits/floats.csv
       hash: md5
@@ -104,8 +112,8 @@ stages:
       size: 2690513
     - path: fits/months.json
       hash: md5
-      md5: c388a6affe0ece9c603bbc399181b4cf
-      size: 35144
+      md5: 0f2f08129b2c4915803fb8c129db3e1d
+      size: 35608
   draw:
     cmd: python draw.py
     deps:
@@ -125,10 +133,14 @@ stages:
       hash: md5
       md5: 5c7e8658740d14d25d0fe0312801bab7
       size: 30780
+    - path: ../gp-matheron-rule/matheron.js
+      hash: md5
+      md5: ce82e7ccabdeb1147e2f1d60c792b489
+      size: 29022
     - path: caches.js
       hash: md5
-      md5: b2c678fec841a57491dcf09b7b966218
-      size: 17389
+      md5: 0de459c10ae0d67b3cd2680e0f2f557d
+      size: 16742
     - path: data
       hash: md5
       md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
@@ -136,27 +148,27 @@ stages:
       nfiles: 2
     - path: draw.py
       hash: md5
-      md5: ac89fc817f5dcaf9cef8c407521bf2f9
-      size: 5334
+      md5: 168eabca43450f1a2c9fcee5d114f6ea
+      size: 6044
     - path: fits/caches.json
       hash: md5
       md5: 5f71f2afbdb96a3a0bf4c12dca6d1c6d
       size: 3902
     - path: fits/caches.npz
       hash: md5
-      md5: 330ceea7ec394586523febe1cf243b12
-      size: 701738
+      md5: 1dd448483538d6fde0a23da538c4069e
+      size: 682019
     - path: fits/floats.csv
       hash: md5
       md5: f7941df64fbdbe92ace2071394babbf9
       size: 2690513
     - path: model.py
       hash: md5
-      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
-      size: 5000
+      md5: 65db8adc5442ae55f48b89b31ed996a5
+      size: 5214
     outs:
     - path: html
       hash: md5
-      md5: fd5f68190fe4c00a052e6045890e6d76.dir
+      md5: 1d7e2f164bdf8154d7f349f07f77171e.dir
       size: 1148674
       nfiles: 7
