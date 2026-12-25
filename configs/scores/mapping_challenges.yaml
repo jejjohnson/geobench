@@ -32,10 +32,12 @@ benchmarks:
     # against CryoSat-2, which no map may use, https://doi.org/10.24400/527896/a01-2021.005
     against: track
     record: mapping_challenge_2021a
-    box: {lon: [295.0, 305.0], lat: [33.0, 43.0]}
+    # the mapped box, 295 to 305° E and 33 to 43° N, less the 0.25° that the challenge
+    # leaves out at each edge so that every method is scored on the same points
+    box: {lon: [295.25, 304.75], lat: [33.25, 42.75]}
     days: ["2017-01-01", "2017-12-31"]
     # the sea level of a pass is a sum of the file's variables   [m]
-    reference: {files: dt_global_c2_phy_l3_20161201-20180131_285-315_23-53.nc, ssh: {sla_unfiltered: 1, mdt: 1, lwe: -1}}
+    reference: {files: dt_gulfstream_c2_phy_l3_20161201-20180131_285-315_23-53.nc, ssh: {sla_unfiltered: 1, mdt: 1, lwe: -1}}
 
 # The published rows. Wavelengths are in degrees in 2020a and in km in 2021a, periods in days.
 maps:

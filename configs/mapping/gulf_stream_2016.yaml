@@ -1,0 +1,171 @@
+# The tuning of the 2017 maps: real tracks of 2016 in the same box, from Copernicus
+# Marine (SEALEVEL_GLO_PHY_L3_MY_008_062, version 202411). The scales are fitted on four
+# windows by the evidence, without a true map, and each change is judged on SARAL/AltiKa,
+# which neither the fit nor the maps see. CryoSat-2 and 2017 are not used.
+#
+# SARAL is left out because it drifts between orbits, as CryoSat-2 nearly does. Jason-3
+# repeats one every 10 days, and says nothing of the water between its tracks.
+
+record: tracks_2016
+box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
+grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
+passes: dt_gulfstream_{mission}_2016.nc
+missions: [j2, j2n, j3, s3a, h2ag]
+topography: {file: OSE_ssh_mapping_convlstm_ssh.nc, level: {ssh: 1, sla: -1}}
+
+# summer with three satellites, and autumn with four, on the orbits of 2017
+windows:
+  summer: ["2016-06-01", "2016-07-15"]
+  autumn: ["2016-10-25", "2016-12-08"]
+
+score:
+  mission: alg
+  box: {lon: [295.25, 304.75], lat: [33.25, 42.75]}
+  level: {sla_unfiltered: 1, mdt: 1, lwe: -1}
+
+fit:
+  windows:
+    - ["2016-05-05", "2016-06-03"]
+    - ["2016-06-28", "2016-07-27"]
+    - ["2016-10-20", "2016-11-18"]
+    - ["2016-12-02", "2016-12-31"]
+  # one averaged point in two, so that a window has some 2,000
+  every: 2
+  # the prior of the logarithm of a scale, around its start
+  spread: 0.7
+  # and of a drift, in km/day
+  drift_spread: 3.0
+  max_steps: 100
+
+runs:
+  # the challenge's settings, as in gulf_stream_2017.yaml
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 61.959}]
+    noise: 0.05
+    reach: 14.0
+
+  # from here on, what `fit` found from the start of the same name
+  one_scale:
+    level: *level
+    average: 5
+    scales: [{std: 0.212015, days: 6.78888, north: 70.1307, east: 74.6771}]
+    noise: 0.0370654
+    reach: 21.0
+  two_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.19634, days: 6.4934, north: 67.655, east: 71.723}
+      - {std: 0.10304, days: 102.18, north: 1331.7, east: 1256.6}
+    noise: 0.035689
+    reach: 21.0
+  three_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.19639, days: 6.5182, north: 67.633, east: 71.714}
+      - {std: 0.10301, days: 102.12, north: 1330.5, east: 1250.4}
+    drift: [[-0.055422, -0.48342], [0.19664, 0.34147]]
+    noise: 0.03572
+    reach: 21.0
+  # stopped at 100 steps before it converged; `jet` without drift is likelier by 122
+  jet_drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.3435, days: 3.2913, north: 41.788, east: 39.674}
+      - {std: 1.1322, days: 11.412, north: 87.694, east: 95.589}
+    drift: [[0.24959, -0.92094], [-0.49027, -1.5547]]
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.018409
+    reach: 21.0
+  jet:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.89242, days: 8.4217, north: 74.539, east: 78.767}
+      - {std: 0.24845, days: 2.4679, north: 34.804, east: 32.4}
+      - {std: 1.0518, days: 132.58, north: 429.15, east: 1719.9}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.017254
+    reach: 21.0
+  # `three_scales` on points 20 km apart instead of 35 km, with the noise of an average of
+  # three points for five, 0.021455 √(5/3); not fitted again
+  fine:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.027698
+    reach: 14.0
+
+# What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
+# standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to
+# the west, and a slow, broad part.
+starts:
+  one_scale:
+    level: *level
+    average: 5
+    scales: [{std: 0.2, days: 20, north: 77, east: 85}]
+    noise: 0.03
+    reach: 21.0
+  two_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.17, days: 20, north: 77, east: 85}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    noise: 0.03
+    reach: 21.0
+  three_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.13, days: 36, north: 78, east: 94}
+      - {std: 0.13, days: 8, north: 77, east: 72}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    noise: 0.03
+    reach: 21.0
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.17, days: 20, north: 77, east: 85}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    drift: [[-0.2, -3.6], [0.0, 0.0]]
+    noise: 0.03
+    reach: 21.0
+  # relative to the amplitude, which is GLORYS's standard deviation by place
+  jet:
+    level: *level
+    average: 5
+    scales:
+      - {std: 1.1, days: 11, north: 88, east: 96}
+      - {std: 0.34, days: 3.3, north: 42, east: 40}
+      - {std: 0.44, days: 76, north: 500, east: 1000}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.018
+    reach: 21.0
+  jet_drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.85, days: 20, north: 77, east: 85}
+      - {std: 0.44, days: 76, north: 500, east: 1000}
+    drift: [[-0.2, -3.6], [0.0, 0.0]]
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.03
+    reach: 21.0
