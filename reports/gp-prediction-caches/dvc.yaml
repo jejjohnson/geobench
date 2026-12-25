@@ -1,0 +1,59 @@
+# The figures of the page on prediction caches: `pixi run dvc repro reports/gp-prediction-caches/dvc.yaml`
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=2 python fit.py
+    deps:
+      - data/argo.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  months:
+    cmd: env OPENBLAS_NUM_THREADS=2 python months.py
+    deps:
+      - data/argo.npz
+      - fits/settings.json
+      - model.py
+      - months.py
+    outs:
+      - fits/floats.csv
+      - fits/months.json
+  caches:
+    cmd: env OPENBLAS_NUM_THREADS=4 python caches.py
+    deps:
+      - caches.py
+      - data
+      - fits/settings.json
+      - model.py
+      - months.py
+    outs:
+      - fits/caches.json
+      - fits/caches.npz
+  times:  # on one core
+    cmd: env OPENBLAS_NUM_THREADS=1 python times.py
+    deps:
+      - caches.py
+      - data
+      - fits/settings.json
+      - model.py
+      - months.py
+      - times.py
+    outs:
+      - fits/times.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-matheron-rule/matheron.js
+      - caches.js
+      - data
+      - draw.py
+      - fits/caches.json
+      - fits/caches.npz
+      - fits/floats.csv
+      - model.py
+    outs:
+      - html

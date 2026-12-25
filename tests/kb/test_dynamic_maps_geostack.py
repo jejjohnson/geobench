@@ -268,3 +268,18 @@ def test_a_daily_fit_asks_for_the_days_of_its_points():
     )
     with pytest.raises(ValueError, match="must cover 3 days"):
         method(passes)
+
+
+def test_a_coast_takes_nothing_from_a_sine():
+    # in water at rest, without beta, QG moves nothing
+    maps = np.zeros((2, *EAST.shape))
+    modes = sines(GRID, 150.0)
+    land = NORTH > 100.0
+    still = {"wave_speed": 2.7, "beta": False, "substeps": 1}
+    sea = sea_level_qg(GRID, maps, **still)
+    coast = sea_level_qg(GRID, maps, land=land, **still)
+    np.testing.assert_allclose(
+        day_blocks(coast, modes, 1, without_land=sea), day_blocks(sea, modes, 1)
+    )
+    with pytest.raises(ValueError, match="without it"):
+        day_blocks(coast, modes, 1)

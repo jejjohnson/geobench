@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import xarray as xr
-from jaxtyping import Float
+from jaxtyping import Bool, Float
 
 from geobench.kb.backends.geostack.altimeter_maps import (
     Operator,
@@ -120,6 +120,7 @@ def window_problem(
     beta: bool,
     substeps: int,
     blocks: int = 4,
+    land: Bool[np.ndarray, "y x"] | None = None,
 ) -> Problem:
     """The 4D-Var of one window.
 
@@ -141,6 +142,7 @@ def window_problem(
         beta: Whether f varies with latitude.
         substeps: The steps of the model in a block.
         blocks: The blocks of a day. The flux changes from one to the next.
+        land: True at the nodes on land; `None` is open water.
 
     Returns:
         The problem, whose clock is in seconds.
@@ -154,7 +156,7 @@ def window_problem(
     count = blocks * (len(maps) - 1)
     step = DAY / blocks
     model = sea_level_qg(
-        grid, maps, wave_speed=wave_speed, beta=beta, substeps=substeps
+        grid, maps, wave_speed=wave_speed, beta=beta, substeps=substeps, land=land
     )
     packets = wave_packet_forcing(
         model.domain,
@@ -323,6 +325,8 @@ class ReducedOrderQG(Operator):
         cg_steps: The steps of conjugate gradients in each.
         workers: How many windows run at once. Each takes 3 to 4 GB in the box of the
             Gulf Stream.
+        land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
+            water. The maps have values there too, which mean nothing.
         double: Whether to compute in 64 bits.
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
@@ -348,10 +352,11 @@ class ReducedOrderQG(Operator):
         days: Sequence[str],
         lon: Sequence[float],
         lat: Sequence[float],
+        land: xr.DataArray | None = None,
         workers: int = 1,
         double: bool = False,
     ) -> None:
-        self.around, self.topography = around, topography
+        self.around, self.topography, self.land = around, topography, land
         self.prior = PacketPrior(**prior)
         self.physics = {
             "noise": noise,
@@ -399,9 +404,9 @@ class ReducedOrderQG(Operator):
             aggregation=spatial.aggregation.OverlapAdd(),
         )
         field = XarrayField(maps)
-        fit = _Window(
-            grid, absolute, self.prior, self.physics, self.descent, self.double
-        )
+        land = None if self.land is None else grid.land(self.land)
+        physics = {**self.physics, "land": land}
+        fit = _Window(grid, absolute, self.prior, physics, self.descent, self.double)
         patches = parallel_map(patcher, field, fit, n_workers=self.workers)
         merged = maps.copy(data=np.asarray(patcher.merge(patches, field.domain)))
 
@@ -410,7 +415,7 @@ class ReducedOrderQG(Operator):
         return cells - self.topography.interp(lat=lat, lon=lon)
 
     def get_config(self) -> dict[str, Any]:
-        """What the maps are identified by, but for the values of the topography."""
+        """What the maps are identified by, but for the topography and the land."""
         return {
             "around": self.around.get_config(),
             "prior": dataclasses.asdict(self.prior),
