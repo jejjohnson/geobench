@@ -1,11 +1,9 @@
 // ---- the Tasman Sea (real readings and real buoys)
-const SEA = new Int16Array(Uint8Array.from(atob(DATA.tracks), (c) => c.charCodeAt(0)).buffer), LOST = "6801911", NEAR = ["5501714", "5501719"];
+const SEA = unpack(DATA.tracks, Int16Array), LOST = "6801911", NEAR = ["5501714", "5501719"];
 const km = (v) => `${count(v)} km`, once = (make_) => { let v; return () => (v ??= make_()); };
 const dice = (seed) => { let a = seed, spare = null; const u = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; const z = () => { if (spare !== null) { const v = spare; spare = null; return v; } const r = Math.sqrt(-2 * Math.log(1 - u())), p = 2 * Math.PI * u(); spare = r * Math.sin(p); return r * Math.cos(p); }; z.flat = u; return z; };
-const mix = (a, b, u) => a.map((p, k) => p + clamp(u, 0, 1) * (b[k] - p)), dark = () => document.documentElement.classList.contains("dark");
+const dark = () => document.documentElement.classList.contains("dark");
 const PAPER = () => (dark() ? [58, 56, 54] : [240, 239, 234]), tint = (v, top = 50) => mix(PAPER(), v < 0 ? [42, 110, 200] : [214, 88, 40], Math.abs(v) / top);
-function legend(box, low, high, colour) { const row = make("div", box, "say"), b = document.createElement("span"), paint = () => (b.style.background = `linear-gradient(90deg, ${range(0, 8, 1).map((u) => css(colour(u / 8))).join(",")})`); Object.assign(b.style, { display: "inline-block", width: "9rem", height: "9px", margin: "0 0.5rem", border: "1px solid var(--rule)" }); row.append(low, b, high); paint(); new MutationObserver(paint).observe(document.documentElement, { attributeFilter: ["class"] }); return row; }
-const repaint = (p) => new MutationObserver(() => p.redraw()).observe(document.documentElement, { attributeFilter: ["class"] });
 const chart = (W) => { const L = 40, w = Math.min(W - L - 6, 540), h = (w * 12) / (15 * Math.cos((34 * Math.PI) / 180)); return { L, w, h, H: h + 32, X: (lon) => L + ((lon - 150) / 15) * w, Y: (lat) => 6 + ((-28 - lat) / 12) * h }; };
 const clipId = once(() => "c" + Math.random().toString(36).slice(2)), clipped = (x, y, w, h, s, id = clipId() + Math.round(w)) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${s}</g>`;
 function sea(b, inside) {
@@ -29,7 +27,7 @@ function data(box, alt) {
   const go = choose(box, [["known", "What we know"], ["lost", "Where it really went"], ["three", "And its two neighbours"], ["all", "All 17 buoys"]], "known", (q) => { k = q; draw(); });
   legend(box, "50 cm lower than the mean", "50 cm higher", (u) => tint(100 * u - 50)); key(box, [["ink", "last message", "dot"], ["f1", "our buoy"], ["f3", "neighbour"], ["f2", "neighbour"]]); const out = make("div", box, "say"); out.style.minHeight = "4.2em";
   const draw = () => { p.redraw(); if (k === "known") return say(out, "The readings of seven satellites in the five days around this one. The circle is the last message of the buoy. Move the slider, and see how the satellites come back to the same place."); const me = upTo(LOST, day), them = NEAR.map((id) => upTo(id, day)); say(out, "Our buoy is ", [km(away(me, DATA.buoys[LOST][0]))], " from its last message.", ...(k === "lost" ? [] : [" Its two neighbours are ", [km(away(me, them[0]))], " and ", [km(away(me, them[1]))], " away from it."])); };
-  days.input.oninput = () => { days.put(); day = days.value; draw(); }; repaint(p); go();
+  days.input.oninput = () => { days.put(); day = days.value; draw(); }; themed(p.redraw); go();
 }
 
 // ---- a pretend sea, 600 km wide and frozen in time, with the settings of the page: everything below is exact for it
@@ -37,8 +35,6 @@ const { size: SIZE, reach: REACH, noise: NOISE } = DATA.settings, BOX = 600, TO_
 const kern = (d2) => { const a = Math.sqrt(5 * d2) / REACH; return SIZE * SIZE * (1 + a + (a * a) / 3) * Math.exp(-a); }, slopeOf = (d2) => { const a = Math.sqrt(5 * d2) / REACH; return ((-SIZE * SIZE * 5) / (3 * REACH * REACH)) * (1 + a) * Math.exp(-a); };   // k and k'(d)/d
 function wavesOf(seed, F) { const z = dice(seed), out = []; for (let j = 0; j < F; j++) { const c = Math.sqrt(5 / (z() ** 2 + z() ** 2 + z() ** 2 + z() ** 2 + z() ** 2)) / REACH; out.push([z() * c, z() * c, 2 * Math.PI * z.flat(), z() * SIZE * Math.sqrt(2 / F)]); } return out; }
 const waveHeight = (w, x, y) => { let s = 0; for (const [a, b, c, g] of w) s += g * Math.cos(a * x + b * y + c); return s; };
-function cholesky(A, n) { for (let j = 0; j < n; j++) { for (let k = 0; k < j; k++) { const g = A[j * n + k]; for (let i = j; i < n; i++) A[i * n + j] -= g * A[i * n + k]; } const d = Math.sqrt(A[j * n + j]); for (let i = j; i < n; i++) A[i * n + j] /= d; } return A; }
-function solve(L, n, b) { const x = Float64Array.from(b); for (let i = 0; i < n; i++) { let v = x[i]; for (let k = 0; k < i; k++) v -= L[i * n + k] * x[k]; x[i] = v / L[i * n + i]; } for (let i = n - 1; i >= 0; i--) { x[i] /= L[i * n + i]; const v = x[i]; for (let k = 0; k < i; k++) x[k] -= L[i * n + k] * v; } return x; }
 const TRUTH = once(() => wavesOf(77, 1500)), PLACES = once(() => { const out = []; for (const [c, tilt] of [[-60, 0.45], [150, 0.45], [360, 0.45], [570, 0.45], [40, -0.45], [260, -0.45], [470, -0.45], [680, -0.45]]) for (let y = 10; y < BOX; y += 25) { const x = c + tilt * y * 0.6; if (x > 0 && x < BOX) out.push([x, y]); } return out; });
 const PRACTICE = once(() => {
   const P = PLACES(), n = P.length, A = new Float64Array(n * n), z = dice(5); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) A[i * n + j] = kern((P[i][0] - P[j][0]) ** 2 + (P[i][1] - P[j][1]) ** 2) + (i === j ? NOISE * NOISE : 0);
@@ -67,7 +63,7 @@ function routes(box, alt) {
   legend(box, "50 cm lower", "50 cm higher", (u) => tint(100 * u - 50)); key(box, [["f4", "20 days on the best map"], ["f1", "20 days on a possible sea"], ["ink", "what really happened"]]); const out = make("div", box, "say"); out.style.minHeight = "5.6em";
   const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
   const draw = () => { p.redraw(); const e = best.at(-1), ends = ways.map((r) => r.at(-1)), mid = [mean(ends.map((q) => q[0])), mean(ends.map((q) => q[1]))]; say(out, "Over the whole map, the typical current is ", [`${count(PACE()[0])} km a day`], " on the best map and ", [`${count(PACE()[1])} km a day`], " on the possible seas. From this start, the thirty buoys end typically ", [km(Math.sqrt(mean(ends.map((q) => gap(q, mid) ** 2))))], " from the middle of their cloud.", ...(truth ? [" The real one ends ", [km(gap(real.at(-1), e))], " from the end on the best map."] : []), " Tap the map to start somewhere else."); };
-  p.svg.style.cursor = "crosshair"; p.svg.addEventListener("click", (e) => { const L = 34, w = Math.min(p.svg.clientWidth - L - 6, 470), [x, y] = at(p.svg, e), q = [((x - L) / w) * BOX, (1 - (y - 6) / w) * BOX]; if (q.some((v) => v < 0 || v > BOX)) return; from = q; start(); draw(); }); repaint(p); start(); go();
+  p.svg.style.cursor = "crosshair"; p.svg.addEventListener("click", (e) => { const L = 34, w = Math.min(p.svg.clientWidth - L - 6, 470), [x, y] = at(p.svg, e), q = [((x - L) / w) * BOX, (1 - (y - 6) / w) * BOX]; if (q.some((v) => v < 0 || v > BOX)) return; from = q; start(); draw(); }); themed(p.redraw); start(); go();
 }
 
 // ---- a random sea made of waves (exact)
@@ -89,7 +85,7 @@ function solves(box, alt) {
 }
 
 // ---- the cloud of the lost buoy (from buoys.py): 500 places a day, for the slope alone and with the rest
-const MANY = 500, CLOUD = once(() => ({ slope: ints(DATA.slope), rest: ints(DATA.rest) })), ints = (s) => new Int16Array(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer);
+const MANY = 500, CLOUD = once(() => ({ slope: unpack(DATA.slope, Int16Array), rest: unpack(DATA.rest, Int16Array) }));
 const LONG = 111.32 * Math.cos((34 * Math.PI) / 180), lonOf = (e) => 157.5 + e / LONG, latOf = (n) => -34 + n / 111.32, flatOf = ([, lon, lat]) => [(lon - 157.5) * LONG, (lat + 34) * 111.32];
 // the density of a cloud: a Gaussian around each place, as wide as Scott's rule says, and the density that 90 % of the places have
 function density(P) {

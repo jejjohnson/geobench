@@ -1,7 +1,7 @@
 """The settings of the kernel, from the score of the readings in six parts of the box, into `fits/settings.json`.
 
 All 14,729 readings at once would need 20 seconds and 5 GB for each step of the search. Six parts of 5 by 6
-degrees need a hundredth of it. They share one set of settings, and their scores are added up. Each part also
+degrees need a thirtieth of it. They share one set of settings, and their scores are added up. Each part also
 gets its own settings, to see how much they differ.
 """
 

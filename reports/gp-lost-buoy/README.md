@@ -6,10 +6,11 @@ What came out:
 
 - Settings of the Matérn-5/2 (`fits/settings.json`): 15.1 cm, 85 km, 6.4 days and a noise of 1.6 cm. In six parts of the box on their own, the size goes from 6 to 25 cm.
 - An eighth satellite, Jason-3, is predicted to 3.6 cm with 93 % inside two error bars; near the coast it is 5.9 cm and 82 %.
+- One of the 17 buoys leaves the box, and with it the readings, after 15 days. All distances are on a flat map.
 - The samples have the mean and the spread of the exact posterior with any number of waves, as long as each has its own waves (`fits/exact.json`).
-- With the slope of the sea alone, the clouds are far too narrow: the 90 % areas hold the real buoy in 55 % of 324 cases (17 buoys, 20 days). With a second random current (0.15 m/s, 0.9 days, from the other 16 buoys) it is 89 %, but the areas are then 97,000 km² after ten days.
-- As one place, the best map is the better guess: 107 km from the real buoy after ten days, against 161 km for the middle of the cloud. "It stays where it was" gives 96 km, since half of the buoys go round in an eddy.
-- 100 samples from 14,729 readings take 21 s with a factor (1.7 GB) and 226 s with conjugate gradients (`fits/cost.json`).
+- With the slope of the sea alone, the clouds are far too narrow: the 90 % areas hold the real buoy in 55 % of 324 cases (17 buoys, 20 days). With a second random current (0.16 m/s and 0.8 days from all 17; each buoy is tested with the fit to the other 16) it is 90 %, but the areas are then 109,000 km² after ten days.
+- As one place, the best map is the better guess in the median: 107 km from the real buoy after ten days, against 161 km for the middle of the cloud. In the mean it is worse from day 14 on, because of a few large misses. "It stays where it was" gives a median of 96 km, since half of the buoys go round in an eddy.
+- 100 samples from 14,729 readings take 40 s with a factor (1.7 GB) and 245 s with conjugate gradients (`fits/cost.json`).
 
 | File | What it is |
 |---|---|

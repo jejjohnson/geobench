@@ -8,7 +8,7 @@ samples. The kurtosis itself can't be measured well: a few very short waves deci
 import json
 
 import numpy as np
-from model import HERE, covariance, data, readings, squares, to_current, waves
+from model import HERE, covariance, data, height, readings, squares, to_current, waves
 
 
 DRAWS, PLACES, SEED = 4000, 200, 2
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         at_X, at_P, s = np.empty((DRAWS, len(y))), np.empty((DRAWS, 2, PLACES)), theta["size"] * np.sqrt(2 / F)
         for i in range(DRAWS):
             omega, phase, w = waves(theta, F, rng) if fresh else (*same[:2], s * rng.normal(size=F))
-            at_X[i] = np.cos((X @ omega.T + phase).astype(np.float32)) @ w
+            at_X[i] = height((omega, phase, w), X)
             at_P[i] = -((np.sin(P @ omega.T + phase) * w) @ omega[:, :2]).T
         miss = y - at_X - theta["noise"] * rng.normal(size=at_X.shape)
         f = at_P + np.einsum("ipn,sn->sip", G, miss, optimize=True)

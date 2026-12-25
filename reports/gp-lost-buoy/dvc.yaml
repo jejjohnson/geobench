@@ -53,6 +53,7 @@ stages:
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
+      - ../gp-matheron-rule/matheron.js
       - data
       - draw.py
       - fits/buoys.json

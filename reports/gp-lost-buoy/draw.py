@@ -1,7 +1,7 @@
 """Every figure of tutorial 8.2, as `html/<name>.html`, one figure a file, and `html/samples.mjs`, the module
 with every figure that pyrox's page loads (`docs/gp/figures/samples.mjs`). The small tools that draw a plot or a
 key, and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`), and a few
-more come from `../gp-many-functions/many.js`.
+more come from `../gp-many-functions/many.js` and `../gp-matheron-rule/matheron.js`.
 """
 
 import base64
@@ -14,7 +14,9 @@ from model import EAST, HERE, LOST, NORTH, readings
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("range", "spaced", "choose", "css")  # of many.js
+SAMOA = HERE.parent / "gp-matheron-rule"
+BORROWED = ("unpack", "range", "spaced", "choose", "css")  # of many.js
+SOLVES = ("cholesky", "solve", "mix", "legend")  # of matheron.js
 FIGURES = {
     "data": "The readings, the lost buoy and its neighbours",
     "routes": "One route on the best map, and thirty on possible seas",
@@ -58,6 +60,8 @@ def source():
     tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
     many = (KUROSHIO / "many.js").read_text(encoding="utf-8")
     borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", many, re.M)[0] for name in BORROWED)
+    samoa = (SAMOA / "matheron.js").read_text(encoding="utf-8")
+    borrowed += "\n" + "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", samoa, re.M)[0] for name in SOLVES)
     top = "// The figures of 'gp_samples.md': written by geobench's reports/gp-lost-buoy/draw.py.\n"
     mine = (HERE / "lost.js").read_text(encoding="utf-8")
     return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])

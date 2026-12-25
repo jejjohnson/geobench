@@ -14,6 +14,7 @@ from multiprocessing import Pool
 import numpy as np
 import pandas as pd
 from model import HERE, LOST, STEP, Seas, by_factor, data, draw, factor, flat, forgetful, readings
+from scipy.optimize import least_squares
 from scipy.stats import gaussian_kde
 
 
@@ -21,6 +22,7 @@ DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 F, SEED, DAYS = 1024, 1, 20
 CELL = 10.0  # km, for the area of a cloud
 WAYS = ("stays", "goes on", "best map", "slope", "slope and rest")
+WINDOW = 0.5  # days between the two places that give one real speed
 PAIRS = 100  # the seas that are used to find the rest
 
 
@@ -47,10 +49,19 @@ def left_over(name):
     return out
 
 
+def averaged(size, memory):
+    """s² exp(-|t - t'| / T) at lags 0, ½ and 1 day, after both ends became means over WINDOW: a real speed is one."""
+    u, lag = WINDOW / memory, np.array([0.5, 1.0])
+    return (size / u) ** 2 * np.r_[2 * (u - 1 + np.exp(-u)), 2 * (np.cosh(u) - 1) * np.exp(-lag / memory)]
+
+
 def rest(sums):
-    """The size (km a day) and the memory (days) of the current that no slope explains: s² exp(-lag / T) at lags 0, ½ and 1 day."""
-    c = (sums[:, 0] - sums[:, 1]) / sums[:, 2]
-    return dict(size=float(np.sqrt(c[0])), memory=float(-0.5 / np.log(c[1] / c[0])), left=c.tolist())
+    """The size (km a day) and the memory (days) of the current that no slope explains, from the three lags."""
+    total, seas, count = sums.T
+    left = (total - seas) / count
+    fit = least_squares(lambda t: (averaged(*np.exp(t)) - left) * np.sqrt(count / count.sum()), np.log([12.0, 1.0]))
+    size, memory = np.exp(fit.x)
+    return dict(size=float(size), memory=float(memory), total=(total / count).tolist(), seas=(seas / count).tolist(), fitted=averaged(size, memory).tolist())
 
 
 def rank(cloud, place):
@@ -111,4 +122,4 @@ if __name__ == "__main__":
         middle = lambda values: round(float(np.median([v for v in values if v is not None])))
         print(day, len(rows), {w: middle([r["best" if w == "best map" else w] if w in WAYS[:3] else r[w]["middle"] for r in rows]) for w in WAYS})
         for w in WAYS[3:]:
-            print("   ", w, "in 90 %:", sum(r[w]["share"] < 0.9 for r in rows), "in 50 %:", sum(r[w]["share"] < 0.5 for r in rows), "area", middle([r[w]["area"] for r in rows]), "energy", round(np.mean([r[w]["energy"] for r in rows]), 1), "best", round(np.mean([r["best"] for r in rows]), 1))
+            print("   ", w, "in 90 %:", sum(r[w]["share"] <= 0.9 for r in rows), "in 50 %:", sum(r[w]["share"] <= 0.5 for r in rows), "area", middle([r[w]["area"] for r in rows]), "energy", round(np.mean([r[w]["energy"] for r in rows]), 1), "best", round(np.mean([r["best"] for r in rows]), 1))

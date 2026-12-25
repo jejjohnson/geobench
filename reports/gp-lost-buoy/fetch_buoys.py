@@ -24,12 +24,11 @@ from model import DAY0, EAST, HERE, NORTH, SATELLITES, TEST
 
 for folder in ("gp-many-functions", "gp-four-forms"):
     sys.path.append(str(HERE.parent / folder))
-from fetch_data import STORE  # noqa: E402
+from fetch_data import LAND, STORE  # noqa: E402
 from fetch_sea import column, read  # noqa: E402
 
 
 FOLDER = "native/SEALEVEL_GLO_PHY_L3_MY_008_062/cmems_obs-sl_glo_phy-ssh_my_{}-l3-duacs_PT1S_202411/2023/{}/"
-LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
 
 
 def one_day(raw):
