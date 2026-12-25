@@ -14,7 +14,7 @@ dependencies = [
     "xarray>=2024.1",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
-    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@3fe8b7d06665d16fd1cd016c6f0c4060552f5ab6",
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@bbec678aa6243fc13155f1e7ace20422e046479a",
 ]
 
 [build-system]
