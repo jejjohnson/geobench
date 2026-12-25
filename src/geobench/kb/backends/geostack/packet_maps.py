@@ -280,7 +280,9 @@ def fit_packets(
         for each, start in zip(windows, starts, strict=True)
     ]
     longest = max(float(each.times.max()) for each in observed)
-    margin = 2.0 * float(given.max())
+    # the maps have every window that reaches a point, and a fit can lengthen a lifetime
+    # several times
+    margin = 10.0 * float(given.max())
     layout = layout_over(
         plane,
         box,

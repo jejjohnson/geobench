@@ -189,7 +189,7 @@ def test_the_fit_has_the_evidence_of_sesmax():
     plane = dataclasses.replace(PLANE, start=passes["time"].values.min())
     window = as_observations(passes, plane, 0.03)
     layout = layout_over(
-        plane, BOX, (-18.0, float(window.times.max()) + 18.0), overlap=2
+        plane, BOX, (-90.0, float(window.times.max()) + 90.0), overlap=2
     )
     kernel = packet_covariance(
         [each["km"] for each in PACKETS],

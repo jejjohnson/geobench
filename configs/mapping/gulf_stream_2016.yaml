@@ -48,7 +48,8 @@ runs:
     noise: 0.05
     reach: 14.0
 
-  # from here on, what `fit` found from the start of the same name
+  # from here on, what `fit` found from the start of the same name, unless a comment says
+  # otherwise
   one_scale:
     level: *level
     average: 5
