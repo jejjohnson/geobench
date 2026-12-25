@@ -26,6 +26,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-two-coasts/` | Tutorial 7.1 of the GP series: the sea on both sides of Baja California as a graph, solved from its neighbours or from its patterns, with stretches of coast hidden on 20 nights |
 | `gp-matheron-rule/` | Tutorial 7.2 of the GP series: 1,000 possible sea floors of the Samoan Passage from six ship crossings, how deep their sills are, and the same in 57 other pieces of the ocean |
 | `gp-prediction-caches/` | Tutorial 8.3 of the GP series: the salinity that 1,440 Argo floats sent from the deep Pacific, which of their sensors drift, and how good error bars from Lanczos steps and random probes are |
+| `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
