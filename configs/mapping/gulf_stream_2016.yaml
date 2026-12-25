@@ -265,7 +265,7 @@ runs:
     noise: 0.0215
     physics: {follow: 0.0, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
     descent: {steps: 3, cg_steps: 20, workers: 1}
-  # `qg_start` with QG held halfway to the maps it starts from
+  # `qg_start` with QG held halfway to the maps it starts from, and fewer steps
   qg_follow:
     level: *level
     average: 5

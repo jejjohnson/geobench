@@ -199,11 +199,13 @@ def _assimilation(
         covered_days,
     )
 
+    first = settings["runs"][run["around"]]
+    for key in ("level", "average", "missions"):
+        if run.get(key) != first.get(key):
+            raise ValueError(f"a run and the one it is around need the same {key}")
     windows = run["windows"]
     wide = {**settings, "grid": run["wide"]}
-    around = method_of(
-        wide, settings["runs"][run["around"]], covered_days(days, **windows)
-    )
+    around = method_of(wide, first, covered_days(days, **windows))
     return ReducedOrderQG(
         around=around,
         topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
@@ -289,6 +291,8 @@ def maps(
         logger.info(f"{name}/{run} {period}: {passes.sizes['points']} points")
         if store:
             store_folder(folder, f"{name}/runs/{run}")
+        # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
+        jax.clear_caches()
 
 
 @app.command
