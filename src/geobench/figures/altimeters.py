@@ -28,6 +28,8 @@ SERIES = (
     "#7a5af5",
     "#c0392b",
     "#5b8c00",
+    "#1b9aaa",
+    "#5b6b7f",
 )
 STYLE = {
     "font.size": 9,
