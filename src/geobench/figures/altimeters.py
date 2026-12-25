@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 #: Colours in a fixed order, told apart by colour-blind readers when drawn as lines.
-SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#7a5af5")
+SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#d6409f", "#8c5a3c", "#7a5af5")
 STYLE = {
     "font.size": 9,
     "axes.edgecolor": "#c4c4c4",

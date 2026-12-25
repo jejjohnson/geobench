@@ -129,6 +129,35 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
+def method_of(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    """The mapping method of a run: wave packets if it has them, or Gaussian scales."""
+    from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
+    from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
+
+    shared = {
+        "noise": run["noise"],
+        "reach": run["reach"],
+        "group": run.get("group", 1),
+        "amplitude": _amplitude(run),
+        "days": days,
+        "lon": settings["grid"]["lon"],
+        "lat": settings["grid"]["lat"],
+    }
+    if "packets" not in run:
+        return OptimalInterpolation(
+            scales=run["scales"], drift=run.get("drift"), **shared
+        )
+    return PacketInterpolation(
+        packets=run["packets"],
+        shape=run.get("shape"),
+        scales=run.get("scales", ()),
+        box=settings["box"],
+        **shared,
+    )
+
+
 @app.command
 def maps(
     name: str,
@@ -145,8 +174,6 @@ def maps(
         only: Only these months or windows, such as ``2017-01,2017-02``.
         store: Whether to copy each file to Azure when it is made.
     """
-    from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
-
     settings = experiment(name)
     chosen = settings["runs"][run]
     folder = MAPS / name / run
@@ -164,17 +191,7 @@ def maps(
             continue
         margin = np.timedelta64(int(np.ceil(chosen["reach"])), "D")
         passes = passes_of(settings, chosen, (str(start - margin), str(end + margin)))
-        method = OptimalInterpolation(
-            scales=chosen["scales"],
-            noise=chosen["noise"],
-            reach=chosen["reach"],
-            drift=chosen.get("drift"),
-            amplitude=_amplitude(chosen),
-            days=(str(start), str(end)),
-            lon=settings["grid"]["lon"],
-            lat=settings["grid"]["lat"],
-        )
-        anomaly = method(passes)
+        anomaly = method_of(settings, chosen, (str(start), str(end)))(passes)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
         made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
         # a run that is stopped while it writes leaves no half file behind
@@ -198,11 +215,8 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         start: One of its ``starts``.
         store: Whether to copy the fit to Azure.
     """
-    from geobench.kb.backends.geostack.altimeter_maps import (
-        OptimalInterpolation,
-        amplitude_map,
-        fit_scales,
-    )
+    from geobench.kb.backends.geostack.altimeter_maps import amplitude_map, fit_scales
+    from geobench.kb.backends.geostack.packet_maps import fit_packets
 
     settings = experiment(name)
     first, options = settings["starts"][start], settings["fit"]
@@ -212,29 +226,42 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         )
         for days in options["windows"]
     ]
-    plane = OptimalInterpolation(
-        scales=first["scales"],
-        noise=first["noise"],
-        reach=first["reach"],
-        days=options["windows"][0],
-        lon=settings["grid"]["lon"],
-        lat=settings["grid"]["lat"],
-    ).plane()
+    plane = method_of(settings, first, tuple(options["windows"][0])).plane()
     level = _amplitude(first)
-    scales, drift, noise, found = fit_scales(
-        windows,
-        plane,
-        scales=first["scales"],
-        noise=first["noise"],
-        spread=options["spread"],
-        drift=first.get("drift"),
-        drift_spread=options["drift_spread"],
-        max_steps=options["max_steps"],
-        amplitude=None if level is None else amplitude_map(level, plane),
-    )
-    fitted = {**first, "scales": scales, "noise": noise}
-    if drift is not None:
-        fitted["drift"] = drift
+    shared = {
+        "noise": first["noise"],
+        "max_steps": options["max_steps"],
+        "amplitude": None if level is None else amplitude_map(level, plane),
+    }
+    if "packets" in first:
+        packets, scales, noise, found = fit_packets(
+            windows,
+            plane,
+            packets=first["packets"],
+            shape=first.get("shape"),
+            scales=first.get("scales", ()),
+            box=settings["box"],
+            spread=options["packet_spread"],
+            lifetimes=first.get("fit_lifetimes", True),
+            **shared,
+        )
+        fitted = {**first, "packets": packets, "noise": noise}
+        fitted.pop("fit_lifetimes", None)
+        if scales:
+            fitted["scales"] = scales
+    else:
+        scales, drift, noise, found = fit_scales(
+            windows,
+            plane,
+            scales=first["scales"],
+            spread=options["spread"],
+            drift=first.get("drift"),
+            drift_spread=options["drift_spread"],
+            **shared,
+        )
+        fitted = {**first, "scales": scales, "noise": noise}
+        if drift is not None:
+            fitted["drift"] = drift
     points = [window.sizes["points"] for window in windows]
     log_evidence = np.asarray(found.log_evidence).tolist()
     told = {

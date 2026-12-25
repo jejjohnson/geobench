@@ -239,9 +239,9 @@ pipekit-ops = "*"
 kernellib = "*"
 
 [tool.pixi.feature.mapping.pypi-options.dependency-overrides]
-sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-core" }
-sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-param" }
-sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "e3212b1971b721ca45860a82e438edbd3825d9a9", subdirectory = "packages/sesmax-experiment" }
+sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-core" }
+sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-param" }
+sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-experiment" }
 xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
 geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }
 geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-array" }
@@ -252,10 +252,10 @@ pipekit-jax = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-ar
 pipekit-experiment = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-experiment" }
 pipekit-evaluate = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-evaluate" }
 pipekit-array = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-array", extras = ["numpy", "compat", "xarray"] }
-gaussx-sketch = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-v0.10.0", subdirectory = "packages/gaussx-sketch" }
-gaussx-linalg = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-v0.10.0", subdirectory = "packages/gaussx-linalg" }
-gaussx-infer = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-v0.10.0", subdirectory = "packages/gaussx-infer" }
-gaussx = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-v0.10.0", subdirectory = "packages/gaussx" }
+gaussx-sketch = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-sketch" }
+gaussx-linalg = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-linalg" }
+gaussx-infer = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-infer" }
+gaussx = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx" }
 gridax = { git = "https://github.com/jejjohnson/gridax", tag = "gridax-v0.4.9", subdirectory = "packages/gridax", extras = ["jax", "pipekit"] }
 kernellib = { git = "https://github.com/jejjohnson/kernellib", tag = "v0.0.25" }
 argminax = { git = "https://github.com/jejjohnson/argminax", tag = "v0.1.3" }

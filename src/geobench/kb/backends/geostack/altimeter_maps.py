@@ -162,6 +162,8 @@ class OptimalInterpolation(Operator):
         lat: The same for the latitude.
         drift: The drift of each scale, north and east [km/day].
         amplitude: a(s) on `(lat, lon)` [m].
+        group: How many days in a row share one solve, with the points within `reach`
+            of any of them.
     """
 
     def __init__(
@@ -175,12 +177,14 @@ class OptimalInterpolation(Operator):
         lat: Sequence[float],
         drift: Sequence[Sequence[float]] | None = None,
         amplitude: xr.DataArray | None = None,
+        group: int = 1,
     ) -> None:
         self.scales = [dict(each) for each in scales]
         self.noise, self.reach = noise, reach
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
         self.drift = drift
         self.amplitude = amplitude
+        self.group = group
 
     def plane(self) -> Plane:
         """The coordinates of the solve, around the middle of the grid."""
@@ -216,6 +220,7 @@ class OptimalInterpolation(Operator):
             plane.places(east.ravel(), north.ravel()),
             plane.days(dates),
             reach=self.reach,
+            group=self.group,
         )
         return xr.DataArray(
             maps.reshape(len(dates), len(lat), len(lon)),
@@ -236,6 +241,7 @@ class OptimalInterpolation(Operator):
             "lon": self.lon,
             "lat": self.lat,
             "drift": self.drift,
+            "group": self.group,
             "amplitude": None if level is None else level.values.tolist(),
         }
 
