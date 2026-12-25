@@ -32,6 +32,7 @@ FIGURES = {
     "settle": "How sure the forecast gets",
     "surprise": "The shaking and the wave, as surprises",
     "under": "The wave without the tide, four ways",
+    "named": "What the alarm was, after each reading",
     "stations": "Nineteen recorders and two earthquakes",
 }
 
@@ -72,6 +73,14 @@ def recorders(figure):
     return out
 
 
+def alarms():
+    """Three alarms, from ten minutes before to 30 minutes after: the height without the tide, and the four chances."""
+    named, out = np.load(HERE / "fits/named.npz"), {}
+    for name in ("wave", "jump", "small"):
+        out[name] = dict(height=pack(named[f"{name}_height"], 100), chance=[pack(one, 1000) for one in named[f"{name}_chance"].T])
+    return out
+
+
 def figure_data():
     figure = np.load(HERE / "fits/figure.npz")
     height = figure["height"]  # cm from the mean of the first ten days
@@ -96,6 +105,7 @@ def figure_data():
             crest=dict(noaa=round(crests["noaa_cm"].iloc[0], 2), **crests["crest_cm"].loc[list(WAYS)].round(2)),
             late=late["miss_cm"].loc[list(WAYS)].round(2).to_dict(),
         ),
+        named=alarms(),
         stations=recorders(figure),
     )  # fmt: skip
 
