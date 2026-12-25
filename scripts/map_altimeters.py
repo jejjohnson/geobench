@@ -378,7 +378,7 @@ def grid_topography(name: str, path: Path, *, step: float = 0.125) -> None:
 
     Args:
         name: The experiment, such as ``gulf_stream_2017``.
-        path: Where it goes, the file that the runs name.
+        path: Where it goes in this repository, the file that the runs name.
         step: The step of the grid [degrees].
     """
     settings = experiment(name)
@@ -398,6 +398,7 @@ def grid_topography(name: str, path: Path, *, step: float = 0.125) -> None:
         np.linspace(low, high, round((high - low) / step) + 1)
         for low, high in (box["lon"], box["lat"])
     )
+    path = REPOSITORY / path
     path.parent.mkdir(parents=True, exist_ok=True)
     gridded_topography(xr.concat(parts, "points"), lon, lat).to_netcdf(path)
 

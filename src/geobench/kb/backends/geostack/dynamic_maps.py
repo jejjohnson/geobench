@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 import numpy as np
 import xarray as xr
 from jaxtyping import Float, Int
+from scipy.interpolate import make_interp_spline
 from scipy.linalg import cho_factor, cho_solve
 from scipy.ndimage import map_coordinates
 
@@ -101,10 +102,13 @@ class Sines:
 
             4/(L_y L_x) · 2π ℓ_y ℓ_x σ² exp(−½ [(ℓ_y k_y)² + (ℓ_x k_x)²]).
         """
+        import jax.numpy as jnp
+        import kernellib as kl
+
         height, width = self.lengths
-        k_y, k_x = self.waves
-        size = 8.0 * np.pi * north * east * std**2 / (height * width)
-        return size * np.exp(-0.5 * ((north * k_y) ** 2 + (east * k_x) ** 2))
+        kernel = kl.RBF(lengthscale=jnp.array([north, east]), variance=std**2)
+        spectrum = kernel.spectral_density(jnp.column_stack(self.waves))
+        return 4.0 / (height * width) * np.asarray(spectrum)
 
 
 def sines(grid: FlatGrid, shortest: float) -> Sines:
@@ -125,17 +129,20 @@ def edges_only(
     ∇²L − L/ℓ² = 0 inside, and L is the map on the edges.
     """
     import jax.numpy as jnp
-    from spectraldiffx import solve_helmholtz_dst1
+    from spectraldiffx import solve_helmholtz_2d
 
     dy, dx = grid.y[1] - grid.y[0], grid.x[1] - grid.x[0]
     faded = maps.copy()
     for level, out in zip(maps, faded, strict=True):
-        middle = level[1:-2, 1:-2]
-        north = (level[2:-1, 1:-2] - 2.0 * middle + level[:-3, 1:-2]) / dy**2
-        east = (level[1:-2, 2:-1] - 2.0 * middle + level[1:-2, :-3]) / dx**2
-        right = jnp.asarray(north + east - middle / RIM**2)
-        out[1:-2, 1:-2] -= np.asarray(
-            solve_helmholtz_dst1(right, dx, dy, lambda_=1.0 / RIM**2)
+        out[1:-2, 1:-2] = solve_helmholtz_2d(
+            jnp.zeros(out[1:-2, 1:-2].shape),
+            dx,
+            dy,
+            "dirichlet",
+            "dirichlet",
+            1.0 / RIM**2,
+            bc_x_values=(level[1:-2, 0], level[1:-2, -2]),
+            bc_y_values=(level[0, 1:-2], level[-2, 1:-2]),
         )
     return faded
 
@@ -235,9 +242,7 @@ def _condition(
 def _between_days(maps: Float[np.ndarray, "day ..."]) -> Float[np.ndarray, "time ..."]:
     """Daily values at the start of every block, on straight lines."""
     when = np.arange(BLOCKS * (len(maps) - 1) + 1) / BLOCKS
-    before = np.minimum(when.astype(int), len(maps) - 2)
-    share = (when - before).reshape(-1, *[1] * (maps.ndim - 1))
-    return (1.0 - share) * maps[before] + share * maps[before + 1]
+    return make_interp_spline(np.arange(len(maps)), maps, k=1)(when)
 
 
 class _AroundMaps(Operator):
@@ -343,7 +348,13 @@ class _AroundMaps(Operator):
         kept = {
             k: v for k, v in vars(self).items() if k not in ("around", "topography")
         }
-        return {**kept, "around": self.around.get_config()}
+        return {
+            **kept,
+            "around": self.around.get_config(),
+            "rim": RIM,
+            "blocks": BLOCKS,
+            "steps": STEPS,
+        }
 
 
 def third_order(lag: Float[np.ndarray, "*n"]) -> Float[np.ndarray, "*n"]:
@@ -378,8 +389,11 @@ class DynamicInterpolation(_AroundMaps):
 
     Each day has its own fit. QG runs both ways from the map, and its trust fades:
 
-        y = T M(x) + error,   T = exp(−(t/t_p)²),
+        y = L + T (M(x) − L) + error,   T = exp(−(t/t_p)²),
         error ~ N(0, σ² √(1 − T²) √(1 − T′²) f(R/ℓ) exp(−((t − t′)/t_0)²) + r²).
+
+    L is that of the day of the map. The period of `around` has to reach over the days
+    whose points count.
 
     Args:
         std: σ, the standard deviation of the sea level [m].
@@ -411,6 +425,11 @@ class DynamicInterpolation(_AroundMaps):
         from sesmax_ocean.qg import SeaLevelQGState
 
         grid, last = modes.grid, len(maps) - 1
+        if wanted.start < self.reach or last - wanted[-1] < self.reach:
+            raise ValueError(
+                f"the maps of `around` must cover {self.reach} days before the first "
+                "day to map and after the last"
+            )
         slow = self._qg(grid, mean + maps, 1)
         forth, back = (day_blocks(slow, modes, last, back=b) for b in (False, True))
         model = self._qg(grid, mean + maps, STEPS)
@@ -640,6 +659,8 @@ class FlowSmoother(_AroundMaps):
                 for e in self.scales
             ]
         )
+        # a sine far shorter than every scale has a variance that rounds to zero
+        sizes = np.maximum(sizes, 1e-12 * sizes.max())
         variance = sizes.sum(axis=0)
         # λ² is the curvature at lag zero, so the scales add up by their variance
         curvature = np.array([e["days"] ** -2.0 for e in self.scales]) @ sizes

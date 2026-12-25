@@ -158,15 +158,16 @@ def test_the_smoother_is_the_dense_solve_of_the_whole_period():
 
 @pytest.mark.parametrize("kind", ["one fit a day", "one fit"])
 def test_an_eddy_is_found_from_its_passes(kind):
-    # QG moves the eddy from rest at the edges, and a few points see it
-    still = np.zeros((11, *EAST.shape))
-    model = sea_level_qg(GRID, still, wave_speed=2.7, beta=True, substeps=6)
-    state, days = SeaLevelQGState(sea_level=jnp.asarray(_eddy(20.0))), []
+    # QG moves an eddy on a slope whose edges rise, and a few points see it
+    slope = 0.3 * NORTH / GRID.y[-2]
+    rising = slope + 0.01 * np.arange(11)[:, None, None]
+    model = sea_level_qg(GRID, rising, wave_speed=2.7, beta=True, substeps=6)
+    state, days = SeaLevelQGState(sea_level=jnp.asarray(slope + _eddy(20.0))), []
     for block in range(10 * BLOCKS + 1):
         if block % BLOCKS == 0:
             days.append(np.asarray(state.sea_level))
         state = model.step(state, DAY / BLOCKS, t0=block * DAY / BLOCKS)
-    level = np.stack(days)
+    level = np.stack(days) - slope
     truth = xr.DataArray(
         level,
         {"time": np.arange(11), "lat": GRID.lat, "lon": GRID.lon},
@@ -183,9 +184,8 @@ def test_an_eddy_is_found_from_its_passes(kind):
     passes = xr.Dataset(
         {"level": ("points", seen.values)}, {"time": ("points", time), **place}
     )
-    zero = xr.DataArray(
-        np.zeros((2, 2)), {"lat": [35.0, 41.0], "lon": [297.0, 304.0]}, ("lat", "lon")
-    )
+    # the passes hold the anomaly, and QG adds the slope to it
+    topography = xr.DataArray(slope, {"lat": GRID.lat, "lon": GRID.lon}, ("lat", "lon"))
     # a first guess that is too short and too rough
     around = OptimalInterpolation(
         scales=[{"std": 0.2, "days": 2.0, "north": 40.0, "east": 40.0}],
@@ -197,7 +197,7 @@ def test_an_eddy_is_found_from_its_passes(kind):
     )
     settings = {
         "around": around,
-        "topography": zero,
+        "topography": topography,
         "wave_speed": 2.7,
         "beta": True,
         "spacing": 25.0,
@@ -228,3 +228,43 @@ def test_an_eddy_is_found_from_its_passes(kind):
     assert error < 0.1 * float(truth.std())
     assert error < 0.5 * first
     assert method.get_config()["around"] == around.get_config()
+
+
+def test_a_daily_fit_asks_for_the_days_of_its_points():
+    method = DynamicInterpolation(
+        std=0.2,
+        length=70.0,
+        trust=14.0,
+        lasting=15.0,
+        reach=3,
+        around=OptimalInterpolation(
+            scales=[{"std": 0.2, "days": 2.0, "north": 40.0, "east": 40.0}],
+            noise=0.1,
+            reach=2.0,
+            days=("2017-01-01", "2017-01-11"),
+            lon=(298.0, 303.0, 1.0),
+            lat=(36.0, 40.0, 1.0),
+        ),
+        topography=xr.DataArray(
+            np.zeros((2, 2)), {"lat": [35.0, 41.0], "lon": [297.0, 304.0]}
+        ),
+        wave_speed=2.7,
+        beta=True,
+        spacing=50.0,
+        shortest=200.0,
+        noise=0.01,
+        days=("2017-01-03", "2017-01-08"),
+        lon=(299.0, 302.0, 0.5),
+        lat=(37.0, 39.0, 0.5),
+    )
+    time = START + np.arange(1, 4) * np.timedelta64(1, "D")
+    passes = xr.Dataset(
+        {"level": ("points", np.zeros(3))},
+        {
+            "time": ("points", time),
+            "lat": ("points", np.full(3, 38.0)),
+            "lon": ("points", np.full(3, 300.0)),
+        },
+    )
+    with pytest.raises(ValueError, match="must cover 3 days"):
+        method(passes)
