@@ -232,6 +232,28 @@ runs:
     reach: 15.0
     group: 6
 
+  # reduced-order 4D-Var around quasi-geostrophic flow (4DVarQG), which starts from the
+  # maps of another run and holds QG halfway to them
+  qg_follow:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: &wide
+      lon: [294.0, 306.0, 0.125]
+      lat: [32.0, 44.0, 0.125]
+      # the mean topography that the passes of 2017 carry, on the wider box
+      topography: data/processed/gulf_stream_mdt.nc
+    windows: &windows {window: 15, overlap: 5, pad: 3}
+    prior: &prior
+      km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3]
+      flux: 0.0105
+      days: 10.0
+      start: 0.01
+      slope: 1.5
+    noise: 0.0215
+    physics: &physics {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 2}
+
 # What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
 # standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to
 # the west, and a slow, broad part.

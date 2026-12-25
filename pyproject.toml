@@ -235,6 +235,8 @@ ffmpeg = "*"
 geobench = { path = ".", editable = true }
 sesmax-experiment = "*"
 sesmax-ocean = "*"
+argminax = "*"
+geotoolz-patcher = "*"
 xrtoolz-ops = "*"
 pipekit-ops = "*"
 kernellib = "*"
@@ -245,6 +247,7 @@ sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c
 sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-experiment" }
 sesmax-ocean = { git = "https://github.com/jejjohnson/sesmax", rev = "b88814519c0a182d0fc097ed04beefbe1fe10158", subdirectory = "packages/sesmax-ocean" }
 xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
+geotoolz-patcher = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-patcher" }
 geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-ops" }
 geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-array" }
 geotoolz-contracts = { git = "https://github.com/jejjohnson/geotoolz", rev = "e13f4ad5bc9b4a748a958de8f0bbc706b6c0260a", subdirectory = "packages/geotoolz-contracts", extras = ["xarray"] }
