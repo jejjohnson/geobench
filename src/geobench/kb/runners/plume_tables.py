@@ -4,6 +4,7 @@ source, and how big the large leaks are."""
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Sequence
+from typing import Protocol
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
@@ -21,7 +22,17 @@ Marks = Bool[np.ndarray, " plume"]
 Group = Callable[[Positions], Labels]
 
 
-def parts_of_the_basin(plumes: PlumeTable, count: int) -> Labels:
+class Placed(Protocol):
+    """Rows that name their source and say where it is."""
+
+    @property
+    def sources(self) -> np.ndarray: ...
+
+    @property
+    def longitudes(self) -> Float[np.ndarray, " plume"]: ...
+
+
+def parts_of_the_basin(plumes: Placed, count: int) -> Labels:
     """The part of each plume, from west to east, each part with about as many plumes.
 
     A source is whole in the part of its first plume.

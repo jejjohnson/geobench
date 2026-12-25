@@ -929,12 +929,12 @@ Each of five periods is estimated from the months outside it. The rival is the s
 - **One line cannot follow the warming since 1950**: it was slower before about 1970, and the squared error is half as large again.
 - **Not tested:** a column for volcanic dust, and a fit that gives an outlier less weight. Those are the ones to try next.
 
-## 22. The Permian plumes: which are the same leak, and how big the large ones are
+## 22. The Permian plumes: the same leak, the large leaks, and the leak seen again
 
-Two questions on the methane plumes that aircraft saw over the Permian Basin: 3,067 on 31 days of [autumn 2019](https://doi.org/10.5281/zenodo.5610307), and 1,505 over the same basin in [July 2020, July 2021 and August 2021](https://doi.org/10.5281/zenodo.5606120).
+Three questions on the methane plumes that aircraft saw over the Permian Basin. The first two use 3,067 on 31 days of [autumn 2019](https://doi.org/10.5281/zenodo.5610307), and 1,505 over the same basin in [July 2020, July 2021 and August 2021](https://doi.org/10.5281/zenodo.5606120); the third uses the [flights of spring 2024](https://doi.org/10.5281/zenodo.17862304), which also list the looks that saw nothing.
 The rung is `real_truth`. "Skill" is 1 − score / rival's score.
 The limits and the predictions were written before any score was seen, and a variant added after the first run says so in the tables.
-The authors ask whoever uses the tables in research to contact them and to consider coauthorship.
+The authors of the tables of 2019 to 2021 ask whoever uses them in research to contact them and to consider coauthorship.
 
 ### Which plumes come from the same source
 
@@ -1021,6 +1021,63 @@ One thing changed after the first run: 2019 is judged a third of the basin at a 
 - **The lognormal is not safe either.** Fitted to ten or to twenty leaks, about one fit in ten has no maximum: it drifts towards a power law.
 - **With no threshold the Pareto loses**, by 6 %.
 - **Not tested:** the error of each rate, about a third of its value, which widens the sizes seen, and the leaks that no flight saw.
+
+### Whether a leak seen once is seen again
+
+An aircraft saw a plume at a source. Will the next look at that source see one too, given the hours in between?
+[Cusworth et al. (2026)](https://doi.org/10.1038/s41467-026-68804-7) used these flights, 30 April to 17 May 2024, to bound how long each leak lasts. The question and the method here are ours, not theirs.
+
+The method is a source that switches on and off at random and keeps its state for a memory T, with some plumes missed while it is on. The chance of a second sighting after r hours is p[π + (1 − π)e^(−r/T)], with p the chance of seeing a source that is on and π the share of the time it is on.
+Its rival gives every look the same chance, at any wait.
+The score is the squared error of the chance (the Brier score), over the 1,028 looks that follow a sighting. Each quarter of the basin, from west to east, is judged with everything fitted on the other three.
+Only looks that follow a sighting count, because a source is in the file only if it was seen at least once. They come from 379 of its sources.
+Three in ten of them come within an hour of the sighting, most a few minutes after it, which may be two passes of one flight.
+
+<!-- table: leak_seen_again_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| an on-off source, some of whose plumes are missed | 0.214 | 0.221 | +0.033 | 4 of 4 | pass | pass | the sentence |
+| an S-shaped curve of the wait | 0.214 | 0.221 | +0.031 | 4 of 4 | pass | pass | the sentence |
+| the on-off source against the S-shaped curve | 0.214 | 0.214 | +0.002 | 3 of 4 | fail | fail | strategy `two_state_markov_chain` |
+| the on-off source against each leak's own share of sightings so far | 0.214 | 0.208 | -0.028 | 0 of 4 | fail | fail | strategy `two_state_markov_chain` |
+| an on-off source whose plume is seen whenever it is on | 0.218 | 0.221 | +0.015 | 4 of 4 | pass | fail | strategy `two_state_markov_chain` |
+| fitted to waits under six hours, used at any wait | 0.253 | 0.221 | -0.143 | 1 of 4 | fail | fail | strategy `two_state_markov_chain` |
+| the plumes grouped within 500 m instead of 250 m | 0.213 | 0.220 | +0.032 | 3 of 4 | pass | pass | the sentence |
+| the on-off source, on quarters from south to north | 0.214 | 0.222 | +0.034 | 4 of 4 | pass | added later | the sentence |
+| only looks half an hour apart or more | 0.226 | 0.232 | +0.026 | 4 of 4 | pass | added later | the sentence |
+<!-- end table -->
+
+<!-- table: leak_seen_again_v1 waits -->
+| Wait | Looks | Seen again | an on-off source, some of whose plumes are missed | an S-shaped curve of the wait | an on-off source whose plume is seen whenever it is on | fitted to waits under six hours, used at any wait |
+| --- | --- | --- | --- | --- | --- | --- |
+| up to 1 h | 306 | 76 % | 77 % | 78 % | 75 % | 76 % |
+| 1 to 6 h | 237 | 75 % | 75 % | 71 % | 64 % | 75 % |
+| 6 to 48 h | 154 | 64 % | 60 % | 61 % | 63 % | 59 % |
+| over 48 h | 331 | 55 % | 57 % | 58 % | 64 % | 30 % |
+<!-- end table -->
+
+<!-- table: leak_seen_again_v1 switching -->
+| Variant | Seen while on | Share of the time on | Memory (h) |
+| --- | --- | --- | --- |
+| an on-off source, some of whose plumes are missed | 75 % to 79 % | 71 % to 76 % | 15 to 28 |
+| an on-off source whose plume is seen whenever it is on | 100 % | 63 % to 65 % | 0.14 to 0.17 |
+| fitted to waits under six hours, used at any wait | 74 % to 79 % | 1 % to 100 % | 56 to 1000 |
+| the plumes grouped within 500 m instead of 250 m | 75 % to 80 % | 71 % to 76 % | 13 to 24 |
+| only looks half an hour apart or more | 77 % to 100 % | 55 % to 72 % | 2.4 to 27 |
+<!-- end table -->
+
+- **The wait helps, a little**: 3 % less error than one chance for every wait, in all four quarters. It holds with the basin cut from south to north, and without the looks less than half an hour apart.
+- **The chance falls slowly.** It is about three in four within six hours, and still more than half after two days or more. The fitted memory is 15 to 28 hours.
+- **One leak's own record is worth more than the wait.** The share of sightings each source had so far, pulled towards the usual share, beats the on-off source by 3 %. Leaks differ from one another, and one pair of rates for all of them cannot say so. A method that uses both is the next thing to try.
+- **An S-shaped curve does as well**, so these scores do not show that leaks switch on and off. What the on-off source adds is numbers with a meaning.
+- **Plumes look to be missed, but that rests on the looks minutes apart.** Without them the fit no longer settles whether a leak that is on is always seen: the chance runs from 77 % to 100 %, and the memory from 2 to 27 hours.
+- **A chain that never misses does worse, not badly.** With no misses allowed, the memory shrinks to about ten minutes and the curve is flat after the first hour. It still beats one chance for all, against the prediction, with half the gain.
+- **Six hours cannot tell of days.** Fitted to the short waits alone, the search runs to its limits, 1 % and 100 % for the share of the time on and 1,000 hours for the memory: the looks do not settle either. The forecast is worse than one chance for all.
+
+:::{warning}
+The 71 % to 76 % of the time on is not the share for the leaks of the basin. A look counts only after a sighting, so the leaks that are on most give the most looks, and leaks never seen give none.
+"Missed" also covers a leak that was too weak to see at that moment.
+:::
 
 ## 23. The Florida Current again: the days ahead
 

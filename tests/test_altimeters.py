@@ -1,0 +1,120 @@
+"""The reader of altimeter files, the averages along a pass, and the store on Azure."""
+
+from __future__ import annotations
+
+import datetime
+import sys
+from types import SimpleNamespace
+from typing import ClassVar
+
+import numpy as np
+import pytest
+import xarray as xr
+
+from geobench.core.store import VARIABLES, store_folder
+from geobench.worlds.observers.altimeters import average_passes, read_passes
+
+
+def test_a_file_is_read_in_the_box_and_the_days_with_its_signed_level(tmp_path):
+    time = np.array(
+        [
+            "2017-01-01T00:00",
+            "2017-01-02T23:59",
+            "2017-01-03T00:00",
+            "2017-01-01T12:00",
+            "2017-01-01T13:00",
+            "2017-01-01T14:00",
+        ],
+        dtype="datetime64[ns]",
+    )
+    # the last three: west longitudes, outside the box, and a missing value
+    columns = {
+        "longitude": [300.0, 305.0, 300.0, -60.0, 290.0, 300.0],
+        "latitude": [38.0, 43.0, 38.0, 33.0, 38.0, 38.0],
+        "sla_unfiltered": [0.1, 0.2, 0.3, 0.4, 0.5, np.nan],
+        "mdt": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "lwe": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06],
+    }
+    path = tmp_path / "passes.nc"
+    xr.Dataset({k: ("time", v) for k, v in columns.items()}, {"time": time}).to_netcdf(
+        path
+    )
+    seen = read_passes(
+        path,
+        {"sla_unfiltered": 1, "mdt": 1, "lwe": -1},
+        box={"lon": [295, 305], "lat": [33, 43]},
+        days=["2017-01-01", "2017-01-02"],
+    )
+    np.testing.assert_allclose(seen["level"], [1.09, 1.36, 1.18])
+    np.testing.assert_allclose(seen["lon"], [300.0, 300.0, 305.0])
+    assert (np.diff(seen["time"].values) > np.timedelta64(0, "ns")).all()
+
+
+def test_an_average_never_joins_two_passes():
+    # seven points of one pass, then three of another
+    seconds = np.r_[np.arange(7), 100 + np.arange(3)].astype("datetime64[s]")
+    level = np.r_[np.arange(7.0), 50.0, 51.0, 52.0]
+    passes = xr.Dataset(
+        {"level": ("points", level)}, {"time": ("points", seconds.astype("M8[ns]"))}
+    )
+    means = average_passes(passes, 5)
+    # the two points left of the first pass are fewer than half of five
+    np.testing.assert_allclose(means["level"], [2.0, 51.0])
+    expected = np.array([2, 101], "datetime64[s]")
+    assert (means["time"].values == expected).all()
+
+
+class FakeAzure:
+    """Files as a dict, with what `store_folder` asks of adlfs."""
+
+    files: ClassVar[dict[str, dict]] = {}
+
+    def __init__(self, **_):
+        pass
+
+    def invalidate_cache(self):
+        pass
+
+    def find(self, root, detail):
+        return {k: v for k, v in self.files.items() if k.startswith(f"{root}/")}
+
+    def put_file(self, path, name, overwrite):
+        with open(path, "rb") as file:
+            size = len(file.read())
+        now = datetime.datetime.now(datetime.UTC) + datetime.timedelta(seconds=1)
+        self.files[name] = {"size": size, "last_modified": now}
+
+    def info(self, name, refresh):
+        return self.files[name]
+
+
+@pytest.fixture
+def azure(monkeypatch):
+    monkeypatch.setattr(FakeAzure, "files", {})
+    module = SimpleNamespace(AzureBlobFileSystem=FakeAzure)
+    monkeypatch.setitem(sys.modules, "adlfs", module)
+    for name in VARIABLES:
+        monkeypatch.setenv(f"AZURE_STORAGE_{name}", name.lower())
+    return FakeAzure
+
+
+def test_only_new_and_changed_files_are_stored(tmp_path, azure):
+    (tmp_path / "part").mkdir()
+    (tmp_path / "part" / "a.nc").write_text("one")
+    (tmp_path / "b.partial").write_text("half")
+    assert store_folder(tmp_path, "study/run") == ["part/a.nc"]
+    assert list(azure.files) == ["container/folder/geobench/browse/study/run/part/a.nc"]
+    assert store_folder(tmp_path, "study/run") == []
+    (tmp_path / "part" / "a.nc").write_text("other")
+    assert store_folder(tmp_path, "study/run") == ["part/a.nc"]
+
+
+def test_a_store_needs_its_variables_and_stays_in_its_folder(
+    tmp_path, azure, monkeypatch
+):
+    for study in ("../other", "study//run", ""):
+        with pytest.raises(ValueError, match="not a folder"):
+            store_folder(tmp_path, study)
+    monkeypatch.delenv("AZURE_STORAGE_FOLDER")
+    with pytest.raises(ValueError, match="AZURE_STORAGE_FOLDER"):
+        store_folder(tmp_path, "study")
