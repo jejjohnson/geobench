@@ -1,0 +1,64 @@
+# The figures of the page on pathwise samples: `pixi run dvc repro reports/gp-lost-buoy/dvc.yaml`
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/heights.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  exact:
+    cmd: python exact.py
+    deps:
+      - data/heights.csv
+      - exact.py
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/exact.json
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/heights.csv
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+  buoys:
+    cmd: env OPENBLAS_NUM_THREADS=1 python buoys.py
+    deps:
+      - buoys.py
+      - data/buoys.csv
+      - data/heights.csv
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/buoys.json
+      - fits/clouds.npz
+  cost:
+    cmd: python cost.py
+    deps:
+      - cost.py
+      - data/heights.csv
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data
+      - draw.py
+      - fits/buoys.json
+      - fits/clouds.npz
+      - fits/settings.json
+      - lost.js
+      - model.py
+    outs:
+      - html
