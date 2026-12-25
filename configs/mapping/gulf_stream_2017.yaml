@@ -112,6 +112,18 @@ runs:
     noise: 0.0215
     physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
     descent: *descent
+  # the same with twice the steps of the solver, which stopped too early: in 2016 it lowered
+  # the error in both seasons (geobench issue 123)
+  qg_longer:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: {steps: 3, cg_steps: 30, workers: 1}
 
   # dynamic interpolation (DYMOST) with the settings of Ubelmann et al.: QG carries the
   # map of a day to the passes of ten days before and after, around the maps of `plain`
@@ -194,6 +206,7 @@ labels:
   dymost_improved: GeoStack DYMOST (improved)
   qg_plain: GeoStack 4DVarQG (plain)
   qg_improved: GeoStack 4DVarQG (improved)
+  qg_longer: GeoStack 4DVarQG (improved, longer fit)
   bfn_plain: GeoStack BFN-QG (plain)
   bfn_improved: GeoStack BFN-QG (improved)
 published:

@@ -4561,6 +4561,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id004
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id001
+            windows: *id002
+            prior:
+              km: *id003
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -4946,6 +4970,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id009
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id006
+            windows: *id007
+            prior:
+              km: *id008
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -5331,6 +5379,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id014
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id011
+            windows: *id012
+            prior:
+              km: *id013
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -5716,6 +5788,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id019
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id016
+            windows: *id017
+            prior:
+              km: *id018
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -6101,6 +6197,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id024
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id021
+            windows: *id022
+            prior:
+              km: *id023
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -6486,6 +6606,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id029
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id026
+            windows: *id027
+            prior:
+              km: *id028
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -6871,6 +7015,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id034
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id031
+            windows: *id032
+            prior:
+              km: *id033
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -7256,6 +7424,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id039
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id036
+            windows: *id037
+            prior:
+              km: *id038
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -7641,6 +7833,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id044
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id041
+            windows: *id042
+            prior:
+              km: *id043
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -8026,6 +8242,30 @@ stages:
               spacing: 11.0
               substeps: 8
             descent: *id049
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id046
+            windows: *id047
+            prior:
+              km: *id048
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
           dymost_plain:
             level:
               sla_unfiltered: 1
@@ -8156,13 +8396,13 @@ stages:
   mapping_table:
     cmd: pixi run -e mapping python scripts/map_altimeters.py table 
       gulf_stream_2017 plain improved miost_plain miost_improved dymost_plain 
-      dymost_improved qg_plain qg_improved bfn_plain bfn_improved
+      dymost_improved qg_plain qg_improved qg_longer bfn_plain bfn_improved
     deps:
     - path: results/predictions/mapping/gulf_stream_2017
       hash: md5
-      md5: d504435e2a354b6e4e434c78f74e9cff.dir
-      size: 61957262
-      nfiles: 150
+      md5: 6998e987d8c0b1c556b430bc5b983a52.dir
+      size: 68147395
+      nfiles: 165
     - path: scripts/map_altimeters.py
       hash: md5
       md5: bfce75873c53042d957e33bdf7ff364c
@@ -8170,5 +8410,414 @@ stages:
     outs:
     - path: results/metrics/mapping/gulf_stream_2017.json
       hash: md5
-      md5: 4706f3810d155b674c722c9153ccb190
-      size: 2565
+      md5: cb6bd88917d7d733118e06bf67565947
+      size: 2860
+  mapping_maps@qg_longer:
+    cmd:
+    - pixi run -e mapping python scripts/map_altimeters.py maps gulf_stream_2017
+      qg_longer
+    - pixi run -e mapping python scripts/map_altimeters.py score 
+      gulf_stream_2017 qg_longer
+    deps:
+    - path: data/processed/gulf_stream_mdt.nc
+      hash: md5
+      md5: 85f56c9a759990cac64b4f05dd4729c6
+      size: 84686
+    - path: data/raw/mapping_challenge_2021a
+      hash: md5
+      md5: 4d63e72e86bc77b7dd0a251838de44f2.dir
+      size: 179715573
+      nfiles: 8
+    - path: pixi.lock
+      hash: md5
+      md5: c096e987790a3b49b3d443510e0f6837
+      size: 1456554
+    - path: scripts/map_altimeters.py
+      hash: md5
+      md5: bfce75873c53042d957e33bdf7ff364c
+      size: 32271
+    - path: src/geobench/core/task.py
+      hash: md5
+      md5: 2605de36002b4baf6605ee3f662d4623
+      size: 2929
+    - path: src/geobench/kb/backends/geostack/altimeter_maps.py
+      hash: md5
+      md5: 9839fe42f1d52c171dfd5632d4af56f7
+      size: 11477
+    - path: src/geobench/kb/backends/geostack/broad_maps.py
+      hash: md5
+      md5: ba51b7189cad3a9557078264fa855676
+      size: 2480
+    - path: src/geobench/kb/backends/geostack/dynamic_maps.py
+      hash: md5
+      md5: ab9cbf88a57e9d66505547a068f9dac6
+      size: 23198
+    - path: src/geobench/kb/backends/geostack/nudged_maps.py
+      hash: md5
+      md5: 08529765c643bc494280b0013f3fe6bd
+      size: 15025
+    - path: src/geobench/kb/backends/geostack/packet_maps.py
+      hash: md5
+      md5: 0e45c13984719322464d15e418966da6
+      size: 12919
+    - path: src/geobench/kb/backends/geostack/published_maps.py
+      hash: md5
+      md5: 871e7003351b199ede02803373dbab61
+      size: 2708
+    - path: src/geobench/kb/backends/geostack/qg_assimilation.py
+      hash: md5
+      md5: 334881a607ede885bf22e827504d6a1a
+      size: 15922
+    - path: src/geobench/kb/backends/geostack/sea_level_qg.py
+      hash: md5
+      md5: e81ae2965fc30eab8dcc343dc1c318c7
+      size: 6448
+    - path: src/geobench/worlds/observers/altimeters.py
+      hash: md5
+      md5: 602402cd5604c4749ec148dff3258091
+      size: 6011
+    params:
+      configs/mapping/gulf_stream_2017.yaml:
+        box:
+          lon:
+          - 294.0
+          - 306.0
+          lat:
+          - 32.0
+          - 44.0
+        days:
+        - '2017-01-01'
+        - '2017-12-31'
+        grid:
+          lon:
+          - 295.0
+          - 305.0
+          - 0.2
+          lat:
+          - 33.0
+          - 43.0
+          - 0.2
+        missions:
+        - alg
+        - j3
+        - s3a
+        - h2g
+        - j2g
+        - j2n
+        passes: 
+          dt_gulfstream_{mission}_phy_l3_20161201-20180131_285-315_23-53.nc
+        record: mapping_challenge_2021a
+        runs:
+          plain:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            scales:
+            - std: 1.0
+              days: 4.9497
+              north: 78.627
+              east: 61.959
+            noise: 0.05
+            reach: 14.0
+          improved:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            scales:
+            - std: 0.20738
+              days: 8.5656
+              north: 80.368
+              east: 87.568
+            - std: 0.069505
+              days: 3.1362
+              north: 41.597
+              east: 40.244
+            - std: 0.098606
+              days: 102.89
+              north: 1363.4
+              east: 1370.7
+            noise: 0.021455
+            reach: 21.0
+          miost_plain:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            packets:
+            - km: 80.0
+              std: 0.0021
+              days: 2.2
+            - km: 114.4
+              std: 0.0028
+              days: 4.3
+            - km: 163.6
+              std: 0.0041
+              days: 7.8
+            - km: 233.9
+              std: 0.007
+              days: 14.0
+            - km: 334.5
+              std: 0.0083
+              days: 16.0
+            - km: 478.4
+              std: 0.0059
+              days: 15.0
+            - km: 684.1
+              std: 0.0046
+              days: 16.0
+            - km: 978.3
+              std: 0.0022
+              days: 15.0
+            noise: 0.01
+            reach: 15.0
+            group: 6
+          miost_improved:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            shape:
+              overlap: 2
+              cycles: 2.5
+            packets:
+            - km: 80.0
+              std: 0.0026364
+              days: 2.5689
+            - km: 114.4
+              std: 0.0060058
+              days: 3.4572
+            - km: 163.6
+              std: 0.010345
+              days: 5.354
+            - km: 233.9
+              std: 0.018444
+              days: 8.5114
+            - km: 334.5
+              std: 0.034175
+              days: 13.66
+            - km: 478.4
+              std: 0.033537
+              days: 31.277
+            - km: 684.1
+              std: 0.013927
+              days: 11.207
+            - km: 978.3
+              std: 0.065436
+              days: 96.528
+            noise: 0.019534
+            reach: 15.0
+            group: 6
+          qg_plain:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: plain
+            wide: &id051
+              lon:
+              - 294.0
+              - 306.0
+              - 0.125
+              lat:
+              - 32.0
+              - 44.0
+              - 0.125
+              topography: data/processed/gulf_stream_mdt.nc
+            windows: &id052
+              window: 15
+              overlap: 5
+              pad: 3
+            prior:
+              km: &id053
+              - 80.0
+              - 114.4
+              - 163.6
+              - 233.9
+              - 334.5
+              - 478.4
+              - 684.1
+              - 978.3
+              flux: 0.021
+              days: 5.0
+              start: 0.0
+              slope: 2.0
+            noise: 0.01
+            physics:
+              follow: 0.0
+              wave_speed: 2.7
+              beta: false
+              spacing: 11.0
+              substeps: 8
+            descent: &id054
+              steps: 3
+              cg_steps: 15
+              workers: 1
+          qg_improved:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id051
+            windows: *id052
+            prior:
+              km: *id053
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent: *id054
+          qg_longer:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            wide: *id051
+            windows: *id052
+            prior:
+              km: *id053
+              flux: 0.021
+              days: 10.0
+              start: 0.01
+              slope: 1.5
+            noise: 0.0215
+            physics:
+              follow: 0.5
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+            descent:
+              steps: 3
+              cg_steps: 30
+              workers: 1
+          dymost_plain:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: plain
+            pad: 10
+            wide: &id055
+              lon:
+              - 294.0
+              - 306.0
+              - 0.2
+              lat:
+              - 32.0
+              - 44.0
+              - 0.2
+              topography: data/processed/gulf_stream_mdt.nc
+            error:
+              std: 0.2
+              length: 150.0
+              trust: 14.0
+              lasting: 15.0
+              reach: 10
+            noise: 0.01
+            flow:
+              wave_speed: 2.7
+              beta: true
+              spacing: 15.0
+              shortest: 100.0
+          dymost_improved:
+            level:
+              sla_unfiltered: 1
+            average: 5
+            around: improved
+            pad: 10
+            wide: *id055
+            scales:
+            - std: 0.20738
+              days: 11.992
+              north: 84.0
+              east: 84.0
+            - std: 0.0695
+              days: 4.3904
+              north: 41.0
+              east: 41.0
+            noise: 0.0214
+            repeats: 1
+            flow:
+              wave_speed: 2.7
+              beta: true
+              spacing: 15.0
+              shortest: 80.0
+          bfn_plain:
+            level:
+              sla_unfiltered: 1
+            average: 1
+            around: plain
+            pad: 10
+            wide: *id051
+            points: 1
+            nudging:
+              pull:
+                gain: 0.7
+                fade: 1.0
+              window: 7
+              every: 2
+              sweeps: 2
+              follow:
+              - 0.0
+              wave_speed: 2.7
+              beta: false
+              spacing: 11.0
+              substeps: 8
+          bfn_improved:
+            level:
+              sla_unfiltered: 1
+            average: 1
+            around: improved
+            pad: 10
+            wide: *id051
+            points: 3
+            nudging:
+              pull:
+                length: 40.0
+                noise: 0.3
+              window: 10
+              every: 2
+              sweeps: 2
+              both_ways: true
+              follow:
+              - 0.5
+              - 0.7
+              left:
+              - std: 0.05
+                days: 4.0
+                north: 60.0
+                east: 60.0
+              noise: 0.0215
+              reach: 10.0
+              wave_speed: 2.7
+              beta: true
+              spacing: 11.0
+              substeps: 8
+        score:
+          mission: c2
+          box:
+            lon:
+            - 295.25
+            - 304.75
+            lat:
+            - 33.25
+            - 42.75
+          level:
+            sla_unfiltered: 1
+            mdt: 1
+            lwe: -1
+        task: reanalysis
+        topography:
+          file: OSE_ssh_mapping_convlstm_ssh.nc
+          level:
+            ssh: 1
+            sla: -1
+    outs:
+    - path: results/predictions/mapping/gulf_stream_2017/qg_longer
+      hash: md5
+      md5: bd4318cec07cafc730607ec93bf31947.dir
+      size: 6190133
+      nfiles: 15
