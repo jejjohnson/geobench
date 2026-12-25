@@ -107,7 +107,7 @@ runs:
     reach: 21.0
     group: 5
   # points every 20 km instead of 33, with the error of a mean of three, not five
-  improved:
+  improved: &improved
     <<: *fitted
     average: 3
     noise: 0.015996
@@ -208,8 +208,8 @@ runs:
     error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
     noise: 0.01
     flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
-  # `dymost_improved` of gulf_stream_2017.yaml with the scales of `eddies`, which last 1.4
-  # times longer as an error of QG, and the wide part mapped first
+  # As `dymost_improved` of gulf_stream_2017.yaml, but QG carries the large eddies alone:
+  # the other scales, small eddies included, come from the OI (`broad`)
   dymost_improved: &dymost
     level: *level
     average: 5
@@ -229,13 +229,31 @@ runs:
     <<: *dymost
     flow: {wave_speed: 0.02, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
   # errors of QG that last as long as the eddies of the OI, not 1.4 times longer
-  dymost_shorter:
+  dymost_shorter: &dymost_shorter
     <<: *dymost
     scales:
       - {std: 0.027721, days: 26.153, north: 44.5, east: 44.5}
   dymost_open:
     <<: *dymost
     land: null
+  # with a point every 20 km instead of 32, which helped the OI
+  broad_fine:
+    <<: *improved
+    part: [1, 2, 3, 4]
+  eddies_fine:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+    noise: 0.015996
+    reach: 16.0
+    group: 4
+  dymost_fine:
+    <<: *dymost_shorter
+    average: 3
+    broad: broad_fine
+    around: eddies_fine
+    noise: 0.015996
   # everything in one fit, with the basin as a scale of 1,500 km
   dymost_whole:
     level: *level
@@ -265,25 +283,27 @@ runs:
     windows: {window: 15, overlap: 5, pad: 3}
     prior: {km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3], flux: 0.021, days: 5.0, start: 0.0, slope: 2.0}
     noise: 0.01
-    physics: {follow: 0.0, wave_speed: 0.9, beta: false, spacing: 15.0, substeps: 8}
+    physics: {follow: 0.0, wave_speed: 0.9, beta: false, spacing: 15.0, substeps: 3}
     descent: &descent {steps: 3, cg_steps: 15, workers: 1}
   # `qg_improved` of gulf_stream_2017.yaml, with sizes shifted as the eddies are: 0.3 cm
-  # and 29 days at 160 km
+  # and 29 days at 160 km. The small eddies are in `broad_fine`, so there are no packets
+  # under 123 km. Those of 60 and 86 km would be a tenth and a sixth as large as the
+  # largest, and take 11 GB and 20 minutes for each window
   qg_improved: &qg
     level: *level
-    average: 5
-    broad: broad
-    around: eddies
+    average: 3
+    broad: broad_fine
+    around: eddies_fine
     land: *land
     wide: *coarse
     windows: {window: 15, overlap: 5, pad: 5}
-    prior: {km: [60.0, 86.0, 123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
-    noise: 0.012390
-    physics: {follow: 0.5, wave_speed: 0.9, beta: true, spacing: 15.0, substeps: 8}
+    prior: {km: [123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
+    noise: 0.015996
+    physics: {follow: 0.5, wave_speed: 0.9, beta: true, spacing: 15.0, substeps: 3}
     descent: *descent
   qg_still:
     <<: *qg
-    physics: {follow: 0.5, wave_speed: 0.02, beta: true, spacing: 15.0, substeps: 8}
+    physics: {follow: 0.5, wave_speed: 0.02, beta: true, spacing: 15.0, substeps: 3}
 
 starts:
   packets: *packets
@@ -313,6 +333,7 @@ labels:
   dymost_still: GeoStack DYMOST (improved, QG off)
   dymost_shorter: GeoStack DYMOST (improved, errors of 26 days)
   dymost_open: GeoStack DYMOST (improved, no land)
+  dymost_fine: GeoStack DYMOST (improved, points every 20 km)
   dymost_whole: GeoStack DYMOST (improved, all in one fit)
   qg_plain: GeoStack 4DVarQG (plain)
   qg_improved: GeoStack 4DVarQG (improved)
