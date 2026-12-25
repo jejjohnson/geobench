@@ -1,0 +1,147 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fit.py
+      hash: md5
+      md5: 1eaa5f692c96e4182c3fe8fdf59d4f91
+      size: 1609
+    - path: model.py
+      hash: md5
+      md5: 979932676d5bd2bba16babfe5cab6a4a
+      size: 6484
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+  storm:
+    cmd: python storm.py
+    deps:
+    - path: data/land.npz
+      hash: md5
+      md5: fb18baa9a6c5e9f6271763539064f1a2
+      size: 6379
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: model.py
+      hash: md5
+      md5: 979932676d5bd2bba16babfe5cab6a4a
+      size: 6484
+    - path: storm.py
+      hash: md5
+      md5: 2629ccc167b8a35c11ee6e2d9d1d6321
+      size: 6018
+    outs:
+    - path: fits/storm.json
+      hash: md5
+      md5: fda24d4f0dad4153e6ad9f1aad11177d
+      size: 79428
+    - path: fits/storm.npz
+      hash: md5
+      md5: 02507b1374ec81977554143a767a4542
+      size: 996627
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: hide.py
+      hash: md5
+      md5: b6c2b73162288ff5e63a571e906733fd
+      size: 5194
+    - path: model.py
+      hash: md5
+      md5: 979932676d5bd2bba16babfe5cab6a4a
+      size: 6484
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 838675739fd264231731bf9ec6263ae1
+      size: 78719
+    - path: fits/hidden.json
+      hash: md5
+      md5: d853deee29ca46f8e98c04d62f5ccfc0
+      size: 1601
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: draw.py
+      hash: md5
+      md5: 88aa442eebc2e865b0175693173d4a26
+      size: 6298
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 838675739fd264231731bf9ec6263ae1
+      size: 78719
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: fits/storm.json
+      hash: md5
+      md5: fda24d4f0dad4153e6ad9f1aad11177d
+      size: 79428
+    - path: fits/storm.npz
+      hash: md5
+      md5: 02507b1374ec81977554143a767a4542
+      size: 996627
+    - path: hide.py
+      hash: md5
+      md5: b6c2b73162288ff5e63a571e906733fd
+      size: 5194
+    - path: model.py
+      hash: md5
+      md5: 979932676d5bd2bba16babfe5cab6a4a
+      size: 6484
+    - path: stopping.js
+      hash: md5
+      md5: 06519c7b078dc6652e569077323e0fe8
+      size: 17592
+    - path: storm.py
+      hash: md5
+      md5: 2629ccc167b8a35c11ee6e2d9d1d6321
+      size: 6018
+    outs:
+    - path: html
+      hash: md5
+      md5: c4b7200eadbd22ce010e1b7645464aee.dir
+      size: 5363143
+      nfiles: 8

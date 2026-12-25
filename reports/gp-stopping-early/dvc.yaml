@@ -1,0 +1,51 @@
+# The figures of the page on stopping early: `pixi run dvc repro reports/gp-stopping-early/dvc.yaml`
+# `fit` runs four processes with one thread each, `storm` and `hide` one process with every core
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/waves.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  storm:
+    cmd: python storm.py
+    deps:
+      - data/land.npz
+      - data/waves.npz
+      - fits/settings.json
+      - model.py
+      - storm.py
+    outs:
+      - fits/storm.json
+      - fits/storm.npz
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/waves.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/waves.npz
+      - draw.py
+      - fits/hidden.csv
+      - fits/settings.json
+      - fits/storm.json
+      - fits/storm.npz
+      - hide.py
+      - model.py
+      - stopping.js
+      - storm.py
+    outs:
+      - html
