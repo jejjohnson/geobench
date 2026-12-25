@@ -74,6 +74,10 @@ results/metrics/kb/costs/*
 !results/metrics/run_costs/
 results/metrics/run_costs/*
 !results/metrics/run_costs/*.json
+# The scores of the sea level maps of real altimeters (dvc.yaml, mapping_table).
+!results/metrics/mapping/
+results/metrics/mapping/*
+!results/metrics/mapping/*.json
 # What the saved maps say of a method, and of the rules for a verdict, outside kb/ for the
 # same reason.
 !results/metrics/diagnostics/

@@ -31,13 +31,20 @@ jobs:
           AZURE_STORAGE_FOLDER: ${{ secrets.AZURE_STORAGE_FOLDER }}
         run: |
           if [ -z "$AZURE_STORAGE_SAS_TOKEN" ]; then
-            echo "No token for the DVC remote, skipping: the pipeline rebuilds everything."
+            echo "No token for the DVC remote, skipping: the pipeline rebuilds all but the sea level maps."
           else
             pixi run data-pull
           fi
         continue-on-error: true
       - name: Reproduce pipeline
-        run: pixi run dvc repro
+        run: |
+          # the passes of the altimeters come from the DVC remote only, and without it the
+          # stages that map them have nothing to read
+          if [ -d data/raw/mapping_challenge_2021a ]; then
+            pixi run dvc repro
+          else
+            pixi run dvc stage list --name-only | grep -v '^mapping_' | xargs pixi run dvc repro
+          fi
       - name: Show metrics diff
         run: pixi run dvc metrics diff --md >> $GITHUB_STEP_SUMMARY
         continue-on-error: true

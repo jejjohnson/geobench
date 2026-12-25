@@ -28,7 +28,6 @@ from geobench.kb.backends.geostack.sea_level_qg import (
     DAY,
     FlatGrid,
     flat_grid,
-    following_flux,
     sea_level_qg,
 )
 
@@ -150,7 +149,7 @@ def window_problem(
     import equinox as eqx
     import jax.numpy as jnp
     from sesmax_experiment.problem import Problem, TimeWindow
-    from sesmax_ocean.qg import SeaLevelQGState
+    from sesmax_ocean.qg import SeaLevelQGState, following_flux
     from sesmax_param import SumForcing, priors, wave_packet_forcing
 
     count = blocks * (len(maps) - 1)
@@ -167,7 +166,7 @@ def window_problem(
     )
     forcings = packets.forcings
     if follow:
-        held = following_flux(model, count, step, follow)
+        held = following_flux(model, n_blocks=count, dt=step, share=follow)
         forcings = (*forcings, held)
     model = eqx.tree_at(
         lambda tree: tree.flux,
@@ -212,31 +211,22 @@ def solve_window(
         The maps, the first at the start of the window.
     """
     import equinox as eqx
-    import jax.numpy as jnp
-    import optimistix as optx
     from argminax.solve import GaussNewtonCG
+    from sesmax_experiment.problem import LeastSquares, estimate
 
     solver = GaussNewtonCG(
         rtol=1e-3, atol=1e-3, max_cg_steps=cg_steps, cg_rtol=1e-3, cg_atol=1e-3
     )
+    # the solver counts the look at its start as a step
+    method = LeastSquares(solver, max_steps=steps + 1, posterior=False)
+    white = estimate(problem, method=method).white
 
-    # What `estimate` does with `LeastSquares`, compiled as one function of the problem.
-    # `estimate` compiles each of its diagnostics again in every window, and what it
-    # compiles keeps the arrays of the window, 0.5 GB in the box of the Gulf Stream.
     @eqx.filter_jit
-    def descend(problem: Problem) -> tuple[Array, Array]:
-        found = optx.least_squares(
-            lambda white, _: problem.residual(white),
-            solver,
-            jnp.zeros(problem.size),
-            # the solver counts the look at its start as a step
-            max_steps=steps + 1,
-            throw=False,
-        )
-        _, start = problem.apply(found.value)
-        return start.sea_level, problem.run(found.value).sea_level
+    def maps_of(problem: Problem, white: Array) -> tuple[Array, Array]:
+        _, start = problem.apply(white)
+        return start.sea_level, problem.run(white).sea_level
 
-    start, path = (np.asarray(each) for each in descend(problem))
+    start, path = (np.asarray(each) for each in maps_of(problem, white))
     return np.concatenate([start[None], path[blocks - 1 :: blocks]])
 
 
