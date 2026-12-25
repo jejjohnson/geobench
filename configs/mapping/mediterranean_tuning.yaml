@@ -1,0 +1,115 @@
+# The tuning of the Mediterranean maps of 2021: the same season of two earlier winters,
+# in the same box. The scales are fitted on four windows by the evidence, without a true
+# map, and each change is judged on SARAL/AltiKa, which neither the fit nor the maps see.
+# CryoSat-2 and the winter of 2021 are not used, nor is 2019, whose SARAL passes score the
+# global challenge (2023a_SSH_mapping_OSE).
+#
+# What was learned in the Gulf Stream is the prior here: the runs start from its settings,
+# shifted by what the tracks of January and March 2022 say of this sea.
+
+record: tracks_med
+fetch:
+  dataset: cmems_obs-sl_eur_phy-ssh_my_{mission}-l3-duacs_PT1S
+  topography: cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y
+  months: ["2017-12", "2018-01", "2018-02", "2018-03", "2018-04",
+           "2019-12", "2020-01", "2020-02", "2020-03", "2020-04"]
+  box: {lon: [0.0, 21.0], lat: [29.0, 46.0]}
+# In 2018 there is no Sentinel-3B yet, and HaiYang-2A in place of 2B, which begins on
+# 21 December 2019.
+box: {lon: [0.0, 21.0], lat: [29.0, 46.0]}
+grid: {lon: [1.0, 20.0, 0.1], lat: [30.0, 45.0, 0.1]}
+passes: dt_med_{mission}.nc
+missions: [j3, s3a, s3b, h2ag, h2b]
+# The mean topography that the passes carry, on its grid. The gridded file lies 5.0 cm
+# above the passes everywhere (0.03 cm of spread along Sentinel-3A).
+topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
+
+score:
+  mission: alg
+  # what the challenge scores: its box less 0.01° at each edge
+  box: {lon: [2.01, 18.99], lat: [31.01, 43.99]}
+  # The CryoSat-2 file of the challenge had no waves below some 40 km, although it was
+  # called unfiltered: the spectrum in its notebook is that of today's `sla_filtered`.
+  level: {sla_filtered: 1, mdt: 1}
+  # the challenge's segments: 300 km with a sample every 0.9434 s at 6.77 km/s
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+
+windows:
+  winter_2018: ["2018-01-15", "2018-02-28"]
+  winter_2020: ["2020-01-15", "2020-02-28"]
+
+fit:
+  windows:
+    - ["2018-01-01", "2018-01-30"]
+    - ["2018-02-10", "2018-03-11"]
+    - ["2020-01-01", "2020-01-30"]
+    - ["2020-02-10", "2020-03-10"]
+  # one averaged point in two, so that a window has some 2,000
+  every: 2
+  # The prior of the logarithm of each scale around its start: a factor of 1.4 for what
+  # the tracks of 2022 show well, and of 2 for the small and the slow scale.
+  spread: [0.34, 0.69, 0.34, 0.34, 0.69]
+  # needed by the code; no run here drifts
+  drift_spread: 3.0
+  max_steps: 60
+
+runs:
+  # the settings of the challenge's own optimal interpolation, exp(−(lag/L)²) with 1° and
+  # 7 days; a length L here enters as exp(−½ (lag/L)²)
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # `improved` of gulf_stream_2017.yaml, unchanged
+  gulf_stream:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+    group: 5
+  # the shifted prior, with nothing fitted: eddies, small eddies, sub-basins and storms,
+  # the whole basin as one (no length: 10⁵ km), and the season
+  transfer: &transfer
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.0296, days: 24.9, north: 44.7, east: 44.7}
+      - {std: 0.0160, days: 4.69, north: 19.8, east: 19.8}
+      - {std: 0.0320, days: 10.8, north: 431.0, east: 431.0}
+      - {std: 0.0482, days: 5.66, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.0400, days: 103.0, north: 1367.0, east: 1367.0}
+    noise: 0.0138
+    reach: 21.0
+    group: 5
+  # what the fit found from `transfer`; it stopped after 60 steps
+  fitted: &fitted
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.012390
+    reach: 21.0
+    group: 5
+
+starts:
+  transfer: *transfer
+  # the same without the term of the whole basin
+  no_basin:
+    <<: *transfer
+    spread: [0.34, 0.69, 0.34, 0.69]
+    scales:
+      - {std: 0.0296, days: 24.9, north: 44.7, east: 44.7}
+      - {std: 0.0160, days: 4.69, north: 19.8, east: 19.8}
+      - {std: 0.0320, days: 10.8, north: 431.0, east: 431.0}
+      - {std: 0.0400, days: 103.0, north: 1367.0, east: 1367.0}

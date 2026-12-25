@@ -28,6 +28,7 @@ from geobench.core import record
 from geobench.core.store import store_folder
 from geobench.worlds.observers.altimeters import (
     average_passes,
+    fill_land,
     gridded_topography,
     read_passes,
 )
@@ -71,7 +72,13 @@ def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
     source = settings["topography"]
     with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
         total = sum(sign * file[name] for name, sign in source["level"].items())
-        mean = total.isel(time=0).drop_vars("time").load()
+        # some files hold one mean, and others a copy for each day; land has none
+        first = total.isel(time=0, missing_dims="ignore").drop_vars(
+            "time", errors="ignore"
+        )
+        mean = fill_land(first.transpose("lat", "lon").load())
+    # the reference of a gridded file may lie above that of the passes
+    mean = mean + source.get("offset", 0.0)
     # a cell on the edge of the box takes the nearest value
     inside = {
         axis: like[axis].clip(float(mean[axis].min()), float(mean[axis].max())).values
@@ -371,12 +378,13 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
             windows,
             plane,
             scales=first["scales"],
-            spread=options["spread"],
+            spread=first.get("spread", options["spread"]),
             drift=first.get("drift"),
             drift_spread=options["drift_spread"],
             **shared,
         )
         fitted = {**first, "scales": scales, "noise": noise}
+        fitted.pop("spread", None)
         if drift is not None:
             fitted["drift"] = drift
     points = [window.sizes["points"] for window in windows]
@@ -469,7 +477,9 @@ def score(name: str, run: str, *, store: bool = False) -> None:
         parts = {key: days for key, days in periods(settings).items()}
         rows = {
             key: score_along_track(
-                level.sel(time=slice(*days)), left_out(settings, days)
+                level.sel(time=slice(*days)),
+                left_out(settings, days),
+                settings["score"].get("spectrum"),
             )
             for key, days in parts.items()
         }
@@ -478,10 +488,11 @@ def score(name: str, run: str, *, store: bool = False) -> None:
         }
         metrics |= {
             quantity: float(np.mean([row[quantity] for row in rows.values()]))
-            for quantity in ("mu", "sigma", "wavelength")
+            for quantity in ("mu", "sigma", "wavelength", "rmse")
         }
     else:
-        metrics |= score_along_track(level, left_out(settings))
+        spectrum = settings["score"].get("spectrum")
+        metrics |= score_along_track(level, left_out(settings), spectrum)
     folder = MAPS / name / run
     record.write_metrics(folder / "scores.json", metrics)
     logger.info(f"{name}/{run}: {metrics}")
@@ -505,7 +516,10 @@ def compare(name: str, first: str, second: str) -> None:
     for period, days in periods(settings).items():
         track = left_out(settings, days)
         before, after = (
-            along_track_report(level.sel(time=slice(*days)), track) for level in levels
+            along_track_report(
+                level.sel(time=slice(*days)), track, settings["score"].get("spectrum")
+            )
+            for level in levels
         )
         gain = (after["score_t"] - before["score_t"]).values
         gain = gain[np.isfinite(gain)]
@@ -522,7 +536,9 @@ def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
     path = RAW / settings["record"] / settings["passes"].format(**scored)
     days = settings["days"] if days is None else [str(day) for day in days]
     seen = read_passes(path, scored["level"], box=scored["box"], days=days)
-    return seen.rename(level="ssh")
+    skipped = np.array(scored.get("skip", []), "datetime64[D]")
+    kept = ~np.isin(seen["time"].values.astype("datetime64[D]"), skipped)
+    return seen.isel(points=kept).rename(level="ssh")
 
 
 if __name__ == "__main__":

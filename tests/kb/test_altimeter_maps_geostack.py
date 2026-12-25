@@ -135,6 +135,25 @@ def test_a_fit_moves_towards_the_scales_that_made_the_passes():
     assert noise == pytest.approx(0.03, rel=0.3)
 
 
+def test_a_scale_with_a_narrow_prior_stays_at_its_start():
+    rng = np.random.default_rng(2)
+    passes = _passes(rng, 60, 12.0).assign(level=("points", 5 * rng.normal(size=60)))
+    plane = OptimalInterpolation(
+        scales=SCALES, noise=0.03, reach=2.0, days=("2017-01-10",) * 2, **GRID
+    ).plane()
+    start = {"std": 0.2, "days": 14.0, "north": 150.0, "east": 150.0}
+    (free, held), *_ = fit_scales(
+        [passes],
+        plane,
+        scales=[start, start],
+        noise=0.3,
+        spread=[1.0, 1e-4],
+        max_steps=50,
+    )
+    assert held["std"] == pytest.approx(0.2, rel=1e-2)
+    assert abs(np.log(free["std"] / 0.2)) > 10 * abs(np.log(held["std"] / 0.2))
+
+
 @pytest.fixture
 def script(tmp_path, monkeypatch):
     """`map_altimeters.py` on an experiment of three days whose maps are zero."""
@@ -172,3 +191,27 @@ def test_nudging_needs_the_passes_of_the_run_it_is_around(script):
     run = {**shared, "nudging": {}, "around": "oi"}
     with pytest.raises(ValueError, match="same missions"):
         script.method_of({"runs": runs}, run, ("2017-01-30", "2017-02-01"))
+
+
+def test_a_skipped_day_does_not_score(script, tmp_path, monkeypatch):
+    time = np.array(["2017-01-30T06", "2017-01-31T06"], dtype="datetime64[ns]")
+    columns = {"longitude": 300.0, "latitude": 38.0, "sla": 0.1, "mdt": 0.0}
+    (tmp_path / "raw").mkdir()
+    xr.Dataset(
+        {name: ("time", np.full(2, value)) for name, value in columns.items()},
+        {"time": time},
+    ).to_netcdf(tmp_path / "raw" / "c2.nc")
+    monkeypatch.setattr(script, "RAW", tmp_path)
+    settings = {
+        "record": "raw",
+        "passes": "{mission}.nc",
+        "days": ["2017-01-30", "2017-01-31"],
+        "score": {
+            "mission": "c2",
+            "box": {"lon": [299.0, 301.0], "lat": [37.0, 39.0]},
+            "level": {"sla": 1},
+            "skip": ["2017-01-30"],
+        },
+    }
+    track = script.left_out(settings)
+    assert track["time"].values.tolist() == [time[1].astype(int)]

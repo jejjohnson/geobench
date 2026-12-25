@@ -255,7 +255,7 @@ def fit_scales(
     *,
     scales: Sequence[Mapping[str, float]],
     noise: float,
-    spread: float,
+    spread: float | Sequence[float],
     drift: Sequence[Sequence[float]] | None = None,
     drift_spread: float = 5.0,
     amplitude: Partial | None = None,
@@ -271,7 +271,8 @@ def fit_scales(
         plane: The coordinates.
         scales: The scales to start from.
         noise: The standard deviation of the error to start from.
-        spread: The standard deviation of the prior of a logarithm.
+        spread: The standard deviation of the prior of a logarithm, one for all scales
+            or one for each.
         drift: The drifts to start from [km/day]; `None` fits none.
         drift_spread: The standard deviation of the prior of a drift [km/day].
         amplitude: a(s), which is not fitted.
@@ -285,6 +286,7 @@ def fit_scales(
     from sesmax_experiment.mapping import fit_covariance
 
     start = {"log_scales": jnp.log(scale_table(scales))}
+    widths = np.broadcast_to(spread, len(scales))[:, None]
     if drift is not None:
         start["drift"] = jnp.asarray(drift, float)
 
@@ -294,7 +296,7 @@ def fit_scales(
 
     def log_prior(unknowns: dict[str, Array]) -> Float[Array, ""]:
         away = jax.tree.map(jnp.subtract, unknowns, start)
-        total = -0.5 * jnp.sum((away["log_scales"] / spread) ** 2)
+        total = -0.5 * jnp.sum((away["log_scales"] / widths) ** 2)
         if drift is not None:
             total = total - 0.5 * jnp.sum((away["drift"] / drift_spread) ** 2)
         return total

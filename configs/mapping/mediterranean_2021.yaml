@@ -1,0 +1,37 @@
+# Sea level maps of the Western Mediterranean in the winter of 2021 from real altimeters:
+# the challenge https://github.com/ocean-data-challenges/2023a_SSH_MapMed_OSE. The task is
+# reanalysis: the map of a day may use passes from before and after it.
+#
+# CryoSat-2 is the score and nothing else. The settings are tuned in
+# mediterranean_tuning.yaml, on the winters of 2019 and 2020.
+
+record: tracks_med_2021
+# The challenge's own files are gone from its server (404 on 2026-12-25); these are the
+# same satellites in Copernicus Marine's SEALEVEL_EUR_PHY_L3_MY_008_061, version 202411.
+fetch: &fetch
+  dataset: cmems_obs-sl_eur_phy-ssh_my_{mission}-l3-duacs_PT1S
+  topography: cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y
+  months: ["2020-12", "2021-01", "2021-02", "2021-03", "2021-04"]
+  box: {lon: [0.0, 21.0], lat: [29.0, 46.0]}
+days: ["2021-01-15", "2021-03-15"]
+
+box: {lon: [0.0, 21.0], lat: [29.0, 46.0]}
+grid: {lon: [1.0, 20.0, 0.1], lat: [30.0, 45.0, 0.1]}
+passes: dt_med_{mission}.nc
+missions: [alg, j3, s3a, s3b, h2b]
+# The mean topography that the passes carry, on its grid. The gridded file lies 5.0 cm
+# above the passes everywhere (0.03 cm of spread along Sentinel-3A).
+topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
+
+score:
+  mission: c2n
+  # what the challenge scores: its box less 0.01° at each edge
+  box: {lon: [2.01, 18.99], lat: [31.01, 43.99]}
+  # The CryoSat-2 file of the challenge had no waves below some 40 km, although it was
+  # called unfiltered: the spectrum in its notebook is that of today's `sla_filtered`.
+  level: {sla_filtered: 1, mdt: 1}
+  # the challenge's segments: 300 km with a sample every 0.9434 s at 6.77 km/s
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+  # 12 points at the edge of the box, fewer than the 10 a day needs in the challenge's
+  # file: its scores do not hold this day
+  skip: ["2021-01-22"]
