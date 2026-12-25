@@ -263,6 +263,8 @@ class NudgedQG(Operator):
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
         lat: The same for the latitude.
+        land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
+            water. The maps have values there too, which mean nothing.
     """
 
     def __init__(
@@ -283,12 +285,13 @@ class NudgedQG(Operator):
         days: Sequence[str],
         lon: Sequence[float],
         lat: Sequence[float],
+        land: xr.DataArray | None = None,
         both_ways: bool = False,
         left: Sequence[Mapping[str, float]] = (),
         noise: float = 0.0,
         reach: float = 0.0,
     ) -> None:
-        self.around, self.topography = around, topography
+        self.around, self.topography, self.land = around, topography, land
         self.pull = GainPull(**pull) if "gain" in pull else SpreadPull(**pull)
         self.average = dict(average)
         self.window, self.every = window, every
@@ -351,6 +354,7 @@ class NudgedQG(Operator):
         room = max(1, *(rows.size for rows in near))
         most = int(np.bincount(np.round(BLOCKS * when).astype(int)).max())
         holding = eqx.filter_jit(held_to)
+        land = None if self.land is None else grid.land(self.land)
 
         def maps_of(first: int) -> Float[np.ndarray, "day y x"]:
             rows = near[first]
@@ -361,7 +365,10 @@ class NudgedQG(Operator):
             # the rows that fill the room are copies of a point, and do not count
             points = dataclasses.replace(points, valid=jnp.arange(room) < rows.size)
             model = sea_level_qg(
-                grid, maps[first : first + width + 1].astype("f4"), **self.physics
+                grid,
+                maps[first : first + width + 1].astype("f4"),
+                land=land,
+                **self.physics,
             )
             if follow:
                 model = holding(model, BLOCKS * width, follow)
@@ -397,11 +404,11 @@ class NudgedQG(Operator):
         return interpolate(misfit)
 
     def get_config(self) -> dict[str, Any]:
-        """What the maps are identified by, but for the values of the topography."""
+        """What the maps are identified by, but for the topography and the land."""
         kept = {
             name: value
             for name, value in vars(self).items()
-            if name not in ("around", "topography", "pull")
+            if name not in ("around", "topography", "land", "pull")
         }
         return {
             **kept,

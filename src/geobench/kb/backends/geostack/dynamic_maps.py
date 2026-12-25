@@ -148,7 +148,12 @@ def edges_only(
 
 
 def day_blocks(
-    model: SeaLevelQG, modes: Sines, days: int, *, back: bool = False
+    model: SeaLevelQG,
+    modes: Sines,
+    days: int,
+    *,
+    back: bool = False,
+    without_land: SeaLevelQG | None = None,
 ) -> Float[np.ndarray, "day mode mode"]:
     """How QG around the maps at its edges moves each sine in a block, for each day.
 
@@ -157,11 +162,17 @@ def day_blocks(
     takes a part R of a sine away, once however many steps follow. The derivative of a
     step is therefore I + R + A, and that of a block R + (I + A)ⁿ for n steps.
 
+    At a coast and on land the model gives back the sea level of the maps in the same
+    way. The sines do not vanish there, so that would wipe them out near every coast,
+    block after block. With land, R is therefore that of the edges alone: a sine stays
+    where it is on land, and at a coast only the flow changes it.
+
     Args:
         model: QG with one step per call, whose maps are one a day from time zero.
         modes: The sines.
         days: The days, from map to map.
         back: Whether the blocks go back in time.
+        without_land: The same model on open water, which a model with land needs.
 
     Returns:
         P, one per day, in 32 bits.
@@ -173,11 +184,12 @@ def day_blocks(
     phi, dual = jnp.asarray(modes.on_nodes()), jnp.asarray(modes.dual())
     shape = model.grid.shape
     short = DAY / BLOCKS / STEPS
-    step = model.step_back if back else model.step
+    if model.mask is not None and without_land is None:
+        raise ValueError("a model with land needs the one without it too")
 
-    @jax.jit
-    def moved(day: Array, length: Array) -> Array:
+    def moved(model: SeaLevelQG, day: Array, length: Array) -> Array:
         """The derivative of one step of some length at noon, on the sines."""
+        step = model.step_back if back else model.step
         noon = (day + 0.5) * DAY
         start = noon + length if back else noon
 
@@ -192,12 +204,18 @@ def day_blocks(
         )
         return columns.T
 
-    # R does not depend on the flow, and is what a step of no length leaves
-    beside_edges = moved(jnp.asarray(0.0), jnp.asarray(0.0)) - jnp.eye(phi.shape[1])
+    def given_back(model: SeaLevelQG) -> Array:
+        """R, which does not depend on the flow: what a step of no length leaves."""
+        zero = jnp.asarray(0.0)
+        return jax.jit(lambda: moved(model, zero, zero))() - still
+
+    still = jnp.eye(phi.shape[1])
+    beside_all = given_back(model)
+    beside_edges = beside_all if model.mask is None else given_back(without_land)
 
     @jax.jit
     def of_a_day(day: Array) -> Array:
-        flown = moved(day, jnp.asarray(short)) - beside_edges
+        flown = moved(model, day, jnp.asarray(short)) - beside_all
         return beside_edges + jnp.linalg.matrix_power(flown, STEPS)
 
     blocks = [of_a_day(jnp.asarray(float(day))) for day in range(days)]
@@ -260,6 +278,8 @@ class _AroundMaps(Operator):
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
         lat: The same for the latitude.
+        land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
+            water. The maps have values there too, which mean nothing.
     """
 
     def __init__(
@@ -275,8 +295,9 @@ class _AroundMaps(Operator):
         days: Sequence[str],
         lon: Sequence[float],
         lat: Sequence[float],
+        land: xr.DataArray | None = None,
     ) -> None:
-        self.around, self.topography = around, topography
+        self.around, self.topography, self.land = around, topography, land
         self.wave_speed, self.beta = wave_speed, beta
         self.spacing, self.shortest, self.noise = spacing, shortest, noise
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
@@ -332,21 +353,38 @@ class _AroundMaps(Operator):
         """The amplitudes w of the days to map."""
         raise NotImplementedError
 
+    def _blocks(
+        self, modes: Sines, level: Float[np.ndarray, "time y x"], *, back: bool = False
+    ) -> Float[np.ndarray, "day mode mode"]:
+        """`day_blocks` around some maps, from one to the next."""
+        model = self._qg(modes.grid, level, 1)
+        sea = None if self.land is None else self._qg(modes.grid, level, 1, land=False)
+        return day_blocks(model, modes, len(level) - 1, back=back, without_land=sea)
+
     def _qg(
-        self, grid: FlatGrid, level: Float[np.ndarray, "time y x"], substeps: int
+        self,
+        grid: FlatGrid,
+        level: Float[np.ndarray, "time y x"],
+        substeps: int,
+        *,
+        land: bool = True,
     ) -> SeaLevelQG:
+        held = land and self.land is not None
         return sea_level_qg(
             grid,
             level,
             wave_speed=self.wave_speed,
             beta=self.beta,
             substeps=substeps,
+            land=grid.land(self.land) if held else None,
         )
 
     def get_config(self) -> dict[str, Any]:
-        """What the maps are identified by, but for the values of the topography."""
+        """What the maps are identified by, but for the topography and the land."""
         kept = {
-            k: v for k, v in vars(self).items() if k not in ("around", "topography")
+            k: v
+            for k, v in vars(self).items()
+            if k not in ("around", "topography", "land")
         }
         return {
             **kept,
@@ -402,7 +440,7 @@ class DynamicInterpolation(_AroundMaps):
         lasting: t_0, the days over which its error stays the same.
         reach: How far in time from its map a point may be [days].
         settings: The arguments of `_AroundMaps`: `around`, `topography`, `wave_speed`,
-            `beta`, `spacing`, `shortest`, `noise`, `days`, `lon` and `lat`.
+            `beta`, `spacing`, `shortest`, `noise`, `days`, `lon`, `lat` and `land`.
     """
 
     def __init__(
@@ -430,8 +468,9 @@ class DynamicInterpolation(_AroundMaps):
                 f"the maps of `around` must cover {self.reach} days before the first "
                 "day to map and after the last"
             )
-        slow = self._qg(grid, mean + maps, 1)
-        forth, back = (day_blocks(slow, modes, last, back=b) for b in (False, True))
+        forth, back = (
+            self._blocks(modes, mean + maps, back=back) for back in (False, True)
+        )
         model = self._qg(grid, mean + maps, STEPS)
         phi, dual = modes.on_nodes(), modes.dual()
         variance = third_order_variance(modes, std=self.std, length=self.length)
@@ -637,7 +676,7 @@ class FlowSmoother(_AroundMaps):
             `east` [km].
         repeats: How often QG is run around the new maps after the first fit.
         settings: The arguments of `_AroundMaps`: `around`, `topography`, `wave_speed`,
-            `beta`, `spacing`, `shortest`, `noise`, `days`, `lon` and `lat`.
+            `beta`, `spacing`, `shortest`, `noise`, `days`, `lon`, `lat` and `land`.
     """
 
     def __init__(
@@ -651,7 +690,7 @@ class FlowSmoother(_AroundMaps):
         import jax.numpy as jnp
         from sesmax_ocean.qg import SeaLevelQGState
 
-        grid, last = modes.grid, len(maps) - 1
+        grid = modes.grid
         phi, dual = modes.on_nodes(), modes.dual()
         sizes = np.stack(
             [
@@ -677,7 +716,7 @@ class FlowSmoother(_AroundMaps):
             points.append((at_points[rows].astype(np.float32), seen.level[rows] - held))
 
         for _ in range(self.repeats + 1):
-            carry = day_blocks(self._qg(grid, mean + maps, 1), modes, last)
+            carry = self._blocks(modes, mean + maps)
             model = self._qg(grid, mean + maps, STEPS)
 
             @jax.jit

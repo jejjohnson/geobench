@@ -215,3 +215,25 @@ def test_a_skipped_day_does_not_score(script, tmp_path, monkeypatch):
     }
     track = script.left_out(settings)
     assert track["time"].values.tolist() == [time[1].astype(int)]
+
+
+def test_a_broad_part_covers_every_point_that_its_run_reads(script):
+    scale = {"std": 0.1, "days": 5.0, "north": 60.0, "east": 60.0}
+    shared = {"level": "l3", "average": 5, "noise": 0.02, "scales": [scale]}
+    settings = {
+        "box": {"lon": [294.0, 306.0], "lat": [32.0, 44.0]},
+        "grid": {"lon": [295.0, 305.0, 0.2], "lat": [33.0, 43.0, 0.2]},
+        "runs": {"wide": {**shared, "reach": 30.0}, "oi": {**shared, "reach": 10.0}},
+    }
+    run, days = {**settings["runs"]["oi"], "broad": "wide"}, ("2017-02-10",) * 2
+    method = script.method_of(settings, run, days)
+    # ten days to each side for the method, one to close the last, 30 for the broad part
+    assert method.broad.days == ("2017-01-30", "2017-02-21")
+    assert method.broad.lon == (294.0, 306.0, 0.2)
+    assert script.passes_span(settings, run, days) == ("2017-01-01", "2017-03-22")
+
+    settings["runs"]["oi"]["broad"] = "wide"
+    with pytest.raises(ValueError, match="builds on no other"):
+        script.method_of(settings, {**run, "broad": "oi"}, days)
+    with pytest.raises(ValueError, match="to the run itself"):
+        script.passes_span(settings, {**shared, "around": "oi"}, days)
