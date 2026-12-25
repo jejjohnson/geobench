@@ -289,6 +289,17 @@ runs:
     noise: 0.0215
     physics: *physics
     descent: *descent
+  # `qg_loud` with twice the steps of the solver, which stopped too early
+  qg_longer:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: *physics
+    descent: {steps: 3, cg_steps: 30, workers: 1}
 
   # dynamic interpolation (DYMOST) with the settings of Ubelmann et al.: QG carries the
   # map of a day to the passes of ten days before and after, around the maps of `plain`
