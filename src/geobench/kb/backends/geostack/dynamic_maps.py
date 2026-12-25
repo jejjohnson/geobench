@@ -145,8 +145,10 @@ def day_blocks(
 ) -> Float[np.ndarray, "day mode mode"]:
     """How QG around the maps at its edges moves each sine in a block, for each day.
 
-    The column j is what one block at noon makes of the sine j, on the sines: the
-    derivative of a step of the model, to the power of the steps in a block.
+    The column j is what one block at noon makes of the sine j, on the sines. A call of
+    the model first gives the nodes beside the edges the vorticity of the maps, which
+    takes a part R of a sine away, once however many steps follow. The derivative of a
+    step is therefore I + R + A, and that of a block R + (I + A)ⁿ for n steps.
 
     Args:
         model: QG with one step per call, whose maps are one a day from time zero.
@@ -167,12 +169,13 @@ def day_blocks(
     step = model.step_back if back else model.step
 
     @jax.jit
-    def of_a_day(day: Array) -> Array:
+    def moved(day: Array, length: Array) -> Array:
+        """The derivative of one step of some length at noon, on the sines."""
         noon = (day + 0.5) * DAY
-        start = noon + short if back else noon
+        start = noon + length if back else noon
 
         def run(level: Array) -> Array:
-            return step(SeaLevelQGState(sea_level=level), short, t0=start).sea_level
+            return step(SeaLevelQGState(sea_level=level), length, t0=start).sea_level
 
         _, push = jax.linearize(run, model.background(noon, model.grid))
         columns = jax.lax.map(
@@ -180,7 +183,15 @@ def day_blocks(
             phi.T,
             batch_size=32,
         )
-        return jnp.linalg.matrix_power(columns.T, STEPS)
+        return columns.T
+
+    # R does not depend on the flow, and is what a step of no length leaves
+    beside_edges = moved(jnp.asarray(0.0), jnp.asarray(0.0)) - jnp.eye(phi.shape[1])
+
+    @jax.jit
+    def of_a_day(day: Array) -> Array:
+        flown = moved(day, jnp.asarray(short)) - beside_edges
+        return beside_edges + jnp.linalg.matrix_power(flown, STEPS)
 
     blocks = [of_a_day(jnp.asarray(float(day))) for day in range(days)]
     return np.stack([np.asarray(each, np.float32) for each in blocks])
