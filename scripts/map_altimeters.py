@@ -1,0 +1,322 @@
+"""Map sea level from real altimeters, and score the maps on one that was left out.
+
+Each command reads an experiment of ``configs/mapping`` and writes under
+``results/predictions/mapping/<experiment>/<run>/``, month by month, so that a run that
+stops picks up at the month it had reached. With ``--store`` each month also goes to
+Azure as soon as it is made::
+
+    pixi run -e mapping python scripts/map_altimeters.py maps gulf_stream_2017 plain
+    pixi run -e mapping python scripts/map_altimeters.py score gulf_stream_2017 plain
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import cyclopts
+import jax
+import numpy as np
+import xarray as xr
+import yaml
+from loguru import logger
+
+from geobench.core import record
+from geobench.core.store import store_folder
+from geobench.worlds.observers.altimeters import average_passes, read_passes
+
+
+jax.config.update("jax_enable_x64", True)
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+CONFIGS = REPOSITORY / "configs" / "mapping"
+RAW = REPOSITORY / "data" / "raw"
+MAPS = REPOSITORY / "results" / "predictions" / "mapping"
+
+app = cyclopts.App(help="Map sea level from real altimeters, and score the maps.")
+
+
+def experiment(name: str) -> dict[str, Any]:
+    """The settings of an experiment."""
+    return yaml.safe_load((CONFIGS / f"{name}.yaml").read_text(encoding="utf-8"))
+
+
+def passes_of(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> xr.Dataset:
+    """The averaged points of every satellite that a run maps from, over some days."""
+    folder = RAW / settings["record"]
+    parts = []
+    for mission in run.get("missions", settings["missions"]):
+        seen = read_passes(
+            folder / settings["passes"].format(mission=mission),
+            run["level"],
+            box=settings["box"],
+            days=days,
+        )
+        if seen.sizes["points"]:
+            parts.append(average_passes(seen, run["average"]))
+    return xr.concat(parts, "points")
+
+
+def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
+    """The mean topography [m] on the cells of a map."""
+    source = settings["topography"]
+    with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
+        total = sum(sign * file[name] for name, sign in source["level"].items())
+        mean = total.isel(time=0).drop_vars("time").load()
+    # a cell on the edge of the box takes the nearest value
+    inside = {
+        axis: like[axis].clip(float(mean[axis].min()), float(mean[axis].max())).values
+        for axis in ("lat", "lon")
+    }
+    at_cells = mean.interp(inside).transpose("lat", "lon")
+    return at_cells.assign_coords(lat=like["lat"], lon=like["lon"])
+
+
+def periods(settings: dict[str, Any]) -> dict[str, tuple[np.datetime64, np.datetime64]]:
+    """The first and the last day of each file of maps: a window, or a month."""
+    if "windows" in settings:
+        return {
+            name: (np.datetime64(first, "D"), np.datetime64(last, "D"))
+            for name, (first, last) in settings["windows"].items()
+        }
+    first, last = (np.datetime64(day, "D") for day in settings["days"])
+    one_month, one_day = np.timedelta64(1, "M"), np.timedelta64(1, "D")
+    months = np.arange(first.astype("M8[M]"), last.astype("M8[M]") + one_month)
+    return {
+        str(month): (
+            max(first, month.astype("M8[D]")),
+            min(last, (month + one_month).astype("M8[D]") - one_day),
+        )
+        for month in months
+    }
+
+
+def commit() -> str:
+    """The commit of this repository, marked when files differ from it."""
+    command = ["git", "describe", "--always", "--dirty", "--abbrev=40"]
+    found = subprocess.run(
+        command, cwd=REPOSITORY, check=True, capture_output=True, text=True
+    )
+    return found.stdout.strip()
+
+
+def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
+    if run.get("amplitude") is None:
+        return None
+    return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
+
+
+@app.command
+def maps(
+    name: str,
+    run: str,
+    *,
+    only: str | None = None,
+    store: bool = False,
+) -> None:
+    """Make the daily maps of a run, one file per month or window.
+
+    Args:
+        name: The experiment.
+        run: One of its runs.
+        only: Only these months or windows, such as ``2017-01,2017-02``.
+        store: Whether to copy each file to Azure when it is made.
+    """
+    from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
+
+    settings = experiment(name)
+    chosen = settings["runs"][run]
+    folder = MAPS / name / run
+    folder.mkdir(parents=True, exist_ok=True)
+    manifest = {"git_commit": commit(), "experiment": name, "run": run}
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    kept = {key: value for key, value in settings.items() if key != "starts"}
+    (folder / "resolved.yaml").write_text(
+        yaml.safe_dump({**kept, "runs": {run: chosen}}, sort_keys=False)
+    )
+    wanted = None if only is None else only.split(",")
+    for period, (start, end) in periods(settings).items():
+        path = folder / f"{period}.nc"
+        if path.exists() or (wanted is not None and period not in wanted):
+            continue
+        margin = np.timedelta64(int(np.ceil(chosen["reach"])), "D")
+        passes = passes_of(settings, chosen, (str(start - margin), str(end + margin)))
+        method = OptimalInterpolation(
+            scales=chosen["scales"],
+            noise=chosen["noise"],
+            reach=chosen["reach"],
+            drift=chosen.get("drift"),
+            amplitude=_amplitude(chosen),
+            days=(str(start), str(end)),
+            lon=settings["grid"]["lon"],
+            lat=settings["grid"]["lat"],
+        )
+        anomaly = method(passes)
+        level = (anomaly + topography(settings, anomaly)).astype("float32")
+        made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
+        # a run that is stopped while it writes leaves no half file behind
+        partial = path.with_suffix(".partial")
+        made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+        os.replace(partial, path)
+        logger.info(f"{name}/{run} {period}: {passes.sizes['points']} points")
+        if store:
+            store_folder(folder, f"{name}/runs/{run}")
+
+
+@app.command
+def fit(name: str, start: str, *, store: bool = False) -> None:
+    """Fit the scales of a covariance to the passes of the experiment's fit windows.
+
+    It writes the fitted settings, which go into the experiment's ``runs`` by hand, so
+    that the file says every number a map was made with.
+
+    Args:
+        name: The experiment.
+        start: One of its ``starts``.
+        store: Whether to copy the fit to Azure.
+    """
+    from geobench.kb.backends.geostack.altimeter_maps import (
+        OptimalInterpolation,
+        amplitude_map,
+        fit_scales,
+    )
+
+    settings = experiment(name)
+    first, options = settings["starts"][start], settings["fit"]
+    windows = [
+        passes_of(settings, first, tuple(days)).isel(
+            points=slice(None, None, options["every"])
+        )
+        for days in options["windows"]
+    ]
+    plane = OptimalInterpolation(
+        scales=first["scales"],
+        noise=first["noise"],
+        reach=first["reach"],
+        days=options["windows"][0],
+        lon=settings["grid"]["lon"],
+        lat=settings["grid"]["lat"],
+    ).plane()
+    level = _amplitude(first)
+    scales, drift, noise, found = fit_scales(
+        windows,
+        plane,
+        scales=first["scales"],
+        noise=first["noise"],
+        spread=options["spread"],
+        drift=first.get("drift"),
+        drift_spread=options["drift_spread"],
+        amplitude=None if level is None else amplitude_map(level, plane),
+    )
+    fitted = {**first, "scales": scales, "noise": noise}
+    if drift is not None:
+        fitted["drift"] = drift
+    points = [window.sizes["points"] for window in windows]
+    log_evidence = np.asarray(found.log_evidence).tolist()
+    told = {
+        "git_commit": commit(),
+        "settings": fitted,
+        "points": points,
+        "log_evidence": log_evidence,
+        "converged": bool(found.converged),
+        "steps": found.n_steps,
+    }
+    folder = MAPS / name / "fits"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{start}.json").write_text(json.dumps(told, indent=1))
+    logger.info(f"{start}: log evidence {sum(log_evidence):.1f}, {fitted}")
+    if store:
+        store_folder(folder, f"{name}/fits")
+
+
+def read_maps(name: str, run: str) -> xr.Dataset:
+    """The maps of a run that are made so far."""
+    paths = sorted((MAPS / name / run).glob("*.nc"))
+    if not paths:
+        raise FileNotFoundError(f"no maps of {run} yet: run `maps {name} {run}` first")
+    return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
+
+
+@app.command
+def score(name: str, run: str, *, store: bool = False) -> None:
+    """Score the maps of a run on the satellite that was left out.
+
+    An experiment with windows gets a score for each, and their mean.
+
+    Args:
+        name: The experiment.
+        run: One of its runs.
+        store: Whether to copy the scores to Azure.
+    """
+    from geobench.kb.backends.geostack.published_maps import score_along_track
+
+    settings = experiment(name)
+    level = read_maps(name, run)["ssh"]
+    metrics = {"days": float(level.sizes["time"])}
+    if "windows" in settings:
+        parts = {key: days for key, days in periods(settings).items()}
+        rows = {
+            key: score_along_track(
+                level.sel(time=slice(*days)), left_out(settings, days)
+            )
+            for key, days in parts.items()
+        }
+        metrics |= {
+            f"{key}.{n}": v for key, row in rows.items() for n, v in row.items()
+        }
+        metrics |= {
+            quantity: float(np.mean([row[quantity] for row in rows.values()]))
+            for quantity in ("mu", "sigma", "wavelength")
+        }
+    else:
+        metrics |= score_along_track(level, left_out(settings))
+    folder = MAPS / name / run
+    record.write_metrics(folder / "scores.json", metrics)
+    logger.info(f"{name}/{run}: {metrics}")
+    if store:
+        store_folder(folder, f"{name}/runs/{run}")
+
+
+@app.command
+def compare(name: str, first: str, second: str) -> None:
+    """How much better the second run is than the first, day by day on the same points.
+
+    Args:
+        name: The experiment.
+        first: One of its runs, such as the one without a change.
+        second: Another, such as the one with it.
+    """
+    from geobench.kb.backends.geostack.published_maps import along_track_report
+
+    settings = experiment(name)
+    levels = [read_maps(name, run)["ssh"] for run in (first, second)]
+    for period, days in periods(settings).items():
+        track = left_out(settings, days)
+        before, after = (
+            along_track_report(level.sel(time=slice(*days)), track) for level in levels
+        )
+        gain = (after["score_t"] - before["score_t"]).values
+        gain = gain[np.isfinite(gain)]
+        error = gain.std(ddof=1) / np.sqrt(gain.size)
+        logger.info(
+            f"{period}: {second} − {first} = {gain.mean():+.4f} ± {error:.4f} in μ, "
+            f"better on {np.mean(gain > 0):.0%} of {gain.size} days"
+        )
+
+
+def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
+    """The points that score the maps, as ``ssh`` over ``points``."""
+    scored = settings["score"]
+    path = RAW / settings["record"] / settings["passes"].format(**scored)
+    days = settings["days"] if days is None else [str(day) for day in days]
+    seen = read_passes(path, scored["level"], box=scored["box"], days=days)
+    return seen.rename(level="ssh")
+
+
+if __name__ == "__main__":
+    app()

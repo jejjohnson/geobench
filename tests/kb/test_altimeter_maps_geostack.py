@@ -1,0 +1,131 @@
+"""Optimal interpolation of altimeter passes against its formula written out. It needs
+sesmax and kernellib, which the `mapping` environment has."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import xarray as xr
+
+
+pytest.importorskip("sesmax_experiment.mapping", reason="needs sesmax")
+jax = pytest.importorskip("jax")
+
+from geobench.kb.backends.geostack.altimeter_maps import (
+    DEGREE,
+    OptimalInterpolation,
+    fit_scales,
+    sea_level_covariance,
+)
+
+
+@pytest.fixture(autouse=True)
+def _double():
+    with jax.enable_x64(True):
+        yield
+
+
+SCALES = [
+    {"std": 0.3, "days": 7.0, "north": 80.0, "east": 60.0},
+    {"std": 0.1, "days": 40.0, "north": 400.0, "east": 500.0},
+]
+DRIFT = [[1.0, -4.0], [0.0, 0.0]]
+GRID = {"lon": (299.0, 301.0, 0.5), "lat": (37.0, 39.0, 0.5)}
+
+
+def _amplitude() -> xr.DataArray:
+    # linear in place, so that reading it between cells is exact
+    lat, lon = np.linspace(36.0, 40.0, 9), np.linspace(298.0, 302.0, 9)
+    values = 1.0 + 0.1 * (lat[:, None] - 38) + 0.05 * (lon - 300)
+    return xr.DataArray(values, {"lat": lat, "lon": lon}, ("lat", "lon"))
+
+
+def _formula(a: np.ndarray, b: np.ndarray, size) -> np.ndarray:
+    """The covariance of points (days, lat, lon), as the docstring writes it."""
+    lag = a[:, None] - b[None]
+    days = lag[..., 0]
+    north, east = DEGREE * lag[..., 1], DEGREE * np.cos(np.radians(38)) * lag[..., 2]
+    total = 0.0
+    for scale, (v, u) in zip(SCALES, DRIFT, strict=True):
+        square = (days / scale["days"]) ** 2
+        square += ((north - v * days) / scale["north"]) ** 2
+        square += ((east - u * days) / scale["east"]) ** 2
+        total += scale["std"] ** 2 * np.exp(-0.5 * square)
+    return size(a)[:, None] * size(b)[None] * total
+
+
+def _passes(rng, count: int, days: float) -> xr.Dataset:
+    since = np.sort(rng.uniform(-3, days, count))
+    time = np.datetime64("2017-01-10", "ns") + (since * 86400e9).astype("m8[ns]")
+    lat, lon = rng.uniform(36.5, 39.5, count), rng.uniform(298.5, 301.5, count)
+    return xr.Dataset(
+        {"level": ("points", rng.normal(size=count))},
+        {"time": ("points", time), "lat": ("points", lat), "lon": ("points", lon)},
+    )
+
+
+def test_the_maps_are_the_formula():
+    passes = _passes(np.random.default_rng(0), 60, 5.0)
+    level = _amplitude()
+    maps = OptimalInterpolation(
+        scales=SCALES,
+        noise=0.05,
+        reach=2.0,
+        drift=DRIFT,
+        amplitude=level,
+        days=("2017-01-10", "2017-01-11"),
+        **GRID,
+    )(passes)
+
+    def size(points):
+        return 1.0 + 0.1 * (points[:, 1] - 38) + 0.05 * (points[:, 2] - 300)
+
+    epoch = np.datetime64("2017-01-10", "ns")
+    since = (passes["time"].values - epoch) / np.timedelta64(1, "D")
+    seen = np.stack([since, passes["lat"].values, passes["lon"].values], axis=-1)
+    lat, lon = np.meshgrid(maps["lat"].values, maps["lon"].values, indexing="ij")
+    for day in (0, 1):
+        near = np.abs(since - day) <= 2.0
+        cells = np.stack([np.full(lat.size, day), lat.ravel(), lon.ravel()], axis=-1)
+        within = _formula(seen[near], seen[near], size) + 0.05**2 * np.eye(near.sum())
+        weights = np.linalg.solve(within, passes["level"].values[near])
+        expected = _formula(cells, seen[near], size) @ weights
+        got = maps.isel(time=day).values.ravel()
+        np.testing.assert_allclose(got, expected, atol=1e-9)
+
+
+def test_a_covariance_needs_a_scale():
+    with pytest.raises(ValueError, match="at least one scale"):
+        sea_level_covariance(np.zeros((0, 4)))
+
+
+def test_a_fit_moves_towards_the_scales_that_made_the_passes():
+    rng = np.random.default_rng(1)
+    truth = {"std": 0.3, "days": 7.0, "north": 80.0, "east": 80.0}
+    windows = []
+    for _ in range(3):
+        passes = _passes(rng, 150, 12.0)
+        since = (passes["time"].values - passes["time"].values[0]) / np.timedelta64(
+            1, "D"
+        )
+        north = DEGREE * passes["lat"].values
+        east = DEGREE * np.cos(np.radians(38)) * passes["lon"].values
+        square = sum(
+            ((axis[:, None] - axis) / width) ** 2
+            for axis, width in ((since, 7.0), (north, 80.0), (east, 80.0))
+        )
+        covariance = 0.09 * np.exp(-0.5 * square) + 0.03**2 * np.eye(150)
+        level = np.linalg.cholesky(covariance) @ rng.normal(size=150)
+        windows.append(passes.assign(level=("points", level)))
+    plane = OptimalInterpolation(
+        scales=[truth], noise=0.03, reach=2.0, days=("2017-01-10",) * 2, **GRID
+    ).plane()
+    start = {"std": 0.2, "days": 14.0, "north": 150.0, "east": 150.0}
+    (found,), drift, noise, _ = fit_scales(
+        windows, plane, scales=[start], noise=0.06, spread=1.0
+    )
+    assert drift is None
+    # 450 points of some tens of eddies tell a scale to about 15 %, taken twice
+    for name, value in truth.items():
+        assert found[name] == pytest.approx(value, rel=0.3)
+    assert noise == pytest.approx(0.03, rel=0.3)
