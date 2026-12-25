@@ -16,7 +16,7 @@ function data(box, alt) {
     if (view === "all") s = band(f, 240, 264, "", H) + s + text(f.X(252), 30, "11 March", "middle", "ink");
     return [H, s + line(d, "f1", view === "all" ? 1.3 : 1.7)];
   });
-  const WORDS = { all: ["The tide has a range of ", ["1.8 m"], " here. Can you see the tsunami?"], shake: ["The ground shakes the recorder, up to ", ["5.6 cm"], " to each side. This is the earthquake, and not the wave."], wave: ["The crest passes at ", ["15:07"], ", about ", ["19 cm"], " above the tide."] };
+  const WORDS = { all: ["The tide has a range of ", ["1.8 m"], " here. Can you see the tsunami?"], shake: ["The ground shakes the recorder, up to ", ["5.6 cm"], " to each side. This is the earthquake, and not the wave."], wave: ["The crest passes at ", ["15:07"], ", about ", ["18 cm"], " above the tide."] };
   const go = choose(box, [["all", "All 19 days"], ["shake", "06:00, the shaking"], ["wave", "15:00, the wave"]], "all", (k) => { view = k; p.redraw(); say(out, ...WORDS[k]); });
   const out = make("div", box, "say"); out.style.minHeight = "2.8em"; go();
 }

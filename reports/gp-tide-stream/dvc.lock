@@ -129,12 +129,12 @@ stages:
       size: 6721
     - path: stream.js
       hash: md5
-      md5: a9fdf3b6a1d0c515abfa8ef0e9ae5ecb
+      md5: a79744052db91e2f83e8074d5abb05b5
       size: 21044
     outs:
     - path: html
       hash: md5
-      md5: 80686db940436424fb775fba708f122d.dir
+      md5: 0ba1487e738cf7fd292ad99feff85a65.dir
       size: 957381
       nfiles: 9
   timing:
