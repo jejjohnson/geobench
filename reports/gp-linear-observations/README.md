@@ -16,7 +16,7 @@ A sea that we made ourselves says when to expect more. With a width of 80 km, th
 | File | What it is |
 |---|---|
 | `data/pixels.csv.gz` | One microwave radiometer (AMSR2) on a quarter-degree grid, March 2024 |
-| `data/infrared.csv.gz` | Six infrared radiometers on a tenth-degree grid, for the scores and for the errors of other days |
+| `data/infrared.csv.gz` | Several infrared radiometers on a tenth-degree grid, for the scores and for the errors of other days |
 | `data/ice.csv.gz`, `edge.csv.gz` | OSI SAF's cells of land and ice, and the line of 15 % of ice |
 | `fits/blur.csv` | How far the pixels are from the infrared, blurred with footprints of 5 to 100 km |
 | `fits/shared.csv`, `shared_by_distance.csv` | The error that neighbours share and the temperature next to the ice, without the day that is scored |

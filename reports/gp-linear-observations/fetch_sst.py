@@ -6,7 +6,7 @@ Three products of Copernicus Marine, none of which needs an account, in the box 
 
 - `pixels.csv.gz`: the sea surface temperature of one microwave radiometer (AMSR2, retrieved by Remote
   Sensing Systems), on a quarter-degree grid. Quality 4 and 5.
-- `infrared.csv.gz`: the temperature of six infrared radiometers, on a tenth-degree grid. Quality 5.
+- `infrared.csv.gz`: the temperature of several infrared radiometers, on a tenth-degree grid. Quality 5.
 - `ice.csv.gz`: the cells of OSI SAF's 25 km grid that are land, or hold more than 15 % of ice.
 - `edge.csv.gz`: the line of 15 % of ice, one point every 20 km.
 
