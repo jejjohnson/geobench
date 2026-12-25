@@ -1,0 +1,47 @@
+# The figures of the page on 2-D spectral grids: `pixi run dvc repro reports/gp-equatorial-waves/dvc.yaml`
+# One thread a process: `fit` and `trials` run four at a time, and `fits/cost.json` is for one core
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/olr.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/alternatives.csv
+      - fits/bars.json
+      - fits/case.csv
+      - fits/cost.json
+      - fits/parts.npz
+      - fits/power.npz
+      - fits/settings.json
+      - fits/spread.csv
+  trials:
+    cmd: env OPENBLAS_NUM_THREADS=1 python trials.py
+    deps:
+      - data/olr.npz
+      - fit.py
+      - model.py
+      - trials.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.npz
+      - fits/made_up.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/olr.npz
+      - draw.py
+      - fit.py
+      - fits/bars.json
+      - fits/case.csv
+      - fits/hidden.npz
+      - fits/parts.npz
+      - fits/settings.json
+      - model.py
+      - waves.js
+    outs:
+      - html
