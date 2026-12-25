@@ -1,0 +1,162 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=2 python fit.py
+    deps:
+    - path: data/argo.npz
+      hash: md5
+      md5: 0376f2d57e6ca5bb9b28added984610c
+      size: 872624
+    - path: fit.py
+      hash: md5
+      md5: ba031dc334204cfbe090f047d892147f
+      size: 625
+    - path: model.py
+      hash: md5
+      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
+      size: 5000
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a7a7bd092de1e73aacdbf5c42a99536
+      size: 382
+  caches:
+    cmd: python caches.py
+    deps:
+    - path: caches.py
+      hash: md5
+      md5: 97d861bab39dc75d98d31de5f8f9bf2c
+      size: 6118
+    - path: data
+      hash: md5
+      md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
+      size: 880087
+      nfiles: 2
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a7a7bd092de1e73aacdbf5c42a99536
+      size: 382
+    - path: model.py
+      hash: md5
+      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
+      size: 5000
+    outs:
+    - path: fits/caches.json
+      hash: md5
+      md5: 5f71f2afbdb96a3a0bf4c12dca6d1c6d
+      size: 3902
+    - path: fits/caches.npz
+      hash: md5
+      md5: 330ceea7ec394586523febe1cf243b12
+      size: 701738
+  times:
+    cmd: env OPENBLAS_NUM_THREADS=1 python times.py
+    deps:
+    - path: caches.py
+      hash: md5
+      md5: 97d861bab39dc75d98d31de5f8f9bf2c
+      size: 6118
+    - path: data
+      hash: md5
+      md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
+      size: 880087
+      nfiles: 2
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a7a7bd092de1e73aacdbf5c42a99536
+      size: 382
+    - path: model.py
+      hash: md5
+      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
+      size: 5000
+    - path: times.py
+      hash: md5
+      md5: df61b66ff92b93b8f50237943e513b2d
+      size: 2759
+    outs:
+    - path: fits/times.json
+      hash: md5
+      md5: 70f611a06bb665859087a50ebd710d34
+      size: 333
+  months:
+    cmd: env OPENBLAS_NUM_THREADS=2 python months.py
+    deps:
+    - path: data/argo.npz
+      hash: md5
+      md5: 0376f2d57e6ca5bb9b28added984610c
+      size: 872624
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a7a7bd092de1e73aacdbf5c42a99536
+      size: 382
+    - path: model.py
+      hash: md5
+      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
+      size: 5000
+    - path: months.py
+      hash: md5
+      md5: 06883cf111b21121c23c7256632ca593
+      size: 8483
+    outs:
+    - path: fits/floats.csv
+      hash: md5
+      md5: f7941df64fbdbe92ace2071394babbf9
+      size: 2690513
+    - path: fits/months.json
+      hash: md5
+      md5: c388a6affe0ece9c603bbc399181b4cf
+      size: 35144
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: caches.js
+      hash: md5
+      md5: b2c678fec841a57491dcf09b7b966218
+      size: 17389
+    - path: data
+      hash: md5
+      md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
+      size: 880087
+      nfiles: 2
+    - path: draw.py
+      hash: md5
+      md5: ac89fc817f5dcaf9cef8c407521bf2f9
+      size: 5334
+    - path: fits/caches.json
+      hash: md5
+      md5: 5f71f2afbdb96a3a0bf4c12dca6d1c6d
+      size: 3902
+    - path: fits/caches.npz
+      hash: md5
+      md5: 330ceea7ec394586523febe1cf243b12
+      size: 701738
+    - path: fits/floats.csv
+      hash: md5
+      md5: f7941df64fbdbe92ace2071394babbf9
+      size: 2690513
+    - path: model.py
+      hash: md5
+      md5: 4fb2c7801e2ea8bf068652070f9b0ab4
+      size: 5000
+    outs:
+    - path: html
+      hash: md5
+      md5: fd5f68190fe4c00a052e6045890e6d76.dir
+      size: 1148674
+      nfiles: 7
