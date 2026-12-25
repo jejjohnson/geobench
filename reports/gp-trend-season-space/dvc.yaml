@@ -1,0 +1,59 @@
+# The figures of the page on trend + season + space: `pixi run dvc repro reports/gp-trend-season-space/dvc.yaml`
+# One thread a process: `compare` and `trials` run four at a time, and `fits/cost.json` is for one core
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/boxes.csv
+      - data/monthly.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/cost.json
+      - fits/draws.npz
+      - fits/parts.npz
+      - fits/settings.json
+      - fits/warming.csv
+  compare:
+    cmd: env OPENBLAS_NUM_THREADS=1 python compare.py
+    deps:
+      - compare.py
+      - data/boxes.csv
+      - data/monthly.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/alternatives.csv
+      - fits/leak.npz
+  trials:
+    cmd: env OPENBLAS_NUM_THREADS=1 python trials.py
+    deps:
+      - data/boxes.csv
+      - data/monthly.csv
+      - fit.py
+      - model.py
+      - trials.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.npz
+      - fits/made_up.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/boxes.csv
+      - data/monthly.csv
+      - draw.py
+      - fit.py
+      - fits/draws.npz
+      - fits/hidden.npz
+      - fits/leak.npz
+      - fits/parts.npz
+      - fits/settings.json
+      - fits/warming.csv
+      - model.py
+      - sums.js
+    outs:
+      - html
