@@ -7,6 +7,11 @@ Azure as soon as it is made::
 
     pixi run -e mapping python scripts/map_altimeters.py maps gulf_stream_2017 plain
     pixi run -e mapping python scripts/map_altimeters.py score gulf_stream_2017 plain
+
+Two settings are for seas with a coast. ``land`` of an experiment names a netCDF map
+that is true on land, where QG does not run and no map has a value. ``broad`` of a run
+names another run of the experiment, an optimal interpolation of long scales: it maps
+the rise and fall of the whole basin, and the run maps what is left of the passes.
 """
 
 from __future__ import annotations
@@ -110,7 +115,16 @@ def commit() -> str:
 
 
 #: The settings that change a map. The rest is about scores and figures.
-OF_A_MAP = ("record", "box", "grid", "passes", "missions", "topography", "runs")
+OF_A_MAP = (
+    "record",
+    "box",
+    "grid",
+    "passes",
+    "missions",
+    "topography",
+    "land",
+    "runs",
+)
 
 
 def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
@@ -133,6 +147,13 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
+def _land(settings: dict[str, Any]) -> xr.DataArray | None:
+    """Where there is land, True on `(lat, lon)`, or `None` without a file of it."""
+    if settings.get("land") is None:
+        return None
+    return xr.load_dataarray(REPOSITORY / settings["land"])
+
+
 def _widened(days: tuple[str, str], more: float) -> tuple[str, str]:
     margin = np.timedelta64(int(np.ceil(more)), "D")
     first, last = (np.datetime64(day, "D") for day in days)
@@ -145,12 +166,18 @@ def passes_span(
     """The days whose passes a run needs for the maps of some days."""
     from geobench.kb.backends.geostack.qg_assimilation import covered_days
 
+    if "broad" in run:
+        rest = {key: value for key, value in run.items() if key != "broad"}
+        days = passes_span(settings, rest, days)
+        return _widened(days, settings["runs"][run["broad"]]["reach"])
     if "physics" in run:
         days = covered_days(days, **run["windows"])
     if "flow" in run or "nudging" in run:
         days = _widened(days, run["pad"])
     if "around" in run:
         run = settings["runs"][run["around"]]
+        if "broad" in run:
+            raise ValueError("give `broad` to the run itself, not to its `around`")
     return _widened(days, run["reach"])
 
 
@@ -159,12 +186,17 @@ def method_of(
 ) -> Any:
     """The mapping method of a run.
 
+    A run with `broad` first maps the sea level that is as wide as the basin, with the
+    run of that name, and what follows sees the rest.
+
     It is a 4D-Var if the run has `physics`, DYMOST if it has `flow`, BFN-QG if it has
     `nudging`, wave packets if it has `packets`, and Gaussian scales otherwise.
     """
     from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
     from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
 
+    if "broad" in run:
+        return _beside_broad(settings, run, days)
     if "physics" in run:
         return _assimilation(settings, run, days)
     if "flow" in run:
@@ -190,6 +222,36 @@ def method_of(
         scales=run.get("scales", ()),
         box=settings["box"],
         **shared,
+    )
+
+
+def _beside_broad(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.broad_maps import BesideBroad
+
+    broad = settings["runs"][run["broad"]]
+    rest = {key: value for key, value in run.items() if key != "broad"}
+    if "around" in broad or "broad" in broad:
+        raise ValueError("a broad part is mapped by a run that builds on no other")
+    for key in ("level", "missions"):
+        if run.get(key) != broad.get(key):
+            raise ValueError(f"a run and its broad part need the same {key}")
+    if run["average"] not in (1, broad["average"]):
+        raise ValueError("the points of a run cannot be averaged as its broad part is")
+    # over every point that the run reads, in the whole box and to the end of the days
+    box = {
+        axis: [*settings["box"][axis], settings["grid"][axis][2]]
+        for axis in ("lon", "lat")
+    }
+    return BesideBroad(
+        broad=method_of(
+            {**settings, "grid": box},
+            broad,
+            _widened(passes_span(settings, rest, days), 1),
+        ),
+        method=method_of(settings, rest, days),
+        average=broad["average"] // run["average"],
     )
 
 
@@ -220,6 +282,7 @@ def _assimilation(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
+        land=_land(settings),
     )
 
 
@@ -241,6 +304,7 @@ def _carried(
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
+        "land": _land(settings),
         **run["flow"],
     }
     if "error" in run:
@@ -268,6 +332,7 @@ def _nudged(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
+        land=_land(settings),
     )
 
 
@@ -287,13 +352,15 @@ def maps(
         only: Only these months or windows, such as ``2017-01,2017-02``.
         store: Whether to copy each file to Azure when it is made.
     """
+    from geobench.kb.backends.geostack.sea_level_qg import at_sea
+
     settings = experiment(name)
     chosen = settings["runs"][run]
     folder = MAPS / name / run
     folder.mkdir(parents=True, exist_ok=True)
     kept = {key: value for key, value in settings.items() if key != "starts"}
     # a run with QG starts from the maps of another, whose settings change it too
-    names = [run, *([chosen["around"]] if "around" in chosen else [])]
+    names = [run, *(chosen[key] for key in ("around", "broad") if key in chosen)]
     resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
     manifest = {"git_commit": commit(), "experiment": name, "run": run}
@@ -307,6 +374,8 @@ def maps(
         days = (str(start), str(end))
         passes = passes_of(settings, chosen, passes_span(settings, chosen, days))
         anomaly = method_of(settings, chosen, days)(passes)
+        if (land := _land(settings)) is not None:
+            anomaly = at_sea(anomaly, land)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
         made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
         # a run that is stopped while it writes leaves no half file behind

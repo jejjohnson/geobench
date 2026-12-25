@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import xarray as xr
-from jaxtyping import Float
+from jaxtyping import Bool, Float
 
 from geobench.kb.backends.geostack.altimeter_maps import Plane
 
@@ -73,11 +73,39 @@ class FlatGrid:
             [RectBivariateSpline(north, east, each)(lat, lon) for each in days]
         )
 
+    def land(self, land: xr.DataArray) -> Bool[np.ndarray, "y x"]:
+        """Which nodes are land, each by its nearest cell of a map of it."""
+        return land_at(land, self.lat, self.lon)
+
     def nodes_of(self, places: Float[np.ndarray, "n 2"]) -> Float[np.ndarray, "n 2"]:
         """The fractional row and column of some places (y, x) [km]."""
         corner = np.array([self.y[0], self.x[0]])
         step = np.array([self.y[1] - self.y[0], self.x[1] - self.x[0]])
         return (places - corner) / step
+
+
+def land_at(
+    land: xr.DataArray, lat: Float[np.ndarray, " y"], lon: Float[np.ndarray, " x"]
+) -> Bool[np.ndarray, "y x"]:
+    """Which places of a grid are land, each by the nearest cell of a map.
+
+    Args:
+        land: True on land, on increasing `lat` and `lon`. It holds for places outside
+            it too, as at its edge.
+        lat: The latitudes of the grid.
+        lon: The longitudes of the grid.
+
+    Returns:
+        True on land.
+    """
+    near = land.sel(lat=lat, lon=lon, method="nearest")
+    return near.transpose("lat", "lon").values.astype(bool)
+
+
+def at_sea(maps: xr.DataArray, land: xr.DataArray) -> xr.DataArray:
+    """Maps on `lat` and `lon`, without a value where the nearest cell is land."""
+    on_land = land_at(land, maps["lat"].values, maps["lon"].values)
+    return maps.where(~xr.DataArray(on_land, dims=("lat", "lon")))
 
 
 def flat_grid(
@@ -113,6 +141,7 @@ def sea_level_qg(
     beta: bool,
     substeps: int,
     days: Float[np.ndarray, " time"] | None = None,
+    land: Bool[np.ndarray, "y x"] | None = None,
 ) -> SeaLevelQG:
     """QG on the nodes of a box, whose edges follow daily maps.
 
@@ -123,10 +152,13 @@ def sea_level_qg(
         beta: Whether f varies with latitude, at its rate in the middle of the box.
         substeps: The steps in a block of the model.
         days: The times of the maps [days]; `None` counts them from zero.
+        land: True at the nodes on land, where the sea level stays that of the maps.
+            `None` is open water.
 
     Returns:
         The model, whose clock is in seconds.
     """
+    import gridax
     import jax.numpy as jnp
     from geophysix.rotation import beta as coriolis_gradient, coriolis
     from sesmax_core.forcing import InterpolatedForcing
@@ -146,6 +178,7 @@ def sea_level_qg(
         coriolis_parameter=float(coriolis(latitude)),
         coriolis_gradient=float(coriolis_gradient(latitude)) if beta else 0.0,
         wave_speed=wave_speed,
+        mask=None if land is None else gridax.Mask2D.from_mask(~land),
         substeps=substeps,
     )
 
