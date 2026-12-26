@@ -41,8 +41,8 @@ def on_nodes(log, mc, vc):
     return m, (share * (f - m[:, None]) ** 2).sum(1), None
 
 
-def propagate(log, L, mean, floor, rate=0.5, most=300, rule=on_grid):
-    """EP for any likelihood. A site below the `floor` loses its reading, as in 11.3."""
+def propagate(log, L, mean, floor, rate=0.5, most=300, rule=on_grid, drop=True):
+    """EP for any likelihood. A site below the `floor` loses its reading, as in 11.3, or keeps its information if not `drop`, as in pyrox."""
     n = len(L)
 
     @jax.jit
@@ -52,7 +52,7 @@ def propagate(log, L, mean, floor, rate=0.5, most=300, rule=on_grid):
         a, b, z = rule(log, mc, vc)
         A, N = 1 / b - 1 / vc, a / b - mc / vc
         ok = A > floor
-        return jnp.where(ok, N, 0.0), jnp.where(ok, A, floor), m, S, vc.min(), b.min(), None if z is None else whole + (z - alone(mc, vc, nat, lam)).sum()
+        return jnp.where(ok | (not drop), N, 0.0), jnp.where(ok, A, floor), m, S, vc.min(), b.min(), None if z is None else whole + (z - alone(mc, vc, nat, lam)).sum()
 
     nat, lam, story = jnp.zeros(n), jnp.zeros(n), []
     for k in range(most):
@@ -74,9 +74,9 @@ def ships():
     L = jnp.linalg.cholesky(winter.prior(p, data.where))
     log = lambda f: winter.WATER.log(data.y[:, None], f, 0.0, p[4])
     out, arrays = dict(n=len(data.y), laplace=from_before["against"]["true"], scale=float(jnp.exp(p[4])), against={}), dict(y=data.y, exact=true, exact_sd=sd)
-    for name, floor in (("floor", FLOOR), ("free", -jnp.inf)):
+    for name, floor, drop in (("floor", FLOOR, True), ("clamp", FLOOR, False), ("free", -jnp.inf, True)):
         for rate in (1.0, 0.5, 0.2):
-            r = propagate(log, L, p[0], floor, rate)
+            r = propagate(log, L, p[0], floor, rate, drop=drop)
             off, ratio = np.asarray(r["m"]) - true, np.sqrt(np.asarray(jnp.diag(r["S"]))) / sd
             out["against"][f"{name}_{rate}"] = dict(rounds=r["rounds"], moved=r["moved"], evidence=r["evidence"], negative=int((r["lam"] <= max(floor, 0) * 1.001).sum()), least=float(r["lam"].min()), rms=float(np.sqrt((off**2).mean())), worst=float(abs(off).max()), sd=float(ratio.mean()), sd_low=float(ratio.min()), sd_high=float(ratio.max()))
         arrays |= {f"{name}_mean": r["m"], f"{name}_precision": r["lam"]}

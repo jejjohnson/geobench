@@ -80,7 +80,7 @@ def figure_data():
         main=dict(**spot(saved["lat"], saved["lon"]), kind=np.where(np.isinf(where), 0, np.where(saved["miles"] < 3, 1, 2)).tolist(), miles=saved["miles"].round(3).tolist()),
         land=spot(*saved["land"].T), total=said["area"], kinds=kinds, along=along,
         gulls=dict(mean=gulls["mean"], size=gulls["size"], extra=gulls["extra"], nodes=nodes.round(6).tolist(), weights=np.log(weights / weights.sum()).round(6).tolist()),
-        ships=dict(**{k: ships[k].round(4).tolist() for k in ("y", "exact", "floor_mean", "free_mean", "free_precision", "floor_precision")}, scale=load("others")["ships"]["scale"]),
+        ships=dict(**{k: ships[k].round(4).tolist() for k in ("y", "exact", "clamp_mean", "free_mean", "free_precision", "clamp_precision")}, scale=load("others")["ships"]["scale"]),
     )  # fmt: skip
 
 

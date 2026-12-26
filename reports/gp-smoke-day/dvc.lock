@@ -157,17 +157,17 @@ stages:
       size: 39
     - path: others.py
       hash: md5
-      md5: 4e70f3d0931e7f6df984d77d1bc995e1
-      size: 5777
+      md5: e5f225415a255f8e5b08850ec8724cb3
+      size: 5908
     outs:
     - path: fits/others.json
       hash: md5
-      md5: 9711c41b2b75f46b842ff0729737e647
-      size: 4736
+      md5: 2b54bc6df3b7352515a99f340eaedf12
+      size: 5739
     - path: fits/others.npz
       hash: md5
-      md5: f48e79c55621ceb75cf79f362691d5fe
-      size: 18966
+      md5: 57518a3a10aad5ee47bd4d9361ba5aea
+      size: 24912
   draw:
     cmd: python draw.py
     deps:
@@ -209,12 +209,12 @@ stages:
       size: 16926
     - path: draw.py
       hash: md5
-      md5: ffe15fecd5cc1f2ce398cbfe02903453
+      md5: 64cec091ab5773d3b8eb1ff9a45c8c27
       size: 6350
     - path: ep.js
       hash: md5
-      md5: 22c2b41512151e66859db30df40d7cd7
-      size: 21917
+      md5: e0b58a6c7fdbbe53ffdaa5b925e8003d
+      size: 21932
     - path: fits/maps.json
       hash: md5
       md5: f02590637f4b7c17d4c47925db6944cc
@@ -225,12 +225,12 @@ stages:
       size: 993667
     - path: fits/others.json
       hash: md5
-      md5: 9711c41b2b75f46b842ff0729737e647
-      size: 4736
+      md5: 2b54bc6df3b7352515a99f340eaedf12
+      size: 5739
     - path: fits/others.npz
       hash: md5
-      md5: f48e79c55621ceb75cf79f362691d5fe
-      size: 18966
+      md5: 57518a3a10aad5ee47bd4d9361ba5aea
+      size: 24912
     - path: fits/told.npz
       hash: md5
       md5: d227599b3c88f2c18939bd39d4e1ea3b
@@ -238,6 +238,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: a98b6c186bce52de7a76a5a23147048c.dir
-      size: 1521049
+      md5: 8476ff79fc3c40fc5f3635c304c58535.dir
+      size: 1521256
       nfiles: 9

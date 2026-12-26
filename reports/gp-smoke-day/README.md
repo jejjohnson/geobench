@@ -18,7 +18,7 @@ What came out:
 - **Laplace is too low where a report has an open end**, because the likelihood is flat behind the limit. With full reports this doesn't matter for the 3 miles, with yes or no it does.
 - **Laplace's evidence runs away** in 3 of 40 moments with full reports and in 10 of 25 with yes or no, to a tiny reach or a tiny noise. There it claims −16 where the exact value is −161.
 - **Settling:** all sites together with full steps never settle in 3 of the 25 yes-or-no moments. Steps of 0.7 or less, or one site after the other, always do.
-- **Negative precisions:** on 372 ship temperatures with Student-t noise, EP with a floor on the precision is up to 1.9 °C off, and at most 0.02 °C without the floor.
+- **Negative precisions:** on 372 ship temperatures with Student-t noise, EP with a floor on the precision, as in pyrox, is up to 1.2 °C off. It is 1.9 °C if the site loses its reading, and at most 0.02 °C without a floor.
 - **The seven surveys of tutorial 11.3 where EP gave no number** have nothing to do with negative precisions. A count of 100 to 751 birds fits between two of the 40 nodes that stand on the cavity. With a fine grid all seven settle.
 - **Hidden squares of 150 km:** EP −1.373 nats per report, Laplace −1.386, "10 miles or more" taken for 10 miles −1.684, open reports left out −1.967. For the chance of less than 3 miles the ten nearest stations are as good as the GP (Brier score 0.044). With only yes or no, Laplace has 0.113 and EP 0.059.
 
