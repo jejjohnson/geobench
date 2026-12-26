@@ -1,0 +1,243 @@
+schema: '2.0'
+stages:
+  surveys:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python surveys.py
+    deps:
+    - path: data/transects.npz
+      hash: md5
+      md5: 0febf9cd4666c9aa5e39848168de3b5f
+      size: 152254
+    - path: model.py
+      hash: md5
+      md5: 0246795842782a8be5db4c3093ceec19
+      size: 13535
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: surveys.py
+      hash: md5
+      md5: 19f7a6d5d9740c3f9f427493dd48b493
+      size: 3688
+    - path: work.py
+      hash: md5
+      md5: 77337a7c7e52af95b6e68632c77c6b59
+      size: 895
+    outs:
+    - path: fits/surveys.json
+      hash: md5
+      md5: 64b03da6f7df004b0db1a3307cd072a9
+      size: 304381
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+    - path: data/places.npz
+      hash: md5
+      md5: d74ba0dbd6966ae345708d567bc2887c
+      size: 6226
+    - path: data/transects.npz
+      hash: md5
+      md5: 0febf9cd4666c9aa5e39848168de3b5f
+      size: 152254
+    - path: fits/surveys.json
+      hash: md5
+      md5: 64b03da6f7df004b0db1a3307cd072a9
+      size: 304381
+    - path: maps.py
+      hash: md5
+      md5: 5a23d4cf583a000b06efc77d344623cc
+      size: 13083
+    - path: model.py
+      hash: md5
+      md5: 0246795842782a8be5db4c3093ceec19
+      size: 13535
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: surveys.py
+      hash: md5
+      md5: 19f7a6d5d9740c3f9f427493dd48b493
+      size: 3688
+    - path: work.py
+      hash: md5
+      md5: 77337a7c7e52af95b6e68632c77c6b59
+      size: 895
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: cf2ba4202b1ce1dc58d8d7a941595bc2
+      size: 25811
+    - path: fits/maps.npz
+      hash: md5
+      md5: f2e0d31d6ba1035ce21788e1408c3e7e
+      size: 517833
+  ships:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python ships.py
+    deps:
+    - path: data/water.npz
+      hash: md5
+      md5: 7bbf20e931ffe6a110e0b8b84e3a7246
+      size: 12605
+    - path: model.py
+      hash: md5
+      md5: 0246795842782a8be5db4c3093ceec19
+      size: 13535
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: ships.py
+      hash: md5
+      md5: 7db294e6156d49f7a28814c51548ee6b
+      size: 7318
+    outs:
+    - path: fits/ships.json
+      hash: md5
+      md5: ad0d7a144630d3c224383170721b1e64
+      size: 39997
+    - path: fits/ships.npz
+      hash: md5
+      md5: 71ef76da9634bf6388f3213695297cdd
+      size: 30468
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+    - path: data/transects.npz
+      hash: md5
+      md5: 0febf9cd4666c9aa5e39848168de3b5f
+      size: 152254
+    - path: fits/surveys.json
+      hash: md5
+      md5: 64b03da6f7df004b0db1a3307cd072a9
+      size: 304381
+    - path: hide.py
+      hash: md5
+      md5: e3faf8e892b239428d5da6d4491c0d3f
+      size: 5203
+    - path: model.py
+      hash: md5
+      md5: 0246795842782a8be5db4c3093ceec19
+      size: 13535
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: surveys.py
+      hash: md5
+      md5: 19f7a6d5d9740c3f9f427493dd48b493
+      size: 3688
+    - path: work.py
+      hash: md5
+      md5: 77337a7c7e52af95b6e68632c77c6b59
+      size: 895
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: de0df63b7b8ae2c141ebabd7a344dd91
+      size: 120327
+  cost:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: 8096c1ff7b822e45a7128ce631107eca
+      size: 3310
+    - path: data/transects.npz
+      hash: md5
+      md5: 0febf9cd4666c9aa5e39848168de3b5f
+      size: 152254
+    - path: fits/surveys.json
+      hash: md5
+      md5: 64b03da6f7df004b0db1a3307cd072a9
+      size: 304381
+    - path: model.py
+      hash: md5
+      md5: 0246795842782a8be5db4c3093ceec19
+      size: 13535
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: 8afddf43172fcf96ff7f16e72b44671b
+      size: 1254
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 80e060dfad11226db55993bd62ca1636
+      size: 15194
+    - path: data/transects.npz
+      hash: md5
+      md5: 0febf9cd4666c9aa5e39848168de3b5f
+      size: 152254
+    - path: data/water.npz
+      hash: md5
+      md5: 7bbf20e931ffe6a110e0b8b84e3a7246
+      size: 12605
+    - path: draw.py
+      hash: md5
+      md5: e482d6ea5c884f25e73d52a5d7f675ff
+      size: 7915
+    - path: fits/maps.json
+      hash: md5
+      md5: cf2ba4202b1ce1dc58d8d7a941595bc2
+      size: 25811
+    - path: fits/maps.npz
+      hash: md5
+      md5: f2e0d31d6ba1035ce21788e1408c3e7e
+      size: 517833
+    - path: fits/ships.json
+      hash: md5
+      md5: ad0d7a144630d3c224383170721b1e64
+      size: 39997
+    - path: fits/ships.npz
+      hash: md5
+      md5: 71ef76da9634bf6388f3213695297cdd
+      size: 30468
+    - path: fits/surveys.json
+      hash: md5
+      md5: 64b03da6f7df004b0db1a3307cd072a9
+      size: 304381
+    - path: laplace.js
+      hash: md5
+      md5: 2ed48b08d4fbba67882ceeefb2a79abf
+      size: 24382
+    outs:
+    - path: html
+      hash: md5
+      md5: 758386d9aedd61dd9257a347f9661336.dir
+      size: 1535606
+      nfiles: 10
