@@ -14,6 +14,8 @@ fetch:
   server:
     catalog: https://ige-meom-opendap.univ-grenoble-alpes.fr/thredds/catalog/meomopendap/extract/MEOM/OCEAN_DATA_CHALLENGES/2023a_SSH_mapping_OSE
     files: https://ige-meom-opendap.univ-grenoble-alpes.fr/thredds/fileServer/meomopendap/extract/MEOM/OCEAN_DATA_CHALLENGES/2023a_SSH_mapping_OSE
+    # the folders it does not have: any other that is missing stops the download
+    without: [alongtrack/h2b/2018]
   days: ["2018-11-15", "2020-02-15"]
   box: {lon: [278.0, 322.0], lat: [18.0, 62.0]}
   variables: [sla_unfiltered, sla_filtered, lwe, mdt]

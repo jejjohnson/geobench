@@ -24,8 +24,6 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError
-from urllib.request import urlopen
 
 import cyclopts
 import numpy as np
@@ -194,12 +192,12 @@ def challenge(name: str) -> None:
     folder = RAW / settings["record"]
     folder.mkdir(parents=True, exist_ok=True)
 
-    def cut_passes(day: xr.Dataset) -> xr.Dataset:
+    def points_inside(day: xr.Dataset) -> xr.Dataset:
         lon, lat = day["longitude"].values, day["latitude"].values
         inside = np.flatnonzero(_inside(lon, lat, source["box"]))
         return day[source["variables"]].isel(time=inside)
 
-    def cut_maps(day: xr.Dataset) -> xr.Dataset:
+    def cells_inside(day: xr.Dataset) -> xr.Dataset:
         places = {"longitude": "lon", "latitude": "lat"}
         day = day.rename(places)[["adt", "sla"]].rename(adt="ssh")
         day = day.assign_coords(lon=day["lon"] % 360).sortby("lon")
@@ -207,10 +205,10 @@ def challenge(name: str) -> None:
         return day.sel(ends).astype("float32")
 
     wanted = {
-        settings["passes"].format(mission=mission): (where, cut_passes)
+        settings["passes"].format(mission=mission): (where, points_inside)
         for mission, where in source["tracks"].items()
     }
-    wanted |= {file: (where, cut_maps) for file, where in source["maps"].items()}
+    wanted |= {file: (where, cells_inside) for file, where in source["maps"].items()}
     for file, (where, cut) in wanted.items():
         if (folder / file).exists():
             continue
@@ -227,19 +225,14 @@ def _daily_files(
     server: dict[str, str], where: str, first: np.datetime64, last: np.datetime64
 ) -> list[str]:
     """The addresses of the daily files in a folder, over some days."""
+    from fetch_record import download
+
     years = range(first.item().year, last.item().year + 1)
     folders = dict.fromkeys(where.format(year=year) for year in years)
     found = {}
-    for folder in folders:
-        try:
-            with urlopen(f"{server['catalog']}/{folder}/catalog.html") as page:
-                listed = page.read().decode()
-        except HTTPError as error:
-            # a satellite has no folder for a year it did not fly
-            if error.code != 404:
-                raise
-            logger.warning(f"the server has no {folder}")
-            continue
+    # a satellite has no folder for a year it did not fly
+    for folder in folders.keys() - set(server.get("without", [])):
+        listed = download(f"{server['catalog']}/{folder}/catalog.html").decode()
         names = re.findall(r"/([^/']*_(\d{8})_\d+\.nc)'", listed)
         for file, day in names:
             if first <= np.datetime64(f"{day[:4]}-{day[4:6]}-{day[6:]}") <= last:
@@ -251,11 +244,11 @@ def _joined(
     addresses: list[str], cut: Callable[[xr.Dataset], xr.Dataset]
 ) -> xr.Dataset:
     """What is kept of each file, one after the other in time."""
+    from fetch_record import download
 
     def kept(address: str) -> xr.Dataset:
         with tempfile.NamedTemporaryFile(suffix=".nc") as file:
-            with urlopen(address) as answer:
-                file.write(answer.read())
+            file.write(download(address))
             file.flush()
             with open_file, xr.open_dataset(file.name) as day:
                 return cut(day).load()

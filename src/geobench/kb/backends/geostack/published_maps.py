@@ -5,8 +5,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
-import numpy as np
-
 
 if TYPE_CHECKING:
     import xarray as xr
@@ -118,14 +116,13 @@ def scores_of(report: xr.Dataset) -> dict[str, float]:
         all points, `rmse` [m], and the global score of the 2023a challenge,
         `mu_rms` = 1 − RMS(ŷ − y) / RMS(y) over all points.
     """
+    from xrops.metrics import nrmse, rmse
+
     names = {"mu": "mu", "sigma": "sigma", "wavelength": "lambda_x"}
-    error = report["sampled"].values - report["seen"].values
-    known = np.isfinite(error)
-    rmse = float(np.sqrt(np.mean(error[known] ** 2)))
-    level = float(np.sqrt(np.mean(report["seen"].values[known] ** 2)))
+    sampled, seen = report["sampled"], report["seen"]
     return {name: float(report[theirs]) for name, theirs in names.items()} | {
-        "rmse": rmse,
-        "mu_rms": 1.0 - rmse / level,
+        "rmse": float(rmse(sampled, seen, dim="points")),
+        "mu_rms": float(nrmse(sampled, seen, dim="points")),
     }
 
 

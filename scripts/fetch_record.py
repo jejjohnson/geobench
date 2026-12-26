@@ -34,7 +34,8 @@ RAW = REPOSITORY / "data" / "raw"
 app = cyclopts.App(help="Download a real record and check it against its config.")
 
 
-def _download(url: str, tries: int = 4) -> bytes:
+def download(url: str, tries: int = 4) -> bytes:
+    """What an address answers, asked again when its server is busy."""
     for left in reversed(range(tries)):
         try:
             with urllib.request.urlopen(url, timeout=300) as answer:
@@ -66,16 +67,16 @@ def _file(file: dict) -> tuple[str, bytes]:
         # one file per station: their kept rows go into one, in the config's order
         urls = [file["url"].format(station=name) for name in keep["stations"]]
         with ThreadPoolExecutor(max_workers=8) as pool:
-            parts = list(pool.map(_download, urls))
+            parts = list(pool.map(download, urls))
         content = b"".join(_kept(part, keep) for part in parts)
         name = "stations.csv"
     elif "chunks" in keep:
         # a store of many small files: the rows kept from the chunks named go into one
-        content = kept_fixes(_download, file["url"], **keep)
+        content = kept_fixes(download, file["url"], **keep)
     elif "stations" in keep:
-        content = kept_stations(_download(file["url"]), keep["stations"])
+        content = kept_stations(download(file["url"]), keep["stations"])
     else:
-        content = _download(file["url"])
+        content = download(file["url"])
         if keep:
             content = _kept(content, keep)
             name = name.removesuffix(".gz")
