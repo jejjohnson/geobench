@@ -107,7 +107,7 @@ runs:
     scales: *fitted
     noise: 0.015996
     reach: 16.0
-    group: 1
+    group: 4
     part: [1, 2, 3, 4]
   eddies:
     level: *level
