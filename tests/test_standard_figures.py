@@ -541,8 +541,9 @@ def test_ridges_share_one_scale_and_mark_the_median():
     np.testing.assert_allclose(medians, expected, atol=1e-9)
     # the first group is on top, and nothing is drawn beyond a group's own values
     assert [text.get_text() for text in ax.get_yticklabels()] == list(groups)
-    x, y = outlines[0].get_data()
-    assert np.isnan(y[x > np.nanmax(groups["narrow"])]).all()
+    ends = np.nanmin(groups["narrow"]), np.nanmax(groups["narrow"])
+    drawn = outlines[0].get_xdata()
+    assert (drawn[0], drawn[-1]) == pytest.approx(ends)
     assert "far" in _texts(ax)
     _draw(figure)
 
@@ -573,8 +574,9 @@ def test_stacked_curves_stand_on_their_own_rows():
     )
     for row, (line, curve) in enumerate(zip(ax.lines, curves, strict=True)):
         np.testing.assert_allclose(line.get_ydata(), 4 * curve - row)
-    # the trough of the last row is on the plot
+    # the trough of the last row and the peak of the first, above `height`, are shown
     assert ax.get_ylim()[0] < ax.lines[1].get_ydata().min()
+    assert ax.get_ylim()[1] > ax.lines[0].get_ydata().max()
     _draw(figure)
 
 
@@ -587,6 +589,15 @@ def test_each_ridge_takes_its_own_colour(kind):
     # white, colour and middle half of each row
     found = [tuple(ax.collections[3 * row + 1].get_facecolor()[0]) for row in range(3)]
     assert found == [(*shade[:3], 0.45) for shade in shades]
+
+
+def test_narrow_groups_far_apart_are_all_drawn():
+    groups = {f"{at}": np.array([at, at + 0.01]) for at in (0.0, 100.0, 200.0, 300.0)}
+    _, ax = style.new_figure()
+    ridges.ridges(ax, groups, "Depth [m]")
+    outlines = [line for line in ax.lines if line.get_color() == style.INK]
+    heights = [line.get_ydata().max() + row for row, line in enumerate(outlines)]
+    np.testing.assert_allclose(heights, 1.8)
 
 
 def test_a_group_without_a_spread_is_named():

@@ -54,24 +54,30 @@ def ridges(
     """
     values = [_known(group) for group in groups.values()]
     others = [_known(behind[name]) for name in groups] if behind else []
-    for name, group in zip(groups, values, strict=True):
+    for name, group in [
+        *zip(groups, values, strict=True),
+        *zip(groups, others, strict=False),
+    ]:
         if np.unique(group).size < 2:
             raise ValueError(f"no density for {name!r}: it needs two different values")
     pooled = np.concatenate(values + others)
     # all but the outermost 1 in 5000, so that one far value does not squeeze the rest
+    # (but every median is on the axis, however small its group)
+    medians = [np.median(group) for group in values + others]
     low, high = np.percentile(pooled, [0.01, 99.99])
+    low, high = min(low, *medians), max(high, *medians)
     room = 0.02 * (high - low)
-    grid = np.linspace(low - room, high + room, 500)
     # the median of Scott's rule over the groups
     width = float(np.median([np.std(v, ddof=1) * v.size**-0.2 for v in values]))
-    curves = [_density(v, grid, width) for v in values]
-    outlines = [_density(v, grid, width) for v in others]
-    scale = overlap / np.nanmax(curves + outlines)
+    curves = [_density(v, (low, high), width) for v in values]
+    outlines = [_density(v, (low, high), width) for v in others]
+    scale = overlap / max(np.max(heights) for _, heights in curves + outlines)
     shades = [colours] * len(values) if is_color_like(colours) else colours
     for row, (group, curve, colour) in enumerate(
         zip(values, curves, shades, strict=True)
     ):
-        z, top = 3 + 0.1 * row, scale * curve - row
+        grid, heights = curve
+        z, top = 3 + 0.1 * row, scale * heights - row
         quarter, middle, three = np.percentile(group, [25, 50, 75])
         fill = {"lw": 0, "zorder": z}
         # white first, so that the ridge behind does not shine through
@@ -84,8 +90,10 @@ def ridges(
         ax.plot(grid, top, color=INK, lw=1.1, zorder=z + 0.03)
         if outlines:
             dashed = {"color": INK, "lw": 1, "ls": (0, (3, 2)), "zorder": z + 0.04}
-            ax.plot(grid, scale * outlines[row] - row, **dashed)
-    _name_rows(ax, list(groups), overlap, label)
+            before, heights = outlines[row]
+            ax.plot(before, scale * heights - row, **dashed)
+    _name_rows(ax, list(groups), label)
+    ax.set(xlim=(low - room, high + room), ylim=(0.65 - len(groups), overlap + 0.1))
     for row, name in enumerate(groups):
         place = {"transform": ax.get_yaxis_transform(), "va": "center"}
         ax.text(
@@ -128,13 +136,12 @@ def stacked_curves(
             ax.fill_between(x, -row, top, color="white", alpha=0.8, **fill)
             ax.fill_between(x, -row, top, color=shade, alpha=0.5, **fill)
         ax.plot(x, top, color=INK, lw=0.9, zorder=z + 0.03)
-    _name_rows(ax, names, overlap, label)
-    if below is not None:
-        lowest = min(
-            overlap * np.nanmin(curve) / height - row
-            for row, curve in enumerate(curves)
-        )
-        ax.set_ylim(bottom=min(ax.get_ylim()[0], lowest - 0.1))
+    _name_rows(ax, names, label)
+    ax.margins(x=0)
+    # every curve is on the plot whole, also one higher than `height`
+    drawn = overlap * np.asarray(curves) / height - np.arange(len(names))[:, None]
+    bottom, top = np.nanmin(drawn) - 0.1, np.nanmax(drawn) + 0.1
+    ax.set_ylim(min(0.65 - len(names), bottom), max(overlap + 0.1, top))
 
 
 def add_reference(ax: Axes, value: float, text: str = "") -> None:
@@ -150,17 +157,18 @@ def _known(values: Values) -> Values:
     return values[np.isfinite(values)]
 
 
-def _density(values: Values, grid: Float[np.ndarray, " x"], width: float):
-    """A smooth density of standard width `width`, NaN beyond the outermost values."""
+def _density(values: Values, limits: tuple[float, float], width: float):
+    """Where the values lie within the limits, and a density of standard width there."""
+    ends = np.clip([values.min(), values.max()], *limits)
+    # a grid of its own, so that a narrow group beside a wide one keeps its shape
+    grid = np.linspace(*ends, 500)
     kernel = stats.gaussian_kde(values, width / np.std(values, ddof=1))
-    inside = (grid >= values.min()) & (grid <= values.max())
-    return np.where(inside, kernel(grid), np.nan)
+    return grid, kernel(grid)
 
 
-def _name_rows(ax: Axes, names: Sequence[str], overlap: float, label: str) -> None:
+def _name_rows(ax: Axes, names: Sequence[str], label: str) -> None:
     add_grid(ax)
     ax.set_yticks(-np.arange(len(names)), names)
     # between two rows there is nothing to read off
     ax.yaxis.set_minor_locator(NullLocator())
-    ax.set(xlabel=label, ylim=(0.65 - len(names), overlap + 0.1))
-    ax.margins(x=0)
+    ax.set_xlabel(label)
