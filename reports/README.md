@@ -43,6 +43,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-polar-warming/` | Tutorial 10.5 of the GP series: how warm the North Pole got 31 km up when the polar vortex broke in January 2021, from 141,083 profiles summed up by spherical harmonics and waves in time, and by a basis that lives in a cap |
 | `gp-glacier-speed/` | Tutorial 10.4 of the GP series: the speed of a Greenland glacier through twelve years from 211,752 readings, summed up by 2,700 weights in one solve, and what whitening repairs |
 | `gp-warm-layer/` | Tutorial 10.7 of the GP series: the warm layer under the Arctic sea ice from 27 drifting profilers, as samples made of a draw from the prior and a correction at 2,000 inducing places, and every instrument hidden once |
+| `gp-sky-river/` | Tutorial 10.3 of the GP series: the water vapour of the atmospheric river that hit California in December 2010, from summaries of 238,599 satellite readings with a full table or one error bar each, places or averages, and what each forgets |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
