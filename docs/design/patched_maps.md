@@ -82,11 +82,11 @@ pixi run -e mapping python scripts/map_altimeters.py score <experiment> classes
 
 The joined map is the mean of the patches at a cell, with weights that fall to zero across the strip (geopatcher's `LinearEdge` and `OverlapAdd`). With `land` in the experiment, a box without sea is no patch. The `wide` grid of a run is cut to the box of each patch, on the same cells.
 
-A patch is written to `patches/<month>/<middle>.nc` in the folder of the run as soon as it is made, and `manifest.json` beside it says its class, its run, its box, its commit and the false current of its fade. A run that stops goes on with the patches that are missing. Other settings are refused, as for the months.
+A patch is written to `patches/<month>/<middle>.nc` in the folder of the run as soon as it is made, and `manifest.json` beside it says its class, its run, its box, its commit and the false current of its fade. A run that stops goes on with the patches that are missing. Other settings and other days are refused, as for the months.
 
 ## `classes`
 
-`run` names a run of the experiment. The rules are `lat: [south, north]` and `poleward_of` for the middle of the patch [degrees], `variance_above` for the mean variance over its sea [m²], and `coast_km` for a patch with half of its sea within this distance of land (it needs `land`). The first class whose rules all hold takes the patch, so the last one has none. The runs of the classes share the task and the level.
+`run` names a run of the experiment. The rules are `lat: [south, north]` and `poleward_of` for the middle of the patch [degrees], `variance_above` for the mean variance over its sea [m²], and `coast_km` for a patch with half of its sea within this distance of land (it needs `land`). The first class whose rules all hold takes the patch, so the last one has none. The runs of the classes, and the one that `fade` goes into, share the task, the level and the missions.
 
 ## `fade`
 
@@ -118,9 +118,9 @@ $$
 \alpha = \min\left(1, \max\left(0, \frac{\langle \hat{x} y \rangle}{\langle \hat{x}^2 \rangle}\right)\right)
 $$
 
-with the map $\hat{x}$ at its points and its anomaly $y$, both less their means. The command refuses the satellite that scores the experiment, and those that made the maps. It redraws blocks of `block_days` days for the spread of $\alpha$, writes `shrink.json` beside the maps, and logs the line for the config, in which a factor that is not above `spreads` times its spread is zero. Copying that line is the one step by hand, so that the config says every number of a map.
+with the map $\hat{x}$ at its points and its anomaly $y$, both less their means. The command refuses the satellite that scores the experiment, and those that made the maps, also under the name of another orbit (`c2` and `c2n`). It redraws blocks of `block_days` days for the spread of $\alpha$, writes `shrink.json` beside the maps, and logs the line for the config, in which a factor that is not above `spreads` times its spread is zero. Copying that line is the one step by hand, so that the config says every number of a map.
 
-The files keep the maps before the rule (`mapped`) and $m$ (`kept`). Another `fallback` is therefore applied by `maps` in seconds, without the method. With `score: regimes`, `score` writes the scores by regime of the 2023a global challenge with the rule, and with `mapped.` before their names those without it. `distance_km` and `variance` there are maps of the distance to the coast [km] and of the variance of the anomaly [m²], and `level` is the anomaly of the satellite.
+The files keep the maps before the rule (`mapped`) and $m$ (`kept`). Another `fallback` is therefore applied by `maps` in seconds, without the method, and `manifest.json` names the commit that did it (`fallback_by`). With `score: regimes`, `score` writes the scores by regime of the 2023a global challenge with the rule, and with `mapped.` before their names those without it. `distance_km` and `variance` there are maps of the distance to the coast [km] and of the variance of the anomaly [m²], and `level` is the anomaly of the satellite.
 
 ## Not built yet
 

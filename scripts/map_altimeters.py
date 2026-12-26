@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import copy
 import functools
+import itertools
 import json
 import os
 import subprocess
@@ -543,9 +544,11 @@ def make_maps(
         path = folder / f"{period}.nc"
         if path.exists():
             _check_days(path, start, end)
-            if _fall_back_again(path, settings, run, plan):
+            if _fall_back_again(path, settings, run, plan, code):
                 _write_settings(folder, resolved)
                 logger.info(f"{folder.name} {period}: another fallback")
+                if study is not None:
+                    store_folder(folder, study)
             continue
         if only is not None and period not in only:
             continue
@@ -595,11 +598,26 @@ def on_qg(run: dict[str, Any]) -> bool:
     return any(key in run for key in ("physics", "flow", "nudging"))
 
 
-def runs_behind(settings: dict[str, Any], run: str) -> list[str]:
-    """The names of all runs whose settings change the maps of a run."""
+def _mapping_cells(settings: dict[str, Any], run: str) -> list[str]:
+    """The runs whose own maps end up in those of a run: with a fade of QG, also the
+    one that it gives way to."""
     names = _of_patches(settings, run)
     if "fade" in settings and any(on_qg(settings["runs"][each]) for each in names):
         names = [*names, settings["fade"]["into"]]
+    return names
+
+
+def _missions(settings: dict[str, Any], run: str) -> list[list[str]]:
+    """The satellites of each run behind the maps of a run."""
+    return [
+        settings["runs"][name].get("missions", settings["missions"])
+        for name in runs_behind(settings, run)
+    ]
+
+
+def runs_behind(settings: dict[str, Any], run: str) -> list[str]:
+    """The names of all runs whose settings change the maps of a run."""
+    names = _mapping_cells(settings, run)
     # a run with QG starts from the maps of another, whose settings change it too
     behind = [
         settings["runs"][name][key]
@@ -637,15 +655,16 @@ def patch_plan(settings: dict[str, Any], run: str) -> PatchPlan | None:
         if extra := [key for key in ("classes", "fade") if key in settings]:
             raise ValueError(f"{' and '.join(extra)} need patches")
         return None
-    whole = task_of(settings)
-    levels = []
-    for name in runs_behind(settings, run):
-        each = settings["runs"][name]
-        levels.append(each["level"])
-        if run == BY_CLASS and task_of(each, settings) != whole:
-            raise ValueError(f"{name} has a task of its own: classes need the same")
+    # the maps are made, and scored, as those of one task
+    whole = task_of(settings_of(settings, run), settings)
+    for name in _mapping_cells(settings, run):
+        if task_of(settings["runs"][name], settings) != whole:
+            raise ValueError(f"{name} has a task of its own: the patches need the same")
+    levels = [settings["runs"][name]["level"] for name in runs_behind(settings, run)]
     if any(level != levels[0] for level in levels):
         raise ValueError("the runs of the patches need the same level")
+    if len({frozenset(each) for each in _missions(settings, run)}) > 1:
+        raise ValueError("the runs of the patches need the same missions")
 
     cut = dict(settings["patches"])
     variance = cut.pop("variance", None)
@@ -729,6 +748,7 @@ def patched_maps(
     for name, cells in plan.boxes.items():
         path = folder / f"{name}.nc"
         if path.exists():
+            _check_days(path, first, last)
             continue
         by = settings[BY_CLASS][plan.classes[name]]["run"] if run == BY_CLASS else run
         chosen = settings["runs"][by]
@@ -848,8 +868,6 @@ def _share_kept(
     if "far_from_tracks" in rule:
         limits = rule["far_from_tracks"]
         chosen = settings["runs"][_of_patches(settings, run)[0]]
-        if run == BY_CLASS:
-            chosen = {**chosen, "missions": settings["missions"]}
         # each point where it is: no mean of two on both sides of the date line
         near = _widened(first_and_last, limits["within_days"])
         passes = passes_of(settings, {**chosen, "average": 1}, near)
@@ -862,7 +880,11 @@ def _share_kept(
 
 
 def _fall_back_again(
-    path: Path, settings: dict[str, Any], run: str, plan: PatchPlan | None
+    path: Path,
+    settings: dict[str, Any],
+    run: str,
+    plan: PatchPlan | None,
+    code: str,
 ) -> bool:
     """Give a file of maps the fallback of today, from the maps before it.
 
@@ -875,6 +897,9 @@ def _fall_back_again(
     made = with_fallback(settings, run, plan, before.get("mapped", before["sla"]))
     partial = path.with_suffix(".partial")
     made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+    manifest = _manifest(path.parent)
+    manifest["fallback_by"] = {**manifest.get("fallback_by", {}), path.stem: code}
+    (path.parent / "manifest.json").write_text(json.dumps(manifest, indent=1))
     os.replace(partial, path)
     return True
 
@@ -911,14 +936,19 @@ def _note(folder: Path, period: str, run: str, task: Task, code: str) -> None:
         "lead_days": task.lead_days,
         "made_by": {**before.get("made_by", {}), period: code},
     }
+    # new maps bring the fallback of the same commit
+    manifest.get("fallback_by", {}).pop(period, None)
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
 
 
 def commits_of(folder: Path) -> list[str]:
-    """The commits that made the maps of a folder."""
+    """The commits that made the maps of a folder, or gave them another fallback."""
     manifest = _manifest(folder)
     known, whole = manifest.get("made_by", {}), manifest.get("git_commit", "unknown")
-    found = {known.get(path.stem, whole) for path in folder.glob("*.nc")}
+    periods_here = {path.stem for path in folder.glob("*.nc")}
+    found = {known.get(period, whole) for period in periods_here}
+    again = manifest.get("fallback_by", {})
+    found |= {again[period] for period in periods_here & again.keys()}
     return sorted(found | {note["git_commit"] for note in _patch_notes(folder)})
 
 
@@ -1089,6 +1119,42 @@ def read_maps(folder: Path) -> xr.Dataset:
     return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
 
 
+def _all_maps(
+    settings: dict[str, Any], run: str, folder: Path, *, besides: tuple[str, ...] = ()
+) -> xr.Dataset:
+    """The maps of every day of a run, with the fallback of today.
+
+    Args:
+        settings: The experiment.
+        run: One of its runs.
+        folder: Where its maps are.
+        besides: The parts of the fallback that may differ.
+
+    Raises:
+        ValueError: If a file has another fallback, or days are missing.
+    """
+
+    def rule(fallback: dict[str, Any]) -> dict[str, Any]:
+        return {key: value for key, value in fallback.items() if key not in besides}
+
+    for path in folder.glob("*.nc"):
+        if rule(_fallback_in(path)) != rule(fallback_of(settings)):
+            raise ValueError(
+                f"{path} has another fallback than today: run `maps` again"
+            )
+    made = read_maps(folder)
+    # a missing day would be interpolated from its neighbours, and score badly
+    asked = sum(
+        int((last - first) / np.timedelta64(1, "D")) + 1
+        for first, last in periods(settings).values()
+    )
+    if made.sizes["time"] != asked:
+        raise ValueError(
+            f"{run} has {made.sizes['time']} of {asked} days: map the rest"
+        )
+    return made
+
+
 @app.command
 def score(name: str, run: str, *, store: bool = False) -> None:
     """Score the maps of a run on the satellite that was left out.
@@ -1111,23 +1177,8 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    for path in folder.glob("*.nc"):
-        if _fallback_in(path) != fallback_of(settings):
-            raise ValueError(
-                f"{path} has another fallback than today: run `maps` again"
-            )
-    level = read_maps(folder)["ssh"]
-    # a missing day would be interpolated from its neighbours, and score badly
-    asked = sum(
-        int((last - first) / np.timedelta64(1, "D")) + 1
-        for first, last in periods(settings).values()
-    )
-    if level.sizes["time"] != asked:
-        raise ValueError(
-            f"{run} has {level.sizes['time']} of {asked} days: map the rest"
-        )
-    level = to_the_shore(level)
-    metrics = {"days": float(asked)}
+    level = to_the_shore(_all_maps(settings, run, folder)["ssh"])
+    metrics = {"days": float(level.sizes["time"])}
     if "windows" in settings:
         rows = {
             key: score_along_track(
@@ -1205,17 +1256,13 @@ def shrink(name: str, run: str, *, store: bool = False) -> None:
 
     settings, folder = experiment(name), MAPS / name / run
     fit = settings["fallback"]["fit"]
-    makers = [settings["runs"][each] for each in runs_behind(settings, run)]
     refuse_judge(
         fit["mission"],
         judge=settings["score"]["mission"],
-        mapped={
-            mission
-            for each in makers
-            for mission in each.get("missions", settings["missions"])
-        },
+        mapped=itertools.chain.from_iterable(_missions(settings, run)),
     )
-    made = read_maps(folder)
+    # the factors of today do not matter, since the fit goes back to before them
+    made = _all_maps(settings, run, folder, besides=("shrink",))
     maps = made["mapped"] * made["kept"] if "mapped" in made else made["sla"]
     seen = {**settings, "score": fit}
     track = xr.concat(

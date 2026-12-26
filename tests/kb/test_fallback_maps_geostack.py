@@ -120,6 +120,13 @@ def test_the_judge_and_the_makers_are_refused():
     with pytest.raises(ValueError, match="made the maps"):
         refuse_judge("j3", judge="alg", mapped=["j3"])
     refuse_judge("c2", judge="alg", mapped=["j3"])
+    # the same satellite in another orbit
+    with pytest.raises(ValueError, match="scores this experiment"):
+        refuse_judge("c2n", judge="c2", mapped=["j3"])
+    with pytest.raises(ValueError, match="made the maps"):
+        refuse_judge("h2g", judge="alg", mapped=["j3", "h2ag"])
+    # and two of one series are two
+    refuse_judge("s3b", judge="alg", mapped=["s3a"])
 
 
 def test_every_class_needs_a_factor():
@@ -302,6 +309,14 @@ def test_the_maps_say_no_anomaly_under_ice(south, monkeypatch):
     south.settings["fallback"]["shrink"]["all"] = 1.0
     with pytest.raises(ValueError, match="another fallback"):
         south.script.score_maps(south.settings, "oi", south.folder / "oi")
+    # the files on Azure are replaced too, and the commit is known
+    stored = []
+    monkeypatch.setattr(south.script, "store_folder", lambda *to: stored.append(to))
+    monkeypatch.setattr(south.script, "commit", lambda: "later")
+    folder = south.folder / "oi"
+    south.script.make_maps(south.settings, "oi", folder, study="there")
+    assert stored == [(folder, "there")]
+    assert south.script.commits_of(folder) == ["later", "made up"]
     again = south.make(south.settings, "oi").sel(lat=slice(-58.5, None))
     np.testing.assert_allclose(again["sla"], again["mapped"], atol=1e-7)
     # and no rule at all gives today's map back
@@ -335,6 +350,17 @@ def test_shrink_fits_the_maps_on_the_satellite_left_out(south, monkeypatch):
     assert row["points"] > 50 and row["factor"] == pytest.approx(
         told["shrink"]["all"], abs=1e-3
     )
+
+    # another factor changes nothing, but another mask and missing days are refused
+    settings["fallback"]["shrink"]["all"] = 1.0
+    script.shrink(name, "oi")
+    settings["fallback"]["far_from_tracks"]["km"] = 500.0
+    with pytest.raises(ValueError, match="another fallback"):
+        script.shrink(name, "oi")
+    settings["fallback"]["far_from_tracks"]["km"] = 400.0
+    twice.isel(time=[0]).to_netcdf(path)
+    with pytest.raises(ValueError, match="1 of 2 days"):
+        script.shrink(name, "oi")
 
     settings["fallback"]["fit"]["mission"] = "judge"
     with pytest.raises(ValueError, match="scores this experiment"):

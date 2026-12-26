@@ -398,6 +398,11 @@ def test_a_run_that_stops_after_two_patches_makes_only_the_rest(ocean, monkeypat
     assert not any(box in made for box in again)
     after = {p.name: p.stat().st_mtime_ns for p in folder.glob("patches/*/*.nc")}
     assert len(after) == count and first.items() <= after.items()
+    # a patch of other days is not joined, though its month has the same name
+    (folder / "2020-01.nc").unlink()
+    with pytest.raises(ValueError, match="not 2020-01-11 to 2020-01-12"):
+        ocean.make({**settings, "days": ["2020-01-11", "2020-01-12"]}, "oi")
+    ocean.make(settings, "oi")
     # and nothing at all a third time
     monkeypatch.setattr(script, "map_patch", None)
     ocean.make(settings, "oi")
@@ -468,6 +473,16 @@ def test_the_runs_of_the_classes_map_the_same_level_for_the_same_task(ocean):
         "task": "analysis",
     }
     with pytest.raises(ValueError, match="task of its own"):
+        ocean.script.patch_plan(settings, "classes")
+    # nor may a run by its name fade into one that knows other passes
+    with pytest.raises(ValueError, match="oi has a task of its own"):
+        ocean.script.patch_plan(settings, "qg")
+    settings["runs"]["qg"] = {
+        **settings["runs"]["qg"],
+        "task": "reanalysis",
+        "missions": ["one"],
+    }
+    with pytest.raises(ValueError, match="same missions"):
         ocean.script.patch_plan(settings, "classes")
 
 

@@ -246,8 +246,25 @@ def fit_shrink(
     return Shrink(float(_factor(sums.sum(axis=0))), spread, int(x.size), blocks)
 
 
+#: The names that one satellite has in the files, one for each orbit it was moved to.
+_ORBITS = (
+    ("al", "alg"),
+    ("c2", "c2n"),
+    ("e1", "e1g"),
+    ("en", "enn"),
+    ("h2", "h2a", "h2ag", "h2g"),
+    ("j1", "j1n", "j1g"),
+    ("j2", "j2n", "j2g"),
+    ("j3", "j3n", "j3g"),
+    ("tp", "tpn"),
+)
+_SATELLITES = {name: names[0] for names in _ORBITS for name in names}
+
+
 def refuse_judge(mission: str, *, judge: str, mapped: Iterable[str]) -> None:
     """Refuse to fit a shrink on a satellite that scores the maps, or that made them.
+
+    A satellite keeps its errors when it changes orbit, so `c2` and `c2n` are the same.
 
     Args:
         mission: The satellite of the fit.
@@ -257,11 +274,12 @@ def refuse_judge(mission: str, *, judge: str, mapped: Iterable[str]) -> None:
     Raises:
         ValueError: If it is one of them.
     """
-    if mission == judge:
+    satellite = _SATELLITES.get(mission, mission)
+    if satellite == _SATELLITES.get(judge, judge):
         raise ValueError(
             f"{mission} scores this experiment: a shrink fitted on it scores itself"
         )
-    if mission in set(mapped):
+    if satellite in {_SATELLITES.get(each, each) for each in mapped}:
         raise ValueError(f"{mission} made the maps: fit the shrink on one left out")
 
 
