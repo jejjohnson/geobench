@@ -1,0 +1,219 @@
+schema: '2.0'
+stages:
+  settings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: model.py
+      hash: md5
+      md5: c636d63eda8b9ea20be017086ca3bac2
+      size: 12490
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: settings.py
+      hash: md5
+      md5: 420056118c880aa3297ced96380a1cc7
+      size: 4390
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: maps.py
+      hash: md5
+      md5: 71ec130a745d3b0880d9f2afccc3220a
+      size: 9569
+    - path: model.py
+      hash: md5
+      md5: c636d63eda8b9ea20be017086ca3bac2
+      size: 12490
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 1128836c561da5d60aa26856da0d85b0
+      size: 7047
+    - path: fits/maps.npz
+      hash: md5
+      md5: 35ccde7e76fb5e866ddf4f73bfd573fa
+      size: 345138
+  rules:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python rules.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: model.py
+      hash: md5
+      md5: c636d63eda8b9ea20be017086ca3bac2
+      size: 12490
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: rules.py
+      hash: md5
+      md5: 879cf6e5277c4688f0a1b666e1ebaf6d
+      size: 4567
+    outs:
+    - path: fits/rules.json
+      hash: md5
+      md5: 9b8b4d0a5de38866935a037492874e10
+      size: 6456
+  judge:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python judge.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: judge.py
+      hash: md5
+      md5: 5d956c98e3ace5b224d1035c6d1e6991
+      size: 8097
+    - path: maps.py
+      hash: md5
+      md5: 71ec130a745d3b0880d9f2afccc3220a
+      size: 9569
+    - path: model.py
+      hash: md5
+      md5: c636d63eda8b9ea20be017086ca3bac2
+      size: 12490
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/judge.json
+      hash: md5
+      md5: 8bc79f48938d532962bace6f8166d31d
+      size: 5498
+    - path: fits/judge.npz
+      hash: md5
+      md5: a0bab7cf208eeb9e8cf015d4528a2e91
+      size: 1764120
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: draw.py
+      hash: md5
+      md5: db8c15c4fe12f599ccb9124cd0f50a2c
+      size: 9266
+    - path: fits/judge.npz
+      hash: md5
+      md5: a0bab7cf208eeb9e8cf015d4528a2e91
+      size: 1764120
+    - path: fits/maps.json
+      hash: md5
+      md5: 1128836c561da5d60aa26856da0d85b0
+      size: 7047
+    - path: fits/maps.npz
+      hash: md5
+      md5: 35ccde7e76fb5e866ddf4f73bfd573fa
+      size: 345138
+    - path: fits/rules.json
+      hash: md5
+      md5: 9b8b4d0a5de38866935a037492874e10
+      size: 6456
+    - path: sites.js
+      hash: md5
+      md5: 299d7e0e9ed91af601ff4101536f3df6
+      size: 22892
+    outs:
+    - path: html
+      hash: md5
+      md5: dee75796b3d5c96a636150935508f914.dir
+      size: 2421525
+      nfiles: 9

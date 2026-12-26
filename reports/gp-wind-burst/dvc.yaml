@@ -1,0 +1,72 @@
+# The figures of the page on Gaussian sites: `pixi run dvc repro reports/gp-wind-burst/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+stages:
+  settings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+      - data/buoys.npz
+      - data/scatterometer.npz
+      - data/speeds.npz
+      - model.py
+      - needs.txt
+      - settings.py
+    outs:
+      - fits/settings.json
+  judge:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python judge.py
+    deps:
+      - data/buoys.npz
+      - data/scatterometer.npz
+      - data/speeds.npz
+      - fits/settings.json
+      - judge.py
+      - maps.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/judge.json
+      - fits/judge.npz
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+      - data/buoys.npz
+      - data/scatterometer.npz
+      - data/speeds.npz
+      - fits/settings.json
+      - maps.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  rules:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python rules.py
+    deps:
+      - data/buoys.npz
+      - data/speeds.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - rules.py
+    outs:
+      - fits/rules.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-two-coasts/graph.js
+      - data/buoys.npz
+      - data/scatterometer.npz
+      - data/speeds.npz
+      - draw.py
+      - fits/judge.npz
+      - fits/maps.json
+      - fits/maps.npz
+      - fits/rules.json
+      - sites.js
+    outs:
+      - html

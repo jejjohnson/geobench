@@ -46,6 +46,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-warm-layer/` | Tutorial 10.7 of the GP series: the warm layer under the Arctic sea ice from 27 drifting profilers, as samples made of a draw from the prior and a correction at 2,000 inducing places, and every instrument hidden once |
 | `gp-sky-river/` | Tutorial 10.3 of the GP series: the water vapour of the atmospheric river that hit California in December 2010, from summaries of 238,599 satellite readings with a full table or one error bar each, places or averages, and what each forgets |
 | `gp-red-tide/` | Tutorial 11.1 of the GP series: 781 water bottles from the red tide off Florida in August 2018, each read as a count, a value with a limit, a category or yes or no, with hidden pieces of coast, odd salinities, casts that keep their sign, and storms in bins |
+| `gp-wind-burst/` | Tutorial 11.2 of the GP series: the wind over the central Pacific in October 2026 from 2,232 speeds without a direction and a few buoys, each speed replaced by a plain reading with its own error bar, with rules for averages under a Gaussian, exact samples on small pieces, and ASCAT as the judge |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
