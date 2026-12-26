@@ -45,6 +45,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-glacier-speed/` | Tutorial 10.4 of the GP series: the speed of a Greenland glacier through twelve years from 211,752 readings, summed up by 2,700 weights in one solve, and what whitening repairs |
 | `gp-warm-layer/` | Tutorial 10.7 of the GP series: the warm layer under the Arctic sea ice from 27 drifting profilers, as samples made of a draw from the prior and a correction at 2,000 inducing places, and every instrument hidden once |
 | `gp-sky-river/` | Tutorial 10.3 of the GP series: the water vapour of the atmospheric river that hit California in December 2010, from summaries of 238,599 satellite readings with a full table or one error bar each, places or averages, and what each forgets |
+| `gp-red-tide/` | Tutorial 11.1 of the GP series: 781 water bottles from the red tide off Florida in August 2018, each read as a count, a value with a limit, a category or yes or no, with hidden pieces of coast, odd salinities, casts that keep their sign, and storms in bins |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

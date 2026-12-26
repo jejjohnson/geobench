@@ -1,0 +1,275 @@
+schema: '2.0'
+stages:
+  settings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 663c2cf5e4b3a7c978d9cfed697e6124
+      size: 11086
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: settings.py
+      hash: md5
+      md5: 908702c4e51d6fcfb144e1d2f0372e23
+      size: 741
+    - path: softmax.py
+      hash: md5
+      md5: 929289f9280031c433ae95d27825c881
+      size: 4103
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: b3928dfe59d34f4f4a9113e4a2876f9e
+      size: 2476
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 663c2cf5e4b3a7c978d9cfed697e6124
+      size: 11086
+    - path: fits/settings.json
+      hash: md5
+      md5: b3928dfe59d34f4f4a9113e4a2876f9e
+      size: 2476
+    - path: hide.py
+      hash: md5
+      md5: 0db2f042879c5c5c9c1d01e29afea69c
+      size: 4764
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: softmax.py
+      hash: md5
+      md5: 929289f9280031c433ae95d27825c881
+      size: 4103
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 257ccd163ec355dbb5f97a3f879ea003
+      size: 7237
+    - path: fits/hidden.npz
+      hash: md5
+      md5: ec67d1ee099517128a400ec5dcb3b755
+      size: 150561
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 663c2cf5e4b3a7c978d9cfed697e6124
+      size: 11086
+    - path: data/places.npz
+      hash: md5
+      md5: 348d015f2dcd3f6982377d1053806ef2
+      size: 16590
+    - path: fits/settings.json
+      hash: md5
+      md5: b3928dfe59d34f4f4a9113e4a2876f9e
+      size: 2476
+    - path: maps.py
+      hash: md5
+      md5: cca1af90dd4c55f09d5c3ae2a9696ee5
+      size: 7833
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 2c9b447a81aeeebb4a085b65259565ea
+      size: 22640
+    - path: fits/maps.npz
+      hash: md5
+      md5: faeb9bb9f3940a26547dcd33ee90d595
+      size: 1398614
+  storms:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python storms.py
+    deps:
+    - path: data/storms.npz
+      hash: md5
+      md5: 02b3aecf09ac783f13bc2ee453950ddc
+      size: 1731
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: storms.py
+      hash: md5
+      md5: 458607c4d50977a57a284fa2d082673f
+      size: 2943
+    outs:
+    - path: fits/storms.json
+      hash: md5
+      md5: 73fa150d5f8925c1bd6073eb2740b75f
+      size: 39916
+  casts:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python casts.py
+    deps:
+    - path: casts.py
+      hash: md5
+      md5: 47ea180a99d0520fd3866a1752e66876
+      size: 6597
+    - path: data/casts.npz
+      hash: md5
+      md5: 43b71496b67400e073e0bb322cc1c3c2
+      size: 117965
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/casts.json
+      hash: md5
+      md5: acad9041d72420c92a1e02ddf142f14c
+      size: 1343
+    - path: fits/casts.npz
+      hash: md5
+      md5: 6ed5c4aeae5978cf819513c8cae6b19a
+      size: 438387
+  salinity:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python salinity.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 663c2cf5e4b3a7c978d9cfed697e6124
+      size: 11086
+    - path: hide.py
+      hash: md5
+      md5: 0db2f042879c5c5c9c1d01e29afea69c
+      size: 4764
+    - path: model.py
+      hash: md5
+      md5: 4e0f011ff5f174eb40045c8b62c5dec8
+      size: 11058
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: salinity.py
+      hash: md5
+      md5: 355669697ceb943a015101b3abc0c742
+      size: 4182
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/salinity.json
+      hash: md5
+      md5: 079cf7bdcb25743de11b033802e5d8b8
+      size: 5472
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/bottles.npz
+      hash: md5
+      md5: 663c2cf5e4b3a7c978d9cfed697e6124
+      size: 11086
+    - path: data/land.json
+      hash: md5
+      md5: 1f52b932ae2be3c37d978e0bcfdc95b6
+      size: 19660
+    - path: draw.py
+      hash: md5
+      md5: f7ed0271aeee072ae789229e102fb30e
+      size: 8310
+    - path: fits/casts.json
+      hash: md5
+      md5: acad9041d72420c92a1e02ddf142f14c
+      size: 1343
+    - path: fits/casts.npz
+      hash: md5
+      md5: 6ed5c4aeae5978cf819513c8cae6b19a
+      size: 438387
+    - path: fits/hidden.json
+      hash: md5
+      md5: 257ccd163ec355dbb5f97a3f879ea003
+      size: 7237
+    - path: fits/maps.json
+      hash: md5
+      md5: 2c9b447a81aeeebb4a085b65259565ea
+      size: 22640
+    - path: fits/maps.npz
+      hash: md5
+      md5: faeb9bb9f3940a26547dcd33ee90d595
+      size: 1398614
+    - path: fits/salinity.json
+      hash: md5
+      md5: 079cf7bdcb25743de11b033802e5d8b8
+      size: 5472
+    - path: fits/settings.json
+      hash: md5
+      md5: b3928dfe59d34f4f4a9113e4a2876f9e
+      size: 2476
+    - path: fits/storms.json
+      hash: md5
+      md5: 73fa150d5f8925c1bd6073eb2740b75f
+      size: 39916
+    - path: zoo.js
+      hash: md5
+      md5: b01cbfd24d1d7b223e2d7d931c79fb6c
+      size: 23923
+    outs:
+    - path: html
+      hash: md5
+      md5: 7b7950562f0d1a840d7304e44b9511e7.dir
+      size: 3030730
+      nfiles: 10
