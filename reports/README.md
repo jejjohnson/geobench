@@ -34,6 +34,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-baltic-mesh/` | Tutorial 9.2 of the GP series: the surface salinity of the Baltic Sea from 67,852 ship casts, on triangles that follow the coast, and whether the coast is worth it in 47 hidden circles |
 | `gp-made-of-waves/` | Tutorial 9.4 of the GP series: a stormy week of air pressure over the North Pacific from 453 ships and buoys, with a kernel made of random waves or the waves of a box, and whole barometers hidden to see what the missing waves cost |
 | `gp-buoy-day/` | Tutorial 9.5 of the GP series: a year of water temperature at a buoy in the Gulf of Mexico, split into the slow sea and the warming of each day by a state of 35 numbers, and half a year with only two looks a day |
+| `gp-dust-gaps/` | Tutorial 9.7 of the GP series: the Saharan dust cloud of June 2020 from inducing places and a few neighbours, strips as wide as the gap between two passes hidden and predicted, and the exact kernel on a small patch |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
