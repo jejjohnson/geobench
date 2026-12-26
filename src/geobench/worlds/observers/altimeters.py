@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import xarray as xr
@@ -11,6 +12,15 @@ import xarray as xr
 
 #: Two samples further apart belong to two passes: a satellite samples once a second.
 MAX_GAP = np.timedelta64(4, "s")
+
+
+def in_box(lon: Any, lat: Any, box: Mapping[str, Sequence[float]]) -> Any:
+    """Whether places are in a box, whose bounds of `lon` and `lat` are in it too.
+
+    The longitudes [degrees] have to be in the turn of the box.
+    """
+    (west, east), (south, north) = box["lon"], box["lat"]
+    return (lon >= west) & (lon <= east) & (lat >= south) & (lat <= north)
 
 
 def read_passes(
@@ -48,11 +58,9 @@ def read_passes(
         lon = lon - 360.0 * np.floor((lon - west) / 360.0)
         lat = file["latitude"].values
         inside = (time >= first) & (time < last + 1)
-        for place, axis in ((lon, "lon"), (lat, "lat")):
-            low, high = box[axis]
-            inside &= (place >= low) & (place <= high)
-        for (west, east), (south, north) in ((b["lon"], b["lat"]) for b in without):
-            inside &= ~((lon >= west) & (lon <= east) & (lat >= south) & (lat <= north))
+        inside &= in_box(lon, lat, box)
+        for other in without:
+            inside &= ~in_box(lon, lat, other)
         kept = np.flatnonzero(inside)
         seen = {name: file[name].values[kept].astype(float) for name in {*level, "mdt"}}
     total = np.sum([sign * seen[name] for name, sign in level.items()], axis=0)

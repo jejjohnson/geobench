@@ -4,6 +4,7 @@
 # HaiYang-2A is the score and nothing else: the scales are fitted in
 # 4dmed_black_sea_2018.yaml, on the winter and the summer of 2018.
 
+# The tracks are the challenge's, from its `obs.tar.gz`, one file for each satellite.
 record: tracks_4dmed_2017
 task: reanalysis
 days: ["2017-01-01", "2017-12-31"]
@@ -12,7 +13,7 @@ grid: {lon: [26.7, 36.5, 0.1], lat: [40.1, 46.0, 0.1]}
 passes: dt_med_{mission}.nc
 missions: [alg, c2, j2g, j2n, j3, s3a]
 # the maps are scored as anomalies, and the mean is left at zero
-topography: {file: zero.nc, level: {mdt: 1}}
+topography: null
 
 score:
   mission: h2ag

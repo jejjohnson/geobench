@@ -2,9 +2,12 @@
 # https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA. The two halves overlap
 # from 14 to 18° E, where the scored map goes from one to the other in a straight line.
 #
-# HaiYang-2A is the score and nothing else. The settings are tuned in
-# 4dmed_east_2018.yaml, on the winter and the summer of 2018 against SARAL.
+# HaiYang-2A in 2017 is the score and nothing else. The settings were compared in
+# 4dmed_east_2018.yaml against SARAL, and those of mediterranean_tuning.yaml stayed: the
+# fit behind them read HaiYang-2A in the winters of 2018 and 2020. `group`, the days
+# that one solve maps, is lower here than there, as six satellites need more memory.
 
+# The tracks are the challenge's, from its `obs.tar.gz`, one file for each satellite.
 record: tracks_4dmed_2017
 task: reanalysis
 days: ["2017-01-01", "2017-12-31"]
@@ -17,6 +20,8 @@ land: data/processed/4dmed_east_land.nc
 kept_days: 12
 passes: dt_med_{mission}.nc
 missions: [alg, c2, j2g, j2n, j3, s3a]
+# `cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y`, which `fetch_altimeters.py
+# mean-topography` gets for the 2018 experiment
 topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
 
 score:

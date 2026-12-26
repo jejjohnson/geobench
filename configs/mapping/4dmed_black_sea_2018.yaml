@@ -1,16 +1,21 @@
 # The Black Sea and the Sea of Marmara over 2018. The challenge
 # https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA scores it beside the
 # Mediterranean. Only the optimal interpolation maps it, with scales of its own.
-# SARAL judges the maps, and HaiYang-2A is not used in any year.
+# SARAL judges the maps, and no pass of HaiYang-2A is read.
 
 record: tracks_4dmed_2018
 task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_eur_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2017-12", "2018-01", "2018-02", "2018-03", "2018-04",
+           "2018-06", "2018-07", "2018-08", "2018-09"]
+  box: {lon: [-12.0, 42.0], lat: [30.0, 48.0]}
 box: {lon: [26.7, 42.0], lat: [40.1, 47.0]}
 grid: {lon: [26.7, 36.5, 0.1], lat: [40.1, 46.0, 0.1]}
 passes: dt_med_{mission}.nc
 missions: [c2, j3, s3a]
 # the maps are scored as anomalies, and the mean is left at zero
-topography: {file: zero.nc, level: {mdt: 1}}
+topography: null
 
 score:
   mission: alg

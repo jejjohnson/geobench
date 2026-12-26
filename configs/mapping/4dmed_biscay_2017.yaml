@@ -1,9 +1,10 @@
 # The south-east of the Bay of Biscay over 2017. The challenge
 # https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA scores it beside the
-# Mediterranean. Only the optimal interpolation maps it, with scales of its own.
-# HaiYang-2A is the score and nothing else: the scales are fitted in
-# 4dmed_biscay_2018.yaml, on the winter and the summer of 2018.
-
+# Mediterranean. Only the optimal interpolation maps it, with the scales of the
+# Mediterranean. A fit of its own, in 4dmed_biscay_2018.yaml, took 1 % off the error on
+# SARAL, better in winter and worse in summer, so it was not kept.
+#
+# The tracks are the challenge's, from its `obs.tar.gz`, one file for each satellite.
 record: tracks_4dmed_2017
 task: reanalysis
 days: ["2017-01-01", "2017-12-31"]
@@ -11,7 +12,8 @@ box: {lon: [-12.0, 0.0], lat: [42.5, 50.0]}
 grid: {lon: [-6.0, 0.0, 0.1], lat: [42.5, 46.0, 0.1]}
 passes: dt_med_{mission}.nc
 missions: [alg, c2, j2g, j2n, j3, s3a]
-# the mean topography of the Mediterranean ends at Spain, so this is the global one
+# the mean topography of the Mediterranean ends at Spain, so this is the global one,
+# `cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y`
 topography: {file: mdt_biscay.nc, level: {mdt: 1}}
 
 score:

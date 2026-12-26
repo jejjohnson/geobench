@@ -14,6 +14,7 @@ import numpy as np
 import xarray as xr
 
 from geobench.kb.backends.geostack.altimeter_maps import Operator, centers
+from geobench.kb.backends.geostack.sea_level_qg import at_sea
 
 
 def patch_starts(cells: int, size: int, overlap: int) -> list[int]:
@@ -103,8 +104,7 @@ class Patched(Operator):
             shape.append(size)
         sea = xr.DataArray(1.0, axes, tuple(axes))
         if self.land is not None:
-            near = {axis: axes[axis] for axis in ("lat", "lon")}
-            sea = sea.where(~self.land.reindex(near, method="nearest").astype(bool))
+            sea = at_sea(sea, self.land)
         anchors = [
             {"time": 0, "lat": row, "lon": column}
             for row in starts[0]

@@ -14,51 +14,18 @@ of ``map_altimeters.py`` find them.
 from __future__ import annotations
 
 import json
-from typing import Any
 
 import cyclopts
-import numpy as np
 import xarray as xr
-from map_altimeters import MAPS, commits_of, experiment, read_maps
+import yaml
+from map_altimeters import MAPS, commit, commits_of, experiment, read_maps
 from xrops.ocn import geostrophic_velocities
 
 from geobench.kb.backends.geostack.altimeter_maps import centers
-from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
+from geobench.kb.backends.geostack.joined_maps import join_maps, weight_of
 
 
 app = cyclopts.App(help="Join the maps of the seas of a challenge.")
-
-
-def weight_of(sea: dict[str, Any], cells: xr.Dataset) -> xr.DataArray:
-    """The share of a sea's map in the joined one, from 0 to 1 on `(lat, lon)`."""
-
-    def inside(box: dict[str, list[float]]) -> xr.DataArray:
-        (west, east), (south, north) = box["lon"], box["lat"]
-        lon, lat = cells["lon"], cells["lat"]
-        return (lat >= south) & (lat <= north) & (lon >= west) & (lon <= east)
-
-    share = inside(sea["box"]).astype(float)
-    for other in sea.get("without", ()):
-        share = share.where(~inside(other), 0.0)
-    if "fade" in sea:
-        lon, weight = np.transpose(sea["fade"])
-        share = share * xr.DataArray(np.interp(cells["lon"], lon, weight), dims="lon")
-    return share
-
-
-def join_maps(parts: list[tuple[xr.Dataset, xr.DataArray]]) -> xr.Dataset:
-    """The mean of maps by their weights, on the cells of the weights.
-
-    Each map is first drawn out over land, since a satellite passes between a cell of
-    sea and one of land. A cell where no map has a weight stays empty.
-    """
-    total, known = 0.0, 0.0
-    for maps, weight in parts:
-        drawn = maps.map(to_the_shore)
-        near = drawn.reindex_like(weight, method="nearest", tolerance=1e-3)
-        total = total + near.fillna(0.0) * weight
-        known = known + weight
-    return total.where(known > 0) / known
 
 
 @app.default
@@ -100,7 +67,11 @@ def join(name: str, run: str) -> None:
         "task": settings["task"],
         "lead_days": settings.get("lead_days"),
         "git_commit": ", ".join(commits),
+        "joined_by": commit(),
     }
+    chosen = {"grid": settings["grid"], "seas": settings["seas"]}
+    resolved = {**chosen, "runs": settings["runs"][run]}
+    (folder / "resolved.yaml").write_text(yaml.safe_dump(resolved, sort_keys=False))
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
 
 

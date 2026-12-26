@@ -621,6 +621,8 @@ def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypat
     settings = {
         "task": "reanalysis",
         "record": "tracks",
+        "passes": "{mission}.nc",
+        "missions": ["alg"],
         "kept_days": 10,
         "grid": {"lon": [0.0, 1.0, 0.5], "lat": [40.0, 41.0, 0.5]},
     }
@@ -648,6 +650,9 @@ def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypat
 
     monkeypatch.setattr(script, "passes_of", passes_of)
     monkeypatch.setattr(script, "method_of", method_of)
+    tracks = script.RAW / "tracks" / "alg.nc"
+    tracks.parent.mkdir(parents=True, exist_ok=True)
+    tracks.write_bytes(b"tracks")
     first = script._KeptMaps(settings, run, ("2016-11-20", "2017-01-20"))(None)
     count = len(made)
     second = script._KeptMaps(settings, run, ("2017-01-05", "2017-01-09"))(None)
@@ -661,5 +666,9 @@ def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypat
     other = {**run, "noise": 0.2}
     script._KeptMaps(settings, other, ("2017-01-05", "2017-01-09"))(None)
     assert len(made) > count
+    # nor are they the maps of other tracks
+    before = script._KeptMaps(settings, run, ("2017-01-05",) * 2).digest()
+    tracks.write_bytes(b"more tracks")
+    assert script._KeptMaps(settings, run, ("2017-01-05",) * 2).digest() != before
     with pytest.raises(ValueError, match="reanalysis only"):
         script._KeptMaps({**settings, "task": "analysis"}, run, ("2017-01-05",) * 2)

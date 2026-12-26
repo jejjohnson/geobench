@@ -84,6 +84,9 @@ def passes_of(
 def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
     """The mean topography [m] on the cells of a map."""
     source = settings["topography"]
+    if source is None:
+        cells = like.isel(time=0, drop=True) if "time" in like.dims else like
+        return xr.zeros_like(cells)
     with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
         total = sum(sign * file[name] for name, sign in source["level"].items())
         # some files hold one mean, and others a copy for each day; land has none
@@ -357,7 +360,12 @@ class _KeptMaps:
 
         kept = ("record", "box", "without", "grid", "passes", "missions", "kept_days")
         chosen = {key: self.settings[key] for key in kept if key in self.settings}
-        return hash_config("broad", {**chosen, "run": self.run})[:10]
+        folder = RAW / self.settings["record"]
+        missions = self.run.get("missions", self.settings["missions"])
+        paths = [folder / self.settings["passes"].format(mission=m) for m in missions]
+        # maps of other code or of other tracks are not these
+        made_of = {"code": commit(), "bytes": [path.stat().st_size for path in paths]}
+        return hash_config("broad", {**chosen, **made_of, "run": self.run})[:10]
 
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by."""
@@ -789,6 +797,14 @@ def task_of_maps(settings: dict[str, Any], run: str, folder: Path) -> Task:
     return task_of(_manifest(folder), settings["runs"][run], settings)
 
 
+def scored_level(settings: dict[str, Any], folder: Path) -> xr.DataArray:
+    """The level [m] of the maps in a folder that the judge of the experiment sees.
+
+    `score.of` is `sla` where the judge is an anomaly, without a mean topography.
+    """
+    return read_maps(folder)[settings.get("score", {}).get("of", "ssh")]
+
+
 def read_maps(folder: Path) -> xr.Dataset:
     """The maps of a run that are made so far."""
     paths = sorted(folder.glob("*.nc"))
@@ -819,8 +835,7 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    # `of` is `sla` where the judge is an anomaly too, without a mean topography
-    level = read_maps(folder)[settings.get("score", {}).get("of", "ssh")]
+    level = scored_level(settings, folder)
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
         int((last - first) / np.timedelta64(1, "D")) + 1
@@ -972,7 +987,8 @@ def compare(name: str, first: str, second: str) -> None:
             "different passes, so their scores do not compare"
         )
     levels = [
-        to_the_shore(read_maps(MAPS / name / run)["ssh"]) for run in (first, second)
+        to_the_shore(scored_level(settings, MAPS / name / run))
+        for run in (first, second)
     ]
     for period, days in periods(settings).items():
         track = left_out(settings, days)

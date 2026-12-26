@@ -1,13 +1,20 @@
 # The tuning of the western half of the Mediterranean for the challenge
 # https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA, which maps the whole
 # basin over 2017 and is scored on HaiYang-2A. The maps here are of 2018, from three
-# satellites, and SARAL judges them. HaiYang-2A is not used in any year.
+# satellites, and SARAL judges them. no pass of HaiYang-2A is read.
 #
 # The runs start from what mediterranean_tuning.yaml kept for the winters of 2018 and
-# 2020 in the box from 1 to 20° E.
+# 2020 in the box from 1 to 20° E. Its fit read passes of those two winters by
+# HaiYang-2A too, but none of 2017, which is the year of the score.
 
 record: tracks_4dmed_2018
 task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_eur_phy-ssh_my_{mission}-l3-duacs_PT1S
+  topography: cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y
+  months: ["2017-12", "2018-01", "2018-02", "2018-03", "2018-04",
+           "2018-06", "2018-07", "2018-08", "2018-09"]
+  box: {lon: [-12.0, 42.0], lat: [30.0, 48.0]}
 box: {lon: [-6.0, 20.0], lat: [30.0, 46.0]}
 # the Bay of Biscay
 without: [{lon: [-6.0, 0.0], lat: [42.5, 46.0]}]
@@ -115,24 +122,6 @@ runs:
     noise: 0.016716
     reach: 16.0
     group: 4
-
-  # the eddies as large as the tracks of 2017 find them in each place, 0.6 to 1.6 times
-  # the mean. An interpolation of the wide scales first, and then of the eddies in what
-  # is left, gives the same maps as both at once
-  wide:
-    <<: *improved
-    part: [2, 3, 4]
-  local:
-    level: *level
-    average: 3
-    broad: wide
-    amplitude: data/processed/4dmed_west_eddy_amplitude.nc
-    scales:
-      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
-      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
-    noise: 0.015996
-    reach: 16.0
-    group: 2
 
   # wave packets, as in MIOST: `packets_plain` of gulf_stream_2016.yaml, unchanged
   packets_plain:
@@ -346,7 +335,6 @@ labels:
   fitted: GeoStack OI (fitted)
   improved: GeoStack OI (improved)
   refitted: GeoStack OI (fitted on 2018)
-  local: GeoStack OI (eddies as large as in each place)
   packets_plain: GeoStack MIOST (plain)
   packets_prior: GeoStack MIOST (shifted priors, not fitted)
   packets_fitted: GeoStack MIOST (fitted)
