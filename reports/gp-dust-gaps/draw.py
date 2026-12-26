@@ -50,6 +50,7 @@ def figure_data():
     columns = ("inducing", "neighbours", "kl", "close", "gaps")
     return dict(
         day=base64.b64encode(day.tobytes()).decode(), west=round(float(lon[0]), 3), south=round(float(lat[0]), 3), mean=round(patch["mean"], 4), **maps,
+        miss={name: round(patch[name]["largest_miss"], 3) for name in ("near", "both")},
         split=sorted([float(f"{row[name]:.4g}") for name in columns] for row in patch["rows"]),
         hidden={name: hidden[name] for name in ("edges", "readings", "strips", "by")} | {"ways": {way: {name: [float(f"{v:.3g}") for v in row[name]] for name in ("by_distance", "by_strip")} for way, row in hidden["ways"].items()}},
         times={"cores": times["cores"], "rows": [row | {name: float(f"{row[name]:.3g}") for name in ("choose", "score")} for row in times["rows"]]},

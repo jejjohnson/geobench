@@ -150,12 +150,12 @@ stages:
       size: 380591
     - path: draw.py
       hash: md5
-      md5: 16c41100054c63092cacd29b99699554
-      size: 4795
+      md5: 45a61af778ebd76db3b0ceb649b5b16e
+      size: 4884
     - path: dust.js
       hash: md5
-      md5: bc8fc56d6f6ff5ca44da493a692b27c8
-      size: 27797
+      md5: c792cc0dc8fa3d767654e8bfa4e252f4
+      size: 27834
     - path: fits/hidden.json
       hash: md5
       md5: 79f77b3d2587b77035c7f34094ace8a5
@@ -183,6 +183,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: aa816a766abf9520a7d06897502d4c36.dir
-      size: 2433024
+      md5: 277c5ca1a592e36ecb5e1b953a9d2016.dir
+      size: 2433672
       nfiles: 9
