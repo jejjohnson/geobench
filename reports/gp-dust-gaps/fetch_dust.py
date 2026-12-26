@@ -2,7 +2,7 @@
 
     pixi run python reports/gp-dust-gaps/fetch_dust.py
 
-The daily files of the aerosol optical thickness record (AVHRR, version 4, 0.1°, doi 10.7289/V5BZ642P) are on a public
+The daily files of the aerosol optical thickness record (AVHRR, version 4, 0.1°, doi 10.25921/w3zj-4y48) are on a public
 bucket. Only the box from 62 to 14° W and from 5 to 32° N is kept, in `data/dust.npz`, with a mask of the cells whose
 middle is on land (Natural Earth, 1:50 million).
 """
