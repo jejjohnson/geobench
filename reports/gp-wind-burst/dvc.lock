@@ -125,8 +125,8 @@ stages:
       size: 1533
     - path: judge.py
       hash: md5
-      md5: 2cbb93687b1ca9b4da817b320b002af4
-      size: 8045
+      md5: 5d956c98e3ace5b224d1035c6d1e6991
+      size: 8097
     - path: maps.py
       hash: md5
       md5: 71ec130a745d3b0880d9f2afccc3220a
@@ -142,8 +142,8 @@ stages:
     outs:
     - path: fits/judge.json
       hash: md5
-      md5: 95a9fffdc42bc72942547aa97ffb7af8
-      size: 5499
+      md5: 8bc79f48938d532962bace6f8166d31d
+      size: 5498
     - path: fits/judge.npz
       hash: md5
       md5: a0bab7cf208eeb9e8cf015d4528a2e91

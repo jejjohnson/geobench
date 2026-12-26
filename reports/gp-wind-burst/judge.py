@@ -103,7 +103,7 @@ if __name__ == "__main__":
         new = carry(field, prior, read.where, draws, x[some])
         spread = p[:, 5]
         log_exact = logsumexp(-0.5 * (((wind[some][:, None] - new) / spread) ** 2).sum(-1), axis=1) - np.log(new.shape[1]) - np.log(2 * np.pi * spread.prod())
-        length = np.sqrt((new**2).sum(-1) + (spread**2).sum()).mean(1)
+        length = np.hypot(*np.moveaxis(new + spread * np.random.default_rng(k).standard_normal(new.shape), -1, 0)).mean(1)
         row = dict(
             hours=[a, b], readings=len(y), seconds=round(took), log_p=[round(r[1], 2) for r in runs], rounds=[r[2] for r in runs],
             between_runs=np.quantile(each.std(0, ddof=1) / np.sqrt(RUNS), [0.5, 0.9]).round(3).tolist(), sd=sd.mean(0).round(3).tolist(),

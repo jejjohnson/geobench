@@ -17,6 +17,7 @@ What came out:
 - **A speed is worth a lot where the direction is known.** Where the mean wind of the buoys is more than three times its error bar, the speeds make the log score 0.30 nats better. Where it is less than one, they make it 0.35 nats worse: the truth is a ring there, and one Gaussian can't be a ring.
 - **South of the equator the speeds repair the map.** From 7° to 13° S the buoys alone give 5.4 m/s on average, with the speeds it is 7.9 m/s, and ASCAT saw 7.9 m/s.
 - **More rounds make the error bars too small.** One round of the recipe is best against ASCAT, although two or three are closest to the exact answer.
+- From the second round on, a site is the mean of the old and the new straight line, weighted with their precisions. This keeps one row for each reading. The usual damping takes the mean of the full precision matrices, which we didn't try.
 - **The slope has a worse log score than no speeds at all**, because it doesn't know that the direction is a guess.
 - A map with sites has too much strong wind: 20 to 34 % of the box each day, where ASCAT saw 16 to 27 %.
 - **Rules**: for eight hidden numbers cubature (16 points) is off by 0.15 m/s for the mean speed, the fifth order (129) by 0.08 and a grid of three (6,561) by 0.05. With 32 numbers, random draws are better than all rules.
