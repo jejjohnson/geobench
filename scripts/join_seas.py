@@ -83,6 +83,9 @@ def join(name: str, method: str) -> None:
     current = geostrophic_velocities(joined, "ssh")
     made = joined[["sla"]].assign(ugos=current["u"], vgos=current["v"])
     made = made.rename(lat="latitude", lon="longitude").astype("float32")
+    # the challenge's own code looks for the axes by their units
+    made["longitude"].attrs["units"] = "degrees_east"
+    made["latitude"].attrs["units"] = "degrees_north"
     folder = MAPS / name / method
     folder.mkdir(parents=True, exist_ok=True)
     for month, days in made.groupby(made["time"].dt.strftime("%Y-%m")):

@@ -23,6 +23,14 @@ seas:
     experiment: 4dmed_biscay_2017
     box: {lon: [-6.0, 0.0], lat: [42.5, 46.0]}
 
-# the run of each sea; the last two are mapped by optimal interpolation alone
+# the run of each sea. The two seas beside the Mediterranean are mapped by optimal
+# interpolation alone, the same one for every plain method and for every improved one
 methods:
   plain: {west: plain, east: plain, black_sea: plain, biscay: plain}
+  improved: {west: improved, east: improved, black_sea: refitted, biscay: mediterranean}
+  packets_plain: {west: packets_plain, east: packets_plain, black_sea: plain, biscay: plain}
+  packets_improved: {west: packets_improved, east: packets_improved, black_sea: refitted, biscay: mediterranean}
+  dymost_plain: {west: dymost_plain, east: dymost_plain, black_sea: plain, biscay: plain}
+  dymost_improved: {west: dymost_improved, east: dymost_improved, black_sea: refitted, biscay: mediterranean}
+  qg_plain: {west: qg_plain, east: qg_plain, black_sea: plain, biscay: plain}
+  qg_improved: {west: qg_improved, east: qg_improved, black_sea: refitted, biscay: mediterranean}
