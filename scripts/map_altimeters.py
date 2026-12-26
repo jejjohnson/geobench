@@ -1177,7 +1177,7 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    level = to_the_shore(_all_maps(settings, run, folder)["ssh"])
+    level = to_the_shore(_all_maps(settings, run, folder)[scored_map(settings)])
     metrics = {"days": float(level.sizes["time"])}
     if "windows" in settings:
         rows = {
@@ -1428,7 +1428,8 @@ def compare(name: str, first: str, second: str) -> None:
             "different passes, so their scores do not compare"
         )
     levels = [
-        to_the_shore(read_maps(MAPS / name / run)["ssh"]) for run in (first, second)
+        to_the_shore(read_maps(MAPS / name / run)[scored_map(settings)])
+        for run in (first, second)
     ]
     for period, days in periods(settings).items():
         track = left_out(settings, days)
@@ -1445,6 +1446,14 @@ def compare(name: str, first: str, second: str) -> None:
             f"{period}: {second} − {first} = {gain.mean():+.4f} ± {error:.4f} in μ, "
             f"better on {np.mean(gain > 0):.0%} of {gain.size} days"
         )
+
+
+def scored_map(settings: dict[str, Any]) -> str:
+    """Which field of the maps is scored: the sea level ``ssh``, or its anomaly ``sla``.
+
+    It has to be the one that ``level`` of ``score`` makes of the passes.
+    """
+    return settings["score"].get("maps", "ssh")
 
 
 def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:

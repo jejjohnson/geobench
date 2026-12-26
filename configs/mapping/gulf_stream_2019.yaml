@@ -1,0 +1,117 @@
+# Sea level maps of the Gulf Stream in 2019 from real altimeters: the box of the global
+# mapping challenge https://github.com/ocean-data-challenges/2023a_SSH_mapping_OSE. The
+# task is reanalysis: the map of a day may use passes from before and after it.
+#
+# SARAL is the score and nothing else. No setting is chosen here: every run has those that
+# gulf_stream_2016.yaml kept for the 2021a challenge, as gulf_stream_2017.yaml states them.
+
+record: mapping_challenge_2023a
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
+# `fetch_altimeters.py challenge gulf_stream_2019`: the challenge's own files, cut to a box
+# that also holds the western North Atlantic
+fetch:
+  server:
+    catalog: https://ige-meom-opendap.univ-grenoble-alpes.fr/thredds/catalog/meomopendap/extract/MEOM/OCEAN_DATA_CHALLENGES/2023a_SSH_mapping_OSE
+    files: https://ige-meom-opendap.univ-grenoble-alpes.fr/thredds/fileServer/meomopendap/extract/MEOM/OCEAN_DATA_CHALLENGES/2023a_SSH_mapping_OSE
+  days: ["2018-11-15", "2020-02-15"]
+  box: {lon: [278.0, 322.0], lat: [18.0, 62.0]}
+  variables: [sla_unfiltered, sla_filtered, lwe, mdt]
+  tracks:
+    j3: alongtrack/j3/{year}
+    s3a: alongtrack/s3a/{year}
+    s3b: alongtrack/s3b/{year}
+    h2ag: alongtrack/h2ag/{year}
+    h2b: alongtrack/h2b/{year}
+    c2: alongtrack/c2/{year}
+    alg: independent_alongtrack/alg/2019
+  maps: {duacs.nc: maps/DUACS_global_allsat-alg}
+# the days that the challenge scores
+days: ["2019-01-15", "2019-12-15"]
+
+# the passes come from a margin around the grid, in space and in time
+box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
+grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
+passes: dt_north_atlantic_{mission}.nc
+# HaiYang-2B has eight days, at the end of December
+missions: [j3, s3a, s3b, h2ag, h2b, c2]
+# the mean topography that the published maps carry, as absolute less anomaly
+topography: {file: duacs.nc, level: {ssh: 1, sla: -1}}
+
+score:
+  mission: alg
+  # the cells of DUACS inside 295.5 to 304.5° E and 33.5 to 42.5° N, between which the
+  # challenge interpolates
+  box: {lon: [295.625, 304.375], lat: [33.625, 42.375]}
+  # the challenge scores the anomaly, without the long-wave error of the passes
+  maps: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+  # the challenge's segments: 500 km, each a quarter of its length after the last
+  spectrum: {segment_km: 500.0, overlap: 0.75}
+
+# how the figures are drawn: metres for the level and centimetres for the error
+drawn: {name: Gulf Stream, judge: SARAL, day: "2019-06-15", level: [-0.8, 1.2], contour: 0.2, error: 20}
+
+# Each run has the settings of its name in gulf_stream_2017.yaml, where they are explained
+# (`tests/test_mapping_configs.py` holds the two together).
+runs:
+  improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+  miost_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.0026364, days: 2.5689}
+      - {km: 114.4, std: 0.0060058, days: 3.4572}
+      - {km: 163.6, std: 0.010345, days: 5.354}
+      - {km: 233.9, std: 0.018444, days: 8.5114}
+      - {km: 334.5, std: 0.034175, days: 13.66}
+      - {km: 478.4, std: 0.033537, days: 31.277}
+      - {km: 684.1, std: 0.013927, days: 11.207}
+      - {km: 978.3, std: 0.065436, days: 96.528}
+    noise: 0.019534
+    reach: 15.0
+    group: 6
+  dymost_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    pad: 10
+    wide:
+      lon: [294.0, 306.0, 0.2]
+      lat: [32.0, 44.0, 0.2]
+      # `map_altimeters.py topography gulf_stream_2019 <path>`: that of these passes
+      topography: &topography data/processed/gulf_stream_2019_mdt.nc
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 1
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+  qg_longer:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    wide: {lon: [294.0, 306.0, 0.125], lat: [32.0, 44.0, 0.125], topography: *topography}
+    windows: {window: 15, overlap: 5, pad: 3}
+    prior: {km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3], flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: {steps: 3, cg_steps: 30, workers: 1}
+
+# The names that figures and tables give the runs, and the published maps beside them.
+labels:
+  improved: GeoStack OI (improved)
+  miost_improved: GeoStack MIOST (improved)
+  dymost_improved: GeoStack DYMOST (improved)
+  qg_longer: GeoStack 4DVarQG (improved)
+published:
+  DUACS (published): duacs.nc

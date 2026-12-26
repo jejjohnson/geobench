@@ -191,3 +191,29 @@ def test_the_score_of_a_challenge_takes_its_own_segments():
     )
     assert found["rmse"] == pytest.approx(0.03, rel=0.02)
     assert found["mu"] == pytest.approx(0.0, abs=0.02)
+
+
+def test_scores_of_an_error_that_is_a_share_of_the_level():
+    # an error of a quarter of the level everywhere, on points that the map holds
+    from geobench.kb.backends.geostack.published_maps import score_along_track
+
+    days = np.datetime64("2019-01-01", "ns") + np.arange(3) * np.timedelta64(1, "D")
+    lat, lon = np.arange(30.0, 41.0), np.arange(290.0, 301.0)
+    level = xr.DataArray(
+        np.broadcast_to(lat[:, None] / 40, (3, lat.size, lon.size)),
+        {"time": days, "lat": lat, "lon": lon},
+        ("time", "lat", "lon"),
+    )
+    north = np.linspace(31.0, 45.0, 300)
+    track = xr.Dataset(
+        {"ssh": ("points", north / 40)},
+        {
+            "time": ("points", days[1] + np.arange(300) * np.timedelta64(1, "s")),
+            "lat": ("points", north),
+            "lon": ("points", np.full(300, 295.0)),
+        },
+    )
+    found = score_along_track(0.75 * level, track)
+    seen = north[north <= 40.0] / 40
+    assert found["mu_rms"] == pytest.approx(0.75)
+    assert found["rmse"] == pytest.approx(0.25 * np.sqrt(np.mean(seen**2)))

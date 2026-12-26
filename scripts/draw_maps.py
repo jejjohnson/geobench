@@ -21,13 +21,14 @@ from map_altimeters import (
     left_out,
     passes_of,
     read_maps,
+    scored_map,
 )
 
 from geobench.core import record
 from geobench.core.store import store_folder
 from geobench.figures import altimeters as draw
 from geobench.figures.compact import save_compact_png
-from geobench.kb.backends.geostack.published_maps import along_track_report
+from geobench.kb.backends.geostack.published_maps import along_track_report, scores_of
 from geobench.kb.backends.geostack.sea_level_qg import at_sea, to_the_shore
 
 
@@ -39,15 +40,24 @@ import matplotlib.pyplot as plt
 app = cyclopts.App(help="Draw sea level maps beside published ones.")
 
 
-def every_map(settings: dict[str, Any], name: str, runs: list[str]) -> dict[str, Any]:
-    """Sea level [m] on (time, lat, lon) of each set of maps, by its label."""
+def every_map(
+    settings: dict[str, Any], name: str, runs: list[str], *, field: str = "ssh"
+) -> dict[str, Any]:
+    """Sea level [m] on (time, lat, lon) of each set of maps, by its label.
+
+    The ``field`` may also be the anomaly, ``sla``. A published file may hold more days
+    and a wider area than ours, and is cut to them.
+    """
     found = {}
+    cut = {axis: slice(*settings["grid"][axis][:2]) for axis in ("lat", "lon")}
+    if "days" in settings:
+        cut["time"] = slice(*settings["days"])
     for label, file in settings.get("published", {}).items():
-        level = xr.load_dataset(RAW / settings["record"] / file)["ssh"]
+        level = xr.load_dataset(RAW / settings["record"] / file)[field]
         level = level.assign_coords(lon=level["lon"] % 360.0)
-        found[label] = level.sortby(["time", "lat", "lon"])
+        found[label] = level.sortby(["time", "lat", "lon"]).sel(cut)
     for run in runs:
-        found[settings["labels"][run]] = read_maps(MAPS / name / run)["ssh"]
+        found[settings["labels"][run]] = read_maps(MAPS / name / run)[field]
     return {key: level.transpose("time", "lat", "lon") for key, level in found.items()}
 
 
@@ -82,17 +92,22 @@ def figures(name: str, *runs: str, day: str | None = None, store: bool = False) 
     track, spectrum = left_out(settings), settings["score"].get("spectrum")
     reports = {
         key: along_track_report(to_the_shore(level), track, spectrum)
-        for key, level in maps.items()
+        for key, level in every_map(
+            settings, name, list(runs), field=scored_map(settings)
+        ).items()
     }
     metrics = {
-        f"{key}.{quantity}": float(report[quantity])
+        f"{key}.{quantity}": value
         for key, report in reports.items()
-        for quantity in ("mu", "sigma", "lambda_x")
+        for quantity, value in scores_of(report).items()
     }
     record.write_metrics(folder / "scores.json", metrics)
     for key, report in reports.items():
-        row = (float(report[quantity]) for quantity in ("mu", "sigma", "lambda_x"))
-        logger.info("{}: mu {:.3f}, sigma {:.3f}, {:.0f} km".format(key, *row))
+        row = scores_of(report)
+        logger.info(
+            f"{key}: mu {row['mu']:.3f}, {row['wavelength']:.0f} km, "
+            f"{100 * row['rmse']:.2f} cm"
+        )
 
     # ours and the first published maps; the table has them all
     drawn = [*reference_of(settings), *(settings["labels"][run] for run in runs)]
@@ -262,7 +277,10 @@ def video(name: str, *runs: str, store: bool = False) -> None:
     spectrum = settings["score"].get("spectrum")
     scores = {
         key: along_track_report(to_the_shore(level), track, spectrum)
-        for key, level in maps.items()
+        for key, level in every_map(
+            settings, name, list(runs), field=scored_map(settings)
+        ).items()
+        if key in maps
     }
     dates = np.unique(np.concatenate([level["time"].values for level in maps.values()]))
     for key, level in maps.items():

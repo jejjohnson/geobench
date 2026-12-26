@@ -1,9 +1,14 @@
-"""Get from Copernicus Marine what tunes the maps of `map_altimeters.py`.
+"""Get the passes and the maps that `map_altimeters.py` reads.
 
-It needs the `copernicusmarine` package, which no environment of this repository holds,
-and an account in COPERNICUSMARINE_SERVICE_USERNAME and _PASSWORD::
+``challenge`` takes the files of a mapping challenge from its own server::
 
-    uvx --with xarray,netcdf4,cyclopts,pyyaml --from copernicusmarine python \\
+    pixi run -e mapping python scripts/fetch_altimeters.py challenge gulf_stream_2019
+
+The rest comes from Copernicus Marine. It needs the `copernicusmarine` package, which no
+environment of this repository holds, and an account in
+COPERNICUSMARINE_SERVICE_USERNAME and _PASSWORD::
+
+    uvx --with xarray,netcdf4,cyclopts,pyyaml,loguru --from copernicusmarine python \\
         scripts/fetch_altimeters.py tracks j3
     ... scripts/fetch_altimeters.py glorys-std
     ... scripts/fetch_altimeters.py passes mediterranean_2021 c2n
@@ -12,20 +17,27 @@ and an account in COPERNICUSMARINE_SERVICE_USERNAME and _PASSWORD::
 
 from __future__ import annotations
 
+import re
 import tempfile
+import threading
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+from urllib.request import urlopen
 
 import cyclopts
 import numpy as np
 import xarray as xr
 import yaml
+from loguru import logger
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 DATA = REPOSITORY / "data"
+RAW = DATA / "raw"
 
-app = cyclopts.App(help="Get what tunes the maps from Copernicus Marine.")
+app = cyclopts.App(help="Get what the sea level maps are made from and scored on.")
 
 
 @app.command
@@ -162,6 +174,88 @@ def mean_topography(name: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     mean = mean.rename(latitude="lat", longitude="lon").load()
     mean.to_netcdf(folder / settings["topography"]["file"])
+
+
+@app.command
+def challenge(name: str) -> None:
+    """The passes and the published maps of a challenge, cut to the box around an area.
+
+    A file that is there is not made again.
+
+    Args:
+        name: The experiment, whose ``fetch`` names the ``server``, the folder of the
+            daily files of each satellite in ``tracks``, that of the published ``maps``,
+            the first and the last day, and the box.
+    """
+    settings = _settings(name)
+    source = settings["fetch"]
+    first, last = (np.datetime64(day, "D") for day in source["days"])
+    folder = RAW / settings["record"]
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def cut_passes(day: xr.Dataset) -> xr.Dataset:
+        lon, lat = day["longitude"].values, day["latitude"].values
+        inside = np.flatnonzero(_inside(lon, lat, source["box"]))
+        return day[source["variables"]].isel(time=inside)
+
+    def cut_maps(day: xr.Dataset) -> xr.Dataset:
+        places = {"longitude": "lon", "latitude": "lat"}
+        day = day.rename(places)[["adt", "sla"]].rename(adt="ssh")
+        day = day.assign_coords(lon=day["lon"] % 360).sortby("lon")
+        ends = {axis: slice(*source["box"][axis]) for axis in ("lon", "lat")}
+        return day.sel(ends).astype("float32")
+
+    wanted = {
+        settings["passes"].format(mission=mission): (where, cut_passes)
+        for mission, where in source["tracks"].items()
+    }
+    wanted |= {file: (where, cut_maps) for file, where in source["maps"].items()}
+    for file, (where, cut) in wanted.items():
+        if (folder / file).exists():
+            continue
+        days = _daily_files(source["server"], where, first, last)
+        whole = _joined(days, cut)
+        # a file that is still being written has another name
+        partial = folder / f"{file}.partial"
+        whole.to_netcdf(partial)
+        partial.rename(folder / file)
+        logger.info(f"{file}: {len(days)} days, {whole.sizes['time']} times")
+
+
+def _daily_files(
+    server: dict[str, str], where: str, first: np.datetime64, last: np.datetime64
+) -> list[str]:
+    """The addresses of the daily files in a folder, over some days."""
+    years = range(first.item().year, last.item().year + 1)
+    folders = dict.fromkeys(where.format(year=year) for year in years)
+    found = {}
+    for folder in folders:
+        with urlopen(f"{server['catalog']}/{folder}/catalog.html") as page:
+            names = re.findall(r"/([^/']*_(\d{8})_\d+\.nc)'", page.read().decode())
+        for file, day in names:
+            if first <= np.datetime64(f"{day[:4]}-{day[4:6]}-{day[6:]}") <= last:
+                found[day] = f"{server['files']}/{folder}/{file}"
+    return [found[day] for day in sorted(found)]
+
+
+def _joined(
+    addresses: list[str], cut: Callable[[xr.Dataset], xr.Dataset]
+) -> xr.Dataset:
+    """What is kept of each file, one after the other in time."""
+
+    def kept(address: str) -> xr.Dataset:
+        with tempfile.NamedTemporaryFile(suffix=".nc") as file:
+            with urlopen(address) as answer:
+                file.write(answer.read())
+            file.flush()
+            with open_file, xr.open_dataset(file.name) as day:
+                return cut(day).load()
+
+    # netCDF4 is not safe in threads: they only wait for the server
+    open_file = threading.Lock()
+    with ThreadPoolExecutor(8) as threads:
+        parts = list(threads.map(kept, addresses))
+    return xr.concat(parts, "time").sortby("time")
 
 
 if __name__ == "__main__":
