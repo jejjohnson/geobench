@@ -1,0 +1,216 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python fit.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: fit.py
+      hash: md5
+      md5: ef35204370a3f5ebe7ff9ba33b8a53ea
+      size: 2953
+    - path: model.py
+      hash: md5
+      md5: 8184b452100d45e04d13db1d3f40a863
+      size: 3442
+    - path: needs.txt
+      hash: md5
+      md5: 78bf006b67a921091f71eb2dae4b586e
+      size: 1256
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+  explain:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python explain.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: explain.py
+      hash: md5
+      md5: 989fdf1f9dbfb0576d578fb4887d2ab9
+      size: 6598
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+    - path: model.py
+      hash: md5
+      md5: 8184b452100d45e04d13db1d3f40a863
+      size: 3442
+    - path: needs.txt
+      hash: md5
+      md5: 78bf006b67a921091f71eb2dae4b586e
+      size: 1256
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: cc4cb52e46fe1136a5fcb401af303f15
+      size: 71888
+    - path: fits/explain.npz
+      hash: md5
+      md5: 159541be6a9e590890af27cd7c1e0e68
+      size: 191238
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python hide.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: explain.py
+      hash: md5
+      md5: 989fdf1f9dbfb0576d578fb4887d2ab9
+      size: 6598
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+    - path: hide.py
+      hash: md5
+      md5: 6e1d94276e8d2ad63e1f2fcdc6b2c86f
+      size: 6180
+    - path: model.py
+      hash: md5
+      md5: 8184b452100d45e04d13db1d3f40a863
+      size: 3442
+    - path: needs.txt
+      hash: md5
+      md5: 78bf006b67a921091f71eb2dae4b586e
+      size: 1256
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 023730b8e4a6b6233aad735d5d449cd4
+      size: 4656
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python maps.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: data/heights.npy
+      hash: md5
+      md5: d556bf30729e04064918e0dd3de03117
+      size: 67328
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+    - path: maps.py
+      hash: md5
+      md5: 4fd979d0deb83c6f2419fe10d000adaa
+      size: 6017
+    - path: model.py
+      hash: md5
+      md5: 8184b452100d45e04d13db1d3f40a863
+      size: 3442
+    - path: needs.txt
+      hash: md5
+      md5: 78bf006b67a921091f71eb2dae4b586e
+      size: 1256
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 1c4a96a6dc998d683123c1599665b594
+      size: 1073
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0122a226f1d52f47b85a4e99f8f48025
+      size: 119607
+  cost:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: e1d3842bcf60534aa8ae662171b873fa
+      size: 1663
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+    - path: model.py
+      hash: md5
+      md5: 8184b452100d45e04d13db1d3f40a863
+      size: 3442
+    - path: needs.txt
+      hash: md5
+      md5: 78bf006b67a921091f71eb2dae4b586e
+      size: 1256
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: ac5ca2b0a1ed8f6e9877e158af51cb6b
+      size: 275
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/bottles.npz
+      hash: md5
+      md5: 1bc24419c100d2fdb0eefc3563342078
+      size: 504884
+    - path: data/land.json
+      hash: md5
+      md5: 66ee93f3e4030275c51a5ff56a8af41f
+      size: 8665
+    - path: draw.py
+      hash: md5
+      md5: e9e17c32b34b30dcf640843002e1a7cb
+      size: 6869
+    - path: fits/explain.json
+      hash: md5
+      md5: cc4cb52e46fe1136a5fcb401af303f15
+      size: 71888
+    - path: fits/explain.npz
+      hash: md5
+      md5: 159541be6a9e590890af27cd7c1e0e68
+      size: 191238
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0122a226f1d52f47b85a4e99f8f48025
+      size: 119607
+    - path: fits/settings.json
+      hash: md5
+      md5: 2c77abf44467ee1f9da2cda38f534ff8
+      size: 1495
+    - path: oxygen.js
+      hash: md5
+      md5: 0eaa90453ba362d02b1675202c2145fb
+      size: 23865
+    outs:
+    - path: html
+      hash: md5
+      md5: b6e5af42e26cc0df4673cea991b5c0b2.dir
+      size: 2642899
+      nfiles: 9
