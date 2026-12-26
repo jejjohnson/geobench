@@ -87,6 +87,6 @@ if __name__ == "__main__":
         against_dense(name, b, rows, new)
     softmax_against_dense(b, rows)
     # what the page says of the readings
-    assert len(b.count) == 781 and np.bincount(b.kind).tolist() == [259, 95, 100, 147, 180]
+    assert len(b.count) == 781 and np.bincount(b.kind).tolist() == [259, 94, 101, 147, 180]
     assert all(((b.where[:, 2] == day) & (b.salinity == value)).sum() == 1 for day, value in ODD)
     print("fine")

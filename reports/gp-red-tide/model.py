@@ -47,7 +47,7 @@ def read():
         lat, lon, day, litre, salinity = (file[name] for name in ("lat", "lon", "day", "cells", "salinity"))
     # one bottle with 22 cells per litre is at least one cell
     count = np.maximum(np.round(litre * LITRES), litre > 0)
-    kind = np.where(litre > 0, 1 + np.searchsorted(np.exp(BOUNDS[1:]), litre, side="right"), 0)
+    kind = np.where(litre > 0, 1 + np.searchsorted([1e4, 1e5, 1e6], litre, side="right"), 0)
     return Bottles(np.column_stack([flat(lat, lon), day]), count.astype(float), litre, kind, salinity)
 
 
@@ -206,7 +206,7 @@ def climb(name, x, y, start=None, steps=60):
 
     # so that the first step of the search changes no setting by more than a factor of 1.6
     unit = 0.5 / np.abs(down(start)[1]).max()
-    box = [(-30, 30), (-3, 6), (0.0, 7.0), (0.0, 7.0), (-1.0, 6.0), (-5, 5)]
+    box = [(-30, 60), (-3, 6), (0.0, 7.0), (0.0, 7.0), (-1.0, 6.0), (-5, 5)]
     best = so.minimize(lambda p: [unit * v for v in down(p)], start, jac=True, method="L-BFGS-B", bounds=box, options=dict(maxiter=steps, ftol=1e-10))
     f, _ = mode(log_p, jnp.asarray(best.x), x, y)
     return best.x, -float(best.fun) / unit, f

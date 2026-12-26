@@ -10,7 +10,7 @@ The data, fits and figures of tutorial 11.1 of the GP series in pyrox (`docs/gp/
 | Censored | −1.19 | 0.143 | 110 (90 to 130) |
 | Softmax | −1.19 | 0.140 | |
 | Only yes or no | | 0.140 | 120 (100 to 135) |
-| The ten nearest bottles, no GP | −1.27 | 0.156 | |
+| The ten nearest bottles, no GP | −1.26 | 0.156 | |
 | Base rate | −1.55 | 0.247 | |
 | Poisson | −18.8 | 0.449 | |
 
@@ -44,8 +44,6 @@ What came out:
 pixi run data-pull --recursive reports/gp-red-tide
 pixi run dvc repro reports/gp-red-tide/dvc.yaml      # the fits (about an hour on four cores, 4 GB) and every figure
 ```
-
-One bottle has exactly 10,000 cells per litre. We count it as "very low", as Florida's table does, and the archive calls it "low". This moves the evidence by 0.06 nats.
 
 pyrox holds a copy of the module. After a change here, copy it over:
 

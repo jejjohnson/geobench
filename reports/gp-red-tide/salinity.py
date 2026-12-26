@@ -39,7 +39,8 @@ if __name__ == "__main__":
     fold, piece = folds(b.where)[have], pieces(b.where)[have]
     said, curves, points = {}, {}, {}
     for name in ("gaussian", "student"):
-        p, value, f = climb(name, x, y)
+        # the evidence with Student-t noise has several peaks, so we start from three means
+        p, value, f = max((climb(name, x, y, start=np.r_[mean, GUESS[name][1:]]) for mean in (27.0, 30.0, 33.0)), key=lambda fit: fit[1])
         ask = lambda new, f=f, p=p, keep=slice(None), name=name: tuple(np.asarray(v) for v in predict(LIKELIHOODS[name], jnp.asarray(p), jnp.asarray(x[keep]), jnp.asarray(y[keep]), f, jnp.asarray(new)))
         mean, var = ask(line)
         curves[name] = dict(mean=mean.round(3).tolist(), sd=np.sqrt(var).round(3).tolist())
