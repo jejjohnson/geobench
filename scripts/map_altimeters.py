@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import copy
 import functools
+import hashlib
 import itertools
 import json
 import os
@@ -163,17 +164,27 @@ def periods(settings: dict[str, Any]) -> dict[str, tuple[np.datetime64, np.datet
 CODE = ("src", "scripts", "configs", "pyproject.toml", "pixi.lock")
 
 
+def _git(*words: str) -> str:
+    found = subprocess.run(
+        ["git", *words], cwd=REPOSITORY, check=True, capture_output=True, text=True
+    )
+    return found.stdout.strip()
+
+
 def commit() -> str:
     """The commit of this repository, marked when code or settings differ from it."""
+    changed = _git("status", "--porcelain", "--", *CODE)
+    return _git("rev-parse", "HEAD") + ("-dirty" if changed else "")
 
-    def git(*words: str) -> str:
-        found = subprocess.run(
-            ["git", *words], cwd=REPOSITORY, check=True, capture_output=True, text=True
-        )
-        return found.stdout.strip()
 
-    changed = git("status", "--porcelain", "--", *CODE)
-    return git("rev-parse", "HEAD") + ("-dirty" if changed else "")
+@functools.cache
+def _code() -> str:
+    """The commit and a digest of what differs from it, as they were at the first call.
+
+    A run goes on with the code that it started with, whatever is committed meanwhile.
+    """
+    changes = _git("diff", "HEAD", "--", *CODE)
+    return commit() + hashlib.sha256(changes.encode()).hexdigest()
 
 
 #: The settings that change a map. The rest is about scores and figures, and `kept_days`
@@ -366,7 +377,9 @@ def _first_maps(
 
     Kept maps know every pass around them, so a run that may not makes its own.
     """
-    kept = "kept_days" in settings and task_of(run, settings).name == "reanalysis"
+    kept = "kept_days" in settings and all(
+        task_of(each, settings).name == "reanalysis" for each in (first, run)
+    )
     return (_KeptMaps if kept else method_of)(settings, first, days)
 
 
@@ -434,10 +447,11 @@ class _KeptMaps:
         folder = RAW / self.settings["record"]
         missions = self.run.get("missions", self.settings["missions"])
         paths = [folder / self.settings["passes"].format(mission=m) for m in missions]
-        if self.run.get("amplitude") is not None:
-            paths.append(REPOSITORY / self.run["amplitude"])
         # maps of other code or of other tracks are not these
-        made_of = {"code": commit(), "bytes": [path.stat().st_size for path in paths]}
+        made_of = {"code": _code(), "bytes": [path.stat().st_size for path in paths]}
+        if self.run.get("amplitude") is not None:
+            field = (REPOSITORY / self.run["amplitude"]).read_bytes()
+            made_of["amplitude"] = hashlib.sha256(field).hexdigest()
         return hash_config("maps", {**chosen, **made_of, "run": self.run})[:10]
 
     def get_config(self) -> dict[str, Any]:
@@ -506,11 +520,13 @@ def _carried(
         FlowSmoother,
     )
 
+    first = settings["runs"][run["around"]]
+    for key in ("level", "average", "missions"):
+        if run.get(key) != first.get(key):
+            raise ValueError(f"a run and the one it is around need the same {key}")
     wide = {**settings, "grid": run["wide"]}
     shared = {
-        "around": _first_maps(
-            wide, settings["runs"][run["around"]], _widened(days, run["pad"]), run
-        ),
+        "around": _first_maps(wide, first, _widened(days, run["pad"]), run),
         "topography": _wide_topography(run),
         "noise": run["noise"],
         "days": days,
