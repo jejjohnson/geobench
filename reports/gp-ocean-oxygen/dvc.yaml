@@ -1,0 +1,76 @@
+# The figures of the page on Vecchia's approximation: `pixi run dvc repro reports/gp-ocean-oxygen/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
+# The libraries pin each other at older commits, so the same file also overrides those pins.
+vars:
+  - run: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
+stages:
+  fit:
+    cmd: ${run} fit.py
+    deps:
+      - data/bottles.npz
+      - fit.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/settings.json
+  explain:
+    cmd: ${run} explain.py
+    deps:
+      - data/bottles.npz
+      - explain.py
+      - fits/settings.json
+      - model.py
+      - needs.txt
+    outs:
+      - fits/explain.json
+      - fits/explain.npz
+  hide:
+    cmd: ${run} hide.py
+    deps:
+      - data/bottles.npz
+      - explain.py
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/hidden.json
+  maps:
+    cmd: ${run} maps.py
+    deps:
+      - data/bottles.npz
+      - data/heights.npy
+      - fits/settings.json
+      - maps.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  cost:
+    cmd: ${run} cost.py
+    deps:
+      - cost.py
+      - data/bottles.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/bottles.npz
+      - data/land.json
+      - draw.py
+      - fits/explain.json
+      - fits/explain.npz
+      - fits/maps.npz
+      - fits/settings.json
+      - oxygen.js
+    outs:
+      - html
