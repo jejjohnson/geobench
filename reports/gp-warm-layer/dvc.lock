@@ -91,6 +91,10 @@ stages:
   hide:
     cmd: python hide.py
     deps:
+    - path: ../../src/geobench/kb/backends/numpy/prediction.py
+      hash: md5
+      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
+      size: 8177
     - path: data/profiles.npz
       hash: md5
       md5: 5e748f35622458f398dacdb34df3cad6
