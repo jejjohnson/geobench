@@ -186,6 +186,30 @@ def test_a_scale_with_a_narrow_prior_stays_at_its_start():
     assert abs(np.log(free["std"] / 0.2)) > 10 * abs(np.log(held["std"] / 0.2))
 
 
+def test_a_fit_moves_the_waves_it_starts_from():
+    rng = np.random.default_rng(3)
+    grid = {"lon": (299.0, 301.0, 0.5), "lat": (-1.0, 1.0, 0.5)}
+    passes = _passes(rng, 60, 12.0)
+    passes = passes.assign_coords(lat=passes["lat"] - 38.0)
+    # one level for all points, as a wave far longer than the box makes it
+    passes = passes.assign(level=("points", 0.2 + 0.01 * rng.normal(size=60)))
+    settings = {"scales": SCALES[1:], "noise": 0.01, "reach": 2.0}
+    plane = OptimalInterpolation(**settings, days=("2017-01-10",) * 2, **grid).plane()
+    waves = {"speed": 2.6, "std": [0.03], "length": [1000.0], "lifetime": [30.0]}
+    *_, found = fit_scales(
+        [passes],
+        plane,
+        scales=[{"std": 0.01, "days": 40.0, "north": 400.0, "east": 500.0}],
+        noise=0.01,
+        spread=1e-3,
+        waves=waves,
+        max_steps=50,
+    )
+    told = found.scales["log_waves"]
+    assert set(told) == set(waves)
+    assert float(np.exp(told["std"][0])) > 0.04
+
+
 @pytest.fixture
 def script(tmp_path, monkeypatch):
     """`map_altimeters.py` on an experiment of three days whose maps are zero."""

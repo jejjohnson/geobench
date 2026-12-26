@@ -1133,9 +1133,10 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
     first, options = dict(settings["starts"][start]), settings["fit"]
     if "fitted_in" in first:
         settings = {**settings, "box": first.pop("fitted_in")}
+    every = first.pop("every", options["every"])
     windows = [
         passes_of(settings, first, tuple(days)).isel(
-            points=slice(None, None, options["every"])
+            points=slice(None, None, every)
         )
         for days in options["windows"]
     ]

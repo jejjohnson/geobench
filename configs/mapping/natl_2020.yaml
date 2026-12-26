@@ -40,13 +40,60 @@ fit:
   spread: 0.7
   drift_spread: 3.0
   packet_spread: 1.0
-  max_steps: 100
+  max_steps: 120
 
-runs: {}
+runs:
+  one:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.13372, days: 36.745, north: 102.12, east: 99.168}
+      - {std: 0.097472, days: 6.6386, north: 57.122, east: 58.905}
+      - {std: 0.073008, days: 147.57, north: 2088.7, east: 2329.4}
+    drift: [[0.11746, -3.0446], [0.14298, 1.0173], [-0.23154, 0.1048]]
+    noise: 0.027536
+    reach: 15.0
+    curved: true
+  sized:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.79769, days: 28.626, north: 97.419, east: 93.708}
+      - {std: 0.43443, days: 5.0832, north: 44.607, east: 45.918}
+      - {std: 0.98715, days: 139.92, north: 604.41, east: 4209.3}
+    drift: [[0.14313, -2.4845], [-0.60534, -0.14009], [1.6871, -0.043536]]
+    noise: 0.013981
+    reach: 15.0
+    curved: true
+    amplitude: data/raw/tracks_2020/natl/std.nc
+  # the two classes share the ocean, by the variance of the sea level [m²]
+  blend:
+    level: {sla_unfiltered: 1}
+    average: 5
+    blend:
+      variance: data/raw/tracks_2020/natl/variance_smooth.nc
+      start: 0.01
+      end: 0.04
+      quiet:
+        scales:
+          - {std: 0.057131, days: 75.476, north: 95.786, east: 98.075}
+          - {std: 0.023087, days: 6.2018, north: 53.341, east: 49.0}
+          - {std: 0.066983, days: 111.67, north: 1928.5, east: 2991.6}
+        drift: [[-0.12677, -3.5187], [-1.5027, -2.0914], [-0.52388, 0.088816]]
+      strong:
+        scales:
+          - {std: 0.22562, days: 20.356, north: 97.948, east: 92.567}
+          - {std: 0.12303, days: 5.0624, north: 54.342, east: 54.299}
+          - {std: 0.10305, days: 120.11, north: 1594.2, east: 1888.9}
+        drift: [[1.3323, -2.1607], [-1.4614, 1.7172], [-0.069851, -0.0087841]]
+    noise: 0.024277
+    reach: 15.0
+    curved: true
 
 starts:
-  # one covariance for the whole area
+  # one covariance for the whole area, which has more points than the memory holds
   one: &one
+    every: 5
     level: {sla_unfiltered: 1}
     average: 5
     scales: &scales
@@ -69,9 +116,11 @@ starts:
   # the two classes, each in its own water
   strong:
     <<: *one
+    every: 3
     fitted_in: {lon: [295.0, 309.0], lat: [34.0, 42.0]}
   quiet:
     <<: *one
+    every: 3
     fitted_in: {lon: [290.0, 312.0], lat: [25.0, 32.0]}
     scales:
       - {std: 0.06, days: 14.0, north: 90.0, east: 90.0}
@@ -81,6 +130,7 @@ starts:
     noise: 0.012
   # wave packets for the whole area, as a global MIOST has, with the same size by place
   packets:
+    every: 5
     level: {sla_unfiltered: 1}
     average: 5
     shape: {overlap: 2, cycles: 2.5}
