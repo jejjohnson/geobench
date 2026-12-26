@@ -1,8 +1,23 @@
 # The maps of https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA, which
 # `scripts/join_seas.py` joins from those of four boxes. The challenge scores all of
 # them on HaiYang-2A over 2017, and calls the whole the Mediterranean.
+#
+# The tracks and the judge are in the challenge's `obs.tar.gz` and `eval.tar.gz`. The
+# judge is the level without its corrections, as in the challenge's own score.
 
+record: tracks_4dmed_2017
+task: reanalysis
+days: ["2017-01-01", "2017-12-31"]
+box: {lon: [-6.0, 36.5], lat: [30.0, 46.0]}
+passes: dt_med_{mission}.nc
 grid: {lon: [-6.0, 36.5, 0.1], lat: [30.0, 46.0, 0.1]}
+
+score:
+  mission: h2ag
+  box: {lon: [-6.0, 36.5], lat: [30.0, 46.0]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
 
 seas:
   west:
@@ -25,7 +40,7 @@ seas:
 
 # the run of each sea. The two seas beside the Mediterranean are mapped by optimal
 # interpolation alone, the same one for every plain method and for every improved one
-methods:
+runs:
   plain: {west: plain, east: plain, black_sea: plain, biscay: plain}
   improved: {west: improved, east: improved, black_sea: refitted, biscay: mediterranean}
   packets_plain: {west: packets_plain, east: packets_plain, black_sea: plain, biscay: plain}
