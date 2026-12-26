@@ -19,7 +19,7 @@ INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-function
 BORROWED = ("range", "spaced", "choose")  # of many.js
 FIGURES = {
     "data": "The dust cloud of 22 June 2020, and the strip between two passes",
-    "line": "One line through the cloud: neighbours, inducing places, or both",
+    "cut": "One line through the cloud: neighbours, inducing places, or both",
     "remainder": "What the inducing places leave of the kernel",
     "whom": "Which readings does a place listen to?",
     "maps": "Four maps from the same readings",

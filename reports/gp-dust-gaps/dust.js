@@ -1,4 +1,4 @@
-// The figures of the page on low rank plus neighbours. `line`, `remainder` and `whom` are computed here, in the browser.
+// The figures of the page on low rank plus neighbours. `cut`, `remainder` and `whom` are computed here, in the browser.
 // ---- the box: log(0.3 + optical depth), rows from the south × columns from the west (real)
 const NY = 270, NX = 480, MY = 54, MX = 96, KMX = 105.57, KMY = 111.2, MEAN = DATA.mean;
 const PLUME = 0.65, FAR = 800, STREAK = 0.15, EAST = 140, NORTH = 60, NOISE = 0.09, PRIOR = PLUME ** 2 + STREAK ** 2;
@@ -60,7 +60,7 @@ function data(box, alt) {
 }
 
 // ---- the line: patterns alone, neighbours alone, both (exact, with the first guesses)
-function lineFigure(box, alt) {
+function cut(box, alt) {
   const tools = make("div", box, "tools"), M = slider(tools, "Inducing places", 0, 16, 1, 0, count), m = slider(tools, "Neighbours", 0, 20, 1, 6, count); let now;
   const p = plot(make("div", box), alt, (W) => {
     const { grid, mean, sd, lon, Y } = LINE(), lo = -1.75, hi = 2.05, f = frame(W, 290, [-62, -17], [lo, hi], { yticks: [], xticks: [[-60, "60° W"], [-50, "50° W"], [-40, "40° W"], [-30, "30° W"], [-20, "20° W"]], x: "along 17° N", y: "optical depth", left: 34 }), xs = grid.map(f.X), at_ = (v) => v.map((q) => f.Y(clamp(q, lo, hi))); let s = f.s;
@@ -131,4 +131,4 @@ function clock(box, alt) {
   const p = plot(make("div", box), alt, (W) => { const f = frame(W, 290, [2.95, 5.05], [-2.5, 2.7], { yticks: [], xticks: [[3, "1,000"], [4, "10,000"], [5, "100,000"]], x: "readings", y: "seconds", left: 44 }); let s = f.s; for (const [e, w] of [[-2, "0.01"], [-1, "0.1"], [0, "1"], [1, "10"], [2, "100"]]) s += `<line x1="44" x2="${W - 6}" y1="${f.Y(e)}" y2="${f.Y(e)}" stroke="var(--rule)"/>` + text(38, f.Y(e) + 4, w, "end"); return [290, s + LINES.map(([c, way, what, , dash]) => { const r = of(way, what), x = r.map((q) => f.X(lg(q[0]))), y = r.map((q) => f.Y(clamp(lg(q[1]), -2.5, 2.7))); return line(path(x, y), c, 2.2, dash ?? "") + x.map((v, i) => dot(v, y[i], c, 3)).join(""); }).join("")]; });
   key(box, LINES.map(([c, , , w]) => [c, w])); const out = make("div", box, "say"), last = (way, what) => of(way, what).at(-1); say(out, `With 100,000 readings, choosing takes `, [`${num(last("both", "choose")[1], 0)} s`], ` and one score with its slopes `, [`${num(last("both", "score")[1], 1)} s`], `, on ${DATA.times.cores} cores.`);
 }
-const FIGURES = { data, line: lineFigure, remainder, whom, maps, split, hidden, clock };
+const FIGURES = { data, cut, remainder, whom, maps, split, hidden, clock };
