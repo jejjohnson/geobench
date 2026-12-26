@@ -1,0 +1,81 @@
+# The figures of the page on inducing states: `pixi run dvc repro reports/gp-island-hum/dvc.yaml`
+# Every stage runs in this folder's own environment (`uv.lock`): the default one has no JAX, and the bench pins an older pyrox.
+stages:
+  short:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python short.py
+    deps:
+      - data/hum.npz
+      - model.py
+      - pyproject.toml
+      - short.py
+      - uv.lock
+    outs:
+      - fits/averages.csv
+      - fits/exact.json
+      - fits/hidden.csv
+      - fits/refit.csv
+      - fits/spacing.csv
+  year:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python year.py
+    deps:
+      - data/hum.npz
+      - model.py
+      - pyproject.toml
+      - uv.lock
+      - year.py
+    outs:
+      - fits/year.json
+      - fits/year.npz
+  cost:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    deps:
+      - cost.py
+      - data/hum.npz
+      - fits/exact.json
+      - fits/year.json
+      - model.py
+      - pyproject.toml
+      - short.py
+      - uv.lock
+    outs:
+      - fits/cost.csv
+  waves:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python waves.py
+    deps:
+      - data/hum.npz
+      - data/waves.csv
+      - fits/year.npz
+      - model.py
+      - pyproject.toml
+      - uv.lock
+      - waves.py
+    outs:
+      - fits/line.json
+      - fits/pieces.csv
+      - fits/silent.csv
+      - fits/waves.csv
+  draw:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/hum.npz
+      - data/waves.csv
+      - draw.py
+      - fits/cost.csv
+      - fits/exact.json
+      - fits/refit.csv
+      - fits/silent.csv
+      - fits/spacing.csv
+      - fits/waves.csv
+      - fits/year.json
+      - fits/year.npz
+      - hum.js
+      - model.py
+      - pyproject.toml
+      - short.py
+      - uv.lock
+    outs:
+      - html
