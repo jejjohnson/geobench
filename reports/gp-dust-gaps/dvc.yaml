@@ -1,0 +1,65 @@
+# The figures of the page on low rank plus neighbours: `pixi run dvc repro reports/gp-dust-gaps/dvc.yaml`
+# `fit` takes about half an hour on four cores and `hide` ten minutes. `times` runs alone: its seconds are this machine's.
+# They run in their own environment (`needs.txt`), because the default one has no JAX.
+vars:
+  - run: uv run --no-project --python 3.13 --with-requirements needs.txt python
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 ${run} fit.py
+    deps:
+      - cores.py
+      - data/dust.npz
+      - fit.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/settings.json
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 ${run} hide.py
+    deps:
+      - cores.py
+      - data/dust.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/hidden.json
+      - fits/hidden.npz
+  patch:
+    cmd: ${run} patch.py
+    deps:
+      - data/dust.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - patch.py
+    outs:
+      - fits/patch.json
+      - fits/patch.npz
+  times:
+    cmd: ${run} times.py
+    deps:
+      - data/dust.npz
+      - model.py
+      - needs.txt
+      - times.py
+    outs:
+      - fits/times.json
+  draw:
+    cmd: ${run} draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/dust.npz
+      - draw.py
+      - dust.js
+      - fits/hidden.json
+      - fits/patch.json
+      - fits/patch.npz
+      - fits/times.json
+      - model.py
+    outs:
+      - html
