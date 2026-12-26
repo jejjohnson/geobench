@@ -1,0 +1,67 @@
+# The Black Sea and the Sea of Marmara over 2018. The challenge
+# https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA scores it beside the
+# Mediterranean. Only the optimal interpolation maps it, with scales of its own.
+# SARAL judges the maps, and HaiYang-2A is not used in any year.
+
+record: tracks_4dmed_2018
+task: reanalysis
+box: {lon: [26.7, 42.0], lat: [40.1, 47.0]}
+grid: {lon: [26.7, 36.5, 0.1], lat: [40.1, 46.0, 0.1]}
+passes: dt_med_{mission}.nc
+missions: [c2, j3, s3a]
+# the maps are scored as anomalies, and the mean is left at zero
+topography: {file: zero.nc, level: {mdt: 1}}
+
+score:
+  mission: alg
+  box: {lon: [26.7, 36.5], lat: [40.1, 46.0]}
+  of: sla
+  level: {sla_filtered: 1}
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+
+windows:
+  winter: ["2018-01-15", "2018-02-28"]
+  summer: ["2018-07-01", "2018-08-14"]
+
+fit:
+  windows:
+    - ["2018-01-01", "2018-01-30"]
+    - ["2018-02-10", "2018-03-11"]
+    - ["2018-06-20", "2018-07-19"]
+    - ["2018-07-30", "2018-08-28"]
+  every: 1
+  # as in the Mediterranean, but wider for the sizes and lifetimes of another sea
+  spread: [0.69, 0.69, 0.69, 0.69, 0.69]
+  drift_spread: 3.0
+  packet_spread: 0.5
+  max_steps: 60
+
+runs:
+  # the settings of the optimal interpolation of 2023a_SSH_MapMed_OSE
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # what the Mediterranean kept
+  mediterranean: &mediterranean
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.015996
+    reach: 16.0
+    group: 4
+
+starts:
+  mediterranean: *mediterranean
+
+labels:
+  plain: GeoStack OI (plain)
+  mediterranean: GeoStack OI (Mediterranean settings)

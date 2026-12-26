@@ -101,6 +101,20 @@ def test_the_maps_are_the_formula():
         np.testing.assert_allclose(got, expected, atol=1e-9)
 
 
+def test_land_has_no_value_and_moves_no_other_cell():
+    passes = _passes(np.random.default_rng(0), 60, 5.0)
+    settings = {"scales": SCALES, "noise": 0.05, "reach": 2.0, **GRID}
+    days = ("2017-01-10", "2017-01-11")
+    whole = OptimalInterpolation(**settings, days=days)(passes)
+    land = (whole.isel(time=0, drop=True) * 0).astype(bool)
+    land[1:3, 0] = True
+    maps = OptimalInterpolation(**settings, days=days, land=land)(passes)
+    assert np.isnan(maps.values[:, land.values]).all()
+    np.testing.assert_allclose(
+        maps.values[:, ~land.values], whole.values[:, ~land.values], atol=1e-12
+    )
+
+
 def test_a_covariance_needs_a_scale():
     with pytest.raises(ValueError, match="at least one scale"):
         sea_level_covariance(np.zeros((0, 4)))

@@ -1,0 +1,337 @@
+# The tuning of the eastern half of the Mediterranean for the challenge
+# https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA, which maps the whole
+# basin over 2017 and is scored on HaiYang-2A. The maps here are of 2018, from three
+# satellites, and SARAL judges them. HaiYang-2A is not used in any year.
+#
+# The runs start from what mediterranean_tuning.yaml kept for the winters of 2018 and
+# 2020 in the box from 1 to 20° E.
+
+record: tracks_4dmed_2018
+task: reanalysis
+box: {lon: [12.0, 36.5], lat: [30.0, 46.0]}
+# the Black Sea and the Sea of Marmara
+without: [{lon: [26.7, 36.5], lat: [40.1, 46.0]}]
+grid: {lon: [14.0, 36.5, 0.1], lat: [30.0, 46.0, 0.1]}
+land: data/processed/4dmed_east_land.nc
+passes: dt_med_{mission}.nc
+missions: [c2, j3, s3a]
+topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
+
+score:
+  mission: alg
+  box: {lon: [16.0, 36.5], lat: [30.0, 46.0]}
+  of: sla
+  level: {sla_filtered: 1}
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+
+windows:
+  winter: ["2018-01-15", "2018-02-28"]
+  summer: ["2018-07-01", "2018-08-14"]
+
+fit:
+  windows:
+    - ["2018-01-01", "2018-01-30"]
+    - ["2018-02-10", "2018-03-11"]
+    - ["2018-06-20", "2018-07-19"]
+    - ["2018-07-30", "2018-08-28"]
+  every: 2
+  # what was fitted in the west is a prior with a factor of 1.4 on the sizes that vary
+  # with the place, and of 2 on the others
+  spread: [0.34, 0.69, 0.34, 0.34, 0.69]
+  drift_spread: 3.0
+  packet_spread: 0.5
+  max_steps: 60
+
+runs:
+  # the settings of the challenge's own optimal interpolation, exp(−(lag/L)²) with 1° and
+  # 7 days; a length L here enters as exp(−½ (lag/L)²)
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # `improved` of gulf_stream_2017.yaml, unchanged
+  gulf_stream:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+    group: 5
+  # the shifted prior, with nothing fitted: eddies, small eddies, sub-basins and storms,
+  # the whole basin as one (no length: 10⁵ km), and the season
+  transfer: &transfer
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.0296, days: 24.9, north: 44.7, east: 44.7}
+      - {std: 0.0160, days: 4.69, north: 19.8, east: 19.8}
+      - {std: 0.0320, days: 10.8, north: 431.0, east: 431.0}
+      - {std: 0.0482, days: 5.66, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.0400, days: 103.0, north: 1367.0, east: 1367.0}
+    noise: 0.0138
+    reach: 21.0
+    group: 5
+  # what the fit found from `transfer`; it stopped after 60 steps
+  fitted: &fitted
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.012390
+    reach: 21.0
+    group: 5
+  # points every 20 km instead of 33, with the error of a mean of three, not five
+  improved: &improved
+    <<: *fitted
+    average: 3
+    noise: 0.015996
+    # 21 days gives the same error with more memory
+    reach: 16.0
+    group: 4
+
+  # `prior` fitted on the winter and the summer of 2018 in this half; it stopped after 60
+  # steps. The noise is that of a mean of three points, as in `improved`
+  refitted: &refitted
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.028997, days: 49.107, north: 47.473, east: 47.018}
+      - {std: 0.016018, days: 8.4236, north: 28.535, east: 24.062}
+      - {std: 0.013268, days: 4.2095, north: 306.14, east: 563.97}
+      - {std: 0.065424, days: 7.5673, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.037179, days: 105.46, north: 1399.8, east: 1875.1}
+    noise: 0.016383
+    reach: 16.0
+    group: 4
+
+  # wave packets, as in MIOST: `packets_plain` of gulf_stream_2016.yaml, unchanged
+  packets_plain:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 5
+  # the fitted packets of 2021a, shifted as the eddies are, beside the long scales of
+  # `fitted`; nothing here is fitted
+  packets_prior: &packets
+    level: *level
+    average: 5
+    packets:
+      - {km: 60.0, std: 0.0008, days: 10.0}
+      - {km: 86.0, std: 0.0014, days: 15.0}
+      - {km: 123.0, std: 0.0026, days: 24.0}
+      - {km: 175.0, std: 0.0048, days: 39.0}
+      - {km: 251.0, std: 0.0049, days: 60.0}
+      - {km: 359.0, std: 0.0021, days: 35.0}
+    shape: {overlap: 2, cycles: 2.5}
+    scales: &long
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.0138
+    reach: 16.0
+    group: 5
+
+  # `packets_prior`, fitted
+  packets_fitted: &packets_fitted
+    level: *level
+    average: 5
+    packets:
+      - {km: 60.0, std: 0.0014957, days: 9.2604}
+      - {km: 86.0, std: 0.0023258, days: 10.702}
+      - {km: 123.0, std: 0.0035829, days: 15.658}
+      - {km: 175.0, std: 0.0047242, days: 28.111}
+      - {km: 251.0, std: 0.0025569, days: 61.120}
+      - {km: 359.0, std: 0.0041593, days: 63.625}
+    shape: {overlap: 2, cycles: 2.5}
+    scales:
+      - {std: 0.024245, days: 6.9554, north: 264.99, east: 296.31}
+      - {std: 0.063509, days: 6.8481, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.024886, days: 90.803, north: 1857.5, east: 1407.8}
+    noise: 0.013077
+    reach: 16.0
+    group: 5
+  # points every 20 km, as in `improved`
+  packets_improved:
+    <<: *packets_fitted
+    average: 3
+    noise: 0.016882
+
+  # The two halves of `fitted`, for the methods with QG. `broad` solves for all five
+  # scales and maps the four that QG does not carry: the three as wide as a region or the
+  # basin, and the small one, which forgets in six days.
+  broad:
+    <<: *fitted
+    reach: 16.0
+    part: [1, 2, 3, 4]
+  eddies:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+    noise: 0.012390
+    reach: 16.0
+    group: 5
+
+  # DYMOST with the settings of Ubelmann et al. and the wave speed of this sea
+  dymost_plain:
+    level: *level
+    average: 5
+    around: plain
+    land: &land data/processed/4dmed_east_land.nc
+    pad: 10
+    wide: &coarse
+      lon: [12.0, 36.5, 0.2]
+      lat: [30.0, 46.0, 0.2]
+      # both files are from `map_altimeters.py coast 4dmed_east_2018 …`
+      topography: data/processed/4dmed_east_mdt.nc
+    error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
+    noise: 0.01
+    flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+  # As `dymost_improved` of gulf_stream_2017.yaml, but QG carries the large eddies alone:
+  # the other scales, small eddies included, come from the OI (`broad`)
+  dymost_improved: &dymost
+    level: *level
+    average: 5
+    broad: broad
+    around: eddies
+    land: *land
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.027721, days: 36.6, north: 44.5, east: 44.5}
+    noise: 0.012390
+    repeats: 1
+    flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+  # QG off: with c this small a current only carries the sea level along its own lines,
+  # which changes nothing
+  dymost_still:
+    <<: *dymost
+    flow: {wave_speed: 0.02, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+  # errors of QG that last as long as the eddies of the OI, not 1.4 times longer
+  dymost_shorter: &dymost_shorter
+    <<: *dymost
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.5, east: 44.5}
+  dymost_open:
+    <<: *dymost
+    land: null
+  # with a point every 20 km instead of 32, which helped the OI
+  broad_fine:
+    <<: *improved
+    part: [1, 2, 3, 4]
+  eddies_fine:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+    noise: 0.015996
+    reach: 16.0
+    group: 4
+  dymost_fine:
+    <<: *dymost_shorter
+    average: 3
+    broad: broad_fine
+    around: eddies_fine
+    noise: 0.015996
+  # everything in one fit, with the basin as a scale of 1,500 km
+  dymost_whole:
+    level: *level
+    average: 5
+    around: fitted
+    land: *land
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.027721, days: 36.6, north: 44.5, east: 44.5}
+      - {std: 0.018853, days: 8.1, north: 23.3, east: 23.3}
+      - {std: 0.022620, days: 6.4380, north: 390.0, east: 390.0}
+      - {std: 0.060056, days: 6.7192, north: 1500.0, east: 1500.0}
+      - {std: 0.029455, days: 98.049, north: 1540.0, east: 1540.0}
+    noise: 0.012390
+    repeats: 1
+    flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 80.0, every: 5}
+
+  # 4DVarQG with the settings of `qg_plain` of gulf_stream_2017.yaml, but for the wave
+  # speed: QG runs free between its edges
+  qg_plain:
+    level: *level
+    average: 5
+    around: plain
+    land: *land
+    wide: *coarse
+    windows: {window: 15, overlap: 5, pad: 3}
+    prior: {km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3], flux: 0.021, days: 5.0, start: 0.0, slope: 2.0}
+    noise: 0.01
+    physics: {follow: 0.0, wave_speed: 0.9, beta: false, spacing: 15.0, substeps: 3}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # `qg_improved` of gulf_stream_2017.yaml, with sizes shifted as the eddies are: 0.3 cm
+  # and 29 days at 160 km. The small eddies are in `broad_fine`, so there are no packets
+  # under 123 km. Those of 60 and 86 km would be a tenth and a sixth as large as the
+  # largest, and take 11 GB and 20 minutes for each window. No land in QG, since it
+  # doubles the time and made no difference to DYMOST (`dymost_open`)
+  qg_improved: &qg
+    level: *level
+    average: 3
+    broad: broad_fine
+    around: eddies_fine
+    land: null
+    wide: *coarse
+    windows: {window: 15, overlap: 5, pad: 5}
+    prior: {km: [123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
+    noise: 0.015996
+    physics: {follow: 0.5, wave_speed: 0.9, beta: true, spacing: 15.0, substeps: 3}
+    descent: *descent
+  qg_still:
+    <<: *qg
+    physics: {follow: 0.5, wave_speed: 0.02, beta: true, spacing: 15.0, substeps: 3}
+  # twice the steps of the solver, to see whether the fit had ended
+  qg_long:
+    <<: *qg
+    descent: {steps: 3, cg_steps: 30, workers: 1}
+
+starts:
+  prior: *fitted
+  packets: *packets_fitted
+
+labels:
+  plain: GeoStack OI (plain)
+  gulf_stream: GeoStack OI (Gulf Stream settings)
+  transfer: GeoStack OI (shifted priors, not fitted)
+  fitted: GeoStack OI (fitted)
+  improved: GeoStack OI (improved)
+  refitted: GeoStack OI (fitted on 2018)
+  packets_plain: GeoStack MIOST (plain)
+  packets_prior: GeoStack MIOST (shifted priors, not fitted)
+  packets_fitted: GeoStack MIOST (fitted)
+  packets_improved: GeoStack MIOST (improved)
+  dymost_plain: GeoStack DYMOST (plain)
+  dymost_improved: GeoStack DYMOST (improved)
+  dymost_still: GeoStack DYMOST (improved, QG off)
+  dymost_shorter: GeoStack DYMOST (improved, errors of 26 days)
+  dymost_open: GeoStack DYMOST (improved, no land)
+  dymost_fine: GeoStack DYMOST (improved, points every 20 km)
+  dymost_whole: GeoStack DYMOST (improved, all in one fit)
+  qg_plain: GeoStack 4DVarQG (plain)
+  qg_improved: GeoStack 4DVarQG (improved)
+  qg_long: GeoStack 4DVarQG (improved, twice the solver steps)
+  qg_still: GeoStack 4DVarQG (improved, QG off)

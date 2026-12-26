@@ -119,6 +119,31 @@ def test_the_maps_are_those_of_the_best_amplitudes(overlap: int):
     np.testing.assert_allclose(found[1].values.ravel(), expected, atol=1e-8)
 
 
+def test_packets_beside_scales_are_read_as_sesmax_reads_them():
+    # an amplitude of one goes the way of sesmax, without the shorter sums
+    settings = {
+        "packets": PACKETS,
+        "box": BOX,
+        "shape": {"directions": 2, "overlap": 2},
+        "scales": [{"std": 0.05, "days": 6.0, "north": 400.0, "east": 300.0}],
+        "noise": 0.03,
+        "reach": 2.0,
+        "group": 2,
+        # the second solve has fewer points than the first
+        "days": ("2017-01-13", "2017-01-16"),
+        **GRID,
+    }
+    one = xr.DataArray(
+        np.ones((3, 3)),
+        {"lat": [35.0, 38.0, 41.0], "lon": [297.0, 300.0, 303.0]},
+        ("lat", "lon"),
+    )
+    passes = _passes()
+    found = PacketInterpolation(**settings)(passes)
+    expected = PacketInterpolation(**settings, amplitude=one)(passes)
+    np.testing.assert_allclose(found, expected, atol=1e-10)
+
+
 def _variance(layout: PacketLayout) -> np.ndarray:
     rng = np.random.default_rng(1)
     points = np.column_stack([np.full(400, 3.0), rng.uniform(-150.0, 150.0, (400, 2))])

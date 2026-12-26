@@ -73,6 +73,7 @@ def passes_of(
             run["level"],
             box=settings["box"],
             days=days,
+            without=settings.get("without", ()),
         )
         if seen.sizes["points"]:
             parts.append(average_passes(seen, run["average"]))
@@ -140,6 +141,7 @@ def commit() -> str:
 OF_A_MAP = (
     "record",
     "box",
+    "without",
     "grid",
     "passes",
     "missions",
@@ -210,9 +212,16 @@ def passes_span(
 
 
 def method_of(
-    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+    settings: dict[str, Any],
+    run: dict[str, Any],
+    days: tuple[str, str],
+    *,
+    shown: bool = False,
 ) -> Any:
     """The mapping method of a run.
+
+    `shown` maps are the end of it, and an interpolation leaves out their land. The maps
+    that another method builds on need a value in every cell.
 
     A run with `broad` first maps the sea level that is as wide as the basin, with the
     run of that name, and what follows sees the rest.
@@ -239,6 +248,7 @@ def method_of(
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
+        "land": _land(settings, run) if shown else None,
     }
     if "packets" not in run:
         return OptimalInterpolation(
@@ -375,7 +385,7 @@ def anomaly_maps(
     if task.name == "reanalysis":
         passes = passes_of(settings, run, passes_span(settings, run, days))
         logger.info(f"{days[0]} to {days[1]}: {passes.sizes['points']} points")
-        return method_of(settings, run, days)(passes)
+        return method_of(settings, run, days, shown=True)(passes)
     first, last = (np.datetime64(day, "D") for day in days)
     maps = []
     for day in np.arange(first, last + 1):
@@ -385,7 +395,7 @@ def anomaly_maps(
         passes = passes_of(settings, run, (start, str(end)))
         passes = passes.isel(points=passes["time"].values <= end)
         logger.info(f"{day}: {passes.sizes['points']} points up to {end}")
-        found = method_of(settings, run, fitted)(passes)
+        found = method_of(settings, run, fitted, shown=True)(passes)
         maps.append(found.sel(time=[day.astype("M8[ns]")]))
         # every day compiles its own code, which holds arrays
         jax.clear_caches()
@@ -719,7 +729,8 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    level = read_maps(folder)["ssh"]
+    # `of` is `sla` where the judge is an anomaly too, without a mean topography
+    level = read_maps(folder)[settings.get("score", {}).get("of", "ssh")]
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
         int((last - first) / np.timedelta64(1, "D")) + 1
@@ -895,7 +906,13 @@ def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
     scored = settings["score"]
     path = RAW / settings["record"] / settings["passes"].format(**scored)
     days = settings["days"] if days is None else [str(day) for day in days]
-    seen = read_passes(path, scored["level"], box=scored["box"], days=days)
+    seen = read_passes(
+        path,
+        scored["level"],
+        box=scored["box"],
+        days=days,
+        without=settings.get("without", ()),
+    )
     skipped = np.array(scored.get("skip", []), "datetime64[D]")
     kept = ~np.isin(seen["time"].values.astype("datetime64[D]"), skipped)
     return seen.isel(points=kept).rename(level="ssh")

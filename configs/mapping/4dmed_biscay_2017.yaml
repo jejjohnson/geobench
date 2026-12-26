@@ -1,0 +1,49 @@
+# The south-east of the Bay of Biscay over 2017. The challenge
+# https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA scores it beside the
+# Mediterranean. Only the optimal interpolation maps it, with scales of its own.
+# HaiYang-2A is the score and nothing else: the scales are fitted in
+# 4dmed_biscay_2018.yaml, on the winter and the summer of 2018.
+
+record: tracks_4dmed_2017
+task: reanalysis
+days: ["2017-01-01", "2017-12-31"]
+box: {lon: [-12.0, 0.0], lat: [42.5, 50.0]}
+grid: {lon: [-6.0, 0.0, 0.1], lat: [42.5, 46.0, 0.1]}
+passes: dt_med_{mission}.nc
+missions: [alg, c2, j2g, j2n, j3, s3a]
+# the maps are scored as anomalies, and the mean is left at zero
+topography: {file: zero.nc, level: {mdt: 1}}
+
+score:
+  mission: h2ag
+  box: {lon: [-6.0, 0.0], lat: [42.5, 46.0]}
+  of: sla
+  level: {sla_filtered: 1}
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+
+runs:
+  # the settings of the optimal interpolation of 2023a_SSH_MapMed_OSE
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # what the Mediterranean kept
+  mediterranean: &mediterranean
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.015996
+    reach: 16.0
+    group: 4
+
+labels:
+  plain: GeoStack OI (plain)
+  mediterranean: GeoStack OI (Mediterranean settings)

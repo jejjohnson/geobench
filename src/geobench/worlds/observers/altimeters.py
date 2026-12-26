@@ -19,6 +19,7 @@ def read_passes(
     *,
     box: Mapping[str, Sequence[float]],
     days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]] = (),
 ) -> xr.Dataset:
     """The sea level that one altimeter saw in a box, over some days.
 
@@ -29,8 +30,10 @@ def read_passes(
     Args:
         path: A file with `time`, `longitude` and `latitude`.
         level: The sign of each variable that makes up the level [m].
-        box: The bounds of `lon` [0 to 360 degrees] and `lat` [degrees], both included.
+        box: The bounds of `lon` and `lat` [degrees], both included. The longitudes come
+            back in the turn that begins at its western bound, so a box may hold 0°.
         days: The first and the last day, both included.
+        without: Boxes inside it whose points are left out, such as another sea.
 
     Returns:
         `level` and the mean topography `mdt` [m] over `points`, in time order, with the
@@ -39,12 +42,17 @@ def read_passes(
     with xr.open_dataset(path) as file:
         first, last = (np.datetime64(day, "D") for day in days)
         time = file["time"].values
-        lon = file["longitude"].values % 360.0
+        west = box["lon"][0]
+        # adding a whole turn moves no longitude that is in it already
+        lon = file["longitude"].values
+        lon = lon - 360.0 * np.floor((lon - west) / 360.0)
         lat = file["latitude"].values
         inside = (time >= first) & (time < last + 1)
         for place, axis in ((lon, "lon"), (lat, "lat")):
             low, high = box[axis]
             inside &= (place >= low) & (place <= high)
+        for (west, east), (south, north) in ((b["lon"], b["lat"]) for b in without):
+            inside &= ~((lon >= west) & (lon <= east) & (lat >= south) & (lat <= north))
         kept = np.flatnonzero(inside)
         seen = {name: file[name].values[kept].astype(float) for name in {*level, "mdt"}}
     total = np.sum([sign * seen[name] for name, sign in level.items()], axis=0)

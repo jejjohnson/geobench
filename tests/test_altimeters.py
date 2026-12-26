@@ -54,6 +54,30 @@ def test_a_file_is_read_in_the_box_and_the_days_with_its_signed_level(tmp_path):
     assert (np.diff(seen["time"].values) > np.timedelta64(0, "ns")).all()
 
 
+def test_a_box_may_hold_the_prime_meridian_and_leave_out_another_sea(tmp_path):
+    columns = {
+        # beside the Greenwich meridian in both styles, outside, and in the other sea
+        "longitude": [355.0, -4.0, 2.0, 30.0, 359.0],
+        "latitude": [36.0, 36.0, 38.0, 38.0, 45.0],
+        "sla_unfiltered": [0.1, 0.2, 0.3, 0.4, 0.5],
+        "mdt": np.zeros(5),
+    }
+    time = np.datetime64("2017-01-01", "ns") + np.arange(5)
+    path = tmp_path / "passes.nc"
+    xr.Dataset({k: ("time", v) for k, v in columns.items()}, {"time": time}).to_netcdf(
+        path
+    )
+    seen = read_passes(
+        path,
+        {"sla_unfiltered": 1},
+        box={"lon": [-6, 20], "lat": [30, 46]},
+        days=["2017-01-01", "2017-01-01"],
+        without=[{"lon": [-6, 0], "lat": [42.5, 46]}],
+    )
+    np.testing.assert_allclose(seen["lon"], [-5.0, -4.0, 2.0])
+    np.testing.assert_allclose(seen["level"], [0.1, 0.2, 0.3])
+
+
 def test_an_average_never_joins_two_passes():
     # seven points of one pass, then three of another
     seconds = np.r_[np.arange(7), 100 + np.arange(3)].astype("datetime64[s]")
