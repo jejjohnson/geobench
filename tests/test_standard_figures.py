@@ -253,13 +253,18 @@ def test_a_fitted_curve_says_what_its_band_holds_and_marks_doubtful_readings():
     readings = np.zeros(400)
     readings[[5, 6]] = 9.0
     # a rate's band is not symmetric
-    band = np.full(400, -1.0), np.full(400, 3.0)
+    band = np.full(800, -1.0), np.full(800, 3.0)
     drawn = {"holds": "the curve", "doubtful": readings > 5}
     record = DAYS, readings
-    series.curve_with_band(ax, record, DAYS, np.zeros(400), band, "Gap [°C]", **drawn)
+    # the curve is finer than the readings
+    fine = DAYS[0] + np.arange(800) * np.timedelta64(12, "h")
+    curve = np.linspace(0, 1, 800)
+    series.curve_with_band(ax, record, fine, curve, band, "Gap [°C]", **drawn)
     edges = ax.collections[0].get_paths()[0].vertices[:, 1]
     assert (edges.min(), edges.max()) == (-1, 3)
-    trusted, doubtful, _ = ax.lines
+    trusted, doubtful, fitted = ax.lines
+    np.testing.assert_array_equal(fitted.get_xdata(), fine)
+    np.testing.assert_array_equal(fitted.get_ydata(), curve)
     np.testing.assert_array_equal(doubtful.get_xdata(), DAYS[[5, 6]])
     assert len(trusted.get_xdata()) == 398
     assert "90% band of the curve" in _texts(ax)

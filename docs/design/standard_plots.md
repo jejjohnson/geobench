@@ -46,7 +46,7 @@ The Taylor diagram is left out on purpose: it packs three scores into one point,
 - Predictions are drawn smooth (`field_map` does so by default). Observations and scores with empty cells keep their cells (`smooth=False`), and their gaps stay grey.
 - A difference is red and blue when its sign matters, and red from zero when only its size does.
 - Red is overconfident and blue is too cautious wherever an uncertainty is judged.
-- A band says what it holds: the curve, or a new reading. The first is narrower, and most readings may lie outside it.
+- The band of a forecast holds new readings. The band of a fitted curve says what it holds: one of the curve itself is narrower, and most readings may lie outside it.
 - A small panel follows the same standard as a single map, and compared panels share a scale.
 
 ## Where the numbers come from
