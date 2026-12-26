@@ -1,10 +1,11 @@
 """Get from Copernicus Marine what tunes the maps of `map_altimeters.py`.
 
 It needs the `copernicusmarine` package, which no environment of this repository holds,
-and an account in COPERNICUSMARINE_SERVICE_USERNAME and _PASSWORD::
+and an account in COPERNICUSMARINE_SERVICE_USERNAME and _PASSWORD. `PYTHONPATH=src`
+finds the package, which the environment of `uvx` does not hold. From the root::
 
-    uvx --with xarray,netcdf4,cyclopts,pyyaml --from copernicusmarine python \\
-        scripts/fetch_altimeters.py tracks j3
+    PYTHONPATH=src uvx --with xarray,netcdf4,cyclopts,pyyaml,scipy,jaxtyping \\
+        --from copernicusmarine python scripts/fetch_altimeters.py tracks j3
     ... scripts/fetch_altimeters.py glorys-std
     ... scripts/fetch_altimeters.py passes mediterranean_2021 c2n
     ... scripts/fetch_altimeters.py mean-topography mediterranean_2021
