@@ -1,5 +1,5 @@
-"""A series in time: its gaps, a forecast with its bands, how the interval holds through
-time and by lead time; and a field over longitude and time."""
+"""A series in time: its gaps, a curve fitted to it, a forecast with its bands, how the
+interval holds through time and by lead time; and a field over longitude and time."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
-from jaxtyping import Float
+from jaxtyping import Bool, Float
 from matplotlib.axes import Axes
 from scipy import stats
 
@@ -57,6 +57,50 @@ def series_with_gaps(
         gap = {"color": MISSING, "lw": 0, "zorder": 0, "label": label_gap}
         ax.axvspan(times[start], times[end - 1], **gap)
         label_gap = None
+    ax.set_ylabel(label)
+    date_axis(ax.xaxis)
+    add_grid(ax)
+    legend_above(ax)
+
+
+def curve_with_band(
+    ax: Axes,
+    readings: tuple[np.ndarray, Days],
+    times: np.ndarray,
+    curve: Days,
+    band: tuple[Days, Days],
+    label: str,
+    *,
+    holds: str,
+    stated: float = 0.9,
+    doubtful: Bool[np.ndarray, " day"] | None = None,
+) -> None:
+    """A curve fitted to every reading, with its band; the doubtful readings in red.
+
+    The method saw each reading drawn, so the plot says how it reads the record and
+    nothing about how well it predicts.
+
+    Args:
+        ax: The axis.
+        readings: The times and the readings the curve was fitted to.
+        times: The times of the curve, which may be finer.
+        curve: The fitted value at each.
+        band: The lower and the upper edge at each; they need not be symmetric.
+        label: The variable and its unit.
+        holds: What the band holds, such as "the curve" or "a reading". A band of the
+            curve is narrower, and most readings may lie outside it.
+        stated: The share the band should hold.
+        doubtful: Which readings to mark as suspect.
+    """
+    when, values = readings
+    suspect = np.zeros(len(values), bool) if doubtful is None else doubtful
+    name = f"{stated:.0%} band of {holds}"
+    ax.fill_between(times, *band, color=BLUE, alpha=0.22, lw=0, label=name)
+    ax.plot(when[~suspect], values[~suspect], ".", color=INK, ms=3, label="Readings")
+    if suspect.any():
+        circles = {"ms": 3.6, "mfc": "white", "mec": RED, "mew": 0.9}
+        ax.plot(when[suspect], values[suspect], "o", label="Doubtful", **circles)
+    ax.plot(times, curve, color=BLUE, label="Fitted curve")
     ax.set_ylabel(label)
     date_axis(ax.xaxis)
     add_grid(ax)
