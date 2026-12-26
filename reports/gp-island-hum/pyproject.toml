@@ -1,0 +1,34 @@
+# The environment of every stage: `uv run python fit.py` in this folder. A project and not a list of
+# requirements, because argminax asks for an older gaussx and only a project can overrule it.
+[project]
+name = "gp-island-hum"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox @ git+https://github.com/jejjohnson/pyrox@1ac654bc29cde23fd02695888f0170ca3b4a1d3c#subdirectory=packages/pyrox",
+    "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@1ac654bc29cde23fd02695888f0170ca3b4a1d3c#subdirectory=packages/pyrox-gauss",
+    "pyrox-ssm @ git+https://github.com/jejjohnson/pyrox@1ac654bc29cde23fd02695888f0170ca3b4a1d3c#subdirectory=packages/pyrox-ssm",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+    "argminax @ git+https://github.com/jejjohnson/argminax@ffa0f8a445523966bb7fb6e9fbe858c20be77f64",
+    "einx==0.4.3",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "jaxtyping==0.3.9",
+    "lineax==0.1.1",
+    "matfree==0.6.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optimistix==0.1.0",
+    "pandas==3.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+]

@@ -1,0 +1,23 @@
+gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch
+gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg
+gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer
+pyrox @ git+https://github.com/jejjohnson/pyrox@0f0bce56b7e3fcc61f0cb845ffc1dc09cfc691ed#subdirectory=packages/pyrox
+pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@0f0bce56b7e3fcc61f0cb845ffc1dc09cfc691ed#subdirectory=packages/pyrox-gauss
+pyrox-gp @ git+https://github.com/jejjohnson/pyrox@0f0bce56b7e3fcc61f0cb845ffc1dc09cfc691ed#subdirectory=packages/pyrox-gp
+argminax @ git+https://github.com/jejjohnson/argminax@v0.1.2
+functax @ git+https://github.com/jejjohnson/functax@v0.0.17
+integrix @ git+https://github.com/jejjohnson/integrix@v0.0.18
+kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.26
+geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.12
+jax==0.10.2
+lineax==0.1.1
+numpy==2.4.6
+scipy==1.17.1
+einx==0.4.3
+equinox==0.13.8
+jaxtyping==0.3.9
+matfree==0.6.2
+numpyro==0.21.0
+optax==0.2.8
+optimistix==0.1.0
+flowjax==19.1.1

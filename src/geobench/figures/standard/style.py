@@ -22,6 +22,8 @@ LAND, MISSING = "#d8d5cf", "#e9e9e9"
 CHANCE = "#e4e4e0"
 # Too cautious, and overconfident; blue is also the first method of a plot.
 BLUE, RED = "#257de0", "#d03b3b"
+# The second and the third line beside a blue one.
+ORANGE, GREEN = "#f47230", "#00a383"
 BEHIND_TEXT = {"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.5}
 
 # Colours of the cmocean maps at even steps (Thyng et al. 2016, MIT licence), so that

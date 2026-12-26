@@ -1,0 +1,255 @@
+schema: '2.0'
+stages:
+  year:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python year.py
+    deps:
+    - path: data/hum.npz
+      hash: md5
+      md5: 9a1839addfda7f574729f4c19f935a2d
+      size: 1788236
+    - path: model.py
+      hash: md5
+      md5: 36a9db45ae7881c7a1b241a6d0619707
+      size: 3480
+    - path: pyproject.toml
+      hash: md5
+      md5: 3120f328da7eb696b23db942cc042a48
+      size: 1919
+    - path: uv.lock
+      hash: md5
+      md5: f2e22b328e689a0f64c2c4a5a6ff7195
+      size: 44013
+    - path: year.py
+      hash: md5
+      md5: aaf95ee3170720a0d43bdfa80ed93e9f
+      size: 2666
+    outs:
+    - path: fits/year.json
+      hash: md5
+      md5: df7f5ed6f737d76c625ad0e1f3b725e5
+      size: 271
+    - path: fits/year.npz
+      hash: md5
+      md5: 20a82cfc7c1a09a449649d5c3fe5a988
+      size: 77080
+  waves:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python waves.py
+    deps:
+    - path: data/hum.npz
+      hash: md5
+      md5: 9a1839addfda7f574729f4c19f935a2d
+      size: 1788236
+    - path: data/waves.csv
+      hash: md5
+      md5: a8a37e17da848e230d7a8132df6acac4
+      size: 341222
+    - path: fits/year.npz
+      hash: md5
+      md5: 20a82cfc7c1a09a449649d5c3fe5a988
+      size: 77080
+    - path: model.py
+      hash: md5
+      md5: 36a9db45ae7881c7a1b241a6d0619707
+      size: 3480
+    - path: pyproject.toml
+      hash: md5
+      md5: 3120f328da7eb696b23db942cc042a48
+      size: 1919
+    - path: uv.lock
+      hash: md5
+      md5: f2e22b328e689a0f64c2c4a5a6ff7195
+      size: 44013
+    - path: waves.py
+      hash: md5
+      md5: 434f229cbbe5e9cf07f9e57de60ad892
+      size: 5100
+    outs:
+    - path: fits/line.json
+      hash: md5
+      md5: b30057f72021bd9df674d13c27d2586f
+      size: 186
+    - path: fits/pieces.csv
+      hash: md5
+      md5: 671ec2371550103298dacb2c9fc48bb7
+      size: 10361
+    - path: fits/silent.csv
+      hash: md5
+      md5: 1ce3f4695af3983c6fd6447700a2c8d2
+      size: 29700
+    - path: fits/waves.csv
+      hash: md5
+      md5: 894e2dda74bdfeeb67f9d7bfdab3d71b
+      size: 412
+  short:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python short.py
+    deps:
+    - path: data/hum.npz
+      hash: md5
+      md5: 9a1839addfda7f574729f4c19f935a2d
+      size: 1788236
+    - path: model.py
+      hash: md5
+      md5: 36a9db45ae7881c7a1b241a6d0619707
+      size: 3480
+    - path: pyproject.toml
+      hash: md5
+      md5: 3120f328da7eb696b23db942cc042a48
+      size: 1919
+    - path: short.py
+      hash: md5
+      md5: 03fe4ed2b46287479b1ba49739a4f315
+      size: 9739
+    - path: uv.lock
+      hash: md5
+      md5: f2e22b328e689a0f64c2c4a5a6ff7195
+      size: 44013
+    outs:
+    - path: fits/averages.csv
+      hash: md5
+      md5: e3ccd689e0b99374582df2bf6a00300b
+      size: 169
+    - path: fits/exact.json
+      hash: md5
+      md5: 4751427c0d3a6c74f6ae580ede0a769f
+      size: 942
+    - path: fits/hidden.csv
+      hash: md5
+      md5: d9530acf68ff331253ae2ae631b02896
+      size: 221
+    - path: fits/refit.csv
+      hash: md5
+      md5: 213d804d7fa447d3d24a1b435e5c4b00
+      size: 420
+    - path: fits/spacing.csv
+      hash: md5
+      md5: 5169d70dec73265cb13550bef167cc53
+      size: 2808
+  cost:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: ad19de6d1deb33c7569631f74b5c67c3
+      size: 3232
+    - path: data/hum.npz
+      hash: md5
+      md5: 9a1839addfda7f574729f4c19f935a2d
+      size: 1788236
+    - path: fits/exact.json
+      hash: md5
+      md5: 4751427c0d3a6c74f6ae580ede0a769f
+      size: 942
+    - path: fits/year.json
+      hash: md5
+      md5: df7f5ed6f737d76c625ad0e1f3b725e5
+      size: 271
+    - path: model.py
+      hash: md5
+      md5: 36a9db45ae7881c7a1b241a6d0619707
+      size: 3480
+    - path: pyproject.toml
+      hash: md5
+      md5: 3120f328da7eb696b23db942cc042a48
+      size: 1919
+    - path: short.py
+      hash: md5
+      md5: 03fe4ed2b46287479b1ba49739a4f315
+      size: 9739
+    - path: uv.lock
+      hash: md5
+      md5: f2e22b328e689a0f64c2c4a5a6ff7195
+      size: 44013
+    outs:
+    - path: fits/cost.csv
+      hash: md5
+      md5: 97fbed66b956f32553771f52878e163a
+      size: 1838
+  draw:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/hum.npz
+      hash: md5
+      md5: 9a1839addfda7f574729f4c19f935a2d
+      size: 1788236
+    - path: data/waves.csv
+      hash: md5
+      md5: a8a37e17da848e230d7a8132df6acac4
+      size: 341222
+    - path: draw.py
+      hash: md5
+      md5: 3b0133280e57b3bff89366f12c525b29
+      size: 7076
+    - path: fits/cost.csv
+      hash: md5
+      md5: 97fbed66b956f32553771f52878e163a
+      size: 1838
+    - path: fits/exact.json
+      hash: md5
+      md5: 4751427c0d3a6c74f6ae580ede0a769f
+      size: 942
+    - path: fits/refit.csv
+      hash: md5
+      md5: 213d804d7fa447d3d24a1b435e5c4b00
+      size: 420
+    - path: fits/silent.csv
+      hash: md5
+      md5: 1ce3f4695af3983c6fd6447700a2c8d2
+      size: 29700
+    - path: fits/spacing.csv
+      hash: md5
+      md5: 5169d70dec73265cb13550bef167cc53
+      size: 2808
+    - path: fits/waves.csv
+      hash: md5
+      md5: 894e2dda74bdfeeb67f9d7bfdab3d71b
+      size: 412
+    - path: fits/year.json
+      hash: md5
+      md5: df7f5ed6f737d76c625ad0e1f3b725e5
+      size: 271
+    - path: fits/year.npz
+      hash: md5
+      md5: 20a82cfc7c1a09a449649d5c3fe5a988
+      size: 77080
+    - path: hum.js
+      hash: md5
+      md5: 3f311bc058ed1ed29723cbe84aef2b67
+      size: 13945
+    - path: model.py
+      hash: md5
+      md5: 36a9db45ae7881c7a1b241a6d0619707
+      size: 3480
+    - path: pyproject.toml
+      hash: md5
+      md5: 3120f328da7eb696b23db942cc042a48
+      size: 1919
+    - path: short.py
+      hash: md5
+      md5: 03fe4ed2b46287479b1ba49739a4f315
+      size: 9739
+    - path: uv.lock
+      hash: md5
+      md5: f2e22b328e689a0f64c2c4a5a6ff7195
+      size: 44013
+    outs:
+    - path: html
+      hash: md5
+      md5: 6875f3bed046628a41f552e029c127ac.dir
+      size: 723104
+      nfiles: 9

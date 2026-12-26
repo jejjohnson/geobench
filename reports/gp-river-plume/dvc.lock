@@ -1,0 +1,363 @@
+schema: '2.0'
+stages:
+  crossings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python crossings.py
+    deps:
+    - path: crossings.py
+      hash: md5
+      md5: f3be1a767a8b7092c0d831ff751caf86
+      size: 2375
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    outs:
+    - path: fits/crossings.json
+      hash: md5
+      md5: a662164744b1ab6a340c804c5ccca5e7
+      size: 2000
+  settings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: settings.py
+      hash: md5
+      md5: 27b56188a1c89004714c836afd0443d2
+      size: 708
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+  windows:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python windows.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: windows.py
+      hash: md5
+      md5: 564e501ba06a6c4301c989bf45fcc13d
+      size: 1969
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/windows.json
+      hash: md5
+      md5: 813add0361234826ae4009e6886e9e3c
+      size: 7916
+  places:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python places.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: places.py
+      hash: md5
+      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
+      size: 3138
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/places.json
+      hash: md5
+      md5: 3c668ff77ed84585bef525e6a09450e6
+      size: 12935
+  move:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python move.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: move.py
+      hash: md5
+      md5: ad9260da77f68dc0a18a743f51503a70
+      size: 2401
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: places.py
+      hash: md5
+      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
+      size: 3138
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/move.json
+      hash: md5
+      md5: b2e00aab865c910ca891034c99022949
+      size: 54047
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fits/move.json
+      hash: md5
+      md5: b2e00aab865c910ca891034c99022949
+      size: 54047
+    - path: fits/places.json
+      hash: md5
+      md5: 3c668ff77ed84585bef525e6a09450e6
+      size: 12935
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: maps.py
+      hash: md5
+      md5: f7a6e3544c5a0b94e1bb77abf3833cdf
+      size: 2657
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: places.py
+      hash: md5
+      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
+      size: 3138
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 302f8ac65c974ce88ced0bd95b58c138
+      size: 1913
+    - path: fits/maps.npz
+      hash: md5
+      md5: 00a7344064cbff4e7979091ae8a59da8
+      size: 93422
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: hide.py
+      hash: md5
+      md5: 7b0d253369a284abdf6f56c0b71c4344
+      size: 4292
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: places.py
+      hash: md5
+      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
+      size: 3138
+    - path: windows.py
+      hash: md5
+      md5: 564e501ba06a6c4301c989bf45fcc13d
+      size: 1969
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: fe4ceaccab4f6042b2f062155f64de9b
+      size: 25558
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 91de224a50b4d3e83f14ba9bc22ce570
+      size: 4993
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: draw.py
+      hash: md5
+      md5: 246028ff29a672c2886e74967b9fae99
+      size: 6934
+    - path: fits/crossings.json
+      hash: md5
+      md5: a662164744b1ab6a340c804c5ccca5e7
+      size: 2000
+    - path: fits/maps.json
+      hash: md5
+      md5: 302f8ac65c974ce88ced0bd95b58c138
+      size: 1913
+    - path: fits/maps.npz
+      hash: md5
+      md5: 00a7344064cbff4e7979091ae8a59da8
+      size: 93422
+    - path: fits/move.json
+      hash: md5
+      md5: b2e00aab865c910ca891034c99022949
+      size: 54047
+    - path: fits/places.json
+      hash: md5
+      md5: 3c668ff77ed84585bef525e6a09450e6
+      size: 12935
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: fits/windows.json
+      hash: md5
+      md5: 813add0361234826ae4009e6886e9e3c
+      size: 7916
+    - path: river.js
+      hash: md5
+      md5: 1e2ec2107d924db257c005e6dd8f6f88
+      size: 18590
+    outs:
+    - path: html
+      hash: md5
+      md5: 32a7f3a01ae3237277b0bd242963d52c.dir
+      size: 2897882
+      nfiles: 9
+  season:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python season.py
+    deps:
+    - path: crossings.py
+      hash: md5
+      md5: f3be1a767a8b7092c0d831ff751caf86
+      size: 2375
+    - path: data/salinity.npz
+      hash: md5
+      md5: 3bff78798586c5453d459bcb9b3eb5df
+      size: 2443598
+    - path: fetch_salinity.py
+      hash: md5
+      md5: 9ae74a3b421d540ced1b911b394e15ca
+      size: 4596
+    - path: fits/settings.json
+      hash: md5
+      md5: c022b93d992b7ed1b4e320b0a7b32d53
+      size: 2852
+    - path: model.py
+      hash: md5
+      md5: 372267ab68324759e37b924dd68a6239
+      size: 6708
+    - path: needs.txt
+      hash: md5
+      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
+      size: 52
+    - path: places.py
+      hash: md5
+      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
+      size: 3138
+    - path: season.py
+      hash: md5
+      md5: f84ac403456ccfd876185ba9480b780e
+      size: 1976
+    - path: work.py
+      hash: md5
+      md5: 99db3f7c9f441701dffded3d3e821b43
+      size: 777
+    outs:
+    - path: fits/season.json
+      hash: md5
+      md5: 9cf966396223ef2d1c004735359d6dbf
+      size: 1372

@@ -22,7 +22,7 @@ paths:
 | `src/geobench/scores/rules.py` | Which rule turns scores into a verdict: `Scores`, `parse_rule`, `beyond_spread` (the margin), `conditions_met`, `passes`, `choose_rule`. Only `beyond_spread` decides a scenario's verdict, through `held_out_years.wins` |
 | `src/geobench/scores/published.py` | `compare_published`: our scores of published maps beside the published ones, each with a tolerance |
 | `src/geobench/figures/interactive.py` | Figures as one HTML file each that holds its own data: `write_figure`, `read_figure`, `colour_scale`; `interactive.html` is the page |
-| `src/geobench/figures/standard/` | The standard plots, as functions of arrays and an axis: `DEFAULTS` (which plots a report on each kind of data starts from), `style` (`VARIABLES`: a variable's colours, the same in every plot; `use_style`, `new_figure`, `add_grid`), `maps`, `series`, `profiles`, `spectra`, `scores` |
+| `src/geobench/figures/standard/` | The standard plots, as functions of arrays and an axis: `DEFAULTS` (which plots a report on each kind of data starts from), `EXTRAS` (the ridge plots and those of extremes), `style` (`VARIABLES`: a variable's colours, the same in every plot; `use_style`, `new_figure`, `add_grid`), `maps`, `series`, `profiles`, `spectra`, `scores`, `ridges`, `extremes` |
 | `src/geobench/figures/compact.py` | `save_compact_png`: a matplotlib figure as a PNG in 256 colours |
 | `src/geobench/figures/altimeters.py` | What figures of maps scored along an altimeter share: `draw_level`, `draw_resolution`, `write_video` |
 | `src/geobench/figures/mapping.py` | `mapping_figures`: the four figures of a mapping method (its map beside the truth, that day's error, the error over the period, the spectral score), each as a PNG and as an HTML |
