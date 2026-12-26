@@ -21,7 +21,8 @@ them, so the maps that a method starts from do not know the future either.
 A wide ocean is mapped in patches: ``patches`` of an experiment cuts its grid into boxes
 of one size in km, whose maps are joined. ``maps <experiment> <run>`` then maps every
 patch with that run, and ``maps <experiment> classes`` each with the run of its class.
-``fade`` says where the runs with QG give way to another. The keys are described in
+``fade`` says where the runs with QG give way to another. ``fallback`` says where a map
+goes to no anomaly, and ``shrink`` fits a part of it. The keys are described in
 ``docs/design/patched_maps.md``.
 """
 
@@ -527,8 +528,6 @@ def make_maps(
         only: Only these months or windows.
         study: Where each file is copied to on Azure when it is made.
     """
-    from geobench.kb.backends.geostack.sea_level_qg import at_sea
-
     chosen = settings_of(settings, run)
     task = task_of(chosen, settings)
     left_aside = ("starts", "sweeps")
@@ -544,6 +543,9 @@ def make_maps(
         path = folder / f"{period}.nc"
         if path.exists():
             _check_days(path, start, end)
+            if _fall_back_again(path, settings, run, plan):
+                _write_settings(folder, resolved)
+                logger.info(f"{folder.name} {period}: another fallback")
             continue
         if only is not None and period not in only:
             continue
@@ -554,10 +556,7 @@ def make_maps(
             _write_settings(folder, resolved)
             each = folder / "patches" / period
             anomaly = patched_maps(settings, run, plan, days, each, code)
-        if (land := _land(settings, chosen)) is not None:
-            anomaly = at_sea(anomaly, land)
-        level = (anomaly + topography(settings, anomaly)).astype("float32")
-        made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
+        made = with_fallback(settings, run, plan, anomaly)
         # a run that is stopped while it writes leaves no half file behind
         partial = path.with_suffix(".partial")
         made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
@@ -778,6 +777,111 @@ def patched_maps(
     )
     axes = {"time": dates, "lat": plan.grid.lat, "lon": plan.grid.lon}
     return xr.DataArray(joined, axes, name="sla", attrs={"units": "m"})
+
+
+def fallback_of(settings: dict[str, Any]) -> dict[str, Any]:
+    """The part of ``fallback`` that changes a map, empty for an experiment without."""
+    given = settings.get("fallback", {})
+    return {
+        key: given[key] for key in ("ice", "far_from_tracks", "shrink") if key in given
+    }
+
+
+def with_fallback(
+    settings: dict[str, Any], run: str, plan: PatchPlan | None, anomaly: xr.DataArray
+) -> xr.Dataset:
+    """What a file of maps holds: the sea level ``ssh`` and its anomaly ``sla`` [m].
+
+    With a ``fallback`` it also holds the maps before it, ``mapped`` [m], and ``kept``,
+    the share that ice and the distance to the tracks leave of them. The anomaly is
+    zero, and never missing, where nothing is left at sea.
+    """
+    from geobench.kb.backends.geostack.fallback_maps import shrunk
+    from geobench.kb.backends.geostack.sea_level_qg import at_sea
+
+    land, rule = _land(settings, settings_of(settings, run)), fallback_of(settings)
+    more = {}
+    if rule:
+        mapped = anomaly.astype("float32")
+        kept = _share_kept(settings, run, rule, mapped)
+        anomaly = mapped.fillna(0.0) * kept
+        if "shrink" in rule:
+            anomaly = shrunk(_class_shares(plan, mapped), rule["shrink"]) * anomaly
+        anomaly = anomaly.transpose("time", "lat", "lon")
+        more = {"mapped": mapped, "kept": kept.astype("float32")}
+    if land is not None:
+        anomaly = at_sea(anomaly, land)
+    level = (anomaly + topography(settings, anomaly)).astype("float32")
+    made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32"), **more})
+    if rule:
+        made.attrs["fallback"] = json.dumps(rule, sort_keys=True)
+    return made
+
+
+def _class_shares(plan: PatchPlan | None, like: xr.DataArray) -> xr.DataArray:
+    """The share of each class in each cell, all of one class without patches."""
+    if plan is not None:
+        return plan.grid.shares(plan.classes)
+    whole = xr.ones_like(like.isel(time=0, drop=True), dtype=float)
+    return whole.expand_dims({"class": ["all"]})
+
+
+def _share_kept(
+    settings: dict[str, Any], run: str, rule: dict[str, Any], like: xr.DataArray
+) -> xr.DataArray:
+    """What ice and the distance to the tracks leave of the maps, 0 to 1."""
+    from geobench.kb.backends.geostack.fallback_maps import (
+        away_from_ice,
+        ice_share,
+        near_tracks,
+    )
+
+    days, lat, lon = (like[name].values for name in ("time", "lat", "lon"))
+    first_and_last = tuple(str(day) for day in days[[0, -1]].astype("M8[D]"))
+    kept = xr.ones_like(like)
+    if "ice" in rule:
+        source = dict(rule["ice"])
+        near = _widened(first_and_last, source["within_days"])
+        with xr.open_dataset(REPOSITORY / source.pop("file")) as file:
+            ice = ice_share(file["ice_conc"].sel(time=slice(*near)).load())
+        kept = kept * away_from_ice(ice, days, lat, lon, **source)
+    if "far_from_tracks" in rule:
+        limits = rule["far_from_tracks"]
+        chosen = settings["runs"][_of_patches(settings, run)[0]]
+        if run == BY_CLASS:
+            chosen = {**chosen, "missions": settings["missions"]}
+        # each point where it is: no mean of two on both sides of the date line
+        near = _widened(first_and_last, limits["within_days"])
+        passes = passes_of(settings, {**chosen, "average": 1}, near)
+        task = task_of(settings_of(settings, run), settings)
+        lead = None
+        if task.name != "reanalysis":
+            lead = np.timedelta64(task.lead_days or 0, "D")
+        kept = kept * near_tracks(passes, days, lat, lon, lead=lead, **limits)
+    return kept
+
+
+def _fall_back_again(
+    path: Path, settings: dict[str, Any], run: str, plan: PatchPlan | None
+) -> bool:
+    """Give a file of maps the fallback of today, from the maps before it.
+
+    Returns:
+        Whether the file had another.
+    """
+    if _fallback_in(path) == fallback_of(settings):
+        return False
+    before = xr.load_dataset(path)
+    made = with_fallback(settings, run, plan, before.get("mapped", before["sla"]))
+    partial = path.with_suffix(".partial")
+    made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+    os.replace(partial, path)
+    return True
+
+
+def _fallback_in(path: Path) -> dict[str, Any]:
+    with xr.open_dataset(path) as made:
+        return json.loads(made.attrs.get("fallback", "{}"))
 
 
 def _check_days(path: Path, start: np.datetime64, end: np.datetime64) -> None:
@@ -1007,6 +1111,11 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
+    for path in folder.glob("*.nc"):
+        if _fallback_in(path) != fallback_of(settings):
+            raise ValueError(
+                f"{path} has another fallback than today: run `maps` again"
+            )
     level = read_maps(folder)["ssh"]
     # a missing day would be interpolated from its neighbours, and score badly
     asked = sum(
@@ -1038,6 +1147,8 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     else:
         spectrum = settings["score"].get("spectrum")
         metrics |= score_along_track(level, left_out(settings), spectrum)
+    if "regimes" in settings["score"]:
+        metrics |= _by_regime(settings, folder)
     if faded := [note for note in _patch_notes(folder) if "false_current_max" in note]:
         # the current that the fades of QG make [m/s], over the patches that have one
         rms = [note["false_current_rms"] for note in faded]
@@ -1047,6 +1158,112 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     scores = {"task": task.name, "lead_days": task.lead_days, **metrics}
     (folder / "scores.json").write_text(json.dumps(scores, indent=2) + "\n")
     return scores
+
+
+def _by_regime(settings: dict[str, Any], folder: Path) -> dict[str, float]:
+    """The scores of the anomaly by regime, and those of the maps before the fallback.
+
+    The second have ``mapped.`` before their names.
+    """
+    from geobench.kb.backends.geostack.published_maps import score_by_regime
+
+    regimes, made = settings["score"]["regimes"], read_maps(folder)
+    lon = settings["grid"]["lon"]
+    fields = {key: _field(regimes[key], lon) for key in ("distance_km", "variance")}
+    seen = {**settings, "score": {**settings["score"], "level": regimes["level"]}}
+    track = xr.concat(
+        [left_out(seen, days) for days in periods(settings).values()], "points"
+    )
+    metrics = {}
+    for key, before in (("sla", ""), ("mapped", "mapped.")):
+        if key in made:
+            rows = score_by_regime(to_the_shore(made[key]), track, **fields)
+            metrics |= {f"{before}{name}": value for name, value in rows.items()}
+    return metrics
+
+
+@app.command
+def shrink(name: str, run: str, *, store: bool = False) -> None:
+    """Fit how much of the maps to keep in each class, on a satellite left out.
+
+    It writes ``shrink.json`` beside the maps, with the spread of each factor over
+    redrawn weeks. The factors go into ``fallback`` of the experiment by hand, so that
+    the file says every number a map was made with. The satellite of ``fallback: fit``
+    may be neither the one that scores the maps nor one that made them.
+
+    Args:
+        name: The experiment.
+        run: One of its runs, or ``classes``.
+        store: Whether to copy the factors to Azure.
+    """
+    from geobench.kb.backends.geostack.fallback_maps import (
+        Shrink,
+        fit_shrink,
+        refuse_judge,
+    )
+    from geobench.kb.backends.geostack.published_maps import on_track
+
+    settings, folder = experiment(name), MAPS / name / run
+    fit = settings["fallback"]["fit"]
+    makers = [settings["runs"][each] for each in runs_behind(settings, run)]
+    refuse_judge(
+        fit["mission"],
+        judge=settings["score"]["mission"],
+        mapped={
+            mission
+            for each in makers
+            for mission in each.get("missions", settings["missions"])
+        },
+    )
+    made = read_maps(folder)
+    maps = made["mapped"] * made["kept"] if "mapped" in made else made["sla"]
+    seen = {**settings, "score": fit}
+    track = xr.concat(
+        [left_out(seen, days) for days in periods(settings).values()], "points"
+    )
+    shares = _class_shares(patch_plan(settings, run), maps)
+    names = [str(each) for each in shares["class"].values]
+    # the class that makes most of a cell
+    most = shares.argmax("class").astype(float)
+    nearest = {"coords": ("lat", "lon"), "method": "nearest"}
+    of_point = on_track(most, track, **nearest).values
+    sampled = on_track(maps, track).values
+
+    fits = {}
+    for index, each in enumerate(names):
+        held = (of_point == index) & np.isfinite(sampled)
+        fits[each] = Shrink(0.0, np.nan, 0, 0)
+        if held.any():
+            fits[each] = fit_shrink(
+                sampled[held],
+                track["ssh"].values[held],
+                track["time"].values[held],
+                block_days=fit["block_days"],
+                draws=fit["draws"],
+                seed=fit["seed"],
+            )
+    factors = {
+        each: round(found.told(fit["spreads"]), 3) for each, found in fits.items()
+    }
+    rows = {
+        each: {
+            "factor": found.factor,
+            "spread": found.spread if np.isfinite(found.spread) else None,
+            "points": found.points,
+            "blocks": found.blocks,
+        }
+        for each, found in fits.items()
+    }
+    told = {
+        "git_commit": commit(),
+        "mission": fit["mission"],
+        "shrink": factors,
+        "fits": rows,
+    }
+    (folder / "shrink.json").write_text(json.dumps(told, indent=1))
+    logger.info(f"{name}/{run} on {fit['mission']}: shrink: {factors}, from {rows}")
+    if store:
+        store_folder(folder, f"{name}/runs/{run}")
 
 
 @app.command

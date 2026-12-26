@@ -452,6 +452,7 @@ stages:
         - src/geobench/kb/backends/geostack/altimeter_maps.py
         - src/geobench/kb/backends/geostack/broad_maps.py
         - src/geobench/kb/backends/geostack/dynamic_maps.py
+        - src/geobench/kb/backends/geostack/fallback_maps.py
         - src/geobench/kb/backends/geostack/nudged_maps.py
         - src/geobench/kb/backends/geostack/packet_maps.py
         - src/geobench/kb/backends/geostack/patch_maps.py

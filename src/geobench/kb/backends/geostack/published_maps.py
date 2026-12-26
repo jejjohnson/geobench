@@ -41,6 +41,25 @@ def score_against_truth(maps: xr.DataArray, truth: xr.DataArray) -> dict[str, fl
     return {name: float(scores[theirs]) for name, theirs in names.items()}
 
 
+def on_track(maps: xr.DataArray, track: xr.Dataset, **options) -> xr.DataArray:
+    """Maps at the points of a track, also where a map of the whole Earth begins.
+
+    Args:
+        maps: A field on evenly spaced `lat` and `lon`, and the other `coords`.
+        track: The points, as for `score_along_track`.
+        options: Those of `along_track` of xrops, such as `coords` and `method`.
+
+    Returns:
+        The values over `points`, NaN outside the maps.
+    """
+    from xrops.interpolate import along_track
+
+    lon = maps["lon"].values
+    whole = lon[-1] - lon[0] + 1.5 * (lon[1] - lon[0]) >= 360.0
+    wrap = {"wrap_lon": "lon"} if whole else {}
+    return along_track(maps, track, **wrap, **options)
+
+
 def along_track_report(
     maps: xr.DataArray,
     track: xr.Dataset,
@@ -59,10 +78,9 @@ def along_track_report(
         The scores of xrops by day and by wavenumber, with `sampled` and `seen`, the
         maps and the altimeter [m], over `points`.
     """
-    from xrops.interpolate import along_track
     from xrops.metrics import along_track_scores
 
-    sampled = along_track(maps, track)
+    sampled = on_track(maps, track)
     scores = along_track_scores(sampled, track["ssh"], **(spectrum or {}))
     return scores.assign(sampled=sampled, seen=track["ssh"])
 
@@ -93,4 +111,45 @@ def score_along_track(
     rmse = float(np.sqrt(np.nanmean(error**2)))
     return {name: float(scores[theirs]) for name, theirs in names.items()} | {
         "rmse": rmse
+    }
+
+
+def score_by_regime(
+    maps: xr.DataArray,
+    track: xr.Dataset,
+    *,
+    distance_km: xr.DataArray,
+    variance: xr.DataArray,
+) -> dict[str, float]:
+    """The rows by regime of the 2023a global challenge: μ = 1 − var(ŷ − y) / var(y).
+
+    A point where the map has no value counts in no score, so a map with holes is not
+    held to them, and one with zeros there is.
+
+    Args:
+        maps: The sea level anomaly on `(time, lat, lon)` [m].
+        track: The altimeter: `ssh`, here its anomaly [m], as for `score_along_track`.
+        distance_km: The distance to the coast on `(lat, lon)` [km], NaN or 0 on land.
+        variance: The variance of the anomaly over time on `(lat, lon)` [m²], which need
+            not be the grid of the first.
+
+    Returns:
+        `<regime>.mu`, `.mu_rms`, `.rmse` [m] and `.count` for each regime of
+        `xrops.mask.challenge_regimes` that has a point, and for `all`.
+    """
+    from xrops.mask import challenge_regimes
+    from xrops.metrics import regime_scores
+
+    places = ("lat", "lon")
+    fields = [
+        on_track(field, track, coords=places) for field in (distance_km, variance)
+    ]
+    found = regime_scores(
+        on_track(maps, track), track["ssh"], challenge_regimes(*fields)
+    )
+    return {
+        f"{regime}.{name}": float(found[name].sel(regime=regime))
+        for regime in found["regime"].values
+        if found["count"].sel(regime=regime) > 0
+        for name in ("mu", "mu_rms", "rmse", "count")
     }

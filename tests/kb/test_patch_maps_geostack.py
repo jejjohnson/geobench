@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import copy
 from itertools import groupby
+from pathlib import Path
 
 import numpy as np
 import pytest
 import xarray as xr
+import yaml
 
 
 pytest.importorskip("sesmax_experiment.mapping", reason="needs sesmax")
@@ -38,6 +40,7 @@ def _double():
         yield
 
 
+REPOSITORY = Path(__file__).resolve().parents[2]
 FADE = Fade((10.0, 15.0))
 OI = {
     "level": {"sla": 1},
@@ -398,6 +401,45 @@ def test_a_run_that_stops_after_two_patches_makes_only_the_rest(ocean, monkeypat
     # and nothing at all a third time
     monkeypatch.setattr(script, "map_patch", None)
     ocean.make(settings, "oi")
+
+
+def test_the_example_of_the_docs_runs(ocean, monkeypatch):
+    script = ocean.script
+    page = (REPOSITORY / "docs" / "design" / "patched_maps.md").read_text()
+    settings = yaml.safe_load(page.split("```yaml")[1].split("```")[0])
+    ocean.fly(settings["box"]["lon"], settings["box"]["lat"], 1500)
+    # --- the files that it names ---
+    monkeypatch.setattr(script, "REPOSITORY", ocean.folder)
+    settings["record"] = "."
+    lat, lon = np.arange(0.0, 30.0, 0.5), np.arange(170.0, 195.0, 0.5)
+    whole = xr.DataArray(
+        np.ones((lat.size, lon.size)), {"lat": lat, "lon": lon}, ("lat", "lon")
+    )
+    fields = {
+        "distance": 1000.0 * whole,
+        "variance": xr.where(lat[:, None] > 15.0, 0.05, 0.001) * whole,
+        "wide": 0.0 * whole,
+    }
+    for name, field in fields.items():
+        field.to_netcdf(ocean.folder / f"{name}.nc")
+    days = np.array(settings["days"], "M8[ns]")
+    ice = (80.0 * (whole["lat"] > 19.0) * whole).expand_dims(time=days)
+    ice.rename("ice_conc").assign_attrs(units="%").to_netcdf(ocean.folder / "ice.nc")
+
+    monkeypatch.setattr(script, "anomaly_maps", ocean.true_maps)
+    made = ocean.make(settings, "classes")
+    notes = script._patch_notes(ocean.folder / "classes")
+    assert {note["class"] for note in notes} == {"equator", "strong", "quiet"}
+    # both methods saw the same sea, so what is left is the fallback
+    truth = ocean.true_maps(settings, {}, settings["days"])
+    np.testing.assert_allclose(made["mapped"], truth, atol=1e-6)
+    np.testing.assert_array_equal(made["sla"].sel(lat=20.0), 0.0)
+    np.testing.assert_allclose(
+        made["sla"].sel(lat=5.0), 0.5 * made["mapped"].sel(lat=5.0), atol=1e-6
+    )
+    np.testing.assert_allclose(
+        made["sla"].sel(lat=16.0), made["mapped"].sel(lat=16.0), atol=1e-6
+    )
 
 
 @pytest.mark.parametrize("key", ["classes", "fade"])
