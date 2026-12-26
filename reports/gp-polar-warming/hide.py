@@ -23,11 +23,11 @@ GROUPS = {
     "KOMPSAT-5": ["kompsat5"],
     "TerraSAR-X, TanDEM-X and PAZ": ["paz", "tsx", "tdx"],
 }
-WAYS = dict(
+WAYS = dict(  # one size after the other, so that its sums are made once
     small=("small", "small"),
+    small_prior=("small", "small_prior"),
     large=("large", "large"),
     large_prior=("large", "large_prior"),
-    small_prior=("small", "small_prior"),
     large_thin=("large", "thin"),
     north=("north", "north"),
     north_thin=("north", "thin"),
