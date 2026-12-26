@@ -26,14 +26,14 @@ So the ranges are too narrow for every way: they should hold 90 %. And within 50
 
 A rougher kernel (Matérn-3/2) has a higher score on all four subsets that we tried, by 38 to 88. Its settings are far outside of the data (8.3 times the spread of the profiles, 2,365 km, 23 years) and those fits stopped after 30 steps. We kept Matérn-5/2, which needs fewer places, and didn't test the other one on hidden instruments.
 
-Against the exact GP on 130 visits, the spread of the samples is 142 % of the exact one with 100 places and 100 % from 800 on. Shared waves stay at 72 % with 1,600.
+Against the exact GP on 130 visits, the spread of the samples is 142 % of the exact one with 100 places and 100 % from 800 on. Shared waves stay at 72 % with 1,600. With all visits the bound still grows from 72,619 with 2,000 places to 83,693 with 3,000, but the area of the best map stays the same (1.67 million km²).
 
 | File | What it is |
 |---|---|
 | `data/profiles.npz` | Place, day, instrument and temperature of 11,548 profiles, from `fetch_profiles.py` (World Ocean Database) |
 | `data/basin.csv`, `data/land.json` | The squares of the deep basin (ETOPO1), and the coast (Natural Earth) |
 | `fits/settings.json` | The settings: the median of eight exact fits on 160 random visits each, and four fits with a rougher kernel |
-| `fits/explain.json` | Each way against the exact GP on 130 visits |
+| `fits/explain.json` | Each way against the exact GP on 130 visits, and the best map of all visits with 500 to 3,000 places |
 | `fits/hidden.json`, `hidden.npz` | The hidden instruments, by method and by the distance to the nearest other visit |
 | `fits/region.json`, `region.npz` | The whole basin on 1 January 2008: samples, areas and times |
 | `html/<figure>.html` | One figure a file, that needs no network |

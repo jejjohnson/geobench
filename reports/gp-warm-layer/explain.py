@@ -2,6 +2,8 @@
 
 The judge is a set of 60 squares of the basin on 1 January 2008, at every depth. The variances are computed and not
 counted from draws; `core` compares the draws themselves, with the exact ones, in what we want to know.
+
+`growing` has no judge: all visits, more and more places, and what the bound and the best map of the basin make of it.
 """
 
 import json
@@ -13,6 +15,7 @@ from scipy.linalg import cholesky, solve_triangular
 
 
 DAY, VISITS, SQUARES, COUNTS, F, S = (365, 130, 60, (100, 200, 400, 800, 1600), 1024, 1000)
+MORE = (500, 1000, 2000, 3000)
 
 
 def main():
@@ -64,7 +67,29 @@ def main():
     return out
 
 
+def growing():
+    """All visits with M places: the bound, and the best map's area above 1 °C (million km²) and mean core (°C)."""
+    visits, theta = Visits(), settings()
+    z = visits.z
+    squares = np.loadtxt(HERE / "data/basin.csv", delimiter=",", skiprows=1)
+    white = solve_triangular(cholesky(ripples(theta, z), lower=True), visits.g.T, lower=True).T.ravel()
+    order = choose(theta, inputs(visits.place, z[::3]), max(MORE))
+    out = []
+    for M in MORE:
+        places = Places(theta, order[:M])
+        U = whitened(theta, places.features, visits.place, z).reshape(-1, M)
+        solved = Weights(gram(U), U.T @ white)
+        score = float(bound(theta, U, white, z, len(visits.g))[0])
+        del U
+        there = (inputs(np.c_[some, np.full(len(some), DAY)], z) for some in np.array_split(squares, 16))
+        best = np.concatenate([places.features(x) @ solved.mean for x in there]).reshape(-1, len(z))
+        warm = cores(visits.m + visits.s * best, z)[0]
+        out.append(dict(M=M, bound=score, area=float((warm > 1).sum() * 0.05**2), core=float(warm.mean())))
+        print(out[-1], flush=True)
+    return out
+
+
 if __name__ == "__main__":
-    out = main()
+    out = main() | {"growing": growing()}
     (HERE / "fits/explain.json").write_text(json.dumps(out, indent=1))
-    print({k: v for k, v in out.items() if k != "rows"})
+    print({k: v for k, v in out.items() if k not in ("rows", "growing")})
