@@ -1,0 +1,97 @@
+# The figures of the page on harmonics as inducing features: `pixi run dvc repro reports/gp-polar-warming/dvc.yaml`
+stages:
+  fit:
+    foreach: [small, large, small_prior, large_prior, thin, north, days]
+    do:
+      cmd: python fit.py ${item}
+      deps:
+        - data/warming.npz
+        - fit.py
+        - model.py
+      outs:
+        - fits/${item}.json
+  compare:
+    foreach: [line, north]
+    do:
+      cmd: python compare.py ${item}
+      deps:
+        - compare.py
+        - data/warming.npz
+        - model.py
+      outs:
+        - fits/compare_${item}.json
+  compare_day:
+    cmd: python compare.py day
+    deps:
+      - compare.py
+      - data/warming.npz
+      - model.py
+    outs:
+      - fits/compare_day.json
+      - fits/compare_day.npz
+  hide_others:
+    cmd: python hide.py others
+    deps:
+      - data/warming.npz
+      - fits/days.json
+      - fits/thin.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden_others.npz
+  hide_waves:
+    cmd: python hide.py waves
+    deps:
+      - data/warming.npz
+      - fits/large.json
+      - fits/large_prior.json
+      - fits/north.json
+      - fits/small.json
+      - fits/small_prior.json
+      - fits/thin.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden_waves.npz
+  hide:
+    cmd: python hide.py score
+    deps:
+      - data/warming.npz
+      - fits/hidden_others.npz
+      - fits/hidden_waves.npz
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+  pole:
+    cmd: python pole.py
+    deps:
+      - data/warming.npz
+      - fits/north.json
+      - fits/thin.json
+      - model.py
+      - pole.py
+    outs:
+      - fits/pole.json
+      - fits/pole.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/land.json
+      - data/warming.npz
+      - draw.py
+      - fits/compare_day.json
+      - fits/compare_day.npz
+      - fits/compare_line.json
+      - fits/hidden.json
+      - fits/north.json
+      - fits/pole.json
+      - fits/pole.npz
+      - model.py
+      - sphere.js
+    outs:
+      - html

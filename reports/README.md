@@ -39,6 +39,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-ice-windows/` | Tutorial 9.6 of the GP series: the height of the Arctic sea ice from one small GP per window of 200 km, how to put 293 windows together, and what one hidden satellite says about it |
 | `gp-dust-gaps/` | Tutorial 9.7 of the GP series: the Saharan dust cloud of June 2020 from inducing places and a few neighbours, strips as wide as the gap between two passes hidden and predicted, and the exact kernel on a small patch |
 | `gp-river-plume/` | Tutorial 10.1 of the GP series: how noisy one reading of the salinity off the mouth of the Amazon is, from inducing places whose blind spots count as noise (FITC) or as a fine (VFE), in eight weeks of 2024, and against passes that cross |
+| `gp-polar-warming/` | Tutorial 10.5 of the GP series: how warm the North Pole got 31 km up when the polar vortex broke in January 2021, from 141,083 profiles summed up by spherical harmonics and waves in time, and by a basis that lives in a cap |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
