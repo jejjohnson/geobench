@@ -59,6 +59,16 @@
     "rmse": 0.04502102049678476,
     "git_commit": "c82acec5d743e71ac40151f670621f893b8becbc-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
   },
+  "qg_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.46477916935218627,
+    "sigma": 0.2108549767009239,
+    "wavelength": 125.80904198706737,
+    "rmse": 0.047895588207043094,
+    "git_commit": "c82acec5d743e71ac40151f670621f893b8becbc-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
   "qg_improved": {
     "task": "reanalysis",
     "lead_days": null,
