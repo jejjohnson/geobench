@@ -1,0 +1,122 @@
+# The figures of the page on FITC and VFE: `pixi run dvc repro reports/gp-river-plume/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+vars:
+  - run: uvx --python 3.13 --with-requirements needs.txt python
+stages:
+  crossings:
+    cmd: ${run} crossings.py
+    deps:
+      - crossings.py
+      - data/salinity.npz
+      - model.py
+      - needs.txt
+    outs:
+      - fits/crossings.json
+  settings:
+    cmd: ${run} settings.py
+    deps:
+      - data/salinity.npz
+      - model.py
+      - needs.txt
+      - settings.py
+      - work.py
+    outs:
+      - fits/settings.json
+  windows:
+    cmd: ${run} windows.py
+    deps:
+      - data/salinity.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - windows.py
+      - work.py
+    outs:
+      - fits/windows.json
+  places:
+    cmd: ${run} places.py
+    deps:
+      - data/salinity.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - places.py
+      - work.py
+    outs:
+      - fits/places.json
+  move:
+    cmd: ${run} move.py
+    deps:
+      - data/salinity.npz
+      - fits/settings.json
+      - model.py
+      - move.py
+      - needs.txt
+      - places.py
+      - work.py
+    outs:
+      - fits/move.json
+  maps:
+    cmd: ${run} maps.py
+    deps:
+      - data/salinity.npz
+      - fits/move.json
+      - fits/places.json
+      - fits/settings.json
+      - maps.py
+      - model.py
+      - needs.txt
+      - places.py
+      - work.py
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  hide:
+    cmd: ${run} hide.py
+    deps:
+      - data/salinity.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+      - places.py
+      - windows.py
+      - work.py
+    outs:
+      - fits/hidden.json
+  season:
+    cmd: ${run} season.py
+    deps:
+      - crossings.py
+      - data/salinity.npz
+      - fetch_salinity.py
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - places.py
+      - season.py
+      - work.py
+    outs:
+      - fits/season.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/salinity.npz
+      - draw.py
+      - fits/crossings.json
+      - fits/maps.json
+      - fits/maps.npz
+      - fits/move.json
+      - fits/places.json
+      - fits/settings.json
+      - fits/windows.json
+      - river.js
+    outs:
+      - html

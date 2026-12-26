@@ -22,6 +22,7 @@ stages:
   hide:
     cmd: python hide.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/prediction.py
       - data/profiles.npz
       - fits/settings.json
       - hide.py
