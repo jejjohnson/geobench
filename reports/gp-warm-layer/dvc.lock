@@ -1,0 +1,187 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fit.py
+      hash: md5
+      md5: eeab2067f08ab14eff25b483b98d4767
+      size: 1575
+    - path: model.py
+      hash: md5
+      md5: 10336ebda96dd602a79f83dbd076a886
+      size: 9064
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+  region:
+    cmd: python region.py
+    deps:
+    - path: data/basin.csv
+      hash: md5
+      md5: d1b9d8eca4142a4a90943febb66d25d4
+      size: 14587
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: 09e50f53c598f51f24a3a00fe524b602
+      size: 6559
+    - path: model.py
+      hash: md5
+      md5: 10336ebda96dd602a79f83dbd076a886
+      size: 9064
+    - path: region.py
+      hash: md5
+      md5: a0bb7967e9bce405f011eeda0511af15
+      size: 3604
+    outs:
+    - path: fits/region.json
+      hash: md5
+      md5: 64e809d69b7ed588a92a4d069e1096d1
+      size: 48904
+    - path: fits/region.npz
+      hash: md5
+      md5: a1085d13ad968282f395dfdc780c92e4
+      size: 141390
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: data/basin.csv
+      hash: md5
+      md5: d1b9d8eca4142a4a90943febb66d25d4
+      size: 14587
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: explain.py
+      hash: md5
+      md5: 6fe986f85b2ce5b230abcf60d3882995
+      size: 3642
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: 09e50f53c598f51f24a3a00fe524b602
+      size: 6559
+    - path: model.py
+      hash: md5
+      md5: 10336ebda96dd602a79f83dbd076a886
+      size: 9064
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: a902cb75b05c53f89fb071b626782c22
+      size: 1751
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: 09e50f53c598f51f24a3a00fe524b602
+      size: 6559
+    - path: model.py
+      hash: md5
+      md5: 10336ebda96dd602a79f83dbd076a886
+      size: 9064
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: f101d2c1e04a00489831e1a494e67788
+      size: 17925
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 46fa91e4eff225dc66d3eb096e7d50f3
+      size: 101057
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: f21dd0afd95568f498e23dff53c4df72
+      size: 31527
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: draw.py
+      hash: md5
+      md5: 6b936392354e606da7dce8b8dc245177
+      size: 5582
+    - path: fits/explain.json
+      hash: md5
+      md5: a902cb75b05c53f89fb071b626782c22
+      size: 1751
+    - path: fits/hidden.json
+      hash: md5
+      md5: f101d2c1e04a00489831e1a494e67788
+      size: 17925
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 46fa91e4eff225dc66d3eb096e7d50f3
+      size: 101057
+    - path: fits/region.json
+      hash: md5
+      md5: 64e809d69b7ed588a92a4d069e1096d1
+      size: 48904
+    - path: fits/region.npz
+      hash: md5
+      md5: a1085d13ad968282f395dfdc780c92e4
+      size: 141390
+    - path: model.py
+      hash: md5
+      md5: 10336ebda96dd602a79f83dbd076a886
+      size: 9064
+    - path: warm.js
+      hash: md5
+      md5: fd485f4e8dd59a1b9bb425130be86cbe
+      size: 21874
+    outs:
+    - path: html
+      hash: md5
+      md5: c558cc2832ef8ea751ab0e6c1b3978c1.dir
+      size: 1900718
+      nfiles: 8

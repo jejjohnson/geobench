@@ -1,0 +1,63 @@
+# The figures of the page on decoupled samples: `pixi run dvc repro reports/gp-warm-layer/dvc.yaml`
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/profiles.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  explain:
+    cmd: python explain.py
+    deps:
+      - data/basin.csv
+      - data/profiles.npz
+      - explain.py
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/explain.json
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/profiles.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+      - fits/hidden.npz
+  region:
+    cmd: python region.py
+    deps:
+      - data/basin.csv
+      - data/profiles.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - region.py
+    outs:
+      - fits/region.json
+      - fits/region.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/profiles.npz
+      - draw.py
+      - fits/explain.json
+      - fits/hidden.json
+      - fits/hidden.npz
+      - fits/region.json
+      - fits/region.npz
+      - model.py
+      - warm.js
+    outs:
+      - html
