@@ -17,7 +17,16 @@ from matplotlib.colors import LogNorm, to_hex
 from scipy import stats
 
 from geobench.figures import standard
-from geobench.figures.standard import maps, profiles, scores, series, spectra, style
+from geobench.figures.standard import (
+    extremes,
+    maps,
+    profiles,
+    ridges,
+    scores,
+    series,
+    spectra,
+    style,
+)
 from geobench.scores import calibration
 
 
@@ -101,7 +110,9 @@ def test_every_kind_of_data_has_its_defaults_and_each_is_a_documented_function()
     }
     names = {name for plots in standard.DEFAULTS.values() for name in plots}
     assert len(names) == 21
-    for plots in standard.DEFAULTS.values():
+    extras = {name for plots in standard.EXTRAS.values() for name in plots}
+    assert not names & extras
+    for plots in [*standard.DEFAULTS.values(), *standard.EXTRAS.values()]:
         for functions in plots.values():
             assert all(inspect.getdoc(function) for function in functions)
 
@@ -507,4 +518,269 @@ def test_the_largest_sources_make_up_their_share():
     assert scores.exceedance(ax, sizes, "Emission rate [kg/h]") == pytest.approx(0.6)
     np.testing.assert_allclose(ax.lines[0].get_ydata()[[0, -1]], [0.2, 1])
     assert "60%" in _texts(ax)
+    _draw(figure)
+
+
+# --- ridge plots ---
+
+
+def test_ridges_share_one_scale_and_mark_the_median():
+    normal = stats.norm.ppf((np.arange(4000) + 0.5) / 4000)
+    groups = {"narrow": np.r_[normal, np.nan], "wide": 5 + 2 * normal}
+    figure, ax = style.new_figure()
+    ridges.ridges(ax, groups, "Height [m]", notes={"wide": "far"})
+    outlines = [line for line in ax.lines if line.get_color() == style.INK]
+    heights = [np.nanmax(o.get_ydata()) + row for row, o in enumerate(outlines)]
+    assert heights[0] == pytest.approx(1.8)
+    # deviations 1 and 2, both widened by the median of the two widths of Scott's rule
+    width = 1.5 * 4000**-0.2
+    lower = np.sqrt((1 + width**2) / (4 + width**2))
+    assert heights[1] == pytest.approx(1.8 * lower, rel=1e-3)
+    medians = [line.get_xdata()[0] for line in ax.lines if line.get_color() == "white"]
+    expected = [np.nanmedian(values) for values in groups.values()]
+    np.testing.assert_allclose(medians, expected, atol=1e-9)
+    # the first group is on top, and nothing is drawn beyond a group's own values
+    assert [text.get_text() for text in ax.get_yticklabels()] == list(groups)
+    x, y = outlines[0].get_data()
+    assert np.isnan(y[x > np.nanmax(groups["narrow"])]).all()
+    assert "far" in _texts(ax)
+    _draw(figure)
+
+
+def test_ridges_draw_what_they_are_compared_with_on_the_same_scale():
+    rng = np.random.default_rng(0)
+    now = {"Jan": rng.normal(0, 2, 3000), "Jul": rng.normal(9, 2, 3000)}
+    before = {name: values / 2 for name, values in now.items()}
+    figure, ax = style.new_figure()
+    ridges.ridges(ax, now, "Temperature [°C]", behind=before, colours=["red", "blue"])
+    dashed = [line for line in ax.lines if line.get_linestyle() == "--"]
+    assert len(dashed) == 2
+    # the tallest curve, now a dashed one, still stands 1.8 rows high
+    assert max(
+        np.nanmax(line.get_ydata()) + row for row, line in enumerate(dashed)
+    ) == pytest.approx(1.8)
+    ridges.add_reference(ax, 3.0, "limit")
+    assert "limit" in _texts(ax)
+    _draw(figure)
+
+
+def test_stacked_curves_stand_on_their_own_rows():
+    x = np.linspace(0, 1, 50)
+    curves = np.array([np.sin(6 * x), 0.5 * np.sin(6 * x)])
+    figure, ax = style.new_figure()
+    ridges.stacked_curves(
+        ax, x, curves, ["north", "south"], "Longitude", height=0.5, below="blue"
+    )
+    for row, (line, curve) in enumerate(zip(ax.lines, curves, strict=True)):
+        np.testing.assert_allclose(line.get_ydata(), 4 * curve - row)
+    # the trough of the last row is on the plot
+    assert ax.get_ylim()[0] < ax.lines[1].get_ydata().min()
+    _draw(figure)
+
+
+@pytest.mark.parametrize("kind", [list, tuple, np.array])
+def test_each_ridge_takes_its_own_colour(kind):
+    groups = {name: np.arange(50.0) for name in "abc"}
+    shades = [(1.0, 0.0, 0.0, 1.0), (0.0, 1.0, 0.0, 1.0), (0.0, 0.0, 1.0, 1.0)]
+    _, ax = style.new_figure()
+    ridges.ridges(ax, groups, "Height [m]", colours=kind(shades))
+    # white, colour and middle half of each row
+    found = [tuple(ax.collections[3 * row + 1].get_facecolor()[0]) for row in range(3)]
+    assert found == [(*shade[:3], 0.45) for shade in shades]
+
+
+def test_a_group_without_a_spread_is_named():
+    groups = {"July": np.zeros(30), "August": np.arange(30.0)}
+    _, ax = style.new_figure()
+    with pytest.raises(ValueError, match="July"):
+        ridges.ridges(ax, groups, "Rain [mm]")
+
+
+# --- extremes ---
+
+YEARS = np.arange(1920.0, 2020.0)
+MAXIMA = 38 + np.random.default_rng(0).gumbel(size=100)
+PERIODS = np.geomspace(1.05, 500, 60)
+
+
+def _estimate(best, half=0.5):
+    return extremes.Estimate(best, best - half, best + half)
+
+
+def test_each_year_gives_its_largest_reading():
+    values = np.random.default_rng(0).normal(size=400)
+    values[[3, 390]] = 9.0, 8.0
+    values[100] = np.nan
+    figure, ax = style.new_figure()
+    extremes.yearly_maxima(ax, DAYS, values, "Temperature [°C]")
+    np.testing.assert_array_equal(ax.lines[1].get_xdata(), DAYS[[3, 390]])
+    # a year with no reading has no largest one
+    empty = np.where(np.arange(400) < 366, np.nan, values)
+    extremes.yearly_maxima(ax, DAYS, empty, "Temperature [°C]")
+    np.testing.assert_array_equal(ax.lines[3].get_xdata(), DAYS[[390]])
+    # 2013 has 34 days here, too few for the fit
+    extremes.yearly_maxima(ax, DAYS, values, "Temperature [°C]", days_at_least=350)
+    np.testing.assert_array_equal(ax.lines[5].get_xdata(), DAYS[[3]])
+    _draw(figure)
+
+
+def test_one_reading_of_a_spell_counts():
+    values = np.zeros(400)
+    values[[10, 11, 12, 50]] = 5, 7, 6, 8
+    figure, ax = style.new_figure()
+    peaks = np.array([11, 50])
+    extremes.peaks_over_threshold(ax, DAYS, values, peaks, 4.0, "Temperature [°C]")
+    _, _, others, counted = ax.lines
+    np.testing.assert_array_equal(others.get_xdata(), DAYS[[10, 12]])
+    np.testing.assert_array_equal(counted.get_ydata(), [7, 8])
+    _draw(figure)
+
+
+def test_a_threshold_is_marked_in_both_panels():
+    figure, axes = style.new_figure(2, 1, sharex=True)
+    thresholds = np.linspace(30, 38, 9)
+    mean, shape = _estimate(np.linspace(2, 1, 9)), _estimate(np.full(9, -0.3), 0.1)
+    extremes.threshold_choice(axes, thresholds, mean, shape, 36.0, "°C")
+    assert [ax.lines[1].get_xdata()[0] for ax in axes] == [36.0, 36.0]
+    np.testing.assert_allclose(axes[1].lines[0].get_ydata(), -0.3)
+    _draw(figure)
+
+
+def test_the_fit_check_puts_the_maxima_in_order():
+    figure, axes = style.new_figure(1, 2)
+    quantiles = 38 + stats.gumbel_r.ppf((np.arange(100) + 0.5) / 100)
+    grid = np.linspace(35, 45, 50)
+    density = grid, stats.gumbel_r.pdf(grid, 38)
+    chance = quantiles - 1, quantiles + 1
+    extremes.fit_check(axes, MAXIMA, density, quantiles, chance, "Heat [°C]")
+    np.testing.assert_array_equal(axes[1].lines[1].get_ydata(), np.sort(MAXIMA))
+    _draw(figure)
+
+
+def test_the_largest_maximum_stands_at_the_length_of_the_record():
+    figure, ax = style.new_figure()
+    levels = {"Gumbel": 38 + np.log(PERIODS), "Heavy": 38 + PERIODS**0.3}
+    # years without a reading do not make the record longer
+    gappy = np.r_[MAXIMA, np.full(20, np.nan)]
+    extremes.tail_types(ax, gappy, PERIODS, levels, "Heat [°C]")
+    x, y = ax.lines[2].get_data()
+    # n maxima: the largest is passed about once in n + 1 years
+    assert (x[0], y[0]) == (101, MAXIMA.max())
+    assert "longer than the record" in _texts(ax)
+    _draw(figure)
+
+
+def test_the_share_with_an_upper_limit_is_that_below_zero():
+    figure, ax = style.new_figure()
+    shapes = np.r_[np.linspace(-0.3, -0.1, 75), np.linspace(0.1, 0.2, 25)]
+    assert extremes.shape_of_tail(ax, shapes) == pytest.approx(0.75)
+    assert "Has an upper limit\n75%" in _texts(ax)
+    assert "Has none\n25%" in _texts(ax)
+    _draw(figure)
+
+
+def test_the_maxima_lie_over_the_bands_of_the_law():
+    figure, ax = style.new_figure()
+    warming, grid = np.linspace(-0.5, 0.8, 100), np.linspace(-0.5, 0.8, 20)
+    bands = {0.9: (37 + grid, 41 + grid), 0.5: (38 + grid, 40 + grid)}
+    names = "Global temperature [°C]", "Hottest day [°C]"
+    extremes.maxima_against_driver(ax, warming, MAXIMA, grid, 39 + grid, bands, names)
+    tops = [band.get_paths()[0].vertices[:, 1].max() for band in ax.collections]
+    np.testing.assert_allclose(tops, [41.8, 40.8])
+    assert "90% of years" in _texts(ax)
+    _draw(figure)
+
+
+def test_two_climates_are_blue_then_red():
+    figure, ax = style.new_figure()
+    level = 38 + np.log(PERIODS)
+    climates = {"1920": _estimate(level), "2019": _estimate(level + 3)}
+    record = YEARS, MAXIMA, np.full(100, 5.0)
+    extremes.return_levels_by_climate(ax, PERIODS, climates, record, "Heat [°C]")
+    assert [line.get_color() for line in ax.lines] == [style.BLUE, style.RED]
+    assert [text.get_text() for text in ax.get_xticklabels()][-1] == "500"
+    _draw(figure)
+
+
+def test_a_fixed_level_is_flat_and_a_moving_one_moves():
+    figure, ax = style.new_figure()
+    moving, fixed = _estimate(np.linspace(38, 42, 100)), _estimate(40.0)
+    extremes.moving_return_level(ax, YEARS, MAXIMA, moving, fixed, "Heat [°C]")
+    flat, rising, _ = ax.lines
+    np.testing.assert_array_equal(flat.get_ydata(), 40)
+    np.testing.assert_array_equal(rising.get_ydata(), moving.best)
+    _draw(figure)
+
+
+def test_an_event_that_never_came_is_piled_at_the_edge():
+    figure, ax = style.new_figure()
+    # half and more of the first fits say never
+    then = np.r_[np.full(60, np.inf), np.full(40, 300.0)]
+    extremes.changed_period(ax, {"1920": then, "2024": np.full(100, 1.44)})
+    text = _texts(ax)
+    assert "1920: once in 10 000 or more years (300 to 10 000 or more)" in text
+    assert "2024: once in 1.4 years" in text
+    first = [bar.get_height() for bar in ax.containers[0]]
+    assert first[-1] == pytest.approx(60)
+    assert sum(first) == pytest.approx(100)
+    _draw(figure)
+    with pytest.raises(ValueError, match="NaN"):
+        extremes.changed_period(ax, {"1920": then, "2024": np.array([np.nan])})
+
+
+def test_the_pile_is_labelled_where_it_stands():
+    figure, ax = style.new_figure()
+    draws = np.full(100, 40.0)
+    extremes.changed_period(ax, {"1920": draws, "2024": draws}, never=5000)
+    labels = [text.get_text() for text in ax.get_xticklabels()]
+    assert labels == ["1", "10", "100", "1 000", "5 000\nor more"]
+    assert ax.get_xticks()[-1] == 5000
+    _draw(figure)
+
+
+def test_events_at_a_steady_rate_stay_at_zero():
+    figure, ax = style.new_figure()
+    times = np.linspace(1920, 2020, 101)
+    chance = np.full(101, -9.0), np.full(101, 9.0)
+    extremes.events_against_rate(ax, times[1:], times, chance, "Hot spells")
+    np.testing.assert_allclose(ax.lines[1].get_ydata(), 0, atol=1e-9)
+    late = np.linspace(2010, 2020, 50)
+    extremes.events_against_rate(ax, late, times, chance, "Hot spells")
+    # none of the 50 has come by 2009, when a steady rate gives 44.5
+    assert ax.lines[3].get_ydata()[89] == pytest.approx(-44.5)
+    _draw(figure)
+
+
+def test_station_maps_start_at_zero_and_show_every_station():
+    figure, axes = style.new_figure(2, 1, height=7)
+    places = np.array([-3.0, 0.0, 2.0]), np.array([40.0, 41.0, 39.0])
+    levels, widths = np.array([50.0, 90.0, 200.0]), np.array([10.0, 20.0, 70.0])
+    names = "Once in 50 years [mm]", "Width [mm]"
+    ring = np.array([[-5.0, 38], [3, 38], [3, 43], [-5, 43]])
+    box = -9.0, 4.0, 36.0, 44.0
+    extremes.station_levels(axes, places, levels, widths, names, box, [ring])
+    for ax, values in zip(axes, (levels, widths), strict=True):
+        (points,) = ax.collections
+        np.testing.assert_array_equal(points.get_array(), values)
+        assert points.norm.vmin == 0
+        # land would hide a station drawn under it
+        assert points.get_zorder() > ax.patches[0].get_zorder()
+    _draw(figure)
+    _, axes = style.new_figure(2, 1)
+    gap = np.array([50.0, np.nan, 200.0])
+    extremes.station_levels(axes, places, gap, widths, names, box)
+    assert axes[0].collections[0].norm.vmax == pytest.approx(195.5)
+    with pytest.raises(ValueError, match="below zero"):
+        extremes.station_levels(axes, places, -levels, widths, names, box)
+
+
+def test_stations_are_sorted_over_the_spread_of_noise():
+    figure, ax = style.new_figure()
+    best = np.array([3.0, 1.0, np.nan, 2.0])
+    extremes.sorted_stations(ax, _estimate(best), np.full(4, 0.1), "Shape ξ")
+    np.testing.assert_array_equal(ax.lines[0].get_ydata(), [1, 2, 3])
+    starts = [segment[0, 1] for segment in ax.collections[0].get_segments()]
+    np.testing.assert_allclose(starts, [0.5, 1.5, 2.5])
+    band = ax.patches[0].get_extents().transformed(ax.transData.inverted())
+    assert (band.y0, band.y1) == pytest.approx((2 - 0.16449, 2 + 0.16449), abs=1e-4)
     _draw(figure)

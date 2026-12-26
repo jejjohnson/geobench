@@ -1,14 +1,24 @@
-"""The standard plots of the bench: the default ones for each kind of data, as functions
-that take arrays and an axis, and share one style.
+"""The standard plots of the bench: the default ones for each kind of data, and more for
+extremes and for many groups in order, as functions that take arrays and an axis, and
+share one style.
 
-`DEFAULTS` says which plots a report on each kind of data starts from.
+`DEFAULTS` says which plots a report on each kind of data starts from, and `EXTRAS`
+which ones it adds when it asks their question.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
 
-from geobench.figures.standard import maps, profiles, scores, series, spectra
+from geobench.figures.standard import (
+    extremes,
+    maps,
+    profiles,
+    ridges,
+    scores,
+    series,
+    spectra,
+)
 
 
 # The functions of each default plot, by kind of data and by the name of its question.
@@ -48,5 +58,28 @@ DEFAULTS: dict[str, dict[str, tuple[Callable, ...]]] = {
         "exceedance": (scores.exceedance,),
         "roc": (scores.roc_and_precision,),
         "density-scatter": (scores.density_scatter,),
+    },
+}
+
+# The functions of the other plots, by what the report asks about.
+EXTRAS: dict[str, dict[str, tuple[Callable, ...]]] = {
+    "groups in order": {
+        "ridges": (ridges.ridges, ridges.add_reference),
+        "stacked-curves": (ridges.stacked_curves,),
+    },
+    "extremes": {
+        "yearly-maxima": (extremes.yearly_maxima,),
+        "peaks-over-threshold": (extremes.peaks_over_threshold,),
+        "threshold-choice": (extremes.threshold_choice,),
+        "fit-check": (extremes.fit_check,),
+        "tail-types": (extremes.tail_types,),
+        "shape-of-tail": (extremes.shape_of_tail,),
+        "maxima-against-driver": (extremes.maxima_against_driver,),
+        "two-climates": (extremes.return_levels_by_climate,),
+        "moving-level": (extremes.moving_return_level,),
+        "changed-period": (extremes.changed_period,),
+        "events-against-rate": (extremes.events_against_rate,),
+        "station-levels": (extremes.station_levels,),
+        "sorted-stations": (extremes.sorted_stations,),
     },
 }

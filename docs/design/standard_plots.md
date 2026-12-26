@@ -38,6 +38,40 @@ A report may add others. It should not leave one of these out without saying why
 The same table is in the code as `geobench.figures.standard.DEFAULTS`.
 The Taylor diagram is left out on purpose: it packs three scores into one point, and says nothing about where or at what scale a method fails.
 
+## More plots, for when a report asks their question
+
+These are not defaults: a report adds one when it asks its question. The code lists them as `EXTRAS`.
+
+**Ridge plots** stack one curve for each group, so that a shift shows as a slope down the page.
+They suit four to about forty groups with an order, such as decades, seasons, months, lead times or latitudes. For two or three groups, draw the curves over one another.
+
+| Question | Plot | Function |
+| --- | --- | --- |
+| How does the whole distribution shift from group to group? | ridges, with an earlier period or the stated errors as dashed outlines | `ridges.ridges`, `ridges.add_reference` |
+| How does a curve change from row to row? | stacked curves: spectra by latitude, sections by week | `ridges.stacked_curves` |
+
+All ridges share one smoothing width and one height scale. The middle half is darker, the white line is the median, and a curve stops at its lowest and highest value. The axis leaves out the outermost 1 in 5000 of all values, so a record belongs in a plot of extremes.
+
+**Extremes** lie at the edge of the record or beyond it. Read the plots in this order:
+
+| Question | Plot | Function |
+| --- | --- | --- |
+| Which readings count? | yearly maxima over every reading | `extremes.yearly_maxima` |
+| Is this one event or five? | peaks over a threshold, one for each spell | `extremes.peaks_over_threshold` |
+| Where does the tail begin? | mean excess and shape against the threshold | `extremes.threshold_choice` |
+| Does the law fit? | density over the histogram, and quantiles with their range of chance | `extremes.fit_check` |
+| How much does the kind of tail matter? | three laws that part beyond the record | `extremes.tail_types` |
+| Is there an upper limit? | the draws of the shape ξ on both sides of zero | `extremes.shape_of_tail` |
+| Do the extremes follow the warming? | maxima against what drives them | `extremes.maxima_against_driver` |
+| How rare is it now, and how rare was it? | return levels in two climates | `extremes.return_levels_by_climate` |
+| Is the design level out of date? | a return level that moves, beside a fixed one | `extremes.moving_return_level` |
+| How much more often does it happen? | return periods then and now, over all the fits | `extremes.changed_period` |
+| Do the events come at a steady rate? | events so far against a steady rate | `extremes.events_against_rate` |
+| Where are they worst, and where are we sure? | return level at each station, and the width of its interval | `extremes.station_levels` |
+| Do the stations differ, or is it noise? | estimates in order, over the spread of noise | `extremes.sorted_stations` |
+
+These functions draw. The laws are fitted before, for example with `gev_cost` and `maximum_likelihood` of `geobench.kb.backends.numpy.extremes`, whose `runs_declustering` finds the peak of each spell. An interval is given as `extremes.Estimate(best, low, high)`.
+
 ## The rules they share
 
 - A variable always looks the same. Its colours, its unit and its kind of scale are set once, in `style.VARIABLES`.
