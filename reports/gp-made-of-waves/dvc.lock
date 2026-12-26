@@ -1,0 +1,287 @@
+schema: '2.0'
+stages:
+  fit@hours:
+    cmd: python fit.py hours
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/hours.json
+      hash: md5
+      md5: a6d4962325f948d4abd3443e21f04c9b
+      size: 221
+  compare:
+    cmd: python compare.py
+    deps:
+    - path: compare.py
+      hash: md5
+      md5: f8fdde6e05a36ef07463e263bc7a78a8
+      size: 4968
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/compare.json
+      hash: md5
+      md5: 44c933a3e4757e8620cda53c5ff48101
+      size: 13132
+  fit@fixed_small:
+    cmd: python fit.py fixed_small
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/fixed_small.json
+      hash: md5
+      md5: 5d98ee7c7836cb59752971e2780aa6d2
+      size: 251
+  fit@fixed_large:
+    cmd: python fit.py fixed_large
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/fixed_large.json
+      hash: md5
+      md5: 1150abe15b86936b683665db0fed1eae
+      size: 249
+  fit@random:
+    cmd: python fit.py random
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/random.json
+      hash: md5
+      md5: 8d7b65eb9771e7fb459e65dbc5dac71a
+      size: 233
+  fit@exact:
+    cmd: python fit.py exact
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/exact.json
+      hash: md5
+      md5: dbd0055ddef0e28d02ce5d33c695a781
+      size: 235
+  week:
+    cmd: python week.py
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: fits/fixed_large.json
+      hash: md5
+      md5: 1150abe15b86936b683665db0fed1eae
+      size: 249
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    - path: week.py
+      hash: md5
+      md5: 5a4946e5987c59f37f4c0406dbaf8bf9
+      size: 1413
+    outs:
+    - path: fits/week.npz
+      hash: md5
+      md5: c9b57852d98775a6e99031fceae9698b
+      size: 487853
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: fits/exact.json
+      hash: md5
+      md5: dbd0055ddef0e28d02ce5d33c695a781
+      size: 235
+    - path: fits/fixed_large.json
+      hash: md5
+      md5: 1150abe15b86936b683665db0fed1eae
+      size: 249
+    - path: fits/fixed_small.json
+      hash: md5
+      md5: 5d98ee7c7836cb59752971e2780aa6d2
+      size: 251
+    - path: fits/hours.json
+      hash: md5
+      md5: a6d4962325f948d4abd3443e21f04c9b
+      size: 221
+    - path: fits/random.json
+      hash: md5
+      md5: 8d7b65eb9771e7fb459e65dbc5dac71a
+      size: 233
+    - path: hide.py
+      hash: md5
+      md5: cef8267317055149d9972cd30ec9888a
+      size: 4543
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 8cd2ae99cc335e0586892d51cb3a50a8
+      size: 1194
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 3621cb5c3c69f7fb7f9dbee48615d918
+      size: 1302729
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/land.json
+      hash: md5
+      md5: d804aee5e11bed604b0803b864e20937
+      size: 11420
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: draw.py
+      hash: md5
+      md5: e86508ff52f4fa43cb9a6c77dd54b72d
+      size: 5826
+    - path: fits/compare.json
+      hash: md5
+      md5: 44c933a3e4757e8620cda53c5ff48101
+      size: 13132
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 3621cb5c3c69f7fb7f9dbee48615d918
+      size: 1302729
+    - path: fits/week.npz
+      hash: md5
+      md5: c9b57852d98775a6e99031fceae9698b
+      size: 487853
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    - path: waves.js
+      hash: md5
+      md5: 9ad57da1ac6347ff3e5132d20bf0ba0b
+      size: 25979
+    outs:
+    - path: html
+      hash: md5
+      md5: 5368d0135c5fcdcb447de9c8c931daf8.dir
+      size: 4030074
+      nfiles: 10
+  offsets:
+    cmd: python offsets.py
+    deps:
+    - path: data/pressure.npz
+      hash: md5
+      md5: 73cd77fa230d3f39e424947e1a7425ad
+      size: 133136
+    - path: fit.py
+      hash: md5
+      md5: 09574b30395dedead983a7a8aca561cf
+      size: 3056
+    - path: hide.py
+      hash: md5
+      md5: cef8267317055149d9972cd30ec9888a
+      size: 4543
+    - path: model.py
+      hash: md5
+      md5: bb832b73ffa3f2279e610e41b3f7482f
+      size: 10608
+    - path: offsets.py
+      hash: md5
+      md5: 07907d80fd985f002c56f42f5fdffde2
+      size: 3009
+    outs:
+    - path: fits/offsets.json
+      hash: md5
+      md5: 37748ecae07e381422f960a25433bef5
+      size: 374

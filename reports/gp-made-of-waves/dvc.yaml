@@ -1,0 +1,73 @@
+# The figures of the page on priors made of waves: `pixi run dvc repro reports/gp-made-of-waves/dvc.yaml`
+stages:
+  fit:
+    foreach: [fixed_small, fixed_large, random, exact, hours]
+    do:
+      cmd: python fit.py ${item}
+      deps:
+        - data/pressure.npz
+        - fit.py
+        - model.py
+      outs:
+        - fits/${item}.json
+  compare:
+    cmd: python compare.py
+    deps:
+      - compare.py
+      - data/pressure.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/compare.json
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/pressure.npz
+      - fit.py
+      - fits/exact.json
+      - fits/fixed_large.json
+      - fits/fixed_small.json
+      - fits/hours.json
+      - fits/random.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+      - fits/hidden.npz
+  offsets:
+    cmd: python offsets.py
+    deps:
+      - data/pressure.npz
+      - fit.py
+      - hide.py
+      - model.py
+      - offsets.py
+    outs:
+      - fits/offsets.json
+  week:
+    cmd: python week.py
+    deps:
+      - data/pressure.npz
+      - fit.py
+      - fits/fixed_large.json
+      - model.py
+      - week.py
+    outs:
+      - fits/week.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/land.json
+      - data/pressure.npz
+      - draw.py
+      - fits/compare.json
+      - fits/hidden.npz
+      - fits/week.npz
+      - model.py
+      - waves.js
+    outs:
+      - html
