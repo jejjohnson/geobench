@@ -1,0 +1,92 @@
+# The figures of the page on the zoo of likelihoods: `pixi run dvc repro reports/gp-red-tide/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+stages:
+  settings:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+      - data/bottles.npz
+      - model.py
+      - needs.txt
+      - settings.py
+      - softmax.py
+      - work.py
+    outs:
+      - fits/settings.json
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+      - data/bottles.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+      - softmax.py
+      - work.py
+    outs:
+      - fits/hidden.json
+      - fits/hidden.npz
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+      - data/bottles.npz
+      - data/places.npz
+      - fits/settings.json
+      - maps.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  salinity:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python salinity.py
+    deps:
+      - data/bottles.npz
+      - hide.py
+      - model.py
+      - needs.txt
+      - salinity.py
+      - work.py
+    outs:
+      - fits/salinity.json
+  casts:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python casts.py
+    deps:
+      - casts.py
+      - data/casts.npz
+      - model.py
+      - needs.txt
+    outs:
+      - fits/casts.json
+      - fits/casts.npz
+  storms:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python storms.py
+    deps:
+      - data/storms.npz
+      - model.py
+      - needs.txt
+      - storms.py
+    outs:
+      - fits/storms.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-two-coasts/graph.js
+      - data/bottles.npz
+      - data/land.json
+      - draw.py
+      - fits/casts.json
+      - fits/casts.npz
+      - fits/hidden.json
+      - fits/maps.json
+      - fits/maps.npz
+      - fits/salinity.json
+      - fits/settings.json
+      - fits/storms.json
+      - zoo.js
+    outs:
+      - html
