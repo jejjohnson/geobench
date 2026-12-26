@@ -1,0 +1,198 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      XLA_FLAGS="--xla_cpu_multi_thread_eigen=false 
+      intra_op_parallelism_threads=1" uv run --no-project --python 3.13 
+      --with-requirements needs.txt python fit.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 03dbcc341bc57bb9286ef1aeaeb0f775
+      size: 1579143
+    - path: fit.py
+      hash: md5
+      md5: 56081db7f8778105a7534f44d1704303
+      size: 2874
+    - path: model.py
+      hash: md5
+      md5: 71ec030cabea7199bde0d0f0dd93754d
+      size: 5646
+    - path: needs.txt
+      hash: md5
+      md5: 56d64625368b32b2fb97ecaf4dbd9852
+      size: 528
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: af01c8f2baad7c6a62f22e45521c383c
+      size: 3727
+  year:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      year.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 03dbcc341bc57bb9286ef1aeaeb0f775
+      size: 1579143
+    - path: fits/settings.json
+      hash: md5
+      md5: af01c8f2baad7c6a62f22e45521c383c
+      size: 3727
+    - path: hide.py
+      hash: md5
+      md5: 292e3f28fba35c3a53e85ce480b00701
+      size: 6687
+    - path: model.py
+      hash: md5
+      md5: 71ec030cabea7199bde0d0f0dd93754d
+      size: 5646
+    - path: needs.txt
+      hash: md5
+      md5: 56d64625368b32b2fb97ecaf4dbd9852
+      size: 528
+    - path: year.py
+      hash: md5
+      md5: 229d0c3b2bda6113a0c82df32bea18c3
+      size: 3118
+    outs:
+    - path: fits/timing.json
+      hash: md5
+      md5: bedc87bb0001884410dd5d4fc6a9f483
+      size: 85
+    - path: fits/warming.csv
+      hash: md5
+      md5: ba64758a896d05cdc800c8f9d7071c0c
+      size: 16462
+    - path: fits/year.npz
+      hash: md5
+      md5: af735060b5c83580324e24ca778818a5
+      size: 24541
+  hide:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      hide.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 03dbcc341bc57bb9286ef1aeaeb0f775
+      size: 1579143
+    - path: fits/settings.json
+      hash: md5
+      md5: af01c8f2baad7c6a62f22e45521c383c
+      size: 3727
+    - path: hide.py
+      hash: md5
+      md5: 292e3f28fba35c3a53e85ce480b00701
+      size: 6687
+    - path: model.py
+      hash: md5
+      md5: 71ec030cabea7199bde0d0f0dd93754d
+      size: 5646
+    - path: needs.txt
+      hash: md5
+      md5: 56d64625368b32b2fb97ecaf4dbd9852
+      size: 528
+    outs:
+    - path: fits/days.csv
+      hash: md5
+      md5: 2b2e3166e6e7f536315b3c736f917dc5
+      size: 28766
+    - path: fits/hidden.csv
+      hash: md5
+      md5: d6e99eed43703228b72fdf2dd4347021
+      size: 798
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 7f8b299c691699325fb51da43ade4e13
+      size: 653736
+  nats:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      nats.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 03dbcc341bc57bb9286ef1aeaeb0f775
+      size: 1579143
+    - path: fits/settings.json
+      hash: md5
+      md5: af01c8f2baad7c6a62f22e45521c383c
+      size: 3727
+    - path: model.py
+      hash: md5
+      md5: 71ec030cabea7199bde0d0f0dd93754d
+      size: 5646
+    - path: nats.py
+      hash: md5
+      md5: 12c8234204ddbe375baa7dbe6e173829
+      size: 3644
+    - path: needs.txt
+      hash: md5
+      md5: 56d64625368b32b2fb97ecaf4dbd9852
+      size: 528
+    outs:
+    - path: fits/nats.json
+      hash: md5
+      md5: f7c8035bc533c5a20a36b2bd0c6d7433
+      size: 1686
+  draw:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: buoy.js
+      hash: md5
+      md5: 29646454b4bd8d47a7d92e29201b1099
+      size: 17504
+    - path: data/buoy.csv
+      hash: md5
+      md5: 03dbcc341bc57bb9286ef1aeaeb0f775
+      size: 1579143
+    - path: draw.py
+      hash: md5
+      md5: 21f2a08ece7f12d97581f93027f7781c
+      size: 5016
+    - path: fits/hidden.csv
+      hash: md5
+      md5: d6e99eed43703228b72fdf2dd4347021
+      size: 798
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 7f8b299c691699325fb51da43ade4e13
+      size: 653736
+    - path: fits/nats.json
+      hash: md5
+      md5: f7c8035bc533c5a20a36b2bd0c6d7433
+      size: 1686
+    - path: fits/year.npz
+      hash: md5
+      md5: af735060b5c83580324e24ca778818a5
+      size: 24541
+    - path: model.py
+      hash: md5
+      md5: 71ec030cabea7199bde0d0f0dd93754d
+      size: 5646
+    - path: needs.txt
+      hash: md5
+      md5: 56d64625368b32b2fb97ecaf4dbd9852
+      size: 528
+    outs:
+    - path: html
+      hash: md5
+      md5: 0a4e972e812b6d519299655b28b15272.dir
+      size: 833470
+      nfiles: 9
