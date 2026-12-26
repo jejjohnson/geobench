@@ -31,9 +31,13 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-grid-holes/` | Tutorial 8.4 of the GP series: the spring bloom of 2021 in the Bay of Biscay with two thirds of the cells under clouds, solved through a mask over the full table of days and places, and clear days hidden under the clouds of other days |
 | `gp-ship-lane/` | Tutorial 8.5 of the GP series: a shipping lane in 138,770 noisy pixels of nitrogen dioxide, solved from a few hundred random rows of the covariance at a time, and raced against conjugate gradients |
 | `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
+| `gp-ozone-hole/` | Tutorial 9.1 of the GP series: the size of the ozone hole on one day from 4.9 million pixels, with a prior of 433 places or a grid instead of a table of 192 TB, and what the pixels are worth when an orbit shares its error |
 | `gp-baltic-mesh/` | Tutorial 9.2 of the GP series: the surface salinity of the Baltic Sea from 67,852 ship casts, on triangles that follow the coast, and whether the coast is worth it in 47 hidden circles |
 | `gp-ocean-oxygen/` | Tutorial 9.3 of the GP series: the water with almost no oxygen in the tropical Pacific, from 104,642 bottles that each listen to 30 others, and how much of the kernel is left |
+| `gp-made-of-waves/` | Tutorial 9.4 of the GP series: a stormy week of air pressure over the North Pacific from 453 ships and buoys, with a kernel made of random waves or the waves of a box, and whole barometers hidden to see what the missing waves cost |
 | `gp-buoy-day/` | Tutorial 9.5 of the GP series: a year of water temperature at a buoy in the Gulf of Mexico, split into the slow sea and the warming of each day by a state of 35 numbers, and half a year with only two looks a day |
+| `gp-ice-windows/` | Tutorial 9.6 of the GP series: the height of the Arctic sea ice from one small GP per window of 200 km, how to put 293 windows together, and what one hidden satellite says about it |
+| `gp-dust-gaps/` | Tutorial 9.7 of the GP series: the Saharan dust cloud of June 2020 from inducing places and a few neighbours, strips as wide as the gap between two passes hidden and predicted, and the exact kernel on a small patch |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
