@@ -75,6 +75,31 @@ def test_an_eddy_drifts_west_at_the_speed_of_a_long_rossby_wave():
     assert moved == pytest.approx(expected, rel=0.2)
 
 
+def test_a_deep_current_carries_an_eddy_at_its_speed():
+    from sesmax_ocean.qg import SeaLevelQGState
+
+    grid = flat_grid(BOX, START, 30.0)
+    y, x = np.meshgrid(grid.y, grid.x, indexing="ij")
+    eddy = 1e-4 * np.exp(-(x**2 + y**2) / 2 / 80.0**2)
+    model = sea_level_qg(
+        grid,
+        np.zeros((2, *eddy.shape)),
+        wave_speed=2.7,
+        beta=False,
+        substeps=6,
+        deep_current=[0.05, -0.02],
+    )
+    state = SeaLevelQGState(sea_level=eddy)
+    step = jax.jit(lambda state: model.step(state, DAY / 4))
+    for _ in range(40):
+        state = step(state)
+    after = np.asarray(state.sea_level)
+    moved = [np.sum(after * axis) / np.sum(after) for axis in (x, y)]
+    # U t, in km over 10 days, less a little where the edges hold the maps
+    expected = np.array([0.05, -0.02]) * 10 * DAY / 1e3
+    assert moved == pytest.approx(expected, rel=0.05)
+
+
 def _coast() -> xr.DataArray:
     """Land north of 40° N."""
     lat, lon = np.linspace(33.0, 43.0, 41), np.linspace(295.0, 305.0, 41)

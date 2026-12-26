@@ -3,6 +3,7 @@ sesmax and kernellib, which the `mapping` environment has."""
 
 from __future__ import annotations
 
+import importlib
 import importlib.util
 import json
 from pathlib import Path
@@ -276,10 +277,11 @@ def test_the_coast_of_an_experiment(script, tmp_path, monkeypatch):
     monkeypatch.setattr(script, "experiment", lambda _: settings)
     script.coast("test", "mean.nc", "land.nc")
     np.testing.assert_allclose(xr.load_dataarray(tmp_path / "mean.nc"), 0.1)
-    land = script._land({"land": "land.nc"}, {})
+    settings["land"] = "land.nc"
+    land = script._land(settings, {})
     assert land.sel(lat=31.0).values.tolist() == [False, False, False, True, True]
     # a run may leave the land out
-    assert script._land({"land": "land.nc"}, {"land": None}) is None
+    assert script._land(settings, {"land": None}) is None
 
 
 def test_a_map_without_land_is_scored_up_to_the_shore(script):
@@ -474,6 +476,51 @@ def test_no_map_knows_a_pass_that_its_task_leaves_out(
     if name == "scales" and not lead:
         settings["task"] = "reanalysis"
         assert np.max(np.abs(maps_with(0.5) - maps)) > 0.1
+
+
+@pytest.mark.parametrize(
+    ("name", "block", "module"),
+    [
+        ("one fit that the flow carries", "flow", "dynamic_maps"),
+        ("a fit a day that the flow carries", "flow", "dynamic_maps"),
+        ("4D-Var", "physics", "qg_assimilation"),
+        ("nudging", "nudging", "nudged_maps"),
+    ],
+)
+def test_the_deep_current_of_a_run_reaches_qg(
+    made_up, monkeypatch, tmp_path, name, block, module
+):
+    script, settings = made_up
+    lon, lat = np.linspace(297.0, 303.0, 25), np.linspace(35.0, 41.0, 25)
+    zero = xr.DataArray(np.zeros((25, 25)), {"lat": lat, "lon": lon}, ("lat", "lon"))
+    zero.to_netcdf(tmp_path / "mdt.nc")
+    wide = {
+        "lon": [298.0, 302.0, 0.25],
+        "lat": [36.0, 40.0, 0.25],
+        "topography": str(tmp_path / "mdt.nc"),
+    }
+    run = {**RUNS[name], "wide": wide}
+    on = {**run, block: {**run[block], "deep_current": [0.025, 0.01]}}
+    methods = importlib.import_module(f"geobench.kb.backends.geostack.{module}")
+    build, seen = methods.sea_level_qg, []
+
+    class Built(Exception):
+        pass
+
+    def stops(*args, **settings):
+        seen.append(build(*args, **settings).deep_current)
+        raise Built
+
+    monkeypatch.setattr(methods, "sea_level_qg", stops)
+    # off unless a run says so. Nudging builds more than one window at once
+    with pytest.raises(Built):
+        script.anomaly_maps(settings, run, ("2017-01-31",) * 2)
+    assert seen and all(current is None for current in seen)
+    seen.clear()
+    with pytest.raises(Built):
+        script.anomaly_maps(settings, on, ("2017-01-31",) * 2)
+    for current in seen:
+        np.testing.assert_allclose(current, [0.025, 0.01])
 
 
 @pytest.fixture

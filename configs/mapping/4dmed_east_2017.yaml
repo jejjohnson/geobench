@@ -132,7 +132,7 @@ runs:
     error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
     noise: 0.01
     flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
-    patches: {size: 9.0, overlap: 1.5, rim: 2.0, reach: 3.0}
+    squares: {size: 9.0, overlap: 1.5, rim: 2.0, reach: 3.0}
   # what the tuning kept, `dymost_patched` there: 9° at a time, since the time of a fit
   # grows with the cube of its area
   dymost_improved:
@@ -148,7 +148,7 @@ runs:
     noise: 0.015996
     repeats: 1
     flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
-    patches: {size: 9.0, overlap: 1.5, rim: 1.0, reach: 1.5}
+    squares: {size: 9.0, overlap: 1.5, rim: 1.0, reach: 1.5}
   # 4DVarQG with the published settings, but for the wave speed: QG runs free between its
   # edges
   qg_plain:

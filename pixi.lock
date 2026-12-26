@@ -4436,12 +4436,12 @@ environments:
       - pypi: git+https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&tag=gaussx-infer-v0.11.2#2e4f1a91589d9a14e6211963db9d337798730f72
       - pypi: git+https://github.com/jejjohnson/geoknowledge?rev=bbec678aa6243fc13155f1e7ace20422e046479a#bbec678aa6243fc13155f1e7ace20422e046479a
       - pypi: git+https://github.com/jejjohnson/geophysix?tag=v0.0.14#95b72a60d89c363ac04f62554711812ebcd6ccdb
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.10#aa6698d371f92a48ed9d2ec0b7c20acc30369d25
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
       - pypi: git+https://github.com/jejjohnson/kernellib?tag=v0.0.25#c4384590cf07021986970ae0f8ebe5e25495d62a
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-array&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
@@ -4451,10 +4451,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-train&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/07/18/3ebc9263daccd4c41a5d90785f467eb24d450355f8c7089906d154677797/optax-0.2.9-py3-none-any.whl
@@ -4731,12 +4731,12 @@ environments:
       - pypi: git+https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&tag=gaussx-infer-v0.11.2#2e4f1a91589d9a14e6211963db9d337798730f72
       - pypi: git+https://github.com/jejjohnson/geoknowledge?rev=bbec678aa6243fc13155f1e7ace20422e046479a#bbec678aa6243fc13155f1e7ace20422e046479a
       - pypi: git+https://github.com/jejjohnson/geophysix?tag=v0.0.14#95b72a60d89c363ac04f62554711812ebcd6ccdb
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
-      - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
+      - pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.10#aa6698d371f92a48ed9d2ec0b7c20acc30369d25
       - pypi: git+https://github.com/jejjohnson/integrix?tag=v0.0.19#62f1758bc5ab9f7f8f9f38ebbfd72691d3435c22
       - pypi: git+https://github.com/jejjohnson/kernellib?tag=v0.0.25#c4384590cf07021986970ae0f8ebe5e25495d62a
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-array&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
@@ -4746,10 +4746,10 @@ environments:
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-ops&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/pipekit?subdirectory=packages%2Fpipekit-train&tag=pipekit-array-v0.3.6#b832cb3e4c5748a82059d01e2bf6b3b04f6e4a67
       - pypi: git+https://github.com/jejjohnson/radiomax?tag=v0.0.18#aed318f3d625bdb03238d8febf839eade217d6ec
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
-      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
+      - pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
       - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c
       - pypi: https://files.pythonhosted.org/packages/00/0b/b170089cd44848f25dbc9efda08e5aa4a8402d9a13f0d4d0f3d7808be539/wadler_lindig-0.1.8-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/04/1f/d727aa8417952326e5af9f5306d294449b9e85511a53c6c52e6012057149/jaxlib-0.12.2-cp313-cp313-macosx_11_0_arm64.whl
@@ -29529,7 +29529,7 @@ packages:
   - jax>=0.4.30 ; extra == 'jax'
   - xarray>=2024.6 ; extra == 'xarray'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-array&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
   name: geotoolz-array
   version: 0.6.2
   requires_dist:
@@ -29561,7 +29561,7 @@ packages:
   - georeader-spaceml>=2.1 ; extra == 'georeader'
   - typing-extensions>=4.0 ; extra == 'georeader'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-contracts&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
   name: geotoolz-contracts
   version: 0.1.0
   requires_dist:
@@ -29569,11 +29569,11 @@ packages:
   - pandas>=2.1
   - xarray>=2024.10 ; extra == 'xarray'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
   name: geotoolz-ops
   version: 0.21.0
   requires_dist:
-  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array
+  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array
   - functax[scipy] @ git+https://github.com/jejjohnson/functax@v0.0.23
   - numpy>=1.26
   - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
@@ -29591,25 +29591,25 @@ packages:
   - geopandas>=0.14 ; extra == 'vector'
   - shapely>=2.0 ; extra == 'vector'
   - scikit-image>=0.25 ; extra == 'morph'
-  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array ; extra == 'sensors'
+  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array ; extra == 'sensors'
   - georeader-spaceml>=2.1 ; extra == 'sensors'
   - typing-extensions>=4.0 ; extra == 'sensors'
   - matplotlib>=3.10.8 ; extra == 'viz'
   - scikit-learn>=1.4 ; extra == 'learn'
   - joblib>=1.3 ; extra == 'learn'
   - hydra-zen>=0.14 ; extra == 'hydra'
-  - geotoolz-patcher[pipekit] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-patcher ; extra == 'patch'
+  - geotoolz-patcher[pipekit] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-patcher ; extra == 'patch'
   - xvec>=0.4 ; extra == 'vector-cube'
-  - geotoolz-cloud @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'cloud'
-  - geotoolz-cloud[hdf5] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'hdf5'
-  - geotoolz-cloud[hdf4] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'hdf4'
-  - geotoolz-cloud[netcdf] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'netcdf'
+  - geotoolz-cloud @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'cloud'
+  - geotoolz-cloud[hdf5] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'hdf5'
+  - geotoolz-cloud[hdf4] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'hdf4'
+  - geotoolz-cloud[netcdf] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'netcdf'
   - zarr>=3 ; extra == 'zarr'
-  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array ; extra == 'zarr'
-  - geotoolz-cloud[icechunk] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'icechunk'
-  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array ; extra == 'icechunk'
+  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array ; extra == 'zarr'
+  - geotoolz-cloud[icechunk] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'icechunk'
+  - geotoolz-array[xarray] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array ; extra == 'icechunk'
   - functax[jax] @ git+https://github.com/jejjohnson/functax@v0.0.23 ; extra == 'interp'
-  - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,icechunk,interp] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-ops ; extra == 'all'
+  - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,icechunk,interp] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-ops ; extra == 'all'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-ops&rev=d66f30608ea1e6c9394b67b78811dbf30a3e9fae#d66f30608ea1e6c9394b67b78811dbf30a3e9fae
   name: geotoolz-ops
@@ -29649,11 +29649,11 @@ packages:
   - functax[jax,scipy] @ git+https://github.com/jejjohnson/functax@v0.0.16 ; extra == 'interp'
   - geotoolz-ops[raster,vector,morph,sensors,viz,learn,hydra,patch,vector-cube,cloud,hdf5,hdf4,netcdf,zarr,interp] @ git+https://github.com/jejjohnson/geotoolz@d66f30608ea1e6c9394b67b78811dbf30a3e9fae#subdirectory=packages/geotoolz-ops ; extra == 'all'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fgeotoolz-patcher&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
   name: geotoolz-patcher
   version: 0.17.0
   requires_dist:
-  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array
+  - geotoolz-array[georeader] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array
   - georeader-spaceml>=2.1
   - numpy>=1.26
   - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
@@ -29671,8 +29671,8 @@ packages:
   - zarr>=3.0 ; extra == 'streaming'
   - dask[bag]>=2024.8.3 ; extra == 'dask'
   - xarray>=2024.1 ; extra == 'dask'
-  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array ; extra == 'jax'
-  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'cog'
+  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array ; extra == 'jax'
+  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'cog'
   - xarray>=2024.1 ; extra == 'patch-full'
   - geopandas>=0.14 ; extra == 'patch-full'
   - shapely>=2.0 ; extra == 'patch-full'
@@ -29680,15 +29680,15 @@ packages:
   - rioxarray>=0.15 ; extra == 'patch-full'
   - zarr>=3.0 ; extra == 'patch-full'
   - dask[bag]>=2024.8.3 ; extra == 'patch-full'
-  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array ; extra == 'patch-full'
-  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-cloud ; extra == 'patch-full'
+  - geotoolz-array[jax] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array ; extra == 'patch-full'
+  - geotoolz-cloud[cog] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-cloud ; extra == 'patch-full'
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops ; extra == 'pipekit'
   - pipekit-train[equinox] @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-train ; extra == 'train'
   - grain>=0.2 ; extra == 'train'
   - xarray>=2024.1 ; extra == 'train'
   - zarr>=3.0 ; extra == 'train'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=b37d4c282e56520873e63912f7e7ecc2e48d8cd6#b37d4c282e56520873e63912f7e7ecc2e48d8cd6
+- pypi: git+https://github.com/jejjohnson/geotoolz?subdirectory=packages%2Fxrtoolz-ops&rev=36e30c810fb1bc971bbcfc6a90b472d12be00d31#36e30c810fb1bc971bbcfc6a90b472d12be00d31
   name: xrtoolz-ops
   version: 0.10.0
   requires_dist:
@@ -29708,11 +29708,11 @@ packages:
   - regionmask>=0.12
   - numpy-groupies>=0.11
   - pipekit-array[xarray] @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-array
-  - geotoolz-ops @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-ops
-  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-array
+  - geotoolz-ops @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-ops
+  - geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-array
   - matplotlib>=3.8
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-array-v0.3.6#subdirectory=packages/pipekit-ops
-  - geotoolz-contracts[xarray] @ git+https://github.com/jejjohnson/geotoolz@b37d4c282e56520873e63912f7e7ecc2e48d8cd6#subdirectory=packages/geotoolz-contracts
+  - geotoolz-contracts[xarray] @ git+https://github.com/jejjohnson/geotoolz@36e30c810fb1bc971bbcfc6a90b472d12be00d31#subdirectory=packages/geotoolz-contracts
   - netcdf4>=1.6
   - pywavelets>=1.4 ; extra == 'wavelets'
   - scikit-image>=0.21 ; extra == 'image'
@@ -29744,9 +29744,9 @@ packages:
   - pipekit-jax @ git+https://github.com/jejjohnson/pipekit@pipekit-evaluate-v0.4.1#subdirectory=packages/pipekit-jax ; extra == 'pipekit'
   - integrix @ git+https://github.com/jejjohnson/integrix@v0.0.9 ; extra == 'pipekit'
   requires_python: '>=3.12,<3.14'
-- pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.9#b70296fa52aafee8db2fff5e90ff1c578c497bb5
+- pypi: git+https://github.com/jejjohnson/gridax?subdirectory=packages%2Fgridax&tag=gridax-v0.4.10#aa6698d371f92a48ed9d2ec0b7c20acc30369d25
   name: gridax
-  version: 0.4.9
+  version: 0.4.10
   requires_dist:
   - numpy>=2.0.0
   - scipy>=1.14.0
@@ -29760,7 +29760,7 @@ packages:
   - lineax>=0.1.0 ; extra == 'jax'
   - gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-v0.10.0#subdirectory=packages/gaussx-linalg ; extra == 'jax'
   - spectraldiffx @ git+https://github.com/jejjohnson/spectraldiffx.git@0.1.2 ; extra == 'jax'
-  - gridax[jax] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax ; extra == 'pipekit'
+  - gridax[jax] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.10#subdirectory=packages/gridax ; extra == 'pipekit'
   - pipekit-jax @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-jax ; extra == 'pipekit'
   - integrix @ git+https://github.com/jejjohnson/integrix@v0.0.9 ; extra == 'pipekit'
   requires_python: '>=3.12,<3.14'
@@ -30026,7 +30026,7 @@ packages:
   - tqdm>=4 ; extra == 'geo'
   - typing-extensions>=4 ; extra == 'geo'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-core&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
   name: sesmax-core
   version: 0.4.0
   requires_dist:
@@ -30041,7 +30041,7 @@ packages:
   - paramax>=0.0.5
   - gauss-flows-maps @ git+https://github.com/jejjohnson/gauss_flows.git@gauss-flows-maps-v0.2.1#subdirectory=packages/gauss-flows-maps
   - gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-linalg
-  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.10#subdirectory=packages/gridax
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-ops
   - pipekit-array @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-array
   - pipekit-cycle @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-cycle
@@ -30055,11 +30055,11 @@ packages:
   - xarray>=2026.4.0 ; extra == 'xarray'
   - zarr>=3.1.6 ; extra == 'xarray'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-experiment&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
   name: sesmax-experiment
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-core
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
@@ -30069,7 +30069,7 @@ packages:
   - pipekit-ops @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-ops
   - pipekit-cycle @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-cycle
   - pipekit-experiment @ git+https://github.com/jejjohnson/pipekit.git@pipekit-ops-v0.4.2#subdirectory=packages/pipekit-experiment
-  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-param
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-param
   - optimistix>=0.1
   - kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.25
   - gaussx-infer @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-infer
@@ -30079,9 +30079,9 @@ packages:
   - diagnostix @ git+https://github.com/jejjohnson/diagnostix@v0.0.12
   - functax[jax] @ git+https://github.com/jejjohnson/functax@v0.0.21
   - integrix @ git+https://github.com/jejjohnson/integrix@v0.0.19
-  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.10#subdirectory=packages/gridax
   - spectraldiffx @ git+https://github.com/jejjohnson/spectraldiffx.git@0.1.2
-  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core ; extra == 'da'
+  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-core ; extra == 'da'
   - vardax @ git+https://github.com/jejjohnson/vardax@v0.5.2 ; extra == 'da'
   - orbax-checkpoint>=0.11.37 ; extra == 'checkpoint'
   - cyclopts>=4.0 ; extra == 'sim'
@@ -30092,12 +30092,12 @@ packages:
   - matplotlib>=3.11.2 ; extra == 'figures'
   - pillow>=12.0 ; extra == 'figures'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-ocean&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
   name: sesmax-ocean
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
-  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-param
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-core
+  - sesmax-param @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-param
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
@@ -30105,7 +30105,7 @@ packages:
   - scipy>=1.14
   - paramax>=0.0.5
   - optimistix>=0.1
-  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.10#subdirectory=packages/gridax
   - gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-linalg
   - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
   - diagnostix @ git+https://github.com/jejjohnson/diagnostix@v0.0.12
@@ -30116,23 +30116,23 @@ packages:
   - xarray>=2026.4.0 ; extra == 'data'
   - zarr>=3.1.6 ; extra == 'data'
   requires_python: '>=3.12'
-- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5
+- pypi: git+https://github.com/jejjohnson/sesmax?subdirectory=packages%2Fsesmax-param&rev=f92675881d9dd48aec6ee5152fbe967f06a5709f#f92675881d9dd48aec6ee5152fbe967f06a5709f
   name: sesmax-param
   version: 0.1.0
   requires_dist:
-  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core
+  - sesmax-core @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-core
   - jax>=0.10.2
   - jaxtyping>=0.3.9
   - equinox>=0.13.8
   - paramax>=0.0.5
   - functax[jax] @ git+https://github.com/jejjohnson/functax@v0.0.21
   - kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.25
-  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax
+  - gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.10#subdirectory=packages/gridax
   - geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.14
   - gaussx-infer @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-infer
   - lineax>=0.1.1
   - scipy>=1.14
-  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5#subdirectory=packages/sesmax-core ; extra == 'da'
+  - sesmax-core[da] @ git+https://github.com/jejjohnson/sesmax@f92675881d9dd48aec6ee5152fbe967f06a5709f#subdirectory=packages/sesmax-core ; extra == 'da'
   - vardax @ git+https://github.com/jejjohnson/vardax@v0.5.2 ; extra == 'da'
   requires_python: '>=3.12'
 - pypi: git+https://github.com/jejjohnson/spectraldiffx?tag=0.1.2#3d7d6aaa4730a6afcde486f266402bfd48ef8c4c

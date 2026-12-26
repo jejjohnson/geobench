@@ -151,6 +151,7 @@ def sea_level_qg(
     substeps: int,
     days: Float[np.ndarray, " time"] | None = None,
     land: Bool[np.ndarray, "y x"] | None = None,
+    deep_current: Sequence[float] | None = None,
 ) -> SeaLevelQG:
     """QG on the nodes of a box, whose edges follow daily maps.
 
@@ -163,6 +164,10 @@ def sea_level_qg(
         days: The times of the maps [days]; `None` counts them from zero.
         land: True at the nodes on land, where the sea level stays that of the maps.
             `None` is open water.
+        deep_current: A steady current that is the same at all depths, east and north
+            [m/s], and carries the eddies at its full speed. It is only what the maps
+            and the topography do not hold. `None` is none, and there can be no land
+            with it.
 
     Returns:
         The model, whose clock is in seconds.
@@ -189,4 +194,5 @@ def sea_level_qg(
         wave_speed=wave_speed,
         mask=None if land is None else gridax.Mask2D.from_mask(~land),
         substeps=substeps,
+        deep_current=deep_current,
     )

@@ -8,6 +8,7 @@ from typing import Any
 
 import numpy as np
 import xarray as xr
+from jaxtyping import Bool, Float
 
 
 #: Two samples further apart belong to two passes: a satellite samples once a second.
@@ -40,8 +41,8 @@ def read_passes(
     Args:
         path: A file with `time`, `longitude` and `latitude`.
         level: The sign of each variable that makes up the level [m].
-        box: The bounds of `lon` and `lat` [degrees], both included. The longitudes come
-            back in the turn that begins at its western bound, so a box may hold 0°.
+        box: The bounds of `lon` and `lat` [degrees], both included. The longitudes of
+            the points are counted as the box counts them, from 0° or from −180°.
         days: The first and the last day, both included.
         without: Boxes inside it whose points are left out, such as another sea.
 
@@ -50,18 +51,10 @@ def read_passes(
         coordinates `time`, `lon` and `lat`.
     """
     with xr.open_dataset(path) as file:
-        first, last = (np.datetime64(day, "D") for day in days)
         time = file["time"].values
-        west = box["lon"][0]
-        # adding a whole turn moves no longitude that is in it already
-        lon = file["longitude"].values
-        lon = lon - 360.0 * np.floor((lon - west) / 360.0)
+        lon = _within(file["longitude"].values % 360.0, box["lon"])
         lat = file["latitude"].values
-        inside = (time >= first) & (time < last + 1)
-        inside &= in_box(lon, lat, box)
-        for other in without:
-            inside &= ~in_box(lon, lat, other)
-        kept = np.flatnonzero(inside)
+        kept = np.flatnonzero(_inside(time, lon, lat, box, days, without))
         seen = {name: file[name].values[kept].astype(float) for name in {*level, "mdt"}}
     total = np.sum([sign * seen[name] for name, sign in level.items()], axis=0)
     known = np.isfinite(total)
@@ -74,6 +67,59 @@ def read_passes(
         },
         {name: ("points", column[known][order]) for name, column in columns.items()},
     )
+
+
+def _within(
+    lon: Float[np.ndarray, " n"], bounds: Sequence[float]
+) -> Float[np.ndarray, " n"]:
+    """Longitudes counted as those of a box; one inside it is left as it is."""
+    low, high = bounds
+    lon = np.where(lon > high, lon - 360.0, lon)
+    return np.where(lon < low, lon + 360.0, lon)
+
+
+def _inside(
+    time: np.ndarray,
+    lon: Float[np.ndarray, " n"],
+    lat: Float[np.ndarray, " n"],
+    box: Mapping[str, Sequence[float]],
+    days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]],
+) -> Bool[np.ndarray, " n"]:
+    first, last = (np.datetime64(day, "D") for day in days)
+    inside = (time >= first) & (time < last + 1) & in_box(lon, lat, box)
+    for other in without:
+        inside &= ~in_box(lon, lat, other)
+    return inside
+
+
+def cut_passes(
+    passes: xr.Dataset,
+    box: Mapping[str, Sequence[float]],
+    days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]] = (),
+) -> xr.Dataset:
+    """The points of some passes that lie in a smaller box and in fewer days.
+
+    `read_passes` of the smaller box gives the same points.
+
+    Args:
+        passes: Variables over `points`, from `read_passes`.
+        box: The bounds of `lon` and `lat` [degrees], both included.
+        days: The first and the last day, both included.
+        without: Boxes inside it whose points are left out, such as another sea.
+
+    Examples:
+        >>> days = np.array(["2017-01-01", "2017-01-02"], "M8[ns]")
+        >>> places = {"time": days, "lon": [179.0, -179.0], "lat": [0.0, 0.0]}
+        >>> passes = xr.Dataset(coords={k: ("points", v) for k, v in places.items()})
+        >>> box = {"lon": [170.0, 190.0], "lat": [-5.0, 5.0]}
+        >>> cut_passes(passes, box, ["2017-01-01", "2017-01-02"])["lon"].values.tolist()
+        [179.0, 181.0]
+    """
+    lon = _within(passes["lon"].values, box["lon"])
+    kept = _inside(passes["time"].values, lon, passes["lat"].values, box, days, without)
+    return passes.assign_coords(lon=("points", lon)).isel(points=kept)
 
 
 def average_passes(

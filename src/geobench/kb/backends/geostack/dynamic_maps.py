@@ -260,6 +260,7 @@ class _AroundMaps(Operator):
         shortest: The shortest wavelength of the sines [km].
         noise: The standard deviation of the error of a point [m].
         every: How many days share one derivative of QG, as in `day_blocks`.
+        deep_current: A current that carries the eddies, as in `sea_level_qg`.
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
         lat: The same for the latitude.
@@ -282,10 +283,12 @@ class _AroundMaps(Operator):
         lat: Sequence[float],
         land: xr.DataArray | None = None,
         every: int = 1,
+        deep_current: Sequence[float] | None = None,
     ) -> None:
         self.around, self.topography, self.land = around, topography, land
         self.wave_speed, self.beta, self.every = wave_speed, beta, every
         self.spacing, self.shortest, self.noise = spacing, shortest, noise
+        self.deep_current = deep_current
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
 
     def _apply(self, passes: xr.Dataset) -> xr.DataArray:
@@ -370,6 +373,7 @@ class _AroundMaps(Operator):
             beta=self.beta,
             substeps=substeps,
             land=grid.land(self.land) if held else None,
+            deep_current=self.deep_current,
         )
 
     def get_config(self) -> dict[str, Any]:

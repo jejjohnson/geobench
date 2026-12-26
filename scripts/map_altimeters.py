@@ -17,16 +17,25 @@ the rise and fall of the whole basin, and the run maps what is left of the passe
 (`geobench.core.task`). A reanalysis makes the maps of a month at once. For an analysis
 or a forecast each day is a fit of its own, whose passes are cut before anything reads
 them, so the maps that a method starts from do not know the future either.
+
+A wide ocean is mapped in patches: ``patches`` of an experiment cuts its grid into boxes
+of one size in km, whose maps are joined. ``maps <experiment> <run>`` then maps every
+patch with that run, and ``maps <experiment> classes`` each with the run of its class.
+``fade`` says where the runs with QG give way to another. ``fallback`` says where a map
+goes to no anomaly, and ``shrink`` fits a part of it. The keys are described in
+``docs/design/patched_maps.md``.
 """
 
 from __future__ import annotations
 
 import copy
+import functools
+import itertools
 import json
 import os
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import cyclopts
 import jax
@@ -37,9 +46,25 @@ from loguru import logger
 
 from geobench.core.store import fetch_folder, store_folder
 from geobench.core.task import Task, task_of
-from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
+from geobench.kb.backends.geostack.altimeter_maps import centers
+from geobench.kb.backends.geostack.patch_maps import (
+    Fade,
+    Frame,
+    PatchedGrid,
+    distance_from,
+    facing,
+    map_patch,
+    on_cells,
+    patch_classes,
+    patch_frame,
+    patched_grid,
+    qg_frames,
+    ramp,
+)
+from geobench.kb.backends.geostack.sea_level_qg import land_at, to_the_shore
 from geobench.worlds.observers.altimeters import (
     average_passes,
+    cut_passes,
     gridded_topography,
     read_passes,
 )
@@ -68,17 +93,26 @@ def passes_of(
     folder = RAW / settings["record"]
     parts = []
     for mission in run.get("missions", settings["missions"]):
-        seen = read_passes(
-            folder / settings["passes"].format(mission=mission),
-            run["level"],
-            box=settings["box"],
-            days=days,
-            without=settings.get("without", ()),
-        )
-        parts.append(average_passes(seen, run["average"]))
-    # without any point, the dataset still says so
-    held = [part for part in parts if part.sizes["points"]]
-    return xr.concat(held or parts[:1], "points")
+        path = folder / settings["passes"].format(mission=mission)
+        without = settings.get("without", ())
+        if whole := settings.get("read_once"):
+            # every patch would read the file of the whole ocean again
+            seen = _read_once(path, tuple(run["level"].items()), *whole)
+            seen = cut_passes(seen, settings["box"], days, without=without)
+        else:
+            seen = read_passes(
+                path, run["level"], box=settings["box"], days=days, without=without
+            )
+        if seen.sizes["points"]:
+            parts.append(average_passes(seen, run["average"]))
+    # no point where no satellite looked, such as under ice
+    return xr.concat(parts, "points") if parts else seen
+
+
+@functools.cache
+def _read_once(path: Path, level: tuple, box: tuple, days: tuple) -> xr.Dataset:
+    """The passes of a file that `make_maps` cuts for each patch of a period."""
+    return read_passes(path, dict(level), box=dict(box), days=days)
 
 
 def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
@@ -94,6 +128,7 @@ def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
             "time", errors="ignore"
         )
         mean = to_the_shore(first.transpose("lat", "lon").load())
+    mean = facing(mean, like["lon"].values[[0, -1]])
     # the reference of a gridded file may lie above that of the passes
     mean = mean + source.get("offset", 0.0)
     # a cell on the edge of the box takes the nearest value
@@ -155,13 +190,20 @@ OF_A_MAP = (
     "task",
     "lead_days",
     "runs",
+    "patches",
+    "classes",
+    "fade",
 )
+
+#: The run of an experiment that maps each patch with the run of its class.
+BY_CLASS = "classes"
 
 
 def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
     """Refuse to add maps to a folder whose maps were made with other settings."""
     path = folder / "resolved.yaml"
-    if not path.exists() or not any(folder.glob("*.nc")):
+    # those of patches lie deeper
+    if not path.exists() or not any(folder.rglob("*.nc")):
         return
     before = yaml.safe_load(path.read_text(encoding="utf-8"))
     # maps from before the setting existed are a reanalysis
@@ -174,10 +216,19 @@ def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
         )
 
 
-def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
+def _field(path: str | Path, lon: Any) -> xr.DataArray:
+    """A map from this repository, whose longitudes are counted as those of a range."""
+    return facing(xr.load_dataarray(REPOSITORY / path), lon)
+
+
+def _amplitude(settings: dict[str, Any], run: dict[str, Any]) -> xr.DataArray | None:
     if run.get("amplitude") is None:
         return None
-    return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
+    return _field(run["amplitude"], settings["box"]["lon"])
+
+
+def _wide_topography(run: dict[str, Any]) -> xr.DataArray:
+    return _field(run["wide"]["topography"], run["wide"]["lon"])
 
 
 def _land(settings: dict[str, Any], run: dict[str, Any]) -> xr.DataArray | None:
@@ -186,7 +237,7 @@ def _land(settings: dict[str, Any], run: dict[str, Any]) -> xr.DataArray | None:
     A run may name its own, such as `null` to give QG open water everywhere.
     """
     path = run.get("land", settings.get("land"))
-    return None if path is None else xr.load_dataarray(REPOSITORY / path)
+    return None if path is None else _field(path, settings["box"]["lon"])
 
 
 def _widened(days: tuple[str, str], more: float) -> tuple[str, str]:
@@ -228,7 +279,7 @@ def method_of(
     `shown` maps are the end of it, and an interpolation leaves out their land. The maps
     that another method builds on need a value in every cell.
 
-    A run with `patches` maps a wide sea a patch at a time, with what else it holds.
+    A run with `squares` maps a wide sea a square at a time, with what else it holds.
 
     A run with `broad` first maps the sea level that is as wide as the basin, with the
     run of that name, and what follows sees the rest.
@@ -241,8 +292,8 @@ def method_of(
 
     if "broad" in run:
         return _beside_broad(settings, run, days)
-    if "patches" in run:
-        return _patched(settings, run, days)
+    if "squares" in run:
+        return _in_squares(settings, run, days)
     if "physics" in run:
         return _assimilation(settings, run, days)
     if "flow" in run:
@@ -253,7 +304,7 @@ def method_of(
         "noise": run["noise"],
         "reach": run["reach"],
         "group": run.get("group", 1),
-        "amplitude": _amplitude(run),
+        "amplitude": _amplitude(settings, run),
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
@@ -372,25 +423,25 @@ class _KeptMaps:
         return {"kept": self.digest(), "days": self.days}
 
 
-def _patched(
+def _in_squares(
     settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
 ) -> Any:
-    from geobench.kb.backends.geostack.patched_maps import Patched
+    from geobench.kb.backends.geostack.square_maps import InSquares
 
-    whole = {key: value for key, value in run.items() if key != "patches"}
+    whole = {key: value for key, value in run.items() if key != "squares"}
 
     def method(grid: dict[str, Any], wide: dict[str, Any]) -> Any:
         one = {**whole, "wide": {**run["wide"], **wide}}
         return method_of({**settings, "grid": grid}, one, days)
 
-    return Patched(
+    return InSquares(
         method_of=method,
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
         wide=run["wide"],
         land=_land(settings, {}),
-        **run["patches"],
+        **run["squares"],
     )
 
 
@@ -411,7 +462,7 @@ def _assimilation(
     around = method_of(wide, first, covered_days(days, **windows))
     return ReducedOrderQG(
         around=around,
-        topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        topography=_wide_topography(run),
         prior=run["prior"],
         noise=run["noise"],
         window=windows["window"],
@@ -438,7 +489,7 @@ def _carried(
         "around": method_of(
             wide, settings["runs"][run["around"]], _widened(days, run["pad"])
         ),
-        "topography": xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        "topography": _wide_topography(run),
         "noise": run["noise"],
         "days": days,
         "lon": settings["grid"]["lon"],
@@ -465,7 +516,7 @@ def _nudged(
     wide = {**settings, "grid": run["wide"]}
     return NudgedQG(
         around=method_of(wide, first, _widened(days, run["pad"])),
-        topography=xr.load_dataarray(REPOSITORY / run["wide"]["topography"]),
+        topography=_wide_topography(run),
         average={"around": first["average"], "pull": run["points"]},
         **run["nudging"],
         days=days,
@@ -483,7 +534,7 @@ def anomaly_maps(
     if task.name == "reanalysis":
         passes = passes_of(settings, run, passes_span(settings, run, days))
         logger.info(f"{days[0]} to {days[1]}: {passes.sizes['points']} points")
-        return method_of(settings, run, days, shown=True)(passes)
+        return _mapped(settings, run, days, passes)
     first, last = (np.datetime64(day, "D") for day in days)
     maps = []
     for day in np.arange(first, last + 1):
@@ -493,11 +544,28 @@ def anomaly_maps(
         passes = passes_of(settings, run, (start, str(end)))
         passes = passes.isel(points=passes["time"].values <= end)
         logger.info(f"{day}: {passes.sizes['points']} points up to {end}")
-        found = method_of(settings, run, fitted, shown=True)(passes)
+        found = _mapped(settings, run, fitted, passes)
         maps.append(found.sel(time=[day.astype("M8[ns]")]))
         # every day compiles its own code, which holds arrays
         jax.clear_caches()
     return xr.concat(maps, "time")
+
+
+def _mapped(
+    settings: dict[str, Any],
+    run: dict[str, Any],
+    days: tuple[str, str],
+    passes: xr.Dataset,
+) -> xr.DataArray:
+    if passes.sizes["points"] or "patches" not in settings:
+        return method_of(settings, run, days, shown=True)(passes)
+    # no anomaly in a patch that no satellite saw
+    first, last = (np.datetime64(day, "D") for day in days)
+    axes = {
+        "time": np.arange(first, last + 1).astype("M8[ns]"),
+        **{name: centers(settings["grid"][name]) for name in ("lat", "lon")},
+    }
+    return xr.DataArray(np.zeros([len(axis) for axis in axes.values()]), axes)
 
 
 def _days_before(run: dict[str, Any]) -> int:
@@ -526,7 +594,7 @@ def maps(
 
     Args:
         name: The experiment.
-        run: One of its runs.
+        run: One of its runs, or ``classes`` to give each patch the run of its class.
         only: Only these months or windows, such as ``2017-01,2017-02``.
         store: Whether to copy each file to Azure when it is made.
         fetch: Whether to take the files that Azure has first, and make only the rest.
@@ -568,16 +636,14 @@ def make_maps(
         only: Only these months or windows.
         study: Where each file is copied to on Azure when it is made.
     """
-    from geobench.kb.backends.geostack.sea_level_qg import at_sea
-
-    chosen = settings["runs"][run]
+    chosen = settings_of(settings, run)
     task = task_of(chosen, settings)
     left_aside = ("starts", "sweeps")
     kept = {key: value for key, value in settings.items() if key not in left_aside}
-    # a run with QG starts from the maps of another, whose settings change it too
-    names = [run, *(chosen[key] for key in ("around", "broad") if key in chosen)]
+    names = runs_behind(settings, run)
     resolved = {**kept, "runs": {each: settings["runs"][each] for each in names}}
     _check_settings(folder, resolved)
+    plan = patch_plan(settings, run)
     folder.mkdir(parents=True, exist_ok=True)
     # the code that runs, whatever is committed in the hours until it ends
     code = commit()
@@ -585,20 +651,27 @@ def make_maps(
         path = folder / f"{period}.nc"
         if path.exists():
             _check_days(path, start, end)
+            if _fall_back_again(path, settings, run, plan, code):
+                _write_settings(folder, resolved)
+                logger.info(f"{folder.name} {period}: another fallback")
+                if study is not None:
+                    store_folder(folder, study)
             continue
         if only is not None and period not in only:
             continue
-        anomaly = anomaly_maps(settings, chosen, (str(start), str(end)))
-        if (land := _land(settings, chosen)) is not None:
-            anomaly = at_sea(anomaly, land)
-        level = (anomaly + topography(settings, anomaly)).astype("float32")
-        made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
+        days = (str(start), str(end))
+        if plan is None:
+            anomaly = anomaly_maps(settings, chosen, days)
+        else:
+            _write_settings(folder, resolved)
+            each = folder / "patches" / period
+            anomaly = patched_maps(settings, run, plan, days, each, code)
+        made = with_fallback(settings, run, plan, anomaly)
         # a run that is stopped while it writes leaves no half file behind
         partial = path.with_suffix(".partial")
         made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
         # the settings of the maps go first, and only with a map to come
-        text = yaml.safe_dump(resolved, sort_keys=False)
-        (folder / "resolved.yaml").write_text(text)
+        _write_settings(folder, resolved)
         _note(folder, period, run, task, code)
         os.replace(partial, path)
         logger.info(f"{folder.name} {period}: {task}")
@@ -606,6 +679,341 @@ def make_maps(
             store_folder(folder, study)
         # compiled code holds the arrays of a 4D-Var window, about 0.5 GB of them
         jax.clear_caches()
+
+
+def _write_settings(folder: Path, resolved: dict[str, Any]) -> None:
+    text = yaml.safe_dump(resolved, sort_keys=False)
+    (folder / "resolved.yaml").write_text(text)
+
+
+def settings_of(settings: dict[str, Any], run: str) -> dict[str, Any]:
+    """The settings of a run, none for the one that takes those of each class."""
+    if run == BY_CLASS and BY_CLASS in settings:
+        return {}
+    return settings["runs"][run]
+
+
+def _of_patches(settings: dict[str, Any], run: str) -> list[str]:
+    """The runs that map the patches of a run: itself, or those of the classes."""
+    if run == BY_CLASS and BY_CLASS in settings:
+        return [each["run"] for each in settings[BY_CLASS].values()]
+    return [run]
+
+
+def on_qg(run: dict[str, Any]) -> bool:
+    """Whether quasi-geostrophic flow makes the maps of a run."""
+    return any(key in run for key in ("physics", "flow", "nudging"))
+
+
+def _mapping_cells(settings: dict[str, Any], run: str) -> list[str]:
+    """The runs whose own maps end up in those of a run: with a fade of QG, also the
+    one that it gives way to."""
+    names = _of_patches(settings, run)
+    if "fade" in settings and any(on_qg(settings["runs"][each]) for each in names):
+        names = [*names, settings["fade"]["into"]]
+    return names
+
+
+def _missions(settings: dict[str, Any], run: str) -> list[list[str]]:
+    """The satellites of each run behind the maps of a run."""
+    return [
+        settings["runs"][name].get("missions", settings["missions"])
+        for name in runs_behind(settings, run)
+    ]
+
+
+def runs_behind(settings: dict[str, Any], run: str) -> list[str]:
+    """The names of all runs whose settings change the maps of a run."""
+    names = _mapping_cells(settings, run)
+    # a run with QG starts from the maps of another, whose settings change it too
+    behind = [
+        settings["runs"][name][key]
+        for name in names
+        for key in ("around", "broad")
+        if key in settings["runs"][name]
+    ]
+    return list(dict.fromkeys([*names, *behind]))
+
+
+class PatchPlan(NamedTuple):
+    """How the ocean of an experiment is cut.
+
+    Attributes:
+        grid: The grid and its patches.
+        boxes: The cells of each patch.
+        classes: The class of each patch, ``all`` in an experiment without classes.
+        fade: Where the runs with QG give way, or `None`.
+    """
+
+    grid: PatchedGrid
+    boxes: dict[str, Any]
+    classes: dict[str, str]
+    fade: Fade | None
+
+
+def patch_plan(settings: dict[str, Any], run: str) -> PatchPlan | None:
+    """The patches of an experiment, `None` for one that is mapped as a whole.
+
+    Raises:
+        ValueError: If there are classes or a fade without patches, or runs that differ
+            in what every patch needs the same.
+    """
+    if "patches" not in settings:
+        if extra := [key for key in ("classes", "fade") if key in settings]:
+            raise ValueError(f"{' and '.join(extra)} need patches")
+        return None
+    # the maps are made, and scored, as those of one task
+    whole = task_of(settings_of(settings, run), settings)
+    for name in _mapping_cells(settings, run):
+        if task_of(settings["runs"][name], settings) != whole:
+            raise ValueError(f"{name} has a task of its own: the patches need the same")
+    levels = [settings["runs"][name]["level"] for name in runs_behind(settings, run)]
+    if any(level != levels[0] for level in levels):
+        raise ValueError("the runs of the patches need the same level")
+    if len({frozenset(each) for each in _missions(settings, run)}) > 1:
+        raise ValueError("the runs of the patches need the same missions")
+
+    cut = dict(settings["patches"])
+    variance = cut.pop("variance", None)
+    cut.pop("margin_km")
+    axes = settings["grid"]
+    lat, lon = centers(axes["lat"]), centers(axes["lon"])
+    land = _land(settings, {})
+    sea = None if land is None else ~land_at(land, lat, lon)
+    grid = patched_grid(axes["lon"], axes["lat"], sea=sea, **cut)
+    boxes = grid.boxes()
+
+    def away_from(places: np.ndarray) -> xr.DataArray:
+        """The distance from the places of the grid that are True [km]."""
+        return distance_from(
+            xr.DataArray(places, {"lat": lat, "lon": lon}, ("lat", "lon"))
+        )
+
+    classes = dict.fromkeys(boxes, "all")
+    if rules := settings.get(BY_CLASS):
+        if variance is not None:
+            variance = on_cells(_field(variance, axes["lon"]), lat, lon).values
+        by_coast = sea is not None and any(
+            "coast_km" in rule for rule in rules.values()
+        )
+        classes = patch_classes(
+            boxes,
+            rules,
+            sea=sea,
+            variance=variance,
+            to_land=away_from(~sea).values if by_coast else None,
+        )
+    fade = None
+    if "fade" in settings:
+        shallow, near_shallow = settings["fade"].get("shallow"), None
+        if shallow is not None:
+            depth = on_cells(_field(shallow["file"], axes["lon"]), lat, lon).values
+            # land, where the depth is not known, counts as shallow
+            distance = away_from(~(depth > shallow["below_m"]))
+            near_shallow = ramp(distance, shallow["over_km"]).values
+        fade = Fade(
+            settings["fade"]["qg"], settings["fade"].get("poleward"), near_shallow
+        )
+    return PatchPlan(grid, boxes, classes, fade)
+
+
+def patched_maps(
+    settings: dict[str, Any],
+    run: str,
+    plan: PatchPlan,
+    days: tuple[str, str],
+    folder: Path,
+    code: str,
+) -> xr.DataArray:
+    """The maps of some days, patch by patch. Those that are there are not made again.
+
+    Args:
+        settings: The experiment.
+        run: One of its runs, or ``classes``.
+        plan: The patches, from `patch_plan`.
+        days: The first and the last day.
+        folder: Where the maps of each patch go, with a manifest that says what it was
+            made with.
+        code: The commit that makes them.
+
+    Returns:
+        The joined maps of the anomaly.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    first, last = (np.datetime64(day, "D") for day in days)
+    dates = np.arange(first, last + 1).astype("M8[ns]")
+    behind = [settings["runs"][name] for name in runs_behind(settings, run)]
+    # each file of passes is read once for all patches, over the days of every run
+    spans = [
+        passes_span(settings, each, (str(first - _days_before(each)), str(last)))
+        for each in behind
+    ]
+    span = (min(start for start, _ in spans), max(end for _, end in spans))
+    box = tuple((name, tuple(ends)) for name, ends in settings["box"].items())
+    settings = {**settings, "read_once": (box, span)}
+
+    for name, cells in plan.boxes.items():
+        path = folder / f"{name}.nc"
+        if path.exists():
+            _check_days(path, first, last)
+            continue
+        by = settings[BY_CLASS][plan.classes[name]]["run"] if run == BY_CLASS else run
+        chosen = settings["runs"][by]
+        margin = settings["patches"]["margin_km"]
+        frame = patch_frame(plan.grid, cells, settings["box"], margin)
+        fade = None
+        if plan.fade is not None and on_qg(chosen):
+            size = settings["patches"]["size_km"]
+            weight = plan.fade.of_patch(plan.grid, cells)
+            fade = weight, qg_frames(frame, weight, plan.fade, settings["box"], size)
+
+        def maps_of(part: Frame, by_method: bool, chosen: Any = chosen) -> np.ndarray:
+            each = chosen if by_method else settings["runs"][settings["fade"]["into"]]
+            if "wide" in each:
+                each = {**each, "wide": part.cut(each["wide"])}
+            here = {"grid": {"lon": part.lon, "lat": part.lat}, "box": part.box}
+            found = anomaly_maps({**settings, **here}, each, days)
+            return found.transpose("time", "lat", "lon").values
+
+        values, report = map_patch(frame, maps_of, fade=fade)
+        axes = {"time": dates, "lat": centers(frame.lat), "lon": centers(frame.lon)}
+        made = xr.DataArray(values.astype("float32"), axes, name="sla")
+        partial = path.with_suffix(".partial")
+        made.to_netcdf(partial, encoding={"sla": {"zlib": True}})
+        note = {
+            "class": plan.classes[name],
+            "run": by,
+            "cells": cells.get_config(),
+            "box": frame.box,
+            **report,
+            "git_commit": code,
+        }
+        manifest = {**_manifest(folder), name: note}
+        (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
+        os.replace(partial, path)
+        logger.info(f"{folder.name} {name}: {by} {report or ''}")
+        jax.clear_caches()
+    _read_once.cache_clear()
+
+    joined = plan.grid.join(
+        (
+            (cells, xr.load_dataarray(folder / f"{name}.nc").values)
+            for name, cells in plan.boxes.items()
+        ),
+        days=dates.size,
+    )
+    axes = {"time": dates, "lat": plan.grid.lat, "lon": plan.grid.lon}
+    return xr.DataArray(joined, axes, name="sla", attrs={"units": "m"})
+
+
+def fallback_of(settings: dict[str, Any]) -> dict[str, Any]:
+    """The part of ``fallback`` that changes a map, empty for an experiment without."""
+    given = settings.get("fallback", {})
+    return {
+        key: given[key] for key in ("ice", "far_from_tracks", "shrink") if key in given
+    }
+
+
+def with_fallback(
+    settings: dict[str, Any], run: str, plan: PatchPlan | None, anomaly: xr.DataArray
+) -> xr.Dataset:
+    """What a file of maps holds: the sea level ``ssh`` and its anomaly ``sla`` [m].
+
+    With a ``fallback`` it also holds the maps before it, ``mapped`` [m], and ``kept``,
+    the share that ice and the distance to the tracks leave of them. The anomaly is
+    zero, and never missing, where nothing is left at sea.
+    """
+    from geobench.kb.backends.geostack.fallback_maps import shrunk
+    from geobench.kb.backends.geostack.sea_level_qg import at_sea
+
+    land, rule = _land(settings, settings_of(settings, run)), fallback_of(settings)
+    more = {}
+    if rule:
+        mapped = anomaly.astype("float32")
+        kept = _share_kept(settings, run, rule, mapped)
+        anomaly = mapped.fillna(0.0) * kept
+        if "shrink" in rule:
+            anomaly = shrunk(_class_shares(plan, mapped), rule["shrink"]) * anomaly
+        anomaly = anomaly.transpose("time", "lat", "lon")
+        more = {"mapped": mapped, "kept": kept.astype("float32")}
+    if land is not None:
+        anomaly = at_sea(anomaly, land)
+    level = (anomaly + topography(settings, anomaly)).astype("float32")
+    made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32"), **more})
+    if rule:
+        made.attrs["fallback"] = json.dumps(rule, sort_keys=True)
+    return made
+
+
+def _class_shares(plan: PatchPlan | None, like: xr.DataArray) -> xr.DataArray:
+    """The share of each class in each cell, all of one class without patches."""
+    if plan is not None:
+        return plan.grid.shares(plan.classes)
+    whole = xr.ones_like(like.isel(time=0, drop=True), dtype=float)
+    return whole.expand_dims({"class": ["all"]})
+
+
+def _share_kept(
+    settings: dict[str, Any], run: str, rule: dict[str, Any], like: xr.DataArray
+) -> xr.DataArray:
+    """What ice and the distance to the tracks leave of the maps, 0 to 1."""
+    from geobench.kb.backends.geostack.fallback_maps import (
+        away_from_ice,
+        ice_share,
+        near_tracks,
+    )
+
+    days, lat, lon = (like[name].values for name in ("time", "lat", "lon"))
+    first_and_last = tuple(str(day) for day in days[[0, -1]].astype("M8[D]"))
+    kept = xr.ones_like(like)
+    if "ice" in rule:
+        source = dict(rule["ice"])
+        near = _widened(first_and_last, source["within_days"])
+        with xr.open_dataset(REPOSITORY / source.pop("file")) as file:
+            ice = ice_share(file["ice_conc"].sel(time=slice(*near)).load())
+        kept = kept * away_from_ice(ice, days, lat, lon, **source)
+    if "far_from_tracks" in rule:
+        limits = rule["far_from_tracks"]
+        chosen = settings["runs"][_of_patches(settings, run)[0]]
+        # each point where it is: no mean of two on both sides of the date line
+        near = _widened(first_and_last, limits["within_days"])
+        passes = passes_of(settings, {**chosen, "average": 1}, near)
+        task = task_of(settings_of(settings, run), settings)
+        lead = None
+        if task.name != "reanalysis":
+            lead = np.timedelta64(task.lead_days or 0, "D")
+        kept = kept * near_tracks(passes, days, lat, lon, lead=lead, **limits)
+    return kept
+
+
+def _fall_back_again(
+    path: Path,
+    settings: dict[str, Any],
+    run: str,
+    plan: PatchPlan | None,
+    code: str,
+) -> bool:
+    """Give a file of maps the fallback of today, from the maps before it.
+
+    Returns:
+        Whether the file had another.
+    """
+    if _fallback_in(path) == fallback_of(settings):
+        return False
+    before = xr.load_dataset(path)
+    made = with_fallback(settings, run, plan, before.get("mapped", before["sla"]))
+    partial = path.with_suffix(".partial")
+    made.to_netcdf(partial, encoding={v: {"zlib": True} for v in made})
+    manifest = _manifest(path.parent)
+    manifest["fallback_by"] = {**manifest.get("fallback_by", {}), path.stem: code}
+    (path.parent / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    os.replace(partial, path)
+    return True
+
+
+def _fallback_in(path: Path) -> dict[str, Any]:
+    with xr.open_dataset(path) as made:
+        return json.loads(made.attrs.get("fallback", "{}"))
 
 
 def _check_days(path: Path, start: np.datetime64, end: np.datetime64) -> None:
@@ -635,14 +1043,27 @@ def _note(folder: Path, period: str, run: str, task: Task, code: str) -> None:
         "lead_days": task.lead_days,
         "made_by": {**before.get("made_by", {}), period: code},
     }
+    # new maps bring the fallback of the same commit
+    manifest.get("fallback_by", {}).pop(period, None)
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=1))
 
 
 def commits_of(folder: Path) -> list[str]:
-    """The commits that made the maps of a folder."""
+    """The commits that made the maps of a folder, or gave them another fallback."""
     manifest = _manifest(folder)
     known, whole = manifest.get("made_by", {}), manifest.get("git_commit", "unknown")
-    return sorted({known.get(path.stem, whole) for path in folder.glob("*.nc")})
+    periods_here = {path.stem for path in folder.glob("*.nc")}
+    found = {known.get(period, whole) for period in periods_here}
+    again = manifest.get("fallback_by", {})
+    found |= {again[period] for period in periods_here & again.keys()}
+    return sorted(found | {note["git_commit"] for note in _patch_notes(folder)})
+
+
+def _patch_notes(folder: Path) -> list[dict[str, Any]]:
+    """What the manifests of the patches say, for the months that are joined."""
+    months = sorted(path.stem for path in folder.glob("*.nc"))
+    manifests = [_manifest(folder / "patches" / month) for month in months]
+    return [note for manifest in manifests for note in manifest.values()]
 
 
 @app.command
@@ -669,7 +1090,7 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         for days in options["windows"]
     ]
     plane = method_of(settings, first, tuple(options["windows"][0])).plane()
-    level = _amplitude(first)
+    level = _amplitude(settings, first)
     shared = {
         "noise": first["noise"],
         "max_steps": options["max_steps"],
@@ -794,15 +1215,15 @@ def coast(name: str, mean: Path, land: Path) -> None:
 def task_of_maps(settings: dict[str, Any], run: str, folder: Path) -> Task:
     """The task that the maps of a run were made for."""
     # maps from before the manifest named a task go by the settings
-    return task_of(_manifest(folder), settings["runs"][run], settings)
+    return task_of(_manifest(folder), settings_of(settings, run), settings)
 
 
-def scored_level(settings: dict[str, Any], folder: Path) -> xr.DataArray:
-    """The level [m] of the maps in a folder that the judge of the experiment sees.
+def scored_level(settings: dict[str, Any], maps: xr.Dataset) -> xr.DataArray:
+    """The level [m] of some maps that the judge of the experiment sees.
 
     `score.of` is `sla` where the judge is an anomaly, without a mean topography.
     """
-    return read_maps(folder)[settings.get("score", {}).get("of", "ssh")]
+    return maps[settings.get("score", {}).get("of", "ssh")]
 
 
 def read_maps(folder: Path) -> xr.Dataset:
@@ -811,6 +1232,42 @@ def read_maps(folder: Path) -> xr.Dataset:
     if not paths:
         raise FileNotFoundError(f"no maps in {folder} yet: make them with `maps`")
     return xr.concat([xr.load_dataset(path) for path in paths], "time").sortby("time")
+
+
+def _all_maps(
+    settings: dict[str, Any], run: str, folder: Path, *, besides: tuple[str, ...] = ()
+) -> xr.Dataset:
+    """The maps of every day of a run, with the fallback of today.
+
+    Args:
+        settings: The experiment.
+        run: One of its runs.
+        folder: Where its maps are.
+        besides: The parts of the fallback that may differ.
+
+    Raises:
+        ValueError: If a file has another fallback, or days are missing.
+    """
+
+    def rule(fallback: dict[str, Any]) -> dict[str, Any]:
+        return {key: value for key, value in fallback.items() if key not in besides}
+
+    for path in folder.glob("*.nc"):
+        if rule(_fallback_in(path)) != rule(fallback_of(settings)):
+            raise ValueError(
+                f"{path} has another fallback than today: run `maps` again"
+            )
+    made = read_maps(folder)
+    # a missing day would be interpolated from its neighbours, and score badly
+    asked = sum(
+        int((last - first) / np.timedelta64(1, "D")) + 1
+        for first, last in periods(settings).values()
+    )
+    if made.sizes["time"] != asked:
+        raise ValueError(
+            f"{run} has {made.sizes['time']} of {asked} days: map the rest"
+        )
+    return made
 
 
 @app.command
@@ -835,18 +1292,8 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    level = scored_level(settings, folder)
-    # a missing day would be interpolated from its neighbours, and score badly
-    asked = sum(
-        int((last - first) / np.timedelta64(1, "D")) + 1
-        for first, last in periods(settings).values()
-    )
-    if level.sizes["time"] != asked:
-        raise ValueError(
-            f"{run} has {level.sizes['time']} of {asked} days: map the rest"
-        )
-    level = to_the_shore(level)
-    metrics = {"days": float(asked)}
+    level = to_the_shore(scored_level(settings, _all_maps(settings, run, folder)))
+    metrics = {"days": float(level.sizes["time"])}
     if "windows" in settings:
         rows = {
             key: score_along_track(
@@ -866,10 +1313,119 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     else:
         spectrum = settings["score"].get("spectrum")
         metrics |= score_along_track(level, left_out(settings), spectrum)
+    if "regimes" in settings["score"]:
+        metrics |= _by_regime(settings, folder)
+    if faded := [note for note in _patch_notes(folder) if "false_current_max" in note]:
+        # the current that the fades of QG make [m/s], over the patches that have one
+        rms = [note["false_current_rms"] for note in faded]
+        metrics["false_current_rms"] = float(np.sqrt(np.mean(np.square(rms))))
+        metrics["false_current_max"] = max(note["false_current_max"] for note in faded)
     task = task_of_maps(settings, run, folder)
     scores = {"task": task.name, "lead_days": task.lead_days, **metrics}
     (folder / "scores.json").write_text(json.dumps(scores, indent=2) + "\n")
     return scores
+
+
+def _by_regime(settings: dict[str, Any], folder: Path) -> dict[str, float]:
+    """The scores of the anomaly by regime, and those of the maps before the fallback.
+
+    The second have ``mapped.`` before their names.
+    """
+    from geobench.kb.backends.geostack.published_maps import score_by_regime
+
+    regimes, made = settings["score"]["regimes"], read_maps(folder)
+    lon = settings["grid"]["lon"]
+    fields = {key: _field(regimes[key], lon) for key in ("distance_km", "variance")}
+    seen = {**settings, "score": {**settings["score"], "level": regimes["level"]}}
+    track = xr.concat(
+        [left_out(seen, days) for days in periods(settings).values()], "points"
+    )
+    metrics = {}
+    for key, before in (("sla", ""), ("mapped", "mapped.")):
+        if key in made:
+            rows = score_by_regime(to_the_shore(made[key]), track, **fields)
+            metrics |= {f"{before}{name}": value for name, value in rows.items()}
+    return metrics
+
+
+@app.command
+def shrink(name: str, run: str, *, store: bool = False) -> None:
+    """Fit how much of the maps to keep in each class, on a satellite left out.
+
+    It writes ``shrink.json`` beside the maps, with the spread of each factor over
+    redrawn weeks. The factors go into ``fallback`` of the experiment by hand, so that
+    the file says every number a map was made with. The satellite of ``fallback: fit``
+    may be neither the one that scores the maps nor one that made them.
+
+    Args:
+        name: The experiment.
+        run: One of its runs, or ``classes``.
+        store: Whether to copy the factors to Azure.
+    """
+    from geobench.kb.backends.geostack.fallback_maps import (
+        Shrink,
+        fit_shrink,
+        refuse_judge,
+    )
+    from geobench.kb.backends.geostack.published_maps import on_track
+
+    settings, folder = experiment(name), MAPS / name / run
+    fit = settings["fallback"]["fit"]
+    refuse_judge(
+        fit["mission"],
+        judge=settings["score"]["mission"],
+        mapped=itertools.chain.from_iterable(_missions(settings, run)),
+    )
+    # the factors of today do not matter, since the fit goes back to before them
+    made = _all_maps(settings, run, folder, besides=("shrink",))
+    maps = made["mapped"] * made["kept"] if "mapped" in made else made["sla"]
+    seen = {**settings, "score": fit}
+    track = xr.concat(
+        [left_out(seen, days) for days in periods(settings).values()], "points"
+    )
+    shares = _class_shares(patch_plan(settings, run), maps)
+    names = [str(each) for each in shares["class"].values]
+    # the class that makes most of a cell
+    most = shares.argmax("class").astype(float)
+    nearest = {"coords": ("lat", "lon"), "method": "nearest"}
+    of_point = on_track(most, track, **nearest).values
+    sampled = on_track(maps, track).values
+
+    fits = {}
+    for index, each in enumerate(names):
+        held = (of_point == index) & np.isfinite(sampled)
+        fits[each] = Shrink(0.0, np.nan, 0, 0)
+        if held.any():
+            fits[each] = fit_shrink(
+                sampled[held],
+                track["ssh"].values[held],
+                track["time"].values[held],
+                block_days=fit["block_days"],
+                draws=fit["draws"],
+                seed=fit["seed"],
+            )
+    factors = {
+        each: round(found.told(fit["spreads"]), 3) for each, found in fits.items()
+    }
+    rows = {
+        each: {
+            "factor": found.factor,
+            "spread": found.spread if np.isfinite(found.spread) else None,
+            "points": found.points,
+            "blocks": found.blocks,
+        }
+        for each, found in fits.items()
+    }
+    told = {
+        "git_commit": commit(),
+        "mission": fit["mission"],
+        "shrink": factors,
+        "fits": rows,
+    }
+    (folder / "shrink.json").write_text(json.dumps(told, indent=1))
+    logger.info(f"{name}/{run} on {fit['mission']}: shrink: {factors}, from {rows}")
+    if store:
+        store_folder(folder, f"{name}/runs/{run}")
 
 
 @app.command
@@ -987,7 +1543,7 @@ def compare(name: str, first: str, second: str) -> None:
             "different passes, so their scores do not compare"
         )
     levels = [
-        to_the_shore(scored_level(settings, MAPS / name / run))
+        to_the_shore(scored_level(settings, read_maps(MAPS / name / run)))
         for run in (first, second)
     ]
     for period, days in periods(settings).items():

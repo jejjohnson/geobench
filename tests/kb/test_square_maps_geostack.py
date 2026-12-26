@@ -1,4 +1,4 @@
-"""A wide sea mapped in patches, against a method whose maps are known."""
+"""A wide sea mapped in squares, against a method whose maps are known."""
 
 import numpy as np
 import pytest
@@ -9,7 +9,7 @@ pytest.importorskip("geopatcher")
 pytest.importorskip("geoops")
 
 from geobench.kb.backends.geostack.altimeter_maps import centers
-from geobench.kb.backends.geostack.patched_maps import Patched, patch_starts
+from geobench.kb.backends.geostack.square_maps import InSquares, square_starts
 
 
 class _Plane:
@@ -27,8 +27,8 @@ class _Plane:
         return xr.DataArray(level, axes, tuple(axes))
 
 
-def _patched(seen: list, land: xr.DataArray | None = None) -> Patched:
-    return Patched(
+def _in_squares(seen: list, land: xr.DataArray | None = None) -> InSquares:
+    return InSquares(
         method_of=lambda grid, wide: _Plane(grid, wide, seen),
         days=("2017-01-01", "2017-01-02"),
         lon=(0.0, 20.0, 0.5),
@@ -51,7 +51,7 @@ def _passes() -> xr.Dataset:
 
 def test_patches_that_agree_give_the_maps_of_the_whole() -> None:
     seen: list = []
-    maps = _patched(seen)(_passes())
+    maps = _in_squares(seen)(_passes())
     whole = 2.0 * maps["lat"] + maps["lon"]
     xr.testing.assert_allclose(maps, whole.expand_dims(time=maps["time"]))
     assert maps.sizes == {"time": 2, "lat": 13, "lon": 41}
@@ -59,7 +59,7 @@ def test_patches_that_agree_give_the_maps_of_the_whole() -> None:
 
 def test_a_patch_sees_the_box_and_the_passes_around_it() -> None:
     seen: list = []
-    _patched(seen)(_passes())
+    _in_squares(seen)(_passes())
     boxes = [(grid["lon"][:2], wide["lon"][:2]) for grid, wide, _ in seen]
     # every box ends where the largest one does
     assert boxes[0] == ([0.0, 7.5], [-0.5, 8.5])
@@ -75,16 +75,16 @@ def test_a_patch_of_land_is_not_mapped() -> None:
         ("lat", "lon"),
     )
     seen: list = []
-    maps = _patched(seen, land)(_passes())
+    maps = _in_squares(seen, land)(_passes())
     assert len(seen) == 3
     assert np.isnan(maps.sel(lon=slice(0.0, 3.5))).all()
     assert np.isfinite(maps.sel(lon=slice(9.0, 20.0))).all()
 
 
 def test_neighbours_share_at_least_the_overlap() -> None:
-    starts = patch_starts(241, 90, 15)
+    starts = square_starts(241, 90, 15)
     assert starts[0] == 0
     assert starts[-1] == 241 - 90
     assert max(np.diff(starts)) <= 75
     with pytest.raises(ValueError, match="cannot share"):
-        patch_starts(100, 10, 10)
+        square_starts(100, 10, 10)
