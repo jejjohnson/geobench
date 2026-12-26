@@ -1,0 +1,215 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: fit.py
+      hash: md5
+      md5: a5ffbe9f19ec28248ccb26edcdbdebf5
+      size: 1597
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+  shared:
+    cmd: python shared.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    - path: shared.py
+      hash: md5
+      md5: 2622f4c2fdcfa0ddfb61c4ee6735324e
+      size: 3058
+    outs:
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+  day:
+    cmd: env OPENBLAS_NUM_THREADS=2 python day.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: day.py
+      hash: md5
+      md5: 153afd95d1c9625334a1903d8b4de78c
+      size: 3824
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    outs:
+    - path: fits/day.json
+      hash: md5
+      md5: fb6a39fcb43485379db57a51493e788b
+      size: 2519
+    - path: fits/day.npz
+      hash: md5
+      md5: a8db6c23112ae80dc48867703c6ed245
+      size: 343614
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: explain.py
+      hash: md5
+      md5: f4a4f22d9b2ff2b2af353cc21bf5953b
+      size: 6291
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: aba4a2e440c05bb33f400e677842faa5
+      size: 33684
+    - path: fits/explain.npz
+      hash: md5
+      md5: 12d6af7eab66a7fe9282c95a0f5b73b8
+      size: 354663
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+    - path: hide.py
+      hash: md5
+      md5: 6f6696e3d1826f43848aa492c45cddcf
+      size: 5189
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    - path: shared.py
+      hash: md5
+      md5: 2622f4c2fdcfa0ddfb61c4ee6735324e
+      size: 3058
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 96f8a7c6e216951b90074c593791c21e
+      size: 336938
+    - path: fits/hidden.json
+      hash: md5
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: bd0046920cd20ed4780e1dcd99b9a3fd
+      size: 18424
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: draw.py
+      hash: md5
+      md5: 9326f407f15605ff2f629e86db0e5db2
+      size: 6540
+    - path: fits/day.json
+      hash: md5
+      md5: fb6a39fcb43485379db57a51493e788b
+      size: 2519
+    - path: fits/day.npz
+      hash: md5
+      md5: a8db6c23112ae80dc48867703c6ed245
+      size: 343614
+    - path: fits/explain.json
+      hash: md5
+      md5: aba4a2e440c05bb33f400e677842faa5
+      size: 33684
+    - path: fits/explain.npz
+      hash: md5
+      md5: 12d6af7eab66a7fe9282c95a0f5b73b8
+      size: 354663
+    - path: fits/hidden.json
+      hash: md5
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+    - path: model.py
+      hash: md5
+      md5: fee69cbfe4ec818d0ef215504b53b94c
+      size: 10089
+    - path: ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    outs:
+    - path: html
+      hash: md5
+      md5: 97ffec30d0ddab20be68c9d917012780.dir
+      size: 2974180
+      nfiles: 11

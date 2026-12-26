@@ -1,0 +1,67 @@
+# The figures of the page on the mesh: `pixi run dvc repro reports/gp-baltic-mesh/dvc.yaml`
+# One BLAS thread a process: `fit` and `hide` run four at a time; `times` runs alone, and its seconds are this machine's
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/casts.npz
+      - data/meshes.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/maps.npz
+      - fits/settings.json
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/casts.npz
+      - data/meshes.npz
+      - fit.py
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.json
+      - fits/single.csv
+  explain:
+    cmd: python explain.py
+    deps:
+      - data/casts.npz
+      - data/meshes.npz
+      - explain.py
+      - model.py
+    outs:
+      - fits/explain.json
+      - fits/explain.npz
+  times:
+    cmd: env OPENBLAS_NUM_THREADS=1 python times.py
+    deps:
+      - ../../src/geobench/core/timing.py
+      - data/casts.npz
+      - data/meshes.npz
+      - model.py
+      - times.py
+    outs:
+      - fits/times.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/casts.npz
+      - data/land.json
+      - data/meshes.npz
+      - draw.py
+      - fits/explain.json
+      - fits/explain.npz
+      - fit.py
+      - fits/hidden.csv
+      - fits/maps.npz
+      - hide.py
+      - mesh.js
+      - model.py
+    outs:
+      - html

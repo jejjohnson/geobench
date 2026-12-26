@@ -1,0 +1,65 @@
+# The figures of the page on truncated harmonics: `pixi run dvc repro reports/gp-buoy-day/dvc.yaml`
+# Every stage runs in its own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1" uv run --no-project --python 3.13 --with-requirements needs.txt python fit.py
+    deps:
+      - data/buoy.csv
+      - fit.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/settings.json
+  nats:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python nats.py
+    deps:
+      - data/buoy.csv
+      - fits/settings.json
+      - model.py
+      - nats.py
+      - needs.txt
+    outs:
+      - fits/nats.json
+  hide:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+      - data/buoy.csv
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/days.csv
+      - fits/hidden.csv
+      - fits/hidden.npz
+  year:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python year.py
+    deps:
+      - data/buoy.csv
+      - fits/settings.json
+      - hide.py
+      - model.py
+      - needs.txt
+      - year.py
+    outs:
+      - fits/timing.json
+      - fits/warming.csv
+      - fits/year.npz
+  draw:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - buoy.js
+      - data/buoy.csv
+      - draw.py
+      - fits/hidden.csv
+      - fits/hidden.npz
+      - fits/nats.json
+      - fits/year.npz
+      - model.py
+      - needs.txt
+    outs:
+      - html
