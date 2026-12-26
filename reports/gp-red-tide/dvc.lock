@@ -265,11 +265,11 @@ stages:
       size: 39916
     - path: zoo.js
       hash: md5
-      md5: ce897adf9159cdfcad7005026b4f422a
-      size: 23952
+      md5: b01cbfd24d1d7b223e2d7d931c79fb6c
+      size: 23923
     outs:
     - path: html
       hash: md5
-      md5: bc83d499da0afbf1da112183bf0b8bfb.dir
-      size: 3031010
+      md5: 115b11d08ae21e1017c518b8fd8a1999.dir
+      size: 3030720
       nfiles: 10
