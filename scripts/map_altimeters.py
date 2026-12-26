@@ -334,7 +334,7 @@ def _beside_broad(
 
     broad = settings["runs"][run["broad"]]
     rest = {key: value for key, value in run.items() if key != "broad"}
-    # kept maps are of the whole passes, and what follows sees them without the broad part
+    # kept maps are of the whole passes, which what follows sees without the broad part
     beside = {key: value for key, value in settings.items() if key != "kept_days"}
     if "around" in broad or "broad" in broad:
         raise ValueError("a broad part is mapped by a run that builds on no other")
