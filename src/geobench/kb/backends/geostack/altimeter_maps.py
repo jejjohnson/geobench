@@ -269,13 +269,19 @@ class OptimalInterpolation(Operator):
         sea = np.ones(east.shape, dtype=bool)
         if self.land is not None:
             sea = ~land_at(self.land, lat, lon)
-        found = self._at_places(
-            as_observations(passes, plane, self.noise),
-            plane.places(east[sea], north[sea]),
-            plane.days(dates),
-        )
+        seen, times = as_observations(passes, plane, self.noise), plane.days(dates)
         maps = np.full((len(dates), *sea.shape), np.nan)
-        maps[:, sea] = found
+        if self.is_product:
+            # the places of a column share x and those of a row share y
+            y, x = (
+                plane.places(np.full_like(lat, self.lon[0]), lat)[:, 0],
+                plane.places(lon, np.full_like(lon, self.lat[0]))[:, 1],
+            )
+            found = self._on_axes(seen, y, x, times)
+            maps[:, sea] = found[:, sea]
+        else:
+            places = plane.places(east[sea], north[sea])
+            maps[:, sea] = self._at_places(seen, places, times)
         return xr.DataArray(
             maps,
             {"time": dates, "lat": lat, "lon": lon},
@@ -283,6 +289,35 @@ class OptimalInterpolation(Operator):
             name="sla",
             attrs={"units": "m"},
         )
+
+    @property
+    def is_product(self) -> bool:
+        """Whether each scale is a product of Gaussians in t, y and x."""
+        return self.drift is None and self.amplitude is None
+
+    def _on_axes(
+        self,
+        seen: PointObservations,
+        y: Float[np.ndarray, " y"],
+        x: Float[np.ndarray, " x"],
+        times: Float[np.ndarray, " day"],
+    ) -> Float[np.ndarray, "day y x"]:
+        """The maps of some days on a grid, which sesmax reads an axis at a time."""
+        import jax.numpy as jnp
+        from functax.geometry import Axis, RectilinearGrid
+        from sesmax_experiment.mapping import optimal_interpolation
+
+        kernel = self.kernel()
+        maps = optimal_interpolation(
+            seen,
+            by_rows(kernel),
+            RectilinearGrid((Axis(jnp.asarray(y)), Axis(jnp.asarray(x)))),
+            times,
+            reach=self.reach,
+            group=self.group,
+            target_kernel=kernel if self.part is None else self.part_kernel(),
+        )
+        return np.asarray(maps).reshape(-1, y.size, x.size)
 
     def _at_places(
         self,

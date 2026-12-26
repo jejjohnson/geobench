@@ -116,6 +116,17 @@ def test_land_has_no_value_and_moves_no_other_cell():
     )
 
 
+@pytest.mark.parametrize("part", [None, [1]])
+def test_the_maps_do_not_depend_on_how_the_grid_is_read(monkeypatch, part):
+    passes = _passes(np.random.default_rng(0), 60, 5.0)
+    settings = {"scales": SCALES, "noise": 0.05, "reach": 2.0, "part": part, **GRID}
+    maps = OptimalInterpolation(**settings, days=("2017-01-10", "2017-01-12"))
+    assert maps.is_product
+    along_axes = maps(passes)
+    monkeypatch.setattr(OptimalInterpolation, "is_product", False)
+    np.testing.assert_allclose(along_axes, maps(passes), atol=1e-12)
+
+
 def test_a_covariance_needs_a_scale():
     with pytest.raises(ValueError, match="at least one scale"):
         sea_level_covariance(np.zeros((0, 4)))
@@ -720,3 +731,38 @@ def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypat
     assert script._KeptMaps(settings, run, ("2017-01-05",) * 2).digest() != before
     with pytest.raises(ValueError, match="reanalysis only"):
         script._KeptMaps({**settings, "task": "analysis"}, run, ("2017-01-05",) * 2)
+    # a run that may not see every pass makes its own maps
+    days = ("2017-01-05",) * 2
+    first = script._first_maps(settings, run, days, {"task": "analysis"})
+    assert not isinstance(first, script._KeptMaps)
+    assert isinstance(script._first_maps(settings, run, days, {}), script._KeptMaps)
+
+
+def test_what_follows_a_broad_part_starts_from_no_kept_maps(script, monkeypatch):
+    # it sees the passes without the broad part, and kept maps are of the whole passes
+    asked = {}
+
+    def method_of(settings, run, days):
+        asked.update(settings)
+        return None
+
+    monkeypatch.setattr(script, "method_of", method_of)
+    settings = {
+        "task": "reanalysis",
+        "kept_days": 10,
+        "box": {"lon": [0.0, 1.0], "lat": [40.0, 41.0]},
+        "grid": {"lon": [0.0, 1.0, 0.5], "lat": [40.0, 41.0, 0.5]},
+        "runs": {"wide": {"level": {}, "average": 5, "reach": 3.0}},
+    }
+    run = {"level": {}, "average": 5, "reach": 3.0, "broad": "wide"}
+    made = script._beside_broad(settings, run, ("2017-01-05",) * 2)
+    assert isinstance(made.broad, script._KeptMaps)
+    assert "kept_days" not in asked
+
+
+def test_an_experiment_says_which_days_share_a_solve(script):
+    settings = {"group": 10, "grid": GRID, "runs": {}}
+    run = {"scales": SCALES, "noise": 0.05, "reach": 2.0}
+    days = ("2017-01-10",) * 2
+    assert script.method_of(settings, run, days).group == 10
+    assert script.method_of(settings, {**run, "group": 2}, days).group == 2

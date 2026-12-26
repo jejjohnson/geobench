@@ -204,6 +204,12 @@ def window_problem(
     )
 
 
+def _levels(problem: Problem, white: Array) -> tuple[Array, Array]:
+    """The sea level at the start of a window, and at the end of each block."""
+    _, start = problem.apply(white)
+    return start.sea_level, problem.run(white).sea_level
+
+
 def solve_window(
     problem: Problem, *, steps: int, cg_steps: int, blocks: int = 4
 ) -> Float[np.ndarray, "day y x"]:
@@ -229,12 +235,7 @@ def solve_window(
     method = LeastSquares(solver, max_steps=steps + 1, posterior=False)
     white = estimate(problem, method=method).white
 
-    @eqx.filter_jit
-    def maps_of(problem: Problem, white: Array) -> tuple[Array, Array]:
-        _, start = problem.apply(white)
-        return start.sea_level, problem.run(white).sea_level
-
-    start, path = (np.asarray(each) for each in maps_of(problem, white))
+    start, path = (np.asarray(each) for each in eqx.filter_jit(_levels)(problem, white))
     return np.concatenate([start[None], path[blocks - 1 :: blocks]])
 
 
@@ -248,6 +249,9 @@ class _Window:
     physics: Mapping[str, Any]
     descent: Mapping[str, int]
     double: bool
+    #: the points that each window has room for. Windows of one size share their code,
+    #: which takes about a minute to compile
+    room: int
 
     def __call__(self, maps: xr.DataArray) -> Float[np.ndarray, "day y x"]:
         import jax
@@ -256,14 +260,18 @@ class _Window:
         plane = dataclasses.replace(self.grid.plane, start=start)
         grid = dataclasses.replace(self.grid, plane=plane)
         days = plane.days(self.passes["time"].values)
-        near = (days >= 0.0) & (days <= maps.sizes["time"] - 1)
+        near = np.flatnonzero((days >= 0.0) & (days <= maps.sizes["time"] - 1))
+        # a point before the window fills the rest of the room, and does not count
+        passes = self.passes.isel(points=np.pad(near, (0, self.room - near.size)))
+        time = passes["time"].values.copy()
+        time[near.size :] = start - np.timedelta64(1, "D")
         kind = np.float64 if self.double else np.float32
         # the setting belongs to a thread, and each window has its own
         with jax.enable_x64(self.double):
             problem = window_problem(
                 grid,
                 maps.values.astype(kind),
-                self.passes.isel(points=near),
+                passes.assign_coords(time=("points", time)),
                 self.prior,
                 **self.physics,
             )
@@ -407,7 +415,15 @@ class ReducedOrderQG(Operator):
         field = XarrayField(maps)
         land = None if self.land is None else grid.land(self.land)
         physics = {**self.physics, "land": land}
-        fit = _Window(grid, absolute, self.prior, physics, self.descent, self.double)
+        since = grid.plane.days(absolute["time"].values)
+        firsts = np.arange(0, maps.sizes["time"] - self.window, length - self.overlap)
+        room = max(
+            np.count_nonzero((since >= first) & (since <= first + self.window))
+            for first in firsts
+        )
+        fit = _Window(
+            grid, absolute, self.prior, physics, self.descent, self.double, room
+        )
         patches = parallel_map(patcher, field, fit, n_workers=self.workers)
         merged = maps.copy(data=np.asarray(patcher.merge(patches, field.domain)))
 
