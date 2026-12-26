@@ -11,6 +11,11 @@ record: tracks_2016
 task: reanalysis
 box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
 grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
+# ten days share one solve, unless a run says otherwise: 4 times faster, with the same
+# error on SARAL. The scores of the runs up to December 2026 had one solve a day.
+group: 10
+# the maps that DYMOST, 4DVarQG and BFN-QG start from, kept for the next run or sweep
+kept_days: 10
 passes: dt_gulfstream_{mission}_2016.nc
 missions: [j2, j2n, j3, s3a, h2ag]
 topography: {file: OSE_ssh_mapping_convlstm_ssh.nc, level: {ssh: 1, sla: -1}}

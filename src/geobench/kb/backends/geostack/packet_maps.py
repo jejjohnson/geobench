@@ -221,6 +221,11 @@ class PacketInterpolation(OptimalInterpolation):
             return total
         return kl.Modulated(total, amplitude=amplitude_map(self.amplitude, plane))
 
+    @property
+    def is_product(self) -> bool:
+        """A packet is not a product of Gaussians in t, y and x."""
+        return False
+
     def _at_places(
         self,
         seen: PointObservations,

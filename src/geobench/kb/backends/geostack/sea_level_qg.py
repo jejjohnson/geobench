@@ -195,4 +195,7 @@ def sea_level_qg(
         mask=None if land is None else gridax.Mask2D.from_mask(~land),
         substeps=substeps,
         deep_current=deep_current,
+        # a window of these boxes fits in memory, and both make a fit faster
+        recompute=False,
+        sine_matrices=True,
     )

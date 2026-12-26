@@ -177,7 +177,7 @@ def commit() -> str:
 
 
 #: The settings that change a map. The rest is about scores and figures, and `kept_days`
-#: only about which days share a solve.
+#: only about which days are made together.
 OF_A_MAP = (
     "record",
     "box",
@@ -189,6 +189,7 @@ OF_A_MAP = (
     "land",
     "task",
     "lead_days",
+    "group",
     "runs",
     "patches",
     "classes",
@@ -303,7 +304,7 @@ def method_of(
     shared = {
         "noise": run["noise"],
         "reach": run["reach"],
-        "group": run.get("group", 1),
+        "group": run.get("group", settings.get("group", 1)),
         "amplitude": _amplitude(settings, run),
         "days": days,
         "lon": settings["grid"]["lon"],
@@ -333,6 +334,8 @@ def _beside_broad(
 
     broad = settings["runs"][run["broad"]]
     rest = {key: value for key, value in run.items() if key != "broad"}
+    # kept maps are of the whole passes, and what follows sees them without the broad part
+    beside = {key: value for key, value in settings.items() if key != "kept_days"}
     if "around" in broad or "broad" in broad:
         raise ValueError("a broad part is mapped by a run that builds on no other")
     for key in ("level", "missions"):
@@ -346,22 +349,35 @@ def _beside_broad(
         for axis in ("lon", "lat")
     }
     around, span = {**settings, "grid": box}, passes_span(settings, rest, days)
-    make = _KeptMaps if "kept_days" in settings else method_of
     return BesideBroad(
-        broad=make(around, broad, _widened(span, 1)),
-        method=method_of(settings, rest, days),
+        broad=_first_maps(around, broad, _widened(span, 1), run),
+        method=method_of(beside, rest, days),
         average=broad["average"] // run["average"],
     )
 
 
+def _first_maps(
+    settings: dict[str, Any],
+    first: dict[str, Any],
+    days: tuple[str, str],
+    run: dict[str, Any],
+) -> Any:
+    """The method of the maps that a run builds on, kept if the experiment asks.
+
+    Kept maps know every pass around them, so a run that may not makes its own.
+    """
+    kept = "kept_days" in settings and task_of(run, settings).name == "reanalysis"
+    return (_KeptMaps if kept else method_of)(settings, first, days)
+
+
 class _KeptMaps:
-    """The maps of a broad part, a block of days at a time, kept for the next run.
+    """The maps that other runs build on, a block of days at a time, kept for the next.
 
     DYMOST and 4D-Var both take the same broad part out of the passes, and it is most of
-    their time. A block reads its own passes, all that reach it, so what it holds does
-    not depend on the run that asks first. Its folder is named by a digest of all the
-    settings that change it. An experiment asks for this with ``kept_days``, the days of
-    a block.
+    their time. Every setting of a sweep starts from the same maps `around`. A block
+    reads its own passes, all that reach it, so what it holds does not depend on the run
+    that asks first. Its folder is named by a digest of all the settings that change it.
+    An experiment asks for this with ``kept_days``, the days of a block.
     """
 
     def __init__(
@@ -369,7 +385,9 @@ class _KeptMaps:
     ) -> None:
         if task_of(run, settings).name != "reanalysis":
             raise ValueError("kept maps know every pass around them: a reanalysis only")
-        self.settings, self.run, self.days = settings, run, days
+        # a block may reach past the days that `read_once` holds
+        self.settings = {k: v for k, v in settings.items() if k != "read_once"}
+        self.run, self.days = run, days
 
     def __call__(self, passes: xr.Dataset) -> xr.DataArray:
         length, (first, last) = self.settings["kept_days"], self.days
@@ -409,14 +427,18 @@ class _KeptMaps:
     def digest(self) -> str:
         from pipekit_train.data import hash_config
 
-        kept = ("record", "box", "without", "grid", "passes", "missions", "kept_days")
+        kept = ("record", "box", "without", "passes", "missions", "group", "kept_days")
         chosen = {key: self.settings[key] for key in kept if key in self.settings}
+        # the grid of a run with QG holds its topography too
+        chosen["grid"] = {key: self.settings["grid"][key] for key in ("lon", "lat")}
         folder = RAW / self.settings["record"]
         missions = self.run.get("missions", self.settings["missions"])
         paths = [folder / self.settings["passes"].format(mission=m) for m in missions]
+        if self.run.get("amplitude") is not None:
+            paths.append(REPOSITORY / self.run["amplitude"])
         # maps of other code or of other tracks are not these
         made_of = {"code": commit(), "bytes": [path.stat().st_size for path in paths]}
-        return hash_config("broad", {**chosen, **made_of, "run": self.run})[:10]
+        return hash_config("maps", {**chosen, **made_of, "run": self.run})[:10]
 
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by."""
@@ -459,7 +481,7 @@ def _assimilation(
             raise ValueError(f"a run and the one it is around need the same {key}")
     windows = run["windows"]
     wide = {**settings, "grid": run["wide"]}
-    around = method_of(wide, first, covered_days(days, **windows))
+    around = _first_maps(wide, first, covered_days(days, **windows), run)
     return ReducedOrderQG(
         around=around,
         topography=_wide_topography(run),
@@ -486,8 +508,8 @@ def _carried(
 
     wide = {**settings, "grid": run["wide"]}
     shared = {
-        "around": method_of(
-            wide, settings["runs"][run["around"]], _widened(days, run["pad"])
+        "around": _first_maps(
+            wide, settings["runs"][run["around"]], _widened(days, run["pad"]), run
         ),
         "topography": _wide_topography(run),
         "noise": run["noise"],
@@ -515,7 +537,7 @@ def _nudged(
             raise ValueError(f"a run and the one it is around need the same {key}")
     wide = {**settings, "grid": run["wide"]}
     return NudgedQG(
-        around=method_of(wide, first, _widened(days, run["pad"])),
+        around=_first_maps(wide, first, _widened(days, run["pad"]), run),
         topography=_wide_topography(run),
         average={"around": first["average"], "pull": run["points"]},
         **run["nudging"],
