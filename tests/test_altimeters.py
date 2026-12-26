@@ -14,6 +14,7 @@ import xarray as xr
 from geobench.core.store import VARIABLES, store_folder
 from geobench.worlds.observers.altimeters import (
     average_passes,
+    cut_passes,
     gridded_topography,
     read_passes,
 )
@@ -154,3 +155,33 @@ def test_a_topography_is_gridded_from_the_points_that_repeat_a_track():
     np.testing.assert_allclose(inside, expected.transpose("lat", "lon"), atol=2e-3)
     # beyond the points it is that of the nearest, and not missing
     assert np.isfinite(found.isel(lon=3)).all()
+
+
+def test_a_smaller_box_over_the_date_line_holds_the_same_passes(tmp_path):
+    rng = np.random.default_rng(0)
+    time = np.datetime64("2020-01-01", "ns") + np.arange(500) * np.timedelta64(1, "h")
+    xr.Dataset(
+        {
+            "sla": ("time", rng.normal(size=500)),
+            "mdt": ("time", np.zeros(500)),
+            "longitude": ("time", rng.uniform(170.0, 200.0, 500)),
+            "latitude": ("time", rng.uniform(0.0, 20.0, 500)),
+        },
+        {"time": time},
+    ).to_netcdf(tmp_path / "one.nc")
+
+    def read(lon, lat, days):
+        box = {"lon": lon, "lat": lat}
+        return read_passes(tmp_path / "one.nc", {"sla": 1}, box=box, days=days)
+
+    whole = read([165.0, 205.0], [-5.0, 25.0], ["2020-01-01", "2020-01-31"])
+    days = ["2020-01-05", "2020-01-10"]
+    for lon in ([175.0, 185.0], [-185.0, -175.0]):
+        box = {"lon": lon, "lat": [5.0, 15.0]}
+        cut = cut_passes(whole, box, days)
+        assert 5 < cut.sizes["points"] < 100
+        assert lon[0] <= float(cut["lon"].min()) <= float(cut["lon"].max()) <= lon[1]
+        # both sides of the date line
+        middle = np.mean(lon)
+        assert float(cut["lon"].min()) < middle < float(cut["lon"].max())
+        xr.testing.assert_allclose(cut, read(lon, box["lat"], days))

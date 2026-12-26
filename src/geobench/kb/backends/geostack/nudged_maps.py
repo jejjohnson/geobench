@@ -237,6 +237,7 @@ class NudgedQG(Operator):
         lat: The same for the latitude.
         land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
             water. The maps have values there too, which mean nothing.
+        deep_current: A current that carries the eddies, as in `sea_level_qg`.
     """
 
     def __init__(
@@ -258,6 +259,7 @@ class NudgedQG(Operator):
         lon: Sequence[float],
         lat: Sequence[float],
         land: xr.DataArray | None = None,
+        deep_current: Sequence[float] | None = None,
         both_ways: bool = False,
         left: Sequence[Mapping[str, float]] = (),
         noise: float = 0.0,
@@ -269,7 +271,12 @@ class NudgedQG(Operator):
         self.window, self.every = window, every
         self.sweeps, self.both_ways = sweeps, both_ways
         self.follow = tuple(follow)
-        self.physics = {"wave_speed": wave_speed, "beta": beta, "substeps": substeps}
+        self.physics = {
+            "wave_speed": wave_speed,
+            "beta": beta,
+            "substeps": substeps,
+            "deep_current": deep_current,
+        }
         self.spacing = spacing
         self.left, self.noise, self.reach = [dict(e) for e in left], noise, reach
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
