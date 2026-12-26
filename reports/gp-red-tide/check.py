@@ -3,12 +3,14 @@
 uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
+import json
+
 import casts
 import jax
 import jax.numpy as jnp
 import numpy as np
 import softmax
-from model import BOUNDS, GUESS, LIKELIHOODS, LIMIT, LITRES, as_read, evidence, grad_evidence, kernel, mode, predict, prior, read, slopes, student
+from model import BOUNDS, GUESS, HERE, LIKELIHOODS, LIMIT, LITRES, as_read, evidence, grad_evidence, kernel, mode, predict, prior, read, slopes, student
 from salinity import ODD
 from scipy import stats
 from scipy.special import log_softmax
@@ -28,13 +30,19 @@ def against_scipy():
     assert np.allclose(chances, np.diff(np.r_[0, noise.cdf(BOUNDS), 1]))
 
 
+def left(p, K, f, g, w):
+    """The largest step that Newton would still take."""
+    K, w = np.asarray(K), np.asarray(w)
+    return abs(np.linalg.solve(np.eye(len(f)) + K * w, np.asarray(p[0] + K @ g - f))).max()
+
+
 def against_dense(name, b, rows, new):
     log_p, p = LIKELIHOODS[name], jnp.asarray(GUESS[name])
     x, y = jnp.asarray(b.where[rows]), jnp.asarray(as_read(name, b)[rows])
     K = np.asarray(prior(p, x))
     f, _ = mode(log_p, p, x, y)
     g, w = map(np.asarray, slopes(log_p, y, f, p[5]))
-    assert abs(np.linalg.solve(np.eye(len(y)) + K * w, p[0] + K @ g - f)).max() < 1e-4, name  # nothing left to climb
+    assert left(p, K, f, g, w) < 1e-4, name
     post = np.linalg.inv(np.linalg.inv(K) + np.diag(w))
     likely = float(jax.vmap(log_p, (0, 0, None))(y, f, p[5]).sum())
     want = likely + stats.multivariate_normal(np.full(len(y), float(p[0])), K).logpdf(f) + 0.5 * len(y) * np.log(2 * np.pi) + 0.5 * np.linalg.slogdet(post)[1]
@@ -86,6 +94,12 @@ if __name__ == "__main__":
     for name in sorted(LIKELIHOODS.keys() - {"gaussian", "student"}):  # these two read the salinity
         against_dense(name, b, rows, new)
     softmax_against_dense(b, rows)
+    # with the settings that were fitted, the mode is a mode, also for Poisson
+    for row in json.loads((HERE / "fits/settings.json").read_text()):
+        if row["name"] in LIKELIHOODS:
+            log_p, p, x, y = LIKELIHOODS[row["name"]], jnp.asarray(row["p"]), jnp.asarray(b.where), jnp.asarray(as_read(row["name"], b))
+            f, _ = mode(log_p, p, x, y)
+            assert left(p, prior(p, x), f, *slopes(log_p, y, f, p[5])) < 0.01, row["name"]
     # what the page says of the readings
     assert len(b.count) == 781 and np.bincount(b.kind).tolist() == [259, 94, 101, 147, 180]
     assert all(((b.where[:, 2] == day) & (b.salinity == value)).sum() == 1 for day, value in ODD)

@@ -44,7 +44,9 @@ def load(name):
 
 
 def pack(values, kind):
-    return base64.b64encode(np.round(np.asarray(values, float)).astype(kind).tobytes()).decode()
+    values = np.round(np.asarray(values, float))
+    assert np.iinfo(kind).min <= values.min() and values.max() <= np.iinfo(kind).max, "a number doesn't fit"
+    return base64.b64encode(values.astype(kind).tobytes()).decode()
 
 
 def flat(lat, lon):
@@ -64,7 +66,7 @@ def beach(b, saved):
     far = np.sqrt(((km[:, None] - spots[None]) ** 2).sum(2))
     close = far.min(1) < 6
     near = [[5 * int(far[i].argmin()), int(b["day"][i]), int(round(b["cells"][i] * 0.003))] for i in np.flatnonzero(close)]
-    return dict(mean={n: pack(saved[f"{n}_beach_mean"] * 100, np.int16) for n in names}, sd={n: pack(100 * np.sqrt(saved[f"{n}_beach_var"]), np.int16) for n in names}, near=near)
+    return dict(mean={n: pack(100 * saved[f"{n}_beach_mean"], np.int16) for n in names}, sd={n: pack(100 * np.sqrt(saved[f"{n}_beach_var"]), np.int16) for n in names}, near=near)
 
 
 def line(b):
@@ -110,9 +112,9 @@ def figure_data():
     b, saved = bottles(), np.load(HERE / "fits/maps.npz")
     fits = {row["name"]: row for row in load("settings")}
     tests = load("hidden")
-    dots = dict(lon=pack((b["lon"] + 84) * 1e4, np.int16), lat=pack(np.clip((b["lat"] - 25) * 1e4, 0, 32767), np.int16), day=pack(b["day"], np.uint8), count=pack(np.maximum(np.round(b["cells"] * 0.003), b["cells"] > 0), np.int32), km=pack(flat(b["lat"], b["lon"])[:, 0], np.int16))
+    dots = dict(lon=pack((b["lon"] + 84) * 1e4, np.int16), lat=pack((b["lat"] - 27) * 1e4, np.int16), day=pack(b["day"], np.uint8), count=pack(np.maximum(np.round(b["cells"] * 0.003), b["cells"] > 0), np.int32), km=pack(flat(b["lat"], b["lon"])[:, 0], np.int16))
     sea = saved["sea"]
-    chances = dict(lat=pack(np.clip((sea[:, 0] - 25) * 1e4, 0, 32767), np.int16), lon=pack((sea[:, 1] + 84) * 1e4, np.int16), v={n: pack(200 * saved[f"{n}_chance"], np.uint8) for n in ("negbin", "poisson", "ordered", "fish", "seen")})
+    chances = dict(lat=pack((sea[:, 0] - 27) * 1e4, np.int16), lon=pack((sea[:, 1] + 84) * 1e4, np.int16), v={n: pack(200 * saved[f"{n}_chance"], np.uint8) for n in ("negbin", "poisson", "ordered", "fish", "seen")})
     methods = {n: {k: round(v, 4) for k, v in tests["methods"][n].items()} for n in WORDS}
     return dict(
         land=json.loads((HERE / "data/land.json").read_text()), bottles=dots, set=dict(alpha=fits["negbin"]["extra"], sigma=fits["ordered"]["extra"]), beach=beach(b, saved), storms=storms(), line=line(b), casts=casts(),
