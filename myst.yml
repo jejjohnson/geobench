@@ -19,6 +19,7 @@ project:
       children:
         - file: docs/design/structure
         - file: docs/design/bench_results
+        - file: docs/design/standard_plots
     - title: Toy tests
       children:
         - file: docs/toy/protocol
