@@ -61,5 +61,6 @@ stages:
       - fits/patch.npz
       - fits/times.json
       - model.py
+      - needs.txt
     outs:
       - html

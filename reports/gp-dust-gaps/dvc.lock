@@ -47,8 +47,8 @@ stages:
       size: 7745
     - path: hide.py
       hash: md5
-      md5: ed5b8b53873fa6560a77553c174c818b
-      size: 4649
+      md5: f130e9147ed18f3907f9ff21d92ef4c8
+      size: 4797
     - path: model.py
       hash: md5
       md5: 9fdb5cd20ad3c5474162a624ba9a73aa
@@ -60,8 +60,8 @@ stages:
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: ad3b220c2d2113498af4b6079d38bb8d
-      size: 5358
+      md5: 79f77b3d2587b77035c7f34094ace8a5
+      size: 5588
     - path: fits/hidden.npz
       hash: md5
       md5: a807c50c2ab0a451b3203c2d7c9952d7
@@ -154,12 +154,12 @@ stages:
       size: 4796
     - path: dust.js
       hash: md5
-      md5: 2beb7a20c0c94919e5ee383da2d153b9
-      size: 27841
+      md5: 2b3f523136d5a857b8c451c47f2c9be9
+      size: 27818
     - path: fits/hidden.json
       hash: md5
-      md5: ad3b220c2d2113498af4b6079d38bb8d
-      size: 5358
+      md5: 79f77b3d2587b77035c7f34094ace8a5
+      size: 5588
     - path: fits/patch.json
       hash: md5
       md5: 92d4bdcf0c96edaa4f36cdf61cd4d083
@@ -176,9 +176,13 @@ stages:
       hash: md5
       md5: 9fdb5cd20ad3c5474162a624ba9a73aa
       size: 8352
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
     outs:
     - path: html
       hash: md5
-      md5: 624af487359919250cfea9a517875631.dir
-      size: 2433115
+      md5: 34ac3b9964323eb86f1a4ea95ff234fb.dir
+      size: 2433214
       nfiles: 9

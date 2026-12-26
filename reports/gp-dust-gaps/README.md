@@ -6,11 +6,11 @@ The test hides strips of 12° (1,270 km), as wide as the gap, on the four days o
 
 What came out:
 
-- In 18 hidden strips (116,867 readings) the typical error of log(0.3 + optical depth) is 0.41 with both, 0.45 with neighbours only, 0.64 with inducing places only, 0.53 for a straight line between the edges and 0.75 for the mean of the day. Two error bars hold 96, 98 and 81 % for the three models.
-- Both together beat the neighbours alone in 13 of the 18 strips, by 0.05 ± 0.02 on average. The strips of a day overlap, so they are not independent.
-- The score says the opposite: on 22 June, 16,730 for the neighbours alone and 16,594 for both. It only asks at places with readings.
-- On a patch of 3,068 readings, against the exact kernel: in the gaps the map is off by 0.16 to 0.19 with 10 to 40 neighbours, and by 0.027 with 96 inducing places and 10 neighbours. The KL hardly sees the difference (9.0 nats for 20 neighbours, 7.9 for both). With the fitted settings the order is the same.
-- The fitted reach of the small scale is only about 20 km, nearly the same in both directions. The first guess, from 2,000 readings, was 140 and 60 km.
+- In 18 hidden strips (116,867 hidden readings, 88,190 different ones since the strips overlap) the typical error of log(0.3 + optical depth) is 0.41 with both, 0.45 with neighbours only, 0.64 with inducing places only, 0.53 for a straight line between the edges and 0.75 for the mean of the day. Two error bars hold 96, 98 and 81 % for the three models.
+- Both together beat the neighbours alone in 13 of the 18 strips, by 0.05 ± 0.02 on average. So they are not 18 independent tests.
+- The score says the opposite: on 22 June, 16,729 for the neighbours alone and 16,594 for both. It only asks at places with readings.
+- On a patch of 3,068 readings, against the exact kernel: in the gaps the map is off by 0.16 to 0.19 with 10 to 40 neighbours, and by 0.027 with 96 inducing places and 10 neighbours. The KL hardly sees the difference (9.0 nats for 20 neighbours, 7.9 for both). With the settings that fit the whole day the gaps look the same (0.09 to 0.12 against 0.028), and by the KL 20 neighbours are even a bit better (13.8 against 18.6 nats).
+- The fitted reach of the small scale is only about 20 km, nearly the same in both directions. The first guess, set by hand, was 140 and 60 km.
 - One score with its slopes takes 1.1 s for 27,505 readings (4.0 s with 40 neighbours, 0.4 s with 140 inducing places). Choosing the neighbours compares all pairs: 6 s here, and 83 s for 100,000 readings.
 
 | File | What it is |

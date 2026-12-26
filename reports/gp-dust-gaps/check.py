@@ -1,6 +1,6 @@
 """`model.py` against dense algebra, on 300 readings: the general case, and the three ends of the dial.
 
-    pixi run python reports/gp-dust-gaps/check.py
+    uv run --no-project --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import numpy as np

@@ -21,7 +21,7 @@ DAYS = range(19, 26)
 WIDTH = 12.0  # degrees, 1,270 km
 STARTS = (-59.0, -53.0, -47.0, -41.0, -35.0, -29.0)
 HIDDEN, BESIDE = 1000, 100  # the fewest readings in a strip, and in the degree on each side of it
-EDGES = (0, 50, 100, 200, 300, 400, 700)  # km to the nearest reading that is left
+EDGES = (0, 50, 100, 200, 300, 400, 600, 1200)  # km to the nearest reading that is left
 
 
 def between(rest, hidden, start):
@@ -76,7 +76,8 @@ def main():
     np.savez_compressed(HERE / "fits/hidden.npz", **{name: column.astype(np.float32) for name, column in table.items()})
 
     names = ("mean", "line", *WAYS)
-    sums = {"width_km": WIDTH * EAST_KM, "strips": len(parts), "readings": len(table["truth"]), "edges": EDGES, "ways": {}}
+    apart = len(np.unique(np.stack([table["day"], table["lon"], table["lat"]]), axis=1).T)  # the strips overlap
+    sums = {"width_km": WIDTH * EAST_KM, "strips": len(parts), "readings": len(table["truth"]), "different_readings": apart, "edges": EDGES, "ways": {}}
     bins = [(table["far"] >= a) & (table["far"] < b) for a, b in zip(EDGES, EDGES[1:], strict=False)]
     sums["in_bins"] = [int(rows.sum()) for rows in bins]
     for name in names:
