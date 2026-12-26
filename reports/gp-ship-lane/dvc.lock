@@ -1,0 +1,360 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      fit.py
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fit.py
+      hash: md5
+      md5: 591ed054bfbd78eded3f8ee26980017d
+      size: 2813
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+  small:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      small.py
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: small.py
+      hash: md5
+      md5: a9ee158f28586bc9e3804bd524ebd7ea
+      size: 2886
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/small.json
+      hash: md5
+      md5: 44e57cdba4e5085a24618bb0c9138670
+      size: 1157
+  reach:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      reach.py
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: reach.py
+      hash: md5
+      md5: 0107a8ee386a47a1e76f2115901374b1
+      size: 2506
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/reach.json
+      hash: md5
+      md5: b654a69a960453332110500a47611903
+      size: 1291
+  race@month:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      solve.py race month
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/maps_month.npz
+      hash: md5
+      md5: 7a7af04b1397ab7cb2591e574db6449b
+      size: 161655
+    - path: fits/race_month.json
+      hash: md5
+      md5: 05195edf6cbae5186b6637de6ca41b99
+      size: 16568
+  race@days:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      solve.py race days
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/race_days.json
+      hash: md5
+      md5: 1c4ed30241d0f5fa3337b048cf7dbd61
+      size: 16734
+  more:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      solve.py more days
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/more_days.json
+      hash: md5
+      md5: bd864bbf3d3f705e09d2f48606597b33
+      size: 841
+  lane@month:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      solve.py lane month
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/lane_month.npz
+      hash: md5
+      md5: 8f7f1f46b6cc36940465da31870ea406
+      size: 2046255
+  lane@days:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      solve.py lane days
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+  judge:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      judge.py
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+    - path: fits/lane_month.npz
+      hash: md5
+      md5: 8f7f1f46b6cc36940465da31870ea406
+      size: 2046255
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: judge.py
+      hash: md5
+      md5: 8fb02a9cd2a0f2416e8e0d71f51e26f9
+      size: 3490
+    - path: model.py
+      hash: md5
+      md5: 43c1930385deefdbda995c479d6eefba
+      size: 3831
+    - path: needs.txt
+      hash: md5
+      md5: 677a6c8f1e7973181411f62b04a10ecd
+      size: 344
+    - path: solve.py
+      hash: md5
+      md5: a72389773c7615b93c65cb281f3504d2
+      size: 11748
+    outs:
+    - path: fits/answers.json
+      hash: md5
+      md5: a933d02765603578725fa92002530a3e
+      size: 11944
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/land.json
+      hash: md5
+      md5: 361a29696361a563becec16beba592b5
+      size: 4055
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: draw.py
+      hash: md5
+      md5: f49dfd5d0bc3d89e6ae5f66e6a77d319
+      size: 6204
+    - path: fits/answers.json
+      hash: md5
+      md5: a933d02765603578725fa92002530a3e
+      size: 11944
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/maps_month.npz
+      hash: md5
+      md5: 7a7af04b1397ab7cb2591e574db6449b
+      size: 161655
+    - path: fits/race_days.json
+      hash: md5
+      md5: 1c4ed30241d0f5fa3337b048cf7dbd61
+      size: 16734
+    - path: fits/race_month.json
+      hash: md5
+      md5: 05195edf6cbae5186b6637de6ca41b99
+      size: 16568
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: lane.js
+      hash: md5
+      md5: 873a0d93d0d382d72ec2b64a233bda15
+      size: 23844
+    outs:
+    - path: html
+      hash: md5
+      md5: 52eef482d33764e88a806307a62b814d.dir
+      size: 1043320
+      nfiles: 9

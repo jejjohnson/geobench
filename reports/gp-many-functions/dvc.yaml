@@ -1,0 +1,73 @@
+# The figures of the page on many functions: `pixi run dvc repro reports/gp-many-functions/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/buoys.csv
+      - data/heights.csv
+      - data/temperature.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/left_out.csv
+      - fits/maps.npz
+      - fits/scores.csv
+      - fits/sea.json
+  sweeps:
+    cmd: python sweeps.py
+    deps:
+      - data/buoys.csv
+      - data/heights.csv
+      - data/temperature.csv
+      - fit.py
+      - fits/sea.json
+      - model.py
+      - sweeps.py
+    outs:
+      - fits/one_satellite.csv
+      - fits/one_satellite.npz
+      - fits/ratio.npz
+  stack:
+    cmd: python stack.py
+    deps:
+      - data/buoys.csv
+      - data/heights.csv
+      - data/temperature.csv
+      - fit.py
+      - fits/sea.json
+      - model.py
+      - stack.py
+    outs:
+      - fits/stack.csv
+      - fits/stack.npz
+      - fits/stack_left_out.csv
+  hidden_bend:
+    cmd: python hidden_bend.py
+    deps:
+      - data/temperature.csv
+      - hidden_bend.py
+      - model.py
+    outs:
+      - fits/hidden_bend.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - data/buoys.csv
+      - data/heights.csv
+      - data/temperature.csv
+      - draw.py
+      - fits/left_out.csv
+      - fits/maps.npz
+      - fits/one_satellite.csv
+      - fits/one_satellite.npz
+      - fits/ratio.npz
+      - fits/scores.csv
+      - fits/sea.json
+      - fits/stack.npz
+      - many.js
+      - model.py
+    outs:
+      - html

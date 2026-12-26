@@ -1,0 +1,53 @@
+# The figures of the page on a Markov chain: `pixi run dvc repro reports/gp-markov-chain/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/buoy.csv
+      - data/satellite.csv
+      - fit.py
+      - model.py
+    outs:
+      - fits/memory.csv
+      - fits/settings.csv
+      - fits/shared.csv
+      - fits/years.csv
+  hide:
+    cmd: python hide.py
+    deps:
+      - data/buoy.csv
+      - data/satellite.csv
+      - fits/settings.csv
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.csv
+      - fits/scores.csv
+  timing:
+    cmd: python timing.py
+    deps:
+      - data/buoy.csv
+      - data/satellite.csv
+      - fit.py
+      - model.py
+      - timing.py
+    outs:
+      - fits/timing.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - chain.js
+      - data/buoy.csv
+      - data/satellite.csv
+      - draw.py
+      - fit.py
+      - fits/memory.csv
+      - fits/scores.csv
+      - fits/years.csv
+      - model.py
+    outs:
+      - html

@@ -1,0 +1,71 @@
+# The figures of the page on streaming: `pixi run dvc repro reports/gp-tide-stream/dvc.yaml`
+# `explain` runs in its own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/dart.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.csv
+      - fits/settle.csv
+      - fits/static.csv
+  compare:
+    cmd: python compare.py
+    deps:
+      - compare.py
+      - data/dart.npz
+      - fetch_data.py
+      - fits/settings.csv
+      - model.py
+    outs:
+      - fits/crests.csv
+      - fits/figure.npz
+      - fits/hours.csv
+      - fits/quiet.csv
+      - fits/rings.csv
+  explain:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python explain.py
+    deps:
+      - compare.py
+      - data/dart.npz
+      - explain.py
+      - fetch_data.py
+      - fits/rings.csv
+      - fits/settings.csv
+      - model.py
+      - needs.txt
+    outs:
+      - fits/jumps.csv
+      - fits/named.csv
+      - fits/named.npz
+  timing:
+    cmd: python timing.py
+    deps:
+      - data/dart.npz
+      - fits/settings.csv
+      - model.py
+      - timing.py
+    outs:
+      - fits/timing.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/dart.npz
+      - draw.py
+      - fetch_data.py
+      - fits/crests.csv
+      - fits/figure.npz
+      - fits/hours.csv
+      - fits/named.npz
+      - fits/rings.csv
+      - fits/settle.csv
+      - model.py
+      - stream.js
+    outs:
+      - html

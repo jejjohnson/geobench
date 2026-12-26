@@ -1,0 +1,163 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/heights.csv
+      hash: md5
+      md5: 365b3fb08d1fffda91ca82ccfb2a92c0
+      size: 457722
+    - path: fit.py
+      hash: md5
+      md5: fbda5218368d1f32e77232bf1f372cfb
+      size: 2806
+    - path: model.py
+      hash: md5
+      md5: b7ccc548e4702f1bf439d465a8b530a7
+      size: 10205
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: 9c035d14d8e97844d73bbb94410676de
+      size: 138
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8923ac261c566950ad14e021e2fb4b
+      size: 107571
+    - path: fits/memory.csv
+      hash: md5
+      md5: 72db55e0e85c794cf19c3e6c51d6acaf
+      size: 1794
+    - path: fits/offsets.csv
+      hash: md5
+      md5: f7012ec9f5a45a60444a1aa6e1aaa0e4
+      size: 5127
+    - path: fits/settings.json
+      hash: md5
+      md5: 2fca2ec1c709f52ca3c4ac66c49f9fcf
+      size: 377
+  trials:
+    cmd: env OPENBLAS_NUM_THREADS=1 python trials.py
+    deps:
+    - path: data/heights.csv
+      hash: md5
+      md5: 365b3fb08d1fffda91ca82ccfb2a92c0
+      size: 457722
+    - path: model.py
+      hash: md5
+      md5: b7ccc548e4702f1bf439d465a8b530a7
+      size: 10205
+    - path: trials.py
+      hash: md5
+      md5: ac4ac805aec94abfc56fe9773dcc8328
+      size: 3837
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: b254d658d85a08c72abd54d36318c309
+      size: 4527
+    - path: fits/hidden_passes.csv
+      hash: md5
+      md5: 32bb37c094b5a6d995cf436e02c4743b
+      size: 3457259
+  drift:
+    cmd: env OPENBLAS_NUM_THREADS=1 python drift.py
+    deps:
+    - path: data/heights.csv
+      hash: md5
+      md5: 365b3fb08d1fffda91ca82ccfb2a92c0
+      size: 457722
+    - path: drift.py
+      hash: md5
+      md5: 98977b27846c481f2502acab650a980e
+      size: 1432
+    - path: fits/settings.json
+      hash: md5
+      md5: 2fca2ec1c709f52ca3c4ac66c49f9fcf
+      size: 377
+    - path: model.py
+      hash: md5
+      md5: b7ccc548e4702f1bf439d465a8b530a7
+      size: 10205
+    outs:
+    - path: fits/drift.csv
+      hash: md5
+      md5: 8a061f545412be7266c6d0f519b3b1b6
+      size: 1336
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/heights.csv
+      hash: md5
+      md5: 365b3fb08d1fffda91ca82ccfb2a92c0
+      size: 457722
+    - path: draw.py
+      hash: md5
+      md5: aeba06fa04a3b88dc53004a85dba8a6b
+      size: 4997
+    - path: fits/hidden_passes.csv
+      hash: md5
+      md5: 32bb37c094b5a6d995cf436e02c4743b
+      size: 3457259
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8923ac261c566950ad14e021e2fb4b
+      size: 107571
+    - path: fits/memory.csv
+      hash: md5
+      md5: 72db55e0e85c794cf19c3e6c51d6acaf
+      size: 1794
+    - path: fits/settings.json
+      hash: md5
+      md5: 2fca2ec1c709f52ca3c4ac66c49f9fcf
+      size: 377
+    - path: model.py
+      hash: md5
+      md5: b7ccc548e4702f1bf439d465a8b530a7
+      size: 10205
+    - path: spacetime.js
+      hash: md5
+      md5: 06658e8be8d67b53b573000a51268a98
+      size: 14995
+    outs:
+    - path: html
+      hash: md5
+      md5: 604322b86ddd3a54b7fd3a9029d58a6d.dir
+      size: 1733842
+      nfiles: 8
+  count:
+    cmd: python count.py
+    deps:
+    - path: count.py
+      hash: md5
+      md5: 4b3d8e2afe94ff35649117fc9f4b6f32
+      size: 2937
+    - path: data/heights.csv
+      hash: md5
+      md5: 365b3fb08d1fffda91ca82ccfb2a92c0
+      size: 457722
+    - path: fits/settings.json
+      hash: md5
+      md5: 2fca2ec1c709f52ca3c4ac66c49f9fcf
+      size: 377
+    - path: model.py
+      hash: md5
+      md5: b7ccc548e4702f1bf439d465a8b530a7
+      size: 10205
+    outs:
+    - path: fits/entries.csv
+      hash: md5
+      md5: 007d56cc0517e0a5357f90f770521b62
+      size: 293

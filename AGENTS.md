@@ -20,6 +20,7 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 | `scripts/`, `dvc.yaml` | The entry points, and the pipeline that runs them: a stage per scenario and per batch |
 | `results/metrics/kb/` | The committed metrics, one JSON per scenario, which geoknowledge copies as its evidence |
 | `configs/scores/`, `results/metrics/diagnostics/` | Which diagnostics a scenario's saved maps are scored with, and the scores; geoknowledge does not copy them |
+| `results/metrics/mapping/` | The scores of the sea level maps made from real altimeters, with the task and the commits of each run |
 | `results/metrics/run_costs/` | What each scenario took to run, and the speed of the machine that timed it, which `pixi run budget` predicts from |
 | `docs/` | The site; `docs/kb/results.md` says what the bench measured |
 
@@ -29,7 +30,7 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 - **Side effects live in scripts.** Choosing paths and writing metrics and figures happen in `scripts/`, through `geobench.core.record`; the package computes. A function that a script and a notebook both need belongs in the package.
 - **`core` and `worlds` know nothing of the knowledge base.** Only `kb/` imports `geokb`, and only `kb/knowledge.py` reads the knowledge base's files.
 - **Library code stays behind a backend.** The GeoStack libraries are imported only in `kb/backends/geostack/`, and scikit-learn, statsmodels, NumPyro, Optax and Dask only in `kb/backends/libraries/`, since only the `geostack` and `libraries` environments have them. One exception: `scores/` may import diagnostix, and no other GeoStack library, so that a diagnostic is not written twice. It never becomes a dependency of a runner.
-- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/`, `results/metrics/diagnostics/` and `results/metrics/run_costs/`: they are DVC outputs or `dvc add` pointers.
+- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/`, `results/metrics/diagnostics/`, `results/metrics/mapping/` and `results/metrics/run_costs/`: they are DVC outputs or `dvc add` pointers.
 
 ## Rules by path
 

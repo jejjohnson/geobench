@@ -65,6 +65,7 @@ async function load() {
     if (!node || typeof node !== "object") return node;
     if (!("$array" in node)) return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, unpack(v)]));
     if (seen.has(node.$array)) return seen.get(node.$array);
+    if (node.exact) { const v = new Float32Array(raw.slice(4 + size + node.$array, 4 + size + node.$array + 4 * node.shape.reduce((a, b) => a * b, 1))); v.shape = node.shape; seen.set(node.$array, v); return v; }
     // 16-bit differences between neighbours: all the low bytes, then all the high bytes
     const n = node.shape.reduce((a, b) => a * b, 1), bytes = new Uint8Array(raw, 4 + size + node.$array, 2 * n), v = new Float64Array(n), pairs = node.shape[1] === 2;
     for (let k = 0, q = 0; k < n; k++) { q = (q + bytes[k] + 256 * bytes[n + k]) & 65535; v[pairs ? (k < n / 2 ? 2 * k : 2 * k - n + 1) : k] = q === MISSING ? NaN : node.low + node.step * q; }
@@ -82,6 +83,12 @@ function ticks(low, high, count) {
   const out = [];
   for (let k = Math.ceil(low / step - 1e-9); k * step <= high + step * 1e-9; k++) out.push(k * step);
   return { out, digits: Math.max(0, -Math.floor(Math.log10(step) + 1e-9) + (/^2\.5/.test((step / ten).toFixed(1)) ? 1 : 0)) };
+}
+function powers(low, high) {   // ticks of a logarithmic axis, at 1, 2 and 5 if they are enough: pairs of a place and its text
+  const a = 10 ** low, b = 10 ** high;
+  const pick = (digits) => { const out = []; for (let d = Math.floor(low); d <= Math.floor(high); d++) for (const n of digits) { const v = n * 10 ** d; if (v >= a * 0.999 && v <= b * 1.001) out.push(v); } return out; };
+  let out = pick([1, 2, 5]); if (out.length < 3) out = pick([1, 2, 3, 4, 5, 6, 7, 8, 9]); if (out.length < 3) out = ticks(a, b, 4).out;
+  return out.map((v) => [Math.log10(v), String(Number(v.toPrecision(4)))]);
 }
 const minus = (s) => s.replace(/^-(?=[0.]*$)/, "").replace("-", "−");
 const show = (v, digits) => minus(v.toFixed(digits));
@@ -133,8 +140,8 @@ function say(node, parts) {   // [value, words] pairs
 
 // ---- maps
 function maps(fig) {
-  const [west, east, south, north] = fig.box, aspect = fig.aspect || 1, degree = fig.axes === "lonlat";
-  const edge = degree ? { l: 38, b: 20, t: 1, r: 1 } : { l: 0, b: 0, t: 0, r: 0 };
+  const [west, east, south, north] = fig.box, aspect = fig.aspect || 1, degree = fig.axes === "lonlat", log = fig.axes === "log";
+  const edge = degree ? { l: 38, b: 20, t: 1, r: 1 } : log ? { l: 54, b: 40, t: 1, r: 8 } : { l: 0, b: 0, t: 0, r: 0 };
   const first = () => ({ x: (west + east) / 2, y: (south + north) / 2, zoom: 1 });
   let view = first(), readings = true, spot = null;
   const land = new Path2D();
@@ -167,6 +174,11 @@ function maps(fig) {
     return image;
   }
 
+  // a field whose cells are not all as wide has every centre in x and y: its cells end halfway between them
+  const uneven = (f) => f.x.length > 2 || f.y.length > 2;
+  const ends = (v) => { const n = v.length; return Array.from({ length: n + 1 }, (_, k) => (k === 0 ? 1.5 * v[0] - 0.5 * v[1] : k === n ? 1.5 * v[n - 1] - 0.5 * v[n - 2] : (v[k - 1] + v[k]) / 2)); };
+  const cellOf = (edges, v) => { for (let k = 0; k + 1 < edges.length; k++) if (v >= edges[k] && v <= edges[k + 1]) return k; return -1; };
+
   const panels = fig.panels.map((p) => {
     const box = make("figure", $("panels")); make("h2", box, "", p.title); make("p", box, "line", p.line);
     const stage = make("div", box, "stage"), under = make("canvas", stage), top = make("canvas", stage);
@@ -179,8 +191,9 @@ function maps(fig) {
     for (const v of t.out) make("span", row, "", show(v, t.digits)).style.left = `${(100 * (v - s.low)) / (s.high - s.low)}%`;
     make("div", bar, "unit", s.unit);
     for (const f of p.layers) {
-      if (f.kind === "field") f.image = paint(f, s);
-      if (f.kind === "dots") { const tint = colour(s); f.fill = Array.from(f.values, (v) => (Number.isNaN(v) ? null : `rgb(${tint(v).map(Math.round).join()})`)); }
+      if (f.kind === "field" && uneven(f)) { f.across = ends(f.x); f.up = ends(f.y); }
+      if (f.kind === "field" && !uneven(f)) f.image = paint(f, s);
+      if (f.kind === "dots" || f.across) { const tint = colour(s); f.fill = Array.from(f.values, (v) => (Number.isNaN(v) ? null : `rgb(${tint(v).map(Math.round).join()})`)); }
     }
     return { ...p, stage, under, top, value, needle, digits: digitsFor(s.high - s.low) };
   });
@@ -204,7 +217,11 @@ function maps(fig) {
       g.save(); g.beginPath(); g.rect(edge.l, edge.t, m.w, m.h); g.clip();
       const fields = p.layers.filter((l) => l.kind === "field");
       if (fig.cut && !fields.length) { world(); g.fillStyle = ink("empty"); g.fill(land, "evenodd"); screen(); }
-      for (const f of fields) {
+      for (const f of fields.filter((l) => l.across)) {
+        const [H, W] = f.values.shape, x = f.across.map((v) => Math.round(m.x(v) * ratio) / ratio), y = f.up.map((v) => Math.round(m.y(v) * ratio) / ratio);
+        for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { if (!f.fill[r * W + c]) continue; g.fillStyle = f.fill[r * W + c]; g.fillRect(x[c], y[r + 1], x[c + 1] - x[c], y[r] - y[r + 1]); }
+      }
+      for (const f of fields.filter((l) => !l.across)) {
         const [H, W] = f.values.shape, dx = (f.x[1] - f.x[0]) / (W - 1), dy = (f.y[1] - f.y[0]) / (H - 1);
         g.save(); if (fig.cut) { world(); g.clip(land, "evenodd"); screen(); }
         g.imageSmoothingEnabled = !f.cells; g.imageSmoothingQuality = "high";
@@ -218,9 +235,24 @@ function maps(fig) {
           for (let k = 0; k < d.x.length; k++) { if (!d.fill[k]) continue; const x = m.x(d.x[k]), y = m.y(d.y[k]); if (x < -9 || y < -9 || x > m.w + 60 || y > m.h + 30) continue;
             g.beginPath(); g.arc(x, y, size, 0, 7); g.fillStyle = d.fill[k]; g.fill(); if (d.edge) g.stroke(); }
         }
+        if (d.kind === "lines") {   // a rim in the page's colour, to stand out on any cell
+          const path = new Path2D(); let open = false;
+          for (let k = 0; k < d.x.length; k++) { if (Number.isNaN(d.x[k])) { open = false; continue; } open ? path.lineTo(m.x(d.x[k]), m.y(d.y[k])) : path.moveTo(m.x(d.x[k]), m.y(d.y[k])); open = true; }
+          g.lineJoin = "round"; if (!d.dashed) { g.lineWidth = 4; g.strokeStyle = ink("page"); g.stroke(path); }
+          g.lineWidth = 1.8; g.strokeStyle = ink(d.dashed ? "hidden" : "ink"); g.setLineDash(d.dashed ? [6, 4] : []); g.stroke(path); g.setLineDash([]);
+        }
         if (d.kind === "rings") { g.lineWidth = 1.8; g.strokeStyle = ink("mark"); for (let k = 0; k < d.x.length; k++) { g.beginPath(); g.arc(m.x(d.x[k]), m.y(d.y[k]), 5 + 2 * grow, 0, 7); g.stroke(); } }
       }
       g.restore();
+      if (log) {
+        g.strokeStyle = ink("soft"); g.lineWidth = 1; g.strokeRect(edge.l + 0.5, edge.t + 0.5, m.w - 1, m.h - 1);
+        g.fillStyle = ink("soft"); g.font = "11px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "top";
+        for (const [v, text] of powers(m.east(edge.l), m.east(edge.l + m.w))) { const x = m.x(v); g.fillText(text, clamp(x, edge.l + 6, edge.l + m.w - 6), edge.t + m.h + 6); g.fillRect(x, edge.t + m.h, 1, 4); }
+        g.fillText(fig.names[0], edge.l + m.w / 2, edge.t + m.h + 23);
+        g.textAlign = "right"; g.textBaseline = "middle";
+        for (const [v, text] of powers(m.north(edge.t + m.h), m.north(edge.t))) { const y = m.y(v); g.fillText(text, edge.l - 7, clamp(y, 7, edge.t + m.h - 4)); g.fillRect(edge.l - 4, y, 4, 1); }
+        g.save(); g.translate(9, edge.t + m.h / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText(fig.names[1], 0, 0); g.restore();
+      }
       if (degree) {
         g.strokeStyle = ink("soft"); g.lineWidth = 1; g.strokeRect(edge.l + 0.5, edge.t + 0.5, m.w - 1, m.h - 1);
         g.fillStyle = ink("soft"); g.font = "11px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "top";
@@ -242,7 +274,11 @@ function maps(fig) {
       const m = place(p), x = m.x(spot.x), y = m.y(spot.y), said = []; let shown = null;
       const cover = o && (fig.cut ? !onLand(spot.x, spot.y) : onLand(spot.x, spot.y));
       for (const l of p.layers) {
-        if (l.kind === "field" && !cover) {
+        if (l.across && !cover) {
+          const c = cellOf(l.across, spot.x), r = cellOf(l.up, spot.y), v = c < 0 || r < 0 ? NaN : l.values[r * l.x.length + c];
+          if (!Number.isNaN(v)) { said.push([show(v, p.digits), l.name]); shown ??= v; }
+        }
+        if (l.kind === "field" && !l.across && !cover) {
           const [H, W] = l.values.shape, c = ((spot.x - l.x[0]) / (l.x[1] - l.x[0])) * (W - 1), r = ((spot.y - l.y[0]) / (l.y[1] - l.y[0])) * (H - 1);
           const at = (i, j) => l.values[clamp(i, 0, H - 1) * W + clamp(j, 0, W - 1)];
           if (c < -0.5 || r < -0.5 || c > W - 0.5 || r > H - 0.5) continue;
@@ -267,6 +303,7 @@ function maps(fig) {
       if (shown !== null) { const s = p.scale, q = clamp((shown - s.low) / (s.high - s.low), 0, 1); p.needle.style.display = "block"; p.needle.style.left = `calc(13px + ${q} * (100% - 28px))`; }
     }
     if (!spot) { $("where").textContent = "Point at a map to read it. Click it, then scroll to zoom and drag to move."; return; }
+    if (log) { $("where").textContent = [spot.x, spot.y].map((v, k) => `${fig.names[k]} ${Number((10 ** v).toPrecision(3))}`).join(", "); return; }
     let [lon, lat] = [spot.x, spot.y];
     if (fig.albers) [lon, lat] = unproject(lon, lat);
     $("where").textContent = `${degrees(lat, "NS", 2)}, ${degrees(lon, "EW", 2)}`;

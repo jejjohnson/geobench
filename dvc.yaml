@@ -67,6 +67,7 @@ stages:
       - gulf_stream_sst
       - argo_4901707
       - climate_indices
+      - permian_looks
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:
@@ -114,6 +115,7 @@ stages:
       el_nino_and_global_temperature_v1: {record: climate_indices}
       same_leak_from_position_v1: {record: permian_plumes}
       large_leak_sizes_v1: {record: permian_plumes}
+      leak_seen_again_v1: {record: permian_looks}
       currents_seen_by_buoys_v1: {record: gulf_stream_height}
     do:
       cmd: python scripts/run_scenario.py ${key}
@@ -383,6 +385,7 @@ stages:
       el_nino_and_global_temperature_v1: {environment: default}
       same_leak_from_position_v1: {environment: default}
       large_leak_sizes_v1: {environment: default}
+      leak_seen_again_v1: {environment: default}
       currents_seen_by_buoys_v1: {environment: default}
       temperature_carried_three_days_v1: {environment: default}
       height_helped_by_temperature_v1: {environment: default}
@@ -403,3 +406,85 @@ stages:
       metrics:
         - results/metrics/run_costs/${key}.json:
             cache: false
+  # Sea level maps of 2017 from real altimeters, scored on CryoSat-2 (configs/mapping).
+  # The mean topography that the passes carry, on the box of the runs around QG.
+  mapping_topography:
+    cmd: >-
+      pixi run -e mapping python scripts/map_altimeters.py topography gulf_stream_2017
+      data/processed/gulf_stream_mdt.nc
+    deps:
+      - scripts/map_altimeters.py
+      - src/geobench/worlds/observers/altimeters.py
+      - data/raw/mapping_challenge_2021a
+    params:
+      - configs/mapping/gulf_stream_2017.yaml:
+          - record
+          - box
+          - passes
+          - missions
+    outs:
+      - data/processed/gulf_stream_mdt.nc
+  # One stage per run: 25 minutes to 4 core-hours, a month at a time. `persist` keeps the
+  # months that are there, so a stage that stopped goes on, and one that is out of date
+  # makes nothing again: the settings in the folder must be those of today, or `maps`
+  # refuses. After a change of the code that should change the maps, delete the folder.
+  # The manifest in it says which commit made each month.
+  mapping_maps:
+    foreach:
+      - plain
+      - improved
+      - miost_plain
+      - miost_improved
+      - dymost_plain
+      - dymost_improved
+      - qg_plain
+      - qg_improved
+      - qg_longer
+      - bfn_plain
+      - bfn_improved
+    do:
+      cmd:
+        - pixi run -e mapping python scripts/map_altimeters.py maps gulf_stream_2017 ${item}
+        - pixi run -e mapping python scripts/map_altimeters.py score gulf_stream_2017 ${item}
+      deps:
+        - scripts/map_altimeters.py
+        - src/geobench/core/task.py
+        - src/geobench/kb/backends/geostack/altimeter_maps.py
+        - src/geobench/kb/backends/geostack/broad_maps.py
+        - src/geobench/kb/backends/geostack/dynamic_maps.py
+        - src/geobench/kb/backends/geostack/nudged_maps.py
+        - src/geobench/kb/backends/geostack/packet_maps.py
+        - src/geobench/kb/backends/geostack/published_maps.py
+        - src/geobench/kb/backends/geostack/qg_assimilation.py
+        - src/geobench/kb/backends/geostack/sea_level_qg.py
+        - src/geobench/worlds/observers/altimeters.py
+        - data/raw/mapping_challenge_2021a
+        - data/processed/gulf_stream_mdt.nc
+        - pixi.lock
+      params:
+        - configs/mapping/gulf_stream_2017.yaml:
+            - record
+            - task
+            - days
+            - box
+            - grid
+            - passes
+            - missions
+            - topography
+            - score
+            - runs
+      outs:
+        - results/predictions/mapping/gulf_stream_2017/${item}:
+            persist: true
+  # The table of the benchmark: the scores of every run, its task and its commits.
+  mapping_table:
+    cmd: >-
+      pixi run -e mapping python scripts/map_altimeters.py table gulf_stream_2017
+      plain improved miost_plain miost_improved dymost_plain dymost_improved
+      qg_plain qg_improved qg_longer bfn_plain bfn_improved
+    deps:
+      - scripts/map_altimeters.py
+      - results/predictions/mapping/gulf_stream_2017
+    metrics:
+      - results/metrics/mapping/gulf_stream_2017.json:
+          cache: false

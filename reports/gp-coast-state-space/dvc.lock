@@ -1,0 +1,175 @@
+schema: '2.0'
+stages:
+  clean:
+    cmd: python clean.py
+    deps:
+    - path: clean.py
+      hash: md5
+      md5: 66ba72ff271b53fa370730bf67fd6550
+      size: 2865
+    - path: data/sea.npz
+      hash: md5
+      md5: 57bbcaa53f78f57dd9e6019b4a9c13fc
+      size: 4447737
+    - path: model.py
+      hash: md5
+      md5: 13a0ee4192d9003536e512ec76a6adf1
+      size: 12052
+    outs:
+    - path: fits/anomalies.csv
+      hash: md5
+      md5: 55574220e3bea034b0a10074132c4c2e
+      size: 658424
+    - path: fits/gauges.csv
+      hash: md5
+      md5: cfbb0f09bbec7b14b440ec61d9736e57
+      size: 363
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: fit.py
+      hash: md5
+      md5: fa9566a113639a6aecc0c8b08d204aec
+      size: 6905
+    - path: fits/anomalies.csv
+      hash: md5
+      md5: 55574220e3bea034b0a10074132c4c2e
+      size: 658424
+    - path: model.py
+      hash: md5
+      md5: 13a0ee4192d9003536e512ec76a6adf1
+      size: 12052
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: b7c108f6ec5e0c9fa329b963035f82b0
+      size: 11843
+  jumps:
+    cmd: env OPENBLAS_NUM_THREADS=1 python jumps.py
+    deps:
+    - path: fits/anomalies.csv
+      hash: md5
+      md5: 55574220e3bea034b0a10074132c4c2e
+      size: 658424
+    - path: fits/settings.json
+      hash: md5
+      md5: b7c108f6ec5e0c9fa329b963035f82b0
+      size: 11843
+    - path: jumps.py
+      hash: md5
+      md5: 0cae8ecfc45b59beb0784072034680bd
+      size: 5498
+    - path: model.py
+      hash: md5
+      md5: 13a0ee4192d9003536e512ec76a6adf1
+      size: 12052
+    outs:
+    - path: fits/jumps.json
+      hash: md5
+      md5: 2dc31870f6a918cf5ee421762eafa1db
+      size: 5669
+    - path: fits/jumps.npz
+      hash: md5
+      md5: 33c50f9751a9391d569afe18ce385755
+      size: 779290
+    - path: fits/planted.csv
+      hash: md5
+      md5: 807b43d9c87bbb30da86dc722ef532c3
+      size: 94988
+  forecast:
+    cmd: env OPENBLAS_NUM_THREADS=1 python forecast.py
+    deps:
+    - path: fits/anomalies.csv
+      hash: md5
+      md5: 55574220e3bea034b0a10074132c4c2e
+      size: 658424
+    - path: fits/settings.json
+      hash: md5
+      md5: b7c108f6ec5e0c9fa329b963035f82b0
+      size: 11843
+    - path: forecast.py
+      hash: md5
+      md5: a99202e01e02514958c3288780c15fd4
+      size: 6035
+    - path: model.py
+      hash: md5
+      md5: 13a0ee4192d9003536e512ec76a6adf1
+      size: 12052
+    outs:
+    - path: fits/forecast.csv
+      hash: md5
+      md5: 03ffaba830f1e256caae1c1491ffaec7
+      size: 1707
+    - path: fits/forecast.json
+      hash: md5
+      md5: 8b2a15c40c393bbdd30867c4359d449f
+      size: 2033
+    - path: fits/forecasts.npz
+      hash: md5
+      md5: 4f508caeaed56cd5c5928a9d3a285fe5
+      size: 4478905
+    - path: fits/hidden.csv
+      hash: md5
+      md5: c461af09d96b47984481deae60536f38
+      size: 1069
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: coast.js
+      hash: md5
+      md5: 722cc649d4acb36aa6bb9785fae426a2
+      size: 15524
+    - path: draw.py
+      hash: md5
+      md5: 89442f2a50fbd3657241d08c197325c0
+      size: 6152
+    - path: fits/anomalies.csv
+      hash: md5
+      md5: 55574220e3bea034b0a10074132c4c2e
+      size: 658424
+    - path: fits/forecast.csv
+      hash: md5
+      md5: 03ffaba830f1e256caae1c1491ffaec7
+      size: 1707
+    - path: fits/forecasts.npz
+      hash: md5
+      md5: 4f508caeaed56cd5c5928a9d3a285fe5
+      size: 4478905
+    - path: fits/jumps.json
+      hash: md5
+      md5: 2dc31870f6a918cf5ee421762eafa1db
+      size: 5669
+    - path: fits/jumps.npz
+      hash: md5
+      md5: 33c50f9751a9391d569afe18ce385755
+      size: 779290
+    - path: fits/settings.json
+      hash: md5
+      md5: b7c108f6ec5e0c9fa329b963035f82b0
+      size: 11843
+    - path: model.py
+      hash: md5
+      md5: 13a0ee4192d9003536e512ec76a6adf1
+      size: 12052
+    outs:
+    - path: html
+      hash: md5
+      md5: 8c05e6351de257a64bf1bd3f4b7b951c.dir
+      size: 2011547
+      nfiles: 8

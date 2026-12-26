@@ -1,0 +1,159 @@
+schema: '2.0'
+stages:
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fit.py
+      hash: md5
+      md5: b9e58a765254c8e7c73eebaecfc5a0d1
+      size: 5445
+    - path: model.py
+      hash: md5
+      md5: 2f69a74a1d07716fc9e357e108a39a2e
+      size: 5178
+    - path: timing.py
+      hash: md5
+      md5: 41476e2fc4682005a3c1d9af943b8358
+      size: 1890
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: 080be63ebabda9451e85684a5812964b
+      size: 148
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fit.py
+      hash: md5
+      md5: b9e58a765254c8e7c73eebaecfc5a0d1
+      size: 5445
+    - path: model.py
+      hash: md5
+      md5: 2f69a74a1d07716fc9e357e108a39a2e
+      size: 5178
+    outs:
+    - path: fits/memory.csv
+      hash: md5
+      md5: d67fad9da753be6e0944ea8fddb68003
+      size: 2046
+    - path: fits/settings.csv
+      hash: md5
+      md5: 69e024fd34c57ee55e6e5b0590ffc0ac
+      size: 1087
+    - path: fits/shared.csv
+      hash: md5
+      md5: e8c8c2712cd1fc1f3b6cec764a608ade
+      size: 175
+    - path: fits/years.csv
+      hash: md5
+      md5: 988e051f55f27f9da5d2c777f7a9defc
+      size: 56157
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fits/settings.csv
+      hash: md5
+      md5: 69e024fd34c57ee55e6e5b0590ffc0ac
+      size: 1087
+    - path: hide.py
+      hash: md5
+      md5: 44b4c16a3f87c18eea729bf7c940ff4b
+      size: 5458
+    - path: model.py
+      hash: md5
+      md5: 2f69a74a1d07716fc9e357e108a39a2e
+      size: 5178
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 0d69edb8350e9135edd4caa43ac05877
+      size: 1542449
+    - path: fits/scores.csv
+      hash: md5
+      md5: 436bf3e7b0d6d51197974ebe11e97b04
+      size: 5402
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: chain.js
+      hash: md5
+      md5: 36001b2046e92989bf60bfcc620fd14a
+      size: 19216
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: draw.py
+      hash: md5
+      md5: 9c8005f6b310fdefee259b248029f964
+      size: 4216
+    - path: fit.py
+      hash: md5
+      md5: b9e58a765254c8e7c73eebaecfc5a0d1
+      size: 5445
+    - path: fits/memory.csv
+      hash: md5
+      md5: d67fad9da753be6e0944ea8fddb68003
+      size: 2046
+    - path: fits/scores.csv
+      hash: md5
+      md5: 436bf3e7b0d6d51197974ebe11e97b04
+      size: 5402
+    - path: fits/years.csv
+      hash: md5
+      md5: 988e051f55f27f9da5d2c777f7a9defc
+      size: 56157
+    - path: model.py
+      hash: md5
+      md5: 2f69a74a1d07716fc9e357e108a39a2e
+      size: 5178
+    outs:
+    - path: html
+      hash: md5
+      md5: d3749afe4aa81d9e76c844b4121ddb86.dir
+      size: 478063
+      nfiles: 9

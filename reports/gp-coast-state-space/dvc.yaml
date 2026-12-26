@@ -1,0 +1,61 @@
+# The figures of the page on a coast: `pixi run dvc repro reports/gp-coast-state-space/dvc.yaml`
+# One thread a process: every stage but `clean` and `draw` runs four at a time
+stages:
+  clean:
+    cmd: python clean.py
+    deps:
+      - clean.py
+      - data/sea.npz
+      - model.py
+    outs:
+      - fits/anomalies.csv
+      - fits/gauges.csv
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - fit.py
+      - fits/anomalies.csv
+      - model.py
+    outs:
+      - fits/settings.json
+  forecast:
+    cmd: env OPENBLAS_NUM_THREADS=1 python forecast.py
+    deps:
+      - fits/anomalies.csv
+      - fits/settings.json
+      - forecast.py
+      - model.py
+    outs:
+      - fits/forecast.csv
+      - fits/forecast.json
+      - fits/forecasts.npz
+      - fits/hidden.csv
+  jumps:
+    cmd: env OPENBLAS_NUM_THREADS=1 python jumps.py
+    deps:
+      - fits/anomalies.csv
+      - fits/settings.json
+      - jumps.py
+      - model.py
+    outs:
+      - fits/jumps.json
+      - fits/jumps.npz
+      - fits/planted.csv
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - coast.js
+      - draw.py
+      - fits/anomalies.csv
+      - fits/forecast.csv
+      - fits/forecasts.npz
+      - fits/jumps.json
+      - fits/jumps.npz
+      - fits/settings.json
+      - model.py
+    outs:
+      - html

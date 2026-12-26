@@ -14,7 +14,7 @@ dependencies = [
     "xarray>=2024.1",
     # The knowledge base's tool (geokb), at the commit the references/geoknowledge
     # submodule pins; pixi installs it from the submodule instead (dependency-overrides).
-    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@902e6951f249beb9948d0277aa7160b53e079d36",
+    "geoknowledge @ git+https://github.com/jejjohnson/geoknowledge@bbec678aa6243fc13155f1e7ace20422e046479a",
 ]
 
 [build-system]
@@ -218,6 +218,64 @@ dask = ">=2024.1"
 numpyro = ">=0.15"
 optax = ">=0.2"
 
+# Sea level maps of real altimeters: sesmax makes them and xrops scores them. sesmax and
+# geotoolz ask for different tags of pipekit, gridax and diagnostix, so its overrides hold
+# one of each, and it leaves out the default environment, whose overrides hold older ones.
+[tool.pixi.feature.mapping.dependencies]
+python = ">=3.12,<3.14"
+matplotlib = "*"
+pyyaml = ">=6"
+cyclopts = ">=3"
+loguru = ">=0.7"
+# results are stored on Azure while a run goes on
+adlfs = "*"
+ffmpeg = "*"
+
+[tool.pixi.feature.mapping.pypi-dependencies]
+geobench = { path = ".", editable = true }
+sesmax-experiment = "*"
+sesmax-ocean = "*"
+argminax = "*"
+geotoolz-ops = "*"
+geotoolz-patcher = "*"
+xrtoolz-ops = "*"
+pipekit-ops = "*"
+# the list of settings of a sweep
+pipekit-train = "*"
+kernellib = "*"
+
+[tool.pixi.feature.mapping.pypi-options.dependency-overrides]
+sesmax-core = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-core" }
+sesmax-param = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-param" }
+sesmax-experiment = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-experiment" }
+sesmax-ocean = { git = "https://github.com/jejjohnson/sesmax", rev = "e72bc33b8d6895ab0aacd6bfe7bc663ae547cef5", subdirectory = "packages/sesmax-ocean" }
+xrtoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "b37d4c282e56520873e63912f7e7ecc2e48d8cd6", subdirectory = "packages/xrtoolz-ops", extras = ["image"] }
+geotoolz-patcher = { git = "https://github.com/jejjohnson/geotoolz", rev = "b37d4c282e56520873e63912f7e7ecc2e48d8cd6", subdirectory = "packages/geotoolz-patcher" }
+geotoolz-ops = { git = "https://github.com/jejjohnson/geotoolz", rev = "b37d4c282e56520873e63912f7e7ecc2e48d8cd6", subdirectory = "packages/geotoolz-ops" }
+geotoolz-array = { git = "https://github.com/jejjohnson/geotoolz", rev = "b37d4c282e56520873e63912f7e7ecc2e48d8cd6", subdirectory = "packages/geotoolz-array" }
+geotoolz-contracts = { git = "https://github.com/jejjohnson/geotoolz", rev = "b37d4c282e56520873e63912f7e7ecc2e48d8cd6", subdirectory = "packages/geotoolz-contracts", extras = ["xarray"] }
+pipekit-ops = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-ops" }
+pipekit-cycle = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-cycle" }
+pipekit-jax = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-jax" }
+pipekit-experiment = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-experiment" }
+pipekit-train = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-train" }
+pipekit-evaluate = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-evaluate" }
+pipekit-array = { git = "https://github.com/jejjohnson/pipekit", tag = "pipekit-array-v0.3.6", subdirectory = "packages/pipekit-array", extras = ["numpy", "compat", "xarray"] }
+gaussx-sketch = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-sketch" }
+gaussx-linalg = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-linalg" }
+gaussx-infer = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx-infer" }
+gaussx = { git = "https://github.com/jejjohnson/gaussx", tag = "gaussx-infer-v0.11.2", subdirectory = "packages/gaussx" }
+gridax = { git = "https://github.com/jejjohnson/gridax", tag = "gridax-v0.4.9", subdirectory = "packages/gridax", extras = ["jax", "pipekit"] }
+kernellib = { git = "https://github.com/jejjohnson/kernellib", tag = "v0.0.25" }
+argminax = { git = "https://github.com/jejjohnson/argminax", tag = "v0.1.3" }
+diagnostix = { git = "https://github.com/jejjohnson/diagnostix", tag = "v0.0.15" }
+spectraldiffx = { git = "https://github.com/jejjohnson/spectraldiffx", tag = "0.1.2" }
+integrix = { git = "https://github.com/jejjohnson/integrix", tag = "v0.0.19" }
+geophysix = { git = "https://github.com/jejjohnson/geophysix", tag = "v0.0.14" }
+functax = { git = "https://github.com/jejjohnson/functax", tag = "v0.0.23", extras = ["jax", "scipy"] }
+geonnax = { git = "https://github.com/jejjohnson/geonnax", tag = "v0.1.0" }
+radiomax = { git = "https://github.com/jejjohnson/radiomax", tag = "v0.0.18" }
+
 # Reads the plume tables, which are published as Excel files, and the drifting buoys,
 # which are published in compressed chunks: only the stage that downloads them needs
 # either, so the packages the cost batches run on stay as they are.
@@ -272,6 +330,8 @@ libraries = { features = ["dev", "libraries"], solve-group = "libraries" }
 # its own solve, so that Playwright moves no package of the default environment
 figures = { features = ["figures"], solve-group = "figures" }
 records = { features = ["records"], solve-group = "default" }
+# its own solve, without the default features and their pins
+mapping = { features = ["mapping", "dev"], no-default-feature = true, solve-group = "mapping" }
 
 # --- Developer loop ----------------------------------------------------------
 

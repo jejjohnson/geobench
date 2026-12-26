@@ -1,0 +1,216 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: fit.py
+      hash: md5
+      md5: e0806a395b99388143431438e994d845
+      size: 6292
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    outs:
+    - path: fits/settings.csv
+      hash: md5
+      md5: 08139cc5298bcd204ace0c690ba2cc36
+      size: 1044
+    - path: fits/settle.csv
+      hash: md5
+      md5: 158aea198e5e421286e1483fb5d17cb6
+      size: 12442
+    - path: fits/static.csv
+      hash: md5
+      md5: e21f460709d1059017c1e2aaa4151585
+      size: 804
+  compare:
+    cmd: python compare.py
+    deps:
+    - path: compare.py
+      hash: md5
+      md5: cc1586494f1eea2b3a6a001222ebe681
+      size: 10983
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: fetch_data.py
+      hash: md5
+      md5: 77701201debeca4bc347f5caf4e28a38
+      size: 2718
+    - path: fits/settings.csv
+      hash: md5
+      md5: 08139cc5298bcd204ace0c690ba2cc36
+      size: 1044
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    outs:
+    - path: fits/crests.csv
+      hash: md5
+      md5: 24cc51e729fd24a66c162c4106fc6614
+      size: 6480
+    - path: fits/figure.npz
+      hash: md5
+      md5: ef99f5984d67fef87eee4fd920206331
+      size: 1930552
+    - path: fits/hours.csv
+      hash: md5
+      md5: 1223f94089503a1672c005bbab12ac73
+      size: 9848
+    - path: fits/quiet.csv
+      hash: md5
+      md5: 5959873e8de66fb0f8cb252c3d4f93b2
+      size: 17887
+    - path: fits/rings.csv
+      hash: md5
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: draw.py
+      hash: md5
+      md5: c73a81527a28ecf6eeb95cc9665a0ded
+      size: 6847
+    - path: fetch_data.py
+      hash: md5
+      md5: 77701201debeca4bc347f5caf4e28a38
+      size: 2718
+    - path: fits/crests.csv
+      hash: md5
+      md5: 24cc51e729fd24a66c162c4106fc6614
+      size: 6480
+    - path: fits/figure.npz
+      hash: md5
+      md5: ef99f5984d67fef87eee4fd920206331
+      size: 1930552
+    - path: fits/hours.csv
+      hash: md5
+      md5: 1223f94089503a1672c005bbab12ac73
+      size: 9848
+    - path: fits/named.npz
+      hash: md5
+      md5: 3d728940e549012a5d1e2bae8f4cc00e
+      size: 12342
+    - path: fits/rings.csv
+      hash: md5
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
+    - path: fits/settle.csv
+      hash: md5
+      md5: 158aea198e5e421286e1483fb5d17cb6
+      size: 12442
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    - path: stream.js
+      hash: md5
+      md5: 1709d33c73c9c38dc14bcdf75afff3b4
+      size: 23936
+    outs:
+    - path: html
+      hash: md5
+      md5: f2e2c558efe7b521ed00a0281492a9ed.dir
+      size: 1158719
+      nfiles: 10
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: fits/settings.csv
+      hash: md5
+      md5: 08139cc5298bcd204ace0c690ba2cc36
+      size: 1044
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    - path: timing.py
+      hash: md5
+      md5: b51266bf8ec33b0006a15b49d5f94c31
+      size: 1322
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: 0262f7ec5f0b60453e17bc0b785e4b49
+      size: 123
+  explain:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      explain.py
+    deps:
+    - path: compare.py
+      hash: md5
+      md5: cc1586494f1eea2b3a6a001222ebe681
+      size: 10983
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: explain.py
+      hash: md5
+      md5: 65ad9be5c757c4ea6428c3db9d9bc71a
+      size: 8845
+    - path: fetch_data.py
+      hash: md5
+      md5: 77701201debeca4bc347f5caf4e28a38
+      size: 2718
+    - path: fits/rings.csv
+      hash: md5
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
+    - path: fits/settings.csv
+      hash: md5
+      md5: 08139cc5298bcd204ace0c690ba2cc36
+      size: 1044
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    - path: needs.txt
+      hash: md5
+      md5: c92a6143292520132d2f9125dae7b411
+      size: 528
+    outs:
+    - path: fits/jumps.csv
+      hash: md5
+      md5: baf00c925d39a82e5fe6d9254665b56b
+      size: 36777
+    - path: fits/named.csv
+      hash: md5
+      md5: 29dc9d99906f30db4827b78951a8a46f
+      size: 2515
+    - path: fits/named.npz
+      hash: md5
+      md5: 3d728940e549012a5d1e2bae8f4cc00e
+      size: 12342

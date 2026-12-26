@@ -1,0 +1,500 @@
+# The tuning of the 2017 maps: real tracks of 2016 in the same box, from Copernicus
+# Marine (SEALEVEL_GLO_PHY_L3_MY_008_062, version 202411). The scales are fitted on four
+# windows by the evidence, without a true map, and each change is judged on SARAL/AltiKa,
+# which neither the fit nor the maps see. CryoSat-2 and 2017 are not used.
+#
+# SARAL is left out because it drifts between orbits, as CryoSat-2 nearly does. Jason-3
+# repeats one every 10 days, and says nothing of the water between its tracks.
+
+record: tracks_2016
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
+box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
+grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
+passes: dt_gulfstream_{mission}_2016.nc
+missions: [j2, j2n, j3, s3a, h2ag]
+topography: {file: OSE_ssh_mapping_convlstm_ssh.nc, level: {ssh: 1, sla: -1}}
+
+# summer with three satellites, and autumn with four, on the orbits of 2017
+windows:
+  summer: ["2016-06-01", "2016-07-15"]
+  autumn: ["2016-10-25", "2016-12-08"]
+
+score:
+  mission: alg
+  box: {lon: [295.25, 304.75], lat: [33.25, 42.75]}
+  level: {sla_unfiltered: 1, mdt: 1, lwe: -1}
+
+fit:
+  windows:
+    - ["2016-05-05", "2016-06-03"]
+    - ["2016-06-28", "2016-07-27"]
+    - ["2016-10-20", "2016-11-18"]
+    - ["2016-12-02", "2016-12-31"]
+  # one averaged point in two, so that a window has some 2,000
+  every: 2
+  # the prior of the logarithm of a scale, around its start
+  spread: 0.7
+  # and of a drift, in km/day
+  drift_spread: 3.0
+  # the same prior for the sizes and lifetimes of wave packets, which start further off
+  packet_spread: 1.0
+  max_steps: 100
+
+runs:
+  # the challenge's settings, as in gulf_stream_2017.yaml
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 61.959}]
+    noise: 0.05
+    reach: 14.0
+
+  # from here on, what `fit` found from the start of the same name, unless a comment says
+  # otherwise
+  one_scale:
+    level: *level
+    average: 5
+    scales: [{std: 0.212015, days: 6.78888, north: 70.1307, east: 74.6771}]
+    noise: 0.0370654
+    reach: 21.0
+  two_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.19634, days: 6.4934, north: 67.655, east: 71.723}
+      - {std: 0.10304, days: 102.18, north: 1331.7, east: 1256.6}
+    noise: 0.035689
+    reach: 21.0
+  three_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.19639, days: 6.5182, north: 67.633, east: 71.714}
+      - {std: 0.10301, days: 102.12, north: 1330.5, east: 1250.4}
+    drift: [[-0.055422, -0.48342], [0.19664, 0.34147]]
+    noise: 0.03572
+    reach: 21.0
+  # stopped at 100 steps before it converged; `jet` without drift is likelier by 122
+  jet_drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.3435, days: 3.2913, north: 41.788, east: 39.674}
+      - {std: 1.1322, days: 11.412, north: 87.694, east: 95.589}
+    drift: [[0.24959, -0.92094], [-0.49027, -1.5547]]
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.018409
+    reach: 21.0
+  jet:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.89242, days: 8.4217, north: 74.539, east: 78.767}
+      - {std: 0.24845, days: 2.4679, north: 34.804, east: 32.4}
+      - {std: 1.0518, days: 132.58, north: 429.15, east: 1719.9}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.017254
+    reach: 21.0
+  # `three_scales` on points 20 km apart instead of 35 km, with the noise of an average of
+  # three points for five, 0.021455 √(5/3); not fitted again
+  fine:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.027698
+    reach: 14.0
+
+  # wave packets, as in MIOST: the sizes and lifetimes that the example of 2020a of MASSH
+  # printed, averaged over the box, with its error of 1 cm
+  packets_plain:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 6
+  packets_sizes:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0046182, days: 2.2}
+      - {km: 114.4, std: 0.0064894, days: 4.3}
+      - {km: 163.6, std: 0.011356, days: 7.8}
+      - {km: 233.9, std: 0.023917, days: 14}
+      - {km: 334.5, std: 0.035415, days: 16}
+      - {km: 478.4, std: 0.037803, days: 15}
+      - {km: 684.1, std: 0.0071791, days: 16}
+      - {km: 978.3, std: 0.062368, days: 15}
+    noise: 0.022412
+    reach: 15.0
+    group: 6
+  packets_lifetimes:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0037645, days: 2.7151}
+      - {km: 114.4, std: 0.0063171, days: 3.976}
+      - {km: 163.6, std: 0.01105, days: 6.7224}
+      - {km: 233.9, std: 0.020961, days: 8.9941}
+      - {km: 334.5, std: 0.032453, days: 13.634}
+      - {km: 478.4, std: 0.040779, days: 20.771}
+      - {km: 684.1, std: 0.010875, days: 10.982}
+      - {km: 978.3, std: 0.080837, days: 55.243}
+    noise: 0.021255
+    reach: 15.0
+    group: 6
+  packets_closer:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.0031501, days: 3.0903}
+      - {km: 114.4, std: 0.0063665, days: 3.6087}
+      - {km: 163.6, std: 0.010907, days: 6.5392}
+      - {km: 233.9, std: 0.019344, days: 8.5489}
+      - {km: 334.5, std: 0.034676, days: 13.519}
+      - {km: 478.4, std: 0.031401, days: 29.605}
+      - {km: 684.1, std: 0.01568, days: 11.885}
+      - {km: 978.3, std: 0.093944, days: 109.5}
+    noise: 0.02068
+    reach: 15.0
+    group: 6
+  # `packets_closer` with points from three weeks around a map, as the Gaussian maps have
+  packets_reach:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.0031501, days: 3.0903}
+      - {km: 114.4, std: 0.0063665, days: 3.6087}
+      - {km: 163.6, std: 0.010907, days: 6.5392}
+      - {km: 233.9, std: 0.019344, days: 8.5489}
+      - {km: 334.5, std: 0.034676, days: 13.519}
+      - {km: 478.4, std: 0.031401, days: 29.605}
+      - {km: 684.1, std: 0.01568, days: 11.885}
+      - {km: 978.3, std: 0.093944, days: 109.5}
+    noise: 0.02068
+    reach: 21.0
+    group: 2
+  packets_jet:
+    level: *level
+    average: 5
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.023714, days: 1.9239}
+      - {km: 114.4, std: 0.024409, days: 3.8367}
+      - {km: 163.6, std: 0.053178, days: 6.0886}
+      - {km: 233.9, std: 0.092938, days: 12.715}
+      - {km: 334.5, std: 0.13556, days: 12.19}
+      - {km: 478.4, std: 0.14323, days: 35.908}
+      - {km: 684.1, std: 0.071536, days: 11.524}
+      - {km: 978.3, std: 0.75818, days: 149.69}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.017297
+    reach: 15.0
+    group: 6
+  # the fits of packets had windows for 32 days around their passes, where they now have
+  # 160. Fitted again, this run is within 6 % of the numbers below, but for 978 km, which
+  # lasts 112 days; the maps differ by 0.7 cm. The scores are of the numbers below.
+  packets_short:
+    level: *level
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.0026364, days: 2.5689}
+      - {km: 114.4, std: 0.0060058, days: 3.4572}
+      - {km: 163.6, std: 0.010345, days: 5.354}
+      - {km: 233.9, std: 0.018444, days: 8.5114}
+      - {km: 334.5, std: 0.034175, days: 13.66}
+      - {km: 478.4, std: 0.033537, days: 31.277}
+      - {km: 684.1, std: 0.013927, days: 11.207}
+      - {km: 978.3, std: 0.065436, days: 96.528}
+    noise: 0.019534
+    reach: 15.0
+    group: 6
+
+  # reduced-order 4D-Var around quasi-geostrophic flow (4DVarQG), from the maps of `plain`,
+  # with nothing fitted: QG is free between its edges, as in the published method
+  qg_plain:
+    level: *level
+    average: 5
+    around: plain
+    wide: &wide
+      lon: [294.0, 306.0, 0.125]
+      lat: [32.0, 44.0, 0.125]
+      # the mean topography that the passes of 2017 carry, on the wider box, from
+      # `map_altimeters.py topography gulf_stream_2017 <path>`
+      topography: data/processed/gulf_stream_mdt.nc
+    windows: &windows {window: 15, overlap: 5, pad: 3}
+    prior:
+      km: &wavelengths [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3]
+      flux: 0.021
+      days: 5.0
+      start: 0.0
+      slope: 2.0
+    noise: 0.01
+    physics: {follow: 0.0, wave_speed: 2.7, beta: false, spacing: 11.0, substeps: 8}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # from the maps of `three_scales`, whose first map may be wrong too
+  qg_start:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.0105, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.0, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: {steps: 3, cg_steps: 20, workers: 1}
+  # `qg_start` with QG held halfway to the maps it starts from, and fewer steps
+  qg_follow:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.0105, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: &physics {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: *descent
+  # `qg_follow` with a flux twice as large
+  qg_loud:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: *physics
+    descent: *descent
+  # `qg_loud` with twice the steps of the solver, which stopped too early
+  qg_longer:
+    level: *level
+    average: 5
+    around: three_scales
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: *physics
+    descent: {steps: 3, cg_steps: 30, workers: 1}
+
+  # dynamic interpolation (DYMOST) with the settings of Ubelmann et al.: QG carries the
+  # map of a day to the passes of ten days before and after, around the maps of `plain`
+  dymost_plain:
+    level: *level
+    average: 5
+    around: plain
+    pad: 10
+    wide: &coarse
+      lon: [294.0, 306.0, 0.2]
+      lat: [32.0, 44.0, 0.2]
+      topography: data/processed/gulf_stream_mdt.nc
+    error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
+    noise: 0.01
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 100.0}
+  # one fit for the whole window, in which the flow carries the error of QG too, with the
+  # first two scales of `three_scales` and 1.4 times their lifetimes
+  dymost_once:
+    level: *level
+    average: 5
+    around: three_scales
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 0
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+  # `dymost_once`, with QG run again around its own maps
+  dymost_improved:
+    level: *level
+    average: 5
+    around: three_scales
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 1
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+
+  # quasi-geostrophic flow nudged back and forth (BFN-QG) with the settings of Le Guillou et
+  # al. (2021): windows of seven days, and a pull on the nodes under every point of a pass
+  # that lasts for a day, around the maps of `plain`
+  bfn_plain:
+    level: *level
+    average: 1
+    around: plain
+    pad: 10
+    wide: *wide
+    points: 1
+    nudging:
+      pull: {gain: 0.7, fade: 1.0}
+      window: 7
+      every: 2
+      sweeps: 2
+      follow: [0.0]
+      wave_speed: 2.7
+      beta: false
+      spacing: 11.0
+      substeps: 8
+  # what the tuning kept: from `three_scales`, a pull with a covariance, QG held to earlier
+  # maps (those of the OI, then its own), longer windows that run both ways, and an
+  # interpolation of what the maps still miss at the passes
+  bfn_improved:
+    level: *level
+    average: 1
+    around: three_scales
+    pad: 10
+    wide: *wide
+    points: 3
+    nudging:
+      pull: {length: 40.0, noise: 0.3}
+      window: 10
+      every: 2
+      sweeps: 2
+      both_ways: true
+      follow: [0.5, 0.7]
+      left: [{std: 0.05, days: 4.0, north: 60.0, east: 60.0}]
+      noise: 0.0215
+      reach: 10.0
+      wave_speed: 2.7
+      beta: true
+      spacing: 11.0
+      substeps: 8
+
+# Grids of settings for `map_altimeters.py sweep`, on the windows above.
+sweeps:
+  # do longer windows, or corrections that live longer, bring 4DVarQG closer to DYMOST?
+  qg_memory:
+    run: qg_loud
+    grid: {windows.window: [15, 30], prior.days: [10.0, 20.0]}
+
+# What each fit starts from. The values are GLORYS's of 2010 to 2015 in this box, with a
+# standard deviation of 0.2 m: eddies of 80 km that last 20 days and drift 3.6 km/day to
+# the west, and a slow, broad part.
+starts:
+  one_scale:
+    level: *level
+    average: 5
+    scales: [{std: 0.2, days: 20, north: 77, east: 85}]
+    noise: 0.03
+    reach: 21.0
+  two_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.17, days: 20, north: 77, east: 85}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    noise: 0.03
+    reach: 21.0
+  three_scales:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.13, days: 36, north: 78, east: 94}
+      - {std: 0.13, days: 8, north: 77, east: 72}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    noise: 0.03
+    reach: 21.0
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.17, days: 20, north: 77, east: 85}
+      - {std: 0.09, days: 76, north: 500, east: 1000}
+    drift: [[-0.2, -3.6], [0.0, 0.0]]
+    noise: 0.03
+    reach: 21.0
+  # relative to the amplitude, which is GLORYS's standard deviation by place
+  jet:
+    level: *level
+    average: 5
+    scales:
+      - {std: 1.1, days: 11, north: 88, east: 96}
+      - {std: 0.34, days: 3.3, north: 42, east: 40}
+      - {std: 0.44, days: 76, north: 500, east: 1000}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.018
+    reach: 21.0
+  jet_drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.85, days: 20, north: 77, east: 85}
+      - {std: 0.44, days: 76, north: 500, east: 1000}
+    drift: [[-0.2, -3.6], [0.0, 0.0]]
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+    noise: 0.03
+    reach: 21.0
+  # the packets of `packets_plain`, five times larger, which is about the variance of the
+  # tracks
+  packets_sizes: &packets
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0105, days: 2.2}
+      - {km: 114.4, std: 0.0140, days: 4.3}
+      - {km: 163.6, std: 0.0205, days: 7.8}
+      - {km: 233.9, std: 0.0350, days: 14.0}
+      - {km: 334.5, std: 0.0415, days: 16.0}
+      - {km: 478.4, std: 0.0295, days: 15.0}
+      - {km: 684.1, std: 0.0230, days: 16.0}
+      - {km: 978.3, std: 0.0110, days: 15.0}
+    fit_lifetimes: false
+    noise: 0.02
+    reach: 15.0
+    group: 6
+  packets_lifetimes:
+    <<: *packets
+    fit_lifetimes: true
+  # packets half as far apart, so that their variance is the same everywhere
+  packets_closer:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2}
+  # relative to the amplitude, which is GLORYS's standard deviation by place, about 0.25 m
+  packets_jet:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2}
+    packets:
+      - {km: 80.0, std: 0.042, days: 2.2}
+      - {km: 114.4, std: 0.056, days: 4.3}
+      - {km: 163.6, std: 0.082, days: 7.8}
+      - {km: 233.9, std: 0.140, days: 14.0}
+      - {km: 334.5, std: 0.166, days: 16.0}
+      - {km: 478.4, std: 0.118, days: 15.0}
+      - {km: 684.1, std: 0.092, days: 16.0}
+      - {km: 978.3, std: 0.044, days: 15.0}
+    amplitude: data/processed/gulf_stream_glorys_std.nc
+  # shorter packets, of 2.5 wavelengths instead of 3.5, which mix more wavelengths
+  packets_short:
+    <<: *packets
+    fit_lifetimes: true
+    shape: {overlap: 2, cycles: 2.5}

@@ -1,0 +1,231 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/buoys.csv
+      hash: md5
+      md5: bdc0ead4ffe260ffb0ec113524a7fb8c
+      size: 9742
+    - path: data/heights.csv
+      hash: md5
+      md5: a3ec2613d14a722afbaac1f0eeee02c5
+      size: 114366
+    - path: data/temperature.csv
+      hash: md5
+      md5: 9e3265487ca54a285282d86d5512004c
+      size: 47147
+    - path: fit.py
+      hash: md5
+      md5: 6b716da069906d93ded8ff0f05ac0e0b
+      size: 5121
+    - path: model.py
+      hash: md5
+      md5: c8bc6f0c1555367541b27d3ea0982c6b
+      size: 10196
+    outs:
+    - path: fits/left_out.csv
+      hash: md5
+      md5: 94d1a21b0e9342875cd579e5e56bbba7
+      size: 158884
+    - path: fits/maps.npz
+      hash: md5
+      md5: 85910a68260735c7275da2b8ad6bf2a4
+      size: 261533
+    - path: fits/scores.csv
+      hash: md5
+      md5: d79c7682c0cbe635d444b97600ab444e
+      size: 600
+    - path: fits/sea.json
+      hash: md5
+      md5: b64efd64a8076def9e264b84348faf46
+      size: 226
+  sweeps:
+    cmd: python sweeps.py
+    deps:
+    - path: data/buoys.csv
+      hash: md5
+      md5: bdc0ead4ffe260ffb0ec113524a7fb8c
+      size: 9742
+    - path: data/heights.csv
+      hash: md5
+      md5: a3ec2613d14a722afbaac1f0eeee02c5
+      size: 114366
+    - path: data/temperature.csv
+      hash: md5
+      md5: 9e3265487ca54a285282d86d5512004c
+      size: 47147
+    - path: fit.py
+      hash: md5
+      md5: 6b716da069906d93ded8ff0f05ac0e0b
+      size: 5121
+    - path: fits/sea.json
+      hash: md5
+      md5: b64efd64a8076def9e264b84348faf46
+      size: 226
+    - path: model.py
+      hash: md5
+      md5: c8bc6f0c1555367541b27d3ea0982c6b
+      size: 10196
+    - path: sweeps.py
+      hash: md5
+      md5: 2b531038eef8e4711e035147002d0d53
+      size: 4308
+    outs:
+    - path: fits/one_satellite.csv
+      hash: md5
+      md5: 33317aade1c738a5763de08599e5c469
+      size: 351
+    - path: fits/one_satellite.npz
+      hash: md5
+      md5: 90b47eea5df5c8e16a151e8c04085e5e
+      size: 33093
+    - path: fits/ratio.npz
+      hash: md5
+      md5: b93a7af47764a214ce36432ee3b7c925
+      size: 109013
+  stack:
+    cmd: python stack.py
+    deps:
+    - path: data/buoys.csv
+      hash: md5
+      md5: bdc0ead4ffe260ffb0ec113524a7fb8c
+      size: 9742
+    - path: data/heights.csv
+      hash: md5
+      md5: a3ec2613d14a722afbaac1f0eeee02c5
+      size: 114366
+    - path: data/temperature.csv
+      hash: md5
+      md5: 9e3265487ca54a285282d86d5512004c
+      size: 47147
+    - path: fit.py
+      hash: md5
+      md5: 6b716da069906d93ded8ff0f05ac0e0b
+      size: 5121
+    - path: fits/scores.csv
+      hash: md5
+      md5: d79c7682c0cbe635d444b97600ab444e
+      size: 600
+    - path: fits/sea.json
+      hash: md5
+      md5: b64efd64a8076def9e264b84348faf46
+      size: 226
+    - path: model.py
+      hash: md5
+      md5: c8bc6f0c1555367541b27d3ea0982c6b
+      size: 10196
+    - path: stack.py
+      hash: md5
+      md5: ab086e66e91d45baa9c8c5af326ec292
+      size: 9521
+    outs:
+    - path: fits/stack.csv
+      hash: md5
+      md5: 29bea1857f6849750ef0e18c32616563
+      size: 245
+    - path: fits/stack.npz
+      hash: md5
+      md5: dc8dea169adb02c9f063947311693442
+      size: 70761
+    - path: fits/stack_left_out.csv
+      hash: md5
+      md5: 04eb0c8f85e0987a553a8970c1e4bf69
+      size: 16751
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/buoys.csv
+      hash: md5
+      md5: bdc0ead4ffe260ffb0ec113524a7fb8c
+      size: 9742
+    - path: data/heights.csv
+      hash: md5
+      md5: a3ec2613d14a722afbaac1f0eeee02c5
+      size: 114366
+    - path: data/temperature.csv
+      hash: md5
+      md5: 9e3265487ca54a285282d86d5512004c
+      size: 47147
+    - path: draw.py
+      hash: md5
+      md5: 3b73c9022b32eb55b477a09d06a5a3a2
+      size: 7282
+    - path: fits/left_out.csv
+      hash: md5
+      md5: 94d1a21b0e9342875cd579e5e56bbba7
+      size: 158884
+    - path: fits/maps.npz
+      hash: md5
+      md5: 85910a68260735c7275da2b8ad6bf2a4
+      size: 261533
+    - path: fits/one_satellite.csv
+      hash: md5
+      md5: 33317aade1c738a5763de08599e5c469
+      size: 351
+    - path: fits/one_satellite.npz
+      hash: md5
+      md5: 90b47eea5df5c8e16a151e8c04085e5e
+      size: 33093
+    - path: fits/ratio.npz
+      hash: md5
+      md5: b93a7af47764a214ce36432ee3b7c925
+      size: 109013
+    - path: fits/scores.csv
+      hash: md5
+      md5: d79c7682c0cbe635d444b97600ab444e
+      size: 600
+    - path: fits/sea.json
+      hash: md5
+      md5: b64efd64a8076def9e264b84348faf46
+      size: 226
+    - path: fits/stack.npz
+      hash: md5
+      md5: dc8dea169adb02c9f063947311693442
+      size: 70761
+    - path: many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: model.py
+      hash: md5
+      md5: c8bc6f0c1555367541b27d3ea0982c6b
+      size: 10196
+    outs:
+    - path: html
+      hash: md5
+      md5: 261c23e2ef0fc1d84b27b7254a1b0ac0.dir
+      size: 3365255
+      nfiles: 10
+  hidden_bend:
+    cmd: python hidden_bend.py
+    deps:
+    - path: data/temperature.csv
+      hash: md5
+      md5: 9e3265487ca54a285282d86d5512004c
+      size: 47147
+    - path: hidden_bend.py
+      hash: md5
+      md5: acff3cad5d60387ff30b816ea0af2632
+      size: 3485
+    - path: model.py
+      hash: md5
+      md5: c8bc6f0c1555367541b27d3ea0982c6b
+      size: 10196
+    outs:
+    - path: fits/hidden_bend.csv
+      hash: md5
+      md5: 1166a6053bfbae760f2c27ae37b8b7b3
+      size: 865
