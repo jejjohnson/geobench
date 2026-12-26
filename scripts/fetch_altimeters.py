@@ -24,6 +24,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import cyclopts
@@ -230,8 +231,16 @@ def _daily_files(
     folders = dict.fromkeys(where.format(year=year) for year in years)
     found = {}
     for folder in folders:
-        with urlopen(f"{server['catalog']}/{folder}/catalog.html") as page:
-            names = re.findall(r"/([^/']*_(\d{8})_\d+\.nc)'", page.read().decode())
+        try:
+            with urlopen(f"{server['catalog']}/{folder}/catalog.html") as page:
+                listed = page.read().decode()
+        except HTTPError as error:
+            # a satellite has no folder for a year it did not fly
+            if error.code != 404:
+                raise
+            logger.warning(f"the server has no {folder}")
+            continue
+        names = re.findall(r"/([^/']*_(\d{8})_\d+\.nc)'", listed)
         for file, day in names:
             if first <= np.datetime64(f"{day[:4]}-{day[4:6]}-{day[6:]}") <= last:
                 found[day] = f"{server['files']}/{folder}/{file}"
