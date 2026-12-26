@@ -38,6 +38,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-buoy-day/` | Tutorial 9.5 of the GP series: a year of water temperature at a buoy in the Gulf of Mexico, split into the slow sea and the warming of each day by a state of 35 numbers, and half a year with only two looks a day |
 | `gp-ice-windows/` | Tutorial 9.6 of the GP series: the height of the Arctic sea ice from one small GP per window of 200 km, how to put 293 windows together, and what one hidden satellite says about it |
 | `gp-dust-gaps/` | Tutorial 9.7 of the GP series: the Saharan dust cloud of June 2020 from inducing places and a few neighbours, strips as wide as the gap between two passes hidden and predicted, and the exact kernel on a small patch |
+| `gp-hurricane-wake/` | Tutorial 10.2 of the GP series: the cold wake of Hurricane Lee from 59 million satellite pixels, with a bound that is climbed on a random thousand of them at a time, and what the pixels are worth when a square shares its error |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

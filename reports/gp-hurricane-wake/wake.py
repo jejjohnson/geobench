@@ -1,0 +1,93 @@
+"""The maps of every night, and how large and how cold the wake was.
+
+    pixi run dvc repro reports/gp-hurricane-wake/dvc.yaml:wake
+
+The wake is where the sea is more than a degree colder than on 7 September, the last night before the hurricane came into
+the box. Both nights are uncertain, and they are drawn together: 200 samples of the values at the inducing places.
+"""
+
+import csv
+import json
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+from model import (
+    HERE,
+    HOURS,
+    MIDNIGHT,
+    NIGHTS,
+    SEED,
+    Sea,
+    celsius,
+    flat,
+    load,
+    patterns,
+    predict,
+    write_json,
+)
+
+
+CELL, WIDE, TALL = 40.0, 58, 50  # km, and the number of squares of the map
+CORNER = (-1080.0, -960.0)
+BEFORE, DRAWS = 6, 200  # night 6 is 7 September
+FROM_TRACK = 400.0  # km: what is further away is not the hurricane's
+
+
+@jax.jit
+def sampled(theta, places, state, new, noise):
+    """`DRAWS` samples of the field at `new`, without what the places can't see."""
+    guide = state.guide()
+    return patterns(theta, places, new) @ (guide.mean[:, None] + guide.scale_tril @ noise)
+
+
+if __name__ == "__main__":
+    level = json.loads((HERE / "fits/fit.json").read_text())["level"]
+    sea, rng = Sea(), np.random.default_rng([SEED, 5])
+    column, row = np.floor((sea.pixel - CORNER) / CELL).astype(int).T
+    cell = np.where((column >= 0) & (column < WIDE) & (row >= 0) & (row < TALL), row * WIDE + column, -1)
+    looks = sea.sst.reshape(NIGHTS, HOURS, -1)
+    warm, count = np.zeros((NIGHTS, WIDE * TALL)), np.zeros((NIGHTS, WIDE * TALL))
+    for night in range(NIGHTS):
+        for look in looks[night]:
+            good = (look > 0) & (cell >= 0)
+            warm[night] += np.bincount(cell[good], celsius(look[good]), WIDE * TALL)
+            count[night] += np.bincount(cell[good], minlength=WIDE * TALL)
+    seen = np.where(count > 50, warm / np.maximum(count, 1), np.nan)
+    water = count.sum(0) > 2000  # land and the corners outside the box never have readings
+    grid = np.stack(np.meshgrid(CORNER[0] + CELL * (np.arange(WIDE) + 0.5), CORNER[1] + CELL * (np.arange(TALL) + 0.5)), -1).reshape(-1, 2)
+    with (HERE / "data/track.csv").open() as file:
+        path = flat(*np.array([(float(row["LAT"]), float(row["LON"])) for row in csv.DictReader(file)]).T)
+    near = np.min(np.hypot(*(grid[:, None] - path[None]).transpose(2, 0, 1)), 1) < FROM_TRACK
+    wet = grid[water]
+    at_night = lambda n: jnp.asarray(np.concatenate([wet, np.full((len(wet), 1), n + MIDNIGHT)], 1))
+
+    # how much of the sea each night shows, in the seven looks together
+    nights = [dict(count=int((looks[n] > 0).sum()), share=float((count[n, water] > 50).mean())) for n in range(NIGHTS)]
+    said, maps = dict(cells=int(water.sum()), near=int((water & near).sum()), nights=nights), dict(seen=seen.astype("f4"), water=water, near=near, grid=grid)
+    for name in ("grouped", "alone"):
+        theta, places, state = load(name)
+        means, bars = np.full((2, NIGHTS, len(grid)), np.nan)
+        noise = jnp.asarray(rng.standard_normal((len(places), DRAWS)))
+        first = np.asarray(sampled(theta, places, state, at_night(BEFORE), noise))
+        for n in range(NIGHTS):
+            mean, var = predict(theta, places, state, at_night(n))
+            means[n, water], bars[n, water] = np.asarray(mean) + level, np.sqrt(var)
+        rows = []
+        for n in range(NIGHTS):
+            colder = first - np.asarray(sampled(theta, places, state, at_night(n), noise))
+            area = ((colder > 1.0) & near[water][:, None]).sum(0) * CELL**2
+            best = means[BEFORE, water] - means[n, water]
+            rows.append(dict(night=n, area=float(((best > 1) & near[water]).sum() * CELL**2), low=np.percentile(area, 2.5), middle=np.median(area), high=np.percentile(area, 97.5), coldest=float(best[near[water]].max()), mean=float(best[near[water]].mean()), bar=float(bars[n, water].mean())))
+        said[name] = rows
+        # where the sea lost the most, and how far that is from the track (positive: to the right of it)
+        loss = np.where(water & near, means[BEFORE] - means, -np.inf)
+        night, at = np.unravel_index(loss.argmax(), loss.shape)
+        k = int(np.hypot(*(path - grid[at]).T).argmin())
+        away, along = grid[at] - path[k], path[k + 1] - path[k - 1]
+        said[f"{name}_coldest"] = dict(night=int(night), place=grid[at].tolist(), before=means[BEFORE, at], after=means[night, at], from_track=float(np.hypot(*away) * np.sign(away[0] * along[1] - away[1] * along[0])))
+        print(said[f"{name}_coldest"])
+        maps |= {f"{name}_mean": means.astype("f4"), f"{name}_bar": bars.astype("f4")}
+        print(name, *[{k: round(v, 2) for k, v in r.items()} for r in rows[BEFORE:]], sep="\n", flush=True)
+    np.savez_compressed(HERE / "fits/maps.npz", **maps)
+    write_json("wake", said)
