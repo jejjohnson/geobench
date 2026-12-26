@@ -9,8 +9,8 @@ stages:
       size: 11086
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -30,8 +30,8 @@ stages:
     outs:
     - path: fits/settings.json
       hash: md5
-      md5: b3928dfe59d34f4f4a9113e4a2876f9e
-      size: 2476
+      md5: a24906a9b8f1a1ebfdb19ce1ee9b9910
+      size: 2486
   hide:
     cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
     deps:
@@ -41,16 +41,16 @@ stages:
       size: 11086
     - path: fits/settings.json
       hash: md5
-      md5: b3928dfe59d34f4f4a9113e4a2876f9e
-      size: 2476
+      md5: a24906a9b8f1a1ebfdb19ce1ee9b9910
+      size: 2486
     - path: hide.py
       hash: md5
       md5: 0db2f042879c5c5c9c1d01e29afea69c
       size: 4764
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -66,12 +66,12 @@ stages:
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: 257ccd163ec355dbb5f97a3f879ea003
-      size: 7237
+      md5: 323e937d84d5f6989ec138c5790f7fbf
+      size: 7527
     - path: fits/hidden.npz
       hash: md5
-      md5: ec67d1ee099517128a400ec5dcb3b755
-      size: 150561
+      md5: a040f6b9ce8458301ab3759bd33d2ec0
+      size: 163348
   maps:
     cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
     deps:
@@ -85,16 +85,16 @@ stages:
       size: 16590
     - path: fits/settings.json
       hash: md5
-      md5: b3928dfe59d34f4f4a9113e4a2876f9e
-      size: 2476
+      md5: a24906a9b8f1a1ebfdb19ce1ee9b9910
+      size: 2486
     - path: maps.py
       hash: md5
       md5: cca1af90dd4c55f09d5c3ae2a9696ee5
       size: 7833
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -102,12 +102,12 @@ stages:
     outs:
     - path: fits/maps.json
       hash: md5
-      md5: 2c9b447a81aeeebb4a085b65259565ea
-      size: 22640
+      md5: aef39d4253494ae11b874fdd8a00049e
+      size: 22615
     - path: fits/maps.npz
       hash: md5
-      md5: faeb9bb9f3940a26547dcd33ee90d595
-      size: 1398614
+      md5: 2135f1789c0e26e3593e3e16038c25b0
+      size: 1344920
   storms:
     cmd: uvx --python 3.13 --with-requirements needs.txt python storms.py
     deps:
@@ -117,8 +117,8 @@ stages:
       size: 1731
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -145,8 +145,8 @@ stages:
       size: 117965
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -173,8 +173,8 @@ stages:
       size: 4764
     - path: model.py
       hash: md5
-      md5: 4e0f011ff5f174eb40045c8b62c5dec8
-      size: 11058
+      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
+      size: 11250
     - path: needs.txt
       hash: md5
       md5: fe0481c1d392439d514a546c386ee013
@@ -190,8 +190,8 @@ stages:
     outs:
     - path: fits/salinity.json
       hash: md5
-      md5: 079cf7bdcb25743de11b033802e5d8b8
-      size: 5472
+      md5: 8e39e60985950fa6c6a3170cb4fc5750
+      size: 5474
   draw:
     cmd: python draw.py
     deps:
@@ -229,8 +229,8 @@ stages:
       size: 19660
     - path: draw.py
       hash: md5
-      md5: f7ed0271aeee072ae789229e102fb30e
-      size: 8310
+      md5: 748bb1ccbf43191f8d919545ea3a52fc
+      size: 8401
     - path: fits/casts.json
       hash: md5
       md5: acad9041d72420c92a1e02ddf142f14c
@@ -241,35 +241,35 @@ stages:
       size: 438387
     - path: fits/hidden.json
       hash: md5
-      md5: 257ccd163ec355dbb5f97a3f879ea003
-      size: 7237
+      md5: 323e937d84d5f6989ec138c5790f7fbf
+      size: 7527
     - path: fits/maps.json
       hash: md5
-      md5: 2c9b447a81aeeebb4a085b65259565ea
-      size: 22640
+      md5: aef39d4253494ae11b874fdd8a00049e
+      size: 22615
     - path: fits/maps.npz
       hash: md5
-      md5: faeb9bb9f3940a26547dcd33ee90d595
-      size: 1398614
+      md5: 2135f1789c0e26e3593e3e16038c25b0
+      size: 1344920
     - path: fits/salinity.json
       hash: md5
-      md5: 079cf7bdcb25743de11b033802e5d8b8
-      size: 5472
+      md5: 8e39e60985950fa6c6a3170cb4fc5750
+      size: 5474
     - path: fits/settings.json
       hash: md5
-      md5: b3928dfe59d34f4f4a9113e4a2876f9e
-      size: 2476
+      md5: a24906a9b8f1a1ebfdb19ce1ee9b9910
+      size: 2486
     - path: fits/storms.json
       hash: md5
       md5: 73fa150d5f8925c1bd6073eb2740b75f
       size: 39916
     - path: zoo.js
       hash: md5
-      md5: b01cbfd24d1d7b223e2d7d931c79fb6c
-      size: 23923
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
     outs:
     - path: html
       hash: md5
-      md5: 7b7950562f0d1a840d7304e44b9511e7.dir
-      size: 3030730
+      md5: deab1b61262b824cc232e668a2d1d77b.dir
+      size: 3032030
       nfiles: 10

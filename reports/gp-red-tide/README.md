@@ -12,11 +12,11 @@ The data, fits and figures of tutorial 11.1 of the GP series in pyrox (`docs/gp/
 | Only yes or no | | 0.140 | 120 (100 to 135) |
 | The ten nearest bottles, no GP | −1.26 | 0.156 | |
 | Base rate | −1.55 | 0.247 | |
-| Poisson | −18.8 | 0.449 | |
+| Poisson | −6.87 | 0.310 | |
 
 What came out:
 
-- **A bottle scatters around a smooth map by a factor of 14** (one standard deviation, in the censored likelihood). Bottles from the same day less than 1 km apart already differ by a typical factor of 2.7, and 3 to 8 km apart by 5.6. A likelihood that doesn't know this fails: Poisson with the best settings is worse than the base rate, and its field gets the largest size that the search allows.
+- **A bottle scatters around a smooth map by a factor of 14** (one standard deviation, in the censored likelihood). Bottles from the same day less than 1 km apart already differ by a typical factor of 2.7, and 3 to 8 km apart by 5.6. A likelihood that doesn't know this fails: Poisson with the best settings is worse than the base rate, and its field shrinks to a reach of 2 km, 3 km and 3 days.
 - **Once this scatter is in the model, the choice of the likelihood hardly matters for the forecast.** It decides which questions can be asked afterwards. A yes or no has no unit, so it can't answer another threshold.
 - Softmax ignores that the categories are in order, which costs 46 nats of evidence.
 - Laplace's approximation is within 5 km of an exact sampler for the length of the beach. The largest error of a single chance is 0.15.

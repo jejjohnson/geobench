@@ -26,6 +26,9 @@ BOUNDS = np.log([1 / LITRES, 1e4, 1e5, 1e6])  # between the five categories of t
 FISH = np.log(1e5)  # cells per litre from which fish probably die
 TURN = np.radians(28.0)  # the coast runs from the south-east to the north-west
 DEGREE = 111.2  # km
+# On the diagonal of the prior. It must not grow with the size of the field: Poisson then takes a huge size, to get the
+# scatter between bottles that it lacks, and Laplace is no longer accurate.
+JITTER = 1e-4
 
 
 class Bottles(NamedTuple):
@@ -59,7 +62,7 @@ def kernel(p, a, b):
 
 
 def prior(p, x):
-    return kernel(p, x, x) + 1e-6 * jnp.exp(2 * p[1]) * jnp.eye(len(x))
+    return kernel(p, x, x) + JITTER * jnp.eye(len(x))
 
 
 # ---- the likelihoods, one reading at a time: log p(y | f, extra)
