@@ -365,7 +365,7 @@ stages:
       size: 1814577
     - path: draw.py
       hash: md5
-      md5: 97e8f07d70f6afcd14a93d14101fff31
+      md5: 46a43fec9ceb7c51770805dff560180c
       size: 7680
     - path: fits/compare_day.json
       hash: md5
@@ -406,6 +406,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: b15f1b14ad27946d89a2b034b310b31a.dir
-      size: 5236348
+      md5: 41701ddbcb01d20cd448ffbd8e883870.dir
+      size: 5236557
       nfiles: 11

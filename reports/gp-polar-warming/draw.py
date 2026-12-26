@@ -101,7 +101,7 @@ def figure_data():
         fitted=[dict(M=r["M"], bound=np.round(r["bound"], 3).tolist(), prior=np.round(r["prior"], 3).tolist()) for r in one["fitted"]],
         exact=[one["settings"][k] for k in ("size", "reach", "noise")],
         day=day_maps, cap=the_cap(), pole=warming,
-        hidden=[dict(name=name.format(**M), colour=colour, rows={k: [round(v["error"], 3), v.get("inside")] for k, v in hidden[way].items()}) for way, (name, colour) in WAYS.items()],
+        hidden=[dict(name=name.format(**M), colour=colour, rows={k: [round(v["error"], 4), v.get("inside")] for k, v in hidden[way].items()}) for way, (name, colour) in WAYS.items()],
     )  # fmt: skip
 
 
