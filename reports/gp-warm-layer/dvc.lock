@@ -37,8 +37,8 @@ stages:
       size: 3495
     - path: hide.py
       hash: md5
-      md5: 09e50f53c598f51f24a3a00fe524b602
-      size: 6559
+      md5: c91c3d36c567a8f5bdb2eb28bf4ec5b2
+      size: 6368
     - path: model.py
       hash: md5
       md5: 10336ebda96dd602a79f83dbd076a886
@@ -50,8 +50,8 @@ stages:
     outs:
     - path: fits/region.json
       hash: md5
-      md5: 64e809d69b7ed588a92a4d069e1096d1
-      size: 48904
+      md5: 19729d607612d1e9737e8774be77d3b1
+      size: 48902
     - path: fits/region.npz
       hash: md5
       md5: a1085d13ad968282f395dfdc780c92e4
@@ -77,8 +77,8 @@ stages:
       size: 3495
     - path: hide.py
       hash: md5
-      md5: 09e50f53c598f51f24a3a00fe524b602
-      size: 6559
+      md5: c91c3d36c567a8f5bdb2eb28bf4ec5b2
+      size: 6368
     - path: model.py
       hash: md5
       md5: 10336ebda96dd602a79f83dbd076a886
@@ -101,8 +101,8 @@ stages:
       size: 3495
     - path: hide.py
       hash: md5
-      md5: 09e50f53c598f51f24a3a00fe524b602
-      size: 6559
+      md5: c91c3d36c567a8f5bdb2eb28bf4ec5b2
+      size: 6368
     - path: model.py
       hash: md5
       md5: 10336ebda96dd602a79f83dbd076a886
@@ -110,8 +110,8 @@ stages:
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: f101d2c1e04a00489831e1a494e67788
-      size: 17925
+      md5: e3df68d9b2787d6d40ac379ed9456e64
+      size: 17921
     - path: fits/hidden.npz
       hash: md5
       md5: 46fa91e4eff225dc66d3eb096e7d50f3
@@ -153,20 +153,16 @@ stages:
       size: 5582
     - path: fits/explain.json
       hash: md5
-      md5: a902cb75b05c53f89fb071b626782c22
-      size: 1751
+      md5: 6291911eacb646d907f4c0934292621e
+      size: 2229
     - path: fits/hidden.json
       hash: md5
-      md5: f101d2c1e04a00489831e1a494e67788
-      size: 17925
-    - path: fits/hidden.npz
-      hash: md5
-      md5: 46fa91e4eff225dc66d3eb096e7d50f3
-      size: 101057
+      md5: e3df68d9b2787d6d40ac379ed9456e64
+      size: 17921
     - path: fits/region.json
       hash: md5
-      md5: 64e809d69b7ed588a92a4d069e1096d1
-      size: 48904
+      md5: 19729d607612d1e9737e8774be77d3b1
+      size: 48902
     - path: fits/region.npz
       hash: md5
       md5: a1085d13ad968282f395dfdc780c92e4

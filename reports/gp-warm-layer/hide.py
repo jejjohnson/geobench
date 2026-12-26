@@ -9,19 +9,13 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import pairwise
 
 import numpy as np
+from geobench.kb.backends.numpy.prediction import quantile_crps
 from model import HERE, Places, Samples, Visits, Waves, Weights, choose, gram, inputs, ripples, settings, whitened
 from scipy.linalg import cholesky, solve_triangular
 
 
 M, F, S, SEED = 2000, 1024, 400, 1
 FAR = (0, 50, 100, 200, 1000)  # km to the nearest visit of another instrument
-
-
-def crps(draws, truth):
-    """The continuous ranked probability score of the draws (S, V) for the truth (V,)."""
-    n, order = len(draws), np.sort(draws, axis=0)
-    spread = (2 * np.arange(1, n + 1) - n - 1) @ order / n**2
-    return np.abs(draws - truth).mean(axis=0) - spread
 
 
 def cores(celsius, z):
@@ -97,7 +91,7 @@ def table(out, near=0, far=np.inf):
             if guess.ndim == 2:
                 low, high = np.quantile(guess, [0.05, 0.95], axis=0)
                 row |= dict(
-                    crps=float(crps(guess, truth).mean()),
+                    crps=float(quantile_crps(np.sort(guess, axis=0).T, truth).mean()),
                     inside=float(((truth >= low) & (truth <= high)).mean()),
                     wide=float((high - low).mean()),
                     mean_bias=float((guess.mean(axis=0) - truth).mean()),
