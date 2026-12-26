@@ -12,7 +12,7 @@ import json
 import re
 
 import numpy as np
-from model import DAYS, HERE, Cap, Waves, day_of, harmonics, on_sphere, readings, settings, summary
+from model import DAYS, HERE, Cap, Waves, day_of, grid, harmonics, readings, settings, summary
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
@@ -38,6 +38,7 @@ WAYS = {
     "large": ("{large} harmonics × waves, own settings", "f4"),
     "large_thin": ("{large}, settings of the exact fit", "f4"),
     "large_prior": ("The same {large} as the prior (9.4)", "f1"),
+    "north_thin": ("{north} for the cap, settings of the globe", "f3"),
     "north": ("{north} for the cap, own settings", "f3"),
 }
 
@@ -57,8 +58,7 @@ def the_cap():
     """Some of the mixtures on a grid, and how much of each one is inside."""
     cap, lat, lon = Cap(24, Waves(0, 1, 0), settings("north")), np.arange(-90, 91, 6.0), np.arange(0, 360, 8.0)
     shown = [0, 1, 2, 5, 10, 20, 40, 60, 80, 100, 120, cap.S - 1, 160, 200]
-    grid = on_sphere(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
-    maps = harmonics(grid, 24) @ cap.all[:, shown]
+    maps = harmonics(grid(lat, lon), 24) @ cap.all[:, shown]
     return dict(
         lat=lat.tolist(),
         lon=lon.tolist(),

@@ -13,7 +13,7 @@ import sys
 from math import log, pi
 
 import numpy as np
-from model import HERE, NORTH, Cap, Waves, apart, day_of, degrees, exact, harmonics, in_time, kernel, on_sphere, readings, save, spectrum
+from model import EARTH, HERE, NORTH, Cap, Waves, apart, day_of, exact, grid, harmonics, in_time, kernel, on_sphere, readings, roots, save
 from scipy.cluster.vq import kmeans2
 from scipy.linalg import solve_triangular
 from scipy.optimize import minimize
@@ -73,7 +73,7 @@ def clusters(p, M):
 
 def one_day(p, y):
     zero, Y = np.zeros(len(p)), harmonics(p, max(DEGREES))
-    features = lambda theta, L: Y[:, : (L + 1) ** 2] * theta["size"] * np.sqrt(spectrum(theta["reach"], L)[degrees(L)])  # noqa: E731
+    features = lambda theta, L: Y[:, : (L + 1) ** 2] * roots(theta, L)  # noqa: E731
     make = lambda x: dict(zip(FLAT, x, strict=True), memory=1.0)  # noqa: E731
     chosen, top = best(lambda x: exact(make(x), p, zero, y), [9.7, 0.48, 1.9])
     theta = make(chosen)
@@ -97,15 +97,15 @@ def one_day(p, y):
 
     # the maps, on a grid of 4 degrees
     lat, lon = np.arange(-88, 89, 4.0), np.arange(-180, 180, 4.0)
-    grid = on_sphere(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
-    _, mean, variance = exact(theta, p, zero, y, grid, np.zeros(len(grid)))
+    spots = grid(lat, lon)
+    _, mean, variance = exact(theta, p, zero, y, spots, np.zeros(len(spots)))
     area = np.repeat(np.cos(np.radians(lat)), len(lon))
-    maps, close, G = [mean], [], harmonics(grid, max(SHOWN))
+    maps, close, G = [mean], [], harmonics(spots, max(SHOWN))
     bars = [np.sqrt(variance)]
     for L in SHOWN:
         U = features(theta, L)
         bound, _, triangle, w = weigh(U, y, theta["size"], theta["noise"])
-        V = G[:, : (L + 1) ** 2] * theta["size"] * np.sqrt(spectrum(theta["reach"], L)[degrees(L)])
+        V = G[:, : (L + 1) ** 2] * roots(theta, L)
         maps.append(V @ w)
         bars.append(np.sqrt(theta["size"] ** 2 - (V**2).sum(1) + (solve_triangular(triangle, V.T, lower=True) ** 2).sum(0)))
         off = lambda a, b: float(np.sqrt(np.average((a - b) ** 2, weights=area)))  # noqa: E731
@@ -122,7 +122,7 @@ def one_region(p, y):
     chosen, top = best(lambda x: exact(make(x), p, zero, y), [10, 0.4, 2])
     theta, rows, once = make(chosen), [], Waves(0, 1, 0)
     for L in (12, 16, 20, 24, 28):
-        everything = harmonics(p, L) * theta["size"] * np.sqrt(spectrum(theta["reach"], L)[degrees(L)])
+        everything = harmonics(p, L) * roots(theta, L)
         cap = harmonics(p, L) @ Cap(L, once, theta).mix
         M = cap.shape[1]
         even = spiral(round(2 * M / (1 - np.cos(np.radians(50)))))  # M of them inside the cap
@@ -178,6 +178,6 @@ if __name__ == "__main__":
     elif sys.argv[1] == "north":
         out = one_region(places[today & north], kelvin[today & north] - kelvin[today & north].mean())
     else:
-        near = apart(places, on_sphere(np.array([80.0]), np.array([90.0])))[:, 0] < 500 / 6371
+        near = apart(places, on_sphere(np.array([80.0]), np.array([90.0])))[:, 0] < 500 / EARTH
         out = one_line(days[near], kelvin[near] - kelvin[near].mean()) | dict(middle=float(kelvin[near].mean()))
     save(f"compare_{sys.argv[1]}", out)

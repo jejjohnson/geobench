@@ -9,11 +9,11 @@ What came out:
 - One day, the same settings for all: 169 harmonics lose 720 nats, 169 evenly spread places 1,140, and 169 random readings 2,752. The harmonics lose least at each of the sizes from 36 to 625 (`fits/compare_day.json`).
 - With few numbers the bound bends the reach: 7,850 km with 100 harmonics, where the exact fit has 2,180 km. The same harmonics as a prior, as in tutorial 9.4, have 3,076 km.
 - North of 40° N, mixtures of harmonics that live in the cap (Slepian functions) need a quarter of the numbers for the same bound. Places that are chosen one by one are as good there (`fits/compare_north.json`).
-- **With whole missions hidden, one setting for the globe doesn't fit the pole.** North of 50° N the error is 2.88 K with 8,381 harmonics × waves, with 86 % of the readings inside the 95 % bar, and 2.57 K and 94 % with 5,254 numbers for the cap and its own settings. Each day alone with the exact kernel has 3.07 K and 84 %. On the whole globe the same three ways are close: 1.91 K for the large summary and 1.98 K for each day alone (`fits/hidden.json`).
+- **With whole missions hidden, one setting for the globe doesn't fit the pole.** North of 50° N the error is 2.88 K with 8,381 harmonics × waves, with 86 % of the readings inside the 95 % bar, and 2.57 K and 94 % with 5,254 numbers for the cap and its own settings. The same cap with the settings of the globe has 2.76 K and 86 %, so the bars get better because of the settings. Each day alone with the exact kernel has 3.07 K and 84 %. On the whole globe the same three ways are close: 1.91 K for the large summary and 1.98 K for each day alone (`fits/hidden.json`).
 - As a prior the same 8,381 waves have a slightly smaller error than as a summary (1.90 against 1.91 K on the globe, 2.73 against 2.88 K in the north).
 - The cap north of 60° N warmed from 205.5 K on 23 December to 236.6 ± 1.7 K on 4 January (95 % bar), and was back at 217 K on 9 January (`fits/pole.json`).
 
-Two things come from all missions, the hidden ones included, for every way alike: the settings, and the check that removed the strange profiles.
+Three things come from all missions, the hidden ones included: the settings, the check that removed the strange profiles, and for the summaries the mean that is taken off (the mean without the hidden mission gives the same error to four decimals, tried for two of the cases).
 
 | File | What it is |
 |---|---|

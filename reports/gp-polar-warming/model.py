@@ -31,6 +31,11 @@ def on_sphere(lat, lon):
     return np.stack([np.cos(p) * np.cos(q), np.cos(p) * np.sin(q), np.sin(p)], axis=1)
 
 
+def grid(lat, lon):
+    """Every latitude with every longitude."""
+    return on_sphere(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
+
+
 def readings():
     """The readings that passed the buddy check: places (N, 3), days (N,), kelvin (N,), mission (N,)."""
     with np.load(HERE / "data/warming.npz") as data:
@@ -103,6 +108,11 @@ def spectrum(reach, L):
     return np.maximum(out, 0)
 
 
+def roots(theta, L):
+    """The root of the variance of each harmonic up to degree L."""
+    return theta["size"] * np.sqrt(spectrum(theta["reach"], L)[degrees(L)])
+
+
 # ---- waves in time
 
 
@@ -165,8 +175,7 @@ class Summary:
 
     def half(self, theta):
         """K_ZZ⁻¹ in two halves: the root of each harmonic's variance, and the triangle of the waves."""
-        root = theta["size"] * np.sqrt(spectrum(theta["reach"], self.L)[degrees(self.L)])
-        return root, np.linalg.cholesky(self.waves.covariance(theta["memory"]))
+        return roots(theta, self.L), np.linalg.cholesky(self.waves.covariance(theta["memory"]))
 
     def whiten(self, theta, rows):
         """U = K_XZ L⁻ᵀ, from the bare features in the rows."""
@@ -198,7 +207,7 @@ class Cap(Summary):
         self.inside, self.all = inside[::-1], C[:, ::-1]
         C = self.all[:, self.inside > cut]
         # u = Cᵀ c with c the coefficients of the field: K_ZZ = Cᵀ a C, K_XZ = Y a C, U = K_XZ L⁻ᵀ
-        a = theta["size"] ** 2 * spectrum(theta["reach"], L)[degrees(L)]
+        a = roots(theta, L) ** 2
         triangle = np.linalg.cholesky((C.T * a) @ C)
         self.mix = solve_triangular(triangle, C.T * a, lower=True).T
         self.L, self.waves, self.S = L, waves, C.shape[1]

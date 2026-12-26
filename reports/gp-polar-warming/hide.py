@@ -2,7 +2,7 @@
 
 A hidden reading would be given away by its neighbours from the same satellite, minutes earlier. For the summaries the
 sums of the hidden readings are taken away from the sums of all, so no other reading is touched again. The settings are
-those of `fit.py`, from all missions, for every way alike. `python hide.py waves` or `python hide.py others` writes
+those of `fit.py`, from all missions, for every way alike, and so is the mean that the summaries take off. `python hide.py waves` or `python hide.py others` writes
 `fits/hidden_<part>.npz`: the prediction of every reading by every way (mean and standard deviation in K, the latter with
 the noise). `python hide.py score` writes `fits/hidden.json`, the scores.
 """
@@ -30,6 +30,7 @@ WAYS = dict(
     small_prior=("small", "small_prior"),
     large_thin=("large", "thin"),
     north=("north", "north"),
+    north_thin=("north", "thin"),
 )
 PLACES = {"globe": -1.0, "north of 50° N": np.sin(np.radians(50)), "20° S to 20° N": None}
 
@@ -48,11 +49,12 @@ def by_waves(places, days, y, group):
         mine = places[:, 2] > NORTH if size == "north" else np.ones(len(y), bool)
         middle = y[mine].mean()
         waves = cap_summary(theta) if size == "north" else summary(size)
-        if size not in sums:  # the sums don't know the settings, so the ways of one size share them
-            sums = {size: [waves.pass_over(places[i], days[i], y[i] - middle) for i in (mine & (group == g) for g in range(len(GROUPS)))]}
+        kind = way if size == "north" else size  # these sums don't know the settings, so the ways of one size share them
+        if kind not in sums:
+            sums = {kind: [waves.pass_over(places[i], days[i], y[i] - middle) for i in (mine & (group == g) for g in range(len(GROUPS)))]}
         out = np.full((2, len(y)), np.nan)
         for g in range(len(GROUPS)):
-            hidden, rest = mine & (group == g), [s for i, s in enumerate(sums[size]) if i != g]
+            hidden, rest = mine & (group == g), [s for i, s in enumerate(sums[kind]) if i != g]
             left = (sum(s[0] for s in rest), *(sum(s[k] for s in rest) for k in (1, 2, 3)))
             mean, variance = waves.solve(theta, left, prior=chosen.endswith("prior")).map(places[hidden], days[hidden])
             out[:, hidden] = mean + middle, np.sqrt(variance + theta["noise"] ** 2)

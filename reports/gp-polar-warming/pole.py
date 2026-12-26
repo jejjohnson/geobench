@@ -5,15 +5,11 @@ over the cap, the variance is aᵀ B⁻¹ a plus what the waves cannot see, wᵀ
 """
 
 import numpy as np
-from model import DAYS, HERE, NORTH, cap_summary, day_of, kernel, on_sphere, readings, save, settings, summary
+from model import DAYS, HERE, NORTH, cap_summary, day_of, grid, kernel, readings, save, settings, summary
 from scipy.linalg import solve_triangular
 
 
 CAP = 60.0
-
-
-def grid(lat, lon):
-    return on_sphere(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
 
 
 def cap_mean(solved, times):
