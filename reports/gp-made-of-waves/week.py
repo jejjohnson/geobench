@@ -6,7 +6,7 @@ longitude, from the north-west corner.
 
 import numpy as np
 from fit import HALF_WIDTHS, MODES
-from model import CENTRE, HERE, Fixed, Weights, density, flat, readings, settings
+from model import CENTRE, HERE, Fixed, Weights, flat, readings, settings
 
 
 LAT, LON, HOUR = np.arange(59.5, 22, -1.0), np.arange(-179.25, -120, 1.5), np.arange(0, 192, 4.0)
@@ -15,9 +15,7 @@ LAT, LON, HOUR = np.arange(59.5, 22, -1.0), np.arange(-179.25, -120, 1.5), np.ar
 if __name__ == "__main__":
     where, hpa, _ = readings()
     theta, waves = settings("fixed_large"), Fixed(HALF_WIDTHS, MODES["fixed_large"])
-    G, b, yy, N = waves.pass_over(where, hpa - hpa.mean())
-    root = np.sqrt(density(theta, waves.w))
-    solved = Weights(G * root[:, None] * root, b * root, yy, N, theta["noise"])
+    solved = Weights(*waves.with_settings(theta, waves.pass_over(where, hpa - hpa.mean())), theta["noise"])
     lat, lon = (part.ravel() for part in np.meshgrid(LAT, LON, indexing="ij"))
     maps = [solved.map(waves(theta, np.stack([*flat(lat, lon), np.full(lat.size, t - CENTRE)], axis=1))) for t in HOUR]
     shape = (len(HOUR), len(LAT), len(LON))

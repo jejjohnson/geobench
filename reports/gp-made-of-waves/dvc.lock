@@ -13,8 +13,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/hours.json
       hash: md5
@@ -37,8 +37,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/compare.json
       hash: md5
@@ -57,8 +57,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/fixed_small.json
       hash: md5
@@ -77,8 +77,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/fixed_large.json
       hash: md5
@@ -97,8 +97,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/random.json
       hash: md5
@@ -117,8 +117,8 @@ stages:
       size: 3056
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/exact.json
       hash: md5
@@ -141,12 +141,12 @@ stages:
       size: 249
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     - path: week.py
       hash: md5
-      md5: 5a4946e5987c59f37f4c0406dbaf8bf9
-      size: 1413
+      md5: 3cd5d362848b170bb785cc75bfa7d3e6
+      size: 1329
     outs:
     - path: fits/week.npz
       hash: md5
@@ -185,16 +185,16 @@ stages:
       size: 233
     - path: hide.py
       hash: md5
-      md5: cef8267317055149d9972cd30ec9888a
-      size: 4543
+      md5: 81d7b925a48d95a8b84e6e6ca453a323
+      size: 4457
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: 8cd2ae99cc335e0586892d51cb3a50a8
+      md5: 8c786ea464a260dea7fa87ce1c49b091
       size: 1194
     - path: fits/hidden.npz
       hash: md5
@@ -245,17 +245,17 @@ stages:
       size: 487853
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     - path: waves.js
       hash: md5
-      md5: 220b2fe09b9a9843ee55d3cfd89b808b
-      size: 25992
+      md5: f215587c3d0c655dab9989b487408339
+      size: 25981
     outs:
     - path: html
       hash: md5
-      md5: b136567dc78c9eaee6b66f187f30c35f.dir
-      size: 4030204
+      md5: d094fd9e4844258515848bee1c8df99b.dir
+      size: 4030094
       nfiles: 10
   offsets:
     cmd: python offsets.py
@@ -270,12 +270,12 @@ stages:
       size: 3056
     - path: hide.py
       hash: md5
-      md5: cef8267317055149d9972cd30ec9888a
-      size: 4543
+      md5: 81d7b925a48d95a8b84e6e6ca453a323
+      size: 4457
     - path: model.py
       hash: md5
-      md5: bb832b73ffa3f2279e610e41b3f7482f
-      size: 10608
+      md5: cecf2b268aad3816480a3413144f6bee
+      size: 10746
     - path: offsets.py
       hash: md5
       md5: 07907d80fd985f002c56f42f5fdffde2

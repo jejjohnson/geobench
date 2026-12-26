@@ -118,7 +118,7 @@ class Fixed:
     """The first m_d sines in each direction of a box that reaches from −L_d to L_d."""
 
     def __init__(self, half_widths, modes):
-        self.L, self.modes, self.J = np.asarray(half_widths, float), tuple(modes), prod(modes)
+        self.L, self.J = np.asarray(half_widths, float), prod(modes)
         steps = [np.arange(1, m + 1) * pi / (2 * L) for m, L in zip(modes, self.L, strict=True)]
         self.w = np.stack(np.meshgrid(*steps, indexing="ij"), axis=-1).reshape(self.J, -1)
         self.steps = steps
@@ -143,11 +143,15 @@ class Fixed:
             b += phi.T @ y[s]
         return mirror(G), b, y @ y, len(y)
 
-    def score(self, theta, sums):
-        """The log marginal likelihood and its slopes in the logarithms of the settings, without the readings."""
+    def with_settings(self, theta, sums):
+        """Uᵀ U, Uᵀ y, yᵀ y and N from those of the bare sines."""
         G, b, yy, N = sums
         root = np.sqrt(density(theta, self.w))
-        solved = Weights(G * root[:, None] * root, b * root, yy, N, theta["noise"])
+        return G * root[:, None] * root, b * root, yy, N
+
+    def score(self, theta, sums):
+        """The log marginal likelihood and its slopes in the logarithms of the settings, without the readings."""
+        solved = Weights(*self.with_settings(theta, sums), theta["noise"])
         # the slope in log S_j is ½ (b_j² − 1 + (B⁻¹)_jj)
         push = 0.5 * (solved.mean**2 - 1 + np.diag(solved.inverse()))
         return solved.score, np.array([*(push @ slope for slope in self.by_log(theta)), solved.noise_slope()])

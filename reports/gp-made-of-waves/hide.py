@@ -61,15 +61,14 @@ if __name__ == "__main__":
 
     for way in ways:
         started = time.perf_counter()
-        # Uᵀ U of all readings, with the settings inside
-        whole = [waves[way](theta[way], where[s : s + 4096]) for s in range(0, len(y), 4096)]
-        G = sum(U.T @ U for U in whole)
-        b = sum(U.T @ y[4096 * i : 4096 * (i + 1)] for i, U in enumerate(whole))
-        del whole
+        if way in MODES:
+            G, b, yy, _ = waves[way].with_settings(theta[way], waves[way].pass_over(where, y))
+        else:
+            G, b, yy, _ = waves[way].pass_over(theta[way], where, y)
         for f in range(FOLDS):
             h = fold == f
             U = waves[way](theta[way], where[h])
-            left = Weights(G - U.T @ U, b - U.T @ y[h], y[~h] @ y[~h], (~h).sum(), theta[way]["noise"])
+            left = Weights(G - U.T @ U, b - U.T @ y[h], yy - y[h] @ y[h], (~h).sum(), theta[way]["noise"])
             found[way][:, h] = left.map(U)
         print(way, round(time.perf_counter() - started, 1), "s", flush=True)
     for f in range(FOLDS):
