@@ -54,7 +54,6 @@ stages:
       - draw.py
       - fits/explain.json
       - fits/hidden.json
-      - fits/hidden.npz
       - fits/region.json
       - fits/region.npz
       - model.py

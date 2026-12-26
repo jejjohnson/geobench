@@ -61,7 +61,7 @@ def profiles(year):
 
 
 def coasts():
-    """The outlines of the land north of 60° N on the flat map, x and y in km in turn."""
+    """The outlines of the land that reaches beyond 65° N on the flat map, x and y in km in turn."""
     out = []
     for feature in requests.get(LAND, timeout=60).json()["features"]:
         shape = feature["geometry"]
