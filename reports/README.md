@@ -31,6 +31,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-grid-holes/` | Tutorial 8.4 of the GP series: the spring bloom of 2021 in the Bay of Biscay with two thirds of the cells under clouds, solved through a mask over the full table of days and places, and clear days hidden under the clouds of other days |
 | `gp-ship-lane/` | Tutorial 8.5 of the GP series: a shipping lane in 138,770 noisy pixels of nitrogen dioxide, solved from a few hundred random rows of the covariance at a time, and raced against conjugate gradients |
 | `gp-stopping-early/` | Tutorial 8.6 of the GP series: the waves of an Atlantic storm from a solver that stops early, with an error bar that counts the missing steps, against fewer readings solved to the end |
+| `gp-ozone-hole/` | Tutorial 9.1 of the GP series: the size of the ozone hole on one day from 4.9 million pixels, with a prior of 433 places or a grid instead of a table of 192 TB, and what the pixels are worth when an orbit shares its error |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
