@@ -4,8 +4,7 @@ const toDU = (v) => 100 + 1.5 * v, SUP = (k) => "10" + String(k).replace("-", "�
 const ORBITS = DATA.orbs.map((o) => unpack(o, Uint8Array)), seen = (o, c) => (ORBITS[o][c >> 3] >> (7 - (c & 7))) & 1;
 const both = (t) => mix(rgb("paper"), rgb(t < 0 ? "f4" : "f1"), 0.08 + 0.92 * Math.abs(t));   // −1 blue, 0 pale, 1 orange
 const hole = (v) => both(v < 220 ? (v - 220) / 100 : (v - 220) / 220);
-function scale(parent, low, high, colour, middle) { const g = make("div", parent, "line"); g.style.cssText = "display:flex;gap:0.5rem;align-items:center;margin:0.3rem 0;flex-wrap:wrap"; make("span", g, "", low); const c = make("span", g); c.style.cssText = "flex:0 1 9rem;height:9px;border-radius:2px"; const paint = () => (c.style.background = `linear-gradient(90deg, ${range(0, 16, 1).map((k) => `rgb(${colour(k / 16)})`).join(",")})`); paint(); onTheme(paint); make("span", g, "", high); if (middle) make("span", g, "", middle); }
-const holeScale = (box) => scale(box, "120 DU", "440 DU", (t) => hole(120 + 320 * t), "in between: 220 DU, the edge of the hole");
+const holeScale = (box) => { scale(box, "120 DU", "440 DU", (t) => hole(120 + 320 * t)); make("div", box, "line", "in between: 220 DU, the edge of the hole"); };
 // `paint(g, P)` draws inside the circle; P turns km into pixels
 function polar(parent, alt, paint, o = {}) {
   const c = make("canvas", parent); c.setAttribute("role", "img"); c.setAttribute("aria-label", alt); c.style.cssText = "display:block;width:100%;max-width:" + (o.wide || 420) + "px;margin:0 auto"; let width = 0;
@@ -41,7 +40,6 @@ function waves(box, alt) {
 // ---- Nyström, computed here: the kernel seen through M places
 const SIZE2 = 6400, FAR = 1600, matern = (d) => SIZE2 * (1 + (Math.sqrt(3) * d) / FAR) * Math.exp((-Math.sqrt(3) * d) / FAR);
 function honeycomb(M) { let a = Math.sqrt(((2 / Math.sqrt(3)) * Math.PI * RIM * RIM) / M), Z = []; for (let tries = 0; tries < 40; tries++) { Z = []; const q = Math.ceil((2 * RIM) / a) + 2; for (let i = -q; i <= q; i++) for (let j = -q; j <= q; j++) { const x = a * (i + (Math.abs(j) % 2) / 2), y = (a * Math.sqrt(3) * j) / 2; if (Math.hypot(x, y) < RIM + 0.35 * a) Z.push([x, y]); } if (Math.abs(Z.length - M) <= Math.max(2, 0.02 * M)) break; a *= Math.sqrt(Z.length / M); } return { a, Z }; }
-function factorize(Z) { const n = Z.length, L = Z.map(() => new Float64Array(n)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = matern(Math.hypot(Z[i][0] - Z[j][0], Z[i][1] - Z[j][1])) + (i === j ? 0.0064 : 0); for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j]; } return L; }
 const column = ({ Z, L }, x, y) => { const u = new Float64Array(Z.length); for (let i = 0; i < Z.length; i++) { let s = matern(Math.hypot(Z[i][0] - x, Z[i][1] - y)); for (let k = 0; k < i; k++) s -= L[i][k] * u[k]; u[i] = s / L[i][i]; } return u; };
 const times = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 function kernel(box, alt) {
@@ -50,7 +48,7 @@ function kernel(box, alt) {
   const f1 = plot(make("div", r), alt, (W) => { const f = frame(W, 270, [-4900, 4900], [0, 6600], { left: 44, yticks: [0, 2000, 4000, 6000], x: "km along the line", y: "covariance, DU²", xticks: [[-4000, "−4,000"], [0, "0"], [4000, "4,000"]] }), X = XS.map(f.X), T = XS.map((x) => matern(Math.abs(x - at0[0]))); return [270, f.s + fill(area(X, Q.map(f.Y), T.map(f.Y)), "f1", 0.3) + line(path(X, T.map(f.Y)), "ink", 2, 'stroke-dasharray="5 4"') + line(path(X, Q.map(f.Y)), "f3", 2.6)]; });
   key(r, [["ink", "the kernel we meant"], ["f3", "the kernel through the places"], ["f1", "forgotten", "band"]]); const out = make("div", box, "say"); out.style.minHeight = "2.8em";
   const draw = () => { const u = column(net, ...at0); Q = XS.map((x) => times(u, column(net, x, at0[1]))); p.redraw(); f1.redraw(); const lost = Math.max(0, SIZE2 - times(u, u)); say(out, [`${net.Z.length} places`], `, one every ${count(net.a)} km. At the orange place the simpler prior has forgotten `, [`${num((100 * lost) / SIZE2, lost < 64 ? 1 : 0)} %`], " of the variance: ", [`${num(Math.sqrt(lost), 0)} DU`], " that it doesn't know about."); };
-  const build = () => { net = honeycomb(sizes[m.value]); net.L = factorize(net.Z); draw(); };
+  const build = () => { net = honeycomb(sizes[m.value]); net.L = cholesky(net.Z.map((p, i) => net.Z.map((q, j) => matern(Math.hypot(p[0] - q[0], p[1] - q[1])) + (i === j ? 0.0064 : 0)))); draw(); };
   p.c.style.cursor = "crosshair"; p.c.addEventListener("click", (e) => { const q = p.back(e), h = Math.hypot(...q); if (h > RIM - 100) return; at0 = q; draw(); }); m.input.oninput = () => { m.put(); build(); }; build();
 }
 

@@ -43,9 +43,10 @@ stages:
     deps:
       - data/ozone.npz
       - fits/settings.json
-      - fits/shared.json
+      - fits/shared.npz
       - hide.py
       - model.py
+      - shared.py
     outs:
       - fits/hidden.csv
       - fits/hidden.json

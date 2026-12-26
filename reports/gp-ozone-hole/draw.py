@@ -18,7 +18,7 @@ from model import HERE
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
-BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme")}
+BORROWED = {INTRO / "start.js": ("cholesky",), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
 PAIRS = (0, 3, 7, 12)  # the pairs of orbits that the figure shows
 AREAS = (19.7, 20.6, 90)  # million km², and the number of bars
 FIGURES = {

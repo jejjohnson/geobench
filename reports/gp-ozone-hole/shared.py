@@ -42,17 +42,26 @@ def correlation(gaps):
     return np.r_[0, middle], np.r_[1, each]
 
 
+def shared_reach(far, rho):
+    """The distance in km where the correlation has fallen to 1/e."""
+    k = int(np.argmax(rho < np.exp(-1)))
+    return float(np.interp(-np.exp(-1), -rho[k - 1 : k + 1], far[k - 1 : k + 1]))
+
+
+def side_of_square(reach):
+    """The reach, rounded to 50 km."""
+    return float(round(reach / 50) * 50)
+
+
 if __name__ == "__main__":
     maps = orbit_maps(read_day())
     gaps = maps[1:] - maps[:-1]
     far, rho = correlation(gaps)
-    # where the correlation has fallen to 1/e
-    k = int(np.argmax(rho < np.exp(-1)))
-    reach = np.interp(-np.exp(-1), -rho[k - 1 : k + 1], far[k - 1 : k + 1])
+    reach = shared_reach(far, rho)
     first_last = maps[-1] - maps[0]
     rms = lambda gap: float(np.sqrt(np.nanmean(gap**2)))
     said = dict(
-        far=far.round(1).tolist(), correlation=rho.round(4).tolist(), reach=round(float(reach), 1), cell=float(round(reach / 50) * 50),
+        far=far.round(1).tolist(), correlation=rho.round(4).tolist(), reach=round(reach, 1), cell=side_of_square(reach),
         next_orbit=dict(rms=rms(gaps), squares=int(np.isfinite(gaps).sum())), first_and_last=dict(rms=rms(first_last), mean=float(np.nanmean(first_last)), squares=int(np.isfinite(first_last).sum())),
         by_pair=[rms(gap) for gap in gaps],
     )  # fmt: skip

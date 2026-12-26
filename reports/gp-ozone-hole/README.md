@@ -8,13 +8,13 @@ The data, fits and figures of tutorial 9.1 of the GP series in pyrox (`docs/gp/g
 |---|--:|--:|
 | Area below 220 DU, million km², 433 places | 20.331 ± 0.004 | 20.13 ± 0.12 |
 | The same, a grid point every 200 km | 20.316 ± 0.005 | 20.10 ± 0.13 |
-| 14 hidden orbits, 433 places | 18.2 DU, 79 % inside two bars | 10.7 DU, 99 % |
-| The same, a grid point every 200 km | 14.9 DU, 90 % | 10.8 DU, 99 % |
-| The same, the exact GP on every thousandth reading | 12.9 DU, 97 % | 12.7 DU, 98 % |
+| 14 hidden orbits, 433 places | 18.2 DU, 79 % inside two bars | 11.0 DU, 98 % |
+| The same, a grid point every 200 km | 14.9 DU, 90 % | 11.1 DU, 99 % |
+| The same, the exact GP on every thousandth reading | 12.9 DU, 97 % | 13.4 DU, 98 % |
 
-So with independent errors, all readings predict a hidden orbit worse than a thousandth of them. With shared errors they are 2.1 DU better (0.6 to 3.3, 95 % of the draws of whole orbits). The mean of the latitude is off by 48.7 DU, and 50 rings and waves by 21.9 DU.
+So with independent errors, all readings predict a hidden orbit worse than a thousandth of them. With shared errors they are 1.7 DU better (0.0 to 3.3, 95 % of the draws of whole orbits), so 14 orbits don't settle it. The side of the squares is measured again without the hidden orbit (500 to 600 km). The mean of the latitude is off by 48.7 DU, and 50 rings and waves by 22.0 DU.
 
-Not in the error bar of the area: the first and the last orbit see the same region 24 hours apart, and differ by 57 DU there. The map is an average over the day.
+Not in the error bar of the area: the first and the last orbit see the same region 22 hours apart, and differ by 57 DU there. The map is an average over the day.
 
 | File | What it is |
 |---|---|

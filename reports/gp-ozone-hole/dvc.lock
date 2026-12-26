@@ -33,8 +33,8 @@ stages:
       size: 10089
     - path: shared.py
       hash: md5
-      md5: b03faffd44619aaa8889a5da3c67d009
-      size: 2869
+      md5: 2622f4c2fdcfa0ddfb61c4ee6735324e
+      size: 3058
     outs:
     - path: fits/shared.json
       hash: md5
@@ -111,27 +111,31 @@ stages:
       hash: md5
       md5: f9afb446d50f1ed7873ad71bb3287267
       size: 1812
-    - path: fits/shared.json
+    - path: fits/shared.npz
       hash: md5
-      md5: b096ce65415f952603d9c778eb67679a
-      size: 815
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
     - path: hide.py
       hash: md5
-      md5: 19edc2dec41dbb7bfd65ae55119c7d50
-      size: 4718
+      md5: 6f6696e3d1826f43848aa492c45cddcf
+      size: 5189
     - path: model.py
       hash: md5
       md5: fee69cbfe4ec818d0ef215504b53b94c
       size: 10089
+    - path: shared.py
+      hash: md5
+      md5: 2622f4c2fdcfa0ddfb61c4ee6735324e
+      size: 3058
     outs:
     - path: fits/hidden.csv
       hash: md5
-      md5: e58749c6cae5dde204da055a2defd5f5
-      size: 337045
+      md5: 96f8a7c6e216951b90074c593791c21e
+      size: 336938
     - path: fits/hidden.json
       hash: md5
-      md5: dee9b0d75e5359568e920d4481cef834
-      size: 5219
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
   draw:
     cmd: python draw.py
     deps:
@@ -165,8 +169,8 @@ stages:
       size: 40074800
     - path: draw.py
       hash: md5
-      md5: 302632b4b02ce29fe44a4eceaa001dea
-      size: 6496
+      md5: 9326f407f15605ff2f629e86db0e5db2
+      size: 6540
     - path: fits/day.json
       hash: md5
       md5: fb6a39fcb43485379db57a51493e788b
@@ -185,8 +189,8 @@ stages:
       size: 354663
     - path: fits/hidden.json
       hash: md5
-      md5: dee9b0d75e5359568e920d4481cef834
-      size: 5219
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
     - path: fits/shared.json
       hash: md5
       md5: b096ce65415f952603d9c778eb67679a
@@ -201,11 +205,11 @@ stages:
       size: 10089
     - path: ozone.js
       hash: md5
-      md5: 7d9996131b47b36e1f6bb79f9bf1cb6d
-      size: 23518
+      md5: a55bb997f26d7abf5d39f47ee8c6a252
+      size: 22774
     outs:
     - path: html
       hash: md5
-      md5: df28a85f06a5889b25fd45dc02860f35.dir
-      size: 2973091
+      md5: 7c4519cc8d88ff35a2428d3c8f7f8c6f.dir
+      size: 2973674
       nfiles: 11
