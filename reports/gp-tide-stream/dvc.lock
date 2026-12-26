@@ -97,8 +97,8 @@ stages:
       size: 6339220
     - path: draw.py
       hash: md5
-      md5: 61e4fe1d9d3ba5ef76a44c0b52bf7f6c
-      size: 6389
+      md5: c73a81527a28ecf6eeb95cc9665a0ded
+      size: 6847
     - path: fetch_data.py
       hash: md5
       md5: 77701201debeca4bc347f5caf4e28a38
@@ -115,6 +115,10 @@ stages:
       hash: md5
       md5: 1223f94089503a1672c005bbab12ac73
       size: 9848
+    - path: fits/named.npz
+      hash: md5
+      md5: 3d728940e549012a5d1e2bae8f4cc00e
+      size: 12342
     - path: fits/rings.csv
       hash: md5
       md5: 6fe82d71620b0706864a481912968d23
@@ -129,14 +133,14 @@ stages:
       size: 6721
     - path: stream.js
       hash: md5
-      md5: a79744052db91e2f83e8074d5abb05b5
-      size: 21044
+      md5: 1709d33c73c9c38dc14bcdf75afff3b4
+      size: 23936
     outs:
     - path: html
       hash: md5
-      md5: 0ba1487e738cf7fd292ad99feff85a65.dir
-      size: 957381
-      nfiles: 9
+      md5: f2e2c558efe7b521ed00a0281492a9ed.dir
+      size: 1158719
+      nfiles: 10
   timing:
     cmd: python timing.py
     deps:
@@ -161,3 +165,52 @@ stages:
       hash: md5
       md5: 0262f7ec5f0b60453e17bc0b785e4b49
       size: 123
+  explain:
+    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
+      explain.py
+    deps:
+    - path: compare.py
+      hash: md5
+      md5: cc1586494f1eea2b3a6a001222ebe681
+      size: 10983
+    - path: data/dart.npz
+      hash: md5
+      md5: da040257edf24ac1a9897c86f18a2fd2
+      size: 6339220
+    - path: explain.py
+      hash: md5
+      md5: 65ad9be5c757c4ea6428c3db9d9bc71a
+      size: 8845
+    - path: fetch_data.py
+      hash: md5
+      md5: 77701201debeca4bc347f5caf4e28a38
+      size: 2718
+    - path: fits/rings.csv
+      hash: md5
+      md5: 6fe82d71620b0706864a481912968d23
+      size: 14753
+    - path: fits/settings.csv
+      hash: md5
+      md5: 08139cc5298bcd204ace0c690ba2cc36
+      size: 1044
+    - path: model.py
+      hash: md5
+      md5: 99ae58b2e73b55084f60e9350cd8356c
+      size: 6721
+    - path: needs.txt
+      hash: md5
+      md5: c92a6143292520132d2f9125dae7b411
+      size: 528
+    outs:
+    - path: fits/jumps.csv
+      hash: md5
+      md5: baf00c925d39a82e5fe6d9254665b56b
+      size: 36777
+    - path: fits/named.csv
+      hash: md5
+      md5: 29dc9d99906f30db4827b78951a8a46f
+      size: 2515
+    - path: fits/named.npz
+      hash: md5
+      md5: 3d728940e549012a5d1e2bae8f4cc00e
+      size: 12342

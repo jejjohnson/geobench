@@ -159,3 +159,35 @@ def test_a_published_score_moved_by_two_hundredths_does_not(raw, known):
 def test_a_record_that_is_missing_is_named(tmp_path):
     with pytest.raises(FileNotFoundError, match="NATL60"):
         _script().score_all(ENTRY, tmp_path)
+
+
+def test_the_score_of_a_challenge_takes_its_own_segments():
+    from geobench.kb.backends.geostack.published_maps import score_along_track
+
+    # maps of zero under a pass that sees 3 cm, up and down with 100 km
+    lat = np.linspace(33.0, 43.0, 175)
+    days = np.arange("2021-01-01", "2021-01-04", dtype="datetime64[D]")
+    level = xr.DataArray(
+        np.zeros((3, 3, 11)),
+        {
+            "time": days.astype("datetime64[ns]"),
+            "lat": [33.0, 38.0, 43.0],
+            "lon": np.arange(11.0),
+        },
+        ("time", "lat", "lon"),
+    )
+    seconds = (np.arange(lat.size) * 0.95e9).astype("timedelta64[ns]")
+    seen = 0.03 * np.sqrt(2) * np.sin(2 * np.pi * (lat - 33.0) * 111.2 / 100.0)
+    track = xr.Dataset(
+        {"ssh": ("points", seen)},
+        {
+            "time": ("points", np.datetime64("2021-01-02T06", "ns") + seconds),
+            "lat": ("points", lat),
+            "lon": ("points", np.full(lat.size, 5.0)),
+        },
+    )
+    found = score_along_track(
+        level, track, {"segment_km": 300.0, "spacing_km": 6.386818, "overlap": 0.5}
+    )
+    assert found["rmse"] == pytest.approx(0.03, rel=0.02)
+    assert found["mu"] == pytest.approx(0.0, abs=0.02)
