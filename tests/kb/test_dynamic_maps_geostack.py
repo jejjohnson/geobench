@@ -223,3 +223,11 @@ def test_a_coast_takes_nothing_from_a_sine():
     )
     with pytest.raises(ValueError, match="without it"):
         day_blocks(coast, modes, 1)
+
+
+def test_days_that_share_a_block_take_that_of_the_middle_one():
+    modes = sines(GRID, 150.0)
+    maps = np.stack([_eddy(0.0), _eddy(20.0), _eddy(40.0), _eddy(60.0)])
+    slow = sea_level_qg(GRID, maps, substeps=1, wave_speed=2.7, beta=True)
+    each, shared = (day_blocks(slow, modes, 3, every=every) for every in (1, 3))
+    np.testing.assert_array_equal(shared, np.stack([each[1]] * 3))

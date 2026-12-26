@@ -17,7 +17,9 @@ jax = pytest.importorskip("jax")
 
 from geobench.kb.backends.geostack.altimeter_maps import (
     OptimalInterpolation,
+    by_rows,
     fit_scales,
+    scale_table,
     sea_level_covariance,
 )
 
@@ -136,6 +138,25 @@ def test_a_fit_moves_towards_the_scales_that_made_the_passes():
     assert noise == pytest.approx(0.03, rel=0.3)
 
 
+def test_a_scale_with_a_narrow_prior_stays_at_its_start():
+    rng = np.random.default_rng(2)
+    passes = _passes(rng, 60, 12.0).assign(level=("points", 5 * rng.normal(size=60)))
+    plane = OptimalInterpolation(
+        scales=SCALES, noise=0.03, reach=2.0, days=("2017-01-10",) * 2, **GRID
+    ).plane()
+    start = {"std": 0.2, "days": 14.0, "north": 150.0, "east": 150.0}
+    (free, held), *_ = fit_scales(
+        [passes],
+        plane,
+        scales=[start, start],
+        noise=0.3,
+        spread=[1.0, 1e-4],
+        max_steps=50,
+    )
+    assert held["std"] == pytest.approx(0.2, rel=1e-2)
+    assert abs(np.log(free["std"] / 0.2)) > 10 * abs(np.log(held["std"] / 0.2))
+
+
 @pytest.fixture
 def script(tmp_path, monkeypatch):
     """`map_altimeters.py` on an experiment of three days whose maps are zero."""
@@ -176,6 +197,30 @@ def test_nudging_needs_the_passes_of_the_run_it_is_around(script):
         script.method_of({"runs": runs}, run, ("2017-01-30", "2017-02-01"))
 
 
+def test_a_skipped_day_does_not_score(script, tmp_path, monkeypatch):
+    time = np.array(["2017-01-30T06", "2017-01-31T06"], dtype="datetime64[ns]")
+    columns = {"longitude": 300.0, "latitude": 38.0, "sla": 0.1, "mdt": 0.0}
+    (tmp_path / "raw").mkdir()
+    xr.Dataset(
+        {name: ("time", np.full(2, value)) for name, value in columns.items()},
+        {"time": time},
+    ).to_netcdf(tmp_path / "raw" / "c2.nc")
+    monkeypatch.setattr(script, "RAW", tmp_path)
+    settings = {
+        "record": "raw",
+        "passes": "{mission}.nc",
+        "days": ["2017-01-30", "2017-01-31"],
+        "score": {
+            "mission": "c2",
+            "box": {"lon": [299.0, 301.0], "lat": [37.0, 39.0]},
+            "level": {"sla": 1},
+            "skip": ["2017-01-30"],
+        },
+    }
+    track = script.left_out(settings)
+    assert track["time"].values.tolist() == [time[1].astype(int)]
+
+
 def test_a_broad_part_covers_every_point_that_its_run_reads(script):
     scale = {"std": 0.1, "days": 5.0, "north": 60.0, "east": 60.0}
     shared = {"level": "l3", "average": 5, "noise": 0.02, "scales": [scale]}
@@ -196,6 +241,70 @@ def test_a_broad_part_covers_every_point_that_its_run_reads(script):
         script.method_of(settings, {**run, "broad": "oi"}, days)
     with pytest.raises(ValueError, match="to the run itself"):
         script.passes_span(settings, {**shared, "around": "oi"}, days)
+
+
+def test_the_coast_of_an_experiment(script, tmp_path, monkeypatch):
+    # sea in the west with a mean of 0.1 m, land in the east, 5 cm above the passes
+    lat, lon = np.arange(30.0, 33.1, 0.5), np.arange(0.0, 4.1, 0.5)
+    mean = np.where(lon < 2.2, 0.15, np.nan) * np.ones((lat.size, 1))
+    (tmp_path / "raw").mkdir()
+    xr.Dataset({"mdt": (("lat", "lon"), mean)}, {"lat": lat, "lon": lon}).to_netcdf(
+        tmp_path / "raw" / "mdt.nc"
+    )
+    settings = {
+        "record": "raw",
+        "topography": {"file": "mdt.nc", "level": {"mdt": 1}, "offset": -0.05},
+        "box": {"lon": [0.0, 4.0], "lat": [30.0, 33.0]},
+        "grid": {"lon": [1.0, 3.0, 1.0], "lat": [31.0, 32.0, 1.0]},
+    }
+    monkeypatch.setattr(script, "RAW", tmp_path)
+    monkeypatch.setattr(script, "REPOSITORY", tmp_path)
+    monkeypatch.setattr(script, "experiment", lambda _: settings)
+    script.coast("test", "mean.nc", "land.nc")
+    np.testing.assert_allclose(xr.load_dataarray(tmp_path / "mean.nc"), 0.1)
+    land = script._land({"land": "land.nc"}, {})
+    assert land.sel(lat=31.0).values.tolist() == [False, False, False, True, True]
+    # a run may leave the land out
+    assert script._land({"land": "land.nc"}, {"land": None}) is None
+
+
+def test_a_map_without_land_is_scored_up_to_the_shore(script):
+    day = [[1.0, 2.0, np.nan], [np.nan, np.nan, np.nan], [np.nan, np.nan, 5.0]]
+    level = xr.DataArray(
+        [day, day],
+        {"time": [0, 1], "lat": [30.0, 31.0, 32.0], "lon": [1.0, 2.0, 3.0]},
+        ("time", "lat", "lon"),
+    )
+    found = script.to_the_shore(level).values
+    assert np.isfinite(found).all()
+    # the sea keeps its values, and land beside one cell of sea alone takes that
+    assert found[1][0].tolist() == [1.0, 2.0, 2.0]
+    assert found[1][2, 1:].tolist() == [5.0, 5.0]
+
+
+def test_a_kernel_by_rows_is_the_same_kernel():
+    kernel = sea_level_covariance(scale_table(SCALES))
+    points = np.random.default_rng(4).normal(size=(7, 3)) * [5.0, 100.0, 100.0]
+    rowwise = by_rows(kernel, rows=3)
+    np.testing.assert_allclose(rowwise.gram(points), kernel.gram(points), rtol=1e-6)
+    np.testing.assert_allclose(rowwise(points[:2], points), kernel(points[:2], points))
+    assert rowwise.is_stationary == kernel.is_stationary
+
+
+def test_the_maps_of_the_parts_add_up():
+    passes = _passes(np.random.default_rng(5), 40, 12.0)
+    shared = {
+        "scales": SCALES,
+        "noise": 0.03,
+        "reach": 9.0,
+        "days": ("2017-01-10", "2017-01-11"),
+        **GRID,
+    }
+    whole, *parts = (
+        OptimalInterpolation(part=part, **shared)(passes) for part in (None, [0], [1])
+    )
+    np.testing.assert_allclose(parts[0] + parts[1], whole, atol=1e-7)
+    assert np.abs(parts[1]).max() > 1e-3
 
 
 def test_a_run_never_mixes_tasks(script):
@@ -381,9 +490,14 @@ def made_up(script, monkeypatch, tmp_path):
     monkeypatch.setattr(script, "passes_of", lambda *_: seen)
     monkeypatch.setattr(script, "topography", lambda *_: 0.0)
 
-    def score(maps, track):
+    def score(maps, track, spectrum=None):
         error = maps.interp({k: seen[k] for k in ("time", "lat", "lon")}) - level[1]
-        return {"mu": 1.0 - float(error.std()), "sigma": 0.1, "wavelength": 100.0}
+        return {
+            "mu": 1.0 - float(error.std()),
+            "sigma": 0.1,
+            "wavelength": 100.0,
+            "rmse": 1.0,
+        }
 
     monkeypatch.setattr(script, "left_out", lambda *_: None)
     from geobench.kb.backends.geostack import published_maps

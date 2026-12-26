@@ -37,6 +37,7 @@ from loguru import logger
 
 from geobench.core.store import fetch_folder, store_folder
 from geobench.core.task import Task, task_of
+from geobench.kb.backends.geostack.sea_level_qg import to_the_shore
 from geobench.worlds.observers.altimeters import (
     average_passes,
     gridded_topography,
@@ -83,7 +84,13 @@ def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
     source = settings["topography"]
     with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
         total = sum(sign * file[name] for name, sign in source["level"].items())
-        mean = total.isel(time=0).drop_vars("time").load()
+        # some files hold one mean, and others a copy for each day; land has none
+        first = total.isel(time=0, missing_dims="ignore").drop_vars(
+            "time", errors="ignore"
+        )
+        mean = to_the_shore(first.transpose("lat", "lon").load())
+    # the reference of a gridded file may lie above that of the passes
+    mean = mean + source.get("offset", 0.0)
     # a cell on the edge of the box takes the nearest value
     inside = {
         axis: like[axis].clip(float(mean[axis].min()), float(mean[axis].max())).values
@@ -166,11 +173,13 @@ def _amplitude(run: dict[str, Any]) -> xr.DataArray | None:
     return xr.open_dataarray(REPOSITORY / run["amplitude"]).load()
 
 
-def _land(settings: dict[str, Any]) -> xr.DataArray | None:
-    """Where there is land, True on `(lat, lon)`, or `None` without a file of it."""
-    if settings.get("land") is None:
-        return None
-    return xr.load_dataarray(REPOSITORY / settings["land"])
+def _land(settings: dict[str, Any], run: dict[str, Any]) -> xr.DataArray | None:
+    """Where there is land, True on `(lat, lon)`, or `None` without a file of it.
+
+    A run may name its own, such as `null` to give QG open water everywhere.
+    """
+    path = run.get("land", settings.get("land"))
+    return None if path is None else xr.load_dataarray(REPOSITORY / path)
 
 
 def _widened(days: tuple[str, str], more: float) -> tuple[str, str]:
@@ -233,7 +242,10 @@ def method_of(
     }
     if "packets" not in run:
         return OptimalInterpolation(
-            scales=run["scales"], drift=run.get("drift"), **shared
+            scales=run["scales"],
+            drift=run.get("drift"),
+            part=run.get("part"),
+            **shared,
         )
     return PacketInterpolation(
         packets=run["packets"],
@@ -301,7 +313,7 @@ def _assimilation(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
-        land=_land(settings),
+        land=_land(settings, run),
     )
 
 
@@ -323,7 +335,7 @@ def _carried(
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
-        "land": _land(settings),
+        "land": _land(settings, run),
         **run["flow"],
     }
     if "error" in run:
@@ -351,7 +363,7 @@ def _nudged(
         days=days,
         lon=settings["grid"]["lon"],
         lat=settings["grid"]["lat"],
-        land=_land(settings),
+        land=_land(settings, run),
     )
 
 
@@ -469,7 +481,7 @@ def make_maps(
         if only is not None and period not in only:
             continue
         anomaly = anomaly_maps(settings, chosen, (str(start), str(end)))
-        if (land := _land(settings)) is not None:
+        if (land := _land(settings, chosen)) is not None:
             anomaly = at_sea(anomaly, land)
         level = (anomaly + topography(settings, anomaly)).astype("float32")
         made = xr.Dataset({"ssh": level, "sla": anomaly.astype("float32")})
@@ -576,12 +588,13 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
             windows,
             plane,
             scales=first["scales"],
-            spread=options["spread"],
+            spread=first.get("spread", options["spread"]),
             drift=first.get("drift"),
             drift_spread=options["drift_spread"],
             **shared,
         )
         fitted = {**first, "scales": scales, "noise": noise}
+        fitted.pop("spread", None)
         if drift is not None:
             fitted["drift"] = drift
     points = [window.sizes["points"] for window in windows]
@@ -637,6 +650,39 @@ def grid_topography(name: str, path: Path, *, step: float = 0.125) -> None:
     gridded_topography(xr.concat(parts, "points"), lon, lat).to_netcdf(path)
 
 
+@app.command
+def coast(name: str, mean: Path, land: Path) -> None:
+    """Write the mean topography and the land of an experiment, for the runs with QG.
+
+    Both come from the gridded topography of the experiment, which has no value on land,
+    and cover its box with the step of its maps.
+
+    Args:
+        name: The experiment, such as ``mediterranean_2021``.
+        mean: Where the topography goes in this repository. It has the value of the
+            nearest sea on land.
+        land: Where the land goes, 1 on land and 0 at sea.
+    """
+    settings = experiment(name)
+    source, box = settings["topography"], settings["box"]
+    lat, lon = (
+        np.linspace(low, high, round((high - low) / settings["grid"][axis][2]) + 1)
+        for axis, (low, high) in (("lat", box["lat"]), ("lon", box["lon"]))
+    )
+    like = xr.DataArray(
+        np.zeros((lat.size, lon.size)), {"lat": lat, "lon": lon}, ("lat", "lon")
+    )
+    level = topography(settings, like)
+    with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
+        first = file[next(iter(source["level"]))]
+        first = first.isel(time=0, missing_dims="ignore").transpose(..., "lat", "lon")
+        missing = first.isnull().reindex_like(like, method="nearest").load()
+    written = {mean: level.rename("mdt"), land: missing.rename("land")}
+    for path, field in written.items():
+        (REPOSITORY / path).parent.mkdir(parents=True, exist_ok=True)
+        field.to_netcdf(REPOSITORY / path)
+
+
 def task_of_maps(settings: dict[str, Any], run: str, folder: Path) -> Task:
     """The task that the maps of a run were made for."""
     # maps from before the manifest named a task go by the settings
@@ -683,11 +729,14 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
         raise ValueError(
             f"{run} has {level.sizes['time']} of {asked} days: map the rest"
         )
+    level = to_the_shore(level)
     metrics = {"days": float(asked)}
     if "windows" in settings:
         rows = {
             key: score_along_track(
-                level.sel(time=slice(*days)), left_out(settings, days)
+                level.sel(time=slice(*days)),
+                left_out(settings, days),
+                settings["score"].get("spectrum"),
             )
             for key, days in periods(settings).items()
         }
@@ -696,10 +745,11 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
         }
         metrics |= {
             quantity: float(np.mean([row[quantity] for row in rows.values()]))
-            for quantity in ("mu", "sigma", "wavelength")
+            for quantity in ("mu", "sigma", "wavelength", "rmse")
         }
     else:
-        metrics |= score_along_track(level, left_out(settings))
+        spectrum = settings["score"].get("spectrum")
+        metrics |= score_along_track(level, left_out(settings), spectrum)
     task = task_of_maps(settings, run, folder)
     scores = {"task": task.name, "lead_days": task.lead_days, **metrics}
     (folder / "scores.json").write_text(json.dumps(scores, indent=2) + "\n")
@@ -820,11 +870,16 @@ def compare(name: str, first: str, second: str) -> None:
             f"{first} is a {tasks[0]} and {second} a {tasks[1]}: their maps know "
             "different passes, so their scores do not compare"
         )
-    levels = [read_maps(MAPS / name / run)["ssh"] for run in (first, second)]
+    levels = [
+        to_the_shore(read_maps(MAPS / name / run)["ssh"]) for run in (first, second)
+    ]
     for period, days in periods(settings).items():
         track = left_out(settings, days)
         before, after = (
-            along_track_report(level.sel(time=slice(*days)), track) for level in levels
+            along_track_report(
+                level.sel(time=slice(*days)), track, settings["score"].get("spectrum")
+            )
+            for level in levels
         )
         gain = (after["score_t"] - before["score_t"]).values
         gain = gain[np.isfinite(gain)]
@@ -841,7 +896,9 @@ def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
     path = RAW / settings["record"] / settings["passes"].format(**scored)
     days = settings["days"] if days is None else [str(day) for day in days]
     seen = read_passes(path, scored["level"], box=scored["box"], days=days)
-    return seen.rename(level="ssh")
+    skipped = np.array(scored.get("skip", []), "datetime64[D]")
+    kept = ~np.isin(seen["time"].values.astype("datetime64[D]"), skipped)
+    return seen.isel(points=kept).rename(level="ssh")
 
 
 if __name__ == "__main__":

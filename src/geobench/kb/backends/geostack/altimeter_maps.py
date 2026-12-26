@@ -8,6 +8,7 @@ Points and maps are in days and kilometres around the middle of the box.
 from __future__ import annotations
 
 import dataclasses
+import functools
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
@@ -154,6 +155,41 @@ def centers(axis: Sequence[float]) -> Float[np.ndarray, " cell"]:
     return np.linspace(first, last, round((last - first) / step) + 1)
 
 
+@functools.cache
+def _rows_kernel() -> type:
+    import equinox as eqx
+    import jax
+    import kernellib as kl
+
+    class ByRows(kl.AbstractKernel):
+        kernel: kl.AbstractKernel
+        rows: int = eqx.field(static=True)
+
+        def __call__(self, X1: Array, X2: Array) -> Array:
+            return jax.lax.map(
+                lambda one: self.kernel(one[None], X2)[0], X1, batch_size=self.rows
+            )
+
+        @property
+        def is_stationary(self) -> bool:
+            return self.kernel.is_stationary
+
+        @property
+        def is_psd(self) -> bool:
+            return self.kernel.is_psd
+
+    return ByRows
+
+
+def by_rows(kernel: kl.AbstractKernel, rows: int = 1024) -> kl.AbstractKernel:
+    """The same kernel, computed some rows at a time.
+
+    A sum of many terms holds an N × M matrix for each while it is computed, 20 GB for
+    six wave packets and 10,000 points. This holds one, and the terms of `rows` rows.
+    """
+    return _rows_kernel()(kernel, rows)
+
+
 class OptimalInterpolation(Operator):
     """Passes of altimeters in, daily maps of the sea level anomaly out.
 
@@ -170,6 +206,8 @@ class OptimalInterpolation(Operator):
         amplitude: a(s) on `(lat, lon)` [m].
         group: How many days in a row share one solve, with the points within `reach`
             of any of them.
+        part: Which scales the maps show, by their place in `scales`. The solve has them
+            all, so a part is what the points say of it beside the rest. `None` is all.
     """
 
     def __init__(
@@ -184,13 +222,14 @@ class OptimalInterpolation(Operator):
         drift: Sequence[Sequence[float]] | None = None,
         amplitude: xr.DataArray | None = None,
         group: int = 1,
+        part: Sequence[int] | None = None,
     ) -> None:
         self.scales = [dict(each) for each in scales]
         self.noise, self.reach = noise, reach
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
         self.drift = drift
         self.amplitude = amplitude
-        self.group = group
+        self.group, self.part = group, part
 
     def plane(self) -> Plane:
         """The coordinates of the solve, around the middle of the grid."""
@@ -209,6 +248,14 @@ class OptimalInterpolation(Operator):
             None if level is None else amplitude_map(level, self.plane()),
         )
 
+    def part_kernel(self) -> kl.AbstractKernel:
+        """The covariance of the scales in `part`."""
+        if self.drift is not None or self.amplitude is not None:
+            raise ValueError("a part has no drift and no amplitude")
+        return sea_level_covariance(
+            scale_table([self.scales[index] for index in self.part or ()])
+        )
+
     def _apply(self, passes: xr.Dataset) -> xr.DataArray:
         from sesmax_experiment.mapping import optimal_interpolation
 
@@ -219,11 +266,12 @@ class OptimalInterpolation(Operator):
         east, north = np.meshgrid(lon, lat)
         maps = optimal_interpolation(
             as_observations(passes, plane, self.noise),
-            self.kernel(),
+            by_rows(self.kernel()),
             plane.places(east.ravel(), north.ravel()),
             plane.days(dates),
             reach=self.reach,
             group=self.group,
+            target_kernel=None if self.part is None else by_rows(self.part_kernel()),
         )
         return xr.DataArray(
             maps.reshape(len(dates), len(lat), len(lon)),
@@ -245,6 +293,7 @@ class OptimalInterpolation(Operator):
             "lat": self.lat,
             "drift": self.drift,
             "group": self.group,
+            "part": self.part,
             "amplitude": None if level is None else level.values.tolist(),
         }
 
@@ -255,7 +304,7 @@ def fit_scales(
     *,
     scales: Sequence[Mapping[str, float]],
     noise: float,
-    spread: float,
+    spread: float | Sequence[float],
     drift: Sequence[Sequence[float]] | None = None,
     drift_spread: float = 5.0,
     amplitude: Partial | None = None,
@@ -271,7 +320,8 @@ def fit_scales(
         plane: The coordinates.
         scales: The scales to start from.
         noise: The standard deviation of the error to start from.
-        spread: The standard deviation of the prior of a logarithm.
+        spread: The standard deviation of the prior of a logarithm, one for all scales
+            or one for each.
         drift: The drifts to start from [km/day]; `None` fits none.
         drift_spread: The standard deviation of the prior of a drift [km/day].
         amplitude: a(s), which is not fitted.
@@ -285,6 +335,7 @@ def fit_scales(
     from sesmax_experiment.mapping import fit_covariance
 
     start = {"log_scales": jnp.log(scale_table(scales))}
+    widths = np.broadcast_to(spread, len(scales))[:, None]
     if drift is not None:
         start["drift"] = jnp.asarray(drift, float)
 
@@ -294,7 +345,7 @@ def fit_scales(
 
     def log_prior(unknowns: dict[str, Array]) -> Float[Array, ""]:
         away = jax.tree.map(jnp.subtract, unknowns, start)
-        total = -0.5 * jnp.sum((away["log_scales"] / spread) ** 2)
+        total = -0.5 * jnp.sum((away["log_scales"] / widths) ** 2)
         if drift is not None:
             total = total - 0.5 * jnp.sum((away["drift"] / drift_spread) ** 2)
         return total

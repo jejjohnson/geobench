@@ -78,6 +78,27 @@ def draw_resolution(
     axes.legend(frameon=False, loc="lower left", title="resolved down to")
 
 
+def longitude(value: float, _: Any = None) -> str:
+    """A longitude for the ticks of an axis, such as 65°W for 295 or −65.
+
+    Examples:
+        >>> longitude(295.0), longitude(5.0)
+        ('65°W', '5°E')
+    """
+    east = (value + 180.0) % 360.0 - 180.0
+    return f"{abs(east):.0f}°{'W' if east < 0 else 'E'}"
+
+
+def latitude(value: float, _: Any = None) -> str:
+    """A latitude for the ticks of an axis, such as 38°N.
+
+    Examples:
+        >>> latitude(38.0), latitude(-5.0)
+        ('38°N', '5°S')
+    """
+    return f"{abs(value):.0f}°{'S' if value < 0 else 'N'}"
+
+
 def draw_level(
     axes: Axes,
     lon: Float[np.ndarray, " lon"],
@@ -85,19 +106,20 @@ def draw_level(
     level: Float[np.ndarray, "lat lon"],
     limits: tuple[float, float],
     title: str,
+    contour: float = 0.2,
 ) -> Any:
-    """One map of sea level [m], with a contour every 20 cm."""
+    """One map of sea level [m], with a contour every `contour` metres."""
     image = axes.pcolormesh(
         lon, lat, level, cmap="viridis", vmin=limits[0], vmax=limits[1], shading="auto"
     )
-    steps = np.arange(-1.6, 1.61, 0.2)
+    steps = contour * np.arange(-8, 9)
     axes.contour(lon, lat, level, steps, colors="white", linewidths=0.5, alpha=0.6)
     axes.set_title(title)
     # a degree of longitude is shorter than one of latitude
     axes.set_aspect(1.0 / np.cos(np.radians(float(np.mean(lat)))))
     axes.set(xlim=(lon.min(), lon.max()), ylim=(lat.min(), lat.max()))
-    axes.xaxis.set_major_formatter(lambda value, _: f"{360 - value:.0f}°W")
-    axes.yaxis.set_major_formatter(lambda value, _: f"{value:.0f}°N")
+    axes.xaxis.set_major_formatter(longitude)
+    axes.yaxis.set_major_formatter(latitude)
     return image
 
 
