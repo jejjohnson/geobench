@@ -6,7 +6,7 @@ date: "2026-12-24"
 ---
 
 A report on the bench starts from the same plots as every other report on that kind of data, so that two reports can be read side by side.
-There are 20 of them, chosen on 24 December 2026, and each is a function in `geobench.figures.standard` that takes arrays and a matplotlib axis.
+There are 21 of them, chosen on 24 December 2026 (the fitted curve was added on the 26th), and each is a function in `geobench.figures.standard` that takes arrays and a matplotlib axis.
 A report may add others. It should not leave one of these out without saying why.
 
 ## Which plots for which data
@@ -15,6 +15,7 @@ A report may add others. It should not leave one of these out without saying why
 | --- | --- | --- | --- |
 | any method | Do the intervals hold as much truth as they say? | calibration curve, as a difference | `scores.calibration_curve` |
 | 1D series | How does it change, and what is missing? | series with its gaps | `series.series_with_gaps` |
+| 1D series | What does the method make of the record? | curve fitted to every reading, with its band | `series.curve_with_band` |
 | 1D series | How sure is the forecast? | forecast with its 50 % and 90 % bands | `series.forecast_with_bands` |
 | 1D series | How far ahead is it useful? | score and share inside by lead time | `series.scores_by_lead` |
 | 1D series | When do the bands fail? | coverage through time | `series.coverage_series` |
@@ -45,6 +46,7 @@ The Taylor diagram is left out on purpose: it packs three scores into one point,
 - Predictions are drawn smooth (`field_map` does so by default). Observations and scores with empty cells keep their cells (`smooth=False`), and their gaps stay grey.
 - A difference is red and blue when its sign matters, and red from zero when only its size does.
 - Red is overconfident and blue is too cautious wherever an uncertainty is judged.
+- A band says what it holds: the curve, or a new reading. The first is narrower, and most readings may lie outside it.
 - A small panel follows the same standard as a single map, and compared panels share a scale.
 
 ## Where the numbers come from

@@ -100,7 +100,7 @@ def test_every_kind_of_data_has_its_defaults_and_each_is_a_documented_function()
         "plume",
     }
     names = {name for plots in standard.DEFAULTS.values() for name in plots}
-    assert len(names) == 20
+    assert len(names) == 21
     for plots in standard.DEFAULTS.values():
         for functions in plots.values():
             assert all(inspect.getdoc(function) for function in functions)
@@ -245,6 +245,35 @@ def test_a_long_gap_is_shaded_and_never_crossed():
     assert np.nanmax(np.abs(mean.get_ydata() - 1)) < 1e-12
     assert len(ax.patches) == 1
     assert "No data" in _texts(ax)
+    _draw(figure)
+
+
+def test_a_fitted_curve_says_what_its_band_holds_and_marks_doubtful_readings():
+    figure, ax = style.new_figure()
+    readings = np.zeros(400)
+    readings[[5, 6]] = 9.0
+    # a rate's band is not symmetric
+    band = np.full(400, -1.0), np.full(400, 3.0)
+    drawn = {"holds": "the curve", "doubtful": readings > 5}
+    record = DAYS, readings
+    series.curve_with_band(ax, record, DAYS, np.zeros(400), band, "Gap [°C]", **drawn)
+    edges = ax.collections[0].get_paths()[0].vertices[:, 1]
+    assert (edges.min(), edges.max()) == (-1, 3)
+    trusted, doubtful, _ = ax.lines
+    np.testing.assert_array_equal(doubtful.get_xdata(), DAYS[[5, 6]])
+    assert len(trusted.get_xdata()) == 398
+    assert "90% band of the curve" in _texts(ax)
+    _draw(figure)
+
+
+def test_a_fitted_curve_without_doubts_names_none():
+    figure, ax = style.new_figure()
+    zeros = np.zeros(400)
+    band = zeros - 1, zeros + 1
+    series.curve_with_band(
+        ax, (DAYS, zeros), DAYS, zeros, band, "Rain [days]", holds="the rate"
+    )
+    assert "Doubtful" not in _texts(ax)
     _draw(figure)
 
 

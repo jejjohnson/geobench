@@ -16,6 +16,7 @@ DEFAULTS: dict[str, dict[str, tuple[Callable, ...]]] = {
     "any": {"calibration-curve": (scores.calibration_curve,)},
     "series": {
         "gappy-series": (series.series_with_gaps,),
+        "fitted-curve": (series.curve_with_band,),
         "forecast-band": (series.forecast_with_bands,),
         "scores-by-lead": (series.scores_by_lead,),
         "coverage-series": (series.coverage_series,),
