@@ -205,11 +205,11 @@ stages:
       size: 10089
     - path: ozone.js
       hash: md5
-      md5: a55bb997f26d7abf5d39f47ee8c6a252
-      size: 22774
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
     outs:
     - path: html
       hash: md5
-      md5: 7c4519cc8d88ff35a2428d3c8f7f8c6f.dir
-      size: 2973674
+      md5: 97ffec30d0ddab20be68c9d917012780.dir
+      size: 2974180
       nfiles: 11
