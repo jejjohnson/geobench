@@ -120,6 +120,7 @@ def window_problem(
     substeps: int,
     blocks: int = 4,
     land: Bool[np.ndarray, "y x"] | None = None,
+    deep_current: Sequence[float] | None = None,
 ) -> Problem:
     """The 4D-Var of one window.
 
@@ -142,6 +143,7 @@ def window_problem(
         substeps: The steps of the model in a block.
         blocks: The blocks of a day. The flux changes from one to the next.
         land: True at the nodes on land; `None` is open water.
+        deep_current: A current that carries the eddies, as in `sea_level_qg`.
 
     Returns:
         The problem, whose clock is in seconds.
@@ -155,7 +157,13 @@ def window_problem(
     count = blocks * (len(maps) - 1)
     step = DAY / blocks
     model = sea_level_qg(
-        grid, maps, wave_speed=wave_speed, beta=beta, substeps=substeps, land=land
+        grid,
+        maps,
+        wave_speed=wave_speed,
+        beta=beta,
+        substeps=substeps,
+        land=land,
+        deep_current=deep_current,
     )
     packets = wave_packet_forcing(
         model.domain,
@@ -317,6 +325,7 @@ class ReducedOrderQG(Operator):
             Gulf Stream.
         land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
             water. The maps have values there too, which mean nothing.
+        deep_current: A current that carries the eddies, as in `sea_level_qg`.
         double: Whether to compute in 64 bits.
         days: The first and the last day to map.
         lon: The first and the last longitude of the maps, and their step [degrees].
@@ -343,6 +352,7 @@ class ReducedOrderQG(Operator):
         lon: Sequence[float],
         lat: Sequence[float],
         land: xr.DataArray | None = None,
+        deep_current: Sequence[float] | None = None,
         workers: int = 1,
         double: bool = False,
     ) -> None:
@@ -354,6 +364,7 @@ class ReducedOrderQG(Operator):
             "wave_speed": wave_speed,
             "beta": beta,
             "substeps": substeps,
+            "deep_current": deep_current,
         }
         self.descent = {"steps": steps, "cg_steps": cg_steps}
         self.spacing, self.window, self.overlap = spacing, window, overlap
