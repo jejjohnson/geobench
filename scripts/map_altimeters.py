@@ -75,9 +75,10 @@ def passes_of(
             days=days,
             without=settings.get("without", ()),
         )
-        if seen.sizes["points"]:
-            parts.append(average_passes(seen, run["average"]))
-    return xr.concat(parts, "points")
+        parts.append(average_passes(seen, run["average"]))
+    # without any point, the dataset still says so
+    held = [part for part in parts if part.sizes["points"]]
+    return xr.concat(held or parts[:1], "points")
 
 
 def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
@@ -137,7 +138,8 @@ def commit() -> str:
     return git("rev-parse", "HEAD") + ("-dirty" if changed else "")
 
 
-#: The settings that change a map. The rest is about scores and figures.
+#: The settings that change a map. The rest is about scores and figures, and `kept_days`
+#: only about which days share a solve.
 OF_A_MAP = (
     "record",
     "box",
@@ -223,6 +225,8 @@ def method_of(
     `shown` maps are the end of it, and an interpolation leaves out their land. The maps
     that another method builds on need a value in every cell.
 
+    A run with `patches` maps a wide sea a patch at a time, with what else it holds.
+
     A run with `broad` first maps the sea level that is as wide as the basin, with the
     run of that name, and what follows sees the rest.
 
@@ -234,6 +238,8 @@ def method_of(
 
     if "broad" in run:
         return _beside_broad(settings, run, days)
+    if "patches" in run:
+        return _patched(settings, run, days)
     if "physics" in run:
         return _assimilation(settings, run, days)
     if "flow" in run:
@@ -285,14 +291,98 @@ def _beside_broad(
         axis: [*settings["box"][axis], settings["grid"][axis][2]]
         for axis in ("lon", "lat")
     }
+    around, span = {**settings, "grid": box}, passes_span(settings, rest, days)
+    make = _KeptMaps if "kept_days" in settings else method_of
     return BesideBroad(
-        broad=method_of(
-            {**settings, "grid": box},
-            broad,
-            _widened(passes_span(settings, rest, days), 1),
-        ),
+        broad=make(around, broad, _widened(span, 1)),
         method=method_of(settings, rest, days),
         average=broad["average"] // run["average"],
+    )
+
+
+class _KeptMaps:
+    """The maps of a broad part, a block of days at a time, kept for the next run.
+
+    DYMOST and 4D-Var both take the same broad part out of the passes, and it is most of
+    their time. A block reads its own passes, all that reach it, so what it holds does
+    not depend on the run that asks first. Its folder is named by a digest of all the
+    settings that change it. An experiment asks for this with ``kept_days``, the days of
+    a block.
+    """
+
+    def __init__(
+        self, settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+    ) -> None:
+        if task_of(run, settings).name != "reanalysis":
+            raise ValueError("kept maps know every pass around them: a reanalysis only")
+        self.settings, self.run, self.days = settings, run, days
+
+    def __call__(self, passes: xr.Dataset) -> xr.DataArray:
+        length, (first, last) = self.settings["kept_days"], self.days
+        start, end = (
+            int(np.datetime64(day, "D").astype(int)) // length for day in (first, last)
+        )
+        blocks = [self._block(block * length) for block in range(start, end + 1)]
+        return xr.concat(blocks, "time").sel(time=slice(first, last))
+
+    def _block(self, start: int) -> xr.DataArray:
+        length = self.settings["kept_days"]
+        days = tuple(
+            str(np.datetime64(day, "D")) for day in (start, start + length - 1)
+        )
+        path = MAPS / "kept" / self.digest() / f"{days[0]}.nc"
+        if path.exists():
+            return xr.load_dataarray(path)
+        from geobench.kb.backends.geostack.altimeter_maps import centers
+
+        seen = passes_of(self.settings, self.run, _widened(days, self.run["reach"]))
+        if seen.sizes["points"]:
+            maps = method_of(self.settings, self.run, days)(seen)
+        else:
+            # before the first pass and after the last, the best guess is no anomaly
+            lon, lat = (centers(self.settings["grid"][axis]) for axis in ("lon", "lat"))
+            time = (np.datetime64(start, "D") + np.arange(length)).astype("M8[ns]")
+            maps = xr.DataArray(
+                0.0, {"time": time, "lat": lat, "lon": lon}, ("time", "lat", "lon")
+            )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # another run may make the same block now, and the two are the same
+        partial = path.with_suffix(f".{os.getpid()}")
+        maps.to_netcdf(partial)
+        os.replace(partial, path)
+        return maps
+
+    def digest(self) -> str:
+        from pipekit_train.data import hash_config
+
+        kept = ("record", "box", "without", "grid", "passes", "missions", "kept_days")
+        chosen = {key: self.settings[key] for key in kept if key in self.settings}
+        return hash_config("broad", {**chosen, "run": self.run})[:10]
+
+    def get_config(self) -> dict[str, Any]:
+        """What the maps are identified by."""
+        return {"kept": self.digest(), "days": self.days}
+
+
+def _patched(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.patched_maps import Patched
+
+    whole = {key: value for key, value in run.items() if key != "patches"}
+
+    def method(grid: dict[str, Any], wide: dict[str, Any]) -> Any:
+        one = {**whole, "wide": {**run["wide"], **wide}}
+        return method_of({**settings, "grid": grid}, one, days)
+
+    return Patched(
+        method_of=method,
+        days=days,
+        lon=settings["grid"]["lon"],
+        lat=settings["grid"]["lat"],
+        wide=run["wide"],
+        land=_land(settings, {}),
+        **run["patches"],
     )
 
 

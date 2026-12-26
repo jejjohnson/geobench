@@ -58,6 +58,20 @@ runs:
     noise: 0.015996
     reach: 16.0
     group: 4
+  # `mediterranean` fitted on the winter and the summer of 2018 here; it stopped after 60
+  # steps
+  refitted:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.021394, days: 24.71, north: 49.01, east: 48.221}
+      - {std: 0.016402, days: 0.086995, north: 36.839, east: 22.529}
+      - {std: 0.029706, days: 5.0352, north: 148.95, east: 184.38}
+      - {std: 0.034703, days: 5.9471, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.052778, days: 96.469, north: 1744.7, east: 1024.8}
+    noise: 0.017034
+    reach: 16.0
+    group: 4
 
 starts:
   mediterranean: *mediterranean
@@ -65,3 +79,4 @@ starts:
 labels:
   plain: GeoStack OI (plain)
   mediterranean: GeoStack OI (Mediterranean settings)
+  refitted: GeoStack OI (fitted on 2018)

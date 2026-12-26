@@ -43,7 +43,21 @@ runs:
     noise: 0.015996
     reach: 16.0
     group: 4
+  # fitted on the winter and the summer of 2018 here, in 4dmed_black_sea_2018.yaml
+  refitted:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.032499, days: 20.247, north: 49.166, east: 59.268}
+      - {std: 0.021762, days: 2.9748, north: 26.54, east: 26.106}
+      - {std: 0.028313, days: 4.1384, north: 138.41, east: 371.51}
+      - {std: 0.049838, days: 13.739, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.068317, days: 100.13, north: 1417.6, east: 1305.7}
+    noise: 0.013079
+    reach: 16.0
+    group: 4
 
 labels:
   plain: GeoStack OI (plain)
   mediterranean: GeoStack OI (Mediterranean settings)
+  refitted: GeoStack OI (fitted on 2018)

@@ -13,6 +13,8 @@ box: {lon: [12.0, 36.5], lat: [30.0, 46.0]}
 without: [{lon: [26.7, 36.5], lat: [40.1, 46.0]}]
 grid: {lon: [14.0, 36.5, 0.1], lat: [30.0, 46.0, 0.1]}
 land: data/processed/4dmed_east_land.nc
+# the broad part, the same for DYMOST and 4DVarQG, is made 12 days at a time and kept
+kept_days: 12
 passes: dt_med_{mission}.nc
 missions: [c2, j3, s3a]
 topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
@@ -114,6 +116,24 @@ runs:
     reach: 16.0
     group: 4
 
+  # the eddies as large as the tracks of 2017 find them in each place, 0.6 to 1.6 times
+  # the mean. An interpolation of the wide scales first, and then of the eddies in what
+  # is left, gives the same maps as both at once
+  wide:
+    <<: *improved
+    part: [2, 3, 4]
+  local:
+    level: *level
+    average: 3
+    broad: wide
+    amplitude: data/processed/4dmed_east_eddy_amplitude.nc
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+    noise: 0.015996
+    reach: 16.0
+    group: 2
+
   # wave packets, as in MIOST: `packets_plain` of gulf_stream_2016.yaml, unchanged
   packets_plain:
     level: *level
@@ -207,6 +227,7 @@ runs:
     error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
     noise: 0.01
     flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+    patches: {size: 9.0, overlap: 1.5, rim: 2.0, reach: 3.0}
   # As `dymost_improved` of gulf_stream_2017.yaml, but QG carries the large eddies alone:
   # the other scales, small eddies included, come from the OI (`broad`)
   dymost_improved: &dymost
@@ -247,12 +268,17 @@ runs:
     noise: 0.015996
     reach: 16.0
     group: 4
-  dymost_fine:
+  dymost_fine: &dymost_fine
     <<: *dymost_shorter
     average: 3
     broad: broad_fine
     around: eddies_fine
     noise: 0.015996
+  # the same, a patch of 9° at a time: the time of a fit grows with the cube of its area,
+  # and a whole half takes an hour for 45 days
+  dymost_patched:
+    <<: *dymost_fine
+    patches: &patches {size: 9.0, overlap: 1.5, rim: 1.0, reach: 1.5}
   # everything in one fit, with the basin as a scale of 1,500 km
   dymost_whole:
     level: *level
@@ -320,6 +346,7 @@ labels:
   fitted: GeoStack OI (fitted)
   improved: GeoStack OI (improved)
   refitted: GeoStack OI (fitted on 2018)
+  local: GeoStack OI (eddies as large as in each place)
   packets_plain: GeoStack MIOST (plain)
   packets_prior: GeoStack MIOST (shifted priors, not fitted)
   packets_fitted: GeoStack MIOST (fitted)
@@ -330,6 +357,7 @@ labels:
   dymost_shorter: GeoStack DYMOST (improved, errors of 26 days)
   dymost_open: GeoStack DYMOST (improved, no land)
   dymost_fine: GeoStack DYMOST (improved, points every 20 km)
+  dymost_patched: GeoStack DYMOST (improved, in patches)
   dymost_whole: GeoStack DYMOST (improved, all in one fit)
   qg_plain: GeoStack 4DVarQG (plain)
   qg_improved: GeoStack 4DVarQG (improved)

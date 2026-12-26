@@ -1,0 +1,28 @@
+# The maps of https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA, which
+# `scripts/join_seas.py` joins from those of four boxes. The challenge scores all of
+# them on HaiYang-2A over 2017, and calls the whole the Mediterranean.
+
+grid: {lon: [-6.0, 36.5, 0.1], lat: [30.0, 46.0, 0.1]}
+
+seas:
+  west:
+    experiment: 4dmed_west_2017
+    box: {lon: [-6.0, 18.0], lat: [30.0, 46.0]}
+    without: [{lon: [-6.0, 0.0], lat: [42.5, 46.0]}]
+    # the longitude and the weight there: 1 up to 14° E and 0 from 18° E
+    fade: [[14.0, 1.0], [18.0, 0.0]]
+  east:
+    experiment: 4dmed_east_2017
+    box: {lon: [14.0, 36.5], lat: [30.0, 46.0]}
+    without: [{lon: [26.7, 36.5], lat: [40.1, 46.0]}]
+    fade: [[14.0, 0.0], [18.0, 1.0]]
+  black_sea:
+    experiment: 4dmed_black_sea_2017
+    box: {lon: [26.7, 36.5], lat: [40.1, 46.0]}
+  biscay:
+    experiment: 4dmed_biscay_2017
+    box: {lon: [-6.0, 0.0], lat: [42.5, 46.0]}
+
+# the run of each sea; the last two are mapped by optimal interpolation alone
+methods:
+  plain: {west: plain, east: plain, black_sea: plain, biscay: plain}
