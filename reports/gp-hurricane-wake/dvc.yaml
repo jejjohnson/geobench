@@ -1,0 +1,102 @@
+# The figures of the page on SVGP and mini-batches: `pixi run dvc repro reports/gp-hurricane-wake/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
+# The libraries pin each other at older commits, so the same file also overrides those pins.
+vars:
+  - run: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
+stages:
+  shared:
+    cmd: ${run} shared.py
+    deps:
+      - data/goes.npz
+      - model.py
+      - needs.txt
+      - shared.py
+    outs:
+      - fits/shared.json
+  fit:
+    cmd: ${run} fit.py
+    deps:
+      - data/goes.npz
+      - fit.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/alone.npz
+      - fits/fit.json
+      - fits/grouped.npz
+      - fits/grouped_250.npz
+      - fits/grouped_500.npz
+  explain:
+    cmd: ${run} explain.py
+    deps:
+      - data/goes.npz
+      - explain.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/explain.json
+  whole:
+    cmd: ${run} whole.py
+    deps:
+      - data/goes.npz
+      - fits/fit.json
+      - fits/grouped.npz
+      - model.py
+      - needs.txt
+      - whole.py
+    outs:
+      - fits/whole.json
+      - fits/whole.npz
+  wake:
+    cmd: ${run} wake.py
+    deps:
+      - data/goes.npz
+      - data/track.csv
+      - fits/alone.npz
+      - fits/fit.json
+      - fits/grouped.npz
+      - model.py
+      - needs.txt
+      - wake.py
+    outs:
+      - fits/maps.npz
+      - fits/wake.json
+  hide:
+    cmd: ${run} hide.py
+    deps:
+      - data/buoy_41043.nc
+      - data/buoy_41044.nc
+      - data/buoy_41046.nc
+      - data/buoy_41047.nc
+      - data/buoy_41048.nc
+      - data/buoy_41049.nc
+      - data/goes.npz
+      - explain.py
+      - fits/alone.npz
+      - fits/fit.json
+      - fits/grouped.npz
+      - hide.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/hidden.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/track.csv
+      - draw.py
+      - fits/explain.json
+      - fits/fit.json
+      - fits/hidden.json
+      - fits/maps.npz
+      - fits/shared.json
+      - fits/wake.json
+      - wake.js
+    outs:
+      - html

@@ -1,0 +1,73 @@
+# The figures of the page on guide families: `pixi run dvc repro reports/gp-sky-river/dvc.yaml`
+# `race` runs pyrox-gp's own guides in its own environment (`needs.txt`): the default one has no JAX.
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/vapour.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  patch:
+    cmd: python patch.py
+    deps:
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - patch.py
+    outs:
+      - fits/patch.json
+      - fits/patch.npz
+  race:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python race.py
+    deps:
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - patch.py
+      - race.py
+    outs:
+      - fits/race.json
+  whole:
+    cmd: python whole.py
+    deps:
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - whole.py
+    outs:
+      - fits/whole.json
+      - fits/whole.npz
+  passes:
+    cmd: python passes.py
+    deps:
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - passes.py
+      - patch.py
+      - whole.py
+    outs:
+      - fits/passes.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/vapour.npz
+      - draw.py
+      - fits/patch.json
+      - fits/patch.npz
+      - fits/race.json
+      - fits/whole.json
+      - fits/whole.npz
+      - model.py
+      - river.js
+    outs:
+      - html
