@@ -1,0 +1,163 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: fit.py
+      hash: md5
+      md5: c0698da560653b82fc8778e4dab776bb
+      size: 3233
+    - path: model.py
+      hash: md5
+      md5: fc830354aed2616b6c5c5aa78d9d90d5
+      size: 10469
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: hide.py
+      hash: md5
+      md5: 3346963521068ca007723258a5cc8502
+      size: 8209
+    - path: model.py
+      hash: md5
+      md5: fc830354aed2616b6c5c5aa78d9d90d5
+      size: 10469
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 52dbd95192d6aadbf4971724c7ffd8b6
+      size: 21957
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: explain.py
+      hash: md5
+      md5: 6440094f9be67e7439b95fdae77fe96f
+      size: 7348
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: model.py
+      hash: md5
+      md5: fc830354aed2616b6c5c5aa78d9d90d5
+      size: 10469
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 0ed6f5e5c39400d97a6f7ae2e8023f51
+      size: 12340
+  day:
+    cmd: python day.py
+    deps:
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: day.py
+      hash: md5
+      md5: c0e7b5d4bf9897c8191e95e0aad28571
+      size: 3678
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: model.py
+      hash: md5
+      md5: fc830354aed2616b6c5c5aa78d9d90d5
+      size: 10469
+    outs:
+    - path: fits/map.json
+      hash: md5
+      md5: 0fd75181f26a1a883ec2eed250574906
+      size: 10041
+    - path: fits/map.npz
+      hash: md5
+      md5: 815f765b810ed864d9e16f585734e83b
+      size: 346015
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/mean_speed.npz
+      hash: md5
+      md5: 625447f3585687d5ca632958738b0115
+      size: 156863
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: draw.py
+      hash: md5
+      md5: 84e54279f4166e787745b77cbb919ca2
+      size: 7508
+    - path: fits/explain.json
+      hash: md5
+      md5: 0ed6f5e5c39400d97a6f7ae2e8023f51
+      size: 12340
+    - path: fits/hidden.json
+      hash: md5
+      md5: 52dbd95192d6aadbf4971724c7ffd8b6
+      size: 21957
+    - path: fits/map.npz
+      hash: md5
+      md5: 815f765b810ed864d9e16f585734e83b
+      size: 346015
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: glacier.js
+      hash: md5
+      md5: 2d35e5bef9c0ce119f299107c9c47ba7
+      size: 22154
+    - path: model.py
+      hash: md5
+      md5: fc830354aed2616b6c5c5aa78d9d90d5
+      size: 10469
+    outs:
+    - path: html
+      hash: md5
+      md5: 10a28892d70c3ca8005c86aec15357da.dir
+      size: 2694890
+      nfiles: 9
