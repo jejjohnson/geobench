@@ -1,0 +1,72 @@
+{
+  "plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4339000215441271,
+    "sigma": 0.21919984793916164,
+    "wavelength": 145.9258811123566,
+    "rmse": 0.050538798530943285,
+    "git_commit": "fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4980215367963049,
+    "sigma": 0.20049937849431146,
+    "wavelength": 109.33539672961659,
+    "rmse": 0.044958939658031306,
+    "git_commit": "fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "packets_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4575051662400249,
+    "sigma": 0.20036439010116594,
+    "wavelength": 127.48825373600978,
+    "rmse": 0.049063308439092755,
+    "git_commit": "fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "packets_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4977201773187946,
+    "sigma": 0.20097852499548308,
+    "wavelength": 109.68513630964429,
+    "rmse": 0.044985935472423154,
+    "git_commit": "c82acec5d743e71ac40151f670621f893b8becbc-dirty, ca5a2c67737efdd2cbe1acb4e34c32bdac26ba8a-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "dymost_plain": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4651611719263634,
+    "sigma": 0.20869500117175452,
+    "wavelength": 136.33336496261677,
+    "rmse": 0.04775842474266567,
+    "git_commit": "ca5a2c67737efdd2cbe1acb4e34c32bdac26ba8a-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "dymost_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.49730620305795964,
+    "sigma": 0.2006317544785629,
+    "wavelength": 111.19434732861573,
+    "rmse": 0.04502102049678476,
+    "git_commit": "c82acec5d743e71ac40151f670621f893b8becbc-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  },
+  "qg_improved": {
+    "task": "reanalysis",
+    "lead_days": null,
+    "days": 365.0,
+    "mu": 0.4966541162853715,
+    "sigma": 0.20065725943595186,
+    "wavelength": 110.40583145535723,
+    "rmse": 0.04508326636473217,
+    "git_commit": "c82acec5d743e71ac40151f670621f893b8becbc-dirty, fd5085f8ad7c0e51a17f1fb1991d2c661c5c4794-dirty"
+  }
+}
