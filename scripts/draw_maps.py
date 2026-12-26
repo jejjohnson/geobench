@@ -21,7 +21,7 @@ from map_altimeters import (
     left_out,
     passes_of,
     read_maps,
-    scored_map,
+    scored_level,
 )
 
 from geobench.core import record
@@ -41,23 +41,28 @@ app = cyclopts.App(help="Draw sea level maps beside published ones.")
 
 
 def every_map(
-    settings: dict[str, Any], name: str, runs: list[str], *, field: str = "ssh"
+    settings: dict[str, Any], name: str, runs: list[str], *, scored: bool = False
 ) -> dict[str, Any]:
     """Sea level [m] on (time, lat, lon) of each set of maps, by its label.
 
-    The ``field`` may also be the anomaly, ``sla``. A published file may hold more days
-    and a wider area than ours, and is cut to them.
+    With ``scored``, it is the level that the judge of the experiment sees, which may be
+    an anomaly. A published file may hold more days and a wider area than ours, and is
+    cut to them.
     """
+
+    def field(maps: xr.Dataset) -> xr.DataArray:
+        return scored_level(settings, maps) if scored else maps["ssh"]
+
     found = {}
     cut = {axis: slice(*settings["grid"][axis][:2]) for axis in ("lat", "lon")}
     if "days" in settings:
         cut["time"] = slice(*settings["days"])
     for label, file in settings.get("published", {}).items():
-        level = xr.load_dataset(RAW / settings["record"] / file)[field]
+        level = field(xr.load_dataset(RAW / settings["record"] / file))
         level = level.assign_coords(lon=level["lon"] % 360.0)
         found[label] = level.sortby(["time", "lat", "lon"]).sel(cut)
     for run in runs:
-        found[settings["labels"][run]] = read_maps(MAPS / name / run)[field]
+        found[settings["labels"][run]] = field(read_maps(MAPS / name / run))
     return {key: level.transpose("time", "lat", "lon") for key, level in found.items()}
 
 
@@ -92,9 +97,7 @@ def figures(name: str, *runs: str, day: str | None = None, store: bool = False) 
     track, spectrum = left_out(settings), settings["score"].get("spectrum")
     reports = {
         key: along_track_report(to_the_shore(level), track, spectrum)
-        for key, level in every_map(
-            settings, name, list(runs), field=scored_map(settings)
-        ).items()
+        for key, level in every_map(settings, name, list(runs), scored=True).items()
     }
     metrics = {
         f"{key}.{quantity}": value
@@ -277,9 +280,7 @@ def video(name: str, *runs: str, store: bool = False) -> None:
     spectrum = settings["score"].get("spectrum")
     scores = {
         key: along_track_report(to_the_shore(level), track, spectrum)
-        for key, level in every_map(
-            settings, name, list(runs), field=scored_map(settings)
-        ).items()
+        for key, level in every_map(settings, name, list(runs), scored=True).items()
         if key in maps
     }
     dates = np.unique(np.concatenate([level["time"].values for level in maps.values()]))

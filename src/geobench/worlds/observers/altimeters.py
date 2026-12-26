@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import xarray as xr
@@ -14,12 +15,22 @@ from jaxtyping import Bool, Float
 MAX_GAP = np.timedelta64(4, "s")
 
 
+def in_box(lon: Any, lat: Any, box: Mapping[str, Sequence[float]]) -> Any:
+    """Whether places are in a box, whose bounds of `lon` and `lat` are in it too.
+
+    The longitudes [degrees] have to be in the turn of the box.
+    """
+    (west, east), (south, north) = box["lon"], box["lat"]
+    return (lon >= west) & (lon <= east) & (lat >= south) & (lat <= north)
+
+
 def read_passes(
     path: str | Path,
     level: Mapping[str, float],
     *,
     box: Mapping[str, Sequence[float]],
     days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]] = (),
 ) -> xr.Dataset:
     """The sea level that one altimeter saw in a box, over some days.
 
@@ -33,6 +44,7 @@ def read_passes(
         box: The bounds of `lon` and `lat` [degrees], both included. The longitudes of
             the points are counted as the box counts them, from 0° or from −180°.
         days: The first and the last day, both included.
+        without: Boxes inside it whose points are left out, such as another sea.
 
     Returns:
         `level` and the mean topography `mdt` [m] over `points`, in time order, with the
@@ -42,7 +54,7 @@ def read_passes(
         time = file["time"].values
         lon = _within(file["longitude"].values % 360.0, box["lon"])
         lat = file["latitude"].values
-        kept = np.flatnonzero(_inside(time, lon, lat, box, days))
+        kept = np.flatnonzero(_inside(time, lon, lat, box, days, without))
         seen = {name: file[name].values[kept].astype(float) for name in {*level, "mdt"}}
     total = np.sum([sign * seen[name] for name, sign in level.items()], axis=0)
     known = np.isfinite(total)
@@ -72,17 +84,20 @@ def _inside(
     lat: Float[np.ndarray, " n"],
     box: Mapping[str, Sequence[float]],
     days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]],
 ) -> Bool[np.ndarray, " n"]:
     first, last = (np.datetime64(day, "D") for day in days)
-    inside = (time >= first) & (time < last + 1)
-    for place, axis in ((lon, "lon"), (lat, "lat")):
-        low, high = box[axis]
-        inside &= (place >= low) & (place <= high)
+    inside = (time >= first) & (time < last + 1) & in_box(lon, lat, box)
+    for other in without:
+        inside &= ~in_box(lon, lat, other)
     return inside
 
 
 def cut_passes(
-    passes: xr.Dataset, box: Mapping[str, Sequence[float]], days: Sequence[str]
+    passes: xr.Dataset,
+    box: Mapping[str, Sequence[float]],
+    days: Sequence[str],
+    without: Sequence[Mapping[str, Sequence[float]]] = (),
 ) -> xr.Dataset:
     """The points of some passes that lie in a smaller box and in fewer days.
 
@@ -92,6 +107,7 @@ def cut_passes(
         passes: Variables over `points`, from `read_passes`.
         box: The bounds of `lon` and `lat` [degrees], both included.
         days: The first and the last day, both included.
+        without: Boxes inside it whose points are left out, such as another sea.
 
     Examples:
         >>> days = np.array(["2017-01-01", "2017-01-02"], "M8[ns]")
@@ -102,7 +118,7 @@ def cut_passes(
         [179.0, 181.0]
     """
     lon = _within(passes["lon"].values, box["lon"])
-    kept = _inside(passes["time"].values, lon, passes["lat"].values, box, days)
+    kept = _inside(passes["time"].values, lon, passes["lat"].values, box, days, without)
     return passes.assign_coords(lon=("points", lon)).isel(points=kept)
 
 

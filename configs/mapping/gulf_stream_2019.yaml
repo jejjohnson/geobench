@@ -46,7 +46,7 @@ score:
   # challenge interpolates
   box: {lon: [295.625, 304.375], lat: [33.625, 42.375]}
   # the challenge scores the anomaly, without the long-wave error of the passes
-  maps: sla
+  of: sla
   level: {sla_unfiltered: 1, lwe: -1}
   # the challenge's segments: 500 km, each a quarter of its length after the last
   spectrum: {segment_km: 500.0, overlap: 0.75}

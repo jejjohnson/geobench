@@ -208,6 +208,7 @@ class OptimalInterpolation(Operator):
             of any of them.
         part: Which scales the maps show, by their place in `scales`. The solve has them
             all, so a part is what the points say of it beside the rest. `None` is all.
+        land: True on land, on `(lat, lon)`. Its cells have no value and take no time.
     """
 
     def __init__(
@@ -223,13 +224,14 @@ class OptimalInterpolation(Operator):
         amplitude: xr.DataArray | None = None,
         group: int = 1,
         part: Sequence[int] | None = None,
+        land: xr.DataArray | None = None,
     ) -> None:
         self.scales = [dict(each) for each in scales]
         self.noise, self.reach = noise, reach
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
         self.drift = drift
         self.amplitude = amplitude
-        self.group, self.part = group, part
+        self.group, self.part, self.land = group, part, land
 
     def plane(self) -> Plane:
         """The coordinates of the solve, around the middle of the grid."""
@@ -257,33 +259,53 @@ class OptimalInterpolation(Operator):
         )
 
     def _apply(self, passes: xr.Dataset) -> xr.DataArray:
-        from sesmax_experiment.mapping import optimal_interpolation
+        from geobench.kb.backends.geostack.sea_level_qg import land_at
 
         plane = self.plane()
         lon, lat = centers(self.lon), centers(self.lat)
         first, last = (np.datetime64(day, "D") for day in self.days)
         dates = np.arange(first, last + 1).astype("datetime64[ns]")
         east, north = np.meshgrid(lon, lat)
-        maps = optimal_interpolation(
+        sea = np.ones(east.shape, dtype=bool)
+        if self.land is not None:
+            sea = ~land_at(self.land, lat, lon)
+        found = self._at_places(
             as_observations(passes, plane, self.noise),
-            by_rows(self.kernel()),
-            plane.places(east.ravel(), north.ravel()),
+            plane.places(east[sea], north[sea]),
             plane.days(dates),
-            reach=self.reach,
-            group=self.group,
-            target_kernel=None if self.part is None else by_rows(self.part_kernel()),
         )
+        maps = np.full((len(dates), *sea.shape), np.nan)
+        maps[:, sea] = found
         return xr.DataArray(
-            maps.reshape(len(dates), len(lat), len(lon)),
+            maps,
             {"time": dates, "lat": lat, "lon": lon},
             ("time", "lat", "lon"),
             name="sla",
             attrs={"units": "m"},
         )
 
+    def _at_places(
+        self,
+        seen: PointObservations,
+        places: Float[np.ndarray, "cell 2"],
+        times: Float[np.ndarray, " day"],
+    ) -> Float[np.ndarray, "day cell"]:
+        """The maps of some days at some places."""
+        from sesmax_experiment.mapping import optimal_interpolation
+
+        return optimal_interpolation(
+            seen,
+            by_rows(self.kernel()),
+            places,
+            times,
+            reach=self.reach,
+            group=self.group,
+            target_kernel=None if self.part is None else by_rows(self.part_kernel()),
+        )
+
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by, the amplitude by its values."""
-        level = self.amplitude
+        level, land = self.amplitude, self.land
         return {
             "scales": self.scales,
             "noise": self.noise,
@@ -295,6 +317,7 @@ class OptimalInterpolation(Operator):
             "group": self.group,
             "part": self.part,
             "amplitude": None if level is None else level.values.tolist(),
+            "land": None if land is None else land.values.tolist(),
         }
 
 

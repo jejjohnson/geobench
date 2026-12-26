@@ -94,18 +94,19 @@ def passes_of(
     parts = []
     for mission in run.get("missions", settings["missions"]):
         path = folder / settings["passes"].format(mission=mission)
+        without = settings.get("without", ())
         if whole := settings.get("read_once"):
             # every patch would read the file of the whole ocean again
             seen = _read_once(path, tuple(run["level"].items()), *whole)
-            seen = cut_passes(seen, settings["box"], days)
+            seen = cut_passes(seen, settings["box"], days, without=without)
         else:
-            seen = read_passes(path, run["level"], box=settings["box"], days=days)
+            seen = read_passes(
+                path, run["level"], box=settings["box"], days=days, without=without
+            )
         if seen.sizes["points"]:
             parts.append(average_passes(seen, run["average"]))
-    if not parts and "patches" in settings:
-        # a patch may lie where no satellite looked, such as under ice
-        return seen
-    return xr.concat(parts, "points")
+    # no point where no satellite looked, such as under ice
+    return xr.concat(parts, "points") if parts else seen
 
 
 @functools.cache
@@ -117,6 +118,9 @@ def _read_once(path: Path, level: tuple, box: tuple, days: tuple) -> xr.Dataset:
 def topography(settings: dict[str, Any], like: xr.DataArray) -> xr.DataArray:
     """The mean topography [m] on the cells of a map."""
     source = settings["topography"]
+    if source is None:
+        cells = like.isel(time=0, drop=True) if "time" in like.dims else like
+        return xr.zeros_like(cells)
     with xr.open_dataset(RAW / settings["record"] / source["file"]) as file:
         total = sum(sign * file[name] for name, sign in source["level"].items())
         # some files hold one mean, and others a copy for each day; land has none
@@ -172,10 +176,12 @@ def commit() -> str:
     return git("rev-parse", "HEAD") + ("-dirty" if changed else "")
 
 
-#: The settings that change a map. The rest is about scores and figures.
+#: The settings that change a map. The rest is about scores and figures, and `kept_days`
+#: only about which days share a solve.
 OF_A_MAP = (
     "record",
     "box",
+    "without",
     "grid",
     "passes",
     "missions",
@@ -262,9 +268,18 @@ def passes_span(
 
 
 def method_of(
-    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+    settings: dict[str, Any],
+    run: dict[str, Any],
+    days: tuple[str, str],
+    *,
+    shown: bool = False,
 ) -> Any:
     """The mapping method of a run.
+
+    `shown` maps are the end of it, and an interpolation leaves out their land. The maps
+    that another method builds on need a value in every cell.
+
+    A run with `squares` maps a wide sea a square at a time, with what else it holds.
 
     A run with `broad` first maps the sea level that is as wide as the basin, with the
     run of that name, and what follows sees the rest.
@@ -277,6 +292,8 @@ def method_of(
 
     if "broad" in run:
         return _beside_broad(settings, run, days)
+    if "squares" in run:
+        return _in_squares(settings, run, days)
     if "physics" in run:
         return _assimilation(settings, run, days)
     if "flow" in run:
@@ -291,6 +308,7 @@ def method_of(
         "days": days,
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
+        "land": _land(settings, run) if shown else None,
     }
     if "packets" not in run:
         return OptimalInterpolation(
@@ -327,14 +345,103 @@ def _beside_broad(
         axis: [*settings["box"][axis], settings["grid"][axis][2]]
         for axis in ("lon", "lat")
     }
+    around, span = {**settings, "grid": box}, passes_span(settings, rest, days)
+    make = _KeptMaps if "kept_days" in settings else method_of
     return BesideBroad(
-        broad=method_of(
-            {**settings, "grid": box},
-            broad,
-            _widened(passes_span(settings, rest, days), 1),
-        ),
+        broad=make(around, broad, _widened(span, 1)),
         method=method_of(settings, rest, days),
         average=broad["average"] // run["average"],
+    )
+
+
+class _KeptMaps:
+    """The maps of a broad part, a block of days at a time, kept for the next run.
+
+    DYMOST and 4D-Var both take the same broad part out of the passes, and it is most of
+    their time. A block reads its own passes, all that reach it, so what it holds does
+    not depend on the run that asks first. Its folder is named by a digest of all the
+    settings that change it. An experiment asks for this with ``kept_days``, the days of
+    a block.
+    """
+
+    def __init__(
+        self, settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+    ) -> None:
+        if task_of(run, settings).name != "reanalysis":
+            raise ValueError("kept maps know every pass around them: a reanalysis only")
+        self.settings, self.run, self.days = settings, run, days
+
+    def __call__(self, passes: xr.Dataset) -> xr.DataArray:
+        length, (first, last) = self.settings["kept_days"], self.days
+        start, end = (
+            int(np.datetime64(day, "D").astype(int)) // length for day in (first, last)
+        )
+        blocks = [self._block(block * length) for block in range(start, end + 1)]
+        return xr.concat(blocks, "time").sel(time=slice(first, last))
+
+    def _block(self, start: int) -> xr.DataArray:
+        length = self.settings["kept_days"]
+        days = tuple(
+            str(np.datetime64(day, "D")) for day in (start, start + length - 1)
+        )
+        path = MAPS / "kept" / self.digest() / f"{days[0]}.nc"
+        if path.exists():
+            return xr.load_dataarray(path)
+        from geobench.kb.backends.geostack.altimeter_maps import centers
+
+        seen = passes_of(self.settings, self.run, _widened(days, self.run["reach"]))
+        if seen.sizes["points"]:
+            maps = method_of(self.settings, self.run, days)(seen)
+        else:
+            # before the first pass and after the last, the best guess is no anomaly
+            lon, lat = (centers(self.settings["grid"][axis]) for axis in ("lon", "lat"))
+            time = (np.datetime64(start, "D") + np.arange(length)).astype("M8[ns]")
+            maps = xr.DataArray(
+                0.0, {"time": time, "lat": lat, "lon": lon}, ("time", "lat", "lon")
+            )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # another run may make the same block now, and the two are the same
+        partial = path.with_suffix(f".{os.getpid()}")
+        maps.to_netcdf(partial)
+        os.replace(partial, path)
+        return maps
+
+    def digest(self) -> str:
+        from pipekit_train.data import hash_config
+
+        kept = ("record", "box", "without", "grid", "passes", "missions", "kept_days")
+        chosen = {key: self.settings[key] for key in kept if key in self.settings}
+        folder = RAW / self.settings["record"]
+        missions = self.run.get("missions", self.settings["missions"])
+        paths = [folder / self.settings["passes"].format(mission=m) for m in missions]
+        # maps of other code or of other tracks are not these
+        made_of = {"code": commit(), "bytes": [path.stat().st_size for path in paths]}
+        return hash_config("broad", {**chosen, **made_of, "run": self.run})[:10]
+
+    def get_config(self) -> dict[str, Any]:
+        """What the maps are identified by."""
+        return {"kept": self.digest(), "days": self.days}
+
+
+def _in_squares(
+    settings: dict[str, Any], run: dict[str, Any], days: tuple[str, str]
+) -> Any:
+    from geobench.kb.backends.geostack.square_maps import InSquares
+
+    whole = {key: value for key, value in run.items() if key != "squares"}
+
+    def method(grid: dict[str, Any], wide: dict[str, Any]) -> Any:
+        one = {**whole, "wide": {**run["wide"], **wide}}
+        return method_of({**settings, "grid": grid}, one, days)
+
+    return InSquares(
+        method_of=method,
+        days=days,
+        lon=settings["grid"]["lon"],
+        lat=settings["grid"]["lat"],
+        wide=run["wide"],
+        land=_land(settings, {}),
+        **run["squares"],
     )
 
 
@@ -451,7 +558,7 @@ def _mapped(
     passes: xr.Dataset,
 ) -> xr.DataArray:
     if passes.sizes["points"] or "patches" not in settings:
-        return method_of(settings, run, days)(passes)
+        return method_of(settings, run, days, shown=True)(passes)
     # no anomaly in a patch that no satellite saw
     first, last = (np.datetime64(day, "D") for day in days)
     axes = {
@@ -1111,6 +1218,14 @@ def task_of_maps(settings: dict[str, Any], run: str, folder: Path) -> Task:
     return task_of(_manifest(folder), settings_of(settings, run), settings)
 
 
+def scored_level(settings: dict[str, Any], maps: xr.Dataset) -> xr.DataArray:
+    """The level [m] of some maps that the judge of the experiment sees.
+
+    `score.of` is `sla` where the judge is an anomaly, without a mean topography.
+    """
+    return maps[settings.get("score", {}).get("of", "ssh")]
+
+
 def read_maps(folder: Path) -> xr.Dataset:
     """The maps of a run that are made so far."""
     paths = sorted(folder.glob("*.nc"))
@@ -1177,7 +1292,7 @@ def score_maps(settings: dict[str, Any], run: str, folder: Path) -> dict[str, An
     """The scores of the maps in a folder and their task, written beside them."""
     from geobench.kb.backends.geostack.published_maps import score_along_track
 
-    level = to_the_shore(_all_maps(settings, run, folder)[scored_map(settings)])
+    level = to_the_shore(scored_level(settings, _all_maps(settings, run, folder)))
     metrics = {"days": float(level.sizes["time"])}
     if "windows" in settings:
         rows = {
@@ -1428,7 +1543,7 @@ def compare(name: str, first: str, second: str) -> None:
             "different passes, so their scores do not compare"
         )
     levels = [
-        to_the_shore(read_maps(MAPS / name / run)[scored_map(settings)])
+        to_the_shore(scored_level(settings, read_maps(MAPS / name / run)))
         for run in (first, second)
     ]
     for period, days in periods(settings).items():
@@ -1448,20 +1563,18 @@ def compare(name: str, first: str, second: str) -> None:
         )
 
 
-def scored_map(settings: dict[str, Any]) -> str:
-    """Which field of the maps is scored: the sea level ``ssh``, or its anomaly ``sla``.
-
-    It has to be the one that ``level`` of ``score`` makes of the passes.
-    """
-    return settings["score"].get("maps", "ssh")
-
-
 def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
     """The points that score the maps, as ``ssh`` over ``points``."""
     scored = settings["score"]
     path = RAW / settings["record"] / settings["passes"].format(**scored)
     days = settings["days"] if days is None else [str(day) for day in days]
-    seen = read_passes(path, scored["level"], box=scored["box"], days=days)
+    seen = read_passes(
+        path,
+        scored["level"],
+        box=scored["box"],
+        days=days,
+        without=settings.get("without", ()),
+    )
     skipped = np.array(scored.get("skip", []), "datetime64[D]")
     kept = ~np.isin(seen["time"].values.astype("datetime64[D]"), skipped)
     return seen.isel(points=kept).rename(level="ssh")
