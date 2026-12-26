@@ -72,6 +72,7 @@ stages:
       cmd: python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/core/download.py
         - src/geobench/worlds/observers/drifters.py
         - src/geobench/worlds/observers/indices.py
         - src/geobench/worlds/observers/plumes.py
@@ -89,6 +90,7 @@ stages:
       cmd: pixi run -e records python scripts/fetch_record.py ${item}
       deps:
         - scripts/fetch_record.py
+        - src/geobench/core/download.py
         - src/geobench/worlds/observers/drifters.py
         - src/geobench/worlds/observers/indices.py
         - src/geobench/worlds/observers/plumes.py

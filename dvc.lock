@@ -948,8 +948,12 @@ stages:
       size: 8348
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -1033,8 +1037,12 @@ stages:
       size: 1155
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -1671,8 +1679,12 @@ stages:
       size: 3176
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -2707,8 +2719,12 @@ stages:
       size: 3707
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -3102,8 +3118,12 @@ stages:
       size: 653
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -3135,8 +3155,12 @@ stages:
       size: 1815
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -3356,8 +3380,12 @@ stages:
       size: 1447
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -3670,8 +3698,12 @@ stages:
       size: 2627
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb
@@ -4145,8 +4177,12 @@ stages:
       size: 1260
     - path: scripts/fetch_record.py
       hash: md5
-      md5: cde013c5a1c075732051aec65af3b9e0
-      size: 4181
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
     - path: src/geobench/worlds/observers/drifters.py
       hash: md5
       md5: 4ad20ea4450e13efbfb424c9df5366bb

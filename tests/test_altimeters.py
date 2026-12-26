@@ -16,7 +16,9 @@ from geobench.worlds.observers.altimeters import (
     average_passes,
     cut_passes,
     gridded_topography,
+    published_level,
     read_passes,
+    track_in_box,
 )
 
 
@@ -209,3 +211,40 @@ def test_a_smaller_box_over_the_date_line_holds_the_same_passes(tmp_path):
         middle = np.mean(lon)
         assert float(cut["lon"].min()) < middle < float(cut["lon"].max())
         xr.testing.assert_allclose(cut, read(lon, box["lat"], days))
+
+
+@pytest.mark.parametrize("turn", [0.0, -360.0])
+def test_a_track_is_cut_to_the_box_in_any_turn(turn):
+    # on the west edge, inside, east of the box, and north of it
+    longitude = np.array([278.0, 300.0, 322.5, 300.0]) + turn
+    track = xr.Dataset(
+        {"sla_unfiltered": ("time", [1.0, 2.0, 3.0, 4.0])},
+        {
+            "time": np.arange(4).astype("datetime64[s]").astype("M8[ns]"),
+            "longitude": ("time", longitude),
+            "latitude": ("time", [18.0, 40.0, 40.0, 62.5]),
+        },
+    )
+    kept = track_in_box(track, {"lon": [278.0, 322.0], "lat": [18.0, 62.0]})
+    assert kept["sla_unfiltered"].values.tolist() == [1.0, 2.0]
+    assert kept["longitude"].values.tolist() == longitude[:2].tolist()
+
+
+def test_published_maps_are_cut_and_named_as_the_scores_read_them():
+    # longitudes from -180, as DUACS has them: the box is across the turn at 0
+    longitude, latitude = np.array([-90.0, -1.0, 1.0, 90.0]), np.array([10.0, 20.0])
+    anomaly = longitude + latitude[:, None]
+    maps = xr.Dataset(
+        {
+            "sla": (("latitude", "longitude"), anomaly),
+            "adt": (("latitude", "longitude"), anomaly + 1000.0),
+            "err_sla": (("latitude", "longitude"), anomaly),
+        },
+        {"latitude": latitude, "longitude": longitude},
+    )
+    level = published_level(maps, {"lon": [350.0, 370.0], "lat": [15.0, 25.0]})
+    assert set(level) == {"ssh", "sla"}
+    assert level["lon"].values.tolist() == [359.0, 361.0]
+    assert level["sla"].values.tolist() == [[19.0, 21.0]]
+    assert level["ssh"].values.tolist() == [[1019.0, 1021.0]]
+    assert level["ssh"].dtype == np.float32

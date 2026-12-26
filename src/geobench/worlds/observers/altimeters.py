@@ -24,6 +24,43 @@ def in_box(lon: Any, lat: Any, box: Mapping[str, Sequence[float]]) -> Any:
     return (lon >= west) & (lon <= east) & (lat >= south) & (lat <= north)
 
 
+def _turned(lon: np.ndarray, west: float) -> np.ndarray:
+    # the longitudes in the turn that starts at the west of a box
+    return (lon - west) % 360 + west
+
+
+def track_in_box(track: xr.Dataset, box: Mapping[str, Sequence[float]]) -> xr.Dataset:
+    """The samples of a file of DUACS that lie in a box, as the file has them.
+
+    Args:
+        track: Variables over `time`, with `longitude` and `latitude` [degrees], in any
+            turn.
+        box: The bounds of `lon` and `lat` [degrees], both included.
+    """
+    lon = _turned(track["longitude"].values, box["lon"][0])
+    inside = in_box(lon, track["latitude"].values, box)
+    return track.isel(time=np.flatnonzero(inside))
+
+
+def published_level(maps: xr.Dataset, box: Mapping[str, Sequence[float]]) -> xr.Dataset:
+    """The maps of DUACS in a box, with the names that the scores read.
+
+    Args:
+        maps: The sea level `adt` and its anomaly `sla` [m] on `latitude` and
+            `longitude` [degrees], which may be in any turn.
+        box: The bounds of `lon` and `lat` [degrees], both included.
+
+    Returns:
+        `ssh` and `sla` [m] in single precision, on `lat` and `lon` that rise.
+    """
+    names = {"longitude": "lon", "latitude": "lat", "adt": "ssh"}
+    level = maps[["adt", "sla"]].rename(names)
+    level = level.assign_coords(lon=_turned(level["lon"], box["lon"][0]))
+    level = level.sortby(["lat", "lon"])
+    ends = {axis: slice(*box[axis]) for axis in ("lon", "lat")}
+    return level.sel(ends).astype("float32")
+
+
 def read_passes(
     path: str | Path,
     level: Mapping[str, float],

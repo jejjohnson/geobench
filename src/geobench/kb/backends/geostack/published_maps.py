@@ -5,8 +5,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
-import numpy as np
-
 
 if TYPE_CHECKING:
     import xarray as xr
@@ -101,16 +99,30 @@ def score_along_track(
         spectrum: As for `along_track_report`.
 
     Returns:
-        `mu` (the mean of daily ratios), `sigma`, the shortest `wavelength` [km] that
-        the maps resolve, NaN if there is none, and the root mean square of the error
-        over all points, `rmse` [m].
+        The scores of `scores_of`.
     """
-    scores = along_track_report(maps, track, spectrum)
+    return scores_of(along_track_report(maps, track, spectrum))
+
+
+def scores_of(report: xr.Dataset) -> dict[str, float]:
+    """The numbers that sum up a report of `along_track_report`.
+
+    Args:
+        report: The report of one set of maps.
+
+    Returns:
+        `mu` (the mean of daily ratios), `sigma`, the shortest `wavelength` [km] that
+        the maps resolve, NaN if there is none, the root mean square of the error over
+        all points, `rmse` [m], and the global score of the 2023a challenge,
+        `mu_rms` = 1 − RMS(ŷ − y) / RMS(y) over all points.
+    """
+    from xrops.metrics import nrmse, rmse
+
     names = {"mu": "mu", "sigma": "sigma", "wavelength": "lambda_x"}
-    error = scores["sampled"].values - scores["seen"].values
-    rmse = float(np.sqrt(np.nanmean(error**2)))
-    return {name: float(scores[theirs]) for name, theirs in names.items()} | {
-        "rmse": rmse
+    sampled, seen = report["sampled"], report["seen"]
+    return {name: float(report[theirs]) for name, theirs in names.items()} | {
+        "rmse": float(rmse(sampled, seen, dim="points")),
+        "mu_rms": float(nrmse(sampled, seen, dim="points")),
     }
 
 
