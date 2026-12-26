@@ -38,7 +38,9 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-buoy-day/` | Tutorial 9.5 of the GP series: a year of water temperature at a buoy in the Gulf of Mexico, split into the slow sea and the warming of each day by a state of 35 numbers, and half a year with only two looks a day |
 | `gp-ice-windows/` | Tutorial 9.6 of the GP series: the height of the Arctic sea ice from one small GP per window of 200 km, how to put 293 windows together, and what one hidden satellite says about it |
 | `gp-dust-gaps/` | Tutorial 9.7 of the GP series: the Saharan dust cloud of June 2020 from inducing places and a few neighbours, strips as wide as the gap between two passes hidden and predicted, and the exact kernel on a small patch |
+| `gp-river-plume/` | Tutorial 10.1 of the GP series: how noisy one reading of the salinity off the mouth of the Amazon is, from inducing places whose blind spots count as noise (FITC) or as a fine (VFE), in eight weeks of 2024, and against passes that cross |
 | `gp-glacier-speed/` | Tutorial 10.4 of the GP series: the speed of a Greenland glacier through twelve years from 211,752 readings, summed up by 2,700 weights in one solve, and what whitening repairs |
+| `gp-warm-layer/` | Tutorial 10.7 of the GP series: the warm layer under the Arctic sea ice from 27 drifting profilers, as samples made of a draw from the prior and a correction at 2,000 inducing places, and every instrument hidden once |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
