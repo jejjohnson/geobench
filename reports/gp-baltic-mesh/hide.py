@@ -76,8 +76,10 @@ def one(job):
         return pd.DataFrame(table | dict(said=salt[~hidden][near].mean(1)))
     settings, _, sea, lu, nodes, noise = fit.fitted(fit.MODELS[name], ~hidden)
     H = model.reads(sea, at)
-    months = pd.DataFrame(dict(cell=grid.of[hidden], month=day[hidden] // model.MONTH)).groupby("cell")["month"].nunique().to_numpy()
-    of_the_mean = (mean(noise) / count) ** 2 / (months if fit.MODELS[name].month else count)
+    # the truth is a mean over casts, so a month with more of them counts for more: the sum of the squared shares, not 1 / months
+    months = pd.DataFrame(dict(cell=grid.of[hidden], month=day[hidden] // model.MONTH)).value_counts().rename("casts").reset_index()
+    shared = months["casts"].pow(2).groupby(months["cell"]).sum().to_numpy() / count**2
+    of_the_mean = (mean(noise) / count) ** 2 * (shared if fit.MODELS[name].month else 1 / count)
     print(kind, name, part, settings, flush=True)
     return pd.DataFrame(table | dict(said=H @ nodes, sd=np.sqrt(model.spread(lu, H) ** 2 + of_the_mean), range=settings.range))
 
