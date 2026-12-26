@@ -2,18 +2,18 @@
 
 The data, fits and figures of tutorial 10.2 of the GP series in pyrox (`docs/gp/gp_svgp.md`): the sea surface temperature of GOES-16 around Hurricane Lee, 25 nights of September 2023, 59,222,335 good pixels. The table of the exact GP has 28,000 TB, and even the bound with inducing places needs 26 minutes for one look at all of them. Here the bound is a sum over the readings, and a random thousand of them are enough for one step: 600 steps see 1 % of the pixels and take four minutes on four cores.
 
-**On 15 September, 0.61 million km² were more than 1 °C colder than on the 7th** (0.59 to 0.63, within 400 km of the track). The largest cooling is 2.6 °C, about 80 km to the right of the track.
+**On 15 September, 0.61 million km² were more than 1 °C colder than on the 7th** (0.57 to 0.65, within 400 km of the track). The largest cooling is 2.6 °C, about 80 km to the right of the track.
 
 **59 million pixels are not 59 million opinions.** What a first map leaves over is correlated over 42 km, and 30 % of it is still there on the next night. If all pixels of a night in a square of 40 km count as one reading, 45,162 groups are left. A batch then takes a random group first, and a random pixel in it second.
 
 | Twelve hidden holes of 250 km and three nights | Error, °C | Inside two bars |
 |---|--:|--:|
 | Straight line in time, in each square | 0.20 | |
-| Exact GP on 5,000 readings | 0.20 | 99 % |
+| Exact GP on 5,000 readings | 0.21 | 99 % |
 | Batches, every pixel its own error | 0.19 | 46 % |
-| Batches, shared errors | 0.18 | 99.7 % |
+| Batches, shared errors | 0.18 | 99.6 % |
 
-The gain over the 5,000 readings is 0.022 °C (0.005 to 0.038, 95 % of the draws of whole holes), and over the straight line 0.012 °C (−0.018 to 0.049), so twelve holes don't settle that one. On clear nights the satellite's own pixels are closer to the six buoys (0.16 °C) than the map (0.19 °C). Every method found its settings and places again without the holes.
+The gain over the 5,000 readings is 0.029 °C (0.018 to 0.042, 95 % of the draws of whole holes), and over the straight line 0.008 °C (−0.021 to 0.045), so twelve holes don't settle that one. On clear nights the satellite's own pixels are closer to the six buoys (0.16 °C) than the map (0.19 °C). Every method found its settings and places again without the holes.
 
 | File | What it is |
 |---|---|

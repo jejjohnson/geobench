@@ -3,7 +3,7 @@
     pixi run dvc repro reports/gp-hurricane-wake/dvc.yaml:wake
 
 The wake is where the sea is more than a degree colder than on 7 September, the last night before the hurricane came into
-the box. Both nights are uncertain, and they are drawn together: 200 samples of the values at the inducing places.
+the box. Both nights are uncertain, so 200 samples of the field are drawn for both of them together.
 """
 
 import csv
@@ -21,6 +21,7 @@ from model import (
     Sea,
     celsius,
     flat,
+    kernel,
     load,
     patterns,
     predict,
@@ -36,9 +37,11 @@ FROM_TRACK = 400.0  # km: what is further away is not the hurricane's
 
 @jax.jit
 def sampled(theta, places, state, new, noise):
-    """`DRAWS` samples of the field at `new`, without what the places can't see."""
-    guide = state.guide()
-    return patterns(theta, places, new) @ (guide.mean[:, None] + guide.scale_tril @ noise)
+    """Samples of the field at all of `new` together: what the places know, and what they can't see."""
+    guide, U = state.guide(), patterns(theta, places, new)
+    known = U @ guide.scale_tril
+    cov = kernel(theta)(new, new) - U @ U.T + known @ known.T
+    return (U @ guide.mean)[:, None] + jnp.linalg.cholesky(cov + 1e-6 * jnp.eye(len(new))) @ noise
 
 
 if __name__ == "__main__":
@@ -60,7 +63,8 @@ if __name__ == "__main__":
         path = flat(*np.array([(float(row["LAT"]), float(row["LON"])) for row in csv.DictReader(file)]).T)
     near = np.min(np.hypot(*(grid[:, None] - path[None]).transpose(2, 0, 1)), 1) < FROM_TRACK
     wet = grid[water]
-    at_night = lambda n: jnp.asarray(np.concatenate([wet, np.full((len(wet), 1), n + MIDNIGHT)], 1))
+    at_night = lambda n, where=wet: jnp.asarray(np.concatenate([where, np.full((len(where), 1), n + MIDNIGHT)], 1))
+    close = grid[water & near]
 
     # how much of the sea each night shows, in the seven looks together
     nights = [dict(count=int((looks[n] > 0).sum()), share=float((count[n, water] > 50).mean())) for n in range(NIGHTS)]
@@ -68,15 +72,17 @@ if __name__ == "__main__":
     for name in ("grouped", "alone"):
         theta, places, state = load(name)
         means, bars = np.full((2, NIGHTS, len(grid)), np.nan)
-        noise = jnp.asarray(rng.standard_normal((len(places), DRAWS)))
-        first = np.asarray(sampled(theta, places, state, at_night(BEFORE), noise))
+        noise = jnp.asarray(rng.standard_normal((2 * len(close), DRAWS)))
         for n in range(NIGHTS):
             mean, var = predict(theta, places, state, at_night(n))
             means[n, water], bars[n, water] = np.asarray(mean) + level, np.sqrt(var)
         rows = []
         for n in range(NIGHTS):
-            colder = first - np.asarray(sampled(theta, places, state, at_night(n), noise))
-            area = ((colder > 1.0) & near[water][:, None]).sum(0) * CELL**2
+            if n == BEFORE:
+                area = np.zeros(DRAWS)
+            else:
+                both = np.asarray(sampled(theta, places, state, jnp.concatenate([at_night(BEFORE, close), at_night(n, close)]), noise))
+                area = (both[: len(close)] - both[len(close) :] > 1.0).sum(0) * CELL**2
             best = means[BEFORE, water] - means[n, water]
             rows.append(dict(night=n, area=float(((best > 1) & near[water]).sum() * CELL**2), low=np.percentile(area, 2.5), middle=np.median(area), high=np.percentile(area, 97.5), coldest=float(best[near[water]].max()), mean=float(best[near[water]].mean()), bar=float(bars[n, water].mean())))
         said[name] = rows

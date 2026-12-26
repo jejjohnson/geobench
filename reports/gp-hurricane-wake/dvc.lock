@@ -162,8 +162,8 @@ stages:
       size: 1269
     - path: wake.py
       hash: md5
-      md5: 5b748559f9fcd1d6f60c33301280a62a
-      size: 4833
+      md5: aa06003e004daa8decd911c9614fbb7f
+      size: 5095
     outs:
     - path: fits/maps.npz
       hash: md5
@@ -171,8 +171,8 @@ stages:
       size: 860108
     - path: fits/wake.json
       hash: md5
-      md5: bca08fbb3681821147d0d3c82cc283a3
-      size: 11914
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
   hide:
     cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
       python hide.py
@@ -223,8 +223,8 @@ stages:
       size: 7757927
     - path: hide.py
       hash: md5
-      md5: 8e1d5e6d37146b10802fa24603ba6bab
-      size: 8194
+      md5: e6c9e070223d145bb69642bc85f2a4f6
+      size: 8235
     - path: model.py
       hash: md5
       md5: 9da3addece60d279139ef56ac6c30d6a
@@ -236,8 +236,8 @@ stages:
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: adabd244a0bb99c0e97cf7a2caf3fab8
-      size: 59834
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
   draw:
     cmd: python draw.py
     deps:
@@ -283,8 +283,8 @@ stages:
       size: 95167
     - path: fits/hidden.json
       hash: md5
-      md5: adabd244a0bb99c0e97cf7a2caf3fab8
-      size: 59834
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
     - path: fits/maps.npz
       hash: md5
       md5: 3bff329e84f0a252435b11f94f2b8c2c
@@ -295,8 +295,8 @@ stages:
       size: 3086
     - path: fits/wake.json
       hash: md5
-      md5: bca08fbb3681821147d0d3c82cc283a3
-      size: 11914
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
     - path: wake.js
       hash: md5
       md5: b176d51f9662b76d0378bb5bbbecdabb
@@ -304,6 +304,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: fbe3276fbe7fc0b45e0c8f63604b59f5.dir
-      size: 6777160
+      md5: 28b0cafe158905b2ea84f8579ac84a9e.dir
+      size: 6776956
       nfiles: 12

@@ -120,7 +120,7 @@ def buoys(sea, level, rng):
     return dict(places=places, rows=rows, exact_settings=settings, table={k: {way: summary_of(v, way) for way in ("grouped", "alone", "exact", "line")} for k, v in kinds.items()})
 
 
-def holes(sea, level, rng):
+def holes(sea, rng):
     """Cut the holes where at least two thirds of the squares have readings."""
     found, hidden, spot = [], np.zeros(len(sea), bool), sea.pixel
     while len(found) < HOLES:
@@ -141,6 +141,7 @@ def holes(sea, level, rng):
         by_square.setdefault(int(q), []).append((n, w))
     sea.keep = ~hidden
     sea.sort()
+    level = float(sea.batch(rng, FEW, True)[1].mean())
     ways, settings = models(sea, level, rng, again=True)
     said = {way: ask(function, place) for way, (function, _) in ways.items()}
     rows = []
@@ -168,6 +169,6 @@ if __name__ == "__main__":
     sea, rng = Sea(), np.random.default_rng([SEED, 4])
     said = dict(buoys=buoys(sea, level, rng))
     print(json.dumps(said["buoys"]["table"], indent=1, default=float), flush=True)
-    said["holes"] = holes(sea, level, rng)
+    said["holes"] = holes(sea, rng)
     print(json.dumps({k: v for k, v in said["holes"].items() if k != "holes"}, indent=1, default=float))
     write_json("hidden", said)
