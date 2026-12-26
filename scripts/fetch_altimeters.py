@@ -21,6 +21,8 @@ import numpy as np
 import xarray as xr
 import yaml
 
+from geobench.worlds.observers.altimeters import in_box
+
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 DATA = REPOSITORY / "data"
@@ -98,9 +100,8 @@ def _settings(name: str) -> dict[str, Any]:
 
 
 def _inside(lon: np.ndarray, lat: np.ndarray, box: dict[str, Any]) -> np.ndarray:
-    (west, east), (south, north) = box["lon"], box["lat"]
-    lon = lon % 360
-    return (lon >= west) & (lon <= east) & (lat >= south) & (lat <= north)
+    west = box["lon"][0]
+    return in_box((lon - west) % 360 + west, lat, box)
 
 
 @app.command

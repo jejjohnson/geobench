@@ -102,6 +102,20 @@ def test_the_maps_are_the_formula():
         np.testing.assert_allclose(got, expected, atol=1e-9)
 
 
+def test_land_has_no_value_and_moves_no_other_cell():
+    passes = _passes(np.random.default_rng(0), 60, 5.0)
+    settings = {"scales": SCALES, "noise": 0.05, "reach": 2.0, **GRID}
+    days = ("2017-01-10", "2017-01-11")
+    whole = OptimalInterpolation(**settings, days=days)(passes)
+    land = (whole.isel(time=0, drop=True) * 0).astype(bool)
+    land[1:3, 0] = True
+    maps = OptimalInterpolation(**settings, days=days, land=land)(passes)
+    assert np.isnan(maps.values[:, land.values]).all()
+    np.testing.assert_allclose(
+        maps.values[:, ~land.values], whole.values[:, ~land.values], atol=1e-12
+    )
+
+
 def test_a_covariance_needs_a_scale():
     with pytest.raises(ValueError, match="at least one scale"):
         sea_level_covariance(np.zeros((0, 4)))
@@ -648,3 +662,61 @@ def test_a_sweep_refuses_a_setting_that_the_run_does_not_have(script):
     assert run["prior"]["days"] == 10.0
     with pytest.raises(KeyError, match=r"prior\.day"):
         script.with_values(run, {"prior.day": 20.0})
+
+
+def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypatch):
+    settings = {
+        "task": "reanalysis",
+        "record": "tracks",
+        "passes": "{mission}.nc",
+        "missions": ["alg"],
+        "kept_days": 10,
+        "grid": {"lon": [0.0, 1.0, 0.5], "lat": [40.0, 41.0, 0.5]},
+    }
+    run = {"reach": 3.0, "noise": 0.1}
+    made = []
+
+    def passes_of(settings, run, days):
+        # the passes start in 2017
+        points = 0 if days[1] < "2017" else 1
+        return xr.Dataset({"level": ("points", np.zeros(points))})
+
+    def method_of(settings, run, days):
+        def maps(passes):
+            made.append(days)
+            time = np.arange(np.datetime64(days[0]), np.datetime64(days[1]) + 1).astype(
+                "M8[ns]"
+            )
+            level = np.broadcast_to(
+                time.astype(float)[:, None, None], (time.size, 3, 3)
+            )
+            cells = {"lat": [40.0, 40.5, 41.0], "lon": [0.0, 0.5, 1.0]}
+            return xr.DataArray(level, {"time": time, **cells}, ("time", "lat", "lon"))
+
+        return maps
+
+    monkeypatch.setattr(script, "passes_of", passes_of)
+    monkeypatch.setattr(script, "method_of", method_of)
+    monkeypatch.setattr(script, "RAW", script.MAPS / "raw")
+    tracks = script.RAW / "tracks" / "alg.nc"
+    tracks.parent.mkdir(parents=True, exist_ok=True)
+    tracks.write_bytes(b"tracks")
+    first = script._KeptMaps(settings, run, ("2016-11-20", "2017-01-20"))(None)
+    count = len(made)
+    second = script._KeptMaps(settings, run, ("2017-01-05", "2017-01-09"))(None)
+    assert len(made) == count
+    assert second.sizes["time"] == 5
+    np.testing.assert_array_equal(second[:, 0, 0], second["time"].astype(float))
+    assert first.sizes["time"] == 62
+    # there is no pass to map from
+    assert (first.sel(time="2016-11-20") == 0.0).all()
+
+    other = {**run, "noise": 0.2}
+    script._KeptMaps(settings, other, ("2017-01-05", "2017-01-09"))(None)
+    assert len(made) > count
+    # nor are they the maps of other tracks
+    before = script._KeptMaps(settings, run, ("2017-01-05",) * 2).digest()
+    tracks.write_bytes(b"more tracks")
+    assert script._KeptMaps(settings, run, ("2017-01-05",) * 2).digest() != before
+    with pytest.raises(ValueError, match="reanalysis only"):
+        script._KeptMaps({**settings, "task": "analysis"}, run, ("2017-01-05",) * 2)

@@ -21,6 +21,7 @@ from map_altimeters import (
     left_out,
     passes_of,
     read_maps,
+    scored_level,
 )
 
 from geobench.core import record
@@ -47,7 +48,9 @@ def every_map(settings: dict[str, Any], name: str, runs: list[str]) -> dict[str,
         level = level.assign_coords(lon=level["lon"] % 360.0)
         found[label] = level.sortby(["time", "lat", "lon"])
     for run in runs:
-        found[settings["labels"][run]] = read_maps(MAPS / name / run)["ssh"]
+        found[settings["labels"][run]] = scored_level(
+            settings, read_maps(MAPS / name / run)
+        )
     return {key: level.transpose("time", "lat", "lon") for key, level in found.items()}
 
 

@@ -22,6 +22,7 @@ from geobench.kb.backends.geostack.altimeter_maps import (
     Plane,
     amplitude_map,
     as_observations,
+    by_rows,
     scale_table,
     sea_level_covariance,
 )
@@ -32,6 +33,7 @@ if TYPE_CHECKING:
     from jax import Array
     from jax.tree_util import Partial
     from sesmax_experiment.mapping import CovarianceFit
+    from sesmax_experiment.problem import PointObservations
 
 
 class PacketLayout(NamedTuple):
@@ -130,6 +132,41 @@ def packet_covariance(
     )
 
 
+def packets_at(
+    kernel: kl.Product,
+    targets: Float[Array, "cell 3"],
+    sources: Float[Array, "point 3"],
+    weights: Float[Array, " point"],
+) -> Float[Array, " cell"]:
+    """k(S_*, S) c for the packets of one wavelength and places of one time.
+
+    The kernel is a product of three inner products of features, of the waves v, the
+    tapers w and the windows g. Summing over the points first,
+
+        B = ∑ₙ w(sₙ) v(sₙ)ᵀ g(sₙ)·g(t_*) cₙ,    x(s_*) = w(s_*)ᵀ B v(s_*),
+
+    never makes the matrix of all places and points.
+
+    Args:
+        kernel: One term of `packet_covariance`.
+        targets: The places (t, y, x), all with the same t.
+        sources: The points S.
+        weights: c, a weight for each point.
+
+    Returns:
+        The sum at each place.
+    """
+    import jax
+    import jax.numpy as jnp
+
+    waves, tapers, windows = (part.features for part in kernel.kernels)
+    now = weights * (jax.vmap(windows)(sources) @ windows(targets[0]))
+    amplitudes = (jax.vmap(tapers)(sources) * now[:, None]).T @ jax.vmap(waves)(sources)
+    return jnp.sum(
+        (jax.vmap(tapers)(targets) @ amplitudes) * jax.vmap(waves)(targets), axis=1
+    )
+
+
 class PacketInterpolation(OptimalInterpolation):
     """Passes of altimeters in, daily maps of a sum of wave packets out.
 
@@ -183,6 +220,73 @@ class PacketInterpolation(OptimalInterpolation):
         if self.amplitude is None:
             return total
         return kl.Modulated(total, amplitude=amplitude_map(self.amplitude, plane))
+
+    def _at_places(
+        self,
+        seen: PointObservations,
+        places: Float[np.ndarray, "cell 2"],
+        times: Float[np.ndarray, " day"],
+    ) -> Float[np.ndarray, "day cell"]:
+        """The maps of some days at some places.
+
+        It is `optimal_interpolation` of sesmax, but for the order of the sums: the
+        packets are read by `packets_at`, which is many times faster on a large map.
+        """
+        import equinox as eqx
+        import jax
+        import jax.numpy as jnp
+
+        if self.amplitude is not None or self.part is not None:
+            return super()._at_places(seen, places, times)
+        kernel = self.kernel()
+        packets, others = kernel.kernels[: len(self.packets)], None
+        if self.scales:
+            others = by_rows(sea_level_covariance(scale_table(self.scales)))
+        points = jnp.column_stack([seen.times, seen.coords])
+
+        @eqx.filter_jit
+        def solve(some: Array, held: Array) -> Array:
+            sources = points[some]
+            both = held[:, None] & held
+            gram = jnp.where(both, by_rows(kernel)(sources, sources), 0.0)
+            # the rows that only pad see nothing
+            noise = jnp.where(held, self.noise**2, 1.0)
+            factor = jax.scipy.linalg.cho_factor(gram + jnp.diag(noise), lower=True)
+            values = jnp.where(held, seen.values[some], 0.0)
+            return jax.scipy.linalg.cho_solve(factor, values)
+
+        @eqx.filter_jit
+        def read(day: Array, some: Array, weights: Array) -> Array:
+            when = jnp.full((len(places), 1), day)
+            targets = jnp.concatenate([when, jnp.asarray(places)], axis=1)
+            total = sum(
+                packets_at(each, targets, points[some], weights) for each in packets
+            )
+            return (
+                total
+                if others is None
+                else total + others(targets, points[some]) @ weights
+            )
+
+        times, when = np.asarray(times), np.asarray(seen.times)
+        groups = [
+            times[start : start + self.group]
+            for start in range(0, len(times), self.group)
+        ]
+        near = [
+            np.flatnonzero(np.abs(when[:, None] - each).min(axis=1) < self.reach)
+            for each in groups
+        ]
+        # every solve has the size of the largest, so it compiles once
+        size = max(1, *(len(each) for each in near))
+        maps = []
+        for days, rows in zip(groups, near, strict=True):
+            some = np.pad(rows, (0, size - len(rows)))
+            weights = solve(some, np.arange(size) < len(rows))
+            if not np.isfinite(weights).all():
+                raise RuntimeError("PacketInterpolation: the solve failed")
+            maps += [np.asarray(read(day, some, weights)) for day in days]
+        return np.stack(maps)
 
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by, the amplitude by its values."""
