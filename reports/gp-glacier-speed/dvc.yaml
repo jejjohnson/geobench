@@ -1,0 +1,57 @@
+# The figures of the page on SVGP as linear algebra: `pixi run dvc repro reports/gp-glacier-speed/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/speed.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/settings.json
+  explain:
+    cmd: python explain.py
+    deps:
+      - data/speed.npz
+      - explain.py
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/explain.json
+  day:
+    cmd: python day.py
+    deps:
+      - data/speed.npz
+      - day.py
+      - fits/settings.json
+      - model.py
+    outs:
+      - fits/map.json
+      - fits/map.npz
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/speed.npz
+      - fits/settings.json
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/mean_speed.npz
+      - data/speed.npz
+      - draw.py
+      - fits/explain.json
+      - fits/hidden.json
+      - fits/map.npz
+      - fits/settings.json
+      - glacier.js
+      - model.py
+    outs:
+      - html
