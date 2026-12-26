@@ -1,0 +1,309 @@
+schema: '2.0'
+stages:
+  shared:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python shared.py
+    deps:
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    - path: shared.py
+      hash: md5
+      md5: 5627339b3bdae0a172dea5206b2ae370
+      size: 2719
+    outs:
+    - path: fits/shared.json
+      hash: md5
+      md5: 40051853947b816c3d9625f440d9bfce
+      size: 3086
+  fit:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python fit.py
+    deps:
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: fit.py
+      hash: md5
+      md5: 4d2cdda4b3a06d8c2df327428cce9f86
+      size: 1994
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    outs:
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: fits/grouped_250.npz
+      hash: md5
+      md5: 0e0aca6bf4c0a5416d43b0101d33e372
+      size: 477120
+    - path: fits/grouped_500.npz
+      hash: md5
+      md5: 21e592f1602afed66158301049cf2ac5
+      size: 1936158
+  explain:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python explain.py
+    deps:
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: explain.py
+      hash: md5
+      md5: fc05977a3fb0e19a634d5d186fa4b7e5
+      size: 6012
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 7512deb38cec1771d6edfc941aa16599
+      size: 26944
+  whole:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python whole.py
+    deps:
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    - path: whole.py
+      hash: md5
+      md5: e4f21fe03597281f7a89d14c4effd8f6
+      size: 2641
+    outs:
+    - path: fits/whole.json
+      hash: md5
+      md5: 6fcc9868c81849916c0a7efe02a46a22
+      size: 251
+    - path: fits/whole.npz
+      hash: md5
+      md5: 3a2136bfa8d2f705ffb10a11433b6868
+      size: 7732016
+  wake:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python wake.py
+    deps:
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: data/track.csv
+      hash: md5
+      md5: 658b539c060a175049a07a5d3872d0f6
+      size: 3735
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    - path: wake.py
+      hash: md5
+      md5: aa06003e004daa8decd911c9614fbb7f
+      size: 5095
+    outs:
+    - path: fits/maps.npz
+      hash: md5
+      md5: 3bff329e84f0a252435b11f94f2b8c2c
+      size: 860108
+    - path: fits/wake.json
+      hash: md5
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python hide.py
+    deps:
+    - path: data/buoy_41043.nc
+      hash: md5
+      md5: 9f274ff634281c262c1cbd127a58db37
+      size: 1372649
+    - path: data/buoy_41044.nc
+      hash: md5
+      md5: 8d24e9f9cf237d332382cbc291c7f98e
+      size: 2189884
+    - path: data/buoy_41046.nc
+      hash: md5
+      md5: e04f857144e680a95ff8d3a75d946cf4
+      size: 2183559
+    - path: data/buoy_41047.nc
+      hash: md5
+      md5: 4c07f8da4645a1b3cb807fa8498b0dd3
+      size: 2198923
+    - path: data/buoy_41048.nc
+      hash: md5
+      md5: b62325af6ac9efbb18da4b349bb35a53
+      size: 1103971
+    - path: data/buoy_41049.nc
+      hash: md5
+      md5: d34e18844459ae46f7d2813523ad18b3
+      size: 2193776
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: explain.py
+      hash: md5
+      md5: fc05977a3fb0e19a634d5d186fa4b7e5
+      size: 6012
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: hide.py
+      hash: md5
+      md5: e6c9e070223d145bb69642bc85f2a4f6
+      size: 8235
+    - path: model.py
+      hash: md5
+      md5: 9da3addece60d279139ef56ac6c30d6a
+      size: 10736
+    - path: needs.txt
+      hash: md5
+      md5: 248b03860b8f25fcb24bf96957673c42
+      size: 1269
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 4d5d86c1d7c6377e9ed98e21a402ada5
+      size: 7351
+    - path: data/track.csv
+      hash: md5
+      md5: 658b539c060a175049a07a5d3872d0f6
+      size: 3735
+    - path: draw.py
+      hash: md5
+      md5: 2df77bd3e0840bcbf0f9c7f59ed4ac3b
+      size: 7690
+    - path: fits/explain.json
+      hash: md5
+      md5: 7512deb38cec1771d6edfc941aa16599
+      size: 26944
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/hidden.json
+      hash: md5
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
+    - path: fits/maps.npz
+      hash: md5
+      md5: 3bff329e84f0a252435b11f94f2b8c2c
+      size: 860108
+    - path: fits/shared.json
+      hash: md5
+      md5: 40051853947b816c3d9625f440d9bfce
+      size: 3086
+    - path: fits/wake.json
+      hash: md5
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
+    - path: wake.js
+      hash: md5
+      md5: b176d51f9662b76d0378bb5bbbecdabb
+      size: 23571
+    outs:
+    - path: html
+      hash: md5
+      md5: 28b0cafe158905b2ea84f8579ac84a9e.dir
+      size: 6776956
+      nfiles: 12
