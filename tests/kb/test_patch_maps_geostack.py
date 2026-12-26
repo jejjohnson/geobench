@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 from itertools import groupby
 from pathlib import Path
 
@@ -18,7 +19,7 @@ pytest.importorskip("sesmax_experiment.mapping", reason="needs sesmax")
 pytest.importorskip("geopatcher", reason="needs geopatcher")
 jax = pytest.importorskip("jax")
 
-from geobench.kb.backends.geostack import patch_maps
+from geobench.kb.backends.geostack import patch_maps, published_maps
 from geobench.kb.backends.geostack.patch_maps import (
     Fade,
     Frame,
@@ -470,13 +471,32 @@ def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
     ocean.make(settings, "oi")
     (ocean.folder / "sea").mkdir()
     (ocean.folder / "oi").rename(ocean.folder / "sea/oi")
-    script.seams("sea", "oi")
+    script.seams("sea", "oi", whole="sea/oi")
     told = json.loads((ocean.folder / "sea/oi/seams.json").read_text())
+    # the maps beside them are the same ones here
+    assert told["excess_whole"] == told["excess"]
     # only the strips of the first patch differ, and by 5 cm
     assert 0.005 < told["neighbour_rms"] < 0.05
     assert told["excess"] == pytest.approx(
         told["rmse_strip"] / told["rmse_inside"] - 1.0
     )
+    # the runs of two experiments compare over the days of the first; the sea of this
+    # test is too small for the spectra of a report
+    monkeypatch.setattr(
+        published_maps,
+        "along_track_report",
+        lambda maps, track, _: xr.Dataset(
+            {
+                "sampled": published_maps.on_track(maps, track),
+                "seen": track["ssh"],
+                "score_t": ("day", [0.5, 0.6]),
+            }
+        ),
+    )
+    other = shutil.copytree(ocean.folder / "sea/oi", ocean.folder / "lake/oi")
+    script.compare("sea", "oi", "lake/oi")
+    told = json.loads((other / "gain_over_oi.json").read_text())
+    assert (told["all"]["gain"], told["all"]["chance"]) == (0.0, 0.0)
     with pytest.raises(ValueError, match="not mapped in patches"):
         settings = {k: v for k, v in settings.items() if k not in ("patches", "fade")}
         script.seams("sea", "oi")

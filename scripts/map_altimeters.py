@@ -1135,9 +1135,7 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
         settings = {**settings, "box": first.pop("fitted_in")}
     every = first.pop("every", options["every"])
     windows = [
-        passes_of(settings, first, tuple(days)).isel(
-            points=slice(None, None, every)
-        )
+        passes_of(settings, first, tuple(days)).isel(points=slice(None, None, every))
         for days in options["windows"]
     ]
     plane = method_of(settings, first, tuple(options["windows"][0])).plane()
@@ -1406,16 +1404,20 @@ def _by_regime(settings: dict[str, Any], folder: Path) -> dict[str, float]:
 
 
 @app.command
-def seams(name: str, run: str) -> None:
+def seams(name: str, run: str, *, whole: str | None = None) -> None:
     """Whether the maps of a run in patches show where the patches meet.
 
     It writes `seam_scores` of xrops over all periods to ``seams.json`` beside the maps:
     the root mean square of the difference between neighbours, the error on the
     satellite left out in the strips and inside, and by how much the first is larger.
 
+    The strips may lie in water that is harder to map. Maps without patches tell: their
+    error in the same strips has the excess of the place alone.
+
     Args:
         name: The experiment.
         run: One of its runs, or ``classes``.
+        whole: Maps of the same days without patches, as ``<experiment>/<run>``.
 
     Raises:
         ValueError: If the experiment has no patches.
@@ -1429,7 +1431,10 @@ def seams(name: str, run: str) -> None:
     if plan is None:
         raise ValueError(f"{name} is not mapped in patches")
     level = scored_level(settings, _all_maps(settings, run, folder))
-    parts, sampled, tracks = [], [], []
+    others = None
+    if whole is not None:
+        others = scored_level(experiment(whole.split("/")[0]), read_maps(MAPS / whole))
+    parts, sampled, beside, tracks = [], [], [], []
     for period, days in periods(settings).items():
         here = level.sel(time=slice(*days))
         stored = (
@@ -1444,10 +1449,10 @@ def seams(name: str, run: str) -> None:
         )
         tracks.append(left_out(settings, days))
         sampled.append(on_track(here, tracks[-1]))
-    track = xr.concat(tracks, "points")
-    found = seam_scores(
-        xr.concat(parts, "time"), xr.concat(sampled, "points"), track["ssh"]
-    )
+        if others is not None:
+            beside.append(on_track(others.sel(time=slice(*days)), tracks[-1]))
+    seen, spread = xr.concat(tracks, "points")["ssh"], xr.concat(parts, "time")
+    found = seam_scores(spread, xr.concat(sampled, "points"), seen)
     told = {
         "neighbour_rms": float(found["neighbour_rms"]),
         "excess": float(found["excess"]),
@@ -1456,6 +1461,11 @@ def seams(name: str, run: str) -> None:
             for part in ("strip", "inside")
         },
     }
+    if beside:
+        told["excess_whole"] = float(
+            seam_scores(spread, xr.concat(beside, "points"), seen)["excess"]
+        )
+        told["whole"] = whole
     told = {"git_commit": commit(), **told}
     (folder / "seams.json").write_text(json.dumps(told, indent=1) + "\n")
     logger.info(f"{name}/{run}: {told}")
@@ -1640,8 +1650,9 @@ def compare(name: str, first: str, second: str) -> None:
     all of them, and of each, to ``gain_over_<first>.json`` in the folder of the second.
 
     Args:
-        name: The experiment.
-        first: One of its runs, such as the one without a change.
+        name: The experiment, whose days and satellite count.
+        first: One of its runs, such as the one without a change, or one of another
+            experiment as ``<experiment>/<run>``.
         second: Another, such as the one with it.
 
     Raises:
@@ -1653,15 +1664,20 @@ def compare(name: str, first: str, second: str) -> None:
     )
 
     settings = experiment(name)
-    tasks = [task_of_maps(settings, run, MAPS / name / run) for run in (first, second)]
+    both = [
+        tuple(run.split("/")) if "/" in run else (name, run) for run in (first, second)
+    ]
+    tasks = [
+        task_of_maps(experiment(each), run, MAPS / each / run) for each, run in both
+    ]
     if tasks[0] != tasks[1]:
         raise ValueError(
             f"{first} is a {tasks[0]} and {second} a {tasks[1]}: their maps know "
             "different passes, so their scores do not compare"
         )
     levels = [
-        to_the_shore(scored_level(settings, read_maps(MAPS / name / run)))
-        for run in (first, second)
+        to_the_shore(scored_level(experiment(each), read_maps(MAPS / each / run)))
+        for each, run in both
     ]
     errors = {}
     for period, days in periods(settings).items():
@@ -1684,7 +1700,9 @@ def compare(name: str, first: str, second: str) -> None:
     pairs = zip(*errors.values(), strict=True)
     gains["all"] = track_gain(*(xr.concat(each, "points") for each in pairs))
     told = json.dumps({"git_commit": commit(), **gains}, indent=1)
-    (MAPS / name / second / f"gain_over_{first}.json").write_text(told + "\n")
+    each, run = both[1]
+    before = first.replace("/", "_")
+    (MAPS / each / run / f"gain_over_{before}.json").write_text(told + "\n")
     logger.info(f"all: {gains['all']}")
 
 

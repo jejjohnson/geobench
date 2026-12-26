@@ -37,6 +37,17 @@ classes:
   quiet: {run: quiet}
 
 runs:
+  one:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.13372, days: 36.745, north: 102.12, east: 99.168}
+      - {std: 0.097472, days: 6.6386, north: 57.122, east: 58.905}
+      - {std: 0.073008, days: 147.57, north: 2088.7, east: 2329.4}
+    drift: [[0.11746, -3.0446], [0.14298, 1.0173], [-0.23154, 0.1048]]
+    noise: 0.027536
+    reach: 15.0
+    curved: true
   quiet:
     level: {sla_unfiltered: 1}
     average: 5
@@ -65,10 +76,29 @@ runs:
     average: 5
     around: strong
     pad: 10
-    wide: {lon: [289.0, 313.0, 0.2], lat: [25.0, 45.0, 0.2], topography: data/raw/tracks_2020/natl/mdt.nc}
+    # both from `map_altimeters.py coast natl_2020 data/processed/natl_2020_mdt.nc data/processed/natl_2020_land.nc`
+    land: data/processed/natl_2020_land.nc
+    wide: {lon: [289.0, 313.0, 0.2], lat: [25.0, 45.0, 0.2], topography: data/processed/natl_2020_mdt.nc}
     scales:
       - {std: 0.22562, days: 28.499, north: 97.948, east: 92.567}
       - {std: 0.12303, days: 7.0874, north: 54.342, east: 54.299}
     noise: 0.033996
     repeats: 1
     flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+  packets:
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.012675, days: 2.1794}
+      - {km: 114.4, std: 0.043528, days: 3.408}
+      - {km: 163.6, std: 0.03996, days: 9.4169}
+      - {km: 233.9, std: 0.080561, days: 11.797}
+      - {km: 334.5, std: 0.11955, days: 23.396}
+      - {km: 478.4, std: 0.12022, days: 39.59}
+      - {km: 684.1, std: 0.032487, days: 9.0252}
+      - {km: 978.3, std: 1.2097, days: 429.31}
+    noise: 0.013371
+    reach: 15.0
+    curved: true
+    amplitude: data/raw/tracks_2020/natl/std.nc
