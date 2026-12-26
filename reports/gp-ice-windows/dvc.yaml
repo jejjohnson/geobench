@@ -1,0 +1,61 @@
+# The figures of the page on local GPs: `pixi run dvc repro reports/gp-ice-windows/dvc.yaml`
+# `arctic` and `hide` run four processes with one thread each; `hide` takes most of the time
+stages:
+  patch:
+    cmd: env OPENBLAS_NUM_THREADS=4 python patch.py
+    deps:
+      - data/nine_days.npz
+      - model.py
+      - patch.py
+    outs:
+      - fits/patch.json
+      - fits/patch.npz
+  arctic:
+    cmd: env OPENBLAS_NUM_THREADS=1 python arctic.py
+    deps:
+      - arctic.py
+      - data/nine_days.npz
+      - model.py
+    outs:
+      - fits/arctic.json
+      - fits/arctic.npz
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/satellites.npz
+      - hide.py
+      - model.py
+    outs:
+      - fits/hidden.npz
+  score:
+    cmd: python score.py
+    deps:
+      - data/satellites.npz
+      - fits/hidden.npz
+      - hide.py
+      - model.py
+      - score.py
+    outs:
+      - fits/scores.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ship-lane/lane.js
+      - ../gp-stopping-early/stopping.js
+      - arctic.py
+      - data/nine_days.npz
+      - draw.py
+      - fits/arctic.npz
+      - fits/patch.json
+      - fits/patch.npz
+      - fits/scores.json
+      - hide.py
+      - model.py
+      - score.py
+      - windows.js
+    outs:
+      - html

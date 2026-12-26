@@ -1,0 +1,175 @@
+schema: '2.0'
+stages:
+  patch:
+    cmd: env OPENBLAS_NUM_THREADS=4 python patch.py
+    deps:
+    - path: data/nine_days.npz
+      hash: md5
+      md5: fc7c0ef0516d92647d3bf6674750f270
+      size: 1209581
+    - path: model.py
+      hash: md5
+      md5: 5bd7bcfd12e6919e6844f4ee095663da
+      size: 5550
+    - path: patch.py
+      hash: md5
+      md5: 3bcd4a3bd4cd0578ebdf68218b0f8df3
+      size: 6929
+    outs:
+    - path: fits/patch.json
+      hash: md5
+      md5: 5248d8323a03acfd38ec4a520b559bf5
+      size: 1536
+    - path: fits/patch.npz
+      hash: md5
+      md5: ab78ba02fb1c962554c26d475f13d6b0
+      size: 186908
+  arctic:
+    cmd: env OPENBLAS_NUM_THREADS=1 python arctic.py
+    deps:
+    - path: arctic.py
+      hash: md5
+      md5: a60c13c51fe5bc08b07de788b3ba1b3a
+      size: 3639
+    - path: data/nine_days.npz
+      hash: md5
+      md5: fc7c0ef0516d92647d3bf6674750f270
+      size: 1209581
+    - path: model.py
+      hash: md5
+      md5: 5bd7bcfd12e6919e6844f4ee095663da
+      size: 5550
+    outs:
+    - path: fits/arctic.json
+      hash: md5
+      md5: 446f56af0f3767c4f27e258e155cca26
+      size: 853
+    - path: fits/arctic.npz
+      hash: md5
+      md5: 4500fca0c6ac3e708bd7a20b6a01ab23
+      size: 308161
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: data/satellites.npz
+      hash: md5
+      md5: 018d1612461fce01e668a4695a07bdd8
+      size: 4093764
+    - path: hide.py
+      hash: md5
+      md5: 1316b6fd49e962e14ca9ce2436095ade
+      size: 8378
+    - path: model.py
+      hash: md5
+      md5: 5bd7bcfd12e6919e6844f4ee095663da
+      size: 5550
+    outs:
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 691395a4a699ba7b078a24cce0f2d60e
+      size: 8857134
+  score:
+    cmd: python score.py
+    deps:
+    - path: data/satellites.npz
+      hash: md5
+      md5: 018d1612461fce01e668a4695a07bdd8
+      size: 4093764
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 691395a4a699ba7b078a24cce0f2d60e
+      size: 8857134
+    - path: hide.py
+      hash: md5
+      md5: 1316b6fd49e962e14ca9ce2436095ade
+      size: 8378
+    - path: model.py
+      hash: md5
+      md5: 5bd7bcfd12e6919e6844f4ee095663da
+      size: 5550
+    - path: score.py
+      hash: md5
+      md5: ede19a542e9363c86d00b286979025ad
+      size: 6399
+    outs:
+    - path: fits/scores.json
+      hash: md5
+      md5: ae67f283227d033f99f04a6a57ee182e
+      size: 9063
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ship-lane/lane.js
+      hash: md5
+      md5: 873a0d93d0d382d72ec2b64a233bda15
+      size: 23844
+    - path: ../gp-stopping-early/stopping.js
+      hash: md5
+      md5: 06519c7b078dc6652e569077323e0fe8
+      size: 17592
+    - path: arctic.py
+      hash: md5
+      md5: a60c13c51fe5bc08b07de788b3ba1b3a
+      size: 3639
+    - path: data/nine_days.npz
+      hash: md5
+      md5: fc7c0ef0516d92647d3bf6674750f270
+      size: 1209581
+    - path: draw.py
+      hash: md5
+      md5: 17bcd4ea93cec9086beaf6d56916bc47
+      size: 6008
+    - path: fits/arctic.npz
+      hash: md5
+      md5: 4500fca0c6ac3e708bd7a20b6a01ab23
+      size: 308161
+    - path: fits/patch.json
+      hash: md5
+      md5: 5248d8323a03acfd38ec4a520b559bf5
+      size: 1536
+    - path: fits/patch.npz
+      hash: md5
+      md5: ab78ba02fb1c962554c26d475f13d6b0
+      size: 186908
+    - path: fits/scores.json
+      hash: md5
+      md5: ae67f283227d033f99f04a6a57ee182e
+      size: 9063
+    - path: hide.py
+      hash: md5
+      md5: 1316b6fd49e962e14ca9ce2436095ade
+      size: 8378
+    - path: model.py
+      hash: md5
+      md5: 5bd7bcfd12e6919e6844f4ee095663da
+      size: 5550
+    - path: score.py
+      hash: md5
+      md5: ede19a542e9363c86d00b286979025ad
+      size: 6399
+    - path: windows.js
+      hash: md5
+      md5: d2b8defd9e9884032225ffecab4dfd82
+      size: 19428
+    outs:
+    - path: html
+      hash: md5
+      md5: 0ccea6893c0f85ceac056449477a357f.dir
+      size: 4932490
+      nfiles: 9
