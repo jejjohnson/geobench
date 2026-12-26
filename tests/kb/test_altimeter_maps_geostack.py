@@ -263,10 +263,11 @@ def test_the_coast_of_an_experiment(script, tmp_path, monkeypatch):
     monkeypatch.setattr(script, "experiment", lambda _: settings)
     script.coast("test", "mean.nc", "land.nc")
     np.testing.assert_allclose(xr.load_dataarray(tmp_path / "mean.nc"), 0.1)
-    land = script._land({"land": "land.nc"}, {})
+    settings["land"] = "land.nc"
+    land = script._land(settings, {})
     assert land.sel(lat=31.0).values.tolist() == [False, False, False, True, True]
     # a run may leave the land out
-    assert script._land({"land": "land.nc"}, {"land": None}) is None
+    assert script._land(settings, {"land": None}) is None
 
 
 def test_a_map_without_land_is_scored_up_to_the_shore(script):
