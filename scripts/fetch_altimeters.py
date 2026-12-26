@@ -32,7 +32,8 @@ import xarray as xr
 import yaml
 from loguru import logger
 
-from geobench.worlds.observers.altimeters import in_box
+from geobench.core.download import download
+from geobench.worlds.observers.altimeters import published_level, track_in_box
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -62,12 +63,9 @@ def tracks(mission: str, year: int = 2016) -> None:
         )
         for path in sorted(Path(raw).glob("*.nc")):
             with xr.open_dataset(path) as day:
-                inside = _inside(
-                    day["longitude"].values,
-                    day["latitude"].values,
-                    {"lon": [285, 315], "lat": [23, 53]},
+                parts.append(
+                    track_in_box(day, {"lon": [285, 315], "lat": [23, 53]}).load()
                 )
-                parts.append(day.isel(time=np.flatnonzero(inside)).load())
     folder = DATA / "raw" / f"tracks_{year}"
     folder.mkdir(parents=True, exist_ok=True)
     whole = xr.concat(parts, "time").sortby("time")
@@ -111,11 +109,6 @@ def _settings(name: str) -> dict[str, Any]:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
-def _inside(lon: np.ndarray, lat: np.ndarray, box: dict[str, Any]) -> np.ndarray:
-    west = box["lon"][0]
-    return in_box((lon - west) % 360 + west, lat, box)
-
-
 @app.command
 def passes(name: str, *missions: str) -> None:
     """The sea level along the tracks of satellites, over the months of an experiment.
@@ -141,10 +134,7 @@ def passes(name: str, *missions: str) -> None:
             )
             for path in sorted(Path(raw).glob("*.nc")):
                 with xr.open_dataset(path) as day:
-                    inside = _inside(
-                        day["longitude"].values, day["latitude"].values, source["box"]
-                    )
-                    parts.append(day.isel(time=np.flatnonzero(inside)).load())
+                    parts.append(track_in_box(day, source["box"]).load())
         folder = DATA / "raw" / settings["record"]
         folder.mkdir(parents=True, exist_ok=True)
         whole = xr.concat(parts, "time").sortby("time")
@@ -195,16 +185,10 @@ def challenge(name: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
 
     def points_inside(day: xr.Dataset) -> xr.Dataset:
-        lon, lat = day["longitude"].values, day["latitude"].values
-        inside = np.flatnonzero(_inside(lon, lat, source["box"]))
-        return day[source["variables"]].isel(time=inside)
+        return track_in_box(day[source["variables"]], source["box"])
 
     def cells_inside(day: xr.Dataset) -> xr.Dataset:
-        places = {"longitude": "lon", "latitude": "lat"}
-        day = day.rename(places)[["adt", "sla"]].rename(adt="ssh")
-        day = day.assign_coords(lon=day["lon"] % 360).sortby("lon")
-        ends = {axis: slice(*source["box"][axis]) for axis in ("lon", "lat")}
-        return day.sel(ends).astype("float32")
+        return published_level(day, source["box"])
 
     wanted = {
         settings["passes"].format(mission=mission): (where, points_inside)
@@ -227,8 +211,6 @@ def _daily_files(
     server: dict[str, str], where: str, first: np.datetime64, last: np.datetime64
 ) -> list[str]:
     """The addresses of the daily files in a folder, over some days."""
-    from fetch_record import download
-
     years = range(first.item().year, last.item().year + 1)
     folders = dict.fromkeys(where.format(year=year) for year in years)
     found = {}
@@ -246,7 +228,6 @@ def _joined(
     addresses: list[str], cut: Callable[[xr.Dataset], xr.Dataset]
 ) -> xr.Dataset:
     """What is kept of each file, one after the other in time."""
-    from fetch_record import download
 
     def kept(address: str) -> xr.Dataset:
         with tempfile.NamedTemporaryFile(suffix=".nc") as file:

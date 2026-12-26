@@ -11,9 +11,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -21,6 +18,7 @@ import cyclopts
 import yaml
 from loguru import logger
 
+from geobench.core.download import download
 from geobench.worlds.observers.drifters import kept_fixes
 from geobench.worlds.observers.indices import kept_years
 from geobench.worlds.observers.plumes import kept_sheet
@@ -32,22 +30,6 @@ RECORDS = REPOSITORY / "configs" / "records"
 RAW = REPOSITORY / "data" / "raw"
 
 app = cyclopts.App(help="Download a real record and check it against its config.")
-
-
-def download(url: str, tries: int = 4) -> bytes:
-    """What an address answers, asked again when its server is busy."""
-    for left in reversed(range(tries)):
-        try:
-            with urllib.request.urlopen(url, timeout=300) as answer:
-                return answer.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-            # a server that cuts out what is asked is busy now and then (5xx, or
-            # silence); an address that is wrong (4xx) stays wrong
-            wrong = isinstance(error, urllib.error.HTTPError) and error.code < 500
-            if wrong or not left:
-                raise
-            time.sleep(5.0)
-    raise AssertionError("unreachable: the last try returns or raises")
 
 
 def _kept(content: bytes, keep: dict) -> bytes:
