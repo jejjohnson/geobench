@@ -63,8 +63,16 @@ def layout_over(
     **shape: Any,
 ) -> PacketLayout:
     """The layout that covers a box of `lon` and `lat` [degrees] over some days."""
-    corners = plane.places(np.asarray(box["lon"]), np.asarray(box["lat"]))
-    low, high = (tuple(map(float, corner)) for corner in corners)
+    # along the edges, which a curved plane bends
+    lon, lat = (np.linspace(box[k][0], box[k][-1], 33) for k in ("lon", "lat"))
+    ends = [np.full_like(lon, end) for end in (*lon[[0, -1]], *lat[[0, -1]])]
+    edge = plane.places(
+        np.concatenate([ends[0], ends[1], lon, lon]),
+        np.concatenate([lat, lat, ends[2], ends[3]]),
+    )
+    low, high = (
+        tuple(map(float, corner)) for corner in (edge.min(axis=0), edge.max(axis=0))
+    )
     return PacketLayout((low, high), days, **shape)
 
 

@@ -43,22 +43,43 @@ class Plane:
     """Days and kilometres (t, y, x) around the middle of a box.
 
     `flat_map` from (lat₀, lon₀): lengths east are right at lat₀, and 7 % off at 5° from
-    it at 38° N.
+    it at 38° N. A `curved` plane is for a wider box: distances from its middle are
+    right, and those between other places are 0.5 % off within 1,200 km of it.
     """
 
     start: np.datetime64
     lon: float
     lat: float
+    curved: bool = False
 
     def places(
         self, lon: Float[np.ndarray, " n"], lat: Float[np.ndarray, " n"]
     ) -> Float[np.ndarray, "n 2"]:
         """The (y, x) of some places [km]."""
+        if self.curved:
+            return _equidistant(lon - self.lon, lat, self.lat)
         return flat_map(lat - self.lat, lon - self.lon, self.lat)[:, ::-1]
 
     def days(self, time: np.ndarray) -> Float[np.ndarray, "*n"]:
         """The days since the start."""
         return (time - self.start) / np.timedelta64(1, "D")
+
+
+def _equidistant(
+    east: Float[np.ndarray, " n"], lat: Float[np.ndarray, " n"], middle: float
+) -> Float[np.ndarray, "n 2"]:
+    """(y, x) = R c (sin θ, cos θ), with the angle c to the middle and its direction θ.
+
+    It is the azimuthal equidistant projection of the sphere [km].
+    """
+    turn, up, up0 = np.radians(east), np.radians(lat), np.radians(middle)
+    x = np.cos(up) * np.sin(turn)
+    y = np.cos(up0) * np.sin(up) - np.sin(up0) * np.cos(up) * np.cos(turn)
+    z = np.sin(up0) * np.sin(up) + np.cos(up0) * np.cos(up) * np.cos(turn)
+    far = np.hypot(x, y)
+    # c / sin c, one in the middle
+    stretch = np.divide(np.arctan2(far, z), far, out=np.ones_like(far), where=far > 0)
+    return 6371.0 * stretch[:, None] * np.column_stack([y, x])
 
 
 def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
@@ -84,11 +105,37 @@ def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
         cell = (point[1:] - origin) / step
         return map_coordinates(values, list(cell), order=1, mode="nearest")
 
-    corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
-    values = jnp.asarray(field.transpose("lat", "lon").values, float)
+    if plane.curved:
+        # evenly spaced cells of a plane of its own, 25 km apart
+        field = _on_plane(field, plane)
+        corners = np.column_stack([field["y"].values[:2], field["x"].values[:2]])
+    else:
+        corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
+    if not plane.curved:
+        field = field.transpose("lat", "lon")
+    values = jnp.asarray(field.values, float)
     return Partial(
         read, values, jnp.asarray(corners[0]), jnp.asarray(corners[1] - corners[0])
     )
+
+
+def _on_plane(field: xr.DataArray, plane: Plane, step: float = 25.0) -> xr.DataArray:
+    from scipy.interpolate import griddata
+
+    lat, lon = (field[name].values for name in ("lat", "lon"))
+    east, north = np.meshgrid(lon, lat)
+    places = plane.places(east.ravel(), north.ravel())
+    y, x = (
+        np.arange(low, high + step, step)
+        for low, high in zip(places.min(axis=0), places.max(axis=0), strict=True)
+    )
+    at = tuple(np.meshgrid(y, x, indexing="ij"))
+    linear, nearest = (
+        griddata(places, field.values.ravel(), at, kind)
+        for kind in ("linear", "nearest")
+    )
+    values = np.where(np.isfinite(linear), linear, nearest)
+    return xr.DataArray(values, {"y": y, "x": x}, ("y", "x"))
 
 
 def sea_level_covariance(
@@ -132,6 +179,72 @@ def scale_table(scales: Sequence[Mapping[str, float]]) -> Float[Array, "scale 4"
     import jax.numpy as jnp
 
     return jnp.array([[float(each[name]) for name in SCALE] for each in scales])
+
+
+def wave_covariance(waves: Mapping[str, Any], plane: Plane) -> kl.AbstractKernel:
+    """The covariance of the long waves along the equator, on points (t, y, x).
+
+    Args:
+        waves: `speed` of the first baroclinic wave [m/s], and `std` [m], `length` [km]
+            and `lifetime` [days] with a value for the Kelvin wave and each Rossby wave
+            after it.
+        plane: The coordinates of the points, which say where the equator is.
+    """
+    from sesmax_param import equatorial_wave_covariance
+
+    return equatorial_wave_covariance(
+        wave_speed=waves["speed"] * 86.4,  # km/day
+        equator=float(plane.places(np.array([plane.lon]), np.zeros(1))[0, 0]),
+        std=waves["std"],
+        length=waves["length"],
+        lifetime=waves["lifetime"],
+    )
+
+
+@dataclasses.dataclass(frozen=True)
+class Blend:
+    """Two covariances, for quiet water and for strong currents, that share the ocean.
+
+    The share of the strong one rises from 0 to 1 with the variance of the sea level.
+
+    Args:
+        variance: That of the anomaly over the years, on `(lat, lon)` [m²].
+        start: Where the share begins to rise [m²].
+        end: From where on it is one [m²].
+        quiet: `scales`, and `drift` if they have one, of the first.
+        strong: The same of the second.
+    """
+
+    variance: xr.DataArray
+    start: float
+    end: float
+    quiet: Mapping[str, Any]
+    strong: Mapping[str, Any]
+
+    def share(self) -> xr.DataArray:
+        """sin²(π r/2) of the strong covariance, r = ln(v/start) / ln(end/start)."""
+        rise = np.log(self.variance / self.start) / np.log(self.end / self.start)
+        return np.sin(0.5 * np.pi * rise.clip(0.0, 1.0)) ** 2
+
+    def kernel(self, plane: Plane) -> kl.AbstractKernel:
+        """`blended_covariance` of the two."""
+        import jax.numpy as jnp
+        from jax.tree_util import Partial
+        from sesmax_param import blended_covariance
+
+        def both(share: Partial, point: Array) -> Array:
+            strong = share(point)
+            return jnp.stack([1.0 - strong, strong])
+
+        kernels = {
+            name: sea_level_covariance(
+                scale_table(part["scales"]),
+                None if part.get("drift") is None else jnp.array(part["drift"], float),
+            )
+            for name, part in (("quiet", self.quiet), ("strong", self.strong))
+        }
+        share = amplitude_map(self.share(), plane)
+        return blended_covariance(kernels, Partial(both, share))
 
 
 def as_observations(passes: xr.Dataset, plane: Plane, std: float) -> PointObservations:
@@ -209,6 +322,9 @@ class OptimalInterpolation(Operator):
         part: Which scales the maps show, by their place in `scales`. The solve has them
             all, so a part is what the points say of it beside the rest. `None` is all.
         land: True on land, on `(lat, lon)`. Its cells have no value and take no time.
+        waves: Long waves along the equator to add, as in `wave_covariance`.
+        blend: Two covariances that share the ocean, instead of `scales`.
+        curved: Whether distances are those of a `curved` plane, for a wide box.
     """
 
     def __init__(
@@ -225,6 +341,9 @@ class OptimalInterpolation(Operator):
         group: int = 1,
         part: Sequence[int] | None = None,
         land: xr.DataArray | None = None,
+        waves: Mapping[str, Any] | None = None,
+        blend: Blend | None = None,
+        curved: bool = False,
     ) -> None:
         self.scales = [dict(each) for each in scales]
         self.noise, self.reach = noise, reach
@@ -232,23 +351,29 @@ class OptimalInterpolation(Operator):
         self.drift = drift
         self.amplitude = amplitude
         self.group, self.part, self.land = group, part, land
+        self.waves, self.blend, self.curved = waves, blend, curved
 
     def plane(self) -> Plane:
         """The coordinates of the solve, around the middle of the grid."""
         start = np.datetime64(self.days[0], "ns")
         lon, lat = (0.5 * (axis[0] + axis[1]) for axis in (self.lon, self.lat))
-        return Plane(start, lon, lat)
+        return Plane(start, lon, lat, self.curved)
 
     def kernel(self) -> kl.AbstractKernel:
         """The covariance."""
         import jax.numpy as jnp
 
+        if self.blend is not None:
+            return self.blend.kernel(self.plane())
         level = self.amplitude
-        return sea_level_covariance(
+        total = sea_level_covariance(
             scale_table(self.scales),
             None if self.drift is None else jnp.asarray(self.drift, float),
             None if level is None else amplitude_map(level, self.plane()),
         )
+        if self.waves is None:
+            return total
+        return total + wave_covariance(self.waves, self.plane())
 
     def part_kernel(self) -> kl.AbstractKernel:
         """The covariance of the scales in `part`."""
@@ -293,7 +418,8 @@ class OptimalInterpolation(Operator):
     @property
     def is_product(self) -> bool:
         """Whether each scale is a product of Gaussians in t, y and x."""
-        return self.drift is None and self.amplitude is None
+        others = (self.drift, self.amplitude, self.waves, self.blend)
+        return not self.curved and all(each is None for each in others)
 
     def _on_axes(
         self,
@@ -340,7 +466,17 @@ class OptimalInterpolation(Operator):
 
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by, the amplitude by its values."""
-        level, land = self.amplitude, self.land
+        level, land, blend = self.amplitude, self.land, self.blend
+        more = {}
+        # only where they are used, so that the maps of before keep their names
+        if self.waves is not None:
+            more["waves"] = dict(self.waves)
+        if blend is not None:
+            more["blend"] = dataclasses.asdict(blend) | {
+                "variance": blend.variance.values.tolist()
+            }
+        if self.curved:
+            more["curved"] = True
         return {
             "scales": self.scales,
             "noise": self.noise,
@@ -353,6 +489,7 @@ class OptimalInterpolation(Operator):
             "part": self.part,
             "amplitude": None if level is None else level.values.tolist(),
             "land": None if land is None else land.values.tolist(),
+            **more,
         }
 
 
@@ -366,6 +503,7 @@ def fit_scales(
     drift: Sequence[Sequence[float]] | None = None,
     drift_spread: float = 5.0,
     amplitude: Partial | None = None,
+    waves: Mapping[str, Any] | None = None,
     max_steps: int,
 ) -> tuple[list[dict[str, float]], list[list[float]] | None, float, CovarianceFit]:
     """The scales, drifts and noise under which the passes of some windows are likely.
@@ -383,10 +521,13 @@ def fit_scales(
         drift: The drifts to start from [km/day]; `None` fits none.
         drift_spread: The standard deviation of the prior of a drift [km/day].
         amplitude: a(s), which is not fitted.
+        waves: Long waves along the equator to start from, as in `wave_covariance`. The
+            logarithm of each of their settings has a spread of 0.7.
         max_steps: The most steps of the minimiser.
 
     Returns:
-        The scales, the drifts, the noise, and sesmax's record of the fit.
+        The scales, the drifts, the noise, and sesmax's record of the fit, whose
+        `scales["log_waves"]` are the logarithms of the settings of the waves.
     """
     import jax
     import jax.numpy as jnp
@@ -396,16 +537,28 @@ def fit_scales(
     widths = np.broadcast_to(spread, len(scales))[:, None]
     if drift is not None:
         start["drift"] = jnp.asarray(drift, float)
+    if waves is not None:
+        start["log_waves"] = {
+            name: jnp.log(jnp.asarray(value, float)) for name, value in waves.items()
+        }
 
     def kernel_of(unknowns: dict[str, Array]) -> kl.AbstractKernel:
         moved = unknowns.get("drift")
-        return sea_level_covariance(jnp.exp(unknowns["log_scales"]), moved, amplitude)
+        total = sea_level_covariance(jnp.exp(unknowns["log_scales"]), moved, amplitude)
+        if waves is None:
+            return total
+        return total + wave_covariance(
+            jax.tree.map(jnp.exp, unknowns["log_waves"]), plane
+        )
 
     def log_prior(unknowns: dict[str, Array]) -> Float[Array, ""]:
         away = jax.tree.map(jnp.subtract, unknowns, start)
         total = -0.5 * jnp.sum((away["log_scales"] / widths) ** 2)
         if drift is not None:
             total = total - 0.5 * jnp.sum((away["drift"] / drift_spread) ** 2)
+        if waves is not None:
+            each = jax.tree.leaves(away["log_waves"])
+            total = total - 0.5 * sum(jnp.sum((one / 0.7) ** 2) for one in each)
         return total
 
     fit = fit_covariance(

@@ -1,0 +1,63 @@
+# The equatorial Pacific in 2020, 200 to 250° E, for the second gate of
+# https://github.com/jejjohnson/sesmax/issues/563: do equatorial waves in the covariance
+# help? Fitted by the evidence on February and August 2020 of the satellites that make the
+# maps; CryoSat-2 judges, and no fit saw it.
+
+record: tracks_2020/equator
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+           "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [196.0, 254.0], lat: [-10.0, 10.0]}
+box: {lon: [198.0, 252.0], lat: [-9.0, 9.0]}
+grid: {lon: [200.0, 250.0, 0.5], lat: [-7.0, 7.0, 0.25]}
+group: 5
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  box: {lon: [200.5, 249.5], lat: [-6.75, 6.75]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+
+fit:
+  windows:
+    - ["2020-02-01", "2020-02-28"]
+    - ["2020-08-01", "2020-08-28"]
+  every: 5
+  spread: 0.7
+  drift_spread: 15.0
+  packet_spread: 1.0
+  max_steps: 100
+
+runs: {}
+
+starts:
+  still: &still
+    level: {sla_unfiltered: 1}
+    average: 10
+    scales: &scales
+      - {std: 0.025, days: 4.1, north: 190.0, east: 190.0}
+      - {std: 0.0165, days: 1.0, north: 38.0, east: 38.0}
+      - {std: 0.062, days: 60.0, north: 526.0, east: 1000.0}
+    noise: 0.0112
+    reach: 15.0
+  drift:
+    <<: *still
+    drift: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+  # the Kelvin wave and the first two Rossby waves beside the drifting scales
+  waves:
+    <<: *still
+    drift: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+    waves: {speed: 2.6, std: [0.03, 0.03, 0.02], length: [1000.0, 700.0, 700.0], lifetime: [30.0, 40.0, 40.0]}

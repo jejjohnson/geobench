@@ -299,7 +299,10 @@ def method_of(
     It is a 4D-Var if the run has `physics`, DYMOST if it has `flow`, BFN-QG if it has
     `nudging`, wave packets if it has `packets`, and Gaussian scales otherwise.
     """
-    from geobench.kb.backends.geostack.altimeter_maps import OptimalInterpolation
+    from geobench.kb.backends.geostack.altimeter_maps import (
+        Blend,
+        OptimalInterpolation,
+    )
     from geobench.kb.backends.geostack.packet_maps import PacketInterpolation
 
     if "broad" in run:
@@ -321,10 +324,17 @@ def method_of(
         "lon": settings["grid"]["lon"],
         "lat": settings["grid"]["lat"],
         "land": _land(settings, run) if shown else None,
+        "curved": run.get("curved", False),
     }
     if "packets" not in run:
+        blend = None
+        if "blend" in run:
+            variance = _field(run["blend"]["variance"], settings["box"]["lon"])
+            blend = Blend(**{**run["blend"], "variance": variance})
         return OptimalInterpolation(
-            scales=run["scales"],
+            waves=run.get("waves"),
+            blend=blend,
+            scales=run.get("scales", ()),
             drift=run.get("drift"),
             part=run.get("part"),
             **shared,
@@ -1120,7 +1130,9 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
     from geobench.kb.backends.geostack.packet_maps import fit_packets
 
     settings = experiment(name)
-    first, options = settings["starts"][start], settings["fit"]
+    first, options = dict(settings["starts"][start]), settings["fit"]
+    if "fitted_in" in first:
+        settings = {**settings, "box": first.pop("fitted_in")}
     windows = [
         passes_of(settings, first, tuple(days)).isel(
             points=slice(None, None, options["every"])
@@ -1158,10 +1170,16 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
             spread=first.get("spread", options["spread"]),
             drift=first.get("drift"),
             drift_spread=options["drift_spread"],
+            waves=first.get("waves"),
             **shared,
         )
         fitted = {**first, "scales": scales, "noise": noise}
         fitted.pop("spread", None)
+        if "waves" in first:
+            fitted["waves"] = {
+                key: np.exp(np.asarray(value)).tolist()
+                for key, value in found.scales["log_waves"].items()
+            }
         if drift is not None:
             fitted["drift"] = drift
     points = [window.sizes["points"] for window in windows]
@@ -1387,6 +1405,62 @@ def _by_regime(settings: dict[str, Any], folder: Path) -> dict[str, float]:
 
 
 @app.command
+def seams(name: str, run: str) -> None:
+    """Whether the maps of a run in patches show where the patches meet.
+
+    It writes `seam_scores` of xrops over all periods to ``seams.json`` beside the maps:
+    the root mean square of the difference between neighbours, the error on the
+    satellite left out in the strips and inside, and by how much the first is larger.
+
+    Args:
+        name: The experiment.
+        run: One of its runs, or ``classes``.
+
+    Raises:
+        ValueError: If the experiment has no patches.
+    """
+    from xrops.metrics import seam_scores
+
+    from geobench.kb.backends.geostack.published_maps import on_track
+
+    settings, folder = experiment(name), MAPS / name / run
+    plan = patch_plan(settings, run)
+    if plan is None:
+        raise ValueError(f"{name} is not mapped in patches")
+    level = scored_level(settings, _all_maps(settings, run, folder))
+    parts, sampled, tracks = [], [], []
+    for period, days in periods(settings).items():
+        here = level.sel(time=slice(*days))
+        stored = (
+            (
+                cells,
+                xr.load_dataarray(folder / "patches" / period / f"{patch}.nc").values,
+            )
+            for patch, cells in plan.boxes.items()
+        )
+        parts.append(
+            here.copy(data=plan.grid.variance(stored, days=here.sizes["time"]))
+        )
+        tracks.append(left_out(settings, days))
+        sampled.append(on_track(here, tracks[-1]))
+    track = xr.concat(tracks, "points")
+    found = seam_scores(
+        xr.concat(parts, "time"), xr.concat(sampled, "points"), track["ssh"]
+    )
+    told = {
+        "neighbour_rms": float(found["neighbour_rms"]),
+        "excess": float(found["excess"]),
+        **{
+            f"rmse_{part}": float(found["rmse"].sel(part=part))
+            for part in ("strip", "inside")
+        },
+    }
+    told = {"git_commit": commit(), **told}
+    (folder / "seams.json").write_text(json.dumps(told, indent=1) + "\n")
+    logger.info(f"{name}/{run}: {told}")
+
+
+@app.command
 def shrink(name: str, run: str, *, store: bool = False) -> None:
     """Fit how much of the maps to keep in each class, on a satellite left out.
 
@@ -1409,11 +1483,9 @@ def shrink(name: str, run: str, *, store: bool = False) -> None:
 
     settings, folder = experiment(name), MAPS / name / run
     fit = settings["fallback"]["fit"]
-    refuse_judge(
-        fit["mission"],
-        judge=settings["score"]["mission"],
-        mapped=itertools.chain.from_iterable(_missions(settings, run)),
-    )
+    mapped = list(itertools.chain.from_iterable(_missions(settings, run)))
+    for judge in _names(settings["score"]["mission"]):
+        refuse_judge(fit["mission"], judge=judge, mapped=mapped)
     # the factors of today do not matter, since the fit goes back to before them
     made = _all_maps(settings, run, folder, besides=("shrink",))
     maps = made["mapped"] * made["kept"] if "mapped" in made else made["sla"]
@@ -1561,7 +1633,10 @@ def with_values(run: dict[str, Any], values: dict[str, Any]) -> dict[str, Any]:
 
 @app.command
 def compare(name: str, first: str, second: str) -> None:
-    """How much better the second run is than the first, day by day on the same points.
+    """How much better the second run is than the first, on the same points.
+
+    It logs the gain in μ over the days of each period, and writes the `track_gain` of
+    all of them, and of each, to ``gain_over_<first>.json`` in the folder of the second.
 
     Args:
         name: The experiment.
@@ -1571,7 +1646,10 @@ def compare(name: str, first: str, second: str) -> None:
     Raises:
         ValueError: If the two were made for different tasks.
     """
-    from geobench.kb.backends.geostack.published_maps import along_track_report
+    from geobench.kb.backends.geostack.published_maps import (
+        along_track_report,
+        track_gain,
+    )
 
     settings = experiment(name)
     tasks = [task_of_maps(settings, run, MAPS / name / run) for run in (first, second)]
@@ -1584,6 +1662,7 @@ def compare(name: str, first: str, second: str) -> None:
         to_the_shore(scored_level(settings, read_maps(MAPS / name / run)))
         for run in (first, second)
     ]
+    errors = {}
     for period, days in periods(settings).items():
         track = left_out(settings, days)
         before, after = (
@@ -1599,19 +1678,37 @@ def compare(name: str, first: str, second: str) -> None:
             f"{period}: {second} − {first} = {gain.mean():+.4f} ± {error:.4f} in μ, "
             f"better on {np.mean(gain > 0):.0%} of {gain.size} days"
         )
+        errors[period] = [each["sampled"] - each["seen"] for each in (before, after)]
+    gains = {period: track_gain(*pair) for period, pair in errors.items()}
+    pairs = zip(*errors.values(), strict=True)
+    gains["all"] = track_gain(*(xr.concat(each, "points") for each in pairs))
+    told = json.dumps({"git_commit": commit(), **gains}, indent=1)
+    (MAPS / name / second / f"gain_over_{first}.json").write_text(told + "\n")
+    logger.info(f"all: {gains['all']}")
+
+
+def _names(mission: str | list[str]) -> list[str]:
+    """The names of a satellite, which has another one in each orbit."""
+    return [mission] if isinstance(mission, str) else mission
 
 
 def left_out(settings: dict[str, Any], days: Any = None) -> xr.Dataset:
     """The points that score the maps, as ``ssh`` over ``points``."""
     scored = settings["score"]
-    path = RAW / settings["record"] / settings["passes"].format(**scored)
+    folder = RAW / settings["record"]
     days = settings["days"] if days is None else [str(day) for day in days]
-    seen = read_passes(
-        path,
-        scored["level"],
-        box=scored["box"],
-        days=days,
-        without=settings.get("without", ()),
+    seen = xr.concat(
+        [
+            read_passes(
+                folder / settings["passes"].format(mission=mission),
+                scored["level"],
+                box=scored["box"],
+                days=days,
+                without=settings.get("without", ()),
+            )
+            for mission in _names(scored["mission"])
+        ],
+        "points",
     )
     skipped = np.array(scored.get("skip", []), "datetime64[D]")
     kept = ~np.isin(seen["time"].values.astype("datetime64[D]"), skipped)

@@ -4,6 +4,7 @@ of the script over a made-up sea. They need the `mapping` environment."""
 from __future__ import annotations
 
 import copy
+import json
 from itertools import groupby
 from pathlib import Path
 
@@ -198,6 +199,11 @@ def test_the_patches_of_one_smooth_field_give_it_back_across_the_date_line():
     field = np.sin(grid.lat)[:, None] + np.cos(grid.lon)
     parts = [(b, field[b["lat"]][:, b["lon"]][None]) for b in boxes.values()]
     np.testing.assert_allclose(grid.join(parts, days=1)[0], field, atol=1e-12)
+    # patches that agree have no variance, and a cell of one patch has none to tell
+    spread = grid.variance(parts, days=1)[0]
+    assert np.isnan(spread).any() and np.nanmax(spread) < 1e-20
+    off = [(b, data + 0.1 * (i == 0)) for i, (b, data) in enumerate(parts)]
+    assert np.nanmax(grid.variance(off, days=1)) == pytest.approx(0.1**2 / 2)
     # and the shares of the classes add up, without a step from one to the next
     classes = {n: "warm" if b.centre[0] < 10.0 else "cold" for n, b in boxes.items()}
     shares = grid.shares(classes)
@@ -445,6 +451,35 @@ def test_the_example_of_the_docs_runs(ocean, monkeypatch):
     np.testing.assert_allclose(
         made["sla"].sel(lat=16.0), made["mapped"].sel(lat=16.0), atol=1e-6
     )
+
+
+def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
+    script, settings = ocean.script, _band(ocean, east=187.0)
+    whole, made = script.map_patch, []
+
+    def one_is_off(frame, *rest, **more):
+        values, report = whole(frame, *rest, **more)
+        made.append(frame.box)
+        return values + (0.05 if len(made) == 1 else 0.0), report
+
+    monkeypatch.setattr(script, "anomaly_maps", ocean.true_maps)
+    monkeypatch.setattr(script, "map_patch", one_is_off)
+    monkeypatch.setattr(script, "experiment", lambda name: settings)
+    monkeypatch.setattr(script, "MAPS", ocean.folder)
+    monkeypatch.setattr(script, "commit", lambda: "made up")
+    ocean.make(settings, "oi")
+    (ocean.folder / "sea").mkdir()
+    (ocean.folder / "oi").rename(ocean.folder / "sea/oi")
+    script.seams("sea", "oi")
+    told = json.loads((ocean.folder / "sea/oi/seams.json").read_text())
+    # only the strips of the first patch differ, and by 5 cm
+    assert 0.005 < told["neighbour_rms"] < 0.05
+    assert told["excess"] == pytest.approx(
+        told["rmse_strip"] / told["rmse_inside"] - 1.0
+    )
+    with pytest.raises(ValueError, match="not mapped in patches"):
+        settings = {k: v for k, v in settings.items() if k not in ("patches", "fade")}
+        script.seams("sea", "oi")
 
 
 @pytest.mark.parametrize("key", ["classes", "fade"])

@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
+import numpy as np
+
 
 if TYPE_CHECKING:
     import xarray as xr
@@ -102,6 +104,57 @@ def score_along_track(
         The scores of `scores_of`.
     """
     return scores_of(along_track_report(maps, track, spectrum))
+
+
+def track_gain(
+    before: xr.DataArray,
+    after: xr.DataArray,
+    *,
+    block_days: int = 7,
+    draws: int = 4000,
+    seed: int = 0,
+) -> dict[str, float]:
+    """How much smaller the error of maps became, and how sure that is.
+
+    The gain is g = 1 − RMS(after) / RMS(before) over the points that both maps have.
+    Errors last for days, so whole blocks of days are redrawn with replacement, and the
+    chance is the share of the draws. The noise of the altimeter is in both errors, so g
+    is smaller than the gain of the maps against the sea.
+
+    Args:
+        before: Error of the first maps at the points of a track [m], with `time`.
+        after: That of the others, at the same points in the same order.
+        block_days: The days of a block.
+        draws: How many times the blocks are redrawn.
+        seed: Of the draws.
+
+    Returns:
+        `rmse_before` and `rmse_after` [m], the `gain`, its 5 and 95 % points `low` and
+        `high`, `chance` that it is above zero, `chance_2` that it is above 2 %, and the
+        number of `blocks` and of `points`.
+    """
+    both = (before.notnull() & after.notnull()).values
+    days = before["time"].values[both].astype("datetime64[D]").astype(int)
+    _, block = np.unique(days // block_days, return_inverse=True)
+    count = np.bincount(block)
+    # the sums of squares of each block are all that a draw needs
+    first, second = (
+        np.bincount(block, one.values[both] ** 2) for one in (before, after)
+    )
+    drawn = np.random.default_rng(seed).integers(0, count.size, (draws, count.size))
+    gains = 1.0 - np.sqrt(second[drawn].sum(axis=1) / first[drawn].sum(axis=1))
+    low, high = np.quantile(gains, [0.05, 0.95])
+    return {
+        "rmse_before": float(np.sqrt(first.sum() / count.sum())),
+        "rmse_after": float(np.sqrt(second.sum() / count.sum())),
+        "gain": float(1.0 - np.sqrt(second.sum() / first.sum())),
+        "low": float(low),
+        "high": float(high),
+        "chance": float(np.mean(gains > 0.0)),
+        "chance_2": float(np.mean(gains > 0.02)),
+        "blocks": int(count.size),
+        "points": int(count.sum()),
+    }
 
 
 def scores_of(report: xr.Dataset) -> dict[str, float]:

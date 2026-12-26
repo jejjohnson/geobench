@@ -1,0 +1,55 @@
+# The subtropical gyre of the South Atlantic in 2020, for the second gate of
+# https://github.com/jejjohnson/sesmax/issues/563: is a new covariance or model form kept?
+# The scales were fitted by the evidence on the passes of February and August 2020 of the
+# satellites that make the maps. CryoSat-2 judges, and no fit saw it. SARAL is not read.
+
+record: tracks_2020/gyre_satl
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+                   "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [338.0, 352.0], lat: [-32.0, -18.0]}
+box: {lon: [339.0, 351.0], lat: [-31.0, -19.0]}
+grid: {lon: [340.0, 350.0, 0.2], lat: [-30.0, -20.0, 0.2]}
+group: 10
+kept_days: 10
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  box: {lon: [340.25, 349.75], lat: [-30.25, -21.75]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+
+runs:
+  still:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.040742, days: 17.672, north: 98.036, east: 98.036}
+      - {std: 0.0096659, days: 2.2565, north: 32.165, east: 32.165}
+      - {std: 0.0090219, days: 108.61, north: 1246.5, east: 1246.5}
+    noise: 0.010309
+    reach: 21.0
+  # one drift for all scales, fitted with them
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.03737, days: 33.892, north: 98.802, east: 98.802}
+      - {std: 0.0092792, days: 2.2176, north: 33.936, east: 33.936}
+      - {std: 0.026959, days: 24.685, north: 1487.8, east: 1487.8}
+    drift: [[0.3021, -4.002], [0.3021, -4.002], [0.3021, -4.002]]
+    noise: 0.010719
+    reach: 21.0

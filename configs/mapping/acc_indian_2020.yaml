@@ -1,0 +1,75 @@
+# The Southern Ocean south of the Indian Ocean in 2020, for the second gate of
+# https://github.com/jejjohnson/sesmax/issues/563: is a new covariance or model form kept?
+# The scales were fitted by the evidence on the passes of February and August 2020 of the
+# satellites that make the maps. CryoSat-2 judges, and no fit saw it. SARAL is not read.
+
+record: tracks_2020/acc_indian
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+                   "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [83.0, 101.0], lat: [-57.0, -43.0]}
+box: {lon: [84.0, 100.0], lat: [-56.0, -44.0]}
+grid: {lon: [85.0, 99.0, 0.2], lat: [-55.0, -45.0, 0.2]}
+group: 10
+kept_days: 10
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  box: {lon: [85.25, 98.75], lat: [-55.25, -46.75]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+
+runs:
+  still:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.11831, days: 12.371, north: 64.824, east: 64.824}
+      - {std: 0.063703, days: 3.6999, north: 38.635, east: 38.635}
+      - {std: 0.01775, days: 100.82, north: 1425.5, east: 1425.5}
+    noise: 0.016356
+    reach: 21.0
+  # one drift for all scales, fitted with them
+  drift:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.12088, days: 12.951, north: 64.178, east: 64.178}
+      - {std: 0.060818, days: 4.0047, north: 38.688, east: 38.688}
+      - {std: 0.017849, days: 101.01, north: 1427.9, east: 1427.9}
+    drift: [[-0.8718, 2.965], [-0.8718, 2.965], [-0.8718, 2.965]]
+    noise: 0.01735
+    reach: 21.0
+  # DYMOST around `still`, whose eddies last 1.4 times longer in water that moves
+  dymost: &dymost
+    level: *level
+    average: 5
+    around: still
+    pad: 10
+    wide:
+      lon: [84.0, 100.0, 0.2]
+      lat: [-56.0, -44.0, 0.2]
+      topography: data/raw/tracks_2020/acc_indian/mdt.nc
+    scales:
+      - {std: 0.11831, days: 17.32, north: 64.824, east: 64.824}
+      - {std: 0.063703, days: 5.1798, north: 38.635, east: 38.635}
+    noise: 0.016356
+    repeats: 1
+    flow: &flow {wave_speed: 1.849, beta: true, spacing: 15.0, shortest: 80.0}
+  # with the deep current whose eddies drift as fast as those of the tracks
+  dymost_deep:
+    <<: *dymost
+    flow: {wave_speed: 1.849, beta: true, spacing: 15.0, shortest: 80.0, deep_current: [0.02, 0.0]}
