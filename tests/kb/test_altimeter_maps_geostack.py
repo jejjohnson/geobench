@@ -650,6 +650,7 @@ def test_kept_maps_are_made_once_and_do_not_depend_on_who_asks(script, monkeypat
 
     monkeypatch.setattr(script, "passes_of", passes_of)
     monkeypatch.setattr(script, "method_of", method_of)
+    monkeypatch.setattr(script, "RAW", script.MAPS / "raw")
     tracks = script.RAW / "tracks" / "alg.nc"
     tracks.parent.mkdir(parents=True, exist_ok=True)
     tracks.write_bytes(b"tracks")
