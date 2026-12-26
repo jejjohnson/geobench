@@ -54,10 +54,8 @@ def ridges(
     """
     values = [_known(group) for group in groups.values()]
     others = [_known(behind[name]) for name in groups] if behind else []
-    for name, group in [
-        *zip(groups, values, strict=True),
-        *zip(groups, others, strict=False),
-    ]:
+    # twice the names, for the groups and what they are compared with
+    for name, group in zip([*groups, *groups], values + others, strict=False):
         if np.unique(group).size < 2:
             raise ValueError(f"no density for {name!r}: it needs two different values")
     pooled = np.concatenate(values + others)
@@ -159,9 +157,9 @@ def _known(values: Values) -> Values:
 
 def _density(values: Values, limits: tuple[float, float], width: float):
     """Where the values lie within the limits, and a density of standard width there."""
-    ends = np.clip([values.min(), values.max()], *limits)
+    start, end = max(values.min(), limits[0]), min(values.max(), limits[1])
     # a grid of its own, so that a narrow group beside a wide one keeps its shape
-    grid = np.linspace(*ends, 500)
+    grid = np.linspace(start, end, 500)
     kernel = stats.gaussian_kde(values, width / np.std(values, ddof=1))
     return grid, kernel(grid)
 
