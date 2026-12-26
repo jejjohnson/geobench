@@ -4099,8 +4099,8 @@ stages:
       size: 1810
     - path: pixi.lock
       hash: md5
-      md5: f24969172c2c54daccd6439efac75005
-      size: 1212828
+      md5: c096e987790a3b49b3d443510e0f6837
+      size: 1456554
     - path: results/metrics/diagnostics/gulf_stream_temperature_forecast_v1.json
       hash: md5
       md5: 33fa2992e33dba742917177ad93460c2
@@ -4120,9 +4120,9 @@ stages:
       nfiles: 22
     - path: src/geobench/scores
       hash: md5
-      md5: cf91c04910b66ffc1fe338e9cafb0f6b.dir
-      size: 18236
-      nfiles: 5
+      md5: 133a4e1a95b4ab4eb40fab6154e1a543.dir
+      size: 22298
+      nfiles: 6
     - path: src/geobench/worlds/referees/front.py
       hash: md5
       md5: 88fbc789cbba1661b3cf69d03d3646b5
