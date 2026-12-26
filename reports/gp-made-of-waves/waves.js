@@ -130,7 +130,7 @@ function result(box, alt) {
 function hidden(box, alt) {
   const S = DATA.hidden, tools = make("div", box, "tools"), which = slider(tools, "Barometer, from west to east", 1, S.length, 1, 1, (v) => `${v}: ${S[v - 1].place}`); let way = "fixed_small";
   const p = plot(make("div", box), alt, (W) => {
-    const s = S[which.value - 1], y = s.measured, lo = Math.floor((Math.min(...y) - 6) / 10) * 10, hi = Math.ceil((Math.max(...y) + 6) / 10) * 10, H = 250, f = frame(W, H, [0, 192], [lo, hi], { left: 42, yticks: range(lo, hi, 10), xticks: range(0, 7, W < 420 ? 2 : 1).map((d) => [24 * d + 12, `${20 + d} Oct`]), x: "October 2021", y: "pressure, hPa" }), [mean, sd] = s[way], X = s.hour.map(f.X), Y = (v) => f.Y(clamp(v, lo, hi));
+    const s = S[which.value - 1], y = s.measured, lo = Math.floor((Math.min(...y) - 6) / 10) * 10, hi = Math.ceil((Math.max(...y) + 6) / 10) * 10, H = 250, f = frame(W, H, [0, 192], [lo, hi], { left: 42, yticks: range(lo, hi, 10), xticks: (W < 420 ? [0, 2, 4, 6] : range(0, 7, 1)).map((d) => [24 * d + 12, `${20 + d} Oct`]), x: "October 2021", y: "pressure, hPa" }), [mean, sd] = s[way], X = s.hour.map(f.X), Y = (v) => f.Y(clamp(v, lo, hi));
     return [H, f.s + fill(area(X, mean.map((v, i) => Y(v - 1.96 * sd[i])), mean.map((v, i) => Y(v + 1.96 * sd[i]))), "f4", 0.25) + line(path(X, mean.map(Y)), "f4", 2) + X.map((x, i) => dot(x, f.Y(y[i]), "ink", 1.8)).join("")];
   });
   key(box, [["ink", "what it measured", "dot"], ["f4", "what the others say, with a 95 % bar", "band"]]);

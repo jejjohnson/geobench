@@ -249,13 +249,13 @@ stages:
       size: 10608
     - path: waves.js
       hash: md5
-      md5: 9ad57da1ac6347ff3e5132d20bf0ba0b
-      size: 25979
+      md5: 220b2fe09b9a9843ee55d3cfd89b808b
+      size: 25992
     outs:
     - path: html
       hash: md5
-      md5: 5368d0135c5fcdcb447de9c8c931daf8.dir
-      size: 4030074
+      md5: b136567dc78c9eaee6b66f187f30c35f.dir
+      size: 4030204
       nfiles: 10
   offsets:
     cmd: python offsets.py
