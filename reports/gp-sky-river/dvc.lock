@@ -1,0 +1,212 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fit.py
+      hash: md5
+      md5: ff98b6a588612841b6345591ec6e532c
+      size: 928
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+  patch:
+    cmd: python patch.py
+    deps:
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    - path: patch.py
+      hash: md5
+      md5: c939970bc52cb77fad15e9eda3ad3e6e
+      size: 6954
+    outs:
+    - path: fits/patch.json
+      hash: md5
+      md5: c02da5842c97ad1de2b4c98444951451
+      size: 22600
+    - path: fits/patch.npz
+      hash: md5
+      md5: ee5bb66bb3d58c7a264c2d7adcd0159c
+      size: 770283
+  race:
+    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
+      python race.py
+    deps:
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    - path: needs.txt
+      hash: md5
+      md5: 54cac462b771db2d69095119b79dc57a
+      size: 1256
+    - path: patch.py
+      hash: md5
+      md5: c939970bc52cb77fad15e9eda3ad3e6e
+      size: 6954
+    - path: race.py
+      hash: md5
+      md5: 08f88de80d824f20cabe4f7df8585fd8
+      size: 6612
+    outs:
+    - path: fits/race.json
+      hash: md5
+      md5: f056397b6bd34d7c82fe911499eb6bd7
+      size: 20166
+  whole:
+    cmd: python whole.py
+    deps:
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    - path: whole.py
+      hash: md5
+      md5: 15385dd04346ccc759c32c9c0e52a496
+      size: 9032
+    outs:
+    - path: fits/whole.json
+      hash: md5
+      md5: 5b9df5365fa12f2a5afc5dd568c27621
+      size: 48730
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4d53e66ce0b3cca67ac87a1849122c6a
+      size: 305184
+  passes:
+    cmd: python passes.py
+    deps:
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    - path: passes.py
+      hash: md5
+      md5: 2b9f0dbb300749c9b331daf043e27f13
+      size: 2073
+    - path: patch.py
+      hash: md5
+      md5: c939970bc52cb77fad15e9eda3ad3e6e
+      size: 6954
+    - path: whole.py
+      hash: md5
+      md5: 15385dd04346ccc759c32c9c0e52a496
+      size: 9032
+    outs:
+    - path: fits/passes.json
+      hash: md5
+      md5: 7aad49d9728a995e234180084b0d1792
+      size: 3072
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 1e6b9760d056a606042930ab0859390b
+      size: 13157
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: draw.py
+      hash: md5
+      md5: 3659d23bda0ef5c6633afb37cad2f263
+      size: 9367
+    - path: fits/patch.json
+      hash: md5
+      md5: c02da5842c97ad1de2b4c98444951451
+      size: 22600
+    - path: fits/patch.npz
+      hash: md5
+      md5: ee5bb66bb3d58c7a264c2d7adcd0159c
+      size: 770283
+    - path: fits/race.json
+      hash: md5
+      md5: f056397b6bd34d7c82fe911499eb6bd7
+      size: 20166
+    - path: fits/whole.json
+      hash: md5
+      md5: 5b9df5365fa12f2a5afc5dd568c27621
+      size: 48730
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4d53e66ce0b3cca67ac87a1849122c6a
+      size: 305184
+    - path: model.py
+      hash: md5
+      md5: 125f730fff45dab43a039ed1871e951a
+      size: 8932
+    - path: river.js
+      hash: md5
+      md5: 4402596612e15a59db8a826d66a4f801
+      size: 18278
+    outs:
+    - path: html
+      hash: md5
+      md5: 7c6783af501870297262610a84e800c8.dir
+      size: 2342701
+      nfiles: 9
