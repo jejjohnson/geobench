@@ -1,0 +1,81 @@
+# The figures of the page on Newton and Laplace: `pixi run dvc repro reports/gp-winter-birds/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+stages:
+  surveys:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python surveys.py
+    deps:
+      - data/transects.npz
+      - model.py
+      - needs.txt
+      - surveys.py
+      - work.py
+    outs:
+      - fits/surveys.json
+  maps:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+      - data/places.npz
+      - data/transects.npz
+      - fits/surveys.json
+      - maps.py
+      - model.py
+      - needs.txt
+      - surveys.py
+      - work.py
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  ships:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python ships.py
+    deps:
+      - data/water.npz
+      - model.py
+      - needs.txt
+      - ships.py
+    outs:
+      - fits/ships.json
+      - fits/ships.npz
+  hide:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+      - data/transects.npz
+      - fits/surveys.json
+      - hide.py
+      - model.py
+      - needs.txt
+      - surveys.py
+      - work.py
+    outs:
+      - fits/hidden.json
+  cost:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - cost.py
+      - data/transects.npz
+      - fits/surveys.json
+      - model.py
+      - needs.txt
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/transects.npz
+      - data/water.npz
+      - draw.py
+      - fits/maps.json
+      - fits/maps.npz
+      - fits/ships.json
+      - fits/ships.npz
+      - fits/surveys.json
+      - laplace.js
+    outs:
+      - html
