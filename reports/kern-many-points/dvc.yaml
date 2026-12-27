@@ -1,0 +1,43 @@
+# The figures of the page on computing distances well: `pixi run dvc repro reports/kern-many-points/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-two-oceans/oceans.py
+      - data/tracks.npz
+      - fit.py
+      - points.py
+    outs:
+      - fits/points.json
+  clock:
+    cmd: python clock.py
+    deps:
+      - ../kern-two-oceans/oceans.py
+      - clock.py
+      - data/tracks.npz
+      - points.py
+    outs:
+      - fits/clock.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-two-oceans/oceans.py
+      - crowd.js
+      - data/tracks.npz
+      - draw.py
+      - fit.py
+      - fits/points.json
+      - points.py
+    outs:
+      - html
