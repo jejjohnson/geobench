@@ -3,7 +3,7 @@
 import json
 
 import numpy as np
-from model import CENTRE, ELL, HERE, KERNELS, RATIO, YEAR, Ridge, buoy, cruises, harmonics
+from model import CENTRE, ELL, HERE, KERNELS, RATIO, START, YEAR, Ridge, buoy, cruises, harmonics
 
 
 LENGTHS = np.array([0.02, 0.03, 0.05, 0.07, 0.1, 0.14, 0.2, 0.3, 0.5, 0.7, 1, 1.4, 2, 3, 5])  # years, and without a unit for the periodic kernel
@@ -49,9 +49,11 @@ def compare():
     return dict(n=int(mine.sum()), later=int((~mine).sum()), mean=float(y.mean()), spread=float(y.std()), gap=float(np.median(np.diff(year[mine])) * YEAR), longest=float(np.diff(year[mine]).max() * YEAR), same=same, kernels=out)
 
 
-def roughness():
+def roughness(until=np.inf):
     """Half of the mean squared change of the buoy's temperature over a lag, after the season is taken out."""
     hour, value = buoy()
+    early = START + hour / 24 / YEAR < until
+    hour, value = hour[early], value[early]
     A = np.column_stack([harmonics(hour / 24 / YEAR, 3), hour / 24 / YEAR - 60])
     rest = value - A @ np.linalg.lstsq(A, value, rcond=None)[0]
     row = np.full(hour[-1] - hour[0] + 1441, np.nan)
@@ -67,7 +69,7 @@ def roughness():
 
 
 if __name__ == "__main__":
-    said = dict(compare=compare(), roughness=roughness())
+    said = dict(compare=compare(), roughness=roughness(), before_2012=roughness(2012)["matern"])
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/base.json").write_text(json.dumps(said, indent=1) + "\n")
     for k, v in said["compare"].pop("kernels").items():

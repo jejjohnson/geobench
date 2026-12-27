@@ -55,6 +55,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-gulf-stream/` | Tutorial 1.1 of the kernel series: a ship crosses the Gulf Stream, and one curve through its 19 readings is computed as similarities, features, a covariance and a penalty |
 | `kern-water-bottles/` | Tutorial 1.2 of the kernel series: 597 water bottles off California and one matrix, averaged to compare two years, solved for nitrate, decomposed into kinds of water, and differentiated |
 | `kern-ligurian-sea/` | Tutorial 2.1 of the kernel series: eight base kernels on ten years of temperature at one station off Nice, and the data and the four pictures of chapter 2 |
+| `kern-season-weather/` | Tutorial 2.2 of the kernel series: a season plus weather, a season that slowly changes, and weather that is stronger in summer, on the same station |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

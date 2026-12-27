@@ -13,17 +13,17 @@ stages:
       size: 13876
     - path: fit.py
       hash: md5
-      md5: 1bd424b39edac76dd33f0571832d4e07
-      size: 4176
+      md5: 67acaab3d5a287de2c2f8e07b79a5937
+      size: 4323
     - path: model.py
       hash: md5
-      md5: a08adf4ac299d741e255c716129fec81
-      size: 3051
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
     outs:
     - path: fits/base.json
       hash: md5
-      md5: fbf51c41070ca21aa860c37653d392b5
-      size: 3457
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
   draw:
     cmd: python draw.py
     deps:
@@ -89,16 +89,16 @@ stages:
       size: 13876
     - path: draw.py
       hash: md5
-      md5: 92728a0ff19b35dabd7bd1c947d9e74b
-      size: 2228
+      md5: 665a4a1368b86c35ded3db26937547c4
+      size: 1903
     - path: fits/base.json
       hash: md5
-      md5: fbf51c41070ca21aa860c37653d392b5
-      size: 3457
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
     - path: model.py
       hash: md5
-      md5: a08adf4ac299d741e255c716129fec81
-      size: 3051
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
     - path: recipe.js
       hash: md5
       md5: 94cc9b1d9da949718304fc5874fda5dc
