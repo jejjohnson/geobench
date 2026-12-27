@@ -1,0 +1,38 @@
+# The figures of the page on how much a kernel holds: `pixi run dvc repro reports/kern-ocean-patterns/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-world-map/data/december.npz
+      - fit.py
+      - patterns.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-world-map/globe.py
+    outs:
+      - fits/maps.npz
+      - fits/patterns.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-world-map/data/december.npz
+      - ../kern-world-map/world.js
+      - rank.js
+      - draw.py
+      - fits/maps.npz
+      - fits/patterns.json
+      - ../kern-gulf-stream/kern.js
+      - patterns.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-world-map/globe.py
+      - ../kern-gulf-stream/module.py
+    outs:
+      - html
