@@ -71,7 +71,6 @@ def figure_data():
     rows = {w: [[noise["drifters"], said[f"drifters_{w}"]["per_thousand"], max(said[f"drifters_{w}"]["r_hat"].values())]] for w in WAYS}
     for r in sweep:
         rows[r["way"]].append([float(np.hypot(r["added"], noise["drifters"])), r["per_thousand"], max(r["r_hat"].values())])
-    rows["marginal"].append([noise["ships"], said["ships_marginal"]["per_thousand"], max(said["ships_marginal"]["r_hat"].values())])
     curves = dict(best=(z["ships_best"][0], z["ships_best"][1]), average=(z["ships_average"][0], z["ships_average"][1:].sum(0)), tails=(z["tails_noncentred"][0], z["tails_noncentred"][1:].sum(0)))
     return dict(
         frame=[0, 39, 9.5, 44], land=json.loads((HERE / "data/land.json").read_text()), all=every, reports={k: int((sea["kind"] == c).sum()) for k, c in KINDS.items()}, prior=PRIOR,

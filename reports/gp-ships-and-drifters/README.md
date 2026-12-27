@@ -15,14 +15,14 @@ What came out:
 
 - **The three ways find the same settings**, and so does a grid without any sampling: a size of 1 to 3 °C and a width of about five days from both thermometers.
 - **Which way is cheap depends on the thermometer.** White noise is right for the ships and wrong for the drifters. With noise added to the drifters, the two change places at about 0.6 °C, a third of the size.
-- **Integrating wins everywhere**, by a factor of 140 to 220 against the worse of the other two, per gradient.
+- **Integrating wins everywhere**, by a factor of 140 to 220 against the worse of the other two, per gradient. With noise added to the drifters it stays the best at all six levels (15 to 71 independent draws for 1,000 gradients).
 - **Ships judged by the drifters:** 1.17 °C off with the average over the settings, 1.20 °C with the best ones, and only 39 and 37 of 46 days inside two standard deviations. A Student-t noise doesn't help (36), and the ships' errors are alike from one reading to the next (correlation 0.3).
 
 | File | What it is |
 |---|---|
 | `data/` | The reports of ships and drifters and the coast, from `fetch_data.py`, which names the sources |
 | `fits/ways.json`, `ways.npz` | The three ways on both records, two of them with heavy tails, their cost, and the curves of the sea |
-| `fits/sweep.json` | Centred against non-centred with more and more noise |
+| `fits/sweep.json` | The three ways with more and more noise |
 | `html/<figure>.html` | One figure a file, that needs no network |
 | `html/three_ways.mjs` | Every figure in one module: what the tutorial's page loads |
 | `ways.js` | The drawing code, without the numbers. The small tools and the styles are from [`gp-four-forms/`](../gp-four-forms/), [`gp-many-functions/`](../gp-many-functions/), [`gp-two-coasts/`](../gp-two-coasts/), [`gp-ozone-hole/`](../gp-ozone-hole/) and [`gp-red-tide/`](../gp-red-tide/) |

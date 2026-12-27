@@ -1,4 +1,4 @@
-"""The drifters' record with more and more noise added, centred against non-centred. Writes `fits/sweep.json`."""
+"""The drifters' record with more and more noise added, in all three ways. Writes `fits/sweep.json`."""
 
 import json
 
@@ -13,7 +13,7 @@ if __name__ == "__main__":
     normal = rng.standard_normal(len(d))
     for added in ADDED:
         noisy = np.column_stack([d[:, 0], d[:, 1] + added * normal])
-        for way in ("centred", "noncentred"):
+        for way in ("marginal", "centred", "noncentred"):
             _, cost = sample(way, noisy, warmup=300, draws=300, depth=9)
             rows.append(dict(added=added, way=way, **cost))
     (HERE / "fits").mkdir(exist_ok=True)
