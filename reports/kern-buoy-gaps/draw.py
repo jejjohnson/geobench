@@ -9,7 +9,7 @@ import json
 import sys
 
 import numpy as np
-from spectrum import GAP, HERE, LONG, TEST, windows
+from spectrum import GAP, HERE, TEST, windows
 
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
@@ -25,10 +25,9 @@ FIGURES = {
 }
 
 
-def whole(y):
-    """The few missing hours of a window, filled with a straight line, for the picture only."""
-    t, g = np.arange(LONG), np.isfinite(y)
-    return np.interp(t, t[g], y[g]).round(2).tolist()
+def readings(y):
+    """The hours of a window. A missing hour is None: the browser neither fits it nor counts it."""
+    return [round(float(v), 2) if np.isfinite(v) else None for v in y]
 
 
 def figure_data():
@@ -38,7 +37,7 @@ def figure_data():
     # the window to show first is the one whose error with the daily part is in the middle of all
     errors = said["models"]["day"]["windows"]
     first = int(np.argsort(errors)[len(errors) // 2]) + 1
-    return dict(models=models, summer=curve(said["summer"]), winter=curve(said["winter"]), expected={k: [float(f"{v:.3g}") for v in p] for k, p in said["expected"].items()}, inertial=said["inertial"], gap=[GAP.start, GAP.stop], windows=[dict(hour=h, y=whole(y)) for h, y in windows(TEST)], first=first, random=said["random"], day=said["day"])
+    return dict(models=models, summer=curve(said["summer"]), winter=curve(said["winter"]), expected={k: [float(f"{v:.3g}") for v in p] for k, p in said["expected"].items()}, inertial=said["inertial"], gap=[GAP.start, GAP.stop], windows=[dict(hour=h, y=readings(y)) for h, y in windows(TEST)], first=first, random=said["random"], day=said["day"])
 
 
 if __name__ == "__main__":

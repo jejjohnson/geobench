@@ -64,7 +64,7 @@ def line():
     for _, y in windows(TEST):
         a, b = np.isfinite(y) & ~HIDDEN, np.isfinite(y) & HIDDEN
         across = np.interp(T, T[a], y[a])
-        left, right = np.nanmean(y[GAP.start - 3 : GAP.start]), np.nanmean(y[GAP.stop : GAP.stop + 3])
+        left, right = across[GAP.start - 3 : GAP.start].mean(), across[GAP.stop : GAP.stop + 3].mean()
         straight = np.interp(T, [T[GAP.start - 2], T[GAP.stop + 1]], [left, right])
         slow = np.convolve(np.pad(across, 12, mode="edge"), np.r_[0.5, np.ones(23), 0.5] / 24, mode="valid")
         day = np.array([(y - slow)[a & (np.arange(LONG) % 24 == h)].mean() for h in range(24)])[np.arange(LONG) % 24]

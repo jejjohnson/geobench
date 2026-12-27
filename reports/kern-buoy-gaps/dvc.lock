@@ -13,7 +13,7 @@ stages:
       size: 3595
     - path: fit.py
       hash: md5
-      md5: 3684b5159c07041efada751d9cd3e205
+      md5: d6d3c9d59b5bbf4bfe86e72839799dd7
       size: 7273
     - path: spectrum.py
       hash: md5
@@ -81,16 +81,16 @@ stages:
       size: 3595
     - path: draw.py
       hash: md5
-      md5: 3d4d717f57157fece3582c8ae468b34c
-      size: 1839
+      md5: 13cced4efffd251a8a338fb5ff368133
+      size: 1817
     - path: fits/spectrum.json
       hash: md5
       md5: f5279d6b42c0abaed17190b8a2b50a91
       size: 45646
     - path: spectrum.js
       hash: md5
-      md5: 60b4b8e9b4c9888287db122d4d7f5332
-      size: 12101
+      md5: db1cb45f0a57ede05c5638253137a5ba
+      size: 12317
     - path: spectrum.py
       hash: md5
       md5: 548acaa9b4a2005810683b0db7b7dea8
@@ -98,6 +98,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 656a52e9b4c10d91cf8cbdb046a07687.dir
-      size: 410546
+      md5: abc041ce101d599ca8a220c90b35163f.dir
+      size: 411734
       nfiles: 6
