@@ -1,0 +1,103 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../kern-ligurian-sea/data/buoy.npz
+      hash: md5
+      md5: 47bbe481eba893727687d078622e6b19
+      size: 141729
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: fit.py
+      hash: md5
+      md5: d6d3c9d59b5bbf4bfe86e72839799dd7
+      size: 7273
+    - path: spectrum.py
+      hash: md5
+      md5: 548acaa9b4a2005810683b0db7b7dea8
+      size: 3459
+    outs:
+    - path: fits/spectrum.json
+      hash: md5
+      md5: f5279d6b42c0abaed17190b8a2b50a91
+      size: 45646
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: 49e3ffce5be09317076b550934b31e8f
+      size: 3404
+    - path: ../kern-ligurian-sea/data/buoy.npz
+      hash: md5
+      md5: 47bbe481eba893727687d078622e6b19
+      size: 141729
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: draw.py
+      hash: md5
+      md5: 13cced4efffd251a8a338fb5ff368133
+      size: 1817
+    - path: fits/spectrum.json
+      hash: md5
+      md5: f5279d6b42c0abaed17190b8a2b50a91
+      size: 45646
+    - path: spectrum.js
+      hash: md5
+      md5: db1cb45f0a57ede05c5638253137a5ba
+      size: 12317
+    - path: spectrum.py
+      hash: md5
+      md5: 548acaa9b4a2005810683b0db7b7dea8
+      size: 3459
+    outs:
+    - path: html
+      hash: md5
+      md5: abc041ce101d599ca8a220c90b35163f.dir
+      size: 411734
+      nfiles: 6
