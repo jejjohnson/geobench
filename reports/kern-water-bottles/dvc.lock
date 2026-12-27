@@ -1,0 +1,99 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/bottles.npz
+      hash: md5
+      md5: 6fd02ee44b0feeea93dd8dce1dd92611
+      size: 24985
+    - path: fit.py
+      hash: md5
+      md5: ea5f681f8b5eb85bb2dcdff04f9f0f59
+      size: 5102
+    - path: model.py
+      hash: md5
+      md5: 95f7d1590c18f5d33ac81c43c3cdc864
+      size: 2256
+    outs:
+    - path: fits/verbs.json
+      hash: md5
+      md5: 96d1befc1751100c2fd149dfaa04612d
+      size: 30578
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: 632f5075e7ed591395caf9f856a638c1
+      size: 3277
+    - path: data/bottles.npz
+      hash: md5
+      md5: 6fd02ee44b0feeea93dd8dce1dd92611
+      size: 24985
+    - path: data/land.json
+      hash: md5
+      md5: 09186317d65eeb9e309242d7c7f0ea22
+      size: 2808
+    - path: draw.py
+      hash: md5
+      md5: d5bf37c45e0ff1218ec5c4f1063988dd
+      size: 2186
+    - path: fits/verbs.json
+      hash: md5
+      md5: 96d1befc1751100c2fd149dfaa04612d
+      size: 30578
+    - path: model.py
+      hash: md5
+      md5: 95f7d1590c18f5d33ac81c43c3cdc864
+      size: 2256
+    - path: verbs.js
+      hash: md5
+      md5: a82a2e0357c635b0342799d1eab72913
+      size: 16676
+    outs:
+    - path: html
+      hash: md5
+      md5: b91167da579cee8b543c77a73b03fb04.dir
+      size: 660068
+      nfiles: 7
