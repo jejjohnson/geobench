@@ -1,0 +1,173 @@
+schema: '2.0'
+stages:
+  summers:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
+      needs.txt python summers.py
+    deps:
+    - path: data/papa.npz
+      hash: md5
+      md5: d75cc3f8076ed9f5874111222318ea56
+      size: 202008
+    - path: model.py
+      hash: md5
+      md5: 0812d980e450b4c91a88e5402bea3128
+      size: 11406
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: summers.py
+      hash: md5
+      md5: 328b26a48547278504962fac7fb3c0fd
+      size: 7373
+    outs:
+    - path: fits/summers.json
+      hash: md5
+      md5: df758d207517227b6180e9e049ea0e6c
+      size: 58373
+  settings:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
+      needs.txt python settings.py
+    deps:
+    - path: data/papa.npz
+      hash: md5
+      md5: d75cc3f8076ed9f5874111222318ea56
+      size: 202008
+    - path: fits/summers.json
+      hash: md5
+      md5: df758d207517227b6180e9e049ea0e6c
+      size: 58373
+    - path: model.py
+      hash: md5
+      md5: 0812d980e450b4c91a88e5402bea3128
+      size: 11406
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    - path: settings.py
+      hash: md5
+      md5: ab558b788c2fc0141aab8c816f22f4ea
+      size: 3462
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: b85e9d651482e4656b96c3992efa33fc
+      size: 1800
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
+      needs.txt python hide.py
+    deps:
+    - path: data/papa.npz
+      hash: md5
+      md5: d75cc3f8076ed9f5874111222318ea56
+      size: 202008
+    - path: hide.py
+      hash: md5
+      md5: 54ad7c7f613ed8af188e3779963f1a10
+      size: 4302
+    - path: model.py
+      hash: md5
+      md5: 0812d980e450b4c91a88e5402bea3128
+      size: 11406
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 46055dd2390955a9a602375b413b6a8a
+      size: 41299
+  cost:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python 
+      cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: ad500620f508df2e417975228521f2a1
+      size: 1399
+    - path: model.py
+      hash: md5
+      md5: 0812d980e450b4c91a88e5402bea3128
+      size: 11406
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: 3dc377980f72c29dac3e8a15fedd5b7f
+      size: 770
+  draw:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
+      needs.txt python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/papa.npz
+      hash: md5
+      md5: d75cc3f8076ed9f5874111222318ea56
+      size: 202008
+    - path: draw.py
+      hash: md5
+      md5: 40a8d1fa35c79599ad72dded9ccf9363
+      size: 5850
+    - path: fits/hidden.json
+      hash: md5
+      md5: 46055dd2390955a9a602375b413b6a8a
+      size: 41299
+    - path: fits/settings.json
+      hash: md5
+      md5: b85e9d651482e4656b96c3992efa33fc
+      size: 1800
+    - path: fits/summers.json
+      hash: md5
+      md5: df758d207517227b6180e9e049ea0e6c
+      size: 58373
+    - path: mean.js
+      hash: md5
+      md5: 52e04020c3e4699362005508f4598f31
+      size: 19172
+    - path: model.py
+      hash: md5
+      md5: 0812d980e450b4c91a88e5402bea3128
+      size: 11406
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: html
+      hash: md5
+      md5: d7e65f19a33b9f9df377ae0257b9c6b9.dir
+      size: 1607795
+      nfiles: 9

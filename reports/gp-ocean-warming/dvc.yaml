@@ -1,0 +1,60 @@
+# The figures of the page on the mean: `pixi run dvc repro reports/gp-ocean-warming/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+# `cost` measures seconds on one core, so run it on a quiet machine.
+stages:
+  summers:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python summers.py
+    deps:
+      - data/papa.npz
+      - model.py
+      - needs.txt
+      - summers.py
+    outs:
+      - fits/summers.json
+  settings:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python settings.py
+    deps:
+      - data/papa.npz
+      - fits/summers.json
+      - model.py
+      - needs.txt
+      - settings.py
+    outs:
+      - fits/settings.json
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+      - data/papa.npz
+      - hide.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/hidden.json
+  cost:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - cost.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/papa.npz
+      - draw.py
+      - fits/hidden.json
+      - fits/settings.json
+      - fits/summers.json
+      - mean.js
+      - model.py
+      - needs.txt
+    outs:
+      - html
