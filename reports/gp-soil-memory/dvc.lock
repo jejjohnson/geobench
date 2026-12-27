@@ -93,7 +93,7 @@ stages:
       size: 25740
     - path: draw.py
       hash: md5
-      md5: e32950004fb9750afc7e52a1a123acb6
+      md5: adf97105f88761195a2399e9bf189eed
       size: 5853
     - path: fits/price.json
       hash: md5
@@ -114,6 +114,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 477fad74db82c1a0b2d5424397c6cbab.dir
+      md5: c02dd572f54b577edf88962df431a779.dir
       size: 488813
       nfiles: 7

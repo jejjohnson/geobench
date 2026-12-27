@@ -2,8 +2,8 @@
 
     pixi run dvc repro reports/gp-soil-memory/dvc.yaml:draw
 
-Writes `html/<figure>.html`, one figure a file, and `html/soil_memory.mjs`, the module with every figure that pyrox's
-page loads (`docs/gp/figures/soil_memory.mjs`). The small tools that draw a slider, a plot or a legend, and the styles,
+Writes `html/<figure>.html`, one figure a file, and `html/fast_priors.mjs`, the module with every figure that pyrox's
+page loads (`docs/gp/figures/fast_priors.mjs`). The small tools that draw a slider, a plot or a legend, and the styles,
 are the introduction's (`../gp-four-forms/start.js` and `start.css`), and a few more come from
 `../gp-many-functions/many.js`, `../gp-ozone-hole/ozone.js` and `../gp-red-tide/zoo.js`.
 The records from white noise are computed in the browser.
@@ -123,7 +123,7 @@ def source():
         for file, wanted in names.items()
         for name in wanted
     )
-    top = "// The figures of 'gp_soil_memory.md': written by geobench's reports/gp-soil-memory/draw.py.\n"
+    top = "// The figures of 'gp_fast_priors.md': written by geobench's reports/gp-soil-memory/draw.py.\n"
     mine = (HERE / "memory.js").read_text(encoding="utf-8")
     return "\n".join(
         [
@@ -149,7 +149,7 @@ if __name__ == "__main__":
     style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
     folder = HERE / "html"
     folder.mkdir(exist_ok=True)
-    (folder / "soil_memory.mjs").write_text(module, encoding="utf-8")
+    (folder / "fast_priors.mjs").write_text(module, encoding="utf-8")
     for name, title in FIGURES.items():
         page = shell.format(
             title=title,
