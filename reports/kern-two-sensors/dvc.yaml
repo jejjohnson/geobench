@@ -1,0 +1,32 @@
+# The figures of the page on several outputs: `pixi run dvc repro reports/kern-two-sensors/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-water-bottles/data/bottles.npz
+      - fit.py
+      - sensors.py
+    outs:
+      - fits/share.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-water-bottles/data/bottles.npz
+      - ../kern-water-bottles/data/land.json
+      - draw.py
+      - fits/share.json
+      - sensors.py
+      - share.js
+    outs:
+      - html
