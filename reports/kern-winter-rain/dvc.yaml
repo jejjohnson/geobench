@@ -1,0 +1,43 @@
+# The figures of the page on the two spaces: `pixi run dvc repro reports/kern-winter-rain/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/winters.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/maps.npz
+      - fits/spaces.json
+  clock:
+    cmd: python clock.py
+    deps:
+      - clock.py
+      - data/winters.npz
+      - model.py
+    outs:
+      - fits/clock.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-world-map/world.js
+      - data/winters.npz
+      - draw.py
+      - fits/clock.json
+      - fits/maps.npz
+      - fits/spaces.json
+      - model.py
+      - spaces.js
+    outs:
+      - html

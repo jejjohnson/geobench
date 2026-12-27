@@ -67,6 +67,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-two-oceans/` | Tutorial 3b.2 of the kernel series: which distance? Both sides of Panama from 50 or 100 readings, with straight distances over land, no crossing of land, and the shortest way by sea |
 | `kern-hidden-distance/` | Kernel tutorial 3b.3: the distance hidden in twenty years of sea temperature around Panama, a test for distances, and the way by sea repaired |
 | `kern-many-points/` | Kernel tutorial 3b.4: memory, rounding and neighbours for 97,679 altimeter readings over the southwest Atlantic |
+| `kern-winter-rain/` | Kernel tutorial 4.1: the rain of 76 winters in Florida from 10,988 cells of sea temperature, with a weight per cell and with a weight per winter, and the forecast for 2026/27 |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
