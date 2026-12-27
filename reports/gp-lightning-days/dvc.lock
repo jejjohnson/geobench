@@ -1,0 +1,295 @@
+schema: '2.0'
+stages:
+  days:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python days.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: days.py
+      hash: md5
+      md5: eecb6ba433905d3fa71ecd5a9c603dd7
+      size: 11380
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/days.json
+      hash: md5
+      md5: 5d594018177d1cb5b8560cca57425657
+      size: 11182
+    - path: fits/days.npz
+      hash: md5
+      md5: 1711027409ee8514fd7f8629e3ac275a
+      size: 395179
+  exact:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python exact.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: exact.py
+      hash: md5
+      md5: 5a738c50789d531718505bcef632edff
+      size: 3501
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/exact.json
+      hash: md5
+      md5: fe88a4a3fc556faa05c8ce5f4d7193b6
+      size: 2188
+  hide_record:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py record
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: hide.py
+      hash: md5
+      md5: 8326397625ab6f2bce0b7353472b5ad4
+      size: 8474
+    - path: maps.py
+      hash: md5
+      md5: 7607975c9f5e8506ecea8b40ac3e2f92
+      size: 9381
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/hide_record.json
+      hash: md5
+      md5: 32c7c983a976b6d3f16700662ca2257b
+      size: 5820
+  hide_map:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py map
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: hide.py
+      hash: md5
+      md5: 8326397625ab6f2bce0b7353472b5ad4
+      size: 8474
+    - path: maps.py
+      hash: md5
+      md5: 7607975c9f5e8506ecea8b40ac3e2f92
+      size: 9381
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/hide_map.json
+      hash: md5
+      md5: a3b760c4316d74ae7d462ba0d00f3a4e
+      size: 35604
+  maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python maps.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: maps.py
+      hash: md5
+      md5: 7607975c9f5e8506ecea8b40ac3e2f92
+      size: 9381
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8a3c41cd504ef6359b2b0204654695
+      size: 449382
+  breaks:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python breaks.py
+    deps:
+    - path: breaks.py
+      hash: md5
+      md5: 38bc022d18107580a94f5a7dacc56066
+      size: 2858
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/breaks.json
+      hash: md5
+      md5: 3461d1bbff19b5a704c1fac3979d937b
+      size: 496
+  cost:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: c77d7f9e3b14f89c33179fc7e7a26e6d
+      size: 2989
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: model.py
+      hash: md5
+      md5: 9af66e449b6ed016668abbaac98b9101
+      size: 6675
+    - path: pyproject.toml
+      hash: md5
+      md5: 8223ec890729bf233d28ef7af47c731d
+      size: 2476
+    - path: uv.lock
+      hash: md5
+      md5: 7439ab724e47347db5b0ef69b9ce7c31
+      size: 40756
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: b1bba611c3a4de2ae9f7274388352a2b
+      size: 1439
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 9eeb02771d5b10105ed7d5787f0bd954
+      size: 16597
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: draw.py
+      hash: md5
+      md5: feb34824645ae46bed97344bd3854fba
+      size: 6609
+    - path: fast.js
+      hash: md5
+      md5: a3de448685c981483b9998aceb512586
+      size: 22494
+    - path: fits/cost.json
+      hash: md5
+      md5: b1bba611c3a4de2ae9f7274388352a2b
+      size: 1439
+    - path: fits/days.json
+      hash: md5
+      md5: 5d594018177d1cb5b8560cca57425657
+      size: 11182
+    - path: fits/days.npz
+      hash: md5
+      md5: 1711027409ee8514fd7f8629e3ac275a
+      size: 395179
+    - path: fits/exact.json
+      hash: md5
+      md5: fe88a4a3fc556faa05c8ce5f4d7193b6
+      size: 2188
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8a3c41cd504ef6359b2b0204654695
+      size: 449382
+    outs:
+    - path: html
+      hash: md5
+      md5: df0affb9029057df79a540daff806648.dir
+      size: 1466583
+      nfiles: 11

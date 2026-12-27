@@ -1,0 +1,101 @@
+# The figures of the page on sites in the fast forms: `pixi run dvc repro reports/gp-lightning-days/dvc.yaml`
+# The fits run in their own environment (`uv.lock`): the default one has no JAX.
+# `cost` measures seconds, so run it on a quiet machine.
+stages:
+  days:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python days.py
+    deps:
+      - data/lightning.npz
+      - days.py
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/days.json
+      - fits/days.npz
+  exact:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python exact.py
+    deps:
+      - data/lightning.npz
+      - exact.py
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/exact.json
+  maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python maps.py
+    deps:
+      - data/lightning.npz
+      - maps.py
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  hide_record:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py record
+    deps:
+      - data/lightning.npz
+      - hide.py
+      - maps.py
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/hide_record.json
+  hide_map:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py map
+    deps:
+      - data/lightning.npz
+      - hide.py
+      - maps.py
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/hide_map.json
+  breaks:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python breaks.py
+    deps:
+      - breaks.py
+      - data/lightning.npz
+      - fits/maps.json
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/breaks.json
+  cost:
+    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    deps:
+      - cost.py
+      - data/lightning.npz
+      - model.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/lightning.npz
+      - draw.py
+      - fast.js
+      - fits/cost.json
+      - fits/days.json
+      - fits/days.npz
+      - fits/exact.json
+      - fits/maps.json
+      - fits/maps.npz
+    outs:
+      - html
