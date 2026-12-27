@@ -1,0 +1,36 @@
+# The figures of the page on the kernel classifier: `pixi run dvc repro reports/kern-cloud-or-sea/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - data/scene.npz
+      - fit.py
+      - sky.py
+    outs:
+      - fits/guesses.npz
+      - fits/sky.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - draw.py
+      - fits/guesses.npz
+      - fits/sky.json
+      - sky.py
+      - sky.js
+    outs:
+      - html
