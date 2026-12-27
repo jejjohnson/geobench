@@ -64,8 +64,8 @@ stages:
       size: 202008
     - path: hide.py
       hash: md5
-      md5: b0e584d7a3abca2f5a7721610899f3fb
-      size: 4101
+      md5: 54ad7c7f613ed8af188e3779963f1a10
+      size: 4302
     - path: model.py
       hash: md5
       md5: 0812d980e450b4c91a88e5402bea3128
@@ -77,8 +77,8 @@ stages:
     outs:
     - path: fits/hidden.json
       hash: md5
-      md5: e07cc120a1495e9c882f248ce520aaff
-      size: 41219
+      md5: 46055dd2390955a9a602375b413b6a8a
+      size: 41299
   cost:
     cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
       taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python 
@@ -143,8 +143,8 @@ stages:
       size: 5850
     - path: fits/hidden.json
       hash: md5
-      md5: e07cc120a1495e9c882f248ce520aaff
-      size: 41219
+      md5: 46055dd2390955a9a602375b413b6a8a
+      size: 41299
     - path: fits/settings.json
       hash: md5
       md5: b85e9d651482e4656b96c3992efa33fc

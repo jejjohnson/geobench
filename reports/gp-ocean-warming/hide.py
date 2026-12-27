@@ -71,6 +71,8 @@ if __name__ == "__main__":
     gaps = [score(d, (d["t"] >= a) & (d["t"] < b)) for a, b in GAPS]
     september = score(longer, longer["t"] >= SUMMER)
     out = dict(gaps=summary(gaps), september=summary([september]), curves={name: september[name]["curves"] for name in MODELS}, settings={name: september[name]["theta"] for name in MODELS})
+    typical = lambda rows: float(np.nanmedian(longer["layer"][:, rows]))
+    out["layer"] = dict(august=typical(slice(SUMMER - 31, SUMMER)), september=typical(slice(SUMMER, LONGER)))  # m, on the wire
     (HERE / "fits/hidden.json").write_text(json.dumps(out, indent=1) + "\n")
     for part in ("gaps", "september"):
         for name, v in out[part].items():
