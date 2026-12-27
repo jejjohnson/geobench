@@ -27,17 +27,19 @@ def around_south_america():
 
 
 def compare(n, rng):
-    """The error of each distance over DRAWS random sets of `n` places: everywhere, and close to the other ocean."""
+    """The error of each distance over DRAWS random sets of `n` places, at the cells that were not read: all, and close to the other ocean."""
     places, sea, ocean, _ = maps()
     runs = {k: [] for k in ("round", "apart", "sea")}
     for _ in range(DRAWS):
         readings = rng.choice(len(places), n, replace=False)
         d = distances(readings)
+        unread = ~np.isin(np.arange(len(places)), readings)
         close = np.where(ocean[:, None] != ocean[readings][None], d["round"], np.inf).min(1) < CLOSE
+        near, away = close & unread, ~close & unread
         for name, km in d.items():
             guess, length, _ = fit(km, readings, sea)
             e = (guess - sea) ** 2
-            runs[name].append((e.mean(), e[:, close].mean(), e[:, ~close].mean(), length, close.sum(), np.linalg.eigvalsh(matern(km[readings], length))[0], min(np.linalg.eigvalsh(matern(km[readings], v))[0] for v in LENGTHS)))
+            runs[name].append((e[:, unread].mean(), e[:, near].mean(), e[:, away].mean(), length, near.sum(), np.linalg.eigvalsh(matern(km[readings], length))[0], min(np.linalg.eigvalsh(matern(km[readings], v))[0] for v in LENGTHS)))
     said = {}
     for name, r in runs.items():
         r = np.array(r)
@@ -61,7 +63,7 @@ if __name__ == "__main__":
     said["guesses"] = {}
     for name, km in distances(said["first"]).items():
         guess, length, noise = fit(km, said["first"], sea)
-        said["guesses"][name] = dict(length=length, noise=noise, error=rms((guess - sea)[YEAR]), guess=guess[YEAR].tolist())
+        said["guesses"][name] = dict(length=length, noise=noise, error=rms(np.delete((guess - sea)[YEAR], said["first"])), guess=guess[YEAR].tolist())
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/panama.json").write_text(json.dumps(said))
     print({k: v for k, v in said.items() if k not in ("runs", "guesses", "first", "across")})

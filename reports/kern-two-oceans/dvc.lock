@@ -13,8 +13,8 @@ stages:
       size: 40511
     - path: fit.py
       hash: md5
-      md5: a6bb874763c6fc05f3812268c7bff870
-      size: 4304
+      md5: c689f9d531b4a2099638528c2972a945
+      size: 4476
     - path: oceans.py
       hash: md5
       md5: d1ad1cc411f1a2e1e264b5b3202fcdd8
@@ -22,8 +22,8 @@ stages:
     outs:
     - path: fits/panama.json
       hash: md5
-      md5: 2157e7e01f57f96bb1a82f5ec75a3e95
-      size: 140957
+      md5: 071ee70b624ef09d65b6e3c710759c48
+      size: 140966
   draw:
     cmd: python draw.py
     deps:
@@ -81,12 +81,12 @@ stages:
       size: 1318
     - path: fit.py
       hash: md5
-      md5: a6bb874763c6fc05f3812268c7bff870
-      size: 4304
+      md5: c689f9d531b4a2099638528c2972a945
+      size: 4476
     - path: fits/panama.json
       hash: md5
-      md5: 2157e7e01f57f96bb1a82f5ec75a3e95
-      size: 140957
+      md5: 071ee70b624ef09d65b6e3c710759c48
+      size: 140966
     - path: oceans.py
       hash: md5
       md5: d1ad1cc411f1a2e1e264b5b3202fcdd8
@@ -102,6 +102,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 3f4cc736ba55fc3cf1d2b1d44bf31159.dir
-      size: 1128921
+      md5: 6c933dbc063171c2cbb8de0201ecf117.dir
+      size: 1128916
       nfiles: 5

@@ -2,13 +2,13 @@
 
 The figures and numbers of tutorial 3b.2 of kernellib's [kernel tutorials](https://jejjohnson.github.io/kernellib/kern-panama/): which distance? On the first of March the Pacific side of Panama is much colder than the Caribbean side. We read NOAA's daily sea temperature at 50 or 100 places, and guess the rest with one Matérn 3/2 and three distances.
 
-The error over 20 random sets of places and the ten years from 2011 to 2020, in °C. "Close" are the cells with a reading from the other ocean within 250 km.
+The error at the cells that were not read, over 20 random sets of places and the ten years from 2011 to 2020, in °C. "Close" are the cells with a reading from the other ocean within 250 km.
 
 | Distance | 50: everywhere | 50: close | 100: everywhere | 100: close |
 |:--|--:|--:|--:|--:|
-| Straight, over land | 0.69 | 1.19 | 0.45 | 0.66 |
-| Straight, but zero between the oceans | 0.68 | 1.12 | 0.44 | 0.53 |
-| By sea | 0.67 | 1.05 | 0.44 | 0.54 |
+| Straight, over land | 0.70 | 1.20 | 0.46 | 0.67 |
+| Straight, but zero between the oceans | 0.69 | 1.13 | 0.44 | 0.55 |
+| By sea | 0.68 | 1.06 | 0.45 | 0.55 |
 
 | File | What it is |
 |---|---|
