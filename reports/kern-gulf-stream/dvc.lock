@@ -1,0 +1,99 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/brown.npz
+      hash: md5
+      md5: 83f49be8a64441d3c105f3386235204f
+      size: 23426
+    - path: fit.py
+      hash: md5
+      md5: 169acf5f52cdc978e94cbabc6a64de5a
+      size: 3367
+    - path: model.py
+      hash: md5
+      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
+      size: 3800
+    outs:
+    - path: fits/four.json
+      hash: md5
+      md5: e2be0c471cc62ff2152a661205985345
+      size: 12158
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/brown.npz
+      hash: md5
+      md5: 83f49be8a64441d3c105f3386235204f
+      size: 23426
+    - path: data/land.json
+      hash: md5
+      md5: 1f3c22aa9502af3470d4cbd1b92d114f
+      size: 11859
+    - path: draw.py
+      hash: md5
+      md5: 655e8e6a895673c115cabb44a5a5b323
+      size: 1865
+    - path: fits/four.json
+      hash: md5
+      md5: e2be0c471cc62ff2152a661205985345
+      size: 12158
+    - path: kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: model.py
+      hash: md5
+      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
+      size: 3800
+    - path: module.py
+      hash: md5
+      md5: 632f5075e7ed591395caf9f856a638c1
+      size: 3277
+    - path: readings.js
+      hash: md5
+      md5: 5389330e692540a22c424bdc0655c88e
+      size: 19254
+    outs:
+    - path: html
+      hash: md5
+      md5: 5d263b6614816d5b7b14d54f39218484.dir
+      size: 538492
+      nfiles: 8

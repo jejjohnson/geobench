@@ -52,6 +52,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `gp-clear-sky/` | Tutorial 11.5 of the GP series: where in Costa Rica the sky is open when Sentinel-2 comes by, from the clear or cloudy looks of one month, with GOES-16 as the judge. Variational inference against EP, Laplace and the exact answer: natural steps and Adam, error bars, settings by the bound, and a judged map |
 | `gp-lightning-days/` | Tutorial 11.6 of the GP series: on how many days lightning comes to the launch pads of Cape Canaveral, from 39 years of yes or no and from maps of single months. Gaussian sites with a sparse precision (INLA) or a Kalman smoother as the regression, against exact answers: steps, evidence, the grid over the settings, skewed marginals, missing days judged by the airfield |
 | `gp-ocean-warming/` | Tutorial 12.1 of the GP series: how deep is the layer that the sun warms at Ocean Station Papa, from eleven summers of temperature and heat at the surface. A trend with a flat prior, then physics with a Gaussian process for its misfit, judged by thermometers on the wire: which settings, September, slow against fast changes, and what the wind explains |
+| `kern-gulf-stream/` | Tutorial 1.1 of the kernel series: a ship crosses the Gulf Stream, and one curve through its 19 readings is computed as similarities, features, a covariance and a penalty |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
