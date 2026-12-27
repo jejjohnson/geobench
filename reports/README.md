@@ -62,6 +62,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-salt-from-heat/` | Tutorial 2.6 of the kernel series: one kernel for two outputs: the salinity of the deep water off Nice, known on one cruise in six, guessed from the temperature of all cruises |
 | `kern-world-map/` | Tutorial 3.1 of the kernel series: is it valid? A bell over distances on the globe is not a kernel, and a world map of the sea temperature from 300 places breaks. The data is for all of chapter 3 |
 | `kern-ocean-patterns/` | Tutorial 3.2 of the kernel series: how much a kernel holds: the eigenvalues of three kernels on 3,000 noisy readings of the sea temperature, the number of patterns above the noise, and what can be thrown away |
+| `kern-ocean-reach/` | Tutorial 3.3 of the kernel series: how to choose the length of a kernel: rules that look at the places, alignment and leave-one-out, for even and crowded places on the world map of the sea temperature |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

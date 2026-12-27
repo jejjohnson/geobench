@@ -1,0 +1,123 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: ../kern-ocean-patterns/patterns.py
+      hash: md5
+      md5: 155e576f4787973a6dc5cc293f13b8b4
+      size: 1696
+    - path: ../kern-world-map/data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: ../kern-world-map/globe.py
+      hash: md5
+      md5: ec669616262cb1c653457a498ea5b6de
+      size: 2322
+    - path: fit.py
+      hash: md5
+      md5: df2b7ac22c86225d17d5dcf96d53f692
+      size: 3153
+    - path: reach.py
+      hash: md5
+      md5: 51a4e3be331e1cd0fe744898df8d3f80
+      size: 2741
+    outs:
+    - path: fits/reach.json
+      hash: md5
+      md5: f57a53f96bc9d38f2d3938ee0d76adc2
+      size: 42192
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: 49e3ffce5be09317076b550934b31e8f
+      size: 3404
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: ../kern-ocean-patterns/patterns.py
+      hash: md5
+      md5: 155e576f4787973a6dc5cc293f13b8b4
+      size: 1696
+    - path: ../kern-world-map/data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: ../kern-world-map/globe.py
+      hash: md5
+      md5: ec669616262cb1c653457a498ea5b6de
+      size: 2322
+    - path: ../kern-world-map/world.js
+      hash: md5
+      md5: ca6f8b0682d7eb3a03baaa0067b264df
+      size: 2934
+    - path: draw.py
+      hash: md5
+      md5: c12be15574c22d2eb908fd5207c90473
+      size: 1770
+    - path: fits/reach.json
+      hash: md5
+      md5: f57a53f96bc9d38f2d3938ee0d76adc2
+      size: 42192
+    - path: reach.js
+      hash: md5
+      md5: 4cb339f31ef4f0f7b353281a057aa629
+      size: 5694
+    - path: reach.py
+      hash: md5
+      md5: 51a4e3be331e1cd0fe744898df8d3f80
+      size: 2741
+    outs:
+    - path: html
+      hash: md5
+      md5: 2690bafd4a9cc3c1812157b1b0770689.dir
+      size: 649158
+      nfiles: 6
