@@ -35,7 +35,7 @@ What came out:
 
 ```bash
 pixi run data-pull --recursive reports/gp-ocean-warming
-pixi run dvc repro reports/gp-ocean-warming/dvc.yaml      # the fits (about 3 minutes) and every figure
+pixi run dvc repro reports/gp-ocean-warming/dvc.yaml      # the fits (under five minutes) and every figure
 ```
 
 pyrox holds a copy of the module. After a change here, copy it over:
