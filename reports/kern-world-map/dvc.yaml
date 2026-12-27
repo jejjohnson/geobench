@@ -1,0 +1,33 @@
+# The figures of the page on valid kernels: `pixi run dvc repro reports/kern-world-map/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/december.npz
+      - fit.py
+      - globe.py
+      - ../kern-ligurian-sea/model.py
+    outs:
+      - fits/valid.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - data/december.npz
+      - valid.js
+      - world.js
+      - draw.py
+      - ../kern-gulf-stream/kern.js
+      - globe.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-gulf-stream/module.py
+    outs:
+      - html

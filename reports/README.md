@@ -60,6 +60,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-three-patterns/` | Tutorial 2.4 of the kernel series: kernels made of features and weights: waves of a year, sines on a box, Legendre polynomials, and three patterns learned from 42 temperature profiles, which fill in a profile from two readings |
 | `kern-buoy-gaps/` | Tutorial 2.5 of the kernel series: kernels made by putting weight on frequencies: the spectrum of the hourly sea surface temperature at a buoy, a long tail with a peak at one day, and 36 hidden hours in 23 summer windows |
 | `kern-salt-from-heat/` | Tutorial 2.6 of the kernel series: one kernel for two outputs: the salinity of the deep water off Nice, known on one cruise in six, guessed from the temperature of all cruises |
+| `kern-world-map/` | Tutorial 3.1 of the kernel series: is it valid? A bell over distances on the globe is not a kernel, and a world map of the sea temperature from 300 places breaks. The data is for all of chapter 3 |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
