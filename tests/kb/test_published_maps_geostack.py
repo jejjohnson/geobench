@@ -224,13 +224,15 @@ def test_a_gain_counts_whole_blocks_of_days():
 
     days = np.datetime64("2020-01-02", "ns") + np.arange(70) * np.timedelta64(1, "D")
     before = xr.DataArray(np.full(70, 0.1), {"time": ("points", days)}, ("points",))
-    told = track_gain(before, 0.9 * before, draws=50)
+    redrawn = {"block_days": 7, "draws": 4000, "seed": 0}
+    told = track_gain(before, 0.9 * before, **redrawn)
     assert told["gain"] == pytest.approx(0.1)
     assert (told["blocks"], told["points"]) == (10, 70)
     assert (told["chance"], told["chance_2"]) == (1.0, 1.0)
     # better in one block of ten: it is not drawn with a chance of 0.9¹⁰ = 0.35
     once = before.where(np.arange(70) >= 7, 0.05)
-    assert track_gain(before, once)["chance"] == pytest.approx(1 - 0.9**10, abs=0.03)
+    told = track_gain(before, once, **redrawn)
+    assert told["chance"] == pytest.approx(1 - 0.9**10, abs=0.03)
     # a hole in either map leaves the point out of both
     holed = before.where(np.arange(70) != 3)
-    assert track_gain(before, holed)["points"] == 69
+    assert track_gain(before, holed, **redrawn)["points"] == 69

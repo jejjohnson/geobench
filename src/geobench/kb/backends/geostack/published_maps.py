@@ -110,9 +110,9 @@ def track_gain(
     before: xr.DataArray,
     after: xr.DataArray,
     *,
-    block_days: int = 7,
-    draws: int = 4000,
-    seed: int = 0,
+    block_days: int,
+    draws: int,
+    seed: int,
 ) -> dict[str, float]:
     """How much smaller the error of maps became, and how sure that is.
 

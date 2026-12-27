@@ -44,13 +44,15 @@ class Plane:
 
     `flat_map` from (lat₀, lon₀): lengths east are right at lat₀, and 7 % off at 5° from
     it at 38° N. A `curved` plane is for a wider box: distances from its middle are
-    right, and those between other places are 0.5 % off within 1,200 km of it.
+    right, and those between other places are 0.5 % off within 1,200 km of it. A map of
+    sizes is read there from cells of `cell_km`.
     """
 
     start: np.datetime64
     lon: float
     lat: float
     curved: bool = False
+    cell_km: float | None = None
 
     def places(
         self, lon: Float[np.ndarray, " n"], lat: Float[np.ndarray, " n"]
@@ -91,6 +93,9 @@ def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
 
     Returns:
         A function of a point (t, y, x), and a pytree that holds the map.
+
+    Raises:
+        ValueError: If the plane is curved and has no `cell_km`.
     """
     import jax.numpy as jnp
     from jax.scipy.ndimage import map_coordinates
@@ -107,8 +112,10 @@ def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
 
     field = field.transpose("lat", "lon")
     if plane.curved:
-        # evenly spaced cells of a plane of its own, 25 km apart
-        field = _on_plane(field, plane)
+        if plane.cell_km is None:
+            raise ValueError("a map on a curved plane needs the size of its cells")
+        # evenly spaced cells of a plane of its own
+        field = _on_plane(field, plane, plane.cell_km)
         corners = np.column_stack([field["y"].values[:2], field["x"].values[:2]])
     else:
         corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
@@ -118,7 +125,7 @@ def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
     )
 
 
-def _on_plane(field: xr.DataArray, plane: Plane, step: float = 25.0) -> xr.DataArray:
+def _on_plane(field: xr.DataArray, plane: Plane, step: float) -> xr.DataArray:
     from scipy.interpolate import griddata
 
     lat, lon = (field[name].values for name in ("lat", "lon"))
@@ -325,6 +332,7 @@ class OptimalInterpolation(Operator):
         blend: Two covariances that share the ocean, instead of `scales`. It goes with
             no `scales`, `drift`, `amplitude` or `waves` beside it.
         curved: Whether distances are those of a `curved` plane, for a wide box.
+        cell_km: The cells of a curved plane that an amplitude or a blend is read from.
     """
 
     def __init__(
@@ -344,6 +352,7 @@ class OptimalInterpolation(Operator):
         waves: Mapping[str, Any] | None = None,
         blend: Blend | None = None,
         curved: bool = False,
+        cell_km: float | None = None,
     ) -> None:
         self.scales = [dict(each) for each in scales]
         self.noise, self.reach = noise, reach
@@ -351,7 +360,8 @@ class OptimalInterpolation(Operator):
         self.drift = drift
         self.amplitude = amplitude
         self.group, self.part, self.land = group, part, land
-        self.waves, self.blend, self.curved = waves, blend, curved
+        self.waves, self.blend = waves, blend
+        self.curved, self.cell_km = curved, cell_km
         beside = (drift, amplitude, waves)
         if blend is not None and (scales or any(one is not None for one in beside)):
             raise ValueError("a blend holds its scales and drifts: give none beside it")
@@ -360,7 +370,7 @@ class OptimalInterpolation(Operator):
         """The coordinates of the solve, around the middle of the grid."""
         start = np.datetime64(self.days[0], "ns")
         lon, lat = (0.5 * (axis[0] + axis[1]) for axis in (self.lon, self.lat))
-        return Plane(start, lon, lat, self.curved)
+        return Plane(start, lon, lat, self.curved, self.cell_km)
 
     def kernel(self) -> kl.AbstractKernel:
         """The covariance."""
@@ -479,7 +489,7 @@ class OptimalInterpolation(Operator):
                 "variance": blend.variance.values.tolist()
             }
         if self.curved:
-            more["curved"] = True
+            more["curved"], more["cell_km"] = True, self.cell_km
         return {
             "scales": self.scales,
             "noise": self.noise,

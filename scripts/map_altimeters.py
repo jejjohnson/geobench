@@ -201,6 +201,7 @@ OF_A_MAP = (
     "task",
     "lead_days",
     "group",
+    "cell_km",
     "runs",
     "patches",
     "classes",
@@ -218,8 +219,9 @@ def _check_settings(folder: Path, resolved: dict[str, Any]) -> None:
     if not path.exists() or not any(folder.rglob("*.nc")):
         return
     before = yaml.safe_load(path.read_text(encoding="utf-8"))
-    # maps from before the setting existed are a reanalysis
-    before, resolved = ({"task": "reanalysis", **each} for each in (before, resolved))
+    # what maps from before these settings existed were made with
+    unsaid = {"task": "reanalysis", "cell_km": 25.0}
+    before, resolved = ({**unsaid, **each} for each in (before, resolved))
     changed = [key for key in OF_A_MAP if before.get(key) != resolved.get(key)]
     if changed:
         raise ValueError(
@@ -325,6 +327,7 @@ def method_of(
         "lat": settings["grid"]["lat"],
         "land": _land(settings, run) if shown else None,
         "curved": run.get("curved", False),
+        "cell_km": settings.get("cell_km"),
     }
     if "packets" in run and ("waves" in run or "blend" in run):
         raise ValueError("a run with packets takes no waves and no blend")
@@ -1676,7 +1679,9 @@ def compare(name: str, first: str, second: str) -> None:
 
     It logs the gain in μ over the days of each period, and writes the `track_gain` of
     all of them, and of each, to ``gain_over_<first>.json`` in the folder of the second,
-    with the experiment of the first before its run if it is another.
+    with the experiment of the first before its run if it is another. How the days are
+    redrawn for its range is `gain` in the `score` of the experiment, and one without it
+    gets the log alone.
 
     Args:
         name: The experiment, whose days and satellite count.
@@ -1725,9 +1730,12 @@ def compare(name: str, first: str, second: str) -> None:
             f"better on {np.mean(gain > 0):.0%} of {gain.size} days"
         )
         errors[period] = [each["sampled"] - each["seen"] for each in (before, after)]
-    gains = {period: track_gain(*pair) for period, pair in errors.items()}
+    redrawn = settings["score"].get("gain")
+    if redrawn is None:
+        return
+    gains = {period: track_gain(*pair, **redrawn) for period, pair in errors.items()}
     pairs = zip(*errors.values(), strict=True)
-    gains["all"] = track_gain(*(xr.concat(each, "points") for each in pairs))
+    gains["all"] = track_gain(*(xr.concat(each, "points") for each in pairs), **redrawn)
     told = json.dumps({"git_commit": commit(), **gains}, indent=1)
     each, run = both[1]
     before = both[0][1] if both[0][0] == each else "_".join(both[0])

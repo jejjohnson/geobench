@@ -14,6 +14,8 @@ fetch:
 box: {lon: [289.0, 313.0], lat: [25.0, 45.0]}
 grid: {lon: [290.0, 312.0, 0.25], lat: [26.0, 44.0, 0.25]}
 group: 5
+# the cells that a map of sizes or a blend is read from on a curved plane
+cell_km: 25.0
 passes: "{mission}.nc"
 missions: [j3, s3a, s3b, h2b]
 topography: {file: mdt.nc, level: {mdt: 1}}
@@ -30,6 +32,8 @@ score:
   box: {lon: [290.5, 311.5], lat: [26.5, 43.5]}
   of: sla
   level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
 
 patches: {size_km: 900.0, overlap_km: 280.0, margin_km: 110.0, variance: data/raw/tracks_2020/natl/variance_smooth.nc}
 classes:

@@ -15,6 +15,8 @@ fetch:
 box: {lon: [289.0, 307.0], lat: [27.0, 43.0]}
 grid: {lon: [290.0, 306.0, 0.25], lat: [28.0, 42.0, 0.25]}
 group: 9
+# the cells that a map of sizes or a blend is read from on a curved plane
+cell_km: 25.0
 passes: "{mission}.nc"
 missions: [j3, s3a, s3b, h2b]
 topography: {file: mdt.nc, level: {mdt: 1}}
@@ -32,6 +34,8 @@ score:
   box: {lon: [291.0, 305.0], lat: [29.0, 41.0]}
   of: sla
   level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
 
 fit:
   windows:

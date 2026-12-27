@@ -33,6 +33,8 @@ score:
   box: {lon: [340.25, 349.75], lat: [-30.25, -21.75]}
   of: sla
   level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
 
 runs:
   still:

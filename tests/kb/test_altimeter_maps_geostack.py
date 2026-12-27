@@ -3,6 +3,7 @@ sesmax and kernellib, which the `mapping` environment has."""
 
 from __future__ import annotations
 
+import dataclasses
 import importlib
 import importlib.util
 import json
@@ -352,7 +353,7 @@ def test_a_curved_plane_keeps_the_distances_to_its_middle():
 
 
 def test_a_map_of_sizes_is_read_on_a_curved_plane():
-    plane = Plane(np.datetime64("2020-01-01"), 300.0, 38.0, curved=True)
+    plane = Plane(np.datetime64("2020-01-01"), 300.0, 38.0, curved=True, cell_km=25.0)
     level = _amplitude()
     lat, lon = np.array([36.7, 38.2, 39.1]), np.array([298.6, 300.4, 301.2])
     places = plane.places(lon, lat)
@@ -362,6 +363,8 @@ def test_a_map_of_sizes_is_read_on_a_curved_plane():
     np.testing.assert_allclose(read, exact, atol=2e-3)
     turned = jax.vmap(amplitude_map(level.transpose("lon", "lat"), plane))(points)
     np.testing.assert_allclose(turned, read)
+    with pytest.raises(ValueError, match="size of its cells"):
+        amplitude_map(level, dataclasses.replace(plane, cell_km=None))
 
 
 def test_a_blend_is_each_covariance_in_its_own_water():

@@ -30,6 +30,8 @@ score:
   box: {lon: [200.5, 224.5], lat: [-6.75, 6.75]}
   of: sla
   level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
 
 fit:
   windows:
