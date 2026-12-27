@@ -1,0 +1,32 @@
+# The figures of the page on the four verbs: `pixi run dvc repro reports/kern-water-bottles/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/bottles.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/verbs.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - data/bottles.npz
+      - data/land.json
+      - draw.py
+      - fits/verbs.json
+      - ../kern-gulf-stream/kern.js
+      - model.py
+      - ../kern-gulf-stream/module.py
+      - verbs.js
+    outs:
+      - html
