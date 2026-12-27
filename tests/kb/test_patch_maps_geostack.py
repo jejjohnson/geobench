@@ -456,6 +456,7 @@ def test_the_example_of_the_docs_runs(ocean, monkeypatch):
 
 def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
     script, settings = ocean.script, _band(ocean, east=187.0)
+    settings["score"]["gain"] = {"block_days": 7, "draws": 100, "seed": 0}
     whole, made = script.map_patch, []
 
     def one_is_off(frame, *rest, **more):
