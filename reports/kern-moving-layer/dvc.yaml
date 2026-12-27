@@ -1,0 +1,33 @@
+# The figures of the page on kernel PCA: `pixi run dvc repro reports/kern-moving-layer/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-split-window/model.py
+      - data/profiles.npz
+      - fit.py
+      - layer.py
+    outs:
+      - fits/layer.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-split-window/model.py
+      - bend.js
+      - data/profiles.npz
+      - draw.py
+      - fits/layer.json
+      - layer.py
+    outs:
+      - html
