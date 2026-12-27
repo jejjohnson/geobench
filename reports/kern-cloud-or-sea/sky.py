@@ -7,8 +7,9 @@ import numpy as np
 
 
 HERE = Path(__file__).parent
-sys.path.insert(1, str(HERE.parent / "kern-split-window"))
+sys.path[1:1] = [str(HERE.parent / "kern-split-window"), str(HERE.parent / "kern-two-dials")]
 from model import rbf, solve  # noqa: E402, F401
+from ridge import line  # noqa: E402
 
 
 NAMES = "at 11.2 µm", "11.2 less 12.3 µm", "11.2 less 8.4 µm", "3.9 less 11.2 µm", "log of the spread", "slant"
@@ -46,26 +47,36 @@ def labels(y):
     return np.where(y[:, None] == np.arange(3), 1.0, -1.0)
 
 
-def line(A, B):
-    return 100 * (1 + A @ B.T)
-
-
 def hinge(K, Y, ridge, tries=50):
-    """The squared hinge: solve, drop the rows that are right by more than one, and repeat until the same rows stay. Returns the weights and the number of solves."""
+    """The squared hinge: solve, drop the rows that are right by more than one, and repeat until the same rows stay.
+
+    A step that makes the loss larger is halved until it does not, so that the rows cannot go round in a circle.
+    Returns the weights and the number of solves.
+    """
+
+    def loss(a, Ka, t):
+        return np.sum(np.maximum(0, 1 - t * Ka) ** 2) + ridge * a @ Ka
+
     out, solves = np.zeros_like(Y), 0
     for c, t in enumerate(Y.T):
+        a, Ka = np.zeros(len(t)), np.zeros(len(t))
         use = np.ones(len(t), bool)
         for _ in range(tries):
-            i, a = np.flatnonzero(use), np.zeros(len(t))
-            a[i] = solve(K[np.ix_(i, i)], t[i], ridge)
+            i, full = np.flatnonzero(use), np.zeros(len(t))
+            full[i] = solve(K[np.ix_(i, i)], t[i], ridge)
             solves += 1
-            after = t * (K @ a) < 1
+            after = t * (K @ full) < 1
             if (after == use).all():
                 break
-            use = after
+            step, by = 1.0, full - a
+            Kby = K @ by
+            while loss(a + step * by, Ka + step * Kby, t) > loss(a, Ka, t) and step > 1e-6:
+                step /= 2
+            a, Ka = a + step * by, Ka + step * Kby
+            use = t * Ka < 1
         else:
             raise RuntimeError("The rows keep changing.")
-        out[:, c] = a
+        out[:, c] = full
     return out, solves
 
 

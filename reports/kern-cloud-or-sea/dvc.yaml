@@ -5,6 +5,7 @@ stages:
     deps:
       - ../kern-split-window/data/pairs.npz
       - ../kern-split-window/model.py
+      - ../kern-two-dials/ridge.py
       - data/scene.npz
       - fit.py
       - sky.py
@@ -27,6 +28,7 @@ stages:
       - ../kern-gulf-stream/module.py
       - ../kern-split-window/data/pairs.npz
       - ../kern-split-window/model.py
+      - ../kern-two-dials/ridge.py
       - draw.py
       - fits/guesses.npz
       - fits/sky.json

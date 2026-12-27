@@ -20,6 +20,12 @@ if __name__ == "__main__":
         assert all(cost(a[:, c] + size * rng.normal(size=80), Y[:, c]) > best for size in (1e-1, 1e-2, 1e-3) for _ in range(50))
         lead = Y[:, c] * (K @ a[:, c])
         assert (a[lead > 1 + 1e-9, c] == 0).all() and (a[lead < 1 - 1e-9, c] != 0).all()
+    # five rows that go round in a circle when every step is taken in full
+    five, t = np.array([[-0.5, -0.1], [-0.6, 0.5], [0.4, -0.8], [-0.6, -0.1], [0.1, 0.4]]), np.array([1.0, -1, 1, 1, -1])
+    F = line(five, five)
+    a = hinge(F, t[:, None], 0.01)[0][:, 0]
+    slope = -2 * t * np.maximum(0, 1 - t * (F @ a)) + 0.02 * a
+    assert np.abs(slope).max() < 1e-6
     # least squares is one regression for each class
     m, s = X.mean(0), X.std(0)
     A, B = (X - m) / s, (new - m) / s

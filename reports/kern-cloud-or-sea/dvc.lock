@@ -11,6 +11,10 @@ stages:
       hash: md5
       md5: 4fc209d7d954a60c891ce58d79040545
       size: 4677
+    - path: ../kern-two-dials/ridge.py
+      hash: md5
+      md5: cf54022360212e64f743f0ab8c48628a
+      size: 2674
     - path: data/scene.npz
       hash: md5
       md5: 8c4154d1b663be5b235a80f56ee27f8e
@@ -21,8 +25,8 @@ stages:
       size: 6416
     - path: sky.py
       hash: md5
-      md5: b57b31cf2c93c92c12fa0b94f15994f4
-      size: 3568
+      md5: e0b15de3ab5b3b7303882c4aa5492179
+      size: 4110
     outs:
     - path: fits/guesses.npz
       hash: md5
@@ -87,6 +91,10 @@ stages:
       hash: md5
       md5: 4fc209d7d954a60c891ce58d79040545
       size: 4677
+    - path: ../kern-two-dials/ridge.py
+      hash: md5
+      md5: cf54022360212e64f743f0ab8c48628a
+      size: 2674
     - path: draw.py
       hash: md5
       md5: 8e3de27f3bd467194e7aec9d17054612
@@ -105,8 +113,8 @@ stages:
       size: 12291
     - path: sky.py
       hash: md5
-      md5: b57b31cf2c93c92c12fa0b94f15994f4
-      size: 3568
+      md5: e0b15de3ab5b3b7303882c4aa5492179
+      size: 4110
     outs:
     - path: html
       hash: md5
