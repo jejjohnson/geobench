@@ -1,0 +1,35 @@
+# The figures of the page on manifold learning: `pixi run dvc repro reports/kern-lost-dates/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-moving-layer/layer.py
+      - ../kern-split-window/model.py
+      - data/gulf.npz
+      - fit.py
+      - order.py
+    outs:
+      - fits/order.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-moving-layer/layer.py
+      - ../kern-split-window/model.py
+      - order.js
+      - data/gulf.npz
+      - draw.py
+      - fits/order.json
+      - order.py
+    outs:
+      - html
