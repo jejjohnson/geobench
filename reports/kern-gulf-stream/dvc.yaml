@@ -1,0 +1,30 @@
+# The figures of the page on the four readings of a kernel: `pixi run dvc repro reports/kern-gulf-stream/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/brown.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/four.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/brown.npz
+      - data/land.json
+      - draw.py
+      - fits/four.json
+      - kern.js
+      - model.py
+      - module.py
+      - readings.js
+    outs:
+      - html
