@@ -65,8 +65,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 632f5075e7ed591395caf9f856a638c1
-      size: 3277
+      md5: 49e3ffce5be09317076b550934b31e8f
+      size: 3404
     - path: data/bottles.npz
       hash: md5
       md5: 6fd02ee44b0feeea93dd8dce1dd92611

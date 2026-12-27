@@ -1,0 +1,35 @@
+# The figures of the page on the base kernels: `pixi run dvc repro reports/kern-ligurian-sea/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/buoy.npz
+      - data/station.npz
+      - fit.py
+      - model.py
+    outs:
+      - fits/base.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - data/buoy.npz
+      - data/land.json
+      - data/station.npz
+      - base.js
+      - draw.py
+      - fits/base.json
+      - ../kern-gulf-stream/kern.js
+      - model.py
+      - ../kern-gulf-stream/module.py
+      - recipe.js
+    outs:
+      - html
