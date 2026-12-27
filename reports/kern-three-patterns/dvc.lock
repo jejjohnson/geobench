@@ -85,8 +85,8 @@ stages:
       size: 7167
     - path: basis.js
       hash: md5
-      md5: 8a572a9e16f97923f1689822571be8df
-      size: 13755
+      md5: f8ecb366120fa49d2989e33f7a059f31
+      size: 13989
     - path: basis.py
       hash: md5
       md5: f0833db64bc73f3756f604091d90b945
@@ -102,6 +102,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: dd7195e1e8f5568472ecbcb6860de009.dir
-      size: 295148
+      md5: cbbe45a62c514e7fb15be93976dbc9a9.dir
+      size: 296786
       nfiles: 7
