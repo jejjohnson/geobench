@@ -50,6 +50,19 @@ def buoy():
     return hour[good], value[good]
 
 
+def daily():
+    """Day and mean temperature of the buoy, for days with at least 12 hours."""
+    hour, value = buoy()
+    days, where, count = np.unique(hour // 24, return_inverse=True, return_counts=True)
+    return days[count >= 12], (np.bincount(where, value) / count)[count >= 12]
+
+
+def sea():
+    """The cruises as the browser wants them: years since 2000, °C, and how many of them are fitted."""
+    year, value, mine = cruises()
+    return dict(x=(year - CENTRE).round(5).tolist(), y=value.round(3).tolist(), fitted=int(mine.sum()))
+
+
 class Ridge:
     """Kernel ridge regression around the mean. `ratio` is λN when the kernel has size one: (noise / size)²."""
 

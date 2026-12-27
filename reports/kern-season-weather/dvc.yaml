@@ -1,0 +1,37 @@
+# The figures of the page on sums, products and amplitudes: `pixi run dvc repro reports/kern-season-weather/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-ligurian-sea/data/buoy.npz
+      - ../kern-ligurian-sea/data/station.npz
+      - ../kern-ligurian-sea/fits/base.json
+      - fit.py
+      - combine.py
+      - ../kern-ligurian-sea/model.py
+    outs:
+      - fits/combine.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-ligurian-sea/data/station.npz
+      - ../kern-ligurian-sea/fits/base.json
+      - combine.js
+      - draw.py
+      - fits/combine.json
+      - ../kern-gulf-stream/kern.js
+      - combine.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-gulf-stream/module.py
+      - ../kern-ligurian-sea/recipe.js
+    outs:
+      - html
