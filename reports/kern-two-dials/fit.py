@@ -23,7 +23,7 @@ if __name__ == "__main__":
     Z = scaled(small["X"], small["X"])[0]
     said = dict(N=len(d["y"]), shown=SHOWN, lengths=LENGTHS, ridges=RIDGES, seen=[], one_out=[], free=[], days=[], values=[])
     for length in LENGTHS:
-        table, values, _ = on_itself(rbf(Z, Z, length), y, RIDGES)
+        table, values = on_itself(rbf(Z, Z, length), y, RIDGES)
         said["seen"].append(table[:, 0].tolist())
         said["one_out"].append(table[:, 1].tolist())
         said["free"].append(table[:, 2].tolist())

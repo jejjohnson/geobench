@@ -56,15 +56,18 @@ def both(length):
     return lambda A, B: line(A, B) + rbf(A, B, length)
 
 
-def on_itself(K, z, ridges):
-    """For each ridge: the error on the pixels it has seen, the leave-one-out error, and how many numbers are free. One eigendecomposition for all."""
-    n = len(z)
-    middle = np.eye(n) - 1 / n
-    values, U = np.linalg.eigh(middle @ K @ middle)
-    values, q = np.maximum(values, 0), U.T @ (z - z.mean())
+def on_itself(K, y, ridges):
+    """For each ridge: the error on the pixels it has seen, the leave-one-out error, and how many numbers are free. One eigendecomposition for all.
+
+    The model is the one of `guess`: it takes out the mean of the rows that it learns from, so without row n it is the mean of the others.
+    """
+    n = len(y)
+    values, U = np.linalg.eigh(K)
+    values, others = np.maximum(values, 0), (y.sum() - y) / (n - 1)
     out = []
     for c in ridges:
-        rest = c / (values + c)
-        left = U @ (rest * q)
-        out.append((rms(left), rms(left / ((U**2 * rest).sum(1) - 1 / n)), float((values / (values + c)).sum())))
-    return np.array(out), values[::-1], q[::-1]
+        solved = U @ ((U.T @ np.c_[y, np.ones(n)]) / (values + c)[:, None])  # of the targets, and of a column of ones
+        inverse = (U**2 / (values + c)).sum(1)  # the diagonal
+        seen, one_out = c * (solved[:, 0] - y.mean() * solved[:, 1]), (solved[:, 0] - others * solved[:, 1]) / inverse
+        out.append((rms(seen), rms(one_out), float((values / (values + c)).sum())))
+    return np.array(out), values[::-1]

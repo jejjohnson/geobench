@@ -13,17 +13,17 @@ stages:
       size: 4677
     - path: fit.py
       hash: md5
-      md5: 4a57280f4b0a1612890a468d7de6f4aa
-      size: 3121
+      md5: c2cc4361edaed0b5b0b8c2a2ecda57ca
+      size: 3118
     - path: ridge.py
       hash: md5
-      md5: 914e44fe247de845b43667ed5cc4797c
-      size: 2315
+      md5: cd3f41e2e7f1b7473d6d1719d865a8b6
+      size: 2619
     outs:
     - path: fits/dials.json
       hash: md5
-      md5: 3ddb8aa91173366a39a1d645e24cea92
-      size: 27340
+      md5: 5aa2f832fbe75e0c11b688bd00073c85
+      size: 27303
   draw:
     cmd: python draw.py
     deps:
@@ -81,23 +81,23 @@ stages:
       size: 4677
     - path: dials.js
       hash: md5
-      md5: a8c2b4ec4c7497f051118ce3152927c4
-      size: 8913
+      md5: 1e3557fa13ae96ff959824121c7d0651
+      size: 9036
     - path: draw.py
       hash: md5
       md5: 3527fec631e1ae8131f4f766db269531
       size: 1149
     - path: fits/dials.json
       hash: md5
-      md5: 3ddb8aa91173366a39a1d645e24cea92
-      size: 27340
+      md5: 5aa2f832fbe75e0c11b688bd00073c85
+      size: 27303
     - path: ridge.py
       hash: md5
-      md5: 914e44fe247de845b43667ed5cc4797c
-      size: 2315
+      md5: cd3f41e2e7f1b7473d6d1719d865a8b6
+      size: 2619
     outs:
     - path: html
       hash: md5
-      md5: 7f46dbd15bb4794f127a5db1cb412b06.dir
-      size: 188975
+      md5: 7a733e4245aac7b052eb965434cbe9a2.dir
+      size: 189677
       nfiles: 6
