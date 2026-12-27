@@ -48,7 +48,7 @@ if __name__ == "__main__":
         disk=dict(size=disk.shape[0], warm=pack(np.where(np.isfinite(disk), 100 * np.nan_to_num(disk), -32000)), row=row[shown].round(2).tolist(), column=column[shown].round(2).tolist(), sea=y[now].round(1).tolist(), seen=X[now, 0].round(1).tolist()),
         names=NAMES, x=[pack(1000 * v) for v in np.c_[X[:, :3], d["slant"] / 10].T], cold=pack(1000 * (y - X[:, 0])), day=pack(d["day"], np.int8), over=over, z=[pack(5000 * np.clip(v, -6, 6)) for v in Z[:, :2].T],
         pick=dict(z=Z[pick].round(4).tolist(), x=np.c_[X[pick, :3], d["slant"][pick]].round(1).tolist(), sea=y[pick].round(1).tolist()),
-        N=said["N"], waves=said["waves"], turned=said["turned"], exact=said["rbf"]["error"],
+        N=said["N"], waves=said["waves"], turned=said["turned"], exact=said["error"]["rbf"]["all"],
         error={k: dict(all=v["all"], days=np.round(v["days"], 3).tolist()) for k, v in said["error"].items()}, many=np.bincount(d["day"]).tolist(),
     )  # fmt: skip
     write(HERE, "routes", FIGURES, data)

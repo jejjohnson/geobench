@@ -60,16 +60,18 @@ if __name__ == "__main__":
         two = with_kernel(0.1, lambda s, t, p=p: polynomial(s, t, p))(Z, z, Z)
         said["routes"][p] = dict(columns=len(powers(4, p)), largest=float(abs(one - two).max()), seconds=[b - a, time.perf_counter() - b])
 
-    # random waves instead of the RBF
-    exact, rng, K = table[length, ridge], np.random.default_rng(0), rbf(Z[:1000], Z[:1000], length)
+    # random waves instead of the RBF, with the settings that each day's RBF got from the other days
+    rng, K = np.random.default_rng(0), rbf(Z[:1000], Z[:1000], length)
     said["waves"] = []
     for many in WAVES:
         errors, apart, off = [], [], []
         for _ in range(DRAWS):
-            W = rng.normal(size=(many, 4)) / length
-            g = left_days(d, with_columns(ridge, lambda Z, W=W: waves(Z, W)))
-            F = waves(Z[:1000], W)
-            errors.append(rms(g - y)), apart.append(rms(g - exact)), off.append(rms(F @ F.T - K))
+            W, g = rng.normal(size=(many, 4)), np.empty(N)
+            for day, (own, r) in enumerate(names["rbf"]):
+                new = d["day"] == day
+                g[new] = left_days(d, with_columns(r, lambda Z, W=W / own: waves(Z, W)), days=[day])[new]
+            F = waves(Z[:1000], W / length)
+            errors.append(rms(g - y)), apart.append(rms(g - guess["rbf"])), off.append(rms(F @ F.T - K))
         said["waves"].append(dict(waves=many, errors=errors, apart=apart, kernel=off))
 
     # turn the first two columns into each other: nothing that only sees dot products can notice
