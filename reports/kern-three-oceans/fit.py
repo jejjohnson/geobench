@@ -6,19 +6,19 @@ import time
 import numpy as np
 from groups import HERE, NORTH, SOUTH, distances, draw, graph, halves, kernel_kmeans, leading, mixture, named, normal, one_by_one, right, seas, spectral, to_means, vote
 
-
-N, K, NEAR = 1200, 3, 15  # samples, groups and neighbours of the main run
-DRAWS = 10
-LENGTHS = 0.1, 0.15, 0.2, 0.3, 0.5, 1.0, 2.0  # of the RBF, on standardized salinity and temperature
-NEIGHBOURS = 3, 5, 7, 10, 15, 20, 30, 40, 60, 100
-SALT = 2, 4, 8  # how many times more a salinity counts
-GROUPS = range(2, 8)
-STARTS, MOVES = 100, 20  # random starts of k-means, and of the slower search on the graph
-HALVES = 6  # pairs of halves for the stability
+from geobench.tutorials.kernels import rbf
+from geobench.tutorials.settings import read_settings
 
 
-def rbf(D, length):
-    return np.exp(-(D**2) / (2 * length**2))
+CONFIG = read_settings(__file__)
+N, K, NEAR = CONFIG["samples"], CONFIG["groups"], CONFIG["near"]  # samples, groups and neighbours of the main run
+DRAWS = CONFIG["draws"]
+LENGTHS = CONFIG["lengths"]  # of the RBF, on standardized salinity and temperature
+NEIGHBOURS = CONFIG["neighbours"]
+SALT = CONFIG["salt"]  # how many times more a salinity counts
+GROUPS = range(*CONFIG["many"])
+STARTS, MOVES = CONFIG["starts"], CONFIG["moves"]  # random starts of k-means, and of the slower search on the graph
+HALVES = CONFIG["halves"]  # pairs of halves for the stability
 
 
 def table(D, n):
@@ -44,8 +44,8 @@ def one(d, seed, equal=True):
         Q = Z * [times, 1]
         out[f"k-means, salinity x {times}"] = right(kernel_kmeans(Q @ Q.T, K, rng)[0], sea)
     out["mixture"] = right(mixture(Z, K, rng), sea)
-    out["RBF"] = {length: right(kernel_kmeans(rbf(D, length), K, rng)[0], sea) for length in LENGTHS}
-    out["RBF, spectral"] = {length: right(spectral(leading(normal(rbf(D, length)))[1], K, rng), sea) for length in LENGTHS}
+    out["RBF"] = {length: right(kernel_kmeans(rbf(Z, Z, length), K, rng)[0], sea) for length in LENGTHS}
+    out["RBF, spectral"] = {length: right(spectral(leading(normal(rbf(Z, Z, length)))[1], K, rng), sea) for length in LENGTHS}
     out["graph"] = {}
     for n in NEIGHBOURS:
         values, U = leading(table(D, n))
@@ -70,9 +70,9 @@ if __name__ == "__main__":
     said = dict(n=N, near=NEAR, seas=list(NORTH), profiles=[int((d["sea"] == c).sum()) for c in range(K)], floats=[len(np.unique(d["float"][d["sea"] == c])) for c in range(K)])
     draws = [one(d, seed) for seed in range(DRAWS)]
     said["draws"] = [out for out, _ in draws]
-    said["as they come"] = [one(d, 100 + seed, equal=False)[0] for seed in range(3)]
+    said["as they come"] = [one(d, 100 + seed, equal=False)[0] for seed in range(CONFIG["as_they_come"])]
     said["south"] = []
-    for seed in range(3):
+    for seed in range(CONFIG["south"]):
         X, sea = draw(s := seas(SOUTH), np.full(len(s["sea"]), True), N, rng := np.random.default_rng(seed))
         Z = (X - X.mean(0)) / X.std(0)
         D = distances(Z, Z)
@@ -80,14 +80,14 @@ if __name__ == "__main__":
 
     # the draw of the figures
     m = draws[0][1]
-    Z, D, sea, rng = m["Z"], m["D"], m["sea"], np.random.default_rng(1)
+    Z, D, sea, rng = m["Z"], m["D"], m["sea"], np.random.default_rng(CONFIG["seed"])
     show = dict(X=m["X"].tolist(), sea=sea.tolist(), graph={}, values=draws[0][0]["values"])
     ends = np.array(kernel_kmeans(Z @ Z.T, K, rng, STARTS)[1])
     said["starts"] = dict(best=ends.min(), share=float((ends < 1.001 * ends.min()).mean()), worst=ends.max())
     # is the goal of kernel k-means the right one? The sum for the groups it finds, and for the true seas
     said["goal"] = {}
     for length in LENGTHS:
-        G = rbf(D, length)
+        G = rbf(Z, Z, length)
         found, sums = kernel_kmeans(G, K, rng)
         said["goal"][length] = dict(found=min(sums), seas=float(to_means(G, sea, K)[np.arange(N), sea].sum()), right=right(found, sea))
         show.setdefault("RBF", {})[length] = named(found, sea).tolist()

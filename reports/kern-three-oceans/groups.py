@@ -6,18 +6,16 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-lost-dates"))
 from order import distances, graph, pieces  # noqa: E402, F401
 
 
-NORTH = {  # ocean, latitudes, longitudes
-    "Pacific": ("pacific_ocean", (15, 50), (-180, 180)),
-    "Atlantic": ("atlantic_ocean", (15, 50), (-100, -10)),
-    "Mediterranean": ("atlantic_ocean", (30, 46), (-5, 37)),
-}
-SOUTH = {name: (f"{name.lower()}_ocean", (-50, -15), (-180, 180)) for name in ("Pacific", "Atlantic", "Indian")}
+CONFIG = read_settings(__file__)
+NORTH, SOUTH = CONFIG["north"], CONFIG["south"]  # ocean, latitudes and longitudes of each sea
 
 
 def seas(where=NORTH):

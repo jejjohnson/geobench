@@ -12,17 +12,19 @@ import netCDF4
 import numpy as np
 
 from geobench.core.download import download
+from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
 SERVER = "https://argo-gdac-sandbox.s3.eu-west-3.amazonaws.com/pub/geo"
 OCEANS = "atlantic_ocean", "pacific_ocean", "indian_ocean"
-DAYS = [(month, day) for month in (1, 4, 7, 10) for day in (5, 15, 25)]
-PRESSURE = np.arange(100, 1501, 50.0)  # dbar, which is nearly the depth in metres
+CONFIG = read_settings(__file__)
+YEAR, DAYS = CONFIG["year"], [(month, day) for month in CONFIG["months"] for day in CONFIG["days"]]
+PRESSURE = np.arange(*CONFIG["pressure"], dtype=float)  # dbar, which is nearly the depth in metres
 
 
 def profiles(ocean, month, day):
-    raw = download(f"{SERVER}/{ocean}/2020/{month:02d}/2020{month:02d}{day:02d}_prof.nc")
+    raw = download(f"{SERVER}/{ocean}/{YEAR}/{month:02d}/{YEAR}{month:02d}{day:02d}_prof.nc")
     rows = []
     with netCDF4.Dataset("memory", memory=raw) as d:
         good = lambda name: d[f"{name}_ADJUSTED_QC"][:].filled(b"9") == b"1"
@@ -34,7 +36,7 @@ def profiles(ocean, month, day):
             q = np.argsort(p)
             if p.min() <= PRESSURE[0] and p.max() >= PRESSURE[-1]:
                 number = int(b"".join(d["PLATFORM_NUMBER"][i].compressed()))
-                rows.append((number, 10000 * 2020 + 100 * month + day, float(d["LATITUDE"][i]), float(d["LONGITUDE"][i]), np.interp(PRESSURE, p[q], t[q]), np.interp(PRESSURE, p[q], s[q])))
+                rows.append((number, 10000 * YEAR + 100 * month + day, float(d["LATITUDE"][i]), float(d["LONGITUDE"][i]), np.interp(PRESSURE, p[q], t[q]), np.interp(PRESSURE, p[q], s[q])))
     return rows
 
 
