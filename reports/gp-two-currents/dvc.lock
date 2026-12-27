@@ -1,0 +1,218 @@
+schema: '2.0'
+stages:
+  grow:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      uvx --python 3.13 --with-requirements needs.txt python grow.py
+    deps:
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: grow.py
+      hash: md5
+      md5: 44155e918b7257d7d09b4f1f6c361015
+      size: 2002
+    - path: jobs.py
+      hash: md5
+      md5: 37039021d5dee1159fc49d7cbc7c04bc
+      size: 820
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/grow.json
+      hash: md5
+      md5: f692ff025dd849321774a332b68f493d
+      size: 190708
+  everything:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      uvx --python 3.13 --with-requirements needs.txt python everything.py
+    deps:
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: everything.py
+      hash: md5
+      md5: 09936f69500c38db9632448ec18a241e
+      size: 8181
+    - path: jobs.py
+      hash: md5
+      md5: 37039021d5dee1159fc49d7cbc7c04bc
+      size: 820
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/everything.json
+      hash: md5
+      md5: 4957880c3bec9cf30fecc0d130cc5fbe
+      size: 3769513
+  look:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      uvx --python 3.13 --with-requirements needs.txt python look.py
+    deps:
+    - path: data/maps.npz
+      hash: md5
+      md5: 8c59573adf1b597e61966cd9824757a2
+      size: 134539
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: jobs.py
+      hash: md5
+      md5: 37039021d5dee1159fc49d7cbc7c04bc
+      size: 820
+    - path: look.py
+      hash: md5
+      md5: 972aa6fba7d0591fcb045d1aabc15edd
+      size: 5967
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/look.json
+      hash: md5
+      md5: e681a0e0fc9ac4462ff5f170074ad1c8
+      size: 1271243
+  made:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      uvx --python 3.13 --with-requirements needs.txt python made.py
+    deps:
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: jobs.py
+      hash: md5
+      md5: 37039021d5dee1159fc49d7cbc7c04bc
+      size: 820
+    - path: made.py
+      hash: md5
+      md5: c8b2f9b74680f170fb7d40970279832b
+      size: 1592
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/made.json
+      hash: md5
+      md5: 7f2059650eef126a5335585dd03bc59d
+      size: 15930
+  cost:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python 
+      cost.py
+    deps:
+    - path: cost.py
+      hash: md5
+      md5: a2f8f6b0e93b3f9274d77f60fc4fe9e0
+      size: 1727
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: b87e243345472c77fab3c54a0c141032
+      size: 864
+  draw:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
+      uvx --python 3.13 --with-requirements needs.txt python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/coast.json
+      hash: md5
+      md5: 2bbff66123e73b4c2c1faa24f8d8f9cf
+      size: 133009
+    - path: data/profiles.csv
+      hash: md5
+      md5: e31aa1d44b83a6340d671951f212d206
+      size: 479942
+    - path: deep_kernel.js
+      hash: md5
+      md5: d9357e3ac5e8f15998601e38eba096d2
+      size: 20312
+    - path: draw.py
+      hash: md5
+      md5: 92f7e2f7a51bf324ade7301e497457c8
+      size: 6639
+    - path: fits/grow.json
+      hash: md5
+      md5: f692ff025dd849321774a332b68f493d
+      size: 190708
+    - path: fits/look.json
+      hash: md5
+      md5: e681a0e0fc9ac4462ff5f170074ad1c8
+      size: 1271243
+    - path: model.py
+      hash: md5
+      md5: bf47faa42fc87a43e43ed97ef803a9f6
+      size: 11419
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: html
+      hash: md5
+      md5: 5aac2592e637d41fde771db21e6cc85a.dir
+      size: 2878332
+      nfiles: 8
