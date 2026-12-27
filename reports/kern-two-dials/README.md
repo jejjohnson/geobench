@@ -10,7 +10,7 @@ The figures and numbers of tutorial 5.1 of kernellib's [kernel tutorials](https:
 
 - **Learn from below 50° of slant, guess above** (2,015 and 1,553 pixels): line 1.27 °C, RBF of length 2 5.05, RBF of length 16 1.24, line + RBF of length 2 1.39. The same edge pixels, guessed from the other days with their edges: 0.96, 0.95, 0.84, 0.85.
 - **Learn from 50 to 2,000 pixels, guess all** (each day from the other days): the line goes from 0.80 to 0.77 °C, the RBF of length 16 from 0.74 to 0.67. It wins in all 30 draws, by 0.04 to 0.10 °C. Its setting was chosen on the same days.
-- **The number of free numbers is not a score:** length 2 with ridge 10 has 12 of them and an error of 1.46 °C, length 16 with ridge 0.001 has 14 and 0.65 °C.
+- **The number of free numbers** counts the kernel part, without the mean. **It is not a score:** length 2 with ridge 10 has 12 of them and an error of 1.46 °C, length 16 with ridge 0.001 has 14 and 0.65 °C.
 
 | File | What it is |
 |---|---|

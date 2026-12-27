@@ -17,8 +17,8 @@ stages:
       size: 3118
     - path: ridge.py
       hash: md5
-      md5: cd3f41e2e7f1b7473d6d1719d865a8b6
-      size: 2619
+      md5: cf54022360212e64f743f0ab8c48628a
+      size: 2674
     outs:
     - path: fits/dials.json
       hash: md5
@@ -93,8 +93,8 @@ stages:
       size: 27303
     - path: ridge.py
       hash: md5
-      md5: cd3f41e2e7f1b7473d6d1719d865a8b6
-      size: 2619
+      md5: cf54022360212e64f743f0ab8c48628a
+      size: 2674
     outs:
     - path: html
       hash: md5

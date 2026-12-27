@@ -57,7 +57,7 @@ def both(length):
 
 
 def on_itself(K, y, ridges):
-    """For each ridge: the error on the pixels it has seen, the leave-one-out error, and how many numbers are free. One eigendecomposition for all.
+    """For each ridge: the error on the pixels it has seen, the leave-one-out error, and how many numbers are free in the kernel part (the mean is one more, not counted). One eigendecomposition for all.
 
     The model is the one of `guess`: it takes out the mean of the rows that it learns from, so without row n it is the mean of the others.
     """
