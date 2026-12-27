@@ -1,4 +1,4 @@
-# The western North Atlantic in 2020, 290 to 312° E and 26 to 44° N: the Gulf Stream and
+# The western North Atlantic in 2020, 290 to 306° E and 28 to 42° N: the Gulf Stream and
 # the gyre south of it. For the gates of https://github.com/jejjohnson/sesmax/issues/563
 # on settings that change by place, on the join of patches, and on one model for the whole
 # area against the joined ones. Fitted by the evidence on February and August 2020 of the
@@ -12,22 +12,24 @@ fetch:
            "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
   topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
   box: {lon: [286.0, 316.0], lat: [22.0, 48.0]}
-box: {lon: [289.0, 313.0], lat: [25.0, 45.0]}
-grid: {lon: [290.0, 312.0, 0.25], lat: [26.0, 44.0, 0.25]}
+box: {lon: [289.0, 307.0], lat: [27.0, 43.0]}
+grid: {lon: [290.0, 306.0, 0.25], lat: [28.0, 42.0, 0.25]}
 group: 9
 passes: "{mission}.nc"
 missions: [j3, s3a, s3b, h2b]
 topography: {file: mdt.nc, level: {mdt: 1}}
 
-# two windows only: a solve for the whole area takes minutes
 windows:
   winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
   summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
 
 score:
   # CryoSat-2 has another name from August 2020 on, in its new orbit
   mission: [c2, c2n]
-  box: {lon: [290.5, 311.5], lat: [26.5, 43.5]}
+  # as far from the edge of the data as the strips of the patches are wide
+  box: {lon: [291.0, 305.0], lat: [29.0, 41.0]}
   of: sla
   level: {sla_unfiltered: 1, lwe: -1}
 
@@ -107,9 +109,11 @@ runs:
     amplitude: data/raw/tracks_2020/natl/std.nc
 
 starts:
-  # one covariance for the whole area, which has more points than the memory holds
+  # one covariance for an area that is wider than the maps, with more points than the memory
+  # holds
   one: &one
     every: 5
+    fitted_in: &wide {lon: [289.0, 313.0], lat: [25.0, 45.0]}
     level: {sla_unfiltered: 1}
     average: 5
     scales: &scales
@@ -147,6 +151,7 @@ starts:
   # wave packets for the whole area, as a global MIOST has, with the same size by place
   packets:
     every: 5
+    fitted_in: *wide
     level: {sla_unfiltered: 1}
     average: 5
     shape: {overlap: 2, cycles: 2.5}

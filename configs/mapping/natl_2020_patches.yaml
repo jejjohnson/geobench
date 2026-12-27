@@ -1,4 +1,4 @@
-# The area of natl_2020.yaml in patches of 900 km, each with the settings of its class, for
+# An area around that of natl_2020.yaml in patches of 900 km, each with the settings of its class, for
 # the third and the fourth gate of https://github.com/jejjohnson/sesmax/issues/563. The
 # settings are those that natl_2020.yaml fits. `classes` gives the Gulf Stream DYMOST and
 # the quiet gyre an interpolation; the other runs map every patch with one method.

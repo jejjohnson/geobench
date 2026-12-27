@@ -474,7 +474,7 @@ def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
     script.seams("sea", "oi", whole="sea/oi")
     told = json.loads((ocean.folder / "sea/oi/seams.json").read_text())
     # the maps beside them are the same ones here
-    assert told["excess_whole"] == told["excess"]
+    assert told["excess_whole"] == told["excess_shared"] == told["excess"]
     # only the strips of the first patch differ, and by 5 cm
     assert 0.005 < told["neighbour_rms"] < 0.05
     assert told["excess"] == pytest.approx(
@@ -495,8 +495,16 @@ def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
     )
     other = shutil.copytree(ocean.folder / "sea/oi", ocean.folder / "lake/oi")
     script.compare("sea", "oi", "lake/oi")
-    told = json.loads((other / "gain_over_oi.json").read_text())
+    told = json.loads((other / "gain_over_sea_oi.json").read_text())
     assert (told["all"]["gain"], told["all"]["chance"]) == (0.0, 0.0)
+    # and the table holds what both found
+    scores = {"task": "reanalysis", "mu": 0.5, "sigma": 0.1, "wavelength": 100.0}
+    (other / "scores.json").write_text(json.dumps(scores))
+    monkeypatch.setattr(script, "METRICS", ocean.folder)
+    script.table("lake", "oi")
+    row = json.loads((ocean.folder / "lake.json").read_text())["oi"]
+    assert row["gain_over"] == {"sea_oi": told["all"]}
+    assert row["seams"]["whole"] == "sea/oi"
     with pytest.raises(ValueError, match="not mapped in patches"):
         settings = {k: v for k, v in settings.items() if k not in ("patches", "fade")}
         script.seams("sea", "oi")

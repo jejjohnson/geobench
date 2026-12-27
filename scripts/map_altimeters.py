@@ -1412,7 +1412,8 @@ def seams(name: str, run: str, *, whole: str | None = None) -> None:
     satellite left out in the strips and inside, and by how much the first is larger.
 
     The strips may lie in water that is harder to map. Maps without patches tell: their
-    error in the same strips has the excess of the place alone.
+    error in the same strips has the excess of the place alone (``excess_whole``), and
+    ``excess_shared`` is that of the joined maps at the points that both have.
 
     Args:
         name: The experiment.
@@ -1462,9 +1463,11 @@ def seams(name: str, run: str, *, whole: str | None = None) -> None:
         },
     }
     if beside:
-        told["excess_whole"] = float(
-            seam_scores(spread, xr.concat(beside, "points"), seen)["excess"]
-        )
+        joined, plain = (xr.concat(each, "points") for each in (sampled, beside))
+        shared = (joined.notnull() & plain.notnull()).values
+        for key, each in (("excess_shared", joined), ("excess_whole", plain)):
+            level = seam_scores(spread, each[shared], seen[shared])["excess"]
+            told[key] = float(level)
         told["whole"] = whole
     told = {"git_commit": commit(), **told}
     (folder / "seams.json").write_text(json.dumps(told, indent=1) + "\n")
@@ -1553,7 +1556,8 @@ def shrink(name: str, run: str, *, store: bool = False) -> None:
 def table(name: str, *runs: str) -> None:
     """Gather the scores of some runs, with the task and the commits of their maps.
 
-    It writes ``results/metrics/mapping/<experiment>.json``, which is committed.
+    It writes ``results/metrics/mapping/<experiment>.json``, which is committed. What
+    `compare` and `seams` found is beside the scores, where they ran.
 
     Args:
         name: The experiment.
@@ -1567,6 +1571,16 @@ def table(name: str, *runs: str) -> None:
             raise FileNotFoundError(f"no scores of {run} yet: run `score {name} {run}`")
         scores = json.loads(path.read_text(encoding="utf-8"))
         rows[run] = {**scores, "git_commit": ", ".join(commits_of(folder))}
+        gains = {
+            each.stem.removeprefix("gain_over_"): json.loads(each.read_text())["all"]
+            for each in sorted(folder.glob("gain_over_*.json"))
+        }
+        if gains:
+            rows[run]["gain_over"] = gains
+        if (folder / "seams.json").exists():
+            found = json.loads((folder / "seams.json").read_text())
+            found.pop("git_commit")
+            rows[run]["seams"] = found
     path = METRICS / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=2) + "\n")
@@ -1647,7 +1661,8 @@ def compare(name: str, first: str, second: str) -> None:
     """How much better the second run is than the first, on the same points.
 
     It logs the gain in μ over the days of each period, and writes the `track_gain` of
-    all of them, and of each, to ``gain_over_<first>.json`` in the folder of the second.
+    all of them, and of each, to ``gain_over_<first>.json`` in the folder of the second,
+    with the experiment of the first before its run if it is another.
 
     Args:
         name: The experiment, whose days and satellite count.
@@ -1701,7 +1716,7 @@ def compare(name: str, first: str, second: str) -> None:
     gains["all"] = track_gain(*(xr.concat(each, "points") for each in pairs))
     told = json.dumps({"git_commit": commit(), **gains}, indent=1)
     each, run = both[1]
-    before = first.replace("/", "_")
+    before = both[0][1] if both[0][0] == each else "_".join(both[0])
     (MAPS / each / run / f"gain_over_{before}.json").write_text(told + "\n")
     logger.info(f"all: {gains['all']}")
 

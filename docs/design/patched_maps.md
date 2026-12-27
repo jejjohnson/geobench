@@ -68,7 +68,10 @@ pixi run -e mapping python scripts/map_altimeters.py maps <experiment> classes  
 pixi run -e mapping python scripts/map_altimeters.py maps <experiment> smooth     # every patch with one run
 pixi run -e mapping python scripts/map_altimeters.py shrink <experiment> classes  # the factors, on the satellite of `fit`
 pixi run -e mapping python scripts/map_altimeters.py score <experiment> classes
+pixi run -e mapping python scripts/map_altimeters.py seams <experiment> classes --whole <other experiment>/<run>
 ```
+
+`seams` says whether the patches show: by how much neighbours differ, and how much larger the error on the satellite left out is in the strips than inside. The strips may lie in water that is harder to map, so `--whole` measures the same excess in maps of the area that have no patches. What we found on real tracks is on [](#design-mapping-gates).
 
 ## `patches`
 
@@ -124,5 +127,5 @@ The files keep the maps before the rule (`mapped`) and $m$ (`kept`). Another `fa
 
 ## Not built yet
 
-- No committed experiment has these keys, so there is no DVC stage for one. The stage comes with the first experiment.
+- `configs/mapping/natl_2020_patches.yaml` has `patches` and `classes`, and no DVC stage yet. No committed experiment has `fade` or `fallback`.
 - The patches are mapped one after another.
