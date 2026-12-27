@@ -7,13 +7,12 @@ We keep every second cell in both directions, and one map a week, of the years 2
 """
 
 import tempfile
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 import netCDF4
 import numpy as np
+
+from geobench.core.download import download
 
 
 HERE = Path(__file__).parent
@@ -25,7 +24,7 @@ def maps(first, last):
     """All maps between two dates: days since 1970, latitude, longitude, metres."""
     where = f"?sla[({first}):1:({last})][(8.125):2:(36.125)][(-179.875):2:(-124.875)]"
     with tempfile.NamedTemporaryFile(suffix=".nc") as file:
-        file.write(urllib.request.urlopen(SERVER + where, timeout=300).read())
+        file.write(download(SERVER + where, tries=5, wait=20))
         file.flush()
         with netCDF4.Dataset(file.name) as d:
             return d["time"][:].filled() / 86400, d["latitude"][:].filled(), d["longitude"][:].filled(), d["sla"][:].filled(np.nan)
@@ -35,15 +34,7 @@ if __name__ == "__main__":
     # some days are missing, so we read all days and take the closest one to each date
     wanted, days, sla = (FIRST + 7 * np.arange(WEEKS)).astype("datetime64[D]"), [], []
     for part in np.array_split(wanted, 28):
-        for turn in range(5):
-            try:
-                day, lat, lon, level = maps(part[0], part[-1])
-                break
-            except urllib.error.HTTPError as error:  # the server is often busy
-                print(error)
-                time.sleep(10 * (turn + 1))
-        else:
-            raise RuntimeError(f"no answer for {part[0]} to {part[-1]}")
+        day, lat, lon, level = maps(part[0], part[-1])
         take = [abs(np.floor(day) - d).argmin() for d in part.astype(int)]
         days.append(day[take]), sla.append(level[take])
     days, sla = np.concatenate(days), np.concatenate(sla)
