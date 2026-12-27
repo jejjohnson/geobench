@@ -97,8 +97,8 @@ stages:
       size: 7167
     - path: combine.js
       hash: md5
-      md5: 686897836e4702f6892f0413ccc735be
-      size: 8040
+      md5: 2938f892a7fa272cd53b0b8e0c8c5f66
+      size: 8061
     - path: combine.py
       hash: md5
       md5: dc0cbafd4f4198ebc946b39672e5d948
@@ -114,6 +114,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: c3cb904f51fadbd81943b5bcdf77e609.dir
-      size: 351686
+      md5: 60b2555a707ae3c84928439e84513726.dir
+      size: 351812
       nfiles: 6
