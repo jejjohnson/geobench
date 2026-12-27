@@ -9,8 +9,8 @@ stages:
       size: 756667
     - path: days.py
       hash: md5
-      md5: eecb6ba433905d3fa71ecd5a9c603dd7
-      size: 11380
+      md5: 8aa5e6dbb06d2546bd8bf79363788a68
+      size: 11608
     - path: model.py
       hash: md5
       md5: 9af66e449b6ed016668abbaac98b9101
@@ -26,12 +26,12 @@ stages:
     outs:
     - path: fits/days.json
       hash: md5
-      md5: 5d594018177d1cb5b8560cca57425657
-      size: 11182
+      md5: a51e1686e40a50730e367f4e4bf6b14a
+      size: 11138
     - path: fits/days.npz
       hash: md5
-      md5: 1711027409ee8514fd7f8629e3ac275a
-      size: 395179
+      md5: c81d0ce0594ae95f0ffcfd11cb9ec4bc
+      size: 395181
   exact:
     cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python exact.py
     deps:
@@ -269,12 +269,12 @@ stages:
       size: 1439
     - path: fits/days.json
       hash: md5
-      md5: 5d594018177d1cb5b8560cca57425657
-      size: 11182
+      md5: a51e1686e40a50730e367f4e4bf6b14a
+      size: 11138
     - path: fits/days.npz
       hash: md5
-      md5: 1711027409ee8514fd7f8629e3ac275a
-      size: 395179
+      md5: c81d0ce0594ae95f0ffcfd11cb9ec4bc
+      size: 395181
     - path: fits/exact.json
       hash: md5
       md5: fe88a4a3fc556faa05c8ce5f4d7193b6
@@ -290,6 +290,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: df0affb9029057df79a540daff806648.dir
-      size: 1466583
+      md5: f6c4e6d2037beb3a7eb62bc4128bbdf5.dir
+      size: 1466528
       nfiles: 11

@@ -11,7 +11,7 @@ The data, fits and figures of tutorial 11.6 of the GP series in pyrox (`docs/gp/
 
 What came out:
 
-- **Lightning comes to the pads on 78 days a year.** In 2020 the archive has 61 days, and 58 days are missing. The chain adds 18 ± 4 for them. The airfield heard thunder on 20 of the 56 that it reported.
+- **Lightning comes to the pads on 78 days a year.** In 2020 the archive has 61 days, and 58 days are missing. The chain adds 17 ± 3 for them. The airfield heard thunder on 20 of the 56 that it reported.
 - **The three forms are the same.** With the same sites, the dense matrix, the sparse precision and the smoother agree to 1e-9 or better. One round for 14,245 days takes 0.03 s in the smoother.
 - **Full steps swing here too.** On two years of the chain full Newton steps never settle in the sparse form, half steps need 41 rounds to 1e-12. With EP on the whole record a step of 0.5 settles at both settings, and a full step at neither.
 - **Laplace's evidence is up to 145 nats too high** on the whole record, against a particle filter. EP is 5 to 11 nats too low, about the same at all sizes that matter.

@@ -134,14 +134,16 @@ def the_holes(theta):
         gone = days[hole[days]]
         row = dict(year=year, struck=int(np.asarray(y)[days][~hole[days]].sum()), holes=len(gone), expected=float(p[gone].sum()), sd=0.0)
         if len(gone):
-            # joint draws in the holes, from the sites of the whole record and a dense matrix of this year
+            # joint draws in the holes, from the sites and the season of the whole record and a dense matrix of this year
             ok = days[~hole[days]]
-            both = covariance(theta, times[jnp.asarray(np.r_[ok, gone])])
+            here = times[jnp.asarray(np.r_[ok, gone])]
+            both, mean = covariance(theta, here) - 100.0 * season(here) @ season(here).T, season(here) @ beta
             K, C, D = both[: len(ok), : len(ok)], both[len(ok) :, : len(ok)], both[len(ok) :, len(ok) :]
-            seat = gi.site_posterior(jnp.zeros(len(ok)), lx.MatrixLinearOperator(K, lx.positive_semidefinite_tag), r.site_nat1[ok], r.site_nat2[ok])
+            seat = gi.site_posterior(mean[: len(ok)], lx.MatrixLinearOperator(K, lx.positive_semidefinite_tag), r.site_nat1[ok], r.site_nat2[ok])
             S = D - C @ jnp.linalg.solve(K + jnp.diag(1 / r.site_nat2[ok]), C.T)
-            f = C @ seat.weights + jax.random.normal(jax.random.key(year), (20000, len(gone))) @ jnp.linalg.cholesky(S + 1e-8 * jnp.eye(len(gone))).T
+            f = mean[len(ok) :] + C @ seat.weights + jax.random.normal(jax.random.key(year), (20000, len(gone))) @ jnp.linalg.cholesky(S + 1e-8 * jnp.eye(len(gone))).T
             total = (jax.random.uniform(jax.random.key(year + 1), f.shape) < jax.nn.sigmoid(f)).sum(1)
+            assert abs(float(total.mean()) - row["expected"]) < 0.3, "the draws and the smoother disagree"
             row |= dict(expected=float(total.mean()), sd=float(total.std()), low=int(np.quantile(total, 0.025)), high=int(np.quantile(total, 0.975)))
             row |= dict(airfield=int((thunder[gone] == 1).sum()), airfield_open=int((thunder[gone] >= 0).sum()))
         rows.append(row)
