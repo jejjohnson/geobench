@@ -101,8 +101,8 @@ stages:
       size: 5693
     - path: sky.js
       hash: md5
-      md5: 460aa1df3d382bea998336804af832c0
-      size: 11701
+      md5: c27b05a64d51c220e2cb122a5e329a5e
+      size: 12291
     - path: sky.py
       hash: md5
       md5: b57b31cf2c93c92c12fa0b94f15994f4
@@ -110,6 +110,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: ef40f68d09d94045fe2c9e46cc071c7a.dir
-      size: 1700260
+      md5: e0ddfb7017584d1f46d0edf62f1d606a.dir
+      size: 1704390
       nfiles: 7
