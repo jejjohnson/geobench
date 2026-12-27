@@ -89,11 +89,11 @@ stages:
       size: 3277
     - path: readings.js
       hash: md5
-      md5: b9c0233081156e866394427c732421a6
-      size: 19247
+      md5: 5389330e692540a22c424bdc0655c88e
+      size: 19254
     outs:
     - path: html
       hash: md5
-      md5: f6f0b5dd86c920734eae69fd87e5ae83.dir
-      size: 538436
+      md5: 5d263b6614816d5b7b14d54f39218484.dir
+      size: 538492
       nfiles: 8
