@@ -1,0 +1,226 @@
+schema: '2.0'
+stages:
+  starts@chile:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
+      chile
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: data/harbour.npz
+      hash: md5
+      md5: f18701c51a87b1fb9c85613874eda84f
+      size: 12856
+    - path: model.py
+      hash: md5
+      md5: 4bdf12e143510a5e8fdb45afdcd041b9
+      size: 3037
+    - path: starts.py
+      hash: md5
+      md5: 5f743e361cbe3596a2c815710371e074
+      size: 7254
+    outs:
+    - path: fits/chile.json
+      hash: md5
+      md5: c719ddeae7fac2344d85f6b301319d84
+      size: 25893
+    - path: fits/chile.npz
+      hash: md5
+      md5: 7644feccba904be93fe8516f0a36ae5b
+      size: 46157
+  starts@japan:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
+      japan
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: data/harbour.npz
+      hash: md5
+      md5: f18701c51a87b1fb9c85613874eda84f
+      size: 12856
+    - path: model.py
+      hash: md5
+      md5: 4bdf12e143510a5e8fdb45afdcd041b9
+      size: 3037
+    - path: starts.py
+      hash: md5
+      md5: 5f743e361cbe3596a2c815710371e074
+      size: 7254
+    outs:
+    - path: fits/japan.json
+      hash: md5
+      md5: c40ad710745601b33e1116b9db3438f6
+      size: 32903
+    - path: fits/japan.npz
+      hash: md5
+      md5: c4b306f1cfee809781bb8b541ce868be
+      size: 60790
+  starts@tonga:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
+      tonga
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: data/harbour.npz
+      hash: md5
+      md5: f18701c51a87b1fb9c85613874eda84f
+      size: 12856
+    - path: model.py
+      hash: md5
+      md5: 4bdf12e143510a5e8fdb45afdcd041b9
+      size: 3037
+    - path: starts.py
+      hash: md5
+      md5: 5f743e361cbe3596a2c815710371e074
+      size: 7254
+    outs:
+    - path: fits/tonga.json
+      hash: md5
+      md5: 5a13b23df57cc427d52a14609b7390bf
+      size: 30330
+    - path: fits/tonga.npz
+      hash: md5
+      md5: 44a9c636274642471d3a7622ade6cdcb
+      size: 51359
+  one:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python one.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: data/harbour.npz
+      hash: md5
+      md5: f18701c51a87b1fb9c85613874eda84f
+      size: 12856
+    - path: fits/chile.json
+      hash: md5
+      md5: c719ddeae7fac2344d85f6b301319d84
+      size: 25893
+    - path: model.py
+      hash: md5
+      md5: 4bdf12e143510a5e8fdb45afdcd041b9
+      size: 3037
+    - path: one.py
+      hash: md5
+      md5: 02a48f02d817a4595d5d115c5bea981d
+      size: 3614
+    outs:
+    - path: fits/one.json
+      hash: md5
+      md5: 5075a6679a6cb55772c2a26af8746ca8
+      size: 705
+    - path: fits/one.npz
+      hash: md5
+      md5: bb29d73672560fbfa5f3885f26b1a57c
+      size: 27891
+  draw:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/harbour.npz
+      hash: md5
+      md5: f18701c51a87b1fb9c85613874eda84f
+      size: 12856
+    - path: draw.py
+      hash: md5
+      md5: 784c42666303d3406c07bcdb048126b9
+      size: 6080
+    - path: fits/chile.json
+      hash: md5
+      md5: c719ddeae7fac2344d85f6b301319d84
+      size: 25893
+    - path: fits/chile.npz
+      hash: md5
+      md5: 7644feccba904be93fe8516f0a36ae5b
+      size: 46157
+    - path: fits/japan.json
+      hash: md5
+      md5: c40ad710745601b33e1116b9db3438f6
+      size: 32903
+    - path: fits/japan.npz
+      hash: md5
+      md5: c4b306f1cfee809781bb8b541ce868be
+      size: 60790
+    - path: fits/one.npz
+      hash: md5
+      md5: bb29d73672560fbfa5f3885f26b1a57c
+      size: 27891
+    - path: fits/tonga.json
+      hash: md5
+      md5: 5a13b23df57cc427d52a14609b7390bf
+      size: 30330
+    - path: fits/tonga.npz
+      hash: md5
+      md5: 44a9c636274642471d3a7622ade6cdcb
+      size: 51359
+    - path: model.py
+      hash: md5
+      md5: 4bdf12e143510a5e8fdb45afdcd041b9
+      size: 3037
+    - path: starts.js
+      hash: md5
+      md5: 60fa4f5287bfa1fb8c5bf1dfadd80772
+      size: 10911
+    outs:
+    - path: html
+      hash: md5
+      md5: dfb9b85b4a2e56dcfd1c3a6fa1e6928a.dir
+      size: 1599652
+      nfiles: 8
