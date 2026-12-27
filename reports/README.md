@@ -76,6 +76,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-buoy-map/` | Kernel tutorial 5.4: the sea temperature between the drifting buoys of one hour, from an average, a local line and a solve |
 | `kern-slow-waves/` | Kernel tutorial 5.5: an attention head as a kernel smoother that learns whom to listen to, on eight weeks of moving sea level in the Pacific |
 | `kern-two-sensors/` | Kernel tutorial 5.6: nitrate off California with and without temperature and salinity in one kernel, for four ways to share the stations |
+| `kern-moving-layer/` | Kernel tutorial 6.1: temperature profiles on the equator in the Pacific, with PCA and kernel PCA, and a straight or a curved way back |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
