@@ -64,6 +64,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-ocean-patterns/` | Tutorial 3.2 of the kernel series: how much a kernel holds: the eigenvalues of three kernels on 3,000 noisy readings of the sea temperature, the number of patterns above the noise, and what can be thrown away |
 | `kern-ocean-reach/` | Tutorial 3.3 of the kernel series: how to choose the length of a kernel: rules that look at the places, alignment and leave-one-out, for even and crowded places on the world map of the sea temperature |
 | `kern-cold-waves/` | Tutorial 3b.1 of the kernel series: differences and distances: cold waves that travel to the west near the equator, seven buoys, and a kernel that knows the direction |
+| `kern-two-oceans/` | Tutorial 3b.2 of the kernel series: which distance? Both sides of Panama from 50 or 100 readings, with straight distances over land, no crossing of land, and the shortest way by sea |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

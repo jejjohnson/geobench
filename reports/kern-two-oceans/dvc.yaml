@@ -1,0 +1,34 @@
+# The figures of the page on which distance to take: `pixi run dvc repro reports/kern-two-oceans/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-world-map/data/december.npz
+      - data/march.npz
+      - fit.py
+      - oceans.py
+    outs:
+      - fits/panama.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - data/march.npz
+      - draw.py
+      - fit.py
+      - fits/panama.json
+      - oceans.py
+      - panama.js
+      - sheet.js
+    outs:
+      - html
