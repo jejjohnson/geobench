@@ -1,0 +1,34 @@
+# The figures of the page on kernels from features: `pixi run dvc repro reports/kern-three-patterns/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-ligurian-sea/data/station.npz
+      - fit.py
+      - basis.py
+      - ../kern-ligurian-sea/model.py
+    outs:
+      - fits/basis.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-ligurian-sea/data/station.npz
+      - basis.js
+      - draw.py
+      - fits/basis.json
+      - ../kern-gulf-stream/kern.js
+      - basis.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-ligurian-sea/recipe.js
+      - ../kern-gulf-stream/module.py
+    outs:
+      - html

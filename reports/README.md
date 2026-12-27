@@ -57,6 +57,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-ligurian-sea/` | Tutorial 2.1 of the kernel series: eight base kernels on ten years of temperature at one station off Nice, and the data and the four pictures of chapter 2 |
 | `kern-season-weather/` | Tutorial 2.2 of the kernel series: a season plus weather, a season that slowly changes, and weather that is stronger in summer, on the same station |
 | `kern-warm-layer/` | Tutorial 2.3 of the kernel series: temperature against time and depth at the same station, one RBF, and five maps in front of it: scales, doublings of the depth, a circle for the year, a tilt |
+| `kern-three-patterns/` | Tutorial 2.4 of the kernel series: kernels made of features and weights: waves of a year, sines on a box, Legendre polynomials, and three patterns learned from 42 temperature profiles, which fill in a profile from two readings |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
