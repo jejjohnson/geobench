@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: fit.py
+      hash: md5
+      md5: 6d61578ef3a6cff6f98d2a20a074a57f
+      size: 5018
+    - path: model.py
+      hash: md5
+      md5: 4fc209d7d954a60c891ce58d79040545
+      size: 4677
+    outs:
+    - path: fits/guesses.npz
+      hash: md5
+      md5: 43a72637756b510ee8fb3fed433b3568
+      size: 92578
+    - path: fits/routes.json
+      hash: md5
+      md5: 2f5776e5bb6d7570abf190b59088f6bd
+      size: 8312
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: 49e3ffce5be09317076b550934b31e8f
+      size: 3404
+    - path: data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: data/picture.npz
+      hash: md5
+      md5: 587dfea209250709d3ae1ec895d9899c
+      size: 89757
+    - path: draw.py
+      hash: md5
+      md5: 66200d8ea5733e5ca784471d9ff20e6d
+      size: 2625
+    - path: fits/guesses.npz
+      hash: md5
+      md5: 43a72637756b510ee8fb3fed433b3568
+      size: 92578
+    - path: fits/routes.json
+      hash: md5
+      md5: 2f5776e5bb6d7570abf190b59088f6bd
+      size: 8312
+    - path: model.py
+      hash: md5
+      md5: 4fc209d7d954a60c891ce58d79040545
+      size: 4677
+    - path: routes.js
+      hash: md5
+      md5: 6f7184185082d0aa1ffbc8c50ea16205
+      size: 15907
+    outs:
+    - path: html
+      hash: md5
+      md5: ee57680fc4108706eb9ca1f6aaa72e10.dir
+      size: 2633816
+      nfiles: 9
