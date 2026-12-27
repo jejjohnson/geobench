@@ -1,0 +1,35 @@
+# The figures of the page on the error bars: `pixi run dvc repro reports/kern-error-bars/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - fit.py
+      - ../kern-two-dials/ridge.py
+      - bars.py
+    outs:
+      - fits/bars.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - draw.py
+      - fits/bars.json
+      - ../kern-two-dials/ridge.py
+      - bars.py
+      - bars.js
+    outs:
+      - html

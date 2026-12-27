@@ -71,6 +71,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-winter-rain/` | Kernel tutorial 4.1: the rain of 76 winters in Florida from 10,988 cells of sea temperature, with a weight per cell and with a weight per winter, and the forecast for 2026/27 |
 | `kern-split-window/` | Kernel tutorial 4.2: the sea temperature of drifting buoys from the infrared channels of GOES-16, with new columns or with a kernel, random waves, and a tree that resists |
 | `kern-two-dials/` | Kernel tutorial 5.1: kernel ridge over 80 settings of its length and ridge, tested on pixels, days and slants left out, on the pixels of `kern-split-window/` |
+| `kern-error-bars/` | Kernel tutorial 5.2: error bars and evidence of a Gaussian process on the pixels of `kern-split-window/`, checked on new days and at an edge that it has never seen |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
