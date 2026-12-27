@@ -1,0 +1,74 @@
+# The figures of the page on deep kernels: `pixi run dvc repro reports/gp-two-currents/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX. They use four cores, one fit on each.
+# `cost` measures seconds on one core, so run it on a quiet machine.
+stages:
+  grow:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python grow.py
+    deps:
+      - data/profiles.csv
+      - grow.py
+      - jobs.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/grow.json
+  everything:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python everything.py
+    deps:
+      - data/profiles.csv
+      - everything.py
+      - jobs.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/everything.json
+  look:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python look.py
+    deps:
+      - data/maps.npz
+      - data/profiles.csv
+      - jobs.py
+      - look.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/look.json
+  made:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python made.py
+    deps:
+      - data/profiles.csv
+      - jobs.py
+      - made.py
+      - model.py
+      - needs.txt
+    outs:
+      - fits/made.json
+  cost:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - cost.py
+      - data/profiles.csv
+      - model.py
+      - needs.txt
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/coast.json
+      - data/profiles.csv
+      - deep_kernel.js
+      - draw.py
+      - fits/grow.json
+      - fits/look.json
+      - model.py
+      - needs.txt
+    outs:
+      - html
