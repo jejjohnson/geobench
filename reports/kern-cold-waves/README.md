@@ -7,11 +7,13 @@ The error on the 8,480 cells between the buoys that nobody read, from 280 readin
 | How the gaps are filled | Error |
 |:--|--:|
 | The mean of the readings | 1.34 °C |
-| RBF of the distance, settings of the best evidence | 0.88 °C |
 | Straight lines between the buoys | 0.77 °C |
+| RBF of the distance, settings of the best evidence | 0.77 °C |
 | RBF of the distance, with the two lengths that are best for the hidden cells | 0.73 °C |
 | Straight lines along the tilt | 0.57 °C |
 | RBF of the difference, settings of the best evidence (0.45° a day to the west) | 0.51 °C |
+
+The evidence of the distance is flat for every length in longitude below 2°, and the error goes from 0.8 to 1.2 °C there. `fit` takes the longest length that is less than 0.1 nats below the best.
 
 | File | What it is |
 |---|---|

@@ -9,17 +9,17 @@ stages:
       size: 17649
     - path: fit.py
       hash: md5
-      md5: 8c353bed6f21bfa70a7e0bcf13941dfb
+      md5: 130109997858a7b5d18687f6be43938c
       size: 3278
     - path: waves.py
       hash: md5
-      md5: 90addff03c92b3c705e2097c23234d75
-      size: 3330
+      md5: 1e62cbb0f877dabe060eb499242c1bec
+      size: 3751
     outs:
     - path: fits/difference.json
       hash: md5
-      md5: f2afd86dec7fec0f61ef3dffdf23724e
-      size: 36606
+      md5: 4b9c7f94c0b7320d4124cb08fa463cc2
+      size: 47064
   draw:
     cmd: python draw.py
     deps:
@@ -73,23 +73,23 @@ stages:
       size: 17649
     - path: difference.js
       hash: md5
-      md5: 514c3a96133754e410cbe44953c3782e
-      size: 10701
+      md5: 1a54b0e3554fe1b1217528f78183d403
+      size: 10692
     - path: draw.py
       hash: md5
-      md5: db97e5dd430ea6a96a93cae6c3ebf4c9
-      size: 1414
+      md5: 06bd42307970fca9ac76cbbbea46c58f
+      size: 1400
     - path: fits/difference.json
       hash: md5
-      md5: f2afd86dec7fec0f61ef3dffdf23724e
-      size: 36606
+      md5: 4b9c7f94c0b7320d4124cb08fa463cc2
+      size: 47064
     - path: waves.py
       hash: md5
-      md5: 90addff03c92b3c705e2097c23234d75
-      size: 3330
+      md5: 1e62cbb0f877dabe060eb499242c1bec
+      size: 3751
     outs:
     - path: html
       hash: md5
-      md5: 01a08a4949ffa195399ccd7f7c997803.dir
-      size: 287366
+      md5: ea6f7ad67d613d72b08117c208828911.dir
+      size: 293901
       nfiles: 5

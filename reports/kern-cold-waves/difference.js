@@ -22,7 +22,7 @@ function map(box, alt) {
 }
 
 // ---- five readings, and the two tables that we can make of them
-function table2(box, alt) {
+function pairs(box, alt) {
   const P = [[-140, 20], [-135, 10], [-135, 30], [-128, 20], [-122, 40]], N = P.length, tools = make("div", box, "tools"), [a, b] = halves(box, ["Five readings", "The table"]); let id = "difference", pick = [1, 0]; const f3 = (p, W) => frame(W, 270, [-145, -117], [0, 50], { left: 30, yticks: [0, 20, 40], xticks: [[-140, "140° W"], [-130, "130° W"], [-120, "120° W"]], x: " ", y: "day" });
   const arrow = (x0, y0, x1, y1, c, w = 2) => { const t = Math.atan2(y1 - y0, x1 - x0), h = (s) => `${(x1 - 7 * Math.cos(t + s)).toFixed(1)},${(y1 - 7 * Math.sin(t + s)).toFixed(1)}`; return `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--${c})" stroke-width="${w}"/><path d="M${h(0.45)}L${x1.toFixed(1)},${y1.toFixed(1)}L${h(-0.45)}" fill="none" stroke="var(--${c})" stroke-width="${w}"/>`; };
   const short = (x0, y0, x1, y1) => { const h = Math.hypot(x1 - x0, y1 - y0), a = 8 / h; return arrow(x0, y0, x1 - a * (x1 - x0), y1 - a * (y1 - y0), "f1", 2.4); };   // stops before the dot
@@ -35,9 +35,9 @@ function table2(box, alt) {
 
 // ---- how alike two readings are, for every difference
 function lags(box, alt) {
-  const L = DATA.lags, n = L.east.length, later = 31, both = 2 * later - 1, seen = unpack(L.corr, Int16Array), measured = (i, j) => { const t = j - later + 1; return (t < 0 ? seen[-t * n + (n - 1 - i)] : seen[t * n + i]) / 1000; };
-  const O = { nx: n, ny: both, x: [-12.25, 12.25], y: [-30.5, 30.5], xticks: [[-10, "10° W"], [0, "0"], [10, "10° E"]], yticks: [-20, 0, 20].map((v) => [v, num(v, 0)]), words: "days later", H: 270 }, colours = () => { const a = rgb("f1"), m = rgb("panel"), b = rgb("f4"); return (v) => mix(m, v < 0 ? a : b, Math.min(1, Math.abs(v))); };
-  const row = make("div", box, "row"); row.style.setProperty("--n", 3); const cell = (w) => { const c = make("div", row); make("b", c, "", w); return c; }, of = (s) => (i, j) => like(L.east[i], j - later + 1, s), cross = (g, X, Y) => { g.strokeStyle = ink("muted"); g.lineWidth = 0.6; g.beginPath(); g.moveTo(X(0), Y(-30.5)); g.lineTo(X(0), Y(30.5)); g.moveTo(X(-12.25), Y(0)); g.lineTo(X(12.25), Y(0)); g.stroke(); g.lineWidth = 1; };
+  const L = DATA.lags, n = L.east.length, later = 41, both = 2 * later - 1, seen = unpack(L.corr, Int16Array), measured = (i, j) => { const t = j - later + 1; return (t < 0 ? seen[-t * n + (n - 1 - i)] : seen[t * n + i]) / 1000; };
+  const O = { nx: n, ny: both, x: [-12.25, 12.25], y: [-40.5, 40.5], xticks: [[-10, "10° W"], [0, "0"], [10, "10° E"]], yticks: [-30, 0, 30].map((v) => [v, num(v, 0)]), words: "days later", H: 270 }, colours = () => { const a = rgb("f1"), m = rgb("panel"), b = rgb("f4"); return (v) => mix(m, v < 0 ? a : b, Math.min(1, Math.abs(v))); };
+  const row = make("div", box, "row"); row.style.setProperty("--n", 3); const cell = (w) => { const c = make("div", row); make("b", c, "", w); return c; }, of = (s) => (i, j) => like(L.east[i], j - later + 1, s), cross = (g, X, Y) => { g.strokeStyle = ink("muted"); g.lineWidth = 0.6; g.beginPath(); g.moveTo(X(0), Y(-40.5)); g.lineTo(X(0), Y(40.5)); g.moveTo(X(-12.25), Y(0)); g.lineTo(X(12.25), Y(0)); g.stroke(); g.lineWidth = 1; };
   sheet(cell("Measured"), alt, O, measured, colours, cross); sheet(cell("A distance"), "The kernel of a distance: a round spot in the middle", O, of(DATA.round), colours, cross); sheet(cell("A distance after a tilt"), "The kernel of the difference: a narrow spot that leans to the left", O, of(DATA.tilted), colours, cross);
   scale(box, "opposite, −1", "the same, +1", (t) => colours()(2 * t - 1));
 }
@@ -51,4 +51,4 @@ function speed(box, alt) {
   S.input.oninput = () => { S.put(); one.redraw(); two.redraw(); }; S.input.onchange = go; go();
 }
 
-const FIGURES = { map, table: table2, lags, speed };
+const FIGURES = { map, pairs, lags, speed };

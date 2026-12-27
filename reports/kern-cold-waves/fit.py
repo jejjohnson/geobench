@@ -11,7 +11,7 @@ from waves import BUOYS, HERE, evidence, fit, guess, hidden, line, pairs, readin
 
 SPEEDS = np.round(np.arange(-1.0, 1.01, 0.1), 2)
 EAST = np.arange(-24, 25)  # half degrees
-LATER = np.arange(0, 31)
+LATER = np.arange(0, 41)
 
 
 def by_lag(sea):

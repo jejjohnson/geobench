@@ -18,7 +18,7 @@ from module import pack, write  # noqa: E402
 
 FIGURES = {
     "map": "Cold waves near the equator",
-    "table": "A table of differences and a table of distances",
+    "pairs": "A table of differences and a table of distances",
     "lags": "How alike two readings are, for every difference",
     "speed": "A pattern that moves",
 }
@@ -35,7 +35,7 @@ if __name__ == "__main__":
         speeds=said["speeds"],
         scan=scan,
         lags=dict(east=said["lags"]["east"], corr=pack(1000 * np.array(said["lags"]["corr"]))),
-        round=[said["best_distance"]["across"], said["best_distance"]["along"], 0],
+        round=np.round(said["distance"]["settings"][2:], 3).tolist(),
         tilted=np.round(said["difference"]["settings"][2:], 3).tolist(),
     )
     write(HERE, "difference", FIGURES, data)

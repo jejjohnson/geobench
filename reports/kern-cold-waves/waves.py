@@ -11,6 +11,7 @@ HERE = Path(__file__).parent
 EVERY = 3  # days between two readings of a buoy
 BUOYS = slice(2, None, 12)  # every 6 degrees
 SHORTEST = 0.5  # the shortest length that we allow, in degrees: one cell of the table
+EQUAL = 0.1  # nats: two settings this close are equally good
 
 
 def line():
@@ -65,7 +66,10 @@ def evidence(settings, X, y):
 
 
 def fit(X, y, speed=None, moving=False):
-    """The settings with the best evidence. `speed` fixes the speed; `moving` looks for it, too. The length in longitude is never shorter than a cell."""
+    """The settings with the best evidence. `speed` fixes the speed; `moving` looks for it, too. The length in longitude is never shorter than a cell.
+
+    With a fixed speed the evidence can be flat in the length in longitude: any length far below the gap between two buoys
+    is equally good. Then we take the longest one that is less than EQUAL nats below the best."""
 
     def open_(p):
         return [*np.exp(p[:4]), p[4] if moving else (speed or 0.0)]
@@ -79,7 +83,10 @@ def fit(X, y, speed=None, moving=False):
         start = np.log([1.0, 0.3, across, along])
         one = minimize(lost, [*start, -0.3] if moving else start, method="Nelder-Mead", options=dict(maxiter=500, xatol=1e-3, fatol=1e-3))
         best = one if best is None or one.fun < best.fun else best
-    return [float(v) for v in open_(best.x)], -float(best.fun)
+    p, top = best.x.copy(), best.fun
+    while not moving and p[2] < np.log(20) and lost(p + [0, 0, 0.02, 0]) < top + EQUAL:
+        p[2] += 0.02
+    return [float(v) for v in open_(p)], -float(lost(p))
 
 
 def rms(v):
