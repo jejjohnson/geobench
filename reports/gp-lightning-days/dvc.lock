@@ -69,8 +69,8 @@ stages:
       size: 756667
     - path: hide.py
       hash: md5
-      md5: 8326397625ab6f2bce0b7353472b5ad4
-      size: 8474
+      md5: c9d6a4119d796cfb7ab0c4f225007e97
+      size: 8987
     - path: maps.py
       hash: md5
       md5: 7607975c9f5e8506ecea8b40ac3e2f92
@@ -101,8 +101,8 @@ stages:
       size: 756667
     - path: hide.py
       hash: md5
-      md5: 8326397625ab6f2bce0b7353472b5ad4
-      size: 8474
+      md5: c9d6a4119d796cfb7ab0c4f225007e97
+      size: 8987
     - path: maps.py
       hash: md5
       md5: 7607975c9f5e8506ecea8b40ac3e2f92
@@ -122,8 +122,8 @@ stages:
     outs:
     - path: fits/hide_map.json
       hash: md5
-      md5: a3b760c4316d74ae7d462ba0d00f3a4e
-      size: 35604
+      md5: ae151467ae149ba682ea80266f347399
+      size: 35605
   maps:
     cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python maps.py
     deps:

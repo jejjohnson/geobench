@@ -5,6 +5,7 @@
 
 import json
 import sys
+from dataclasses import replace
 
 import jax
 import jax.numpy as jnp
@@ -32,6 +33,16 @@ def under_a_gaussian(n, mean, sd, order=40):
     p = 1 / (1 + np.exp(-(mean[:, None] + sd[:, None] * x)))
     every = np.arange(int(n) + 1)
     return (binom.pmf(every[None, None, :], int(n), p[:, :, None]) * (w / w.sum())[None, :, None]).sum(1)
+
+
+def forecast(result, new, n):
+    """P(k) in new cells: under the Gaussian of each setting, then weighed, since the mix isn't a Gaussian."""
+    table = 0.0
+    for i, weight in enumerate(np.asarray(result.theta_weights)):
+        one = replace(result, theta_weights=jnp.ones(1), theta_points=result.theta_points[i : i + 1], latent_means=result.latent_means[i : i + 1], newton_iters=result.newton_iters[i : i + 1])
+        mean, var = one.predict_moments(new)
+        table = table + weight * under_a_gaussian(n, np.asarray(mean), np.sqrt(np.asarray(var)))
+    return table
 
 
 def beta(share, strength, n):
@@ -76,8 +87,7 @@ def the_map():
             said = {}
             for name, how in dict(grid="auto", one="eb").items():
                 r = lgm.inla(model, table, strategy="vb", integration=how, theta_init=START, theta_tol=1e-3)
-                mean, var = r.predict_moments(new)
-                said[name] = under_a_gaussian(n, np.asarray(mean), np.sqrt(np.asarray(var)))
+                said[name] = forecast(r, new, n)
             near = nearest(km[seen], k[seen] / n, km[hidden])
             inner = np.empty(seen.sum())
             for s in np.unique(square[seen]):  # the same distance to go as in the hidden squares
