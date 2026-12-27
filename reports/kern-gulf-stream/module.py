@@ -33,7 +33,7 @@ def pack(values, kind=np.int16):
     return base64.b64encode(values.astype(kind).tobytes()).decode()
 
 
-def source(folder, name):
+def source(folder, name, shared=()):
     intro = (INTRO / "start.js").read_text(encoding="utf-8")
     palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
     tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
@@ -41,14 +41,14 @@ def source(folder, name):
     borrowed = "\n".join(re.search(rf"^(?:const|function) {n}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for n in names)
     solver = "\n".join(re.search(rf"^(?:const|function) {n}\b.*$", intro, re.M)[0] for n in ("cholesky", "forward", "normals"))
     top = f"// The figures of 'kern_{name}.md': written by geobench's reports/{folder.name}/draw.py.\nconst DATA = JSON.parse(`__DATA__`);"
-    mine = [(HERE / "kern.js").read_text(encoding="utf-8"), (folder / f"{name}.js").read_text(encoding="utf-8")]
+    mine = [(HERE / "kern.js").read_text(encoding="utf-8"), *(file.read_text(encoding="utf-8") for file in shared), (folder / f"{name}.js").read_text(encoding="utf-8")]
     return "\n".join([top, palette, tools, borrowed, solver, *mine, intro[intro.index("export default") :]])
 
 
-def write(folder, name, figures, data):
-    """`html/<figure>.html`, one figure a file, and `html/<name>.mjs`, the module that kernellib's page loads."""
+def write(folder, name, figures, data, shared=()):
+    """`html/<figure>.html`, one figure a file, and `html/<name>.mjs`, the module that kernellib's page loads. `shared` are more files of drawing code."""
     shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source(folder, name).replace("__DATA__", json.dumps(data, separators=(",", ":"), allow_nan=False))
+    module = source(folder, name, shared).replace("__DATA__", json.dumps(data, separators=(",", ":"), allow_nan=False))
     style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
     out = folder / "html"
     out.mkdir(exist_ok=True)
