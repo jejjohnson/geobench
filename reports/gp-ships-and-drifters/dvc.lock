@@ -1,0 +1,127 @@
+schema: '2.0'
+stages:
+  ways:
+    cmd: uv run --locked python ways.py
+    deps:
+    - path: data/sea.npz
+      hash: md5
+      md5: 007730a34c2f20de1386d0aaf00aa672
+      size: 17884
+    - path: model.py
+      hash: md5
+      md5: 787c84cbd6e33f7f7416a4e25744a1af
+      size: 3781
+    - path: pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    - path: ways.py
+      hash: md5
+      md5: 14f7cdf79ea84c34df497dcc34b01aa2
+      size: 3982
+    outs:
+    - path: fits/ways.json
+      hash: md5
+      md5: 794ad29905f9d3ae4c2a1ad802584964
+      size: 7166
+    - path: fits/ways.npz
+      hash: md5
+      md5: e14393f79ea8959902f766cc47ce24aa
+      size: 1067920
+  sweep:
+    cmd: uv run --locked python sweep.py
+    deps:
+    - path: data/sea.npz
+      hash: md5
+      md5: 007730a34c2f20de1386d0aaf00aa672
+      size: 17884
+    - path: model.py
+      hash: md5
+      md5: 787c84cbd6e33f7f7416a4e25744a1af
+      size: 3781
+    - path: pyproject.toml
+      hash: md5
+      md5: 1647fb78d9fd2fea350a9e5e11449d18
+      size: 2714
+    - path: sweep.py
+      hash: md5
+      md5: 61f9b6c029b2877c87d3c1098d4b7503
+      size: 755
+    - path: uv.lock
+      hash: md5
+      md5: 91147aedc320b62dff508a8354a1db78
+      size: 46092
+    outs:
+    - path: fits/sweep.json
+      hash: md5
+      md5: 47a7ca691e98c16cdb2e19d42c25a42b
+      size: 12197
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: dd51b933c6e8528976d7b9f88f5e169a
+      size: 3385
+    - path: data/sea.npz
+      hash: md5
+      md5: 007730a34c2f20de1386d0aaf00aa672
+      size: 17884
+    - path: draw.py
+      hash: md5
+      md5: 07cd218f36fc731569c74547a16de88f
+      size: 6912
+    - path: fits/sweep.json
+      hash: md5
+      md5: 47a7ca691e98c16cdb2e19d42c25a42b
+      size: 12197
+    - path: fits/ways.json
+      hash: md5
+      md5: 794ad29905f9d3ae4c2a1ad802584964
+      size: 7166
+    - path: fits/ways.npz
+      hash: md5
+      md5: e14393f79ea8959902f766cc47ce24aa
+      size: 1067920
+    - path: ways.js
+      hash: md5
+      md5: 9ffb3f630ad06801d26629693c29c273
+      size: 15076
+    outs:
+    - path: html
+      hash: md5
+      md5: da356368ce60d961bb1bb6a3078806f8.dir
+      size: 639816
+      nfiles: 8
