@@ -84,6 +84,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-moving-layer/` | Kernel tutorial 6.1: temperature profiles on the equator in the Pacific, with PCA and kernel PCA, and a straight or a curved way back |
 | `kern-sea-and-rain/` | Kernel tutorial 6.2: sea temperature and rain over the tropical Pacific, with CCA and kernel CCA, for the right and for wrong years |
 | `kern-lost-dates/` | Kernel tutorial 6.3: sea level maps of an eddy in the Gulf of Mexico without their dates, put in order with a graph of neighbours |
+| `kern-three-oceans/` | Kernel tutorial 7.1: water samples from three seas without labels, sorted by k-means, kernel k-means and a graph of neighbours |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
