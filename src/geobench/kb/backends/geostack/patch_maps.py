@@ -194,6 +194,27 @@ class PatchedGrid:
         Returns:
             The maps on the whole grid, NaN where no patch has a value.
         """
+        return self._merge(self.patcher.aggregation, maps, days)
+
+    def variance(
+        self,
+        maps: Iterable[tuple[GeodesicIndices, Float[np.ndarray, "time y x"]]],
+        days: int,
+    ) -> Float[np.ndarray, "time lat lon"]:
+        """How much the patches of a cell differ, as `seam_scores` of xrops needs it.
+
+        Args:
+            maps: As for `join`.
+            days: As for `join`.
+
+        Returns:
+            The variance over the patches of a cell, NaN where only one has a value.
+        """
+        from geopatcher.spatial import aggregation
+
+        return self._merge(aggregation.Variance(), maps, days)
+
+    def _merge(self, aggregation: Any, maps: Iterable[tuple], days: int) -> np.ndarray:
         from geopatcher import Patch
 
         domain = self._domain(time=np.arange(days))
@@ -206,7 +227,7 @@ class PatchedGrid:
                     data=data, anchor=cells.centre, indices=box, weights=weights
                 )
 
-        return np.asarray(self.patcher.aggregation.merge(patches(), domain))
+        return np.asarray(aggregation.merge(patches(), domain))
 
     def shares(self, classes: Mapping[str, str]) -> xr.DataArray:
         """How much of each cell the patches of each class make.

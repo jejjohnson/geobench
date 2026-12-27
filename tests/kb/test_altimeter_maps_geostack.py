@@ -3,6 +3,7 @@ sesmax and kernellib, which the `mapping` environment has."""
 
 from __future__ import annotations
 
+import dataclasses
 import importlib
 import importlib.util
 import json
@@ -17,7 +18,10 @@ pytest.importorskip("sesmax_experiment.mapping", reason="needs sesmax")
 jax = pytest.importorskip("jax")
 
 from geobench.kb.backends.geostack.altimeter_maps import (
+    Blend,
     OptimalInterpolation,
+    Plane,
+    amplitude_map,
     by_rows,
     fit_scales,
     scale_table,
@@ -183,6 +187,30 @@ def test_a_scale_with_a_narrow_prior_stays_at_its_start():
     assert abs(np.log(free["std"] / 0.2)) > 10 * abs(np.log(held["std"] / 0.2))
 
 
+def test_a_fit_moves_the_waves_it_starts_from():
+    rng = np.random.default_rng(3)
+    grid = {"lon": (299.0, 301.0, 0.5), "lat": (-1.0, 1.0, 0.5)}
+    passes = _passes(rng, 60, 12.0)
+    passes = passes.assign_coords(lat=passes["lat"] - 38.0)
+    # one level for all points, as a wave far longer than the box makes it
+    passes = passes.assign(level=("points", 0.2 + 0.01 * rng.normal(size=60)))
+    settings = {"scales": SCALES[1:], "noise": 0.01, "reach": 2.0}
+    plane = OptimalInterpolation(**settings, days=("2017-01-10",) * 2, **grid).plane()
+    waves = {"speed": 2.6, "std": [0.03], "length": [1000.0], "lifetime": [30.0]}
+    *_, found = fit_scales(
+        [passes],
+        plane,
+        scales=[{"std": 0.01, "days": 40.0, "north": 400.0, "east": 500.0}],
+        noise=0.01,
+        spread=1e-3,
+        waves=waves,
+        max_steps=50,
+    )
+    told = found.scales["log_waves"]
+    assert set(told) == set(waves)
+    assert float(np.exp(told["std"][0])) > 0.04
+
+
 @pytest.fixture
 def script(tmp_path, monkeypatch):
     """`map_altimeters.py` on an experiment of three days whose maps are zero."""
@@ -307,6 +335,103 @@ def test_a_map_without_land_is_scored_up_to_the_shore(script):
     # the sea keeps its values, and land beside one cell of sea alone takes that
     assert found[1][0].tolist() == [1.0, 2.0, 2.0]
     assert found[1][2, 1:].tolist() == [5.0, 5.0]
+
+
+def _between(kernel, a: np.ndarray, b: np.ndarray) -> float:
+    return float(kernel(a[None], b[None])[0, 0])
+
+
+def test_a_curved_plane_keeps_the_distances_to_its_middle():
+    plane = Plane(np.datetime64("2020-01-01"), 301.0, 35.0, curved=True)
+    lon, lat = np.array([301.0, 301.0, 312.0]), np.array([35.0, 44.0, 26.0])
+    y, x = plane.places(lon, lat).T
+    np.testing.assert_allclose([y[1], x[1]], [9 * DEGREE, 0.0], atol=1e-9)
+    # the law of cosines on the sphere, from the middle to the corner
+    a, b, turn = np.radians([35.0, 26.0, 11.0])
+    cosine = np.sin(a) * np.sin(b) + np.cos(a) * np.cos(b) * np.cos(turn)
+    assert np.hypot(y[2], x[2]) == pytest.approx(6371.0 * np.arccos(cosine))
+
+
+def test_a_map_of_sizes_is_read_on_a_curved_plane():
+    plane = Plane(np.datetime64("2020-01-01"), 300.0, 38.0, curved=True, cell_km=25.0)
+    level = _amplitude()
+    lat, lon = np.array([36.7, 38.2, 39.1]), np.array([298.6, 300.4, 301.2])
+    places = plane.places(lon, lat)
+    points = np.column_stack([np.zeros(3), places])
+    read = jax.vmap(amplitude_map(level, plane))(points)
+    exact = 1.0 + 0.1 * (lat - 38) + 0.05 * (lon - 300)
+    np.testing.assert_allclose(read, exact, atol=2e-3)
+    turned = jax.vmap(amplitude_map(level.transpose("lon", "lat"), plane))(points)
+    np.testing.assert_allclose(turned, read)
+    with pytest.raises(ValueError, match="size of its cells"):
+        amplitude_map(level, dataclasses.replace(plane, cell_km=None))
+
+
+def test_a_blend_is_each_covariance_in_its_own_water():
+    level = _amplitude()
+    variance = xr.where(level.lon < 300.0, 0.001, 0.1 * level)
+    blend = Blend(
+        variance,
+        0.01,
+        0.05,
+        quiet={"scales": SCALES[1:]},
+        strong={"scales": SCALES[:1], "drift": DRIFT[:1]},
+    )
+    with pytest.raises(ValueError, match="give none beside it"):
+        OptimalInterpolation(
+            scales=SCALES,
+            blend=blend,
+            noise=0.03,
+            reach=2.0,
+            days=("2017-01-10",) * 2,
+            **GRID,
+        )
+    assert float(blend.share().sel(lon=298.5, lat=38.0, method="nearest")) == 0.0
+    plane = Plane(np.datetime64("2020-01-01"), 300.0, 38.0)
+    west, east = np.array([0.0, 0.0, -150.0]), np.array([0.0, 0.0, 150.0])
+    later = np.array([2.0, 5.0, -8.0])
+    kernel = blend.kernel(plane)
+    quiet = sea_level_covariance(scale_table(SCALES[1:]))
+    strong = sea_level_covariance(scale_table(SCALES[:1]), np.array(DRIFT[:1]))
+    for alone, at in ((quiet, west), (strong, east)):
+        told = _between(kernel, at, at + later)
+        assert told == pytest.approx(_between(alone, at, at + later))
+
+
+def test_waves_are_added_and_trapped_at_the_equator():
+    waves = {
+        "speed": 2.6,
+        "std": [0.03, 0.02],
+        "length": [1000.0, 700.0],
+        "lifetime": [30.0, 40.0],
+    }
+    settings = {
+        "scales": SCALES[1:],
+        "noise": 0.01,
+        "reach": 15.0,
+        "days": ("2020-01-10", "2020-01-10"),
+        "lon": (219.0, 221.0, 0.5),
+        "lat": (1.0, 3.0, 0.5),
+    }
+    plain, waved = (
+        OptimalInterpolation(**settings, **more) for more in ({}, {"waves": waves})
+    )
+    assert plain.is_product
+    assert not waved.is_product
+    assert "waves" not in plain.get_config()
+    at = waved.plane().places(np.array([220.0, 220.0]), np.array([0.0, 30.0]))
+    near, far = np.column_stack([np.zeros(2), at])
+    more = [
+        _between(waved.kernel(), p, p) - _between(plain.kernel(), p, p)
+        for p in (near, far)
+    ]
+    assert more[0] > 0.02**2
+    assert more[1] == pytest.approx(0.0, abs=1e-9)
+    # a Kelvin wave of 2.6 m/s is 225 km further east a day later
+    ahead, behind = (near + np.array([1.0, 0.0, x]) for x in (225.0, -225.0))
+    only = {**waves, "std": [0.03, 1e-6]}
+    kelvin = OptimalInterpolation(**settings, waves=only).kernel()
+    assert _between(kelvin, near, ahead) > _between(kelvin, near, behind)
 
 
 def test_a_kernel_by_rows_is_the_same_kernel():

@@ -1,0 +1,174 @@
+# The western North Atlantic in 2020, 290 to 306° E and 28 to 42° N: the Gulf Stream and
+# the gyre south of it. For the gates of https://github.com/jejjohnson/sesmax/issues/563
+# on settings that change by place, on the join of patches, and on one model for the whole
+# area against the joined ones. Fitted by the evidence on February and August 2020 of the
+# satellites that make the maps; CryoSat-2 judges, and no fit saw it.
+
+record: tracks_2020/natl
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+           "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [286.0, 316.0], lat: [22.0, 48.0]}
+box: {lon: [289.0, 307.0], lat: [27.0, 43.0]}
+grid: {lon: [290.0, 306.0, 0.25], lat: [28.0, 42.0, 0.25]}
+group: 9
+# the cells that a map of sizes or a blend is read from on a curved plane
+cell_km: 25.0
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  # as far from the edge of the data as the strips of the patches are wide
+  box: {lon: [291.0, 305.0], lat: [29.0, 41.0]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
+
+fit:
+  windows:
+    - ["2020-02-01", "2020-02-28"]
+    - ["2020-08-01", "2020-08-28"]
+  every: 3
+  spread: 0.7
+  drift_spread: 3.0
+  packet_spread: 1.0
+  max_steps: 250
+
+runs:
+  one:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.13372, days: 36.745, north: 102.12, east: 99.168}
+      - {std: 0.097472, days: 6.6386, north: 57.122, east: 58.905}
+      - {std: 0.073008, days: 147.57, north: 2088.7, east: 2329.4}
+    drift: [[0.11746, -3.0446], [0.14298, 1.0173], [-0.23154, 0.1048]]
+    noise: 0.027536
+    reach: 15.0
+    curved: true
+  sized:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.79769, days: 28.626, north: 97.419, east: 93.708}
+      - {std: 0.43443, days: 5.0832, north: 44.607, east: 45.918}
+      - {std: 0.98715, days: 139.92, north: 604.41, east: 4209.3}
+    drift: [[0.14313, -2.4845], [-0.60534, -0.14009], [1.6871, -0.043536]]
+    noise: 0.013981
+    reach: 15.0
+    curved: true
+    amplitude: data/raw/tracks_2020/natl/std.nc
+  # the two classes share the ocean, by the variance of the sea level [m²]
+  blend:
+    level: {sla_unfiltered: 1}
+    average: 5
+    blend:
+      variance: data/raw/tracks_2020/natl/variance_smooth.nc
+      start: 0.01
+      end: 0.04
+      quiet:
+        scales:
+          - {std: 0.057131, days: 75.476, north: 95.786, east: 98.075}
+          - {std: 0.023087, days: 6.2018, north: 53.341, east: 49.0}
+          - {std: 0.066983, days: 111.67, north: 1928.5, east: 2991.6}
+        drift: [[-0.12677, -3.5187], [-1.5027, -2.0914], [-0.52388, 0.088816]]
+      strong:
+        scales:
+          - {std: 0.22562, days: 20.356, north: 97.948, east: 92.567}
+          - {std: 0.12303, days: 5.0624, north: 54.342, east: 54.299}
+          - {std: 0.10305, days: 120.11, north: 1594.2, east: 1888.9}
+        drift: [[1.3323, -2.1607], [-1.4614, 1.7172], [-0.069851, -0.0087841]]
+    noise: 0.024277
+    reach: 15.0
+    curved: true
+  packets:
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.012675, days: 2.1794}
+      - {km: 114.4, std: 0.043528, days: 3.408}
+      - {km: 163.6, std: 0.03996, days: 9.4169}
+      - {km: 233.9, std: 0.080561, days: 11.797}
+      - {km: 334.5, std: 0.11955, days: 23.396}
+      - {km: 478.4, std: 0.12022, days: 39.59}
+      - {km: 684.1, std: 0.032487, days: 9.0252}
+      - {km: 978.3, std: 1.2097, days: 429.31}
+    noise: 0.013371
+    reach: 15.0
+    curved: true
+    amplitude: data/raw/tracks_2020/natl/std.nc
+
+starts:
+  # one covariance for an area that is wider than the maps, with more points than the memory
+  # holds
+  one: &one
+    every: 5
+    fitted_in: &wide {lon: [289.0, 313.0], lat: [25.0, 45.0]}
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales: &scales
+      - {std: 0.15, days: 11.0, north: 84.0, east: 84.0}
+      - {std: 0.06, days: 3.3, north: 42.0, east: 42.0}
+      - {std: 0.03, days: 104.0, north: 1400.0, east: 1400.0}
+    drift: [[0.0, -1.5], [0.0, 0.0], [0.0, 0.0]]
+    noise: 0.0155
+    reach: 15.0
+    curved: true
+  # its size follows the standard deviation of DUACS, 2010 to 2016
+  sized:
+    <<: *one
+    scales:
+      - {std: 0.9, days: 11.0, north: 84.0, east: 84.0}
+      - {std: 0.35, days: 3.3, north: 42.0, east: 42.0}
+      - {std: 0.3, days: 104.0, north: 1400.0, east: 1400.0}
+    amplitude: data/raw/tracks_2020/natl/std.nc
+    noise: 0.0155
+  # the two classes, each in its own water
+  strong:
+    <<: *one
+    every: 3
+    fitted_in: {lon: [295.0, 309.0], lat: [34.0, 42.0]}
+  quiet:
+    <<: *one
+    every: 3
+    fitted_in: {lon: [290.0, 312.0], lat: [25.0, 32.0]}
+    scales:
+      - {std: 0.06, days: 14.0, north: 90.0, east: 90.0}
+      - {std: 0.02, days: 2.5, north: 35.0, east: 35.0}
+      - {std: 0.015, days: 104.0, north: 1300.0, east: 1300.0}
+    drift: [[0.0, -3.5], [0.0, 0.0], [0.0, 0.0]]
+    noise: 0.012
+  # wave packets for the whole area, as a global MIOST has, with the same size by place
+  packets:
+    every: 5
+    fitted_in: *wide
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.012, days: 2.6}
+      - {km: 114.4, std: 0.027, days: 3.5}
+      - {km: 163.6, std: 0.047, days: 5.4}
+      - {km: 233.9, std: 0.084, days: 8.5}
+      - {km: 334.5, std: 0.155, days: 13.7}
+      - {km: 478.4, std: 0.152, days: 31.0}
+      - {km: 684.1, std: 0.063, days: 11.2}
+      - {km: 978.3, std: 0.297, days: 97.0}
+    amplitude: data/raw/tracks_2020/natl/std.nc
+    noise: 0.02
+    reach: 15.0
+    curved: true

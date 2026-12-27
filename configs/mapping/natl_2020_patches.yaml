@@ -1,0 +1,108 @@
+# An area around that of natl_2020.yaml in patches of 900 km, each with the settings of its class, for
+# the third and the fourth gate of https://github.com/jejjohnson/sesmax/issues/563. The
+# settings are those that natl_2020.yaml fits. `classes` gives the Gulf Stream DYMOST and
+# the quiet gyre an interpolation; the other runs map every patch with one method.
+
+record: tracks_2020/natl
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+           "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [286.0, 316.0], lat: [22.0, 48.0]}
+box: {lon: [289.0, 313.0], lat: [25.0, 45.0]}
+grid: {lon: [290.0, 312.0, 0.25], lat: [26.0, 44.0, 0.25]}
+group: 5
+# the cells that a map of sizes or a blend is read from on a curved plane
+cell_km: 25.0
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  box: {lon: [290.5, 311.5], lat: [26.5, 43.5]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
+
+patches: {size_km: 900.0, overlap_km: 280.0, margin_km: 110.0, variance: data/raw/tracks_2020/natl/variance_smooth.nc}
+classes:
+  strong: {run: carried, variance_above: 0.02}
+  quiet: {run: quiet}
+
+runs:
+  one:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.13372, days: 36.745, north: 102.12, east: 99.168}
+      - {std: 0.097472, days: 6.6386, north: 57.122, east: 58.905}
+      - {std: 0.073008, days: 147.57, north: 2088.7, east: 2329.4}
+    drift: [[0.11746, -3.0446], [0.14298, 1.0173], [-0.23154, 0.1048]]
+    noise: 0.027536
+    reach: 15.0
+    curved: true
+  quiet:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.057131, days: 75.476, north: 95.786, east: 98.075}
+      - {std: 0.023087, days: 6.2018, north: 53.341, east: 49.0}
+      - {std: 0.066983, days: 111.67, north: 1928.5, east: 2991.6}
+    drift: [[-0.12677, -3.5187], [-1.5027, -2.0914], [-0.52388, 0.088816]]
+    noise: 0.014559
+    reach: 15.0
+    curved: true
+  strong:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.22562, days: 20.356, north: 97.948, east: 92.567}
+      - {std: 0.12303, days: 5.0624, north: 54.342, east: 54.299}
+      - {std: 0.10305, days: 120.11, north: 1594.2, east: 1888.9}
+    drift: [[1.3323, -2.1607], [-1.4614, 1.7172], [-0.069851, -0.0087841]]
+    noise: 0.033996
+    reach: 15.0
+    curved: true
+  # DYMOST around `strong`, whose eddies last 1.4 times longer in water that moves
+  carried:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: strong
+    pad: 10
+    # both from `map_altimeters.py coast natl_2020_patches data/processed/natl_2020_mdt.nc data/processed/natl_2020_land.nc`
+    land: data/processed/natl_2020_land.nc
+    wide: {lon: [289.0, 313.0, 0.2], lat: [25.0, 45.0, 0.2], topography: data/processed/natl_2020_mdt.nc}
+    scales:
+      - {std: 0.22562, days: 28.499, north: 97.948, east: 92.567}
+      - {std: 0.12303, days: 7.0874, north: 54.342, east: 54.299}
+    noise: 0.033996
+    repeats: 1
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+  packets:
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.012675, days: 2.1794}
+      - {km: 114.4, std: 0.043528, days: 3.408}
+      - {km: 163.6, std: 0.03996, days: 9.4169}
+      - {km: 233.9, std: 0.080561, days: 11.797}
+      - {km: 334.5, std: 0.11955, days: 23.396}
+      - {km: 478.4, std: 0.12022, days: 39.59}
+      - {km: 684.1, std: 0.032487, days: 9.0252}
+      - {km: 978.3, std: 1.2097, days: 429.31}
+    noise: 0.013371
+    reach: 15.0
+    curved: true
+    amplitude: data/raw/tracks_2020/natl/std.nc
