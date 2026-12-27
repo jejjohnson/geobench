@@ -5,14 +5,12 @@ import json
 import numpy as np
 from model import ELL, EVERY, HERE, NOISE, SIZE, bumps, features, kernel, penalty, readings, record, similarity, simulated, spread
 
+from geobench.tutorials.runs import rms
+
 
 def crossing_of(x, t, level=20.0):
     i = int(np.argmax(np.asarray(t) < level))
     return float(np.interp(-level, [-t[i - 1], -t[i]], [x[i - 1], x[i]]))
-
-
-def rmse(v):
-    return float(np.sqrt(np.mean(v**2)))
 
 
 def four(X, y):
@@ -41,8 +39,8 @@ def test(x, t):
         front = abs(at - 430) < 60
         rows.append(
             dict(
-                start=start, rbf=rmse(curve - truth), lines=rmse(np.interp(at, X, y) - truth), nearest=rmse(y[abs(at[:, None] - X).argmin(1)] - truth),
-                front=rmse((curve - truth)[front]), rest=rmse((curve - truth)[~front]), inside=float(np.mean(abs(curve - truth) < 2 * bar)), crossing=crossing_of(at, curve),
+                start=start, rbf=rms(curve - truth), lines=rms(np.interp(at, X, y) - truth), nearest=rms(y[abs(at[:, None] - X).argmin(1)] - truth),
+                front=rms((curve - truth)[front]), rest=rms((curve - truth)[~front]), inside=float(np.mean(abs(curve - truth) < 2 * bar)), crossing=crossing_of(at, curve),
             )
         )  # fmt: skip
     return rows
@@ -54,7 +52,7 @@ def lengths(X, y, x, t):
     inside = x <= X[-1]
     for ell in (10, 15, 20, 25, 30, 40, 50, 60, 80, 120):
         left = np.array([y[n] - y[rest].mean() - similarity(X[rest], y[rest], X[[n]], ell)[0][0] for n in every for rest in [every != n]])
-        out.append(dict(ell=ell, left_out=rmse(left), minutes=rmse(y.mean() + similarity(X, y, x[inside], ell)[0] - t[inside])))
+        out.append(dict(ell=ell, left_out=rms(left), minutes=rms(y.mean() + similarity(X, y, x[inside], ell)[0] - t[inside])))
     return out
 
 

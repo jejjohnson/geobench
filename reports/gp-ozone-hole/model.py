@@ -20,15 +20,20 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-SEED = 0
+SEED = CONFIG["seed"]
 EARTH = 6371.0
 RIM = 2 * EARTH * np.sin(np.radians(45.0) / 2)  # 45° S on the flat map, km from the pole
-HOLE = 220.0  # DU: below this it is the ozone hole
-ORBITS = 14
-CELL, SIDE = (100.0, 98)  # the squares of the figures' maps: 4,900 km to each side of the pole
-BLOCK = 50_000
+HOLE = CONFIG["hole"]  # DU: below this it is the ozone hole
+ORBITS = CONFIG["orbits"]
+CELL, SIDE = (CONFIG["cell"], CONFIG["side"])  # the squares of the figures' maps: 4,900 km to each side of the pole
+BLOCK = CONFIG["block"]
 
 
 class Settings(NamedTuple):
@@ -37,7 +42,7 @@ class Settings(NamedTuple):
     noise: float  # DU
 
 
-GUESS = Settings(80.0, 1600.0, 10.0)
+GUESS = Settings(*CONFIG["guess"])
 
 
 class Day(NamedTuple):

@@ -3,18 +3,22 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-      - ../kern-moving-layer/layer.py
-      - ../kern-split-window/model.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/gulf.npz
       - fit.py
       - order.py
+    params:
+      - ../../configs/reports/kern-lost-dates.yaml:
+          - fit
+          - order
     outs:
       - fits/order.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -24,12 +28,14 @@ stages:
       - ../gp-two-coasts/graph.js
       - ../kern-gulf-stream/kern.js
       - ../kern-gulf-stream/module.py
-      - ../kern-moving-layer/layer.py
-      - ../kern-split-window/model.py
       - order.js
       - data/gulf.npz
       - draw.py
       - fits/order.json
       - order.py
+    params:
+      - ../../configs/reports/kern-lost-dates.yaml:
+          - draw
+          - order
     outs:
       - html

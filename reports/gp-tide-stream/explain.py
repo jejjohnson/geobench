@@ -10,6 +10,8 @@ Needs its own environment, `needs.txt`.
 
 import os
 
+from geobench.tutorials.settings import read_settings
+
 
 os.environ["XLA_FLAGS"] = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"  # one process per core instead
 from concurrent.futures import ProcessPoolExecutor
@@ -24,21 +26,24 @@ from compare import END, FAR
 from model import BIG, HERE, HOUR, OLDER, STEP, alarm, listen, move, readings, sea, sweep
 
 
+CONFIG = read_settings(__file__)
+
+
 jax.config.update("jax_enable_x64", True)
 
-AFTER = 120  # readings: 30 minutes to decide
-SLOTS = 64
-SURE = 0.99
-CHANCE = 1 / 100  # that something starts at a reading, for each of the three
-STAGES, GOES_ON = 8, 3 / 4  # a jump takes up to 8 readings, 4 in the typical case
-LEVEL = 24  # the level in the state, after six tides of four numbers
-QUIET, BAD, AFTER_BAD, JUMP = 0, 1, 2, 3
+AFTER = CONFIG["after"]  # readings: 30 minutes to decide
+SLOTS = CONFIG["slots"]
+SURE = CONFIG["sure"]
+CHANCE = CONFIG["chance"]  # that something starts at a reading, for each of the three
+STAGES, GOES_ON = CONFIG["stages"], CONFIG["goes_on"]  # a jump takes up to 8 readings, 4 in the typical case
+LEVEL = CONFIG["level"]  # the level in the state, after six tides of four numbers
+QUIET, BAD, AFTER_BAD, JUMP = CONFIG["quiet"], CONFIG["bad"], CONFIG["after_bad"], CONFIG["jump"]
 JUMPED, WAVE = JUMP + STAGES, JUMP + STAGES + 1
 MODES = WAVE + 1
 NAMES = ("nothing", "bad reading", "jump", "wave")
-JUMPS_CM, MINUTES = (1.0, 2.0, 4.0, 8.0), (1, 3)
-PER_STATION, SEED = 2, 2
-LEAD_IN, FOLLOW = HOUR, 5 * HOUR
+JUMPS_CM, MINUTES = CONFIG["jumps_cm"], CONFIG["minutes"]
+PER_STATION, SEED = CONFIG["per_station"], CONFIG["seed"]
+LEAD_IN, FOLLOW = HOUR, CONFIG["follow_hours"] * HOUR
 SHOWN = {"wave": ("46411", "tsunami of 11 March"), "jump": ("21415", "quiet"), "small": ("21414", "tsunami of 9 March")}
 
 

@@ -15,11 +15,17 @@ from jax.scipy.linalg import solve_triangular
 from model import FISH, HERE, LIKELIHOODS, LIMIT, SEED, answers, as_read, chance, elsewhere, flat, kernel, mode, negbin_below, newton, prior, read, slopes
 from scipy.optimize import brentq
 
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
 
-DAY = 13.0  # the governor declared a state of emergency
+
+CONFIG = read_settings(__file__)
+
+
+DAY = CONFIG["day"]  # the governor declared a state of emergency
 NAMES = ("negbin", "censored", "ordered", "seen", "fish", "poisson")
-KEEP, THIN, WARM = 4000, 20, 2000
-STEP = 5.0  # km between two places on the beach
+KEEP, THIN, WARM = CONFIG["keep"], CONFIG["thin"], CONFIG["warm"]
+STEP = CONFIG["step"]  # km between two places on the beach
 
 
 def settings(name):
@@ -101,18 +107,6 @@ def exact(x, y, p, log_p, f, new, key):
     return there(centre - p[0] + draws, a), there(centre - p[0] + plain, b)
 
 
-def fresh(chain):
-    """How many independent draws a chain is worth."""
-    c = chain - chain.mean()
-    size = 2 ** int(np.ceil(np.log2(2 * len(c))))
-    power = np.abs(np.fft.rfft(c, size)) ** 2
-    rho = np.fft.irfft(power)[: len(c)]
-    rho = rho / rho[0]
-    pairs = rho[0:-1:2] + rho[1::2]
-    stop = np.argmax(pairs < 0) if (pairs < 0).any() else len(pairs)
-    return float(len(c) / max(2 * pairs[:stop].sum() - 1, 1e-3))
-
-
 if __name__ == "__main__":
     b = read()
     with np.load(HERE / "data/places.npz") as file:
@@ -139,7 +133,7 @@ if __name__ == "__main__":
         km = STEP * (judge > line).sum(1), STEP * (plain > line).sum(1)
         chances = (judge > line).mean(0), (plain > line).mean(0)
         said[name] = dict(
-            line=line, steps=steps, fresh=min(fresh(judge[:, k]) for k in range(0, len(beach), 6)), km_exact=np.quantile(km[0], [0.025, 0.5, 0.975]).tolist(), km_laplace=np.quantile(km[1], [0.025, 0.5, 0.975]).tolist(),
+            line=line, steps=steps, fresh=min(effective_draws(judge[:, k]) for k in range(0, len(beach), 6)), km_exact=np.quantile(km[0], [0.025, 0.5, 0.975]).tolist(), km_laplace=np.quantile(km[1], [0.025, 0.5, 0.975]).tolist(),
             mean_km=[float(k.mean()) for k in km], off=float(abs(chances[0] - chances[1]).max()), typical=float(abs(chances[0] - chances[1]).mean()), chance_exact=chances[0].round(4).tolist(), chance_laplace=chances[1].round(4).tolist(),
             mean_exact=judge.mean(0).round(3).tolist(), sd_exact=judge.std(0).round(3).tolist(), mean_laplace=out[f"{name}_beach_mean"][int(DAY) - 1].round(3).tolist(), sd_laplace=np.sqrt(out[f"{name}_beach_var"][int(DAY) - 1]).round(3).tolist(),
         )  # fmt: skip

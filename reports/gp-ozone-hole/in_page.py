@@ -1,6 +1,6 @@
 """Seconds and memory of the page's own code on the whole day. A measurement, run once.
 
-    cd ../pyrox && uv run python ../geobench/reports/gp-ozone-hole/in_page.py docs/gp/gp_lowrank.md kiss
+    cd ../pyrox && PYTHONPATH=../geobench/src uv run --with pyyaml python ../geobench/reports/gp-ozone-hole/in_page.py docs/gp/gp_lowrank.md kiss
 
 Needs an environment with pyrox-gp. It runs the code blocks of the page in their order, with the readings from
 `data/ozone.npz` in place of the download. The second argument is `nystrom` or `kiss` (the map, the error bars and the
@@ -17,9 +17,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-STOP, LIMIT = 1.07, 450.0  # DU (1 % of the spread of the readings), and seconds
+STOP, LIMIT = CONFIG["stop"], CONFIG["limit"]  # DU (1 % of the spread of the readings), and seconds
 
 
 def blocks(page):
@@ -60,7 +65,7 @@ if __name__ == "__main__":
     start = time.perf_counter()
     if what == "nystrom":
         exec(page["day"], space)
-        new = space["jnp"].asarray(np.random.default_rng(0).uniform(-3000, 3000, (3025, 2)))
+        new = space["jnp"].asarray(np.random.default_rng(CONFIG["seed"]).uniform(-3000, 3000, (3025, 2)))
         space["jax"].block_until_ready(space["predict"](new, space["L_B"], space["c"]))
     elif what == "kiss":
         # the 5,000 readings of the page's first KISS-GP block set up the grid

@@ -3,8 +3,9 @@
 import json
 
 import numpy as np
+from geobench.tutorials.kernels import matern
 from points import EARTH, HERE, by_angle, expanded, guess, in_batches, neighbours, readings, subtracted
-from oceans import great_circle, matern
+from oceans import great_circle
 
 
 if __name__ == "__main__":

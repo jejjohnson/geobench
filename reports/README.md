@@ -88,6 +88,26 @@ pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one repor
 pixi run data-pull --recursive reports                 # every report
 ```
 
+## What a report is made of
+
+| File | What it holds |
+|---|---|
+| `configs/reports/<report>.yaml` | The settings, a section for each script: sizes, seeds, starting points, places, grids |
+| `<script>.py` | Reads its section with `read_settings(__file__)`, then fits, hides or draws |
+| `dvc.yaml` | A stage for each step, with the scripts and the package modules it uses as `deps` and the sections as `params` |
+| `src/geobench/tutorials/` | What two reports or more need: the pages of the figures, kernels, flat maps, jobs side by side |
+
+```python
+from geobench.tutorials.settings import read_settings
+
+CONFIG = read_settings(__file__)   # the section `fit` of configs/reports/<report>.yaml, for fit.py
+LENGTHS = CONFIG["lengths"]        # a list comes back as a tuple
+```
+
+A new report starts from the layout of the last one: write its settings file, import from `geobench.tutorials` before writing a helper, and add a helper there, with a test, when a second report needs it. A stage that runs in an environment of its own begins with `env PYTHONPATH=../../src` and lists `pyyaml` in `needs.txt`.
+
+A text (a title, a label), an address and a constant of nature stay in the script. So do the stopping rules of an optimiser. The four `gp-*-toys` reports and `gp-fully-bayesian/` (but its `draw_spectral.py`) are older than this layout and keep their own.
+
 ## Figures
 
 Every figure comes in two light versions, drawn from the saved fits:
@@ -116,4 +136,4 @@ Values read back are good to 1 part in 4,096 of their range; for more, use the s
 
 The Spanish stations behind two of these reports have day and month swapped in some dates (January to June 2019 at 69 stations, and in 2016 at one); `gp-state-space-toys/check_dates.py` shows the fault. The raw record is kept as the archive published it, and geobench's reader puts the dates right (`rows_with_true_dates`). Two examples keep a wrong date on purpose, as a real outlier: the Student-t case of `gp-likelihood-toys/` and the `gap_*` cases of `gp-state-space-toys/`.
 
-After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. The scripts are kept as they were run, so ruff skips this directory.
+After a change to a tracked folder: `pixi run dvc add <folder>`, `pixi run data-push <folder>.dvc`, and commit the `.dvc` file. Ruff skips this directory: the scripts of a finished report keep the style they were written in.

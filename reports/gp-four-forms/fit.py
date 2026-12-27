@@ -12,13 +12,18 @@ import pandas as pd
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-LATITUDE = -57.477
+LATITUDE = CONFIG["latitude"]
 RING = 2 * np.pi * 6371.0 * np.cos(np.radians(LATITUDE))  # km, once round
-N = 508
-PAIR = ("j3n", "s6a-lr")
-SETTINGS = dict(sd=9.2, length=75.5, noise=2.16)  # cm, km, cm: the best Matérn-3/2, rounded
+N = CONFIG["n"]
+PAIR = CONFIG["pair"]
+SETTINGS = CONFIG["settings"]  # cm, km, cm: the best Matérn-3/2, rounded
 KERNELS = {
     "matern12": lambda d: np.exp(-d),
     "matern32": lambda d: (1 + 3**0.5 * d) * np.exp(-(3**0.5) * d),

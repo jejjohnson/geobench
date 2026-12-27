@@ -9,14 +9,20 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import KERNELS
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-ligurian-sea"))
-from model import CENTRE, KERNELS, START, YEAR  # noqa: E402
+from model import CENTRE, START, YEAR  # noqa: E402
 
 
-EVERY = 6  # the salinity of one cruise in six is known
-ZERO = np.zeros((2, 2))
+CONFIG = read_settings(__file__)
+
+
+EVERY = CONFIG["every"]  # the salinity of one cruise in six is known
+ZERO = np.zeros(CONFIG["zero"])
 
 
 def series(depth):
@@ -30,11 +36,11 @@ def series(depth):
 
 # Each model: names of its settings, where the search starts, and the matrices. Sizes and lengths are searched as logarithms.
 MODELS = {
-    "alone": (dict(ell=1, noise_T=0.4, noise_S=0.1, size_T=1, size_S=1), lambda ell, noise_T, noise_S, size_T, size_S: (np.diag([size_T**2, size_S**2]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
-    "one": (dict(ell=1, noise_T=0.4, noise_S=0.1, a_T=1.0, a_S=0.8), lambda ell, noise_T, noise_S, a_T, a_S: (np.outer([a_T, a_S], [a_T, a_S]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
-    "full": (dict(ell=1, noise_T=0.4, noise_S=0.1, a_T=1.0, a_S=0.8, a_2=0.3), lambda ell, noise_T, noise_S, a_T, a_S, a_2: (np.array([[a_T**2, a_T * a_S], [a_T * a_S, a_S**2 + a_2**2]]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
-    "cruise": (dict(ell=1, noise_T=0.15, noise_S=0.1, a_T=1.0, a_S=0.8, a_cT=0.3, a_cS=0.3), lambda ell, noise_T, noise_S, a_T, a_S, a_cT, a_cS: (np.outer([a_T, a_S], [a_T, a_S]), ell, ZERO, 1.0, np.outer([a_cT, a_cS], [a_cT, a_cS]) + np.diag([noise_T**2, noise_S**2]))),
-    "fine": (dict(ell=1, noise_T=0.4, noise_S=0.1, size=1, a_rho=0.9, rest=0.4, ell_rest=1), lambda ell, noise_T, noise_S, size, a_rho, rest, ell_rest: (size**2 * np.outer([1, a_rho], [1, a_rho]), ell, np.diag([0, rest**2]), ell_rest, noise_T**2 * np.outer([1, a_rho], [1, a_rho]) + np.diag([0, noise_S**2]))),
+    "alone": (CONFIG["models_starts"]["alone"], lambda ell, noise_T, noise_S, size_T, size_S: (np.diag([size_T**2, size_S**2]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
+    "one": (CONFIG["models_starts"]["one"], lambda ell, noise_T, noise_S, a_T, a_S: (np.outer([a_T, a_S], [a_T, a_S]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
+    "full": (CONFIG["models_starts"]["full"], lambda ell, noise_T, noise_S, a_T, a_S, a_2: (np.array([[a_T**2, a_T * a_S], [a_T * a_S, a_S**2 + a_2**2]]), ell, ZERO, 1.0, np.diag([noise_T**2, noise_S**2]))),
+    "cruise": (CONFIG["models_starts"]["cruise"], lambda ell, noise_T, noise_S, a_T, a_S, a_cT, a_cS: (np.outer([a_T, a_S], [a_T, a_S]), ell, ZERO, 1.0, np.outer([a_cT, a_cS], [a_cT, a_cS]) + np.diag([noise_T**2, noise_S**2]))),
+    "fine": (CONFIG["models_starts"]["fine"], lambda ell, noise_T, noise_S, size, a_rho, rest, ell_rest: (size**2 * np.outer([1, a_rho], [1, a_rho]), ell, np.diag([0, rest**2]), ell_rest, noise_T**2 * np.outer([1, a_rho], [1, a_rho]) + np.diag([0, noise_S**2]))),
 }
 
 

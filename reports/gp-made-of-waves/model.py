@@ -17,20 +17,24 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import blas, cho_factor, cho_solve, lapack, solve_triangular
 
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-EARTH = 6371.0  # km
 NAMES = ("size", "reach", "memory", "noise")  # hPa, km, h, hPa
-GUESS = dict(size=12.0, reach=1100.0, memory=15.0, noise=1.0)
-CENTRE = 95.5  # the middle of the week, h
-BLOCK = 4096
+GUESS = CONFIG["guess"]
+CENTRE = CONFIG["centre"]  # the middle of the week, h
+BLOCK = CONFIG["block"]
 
 
-def flat(lat, lon, lat_0=41.0, lon_0=-150.0):
-    """Places on the globe as km on a flat, equal-area map around (lat_0, lon_0): to the east and to the north."""
-    p, q, p_0 = np.radians(lat), np.radians(lon - lon_0), np.radians(lat_0)
-    k = EARTH * np.sqrt(2 / (1 + np.sin(p_0) * np.sin(p) + np.cos(p_0) * np.cos(p) * np.cos(q)))
-    return k * np.cos(p) * np.sin(q), k * (np.cos(p_0) * np.sin(p) - np.sin(p_0) * np.cos(p) * np.cos(q))
+def flat(lat, lon):
+    """Places on the globe as km on a flat, equal-area map around 41° N, 150° W: to the east and to the north."""
+    return np.moveaxis(equal_area_map(lat, lon, (41.0, -150.0)), -1, 0)
 
 
 def readings():
@@ -52,22 +56,17 @@ def matern(r):
     return (1 + np.sqrt(5) * r + 5 * r**2 / 3) * np.exp(-np.sqrt(5) * r)
 
 
-def squares(a, b):
-    """Squared distances between the rows of a and b."""
-    return np.maximum((a**2).sum(axis=1)[:, None] + (b**2).sum(axis=1) - 2 * a @ b.T, 0)
-
-
 def kernel(theta, a, b):
     scale = lengths(theta, a.shape[1])
-    return theta["size"] ** 2 * matern(np.sqrt(squares(a / scale, b / scale)))
+    return theta["size"] ** 2 * matern(np.sqrt(squared_distances(a / scale, b / scale)))
 
 
 def exact_score(theta, where, y):
     """The log marginal likelihood and its slopes in the logarithms of the settings, with the full table."""
     scale, D = lengths(theta, where.shape[1]), where.shape[1]
     x = where / scale
-    in_space = squares(x[:, :2], x[:, :2])
-    in_time = squares(x[:, 2:], x[:, 2:]) if D == 3 else np.zeros((1, 1))
+    in_space = squared_distances(x[:, :2], x[:, :2])
+    in_time = squared_distances(x[:, 2:], x[:, 2:]) if D == 3 else np.zeros((1, 1))
     r = np.sqrt(in_space + in_time)
     K = theta["size"] ** 2 * matern(r)
     # dk / d log ℓ = σ_f² (5 / 3) (1 + √5 r) exp(−√5 r) times the squared distance in that direction

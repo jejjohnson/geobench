@@ -1,0 +1,12 @@
+# The settings of reports/kern-two-sensors, a section for each script (geobench.tutorials.settings reads them).
+
+fit:
+  hidden: 15
+  splits: 10
+  stations: [3, 6, 12, 24, 60]  # where the nitrate was measured
+  noises: [0.0, 4.0, 8.0]  # added to the nitrate, µmol/kg
+  shown: 6  # stations with nitrate, in the figure with the profiles
+  seed: 0
+
+sensors:
+  nitrate: 2

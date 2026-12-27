@@ -1,0 +1,16 @@
+# The settings of reports/kern-error-bars, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  few: 60
+  seed: 3
+
+fit:
+  log2_lengths: [-2, 6]
+  log10_ridges: [-6, 4]
+  shown: 1000  # pixels for the map of the score, the same as in kern-two-dials
+  far: 50  # degrees: learn below, guess above
+  short: 2.0
+  bell: 8.0
+  both: 2.0
+  edges: [12, 69, 4]  # for list of range
+  shares: 20

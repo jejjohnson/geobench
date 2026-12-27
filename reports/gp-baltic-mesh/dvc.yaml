@@ -8,6 +8,10 @@ stages:
       - data/meshes.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-baltic-mesh.yaml:
+          - fit
+          - model
     outs:
       - fits/maps.npz
       - fits/settings.json
@@ -19,6 +23,11 @@ stages:
       - fit.py
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-baltic-mesh.yaml:
+          - fit
+          - hide
+          - model
     outs:
       - fits/hidden.csv
       - fits/hidden.json
@@ -30,6 +39,10 @@ stages:
       - data/meshes.npz
       - explain.py
       - model.py
+    params:
+      - ../../configs/reports/gp-baltic-mesh.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
       - fits/explain.npz
@@ -41,12 +54,16 @@ stages:
       - data/meshes.npz
       - model.py
       - times.py
+    params:
+      - ../../configs/reports/gp-baltic-mesh.yaml:
+          - model
+          - times
     outs:
       - fits/times.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -63,5 +80,11 @@ stages:
       - hide.py
       - mesh.js
       - model.py
+    params:
+      - ../../configs/reports/gp-baltic-mesh.yaml:
+          - draw
+          - fit
+          - hide
+          - model
     outs:
       - html

@@ -11,8 +11,13 @@ import json
 import numpy as np
 from model import HERE, WINDOWS, read
 
+from geobench.tutorials.settings import read_settings
 
-APART = 1.0  # days between the two passes, at most
+
+CONFIG = read_settings(__file__)
+
+
+APART = CONFIG["apart"]  # days between the two passes, at most
 
 
 def pairs(day):

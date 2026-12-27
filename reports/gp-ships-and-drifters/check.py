@@ -1,6 +1,6 @@
 """The three ways against an answer without any sampling: the posterior of the settings on a grid.
 
-    uv run --locked python check.py
+    PYTHONPATH=../../src uv run --locked python check.py
 """
 
 import json

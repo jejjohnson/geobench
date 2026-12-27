@@ -2,7 +2,7 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX.
 stages:
   settings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python settings.py
     deps:
       - data/buoys.npz
       - data/scatterometer.npz
@@ -10,10 +10,14 @@ stages:
       - model.py
       - needs.txt
       - settings.py
+    params:
+      - ../../configs/reports/gp-wind-burst.yaml:
+          - model
+          - settings
     outs:
       - fits/settings.json
   judge:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python judge.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python judge.py
     deps:
       - data/buoys.npz
       - data/scatterometer.npz
@@ -23,11 +27,16 @@ stages:
       - maps.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-wind-burst.yaml:
+          - judge
+          - maps
+          - model
     outs:
       - fits/judge.json
       - fits/judge.npz
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python maps.py
     deps:
       - data/buoys.npz
       - data/scatterometer.npz
@@ -36,11 +45,15 @@ stages:
       - maps.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-wind-burst.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
   rules:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python rules.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python rules.py
     deps:
       - data/buoys.npz
       - data/speeds.npz
@@ -48,12 +61,16 @@ stages:
       - model.py
       - needs.txt
       - rules.py
+    params:
+      - ../../configs/reports/gp-wind-burst.yaml:
+          - model
+          - rules
     outs:
       - fits/rules.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -68,5 +85,8 @@ stages:
       - fits/maps.npz
       - fits/rules.json
       - sites.js
+    params:
+      - ../../configs/reports/gp-wind-burst.yaml:
+          - draw
     outs:
       - html

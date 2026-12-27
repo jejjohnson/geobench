@@ -16,9 +16,14 @@ from scipy.linalg import cho_solve, cholesky
 from scipy.linalg.lapack import dpotri
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, PART, YEARS = 4, 11, (2006, 2011, 2016, 2021)
-LIMITS = np.log([(2, 100), (100, 5000), (2, 100), (50, 3000), (1, 365), (1, 50), (5, 500), (0.02, 30), (0.5, 20)])
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, PART, YEARS = CONFIG["draws"], CONFIG["part"], CONFIG["years"]
+LIMITS = np.log(CONFIG["limits"])
 
 
 def score(where, y, logs):

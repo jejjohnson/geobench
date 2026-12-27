@@ -7,6 +7,10 @@ stages:
       - data/heights.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-space-time.yaml:
+          - fit
+          - model
     outs:
       - fits/cost.json
       - fits/maps.npz
@@ -19,6 +23,10 @@ stages:
       - data/heights.csv
       - model.py
       - trials.py
+    params:
+      - ../../configs/reports/gp-space-time.yaml:
+          - model
+          - trials
     outs:
       - fits/hidden.csv
       - fits/hidden_passes.csv
@@ -29,6 +37,10 @@ stages:
       - drift.py
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-space-time.yaml:
+          - drift
+          - model
     outs:
       - fits/drift.csv
   count:
@@ -38,12 +50,15 @@ stages:
       - data/heights.csv
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-space-time.yaml:
+          - model
     outs:
       - fits/entries.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - data/heights.csv
@@ -54,5 +69,9 @@ stages:
       - fits/settings.json
       - model.py
       - spacetime.js
+    params:
+      - ../../configs/reports/gp-space-time.yaml:
+          - draw
+          - model
     outs:
       - html

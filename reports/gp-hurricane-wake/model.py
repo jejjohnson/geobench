@@ -19,19 +19,24 @@ import optax
 import pyrox_gp as px
 from jax.scipy.linalg import solve_triangular
 
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
-EARTH = 6371.0
-MIDDLE = (24.0, -63.0)  # the middle of the flat map, degrees north and east
-HOURS = 7  # looks per night
-NIGHTS = 25
-SIDE = 40.0  # km: pixels of one night in the same square count as one reading (`shared.py` measures it)
-MIDNIGHT = 0.27  # the middle of the seven looks, in days after 0 UTC
-BATCH, PLACES, STEPS = 1000, 1000, 600
-BUOYS = ("41043", "41044", "41046", "41047", "41048", "41049")
+SEED = CONFIG["seed"]
+MIDDLE = CONFIG["middle"]  # the middle of the flat map, degrees north and east
+HOURS = CONFIG["hours"]  # looks per night
+NIGHTS = CONFIG["nights"]
+SIDE = CONFIG["side"]  # km: pixels of one night in the same square count as one reading (`shared.py` measures it)
+MIDNIGHT = CONFIG["midnight"]  # the middle of the seven looks, in days after 0 UTC
+BATCH, PLACES, STEPS = CONFIG["batch"], CONFIG["places"], CONFIG["steps"]
+BUOYS = CONFIG["buoys"]
 
 
 class Settings(NamedTuple):
@@ -41,15 +46,12 @@ class Settings(NamedTuple):
     noise: float  # °C
 
 
-GUESS = Settings(1.0, 500.0, 9.0, 0.25)
+GUESS = Settings(*CONFIG["guess"])
 
 
 def flat(lat, lon):
     """Degrees to km east and north of `MIDDLE`, on a flat map that keeps every area."""
-    lat, east = np.radians(lat), np.radians(lon - MIDDLE[1])
-    a = np.radians(MIDDLE[0])
-    k = EARTH * np.sqrt(2 / (1 + np.sin(a) * np.sin(lat) + np.cos(a) * np.cos(lat) * np.cos(east)))
-    return np.stack([k * np.cos(lat) * np.sin(east), k * (np.cos(a) * np.sin(lat) - np.sin(a) * np.cos(lat) * np.cos(east))], -1)
+    return equal_area_map(lat, lon, MIDDLE)
 
 
 def celsius(code):
@@ -190,8 +192,8 @@ def in_blocks(function, new, block=20_000):
 
 # ---- training
 
-MOVE = jnp.array([300.0, 300.0, 6.0])  # km, km, days: a step of Adam for a place, in these units
-MOVERS = optax.adam(0.02)
+MOVE = jnp.array(CONFIG["move"])  # km, km, days: a step of Adam for a place, in these units
+MOVERS = optax.adam(CONFIG["mover_rate"])
 
 
 @partial(jax.jit, static_argnames="total")
@@ -233,7 +235,7 @@ def settle(sea, level, theta, places, rng, *, grouped, steps, batch=BATCH):
 def first_places(sea, count, rng, theta, grouped=True):
     """`count` of 15,000 random readings, each the one that the others say the least about."""
     x, _ = sea.batch(rng, 15_000, grouped)
-    return px.init_inducing(jnp.asarray(x), count, kernel=kernel(theta), method="greedy", key=jax.random.key(0))
+    return px.init_inducing(jnp.asarray(x), count, kernel=kernel(theta), method="greedy", key=jax.random.key(CONFIG["seed_first_places"]))
 
 
 def guess():

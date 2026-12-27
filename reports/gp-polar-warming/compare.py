@@ -13,15 +13,21 @@ import sys
 from math import log, pi
 
 import numpy as np
-from model import EARTH, HERE, NORTH, Cap, Waves, apart, day_of, exact, grid, harmonics, in_time, kernel, on_sphere, readings, roots, save
+from model import EARTH, HERE, NORTH, Cap, Waves, apart, day_of, exact, grid, harmonics, in_time, kernel, readings, roots, save
 from scipy.cluster.vq import kmeans2
 from scipy.linalg import solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.settings import read_settings
 
-DAY = 15  # 5 January
-DEGREES = (3, 5, 7, 9, 12, 15, 18, 21, 24)
-SHOWN = (2, 4, 6, 8, 10, 12, 16, 20, 24)
+
+CONFIG = read_settings(__file__)
+
+
+DAY = CONFIG["day"]  # 5 January
+DEGREES = CONFIG["degrees"]
+SHOWN = CONFIG["shown"]
 FLAT = ("size", "reach", "noise")
 
 
@@ -50,7 +56,7 @@ def spiral(M):
     """Places spread evenly over the sphere (Fibonacci)."""
     i = np.arange(M) + 0.5
     z = 1 - 2 * i / M
-    return on_sphere(np.degrees(np.arcsin(z)), np.degrees(pi * (1 + 5**0.5) * i))
+    return on_globe(np.degrees(np.arcsin(z)), np.degrees(pi * (1 + 5**0.5) * i))
 
 
 def greedy(theta, p, M):
@@ -67,7 +73,7 @@ def greedy(theta, p, M):
 
 def clusters(p, M):
     """The middles of M clusters of readings (k-means)."""
-    middles = kmeans2(p, M, iter=15, minit="++", seed=0)[0]
+    middles = kmeans2(p, M, iter=15, minit="++", seed=CONFIG["seed"])[0]
     return middles / np.linalg.norm(middles, axis=1)[:, None]
 
 
@@ -78,7 +84,7 @@ def one_day(p, y):
     chosen, top = best(lambda x: exact(make(x), p, zero, y), [9.7, 0.48, 1.9])
     theta = make(chosen)
     print("exact", chosen, top, flush=True)
-    rng, gaps, fitted = np.random.default_rng(0), [], []
+    rng, gaps, fitted = np.random.default_rng(CONFIG["seed_one_day"]), [], []
     for L in DEGREES:
         M = (L + 1) ** 2
         rows = dict(harmonics=(features(theta, L), 1.0))
@@ -178,6 +184,6 @@ if __name__ == "__main__":
     elif sys.argv[1] == "north":
         out = one_region(places[today & north], kelvin[today & north] - kelvin[today & north].mean())
     else:
-        near = apart(places, on_sphere(np.array([80.0]), np.array([90.0])))[:, 0] < 500 / EARTH
+        near = apart(places, on_globe(np.array([80.0]), np.array([90.0])))[:, 0] < 500 / EARTH
         out = one_line(days[near], kelvin[near] - kelvin[near].mean()) | dict(middle=float(kelvin[near].mean()))
     save(f"compare_{sys.argv[1]}", out)

@@ -3,16 +3,21 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/line.npz
       - fit.py
       - waves.py
+    params:
+      - ../../configs/reports/kern-cold-waves.yaml:
+          - fit
+          - waves
     outs:
       - fits/difference.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -27,5 +32,8 @@ stages:
       - draw.py
       - fits/difference.json
       - waves.py
+    params:
+      - ../../configs/reports/kern-cold-waves.yaml:
+          - waves
     outs:
       - html

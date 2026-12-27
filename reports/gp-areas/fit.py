@@ -14,10 +14,15 @@ import numpy as np
 import pandas as pd
 from model import HERE, SDS, SHARES, counts, fit, map_of_seas, truth
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 MODELS = {"divide": None, "none": np.zeros(1), "map": np.ones(1), "both": SHARES}  # the values of φ that each may use
-APART = 10  # days between two readings of the thinned record
-GROUPS = {"no buoy": (0, 0), "1 to 30 days": (1, 30), "more than 30 days": (31, 366)}
+APART = CONFIG["apart"]  # days between two readings of the thinned record
+GROUPS = CONFIG["groups"]
 
 
 def divide(n, y):

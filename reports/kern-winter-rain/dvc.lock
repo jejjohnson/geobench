@@ -3,18 +3,33 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/winters.npz
       hash: md5
       md5: d9fc57846628a9e6c0bc71a4a8711d37
       size: 2775006
     - path: fit.py
       hash: md5
-      md5: ea51ec24601989fbf0bacc045abeddf9
-      size: 3938
+      md5: 3adfce149fc919b220e0ac29d06977a1
+      size: 4101
     - path: model.py
       hash: md5
-      md5: ec967d617acb8c93aba703a7884cb689
-      size: 2562
+      md5: 824e1d15885298dda788e7dfde918e5c
+      size: 2597
+    params:
+      ../../configs/reports/kern-winter-rain.yaml:
+        fit:
+          first: 1990
+          shuffles: 1000
+          seed: 0
+        model:
+          ridges:
+          - -2
+          - 2
+          - 41
     outs:
     - path: fits/maps.npz
       hash: md5
@@ -29,16 +44,43 @@ stages:
     deps:
     - path: clock.py
       hash: md5
-      md5: dd62ed38dc7692afe773395baac601d8
-      size: 1608
+      md5: 4afe609871e33ebd78a04314dcefb643
+      size: 1657
     - path: data/winters.npz
       hash: md5
       md5: d9fc57846628a9e6c0bc71a4a8711d37
       size: 2775006
     - path: model.py
       hash: md5
-      md5: ec967d617acb8c93aba703a7884cb689
-      size: 2562
+      md5: 824e1d15885298dda788e7dfde918e5c
+      size: 2597
+    params:
+      ../../configs/reports/kern-winter-rain.yaml:
+        clock:
+          cells:
+          - 3
+          - 10
+          - 30
+          - 76
+          - 200
+          - 600
+          - 2000
+          - 5000
+          - 10988
+          rows:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          - 3000
+          - 10000
+          seed: 0
+        model:
+          ridges:
+          - -2
+          - 2
+          - 41
     outs:
     - path: fits/clock.json
       hash: md5
@@ -47,14 +89,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -89,8 +131,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-world-map/world.js
       hash: md5
       md5: ca6f8b0682d7eb3a03baaa0067b264df
@@ -101,8 +143,8 @@ stages:
       size: 2775006
     - path: draw.py
       hash: md5
-      md5: 2e48c517829a9a1daad1a02418b3dbba
-      size: 2594
+      md5: 6124056015f01c9c4c7720acbbbd8f1a
+      size: 2694
     - path: fits/clock.json
       hash: md5
       md5: 7d6dabfbab5c723fb2d0dba299282571
@@ -117,12 +159,21 @@ stages:
       size: 28349
     - path: model.py
       hash: md5
-      md5: ec967d617acb8c93aba703a7884cb689
-      size: 2562
+      md5: 824e1d15885298dda788e7dfde918e5c
+      size: 2597
     - path: spaces.js
       hash: md5
       md5: 931f727bb29285dd72cc004c02ec3470
       size: 13554
+    params:
+      ../../configs/reports/kern-winter-rain.yaml:
+        draw:
+          step: 0.05
+        model:
+          ridges:
+          - -2
+          - 2
+          - 41
     outs:
     - path: html
       hash: md5

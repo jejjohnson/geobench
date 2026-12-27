@@ -1,19 +1,23 @@
 """A world map of the sea surface temperature, seen at 300 places, and kernels over distances on the globe. Distances are in 1,000 km."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.globe import on_globe as to_points
+from geobench.tutorials.kernels import KERNELS
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
-sys.path.insert(1, str(HERE.parent / "kern-ligurian-sea"))
-from model import KERNELS  # noqa: E402
 
 
-RADIUS = 6.371  # of the Earth, 1,000 km
-PLACES = 300  # that we see
-LEARN, TEST = tuple(range(2001, 2011)), tuple(range(2011, 2021))
+CONFIG = read_settings(__file__)
+
+
+RADIUS = CONFIG["radius"]  # of the Earth, 1,000 km
+PLACES = CONFIG["places"]  # that we see
+LEARN, TEST = tuple(range(*CONFIG["learn"])), tuple(range(*CONFIG["test"]))
 
 
 def december(year):
@@ -37,8 +41,7 @@ def draw_places(places, year, n=PLACES):
 
 def on_globe(places):
     """The point in space, from latitude and longitude."""
-    lat, lon = np.deg2rad(places).T
-    return RADIUS * np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]
+    return to_points(*places.T, RADIUS)
 
 
 def chord(a, b):

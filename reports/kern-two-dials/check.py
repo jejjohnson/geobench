@@ -1,7 +1,10 @@
 """The formulas against slow versions of themselves. `python check.py`"""
 
 import numpy as np
-from ridge import bell, both, guess, left_days, line, on_itself, rbf, rms
+from ridge import bell, both, guess, left_days, line, on_itself
+
+from geobench.tutorials.kernels import rbf
+from geobench.tutorials.runs import rms
 
 
 if __name__ == "__main__":

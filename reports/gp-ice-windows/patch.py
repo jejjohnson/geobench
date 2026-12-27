@@ -10,11 +10,17 @@ import numpy as np
 from model import HERE, WIDTH, away, covariance, fade, fit, ice, posterior, published, write
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-CORNER, SIDE, PIXELS = np.array([-900.0, 500.0]), 600.0, 60  # km
-START = (8, 150, 6, 9)  # cm, km, days, cm
-SOME, TIMES = 1500, 3  # readings of a fit, and fits to average
-BORROWED, NEAREST = (0, 25, 50, 100, 150), (10, 30, 100, 300)
+
+CONFIG = read_settings(__file__)
+
+
+CORNER, SIDE, PIXELS = np.array(CONFIG["corner"]), CONFIG["side"], CONFIG["pixels"]  # km
+START = CONFIG["start"]  # cm, km, days, cm
+SOME, TIMES = CONFIG["some"], CONFIG["times"]  # readings of a fit, and fits to average
+BORROWED, NEAREST = (0, 25, 50, 100, 150), CONFIG["nearest"]
 
 
 def patch():
@@ -28,14 +34,10 @@ def patch():
     return X, y, np.stack([east.ravel(), north.ravel(), 0 * east.ravel(), 0 * east.ravel() - 1], axis=1)
 
 
-def typical(v):
-    return np.sqrt(np.mean(np.square(v)))
-
-
 def border_step(field):
     """The typical step between the two pixels on both sides of a border."""
     field, cuts = field.reshape(PIXELS, PIXELS), np.arange(1, 3) * PIXELS // 3
-    return typical(np.concatenate([(field[:, cuts] - field[:, cuts - 1]).ravel(), (field[cuts] - field[cuts - 1]).ravel()]))
+    return rms(np.concatenate([(field[:, cuts] - field[:, cuts - 1]).ravel(), (field[cuts] - field[cuts - 1]).ravel()]))
 
 
 def nearest(theta, X, y, places, count):
@@ -75,13 +77,13 @@ if __name__ == "__main__":
     X, y, places = patch()
     level = y.mean()
     y = y - level
-    draw = np.random.default_rng(1)
+    draw = np.random.default_rng(CONFIG["seed"])
     fits = [fit(X[some], y[some], START) for some in (draw.choice(len(y), SOME, replace=False) for _ in range(TIMES))]
     theta = np.round(np.exp(np.log(fits).mean(axis=0)), 1)
     clock = time.perf_counter()
     exact, variance, L = posterior(theta, X, y, places)
     seconds, whole = time.perf_counter() - clock, 2 * np.log(np.diag(L)).sum()
-    out = dict(readings=len(y), level=level, spread=y.std(), settings=theta, exact=dict(seconds=seconds, bar=typical(np.sqrt(variance)), step=border_step(exact)))
+    out = dict(readings=len(y), level=level, spread=y.std(), settings=theta, exact=dict(seconds=seconds, bar=rms(np.sqrt(variance)), step=border_step(exact)))
     maps = dict(exact=exact)
 
     centres = np.array([(a, b) for b in (100, 300, 500) for a in (100, 300, 500)], float)
@@ -99,17 +101,17 @@ if __name__ == "__main__":
         cut, faded = means[home, every], (weights * means).sum(axis=0)
         faded_variance = (weights * (variances + (means - faded) ** 2)).sum(axis=0)
         maps |= {f"cut{h}": cut, f"fade{h}": faded}
-        out["windows"][h] = dict(readings=np.mean([len(m) for m in members]), seconds=took, cut=typical(cut - exact), fade=typical(faded - exact), step=border_step(cut),
-                                 cut_bar=typical(np.sqrt(variances[home, every])), fade_bar=typical(np.sqrt(faded_variance)))  # fmt: skip
+        out["windows"][h] = dict(readings=np.mean([len(m) for m in members]), seconds=took, cut=rms(cut - exact), fade=rms(faded - exact), step=border_step(cut),
+                                 cut_bar=rms(np.sqrt(variances[home, every])), fade_bar=rms(np.sqrt(faded_variance)))  # fmt: skip
         if h == 0:
             blocks = sum(2 * np.log(np.diag(a[2])).sum() for a in answers)
             out["divergence"] = 0.5 * (blocks - whole)
             found = [*combined(theta[0] ** 2, means, variances), ("nested", *nested(theta, X, y, places, members))]
-            out["experts"] = {name: dict(off=typical(mean - exact), bar=typical(np.sqrt(v))) for name, mean, v in found}
+            out["experts"] = {name: dict(off=rms(mean - exact), bar=rms(np.sqrt(v))) for name, mean, v in found}
     out["nearest"] = {}
     for count in NEAREST:
         maps[f"near{count}"] = nearest(theta, X, y, places, count)
-        out["nearest"][count] = typical(maps[f"near{count}"] - exact)
+        out["nearest"][count] = rms(maps[f"near{count}"] - exact)
 
     # the mean over the patch, from every third pixel in both directions
     few = places.reshape(PIXELS, PIXELS, 4)[1::3, 1::3].reshape(-1, 4)

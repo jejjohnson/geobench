@@ -4,21 +4,28 @@ import json
 import time
 
 import numpy as np
-from bars import HERE, bell, both, drawn, evidences, line, pixels, process, rms, scaled, some
+from bars import HERE, bell, both, drawn, evidences, line, pixels, process, some
+
+from geobench.tutorials.kernels import standardise
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-LENGTHS = tuple(2.0**k for k in range(-2, 6))
-RIDGES = tuple(10.0**k for k in range(-6, 4))
-SHOWN = 1000  # pixels for the map of the score, the same as in kern-two-dials
-FAR = 50  # degrees: learn below, guess above
-KINDS = {"line": line, "short": bell(2.0), "bell": bell(8.0), "both": both(2.0)}
-EDGES = list(range(12, 69, 4))
-SHARES = [k / 20 for k in range(1, 21)]
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = tuple(2.0**k for k in range(*CONFIG["log2_lengths"]))
+RIDGES = tuple(10.0**k for k in range(*CONFIG["log10_ridges"]))
+SHOWN = CONFIG["shown"]  # pixels for the map of the score, the same as in kern-two-dials
+FAR = CONFIG["far"]  # degrees: learn below, guess above
+KINDS = {"line": line, "short": bell(CONFIG["short"]), "bell": bell(CONFIG["bell"]), "both": both(CONFIG["both"])}
+EDGES = list(range(*CONFIG["edges"]))
+SHARES = [k / CONFIG["shares"] for k in range(1, CONFIG["shares"] + 1)]
 
 
 def learn(d, old, new, options):
     """The guess for `new` from `old`, with the kernel and the ridge of `options` (name: kernel) that have the most evidence on `old`."""
-    A, B = scaled(d["X"][old], d["X"][new])
+    A, B = standardise(d["X"][old], d["X"][new])
     mean = d["y"][old].mean()
     z = d["y"][old] - mean
     table = np.array([evidences(k(A, A), z, RIDGES)[:, 0] for k in options.values()])
@@ -42,7 +49,7 @@ if __name__ == "__main__":
     d = pixels()
     y, known = d["y"], drawn(d, SHOWN)
     small = some(d, SHOWN)
-    Z = scaled(small["X"], small["X"])[0]
+    Z = standardise(small["X"], small["X"])[0]
     z = small["y"] - small["y"].mean()
 
     # the score of every setting
@@ -79,7 +86,7 @@ if __name__ == "__main__":
         order = np.flatnonzero(~inside)[np.argsort(g["unknown"][~inside], kind="stable")]
         # two rivals that need no process: drop what we see most slanted, or what is farthest from the mean of the known rows
         slanted = np.flatnonzero(~inside)[np.argsort(d["slant"][~inside], kind="stable")]
-        distant = np.flatnonzero(~inside)[np.argsort((scaled(d["X"][inside], d["X"][~inside])[1] ** 2).sum(1), kind="stable")]
+        distant = np.flatnonzero(~inside)[np.argsort((standardise(d["X"][inside], d["X"][~inside])[1] ** 2).sum(1), kind="stable")]
         said["edge"][name] = judge(off[~inside], g["unknown"][~inside], g["noise"]) | dict(ridge=g["ridge"], bins=by_slant(d, every, off, g["unknown"], g["noise"]), **{k: [rms(off[o[: round(s * len(o))]]) for s in SHARES] for k, o in (("keep", order), ("slanted", slanted), ("distant", distant))})
     (HERE / "fits/bars.json").write_text(json.dumps(said) + "\n")
     print(np.round(score[..., 0]), said["best"], said["kinds"], said["days"]["settings"], said["days"]["all"], said["small_line"], sep="\n")

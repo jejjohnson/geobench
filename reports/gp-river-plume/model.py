@@ -21,19 +21,24 @@ import numpy as np
 import scipy.optimize as so
 from jax.scipy.linalg import solve_triangular
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
-WEST, SOUTH, MIDDLE = -60.0, 2.0, 9.5  # degrees: the corner of the box, and the latitude where its width is right
+SEED = CONFIG["seed"]
+WEST, SOUTH, MIDDLE = CONFIG["west"], CONFIG["south"], CONFIG["middle"]  # degrees: the corner of the box, and the latitude where its width is right
 DEGREE = 111.2  # km
-DAYS = 9  # length of a window
-EVERY = 3  # every third cell in both directions: 75 km, so that the readings hardly share an error
-WINDOWS = tuple(dt.date(2024, m, d) for m, d in ((1, 20), (3, 5), (4, 20), (6, 5), (7, 15), (9, 2), (10, 15), (11, 30)))
+DAYS = CONFIG["days"]  # length of a window
+EVERY = CONFIG["every"]  # every third cell in both directions: 75 km, so that the readings hardly share an error
+WINDOWS = tuple(dt.date(2024, m, d) for m, d in CONFIG["windows"])
 MAIN = WINDOWS.index(dt.date(2024, 9, 2))  # the window of the page
 WAYS = ("vfe", "tight", "power", "fitc")
-GUESS = np.log([1.5, 200.0, 200.0, 4.0, 0.65])  # psu, km east, km north, days, psu
+GUESS = np.log(CONFIG["guess"])  # psu, km east, km north, days, psu
 
 
 class Readings(NamedTuple):

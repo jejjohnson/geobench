@@ -11,9 +11,13 @@ import numpy as np
 import pandas as pd
 
 from geobench.core.timing import best_seconds
+from geobench.tutorials.settings import read_settings
 
 
-REPEATS = 5
+CONFIG = read_settings(__file__)
+
+
+REPEATS = CONFIG["repeats"]
 
 
 def one(name, places, salt):

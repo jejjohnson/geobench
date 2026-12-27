@@ -1,6 +1,6 @@
 """How `data/` was made: oxygen from water bottles in the tropical Pacific, the depth of the sea, and the coasts.
 
-    uv run --no-project --with pandas,requests,shapely python reports/gp-ocean-oxygen/fetch_bottles.py
+    PYTHONPATH=src uv run --no-project --with pandas,requests,shapely,pyyaml python reports/gp-ocean-oxygen/fetch_bottles.py
 
 The bottles are GLODAPv2.2023, Pacific file (366 MB, public, no login; Lauvset et al., 2024, doi:10.5194/essd-16-2047-2024).
 The depths are ETOPO at half a degree, from NOAA's CoastWatch, and the coasts Natural Earth's at 1:50 million.
@@ -17,11 +17,16 @@ import requests
 from shapely.affinity import translate
 from shapely.geometry import box, shape
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 GLODAP = "https://www.ncei.noaa.gov/data/oceans/ncei/ocads/data/0283442/GLODAPv2.2023_Pacific_Ocean.csv"
 ETOPO = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csvp?altitude%5B(-29.75):30:(29.75)%5D%5B({}):30:({})%5D"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
-WEST, EAST, SOUTH, NORTH, DEEP = 150, 290, -30, 30, 1500
+WEST, EAST, SOUTH, NORTH, DEEP = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"], CONFIG["deep"]
 
 
 def bottles(source):

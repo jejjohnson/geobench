@@ -15,16 +15,21 @@ import jax.numpy as jnp
 import kernellib as kl
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).resolve().parent
-NEIGHBOURS = 30
-LOW = 20.0  # µmol/kg: "almost no oxygen"
-EVERY = 10  # every tenth cruise is hidden from the fit
-LEVELS = np.array([0, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1250, 1500.0])
+NEIGHBOURS = CONFIG["neighbours"]
+LOW = CONFIG["low"]  # µmol/kg: "almost no oxygen"
+EVERY = CONFIG["every"]  # every tenth cruise is hidden from the fit
+LEVELS = np.array(CONFIG["levels"])
 FITTED = ("east", "north", "down", "noise")  # the size is the scatter of the bottles, see fit.py
-GUESS = dict(east=4000.0, north=1000.0, down=250.0, noise=15.0)
+GUESS = CONFIG["guess"]
 
 
 class Bottles(NamedTuple):

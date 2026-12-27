@@ -9,14 +9,17 @@ are the introduction's (`../gp-four-forms/`).
 
 import base64
 import json
-import re
 
 import numpy as np
 from model import HERE
 
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("range", "spaced", "choose")  # of many.js
+BORROWED = {
+    KUROSHIO / "many.js": ("range", "spaced", "choose"),
+}
 FIGURES = {
     "data": "The dust cloud of 22 June 2020, and the strip between two passes",
     "cut": "One line through the cloud: neighbours, inducing places, or both",
@@ -57,26 +60,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, then this report's figures."""
-    intro, kuroshio = ((folder / name).read_text(encoding="utf-8") for folder, name in ((INTRO, "start.js"), (KUROSHIO, "many.js")))
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", kuroshio, re.M)[0] for name in BORROWED)
-    top = "// The figures of 'gp_fullscale.md': written by geobench's reports/gp-dust-gaps/draw.py.\n"
-    mine = (HERE / "dust.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "fullscale.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({path.name: path.stat().st_size for path in sorted(folder.iterdir())})
+    module = with_data(figure_module(INTRO / "start.js", "gp_fullscale.md", [HERE / "dust.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "fullscale", module, FIGURES, INTRO / "start.css"))

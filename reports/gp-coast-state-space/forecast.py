@@ -10,12 +10,16 @@ import numpy as np
 import pandas as pd
 
 import model
+from geobench.tutorials.settings import read_settings
 
 
-LEAD = 12
-NORTH = slice(6, 12)  # the six northern gauges, Arena Cove to Neah Bay
-BLOCK = 30  # days that are drawn together for the error bar of a difference
-WARM_UP = "2018-01-01"  # the filter starts here when a gauge is hidden
+CONFIG = read_settings(__file__)
+
+
+LEAD = CONFIG["lead"]
+NORTH = slice(*CONFIG["north"])  # the six northern gauges, Arena Cove to Neah Bay
+BLOCK = CONFIG["block"]  # days that are drawn together for the error bar of a difference
+WARM_UP = CONFIG["warm_up"]  # the filter starts here when a gauge is hidden
 
 
 def forecasts(way, y, days, settings):
@@ -99,7 +103,7 @@ if __name__ == "__main__":
         for way, (_, bar) in said.items() for j in range(LEAD)
     ]  # fmt: skip
     pd.DataFrame(rows).round(4).to_csv(model.HERE / "fits/forecast.csv", index=False)
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(CONFIG["seed"])
     against = {f"{other}_{j}": difference(error["north"][j - 1][:, NORTH], error[other][j - 1][:, NORTH], rng) for other in ("stand", "alone") for j in (1, 3, 7)}
     by_gauge = {way: [rmse(e[2][:, g]) for g in range(e.shape[2])] for way, e in error.items()}
     zero = rmse(came[2][:, NORTH])

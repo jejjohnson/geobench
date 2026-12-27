@@ -4,9 +4,14 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-RIDGES = np.logspace(-2, 2, 41)  # what we add to the diagonal, °C²
+RIDGES = np.logspace(*CONFIG["ridges"])  # what we add to the diagonal, °C²
 
 
 def winters():
@@ -61,7 +66,3 @@ def nino(X, cells, share):
     """How warm the middle of the Pacific is (5° S to 5° N, 170° to 120° W), °C."""
     box = (abs(cells[:, 0]) <= 5) & (cells[:, 1] >= 190) & (cells[:, 1] <= 240)
     return X[:, box] @ np.sqrt(share[box]) / share[box].sum()
-
-
-def rms(v):
-    return float(np.sqrt(np.mean(np.square(v))))

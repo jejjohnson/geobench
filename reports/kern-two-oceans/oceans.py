@@ -7,13 +7,19 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 EARTH = 6371.0  # km
-STEPS = [(0, 1), (1, 0), (1, 1), (1, -1), (1, 2), (2, 1), (1, -2), (2, -1), (1, 3), (3, 1), (2, 3), (3, 2), (1, -3), (3, -1), (2, -3), (3, -2)]
-FAR = 1e5  # km: what stands for "no way by sea"
-LENGTHS = np.geomspace(100, 4000, 18)  # km
-NOISES = (0.03, 0.1, 0.3)  # in units of the size of the kernel
+STEPS = list(CONFIG["steps"])
+FAR = CONFIG["far"]  # km: what stands for "no way by sea"
+LENGTHS = np.geomspace(*CONFIG["lengths"])  # km
+NOISES = CONFIG["noises"]  # in units of the size of the kernel
 
 
 def great_circle(a, b):
@@ -85,11 +91,6 @@ def distances(readings):
     return dict(round=round_, apart=np.where(ocean[:, None] == ocean[readings][None], round_, FAR), sea=by_sea(readings))
 
 
-def matern(d, length):
-    a = np.sqrt(3) * d / length
-    return (1 + a) * np.exp(-a)
-
-
 def fit(d, readings, sea):
     """One length and one noise for all years, with the best leave-one-out error, and the guess for every map (years x places)."""
     y = sea[:, readings]
@@ -106,7 +107,3 @@ def fit(d, readings, sea):
                 best = left_out, length, noise, weights
     _, length, noise, weights = best
     return middle + size * (weights @ matern(d, length).T), float(length), noise
-
-
-def rms(v):
-    return float(np.sqrt(np.mean(np.square(v))))

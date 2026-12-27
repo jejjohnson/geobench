@@ -4,11 +4,15 @@ import json
 
 import numpy as np
 from globe import HERE, LEARN, RADIUS, TEST, WAYS, area, arc, chord, december, draw_places, of_distance, on_globe, spectrum
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 CASES = [("arc", "rbf"), ("chord", "rbf"), ("arc", "matern32"), ("chord", "matern32"), ("arc", "matern12")]
-LENGTHS = [1, 2, 3, 4, 5, 6, 8]  # 1,000 km
-NOISE = [1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.03, 0.1, 0.3]  # variance, for a kernel of size one
+LENGTHS = list(CONFIG["lengths"])  # 1,000 km
+NOISE = list(CONFIG["noise"])  # variance, for a kernel of size one
 
 
 def rule(places, all_):

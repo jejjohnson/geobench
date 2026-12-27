@@ -12,8 +12,13 @@ from time import perf_counter
 import numpy as np
 from model import HERE, dual, primal, winters
 
+from geobench.tutorials.settings import read_settings
 
-CELLS, ROWS, COLUMNS = (3, 10, 30, 76, 200, 600, 2000, 5000, 10_988), (10, 30, 100, 300, 1000, 3000, 10_000), 6
+
+CONFIG = read_settings(__file__)
+
+
+CELLS, ROWS, COLUMNS = CONFIG["cells"], CONFIG["rows"], 6
 
 
 def seconds(run):
@@ -34,7 +39,7 @@ def both(X, y):
 
 if __name__ == "__main__":
     X, rain, *_ = winters()
-    past, rng = np.isfinite(rain), np.random.default_rng(0)
+    past, rng = np.isfinite(rain), np.random.default_rng(CONFIG["seed"])
     X, y = X[past][:, rng.permutation(X.shape[1])], rain[past]
     wide = [both(X[:, :d], y) for d in CELLS]
     tall = [both(rng.normal(size=(n, COLUMNS)), rng.normal(size=n)) for n in ROWS]

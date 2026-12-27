@@ -10,6 +10,9 @@ never enters. Written to `fits/twin.csv`.
 
 import os
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 
@@ -19,11 +22,14 @@ from itertools import product
 import numpy as np
 import pandas as pd
 from fit import SHOWN, measured_errors
-from model import BEAM, HERE, NEAR_PIXEL, Day, Sea, apart, matern32, tables
+from model import BEAM, HERE, NEAR_PIXEL, Day, Sea, apart, tables
 
 
-SIZE, WIDTHS, MEAN = 2.0, (40.0, 80.0), 3.0
-SEEDS, PLACES, WAVES = range(6), 1200, 20_000
+CONFIG = read_settings(__file__)
+
+
+SIZE, WIDTHS, MEAN = CONFIG["size"], CONFIG["widths"], CONFIG["mean"]
+SEEDS, PLACES, WAVES = range(CONFIG["seeds"]), CONFIG["places"], CONFIG["waves"]
 
 
 def draw_sea(rng, wide, points, pixels):
@@ -48,7 +54,7 @@ def one(job):
     sea, pixels = draw_sea(rng, wide, at, day.x)
     size, shared_wide, noise, _ = measured = measured_errors(SHOWN)
     total = np.hypot(size, noise)
-    lumps = np.linalg.cholesky(size**2 * matern32(apart(day.x, day.x), shared_wide) + noise**2 * np.eye(n))
+    lumps = np.linalg.cholesky(size**2 * matern(apart(day.x, day.x), shared_wide) + noise**2 * np.eye(n))
     z = rng.standard_normal(n)
     rows = []
     for error, wrong in (("own", total * z), ("shared", lumps @ z)):

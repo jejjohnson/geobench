@@ -1,0 +1,50 @@
+# The settings of reports/gp-ozone-hole, a section for each script (geobench.tutorials.settings reads them).
+
+day:
+  fine: 50.0
+  draws: 400
+  chunk: 5000
+
+draw:
+  pairs: [0, 3, 7, 12]  # the pairs of orbits that the figure shows
+  areas: [19.7, 20.6, 90]  # million km², and the number of bars
+
+explain:
+  judge: 5000
+  counts: [25, 50, 100, 200, 400, 800, 1600, 3000]
+  wedge_counts: [10, 25, 50, 100, 200, 400]
+  steps: [800, 565, 400, 283, 200, 141, 100]
+  wedge: [60, 120, 1500.0]  # degrees east, and km from the pole: the readings that are taken away
+
+fetch_ozone:
+  rows: [0, 2087]  # for slice; the southern half of an orbit
+  dobson: 2241.15  # DU for one mol m⁻²
+
+fit:
+  draws: 8
+  size: 4000
+
+hide:
+  square: 50.0
+  every: 20
+  thin: 1000
+  bins: 24
+  draws: 4000
+
+in_page:
+  stop: 1.07  # stop, limit: DU (1 % of the spread of the readings), and seconds
+  limit: 450.0
+  seed: 0
+
+model:
+  seed: 0
+  hole: 220.0  # DU: below this it is the ozone hole
+  orbits: 14
+  cell: 100.0  # cell, side: the squares of the figures' maps: 4,900 km to each side of the pole
+  side: 98
+  block: 50000
+  guess: [80.0, 1600.0, 10.0]  # for Settings
+
+shared:
+  fewest: 20
+  furthest: 1500.0

@@ -5,13 +5,18 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-world-map"))
 from globe import area, chord, december, draw_places, of_distance  # noqa: E402
 
 
-NOISE = 0.5  # °C, between a drifting buoy and a ship. We add it to the maps
+CONFIG = read_settings(__file__)
+
+
+NOISE = CONFIG["noise"]  # °C, between a drifting buoy and a ship. We add it to the maps
 NAMES = ("rbf", "matern32", "matern12")
 
 
@@ -19,7 +24,7 @@ def readings(year, n):
     """n places of one December, and what a ship with noise reads there."""
     places, warmer = december(year)
     seen = draw_places(places, year, n)
-    return places, warmer, seen, warmer[seen] + NOISE * np.random.default_rng(1000 + year).normal(size=n)
+    return places, warmer, seen, warmer[seen] + NOISE * np.random.default_rng(CONFIG["seed_noise"] + year).normal(size=n)
 
 
 def kernel(name, a, b, ell, size):

@@ -12,12 +12,17 @@ from model import BORROW, FEWEST, FIT, HERE, SEATS, START, WIDTH, away, fade, fi
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
 
-NEAR = 100.0  # radius of the plain mean, km
-SOME = 60  # windows that fit the one setting for all
-SMOOTH = 200.0  # width of the average over the settings of the windows, km
-FAR = 3  # an expert speaks about places up to this many windows away
-CENTRES = np.array([(x, y) for x in range(-3300, 2400, 200) for y in range(-2600, 3200, 200)], float)
+
+CONFIG = read_settings(__file__)
+
+
+NEAR = CONFIG["near"]  # radius of the plain mean, km
+SOME = CONFIG["some"]  # windows that fit the one setting for all
+SMOOTH = CONFIG["smooth"]  # width of the average over the settings of the windows, km
+FAR = CONFIG["far"]  # an expert speaks about places up to this many windows away
+CENTRES = np.array([(x, y) for x in range(*CONFIG["centres_east"]) for y in range(*CONFIG["centres_north"])], float)
 WAYS = ("mean", "one, faded", "committee", "own, cut", "own, faded", "smooth, faded")
 HALF = WIDTH / 2
 

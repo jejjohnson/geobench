@@ -3,10 +3,18 @@ stages:
   calibrate:
     cmd: python calibrate.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: calibrate.py
       hash: md5
-      md5: b3d58076ada7893f0024f51d0bfe7a5c
-      size: 4718
+      md5: c1911051b07ac0e96c70f38a51230cdc
+      size: 4871
     - path: data/edge.csv.gz
       hash: md5
       md5: d33437ea3ecbad99dbc81dbc151ad959
@@ -25,8 +33,102 @@ stages:
       size: 226433
     - path: model.py
       hash: md5
-      md5: f801f0223e653576122dcaaaeb95e30f
-      size: 10372
+      md5: e9c1d02420c097b0a2b215c08e137c1f
+      size: 9728
+    params:
+      ../../configs/reports/gp-linear-observations.yaml:
+        calibrate:
+          wide_box:
+          - -61.0
+          - -41.0
+          - 42.0
+          - 57.0
+          scored:
+          - 3
+          - 5
+          - 13
+          - 21
+          - 22
+          - 23
+          - 24
+          - 27
+          bins:
+          - 0
+          - 1
+          - 22
+          - 35
+          - 50
+          - 70
+          - 100
+          clear: 0.85
+          cell_km2: 123.6
+          clear_for: 80.0
+          fewest: 150
+          at_ice: 12.0
+        model:
+          earth_km: 6371.0
+          lon0: -50.0
+          lat0: 51.5
+          box:
+          - -56.0
+          - -44.0
+          - 48.5
+          - 56.0
+          footprint_km: 50.0
+          freezing: -1.8
+          edge_sd: 0.06
+          edge_every: 3
+          edge_reach: 250.0
+          ice_cell: 13.0
+          near_pixel: 25.0
+          near_ice: 100.0
+          models:
+            points:
+            - false
+            - false
+            - false
+            - false
+            averages:
+            - true
+            - false
+            - false
+            - false
+            averages_edge:
+            - true
+            - true
+            - false
+            - false
+            averages_edge_measured:
+            - true
+            - true
+            - true
+            - true
+            averages_shared:
+            - true
+            - false
+            - true
+            - false
+            averages_edge_shared:
+            - true
+            - true
+            - true
+            - false
+            points_edge:
+            - false
+            - true
+            - false
+            - false
+            points_shared:
+            - false
+            - false
+            - true
+            - false
+            points_edge_measured:
+            - false
+            - true
+            - true
+            - true
+          seed: 0
     outs:
     - path: fits/blur.csv
       hash: md5
@@ -43,10 +145,18 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: calibrate.py
       hash: md5
-      md5: b3d58076ada7893f0024f51d0bfe7a5c
-      size: 4718
+      md5: c1911051b07ac0e96c70f38a51230cdc
+      size: 4871
     - path: data/edge.csv.gz
       hash: md5
       md5: d33437ea3ecbad99dbc81dbc151ad959
@@ -65,16 +175,125 @@ stages:
       size: 226433
     - path: fit.py
       hash: md5
-      md5: 68dc21b1157103a6460ec5d59f00d702
-      size: 5400
+      md5: ba695651fa56c6da8435621d38aea2ec
+      size: 5521
     - path: fits/shared.csv
       hash: md5
       md5: ebe208f0557ad3b0a1fadf73f7208473
       size: 487
     - path: model.py
       hash: md5
-      md5: f801f0223e653576122dcaaaeb95e30f
-      size: 10372
+      md5: e9c1d02420c097b0a2b215c08e137c1f
+      size: 9728
+    params:
+      ../../configs/reports/gp-linear-observations.yaml:
+        calibrate:
+          wide_box:
+          - -61.0
+          - -41.0
+          - 42.0
+          - 57.0
+          scored:
+          - 3
+          - 5
+          - 13
+          - 21
+          - 22
+          - 23
+          - 24
+          - 27
+          bins:
+          - 0
+          - 1
+          - 22
+          - 35
+          - 50
+          - 70
+          - 100
+          clear: 0.85
+          cell_km2: 123.6
+          clear_for: 80.0
+          fewest: 150
+          at_ice: 12.0
+        fit:
+          shown: 21
+          line_north: 130.0
+          line_east:
+          - -330.0
+          - 391.0
+          - 5.0
+          edge_sds:
+          - 0.02
+          - 0.06
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          steepest: 0.9
+        model:
+          earth_km: 6371.0
+          lon0: -50.0
+          lat0: 51.5
+          box:
+          - -56.0
+          - -44.0
+          - 48.5
+          - 56.0
+          footprint_km: 50.0
+          freezing: -1.8
+          edge_sd: 0.06
+          edge_every: 3
+          edge_reach: 250.0
+          ice_cell: 13.0
+          near_pixel: 25.0
+          near_ice: 100.0
+          models:
+            points:
+            - false
+            - false
+            - false
+            - false
+            averages:
+            - true
+            - false
+            - false
+            - false
+            averages_edge:
+            - true
+            - true
+            - false
+            - false
+            averages_edge_measured:
+            - true
+            - true
+            - true
+            - true
+            averages_shared:
+            - true
+            - false
+            - true
+            - false
+            averages_edge_shared:
+            - true
+            - true
+            - true
+            - false
+            points_edge:
+            - false
+            - true
+            - false
+            - false
+            points_shared:
+            - false
+            - false
+            - true
+            - false
+            points_edge_measured:
+            - false
+            - true
+            - true
+            - true
+          seed: 0
     outs:
     - path: fits/edge.csv
       hash: md5
@@ -95,10 +314,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -113,8 +340,8 @@ stages:
       size: 30780
     - path: calibrate.py
       hash: md5
-      md5: b3d58076ada7893f0024f51d0bfe7a5c
-      size: 4718
+      md5: c1911051b07ac0e96c70f38a51230cdc
+      size: 4871
     - path: data/edge.csv.gz
       hash: md5
       md5: d33437ea3ecbad99dbc81dbc151ad959
@@ -133,12 +360,12 @@ stages:
       size: 226433
     - path: draw.py
       hash: md5
-      md5: b2da3675949a4bb20d0f0b463f1ad94e
-      size: 7624
+      md5: 306e6138c55ca9bf6f4f700cb618194d
+      size: 6129
     - path: fit.py
       hash: md5
-      md5: 68dc21b1157103a6460ec5d59f00d702
-      size: 5400
+      md5: ba695651fa56c6da8435621d38aea2ec
+      size: 5521
     - path: fits/blur.csv
       hash: md5
       md5: 516381160f7ff041b4168c4d5a4dc9c0
@@ -169,8 +396,120 @@ stages:
       size: 16446
     - path: model.py
       hash: md5
-      md5: f801f0223e653576122dcaaaeb95e30f
-      size: 10372
+      md5: e9c1d02420c097b0a2b215c08e137c1f
+      size: 9728
+    params:
+      ../../configs/reports/gp-linear-observations.yaml:
+        calibrate:
+          wide_box:
+          - -61.0
+          - -41.0
+          - 42.0
+          - 57.0
+          scored:
+          - 3
+          - 5
+          - 13
+          - 21
+          - 22
+          - 23
+          - 24
+          - 27
+          bins:
+          - 0
+          - 1
+          - 22
+          - 35
+          - 50
+          - 70
+          - 100
+          clear: 0.85
+          cell_km2: 123.6
+          clear_for: 80.0
+          fewest: 150
+          at_ice: 12.0
+        draw:
+          sea_km: 50.0
+          beside: 12.0
+        fit:
+          shown: 21
+          line_north: 130.0
+          line_east:
+          - -330.0
+          - 391.0
+          - 5.0
+          edge_sds:
+          - 0.02
+          - 0.06
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          steepest: 0.9
+        model:
+          earth_km: 6371.0
+          lon0: -50.0
+          lat0: 51.5
+          box:
+          - -56.0
+          - -44.0
+          - 48.5
+          - 56.0
+          footprint_km: 50.0
+          freezing: -1.8
+          edge_sd: 0.06
+          edge_every: 3
+          edge_reach: 250.0
+          ice_cell: 13.0
+          near_pixel: 25.0
+          near_ice: 100.0
+          models:
+            points:
+            - false
+            - false
+            - false
+            - false
+            averages:
+            - true
+            - false
+            - false
+            - false
+            averages_edge:
+            - true
+            - true
+            - false
+            - false
+            averages_edge_measured:
+            - true
+            - true
+            - true
+            - true
+            averages_shared:
+            - true
+            - false
+            - true
+            - false
+            averages_edge_shared:
+            - true
+            - true
+            - true
+            - false
+            points_edge:
+            - false
+            - true
+            - false
+            - false
+            points_shared:
+            - false
+            - false
+            - true
+            - false
+            points_edge_measured:
+            - false
+            - true
+            - true
+            - true
+          seed: 0
     outs:
     - path: html
       hash: md5
@@ -180,10 +519,18 @@ stages:
   twin:
     cmd: python twin.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: calibrate.py
       hash: md5
-      md5: b3d58076ada7893f0024f51d0bfe7a5c
-      size: 4718
+      md5: c1911051b07ac0e96c70f38a51230cdc
+      size: 4871
     - path: data/edge.csv.gz
       hash: md5
       md5: d33437ea3ecbad99dbc81dbc151ad959
@@ -202,20 +549,138 @@ stages:
       size: 226433
     - path: fit.py
       hash: md5
-      md5: 68dc21b1157103a6460ec5d59f00d702
-      size: 5400
+      md5: ba695651fa56c6da8435621d38aea2ec
+      size: 5521
     - path: fits/shared.csv
       hash: md5
       md5: ebe208f0557ad3b0a1fadf73f7208473
       size: 487
     - path: model.py
       hash: md5
-      md5: f801f0223e653576122dcaaaeb95e30f
-      size: 10372
+      md5: e9c1d02420c097b0a2b215c08e137c1f
+      size: 9728
     - path: twin.py
       hash: md5
-      md5: 635aabb24f8a01ff807559b59a979b0f
-      size: 3010
+      md5: 0d1f4e1d75fad9175a8bdb0831201f05
+      size: 3195
+    params:
+      ../../configs/reports/gp-linear-observations.yaml:
+        calibrate:
+          wide_box:
+          - -61.0
+          - -41.0
+          - 42.0
+          - 57.0
+          scored:
+          - 3
+          - 5
+          - 13
+          - 21
+          - 22
+          - 23
+          - 24
+          - 27
+          bins:
+          - 0
+          - 1
+          - 22
+          - 35
+          - 50
+          - 70
+          - 100
+          clear: 0.85
+          cell_km2: 123.6
+          clear_for: 80.0
+          fewest: 150
+          at_ice: 12.0
+        fit:
+          shown: 21
+          line_north: 130.0
+          line_east:
+          - -330.0
+          - 391.0
+          - 5.0
+          edge_sds:
+          - 0.02
+          - 0.06
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          steepest: 0.9
+        model:
+          earth_km: 6371.0
+          lon0: -50.0
+          lat0: 51.5
+          box:
+          - -56.0
+          - -44.0
+          - 48.5
+          - 56.0
+          footprint_km: 50.0
+          freezing: -1.8
+          edge_sd: 0.06
+          edge_every: 3
+          edge_reach: 250.0
+          ice_cell: 13.0
+          near_pixel: 25.0
+          near_ice: 100.0
+          models:
+            points:
+            - false
+            - false
+            - false
+            - false
+            averages:
+            - true
+            - false
+            - false
+            - false
+            averages_edge:
+            - true
+            - true
+            - false
+            - false
+            averages_edge_measured:
+            - true
+            - true
+            - true
+            - true
+            averages_shared:
+            - true
+            - false
+            - true
+            - false
+            averages_edge_shared:
+            - true
+            - true
+            - true
+            - false
+            points_edge:
+            - false
+            - true
+            - false
+            - false
+            points_shared:
+            - false
+            - false
+            - true
+            - false
+            points_edge_measured:
+            - false
+            - true
+            - true
+            - true
+          seed: 0
+        twin:
+          size: 2.0
+          widths:
+          - 40.0
+          - 80.0
+          mean: 3.0
+          seeds: 6
+          places: 1200
+          waves: 20000
     outs:
     - path: fits/twin.csv
       hash: md5

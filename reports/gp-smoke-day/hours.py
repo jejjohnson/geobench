@@ -8,13 +8,18 @@ import json
 import jax
 import jax.numpy as jnp
 import numpy as np
-from model import HERE, SEED, START, climb, exact, fresh, full, moments, named, prior, reports, sweep, top, yes_no
-from work import share
+from model import HERE, SEED, START, climb, exact, full, moments, named, prior, reports, sweep, top, yes_no
+
+from geobench.tutorials.runs import effective_draws, run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-RATES = 1.0, 0.7, 0.5, 0.2
-MOST = 300
-FEW = 10  # stations below 3 miles
+CONFIG = read_settings(__file__)
+
+
+RATES = CONFIG["rates"]
+MOST = CONFIG["most"]
+FEW = CONFIG["few"]  # stations below 3 miles
 
 
 def rounds(L, p, data, f):
@@ -53,7 +58,7 @@ def one(hour, kind):
     for name, middle, cov in (("laplace", f, C), ("ep", m, S)):
         off, ratio = np.asarray(middle) - mean, np.sqrt(np.asarray(jnp.diag(cov))) / sd
         against[name] = dict(rms=float(np.sqrt((off**2).mean())), worst=float(abs(off).max()), sd=float(ratio.mean()), sd_low=float(ratio.min()), sd_high=float(ratio.max()))
-    return dict(hour=hour, kind=kind, n=len(r.miles), open=int(np.isinf(r.high).sum()), low=int((r.miles < 3).sum()), evidence=value, laplace_at_ep=float(summit), laplace_own=other, ep_at_laplace=float(there[4]), ep_at_laplace_moved=float(there[6]), own=named(q), fresh=min(fresh(draws[:, k]) for k in range(0, len(mean), 40)), p=np.asarray(p).tolist(), p_laplace=np.asarray(q).tolist(), **named(p), steps=int(steps), rounds=rounds(L, p, data, m), least=float(lam.min()), against=against)
+    return dict(hour=hour, kind=kind, n=len(r.miles), open=int(np.isinf(r.high).sum()), low=int((r.miles < 3).sum()), evidence=value, laplace_at_ep=float(summit), laplace_own=other, ep_at_laplace=float(there[4]), ep_at_laplace_moved=float(there[6]), own=named(q), fresh=min(effective_draws(draws[:, k]) for k in range(0, len(mean), 40)), p=np.asarray(p).tolist(), p_laplace=np.asarray(q).tolist(), **named(p), steps=int(steps), rounds=rounds(L, p, data, m), least=float(lam.min()), against=against)
 
 
 if __name__ == "__main__":
@@ -67,7 +72,7 @@ if __name__ == "__main__":
     np.savez_compressed(HERE / "fits/told.npz", hour=np.array(list(told)), lat=lat, lon=lon, miles=table)
     low = {h: int((r.miles < 3).sum()) for h, r in told.items()}
     # yes or no needs some of both
-    rows = share(one, [(float(h), "full") for h in low] + [(float(h), "yes_no") for h, k in low.items() if k >= FEW])
+    rows = run_jobs(one, [(float(h), "full") for h in low] + [(float(h), "yes_no") for h, k in low.items() if k >= FEW], tasks_per_process=8)
     (HERE / "fits/hours.json").write_text(json.dumps(rows, indent=1))
     for kind in ("full", "yes_no"):
         mine = [r for r in rows if r["kind"] == kind]

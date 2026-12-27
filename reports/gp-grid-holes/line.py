@@ -11,8 +11,13 @@ import numpy as np
 from model import HERE, NAMES, Sheet, bay, centred, distances, save
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-LINE = 45.6  # degrees N
+
+CONFIG = read_settings(__file__)
+
+
+LINE = CONFIG["line"]  # degrees N
 
 
 class FullGrid(Sheet):
@@ -75,7 +80,7 @@ if __name__ == "__main__":
         guess = grid.everywhere(found.x)[:, :, 0]
         out[f"tol_{tol:g}"] = {"steps": found.steps, "largest_difference": float(np.abs(guess - dense).max())}
     for probes in (10, 100):
-        value, error, _ = grid.score(probes, seed=1)
+        value, error, _ = grid.score(probes, seed=CONFIG["seed"])
         out[f"score_{probes}"] = {"score": float(value), "error": float(error)}
     spread = grid.draws(64).std(axis=2, ddof=1)
     ratio = spread / np.sqrt(variance)

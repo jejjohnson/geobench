@@ -9,12 +9,17 @@ and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.c
 
 import base64
 import json
-import re
 
 import numpy as np
 import pandas as pd
 from fit import PLACES
 from model import HERE, both, distances, matern, parts, readings
+
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO = HERE.parent / "gp-four-forms"
@@ -27,18 +32,7 @@ FIGURES = {
     "warming": "The warming in every box",
     "future": "Four hidden years",
 }
-SEED = 11
-
-
-def pack(values, scale=1):
-    """Whole numbers in base64: `values` times `scale`."""
-    whole = np.round(np.asarray(values, float) * scale)
-    assert np.abs(whole).max() < 2**15
-    return base64.b64encode(whole.astype(np.int16).tobytes()).decode()
-
-
-def rounded(values, digits):
-    return np.round(np.asarray(values, float), digits).tolist()
+SEED = CONFIG["seed"]
 
 
 def open_npz(name):
@@ -59,7 +53,7 @@ def toy(boxes):
     B, D = white @ A @ white.T, W.T @ A @ W
     assert np.abs(D - np.diag(np.diag(D))).max() < 1e-8 * D.max()
     root = lambda M: np.sign(M) * np.sqrt(np.abs(M) / np.abs(M).max())  # noqa: E731
-    return dict(nt=12, ns=5, A=pack(A / A.max(), 99), B=pack(root(B), 99), D=pack(root(np.diag(np.diag(D))), 99))
+    return dict(nt=12, ns=5, A=pack(A / A.max(), scale=99), B=pack(root(B), scale=99), D=pack(root(np.diag(np.diag(D))), scale=99))
 
 
 def figure_data():
@@ -82,33 +76,14 @@ def figure_data():
         sea=base64.b64encode(np.round((y - 7) * 10).astype(np.uint8).tobytes()).decode(),  # tenths of a degree above 7 °C
         prior={k: rounded(v, 2) for k, v in before.items()}, kernels={k: rounded(K[0, :48], 4) for k, K in kernels.items()},
         toy=toy(boxes.iloc[places]),
-        split=[dict(mean=float(y[:, k].mean()), y=pack(y[:, k], 100), **{n: pack(fit[n][:, k], 100) for n in names}, **{f"{n}_sd": pack(fit[f"{n}_sd"][:, k], 100) for n in names},
-            draws={n: [pack(one, 100) for one in versions[n][:, :, i]] for n in names}) for i, k in enumerate(places)],
+        split=[dict(mean=float(y[:, k].mean()), y=pack(y[:, k], scale=100), **{n: pack(fit[n][:, k], scale=100) for n in names}, **{f"{n}_sd": pack(fit[f"{n}_sd"][:, k], scale=100) for n in names},
+            draws={n: [pack(one, scale=100) for one in versions[n][:, :, i]] for n in names}) for i, k in enumerate(places)],
         leak={k: rounded(v, 3) for k, v in leak.items()},
         warming={k: rounded(warm[k], 3) for k in ("gp", "gp_sd", "line", "line_sd")},
         future=[dict(seen=rounded((y - usual)[-168:, k], 2), **{n: rounded(hidden[n][:, k] - months[np.arange(48) % 12, k], 2) for n in ("gp", "more", "line")}, **{f"{n}_sd": rounded(hidden[f"{n}_sd"][:, k], 2) for n in ("gp", "more", "line")}) for k in places],
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    top = "// The figures of 'gp_sums.md': written by geobench's reports/gp-trend-season-space/draw.py.\n"
-    mine = (HERE / "sums.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "sums.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES}, (folder / "sums.mjs").stat().st_size)
+    module = with_data(figure_module(INTRO / "start.js", "gp_sums.md", [HERE / "sums.js"]), figure_data())
+    print(write_figures(HERE / "html", "sums", module, FIGURES, INTRO / "start.css"))

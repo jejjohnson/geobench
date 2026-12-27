@@ -11,6 +11,11 @@ from typing import NamedTuple
 import model
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 class Model(NamedTuple):
     mesh: str = "20"
@@ -30,7 +35,7 @@ MODELS = {
     "straight_months": Model("box", month=True),
     "months": Model("12", month=True),
 }
-MAP = "months"
+MAP = CONFIG["map"]
 
 
 def fitted(one, keep):

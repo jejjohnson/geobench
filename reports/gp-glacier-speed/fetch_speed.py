@@ -1,6 +1,6 @@
 """Make `data/`: the speed of the glacier Sermeq Kujalleq (Jakobshavn) along its centre line, 2013 to 2025. A download, run once.
 
-    uv run --no-project --with "zarr>=3,aiohttp,requests,fsspec" python reports/gp-glacier-speed/fetch_speed.py
+    PYTHONPATH=src uv run --no-project --with "zarr>=3,aiohttp,requests,fsspec,pyyaml" python reports/gp-glacier-speed/fetch_speed.py
 
 The speeds are those of ITS_LIVE (NASA MEaSUREs), version 2: two satellite images of the same place, and how far the ice
 moved between them. The files are public and need no login. The centre line follows the mean velocity downstream from the
@@ -15,6 +15,11 @@ from pathlib import Path
 import numpy as np
 import zarr
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 ROOT = "https://its-live-data.s3.amazonaws.com"
 TILE = "N60W040/ITS_LIVE_vel{}_EPSG3413_{}_X-150000_Y-2250000.zarr"
@@ -22,16 +27,13 @@ CUBE = f"{ROOT}/datacubes/v2-updated-october2024/" + TILE.format("", "G0120")
 MEAN = f"{ROOT}/composites/annual/v2-updated-september2025/" + TILE.format(
     "ocity", "120m"
 )
-START = (
-    -120_000.0,
-    (-2_282_000.0, -2_262_000.0),
-)  # x, and the range of y with the trunk of the glacier, m (EPSG:3413)
-FIRST, LAST = 12.0, 60.0  # km along the line, from its start to near the front
+START = CONFIG["start"]  # x, and the range of y with the trunk of the glacier, m (EPSG:3413)
+FIRST, LAST = CONFIG["first"], CONFIG["last"]  # km along the line, from its start to near the front
 LONGEST, SINCE = (
-    33,
-    15_779,
+    CONFIG["longest"],
+    CONFIG["since"],
 )  # days between two images, and 15 March 2013 in days since 1970
-FILL = -32767
+FILL = CONFIG["fill"]
 
 
 def centre_line(step=50.0, length=75_000.0):

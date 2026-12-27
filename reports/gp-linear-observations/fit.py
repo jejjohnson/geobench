@@ -10,6 +10,8 @@
 
 import os
 
+from geobench.tutorials.settings import read_settings
+
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"  # one fit a core
 
@@ -22,12 +24,15 @@ from model import BOX, HERE, ICE_CELL, MODELS, NEAR_ICE, NEAR_PIXEL, Day, Sea, l
 from scipy.spatial import cKDTree
 
 
-SHOWN = 21
+CONFIG = read_settings(__file__)
+
+
+SHOWN = CONFIG["shown"]
 ON_PAGE = ("points", "averages", "averages_edge", "averages_edge_measured")
-LINE_NORTH = 130.0  # km: the line runs east along this, from the ice
-LINE_EAST = np.arange(-330.0, 391.0, 5.0)
-EDGE_SDS = (0.02, 0.06, 0.2, 0.5, 1.0, 2.0)
-STEEPEST = 0.9  # the front: the tenth of the places where the infrared changes fastest
+LINE_NORTH = CONFIG["line_north"]  # km: the line runs east along this, from the ice
+LINE_EAST = np.arange(*CONFIG["line_east"])
+EDGE_SDS = CONFIG["edge_sds"]
+STEEPEST = CONFIG["steepest"]  # the front: the tenth of the places where the infrared changes fastest
 
 
 def groups(day):

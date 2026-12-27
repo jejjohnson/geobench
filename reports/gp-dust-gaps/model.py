@@ -19,15 +19,20 @@ import numpy as np
 from jax.scipy.linalg import cho_solve, solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).resolve().parent
-BATCH = 256
-WEST, SOUTH, WIDE, HIGH = -62.0, 5.0, 48.0, 27.0
-EAST_KM, NORTH_KM = 111.32 * np.cos(np.deg2rad(18.5)), 111.2
-FIRST_GUESS = dict(plume=0.65, plume_reach=800.0, streak=0.15, streak_east=140.0, streak_north=60.0, noise=0.09)
+BATCH = CONFIG["batch"]
+WEST, SOUTH, WIDE, HIGH = CONFIG["west"], CONFIG["south"], CONFIG["wide"], CONFIG["high"]
+EAST_KM, NORTH_KM = 111.32 * np.cos(np.deg2rad(CONFIG["middle_latitude"])), CONFIG["north_km"]
+FIRST_GUESS = CONFIG["first_guess"]
 # (inducing places, neighbours): "neighbours" and "inducing" get as much work per reading as "both"
-WAYS = {"both": (96, 10), "neighbours": (0, 40), "inducing": (140, 0)}
+WAYS = CONFIG["ways"]
 
 
 class Day(NamedTuple):
@@ -57,7 +62,7 @@ def read(day, every=1, keep=None):
         rows = keep(lon, lat)
         lon, lat, y = lon[rows], lat[rows], y[rows]
         mean = y.mean()
-    order = np.random.default_rng(0).permutation(len(y))
+    order = np.random.default_rng(CONFIG["seed"]).permutation(len(y))
     lon, lat, y = lon[order], lat[order], y[order]
     return Day(km(lon, lat), y - mean, lon, lat, float(mean))
 

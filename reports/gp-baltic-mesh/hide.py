@@ -19,9 +19,14 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
 
-RADIUS, APART, PARTS, NEAREST, DRAWS, SEED = 50.0, 100.0, 5, 20, 10_000, 0
-START = (0.0, -300.0)  # km, the first centre: east of Gotland
+
+CONFIG = read_settings(__file__)
+
+
+RADIUS, APART, PARTS, NEAREST, DRAWS, SEED = CONFIG["radius"], CONFIG["apart"], CONFIG["parts"], CONFIG["nearest"], CONFIG["draws"], CONFIG["seed"]
+START = CONFIG["start"]  # km, the first centre: east of Gotland
 SEAS = ("straits", "gulfs", "open")
 WHOLE = ("nearest", *(name for name in fit.MODELS if name != "water_6"))  # not the slowest
 SINGLE = ("nearest", "straight", "water", "evened", "water_12")  # the models of the second test

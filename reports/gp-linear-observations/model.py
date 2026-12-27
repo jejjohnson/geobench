@@ -15,25 +15,29 @@ from scipy.linalg import cholesky, solve_triangular
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-EARTH_KM, LON0, LAT0 = 6371.0, -50.0, 51.5
-BOX = (-56.0, -44.0, 48.5, 56.0)  # where the maps are: west, east, south, north
-FOOTPRINT_KM = 50.0  # full width at half strength: AMSR2's 35 x 62 km at 6.9 GHz, as a round one
+EARTH_KM, LON0, LAT0 = CONFIG["earth_km"], CONFIG["lon0"], CONFIG["lat0"]
+BOX = CONFIG["box"]  # where the maps are: west, east, south, north
+FOOTPRINT_KM = CONFIG["footprint_km"]  # full width at half strength: AMSR2's 35 x 62 km at 6.9 GHz, as a round one
 BEAM = FOOTPRINT_KM / (2 * np.sqrt(2 * np.log(2)))  # b, km
-FREEZING, EDGE_SD = -1.8, 0.06  # °C: the water at the ice, and how well its salt lets us know it
-EDGE_EVERY = 3  # every third point of the line: one every 60 km
-EDGE_REACH = 250.0  # km: the edge counts where a pixel is this close
-ICE_CELL = 13.0  # km: half of a cell of the ice map
-NEAR_PIXEL, NEAR_ICE = 25.0, 100.0  # km
+FREEZING, EDGE_SD = CONFIG["freezing"], CONFIG["edge_sd"]  # °C: the water at the ice, and how well its salt lets us know it
+EDGE_EVERY = CONFIG["edge_every"]  # every third point of the line: one every 60 km
+EDGE_REACH = CONFIG["edge_reach"]  # km: the edge counts where a pixel is this close
+ICE_CELL = CONFIG["ice_cell"]  # km: half of a cell of the ice map
+NEAR_PIXEL, NEAR_ICE = CONFIG["near_pixel"], CONFIG["near_ice"]  # km
 
 
 def to_km(lon, lat):
     """Lambert's equal-area map around the middle of the box, km east and north."""
-    lam, phi = np.radians(np.asarray(lon) - LON0), np.radians(lat)
-    p0 = np.radians(LAT0)
-    k = EARTH_KM * np.sqrt(2 / (1 + np.sin(p0) * np.sin(phi) + np.cos(p0) * np.cos(phi) * np.cos(lam)))
-    return np.stack([k * np.cos(phi) * np.sin(lam), k * (np.cos(p0) * np.sin(phi) - np.sin(p0) * np.cos(phi) * np.cos(lam))], -1)
+    return equal_area_map(lat, lon, (LAT0, LON0), EARTH_KM)
 
 
 def to_lonlat(at):
@@ -47,16 +51,6 @@ def to_lonlat(at):
 
 def apart(a, b):
     return np.sqrt(np.maximum(((a[:, None] - b[None]) ** 2).sum(-1), 0))
-
-
-def matern52(d, wide):
-    s = np.sqrt(5) * d / wide
-    return (1 + s + s * s / 3) * np.exp(-s)
-
-
-def matern32(d, wide):
-    s = np.sqrt(3) * d / wide
-    return (1 + s) * np.exp(-s)
 
 
 def nodes(beam, per_side):
@@ -76,7 +70,7 @@ class Blurred:
         at, w = nodes(1.0, per_side)
 
         def blur(b):
-            return CubicSpline(d, matern52(np.hypot(d[:, None] - b * at[:, 0], b * at[:, 1]), wide) @ w)
+            return CubicSpline(d, matern(np.hypot(d[:, None] - b * at[:, 0], b * at[:, 1]), wide, 2.5) @ w)
 
         self.one, self.two = blur(beam), blur(np.sqrt(2) * beam)
 
@@ -124,17 +118,7 @@ class Day:
 
 # ---- the model
 
-MODELS = {  # is a pixel an average, is the edge known, do pixels share an error, is the error of the edge measured
-    "points": (False, False, False, False),
-    "averages": (True, False, False, False),
-    "averages_edge": (True, True, False, False),
-    "averages_edge_measured": (True, True, True, True),
-    "averages_shared": (True, False, True, False),
-    "averages_edge_shared": (True, True, True, False),
-    "points_edge": (False, True, False, False),
-    "points_shared": (False, False, True, False),
-    "points_edge_measured": (False, True, True, True),
-}
+MODELS = CONFIG["models"]
 
 
 class Sea:
@@ -155,7 +139,7 @@ class Sea:
         if self.average:
             blurred = Blurred(wide)
             return blurred.one, blurred.two
-        return (lambda d: matern52(d, wide),) * 2
+        return (lambda d: matern(d, wide, 2.5),) * 2
 
     def solve(self, p):
         """Half-solved readings, the mean by least squares, and the score, at the log settings `p`."""
@@ -164,9 +148,9 @@ class Sea:
         one, two = self.corr(wide)
         xx = size**2 * two(self.d[0])
         if self.share:
-            xx = xx + self.shared[0] ** 2 * matern32(self.d[0], self.shared[1])
+            xx = xx + self.shared[0] ** 2 * matern(self.d[0], self.shared[1])
         xe = size**2 * one(self.d[1])
-        A = np.block([[xx, xe], [xe.T, size**2 * matern52(self.d[2], wide)]])
+        A = np.block([[xx, xe], [xe.T, size**2 * matern(self.d[2], wide, 2.5)]])
         A[np.diag_indices_from(A)] += np.r_[np.full(len(self.x), noise**2 + 1e-5), np.full(len(self.edge), self.edge_sd**2)]
         L = cholesky(A, lower=True, check_finite=False)
         half = solve_triangular(L, np.c_[self.y, np.ones(len(self.y))], lower=True, check_finite=False)
@@ -192,7 +176,7 @@ class Sea:
     def predict(self, s):
         """Mean and standard deviation of the temperature at the places `s`."""
         size, wide = self.settings[:2]
-        cross = size**2 * np.r_[self.corr(wide)[0](apart(self.x, s)), matern52(apart(self.edge, s), wide)]
+        cross = size**2 * np.r_[self.corr(wide)[0](apart(self.x, s)), matern(apart(self.edge, s), wide, 2.5)]
         W = solve_triangular(self.L, cross, lower=True, check_finite=False)
         unknown_mean = (1 - W.T @ self.ones) ** 2 / (self.ones @ self.ones)
         return self.mean + W.T @ self.white, np.sqrt(size**2 - (W**2).sum(0) + unknown_mean)
@@ -204,7 +188,7 @@ class Sea:
         Ws = []
         for k in (0, 1):
             parts = []
-            for at, f in ((self.x, one), (self.edge, lambda d: matern52(d, wide))):
+            for at, f in ((self.x, one), (self.edge, lambda d: matern(d, wide, 2.5))):
                 d, step = apart(at, s), 0.5
                 fall = (f(d + step) - f(np.abs(d - step))) / (2 * step)
                 parts.append(size**2 * fall * (s[None, :, k] - at[:, None, k]) / np.maximum(d, 1e-9))
@@ -215,7 +199,7 @@ class Sea:
         return np.einsum("knm,n->mk", W, self.white), cov
 
 
-def length_of_slope(mean, cov, draws=400, seed=0):
+def length_of_slope(mean, cov, draws=400, seed=CONFIG["seed"]):
     """The average length of the slope over draws from the posterior: a length is not linear."""
     z = np.random.default_rng(seed).standard_normal((draws, len(mean), 2))
     return np.linalg.norm(mean + np.einsum("mkl,dml->dmk", np.linalg.cholesky(cov + 1e-12 * np.eye(2)), z), axis=-1)

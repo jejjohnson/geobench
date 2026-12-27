@@ -8,8 +8,13 @@ import numpy as np
 from model import DAYS, HERE, NORTH, cap_summary, day_of, grid, kernel, readings, save, settings, summary
 from scipy.linalg import solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-CAP = 60.0
+
+CONFIG = read_settings(__file__)
+
+
+CAP = CONFIG["cap"]
 
 
 def cap_mean(solved, times):

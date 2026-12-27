@@ -1,6 +1,6 @@
 """Seconds and memory of the page's own code on all readings. A measurement, run once.
 
-    cd ../pyrox && uv run python ../geobench/reports/gp-glacier-speed/in_page.py docs/gp/gp_whitened.md
+    cd ../pyrox && PYTHONPATH=../geobench/src uv run --with pyyaml python ../geobench/reports/gp-glacier-speed/in_page.py docs/gp/gp_whitened.md
 
 Needs an environment with gaussx and kernellib. It runs the code blocks of the page in their order, with the readings
 from `data/speed.npz` in place of the download. Appends the rows to `data/times.csv`; the seconds include the compilation.

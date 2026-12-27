@@ -1,6 +1,6 @@
 """How `data/` was made: the NO₂ pixels of Sentinel-5P over the box, February 2023, and the coasts around it. A minute.
 
-    uv run --no-project --with fsspec,h5py,aiohttp,requests,shapely python reports/gp-ship-lane/fetch_no2.py
+    PYTHONPATH=src uv run --no-project --with fsspec,h5py,aiohttp,requests,shapely,pyyaml python reports/gp-ship-lane/fetch_no2.py
 
 The files are public and need no login (Copernicus Sentinel data, on the Registry of Open Data on AWS). An orbit is a
 file of 600 MB, and only the pieces that are needed are read. Processes and not threads, since h5py has one lock.
@@ -19,11 +19,16 @@ import numpy as np
 import requests
 from shapely.geometry import box, shape
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://meeo-s5p.s3.eu-central-1.amazonaws.com/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
-WEST, EAST, SOUTH, NORTH = 84, 90, 4, 8
-ROWS = slice(2086, None)  # the northern half of an orbit, a bit more
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+ROWS = slice(*CONFIG["rows"])  # the northern half of an orbit, a bit more
 COLUMN = "nitrogendioxide_tropospheric_column"
 
 

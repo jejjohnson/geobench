@@ -3,49 +3,74 @@ stages:
   fit:
     cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/profiles.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-warm-layer.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   explain:
     cmd: python explain.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/prediction.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/basin.csv
       - data/profiles.npz
       - explain.py
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-warm-layer.yaml:
+          - explain
+          - hide
+          - model
     outs:
       - fits/explain.json
   hide:
     cmd: python hide.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - ../../src/geobench/kb/backends/numpy/prediction.py
       - data/profiles.npz
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-warm-layer.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.json
       - fits/hidden.npz
   region:
     cmd: python region.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/prediction.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/basin.csv
       - data/profiles.npz
       - fits/settings.json
       - hide.py
       - model.py
       - region.py
+    params:
+      - ../../configs/reports/gp-warm-layer.yaml:
+          - hide
+          - model
+          - region
     outs:
       - fits/region.json
       - fits/region.npz
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -59,5 +84,9 @@ stages:
       - fits/region.npz
       - model.py
       - warm.js
+    params:
+      - ../../configs/reports/gp-warm-layer.yaml:
+          - draw
+          - model
     outs:
       - html

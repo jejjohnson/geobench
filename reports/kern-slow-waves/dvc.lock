@@ -3,18 +3,49 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/level.npz
       hash: md5
       md5: e7154619bd58e9704b1c11719333e47a
       size: 2894656
     - path: fit.py
       hash: md5
-      md5: 3229224d90e9f6da84e4efbb97cb387f
-      size: 4193
+      md5: a950ac8409839653e3834eb54996aae2
+      size: 4285
     - path: waves.py
       hash: md5
-      md5: 8ddcb0592b5a89927e1f69a558a111f7
-      size: 6233
+      md5: de713eb4c9e5354af18c4cb808614835
+      size: 6355
+    params:
+      ../../configs/reports/kern-slow-waves.yaml:
+        fit:
+          widths:
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 5.0
+          some: 400
+          ranks:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          seed: 0
+          seed_main: 0
+        waves:
+          weeks: 8
+          learn: 261
+          knots:
+          - -14
+          - 14
+          - 8
     outs:
     - path: fits/waves.json
       hash: md5
@@ -23,14 +54,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -65,8 +96,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: attention.js
       hash: md5
       md5: 2f00881e9d1c4d74ba3d0b1cfde564bf
@@ -77,16 +108,30 @@ stages:
       size: 2894656
     - path: draw.py
       hash: md5
-      md5: 8ef70d396e525f1cc8ccf38d71287f62
-      size: 2096
+      md5: ecc93b2fc6be9ad74732941f3c0679c8
+      size: 2178
     - path: fits/waves.json
       hash: md5
       md5: 35c1fd371dac68f17a93829224553d69
       size: 7651
     - path: waves.py
       hash: md5
-      md5: 8ddcb0592b5a89927e1f69a558a111f7
-      size: 6233
+      md5: de713eb4c9e5354af18c4cb808614835
+      size: 6355
+    params:
+      ../../configs/reports/kern-slow-waves.yaml:
+        draw:
+          rows:
+          - 13.125
+          - 22.125
+          - 31.125
+        waves:
+          weeks: 8
+          learn: 261
+          knots:
+          - -14
+          - 14
+          - 8
     outs:
     - path: html
       hash: md5

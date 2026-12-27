@@ -27,14 +27,19 @@ import numcodecs
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "gp-four-forms"))
 from fetch_data import DAYS, FOLDER, SATELLITES, START, STORE  # noqa: E402
 
 
-EAST, NORTH = (141.0, 153.0), (30.0, 42.0)
-IN_A_ROW = 5
+CONFIG = read_settings(__file__)
+
+
+EAST, NORTH = CONFIG["east"], CONFIG["north"]
+IN_A_ROW = CONFIG["in_a_row"]
 BUOYS = "https://noaa-oar-hourly-gdp-pds.s3.amazonaws.com/experimental/gdp6h_ragged_dec24.zarr"
 WARMTH = "https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr/202402/oisst-avhrr-v02r01.20240210.nc"
 

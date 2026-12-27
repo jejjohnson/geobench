@@ -15,15 +15,20 @@ import model
 import numpy as np
 import pyrox_gp as px
 
+from geobench.tutorials.settings import read_settings
 
-STEP, DRAWS = 2, 100
-WIDE = 200  # neighbours of a place: between the tracks of the ships, the closest 30 all hang at one or two stations
-NARROW = (30, 80)  # and what the volume would be with fewer
-MANY, SOME = 1000, 200  # neighbours, and places, to judge the map and the draws with
-DEPTHS = np.r_[np.arange(12.5, 500, 25), np.arange(525, 1500, 50)]  # the middles of the layers
+
+CONFIG = read_settings(__file__)
+
+
+STEP, DRAWS = CONFIG["step"], CONFIG["draws"]
+WIDE = CONFIG["wide"]  # neighbours of a place: between the tracks of the ships, the closest 30 all hang at one or two stations
+NARROW = CONFIG["narrow"]  # and what the volume would be with fewer
+MANY, SOME = CONFIG["many"], CONFIG["some"]  # neighbours, and places, to judge the map and the draws with
+DEPTHS = np.r_[np.arange(*CONFIG["upper"]), np.arange(*CONFIG["lower"])]  # the middles of the layers
 THICK = np.r_[np.full(20, 25.0), np.full(20, 50.0)]
 # from the Isthmus of Tehuantepec to Colombia: what lies north-east of this line is the Atlantic
-SPINE = np.array([[260, 20], [265.5, 16.8], [270, 14.8], [275, 11.5], [277, 8.9], [279.5, 8.9], [282.5, 7.5], [283.5, 4], [284, -4]])
+SPINE = np.array(CONFIG["spine"])
 
 
 def sea():
@@ -69,7 +74,7 @@ if __name__ == "__main__":
 
     def draw(count):
         out = np.empty((DRAWS, len(there)), "f4")
-        out[:, order] = posterior.sample(jax.random.key(0), jnp.asarray(there[order]), DRAWS, num_neighbors=count)
+        out[:, order] = posterior.sample(jax.random.key(CONFIG["seed"]), jnp.asarray(there[order]), DRAWS, num_neighbors=count)
         return out + base.astype("f4")
 
     draws = draw(WIDE)
@@ -93,7 +98,7 @@ if __name__ == "__main__":
     with np.errstate(all="ignore"):
         middle, low, high = np.nanquantile(tops, [0.5, 0.025, 0.975], axis=0)
     # both against a map with many more neighbours, at some of the places
-    some = np.random.default_rng(0).choice(len(there), SOME, replace=False)
+    some = np.random.default_rng(CONFIG["seed_main"]).choice(len(there), SOME, replace=False)
     close, exact_bar = model.predict(theta, jnp.asarray(x), y, jnp.asarray(there[some]), MANY, chunk=32)
     middle_of_draws = draws.mean(0) - base
 

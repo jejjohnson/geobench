@@ -3,18 +3,63 @@ stages:
   patch:
     cmd: env OPENBLAS_NUM_THREADS=4 python patch.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/nine_days.npz
       hash: md5
       md5: fc7c0ef0516d92647d3bf6674750f270
       size: 1209581
     - path: model.py
       hash: md5
-      md5: 5bd7bcfd12e6919e6844f4ee095663da
-      size: 5550
+      md5: 86db6ded5096a20be204c467800e27c0
+      size: 5676
     - path: patch.py
       hash: md5
-      md5: 3bcd4a3bd4cd0578ebdf68218b0f8df3
-      size: 6929
+      md5: 079a9e90abbbcfcf6c00b9162ee1858f
+      size: 7024
+    params:
+      ../../configs/reports/gp-ice-windows.yaml:
+        model:
+          width: 200.0
+          borrow: 50.0
+          fit: 450
+          seats: 3000
+          fewest: 150
+          spread:
+          - 1
+          - 0.7
+          - 0.7
+          - 0.5
+          - 0.7
+          - 0.5
+          start:
+          - 4
+          - 150
+          - 8
+          - 7
+          - 3
+          - 30.0
+        patch:
+          corner:
+          - -900.0
+          - 500.0
+          side: 600.0
+          pixels: 60
+          start:
+          - 8
+          - 150
+          - 6
+          - 9
+          some: 1500
+          times: 3
+          nearest:
+          - 10
+          - 30
+          - 100
+          - 300
+          seed: 1
     outs:
     - path: fits/patch.json
       hash: md5
@@ -29,16 +74,54 @@ stages:
     deps:
     - path: arctic.py
       hash: md5
-      md5: a60c13c51fe5bc08b07de788b3ba1b3a
-      size: 3639
+      md5: 31339b9147b7a5cccf8c102dafed7f41
+      size: 3806
     - path: data/nine_days.npz
       hash: md5
       md5: fc7c0ef0516d92647d3bf6674750f270
       size: 1209581
     - path: model.py
       hash: md5
-      md5: 5bd7bcfd12e6919e6844f4ee095663da
-      size: 5550
+      md5: 86db6ded5096a20be204c467800e27c0
+      size: 5676
+    params:
+      ../../configs/reports/gp-ice-windows.yaml:
+        arctic:
+          step: 20.0
+          east:
+          - -3400
+          - 2400
+          north:
+          - -2700
+          - 3200
+          centres_east:
+          - -3300
+          - 2400
+          - 200
+          centres_north:
+          - -2600
+          - 3200
+          - 200
+        model:
+          width: 200.0
+          borrow: 50.0
+          fit: 450
+          seats: 3000
+          fewest: 150
+          spread:
+          - 1
+          - 0.7
+          - 0.7
+          - 0.5
+          - 0.7
+          - 0.5
+          start:
+          - 4
+          - 150
+          - 8
+          - 7
+          - 3
+          - 30.0
     outs:
     - path: fits/arctic.json
       hash: md5
@@ -57,12 +140,47 @@ stages:
       size: 4093764
     - path: hide.py
       hash: md5
-      md5: 1316b6fd49e962e14ca9ce2436095ade
-      size: 8378
+      md5: d7ba8d3bafe067403a5a7f6a8c539cb6
+      size: 8527
     - path: model.py
       hash: md5
-      md5: 5bd7bcfd12e6919e6844f4ee095663da
-      size: 5550
+      md5: 86db6ded5096a20be204c467800e27c0
+      size: 5676
+    params:
+      ../../configs/reports/gp-ice-windows.yaml:
+        hide:
+          near: 100.0
+          some: 60
+          smooth: 200.0
+          far: 3
+          centres_east:
+          - -3300
+          - 2400
+          - 200
+          centres_north:
+          - -2600
+          - 3200
+          - 200
+        model:
+          width: 200.0
+          borrow: 50.0
+          fit: 450
+          seats: 3000
+          fewest: 150
+          spread:
+          - 1
+          - 0.7
+          - 0.7
+          - 0.5
+          - 0.7
+          - 0.5
+          start:
+          - 4
+          - 150
+          - 8
+          - 7
+          - 3
+          - 30.0
     outs:
     - path: fits/hidden.npz
       hash: md5
@@ -71,6 +189,10 @@ stages:
   score:
     cmd: python score.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/satellites.npz
       hash: md5
       md5: 018d1612461fce01e668a4695a07bdd8
@@ -81,16 +203,58 @@ stages:
       size: 8857134
     - path: hide.py
       hash: md5
-      md5: 1316b6fd49e962e14ca9ce2436095ade
-      size: 8378
+      md5: d7ba8d3bafe067403a5a7f6a8c539cb6
+      size: 8527
     - path: model.py
       hash: md5
-      md5: 5bd7bcfd12e6919e6844f4ee095663da
-      size: 5550
+      md5: 86db6ded5096a20be204c467800e27c0
+      size: 5676
     - path: score.py
       hash: md5
-      md5: ede19a542e9363c86d00b286979025ad
-      size: 6399
+      md5: 322ede0699ec998eeffaf01860a792ca
+      size: 6498
+    params:
+      ../../configs/reports/gp-ice-windows.yaml:
+        hide:
+          near: 100.0
+          some: 60
+          smooth: 200.0
+          far: 3
+          centres_east:
+          - -3300
+          - 2400
+          - 200
+          centres_north:
+          - -2600
+          - 3200
+          - 200
+        model:
+          width: 200.0
+          borrow: 50.0
+          fit: 450
+          seats: 3000
+          fewest: 150
+          spread:
+          - 1
+          - 0.7
+          - 0.7
+          - 0.5
+          - 0.7
+          - 0.5
+          start:
+          - 4
+          - 150
+          - 8
+          - 7
+          - 3
+          - 30.0
+        score:
+          z: 1.959964
+          block: 50.0
+          enough: 5
+          thick: 20.0
+          beside: 150.0
+          few: 300
     outs:
     - path: fits/scores.json
       hash: md5
@@ -99,10 +263,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -125,16 +293,16 @@ stages:
       size: 17592
     - path: arctic.py
       hash: md5
-      md5: a60c13c51fe5bc08b07de788b3ba1b3a
-      size: 3639
+      md5: 31339b9147b7a5cccf8c102dafed7f41
+      size: 3806
     - path: data/nine_days.npz
       hash: md5
       md5: fc7c0ef0516d92647d3bf6674750f270
       size: 1209581
     - path: draw.py
       hash: md5
-      md5: 17bcd4ea93cec9086beaf6d56916bc47
-      size: 6008
+      md5: c22d5b10f2202dae49e0410d6ccde30a
+      size: 4589
     - path: fits/arctic.npz
       hash: md5
       md5: 4500fca0c6ac3e708bd7a20b6a01ab23
@@ -153,20 +321,96 @@ stages:
       size: 9063
     - path: hide.py
       hash: md5
-      md5: 1316b6fd49e962e14ca9ce2436095ade
-      size: 8378
+      md5: d7ba8d3bafe067403a5a7f6a8c539cb6
+      size: 8527
     - path: model.py
       hash: md5
-      md5: 5bd7bcfd12e6919e6844f4ee095663da
-      size: 5550
+      md5: 86db6ded5096a20be204c467800e27c0
+      size: 5676
     - path: score.py
       hash: md5
-      md5: ede19a542e9363c86d00b286979025ad
-      size: 6399
+      md5: 322ede0699ec998eeffaf01860a792ca
+      size: 6498
     - path: windows.js
       hash: md5
       md5: d2b8defd9e9884032225ffecab4dfd82
       size: 19428
+    params:
+      ../../configs/reports/gp-ice-windows.yaml:
+        arctic:
+          step: 20.0
+          east:
+          - -3400
+          - 2400
+          north:
+          - -2700
+          - 3200
+          centres_east:
+          - -3300
+          - 2400
+          - 200
+          centres_north:
+          - -2600
+          - 3200
+          - 200
+        draw:
+          shown:
+          - - -2600
+            - 2000
+          - - -2300
+            - 2600
+          low: -5
+          high: 55
+          bar: 8
+          from:
+          - 707.5
+          - -122.5
+          heading:
+          - -0.98986579
+          - -0.14200606
+          piece: 25
+          first: 4
+          pieces: 51
+        hide:
+          near: 100.0
+          some: 60
+          smooth: 200.0
+          far: 3
+          centres_east:
+          - -3300
+          - 2400
+          - 200
+          centres_north:
+          - -2600
+          - 3200
+          - 200
+        model:
+          width: 200.0
+          borrow: 50.0
+          fit: 450
+          seats: 3000
+          fewest: 150
+          spread:
+          - 1
+          - 0.7
+          - 0.7
+          - 0.5
+          - 0.7
+          - 0.5
+          start:
+          - 4
+          - 150
+          - 8
+          - 7
+          - 3
+          - 30.0
+        score:
+          z: 1.959964
+          block: 50.0
+          enough: 5
+          thick: 20.0
+          beside: 150.0
+          few: 300
     outs:
     - path: html
       hash: md5

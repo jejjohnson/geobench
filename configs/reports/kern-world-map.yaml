@@ -1,0 +1,18 @@
+# The settings of reports/kern-world-map, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  year: 2015
+
+fetch_data:
+  years: [2001, 2021]  # for range
+
+fit:
+  lengths: [1, 2, 3, 4, 5, 6, 8]  # 1,000 km
+  # variance, for a kernel of size one
+  noise: [1.0e-08, 1.0e-07, 1.0e-06, 1.0e-05, 0.0001, 0.001, 0.01, 0.03, 0.1, 0.3]
+
+globe:
+  radius: 6.371  # of the Earth, 1,000 km
+  places: 300  # that we see
+  learn: [2001, 2011]  # for tuple of range
+  test: [2011, 2021]  # for tuple of range

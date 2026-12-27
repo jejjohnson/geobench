@@ -9,10 +9,15 @@ import jax.numpy as jnp
 import numpy as np
 from model import DEEP_LIGHT, DEPTHS, FADES, HERE, MODELS, NUMBERS, SUMMER, YEARS, as_depth, columns, evidence, fit, gls, kept, posterior, predict, quantiles, readings, record, seen_days, summers
 
+from geobench.tutorials.settings import read_settings
 
-DRIFTS = 0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 40.0  # °C by the end of August
-LAGS = 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15
-BOTTOM = 120  # m: the heat of the summer stays above
+
+CONFIG = read_settings(__file__)
+
+
+DRIFTS = CONFIG["drifts"]  # °C by the end of August
+LAGS = CONFIG["lags"]
+BOTTOM = CONFIG["bottom"]  # m: the heat of the summer stays above
 
 
 def judged(d, s):

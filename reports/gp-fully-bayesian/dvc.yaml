@@ -52,6 +52,9 @@ stages:
       - ../gp-spectral-toys/tracks.csv
       - ../../src/geobench/figures/interactive.html
       - ../../src/geobench/figures/interactive.py
+    params:
+      - ../../configs/reports/gp-fully-bayesian.yaml:
+          - draw_spectral
     outs:
       - html/spectral
   state-space:

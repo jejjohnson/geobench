@@ -3,18 +3,43 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/line.npz
       hash: md5
       md5: a27175a8423ccd5631885592d1d54a37
       size: 17649
     - path: fit.py
       hash: md5
-      md5: 130109997858a7b5d18687f6be43938c
-      size: 3278
+      md5: 7d4a862c68ad8094a1abd6338cecdc75
+      size: 3424
     - path: waves.py
       hash: md5
-      md5: 1e62cbb0f877dabe060eb499242c1bec
-      size: 3751
+      md5: 0da2d6d47ade4384c2ac7161984f8ed6
+      size: 3824
+    params:
+      ../../configs/reports/kern-cold-waves.yaml:
+        fit:
+          speeds:
+          - -1.0
+          - 1.01
+          - 0.1
+          east:
+          - -24
+          - 25
+          later:
+          - 0
+          - 41
+        waves:
+          every: 3
+          buoys:
+          - 2
+          - 
+          - 12
+          shortest: 0.5
+          equal: 0.1
     outs:
     - path: fits/difference.json
       hash: md5
@@ -23,14 +48,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -65,8 +90,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: data/line.npz
       hash: md5
       md5: a27175a8423ccd5631885592d1d54a37
@@ -85,8 +110,18 @@ stages:
       size: 47064
     - path: waves.py
       hash: md5
-      md5: 1e62cbb0f877dabe060eb499242c1bec
-      size: 3751
+      md5: 0da2d6d47ade4384c2ac7161984f8ed6
+      size: 3824
+    params:
+      ../../configs/reports/kern-cold-waves.yaml:
+        waves:
+          every: 3
+          buoys:
+          - 2
+          - 
+          - 12
+          shortest: 0.5
+          equal: 0.1
     outs:
     - path: html
       hash: md5

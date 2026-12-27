@@ -6,13 +6,18 @@ import sys
 import numpy as np
 from reach import HERE, NAMES, area, between, crowded, of_distance, off, points, readings, rules, scores
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-world-map"))
 from globe import TEST  # noqa: E402
 
 
-LENGTHS = np.round(np.geomspace(0.2, 16, 25), 4)  # 1,000 km
-STRETCHES = (0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4)
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = np.round(np.geomspace(*CONFIG["lengths"]), 4)  # 1,000 km
+STRETCHES = CONFIG["stretches"]
 
 
 def study(name, sets, stretch=1.0, lengths=LENGTHS):

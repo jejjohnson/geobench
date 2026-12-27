@@ -13,6 +13,8 @@ import json
 import os
 from pathlib import Path
 
+from geobench.tutorials.settings import read_settings
+
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # four processes with one thread each
 
@@ -21,12 +23,15 @@ from scipy.linalg import LinAlgError, cho_solve, cholesky, solve_triangular
 from scipy.optimize import minimize
 
 
+CONFIG = read_settings(__file__)
+
+
 HERE = Path(__file__).resolve().parent
-WIDTH = 200.0  # side of a window, km
-BORROW = 50.0  # how far a window reads outside, km
-FIT, SEATS, FEWEST = 450, 3000, 150  # readings in a fit, at most in a solve, and at least in a window
-SPREAD = np.array([1, 0.7, 0.7, 0.5, 0.7, 0.5])  # of the prior on the logarithm of each setting
-START = np.array([4, 150, 8, 7, 3, 30.0])  # cm, km, days, cm, cm, km
+WIDTH = CONFIG["width"]  # side of a window, km
+BORROW = CONFIG["borrow"]  # how far a window reads outside, km
+FIT, SEATS, FEWEST = CONFIG["fit"], CONFIG["seats"], CONFIG["fewest"]  # readings in a fit, at most in a solve, and at least in a window
+SPREAD = np.array(CONFIG["spread"])  # of the prior on the logarithm of each setting
+START = np.array(CONFIG["start"])  # cm, km, days, cm, cm, km
 
 
 def published():

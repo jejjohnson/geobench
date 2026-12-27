@@ -10,15 +10,21 @@ from math import gamma, pi, prod
 
 import numpy as np
 from fit import HALF_WIDTHS, MODES
-from model import CENTRE, GUESS, HERE, Fixed, flat, lengths, matern, readings, squares
+from model import CENTRE, GUESS, HERE, Fixed, flat, lengths, matern, readings
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
 
-NU = dict(rbf=None, m52=2.5, m12=0.5)
+
+CONFIG = read_settings(__file__)
+
+
+NU = CONFIG["nu"]
 SHAPE = dict(rbf=lambda r: np.exp(-(r**2) / 2), m52=matern, m12=lambda r: np.exp(-r))
-HOUR, HALF_DAY = 54, (84, 96)
-IN_2D = [(m, m) for m in (3, 4, 6, 8, 11, 16, 22, 32)]
-IN_3D = [(5, 5, 8), (8, 8, 14), MODES["fixed_small"], (14, 14, 26), MODES["fixed_large"]]
+HOUR, HALF_DAY = CONFIG["hour"], CONFIG["half_day"]
+IN_2D = [(m, m) for m in CONFIG["in_2d"]]
+IN_3D = [MODES[m] if isinstance(m, str) else m for m in CONFIG["in_3d"]]
 SIZE, NOISE = GUESS["size"], GUESS["noise"]
 
 
@@ -65,8 +71,8 @@ def study(kind, where, y, grid, modes, features, rolls, ways=()):
     scale = lengths(GUESS, where.shape[1])
     x, new, N = where / scale, grid / scale, len(y)
     eye = NOISE**2 * np.eye(N)
-    K = SIZE**2 * SHAPE[kind](np.sqrt(squares(x, x)))
-    _, logdet, mean, sd = posterior(K + eye, SIZE**2 * SHAPE[kind](np.sqrt(squares(new, x))), SIZE**2, y)
+    K = SIZE**2 * SHAPE[kind](np.sqrt(squared_distances(x, x)))
+    _, logdet, mean, sd = posterior(K + eye, SIZE**2 * SHAPE[kind](np.sqrt(squared_distances(new, x))), SIZE**2, y)
     counts = np.maximum(np.linalg.eigvalsh(K), 0)
 
     def lost(both):
@@ -75,7 +81,7 @@ def study(kind, where, y, grid, modes, features, rolls, ways=()):
         nats = 0.5 * (np.trace(cho_solve(factor, K + eye)) - N + logdet_waves - logdet)
         return [nats, np.sqrt(np.mean((m - mean) ** 2)), s.mean(), (U**2).sum(axis=1).mean()]
 
-    both, rng = np.concatenate([x, new]), np.random.default_rng(0)
+    both, rng = np.concatenate([x, new]), np.random.default_rng(CONFIG["seed"])
     out = dict(readings=N, directions=float((counts / (counts + NOISE**2)).sum()), bar=float(sd.mean()))
     out["fixed"] = [[prod(m), *map(float, lost(fixed(kind, both, m)))] for m in modes]
     out["random"] = [[F, *np.mean([lost(random(kind, both, F, rng)) for _ in range(rolls)], axis=0).tolist()] for F in features]

@@ -21,3 +21,4 @@ numpyro==0.21.0
 optax==0.2.8
 optimistix==0.1.0
 flowjax==19.1.1
+pyyaml==6.0.3

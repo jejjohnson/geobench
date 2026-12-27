@@ -12,9 +12,14 @@ from hide import F, M, cores
 from model import HERE, Places, Samples, Visits, Waves, Weights, choose, gram, inputs, ripples, settings, whitened
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-DAY, S, SEED, CELL, SHOWN = 365, 200, 2, 0.05**2, 6  # CELL in million km²
-WARM, SHALLOW = 1.0, 300.0  # °C and m
+
+CONFIG = read_settings(__file__)
+
+
+DAY, S, SEED, CELL, SHOWN = 365, CONFIG["s"], CONFIG["seed"], CONFIG["cell"], CONFIG["shown"]  # CELL in million km²
+WARM, SHALLOW = CONFIG["warm"], CONFIG["shallow"]  # °C and m
 
 
 def main():

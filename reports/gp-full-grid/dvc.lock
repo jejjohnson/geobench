@@ -9,12 +9,41 @@ stages:
       size: 44620
     - path: fit.py
       hash: md5
-      md5: 4b4f69caf3c456e5de2f762787dca1ab
-      size: 6367
+      md5: 9b4705eaea41321e754e4a8650a38409
+      size: 6475
     - path: model.py
       hash: md5
-      md5: e61a65c12b2b1abdabaf4a3caef52de8
-      size: 7783
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        fit:
+          orders:
+          - - 0.5
+            - 1/2
+          - - 1.5
+            - 3/2
+          window: 40
+          starts:
+          - 60
+          - 140
+          - 220
+          - 300
+          - 450
+          - 520
+          month: 30
+          map_depths:
+          - 0.0
+          - 200.1
+          - 2.5
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
     outs:
     - path: fits/alike.csv
       hash: md5
@@ -39,10 +68,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -57,8 +86,8 @@ stages:
       size: 44620
     - path: draw.py
       hash: md5
-      md5: 566f4bfb2ae87ab771f9a5c2603865ad
-      size: 4880
+      md5: 4185bf1a06b759e4a092f13745cc115c
+      size: 3247
     - path: fits/hidden.csv
       hash: md5
       md5: 3b096daf835a5958bde93e44f58ad56f
@@ -73,8 +102,20 @@ stages:
       size: 19209
     - path: model.py
       hash: md5
-      md5: e61a65c12b2b1abdabaf4a3caef52de8
-      size: 7783
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        draw:
+          pattern_days: 2
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
     outs:
     - path: html
       hash: md5
@@ -84,6 +125,10 @@ stages:
   timing:
     cmd: python timing.py
     deps:
+    - path: ../../src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
     - path: data/temperature.csv
       hash: md5
       md5: 82d43713886d97065c0eeb0d209ade1d
@@ -94,12 +139,22 @@ stages:
       size: 1868
     - path: model.py
       hash: md5
-      md5: e61a65c12b2b1abdabaf4a3caef52de8
-      size: 7783
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
     - path: timing.py
       hash: md5
       md5: 98522d9d48d15cdd91831554c0110ca4
       size: 2229
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
     outs:
     - path: fits/timing.csv
       hash: md5

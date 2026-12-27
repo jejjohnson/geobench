@@ -14,12 +14,17 @@ from jax.scipy.linalg import solve_triangular
 from model import DEGREE, END, HERE, PIECES, SEED, START, altimeters, ask_buoys, buoys, elsewhere, fifth, matern, prior_of, recipe, scatterometer, settings, through
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 WAYS = {"slope": ("slope", 1), "slope_10": ("slope", 10), "round_1": (fifth(2 * PIECES), 1), "round_2": (fifth(2 * PIECES), 2), "round_3": (fifth(2 * PIECES), 3), "round_10": (fifth(2 * PIECES), 10)}
-SCALE = np.array([1.0, 1.0, 25.0])  # an hour counts like 25 km
-KNOWN = [0.0, 1.0, 2.0, 3.0, 100.0]  # how well the buoys know the direction: |mean| over the standard deviation
-STRONG = 8.0  # m/s, a fresh breeze
-DRAWS = 2000
+SCALE = np.array(CONFIG["scale"])  # an hour counts like 25 km
+KNOWN = list(CONFIG["known"])  # how well the buoys know the direction: |mean| over the standard deviation
+STRONG = CONFIG["strong"]  # m/s, a fresh breeze
+DRAWS = CONFIG["draws"]
 
 
 def each_log(mean, cov, wind, small):

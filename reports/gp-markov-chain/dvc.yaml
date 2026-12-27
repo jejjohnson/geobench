@@ -7,6 +7,10 @@ stages:
       - data/satellite.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-markov-chain.yaml:
+          - fit
+          - model
     outs:
       - fits/memory.csv
       - fits/settings.csv
@@ -20,23 +24,33 @@ stages:
       - fits/settings.csv
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-markov-chain.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.csv
       - fits/scores.csv
   timing:
     cmd: python timing.py
     deps:
+      - ../../src/geobench/core/timing.py
       - data/buoy.csv
       - data/satellite.csv
       - fit.py
       - model.py
       - timing.py
+    params:
+      - ../../configs/reports/gp-markov-chain.yaml:
+          - fit
+          - model
+          - timing
     outs:
       - fits/timing.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -49,5 +63,9 @@ stages:
       - fits/scores.csv
       - fits/years.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-markov-chain.yaml:
+          - fit
+          - model
     outs:
       - html

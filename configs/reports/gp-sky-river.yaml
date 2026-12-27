@@ -1,0 +1,59 @@
+# The settings of reports/gp-sky-river, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  cell: 100.0  # cell, half: km, the map of whole.py
+  half: [3300.0, 2100.0]
+  window: 12.0  # hours
+  none: 255
+  rain: 254
+
+fetch_vapour:
+  satellites: [N15, N16, N18, N19, MOA]
+  days: [350, 357]  # for range; the day of the year in a file's name is the one in which its orbit starts
+  half_a_scan: 0.0011111111111111111  # hours
+  hours: 120
+  south_north: [15, 50]
+  west_east: [185, 245]
+
+fit:
+  draws: 8
+  readings: 2500
+
+model:
+  seed: 0
+  centre: [32.0, 215.0]  # 32° N, 145° W: the middle of the flat map
+  hours: 120.0
+  satellites: [NOAA-15, NOAA-16, NOAA-18, NOAA-19, Metop-A]
+  jitter: 1.0e-06
+  block: 4096
+  small_pass: 200  # passes with fewer readings than this are never hidden
+  guess: [11.0, 750.0, 33.0, 1.5]  # for Settings
+
+patch:
+  low: [200.0, -900.0, 42.0]  # for np.array
+  high: [1800.0, 700.0, 78.0]  # for np.array
+  steps: [[400, 400, 12], [267, 267, 9], [200, 200, 7.2], [160, 160, 5.14], [123, 123, 4]]
+  shown: 2  # the row of STEPS that the figures open up
+  sides: [100, 1601, 100]  # for np.arange; km, of the squares that are averaged
+  noon: 60.0
+  fit: 2000  # readings of the patch for the noise that each family would choose
+
+race:
+  batch: 512
+  turns: 1000
+  every: 25
+  rates: {values: [0.03, 0.1, 0.3], whitened: [0.01, 0.03, 0.1], natural: [0.01, 0.03, 0.1]}
+  repeats: 15
+
+whole:
+  step: [300.0, 300.0, 12.0]  # for np.array; km, km, hours: about 0.4 of the reach and of the memory
+  few: [600.0, 600.0, 24.0]  # for np.array; the decoupled summary's boxes for the error bar
+  # a box is kept if a reading is closer to its centre than this share of the box, along each axis
+  margin: 0.75
+  cell: 100.0  # km, of the maps
+  map_every: 6
+  coast: [[25, 42], [225, 243]]  # latitude and longitude of the water off California that is weighed
+  thinned: 5000
+  sample: 400  # readings of a hidden pass that its mean is taken over
+  lone: 100.0  # lone, near: for the nearest reading: 100 km count as much as three hours
+  near: 3.0

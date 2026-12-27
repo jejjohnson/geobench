@@ -4,36 +4,55 @@ stages:
   fit:
     cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/waves.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-stopping-early.yaml:
+          - fit
     outs:
       - fits/settings.json
   storm:
     cmd: python storm.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - data/land.npz
       - data/waves.npz
       - fits/settings.json
       - model.py
       - storm.py
+    params:
+      - ../../configs/reports/gp-stopping-early.yaml:
+          - storm
     outs:
       - fits/storm.json
       - fits/storm.npz
   hide:
     cmd: python hide.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/waves.npz
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-stopping-early.yaml:
+          - hide
     outs:
       - fits/hidden.csv
       - fits/hidden.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -47,5 +66,10 @@ stages:
       - model.py
       - stopping.js
       - storm.py
+    params:
+      - ../../configs/reports/gp-stopping-early.yaml:
+          - draw
+          - hide
+          - storm
     outs:
       - html

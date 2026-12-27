@@ -6,11 +6,16 @@ more come from `../gp-many-functions/many.js` and `../gp-matheron-rule/matheron.
 
 import base64
 import json
-import re
 
 import numpy as np
 import pandas as pd
 from model import FIT_MONTH, HERE
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO, KUROSHIO, SAMOA = (
@@ -30,21 +35,10 @@ FIGURES = {
     "without": "What a float is compared with",
     "found": "The drifting floats that we find",
 }
-STEPS = (10, 40, 100, 200, 300, 400, 600, 1000)  # of the ones in `caches.py`
-LINE = 30  # the column of the map at 179° W
-EXAMPLES = (
-    4902402,
-    3901291,
-    5903825,
-    5903805,
-    4903286,
-    4902368,
-)  # four that drift, a good one and a false alarm
+STEPS = CONFIG["steps"]  # of the ones in `caches.py`
+LINE = CONFIG["line"]  # the column of the map at 179° W
+EXAMPLES = CONFIG["examples"]  # four that drift, a good one and a false alarm
 WAYS = ("median of twenty", "without the float", "without suspicious floats")
-
-
-def pack(values, kind="<i2"):
-    return base64.b64encode(np.rint(values).astype(kind).tobytes()).decode()
 
 
 def bits(mask):
@@ -112,52 +106,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the borrowed tools, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(
-        re.search(
-            rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M
-        )[0]
-        for file, names in BORROWED.items()
-        for name in names
-    )
-    top = "// The figures of 'gp_caches.md': written by geobench's reports/gp-prediction-caches/draw.py.\n"
-    mine = (HERE / "caches.js").read_text(encoding="utf-8")
-    return "\n".join(
-        [
-            top + "const DATA = JSON.parse(`__DATA__`);",
-            colours,
-            tools,
-            borrowed,
-            mine,
-            intro[intro.index("export default") :],
-        ]
-    )
-
-
 if __name__ == "__main__":
-    shell = re.search(
-        r'^PAGE = """(.*?)"""$',
-        (INTRO / "draw.py").read_text(encoding="utf-8"),
-        re.S | re.M,
-    )[1]
-    module = source().replace(
-        "__DATA__", json.dumps(figure_data(), separators=(",", ":"))
-    )
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "caches.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title,
-            css=style,
-            script=module.replace("export default", "const figures ="),
-            model=json.dumps([["figure", name], ["alt", title]]),
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_caches.md", [HERE / "caches.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "caches", module, FIGURES, INTRO / "start.css"))

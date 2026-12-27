@@ -18,13 +18,18 @@ from datetime import datetime
 import numpy as np
 from model import HERE, flat, matern
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 ARCHIVE = "https://www.ncei.noaa.gov/data/global-marine/archive/202110.tar.gz"
 COAST = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson"
-WEST, EAST, SOUTH, NORTH = -180, -120, 22, 60
-START, HOURS = datetime(2021, 10, 20), 192
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+START, HOURS = datetime(*CONFIG["start"]), CONFIG["hours"]
 KINDS = ("5", "6", "7")  # ships, moored buoys, drifting buoys
-LIMIT = 6.0  # error bars that a reading may be away from what the others say
+LIMIT = CONFIG["limit"]  # error bars that a reading may be away from what the others say
 
 
 def reports(raw):

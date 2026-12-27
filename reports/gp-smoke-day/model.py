@@ -14,15 +14,21 @@ import scipy.optimize as so
 from jax.scipy.linalg import solve_triangular
 from jax.scipy.special import log_ndtr
 
+from geobench.tutorials.globe import local_map
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
-DEGREE = 111.2  # km
-CENTRE = 42.0, -75.0  # of the flat map
-JITTER = 1e-4  # on the diagonal of the prior, a constant
-OPEN = 1e3  # stands for no limit
+SEED = CONFIG["seed"]
+CENTRE = CONFIG["centre"]  # of the flat map
+JITTER = CONFIG["jitter"]  # on the diagonal of the prior, a constant
+OPEN = CONFIG["open"]  # stands for no limit
 LOG_ROOT = 0.5 * np.log(2 * np.pi)
 
 
@@ -34,13 +40,13 @@ class Data(NamedTuple):
 
 def flat(lat, lon):
     """Degrees to km east and km north of the middle of the map."""
-    return np.stack([(np.asarray(lon) - CENTRE[1]) * DEGREE * np.cos(np.radians(CENTRE[0])), (np.asarray(lat) - CENTRE[0]) * DEGREE], -1)
+    return local_map(lat, lon, CENTRE)
 
 
 # the numbers that a report can hold, in miles. Old sensors know no 6, 8 and 9
-FINE = np.array([0, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 3 / 4, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 40, 50, 80])
+FINE = np.array(CONFIG["fine"])
 COARSE = FINE[~np.isin(FINE, (6, 8, 9))]
-SUMMIT = "KMWN"  # Mount Washington stands in the clouds, 1900 m above its neighbours
+SUMMIT = CONFIG["summit"]  # Mount Washington stands in the clouds, 1900 m above its neighbours
 
 
 class Reports(NamedTuple):
@@ -260,8 +266,8 @@ def down_laplace(p, data, f):
     return -(integral + (whole - (g - h * f) * f - 0.5 * h * f**2).sum())
 
 
-BOX = [(-6, 12), (-3, 3), (np.log(5), np.log(3000)), (np.log(0.02), np.log(3))]
-START = np.array([2.3, 0.0, np.log(150.0), np.log(0.4)])
+BOX = [ends if i < 2 else tuple(np.log(ends)) for i, ends in enumerate(CONFIG["box"])]
+START = np.array([*CONFIG["start"][:2], *np.log(CONFIG["start"][2:])])
 found = jax.jit(lambda p, data, start: moments(jnp.linalg.cholesky(prior(p, data.where)), p, data, 0.7, start=start))
 summit = jax.jit(lambda p, data: top(jnp.linalg.cholesky(prior(p, data.where)), p, data))
 
@@ -342,16 +348,5 @@ def true_evidence(key, p, data, rungs=6, keep=1500):
         half = (b - a) / 2
         up, down = np.exp(half * (u - u.max())), np.exp(-half * (w - w.min()))
         total += np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
-        noise += up.var() / up.mean() ** 2 / fresh(up) + down.var() / down.mean() ** 2 / fresh(down)
+        noise += up.var() / up.mean() ** 2 / effective_draws(up) + down.var() / down.mean() ** 2 / effective_draws(down)
     return total, float(np.sqrt(noise))
-
-
-def fresh(chain):
-    """How many independent draws a chain is worth."""
-    c = np.asarray(chain) - np.mean(chain)
-    size = 2 ** int(np.ceil(np.log2(2 * len(c))))
-    rho = np.fft.irfft(np.abs(np.fft.rfft(c, size)) ** 2)[: len(c)]
-    rho = rho / rho[0]
-    pairs = rho[0:-1:2] + rho[1::2]
-    stop = np.argmax(pairs < 0) if (pairs < 0).any() else len(pairs)
-    return float(len(c) / max(2 * pairs[:stop].sum() - 1, 1e-3))

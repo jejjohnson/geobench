@@ -3,17 +3,25 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../kern-world-map/data/december.npz
       - data/march.npz
       - fit.py
       - oceans.py
+    params:
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - fit
+          - oceans
     outs:
       - fits/panama.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -30,5 +38,9 @@ stages:
       - oceans.py
       - panama.js
       - sheet.js
+    params:
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - fit
+          - oceans
     outs:
       - html

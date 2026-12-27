@@ -6,17 +6,22 @@ The gap between the exact score and the bound, the map, its error bar, and the e
 import json
 
 import numpy as np
-from model import HERE, SEED, Look, Settings, Summary, averages, exact, fit_exact, inverse, kernel, lattice, places, read_settings, read_week
+from model import HERE, SEED, Look, Settings, Summary, averages, exact, fit_exact, fitted_settings, inverse, kernel, lattice, places, read_week
 from scipy.linalg import cholesky, solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-LOW, HIGH = np.array([200.0, -900.0, 42.0]), np.array([1800.0, 700.0, 78.0])
-STEPS = ([400, 400, 12], [267, 267, 9], [200, 200, 7.2], [160, 160, 5.14], [123, 123, 4])
-SHOWN = 2  # the row of STEPS that the figures open up
-SIDES = np.arange(100, 1601, 100)  # km, of the squares that are averaged
-NOON = 60.0
-FIT = 2000  # readings of the patch for the noise that each family would choose
+
+CONFIG = read_settings(__file__)
+
+
+LOW, HIGH = np.array(CONFIG["low"]), np.array(CONFIG["high"])
+STEPS = tuple(map(list, CONFIG["steps"]))
+SHOWN = CONFIG["shown"]  # the row of STEPS that the figures open up
+SIDES = np.arange(*CONFIG["sides"])  # km, of the squares that are averaged
+NOON = CONFIG["noon"]
+FIT = CONFIG["fit"]  # readings of the patch for the noise that each family would choose
 
 
 def cut(week, mean):
@@ -113,7 +118,7 @@ def chosen(x, y):
 
 
 if __name__ == "__main__":
-    s, week = read_settings(), read_week()
+    s, week = fitted_settings(), read_week()
     x, y = cut(week, week.vapour.mean())
     new, (square, weights) = grid(), squares()
     L, white, score = exact(x, y, s)

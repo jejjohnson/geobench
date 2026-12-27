@@ -3,26 +3,44 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../kern-two-oceans/oceans.py
       - data/tracks.npz
       - fit.py
       - points.py
+    params:
+      - ../../configs/reports/kern-many-points.yaml:
+          - fit
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - oceans
     outs:
       - fits/points.json
   clock:
     cmd: python clock.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../kern-two-oceans/oceans.py
       - clock.py
       - data/tracks.npz
       - points.py
+    params:
+      - ../../configs/reports/kern-many-points.yaml:
+          - clock
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - oceans
     outs:
       - fits/clock.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -39,5 +57,11 @@ stages:
       - fit.py
       - fits/points.json
       - points.py
+    params:
+      - ../../configs/reports/kern-many-points.yaml:
+          - draw
+          - fit
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - oceans
     outs:
       - html

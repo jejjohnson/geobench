@@ -1,7 +1,7 @@
 # The figures of the page on FITC and VFE: `pixi run dvc repro reports/gp-river-plume/dvc.yaml`
 # The fits run in their own environment (`needs.txt`): the default one has no JAX.
 vars:
-  - run: uvx --python 3.13 --with-requirements needs.txt python
+  - run: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python
 stages:
   crossings:
     cmd: ${run} crossings.py
@@ -10,55 +10,76 @@ stages:
       - data/salinity.npz
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - crossings
+          - model
     outs:
       - fits/crossings.json
   settings:
     cmd: ${run} settings.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - model.py
       - needs.txt
       - settings.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - model
     outs:
       - fits/settings.json
   windows:
     cmd: ${run} windows.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - fits/settings.json
       - model.py
       - needs.txt
       - windows.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - model
+          - windows
     outs:
       - fits/windows.json
   places:
     cmd: ${run} places.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - fits/settings.json
       - model.py
       - needs.txt
       - places.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - model
+          - places
     outs:
       - fits/places.json
   move:
     cmd: ${run} move.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - fits/settings.json
       - model.py
       - move.py
       - needs.txt
       - places.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - model
+          - move
+          - places
     outs:
       - fits/move.json
   maps:
     cmd: ${run} maps.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - fits/move.json
       - fits/places.json
@@ -67,13 +88,18 @@ stages:
       - model.py
       - needs.txt
       - places.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - maps
+          - model
+          - places
     outs:
       - fits/maps.json
       - fits/maps.npz
   hide:
     cmd: ${run} hide.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/salinity.npz
       - fits/settings.json
       - hide.py
@@ -81,12 +107,18 @@ stages:
       - needs.txt
       - places.py
       - windows.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - hide
+          - model
+          - places
+          - windows
     outs:
       - fits/hidden.json
   season:
     cmd: ${run} season.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - crossings.py
       - data/salinity.npz
       - fetch_salinity.py
@@ -95,13 +127,19 @@ stages:
       - needs.txt
       - places.py
       - season.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - crossings
+          - fetch_salinity
+          - model
+          - places
+          - season
     outs:
       - fits/season.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -118,5 +156,8 @@ stages:
       - fits/settings.json
       - fits/windows.json
       - river.js
+    params:
+      - ../../configs/reports/gp-river-plume.yaml:
+          - draw
     outs:
       - html

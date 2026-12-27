@@ -13,13 +13,18 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve, eigh_tridiagonal
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 NAMES = ("memory", "reach", "size", "noise")  # days, km, log10, log10
 # where the search begins. By eye it was 6, 200, 0.24 and 0.08, and a first search from there came close to these, with a noise near zero
-GUESS = {"memory": 1.7, "reach": 215.0, "size": 0.285, "noise": 0.01}
-FLOOR = 0.01  # of the noise. An exponential kernel is so rough that it takes on the noise too, and the search would end at zero
-FEWEST = 12  # a place counts as sea when it was seen on this many days
+GUESS = CONFIG["guess"]
+FLOOR = CONFIG["floor"]  # of the noise. An exponential kernel is so rough that it takes on the noise too, and the search would end at zero
+FEWEST = CONFIG["fewest"]  # a place counts as sea when it was seen on this many days
 
 
 def bay():
@@ -143,7 +148,7 @@ class Sheet:
             return self.k_t, self.k_s * self.apart / self.settings["reach"]
         return self.k_t, 2 * self.k_s
 
-    def score(self, probes=16, seed=0, tol=1e-4):
+    def score(self, probes=16, seed=CONFIG["seed"], tol=1e-4):
         """The log marginal likelihood, the error of its determinant, and the steps.
 
         The probes are z ~ N(0, P), stretched to z' P^-1 z = N, which takes a part of the chance away and changes no
@@ -164,7 +169,7 @@ class Sheet:
         value = -0.5 * (self.y @ found.x[:, 0] + logdet + count * np.log(2 * np.pi))
         return float(value), float(0.5 * np.std(extra, ddof=1) / np.sqrt(probes)), found.steps
 
-    def slopes(self, names, probes=8, seed=0, tol=1e-4):
+    def slopes(self, names, probes=8, seed=CONFIG["seed_slopes"], tol=1e-4):
         """The slopes of the score by the logs of the settings, and the average information.
 
         tr(A^-1 dA) is the mean of u' dA u with u = A^-1 z and z ~ N(0, A). On a grid such a z is cheap, since the
@@ -188,7 +193,7 @@ class Sheet:
     def weights(self, tol=1e-4):
         return self.solve(self.y, tol=tol).x
 
-    def draws(self, many, seed=0, tol=1e-3, chunk=16):
+    def draws(self, many, seed=CONFIG["seed_draws"], tol=1e-3, chunk=16):
         """Possible tables that agree with the readings (Matheron's rule): (days, places, many)."""
         rng = np.random.default_rng(seed)
         parts = []

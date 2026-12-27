@@ -1,0 +1,41 @@
+# The settings of reports/gp-prediction-caches, a section for each script (geobench.tutorials.settings reads them).
+
+caches:
+  steps: [10, 20, 40, 70, 100, 150, 200, 300, 400, 600, 800, 1000]
+  solves: [10, 30, 100, 300, 1000]
+  rank: 400
+  seed: 0
+
+draw:
+  steps: [10, 40, 100, 200, 300, 400, 600, 1000]  # of the ones in `caches.py`
+  line: 30  # the column of the map at 179° W
+  # four that drift, a good one and a false alarm
+  examples: [4902402, 3901291, 5903825, 5903805, 4903286, 4902368]
+
+fetch_argo:
+  years: [2017, 2022]
+  months: [1, 7]
+  depth: 1500.0  # depth, reach: dbar
+  reach: 200.0
+
+model:
+  fit_month: 202001
+  start: {size: 40.0, reach: 1000.0, noise: 12.0, own: 8.0}
+  bounds: {size: [5.0, 200.0], reach: [100.0, 10000.0], noise: [0.5, 50.0], own: [0.5, 50.0]}
+
+months:
+  steps: 400  # of Lanczos
+  suspicious: 12.0  # 0.001, off from the median of the twenty nearest floats
+  bad: 10.0
+  fine: 3.0
+  "false": 0.05
+  bands: [-40, -20, 0, 20, 40, 60]  # degrees north
+  draws: 300
+  seed: 0
+
+times:
+  steps: 400
+  misses: 100
+  tolerance: 0.0001
+  batch: 4096
+  seed: 0

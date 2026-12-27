@@ -8,24 +8,27 @@ import jax.numpy as jnp
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).resolve().parent
 DAY = 144  # steps of 10 minutes
 STEP = 1 / DAY  # days
-LONGITUDE = -89.66  # degrees east
-SUNRISE, SATELLITE, NIGHT, WARMEST = 6.5, 13.5, 1.5, 16.5  # solar time, hours
-HALF = pd.Timestamp("2023-07-01")
-JUNE = pd.Timestamp("2023-06-05"), pd.Timestamp("2023-06-19")
+LONGITUDE = CONFIG["longitude"]  # degrees east
+SUNRISE, SATELLITE, NIGHT, WARMEST = CONFIG["sunrise"], CONFIG["satellite"], CONFIG["night"], CONFIG["warmest"]  # solar time, hours
+HALF = pd.Timestamp(CONFIG["half"])
+JUNE = tuple(pd.Timestamp(day) for day in CONFIG["june"])
 NAMES = ("slow", "slow_memory", "steady", "day", "shape", "change", "rough", "rough_memory", "noise")
 # sizes in °C, memories in days, no unit for the shape
-STARTS = {  # the score has more than one peak: a rest that lasts for days, or one of some hours
-    "slow rest": dict(slow=0.8, slow_memory=7.0, steady=0.2, day=0.2, shape=1.0, change=10.0, rough=0.18, rough_memory=0.3, noise=0.055),
-    "fast rest": dict(slow=1.6, slow_memory=15.0, steady=0.36, day=0.23, shape=2.0, change=0.84, rough=0.08, rough_memory=0.08, noise=0.02),
-}
+STARTS = CONFIG["starts"]
 # harmonics, and the kernel of the slow part with the numbers it takes
-MODELS = {"page": (4, "rbf", 4), "one": (1, "rbf", 4), "matern": (4, "matern", 2), "flat": (None, "rbf", 4), "loose": (4, "rbf", 4)}
+MODELS = CONFIG["models"]
 WITHOUT = {"flat": ("steady", "day", "shape", "change"), "loose": ("steady",)}  # settings that a model does not have
 
 
@@ -111,8 +114,7 @@ def rbf(gap, memory):
 
 
 def matern32(gap, memory):
-    rate = np.sqrt(3) * np.abs(gap) / memory
-    return (1 + rate) * np.exp(-rate)
+    return matern(np.abs(gap), memory)
 
 
 def periodic(gap, shape):

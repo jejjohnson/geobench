@@ -10,9 +10,14 @@ import sys
 import numpy as np
 from globe import HERE, december, draw_places
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -20,7 +25,7 @@ FIGURES = {
     "weights": "The weights of a kernel on the globe",
     "world": "The sea in December 2015, from 300 places",
 }
-YEAR = 2015
+YEAR = CONFIG["year"]
 
 
 def sea(year=YEAR):

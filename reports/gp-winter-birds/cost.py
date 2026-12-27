@@ -4,7 +4,6 @@
 """
 
 import json
-import time
 
 import jax
 import jax.numpy as jnp
@@ -13,9 +12,15 @@ import scipy.optimize as so
 from jax.scipy.linalg import cho_solve
 from model import BIRD, BIRDS, HERE, Data, flat, height, one_step, prior, top
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
 
-SIZES = 250, 500, 1000, 2000, 4000
-CLOSE = 1e-3  # in f, the largest distance from the mode
+
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]
+CLOSE = CONFIG["close"]  # in f, the largest distance from the mode
 
 
 def cruises(n):
@@ -27,13 +32,7 @@ def cruises(n):
 
 
 def clock(what, times=5):
-    what()
-    took = []
-    for _ in range(times):
-        begin = time.perf_counter()
-        what()
-        took.append(time.perf_counter() - begin)
-    return float(np.median(took))
+    return median_seconds(what, fewest=times, at_least=0)
 
 
 def quasi(down, onto, start, f, most=3000):

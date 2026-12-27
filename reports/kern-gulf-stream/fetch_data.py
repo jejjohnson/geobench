@@ -1,6 +1,6 @@
 """The crossing of the page. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with numpy,shapely,pyyaml python fetch_data.py
 
 1. Surface temperature from NOAA Ship Ronald H. Brown, one reading a minute, 7 and 8 December 2022: the quality-controlled
    underway record of the SAMOS programme (Florida State University), served by NOAA CoastWatch's ERDDAP.
@@ -19,6 +19,11 @@ import numpy as np
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 SHIP = (
@@ -26,7 +31,7 @@ SHIP = (
     "?time,latitude,longitude,seaTemperature&time%3E=2022-12-07T10:00:00Z&time%3C=2022-12-08T23:00:00Z"
 )
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
-WEST, EAST, SOUTH, NORTH = -77.0, -64.0, 34.0, 43.0
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
 
 
 def fetch(url):

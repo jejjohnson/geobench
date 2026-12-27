@@ -9,16 +9,22 @@ import numpy as np
 import pandas as pd
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-DAY0 = pd.Timestamp("2023-11-10")
-EAST, NORTH = (150.0, 165.0), (-40.0, -28.0)
-SATELLITES, TEST = ("alg", "c2n", "h2b", "s3a", "s3b", "s6a-lr", "swon"), "j3n"  # Jason-3 is never used but to test
-LOST = 6801911
-DEGREE, MIDDLE = 111.32, np.radians(34)  # km in a degree of latitude, and the latitude of the flat map
+DAY0 = pd.Timestamp(CONFIG["day0"])
+EAST, NORTH = CONFIG["east"], CONFIG["north"]
+SATELLITES, TEST = CONFIG["satellites"], CONFIG["test"]  # Jason-3 is never used but to test
+LOST = CONFIG["lost"]
+DEGREE, MIDDLE = 111.32, np.radians(CONFIG["middle"])  # km in a degree of latitude, and the latitude of the flat map
 NAMES = ("size", "reach", "memory", "noise")
-BLOCK = 512
-STEP = 0.125  # days, one step of Runge-Kutta
+BLOCK = CONFIG["block"]
+STEP = CONFIG["step"]  # days, one step of Runge-Kutta
 
 
 def flat(lon, lat):
@@ -49,8 +55,7 @@ def reaches(theta):
 
 def squares(A, B, theta):
     """ρ² between places and days A and B, (len(A), len(B))."""
-    a, b = A / reaches(theta), B / reaches(theta)
-    return np.maximum((a * a).sum(axis=1)[:, None] + (b * b).sum(axis=1) - 2 * a @ b.T, 0)
+    return squared_distances(A / reaches(theta), B / reaches(theta))
 
 
 def matern(r2, size):

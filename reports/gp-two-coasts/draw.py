@@ -7,20 +7,25 @@ loads (`docs/gp/figures/graph.mjs`). The small tools that draw a slider, a plot 
 introduction's (`../gp-four-forms/`).
 """
 
-import base64
 import json
-import re
 
 import fit
 import numpy as np
 import pandas as pd
 
 import model
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = model.HERE
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("unpack", "range", "spaced", "choose", "rgb")  # of many.js
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+}
 FIGURES = {
     "data": "Two seas on the night of 18 June 2013",
     "reach": "What one reading says about the rest of the sea",
@@ -32,16 +37,12 @@ FIGURES = {
     "section": "Across the peninsula at 28.5° N",
     "hidden": "Hide readings, and predict them",
 }
-SHOWN = 60  # patterns in the figures
-LINE, MISSING = 28.5, -9999  # ° N; a node without a reading
-
-
-def pack(values):
-    return base64.b64encode(np.ascontiguousarray(values).tobytes()).decode()
+SHOWN = CONFIG["shown"]  # patterns in the figures
+LINE, MISSING = CONFIG["line"], -9999  # ° N; a node without a reading
 
 
 def hundredths(values):
-    return pack(np.where(np.isfinite(values), np.round(100 * np.nan_to_num(values)), MISSING).astype(np.int16))
+    return pack(values, scale=100, missing=MISSING)
 
 
 def pixels(night, k):
@@ -73,9 +74,9 @@ def figure_data():
     times = pd.read_csv(HERE / "fits/times.csv")
     hidden = json.loads((HERE / "fits/hidden.json").read_text())
     return dict(
-        nx=sea.shape[1], ny=sea.shape[0], h=sea.h, missing=MISSING, keep=pack(sea.cell.astype(np.int16)), y=hundredths(field),
-        lam=pack(np.maximum(lam, 0).astype(np.float32)), U=pack(np.round(U / np.abs(U).max(0) * 127).astype(np.int8).T),
-        px=pack(pixels(night, k)), pw=night.land.shape[1], ph=night.land.shape[0],
+        nx=sea.shape[1], ny=sea.shape[0], h=sea.h, missing=MISSING, keep=pack(sea.cell), y=hundredths(field),
+        lam=pack(np.maximum(lam, 0), "f4"), U=pack((U / np.abs(U).max(0) * 127).T, "i1"),
+        px=pack(pixels(night, k), "u1"), pw=night.land.shape[1], ph=night.land.shape[0],
         facts=dict(seen=int(np.isfinite(night.sst[k]).sum()), water=int((~night.land).sum()), links=len(sea.links), readings=len(seen)),
         page=page, line=row, coast=int(west[-1]), kept=[settings[f"patterns_{share:g}"]["count"] for share in fit.SHARES],
         times=[{name: None if np.isnan(v) else v for name, v in one.items()} for one in times.to_dict("records")],
@@ -83,26 +84,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, then this report's figures."""
-    intro, kuroshio = ((folder / name).read_text(encoding="utf-8") for folder, name in ((INTRO, "start.js"), (KUROSHIO, "many.js")))
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", kuroshio, re.M)[0] for name in BORROWED)
-    top = "// The figures of 'gp_graph.md': written by geobench's reports/gp-two-coasts/draw.py.\n"
-    mine = (HERE / "graph.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "graph.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({path.name: path.stat().st_size for path in sorted(folder.iterdir())})
+    module = with_data(figure_module(INTRO / "start.js", "gp_graph.md", [HERE / "graph.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "graph", module, FIGURES, INTRO / "start.css"))

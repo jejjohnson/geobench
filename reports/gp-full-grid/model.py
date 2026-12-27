@@ -15,16 +15,18 @@ import pandas as pd
 from scipy.linalg import solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-START = "1996-06-01"
-HALF_WAY_M = 50.0  # the depth at which the stretched axis has slowed down to half
-SPARE = 80  # the thermometer that went silent
-NOISE_FLOOR_C = 0.02  # the accuracy PMEL gives for its better thermometers: https://pmel.noaa.gov/gtmba/node/18
-ROUGH = (
-    0.5,
-    0.5,
-)  # the order of the Matérn kernel in time and in depth: 1/2 is exp(−distance / width)
+START = CONFIG["start"]
+HALF_WAY_M = CONFIG["half_way_m"]  # the depth at which the stretched axis has slowed down to half
+SPARE = CONFIG["spare"]  # the thermometer that went silent
+NOISE_FLOOR_C = CONFIG["noise_floor_c"]  # the accuracy PMEL gives for its better thermometers: https://pmel.noaa.gov/gtmba/node/18
+ROUGH = CONFIG["rough"]  # the order of the Matérn kernel in time and in depth: 1/2 is exp(−distance / width)
 
 
 def readings():

@@ -7,17 +7,23 @@ loads (`docs/gp/figures/sdd.mjs`). The small tools that draw a slider, a plot or
 introduction's (`../gp-four-forms/`).
 """
 
-import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("range", "spaced", "choose")  # of many.js
+BORROWED = {
+    KUROSHIO / "many.js": ("range", "spaced", "choose"),
+}
 FIGURES = {
     "data": "A month of NO₂ east of Sri Lanka",
     "rows": "What one step has to look at",
@@ -28,15 +34,9 @@ FIGURES = {
     "race": "Who has a good map first",
     "lane": "The lane, and where its middle is",
 }
-EAST, NORTH = 110.7, 110.6  # km in a degree, as in model.py
-HIDDEN, DAY = (7, 14, 21, 28), 13
-STRIP, GROUPS = 87.0, 150  # ° E, and the means from south to north that the browser solves for
-
-
-def pack(values):
-    """Hundredths as 16-bit integers, with -32768 for no value."""
-    whole = np.where(np.isfinite(values), np.rint(100 * np.nan_to_num(values)), -32768)
-    return base64.b64encode(whole.astype("<i2").tobytes()).decode()
+EAST, NORTH = CONFIG["east"], CONFIG["north"]  # km in a degree, as in model.py
+HIDDEN, DAY = CONFIG["hidden"], CONFIG["day"]
+STRIP, GROUPS = CONFIG["strip"], CONFIG["groups"]  # ° E, and the means from south to north that the browser solves for
 
 
 def squares(table):
@@ -83,34 +83,13 @@ def figure_data():
     at = 2400 + 221 * longitudes.index(STRIP)
     cut = np.concatenate([run["best"][None, at : at + 221], run["samples"][:, at : at + 221]])
     return dict(
-        readings=len(seen), month=pack(squares(seen)), day=pack(squares(seen[seen[:, 0] == DAY])), strip=means, eig=eig,
+        readings=len(seen), month=pack(100 * squares(seen), missing=-32768), day=pack(100 * squares(seen[seen[:, 0] == DAY]), missing=-32768), strip=means, eig=eig,
         land=json.loads((HERE / "data/land.json").read_text()), month_settings=settings["month"], race=race,
-        maps={passes: pack(maps[f"descent_{passes}"] + mean) for passes in ("1", "5", "30")}, cut=pack(cut + mean),
+        maps={passes: pack(100 * (maps[f"descent_{passes}"] + mean), missing=-32768) for passes in ("1", "5", "30")}, cut=pack(100 * (cut + mean), missing=-32768),
         answer=dict(lon=longitudes, middle={k: np.round(v, 1).tolist() for k, v in answers["days"]["lane"]["middle"].items()}),
     ) | {"pass": round(seconds, 1)}  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the borrowed tools, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    many = (KUROSHIO / "many.js").read_text(encoding="utf-8")
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", many, re.M)[0] for name in BORROWED)
-    top = "// The figures of 'gp_sdd.md': written by geobench's reports/gp-ship-lane/draw.py.\n"
-    mine = (HERE / "lane.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "sdd.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({path.name: path.stat().st_size for path in sorted(folder.iterdir())})
+    module = with_data(figure_module(INTRO / "start.js", "gp_sdd.md", [HERE / "lane.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "sdd", module, FIGURES, INTRO / "start.css"))

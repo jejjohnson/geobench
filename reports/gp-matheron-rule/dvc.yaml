@@ -4,25 +4,36 @@ stages:
   fit:
     cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/floor.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - fit
+          - model
     outs:
       - fits/passage.json
       - fits/passage.npz
   boxes:
     cmd: env OPENBLAS_NUM_THREADS=1 python boxes.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - boxes.py
       - data/floor.npz
       - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - boxes
+          - model
     outs:
       - fits/boxes.csv
       - fits/boxes.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -33,5 +44,8 @@ stages:
       - fits/passage.npz
       - matheron.js
       - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - model
     outs:
       - html

@@ -21,14 +21,19 @@ from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 from scipy.special import kv
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-FIRST_GUESS = (300.0, 6.0, 1.0)  # range (km), size and noise
-RANGES = (20.0, 5000.0)  # km, where the fit may look
+FIRST_GUESS = CONFIG["first_guess"]  # range (km), size and noise
+RANGES = CONFIG["ranges"]  # km, where the fit may look
 COLUMNS = 512  # of an inverse at a time
-CELL = 8.0  # km, the cells in which casts are compared with each other
-ENOUGH, NEAR = 100, 40  # degrees of freedom for the scatter of a region, and the most cells it may take
-MONTH = 30.4375  # days
+CELL = CONFIG["cell"]  # km, the cells in which casts are compared with each other
+ENOUGH, NEAR = CONFIG["enough"], CONFIG["near"]  # degrees of freedom for the scatter of a region, and the most cells it may take
+MONTH = CONFIG["month"]  # days
 
 
 class Mesh(NamedTuple):

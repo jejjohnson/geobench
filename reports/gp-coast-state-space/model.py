@@ -18,31 +18,20 @@ import numpy as np
 import pandas as pd
 from scipy.linalg import block_diag, cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 # NOAA's number of each gauge and its distance up the coast, from gauge to gauge, km
-GAUGES = {
-    "San Diego": (9410170, 0),
-    "Los Angeles": (9410660, 152),
-    "Port San Luis": (9412110, 430),
-    "Monterey": (9413450, 620),
-    "San Francisco": (9414290, 763),
-    "Point Reyes": (9415020, 812),
-    "Arena Cove": (9416841, 933),
-    "North Spit": (9418767, 1143),
-    "Crescent City": (9419750, 1252),
-    "Charleston": (9432780, 1430),
-    "South Beach": (9435380, 1575),
-    "Neah Bay": (9443090, 1993),
-}
+GAUGES = CONFIG["gauges"]
 KM = np.array([km for _, km in GAUGES.values()], float)
-WIDEST = 60  # km between two places of the state
-FIRST_GUESS = dict(
-    wave_size=5.0, wave_range=500.0, wave_memory=6.0, speed=220.0,
-    still_size=5.0, still_range=1500.0, still_memory=60.0, own_size=2.0, own_memory=5.0, noise=0.1,
-)  # fmt: skip
-LAST_FIT_DAY = "2018-12-31"
-SETTLED = 1e-8  # cm², the change from a day to the next at which the covariance counts as settled
+WIDEST = CONFIG["widest"]  # km between two places of the state
+FIRST_GUESS = CONFIG["first_guess"]  # fmt: skip
+LAST_FIT_DAY = CONFIG["last_fit_day"]
+SETTLED = CONFIG["settled"]  # cm², the change from a day to the next at which the covariance counts as settled
 
 
 class Sea(NamedTuple):

@@ -10,10 +10,15 @@ import numpy as np
 from model import BORROW, FEWEST, FIT, HERE, SEATS, START, WIDTH, away, fade, fit, posterior, published, write
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
 
-STEP = 20.0  # km
-EAST, NORTH = np.arange(-3400 + STEP / 2, 2400, STEP), np.arange(-2700 + STEP / 2, 3200, STEP)
-CENTRES = np.array([(x, y) for x in range(-3300, 2400, 200) for y in range(-2600, 3200, 200)], float)
+
+CONFIG = read_settings(__file__)
+
+
+STEP = CONFIG["step"]  # km
+EAST, NORTH = np.arange(CONFIG["east"][0] + STEP / 2, CONFIG["east"][1], STEP), np.arange(CONFIG["north"][0] + STEP / 2, CONFIG["north"][1], STEP)
+CENTRES = np.array([(x, y) for x in range(*CONFIG["centres_east"]) for y in range(*CONFIG["centres_north"])], float)
 HALF = WIDTH / 2
 
 

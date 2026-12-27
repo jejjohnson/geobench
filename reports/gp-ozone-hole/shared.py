@@ -13,8 +13,13 @@ import json
 import numpy as np
 from model import CELL, HERE, ORBITS, SIDE, raster, read_day
 
+from geobench.tutorials.settings import read_settings
 
-FEWEST, FURTHEST = 20, 1500.0
+
+CONFIG = read_settings(__file__)
+
+
+FEWEST, FURTHEST = CONFIG["fewest"], CONFIG["furthest"]
 
 
 def orbit_maps(day):

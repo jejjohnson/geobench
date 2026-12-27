@@ -17,14 +17,19 @@ from jax.scipy.special import log_ndtr
 from model import HERE, NODES, WEIGHTS, elsewhere, gaussian, score, top
 from scipy.stats import norm
 
+from geobench.tutorials.settings import read_settings
 
-SEEN = np.array([5, 50, 100, 150, 200, 300, 400, 500, 600, 800, 1000.0])  # m
-POOR = 10.0  # µmol/kg: the stations for the oxygen reach a value below this
-SOFT = 20.0  # µmol/kg: where the softplus bends
-NOISE = dict(oxygen=1.0, density=0.005)
-STEEP = 0.01  # how sharp the line between a rising and a falling density is, kg/m³ per unit of log depth
-RISES = 1e9  # the "reading" of a place that only says: rising
-STEPS = 40  # places that say it
+
+CONFIG = read_settings(__file__)
+
+
+SEEN = np.array(CONFIG["seen"])  # m
+POOR = CONFIG["poor"]  # µmol/kg: the stations for the oxygen reach a value below this
+SOFT = CONFIG["soft"]  # µmol/kg: where the softplus bends
+NOISE = CONFIG["noise"]
+STEEP = CONFIG["steep"]  # how sharp the line between a rising and a falling density is, kg/m³ per unit of log depth
+RISES = CONFIG["rises"]  # the "reading" of a place that only says: rising
+STEPS = CONFIG["steps"]  # places that say it
 
 
 def squeeze(depth):

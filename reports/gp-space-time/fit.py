@@ -12,8 +12,13 @@ import pandas as pd
 from model import HERE, NX, NY, Solved, Tracks, fit, readings, write
 from scipy.linalg import cholesky
 
+from geobench.tutorials.settings import read_settings
 
-MEMORIES = (0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 10, 13, 18, 25, 40, 70, 130, 400)  # days
+
+CONFIG = read_settings(__file__)
+
+
+MEMORIES = CONFIG["memories"]  # days
 
 
 def dense_factor(n):

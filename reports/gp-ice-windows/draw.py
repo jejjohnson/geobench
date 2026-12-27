@@ -7,7 +7,6 @@ loads (`docs/gp/figures/local.mjs`). The small tools that draw a slider, a plot 
 introduction's (`../gp-four-forms/`), and the ones in BORROWED come from three other reports.
 """
 
-import base64
 import json
 import re
 
@@ -16,6 +15,12 @@ from arctic import EAST, NORTH, STEP
 from hide import WAYS
 from model import HERE, published
 from score import MODELS, REGIONS
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
@@ -34,14 +39,10 @@ FIGURES = {
     "triangle": "Three places, two windows",
     "trust": "One satellite hidden at a time",
 }
-SHOWN = ((-2600, 2000), (-2300, 2600))  # km, east and north
-LOW, HIGH, BAR = -5, 55, 8  # cm
-FROM, HEADING = np.array([707.5, -122.5]), np.array([-0.98986579, -0.14200606])  # the pass of the page, km
-PIECE, FIRST, PIECES = 25, 4, 51  # km
-
-
-def pack(values, kind):
-    return base64.b64encode(np.asarray(values).astype(kind).tobytes()).decode()
+SHOWN = CONFIG["shown"]  # km, east and north
+LOW, HIGH, BAR = CONFIG["low"], CONFIG["high"], CONFIG["bar"]  # cm
+FROM, HEADING = np.array(CONFIG["from"]), np.array(CONFIG["heading"])  # the pass of the page, km
+PIECE, FIRST, PIECES = CONFIG["piece"], CONFIG["first"], CONFIG["pieces"]  # km
 
 
 def shade(values, low, high):
@@ -87,27 +88,7 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of the other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    line = lambda file, name: re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0]  # noqa: E731
-    borrowed = "\n".join(re.sub(r", themed = .*", ";", line(file, name)) for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_local.md': written by geobench's reports/gp-ice-windows/draw.py.\n"
-    mine = (HERE / "windows.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "local.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({path.name: path.stat().st_size for path in sorted(folder.iterdir())})
+    module = re.sub(r", themed = .*", ";", figure_module(INTRO / "start.js", "gp_local.md", [HERE / "windows.js"], BORROWED))
+    module = with_data(module, figure_data())
+    print(write_figures(HERE / "html", "local", module, FIGURES, INTRO / "start.css"))

@@ -3,39 +3,50 @@
 # `cost` measures seconds, so run it on a quiet machine.
 stages:
   days:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python days.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python days.py
     deps:
       - data/lightning.npz
       - days.py
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - model
     outs:
       - fits/days.json
       - fits/days.npz
   exact:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python exact.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python exact.py
     deps:
       - data/lightning.npz
       - exact.py
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - exact
+          - model
     outs:
       - fits/exact.json
   maps:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python maps.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python maps.py
     deps:
       - data/lightning.npz
       - maps.py
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
   hide_record:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py record
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py record
     deps:
       - data/lightning.npz
       - hide.py
@@ -43,10 +54,15 @@ stages:
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - hide
+          - maps
+          - model
     outs:
       - fits/hide_record.json
   hide_map:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py map
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python hide.py map
     deps:
       - data/lightning.npz
       - hide.py
@@ -54,10 +70,15 @@ stages:
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - hide
+          - maps
+          - model
     outs:
       - fits/hide_map.json
   breaks:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python breaks.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python breaks.py
     deps:
       - breaks.py
       - data/lightning.npz
@@ -65,22 +86,31 @@ stages:
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - breaks
+          - model
     outs:
       - fits/breaks.json
   cost:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - cost.py
       - data/lightning.npz
       - model.py
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - cost
+          - model
     outs:
       - fits/cost.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -97,5 +127,8 @@ stages:
       - fits/exact.json
       - fits/maps.json
       - fits/maps.npz
+    params:
+      - ../../configs/reports/gp-lightning-days.yaml:
+          - draw
     outs:
       - html

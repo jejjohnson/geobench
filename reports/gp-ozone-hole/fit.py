@@ -14,8 +14,13 @@ import numpy as np
 from model import GUESS, HERE, SEED, Settings, exact, read_day
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, SIZE = 8, 4000
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, SIZE = CONFIG["draws"], CONFIG["size"]
 
 
 def fit(seed):

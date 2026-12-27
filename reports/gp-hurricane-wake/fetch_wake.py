@@ -1,6 +1,6 @@
 """Make `data/`: the night-time sea of GOES-16 around Hurricane Lee, six moored buoys, the track and the coast. A download, run once.
 
-    uv run --no-project --with fsspec,h5py,aiohttp,requests,numpy,pandas python reports/gp-hurricane-wake/fetch_wake.py
+    PYTHONPATH=src uv run --no-project --with fsspec,h5py,aiohttp,requests,numpy,pandas,pyyaml python reports/gp-hurricane-wake/fetch_wake.py
 
 Everything is public and needs no login: the hourly sea surface temperature of NOAA's GOES-16 (Registry of Open Data on
 AWS), the buoys of NOAA's National Data Buoy Center (NCEI), and the track from IBTrACS. Of each full-disk file of 26 MB
@@ -20,10 +20,15 @@ import numpy as np
 import pandas as pd
 import requests
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://noaa-goes16.s3.amazonaws.com/"
-FIRST, NIGHTS, HOURS = 244, 25, range(3, 10)  # 1 September 2023 is day 244
-BOX = dict(south=16.0, north=32.0, west=-72.0, east=-54.0)
+FIRST, NIGHTS, HOURS = CONFIG["first"], CONFIG["nights"], range(*CONFIG["hours"])  # 1 September 2023 is day 244
+BOX = CONFIG["box"]
 BUOYS = "https://www.ncei.noaa.gov/data/oceans/ndbc/cmanwx/2023/09/"
 NAMES = ("41043", "41044", "41046", "41047", "41048", "41049")
 TRACK = "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NA.list.v04r01.csv"

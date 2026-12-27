@@ -6,12 +6,18 @@
 import json
 
 import numpy as np
-from waves import BUOYS, HERE, evidence, fit, guess, hidden, line, pairs, readings, rms
+from waves import BUOYS, HERE, evidence, fit, guess, hidden, line, pairs, readings
+
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-SPEEDS = np.round(np.arange(-1.0, 1.01, 0.1), 2)
-EAST = np.arange(-24, 25)  # half degrees
-LATER = np.arange(0, 41)
+CONFIG = read_settings(__file__)
+
+
+SPEEDS = np.round(np.arange(*CONFIG["speeds"]), 2)
+EAST = np.arange(*CONFIG["east"])  # half degrees
+LATER = np.arange(*CONFIG["later"])
 
 
 def by_lag(sea):

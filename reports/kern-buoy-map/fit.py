@@ -4,12 +4,18 @@ import json
 import time
 
 import numpy as np
-from buoys import HERE, along_surface, average, east_north, fair, folds, hours, left_out, local_line, nearest, rms, shares, solve, squares
+from buoys import HERE, along_surface, average, east_north, fair, folds, hours, left_out, local_line, nearest, shares, solve, squares
+
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-LENGTHS = 50.0, 100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 700.0, 1000.0, 1500.0, 2000.0, 3000.0
-RIDGES = 1e-3, 1e-2, 1e-1
-SHORT, LONG = (25.0, 50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0), (1000.0, 2000.0, 4000.0, 8000.0, 16000.0, 32000.0)  # for the kernel with a kink
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = CONFIG["lengths"]
+RIDGES = CONFIG["ridges"]
+SHORT, LONG = CONFIG["short"], CONFIG["long"]  # for the kernel with a kink
 WAYS = {
     "nearest": (nearest, [()]),
     "average": (average, [(h,) for h in LENGTHS]),

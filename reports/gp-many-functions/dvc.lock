@@ -3,6 +3,14 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoys.csv
       hash: md5
       md5: bdc0ead4ffe260ffb0ec113524a7fb8c
@@ -21,8 +29,41 @@ stages:
       size: 5121
     - path: model.py
       hash: md5
-      md5: c8bc6f0c1555367541b27d3ea0982c6b
-      size: 10196
+      md5: ddb4930babbf4112ce7e201cb5a42c9f
+      size: 10244
+    params:
+      ../../configs/reports/gp-many-functions.yaml:
+        model:
+          lon0: 147.0
+          lat0: 36.0
+          noon: 5.5
+          level_cm: 100.0
+          level_c: 10.0
+          alike_km: 150.0
+          start:
+          - 0.08
+          - 1.5
+          - 150
+          - 10
+          - 0.1
+          - 100
+          - 8
+          - 0.05
+          - 0.1
+          - 5
+          - 60
+          spread:
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 1
+          - 0.7
+          - 0.7
     outs:
     - path: fits/left_out.csv
       hash: md5
@@ -43,6 +84,14 @@ stages:
   sweeps:
     cmd: python sweeps.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoys.csv
       hash: md5
       md5: bdc0ead4ffe260ffb0ec113524a7fb8c
@@ -65,12 +114,53 @@ stages:
       size: 226
     - path: model.py
       hash: md5
-      md5: c8bc6f0c1555367541b27d3ea0982c6b
-      size: 10196
+      md5: ddb4930babbf4112ce7e201cb5a42c9f
+      size: 10244
     - path: sweeps.py
       hash: md5
-      md5: 2b531038eef8e4711e035147002d0d53
-      size: 4308
+      md5: 6863f38002a69ee1cb9b702a307a9060
+      size: 4445
+    params:
+      ../../configs/reports/gp-many-functions.yaml:
+        model:
+          lon0: 147.0
+          lat0: 36.0
+          noon: 5.5
+          level_cm: 100.0
+          level_c: 10.0
+          alike_km: 150.0
+          start:
+          - 0.08
+          - 1.5
+          - 150
+          - 10
+          - 0.1
+          - 100
+          - 8
+          - 0.05
+          - 0.1
+          - 5
+          - 60
+          spread:
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+        sweeps:
+          ratios:
+          - 0
+          - 0.13
+          - 0.02
+          near_km: 75
+          near_days: 2
+          shown: c2n
     outs:
     - path: fits/one_satellite.csv
       hash: md5
@@ -87,6 +177,14 @@ stages:
   stack:
     cmd: python stack.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoys.csv
       hash: md5
       md5: bdc0ead4ffe260ffb0ec113524a7fb8c
@@ -103,22 +201,54 @@ stages:
       hash: md5
       md5: 6b716da069906d93ded8ff0f05ac0e0b
       size: 5121
-    - path: fits/scores.csv
-      hash: md5
-      md5: d79c7682c0cbe635d444b97600ab444e
-      size: 600
     - path: fits/sea.json
       hash: md5
       md5: b64efd64a8076def9e264b84348faf46
       size: 226
     - path: model.py
       hash: md5
-      md5: c8bc6f0c1555367541b27d3ea0982c6b
-      size: 10196
+      md5: ddb4930babbf4112ce7e201cb5a42c9f
+      size: 10244
     - path: stack.py
       hash: md5
-      md5: ab086e66e91d45baa9c8c5af326ec292
-      size: 9521
+      md5: 355a157406f23c93bc6caa5e237213fa
+      size: 9675
+    params:
+      ../../configs/reports/gp-many-functions.yaml:
+        model:
+          lon0: 147.0
+          lat0: 36.0
+          noon: 5.5
+          level_cm: 100.0
+          level_c: 10.0
+          alike_km: 150.0
+          start:
+          - 0.08
+          - 1.5
+          - 150
+          - 10
+          - 0.1
+          - 100
+          - 8
+          - 0.05
+          - 0.1
+          - 5
+          - 60
+          spread:
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+        stack:
+          draws: 200
+          seed: 0
     outs:
     - path: fits/stack.csv
       hash: md5
@@ -135,10 +265,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -161,8 +303,8 @@ stages:
       size: 47147
     - path: draw.py
       hash: md5
-      md5: 3b73c9022b32eb55b477a09d06a5a3a2
-      size: 7282
+      md5: df473a31bb5d3e184aab0a991a801ae4
+      size: 5648
     - path: fits/left_out.csv
       hash: md5
       md5: 94d1a21b0e9342875cd579e5e56bbba7
@@ -201,8 +343,41 @@ stages:
       size: 30780
     - path: model.py
       hash: md5
-      md5: c8bc6f0c1555367541b27d3ea0982c6b
-      size: 10196
+      md5: ddb4930babbf4112ce7e201cb5a42c9f
+      size: 10244
+    params:
+      ../../configs/reports/gp-many-functions.yaml:
+        model:
+          lon0: 147.0
+          lat0: 36.0
+          noon: 5.5
+          level_cm: 100.0
+          level_c: 10.0
+          alike_km: 150.0
+          start:
+          - 0.08
+          - 1.5
+          - 150
+          - 10
+          - 0.1
+          - 100
+          - 8
+          - 0.05
+          - 0.1
+          - 5
+          - 60
+          spread:
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 1
+          - 0.7
+          - 0.7
     outs:
     - path: html
       hash: md5
@@ -212,18 +387,77 @@ stages:
   hidden_bend:
     cmd: python hidden_bend.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/temperature.csv
       hash: md5
       md5: 9e3265487ca54a285282d86d5512004c
       size: 47147
     - path: hidden_bend.py
       hash: md5
-      md5: acff3cad5d60387ff30b816ea0af2632
-      size: 3485
+      md5: 3a9d6c15f76c46f67875ed8e2f5b1c54
+      size: 3657
     - path: model.py
       hash: md5
-      md5: c8bc6f0c1555367541b27d3ea0982c6b
-      size: 10196
+      md5: ddb4930babbf4112ce7e201cb5a42c9f
+      size: 10244
+    params:
+      ../../configs/reports/gp-many-functions.yaml:
+        hidden_bend:
+          nodes:
+          - -3.2
+          - 3.2
+          - 14
+          centre:
+          - 1.0
+          - 1.0
+          - 0.03
+          width:
+          - 0.7
+          - 1.0
+          - 1.0
+          centre_bend:
+          - 1.0
+          - 1.5
+          width_bend: 0.5
+          jitter: 1e-06
+        model:
+          lon0: 147.0
+          lat0: 36.0
+          noon: 5.5
+          level_cm: 100.0
+          level_c: 10.0
+          alike_km: 150.0
+          start:
+          - 0.08
+          - 1.5
+          - 150
+          - 10
+          - 0.1
+          - 100
+          - 8
+          - 0.05
+          - 0.1
+          - 5
+          - 60
+          spread:
+          - 1
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 0.7
+          - 0.7
+          - 1
+          - 1
+          - 0.7
+          - 0.7
     outs:
     - path: fits/hidden_bend.csv
       hash: md5

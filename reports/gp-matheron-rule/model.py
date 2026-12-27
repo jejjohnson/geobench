@@ -10,14 +10,20 @@ from scipy.linalg import cho_factor, cho_solve
 from scipy.ndimage import label
 from scipy.optimize import minimize
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-NX, NY = 96, 120
-FIRST, LAST = 10, 110  # the rows of the first and the last crossing: the sill is searched between them
-MILE = 1.843  # km in one arc minute of latitude
-START = dict(size=400.0, reach=25.0, noise=20.0)
-LOW, HIGH = dict(size=10.0, reach=2.0, noise=1.0), dict(size=5000.0, reach=300.0, noise=1000.0)
-SMOOTH = {"1/2": 0.5, "3/2": 1.5, "5/2": 2.5}
+NX, NY = CONFIG["nx"], CONFIG["ny"]
+FIRST, LAST = CONFIG["first"], CONFIG["last"]  # the rows of the first and the last crossing: the sill is searched between them
+MILE = CONFIG["mile"]  # km in one arc minute of latitude
+START = CONFIG["start"]
+LOW, HIGH = CONFIG["low"], CONFIG["high"]
+SMOOTH = CONFIG["smooth"]
 
 
 def ships():
@@ -34,11 +40,6 @@ SEEN = ships()
 def steps(south):
     """km between rows and between columns, in the middle of a box."""
     return MILE, 1.8553 * np.cos(np.deg2rad(south + 1.0))
-
-
-def matern(r, reach, nu=1.5):
-    a = np.sqrt(2 * nu) * r / reach
-    return {0.5: 1.0, 1.5: 1 + a, 2.5: 1 + a + a * a / 3}[nu] * np.exp(-a)
 
 
 def between(a, b, step):

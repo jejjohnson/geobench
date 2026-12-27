@@ -9,12 +9,54 @@ stages:
       size: 1038056
     - path: fit.py
       hash: md5
-      md5: f33289beb5b2ae13d63cc5f75c26f0f9
-      size: 2781
+      md5: aabbe418449bbb30cf71b43d0d7b50a3
+      size: 2876
     - path: model.py
       hash: md5
-      md5: 3f3b900c2b4e089b4878fe470d1e10a7
-      size: 12694
+      md5: 3e3379f3af61b06591b4926c5f93e77d
+      size: 12654
+    params:
+      ../../configs/reports/gp-two-coasts.yaml:
+        fit:
+          shares:
+          - 95
+          - 99
+          - 99.9
+          first_guess:
+          - 300.0
+          - 2.0
+          - 0.4
+        model:
+          spacing: 25.0
+          south: 20.5
+          west: -118.5
+          peninsula:
+          - - 32.7
+            - -115.95
+          - - 31.0
+            - -115.4
+          - - 30.0
+            - -114.95
+          - - 29.0
+            - -113.95
+          - - 28.0
+            - -113.25
+          - - 27.0
+            - -112.4
+          - - 26.0
+            - -111.65
+          - - 25.0
+            - -111.1
+          - - 24.2
+            - -110.85
+          - - 23.4
+            - -110.0
+          - - 22.9
+            - -109.93
+          corrientes:
+          - - 20.4
+            - -105.7
+          near: 100.0
     outs:
     - path: fits/settings.json
       hash: md5
@@ -29,20 +71,71 @@ stages:
       size: 1038056
     - path: fit.py
       hash: md5
-      md5: f33289beb5b2ae13d63cc5f75c26f0f9
-      size: 2781
+      md5: aabbe418449bbb30cf71b43d0d7b50a3
+      size: 2876
     - path: fits/settings.json
       hash: md5
       md5: 11eb2ecaa98f2bdf26be92861b719de4
       size: 2791
     - path: hide.py
       hash: md5
-      md5: 13050817267ed4836ed9551b116adcca
-      size: 5397
+      md5: d0abc247a2d0d01776074a522326137e
+      size: 5514
     - path: model.py
       hash: md5
-      md5: 3f3b900c2b4e089b4878fe470d1e10a7
-      size: 12694
+      md5: 3e3379f3af61b06591b4926c5f93e77d
+      size: 12654
+    params:
+      ../../configs/reports/gp-two-coasts.yaml:
+        fit:
+          shares:
+          - 95
+          - 99
+          - 99.9
+          first_guess:
+          - 300.0
+          - 2.0
+          - 0.4
+        hide:
+          fewest: 8
+          strip:
+          - 200.0
+          - 100.0
+          cloud:
+          - 400.0
+          - 300.0
+          square: 200.0
+        model:
+          spacing: 25.0
+          south: 20.5
+          west: -118.5
+          peninsula:
+          - - 32.7
+            - -115.95
+          - - 31.0
+            - -115.4
+          - - 30.0
+            - -114.95
+          - - 29.0
+            - -113.95
+          - - 28.0
+            - -113.25
+          - - 27.0
+            - -112.4
+          - - 26.0
+            - -111.65
+          - - 25.0
+            - -111.1
+          - - 24.2
+            - -110.85
+          - - 23.4
+            - -110.0
+          - - 22.9
+            - -109.93
+          corrientes:
+          - - 20.4
+            - -105.7
+          near: 100.0
     outs:
     - path: fits/hidden.csv
       hash: md5
@@ -69,12 +162,55 @@ stages:
       size: 2791
     - path: model.py
       hash: md5
-      md5: 3f3b900c2b4e089b4878fe470d1e10a7
-      size: 12694
+      md5: 3e3379f3af61b06591b4926c5f93e77d
+      size: 12654
     - path: times.py
       hash: md5
-      md5: bc0372070972fbc0060a51227e533e05
-      size: 3126
+      md5: 3ca1753c1d23c2aa2e025e9d8384d238
+      size: 3244
+    params:
+      ../../configs/reports/gp-two-coasts.yaml:
+        model:
+          spacing: 25.0
+          south: 20.5
+          west: -118.5
+          peninsula:
+          - - 32.7
+            - -115.95
+          - - 31.0
+            - -115.4
+          - - 30.0
+            - -114.95
+          - - 29.0
+            - -113.95
+          - - 28.0
+            - -113.25
+          - - 27.0
+            - -112.4
+          - - 26.0
+            - -111.65
+          - - 25.0
+            - -111.1
+          - - 24.2
+            - -110.85
+          - - 23.4
+            - -110.0
+          - - 22.9
+            - -109.93
+          corrientes:
+          - - 20.4
+            - -105.7
+          near: 100.0
+        times:
+          spacings:
+          - 50.0
+          - 25.0
+          - 12.5
+          - 10.0
+          - 5.0
+          dense: 5000
+          repeats: 5
+          seed: 0
     outs:
     - path: fits/times.csv
       hash: md5
@@ -83,10 +219,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -105,12 +241,12 @@ stages:
       size: 1038056
     - path: draw.py
       hash: md5
-      md5: b02e360881b095bd890b0d2e78b0aaaf
-      size: 5552
+      md5: dcc0d2ca0b23015371397f09c956a1d5
+      size: 4051
     - path: fit.py
       hash: md5
-      md5: f33289beb5b2ae13d63cc5f75c26f0f9
-      size: 2781
+      md5: aabbe418449bbb30cf71b43d0d7b50a3
+      size: 2876
     - path: fits/hidden.json
       hash: md5
       md5: 17df135e721e421742d1cf6a0d973f7a
@@ -129,8 +265,53 @@ stages:
       size: 25010
     - path: model.py
       hash: md5
-      md5: 3f3b900c2b4e089b4878fe470d1e10a7
-      size: 12694
+      md5: 3e3379f3af61b06591b4926c5f93e77d
+      size: 12654
+    params:
+      ../../configs/reports/gp-two-coasts.yaml:
+        draw:
+          shown: 60
+          line: 28.5
+        fit:
+          shares:
+          - 95
+          - 99
+          - 99.9
+          first_guess:
+          - 300.0
+          - 2.0
+          - 0.4
+        model:
+          spacing: 25.0
+          south: 20.5
+          west: -118.5
+          peninsula:
+          - - 32.7
+            - -115.95
+          - - 31.0
+            - -115.4
+          - - 30.0
+            - -114.95
+          - - 29.0
+            - -113.95
+          - - 28.0
+            - -113.25
+          - - 27.0
+            - -112.4
+          - - 26.0
+            - -111.65
+          - - 25.0
+            - -111.1
+          - - 24.2
+            - -110.85
+          - - 23.4
+            - -110.0
+          - - 22.9
+            - -109.93
+          corrientes:
+          - - 20.4
+            - -105.7
+          near: 100.0
     outs:
     - path: html
       hash: md5

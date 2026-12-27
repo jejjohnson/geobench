@@ -1,4 +1,4 @@
-# The environment of every stage: `uv run python ways.py` in this folder. A project and not a list of
+# The environment of every stage: `PYTHONPATH=../../src uv run python ways.py` in this folder. A project and not a list of
 # requirements, because the libraries ask for different versions of one another and only a project
 # can overrule them. The other reports of chapter 13 use this environment too (`uv run --project ../gp-ships-and-drifters`).
 [project]
@@ -24,6 +24,7 @@ dependencies = [
     "numpy==2.4.6",
     "numpyro==0.21.0",
     "optimistix==0.1.0",
+    "pyyaml==6.0.3",
     "scipy==1.17.1",
 ]
 

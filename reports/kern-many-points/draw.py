@@ -12,9 +12,14 @@ import numpy as np
 from fit import KS, TEST
 from points import EARTH, HERE, neighbours, readings
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -23,7 +28,7 @@ FIGURES = {
     "rounding": "How wrong is a distance?",
     "nearest": "How many neighbours?",
 }
-SHOWN = 4  # the map shows each fourth reading
+SHOWN = CONFIG["shown"]  # the map shows each fourth reading
 
 
 def around(places, X, satellite, time, test):

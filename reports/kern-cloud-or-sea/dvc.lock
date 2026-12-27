@@ -3,30 +3,61 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: ../kern-two-dials/ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
     - path: data/scene.npz
       hash: md5
       md5: 8c4154d1b663be5b235a80f56ee27f8e
       size: 3792908
     - path: fit.py
       hash: md5
-      md5: b21fd7b7034c92e963f1b036729e9eb3
-      size: 6416
+      md5: 412bc1738738a685c12ddda73971b934
+      size: 6602
     - path: sky.py
       hash: md5
-      md5: e0b15de3ab5b3b7303882c4aa5492179
-      size: 4110
+      md5: bd1181abc1ceb177edbf7bf1ed4ce44d
+      size: 3963
+    params:
+      ../../configs/reports/kern-cloud-or-sea.yaml:
+        fit:
+          shown: 1000
+          ridges:
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          lengths:
+          - 1.0
+          - 2.0
+          - 4.0
+          inner: 3
+          seed: 0
+        sky:
+          low: 2.0
+          high: 12.0
+          farthest: 68
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: fits/guesses.npz
       hash: md5
@@ -39,14 +70,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -81,24 +120,24 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: ../kern-two-dials/ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
     - path: draw.py
       hash: md5
-      md5: 8e3de27f3bd467194e7aec9d17054612
-      size: 1978
+      md5: 1c83280fde5e3430ceec2e28216c4e1d
+      size: 2105
     - path: fits/guesses.npz
       hash: md5
       md5: 6971b3012433b12db3799094bd7e9b43
@@ -113,8 +152,22 @@ stages:
       size: 12291
     - path: sky.py
       hash: md5
-      md5: e0b15de3ab5b3b7303882c4aa5492179
-      size: 4110
+      md5: bd1181abc1ceb177edbf7bf1ed4ce44d
+      size: 3963
+    params:
+      ../../configs/reports/kern-cloud-or-sea.yaml:
+        draw:
+          few: 150
+          per_day: 250
+          seed: 1
+        sky:
+          low: 2.0
+          high: 12.0
+          farthest: 68
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: html
       hash: md5

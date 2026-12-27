@@ -16,12 +16,17 @@ import numpy as np
 from model import GUESS, HERE, NAMES, Fixed, Random, exact_score, readings
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 # the box of the rule of Riutort-Mayol et al. (2022) at the first guesses: 4.1 lengthscales, and 1.2 times the week
-HALF_WIDTHS = (4.1 * GUESS["reach"], 4.1 * GUESS["reach"], 1.2 * 95.5)
-MODES = dict(fixed_small=(11, 11, 20), fixed_large=(16, 16, 34))
-FEATURES, SEED = 2420, 0
-THIN = 4
+HALF_WIDTHS = (CONFIG["half_width"] * GUESS["reach"], CONFIG["half_width"] * GUESS["reach"], CONFIG["half_width_hours"][0] * CONFIG["half_width_hours"][1])
+MODES = CONFIG["modes"]
+FEATURES, SEED = CONFIG["features"], CONFIG["seed"]
+THIN = CONFIG["thin"]
 
 
 def hours_score(theta, where, y):

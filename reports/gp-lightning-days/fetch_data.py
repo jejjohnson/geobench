@@ -1,6 +1,6 @@
 """On which days did lightning strike around Cape Canaveral, 1987 to 2025? Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with numpy,shapely,pyyaml python fetch_data.py
 
 1. Strikes to the ground a day in squares of 0.1 degrees over the United States and the sea around, from Vaisala's
    network (NLDN): the open daily summaries of NOAA's Severe Weather Data Inventory at NCEI, 39 files, 370 MB.
@@ -24,16 +24,21 @@ from pathlib import Path
 import numpy as np
 from shapely.geometry import LineString, box, shape
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 STRIKES = "https://www.ncei.noaa.gov/pub/data/swdi/database-csv/v2/nldn-tiles-{}.csv.gz"
 REPORTS = "https://noaa-global-hourly-pds.s3.amazonaws.com/{}/74794612886.csv"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
-START, END = dt.date(1987, 1, 1), dt.date(2025, 12, 31)
+START, END = dt.date(*CONFIG["start"]), dt.date(*CONFIG["end"])
 DAYS = (END - START).days + 1
-PADS = 28.6, -80.6  # Kennedy Space Center: the middle of its cell
-WEST, SOUTH = -85.8, 24.0  # the lower left tile
-ROWS, COLUMNS = 30, 36  # cells of 3 by 3 tiles, 0.3 degrees
+PADS = CONFIG["pads"]  # Kennedy Space Center: the middle of its cell
+WEST, SOUTH = CONFIG["west"], CONFIG["south"]  # the lower left tile
+ROWS, COLUMNS = CONFIG["rows"], 36  # cells of 3 by 3 tiles, 0.3 degrees
 THUNDER = re.compile(r"(?:^|\s)(?:\+|-|VC)?TS(?:RA|GR|GS|PL|SN|DZ)*(?=\s|$)")
 
 

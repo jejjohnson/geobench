@@ -14,10 +14,14 @@ import numpy as np
 from scipy.optimize import minimize
 
 import model
+from geobench.tutorials.settings import read_settings
 
 
-SHARES = (95, 99, 99.9)  # % of the variance
-FIRST_GUESS = (300.0, 2.0, 0.4)  # km, °C, °C
+CONFIG = read_settings(__file__)
+
+
+SHARES = CONFIG["shares"]  # % of the variance
+FIRST_GUESS = CONFIG["first_guess"]  # km, °C, °C
 
 
 def load():

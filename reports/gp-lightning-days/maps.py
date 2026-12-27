@@ -18,11 +18,16 @@ from gaussx_linalg import matern_spde_params
 from jax.scipy.linalg import cho_solve
 from model import HERE, SEED, averaged, counts, draws, field_prior, of_the_month, on_the_map, record, split_rhat
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 z = record()
-MONTHS = dict(august=(2021, 8), january=(2021, 1))
-START = np.log([300.0, 1.0])  # log range in km, log size
-SMALL = 12  # cells on each side of the small part
+MONTHS = CONFIG["months"]
+START = np.log(CONFIG["start"])  # log range in km, log size
+SMALL = CONFIG["small"]  # cells on each side of the small part
 FORMS = ("eb", "gaussian"), ("auto", "gaussian"), ("auto", "vb"), ("auto", "sla")
 
 
@@ -113,7 +118,7 @@ def everything(key, model, table):
         f = numpyro.deterministic("f", B @ (root(theta) * u))
         numpyro.factor("cells", score(f))
 
-    run = numpyro.infer.MCMC(numpyro.infer.NUTS(story, target_accept_prob=0.9), num_warmup=1000, num_samples=4000, num_chains=4, chain_method="sequential", progress_bar=False)
+    run = numpyro.infer.MCMC(numpyro.infer.NUTS(story, target_accept_prob=CONFIG["accept"]), num_warmup=CONFIG["warm"], num_samples=CONFIG["keep"], num_chains=CONFIG["chains"], chain_method="sequential", progress_bar=False)
     run.run(key)
     got = run.get_samples(group_by_chain=True)
     return got["theta"], got["f"] + shift

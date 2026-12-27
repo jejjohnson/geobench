@@ -20,6 +20,9 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve, solve_triangular
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.kernels import squared_distances
+
 
 HERE = Path(__file__).resolve().parent
 EARTH = 6371.0  # km
@@ -46,21 +49,15 @@ def settings():
 
 def scaled(theta, where):
     """(hour, latitude, longitude) as (t / τ, x / ℓ), x the place on the globe in km."""
-    hour, lat, lon = where[:, 0], *np.radians(where[:, 1:3].T)
-    place = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=1)
+    hour, place = where[:, 0], on_globe(where[:, 1], where[:, 2])
     return np.concatenate([hour[:, None] / theta["memory"], EARTH / theta["reach"] * place], axis=1)
-
-
-def squares(a, b):
-    """Squared distances between the rows of a and b."""
-    return np.maximum((a**2).sum(axis=1)[:, None] + (b**2).sum(axis=1) - 2 * a @ b.T, 0)
 
 
 def kernel(theta, a, b):
     """The kernel between two sets of scaled places, 500 rows at a time and one thread for each piece."""
 
     def piece(first):
-        r = np.sqrt(3 * squares(a[first : first + 500], b))
+        r = np.sqrt(3 * squared_distances(a[first : first + 500], b))
         fall = np.exp(-r)
         r += 1
         r *= fall
@@ -86,7 +83,7 @@ def covariance(theta, a):
 def score(theta, where, y):
     """The log marginal likelihood, and its slopes in the logarithms of size, reach, memory and noise."""
     X = scaled(theta, where)
-    in_time, in_space = squares(X[:, :1], X[:, :1]), squares(X[:, 1:], X[:, 1:])
+    in_time, in_space = squared_distances(X[:, :1], X[:, :1]), squared_distances(X[:, 1:], X[:, 1:])
     r = np.sqrt(3 * (in_time + in_space))
     fall = np.exp(-r)
     K = theta["size"] ** 2 * (1 + r) * fall

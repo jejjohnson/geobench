@@ -1,0 +1,18 @@
+# The settings of reports/kern-season-weather, a section for each script (geobench.tutorials.settings reads them).
+
+combine:
+  peak: 0.6  # the part of the year at which the amplitude is largest, early August
+  models_starts:
+    season: [3, 0.8]
+    sum: [3, 0.8, 1]
+    trend: [3, 0.8, 1, 0.5, 3]
+    product: [3, 0.8, 1, 4]
+    amplitude: [3, 0.8, 1, 0.7]
+
+fit:
+  # told, leads, every: days of weather that a forecast sees, days that it looks ahead, days
+  # between two forecasts
+  told: 20
+  leads: 30
+  every: 10
+  buoy_split: 2012.0

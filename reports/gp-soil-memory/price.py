@@ -1,7 +1,6 @@
 """What one gradient costs, in each form and for longer and longer records. Writes `fits/price.json`."""
 
 import json
-import time
 
 import jax
 import jax.numpy as jnp
@@ -14,8 +13,14 @@ from kernellib import Matern
 from model import HERE, PRIOR, SETTINGS, model, soil
 from numpyro.infer.util import initialize_model
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
 
-DAYS = 183, 365, 732, 1281
+
+CONFIG = read_settings(__file__)
+
+
+DAYS, LONGEST = CONFIG["days"], CONFIG["longest"]  # of the records, and the longest for the full covariance
 
 
 def dense(way, y, seen):
@@ -43,22 +48,18 @@ if __name__ == "__main__":
     record = np.where(np.isnan(record), np.nanmean(record), record)
     for way in ("dense", "walk", "marginal", "filter", "centred", "white"):
         for n in DAYS:
-            if way == "dense" and n > 732:
+            if way == "dense" and n > LONGEST:
                 continue
             args = (way, jnp.asarray(record[:n]), jnp.ones(n, bool))
             start = initialize_model(
-                jr.key(0), dense if way == "dense" else model, model_args=args
+                jr.key(CONFIG["seed"]), dense if way == "dense" else model, model_args=args
             )
             value = jax.jit(jax.value_and_grad(start.potential_fn))
             z = start.param_info.z
-            jax.block_until_ready(value(z))
-            took = []
-            for _ in range(7):
-                clock = time.perf_counter()
-                score, _ = jax.block_until_ready(value(z))
-                took.append(time.perf_counter() - clock)
+            run = lambda value=value, z=z: jax.block_until_ready(value(z))
+            seconds = median_seconds(run, fewest=CONFIG["runs"], at_least=0.0)
             said.setdefault(way, []).append(
-                dict(days=n, ms=1000 * float(np.median(took)), score=float(score))
+                dict(days=n, ms=1000 * seconds, score=float(run()[0]))
             )
             print(way, n, said[way][-1], flush=True)
     (HERE / "fits").mkdir(exist_ok=True)

@@ -24,14 +24,14 @@ from model import (
 )
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-GRIDS = (
-    (12.0, 120.0),
-    (8.0, 60.0),
-    (6.0, 30.0),
-    (6.0, 15.0),
-)  # km and days between two places of Z
-FEW = 3000
+
+CONFIG = read_settings(__file__)
+
+
+GRIDS = CONFIG["grids"]  # km and days between two places of Z
+FEW = CONFIG["few"]
 
 
 def best(data, score, start):
@@ -65,7 +65,7 @@ if __name__ == "__main__":
         )
         print(rows[-1], flush=True)
     few = data.take(
-        np.sort(np.random.default_rng(1).choice(len(data.y), FEW, replace=False))
+        np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(data.y), FEW, replace=False))
     )
     by_exact, score = best(
         few, lambda v: exact(v, few, few.x[:1], few.t[:1])[0], settings

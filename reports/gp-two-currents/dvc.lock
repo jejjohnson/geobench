@@ -1,8 +1,9 @@
 schema: '2.0'
 stages:
   grow:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      uvx --python 3.13 --with-requirements needs.txt python grow.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt 
+      python grow.py
     deps:
     - path: data/profiles.csv
       hash: md5
@@ -10,28 +11,83 @@ stages:
       size: 479942
     - path: grow.py
       hash: md5
-      md5: 44155e918b7257d7d09b4f1f6c361015
-      size: 2002
+      md5: 882cc74a2f8d5786754761db24e88a47
+      size: 1986
     - path: jobs.py
       hash: md5
       md5: 37039021d5dee1159fc49d7cbc7c04bc
       size: 820
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        grow:
+          seeds:
+            50: 10
+            100: 10
+            200: 10
+            500: 10
+            1000: 5
+            2000: 3
+          kinds:
+          - - plain
+            - 0.0
+          - - picked
+            - 0.0
+          - - held
+            - 0.1
+          - - free
+            - 0.0
+          shares:
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+          - 1.0
+          dials:
+            200: 10
+            1000: 3
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: fits/grow.json
       hash: md5
       md5: f692ff025dd849321774a332b68f493d
       size: 190708
   everything:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      uvx --python 3.13 --with-requirements needs.txt python everything.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt 
+      python everything.py
     deps:
     - path: data/profiles.csv
       hash: md5
@@ -39,28 +95,62 @@ stages:
       size: 479942
     - path: everything.py
       hash: md5
-      md5: 09936f69500c38db9632448ec18a241e
-      size: 8181
+      md5: e48b9bad8976e999f2064044464c95c0
+      size: 8348
     - path: jobs.py
       hash: md5
       md5: 37039021d5dee1159fc49d7cbc7c04bc
       size: 820
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        everything:
+          count: 300
+          keep: 100
+          small: 200
+          draws: 3
+          nets: 10
+          exact_from: 2000
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: fits/everything.json
       hash: md5
       md5: 4957880c3bec9cf30fecc0d130cc5fbe
       size: 3769513
   look:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      uvx --python 3.13 --with-requirements needs.txt python look.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt 
+      python look.py
     deps:
     - path: data/maps.npz
       hash: md5
@@ -76,24 +166,76 @@ stages:
       size: 820
     - path: look.py
       hash: md5
-      md5: 972aa6fba7d0591fcb045d1aabc15edd
-      size: 5967
+      md5: da22ca47847cb28ff127d758419b13b2
+      size: 6225
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        look:
+          n: 200
+          seed: 0
+          keep: 100
+          shown:
+          - 0
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          - 500
+          - 1000
+          hidden_shown: 300
+          pairs: 500
+          maps:
+          - 0
+          - 2
+          step: 2
+          warm: 0.6
+          away: 500
+          away_seeds: 10
+          seed_trained: 0
+          seed_inside: 1
+          seed_inside_2: 2
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: fits/look.json
       hash: md5
       md5: e681a0e0fc9ac4462ff5f170074ad1c8
       size: 1271243
   made:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      uvx --python 3.13 --with-requirements needs.txt python made.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt 
+      python made.py
     deps:
     - path: data/profiles.csv
       hash: md5
@@ -105,55 +247,128 @@ stages:
       size: 820
     - path: made.py
       hash: md5
-      md5: c8b2f9b74680f170fb7d40970279832b
-      size: 1592
+      md5: fdefab6aec8781d1771991c12e847538
+      size: 1659
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        made:
+          seeds:
+            200: 5
+            500: 5
+            2000: 2
+          noise: 0.5
+          kinds:
+          - - plain
+            - 0.0
+          - - held
+            - 0.1
+          - - held
+            - 0.3
+          - - free
+            - 0.0
+          seed_noise: 5
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: fits/made.json
       hash: md5
       md5: 7f2059650eef126a5335585dd03bc59d
       size: 15930
   cost:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python 
-      cost.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements 
+      needs.txt python cost.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: cost.py
       hash: md5
-      md5: a2f8f6b0e93b3f9274d77f60fc4fe9e0
-      size: 1727
+      md5: 8f9e4d6c050b112cc77e4cd49e0ef8fc
+      size: 1484
     - path: data/profiles.csv
       hash: md5
       md5: e31aa1d44b83a6340d671951f212d206
       size: 479942
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: fits/cost.json
       hash: md5
       md5: b87e243345472c77fab3c54a0c141032
       size: 864
   draw:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      uvx --python 3.13 --with-requirements needs.txt python draw.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt 
+      python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -192,8 +407,8 @@ stages:
       size: 20312
     - path: draw.py
       hash: md5
-      md5: 92f7e2f7a51bf324ade7301e497457c8
-      size: 6639
+      md5: 23b7dd6b096fe9c22a9f0e907a3e13b5
+      size: 5387
     - path: fits/grow.json
       hash: md5
       md5: f692ff025dd849321774a332b68f493d
@@ -204,12 +419,43 @@ stages:
       size: 1271243
     - path: model.py
       hash: md5
-      md5: bf47faa42fc87a43e43ed97ef803a9f6
-      size: 11419
+      md5: 74486be7dcd049f11f1001a540783a59
+      size: 11736
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-two-currents.yaml:
+        draw:
+          shown: 1500
+          few: 40
+          seed_figure_data: 3
+          seed_figure_data_2: 4
+        model:
+          picked:
+          - 0
+          - 1
+          - 2
+          hidden_floats: 80
+          choosing_floats: 40
+          split_seed: 0
+          widths:
+          - 7
+          - 64
+          - 64
+          - 2
+          steps_of: 3
+          inside: 32
+          jitter: 0.0001
+          known_noise: 1.1
+          rounds: 1000
+          few: 300
+          rate: 0.03
+          slow: 0.003
+          seed: 0
+          seed_waves: 0
+          seed_draw: 100
     outs:
     - path: html
       hash: md5

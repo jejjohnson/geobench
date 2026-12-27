@@ -12,19 +12,18 @@ import numpy as np
 from model import HERE, as_report, climb_sites, looks, places, prior, regression, sky, smoke
 from month import plain
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
 
-SIZES = 250, 500, 1000, 2000
+
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]
 
 
 def clock(job, times=5):
-    """The median time of a job in seconds, after it was compiled."""
-    jax.block_until_ready(job())
-    taken = []
-    for _ in range(times):
-        start = time.perf_counter()
-        jax.block_until_ready(job())
-        taken.append(time.perf_counter() - start)
-    return float(np.median(taken))
+    return median_seconds(lambda: jax.block_until_ready(job()), fewest=times, at_least=0)
 
 
 if __name__ == "__main__":
@@ -34,7 +33,7 @@ if __name__ == "__main__":
     print(len(d.y), "looks")
     rows = []
     for n in SIZES:
-        some = np.sort(np.random.default_rng(0).choice(len(d.y), min(n, len(d.y)), replace=False))
+        some = np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(d.y), min(n, len(d.y)), replace=False))
         x, day, y = (jnp.asarray(c[some]) for c in d[:3])
         L, zero = jnp.linalg.cholesky(prior(p, x, day)), jnp.zeros(len(y))
         q, data = as_report(p, y)

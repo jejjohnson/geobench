@@ -1,0 +1,63 @@
+# The settings of reports/gp-hurricane-wake, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  middle: [24.0, -63.0]
+
+explain:
+  count: 4000
+  places: 300
+  sizes: [10, 30, 100, 300, 1000]
+  many: [50, 100, 200, 400, 800]
+  scan: [18, 24.0]  # night and latitude
+  seed: 0
+  seed_main: 0
+  repeats: 400  # batches of each size
+  steps: 1200  # steps, batch: of the way to the top
+  batch: 100
+
+fetch_wake:
+  first: 244  # first, nights, hours: 1 September 2023 is day 244
+  nights: 25
+  hours: [3, 10]  # for range
+  box: {south: 16.0, north: 32.0, west: -72.0, east: -54.0}
+
+fit:
+  runs: {grouped_250: [250, true], grouped_500: [500, true], grouped: [null, true], alone: [null, false]}
+
+hide:
+  holes: 12
+  radius: 250.0
+  long: 3
+  few: 5000
+
+model:
+  seed: 0
+  middle: [24.0, -63.0]  # the middle of the flat map, degrees north and east
+  hours: 7  # looks per night
+  nights: 25
+  side: 40.0  # km: pixels of one night in the same square count as one reading (`shared.py` measures it)
+  midnight: 0.27  # the middle of the seven looks, in days after 0 UTC
+  batch: 1000
+  places: 1000
+  steps: 600
+  buoys: ["41043", "41044", "41046", "41047", "41048", "41049"]
+  guess: [1.0, 500.0, 9.0, 0.25]  # for Settings
+  move: [300.0, 300.0, 6.0]  # for jnp.array; km, km, days: a step of Adam for a place, in these units
+  seed_first_places: 0
+  mover_rate: 0.02  # of Adam, for the places
+
+shared:
+  thin: 4  # every fourth pixel in each direction
+
+wake:
+  cell: 40.0  # cell, wide, tall: km, and the number of squares of the map
+  wide: 58
+  tall: 50
+  corner: [-1080.0, -960.0]
+  before: 6  # before, draws: night 6 is 7 September
+  draws: 200
+  from_track: 400.0  # km: what is further away is not the hurricane's
+
+whole:
+  block: 100000
+  seed: 7

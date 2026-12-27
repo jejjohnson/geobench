@@ -5,17 +5,22 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import solve_ridge
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
-sys.path[1:1] = [str(HERE.parent / "kern-split-window"), str(HERE.parent / "kern-two-dials")]
-from model import rbf, solve  # noqa: E402, F401
+sys.path.insert(1, str(HERE.parent / "kern-two-dials"))
 from ridge import line  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 NAMES = "at 11.2 µm", "11.2 less 12.3 µm", "11.2 less 8.4 µm", "3.9 less 11.2 µm", "log of the spread", "slant"
 KINDS = "sea", "low or thin cloud", "high cloud"
-LOW, HIGH = 2.0, 12.0  # °C that the satellite is colder than the buoy
-FARTHEST = 68  # degrees, how slanted the satellite may look
+LOW, HIGH = CONFIG["low"], CONFIG["high"]  # °C that the satellite is colder than the buoy
+FARTHEST = CONFIG["farthest"]  # degrees, how slanted the satellite may look
 
 
 def six(bands, spread, slant):
@@ -63,7 +68,7 @@ def hinge(K, Y, ridge, tries=50):
         use = np.ones(len(t), bool)
         for _ in range(tries):
             i, full = np.flatnonzero(use), np.zeros(len(t))
-            full[i] = solve(K[np.ix_(i, i)], t[i], ridge)
+            full[i] = solve_ridge(K[np.ix_(i, i)], t[i], ridge)
             solves += 1
             after = t * (K @ full) < 1
             if (after == use).all():
@@ -80,17 +85,10 @@ def hinge(K, Y, ridge, tries=50):
     return out, solves
 
 
-def regress(X, t, new, kernel, ridge):
-    """Kernel ridge for one number for each row of `new`."""
-    m, s = X.mean(0), X.std(0)
-    A, B = (X - m) / s, (new - m) / s
-    return t.mean() + kernel(B, A) @ solve(kernel(A, A), t - t.mean(), ridge)
-
-
 def scores(X, y, new, kernel, ridge, loss):
     """The three scores for each row of `new`, and the weights."""
     m, s = X.mean(0), X.std(0)
     A, B = (X - m) / s, (new - m) / s
     K = kernel(A, A)
-    a = solve(K, labels(y), ridge) if loss == "squares" else hinge(K, labels(y), ridge)[0]
+    a = solve_ridge(K, labels(y), ridge) if loss == "squares" else hinge(K, labels(y), ridge)[0]
     return kernel(B, A) @ a, a

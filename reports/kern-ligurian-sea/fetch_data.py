@@ -1,6 +1,6 @@
 """The station that chapter 2 of the kernel tutorials uses. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 DYFAMED, a station 50 km off Nice in the Ligurian Sea, from the OceanSITES archive at NCEI. No login is needed.
 
@@ -19,15 +19,20 @@ import numpy as np
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 SITE = "https://www.ncei.noaa.gov/data/oceans/ndbc/oceansites/DATA/DYFAMED/OS_DYFAMED_{}.nc"
 CASTS = [f"{year}_TSOF" for year in range(1998, 2008)]
 BUOY = [f"{year}_R" for year in range(2007, 2017)]
-DEPTHS = np.array([10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2000])  # in decibar, which is nearly a metre
+DEPTHS = np.array(CONFIG["depths"])  # in decibar, which is nearly a metre
 
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
-WEST, EAST, SOUTH, NORTH = 5.0, 11.0, 41.4, 44.8
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
 
 
 def read(name, *columns):

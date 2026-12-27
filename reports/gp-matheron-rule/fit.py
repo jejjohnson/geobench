@@ -4,12 +4,18 @@ import json
 import time
 
 import numpy as np
-from model import HERE, LOW, NX, NY, SEEN, SMOOTH, Rule, between, fit, floor, matern, readings, sill, steps
+from model import HERE, LOW, NX, NY, SEEN, SMOOTH, Rule, between, fit, floor, readings, sill, steps
+
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
 
 
-DRAWS, SEED = 1000, 1
-SOME = np.arange(0, NX * NY, 37)  # 312 places, for the comparison with the dense posterior
-SIZES = (100, 1000, 10000)
+CONFIG = read_settings(__file__)
+
+
+DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]
+SOME = np.arange(0, NX * NY, CONFIG["every"])  # 312 places, for the comparison with the dense posterior
+SIZES = CONFIG["sizes"]
 
 
 def summary(sills):

@@ -10,10 +10,15 @@ import numpy as np
 from model import HERE, days, readings, score
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 NAMES = ("size", "reach", "memory", "noise")
-START = (0.4, 250.0, 15.0, 0.03)
-EVERY = 3
+START = CONFIG["start"]
+EVERY = CONFIG["every"]
 
 
 def one(job):

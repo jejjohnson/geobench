@@ -5,9 +5,14 @@ stages:
     do:
       cmd: python fit.py ${item}
       deps:
+        - ../../src/geobench/tutorials/globe.py
         - data/warming.npz
         - fit.py
         - model.py
+      params:
+        - ../../configs/reports/gp-polar-warming.yaml:
+            - fit
+            - model
       outs:
         - fits/${item}.json
   compare:
@@ -15,33 +20,48 @@ stages:
     do:
       cmd: python compare.py ${item}
       deps:
+        - ../../src/geobench/tutorials/globe.py
         - compare.py
         - data/warming.npz
         - model.py
+      params:
+        - ../../configs/reports/gp-polar-warming.yaml:
+            - compare
+            - model
       outs:
         - fits/compare_${item}.json
   compare_day:
     cmd: python compare.py day
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - compare.py
       - data/warming.npz
       - model.py
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - compare
+          - model
     outs:
       - fits/compare_day.json
       - fits/compare_day.npz
   hide_others:
     cmd: python hide.py others
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/warming.npz
       - fits/days.json
       - fits/thin.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - model
     outs:
       - fits/hidden_others.npz
   hide_waves:
     cmd: python hide.py waves
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/warming.npz
       - fits/large.json
       - fits/large_prior.json
@@ -51,33 +71,46 @@ stages:
       - fits/thin.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - model
     outs:
       - fits/hidden_waves.npz
   hide:
     cmd: python hide.py score
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/warming.npz
       - fits/hidden_others.npz
       - fits/hidden_waves.npz
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - model
     outs:
       - fits/hidden.json
   pole:
     cmd: python pole.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/warming.npz
       - fits/north.json
       - fits/thin.json
       - model.py
       - pole.py
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - model
+          - pole
     outs:
       - fits/pole.json
       - fits/pole.npz
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -93,5 +126,9 @@ stages:
       - fits/pole.npz
       - model.py
       - sphere.js
+    params:
+      - ../../configs/reports/gp-polar-warming.yaml:
+          - draw
+          - model
     outs:
       - html

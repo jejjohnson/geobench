@@ -1,6 +1,6 @@
 """The four scores and the maps against dense algebra, on 200 readings, and the facts that the page states.
 
-uvx --python 3.13 --with-requirements needs.txt python check.py
+PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import jax.numpy as jnp

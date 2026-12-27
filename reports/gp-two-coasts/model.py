@@ -21,19 +21,21 @@ from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
 from scipy.special import k1
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-SPACING = 25.0  # km
-SOUTH, WEST = 20.5, -118.5  # degrees
+SPACING = CONFIG["spacing"]  # km
+SOUTH, WEST = CONFIG["south"], CONFIG["west"]  # degrees
 KM = 111.32  # per degree of latitude
 EAST_KM = KM * np.cos(np.radians(26.6))  # per degree of longitude, in the middle of the box
 # Down the middle of the peninsula, by land, to Cabo San Lucas, and on to Cabo Corrientes: the mouth of the Gulf
-PENINSULA = np.array([
-    (32.7, -115.95), (31.0, -115.4), (30.0, -114.95), (29.0, -113.95), (28.0, -113.25), (27.0, -112.4),
-    (26.0, -111.65), (25.0, -111.1), (24.2, -110.85), (23.4, -110.0), (22.9, -109.93),
-])  # fmt: skip
-CORRIENTES = np.array([(20.4, -105.7)])
-NEAR = 100.0  # km from the coast of the peninsula
+PENINSULA = np.array(CONFIG["peninsula"])  # fmt: skip
+CORRIENTES = np.array(CONFIG["corrientes"])
+NEAR = CONFIG["near"]  # km from the coast of the peninsula
 
 
 class Sea(NamedTuple):

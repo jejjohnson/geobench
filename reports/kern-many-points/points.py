@@ -6,10 +6,13 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.kernels import matern
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-two-oceans"))
-from oceans import EARTH, matern  # noqa: E402
+from oceans import EARTH  # noqa: E402
 
 
 def readings():
@@ -20,8 +23,8 @@ def readings():
 
 
 def in_space(places):
-    lon, lat = np.deg2rad(places).T
-    return EARTH * np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]
+    lon, lat = places.T
+    return on_globe(lat, lon, EARTH)
 
 
 # Distances between a[n] and b[n], in the number format of `a`. Each is exact on paper.

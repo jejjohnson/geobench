@@ -21,13 +21,18 @@ import netCDF4
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "gp-four-forms"))
 from fetch_data import FOLDER, SATELLITES, START, STORE  # noqa: E402
 
 
-EAST, NORTH, DAYS, IN_A_ROW = (8.0, 20.0), (-44.0, -36.0), 60, 5
+CONFIG = read_settings(__file__)
+
+
+EAST, NORTH, DAYS, IN_A_ROW = CONFIG["east"], CONFIG["north"], CONFIG["days"], CONFIG["in_a_row"]
 
 
 def read(address):

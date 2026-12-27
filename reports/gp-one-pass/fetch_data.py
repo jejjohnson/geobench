@@ -1,6 +1,6 @@
 """Two years of one track over the Mozambique Channel. No account is needed; it takes about a minute.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py FOLDER
+    env PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,pyyaml,shapely python fetch_data.py FOLDER
 
 FOLDER keeps the daily files (about 150 MB, not tracked). Copernicus Marine's along-track sea level
 (SEALEVEL_GLO_PHY_L3_MY_008_062), Sentinel-6A. The satellite comes back to the same track every 9.9156 days,
@@ -20,17 +20,19 @@ import netCDF4
 import numpy as np
 from shapely.geometry import box, shape
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 STORE = "https://s3.waw3-1.cloudferro.com/mdl-native-07"
 SEA = "native/SEALEVEL_GLO_PHY_L3_MY_008_062/cmems_obs-sl_glo_phy-ssh_my_s6a-lr-l3-duacs_PT1S_202411/{:%Y/%m}/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
-SOUTH, NORTH, WEST, EAST = (
-    -27.0,
-    -11.0,
-    34.0,
-    48.0,
-)  # the channel, between Mozambique and Madagascar
-FIRST, REPEAT, VISITS = dt.datetime(2022, 1, 1), 9.91564, 74
+# the channel, between Mozambique and Madagascar
+SOUTH, NORTH, WEST, EAST = (CONFIG[k] for k in ("south", "north", "west", "east"))
+FIRST, VISITS = dt.datetime(*CONFIG["first"]), CONFIG["visits"]
+REPEAT = 9.91564  # days, of the orbit
 COLUMNS = "time", "latitude", "longitude", "sla_unfiltered", "track", "cycle"
 
 

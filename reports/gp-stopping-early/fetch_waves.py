@@ -20,14 +20,19 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://s3.waw3-1.cloudferro.com/mdl-native-05"
 PRODUCT = "native/WAVE_GLO_PHY_SWH_L3_NRT_014_001/"
 # every altimeter of the product in those months
-SATELLITES = ("al", "c2", "cfo", "h2b", "h2c", "j3", "s3a", "s3b", "s6a")
+SATELLITES = CONFIG["satellites"]
 NAMES = {"s6a": "s6a_lr"}  # in the names of the files
-MONTHS = np.arange("2022-12", "2023-12", dtype="datetime64[M]")
+MONTHS = np.arange(*CONFIG["months"], dtype="datetime64[M]")
 TEST = MONTHS.astype("datetime64[D]") + np.timedelta64(1, "D")
 FIT = (MONTHS - np.timedelta64(1, "M")).astype("datetime64[D]") + np.timedelta64(15, "D")
 GROUND = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv0?altitude%5B(40.25):30:(61.75)%5D%5B(-39.75):30:(-0.25)%5D"

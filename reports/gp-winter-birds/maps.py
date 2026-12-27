@@ -9,15 +9,21 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from jax.scipy.linalg import cho_solve
-from model import BIRD, BIRDS, CENTRE, CRUISE, DEGREE, HERE, JITTER, SEED, Data, Likelihood, birds, climb, exact, flat, fresh, grad_evidence, height, kernel, mode, named, one_step, prior, score, smooth, spread, target, top, walk
+from model import BIRD, BIRDS, CENTRE, CRUISE, DEGREE, HERE, JITTER, SEED, Data, Likelihood, birds, climb, exact, flat, grad_evidence, height, kernel, mode, named, one_step, prior, score, smooth, spread, target, top, walk
 from surveys import none
 
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
 
-DAY = 8.0  # 18 January, the middle of the cruise
-NEAR = 15.0  # km from the track
-RULES = dict(full=(1.0, "true"), half=(0.5, "true"), fifth=(0.2, "true"), fisher=(1.0, "fisher"))
-CHAINS = 4
-STILL = 6, 47, 54, 118, 119, 218, 238, 314, 341  # the ship lay still: these are in the archive, but nobody knows the km²
+
+CONFIG = read_settings(__file__)
+
+
+DAY = CONFIG["day"]  # 18 January, the middle of the cruise
+NEAR = CONFIG["near"]  # km from the track
+RULES = CONFIG["rules"]
+CHAINS = CONFIG["chains"]
+STILL = CONFIG["still"]  # the ship lay still: these are in the archive, but nobody knows the km²
 
 
 def halved(K, mean, data, extra, how="true"):
@@ -91,7 +97,7 @@ def true_evidence(p, data, key, rungs=12, keep=400):
         half = (b - a) / 2
         up, down = np.exp(half * (u - u.max())), np.exp(-half * (w - w.min()))
         total += np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
-        noise += up.var() / up.mean() ** 2 / fresh(up) + down.var() / down.mean() ** 2 / fresh(down)
+        noise += up.var() / up.mean() ** 2 / effective_draws(up) + down.var() / down.mean() ** 2 / effective_draws(down)
     return base, base + total, float(np.sqrt(noise))
 
 
@@ -167,7 +173,7 @@ if __name__ == "__main__":
     keys = jax.random.split(jax.random.key(SEED), 8)
     chains = np.stack([np.asarray(exact(BIRDS, one, f, S, data, p[4])) for one in jax.random.split(keys[0], CHAINS)])
     out["rhat"] = float(np.sqrt(1 + chains.mean(1).var(0, ddof=1) / chains.var(1).mean(0)).max())
-    out["fresh"] = float(sum(min(fresh(c[:, j]) for j in range(0, n, 20)) for c in chains))
+    out["fresh"] = float(sum(min(effective_draws(c[:, j]) for j in range(0, n, 20)) for c in chains))
     draws = chains.reshape(-1, n)
     m, sd = draws.mean(0), draws.std(0)
     g, true = BIRDS.slopes(data.y, f, data.known, p[4])

@@ -11,10 +11,15 @@ from datetime import date
 import numpy as np
 from model import HERE, SEED, Settings, around, places, ships, solve_all, times_kernel, trend
 
+from geobench.tutorials.settings import read_settings
 
-RANK, TOLERANCE, TIGHT, PROBES = 4000, 1e-2, 1e-4, 8
-DAYS = {name: (date(2016, month, 15) - date(2015, 1, 1)).days + 0.5 for name, month in (("feb", 2), ("aug", 8))}
-LON, LAT = np.arange(-69.75, 0, 0.5), np.arange(35.25, 65, 0.5)
+
+CONFIG = read_settings(__file__)
+
+
+RANK, TOLERANCE, TIGHT, PROBES = CONFIG["rank"], CONFIG["tolerance"], CONFIG["tight"], CONFIG["probes"]
+DAYS = {name: (date(*day) - date(2015, 1, 1)).days + 0.5 for name, day in CONFIG["days"].items()}
+LON, LAT = np.arange(*CONFIG["lon"]), np.arange(*CONFIG["lat"])
 
 
 if __name__ == "__main__":

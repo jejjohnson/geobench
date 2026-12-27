@@ -12,16 +12,21 @@ import pandas as pd
 from scipy.linalg import cho_factor, cho_solve, cholesky, solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-SETTINGS = dict(sd=8.9, length=61.0, memory=17.0, noise=2.23)  # cm, km, days, cm: the best, rounded
-DAY = 5.0  # the day of the maps
-EAST, NORTH = np.linspace(-500, 500, 81), np.linspace(-400, 400, 65)  # km, 12.5 km apart
-STEPS = (0, 1, 2, 3, 5, 8, 12, 20, 30, 50, 80)  # of the solver
-RANK = 400  # places the preconditioner looks at
-NEIGHBOURS = (1, 2, 3, 5, 8, 12, 20, 30, 50)
-BUOYS = (25, 50, 100, 200, 400, 800, 1600)
-SEED = 0
+SETTINGS = CONFIG["settings"]  # cm, km, days, cm: the best, rounded
+DAY = CONFIG["day"]  # the day of the maps
+EAST, NORTH = np.linspace(*CONFIG["east"]), np.linspace(*CONFIG["north"])  # km, 12.5 km apart
+STEPS = CONFIG["steps"]  # of the solver
+RANK = CONFIG["rank"]  # places the preconditioner looks at
+NEIGHBOURS = CONFIG["neighbours"]
+BUOYS = CONFIG["buoys"]
+SEED = CONFIG["seed"]
 
 
 def covariance(one, two, settings, parts=False):

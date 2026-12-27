@@ -1,7 +1,9 @@
 """The formulas against slow versions of themselves. `python check.py`"""
 
 import numpy as np
-from sky import hinge, labels, line, pixels, rbf, scores
+from sky import hinge, labels, line, pixels, scores
+
+from geobench.tutorials.kernels import rbf
 
 
 if __name__ == "__main__":

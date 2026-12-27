@@ -6,20 +6,25 @@ The table `U` of all readings is kept in single precision (a few GB), so a pass 
 import json
 
 import numpy as np
-from model import HERE, HOURS, SATELLITES, SEED, SMALL_PASS, Summary, averages, exact, inverse, kernel, lattice, places, read_settings, read_week, round_again
+from model import HERE, HOURS, SATELLITES, SEED, SMALL_PASS, Summary, averages, exact, fitted_settings, inverse, kernel, lattice, places, read_week, round_again
 from scipy.linalg import cholesky, solve_triangular
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
 
-STEP = np.array([300.0, 300.0, 12.0])  # km, km, hours: about 0.4 of the reach and of the memory
-FEW = np.array([600.0, 600.0, 24.0])  # the decoupled summary's boxes for the error bar
-MARGIN = 0.75  # a box is kept if a reading is closer to its centre than this share of the box, along each axis
-CELL = 100.0  # km, of the maps
-MAP_HOURS = np.arange(0, HOURS + 1, 6)
-COAST = ((25, 42), (225, 243))  # latitude and longitude of the water off California that is weighed
-THINNED = 5000
-SAMPLE = 400  # readings of a hidden pass that its mean is taken over
-LONE, NEAR = 100.0, 3.0  # for the nearest reading: 100 km count as much as three hours
+
+CONFIG = read_settings(__file__)
+
+
+STEP = np.array(CONFIG["step"])  # km, km, hours: about 0.4 of the reach and of the memory
+FEW = np.array(CONFIG["few"])  # the decoupled summary's boxes for the error bar
+MARGIN = CONFIG["margin"]  # a box is kept if a reading is closer to its centre than this share of the box, along each axis
+CELL = CONFIG["cell"]  # km, of the maps
+MAP_HOURS = np.arange(0, HOURS + 1, CONFIG["map_every"])
+COAST = CONFIG["coast"]  # latitude and longitude of the water off California that is weighed
+THINNED = CONFIG["thinned"]
+SAMPLE = CONFIG["sample"]  # readings of a hidden pass that its mean is taken over
+LONE, NEAR = CONFIG["lone"], CONFIG["near"]  # for the nearest reading: 100 km count as much as three hours
 
 
 def boxes(x, step):
@@ -77,7 +82,7 @@ def nearest(x, y, mine):
 
 
 if __name__ == "__main__":
-    s, week = read_settings(), read_week()
+    s, week = fitted_settings(), read_week()
     x, level = week.where, week.vapour.mean()
     y = week.vapour - level
     centres, width = boxes(x, STEP)

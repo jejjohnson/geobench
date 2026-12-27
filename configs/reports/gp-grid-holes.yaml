@@ -1,0 +1,34 @@
+# The settings of reports/gp-grid-holes, a section for each script (geobench.tutorials.settings reads them).
+
+dineof:
+  rounds: 4
+  each: 10
+  clouded: [0.3, 0.9]  # the share of the day's readings that borrowed clouds may hide
+  ranks: [1, 21]  # for range; ranks, filters: patterns, and the reach of the filter in days
+  filters: [0.0, 1.0, 2.0, 4.0]
+  seed: 84
+
+hide:
+  draws: 32  # gives an error bar to 12 %
+
+line:
+  line: 45.6  # degrees N
+  seed: 1
+
+model:
+  guess: {memory: 1.7, reach: 215.0, size: 0.285, noise: 0.01}
+  # of the noise. An exponential kernel is so rough that it takes on the noise too, and the search
+  # would end at zero
+  floor: 0.01
+  fewest: 12  # a place counts as sea when it was seen on this many days
+  seed: 0
+  seed_slopes: 0
+  seed_draws: 0
+
+times:
+  days: 60
+  places: 200
+  shares: [0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.98]
+  tol: 0.0001
+  rank: 100
+  seed: 60

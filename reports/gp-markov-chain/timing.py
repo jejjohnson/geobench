@@ -6,6 +6,7 @@ Writes `fits/timing.csv`. The dense solve stops at the two years of the page.
 """
 
 import os
+from geobench.tutorials.settings import read_settings
 
 
 os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = os.environ["MKL_NUM_THREADS"] = "1"
@@ -18,7 +19,10 @@ from model import FIRST_GUESS, HERE, posterior
 from scipy.linalg import cho_factor, cho_solve
 
 
-REPEATS = 20
+CONFIG = read_settings(__file__)
+
+
+REPEATS = CONFIG["repeats"]
 
 
 def dense_score(y, theta):

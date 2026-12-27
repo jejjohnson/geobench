@@ -15,9 +15,14 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-YEARS = range(2001, 2021)
+YEARS = range(*CONFIG["years"])
 SITE = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.csvp"
 WHAT = "?sst%5B({0}-01-05):10:({0}-12-31)%5D%5B(0.0)%5D%5B(3.875):6:(14.375)%5D%5B(-89.375):6:(-74.375)%5D"
 

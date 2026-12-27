@@ -11,8 +11,13 @@ import jax.numpy as jnp
 import numpy as np
 from model import HOURS, SEED, Sea, celsius, exact_weights, guess, kernel, write_json
 
+from geobench.tutorials.settings import read_settings
 
-THIN = 4  # every fourth pixel in each direction
+
+CONFIG = read_settings(__file__)
+
+
+THIN = CONFIG["thin"]  # every fourth pixel in each direction
 
 if __name__ == "__main__":
     sea, rng = Sea(), np.random.default_rng(SEED)

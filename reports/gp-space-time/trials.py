@@ -15,9 +15,14 @@ import numpy as np
 import pandas as pd
 from model import HERE, Solved, Tracks, fit, readings
 
+from geobench.tutorials.settings import read_settings
 
-MODELS = {"space_time": None, "no_offsets": None, "three_days": 3.0, "ten_days": 10.0}
-DAYS = 60.0
+
+CONFIG = read_settings(__file__)
+
+
+MODELS = CONFIG["models"]
+DAYS = CONFIG["days"]
 
 
 def trial(job):

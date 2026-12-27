@@ -1,7 +1,9 @@
 """The maps of the input against slower ways to say the same. `python check.py`"""
 
 import numpy as np
-from maps import FITTED, HIDDEN, KERNELS, MAPS, YEAR, doublings, fading, kernel, readings
+from maps import FITTED, HIDDEN, MAPS, YEAR, doublings, fading, kernel, readings
+
+from geobench.tutorials.kernels import KERNELS
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Seconds for the exact answer and for each approximation, by number of readings. A measurement, run once.
 
-    cd ../pyrox && uv run python ../geobench/reports/gp-three-approximations/time_ways.py
+    cd ../pyrox && PYTHONPATH=../geobench/src uv run --with pyyaml python ../geobench/reports/gp-three-approximations/time_ways.py
 
 Needs an environment with JAX and gaussx. The places are drawn at random with the density of the real
 tracks, so a longer list is a larger box. Writes `data/times.csv`; the best of three runs, compiled.
@@ -17,13 +17,18 @@ import jax.random as jr
 import lineax as lx
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).resolve().parent
-SD, LENGTH, MEMORY, NOISE = 8.9, 61.0, 17.0, 2.23
-DENSITY = 3990 / (1000 * 800)  # readings per km² in ten days
-SIZES = (998, 1995, 3990, 7980)
-RANK, STEPS, NEAR, BUOYS = 400, 28, 12, 400
+SD, LENGTH, MEMORY, NOISE = CONFIG["sd"], CONFIG["length"], CONFIG["memory"], CONFIG["noise"]
+DENSITY = CONFIG["density"]  # readings per km² in ten days
+SIZES = CONFIG["sizes"]
+RANK, STEPS, NEAR, BUOYS = CONFIG["rank"], CONFIG["steps"], CONFIG["near"], CONFIG["buoys"]
 
 
 def kernel(one, two):
@@ -90,8 +95,8 @@ if __name__ == "__main__":
     rows = []
     for n in SIZES:
         side = (n / DENSITY) ** 0.5
-        x = jr.uniform(jr.key(0), (n, 3)) * jnp.array([side, side, 9.9])
-        y = SD * jr.normal(jr.key(1), (n,))
+        x = jr.uniform(jr.key(CONFIG["seed_places"]), (n, 3)) * jnp.array([side, side, 9.9])
+        y = SD * jr.normal(jr.key(CONFIG["seed_readings"]), (n,))
         for way in (exact, solver, neighbours, buoys):
             jax.block_until_ready(way(x, y))
             spent = []

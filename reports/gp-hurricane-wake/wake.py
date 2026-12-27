@@ -28,11 +28,16 @@ from model import (
     write_json,
 )
 
+from geobench.tutorials.settings import read_settings
 
-CELL, WIDE, TALL = 40.0, 58, 50  # km, and the number of squares of the map
-CORNER = (-1080.0, -960.0)
-BEFORE, DRAWS = 6, 200  # night 6 is 7 September
-FROM_TRACK = 400.0  # km: what is further away is not the hurricane's
+
+CONFIG = read_settings(__file__)
+
+
+CELL, WIDE, TALL = CONFIG["cell"], CONFIG["wide"], CONFIG["tall"]  # km, and the number of squares of the map
+CORNER = CONFIG["corner"]
+BEFORE, DRAWS = CONFIG["before"], CONFIG["draws"]  # night 6 is 7 September
+FROM_TRACK = CONFIG["from_track"]  # km: what is further away is not the hurricane's
 
 
 @jax.jit

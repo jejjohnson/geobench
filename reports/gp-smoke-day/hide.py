@@ -10,14 +10,19 @@ import jax.numpy as jnp
 import numpy as np
 import scipy.optimize as so
 from model import BOX, HERE, SEED, START, Data, blurred, cavity, climb, full, kernel, moments, prior, reports, top, yes_no
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-FOLDS = 5
-SQUARE = 150.0  # km
-NEAREST = 10
-FEW = 10  # stations below 3 miles
-STOP = 5.0  # miles
+CONFIG = read_settings(__file__)
+
+
+FOLDS = CONFIG["folds"]
+SQUARE = CONFIG["square"]  # km
+NEAREST = CONFIG["nearest"]
+FEW = CONFIG["few"]  # stations below 3 miles
+STOP = CONFIG["stop"]  # miles
 
 
 def folds(where):
@@ -135,7 +140,7 @@ def job(kind, *task):
 
 if __name__ == "__main__":
     hours = [float(h) for h in range(6, 121, 6)]
-    rows = share(job, [("squares", h, k) for h in hours for k in range(FOLDS)] + [("stopped", h) for h in hours])
+    rows = run_jobs(job, [("squares", h, k) for h in hours for k in range(FOLDS)] + [("stopped", h) for h in hours], tasks_per_process=8)
     (HERE / "fits/hidden.json").write_text(json.dumps(rows))
     squares, cut = ([r for r in rows if r["kind"] == k] for k in ("squares", "stopped"))
     for name in squares[0]["logs"]:

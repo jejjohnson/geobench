@@ -10,9 +10,14 @@ import json
 import numpy as np
 from model import HERE, YEARS, as_depth, columns, gls, matern, readings, record, summers
 
+from geobench.tutorials.settings import read_settings
 
-SEED, DRAWS = 121, 2000
-REACHES, SHARES = np.exp(np.linspace(np.log(0.5), np.log(60), 28)), np.exp(np.linspace(np.log(1e-3), np.log(1.0), 10))
+
+CONFIG = read_settings(__file__)
+
+
+SEED, DRAWS = CONFIG["seed"], CONFIG["draws"]
+REACHES, SHARES = np.exp(np.linspace(*np.log(CONFIG["reaches"][:2]), CONFIG["reaches"][2])), np.exp(np.linspace(*np.log(CONFIG["shares"][:2]), CONFIG["shares"][2]))
 
 
 def both(Y, B, t):

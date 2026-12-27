@@ -17,12 +17,17 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 BUCKET = "https://noaa-wod-pds.s3.amazonaws.com/{year}/wod_{kind}_{year}.nc"
-YEARS = range(2004, 2020)
-WEST, EAST, SOUTH, NORTH = 8.5, 30.5, 53.3, 66.2
-DEEPEST, LEVELS = 5.5, 40  # m; no cast has more values than this above it
+YEARS = range(*CONFIG["years"])
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+DEEPEST, LEVELS = CONFIG["deepest"], CONFIG["levels"]  # m; no cast has more values than this above it
 
 
 def surface(path):

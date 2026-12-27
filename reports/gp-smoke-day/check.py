@@ -1,6 +1,6 @@
 """The formulas of `model.py` against brute force: integrals on a grid, automatic derivatives, scipy and dense algebra.
 
-    uvx --python 3.13 --with-requirements needs.txt python check.py
+    PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import jax

@@ -13,10 +13,13 @@ import netCDF4
 import numpy as np
 
 from geobench.core.download import download
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.nc"
-EDDIES = {"2019": ("2019-07-10", "2019-12-15"), "2020": ("2020-03-10", "2020-11-15"), "2022": ("2022-07-20", "2023-01-20")}
+CONFIG = read_settings(__file__)
+EDDIES = CONFIG["eddies"]
 
 
 def maps(dates):

@@ -1,6 +1,6 @@
 """The four small records of the page. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with gsw==3.6.22,netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with gsw==3.6.22,netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 1. Water bottles from the Gulf coast of Florida, August 2018, with the cells of the alga Karenia brevis: NOAA's Harmful
    Algal BloomS Observing System, archived by NCEI (accession 0120767, version 8.8, 30 MB).
@@ -27,6 +27,11 @@ from shapely import contains_xy
 from shapely.geometry import LineString, box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 NCEI = "https://www.ncei.noaa.gov/data"
@@ -34,10 +39,10 @@ BOTTLES = f"{NCEI}/oceans/archive/arc0069/0120767/8.8/data/0-data/habsos_2024043
 STORMS = f"{NCEI}/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NA.list.v04r01.csv"
 CASTS = f"{NCEI}/oceans/ncei/wod/2008/wod_ctd_2008.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
-WEST, EAST, SOUTH, NORTH = -84.5, -81.0, 25.0, 28.9
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
 FIRST, LAST = "2018/08/01", "2018/08/31"
-SEASONS = (1971, 2025)
-P18 = "US028034"  # the World Ocean Database's name of the cruise
+SEASONS = CONFIG["seasons"]
+P18 = CONFIG["p18"]  # the World Ocean Database's name of the cruise
 
 
 def fetch(url):

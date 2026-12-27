@@ -18,16 +18,22 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 from fit import everything
-from model import HERE, LEVEL_C, NAMES, SPREAD, START, apart, matern52, memory
+from model import HERE, LEVEL_C, NAMES, SPREAD, START, apart, memory
 from scipy.linalg import cholesky, solve_triangular
 from scipy.optimize import minimize
+
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 WARM = ("own", "own_wide", "own_days", "noise_warmth", "curve", "curve_wide")
 PICK = np.array([NAMES.index(name) for name in WARM])
 POINTS, WEIGHTS = np.polynomial.hermite_e.hermegauss(7)
 WEIGHTS = WEIGHTS / WEIGHTS.sum()
-DRAWS = 200
+DRAWS = CONFIG["draws"]
 
 
 class Stack:
@@ -41,7 +47,7 @@ class Stack:
         self.var, self.at, self.day, self.r = var, at, day, apart(at, at[: self.n])
 
     def own(self, t, some, use):
-        K = matern52(self.r[some][:, use], t["own_wide"]) * memory(self.day[some], self.day[: self.n][use], t["own_days"])
+        K = matern(self.r[some][:, use], t["own_wide"], 2.5) * memory(self.day[some], self.day[: self.n][use], t["own_days"])
         return LEVEL_C**2 + t["own"] ** 2 * K
 
     def curve(self, t, some, use, how):
@@ -74,7 +80,7 @@ class Stack:
         gain = np.linalg.solve(A, cross.T)
         return gain.T @ self.y[use], LEVEL_C**2 + t["own"] ** 2 + t["curve"] ** 2 - np.einsum("ij,ji->i", cross, gain)
 
-    def predict_draws(self, u, use, some, count=DRAWS, seed=0):
+    def predict_draws(self, u, use, some, count=DRAWS, seed=CONFIG["seed"]):
         """One solve per drawn height map. A row's height is drawn given the drawn heights of the readings."""
         t, few, rng = dict(zip(WARM, np.exp(u), strict=True)), np.flatnonzero(use), np.random.default_rng(seed)
         inner = self.cov[few][:, use] + 1e-3 * np.eye(len(few))

@@ -4,7 +4,9 @@
 """
 
 import numpy as np
-from model import NX, NY, SEEN, START, Rule, between, matern, score, sill, steps
+from model import NX, NY, SEEN, START, Rule, between, score, sill, steps
+
+from geobench.tutorials.kernels import matern
 
 
 STEP, THETA = steps(-9.6), dict(START)

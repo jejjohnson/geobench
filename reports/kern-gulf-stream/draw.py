@@ -11,6 +11,11 @@ import numpy as np
 from model import ELL, NOISE, RING, SIZE, readings, record, simulated
 from module import HERE, write
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 FIGURES = {
     "crossing": "Nineteen readings across the Gulf Stream",
@@ -21,7 +26,7 @@ FIGURES = {
     "agree": "How far apart the four are",
     "test": "Every minute of the ship",
 }
-MINUTES = 6  # one point of the full record in the figures
+MINUTES = CONFIG["minutes"]  # one point of the full record in the figures
 
 
 def figure_data():

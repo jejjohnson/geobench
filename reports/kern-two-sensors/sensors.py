@@ -6,11 +6,16 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 BOTTLES = HERE.parent / "kern-water-bottles/data/bottles.npz"
 NAMES = "temperature", "salinity", "nitrate"
-NITRATE = 2
+NITRATE = CONFIG["nitrate"]
 
 
 def cruise(year):

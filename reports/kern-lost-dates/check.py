@@ -1,7 +1,10 @@
 """The graph's coordinates against the textbook, and on points along a curve. `python check.py`"""
 
 import numpy as np
-from order import Components, distances, eddy, eigenmap, graph, linear, pieces, ranks
+from order import distances, eddy, eigenmap, graph, linear, pieces, ranks
+
+from geobench.tutorials.kernels import KernelComponents
+
 
 if __name__ == "__main__":
     # a chain: its smoothest functions are cosines, and its Laplacian is known by hand
@@ -20,7 +23,7 @@ if __name__ == "__main__":
     D = np.diag(W.sum(1))
     assert np.allclose((D - W) @ V, D @ V * values) and values[0] > 1e-6
     # a linear projection can't be smoother than the best function of all, and with all functions free it is that one
-    Z = Components(X, 3).Z
+    Z = KernelComponents(X, 3).scores
     v = Z @ linear(Z, W)[:, 0]
     v = v - W.sum(1) @ v / W.sum()
     assert v @ (D - W) @ v / (v @ D @ v) >= values[0]
@@ -30,7 +33,7 @@ if __name__ == "__main__":
     t = np.linspace(1, 4, 150) * np.pi
     s = rng.permutation(150)
     X = np.c_[t * np.cos(t), t * np.sin(t)][s]
-    assert ranks(eigenmap(graph(distances(X, X), 4))[1][:, 0], t[s]) > 0.999 and ranks(Components(X, 1).Z[:, 0], t[s]) < 0.6
+    assert ranks(eigenmap(graph(distances(X, X), 4))[1][:, 0], t[s]) > 0.999 and ranks(KernelComponents(X, 1).scores[:, 0], t[s]) < 0.6
     # two groups that nothing joins
     assert pieces(graph(distances(np.r_[X, X + 100], np.r_[X, X + 100]), 4)) >= 2
     day, X, good = eddy("2020")

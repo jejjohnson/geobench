@@ -1,6 +1,6 @@
 """The fits against answers without any sampling: dense algebra, and the posterior of the settings on a grid.
 
-uv run --project ../gp-ships-and-drifters --locked python check.py
+env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python check.py
 """
 
 import json

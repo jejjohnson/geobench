@@ -3,6 +3,14 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-ligurian-sea/data/buoy.npz
       hash: md5
       md5: 47bbe481eba893727687d078622e6b19
@@ -17,16 +25,57 @@ stages:
       size: 3543
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: combine.py
       hash: md5
-      md5: dc0cbafd4f4198ebc946b39672e5d948
-      size: 2692
+      md5: 9ba09f77c16dd02f74f8bd614dff8236
+      size: 1939
     - path: fit.py
       hash: md5
-      md5: b1d04c588375225394a6ceff85804c65
-      size: 5578
+      md5: aea739204d54f7ab5180a5b46b767bfd
+      size: 5799
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-season-weather.yaml:
+        combine:
+          peak: 0.6
+          models_starts:
+            season:
+            - 3
+            - 0.8
+            sum:
+            - 3
+            - 0.8
+            - 1
+            trend:
+            - 3
+            - 0.8
+            - 1
+            - 0.5
+            - 3
+            product:
+            - 3
+            - 0.8
+            - 1
+            - 4
+            amplitude:
+            - 3
+            - 0.8
+            - 1
+            - 0.7
+        fit:
+          told: 20
+          leads: 30
+          every: 10
+          buoy_split: 2012.0
     outs:
     - path: fits/combine.json
       hash: md5
@@ -35,14 +84,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -77,8 +130,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-ligurian-sea/data/station.npz
       hash: md5
       md5: d80792ffd1a331531ce8bc85d93a5737
@@ -89,8 +142,8 @@ stages:
       size: 3543
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: ../kern-ligurian-sea/recipe.js
       hash: md5
       md5: 94cc9b1d9da949718304fc5874fda5dc
@@ -101,8 +154,8 @@ stages:
       size: 8061
     - path: combine.py
       hash: md5
-      md5: dc0cbafd4f4198ebc946b39672e5d948
-      size: 2692
+      md5: 9ba09f77c16dd02f74f8bd614dff8236
+      size: 1939
     - path: draw.py
       hash: md5
       md5: d905519c75727038ae9928adce8792ec
@@ -111,6 +164,42 @@ stages:
       hash: md5
       md5: dec9aed68e1fd5e9766f85cb5f9818bf
       size: 59874
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-season-weather.yaml:
+        combine:
+          peak: 0.6
+          models_starts:
+            season:
+            - 3
+            - 0.8
+            sum:
+            - 3
+            - 0.8
+            - 1
+            trend:
+            - 3
+            - 0.8
+            - 1
+            - 0.5
+            - 3
+            product:
+            - 3
+            - 0.8
+            - 1
+            - 4
+            amplitude:
+            - 3
+            - 0.8
+            - 1
+            - 0.7
     outs:
     - path: html
       hash: md5

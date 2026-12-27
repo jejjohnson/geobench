@@ -17,11 +17,13 @@ import netCDF4
 import numpy as np
 
 from geobench.core.download import download
+from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
-FIRST, LAST = 1979, 2025  # years
-SOUTH, NORTH, WEST, EAST = -20, 20, 120, 290
+CONFIG = read_settings(__file__)
+FIRST, LAST = CONFIG["first"], CONFIG["last"]  # years
+SOUTH, NORTH, WEST, EAST = CONFIG["box"]
 SEA = f"https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.nc?sst%5B({FIRST}-01-15):1:({LAST}-12-15)%5D%5B(0.0)%5D%5B({SOUTH}):({NORTH})%5D%5B({WEST}):({EAST})%5D"
 RAIN = "https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-monthly/access/{}/"
 

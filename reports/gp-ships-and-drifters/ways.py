@@ -11,9 +11,14 @@ import numpy as np
 import scipy.optimize as so
 from model import DAYS, HERE, PRIOR, SETTINGS, curve, gp, readings, sample
 
+from geobench.tutorials.settings import read_settings
 
-NEW = np.arange(1, DAYS + 1.01, 0.25)
-TAILS = 4.0  # degrees of freedom
+
+CONFIG = read_settings(__file__)
+
+
+NEW = np.arange(1, DAYS + 1.01, CONFIG["new_step"])
+TAILS = CONFIG["tails"]  # degrees of freedom
 
 
 def score(theta, d):

@@ -5,10 +5,16 @@ from hide import NEAR, WAYS
 from model import HERE, WIDTH, satellites, write
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-Z = 1.959964
-BLOCK, ENOUGH = 50.0, 5  # km, and readings in a block of that size
-THICK, BESIDE, FEW = 20.0, 150.0, 300  # cm, km, and readings within NEAR km
+
+CONFIG = read_settings(__file__)
+
+
+Z = CONFIG["z"]
+BLOCK, ENOUGH = CONFIG["block"], CONFIG["enough"]  # km, and readings in a block of that size
+THICK, BESIDE, FEW = CONFIG["thick"], CONFIG["beside"], CONFIG["few"]  # cm, km, and readings within NEAR km
 REGIONS = ("thick", "beside", "central", "outer", "edge")
 MODELS = ("own noise", "shared error")
 
@@ -34,10 +40,6 @@ def to_border(place):
     """Distance to the closest border between two windows, km."""
     into = (place - np.array([0, WIDTH / 2])) % WIDTH  # the windows start at multiples of 200 km, and 100 further in y
     return np.minimum(into, WIDTH - into).min(axis=1)
-
-
-def typical(v):
-    return np.sqrt(np.mean(np.square(v)))
 
 
 def one_run(saved, data, period, satellite):
@@ -73,12 +75,12 @@ def scores(runs, periods):
             off, sd = joined["off"][m, w], joined["sd"][m, w]
             nats = lambda e, s: -0.5 * np.log(2 * np.pi * s**2) - 0.5 * (e / s) ** 2  # noqa: E731
             gain = np.array([(nats(r["off"][m, w], r["sd"][m, w]) - nats(r["off"][m, 0], r["sd"][m, 0])).mean() for r in runs])
-            less = np.array([typical(r["blocks"][m, w]) - typical(r["blocks"][m, 0]) for r in runs])
+            less = np.array([rms(r["blocks"][m, w]) - rms(r["blocks"][m, 0]) for r in runs])
             out[model][way] = dict(
-                error=typical(off), bias=off.mean(), inside=(np.abs(off) < Z * sd).mean(), nats=nats(off, sd).mean(), block_error=typical(joined["blocks"][m, w]),
-                near_border=typical(off[joined["border"] < 10]), away_from_border=typical(off[joined["border"] >= 50]),
+                error=rms(off), bias=off.mean(), inside=(np.abs(off) < Z * sd).mean(), nats=nats(off, sd).mean(), block_error=rms(joined["blocks"][m, w]),
+                near_border=rms(off[joined["border"] < 10]), away_from_border=rms(off[joined["border"] >= 50]),
                 gain=over_periods(gain, periods), block_less=over_periods(less, periods), runs_better=int((less < 0).sum()),
-                regions={r: [typical(off[joined["region"] == r]), (np.abs(off) < Z * sd)[joined["region"] == r].mean(), typical(joined["blocks"][m, w][joined["block_region"] == r])] for r in REGIONS},
+                regions={r: [rms(off[joined["region"] == r]), (np.abs(off) < Z * sd)[joined["region"] == r].mean(), rms(joined["blocks"][m, w][joined["block_region"] == r])] for r in REGIONS},
             )  # fmt: skip
     return out, {r: int((joined["region"] == r).sum()) for r in REGIONS}
 

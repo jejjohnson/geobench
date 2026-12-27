@@ -1,0 +1,22 @@
+# The settings of reports/kern-split-window, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  examples: 24  # pixels to choose from in the figure of the products
+  seed: 2
+
+fetch_data:
+  day: 15
+  hours: [3, 9, 15, 21]
+  bands: [7, 11, 13, 14, 15]  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
+  picture: [2021, 3, 15, 15]  # the hour of the picture on the page
+  thin: 24  # and one pixel of so many
+  farthest: 68  # degrees, how slanted the satellite may look
+
+fit:
+  ridges: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+  lengths: [3.0, 5.0, 8.0]
+  waves: [5, 10, 20, 50, 100, 200, 500]
+  draws: 5
+  inner: 3
+  angles: [0, 91, 10]  # for range
+  seed: 0

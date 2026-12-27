@@ -10,6 +10,8 @@ import pandas as pd
 from fit import SHAPE
 from model import FIRST_GUESS, HERE, NAMES, line_guess, load_runs, ring_guess
 
+from geobench.tutorials.runs import rms
+
 
 HOURS = [3, 24]
 BANDS = [0, 30, 60, 120, 240]  # km from the cut
@@ -18,10 +20,6 @@ BANDS = [0, 30, 60, 120, 240]  # km from the cut
 def saved_settings():
     table = pd.read_csv(HERE / "fits/settings.csv").query("score_of == 'ring' and kernel == @SHAPE").set_index("fitted_to")
     return {"first": FIRST_GUESS} | {name: np.log(table.loc[name, NAMES].to_numpy(float)) for name in ("page", "summer")}
-
-
-def rms(x):
-    return float(np.sqrt(np.mean(np.square(x))))
 
 
 def at_crossings(runs, settings):

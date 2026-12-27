@@ -1,6 +1,6 @@
 """How far one could see from the airports of the north-east, 5 to 9 June 2023. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with numpy,shapely,pyyaml python fetch_data.py
 
 1. The routine reports (METAR and SPECI) of the airports, from NOAA's Integrated Surface Database (global-hourly at
    NCEI, no login). The visibility is read from the text of the report, because the decoded column holds 0 for some
@@ -24,13 +24,18 @@ from shapely import contains_xy
 from shapely.geometry import LineString, box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 STATIONS = "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
 SERVICE = "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations={}&startDate=2023-06-05T00:00:00&endDate=2023-06-09T23:59:00&dataTypes=VIS,REM&format=csv"
 NATURAL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_{}.geojson"
-WEST, EAST, SOUTH, NORTH = -84.0, -65.0, 36.5, 48.5
-START = datetime(2023, 6, 5)
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+START = datetime(*CONFIG["start"])
 REPORT = re.compile(r"(?:METAR|SPECI) (?:COR )?(\w{4}) (\d\d)(\d\d)(\d\d)Z (.*)", re.S)
 VISIBILITY = re.compile(r" (M)?(?:(\d+) )?(\d+)(?:/(\d+))? ?SM\b")
 

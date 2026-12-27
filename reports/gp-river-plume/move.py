@@ -12,10 +12,15 @@ import json
 import numpy as np
 from model import DAYS, HERE, MAIN, WINDOWS, climb, exact_score, named, patterns, read, score, sparse_map, spread
 from places import middle, start
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-COUNT, STEPS = 150, 600
+CONFIG = read_settings(__file__)
+
+
+COUNT, STEPS = CONFIG["count"], CONFIG["steps"]
 
 
 def one(way):
@@ -41,6 +46,6 @@ def one(way):
 
 
 if __name__ == "__main__":
-    rows = share(one, [("fitc",), ("vfe",)], cores=2)
+    rows = run_jobs(one, [("fitc",), ("vfe",)], cores=2)
     day = read(WINDOWS[MAIN])
     (HERE / "fits/move.json").write_text(json.dumps(dict(exact=float(exact_score(start(), day.where, day.y)), rows=rows), indent=1))

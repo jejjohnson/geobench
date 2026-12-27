@@ -13,10 +13,15 @@ import numpy as np
 from model import END, HERE, SEED, START, altimeters, ask_buoys, buoys, cubature, fifth, hermite, settings, speed, squalls, unscented
 from scipy.stats import norm
 
+from geobench.tutorials.settings import read_settings
 
-LENGTHS = [1, 2, 4, 8, 16]
-READINGS = 60
-MOST = 300_000  # points
+
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = list(CONFIG["lengths"])
+READINGS = CONFIG["readings"]
+MOST = CONFIG["most"]  # points
 
 
 def track(middle, slope, pieces):

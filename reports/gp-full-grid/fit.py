@@ -13,19 +13,17 @@ import numpy as np
 import pandas as pd
 from model import HERE, SPARE, Grid, depth_side, fit, readings
 
+from geobench.tutorials.settings import read_settings
 
-ORDERS = {0.5: "1/2", 1.5: "3/2"}
-WINDOW = 40  # days, as long as the longer of the two silent spells
-STARTS = (
-    60,
-    140,
-    220,
-    300,
-    450,
-    520,
-)  # first days of the hidden windows, all of them days with readings
-MONTH = 30  # days
-MAP_DEPTHS = np.arange(0.0, 200.1, 2.5)
+
+CONFIG = read_settings(__file__)
+
+
+ORDERS = {order: name for order, name in CONFIG["orders"]}
+WINDOW = CONFIG["window"]  # days, as long as the longer of the two silent spells
+STARTS = CONFIG["starts"]  # first days of the hidden windows, all of them days with readings
+MONTH = CONFIG["month"]  # days
+MAP_DEPTHS = np.arange(*CONFIG["map_depths"])
 
 
 def centred(table):

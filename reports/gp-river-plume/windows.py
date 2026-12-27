@@ -11,10 +11,15 @@ import json
 
 import numpy as np
 from model import HERE, SEED, WINDOWS, climb, exact_score, named, read, score, spread
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-STAY, MOVE = 400, 150
+CONFIG = read_settings(__file__)
+
+
+STAY, MOVE = CONFIG["stay"], CONFIG["move"]
 
 
 def moving(p, x, y, way, count, unit):
@@ -45,5 +50,5 @@ def one(window, way):
 
 
 if __name__ == "__main__":
-    rows = share(one, [(w, way) for w in range(len(WINDOWS)) for way in ("vfe", "fitc", "tight", "subset")])
+    rows = run_jobs(one, [(w, way) for w in range(len(WINDOWS)) for way in ("vfe", "fitc", "tight", "subset")])
     (HERE / "fits/windows.json").write_text(json.dumps(rows, indent=1))

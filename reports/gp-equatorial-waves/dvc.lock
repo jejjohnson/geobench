@@ -9,12 +9,74 @@ stages:
       size: 4041754
     - path: fit.py
       hash: md5
-      md5: 2d7b3e5c6613b0d59c0f4b007873b0a7
-      size: 5476
+      md5: b5c9af1ee42da0e4c9f37a6ebcae6f44
+      size: 5554
     - path: model.py
       hash: md5
-      md5: 12824aea650bdd278d198ef8540cfd4f
-      size: 12720
+      md5: ceb9f20ebb7653cfbcc18a0c730e7b70
+      size: 12634
+    params:
+      ../../configs/reports/gp-equatorial-waves.yaml:
+        fit:
+          window:
+          - - 2014
+            - 12
+            - 1
+          - - 2015
+            - 7
+            - 1
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          beta: 2.28e-11
+          knots:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 13
+          - 22
+          - 36
+          - 60
+          tempos:
+          - 0
+          - 0.0027397260273972603
+          - 0.008333333333333333
+          - 0.016666666666666666
+          - 0.03333333333333333
+          - 0.06666666666666667
+          - 0.125
+          - 0.25
+          - 0.5
+          chain:
+            chain: 13.0
+            chain_days: 4.0
+            chain_reach: 6.0
+          boxes:
+            mjo:
+            - 1
+            - 5
+            - 30
+            - 96
+            - 
+            kelvin:
+            - 1
+            - 14
+            - 2.5
+            - 30
+            - - 8
+              - 90
+            rossby:
+            - -10
+            - -1
+            - 9.7
+            - 48
+            - - 8
+              - 90
     outs:
     - path: fits/alternatives.csv
       hash: md5
@@ -57,16 +119,98 @@ stages:
       size: 4041754
     - path: fit.py
       hash: md5
-      md5: 2d7b3e5c6613b0d59c0f4b007873b0a7
-      size: 5476
+      md5: b5c9af1ee42da0e4c9f37a6ebcae6f44
+      size: 5554
     - path: model.py
       hash: md5
-      md5: 12824aea650bdd278d198ef8540cfd4f
-      size: 12720
+      md5: ceb9f20ebb7653cfbcc18a0c730e7b70
+      size: 12634
     - path: trials.py
       hash: md5
-      md5: 17632357b78129a592b12d8e68e16f92
-      size: 5847
+      md5: 6f2ea8792beb8fddd2977b22145d4798
+      size: 6011
+    params:
+      ../../configs/reports/gp-equatorial-waves.yaml:
+        fit:
+          window:
+          - - 2014
+            - 12
+            - 1
+          - - 2015
+            - 7
+            - 1
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          beta: 2.28e-11
+          knots:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 13
+          - 22
+          - 36
+          - 60
+          tempos:
+          - 0
+          - 0.0027397260273972603
+          - 0.008333333333333333
+          - 0.016666666666666666
+          - 0.03333333333333333
+          - 0.06666666666666667
+          - 0.125
+          - 0.25
+          - 0.5
+          chain:
+            chain: 13.0
+            chain_days: 4.0
+            chain_reach: 6.0
+          boxes:
+            mjo:
+            - 1
+            - 5
+            - 30
+            - 96
+            - 
+            kelvin:
+            - 1
+            - 14
+            - 2.5
+            - 30
+            - - 8
+              - 90
+            rossby:
+            - -10
+            - -1
+            - 9.7
+            - 48
+            - - 8
+              - 90
+        trials:
+          seed: 5
+          fields:
+          - 10
+          - 18
+          size: 4.0
+          split:
+          - 2010
+          - 1
+          - 1
+          past: 365
+          leads:
+          - 5
+          - 10
+          - 20
+          ahead: 30
+          stand:
+          - 2015
+          - 3
+          - 16
     outs:
     - path: fits/hidden.csv
       hash: md5
@@ -83,10 +227,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -101,12 +245,12 @@ stages:
       size: 4041754
     - path: draw.py
       hash: md5
-      md5: 23c6dbb15fd5462afc0af85f55a18ba8
-      size: 5073
+      md5: ebdb03f99a3e26b151f04145eb27e480
+      size: 3935
     - path: fit.py
       hash: md5
-      md5: 2d7b3e5c6613b0d59c0f4b007873b0a7
-      size: 5476
+      md5: b5c9af1ee42da0e4c9f37a6ebcae6f44
+      size: 5554
     - path: fits/bars.json
       hash: md5
       md5: 1368928b78034202bfd2057844fd97b5
@@ -129,12 +273,84 @@ stages:
       size: 1450
     - path: model.py
       hash: md5
-      md5: 12824aea650bdd278d198ef8540cfd4f
-      size: 12720
+      md5: ceb9f20ebb7653cfbcc18a0c730e7b70
+      size: 12634
     - path: waves.js
       hash: md5
       md5: 898ab90f6a91c48bf73e1506f1590e08
       size: 14237
+    params:
+      ../../configs/reports/gp-equatorial-waves.yaml:
+        draw:
+          january:
+          - 2015
+          - 1
+          - 1
+          long: 8000
+          lon: 120
+          side: 15
+          rows: 41
+          cell: 0.005
+        fit:
+          window:
+          - - 2014
+            - 12
+            - 1
+          - - 2015
+            - 7
+            - 1
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          beta: 2.28e-11
+          knots:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 13
+          - 22
+          - 36
+          - 60
+          tempos:
+          - 0
+          - 0.0027397260273972603
+          - 0.008333333333333333
+          - 0.016666666666666666
+          - 0.03333333333333333
+          - 0.06666666666666667
+          - 0.125
+          - 0.25
+          - 0.5
+          chain:
+            chain: 13.0
+            chain_days: 4.0
+            chain_reach: 6.0
+          boxes:
+            mjo:
+            - 1
+            - 5
+            - 30
+            - 96
+            - 
+            kelvin:
+            - 1
+            - 14
+            - 2.5
+            - 30
+            - - 8
+              - 90
+            rossby:
+            - -10
+            - -1
+            - 9.7
+            - 48
+            - - 8
+              - 90
     outs:
     - path: html
       hash: md5

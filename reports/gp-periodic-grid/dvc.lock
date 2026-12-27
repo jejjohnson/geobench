@@ -9,12 +9,25 @@ stages:
       size: 8812622
     - path: fit.py
       hash: md5
-      md5: 42b59120bf65e993956f0570d4d12756
-      size: 3047
+      md5: 41ede51dc0eba6757fa9a28ee4d84b58
+      size: 3145
     - path: model.py
       hash: md5
-      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
-      size: 6156
+      md5: 674b8a18040c986d63dbe10b2885e121
+      size: 6249
+    params:
+      ../../configs/reports/gp-periodic-grid.yaml:
+        fit:
+          shape: matern32
+          edges:
+          - 12
+          - 17000
+          - 41
+        model:
+          first_guess:
+          - 10.0
+          - 100.0
+          - 2.0
     outs:
     - path: fits/settings.csv
       hash: md5
@@ -37,12 +50,19 @@ stages:
       size: 8812622
     - path: model.py
       hash: md5
-      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
-      size: 6156
+      md5: 674b8a18040c986d63dbe10b2885e121
+      size: 6249
     - path: timing.py
       hash: md5
       md5: 618d09218f81351d2779aa06eacf9996
       size: 1854
+    params:
+      ../../configs/reports/gp-periodic-grid.yaml:
+        model:
+          first_guess:
+          - 10.0
+          - 100.0
+          - 2.0
     outs:
     - path: fits/timing.csv
       hash: md5
@@ -51,10 +71,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -73,16 +93,16 @@ stages:
       size: 8812622
     - path: draw.py
       hash: md5
-      md5: 8ee7e64a7996b11a9d74dc1b9cebbf23
-      size: 4116
+      md5: 4a5fb83efbbf99687834552f558d2cd1
+      size: 2463
     - path: fft.js
       hash: md5
       md5: 5c4192067bb123409e54cbdecf0bd351
       size: 18959
     - path: fit.py
       hash: md5
-      md5: 42b59120bf65e993956f0570d4d12756
-      size: 3047
+      md5: 41ede51dc0eba6757fa9a28ee4d84b58
+      size: 3145
     - path: fits/settings.csv
       hash: md5
       md5: 92cdf4633081fbfa5d9be1a01d8084bb
@@ -93,8 +113,21 @@ stages:
       size: 1282
     - path: model.py
       hash: md5
-      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
-      size: 6156
+      md5: 674b8a18040c986d63dbe10b2885e121
+      size: 6249
+    params:
+      ../../configs/reports/gp-periodic-grid.yaml:
+        fit:
+          shape: matern32
+          edges:
+          - 12
+          - 17000
+          - 41
+        model:
+          first_guess:
+          - 10.0
+          - 100.0
+          - 2.0
     outs:
     - path: html
       hash: md5
@@ -104,10 +137,14 @@ stages:
   check:
     cmd: python check.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: check.py
       hash: md5
-      md5: 3b21c37baa87ba74d79cb4e8999a13c4
-      size: 4024
+      md5: a1fb652eae0d1a83b5c4a35b76412b1f
+      size: 4002
     - path: data/crossings.csv
       hash: md5
       md5: d75ef50ddcf6bc8babdd76fc2f498f52
@@ -118,16 +155,29 @@ stages:
       size: 8812622
     - path: fit.py
       hash: md5
-      md5: 42b59120bf65e993956f0570d4d12756
-      size: 3047
+      md5: 41ede51dc0eba6757fa9a28ee4d84b58
+      size: 3145
     - path: fits/settings.csv
       hash: md5
       md5: 92cdf4633081fbfa5d9be1a01d8084bb
       size: 913
     - path: model.py
       hash: md5
-      md5: 24e97fb86b43415bcd0b95d4c4b1ab68
-      size: 6156
+      md5: 674b8a18040c986d63dbe10b2885e121
+      size: 6249
+    params:
+      ../../configs/reports/gp-periodic-grid.yaml:
+        fit:
+          shape: matern32
+          edges:
+          - 12
+          - 17000
+          - 41
+        model:
+          first_guess:
+          - 10.0
+          - 100.0
+          - 2.0
     outs:
     - path: fits/crossings.csv
       hash: md5

@@ -1,0 +1,74 @@
+# The settings of reports/gp-two-currents, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: 1500  # profiles in the picture of the data
+  few: 40  # readings of the figure that computes
+  seed_figure_data: 3
+  seed_figure_data_2: 4
+
+everything:
+  count: 300  # count, keep: waves, and how often we look during a fit
+  keep: 100
+  small: 200
+  draws: 3
+  nets: 10
+  exact_from: 2000  # the exact models take their settings from this many profiles
+
+fetch_data:
+  west: -60.0  # west, east, south, north: degrees
+  east: -46.0
+  south: -45.0
+  north: -33.0
+  deep: 400.0  # deep, near: dbar: the level, and how close the readings above and below have to be
+  near: 60.0
+  maps: ["2016-02-15", "2016-08-15", "2019-05-15", "2022-11-15"]  # fixed before any fit
+
+grow:
+  seeds: {50: 10, 100: 10, 200: 10, 500: 10, 1000: 5, 2000: 3}
+  kinds: [[plain, 0.0], [picked, 0.0], [held, 0.1], [free, 0.0]]
+  shares: [0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]
+  dials: {200: 10, 1000: 3}
+
+look:
+  "n": 200  # n, seed, keep: the running example
+  seed: 0
+  keep: 100
+  shown: [0, 10, 20, 50, 100, 200, 500, 1000]  # rounds of the picture
+  hidden_shown: 300
+  pairs: 500
+  maps: [0, 2]  # maps, step: which of the saved days, and every which cell (0.25°)
+  step: 2
+  warm: 0.6  # warm, away, away_seeds: m of sea level: the fits of `away` only get profiles below it
+  away: 500
+  away_seeds: 10
+  seed_trained: 0
+  seed_inside: 1
+  seed_inside_2: 2
+
+made:
+  seeds: {200: 5, 500: 5, 2000: 2}
+  noise: 0.5  # °C
+  kinds: [[plain, 0.0], [held, 0.1], [held, 0.3], [free, 0.0]]
+  seed_noise: 5  # plus the number of the draw
+
+model:
+  picked: [0, 1, 2]  # sea level and the place
+  # hidden_floats, choosing_floats, split_seed: whole floats: the test, and the ones that choose a
+  # setting
+  hidden_floats: 80
+  choosing_floats: 40
+  split_seed: 0
+  widths: [7, 64, 64, 2]  # the free network
+  steps_of: 3  # steps_of, inside: the held one: three steps, each through 32 numbers
+  inside: 32
+  jitter: 0.0001  # r is never smaller: the noise is at least 1 % of the size
+  known_noise: 1.1  # °C, when we say it: what the plain model finds with 500 to 2,000 profiles
+  # rounds, few, rate, slow: of Adam: rounds with and without a network, the step for the settings,
+  # and for the weights
+  rounds: 1000
+  few: 300
+  rate: 0.03
+  slow: 0.003
+  seed: 0
+  seed_waves: 0
+  seed_draw: 100  # plus the number of the draw

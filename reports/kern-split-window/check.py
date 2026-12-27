@@ -2,7 +2,10 @@
 
 import numpy as np
 from geometry import places
-from model import columns, left_days, polynomial, powers, rbf, rms, tree, waves, with_columns, with_kernel
+from model import columns, left_days, polynomial, powers, tree, waves, with_columns, with_kernel
+
+from geobench.tutorials.kernels import rbf
+from geobench.tutorials.runs import rms
 
 
 if __name__ == "__main__":

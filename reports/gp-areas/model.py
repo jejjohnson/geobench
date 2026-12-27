@@ -13,14 +13,19 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-WORLD_SD = np.sqrt(1000.0)  # the level of the world: no opinion
-SD_TOP = 1.0, 0.01  # P(σ > 1 logit) = 0.01, for the seas and for the parts
-SHARE_LOW = 0.5, 2 / 3  # P(φ < 0.5) = 2/3
-SDS, SHARES = np.exp(np.linspace(np.log(0.05), np.log(3.0), 12)), 1 / (1 + np.exp(-np.linspace(-5, 5, 13)))
+WORLD_SD = np.sqrt(CONFIG["world_sd"])  # the level of the world: no opinion
+SD_TOP = CONFIG["sd_top"]  # P(σ > 1 logit) = 0.01, for the seas and for the parts
+SHARE_LOW = CONFIG["share_low"]  # P(φ < 0.5) = 2/3
+SDS, SHARES = np.exp(np.linspace(*np.log(CONFIG["sds"][:2]), CONFIG["sds"][2])), 1 / (1 + np.exp(-np.linspace(*CONFIG["share_logits"])))
 NODES, WEIGHTS = np.polynomial.hermite_e.hermegauss(41)
-SEED = 2016
+SEED = CONFIG["seed"]
 
 
 def map_of_seas():

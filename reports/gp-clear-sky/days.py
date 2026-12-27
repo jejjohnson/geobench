@@ -12,11 +12,17 @@ from jax.scipy.linalg import cho_solve
 from jax.scipy.stats import norm
 from model import BOX, HERE, JITTER, SEED, best, climb_sites, exact, matern, named, places, sky, solve, true_evidence
 
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 WAYS = "vi", "ep", "laplace"
-RATES = 1.0, 0.7, 0.5
-FEW = 5  # clear or cloudy places
-START = np.array([1.0, 0.7, np.log(80.0)])
+RATES = CONFIG["rates"]
+FEW = CONFIG["few"]  # clear or cloudy places
+START = np.array([*CONFIG["start"][:2], np.log(CONFIG["start"][2])])
 
 
 def path(L, p, y, rate, rounds=150):
@@ -66,9 +72,7 @@ def one(day):
 
 
 if __name__ == "__main__":
-    from model import borrowed
-
-    rows = borrowed("work").share(one, [(d,) for d in range(91)])
+    rows = run_jobs(one, [(d,) for d in range(91)], tasks_per_process=8)
     (HERE / "fits/days.json").write_text(json.dumps(rows, indent=1))
     kept = [r for r in rows if r["fits"]]
     print(len(kept), "days; the count of clear places is off by", np.sqrt(np.mean([(r["clear"] / r["n"] - r["share"]) ** 2 for r in kept])))

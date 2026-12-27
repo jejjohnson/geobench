@@ -1,0 +1,51 @@
+# The settings of reports/gp-ocean-warming, a section for each script (geobench.tutorials.settings reads them).
+
+cost:
+  seed: 0
+
+draw:
+  levels: [1, 82, 2.0]  # for np.arange; m, the rows of the picture of the water
+  cold: 4.0  # cold, warm: °C, the ends of its colours
+  warm: 17.0
+
+hide:
+  gaps: [[15, 36], [36, 57], [57, 78]]  # days after 1 June
+
+model:
+  # with thermometers on the wire all summer
+  years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]
+  summer: 92  # summer, longer: days from 1 June: to the end of August, and to 21 September
+  longer: 113
+  albedo: 0.055
+  emissivity: 0.97
+  stefan: 5.67e-08
+  # deep_light, fades: clear water of type II: this share of the sunlight fades with this depth, in
+  # m
+  deep_light: 0.23
+  fades: 14.0
+  fog: 97.0  # humidity in % when the sensor sends nothing: it does so on foggy days
+  colder: 0.2  # K below the surface: the end of the mixed layer
+  depths: [4, 120, 160]  # the grid over h, in m; equal weights are a flat prior on log h
+  level: 10.0  # level, level_sd, stir_sd: the wide priors: T₀ in °C, and c in °C for a day with 10 m/s
+  level_sd: 10.0
+  stir_sd: 1.0
+  jitter: 1.0e-06
+  # which columns the mean has: heat, wind, and the size in °C of an unknown drift by the end of
+  # August
+  models:
+    constant: [false, false, 0.0]
+    line in time: [false, false, 20.0]
+    heat: [true, false, 0.0]
+    "heat, drift": [true, false, 10.0]
+    "heat, wind": [true, true, 0.0]
+
+settings:
+  seed: 121
+  draws: 2000
+  reaches: [0.5, 60, 28]
+  shares: [0.001, 1.0, 10]
+
+summers:
+  drifts: [0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 40.0]  # °C by the end of August
+  lags: [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15]
+  bottom: 120  # m: the heat of the summer stays above

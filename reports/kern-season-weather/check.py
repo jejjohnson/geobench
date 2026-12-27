@@ -1,7 +1,9 @@
 """The rules for building kernels, and the predictions, against slower ways to compute them. `python check.py`"""
 
 import numpy as np
-from combine import CENTRE, MODELS, Fit, cruises, season, slow, swing, weather
+from combine import CENTRE, MODELS, cruises, season, slow, swing, weather
+
+from geobench.tutorials.kernels import GaussianProcess
 
 
 if __name__ == "__main__":
@@ -20,8 +22,8 @@ if __name__ == "__main__":
     for k, start in MODELS.values():
         kernel = lambda a, b, k=k, start=start: k(a, b, *start)
         assert np.linalg.eigvalsh(kernel(x, x)).min() > -1e-9
-        fit = Fit(kernel, x, y, 0.5)
+        fit = GaussianProcess(kernel, x, y, 0.5)
         for n in (0, 20, 42):
-            guess, spread = Fit(kernel, np.delete(x, n), np.delete(y, n), 0.5)(x[[n]])
+            guess, spread = GaussianProcess(kernel, np.delete(x, n), np.delete(y, n), 0.5)(x[[n]])
             assert np.isclose(y[n] - guess[0], fit.left_out[0][n]) and np.isclose(spread[0], fit.left_out[1][n])
     print("fine")

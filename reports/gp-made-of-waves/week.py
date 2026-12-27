@@ -8,8 +8,13 @@ import numpy as np
 from fit import HALF_WIDTHS, MODES
 from model import CENTRE, HERE, Fixed, Weights, flat, readings, settings
 
+from geobench.tutorials.settings import read_settings
 
-LAT, LON, HOUR = np.arange(59.5, 22, -1.0), np.arange(-179.25, -120, 1.5), np.arange(0, 192, 4.0)
+
+CONFIG = read_settings(__file__)
+
+
+LAT, LON, HOUR = np.arange(*CONFIG["lat"]), np.arange(*CONFIG["lon"]), np.arange(*CONFIG["hour"])
 
 
 if __name__ == "__main__":

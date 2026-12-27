@@ -24,13 +24,18 @@ import scipy.optimize
 from model import HERE, MINUTES, WINTER, calm, one_core, plain, read_hum, states
 from pyrox_ssm import MarkovGPPrior, MaternSDE
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 NAMES = "Matérn-1/2", "Matérn-3/2", "Matérn-5/2"
-STARTS = (np.log(3.4), np.log(12.0)), (np.log(1.3), np.log(0.6)), (np.log(1.1), np.log(0.34))
-PER_DAY = 1, 2, 4, 8, 12, 24, 48, 96  # inducing times
-MOST_VALUES = 800  # inducing values: every reading depends on all of them
-A_DAY = 1, 2, 4, 8, 12, 24
-AVERAGES = 10, 30, 60, 120, 360  # minutes
+STARTS = tuple(tuple(np.log(pair)) for pair in CONFIG["starts"])
+PER_DAY = CONFIG["per_day"]  # inducing times
+MOST_VALUES = CONFIG["most_values"]  # inducing values: every reading depends on all of them
+A_DAY = CONFIG["a_day"]
+AVERAGES = CONFIG["averages"]  # minutes
 
 
 def winter():

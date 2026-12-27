@@ -11,18 +11,23 @@ turns the depth and the size of the misfit computes its Gaussian process in the 
 
 import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
 from model import DEEP_LIGHT, FADES, LONGER, SUMMER, record, summers
 
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
 BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet",)}
-LEVELS = np.arange(1, 82, 2.0)  # m, the rows of the picture of the water
-COLD, WARM = 4.0, 17.0  # °C, the ends of its colours
+LEVELS = np.arange(*CONFIG["levels"])  # m, the rows of the picture of the water
+COLD, WARM = CONFIG["cold"], CONFIG["warm"]  # °C, the ends of its colours
 FIGURES = {
     "data": "One summer at Ocean Station Papa",
     "trend": "The temperature against the heat, with two straight lines",
@@ -69,26 +74,6 @@ def figure_data():
     return dict(summers=rows, days=SUMMER, light=[DEEP_LIGHT, FADES], levels=len(LEVELS), colours=[COLD, WARM], drift=drift, changes=[dict(days=r["days"], depth=round(r["depth"], 1), each=listed(r["each"], 1)) for r in said["changes"]], settings=load("settings")["rows"])
 
 
-def source():
-    """The module without its numbers: the tools of five other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_mean.md': written by geobench's reports/gp-ocean-warming/draw.py.\n"
-    mine = (HERE / "mean.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "mean.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_mean.md", [HERE / "mean.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "mean", module, FIGURES, INTRO / "start.css"))

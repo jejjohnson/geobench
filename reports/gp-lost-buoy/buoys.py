@@ -17,13 +17,18 @@ from model import HERE, LOST, STEP, Seas, by_factor, data, draw, factor, flat, f
 from scipy.optimize import least_squares
 from scipy.stats import gaussian_kde
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
-F, SEED, DAYS = 1024, 1, 20
-CELL = 10.0  # km, for the area of a cloud
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else CONFIG["draws"]
+F, SEED, DAYS = CONFIG["f"], CONFIG["seed"], CONFIG["days"]
+CELL = CONFIG["cell"]  # km, for the area of a cloud
 WAYS = ("stays", "goes on", "best map", "slope", "slope and rest")
-WINDOW = 0.5  # days between the two places that give one real speed
-PAIRS = 100  # the seas that are used to find the rest
+WINDOW = CONFIG["window"]  # days between the two places that give one real speed
+PAIRS = CONFIG["pairs"]  # the seas that are used to find the rest
 
 
 def tracks():

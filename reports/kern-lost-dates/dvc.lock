@@ -3,26 +3,57 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-    - path: ../kern-moving-layer/layer.py
+    - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
-      md5: 8bed08aa05b5520cf5724a62fa471bb9
-      size: 3155
-    - path: ../kern-split-window/model.py
-      hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/gulf.npz
       hash: md5
       md5: 16ee7233a1b622e88e6f229f60349353
       size: 1016362
     - path: fit.py
       hash: md5
-      md5: 3391cac5234c477d3d3afd791d3355d3
-      size: 5659
+      md5: c5614a0a1424e7cfa5aa83ed2a6a5507
+      size: 6043
     - path: order.py
       hash: md5
-      md5: 1f8f2f827fef906495537cc3aa4ac371
-      size: 2163
+      md5: 742a177908eb2a32d7c681d9110a74ba
+      size: 2093
+    params:
+      ../../configs/reports/kern-lost-dates.yaml:
+        fit:
+          step: 5
+          k: 3
+          lengths:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+          - 1.0
+          - 2.0
+          shown: 0.5
+          neighbours:
+          - 1
+          - 21
+          steps:
+          - 1
+          - 2
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          many:
+          - 3
+          - 5
+          - 10
+          - 20
+          - 30
+        order:
+          eddies:
+          - '2019'
+          - '2020'
+          - '2022'
     outs:
     - path: fits/order.json
       hash: md5
@@ -31,14 +62,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -73,24 +108,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
-    - path: ../kern-moving-layer/layer.py
-      hash: md5
-      md5: 8bed08aa05b5520cf5724a62fa471bb9
-      size: 3155
-    - path: ../kern-split-window/model.py
-      hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: data/gulf.npz
       hash: md5
       md5: 16ee7233a1b622e88e6f229f60349353
       size: 1016362
     - path: draw.py
       hash: md5
-      md5: b9d25cdff2311d689c212b9db42a6ca2
-      size: 1668
+      md5: 545173318dfd9c7dc29cec5bae50353d
+      size: 1771
     - path: fits/order.json
       hash: md5
       md5: f041ac214b198b4f2031b45a21840804
@@ -101,8 +128,17 @@ stages:
       size: 8314
     - path: order.py
       hash: md5
-      md5: 1f8f2f827fef906495537cc3aa4ac371
-      size: 2163
+      md5: 742a177908eb2a32d7c681d9110a74ba
+      size: 2093
+    params:
+      ../../configs/reports/kern-lost-dates.yaml:
+        draw:
+          seed: 0
+        order:
+          eddies:
+          - '2019'
+          - '2020'
+          - '2022'
     outs:
     - path: html
       hash: md5

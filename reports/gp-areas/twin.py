@@ -15,8 +15,13 @@ import pandas as pd
 from fit import APART, guess, score
 from model import HERE, SEED, counts, truth
 
+from geobench.tutorials.settings import read_settings
 
-WORLDS = 40
+
+CONFIG = read_settings(__file__)
+
+
+WORLDS = CONFIG["worlds"]
 
 
 def one(job):

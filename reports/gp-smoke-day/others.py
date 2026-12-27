@@ -14,13 +14,18 @@ import jax.numpy as jnp
 import numpy as np
 from model import HERE, SEED, alone, cavity, regression
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 _spec = importlib.util.spec_from_file_location("winter", HERE.parent / "gp-winter-birds/model.py")
 winter = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(winter)
 FITS = winter.HERE / "fits"
-FLOOR = 1e-6
-GRID = jnp.linspace(-1, 1, 3001)
+FLOOR = CONFIG["floor"]
+GRID = jnp.linspace(*CONFIG["grid"])
 
 
 def on_grid(log, mc, vc, reach=12.0):

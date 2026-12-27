@@ -1,19 +1,21 @@
 """The grid against dense algebra, and NUTS against the grid.
 
-uv run --project ../gp-ships-and-drifters --locked python check.py
+env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python check.py
 """
 
 import json
 
 import numpy as np
-from model import HERE, MEAN, NOISE, SIZE, WIDTH, passes, predict, scores, shape
+from model import HERE, MEAN, NOISE, SIZE, WIDTH, passes, predict, scores
+
+from geobench.tutorials.kernels import matern
 
 
 if __name__ == "__main__":
     one = json.loads((HERE / "fits/one.json").read_text())
     _, x, y, n = next(p for p in passes() if p[0] == one["cycle"])
     i, j, k = 40, 30, 10
-    cov = lambda a, b: SIZE[i] ** 2 * shape(a[:, None] - b, WIDTH[j]) + MEAN**2
+    cov = lambda a, b: SIZE[i] ** 2 * matern(abs(a[:, None] - b), WIDTH[j]) + MEAN**2
     K = cov(x, x) + NOISE[k] ** 2 * np.eye(len(x))
     dense = lambda m: (
         -0.5

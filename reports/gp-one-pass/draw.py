@@ -8,14 +8,18 @@ are the introduction's (`../gp-four-forms/start.js` and `start.css`), and a few 
 `../gp-many-functions/many.js`, `../gp-two-coasts/graph.js`, `../gp-ozone-hole/ozone.js` and `../gp-red-tide/zoo.js`.
 """
 
-import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
-from model import NOISE, PRIORS, SIZE, WIDTH, belief, passes, share
+from model import BEYOND, NOISE, NORTH, PRIORS, SIZE, SOUTH, WIDTH, belief, passes, share
 from scipy.interpolate import CubicSpline
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
@@ -34,7 +38,9 @@ BORROWED = {
     COASTS / "graph.js": ("mix", "onTheme"),
     OZONE / "ozone.js": ("halves",),
     TIDE / "zoo.js": ("quiet",),
+    INTRO / "start.js": ("cholesky", "normals"),
 }
+(LOW, HIGH), (SMALL, BIG) = CONFIG["widths"], CONFIG["sizes"]  # km; cm: what the map of the scores shows
 WAYS = "evidence", "best", "ours", "wide"
 FIGURES = {
     "data": "One pass over the Mozambique Channel",
@@ -44,13 +50,6 @@ FIGURES = {
     "next": "The next 240 km",
     "ranges": "The settings from each visit alone",
 }
-
-
-def pack(values, by):
-    values = np.round(np.asarray(values, float) * by)
-    if abs(values).max() > 32767:
-        raise ValueError("a number does not fit into 16 bits")
-    return base64.b64encode(values.astype(np.int16).tobytes()).decode()
 
 
 def hill(p):
@@ -65,7 +64,7 @@ def figure_data():
         np.load(HERE / "fits/one.npz"),
         np.load(HERE / "data/passes.npz"),
     )
-    rows, wide, tall = [], (WIDTH > 20) & (WIDTH < 1600), (SIZE > 2) & (SIZE < 150)
+    rows, wide, tall = [], (WIDTH > LOW) & (WIDTH < HIGH), (SIZE > SMALL) & (SIZE < BIG)
     for (cycle, x, y, n), r in zip(passes(), said["passes"], strict=True):
         day = np.datetime64("1950-01-01") + np.timedelta64(
             int(raw["day"][raw["cycle"] == cycle][0]), "D"
@@ -77,13 +76,13 @@ def figure_data():
                 cycle=cycle,
                 date=str(day),
                 n=n,
-                x=pack(x, 10),
-                y=pack(y, 100),
+                x=pack(x, scale=10),
+                y=pack(y, scale=100),
                 best=r["best"],
                 ours=r["ours"],
-                score=base64.b64encode(score.tobytes()).decode(),
+                score=pack(score, "u1"),
                 out={
-                    w: [pack(np.minimum(v, 1600), 20) for v in z[f"{cycle}_{w}"]]
+                    w: [pack(np.minimum(v, 1600), scale=20) for v in z[f"{cycle}_{w}"]]
                     for w in WAYS
                 },
             )
@@ -97,7 +96,7 @@ def figure_data():
         of[name] = share(np.logaddexp.reduce(score + both[:, :, 0], axis=0))
     p = of["ours"]
     per_km = p / WIDTH
-    fine = np.geomspace(20, 2000, 400)
+    fine = np.geomspace(*CONFIG["fine"])
     smooth = lambda q: np.exp(
         CubicSpline(np.log(WIDTH), np.log(np.maximum(q, 1e-300)))(np.log(fine))
     )
@@ -111,7 +110,7 @@ def figure_data():
         mode_log=float(fine[a.argmax()]),
         median=float(middle),
     )
-    k = WIDTH > 20
+    k = WIDTH > LOW
     priors = {
         n: dict(
             at=WIDTH[k].round(2).tolist(),
@@ -127,7 +126,7 @@ def figure_data():
         )
         for n in PRIORS
     }
-    k = more["flat_width"] > 20
+    k = more["flat_width"] > LOW
     priors["flat"] = dict(
         at=more["flat_width"][k].round(1).tolist(),
         post=hill(np.exp(more["flat_log"][k])),
@@ -139,60 +138,11 @@ def figure_data():
         np.column_stack([lon, lat])[(lat > low) & (lat < high)][::4].round(2).tolist()
     )
     return dict(
-        cycle=one["cycle"], passes=rows, frame=[32, -27, 51, -11], land=json.loads((HERE / "data/land.json").read_text()), track=dict(fit=part(-24, -20.5), hide=part(-20.5, -18.3)),
+        cycle=one["cycle"], passes=rows, frame=CONFIG["frame"], land=json.loads((HERE / "data/land.json").read_text()), track=dict(fit=part(SOUTH, NORTH), hide=part(NORTH, BEYOND)),
         grid=dict(size=SIZE[tall].round(3).tolist(), width=WIDTH[wide].round(2).tolist()), together=list(said["together"].values()), modes=modes, priors=priors, judge={w: said["ways"][w]["all"] for w in WAYS}, covers=said["covers"]["ours"],
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of five other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    names = {file: names for file, names in BORROWED.items()} | {
-        INTRO / "start.js": ("cholesky", "normals")
-    }
-    borrowed = "\n".join(
-        re.search(
-            rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M
-        )[0]
-        for file, wanted in names.items()
-        for name in wanted
-    )
-    top = "// The figures of 'gp_ridge.md': written by geobench's reports/gp-one-pass/draw.py.\n"
-    mine = (HERE / "ridge.js").read_text(encoding="utf-8")
-    return "\n".join(
-        [
-            top + "const DATA = JSON.parse(`__DATA__`);",
-            palette,
-            tools,
-            borrowed,
-            mine,
-            intro[intro.index("export default") :],
-        ]
-    )
-
-
 if __name__ == "__main__":
-    shell = re.search(
-        r'^PAGE = """(.*?)"""$',
-        (INTRO / "draw.py").read_text(encoding="utf-8"),
-        re.S | re.M,
-    )[1]
-    module = source().replace(
-        "__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False)
-    )
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "ridge.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title,
-            css=style,
-            script=module.replace("export default", "const figures ="),
-            model=json.dumps([["figure", name], ["alt", title]]),
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_ridge.md", [HERE / "ridge.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "ridge", module, FIGURES, INTRO / "start.css"))

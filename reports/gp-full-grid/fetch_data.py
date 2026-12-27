@@ -14,11 +14,16 @@ import urllib.request
 import pandas as pd
 from model import HERE, SPARE, START
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/pmelTaoDyT.csvp"
 QUERY = "?time,depth,T_20&latitude=0&longitude=250&time%3E={start}&time%3C={end}"
-END = "1998-01-21T23:59:59Z"
-DEPTHS = [1, 10, 25, 45, 60, 80, 100, 120, 140, 200, 500]
+END = CONFIG["end"]
+DEPTHS = list(CONFIG["depths"])
 
 if __name__ == "__main__":
     with urllib.request.urlopen(

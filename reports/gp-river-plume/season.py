@@ -17,8 +17,13 @@ from fetch_salinity import SEASON
 from model import HERE, SEED, climb, exact_score, named, read, score, spread
 from places import start
 
+from geobench.tutorials.settings import read_settings
 
-COUNTS, FEW, DRAWS = (400, 1200), 3000, 3
+
+CONFIG = read_settings(__file__)
+
+
+COUNTS, FEW, DRAWS = CONFIG["counts"], CONFIG["few"], CONFIG["draws"]
 
 
 if __name__ == "__main__":

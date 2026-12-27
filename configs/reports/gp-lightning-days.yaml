@@ -1,0 +1,46 @@
+# The settings of reports/gp-lightning-days, a section for each script (geobench.tutorials.settings reads them).
+
+breaks:
+  draws: 400
+
+cost:
+  site: 0.2  # the precision of every site; the cost of a round doesn't depend on it
+
+draw:
+  years: [2010, 2020, 2024, 2025]
+
+exact:
+  sizes: [1.5, 2.0, 2.75, 3.5, 4.25, 5.0, 6.0]
+  particles: 20000
+  runs: 4
+
+fetch_data:
+  start: [1987, 1, 1]  # for dt.date
+  end: [2025, 12, 31]  # for dt.date
+  pads: [28.6, -80.6]  # Kennedy Space Center: the middle of its cell
+  west: -85.8  # west, south: the lower left tile
+  south: 24.0
+  rows: 30  # rows, columns: cells of 3 by 3 tiles, 0.3 degrees
+
+hide:
+  folds: 5
+  year: 2021
+
+maps:
+  months: {august: [2021, 8], january: [2021, 1]}
+  start: [300.0, 1.0]  # for np.log; log range in km, log size
+  small: 12  # cells on each side of the small part
+  accept: 0.9  # accept, warm, keep, chains: of NUTS
+  warm: 1000
+  keep: 4000
+  chains: 4
+
+model:
+  first: [1987, 1, 1]  # for dt.date
+  seed: 116
+  wide: 100.0  # prior variance of each of the five numbers of the season
+  edge: 150.0  # km of extra grid around the cells
+  spacing: 30.0  # km between the nodes of the grid
+  keep: 4000  # keep, thin, warm: of the exact sampler
+  thin: 10
+  warm: 2000

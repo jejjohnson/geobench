@@ -9,12 +9,31 @@ stages:
       size: 24985
     - path: fit.py
       hash: md5
-      md5: 09fdfddd2198cc128b9c0fcaebe767f0
-      size: 5868
+      md5: 119690ab6fed54e10a9d75a698190c50
+      size: 6018
     - path: sensors.py
       hash: md5
-      md5: 636da7a659fe19b6bfae1a6a5a653885
-      size: 3375
+      md5: b39e4ade418b112aa334b5830ae53d92
+      size: 3481
+    params:
+      ../../configs/reports/kern-two-sensors.yaml:
+        fit:
+          hidden: 15
+          splits: 10
+          stations:
+          - 3
+          - 6
+          - 12
+          - 24
+          - 60
+          noises:
+          - 0.0
+          - 4.0
+          - 8.0
+          shown: 6
+          seed: 0
+        sensors:
+          nitrate: 2
     outs:
     - path: fits/share.json
       hash: md5
@@ -23,14 +42,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -65,8 +84,8 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-water-bottles/data/bottles.npz
       hash: md5
       md5: 6fd02ee44b0feeea93dd8dce1dd92611
@@ -85,12 +104,16 @@ stages:
       size: 21687
     - path: sensors.py
       hash: md5
-      md5: 636da7a659fe19b6bfae1a6a5a653885
-      size: 3375
+      md5: b39e4ade418b112aa334b5830ae53d92
+      size: 3481
     - path: share.js
       hash: md5
       md5: 7b7ca7875af7289085c95f8cf160bd3b
       size: 6276
+    params:
+      ../../configs/reports/kern-two-sensors.yaml:
+        sensors:
+          nitrate: 2
     outs:
     - path: html
       hash: md5

@@ -1,7 +1,8 @@
 schema: '2.0'
 stages:
   year:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python year.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      year.py
     deps:
     - path: data/hum.npz
       hash: md5
@@ -9,20 +10,42 @@ stages:
       size: 1788236
     - path: model.py
       hash: md5
-      md5: 36a9db45ae7881c7a1b241a6d0619707
-      size: 3480
+      md5: 99608c509320bd3b92369612a98d3b9f
+      size: 3607
     - path: pyproject.toml
       hash: md5
-      md5: 3120f328da7eb696b23db942cc042a48
-      size: 1919
+      md5: a89dce8d4c90eeeebbed3b65c2626978
+      size: 1961
     - path: uv.lock
       hash: md5
-      md5: f2e22b328e689a0f64c2c4a5a6ff7195
-      size: 44013
+      md5: b6916e5b672a64f85456819b32aca9fc
+      size: 47703
     - path: year.py
       hash: md5
-      md5: aaf95ee3170720a0d43bdfa80ed93e9f
-      size: 2666
+      md5: 40e92d4dbcdc90b361e8d053d68773f8
+      size: 2748
+    params:
+      ../../configs/reports/gp-island-hum.yaml:
+        model:
+          minutes: 1440
+          winter: 60
+          wide: 16.0
+        year:
+          a_day: 12
+          start:
+          - 1.3
+          - 0.6
+          - 3.7
+          - 0.0005
+          bounds:
+          - - -2
+            - 3
+          - - -3
+            - 3
+          - - 0
+            - 3
+          - - -10
+            - -3
     outs:
     - path: fits/year.json
       hash: md5
@@ -33,7 +56,8 @@ stages:
       md5: 20a82cfc7c1a09a449649d5c3fe5a988
       size: 77080
   waves:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python waves.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      waves.py
     deps:
     - path: data/hum.npz
       hash: md5
@@ -49,20 +73,34 @@ stages:
       size: 77080
     - path: model.py
       hash: md5
-      md5: 36a9db45ae7881c7a1b241a6d0619707
-      size: 3480
+      md5: 99608c509320bd3b92369612a98d3b9f
+      size: 3607
     - path: pyproject.toml
       hash: md5
-      md5: 3120f328da7eb696b23db942cc042a48
-      size: 1919
+      md5: a89dce8d4c90eeeebbed3b65c2626978
+      size: 1961
     - path: uv.lock
       hash: md5
-      md5: f2e22b328e689a0f64c2c4a5a6ff7195
-      size: 44013
+      md5: b6916e5b672a64f85456819b32aca9fc
+      size: 47703
     - path: waves.py
       hash: md5
-      md5: 434f229cbbe5e9cf07f9e57de60ad892
-      size: 5100
+      md5: f752e56cbdff05ddac4c2c2ac6eedf11
+      size: 5218
+    params:
+      ../../configs/reports/gp-island-hum.yaml:
+        model:
+          minutes: 1440
+          winter: 60
+          wide: 16.0
+        waves:
+          buoy: '46025'
+          near: '46221'
+          silent:
+          - 2021-12-06 15:00
+          - 2021-12-15 23:00
+          piece: 225
+          enough: 48
     outs:
     - path: fits/line.json
       hash: md5
@@ -81,7 +119,8 @@ stages:
       md5: 894e2dda74bdfeeb67f9d7bfdab3d71b
       size: 412
   short:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python short.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      short.py
     deps:
     - path: data/hum.npz
       hash: md5
@@ -89,20 +128,57 @@ stages:
       size: 1788236
     - path: model.py
       hash: md5
-      md5: 36a9db45ae7881c7a1b241a6d0619707
-      size: 3480
+      md5: 99608c509320bd3b92369612a98d3b9f
+      size: 3607
     - path: pyproject.toml
       hash: md5
-      md5: 3120f328da7eb696b23db942cc042a48
-      size: 1919
+      md5: a89dce8d4c90eeeebbed3b65c2626978
+      size: 1961
     - path: short.py
       hash: md5
-      md5: 03fe4ed2b46287479b1ba49739a4f315
-      size: 9739
+      md5: 9c6afbb1a4678a3f87aff04ca8d9075a
+      size: 9804
     - path: uv.lock
       hash: md5
-      md5: f2e22b328e689a0f64c2c4a5a6ff7195
-      size: 44013
+      md5: b6916e5b672a64f85456819b32aca9fc
+      size: 47703
+    params:
+      ../../configs/reports/gp-island-hum.yaml:
+        model:
+          minutes: 1440
+          winter: 60
+          wide: 16.0
+        short:
+          starts:
+          - - 3.4
+            - 12.0
+          - - 1.3
+            - 0.6
+          - - 1.1
+            - 0.34
+          per_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          - 48
+          - 96
+          most_values: 800
+          a_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          averages:
+          - 10
+          - 30
+          - 60
+          - 120
+          - 360
     outs:
     - path: fits/averages.csv
       hash: md5
@@ -125,12 +201,13 @@ stages:
       md5: 5169d70dec73265cb13550bef167cc53
       size: 2808
   cost:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      cost.py
     deps:
     - path: cost.py
       hash: md5
-      md5: ad19de6d1deb33c7569631f74b5c67c3
-      size: 3232
+      md5: cea0ed4f1d2462b6301d0047ff3d1a6c
+      size: 3324
     - path: data/hum.npz
       hash: md5
       md5: 9a1839addfda7f574729f4c19f935a2d
@@ -145,32 +222,79 @@ stages:
       size: 271
     - path: model.py
       hash: md5
-      md5: 36a9db45ae7881c7a1b241a6d0619707
-      size: 3480
+      md5: 99608c509320bd3b92369612a98d3b9f
+      size: 3607
     - path: pyproject.toml
       hash: md5
-      md5: 3120f328da7eb696b23db942cc042a48
-      size: 1919
+      md5: a89dce8d4c90eeeebbed3b65c2626978
+      size: 1961
     - path: short.py
       hash: md5
-      md5: 03fe4ed2b46287479b1ba49739a4f315
-      size: 9739
+      md5: 9c6afbb1a4678a3f87aff04ca8d9075a
+      size: 9804
     - path: uv.lock
       hash: md5
-      md5: f2e22b328e689a0f64c2c4a5a6ff7195
-      size: 44013
+      md5: b6916e5b672a64f85456819b32aca9fc
+      size: 47703
+    params:
+      ../../configs/reports/gp-island-hum.yaml:
+        cost:
+          days:
+          - 15
+          - 30
+          - 60
+          - 120
+          - 240
+          - 365
+          a_day: 12
+        model:
+          minutes: 1440
+          winter: 60
+          wide: 16.0
+        short:
+          starts:
+          - - 3.4
+            - 12.0
+          - - 1.3
+            - 0.6
+          - - 1.1
+            - 0.34
+          per_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          - 48
+          - 96
+          most_values: 800
+          a_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          averages:
+          - 10
+          - 30
+          - 60
+          - 120
+          - 360
     outs:
     - path: fits/cost.csv
       hash: md5
       md5: 97fbed66b956f32553771f52878e163a
       size: 1838
   draw:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python draw.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -193,8 +317,8 @@ stages:
       size: 341222
     - path: draw.py
       hash: md5
-      md5: 3b0133280e57b3bff89366f12c525b29
-      size: 7076
+      md5: 630ade97fa31fcc8854453a86e88950a
+      size: 5770
     - path: fits/cost.csv
       hash: md5
       md5: 97fbed66b956f32553771f52878e163a
@@ -233,20 +357,65 @@ stages:
       size: 13945
     - path: model.py
       hash: md5
-      md5: 36a9db45ae7881c7a1b241a6d0619707
-      size: 3480
+      md5: 99608c509320bd3b92369612a98d3b9f
+      size: 3607
     - path: pyproject.toml
       hash: md5
-      md5: 3120f328da7eb696b23db942cc042a48
-      size: 1919
+      md5: a89dce8d4c90eeeebbed3b65c2626978
+      size: 1961
     - path: short.py
       hash: md5
-      md5: 03fe4ed2b46287479b1ba49739a4f315
-      size: 9739
+      md5: 9c6afbb1a4678a3f87aff04ca8d9075a
+      size: 9804
     - path: uv.lock
       hash: md5
-      md5: f2e22b328e689a0f64c2c4a5a6ff7195
-      size: 44013
+      md5: b6916e5b672a64f85456819b32aca9fc
+      size: 47703
+    params:
+      ../../configs/reports/gp-island-hum.yaml:
+        draw:
+          day: 13
+          spacings:
+          - 2
+          - 1
+          - 0.5
+          - 0.25
+          - 0.125
+        model:
+          minutes: 1440
+          winter: 60
+          wide: 16.0
+        short:
+          starts:
+          - - 3.4
+            - 12.0
+          - - 1.3
+            - 0.6
+          - - 1.1
+            - 0.34
+          per_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          - 48
+          - 96
+          most_values: 800
+          a_day:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 12
+          - 24
+          averages:
+          - 10
+          - 30
+          - 60
+          - 120
+          - 360
     outs:
     - path: html
       hash: md5

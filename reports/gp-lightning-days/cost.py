@@ -4,7 +4,6 @@
 """
 
 import json
-import time
 
 import gaussx_infer as gi
 import jax
@@ -16,21 +15,20 @@ import pyrox_ssm as ps
 from kernellib.functional import matern_kernel
 from model import HERE, SPACING, at_the_pads, record
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 y, _ = at_the_pads(record())
-SITE = 0.2  # the precision of every site; the cost of a round doesn't depend on it
+SITE = CONFIG["site"]  # the precision of every site; the cost of a round doesn't depend on it
 
 
 def seconds(go, *a):
-    """The median of the runs after the first one, which also compiles."""
     go = jax.jit(go)
-    jax.block_until_ready(go(*a))
-    out = []
-    while len(out) < 3 or (sum(out) < 2 and len(out) < 50):
-        t = time.perf_counter()
-        jax.block_until_ready(go(*a))
-        out.append(time.perf_counter() - t)
-    return float(np.median(out))
+    return median_seconds(lambda: jax.block_until_ready(go(*a)), at_least=2.0)
 
 
 def dense(n):

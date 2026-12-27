@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from buoys import HERE, folds, hours
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -22,8 +27,8 @@ FIGURES = {
     "widths": "The error for each width",
     "sided": "Where all the neighbours are on one side",
 }
-HOUR = 8  # 15 September 2021, 15 UTC
-WEST, EAST, SOUTH = -40, -20, 25  # the strip of the first figure
+HOUR = CONFIG["hour"]  # 15 September 2021, 15 UTC
+WEST, EAST, SOUTH = CONFIG["west"], CONFIG["east"], CONFIG["south"]  # the strip of the first figure
 
 
 def cells():

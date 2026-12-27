@@ -4,27 +4,25 @@
 """
 
 import json
-import time
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 from model import HERE, Data, full, moments, prior, regression, reports, sweep, top
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
 
-SIZES = 250, 500, 1000, 2000
-APART = 5000.0  # km between the maps of two moments, so that they don't see each other
+
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]
+APART = CONFIG["apart"]  # km between the maps of two moments, so that they don't see each other
 
 
 def clock(job, times=5):
-    """The median time of a job in seconds, after it was compiled."""
-    jax.block_until_ready(job())
-    taken = []
-    for _ in range(times):
-        start = time.perf_counter()
-        jax.block_until_ready(job())
-        taken.append(time.perf_counter() - start)
-    return float(np.median(taken))
+    return median_seconds(lambda: jax.block_until_ready(job()), fewest=times, at_least=0)
 
 
 if __name__ == "__main__":
@@ -33,7 +31,7 @@ if __name__ == "__main__":
     whole = Data(np.concatenate([d.where + np.array([APART * i, 0]) for i, d in enumerate(parts)]), *(np.concatenate([d[k] for d in parts]) for k in (1, 2)))
     rows = []
     for n in SIZES:
-        some = np.sort(np.random.default_rng(0).choice(len(whole.low), n, replace=False))
+        some = np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(whole.low), n, replace=False))
         data = Data(*(jnp.asarray(c[some]) for c in whole))
         L = jnp.linalg.cholesky(prior(p, data.where))
         zero = jnp.zeros(n)

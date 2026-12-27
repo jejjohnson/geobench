@@ -1,4 +1,4 @@
-# The environment of every stage: `uv run python fit.py` in this folder. A project and not a list of
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit.py` in this folder. A project and not a list of
 # requirements, because argminax asks for an older gaussx and only a project can overrule it.
 [project]
 name = "gp-island-hum"
@@ -22,6 +22,7 @@ dependencies = [
     "numpyro==0.21.0",
     "optimistix==0.1.0",
     "pandas==3.0.3",
+    "pyyaml==6.0.3",
     "scipy==1.17.1",
 ]
 

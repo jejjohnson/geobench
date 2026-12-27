@@ -14,10 +14,15 @@ import pandas as pd
 from model import FIRST_GUESS, HALVES, HERE, NAMES, NOISE_FLOOR_C, PAGE, anomalies, fit, posterior, readings, usual
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-MEMORIES = np.geomspace(5, 400, 61)  # days
-LAGS = [0, 1, 3, 7, 14, 30, 60, 120]  # days between two nights
-STEP = 1e-3  # of a logarithm, for the curvature at the best settings
+
+CONFIG = read_settings(__file__)
+
+
+MEMORIES = np.geomspace(*CONFIG["memories"])  # days
+LAGS = list(CONFIG["lags"])  # days between two nights
+STEP = CONFIG["step"]  # of a logarithm, for the curvature at the best settings
 
 
 def two_years():

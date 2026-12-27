@@ -1,0 +1,67 @@
+# The settings of reports/gp-linear-observations, a section for each script (geobench.tutorials.settings reads them).
+
+calibrate:
+  wide_box: [-61.0, -41.0, 42.0, 57.0]
+  scored: [3, 5, 13, 21, 22, 23, 24, 27]  # the days with an edge, pixels and a clear sky near each other
+  bins: [0, 1, 22, 35, 50, 70, 100]  # for np.array; km; the pixels are 17 to 28 km apart
+  clear: 0.85  # the part of the footprint that the infrared must cover
+  cell_km2: 123.6  # one infrared cell, 0.1° x 0.1°, on the equator
+  clear_for: 80.0  # km: the widest footprint that the comparison of blurs has to cover
+  fewest: 150  # pixels a day
+  at_ice: 12.0  # km
+
+draw:
+  sea_km: 50.0  # the sea of the footprint's figure
+  beside: 12.0  # km: how far from the line a reading may be to be shown with it
+
+fetch_sst:
+  west: -61.0
+  east: -41.0
+  south: 42.0
+  north: 57.0
+  days: [1, 32]  # for range
+  ice_percent: 15.0
+  every_km: 20.0
+  shortest_km: 150.0
+
+fit:
+  shown: 21
+  line_north: 130.0  # km: the line runs east along this, from the ice
+  line_east: [-330.0, 391.0, 5.0]  # for np.arange
+  edge_sds: [0.02, 0.06, 0.2, 0.5, 1.0, 2.0]
+  steepest: 0.9  # the front: the tenth of the places where the infrared changes fastest
+
+model:
+  earth_km: 6371.0
+  lon0: -50.0
+  lat0: 51.5
+  box: [-56.0, -44.0, 48.5, 56.0]  # where the maps are: west, east, south, north
+  footprint_km: 50.0  # full width at half strength: AMSR2's 35 x 62 km at 6.9 GHz, as a round one
+  freezing: -1.8  # freezing, edge_sd: °C: the water at the ice, and how well its salt lets us know it
+  edge_sd: 0.06
+  edge_every: 3  # every third point of the line: one every 60 km
+  edge_reach: 250.0  # km: the edge counts where a pixel is this close
+  ice_cell: 13.0  # km: half of a cell of the ice map
+  near_pixel: 25.0  # near_pixel, near_ice: km
+  near_ice: 100.0
+  # is a pixel an average, is the edge known, do pixels share an error, is the error of the edge
+  # measured
+  models:
+    points: [false, false, false, false]
+    averages: [true, false, false, false]
+    averages_edge: [true, true, false, false]
+    averages_edge_measured: [true, true, true, true]
+    averages_shared: [true, false, true, false]
+    averages_edge_shared: [true, true, true, false]
+    points_edge: [false, true, false, false]
+    points_shared: [false, false, true, false]
+    points_edge_measured: [false, true, true, true]
+  seed: 0
+
+twin:
+  size: 2.0
+  widths: [40.0, 80.0]
+  mean: 3.0
+  seeds: 6  # for range
+  places: 1200
+  waves: 20000

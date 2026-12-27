@@ -3,18 +3,32 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/brown.npz
       hash: md5
       md5: 83f49be8a64441d3c105f3386235204f
       size: 23426
     - path: fit.py
       hash: md5
-      md5: 169acf5f52cdc978e94cbabc6a64de5a
-      size: 3367
+      md5: 87b296c8f72f1ec7f79201a425dca252
+      size: 3345
     - path: model.py
       hash: md5
-      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
-      size: 3800
+      md5: 65887a85dc65fc29659369d1fe7efff9
+      size: 3966
+    params:
+      ../../configs/reports/kern-gulf-stream.yaml:
+        model:
+          every: 37.04
+          ell: 40.0
+          size: 4.0
+          noise: 0.3
+          ring: 1200.0
+          waves: 40
+          edge: 6
     outs:
     - path: fits/four.json
       hash: md5
@@ -23,14 +37,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -69,8 +83,8 @@ stages:
       size: 11859
     - path: draw.py
       hash: md5
-      md5: 655e8e6a895673c115cabb44a5a5b323
-      size: 1865
+      md5: fbd5ad6dbe432b5b570cccc1a1323019
+      size: 1971
     - path: fits/four.json
       hash: md5
       md5: e2be0c471cc62ff2152a661205985345
@@ -81,16 +95,28 @@ stages:
       size: 1454
     - path: model.py
       hash: md5
-      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
-      size: 3800
+      md5: 65887a85dc65fc29659369d1fe7efff9
+      size: 3966
     - path: module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: readings.js
       hash: md5
       md5: 5389330e692540a22c424bdc0655c88e
       size: 19254
+    params:
+      ../../configs/reports/kern-gulf-stream.yaml:
+        draw:
+          minutes: 6
+        model:
+          every: 37.04
+          ell: 40.0
+          size: 4.0
+          noise: 0.3
+          ring: 1200.0
+          waves: 40
+          edge: 6
     outs:
     - path: html
       hash: md5

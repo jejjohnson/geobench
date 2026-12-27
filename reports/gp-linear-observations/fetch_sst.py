@@ -24,13 +24,18 @@ import pandas as pd
 from contourpy import contour_generator
 from model import HERE, to_km, to_lonlat
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 STORE = "https://s3.waw3-1.cloudferro.com"
 SST = STORE + "/mdl-native-06/native/SST_GLO_SST_L3S_NRT_OBSERVATIONS_010_010/cmems_obs-sst_glo_phy_l3s_{band}_P1D-m_202311/2024/03/202403{day:02d}000000-IFR-L3S_GHRSST-SSTfnd-ODYSSEA-GLOB_010_{name}-v02.1-fv01.0.nc"
 ICE = STORE + "/mdl-native-09/native/SEAICE_GLO_SEAICE_L4_REP_OBSERVATIONS_011_009/osisaf_obs-si_glo_phy_sic-north_my_amsr_icdr_P1D-m_202603/2024/03/ice_conc_nh_ease2-250_icdr-v3p0-amsr_202403{day:02d}1200.nc"
-WEST, EAST, SOUTH, NORTH = -61.0, -41.0, 42.0, 57.0
-DAYS = range(1, 32)
-ICE_PERCENT, EVERY_KM, SHORTEST_KM = 15.0, 20.0, 150.0
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+DAYS = range(*CONFIG["days"])
+ICE_PERCENT, EVERY_KM, SHORTEST_KM = CONFIG["ice_percent"], CONFIG["every_km"], CONFIG["shortest_km"]
 
 
 def read(address):

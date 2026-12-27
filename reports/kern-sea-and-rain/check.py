@@ -1,7 +1,9 @@
 """Kernel CCA against the textbook, and against the pairs that we put in. `python check.py`"""
 
 import numpy as np
-from pair import correlation, months, near, shared, typical
+from pair import correlation, months, near, shared
+
+from geobench.tutorials.kernels import typical_distance
 
 
 if __name__ == "__main__":
@@ -16,13 +18,13 @@ if __name__ == "__main__":
     u, v, found = shared(a, b, 0.0, 3)
     root = lambda A: np.linalg.inv(np.linalg.cholesky(A.T @ A)).T
     _, book, _ = np.linalg.svd((X0 @ root(X0)).T @ (Y0 @ root(Y0)))
-    assert np.allclose(found, book) and np.allclose(correlation(a.Z @ u, b.Z @ v), book)
-    assert np.allclose(a(X[:5]) @ u, a.Z[:5] @ u)
+    assert np.allclose(found, book) and np.allclose(correlation(a.scores @ u, b.scores @ v), book)
+    assert np.allclose(a(X[:5]) @ u, a.scores[:5] @ u)
     # with a kernel it solves the penalised problem of the page: α'(K² + εK)α = 1, and αₓ'KₓKᵧαᵧ is the correlation
     a, b, penalty = near(X, 1.5), near(Y, 1.5), 0.03
     u, v, found = shared(a, b, penalty, 2)
     H = np.eye(N) - 1 / N
-    Kx, Ky = (H @ np.exp(-((A[:, None] - A) ** 2).sum(-1) / (2 * (1.5 * typical(A)) ** 2)) @ H for A in (X, Y))
+    Kx, Ky = (H @ np.exp(-((A[:, None] - A) ** 2).sum(-1) / (2 * (1.5 * typical_distance(A)) ** 2)) @ H for A in (X, Y))
     ax, ay = a.U / np.sqrt(a.values) @ u, b.U / np.sqrt(b.values) @ v
     assert np.allclose(ax.T @ (Kx @ Kx + penalty * a.values[0] * Kx) @ ax, np.eye(2), atol=1e-6)
     assert np.allclose(ax.T @ Kx @ Ky @ ay, np.diag(found), atol=1e-6)

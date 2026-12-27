@@ -3,26 +3,98 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-    - path: ../kern-ligurian-sea/model.py
+    - path: ../../src/geobench/tutorials/globe.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../kern-world-map/data/december.npz
       hash: md5
       md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
       size: 712351
     - path: ../kern-world-map/globe.py
       hash: md5
-      md5: ec669616262cb1c653457a498ea5b6de
-      size: 2322
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
     - path: fit.py
       hash: md5
-      md5: e7010a112007c568d024beae4495271a
-      size: 4537
+      md5: 2881c56211c44b1f700b5613494f0355
+      size: 4492
     - path: patterns.py
       hash: md5
-      md5: 155e576f4787973a6dc5cc293f13b8b4
-      size: 1696
+      md5: 9b0d0f4c151e11cf68aa34d81b30e8f7
+      size: 1814
+    params:
+      ../../configs/reports/kern-ocean-patterns.yaml:
+        fit:
+          lengths:
+            rbf:
+            - 0.7
+            - 1
+            - 1.5
+            - 2
+            matern32:
+            - 1
+            - 1.5
+            - 2
+            - 3
+            - 5
+            matern12:
+            - 1
+            - 2
+            - 3
+            - 5
+            - 8
+          sizes:
+          - 0.3
+          - 0.5
+          - 0.8
+          - 1.2
+          - 1.8
+          counts:
+          - 100
+          - 200
+          - 300
+          - 600
+          - 1000
+          - 2000
+          - 3000
+          keep:
+          - 10
+          - 25
+          - 50
+          - 100
+          - 200
+          - 300
+          - 500
+          - 1000
+          - 2000
+          shown:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 10
+          - 30
+          - 100
+          - 300
+          year: 2015
+        patterns:
+          noise: 0.5
+          seed_noise: 1000
+      ../../configs/reports/kern-world-map.yaml:
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
     outs:
     - path: fits/maps.npz
       hash: md5
@@ -35,14 +107,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -77,20 +157,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
-    - path: ../kern-ligurian-sea/model.py
-      hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-world-map/data/december.npz
       hash: md5
       md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
       size: 712351
     - path: ../kern-world-map/globe.py
       hash: md5
-      md5: ec669616262cb1c653457a498ea5b6de
-      size: 2322
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
     - path: ../kern-world-map/world.js
       hash: md5
       md5: ca6f8b0682d7eb3a03baaa0067b264df
@@ -109,12 +185,27 @@ stages:
       size: 471623
     - path: patterns.py
       hash: md5
-      md5: 155e576f4787973a6dc5cc293f13b8b4
-      size: 1696
+      md5: 9b0d0f4c151e11cf68aa34d81b30e8f7
+      size: 1814
     - path: rank.js
       hash: md5
       md5: ac4eed4edb40cb5c4a7d0c1aafb94c47
       size: 5796
+    params:
+      ../../configs/reports/kern-ocean-patterns.yaml:
+        patterns:
+          noise: 0.5
+          seed_noise: 1000
+      ../../configs/reports/kern-world-map.yaml:
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
     outs:
     - path: html
       hash: md5

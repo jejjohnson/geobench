@@ -18,15 +18,20 @@ from pathlib import Path
 import numpy as np
 from model import HERE, NX, NY, sill
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 URL = "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/"
 FILES = {
     "source": ("type_identifier_grid/netcdf/gebco_2025_tid.zip", "tid", np.dtype("i1"), 1060432),
     "height": ("sub_ice_topography_bathymetry/netcdf/gebco_2025_sub_ice_topo.zip", "sub_ice", np.dtype("<i2"), 1058396),
 }  # path, part of the name inside, type, and where the table begins (h5py: `dataset.id.get_offset()`)
-ROWS, COLUMNS, CELL = 43200, 86400, 4  # the whole Earth, and the cells of GEBCO in one arc minute
-SAMOA = (-170.0, -9.6)  # west and south edge
-SHARE, SHALLOW, REGION, SEED = 0.85, 500.0, 10, 0
+ROWS, COLUMNS, CELL = CONFIG["rows"], 86400, CONFIG["cell"]  # the whole Earth, and the cells of GEBCO in one arc minute
+SAMOA = CONFIG["samoa"]  # west and south edge
+SHARE, SHALLOW, REGION, SEED = CONFIG["share"], CONFIG["shallow"], CONFIG["region"], CONFIG["seed"]
 
 
 def bands(name, folder):

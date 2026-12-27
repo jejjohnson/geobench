@@ -1,0 +1,34 @@
+# The settings of reports/gp-polar-warming, a section for each script (geobench.tutorials.settings reads them).
+
+compare:
+  day: 15  # 5 January
+  degrees: [3, 5, 7, 9, 12, 15, 18, 21, 24]
+  shown: [2, 4, 6, 8, 10, 12, 16, 20, 24]
+  seed: 0
+  seed_one_day: 0
+
+draw:
+  a_day: 700  # readings drawn for each day
+  seed: 0
+
+fetch_warming:
+  missions: [cosmic2, metop, spire, geoopt, kompsat5, paz, tsx, tdx]
+  start: [2020, 12, 21]  # for datetime.datetime
+  days: 25
+  level: 1000.0  # Pa
+
+fit:
+  some: 4000
+  some_of_a_day: 2000
+  seed: 0
+
+model:
+  days: 25
+  block: 4096
+  guess: {size: 5.0, reach: 0.45, memory: 5.0, noise: 2.0}
+  sizes: {small: [10, 6], large: [16, 14]}
+  beyond: 8.0
+  north: 40  # for np.sin of np.radians
+
+pole:
+  cap: 60.0

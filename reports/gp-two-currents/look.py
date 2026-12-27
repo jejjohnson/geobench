@@ -11,12 +11,17 @@ import numpy as np
 from jobs import spread
 from model import FEW, HERE, KNOWN_NOISE, ROUNDS, Units, draw, fit, inputs, predict, profiles, score, seen_through, start, summary
 
+from geobench.tutorials.settings import read_settings
 
-N, SEED, KEEP = 200, 0, 100  # the running example
-SHOWN = 0, 10, 20, 50, 100, 200, 500, 1000  # rounds of the picture
-HIDDEN_SHOWN, PAIRS = 300, 500
-MAPS, STEP = (0, 2), 2  # which of the saved days, and every which cell (0.25°)
-WARM, AWAY, AWAY_SEEDS = 0.6, 500, 10  # m of sea level: the fits of `away` only get profiles below it
+
+CONFIG = read_settings(__file__)
+
+
+N, SEED, KEEP = CONFIG["n"], CONFIG["seed"], CONFIG["keep"]  # the running example
+SHOWN = CONFIG["shown"]  # rounds of the picture
+HIDDEN_SHOWN, PAIRS = CONFIG["hidden_shown"], CONFIG["pairs"]
+MAPS, STEP = CONFIG["maps"], CONFIG["step"]  # which of the saved days, and every which cell (0.25°)
+WARM, AWAY, AWAY_SEEDS = CONFIG["warm"], CONFIG["away"], CONFIG["away_seeds"]  # m of sea level: the fits of `away` only get profiles below it
 
 
 def load():
@@ -25,7 +30,7 @@ def load():
     return d, units, units.x(d["raw"]), units.y(d["celsius"])
 
 
-def trained(kind, x, y, seed=0, c=0.0, noise=None, keep=1):
+def trained(kind, x, y, seed=CONFIG["seed_trained"], c=0.0, noise=None, keep=1):
     plain = fit(start("plain"), "plain", x, y, rounds=FEW)[0] if kind == "held" else None
     p, _, path = fit(first := start(kind, seed, plain), kind, x, y, c, noise, ROUNDS if kind in ("free", "held") else FEW, keep)
     return p, jax.tree.map(lambda a, b: jnp.concatenate([a[None], b]), first, path)
@@ -40,7 +45,7 @@ def next_to(z, celsius, new, of_new):
 
 def inside():
     d, units, x, y = load()
-    i, hidden = draw(d, N, SEED), np.random.default_rng(1).permutation(np.flatnonzero(d["hidden"]))[:HIDDEN_SHOWN]
+    i, hidden = draw(d, N, SEED), np.random.default_rng(CONFIG["seed_inside"]).permutation(np.flatnonzero(d["hidden"]))[:HIDDEN_SHOWN]
     p, path = trained("free", x[i], y[i], SEED, keep=KEEP)
     frames = []
     for r in SHOWN:
@@ -52,7 +57,7 @@ def inside():
     at = lambda rows: [dict(level=float(d["level"][k]), lat=float(d["lat"][k]), lon=float(d["lon"][k]), celsius=float(d["celsius"][k])) for k in rows]
     out = dict(train=at(i), hidden=at(hidden), frames=frames, plain=dict(neighbour=next_to(seen_through("plain", plain, x[i]), d["celsius"][i], seen_through("plain", plain, x[d["hidden"]]), d["celsius"][d["hidden"]]), score=score(*predict(plain, "plain", x[i], y[i], x[d["hidden"]]), y[d["hidden"]], units.sd), **summary(plain, "plain", x[i], y[i], units.sd)))
     # pairs of hidden profiles: how far apart they are for the plain stretch and for a network
-    rng = np.random.default_rng(2)
+    rng = np.random.default_rng(CONFIG["seed_inside_2"])
     a, b = (rng.permutation(np.flatnonzero(d["hidden"]))[:PAIRS] for _ in range(2))
     apart = lambda kind, q, c=0.0: np.linalg.norm(np.asarray(seen_through(kind, q, x[a], c) - seen_through(kind, q, x[b], c)), axis=1)
     before = apart("plain", plain)

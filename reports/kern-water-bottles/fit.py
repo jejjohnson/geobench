@@ -5,22 +5,24 @@ import json
 import numpy as np
 from model import ELL, HERE, RIDGE, bottles, components, distance, kernel, slopes, solve
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-SHUFFLES = 5000
+
+CONFIG = read_settings(__file__)
 
 
-def rmse(v):
-    return float(np.sqrt(np.mean(v**2)))
+SHUFFLES = CONFIG["shuffles"]
 
 
 def average(d):
     """Did the water change between 2012 and 2015? Whole stations are shuffled, and for comparison single bottles."""
     K, first = kernel(d["X"], d["X"]), ~d["later"]
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(CONFIG["seed_average"])
     gap, shuffled = distance(K, d["station"] + 1e6 * d["later"], first)
     by_station = np.array([shuffled(rng) for _ in range(SHUFFLES)])
     single = distance(K, np.arange(len(first)), first)[1]
-    by_bottle = np.array([single(rng) for _ in range(300)])
+    by_bottle = np.array([single(rng) for _ in range(CONFIG["shuffles_single"])])
     halves = distance(kernel(d["X"][first], d["X"][first]), d["station"][first], d["mine"][first])
     same = np.array([halves[1](rng) for _ in range(SHUFFLES)])
     out = dict(gap=gap, p=float((1 + (by_station >= gap).sum()) / (1 + SHUFFLES)), q95=float(np.quantile(by_station, 0.95)), largest=float(by_station.max()), bottles95=float(np.quantile(by_bottle, 0.95)))
@@ -40,14 +42,14 @@ def predict(d):
     warm = lambda Z: np.column_stack([Z[:, 0], 0 * Z[:, 0]])
     only = solve(warm(X), y, ridge=1e-3)
     rivals["temperature"] = lambda new: y.mean() + kernel(warm(new), warm(X)) @ only
-    out = {name: {part: rmse(f(d["X"][d[part]]) - d["nitrate"][d[part]]) for part in ("hidden", "later")} for name, f in rivals.items()}
+    out = {name: {part: rms(f(d["X"][d[part]]) - d["nitrate"][d[part]]) for part in ("hidden", "later")} for name, f in rivals.items()}
     # the average says where the answer can be trusted
     density = kernel(d["X"], X).mean(1)
     off = curve(d["X"]) - d["nitrate"]
     thin = density < np.quantile(density[d["mine"]], 0.05)
-    known = {part: dict(share=float(thin[d[part]].mean()), thin=rmse(off[d[part] & thin]), rest=rmse(off[d[part] & ~thin])) for part in ("hidden", "later")}
+    known = {part: dict(share=float(thin[d[part]].mean()), thin=rms(off[d[part] & thin]), rest=rms(off[d[part] & ~thin])) for part in ("hidden", "later")}
     # settings: the same error at the hidden stations for other lengths and ridges
-    grid = [dict(ell=l, ridge=r, hidden=rmse(y.mean() + kernel(d["X"][d["hidden"]], X, l) @ solve(X, y, l, r) - d["nitrate"][d["hidden"]])) for l in (0.3, 0.5, 0.7, 1.0, 1.5) for r in (1e-5, 1e-4, 1e-3, 1e-2)]
+    grid = [dict(ell=l, ridge=r, hidden=rms(y.mean() + kernel(d["X"][d["hidden"]], X, l) @ solve(X, y, l, r) - d["nitrate"][d["hidden"]])) for l in CONFIG["lengths"] for r in CONFIG["ridges"]]
     return dict(rmse=out, spread=float(y.std()), known=known, grid=grid)
 
 
@@ -71,7 +73,7 @@ def differentiate(d):
     t = d["temperature"][d["mine"]]
     bands = [dict(low=a, high=b, n=int(((t >= a) & (t < b)).sum()), warm=float(each[(t >= a) & (t < b), 0].mean()), salt=float(each[(t >= a) & (t < b), 1].mean()) / 10) for a, b in ((5, 8), (8, 10), (10, 12), (12, 15), (15, 21))]
     # two halves of the stations give the same slopes?
-    rng, names = np.random.default_rng(2), np.unique(d["station"][d["mine"]])
+    rng, names = np.random.default_rng(CONFIG["seed_differentiate"]), np.unique(d["station"][d["mine"]])
     half = np.isin(d["station"][d["mine"]], rng.permutation(names)[: len(names) // 2])
     twins = [slopes(X, X[h], solve(X[h], y[h])) for h in (half, ~half)]
     return dict(mean_square=(g**2).mean(0).tolist(), mean_abs=abs(g).mean(0).tolist(), bands=bands, twins=[float(np.corrcoef(twins[0][:, k], twins[1][:, k])[0, 1]) for k in (0, 1)])

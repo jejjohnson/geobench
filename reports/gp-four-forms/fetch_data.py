@@ -16,14 +16,19 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 DATA = Path(__file__).resolve().parent / "data"
 STORE = "https://s3.waw3-1.cloudferro.com/mdl-native-07"
 FOLDER = "native/SEALEVEL_GLO_PHY_L3_MY_008_062/cmems_obs-sl_glo_phy-ssh_my_{}-l3-duacs_PT1S_202411/2024/02/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
-SATELLITES = ("j3n", "s6a-lr", "s3a", "s3b", "c2n", "h2b", "swon")
-LATITUDE = -57.477
-START, DAYS = pd.Timestamp("2024-02-05"), 9.9156  # one repeat cycle of Jason-3
+SATELLITES = CONFIG["satellites"]
+LATITUDE = CONFIG["latitude"]
+START, DAYS = pd.Timestamp(CONFIG["start"]), CONFIG["days"]  # one repeat cycle of Jason-3
 NAMES = ("time", "latitude", "longitude", "sla_unfiltered")
 
 

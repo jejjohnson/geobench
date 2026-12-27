@@ -1,6 +1,6 @@
 """The bottles of the page. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 1. Water bottles off southern California, autumn 2012 and autumn 2015 (two cruises of CalCOFI): the bottle files of the
    World Ocean Database, NCEI, 90 MB and 68 MB.
@@ -19,13 +19,18 @@ import numpy as np
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 WOD = "https://www.ncei.noaa.gov/data/oceans/ncei/wod/{0}/wod_osd_{0}.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
 CRUISES = {2012: "US035485", 2015: "US038095"}
-DEEPEST = 500  # m
-WEST, EAST, SOUTH, NORTH = -125.5, -116.5, 29.3, 36.2
+DEEPEST = CONFIG["deepest"]  # m
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
 
 
 def fetch(url):

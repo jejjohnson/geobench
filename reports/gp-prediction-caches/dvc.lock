@@ -3,6 +3,14 @@ stages:
   fit:
     cmd: env OPENBLAS_NUM_THREADS=2 python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/argo.npz
       hash: md5
       md5: 0376f2d57e6ca5bb9b28added984610c
@@ -13,8 +21,30 @@ stages:
       size: 625
     - path: model.py
       hash: md5
-      md5: 65db8adc5442ae55f48b89b31ed996a5
-      size: 5214
+      md5: de500bb118e8d79e3e07fe8b28915e39
+      size: 5120
+    params:
+      ../../configs/reports/gp-prediction-caches.yaml:
+        model:
+          fit_month: 202001
+          start:
+            size: 40.0
+            reach: 1000.0
+            noise: 12.0
+            own: 8.0
+          bounds:
+            size:
+            - 5.0
+            - 200.0
+            reach:
+            - 100.0
+            - 10000.0
+            noise:
+            - 0.5
+            - 50.0
+            own:
+            - 0.5
+            - 50.0
     outs:
     - path: fits/settings.json
       hash: md5
@@ -23,10 +53,18 @@ stages:
   caches:
     cmd: env OPENBLAS_NUM_THREADS=4 python caches.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: caches.py
       hash: md5
-      md5: e0922ffb6a690a056631da902519a9fb
-      size: 6309
+      md5: 56d7067613193f41b4bc627ffb430a19
+      size: 6373
     - path: data
       hash: md5
       md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
@@ -38,12 +76,71 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 65db8adc5442ae55f48b89b31ed996a5
-      size: 5214
+      md5: de500bb118e8d79e3e07fe8b28915e39
+      size: 5120
     - path: months.py
       hash: md5
-      md5: be02793fb591393beb862bbb1d735bf6
-      size: 11140
+      md5: 79baee4b69ba562f8a15b0a4722ddca9
+      size: 11304
+    params:
+      ../../configs/reports/gp-prediction-caches.yaml:
+        caches:
+          steps:
+          - 10
+          - 20
+          - 40
+          - 70
+          - 100
+          - 150
+          - 200
+          - 300
+          - 400
+          - 600
+          - 800
+          - 1000
+          solves:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          rank: 400
+          seed: 0
+        model:
+          fit_month: 202001
+          start:
+            size: 40.0
+            reach: 1000.0
+            noise: 12.0
+            own: 8.0
+          bounds:
+            size:
+            - 5.0
+            - 200.0
+            reach:
+            - 100.0
+            - 10000.0
+            noise:
+            - 0.5
+            - 50.0
+            own:
+            - 0.5
+            - 50.0
+        months:
+          steps: 400
+          suspicious: 12.0
+          bad: 10.0
+          fine: 3.0
+          'false': 0.05
+          bands:
+          - -40
+          - -20
+          - 0
+          - 20
+          - 40
+          - 60
+          draws: 300
+          seed: 0
     outs:
     - path: fits/caches.json
       hash: md5
@@ -56,10 +153,18 @@ stages:
   times:
     cmd: env OPENBLAS_NUM_THREADS=1 python times.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: caches.py
       hash: md5
-      md5: e0922ffb6a690a056631da902519a9fb
-      size: 6309
+      md5: 56d7067613193f41b4bc627ffb430a19
+      size: 6373
     - path: data
       hash: md5
       md5: be7a5bbeea7d6bed5236b8dfe1b0a7cf.dir
@@ -71,16 +176,81 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 65db8adc5442ae55f48b89b31ed996a5
-      size: 5214
+      md5: de500bb118e8d79e3e07fe8b28915e39
+      size: 5120
     - path: months.py
       hash: md5
-      md5: be02793fb591393beb862bbb1d735bf6
-      size: 11140
+      md5: 79baee4b69ba562f8a15b0a4722ddca9
+      size: 11304
     - path: times.py
       hash: md5
-      md5: db64de4c9fb40a41956960492c4e748f
-      size: 3058
+      md5: 2af4f5f171e44bf756b023d0fe4d972c
+      size: 3212
+    params:
+      ../../configs/reports/gp-prediction-caches.yaml:
+        caches:
+          steps:
+          - 10
+          - 20
+          - 40
+          - 70
+          - 100
+          - 150
+          - 200
+          - 300
+          - 400
+          - 600
+          - 800
+          - 1000
+          solves:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          rank: 400
+          seed: 0
+        model:
+          fit_month: 202001
+          start:
+            size: 40.0
+            reach: 1000.0
+            noise: 12.0
+            own: 8.0
+          bounds:
+            size:
+            - 5.0
+            - 200.0
+            reach:
+            - 100.0
+            - 10000.0
+            noise:
+            - 0.5
+            - 50.0
+            own:
+            - 0.5
+            - 50.0
+        months:
+          steps: 400
+          suspicious: 12.0
+          bad: 10.0
+          fine: 3.0
+          'false': 0.05
+          bands:
+          - -40
+          - -20
+          - 0
+          - 20
+          - 40
+          - 60
+          draws: 300
+          seed: 0
+        times:
+          steps: 400
+          misses: 100
+          tolerance: 0.0001
+          batch: 4096
+          seed: 0
     outs:
     - path: fits/times.json
       hash: md5
@@ -89,6 +259,14 @@ stages:
   months:
     cmd: env OPENBLAS_NUM_THREADS=2 python months.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/argo.npz
       hash: md5
       md5: 0376f2d57e6ca5bb9b28added984610c
@@ -99,12 +277,49 @@ stages:
       size: 382
     - path: model.py
       hash: md5
-      md5: 65db8adc5442ae55f48b89b31ed996a5
-      size: 5214
+      md5: de500bb118e8d79e3e07fe8b28915e39
+      size: 5120
     - path: months.py
       hash: md5
-      md5: be02793fb591393beb862bbb1d735bf6
-      size: 11140
+      md5: 79baee4b69ba562f8a15b0a4722ddca9
+      size: 11304
+    params:
+      ../../configs/reports/gp-prediction-caches.yaml:
+        model:
+          fit_month: 202001
+          start:
+            size: 40.0
+            reach: 1000.0
+            noise: 12.0
+            own: 8.0
+          bounds:
+            size:
+            - 5.0
+            - 200.0
+            reach:
+            - 100.0
+            - 10000.0
+            noise:
+            - 0.5
+            - 50.0
+            own:
+            - 0.5
+            - 50.0
+        months:
+          steps: 400
+          suspicious: 12.0
+          bad: 10.0
+          fine: 3.0
+          'false': 0.05
+          bands:
+          - -40
+          - -20
+          - 0
+          - 20
+          - 40
+          - 60
+          draws: 300
+          seed: 0
     outs:
     - path: fits/floats.csv
       hash: md5
@@ -117,10 +332,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -148,8 +371,8 @@ stages:
       nfiles: 2
     - path: draw.py
       hash: md5
-      md5: 168eabca43450f1a2c9fcee5d114f6ea
-      size: 6044
+      md5: 1bfee521f411a78fe54b72b41b871de4
+      size: 4312
     - path: fits/caches.json
       hash: md5
       md5: 5f71f2afbdb96a3a0bf4c12dca6d1c6d
@@ -164,8 +387,48 @@ stages:
       size: 2690513
     - path: model.py
       hash: md5
-      md5: 65db8adc5442ae55f48b89b31ed996a5
-      size: 5214
+      md5: de500bb118e8d79e3e07fe8b28915e39
+      size: 5120
+    params:
+      ../../configs/reports/gp-prediction-caches.yaml:
+        draw:
+          steps:
+          - 10
+          - 40
+          - 100
+          - 200
+          - 300
+          - 400
+          - 600
+          - 1000
+          line: 30
+          examples:
+          - 4902402
+          - 3901291
+          - 5903825
+          - 5903805
+          - 4903286
+          - 4902368
+        model:
+          fit_month: 202001
+          start:
+            size: 40.0
+            reach: 1000.0
+            noise: 12.0
+            own: 8.0
+          bounds:
+            size:
+            - 5.0
+            - 200.0
+            reach:
+            - 100.0
+            - 10000.0
+            noise:
+            - 0.5
+            - 50.0
+            own:
+            - 0.5
+            - 50.0
     outs:
     - path: html
       hash: md5

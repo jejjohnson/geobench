@@ -13,13 +13,18 @@ from hide import cores
 from model import HERE, Places, Samples, Visits, Waves, Weights, bound, choose, covariance, gram, inputs, kernel, ripples, settings, whitened
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-DAY, VISITS, SQUARES, COUNTS, F, S = (365, 130, 60, (100, 200, 400, 800, 1600), 1024, 1000)
-MORE = (500, 1000, 2000, 3000)
+
+CONFIG = read_settings(__file__)
+
+
+DAY, VISITS, SQUARES, COUNTS, F, S = (365, CONFIG["visits"], CONFIG["squares"], CONFIG["counts"], CONFIG["f"], CONFIG["s"])
+MORE = CONFIG["more"]
 
 
 def main():
-    visits, theta, rng = Visits(), settings(), np.random.default_rng(0)
+    visits, theta, rng = Visits(), settings(), np.random.default_rng(CONFIG["seed"])
     z, L = visits.z, len(visits.z)
     some = rng.choice(len(visits.g), VISITS, replace=False)
     place, g = visits.place[some], visits.g[some]

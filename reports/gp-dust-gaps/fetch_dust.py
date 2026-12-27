@@ -16,11 +16,16 @@ import numpy as np
 import xarray as xr
 from matplotlib.path import Path as Outline
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 URL = "https://noaa-cdr-aerosol-optical-thickness-pds.s3.amazonaws.com/data/daily/2020/AOT_AVHRR_v04r00_daily-avg_202006{day}_c20241126.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson"
-DAYS = range(18, 26)
+DAYS = range(*CONFIG["days"])
 
 
 def box(day):

@@ -1,6 +1,6 @@
 """The map, the score and its slopes with pyrox-gp and gaussx, as the page writes them. A measurement, run once.
 
-    cd ../pyrox && uv run python ../geobench/reports/gp-preconditioned-cg/in_pyrox.py map 55456 4000
+    cd ../pyrox && PYTHONPATH=../geobench/src uv run --with pyyaml python ../geobench/reports/gp-preconditioned-cg/in_pyrox.py map 55456 4000
 
 Needs an environment with pyrox-gp. The first argument is `map`, `score` or `slopes`, one a process, because the
 memory is the peak of the process. Then the number of readings, and
@@ -22,9 +22,14 @@ import pyrox_gp as px
 from maps import DAYS, LAT, LON
 from model import HERE, Settings, around, places, ships, trend
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
-TOLERANCE, PROBES, LANCZOS = 1e-2, 50, 30
+TOLERANCE, PROBES, LANCZOS = CONFIG["tolerance"], CONFIG["probes"], CONFIG["lanczos"]
 
 
 def passing(size, reach, memory):
@@ -59,7 +64,7 @@ if __name__ == "__main__":
     start = time.perf_counter()
     solver = gl.CGSolver(rtol=0.0, atol=atol, max_steps=1000)
     ready = prepare(covariance(*s[:8]), s.noise, where, rank)
-    strategy = gl.compose_solver(solver, preconditioner=ready, logdet=gl.SLQLogdet(num_probes=PROBES, lanczos_order=LANCZOS, seed=0))
+    strategy = gl.compose_solver(solver, preconditioner=ready, logdet=gl.SLQLogdet(num_probes=PROBES, lanczos_order=LANCZOS, seed=CONFIG["seed"]))
     print("prepared", round(time.perf_counter() - start, 1), flush=True)
     if what == "map":
         lon, lat = (part.ravel() for part in np.meshgrid(LON, LAT))

@@ -1,0 +1,17 @@
+# The settings of reports/kern-two-dials, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  few: 60
+  seed: 3
+
+fit:
+  log2_lengths: [-2, 6]
+  log10_ridges: [-6, 4]
+  shown: 1000  # pixels for the map of the dials
+  sizes: [50, 100, 200, 500, 1000, 2000]
+  draws: 5
+  far: 50  # degrees: learn below, guess above
+
+ridge:
+  seed: 0
+  seed_some: 0

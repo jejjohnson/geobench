@@ -14,11 +14,15 @@ from hide import folds, pieces
 from model import GUESS, HERE, LIKELIHOODS, NODES, WEIGHTS, climb, gaussian, mode, named, predict, read, student
 from scipy.stats import t as student_t
 from scipy.stats import norm
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 LIKELIHOODS |= dict(gaussian=gaussian, student=student)
 GUESS |= {name: np.array([33.0, *np.log([5.0, 30.0, 10.0, 20.0, 1.0])]) for name in ("gaussian", "student")}
-ODD = ((28, 8.0), (28, 13.2))  # day and salinity of the two
+ODD = CONFIG["odd"]  # day and salinity of the two
 
 
 def density(name, p, mean, var, y):

@@ -1,6 +1,6 @@
 """Every likelihood against scipy, and Laplace's evidence, its gradient and its map against dense algebra, on 60 bottles.
 
-uvx --python 3.13 --with-requirements needs.txt python check.py
+PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import json

@@ -16,10 +16,14 @@ from scipy.sparse.linalg import eigsh
 
 import model
 from geobench.core.timing import best_seconds
+from geobench.tutorials.settings import read_settings
 
 
-SPACINGS = (50.0, 25.0, 12.5, 10.0, 5.0)  # km
-DENSE, REPEATS = 5000, 5
+CONFIG = read_settings(__file__)
+
+
+SPACINGS = CONFIG["spacings"]  # km
+DENSE, REPEATS = CONFIG["dense"], CONFIG["repeats"]
 
 
 def one(h, night, settings, counts):
@@ -45,7 +49,7 @@ def one(h, night, settings, counts):
         night_of = lam, h, S.T @ S, S.T @ y, y @ y, len(y), theta
         row[f"score_{share}"] = best_seconds(lambda: model.weigh(*night_of), REPEATS)
 
-    start = np.random.default_rng(0).normal(size=len(sea.cell))
+    start = np.random.default_rng(CONFIG["seed"]).normal(size=len(sea.cell))
     for share, m in counts.items():
         by_patterns(share, lambda m=m: eigsh(sea.L, m, sigma=-1e-3 * (h / 25) ** 2, v0=start))
     # so many patterns that only all of them at once are worth computing; the score does not know the nodes, one size is enough

@@ -1,60 +1,133 @@
 schema: '2.0'
 stages:
   crossings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python crossings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python crossings.py
     deps:
     - path: crossings.py
       hash: md5
-      md5: f3be1a767a8b7092c0d831ff751caf86
-      size: 2375
+      md5: 3434b9f967932bcd2b883ede938247ea
+      size: 2477
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
       size: 2443598
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        crossings:
+          apart: 1.0
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
     outs:
     - path: fits/crossings.json
       hash: md5
       md5: a662164744b1ab6a340c804c5ccca5e7
       size: 2000
   settings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python settings.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
       size: 2443598
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: settings.py
       hash: md5
-      md5: 27b56188a1c89004714c836afd0443d2
-      size: 708
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 1fb99ec1dd611fa7b70b44ee9c3498d7
+      size: 734
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
     outs:
     - path: fits/settings.json
       hash: md5
       md5: c022b93d992b7ed1b4e320b0a7b32d53
       size: 2852
   windows:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python windows.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python windows.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
@@ -65,28 +138,64 @@ stages:
       size: 2852
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: windows.py
       hash: md5
-      md5: 564e501ba06a6c4301c989bf45fcc13d
-      size: 1969
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: b58f867e90441e2ccafc2fba82b42072
+      size: 2106
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        windows:
+          stay: 400
+          move: 150
     outs:
     - path: fits/windows.json
       hash: md5
       md5: 813add0361234826ae4009e6886e9e3c
       size: 7916
   places:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python places.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python places.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
@@ -97,28 +206,70 @@ stages:
       size: 2852
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: places.py
       hash: md5
-      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
-      size: 3138
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 3ac0749592ca4bd4439bf3e6c402d7d5
+      size: 3235
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        places:
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
     outs:
     - path: fits/places.json
       hash: md5
       md5: 3c668ff77ed84585bef525e6a09450e6
       size: 12935
   move:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python move.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python move.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
@@ -129,32 +280,77 @@ stages:
       size: 2852
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: move.py
       hash: md5
-      md5: ad9260da77f68dc0a18a743f51503a70
-      size: 2401
+      md5: 810aec13d3d6abf51aef1610fd986df2
+      size: 2540
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: places.py
       hash: md5
-      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
-      size: 3138
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 3ac0749592ca4bd4439bf3e6c402d7d5
+      size: 3235
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        move:
+          count: 150
+          steps: 600
+        places:
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
     outs:
     - path: fits/move.json
       hash: md5
       md5: b2e00aab865c910ca891034c99022949
       size: 54047
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python maps.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
@@ -173,24 +369,66 @@ stages:
       size: 2852
     - path: maps.py
       hash: md5
-      md5: f7a6e3544c5a0b94e1bb77abf3833cdf
-      size: 2657
+      md5: 9a9617d22c559b784dd611f27a90d6ba
+      size: 2794
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: places.py
       hash: md5
-      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
-      size: 3138
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 3ac0749592ca4bd4439bf3e6c402d7d5
+      size: 3235
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        maps:
+          step: 50.0
+          count: 400
+          meridian: -47.0
+          width: 1.0
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        places:
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
     outs:
     - path: fits/maps.json
       hash: md5
@@ -201,8 +439,13 @@ stages:
       md5: 00a7344064cbff4e7979091ae8a59da8
       size: 93422
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
@@ -213,28 +456,71 @@ stages:
       size: 2852
     - path: hide.py
       hash: md5
-      md5: 7b0d253369a284abdf6f56c0b71c4344
-      size: 4292
+      md5: 83ba2ca4b724d5d091a9563e29d0aa68
+      size: 4430
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: places.py
       hash: md5
-      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
-      size: 3138
+      md5: 3ac0749592ca4bd4439bf3e6c402d7d5
+      size: 3235
     - path: windows.py
       hash: md5
-      md5: 564e501ba06a6c4301c989bf45fcc13d
-      size: 1969
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: b58f867e90441e2ccafc2fba82b42072
+      size: 2106
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        hide:
+          gap: 0.03
+          fewest: 20
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        places:
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+        windows:
+          stay: 400
+          move: 150
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -243,10 +529,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -277,8 +563,8 @@ stages:
       size: 2443598
     - path: draw.py
       hash: md5
-      md5: 246028ff29a672c2886e74967b9fae99
-      size: 6934
+      md5: 18e10a1edf048db23de8df753d15b076
+      size: 5547
     - path: fits/crossings.json
       hash: md5
       md5: a662164744b1ab6a340c804c5ccca5e7
@@ -311,6 +597,15 @@ stages:
       hash: md5
       md5: 1e2ec2107d924db257c005e6dd8f6f88
       size: 18590
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        draw:
+          main: 5
+          first:
+          - 2024
+          - 9
+          - 2
+          gap: 0.03
     outs:
     - path: html
       hash: md5
@@ -318,44 +613,121 @@ stages:
       size: 2897882
       nfiles: 9
   season:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python season.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python season.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: crossings.py
       hash: md5
-      md5: f3be1a767a8b7092c0d831ff751caf86
-      size: 2375
+      md5: 3434b9f967932bcd2b883ede938247ea
+      size: 2477
     - path: data/salinity.npz
       hash: md5
       md5: 3bff78798586c5453d459bcb9b3eb5df
       size: 2443598
     - path: fetch_salinity.py
       hash: md5
-      md5: 9ae74a3b421d540ced1b911b394e15ca
-      size: 4596
+      md5: 92d9afb59e4a77410abab4e5b7e9b3dc
+      size: 4743
     - path: fits/settings.json
       hash: md5
       md5: c022b93d992b7ed1b4e320b0a7b32d53
       size: 2852
     - path: model.py
       hash: md5
-      md5: 372267ab68324759e37b924dd68a6239
-      size: 6708
+      md5: cd003100200c31dc64e428199e81f465
+      size: 6803
     - path: needs.txt
       hash: md5
-      md5: a6e000be30c31a8ffb1e1b2ca06f22a0
-      size: 52
+      md5: e3ba33fa35fb410f7d8bc16f7ad27329
+      size: 66
     - path: places.py
       hash: md5
-      md5: 8b42d33ad6d9ae94e1c5715a4769ed9d
-      size: 3138
+      md5: 3ac0749592ca4bd4439bf3e6c402d7d5
+      size: 3235
     - path: season.py
       hash: md5
-      md5: f84ac403456ccfd876185ba9480b780e
-      size: 1976
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 0cca4e0b178eef89034d11dd256b2e7b
+      size: 2094
+    params:
+      ../../configs/reports/gp-river-plume.yaml:
+        crossings:
+          apart: 1.0
+        fetch_salinity:
+          west: -60.0
+          east: -36.0
+          south: 2.0
+          north: 17.0
+          start:
+          - 2024
+          - 1
+          - 1
+          season:
+          - 2024
+          - 7
+          - 1
+          season_days: 92
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 10
+            - 15
+          - - 11
+            - 30
+        model:
+          seed: 0
+          west: -60.0
+          south: 2.0
+          middle: 9.5
+          days: 9
+          every: 3
+          windows:
+          - - 1
+            - 20
+          - - 3
+            - 5
+          - - 4
+            - 20
+          - - 6
+            - 5
+          - - 7
+            - 15
+          - - 9
+            - 2
+          - - 10
+            - 15
+          - - 11
+            - 30
+          guess:
+          - 1.5
+          - 200.0
+          - 200.0
+          - 4.0
+          - 0.65
+        places:
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+        season:
+          counts:
+          - 400
+          - 1200
+          few: 3000
+          draws: 3
     outs:
     - path: fits/season.json
       hash: md5

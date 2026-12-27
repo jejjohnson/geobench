@@ -4,7 +4,9 @@ Needs `data/`. Takes a few seconds.
 """
 
 import numpy as np
-from model import GUESS, NAMES, NORTH, Cap, Summary, Waves, exact, harmonics, in_time, kernel, on_sphere, readings, spectrum
+from model import GUESS, NAMES, NORTH, Cap, Summary, Waves, exact, harmonics, in_time, kernel, readings, spectrum
+
+from geobench.tutorials.globe import on_globe
 
 
 places, days, kelvin, _ = (part[::350] for part in readings())
@@ -14,7 +16,7 @@ theta = GUESS | dict(memory=6.0)
 
 # the harmonics are orthonormal, and their spectrum adds up to the kernel
 z, w = np.polynomial.legendre.leggauss(12)
-grid = on_sphere(np.repeat(np.degrees(np.arcsin(z)), 24), np.tile(np.arange(24) * 15.0, 12))
+grid = on_globe(np.repeat(np.degrees(np.arcsin(z)), 24), np.tile(np.arange(24) * 15.0, 12))
 Y = harmonics(grid, 8)
 np.testing.assert_allclose((Y.T * np.repeat(w, 24) * 2 * np.pi / 24) @ Y, np.eye(81), atol=1e-12)
 assert 0.999 < (spectrum(0.45, 25) * (2 * np.arange(26) + 1)).sum() / (4 * np.pi) < 1

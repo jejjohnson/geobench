@@ -14,8 +14,13 @@ import pandas as pd
 from model import HERE, SEED, YEAR, Settings, around, hidden_cruises, kernel, ships, solve_all, times_kernel, trend
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-RANK, TOLERANCE, BARS, DRAWS = 4000, 1e-2, 300, 2000
+
+CONFIG = read_settings(__file__)
+
+
+RANK, TOLERANCE, BARS, DRAWS = CONFIG["rank"], CONFIG["tolerance"], CONFIG["bars"], CONFIG["draws"]
 
 
 def box_cycles(seen, y, new, harmonics):

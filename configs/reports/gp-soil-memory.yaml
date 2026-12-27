@@ -1,0 +1,33 @@
+# The settings of reports/gp-soil-memory, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  # as in model.py, which needs JAX
+  prior: {mean: [30.0, 10.0], size: [7.0, 0.7], memory: [15.0, 1.0]}
+  ranges: {mean: [14.0, 40.0], size: [4.5, 30.0], memory: [2.5, 110.0]}
+  first: 90  # first, days: 1 April, and the days until 30 September
+  days: 183
+
+fetch_data:
+  years: [2013, 2020]  # for range
+
+model:
+  season: [90, 273]  # for slice: April to September
+  years: [2013, 2020]  # for range
+  prior: {mean: [30.0, 10.0], size: [7.0, 0.7], memory: [15.0, 1.0], noise: [0.3, 1.0]}
+  known: 0.3  # the noise if we hold it fixed, % of the volume
+  warmup: 300  # warmup, draws, chains, seed: of NUTS
+  draws: 300
+  chains: 4
+  seed: 1
+
+price:
+  days: [183, 365, 732, 1281]
+  longest: 732  # days, with the full covariance
+  runs: 7
+  seed: 0
+
+ways:
+  ahead: [1, 2, 3, 5, 7, 10, 14, 21, 30]  # days
+  every: 10  # which draws a forecast averages
+  free: {warmup: 200, draws: 200}  # free, depths: of the run with a free noise, and of those for each depth
+  depths: {warmup: 200, draws: 250}

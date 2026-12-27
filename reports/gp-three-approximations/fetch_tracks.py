@@ -12,16 +12,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "gp-four-forms"))
 from fetch_data import DAYS, LATITUDE, SATELLITES, along_track  # noqa: E402
 
 
-CENTRE = 230.5  # degrees east: the lowest sea on the ring
-HALF_WIDTH, HALF_HEIGHT = 500.0, 400.0  # km
+CONFIG = read_settings(__file__)
+
+
+CENTRE = CONFIG["centre"]  # degrees east: the lowest sea on the ring
+HALF_WIDTH, HALF_HEIGHT = CONFIG["half_width"], CONFIG["half_height"]  # km
 DEGREE = np.pi * 6371.0 / 180  # km
-EVERY = 3  # one reading in three, about 20 km apart
+EVERY = CONFIG["every"]  # one reading in three, about 20 km apart
 
 
 def in_the_box(satellite):

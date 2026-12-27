@@ -4,24 +4,21 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-SOUTH, NORTH, BEYOND = (
-    -24.0,
-    -20.5,
-    -18.3,
-)  # we fit the first stretch, and hide the second one
-SIZE, WIDTH, NOISE = (
-    np.geomspace(1, 400, 72),
-    np.geomspace(8, 8000, 80),
-    np.geomspace(0.5, 8, 48),
-)  # cm, km, cm
-MEAN = 20.0  # cm, the prior spread of the mean
-# (median, spread of the logarithm)
-PRIORS = dict(
-    ours=dict(size=(15.0, 0.7), width=(100.0, 0.7), noise=(2.0, 0.5)),
-    wide=dict(size=(15.0, 3.0), width=(100.0, 3.0), noise=(2.0, 3.0)),
-)
+# we fit the first stretch, and hide the second one
+SOUTH, NORTH, BEYOND = CONFIG["south"], CONFIG["north"], CONFIG["beyond"]
+# cm, km, cm
+SIZE, WIDTH, NOISE = (np.geomspace(*CONFIG[k]) for k in ("size", "width", "noise"))
+MEAN = CONFIG["mean"]  # cm, the prior spread of the mean
+PRIORS = CONFIG["priors"]  # (median, spread of the logarithm)
+FITTED, HIDDEN = CONFIG["fitted"], CONFIG["hidden"]  # readings that a visit needs
 
 
 def passes():
@@ -43,22 +40,16 @@ def passes():
         lat, lon, y = lat[order], lon[order], z["height"][k].astype(float)[order]
         step = 6371 * np.hypot(np.diff(lat), np.diff(lon) * np.cos(lat[1:]))
         n = int((lat < np.radians(NORTH)).sum())
-        if n >= 55 and len(y) - n >= 30:
+        if n >= FITTED and len(y) - n >= HIDDEN:
             out.append((int(cycle), np.concatenate([[0], np.cumsum(step)]), y, n))
     return out
-
-
-def shape(d, width):
-    """Matérn-3/2, with size one."""
-    a = np.sqrt(3) * abs(d) / width
-    return (1 + a) * np.exp(-a)
 
 
 def scores(x, y):
     """log p(y | size, width, noise) on the grid, with the mean integrated out. One eigenproblem for each width."""
     out = np.empty((len(SIZE), len(WIDTH), len(NOISE)))
     for j, width in enumerate(WIDTH):
-        w, V = np.linalg.eigh(shape(x[:, None] - x, width))
+        w, V = np.linalg.eigh(matern(abs(x[:, None] - x), width))
         v = np.maximum(w, 0) * SIZE[:, None, None] ** 2 + NOISE[:, None] ** 2
         c, o = V.T @ y, V.T @ np.ones(len(x))
         yy, oy, oo = (c**2 / v).sum(-1), (c * o / v).sum(-1), (o**2 / v).sum(-1)
@@ -93,7 +84,7 @@ def quantiles(p, at, q=(0.05, 0.5, 0.95)):
 
 def predict(x, y, new, size, width, noise):
     """Mean and variance of a new reading, with the mean of the sea integrated out."""
-    K = size**2 * shape(x[:, None] - x, width) + MEAN**2 + noise**2 * np.eye(len(x))
-    k = size**2 * shape(new[:, None] - x, width) + MEAN**2
+    K = size**2 * matern(abs(x[:, None] - x), width) + MEAN**2 + noise**2 * np.eye(len(x))
+    k = size**2 * matern(abs(new[:, None] - x), width) + MEAN**2
     A = np.linalg.solve(K, np.column_stack([y, k.T]))
     return k @ A[:, 0], size**2 + MEAN**2 + noise**2 - (k * A[:, 1:].T).sum(1)

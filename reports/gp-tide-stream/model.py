@@ -6,6 +6,8 @@ depend on the readings, so `sweep` runs once for all the recorders that hear the
 
 import os
 
+from geobench.tutorials.settings import read_settings
+
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")  # the matrices are 28 x 28: threads only get in the way
 from pathlib import Path
@@ -14,19 +16,22 @@ import numpy as np
 from scipy.linalg import block_diag, cho_factor, cho_solve, expm
 
 
+CONFIG = read_settings(__file__)
+
+
 HERE = Path(__file__).parent
-STEP = 15 / 3600  # hours
-HOUR = 240  # readings
-QUIET = 240 * HOUR  # 1 to 10 March 2011, for the settings and the false alarms
+STEP = CONFIG["step"]  # hours
+HOUR = CONFIG["hour"]  # readings
+QUIET = CONFIG["quiet_hours"] * HOUR  # 1 to 10 March 2011, for the settings and the false alarms
 MISSING = np.iinfo(np.int32).min
-PERIODS = (12.4206, 12.0, 12.6583, 23.9345, 25.8193, 24.0659)  # M2, S2, N2, K1, O1, P1
-WAVE_CM = 50.0  # the usual size of a tide and of the level: only the first hours feel it
+PERIODS = CONFIG["periods"]  # M2, S2, N2, K1, O1, P1
+WAVE_CM = CONFIG["wave_cm"]  # the usual size of a tide and of the level: only the first hours feel it
 STATION = "46411"  # the recorder of the page: the settings are fitted here, and tested on the others
-FIRST_GUESS = {"slow": 3.0, "memory": 6.0, "drift": 1440.0, "noise": 0.1, "ripple": 0.1, "ripple_memory": 0.02}
-FIRST_WAVE = {"wave": 5.0, "wave_memory": 0.1}
-SHOCK, BIG = (194.756, 245.773)  # hours: 9 March 02:45:20, magnitude 7.3, and 11 March 05:46:24, magnitude 9.1
-LOOK_BACK, SIZE, SIDED = (20, 5.0, 0.7)  # the alarm: readings (5 minutes), error bars, one-sidedness
-OLDER = 40  # after an alarm, start from the note of 10 minutes before
+FIRST_GUESS = CONFIG["first_guess"]
+FIRST_WAVE = CONFIG["first_wave"]
+SHOCK, BIG = (CONFIG["shock"], CONFIG["big"])  # hours: 9 March 02:45:20, magnitude 7.3, and 11 March 05:46:24, magnitude 9.1
+LOOK_BACK, SIZE, SIDED = (CONFIG["look_back"], CONFIG["size"], CONFIG["sided"])  # the alarm: readings (5 minutes), error bars, one-sidedness
+OLDER = CONFIG["older"]  # after an alarm, start from the note of 10 minutes before
 
 
 def readings():

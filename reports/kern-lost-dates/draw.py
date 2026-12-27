@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from order import HERE, eddy
 
+from geobench.tutorials.settings import read_settings
+
+
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
 
+
+CONFIG = read_settings(__file__)
 FIGURES = {
     "film": "Put the maps in order",
     "plane": "The first two coordinates",
@@ -32,7 +37,7 @@ if __name__ == "__main__":
     data = dict(
         cells=pack(np.flatnonzero(good)), day=shown["day"], k=said["k"],
         maps=[pack(np.clip(x, -127, 127), np.int8) for x in X],
-        shuffled=np.random.default_rng(0).permutation(len(X)).tolist(),
+        shuffled=np.random.default_rng(CONFIG["seed"]).permutation(len(X)).tolist(),
         **{k: [short(z) for z in shown[k]] for k in ("PCA", "RBF", "graph")},
         distances=shown["distances"], by_k=[short(v) for v in shown["by_k"]], said_k=main["by k"],
         new=dict(day=shown["new"]["day"], coordinate=short(shown["new"]["coordinate"]), neighbours=short(shown["new"]["neighbours"]), linear={k: [short(v) for v in both] for k, both in shown["new"]["linear"].items()}),

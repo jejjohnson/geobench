@@ -3,17 +3,25 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../kern-split-window/data/pairs.npz
-      - ../kern-split-window/model.py
       - buoys.py
       - fit.py
+    params:
+      - ../../configs/reports/kern-buoy-map.yaml:
+          - buoys
+          - fit
     outs:
       - fits/smooth.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -24,11 +32,14 @@ stages:
       - ../kern-gulf-stream/kern.js
       - ../kern-gulf-stream/module.py
       - ../kern-split-window/data/pairs.npz
-      - ../kern-split-window/model.py
       - ../kern-world-map/data/december.npz
       - buoys.py
       - draw.py
       - fits/smooth.json
       - smooth.js
+    params:
+      - ../../configs/reports/kern-buoy-map.yaml:
+          - buoys
+          - draw
     outs:
       - html

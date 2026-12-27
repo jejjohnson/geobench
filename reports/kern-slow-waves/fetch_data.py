@@ -13,11 +13,15 @@ import netCDF4
 import numpy as np
 
 from geobench.core.download import download
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.nc"
-FIRST, WEEKS = np.datetime64("2018-01-03"), 365
+FIRST, WEEKS = np.datetime64(CONFIG["first"]), CONFIG["weeks"]
 
 
 def maps(first, last):

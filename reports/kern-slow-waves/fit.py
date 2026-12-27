@@ -6,14 +6,16 @@ import time
 import numpy as np
 from waves import HERE, WEEKS, asks, attend, guess, lagged, learn, low_rank, maps, nearest_only, pairs, random_waves, regress, start
 
-
-WIDTHS = 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0
-SOME = 400  # places whose future we learn from
-RANKS = 10, 30, 100, 300, 1000
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-def rms(v):
-    return float(np.sqrt(np.mean(v**2)))
+CONFIG = read_settings(__file__)
+
+
+WIDTHS = CONFIG["widths"]
+SOME = CONFIG["some"]  # places whose future we learn from
+RANKS = CONFIG["ranks"]
 
 
 def scaled(F, B):
@@ -33,7 +35,7 @@ if __name__ == "__main__":
         a = scaled(A @ P.T, B)
         said["average"][h] = dict(factor=a, learn=rms(a * A @ P.T - B), test=rms(a * C @ P.T - E))
     said["width"] = best = min(WIDTHS, key=lambda h: said["average"][h]["learn"])
-    new = np.random.default_rng(0).permutation(len(at))[:SOME]
+    new = np.random.default_rng(CONFIG["seed"]).permutation(len(at))[:SOME]
     for name, widths, bend in (("line", [1.0], False), ("one", [1.0], True), ("two", [1.0, 2.0], True)):
         t = time.perf_counter()
         fits[name], steps = learn(widths, at[new], at, A, B[:, new], bend, 100)
@@ -61,7 +63,7 @@ if __name__ == "__main__":
     F, G = a * C @ attend(Wq, Wk, at, at).T, said["average"][best]["factor"] * C @ attend(*start([best])[0][0], at, at).T
     said["bands"] = [dict(spread=rms(E[:, rows == r]), average=rms((G - E)[:, rows == r]), one=rms((F - E)[:, rows == r]), regress=rms((R - E)[:, rows == r])) for r in range(4)]
     # cheaper versions of the same matrix
-    P, rng = attend(Wq, Wk, at, at), np.random.default_rng(0)
+    P, rng = attend(Wq, Wk, at, at), np.random.default_rng(CONFIG["seed_main"])
     exact = C @ P.T
     said["cheap"] = dict(exact=rms(a * exact - E), window={}, rank={}, waves={})
     for m in RANKS:

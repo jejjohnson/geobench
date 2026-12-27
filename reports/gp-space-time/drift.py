@@ -12,10 +12,14 @@ from itertools import product
 import numpy as np
 import pandas as pd
 from model import HERE, H, NX, NY, Tracks, fit, readings
+from geobench.tutorials.settings import read_settings
 
 
-WEST, NORTH = (0.0, 2.0, 4.0, 6.0), (0.0, 1.5, 3.0)  # km a day
-DAYS = 60
+CONFIG = read_settings(__file__)
+
+
+WEST, NORTH = CONFIG["west"], CONFIG["north"]  # km a day
+DAYS = CONFIG["days"]
 
 
 def at_speed(job):

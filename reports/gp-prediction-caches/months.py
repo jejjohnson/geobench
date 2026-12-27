@@ -23,12 +23,17 @@ from model import (
 )
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-STEPS = 400  # of Lanczos
-SUSPICIOUS = 12.0  # 0.001, off from the median of the twenty nearest floats
-BAD, FINE, FALSE = 10.0, 3.0, 0.05
-BANDS = (-40, -20, 0, 20, 40, 60)  # degrees north
-DRAWS, SEED = 300, 0
+
+CONFIG = read_settings(__file__)
+
+
+STEPS = CONFIG["steps"]  # of Lanczos
+SUSPICIOUS = CONFIG["suspicious"]  # 0.001, off from the median of the twenty nearest floats
+BAD, FINE, FALSE = CONFIG["bad"], CONFIG["fine"], CONFIG["false"]
+BANDS = CONFIG["bands"]  # degrees north
+DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]
 
 
 def per_float(index, values):

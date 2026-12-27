@@ -3,17 +3,23 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - data/pairs.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/kern-split-window.yaml:
+          - fit
     outs:
       - fits/guesses.npz
       - fits/routes.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -30,5 +36,8 @@ stages:
       - fits/routes.json
       - model.py
       - routes.js
+    params:
+      - ../../configs/reports/kern-split-window.yaml:
+          - draw
     outs:
       - html

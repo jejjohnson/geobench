@@ -1,6 +1,6 @@
 """The record of the page. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 1. Temperature of the sea from ships and drifting buoys, August and the first half of September 2012, between Barcelona
    and Corsica (40 to 42 N, 3 to 6 E): ICOADS release 3.0, archived by NCEI (two files, about 70 MB each).
@@ -19,14 +19,19 @@ import numpy as np
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 ICOADS = "https://www.ncei.noaa.gov/data/international-comprehensive-ocean-atmosphere/v3/archive/netcdf/2010/ICOADS_R3.0.0_2012-{:02d}.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
-WEST, EAST, SOUTH, NORTH = 3.0, 6.0, 40.0, 42.0
-FRAME = 0.0, 39.0, 9.5, 44.0  # of the map
-DAYS = 46  # 1 August to 15 September
-SHIP, DRIFTER = 5, 7  # platform types of ICOADS
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+FRAME = CONFIG["frame"]  # of the map
+DAYS = CONFIG["days"]  # 1 August to 15 September
+SHIP, DRIFTER = CONFIG["ship"], CONFIG["drifter"]  # platform types of ICOADS
 
 
 def month(number, first):

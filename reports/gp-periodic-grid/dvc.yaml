@@ -6,18 +6,27 @@ stages:
       - data/runs.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-periodic-grid.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.csv
       - fits/spectrum.csv
   check:
     cmd: python check.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - check.py
       - data/crossings.csv
       - data/runs.npz
       - fit.py
       - fits/settings.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-periodic-grid.yaml:
+          - fit
+          - model
     outs:
       - fits/crossings.csv
       - fits/ends.csv
@@ -28,12 +37,15 @@ stages:
       - data/runs.npz
       - model.py
       - timing.py
+    params:
+      - ../../configs/reports/gp-periodic-grid.yaml:
+          - model
     outs:
       - fits/timing.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -44,5 +56,9 @@ stages:
       - fits/settings.csv
       - fits/spectrum.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-periodic-grid.yaml:
+          - fit
+          - model
     outs:
       - html

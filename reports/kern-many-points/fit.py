@@ -8,17 +8,19 @@ import json
 import numpy as np
 from points import EARTH, HERE, by_angle, expanded, guess, in_space, neighbours, readings, subtracted
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-LEARN, TEST = "h2b", "s3b"  # the satellite that chooses the settings, and the one that is guessed in the end
-LENGTHS, NOISES, SETTLED = (100, 200, 300, 400, 600, 800, 1200), (0.0003, 0.001, 0.003, 0.01, 0.03, 0.1), 80
-KS, EVERY = (1, 2, 3, 5, 10, 20, 40, 80, 160, 320), 5
-APART = np.geomspace(0.01, 5000, 58)  # km
-PAIRS, ROW = 2000, 400
+
+CONFIG = read_settings(__file__)
+
+
+LEARN, TEST = "h2b", CONFIG["test"]  # the satellite that chooses the settings, and the one that is guessed in the end
+LENGTHS, NOISES, SETTLED = CONFIG["lengths"], CONFIG["noises"], CONFIG["settled"]
+KS, EVERY = CONFIG["ks"], CONFIG["every"]
+APART = np.geomspace(*CONFIG["apart"])  # km
+PAIRS, ROW = CONFIG["pairs"], CONFIG["row"]
 WAYS = dict(expanded=expanded, centred=expanded, angle=by_angle, subtracted=subtracted)
-
-
-def error(a, b):
-    return float(np.sqrt(np.mean((a - b) ** 2)))
 
 
 def needed(K):
@@ -33,7 +35,7 @@ def needed(K):
 
 def rounding(places, X):
     """Relative error of each way in float32 and float64, for pairs at a known distance: the median, and what 19 of 20 pairs stay below."""
-    rng, out = np.random.default_rng(32), {f: {w: [] for w in WAYS} for f in ("float32", "float64")}
+    rng, out = np.random.default_rng(CONFIG["seed"]), {f: {w: [] for w in WAYS} for f in ("float32", "float64")}
     middle = X.mean(0)
     for km in APART:
         a = X[rng.choice(len(X), PAIRS)]
@@ -64,7 +66,7 @@ if __name__ == "__main__":
     for w, distance in WAYS.items():
         shift = X.mean(0) if w == "centred" else 0
         got = distance((a - shift).astype(np.float32), (b - shift).astype(np.float32)).astype(float)
-        said["steps"][w] = [error(got, true), float(np.abs(got - true).max())]
+        said["steps"][w] = [rms(got - true), float(np.abs(got - true).max())]
     # the kernel matrix of the longest pass: its smallest eigenvalue, when only the distances are in float32
     ends = np.flatnonzero(~step)
     first = ends[:-1][np.argmax(np.diff(ends))] + 1
@@ -81,14 +83,14 @@ if __name__ == "__main__":
     # 2. how many neighbours does a guess need?
     learn, test = (satellite == names.index(n) for n in (LEARN, TEST))
     train, new = ~(learn | test), np.flatnonzero(learn)[::EVERY]
-    grid = {(l, n): error(guess(X[train], y[train], X[new], SETTLED, l, n), y[new]) for l in LENGTHS for n in NOISES}
+    grid = {(l, n): rms(guess(X[train], y[train], X[new], SETTLED, l, n) - y[new]) for l in LENGTHS for n in NOISES}
     length, noise = min(grid, key=grid.get)
     said["settings"] = [length, noise]
     train, new = ~test, np.flatnonzero(test)[::EVERY]
-    said["guessed"], said["zero"] = len(new), error(0, y[new])
+    said["guessed"], said["zero"] = len(new), rms(0 - y[new])
     d, i = neighbours(X[train], X[new], 1)
-    said["nearest"], said["nearest_km"] = error(y[train][i[:, 0]], y[new]), float(np.median(d))
-    said["errors"] = {str(k): error(guess(X[train], y[train], X[new], k, length, noise), y[new]) for k in KS}
+    said["nearest"], said["nearest_km"] = rms(y[train][i[:, 0]] - y[new]), float(np.median(d))
+    said["errors"] = {str(k): rms(guess(X[train], y[train], X[new], k, length, noise) - y[new]) for k in KS}
     said["middle"] = float(np.median(np.abs(guess(X[train], y[train], X[new], SETTLED, length, noise) - y[new])))
     d, i = neighbours(X[train], X[new], max(KS))
     said["reach"] = {str(k): float(np.median(d[:, k - 1])) for k in KS}

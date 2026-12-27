@@ -11,18 +11,23 @@ mixes the readings into the input computes its Gaussian process in the browser.
 
 import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
 from model import draw, profiles
 
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
 BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet",)}
-SHOWN = 1500  # profiles in the picture of the data
-FEW = 40  # readings of the figure that computes
+SHOWN = CONFIG["shown"]  # profiles in the picture of the data
+FEW = CONFIG["few"]  # readings of the figure that computes
 FIGURES = {
     "data": "The profiles, and which input tells the temperature",
     "warp": "An input that listens to the readings",
@@ -51,12 +56,12 @@ def short(v, digits=3):
 
 def figure_data():
     d, grow, look = profiles(), load("grow"), load("look")
-    pick = np.random.default_rng(3).permutation(len(d["lon"]))[:SHOWN]
+    pick = np.random.default_rng(CONFIG["seed_figure_data"]).permutation(len(d["lon"]))[:SHOWN]
     places = {k: [round(float(v), n) for v in d[k][pick]] for k, n in (("lon", 2), ("lat", 2), ("level", 3), ("floor", 0), ("celsius", 1))}
     season = d["day"][pick] / 365.25
     places["season"] = [round(float(v), 3) for v in season - np.floor(season)]
     train = draw(d, FEW, 0)
-    hidden = np.random.default_rng(4).permutation(np.flatnonzero(d["hidden"]))[:200]
+    hidden = np.random.default_rng(CONFIG["seed_figure_data_2"]).permutation(np.flatnonzero(d["hidden"]))[:200]
     warp = {name: [[round(float(d["level"][i]), 3), round(float(d["celsius"][i]), 2)] for i in rows] for name, rows in (("train", train), ("hidden", hidden))}
     inside, frames = look["inside"], []
     for f in inside["frames"]:
@@ -77,26 +82,6 @@ def figure_data():
     return dict(places=places, warp=warp, learned=learned, pairs=pairs, **rows, maps=dict(lon=m["lon"], lat=m["lat"], sea=sea, **fields), coast=coast)
 
 
-def source():
-    """The module without its numbers: the tools of five other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_deep_kernel.md': written by geobench's reports/gp-two-currents/draw.py.\n"
-    mine = (HERE / "deep_kernel.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "deep_kernel.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_deep_kernel.md", [HERE / "deep_kernel.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "deep_kernel", module, FIGURES, INTRO / "start.css"))

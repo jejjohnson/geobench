@@ -7,9 +7,13 @@ import numpy as np
 import pandas as pd
 
 import model
+from geobench.tutorials.settings import read_settings
 
 
-HOLE_H = 6  # the longest hole that a straight line may fill, hours
+CONFIG = read_settings(__file__)
+
+
+HOLE_H = CONFIG["hole_h"]  # the longest hole that a straight line may fill, hours
 CM_PER_HPA = 100 * 100 / (1025 * 9.81)  # one hPa more air pushes the sea down by this much
 
 

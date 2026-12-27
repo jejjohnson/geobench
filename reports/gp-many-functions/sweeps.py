@@ -13,10 +13,15 @@ import pandas as pd
 from fit import everything
 from model import HERE, NAMES, NOON, START, Buoys, fit_sea, given_heights, readings, rows, stack, to_km
 
+from geobench.tutorials.settings import read_settings
 
-RATIOS = np.arange(0, 0.13, 0.02)
-NEAR_KM, NEAR_DAYS = 75, 2
-SHOWN = "c2n"  # the satellite whose maps are drawn
+
+CONFIG = read_settings(__file__)
+
+
+RATIOS = np.arange(*CONFIG["ratios"])
+NEAR_KM, NEAR_DAYS = CONFIG["near_km"], CONFIG["near_days"]
+SHOWN = CONFIG["shown"]  # the satellite whose maps are drawn
 
 
 def ratio_sweep():

@@ -17,9 +17,7 @@ import numpy as np
 import solve
 from scipy.linalg import cho_factor, cho_solve, eigvalsh
 
-
-def rms(a):
-    return float(np.sqrt(np.mean(np.square(a))))
+from geobench.tutorials.runs import rms
 
 
 if __name__ == "__main__":
@@ -29,7 +27,7 @@ if __name__ == "__main__":
         seen = model.some(model.load()[0])
         x, y = jnp.asarray(seen.x, jnp.float32), jnp.asarray(seen.y, jnp.float32)
         places = jnp.asarray(solve.grid(), jnp.float32)
-        f0, y0 = solve.draws(theta, x, places, solve.SAMPLES, jr.key(3))
+        f0, y0 = solve.draws(theta, x, places, solve.SAMPLES, jr.key(solve.SEED_DRAWS))
         right = jnp.concatenate([y[None], y - y0])
         A = np.asarray(model.kernel(theta, x, x), float)
         A[np.diag_indices(len(y))] += theta["noise"] ** 2
@@ -42,7 +40,7 @@ if __name__ == "__main__":
         ends = [float(eigvalsh(A, subset_by_index=[i, i])[0]) for i in (0, len(y) - 1)] if which == "month" else None
 
         def off(rows, passes, right, theta=theta, x=x, beside=beside):
-            solver = gl.StochasticDualDescentSolver(jr.key(0), passes=passes, batch_size=rows, throw=False)
+            solver = gl.StochasticDualDescentSolver(jr.key(solve.SEED_ROWS), passes=passes, batch_size=rows, throw=False)
             begin = time.perf_counter()
             v = np.asarray(gl.solve_rows(model.system(theta, x), right, solver=solver), float)
             return beside @ v.T, time.perf_counter() - begin

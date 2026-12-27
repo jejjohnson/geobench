@@ -14,15 +14,20 @@ from multiprocessing import Pool
 import numpy as np
 from model import HERE, bay, centred
 
+from geobench.tutorials.settings import read_settings
 
-ROUNDS, EACH = 4, 10
-CLOUDED = (0.3, 0.9)  # the share of the day's readings that borrowed clouds may hide
-RANKS, FILTERS = range(1, 21), (0.0, 1.0, 2.0, 4.0)  # patterns, and the reach of the filter in days
+
+CONFIG = read_settings(__file__)
+
+
+ROUNDS, EACH = CONFIG["rounds"], CONFIG["each"]
+CLOUDED = CONFIG["clouded"]  # the share of the day's readings that borrowed clouds may hide
+RANKS, FILTERS = range(*CONFIG["ranks"]), CONFIG["filters"]  # patterns, and the reach of the filter in days
 
 
 def rounds(table):
     """For each round, which readings are hidden: (rounds, days, places)."""
-    rng = np.random.default_rng(84)
+    rng = np.random.default_rng(CONFIG["seed"])
     seen = np.isfinite(table)
     best = np.argsort(-seen.sum(1))[: ROUNDS * EACH]
     hidden = np.zeros((ROUNDS, *seen.shape), bool)

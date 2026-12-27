@@ -5,14 +5,19 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-season-weather"))
-from combine import CENTRE, KERNELS, YEAR, Fit, cruises  # noqa: E402, F401
+from combine import CENTRE, YEAR, cruises  # noqa: E402, F401
 
 
-FITTED, HIDDEN = [10, 20, 50, 100, 200, 400], [30, 75, 150, 300]  # m: the depths that the fits see, and those that they don't
-TOP = 10  # m: from here we count how often the depth doubles
+CONFIG = read_settings(__file__)
+
+
+FITTED, HIDDEN = list(CONFIG["fitted"]), list(CONFIG["hidden"])  # m: the depths that the fits see, and those that they don't
+TOP = CONFIG["top"]  # m: from here we count how often the depth doubles
 
 
 def doublings(z):
@@ -25,11 +30,11 @@ def circle(t, ell):
 
 # name: map of (time in years since 2000, depth in m), where the search for its settings starts
 MAPS = {
-    "one": (lambda t, z, ell: (t * YEAR / ell, z / ell), (30,)),
-    "columns": (lambda t, z, a, b: (t / a, z / b), (0.2, 30)),
-    "log": (lambda t, z, a, b: (t / a, doublings(z) / b), (0.2, 1)),
-    "circle": (lambda t, z, a, b: (*circle(t, a), doublings(z) / b), (1, 1)),
-    "tilt": (lambda t, z, a, b, late: (*circle(t - late * doublings(z), a), doublings(z) / b), (1, 1, 0.1)),
+    "one": (lambda t, z, ell: (t * YEAR / ell, z / ell), CONFIG["maps_starts"]["one"]),
+    "columns": (lambda t, z, a, b: (t / a, z / b), CONFIG["maps_starts"]["columns"]),
+    "log": (lambda t, z, a, b: (t / a, doublings(z) / b), CONFIG["maps_starts"]["log"]),
+    "circle": (lambda t, z, a, b: (*circle(t, a), doublings(z) / b), CONFIG["maps_starts"]["circle"]),
+    "tilt": (lambda t, z, a, b, late: (*circle(t - late * doublings(z), a), doublings(z) / b), CONFIG["maps_starts"]["tilt"]),
 }
 
 

@@ -16,12 +16,14 @@ from pathlib import Path
 import numpy as np
 
 from geobench.core.download import download
+from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/pmelTaoDyT.csv?time,depth,T_20,QT_5020&array=%22TAO/TRITON%22&latitude=0.0&longitude={}.0"
-PLACES = 156, 165, 180, 190, 220, 235, 250, 265  # degrees east
-DEPTHS = np.arange(0, 301, 20.0)
+CONFIG = read_settings(__file__)
+PLACES = CONFIG["places"]  # degrees east
+DEPTHS = np.arange(*CONFIG["depths"])
 GOOD = {"1.0", "2.0"}  # NOAA's marks for a good reading
 
 

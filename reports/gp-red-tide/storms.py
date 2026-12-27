@@ -15,8 +15,13 @@ import scipy.optimize as so
 from jax.scipy.special import gammaln
 from model import HERE, elsewhere, score, top
 
+from geobench.tutorials.settings import read_settings
 
-BINS = (365, 73, 24, 12)  # one day, five days, half a month, a month
+
+CONFIG = read_settings(__file__)
+
+
+BINS = CONFIG["bins"]  # one day, five days, half a month, a month
 YEAR = 365.0
 
 

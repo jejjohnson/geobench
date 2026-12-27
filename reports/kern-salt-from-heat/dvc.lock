@@ -3,22 +3,87 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-ligurian-sea/data/station.npz
       hash: md5
       md5: d80792ffd1a331531ce8bc85d93a5737
       size: 13876
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: fit.py
       hash: md5
-      md5: 614a048afa79b3cfc1d2fe317421ffa7
-      size: 4249
+      md5: 2b112714019a5a911f539389cc6a02a6
+      size: 4316
     - path: output.py
       hash: md5
-      md5: 414e961f777b76f6a62e72cfd313f652
-      size: 3188
+      md5: c2f8a42d0ac78ea0c0eb58864579974c
+      size: 3165
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-salt-from-heat.yaml:
+        fit:
+          depths:
+          - 10
+          - 600
+          - 800
+          tiny: 1e-08
+        output:
+          every: 6
+          zero:
+          - 2
+          - 2
+          models_starts:
+            alone:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              size_T: 1
+              size_S: 1
+            one:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+            full:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+              a_2: 0.3
+            cruise:
+              ell: 1
+              noise_T: 0.15
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+              a_cT: 0.3
+              a_cS: 0.3
+            fine:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              size: 1
+              a_rho: 0.9
+              rest: 0.4
+              ell_rest: 1
     outs:
     - path: fits/output.json
       hash: md5
@@ -27,14 +92,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -69,16 +138,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-ligurian-sea/data/station.npz
       hash: md5
       md5: d80792ffd1a331531ce8bc85d93a5737
       size: 13876
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: draw.py
       hash: md5
       md5: b2c48ef7e999ac0712ddb52c41b394a7
@@ -93,8 +162,59 @@ stages:
       size: 9875
     - path: output.py
       hash: md5
-      md5: 414e961f777b76f6a62e72cfd313f652
-      size: 3188
+      md5: c2f8a42d0ac78ea0c0eb58864579974c
+      size: 3165
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-salt-from-heat.yaml:
+        output:
+          every: 6
+          zero:
+          - 2
+          - 2
+          models_starts:
+            alone:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              size_T: 1
+              size_S: 1
+            one:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+            full:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+              a_2: 0.3
+            cruise:
+              ell: 1
+              noise_T: 0.15
+              noise_S: 0.1
+              a_T: 1.0
+              a_S: 0.8
+              a_cT: 0.3
+              a_cS: 0.3
+            fine:
+              ell: 1
+              noise_T: 0.4
+              noise_S: 0.1
+              size: 1
+              a_rho: 0.9
+              rest: 0.4
+              ell_rest: 1
     outs:
     - path: html
       hash: md5

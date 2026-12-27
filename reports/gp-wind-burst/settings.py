@@ -16,11 +16,16 @@ from jax.scipy.linalg import solve_triangular
 from model import HERE, SEED, START, altimeters, ask_buoys, buoys, matern, scatterometer, squalls
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 NAMES = ["size", "reach_east", "reach_north", "hours", "mean", "squall_size", "squall_reach", "squall_hours"]
-FIRST = np.array([4.0, 900.0, 600.0, 30.0, 0.0, 1.2, 100.0, 1.0])
-SCALE = np.array([1.0, 1.0, 25.0])  # an hour counts like 25 km
-NOISE = 0.2  # m/s, of ASCAT itself
+FIRST = np.array(CONFIG["first"])
+SCALE = np.array(CONFIG["scale"])  # an hour counts like 25 km
+NOISE = CONFIG["noise"]  # m/s, of ASCAT itself
 
 
 def evidence(p, x, y, nugget):

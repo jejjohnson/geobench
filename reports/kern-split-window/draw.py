@@ -12,9 +12,14 @@ from datetime import UTC, datetime
 import numpy as np
 from model import HERE, NAMES, pixels
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -27,7 +32,7 @@ FIGURES = {
     "turn": "Who notices when the columns are turned",
     "days": "Each day from the other days",
 }
-EXAMPLES = 24  # pixels to choose from in the figure of the products
+EXAMPLES = CONFIG["examples"]  # pixels to choose from in the figure of the products
 
 
 if __name__ == "__main__":
@@ -43,7 +48,7 @@ if __name__ == "__main__":
     now = d["time"] == hour
     with np.load(HERE / "fits/guesses.npz") as g:
         over = {k: pack(np.clip(1000 * (g[k] - y), -32000, 32000)) for k in ("p1", "p2", "p3", "rbf", "path")}
-    pick = np.random.default_rng(2).permutation(len(y))[:EXAMPLES]
+    pick = np.random.default_rng(CONFIG["seed"]).permutation(len(y))[:EXAMPLES]
     data = dict(
         disk=dict(size=disk.shape[0], warm=pack(np.where(np.isfinite(disk), 100 * np.nan_to_num(disk), -32000)), row=row[shown].round(2).tolist(), column=column[shown].round(2).tolist(), sea=y[now].round(1).tolist(), seen=X[now, 0].round(1).tolist()),
         names=NAMES, x=[pack(1000 * v) for v in np.c_[X[:, :3], d["slant"] / 10].T], cold=pack(1000 * (y - X[:, 0])), day=pack(d["day"], np.int8), over=over, z=[pack(5000 * np.clip(v, -6, 6)) for v in Z[:, :2].T],

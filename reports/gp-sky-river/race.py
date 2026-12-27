@@ -13,16 +13,21 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import optax
-from model import HERE, SEED, Look, Summary, read_settings, read_week
+from model import HERE, SEED, Look, Summary, fitted_settings, read_week
 from patch import STEPS, cut, looks
 from pyrox_gp import ConjugateVI, DecoupledGuide, FullRankGuide, GaussianLikelihood, Matern, NaturalGuide, ProjectedInducingFeatures, SparseGPPrior, WhitenedGuide, svgp_elbo
 from scipy.linalg import solve_triangular
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
-BATCH, TURNS, EVERY = 512, 1000, 25
-RATES = dict(values=(0.03, 0.1, 0.3), whitened=(0.01, 0.03, 0.1), natural=(0.01, 0.03, 0.1))
-REPEATS = 15
+BATCH, TURNS, EVERY = CONFIG["batch"], CONFIG["turns"], CONFIG["every"]
+RATES = CONFIG["rates"]
+REPEATS = CONFIG["repeats"]
 
 
 def in_reach(x, s):
@@ -120,7 +125,7 @@ def step_times(x, y, s):
 
 
 if __name__ == "__main__":
-    s, week = read_settings(), read_week()
+    s, week = fitted_settings(), read_week()
     x_km, y = cut(week, week.vapour.mean())
     look = looks(STEPS[2])["average"]
     q = Summary(look, s)

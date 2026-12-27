@@ -19,19 +19,25 @@ from typing import NamedTuple
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 YEAR, EPOCH = 365.25, 1970.0
-SHARE = 10  # places in 5 km, whose readings of one pair share their error
+SHARE = CONFIG["share"]  # places in 5 km, whose readings of one pair share their error
 NEAR, FAR = (
-    30 / YEAR,
-    5.0,
+    CONFIG["near_days"] / YEAR,
+    CONFIG["far"],
 )  # a reading is dropped if it is more than FAR errors from the median within NEAR years
-SMALL = 3.0  # %, the size of the small detail in that rule
-JITTER = 1e-9  # times the prior variance, in each factor of K_ZZ
-HIDDEN = 45  # days, the length of a hidden window
-SPAN, LENGTH = (2013.2, 2025.45), 48.0  # years, km
-START = np.array([12.0, 40.0, 30.0, 0.25, 2.0, 1.2])  # %, km, km, years, %, —
+SMALL = CONFIG["small"]  # %, the size of the small detail in that rule
+JITTER = CONFIG["jitter"]  # times the prior variance, in each factor of K_ZZ
+HIDDEN = CONFIG["hidden"]  # days, the length of a hidden window
+SPAN, LENGTH = CONFIG["span"], CONFIG["length"]  # years, km
+START = np.array(CONFIG["start"])  # %, km, km, years, %, —
 
 
 class Readings(NamedTuple):
@@ -107,7 +113,7 @@ def in_window(start, end):
 
 def windows():
     """45 days a year, with a start between the middle of March and the middle of August."""
-    days = np.random.default_rng(3).uniform(74, 227, 11)
+    days = np.random.default_rng(CONFIG["seed_windows"]).uniform(74, 227, 11)
     return [
         (year + a / YEAR, year + (a + HIDDEN) / YEAR)
         for year, a in zip(range(2014, 2025), days, strict=True)
@@ -118,11 +124,11 @@ def one_in_ten(t, pair):
     """Hides a tenth of the pairs, anywhere in time."""
     pairs = np.unique(pair)
     return np.isin(
-        pair, np.random.default_rng(4).choice(pairs, len(pairs) // 10, replace=False)
+        pair, np.random.default_rng(CONFIG["seed_one_in_ten"]).choice(pairs, len(pairs) // 10, replace=False)
     )
 
 
-def one_of_each_group(data, seed=0):
+def one_of_each_group(data, seed=CONFIG["seed_one_of_each_group"]):
     """One reading of each group, so that their errors are independent. The settings are fitted to these."""
     order = np.random.default_rng(seed).permutation(len(data.y))
     _, first = np.unique(groups(data.pair, data.place)[order], return_index=True)
@@ -153,21 +159,17 @@ def noise(settings, data):
     return data.group * (settings[4] ** 2 + settings[5] ** 2 * data.var)
 
 
-def matern(r):
-    return (1 + np.sqrt(3) * r) * np.exp(-np.sqrt(3) * r)
-
-
 def k_x(settings, a, b):
     size, fade, reach = settings[:3]
     return (
         size**2
         * np.exp(-(a[:, None] + b[None]) / fade)
-        * matern(np.abs(a[:, None] - b[None]) / reach)
+        * matern(np.abs(a[:, None] - b[None]) / reach, 1.0)
     )
 
 
 def k_t(settings, a, b):
-    return matern(np.abs(a[:, None] - b[None]) / settings[3])
+    return matern(np.abs(a[:, None] - b[None]) / settings[3], 1.0)
 
 
 def prior_var(settings, x):

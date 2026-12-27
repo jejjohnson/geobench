@@ -15,10 +15,15 @@ from maps import WAYS, compare
 from model import END, HERE, PIECES, START, altimeters, ask_buoys, blocks, buoys, elsewhere, prior_of, recipe, scatterometer, settings, speed
 from scipy.special import logsumexp
 
+from geobench.tutorials.settings import read_settings
 
-PARTICLES, KEEP, LEAPS, MOVES, RUNS = 128, 0.7, 32, 6, 4
-PIECES_OF_TIME = [(0.0, 48.0), (96.0, 144.0), (192.0, 240.0)]
-HALF = 1200.0  # km to the west and east of 185° E
+
+CONFIG = read_settings(__file__)
+
+
+PARTICLES, KEEP, LEAPS, MOVES, RUNS = CONFIG["particles"], CONFIG["keep"], CONFIG["leaps"], CONFIG["moves"], CONFIG["runs"]
+PIECES_OF_TIME = list(CONFIG["pieces_of_time"])
+HALF = CONFIG["half"]  # km to the west and east of 185° E
 
 
 def anneal(prior, y, noise, seed):
@@ -71,7 +76,7 @@ def anneal(prior, y, noise, seed):
     return np.asarray(wind(z)), float(log_p - 0.5 * len(y) * np.log(2 * np.pi * noise**2)), rounds
 
 
-def carry(field, prior, where, draws, new, seed=0):
+def carry(field, prior, where, draws, new, seed=CONFIG["seed"]):
     """Draws of the smooth field at new places, given draws at the pieces: (M, draws, 2)."""
     x, new, rng = jnp.asarray(where.reshape(-1, 3)), jnp.asarray(new), np.random.default_rng(seed)
     cross, own = np.asarray(field.cov(x, new)), np.asarray(jax.vmap(lambda o: field.cov(o[None], o[None])[:, 0, 0])(new))

@@ -1,18 +1,20 @@
 """The sea temperature between the drifting buoys of one hour: an average of the neighbours, a line through them, or a solve. Distances are in km."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
+from geobench.tutorials.settings import read_settings
+from geobench.tutorials.globe import on_globe as to_points
+from geobench.tutorials.kernels import solve_ridge, squared_distances
 
 
 HERE = Path(__file__).parent
-sys.path.insert(1, str(HERE.parent / "kern-split-window"))
-from model import rms  # noqa: E402, F401
-from model import solve as weights  # noqa: E402
 
 
-RADIUS = 6371.0  # of the Earth
+CONFIG = read_settings(__file__)
+
+
+RADIUS = CONFIG["radius"]  # of the Earth
 
 
 def hours():
@@ -24,14 +26,13 @@ def hours():
 
 
 def on_globe(places):
-    lat, lon = np.radians(places).T
-    return RADIUS * np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]
+    """The point in space, from latitude and longitude."""
+    return to_points(*places.T, RADIUS)
 
 
 def squares(a, b):
     """Squared distances straight through the Earth, km²."""
-    A, B = on_globe(a), on_globe(b)
-    return np.maximum((A**2).sum(1)[:, None] + (B**2).sum(1) - 2 * A @ B.T, 0)
+    return squared_distances(on_globe(a), on_globe(b))
 
 
 def kernel(D, h, shape="bell"):
@@ -79,7 +80,7 @@ def local_line(old, y, new, h, shape="bell", small=0.01):
 def solve(old, y, new, h, c, shape="bell"):
     """Kernel ridge regression, as in tutorial 5.1."""
     m = y.mean()
-    return m + kernel(squares(new, old), h, shape) @ weights(kernel(squares(old, old), h, shape), y - m, c)
+    return m + kernel(squares(new, old), h, shape) @ solve_ridge(kernel(squares(old, old), h, shape), y - m, c)
 
 
 def nearest(old, y, new, *_):
@@ -87,7 +88,7 @@ def nearest(old, y, new, *_):
 
 
 def folds(n, many=5):
-    return np.random.default_rng(0).permutation(n) % many
+    return np.random.default_rng(CONFIG["seed"]).permutation(n) % many
 
 
 def left_out(hour, way, *setting):

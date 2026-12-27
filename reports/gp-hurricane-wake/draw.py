@@ -11,18 +11,24 @@ and `../gp-two-coasts/graph.js`.
 import base64
 import csv
 import json
-import re
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
+
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
 BORROWED = {INTRO / "start.js": ("cholesky",), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
-MIDDLE, EARTH = (24.0, -63.0), 6371.0
+MIDDLE = CONFIG["middle"]
 WAYS = ("mean", "running", "adam_0.003", "adam_0.01", "adam_0.03")
 METHODS = ("grouped", "alone", "exact", "line")
 FIGURES = {
@@ -45,10 +51,8 @@ def read(name):
 
 
 def flat(lat, lon):
-    """The map of `model.py`, which needs JAX: km east and north of `MIDDLE`, with true areas."""
-    lat, east, a = np.radians(lat), np.radians(np.asarray(lon) - MIDDLE[1]), np.radians(MIDDLE[0])
-    k = EARTH * np.sqrt(2 / (1 + np.sin(a) * np.sin(lat) + np.cos(a) * np.cos(lat) * np.cos(east)))
-    return np.stack([k * np.cos(lat) * np.sin(east), k * (np.cos(a) * np.sin(lat) - np.sin(a) * np.cos(lat) * np.cos(east))], -1)
+    """Degrees to km east and north of `MIDDLE`, on a flat map that keeps every area."""
+    return equal_area_map(lat, lon, MIDDLE)
 
 
 def packed(field, low, steps):
@@ -120,30 +124,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of three other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(
-        re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names
-    )
-    top = "// The figures of 'gp_svgp.md': written by geobench's reports/gp-hurricane-wake/draw.py.\n"
-    mine = (HERE / "wake.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "svgp.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]])
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_svgp.md", [HERE / "wake.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "svgp", module, FIGURES, INTRO / "start.css"))

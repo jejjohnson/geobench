@@ -14,8 +14,13 @@ import numpy as np
 import scipy.linalg as sl
 from model import HALF, HERE, JUNE, STEP, matern32, meant, periodic, rbf, read, score, sea
 
+from geobench.tutorials.settings import read_settings
 
-HARMONICS, NUMBERS = range(6), range(1, 7)
+
+CONFIG = read_settings(__file__)
+
+
+HARMONICS, NUMBERS = range(CONFIG["harmonics"]), range(*CONFIG["numbers"])
 
 
 def simpler(gap, theta, harmonics=8, numbers=6):

@@ -1,6 +1,6 @@
 """Make `data/`: the water vapour above the North Pacific, 17 to 21 December 2010, and the coast. A download, run once.
 
-    uv run --no-project --with netCDF4,numpy python reports/gp-sky-river/fetch_vapour.py
+    PYTHONPATH=src uv run --no-project --with netCDF4,numpy,pyyaml python reports/gp-sky-river/fetch_vapour.py
 
 Total precipitable water from the microwave sounder AMSU-A on five satellites: NOAA's climate data record of
 hydrological properties (doi 10.7289/V5V69GM6), public and without a login. A file is one orbit of 0.3 MB, and it starts
@@ -19,14 +19,19 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 FOLDER = "https://www.ncei.noaa.gov/data/hydrological-properties/access/2010/12/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
-SATELLITES = ("N15", "N16", "N18", "N19", "MOA")
-DAYS = range(350, 357)  # the day of the year in a file's name is the one in which its orbit starts
+SATELLITES = CONFIG["satellites"]
+DAYS = range(*CONFIG["days"])  # the day of the year in a file's name is the one in which its orbit starts
 START = (datetime(2010, 12, 17) - datetime(1998, 1, 1)).total_seconds()
-HALF_A_SCAN = 4 / 3600  # hours
-HOURS, SOUTH_NORTH, WEST_EAST = 120, (15, 50), (185, 245)
+HALF_A_SCAN = CONFIG["half_a_scan"]  # hours
+HOURS, SOUTH_NORTH, WEST_EAST = CONFIG["hours"], CONFIG["south_north"], CONFIG["west_east"]
 
 
 def fetch(url):

@@ -12,8 +12,13 @@ import json
 import numpy as np
 from model import HERE, HOLE, SEED, Kiss, Nystrom, Settings, add_orbits, centres, crowd, map_places, read_day, solve, total
 
+from geobench.tutorials.settings import read_settings
 
-FINE, DRAWS, CHUNK = 50.0, 400, 5000
+
+CONFIG = read_settings(__file__)
+
+
+FINE, DRAWS, CHUNK = CONFIG["fine"], CONFIG["draws"], CONFIG["chunk"]
 
 
 def priors(s):

@@ -1,40 +1,72 @@
 schema: '2.0'
 stages:
   settings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python settings.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/bottles.npz
       hash: md5
       md5: 663c2cf5e4b3a7c978d9cfed697e6124
       size: 11086
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: settings.py
       hash: md5
-      md5: 908702c4e51d6fcfb144e1d2f0372e23
-      size: 741
+      md5: 475e6d32349a3edd493a9b9d11cd62dc
+      size: 767
     - path: softmax.py
       hash: md5
-      md5: 929289f9280031c433ae95d27825c881
-      size: 4103
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 283bb32fce67aabbd0ca1e90a87be9c8
+      size: 4219
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
+        softmax:
+          kinds: 5
+          level: 9.0
     outs:
     - path: fits/settings.json
       hash: md5
       md5: a24906a9b8f1a1ebfdb19ce1ee9b9910
       size: 2486
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/bottles.npz
       hash: md5
       md5: 663c2cf5e4b3a7c978d9cfed697e6124
@@ -45,24 +77,56 @@ stages:
       size: 2486
     - path: hide.py
       hash: md5
-      md5: 0db2f042879c5c5c9c1d01e29afea69c
-      size: 4764
+      md5: c61253104d696cf84388c378f4575521
+      size: 4947
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: softmax.py
       hash: md5
-      md5: 929289f9280031c433ae95d27825c881
-      size: 4103
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: 283bb32fce67aabbd0ca1e90a87be9c8
+      size: 4219
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        hide:
+          folds: 10
+          piece: 40.0
+          reach:
+          - 50.0
+          - 20.0
+          - 40.0
+          week: 7
+          steps: 20
+          steps_softmax: 15
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
+        softmax:
+          kinds: 5
+          level: 9.0
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -73,8 +137,13 @@ stages:
       md5: a040f6b9ce8458301ab3759bd33d2ec0
       size: 163348
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python maps.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/bottles.npz
       hash: md5
       md5: 663c2cf5e4b3a7c978d9cfed697e6124
@@ -89,16 +158,45 @@ stages:
       size: 2486
     - path: maps.py
       hash: md5
-      md5: cca1af90dd4c55f09d5c3ae2a9696ee5
-      size: 7833
+      md5: e1746958be63aefef7a3069a887b4ef0
+      size: 7604
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        maps:
+          day: 13.0
+          keep: 4000
+          thin: 20
+          warm: 2000
+          step: 5.0
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
     outs:
     - path: fits/maps.json
       hash: md5
@@ -109,7 +207,8 @@ stages:
       md5: 2135f1789c0e26e3593e3e16038c25b0
       size: 1344920
   storms:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python storms.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python storms.py
     deps:
     - path: data/storms.npz
       hash: md5
@@ -117,40 +216,114 @@ stages:
       size: 1731
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: storms.py
       hash: md5
-      md5: 458607c4d50977a57a284fa2d082673f
-      size: 2943
+      md5: 4ab94a67334aba9a1514a645d82d3d05
+      size: 3030
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
+        storms:
+          bins:
+          - 365
+          - 73
+          - 24
+          - 12
     outs:
     - path: fits/storms.json
       hash: md5
       md5: 73fa150d5f8925c1bd6073eb2740b75f
       size: 39916
   casts:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python casts.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python casts.py
     deps:
     - path: casts.py
       hash: md5
-      md5: 47ea180a99d0520fd3866a1752e66876
-      size: 6597
+      md5: b4a314f90f0b061174ff7f4b0f3ce3a7
+      size: 6686
     - path: data/casts.npz
       hash: md5
       md5: 43b71496b67400e073e0bb322cc1c3c2
       size: 117965
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        casts:
+          seen:
+          - 5
+          - 50
+          - 100
+          - 150
+          - 200
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000.0
+          poor: 10.0
+          soft: 20.0
+          noise:
+            oxygen: 1.0
+            density: 0.005
+          steep: 0.01
+          rises: 1000000000.0
+          steps: 40
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
     outs:
     - path: fits/casts.json
       hash: md5
@@ -161,32 +334,72 @@ stages:
       md5: 6ed5c4aeae5978cf819513c8cae6b19a
       size: 438387
   salinity:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python salinity.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python salinity.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/bottles.npz
       hash: md5
       md5: 663c2cf5e4b3a7c978d9cfed697e6124
       size: 11086
     - path: hide.py
       hash: md5
-      md5: 0db2f042879c5c5c9c1d01e29afea69c
-      size: 4764
+      md5: c61253104d696cf84388c378f4575521
+      size: 4947
     - path: model.py
       hash: md5
-      md5: ab7d8711ad5a8cad2fa6e0c625339e9e
-      size: 11250
+      md5: 5a88ca527cd610b9716916dc02728201
+      size: 11398
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: salinity.py
       hash: md5
-      md5: 355669697ceb943a015101b3abc0c742
-      size: 4182
-    - path: work.py
-      hash: md5
-      md5: 99db3f7c9f441701dffded3d3e821b43
-      size: 777
+      md5: a1c8196033e8d8b629b6ed1cca85d3a4
+      size: 4261
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        hide:
+          folds: 10
+          piece: 40.0
+          reach:
+          - 50.0
+          - 20.0
+          - 40.0
+          week: 7
+          steps: 20
+          steps_softmax: 15
+        model:
+          seed: 0
+          litres: 0.003
+          fish: 100000.0
+          turn: 28.0
+          jitter: 0.0001
+          start:
+          - 8.0
+          - 4.0
+          - 40.0
+          - 15.0
+          - 10.0
+          - 0.0
+          fixed:
+            poisson:
+            - 5
+            seen:
+            - 5
+            fish:
+            - 5
+          start_negbin: 0.4
+        salinity:
+          odd:
+          - - 28
+            - 8.0
+          - - 28
+            - 13.2
     outs:
     - path: fits/salinity.json
       hash: md5
@@ -195,10 +408,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -229,8 +442,8 @@ stages:
       size: 19660
     - path: draw.py
       hash: md5
-      md5: 748bb1ccbf43191f8d919545ea3a52fc
-      size: 8401
+      md5: cf587d5357e58ede7f7e40ff96ac853d
+      size: 6862
     - path: fits/casts.json
       hash: md5
       md5: acad9041d72420c92a1e02ddf142f14c
@@ -267,6 +480,11 @@ stages:
       hash: md5
       md5: 050675c4421c28db86a51a797b41cf00
       size: 23852
+    params:
+      ../../configs/reports/gp-red-tide.yaml:
+        draw:
+          turn: 28.0
+          stations: 12
     outs:
     - path: html
       hash: md5

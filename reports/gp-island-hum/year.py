@@ -16,10 +16,15 @@ import numpy as np
 import scipy.optimize
 from model import HERE, MINUTES, WIDE, Hum, bound, one_core, read_hum, states, summary
 
+from geobench.tutorials.settings import read_settings
 
-A_DAY = 12  # states: one every two hours
-START = np.log([1.3, 0.6, 3.7, 5e-4])  # variance, memory (days), nu, quake
-BOUNDS = [(-2, 3), (-3, 3), (0, 3), (-10, -3)]
+
+CONFIG = read_settings(__file__)
+
+
+A_DAY = CONFIG["a_day"]  # states: one every two hours
+START = np.log(CONFIG["start"])  # variance, memory (days), nu, quake
+BOUNDS = list(CONFIG["bounds"])
 
 
 def fit(data, Z):

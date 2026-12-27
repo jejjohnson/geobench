@@ -3,12 +3,10 @@
 import json
 
 import numpy as np
-from basis import HERE, CENTRE, KERNELS, RATIO, SEEN, SPLIT, Patterns, Ridge, box_sines, cruises, fill, from_features, harmonics, legendre, profiles, projection, rbf_spectrum, year_weights
+from basis import HERE, CENTRE, RATIO, SEEN, SPLIT, Patterns, box_sines, cruises, fill, from_features, legendre, profiles, projection, rbf_spectrum, year_weights
 from scipy.optimize import minimize
-
-
-def rmse(v):
-    return float(np.sqrt(np.mean(np.asarray(v) ** 2)))
+from geobench.tutorials.runs import rms
+from geobench.tutorials.kernels import KERNELS, KernelRidge, yearly_waves
 
 
 def series():
@@ -16,7 +14,7 @@ def series():
     t, x, inside = np.linspace(0, 1, 101), np.linspace(-1, 1, 101), np.linspace(-0.5, 0.5, 51)
     worst = lambda k, exact, x: float(abs(k(x, x) - exact(x, x)).max())
     periodic, rbf = (lambda ell: lambda a, b: KERNELS["periodic"](a, b, ell)), (lambda a, b: KERNELS["rbf"](a, b, 0.2))
-    waves = {ell: [worst(from_features(lambda s, K=K: harmonics(s, K), year_weights(ell, K)), periodic(ell), t) for K in range(1, 13)] for ell in (0.5, 1, 2)}
+    waves = {ell: [worst(from_features(lambda s, K=K: yearly_waves(s, K), year_weights(ell, K)), periodic(ell), t) for K in range(1, 13)] for ell in (0.5, 1, 2)}
     sines = lambda M, half: from_features(lambda s: box_sines(s, M, half)[0], rbf_spectrum(box_sines(x, M, half)[1], 0.2))
     box = {name: [worst(sines(M, half), rbf, where) for M in (5, 10, 20, 40, 80)] for name, half, where in (("tight", 1.0, x), ("tight_middle", 1.0, inside), ("wide", 1.6, x))}
     full, diagonal = [], []
@@ -33,8 +31,8 @@ def list_lengths():
     x, out = year - CENTRE, {}
     for K in (2, 12):
         for word, q in (("equal", np.full(2 * K + 1, 1 / (K + 1))), ("periodic", year_weights(0.5, K))):
-            f = Ridge(from_features(lambda s, K=K: harmonics(s, K), q), x[mine], value[mine], RATIO)
-            out[f"{word}_{K}"] = rmse(f(x[~mine]) - value[~mine])
+            f = KernelRidge(from_features(lambda s, K=K: yearly_waves(s, K), q), x[mine], value[mine], RATIO)
+            out[f"{word}_{K}"] = rms(f(x[~mine]) - value[~mine])
     return out
 
 
@@ -45,14 +43,14 @@ def patterns():
     seen = np.flatnonzero(np.isin(z, SEEN))
     hidden = np.flatnonzero(~np.isin(z, SEEN))
     P = Patterns(old)
-    off = lambda guess, truth: rmse((guess - truth)[:, hidden])
+    off = lambda guess, truth: rms((guess - truth)[:, hidden])
     count = range(1, 8)
     later = [off(fill(*P.kernel(R), P.mean, seen, new), new) for R in count]
     # how many patterns? each fitted cruise from the patterns of the others
-    left = [rmse([fill(*Q.kernel(R), Q.mean, seen, old[[n]])[0, hidden] - old[n, hidden] for n in range(len(old)) for Q in [Patterns(np.delete(old, n, 0))]]) for R in count]
+    left = [rms([fill(*Q.kernel(R), Q.mean, seen, old[[n]])[0, hidden] - old[n, hidden] for n in range(len(old)) for Q in [Patterns(np.delete(old, n, 0))]]) for R in count]
     # a third thermometer at 20 m, and the same seven depths without it
     more, rest = np.sort(np.r_[seen, list(z).index(20)]), hidden[z[hidden] != 20]
-    third = {word: rmse((fill(*P.kernel(3), P.mean, where, new) - new)[:, rest]) for word, where in (("two", seen), ("three", more))}
+    third = {word: rms((fill(*P.kernel(3), P.mean, where, new) - new)[:, rest]) for word, where in (("two", seen), ("three", more))}
     # the rival of the last page: an RBF over doublings of the depth, alone and with an amplitude
     twice = np.log2(z / z[0])
     C = (old - P.mean).T @ (old - P.mean)

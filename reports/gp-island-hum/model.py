@@ -13,13 +13,18 @@ from jax.scipy.special import gammaln
 from pyrox.likelihoods import GaussianLikelihood, Likelihood
 from pyrox_ssm import InducingStatesPrior, MaternSDE
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).resolve().parent
-MINUTES = 1440  # readings a day
-WINTER = 60  # days, the piece that is short enough for every rival
-WIDE = 16.0  # an earthquake's reading can lie anywhere in this range of the logarithm
+MINUTES = CONFIG["minutes"]  # readings a day
+WINTER = CONFIG["winter"]  # days, the piece that is short enough for every rival
+WIDE = CONFIG["wide"]  # an earthquake's reading can lie anywhere in this range of the logarithm
 
 
 def one_core():

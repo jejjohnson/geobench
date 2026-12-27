@@ -14,15 +14,19 @@ import numpy as np
 import pandas as pd
 from scipy.linalg import cholesky_banded, cho_solve_banded
 from scipy.optimize import minimize
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).resolve().parent
-GOOD = 4  # the satellite's quality level, from 0 to 5
-NOISE_FLOOR_C = 0.02  # the accuracy PMEL gives for the buoy's better thermometers: https://pmel.noaa.gov/gtmba/node/18
-FIRST_GUESS = np.log([0.3, 30.0, 0.05, 0.45])
+GOOD = CONFIG["good"]  # the satellite's quality level, from 0 to 5
+NOISE_FLOOR_C = CONFIG["noise_floor_c"]  # the accuracy PMEL gives for the buoy's better thermometers: https://pmel.noaa.gov/gtmba/node/18
+FIRST_GUESS = np.log(CONFIG["first_guess"])
 NAMES = ["size_c", "memory_days", "noise_buoy_c", "noise_satellite_c"]
 PAGE = slice("2012-01-01", "2013-12-31")  # the two years of the page, with the long silence
-HALVES = {"early": slice("1998-01-01", "2010-12-31"), "late": slice("2011-01-01", "2023-12-31")}
+HALVES = {name: slice(*ends) for name, ends in CONFIG["halves"].items()}
 
 
 def readings():

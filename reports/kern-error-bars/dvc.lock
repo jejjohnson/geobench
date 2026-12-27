@@ -3,26 +3,57 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: ../kern-two-dials/ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
     - path: bars.py
       hash: md5
-      md5: 4ae1430d0acff5191b2663a7d81bb2c4
-      size: 2276
+      md5: 4475dc7ae72ccb863f27fbe030afb222
+      size: 2315
     - path: fit.py
       hash: md5
-      md5: 0b38d8fa41faf94f484a0586aabbecaf
-      size: 5299
+      md5: 81ff95c2478068965e0b770bafe67cec
+      size: 5613
+    params:
+      ../../configs/reports/kern-error-bars.yaml:
+        fit:
+          log2_lengths:
+          - -2
+          - 6
+          log10_ridges:
+          - -6
+          - 4
+          shown: 1000
+          far: 50
+          short: 2.0
+          bell: 8.0
+          both: 2.0
+          edges:
+          - 12
+          - 69
+          - 4
+          shares: 20
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: fits/bars.json
       hash: md5
@@ -31,14 +62,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -73,36 +112,45 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: ../kern-two-dials/ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
     - path: bars.js
       hash: md5
       md5: 6e27d087fcc044b4d59975325ff85bd1
       size: 9294
     - path: bars.py
       hash: md5
-      md5: 4ae1430d0acff5191b2663a7d81bb2c4
-      size: 2276
+      md5: 4475dc7ae72ccb863f27fbe030afb222
+      size: 2315
     - path: draw.py
       hash: md5
-      md5: 4ccfd00867e251a2839b87f61c6bcbc6
-      size: 1282
+      md5: a6cff376fcea8bea2bb11e39fe1a9a4a
+      size: 1396
     - path: fits/bars.json
       hash: md5
       md5: 9bf7fc8f78af9f9d522cfe7cfaf7ed37
       size: 25378
+    params:
+      ../../configs/reports/kern-error-bars.yaml:
+        draw:
+          few: 60
+          seed: 3
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: html
       hash: md5

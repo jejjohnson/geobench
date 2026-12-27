@@ -3,19 +3,27 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../kern-two-oceans/data/march.npz
       - ../kern-two-oceans/oceans.py
       - ../kern-world-map/data/december.npz
       - data/twenty.npz
       - fit.py
       - hidden.py
+    params:
+      - ../../configs/reports/kern-hidden-distance.yaml:
+          - fit
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - oceans
     outs:
       - fits/hidden.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -31,5 +39,8 @@ stages:
       - fits/hidden.json
       - hidden.js
       - hidden.py
+    params:
+      - ../../configs/reports/kern-two-oceans.yaml:
+          - oceans
     outs:
       - html
