@@ -104,10 +104,10 @@ def tree(A, z, new, fewest=10):
     return out
 
 
-def left_days(d, fit, turn=None):
-    """The guess for each day from the other days. The scale and the mean come from the other days too. `turn` rotates the scaled columns."""
+def left_days(d, fit, turn=None, days=None):
+    """The guess for each day from the other days. The scale and the mean come from the other days too. `turn` rotates the scaled columns, and `days` guesses only these days."""
     guess = np.empty(len(d["y"]))
-    for day in np.unique(d["day"]):
+    for day in np.unique(d["day"]) if days is None else days:
         old, new = d["day"] != day, d["day"] == day
         m, s, mean = d["X"][old].mean(0), d["X"][old].std(0), d["y"][old].mean()
         A, B = (d["X"][old] - m) / s, (d["X"][new] - m) / s

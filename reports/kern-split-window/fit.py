@@ -11,18 +11,18 @@ RIDGES = 1e-4, 1e-3, 0.01, 0.1, 1.0, 10.0, 100.0
 LENGTHS = 3.0, 5.0, 8.0
 WAVES = 5, 10, 20, 50, 100, 200, 500
 DRAWS = 5
+INNER = 3
 ANGLES = range(0, 91, 10)
 
 
-def chosen(d, guesses):
-    """For each day the setting with the smallest error on the other days."""
-    miss = {k: (g - d["y"]) ** 2 for k, g in guesses.items()}
+def chosen(d, fits):
+    """Each day from the others, with the setting that is best among the others: they guess each other in `INNER` groups of days. The day itself has no say."""
     out, names = np.empty(len(d["y"])), []
     for day in np.unique(d["day"]):
-        here = d["day"] == day
-        name = min(miss, key=lambda k: miss[k][~here].mean())
-        out[here] = guesses[name][here]
-        names.append(name)
+        old, new = d["day"] != day, d["day"] == day
+        others = {k: d[k][old] for k in ("X", "y")} | dict(day=np.unique(d["day"][old], return_inverse=True)[1] % INNER)
+        names.append(min(fits, key=lambda k: rms(left_days(others, fits[k]) - others["y"])))
+        out[new] = left_days(d, fits[names[-1]], days=[day])[new]
     return out, names
 
 
@@ -35,12 +35,13 @@ if __name__ == "__main__":
 
     guess, names = {}, {}
     for p in (1, 2, 3, 4):
-        guess[f"p{p}"], names[f"p{p}"] = chosen(d, {r: left_days(d, with_columns(r, lambda Z, p=p: columns(Z, p))) for r in RIDGES[2:]})
+        guess[f"p{p}"], names[f"p{p}"] = chosen(d, {r: with_columns(r, lambda Z, p=p: columns(Z, p)) for r in RIDGES[2:]})
     # somebody who knows how the way through the air grows with the slant
     known = d | dict(X=np.c_[d["X"][:, :3], 1 / np.cos(np.radians(d["slant"]))])
-    guess["path"], names["path"] = chosen(d, {r: left_days(known, with_columns(r, lambda Z: columns(Z, 1))) for r in RIDGES[2:]})
-    table = {(length, r): left_days(d, with_kernel(r, lambda a, b, length=length: rbf(a, b, length))) for length in LENGTHS for r in RIDGES[:4]}
-    guess["rbf"], names["rbf"] = chosen(d, table)
+    guess["path"], names["path"] = chosen(known, {r: with_columns(r, lambda Z: columns(Z, 1)) for r in RIDGES[2:]})
+    bells = {(length, r): with_kernel(r, lambda a, b, length=length: rbf(a, b, length)) for length in LENGTHS for r in RIDGES[:4]}
+    guess["rbf"], names["rbf"] = chosen(d, bells)
+    table = {k: left_days(d, fit) for k, fit in bells.items()}
     length, ridge = min(table, key=lambda k: rms(table[k] - y))
     said["rbf"] = dict(length=length, ridge=ridge, error=rms(table[length, ridge] - y), table={f"{a:g} {b:g}": rms(g - y) for (a, b), g in table.items()})
     guess["tree"], guess["agency"] = left_days(d, tree), d["agency"]

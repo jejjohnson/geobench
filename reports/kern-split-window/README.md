@@ -1,15 +1,15 @@
 # Two routes to bend a line
 
-The figures and numbers of tutorial 4.2 of kernellib's [kernel tutorials](https://jejjohnson.github.io/kernellib/kern-routes/): bend a linear method with new columns, or with another dot product. The sea temperature of 595 drifting buoys is guessed from three infrared channels of GOES-16 and the slant of its view: 3,568 clear pixels on twelve days of 2021. Each day is guessed from the other eleven.
+The figures and numbers of tutorial 4.2 of kernellib's [kernel tutorials](https://jejjohnson.github.io/kernellib/kern-routes/): bend a linear method with new columns, or with another dot product. The sea temperature of 595 drifting buoys is guessed from three infrared channels of GOES-16 and the slant of its view: 3,568 clear pixels on twelve days of 2021. Each day is guessed from the other eleven, which also choose the ridge and the length.
 
 | Method | Error, °C | Above 60° of slant (592 pixels), °C |
 |:--|--:|--:|
 | Not corrected | 6.23 | 7.05 |
 | A tree | 1.00 | 1.27 |
-| Straight line | 0.77 | 0.99 |
+| Straight line | 0.76 | 0.99 |
 | Straight line, with 1/cos of the slant | 0.68 | 0.80 |
-| Products of two, of three, of four | 0.68, 0.67, 0.70 | 0.76, 0.75, 0.90 |
-| RBF | 0.67 | 0.75 |
+| Products of two, of three, of four | 0.68, 0.67, 0.71 | 0.76, 0.74, 0.90 |
+| RBF | 0.67 | 0.76 |
 | The agency's own temperature | 0.58 | 0.67 |
 
 - **The two routes agree** to 1e-9 °C with products of three. 35 columns take 0.004 s, 3,568 rows take 1.9 s.
@@ -30,6 +30,6 @@ The figures and numbers of tutorial 4.2 of kernellib's [kernel tutorials](https:
 
 ```bash
 pixi run data-pull --recursive reports/kern-split-window
-pixi run dvc repro reports/kern-split-window/dvc.yaml      # the numbers (two minutes on four cores) and every figure
+pixi run dvc repro reports/kern-split-window/dvc.yaml      # the numbers (four minutes on four cores) and every figure
 cp reports/kern-split-window/html/routes.mjs ../kernellib/docs/kern/figures/
 ```
