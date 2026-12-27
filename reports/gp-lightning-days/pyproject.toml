@@ -1,0 +1,39 @@
+# The environment of every stage: `uv run python days.py` in this folder. A project and not a list of
+# requirements, because the libraries ask for different versions of one another and only a project
+# can overrule them.
+[project]
+name = "gp-lightning-days"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox @ git+https://github.com/jejjohnson/pyrox@8e8c7ce108ab32bed5155c680e72178cfc49bfdd#subdirectory=packages/pyrox",
+    "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@8e8c7ce108ab32bed5155c680e72178cfc49bfdd#subdirectory=packages/pyrox-gauss",
+    "pyrox-lgm @ git+https://github.com/jejjohnson/pyrox@8e8c7ce108ab32bed5155c680e72178cfc49bfdd#subdirectory=packages/pyrox-lgm",
+    "pyrox-ssm @ git+https://github.com/jejjohnson/pyrox@8e8c7ce108ab32bed5155c680e72178cfc49bfdd#subdirectory=packages/pyrox-ssm",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+    "argminax @ git+https://github.com/jejjohnson/argminax@ffa0f8a445523966bb7fb6e9fbe858c20be77f64",
+    "einx==0.4.3",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "jaxtyping==0.3.9",
+    "lineax==0.1.1",
+    "matfree==0.6.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optimistix==0.1.0",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+    "functax[jax] @ git+https://github.com/jejjohnson/functax@6e772eb69c4363dd3a6f40d99522fc118ff323fa",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib@6e8b840a01e9343eef574b4f6df101befb81730c",
+    "integrix @ git+https://github.com/jejjohnson/integrix@557bce0db530bb1dc1f201b21aa2c35183240735",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix@fd978d0b1c163fe0af0cac6cad4f3ae6cb8cbeda",
+]
