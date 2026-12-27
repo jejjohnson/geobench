@@ -56,6 +56,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-water-bottles/` | Tutorial 1.2 of the kernel series: 597 water bottles off California and one matrix, averaged to compare two years, solved for nitrate, decomposed into kinds of water, and differentiated |
 | `kern-ligurian-sea/` | Tutorial 2.1 of the kernel series: eight base kernels on ten years of temperature at one station off Nice, and the data and the four pictures of chapter 2 |
 | `kern-season-weather/` | Tutorial 2.2 of the kernel series: a season plus weather, a season that slowly changes, and weather that is stronger in summer, on the same station |
+| `kern-warm-layer/` | Tutorial 2.3 of the kernel series: temperature against time and depth at the same station, one RBF, and five maps in front of it: scales, doublings of the depth, a circle for the year, a tilt |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

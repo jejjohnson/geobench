@@ -1,0 +1,119 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../kern-ligurian-sea/data/station.npz
+      hash: md5
+      md5: d80792ffd1a331531ce8bc85d93a5737
+      size: 13876
+    - path: ../kern-ligurian-sea/fits/base.json
+      hash: md5
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: ../kern-season-weather/combine.py
+      hash: md5
+      md5: dc0cbafd4f4198ebc946b39672e5d948
+      size: 2692
+    - path: fit.py
+      hash: md5
+      md5: 995b3877ca989f6443c297173cfcbbad
+      size: 3686
+    - path: maps.py
+      hash: md5
+      md5: 312b77dc4e9c17ba114d6a08d3205ded
+      size: 2209
+    outs:
+    - path: fits/input.json
+      hash: md5
+      md5: 082319690c5e7b69c3cb7827fdcf7b5b
+      size: 4836
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: 49e3ffce5be09317076b550934b31e8f
+      size: 3404
+    - path: ../kern-ligurian-sea/data/station.npz
+      hash: md5
+      md5: d80792ffd1a331531ce8bc85d93a5737
+      size: 13876
+    - path: ../kern-ligurian-sea/fits/base.json
+      hash: md5
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: 1eadb13721b9da603a0f98c1fefa0701
+      size: 3595
+    - path: ../kern-season-weather/combine.py
+      hash: md5
+      md5: dc0cbafd4f4198ebc946b39672e5d948
+      size: 2692
+    - path: draw.py
+      hash: md5
+      md5: fb1d6fac4e017e388df7b9c1ecc3e33b
+      size: 1412
+    - path: fits/input.json
+      hash: md5
+      md5: 082319690c5e7b69c3cb7827fdcf7b5b
+      size: 4836
+    - path: input.js
+      hash: md5
+      md5: bd3bf42cc551d51da9cf7a58974407ab
+      size: 13963
+    - path: maps.py
+      hash: md5
+      md5: 312b77dc4e9c17ba114d6a08d3205ded
+      size: 2209
+    outs:
+    - path: html
+      hash: md5
+      md5: 20268f3676e9cfc0a51c1615010a32cd.dir
+      size: 316130
+      nfiles: 7
