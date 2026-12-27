@@ -8,7 +8,7 @@
 import json
 
 import numpy as np
-from model import readings, record, simulated
+from model import ELL, NOISE, RING, SIZE, readings, record, simulated
 from module import HERE, write
 
 
@@ -33,6 +33,7 @@ def figure_data():
     at = np.arange(0, 661, 12.0)
     moved = [readings(x, t, start) for start in range(37)]
     return dict(
+        set=dict(ELL=ELL, SIZE=SIZE, NOISE=NOISE, RING=RING),
         x=X.round(2).tolist(), y=y.tolist(), track=np.column_stack([lat, lon])[::20].round(3).tolist(), places=np.column_stack([lat, lon])[rows].round(3).tolist(),
         land=json.loads((HERE / "data/land.json").read_text()), at=at.tolist(), drawn=[simulated(X, y, at, n, 0).round(5).tolist() for n in (100, 1000, 10000, 100000, 400000)],
         moved=[np.column_stack(m).round(2).tolist() for m in moved], all=np.column_stack([x, t])[::MINUTES].round(2).tolist(),

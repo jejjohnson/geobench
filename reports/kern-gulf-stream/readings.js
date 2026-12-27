@@ -1,6 +1,6 @@
 // ---- the crossing: 19 readings, and the four ways to the same curve
 const X = DATA.x, Y = DATA.y, N = X.length, MEAN = Y.reduce((a, b) => a + b, 0) / N, Z = Y.map((v) => v - MEAN), END = X[N - 1];
-const ELL = 40, SIZE = 4, NOISE = 0.3, RING = 1200, WAVES = 40, GRID = range(0, 666, 3), KM = "km along the track", DEG = "temperature, °C";
+const { ELL, SIZE, NOISE, RING } = DATA.set, GRID = range(0, 666, 3), KM = "km along the track", DEG = "temperature, °C";
 const kernelWith = (ell) => (a, b) => SIZE ** 2 * Math.exp(-0.5 * ((a - b) / ell) ** 2), k0 = kernelWith(ELL);
 const weights = (noise = NOISE, k = k0, x = X, z = Z) => solveWith(cholesky(plusRidge(table(x, x, k), noise ** 2)), z);
 const curve = (alpha, xs = GRID, k = k0, x = X) => xs.map((p) => x.reduce((t, q, n) => t + alpha[n] * k(p, q), 0));
@@ -122,7 +122,7 @@ function prices(box, alt) {
     for (const [v, w] of [[0, "1"], [2, "100"], [4, "10⁴"], [6, "10⁶"]]) s += level(f, W, v, "rule", "") + text(f.L - 5, f.Y(v) + 4, w, "end");
     return [220, s + inside(f, W, 220, line(path(js.map((j) => f.X(Math.log10(RING / j))), js.map((j) => f.Y(Math.log10(price(j))))), "f1", 2.2))];
   });
-  key(box, [["f1", "the best curve at this noise"], ["muted", "at 0.3 °C (dashed)"], ["ink", "readings", "dot"]]);
+  key(box, [["f1", "the best curve at this noise"], ["muted", `at ${NOISE} °C (dashed)`], ["ink", "readings", "dot"]]);
   const out = quiet(box), go = () => { lam.put(); now = at19(10 ** lam.value); p.redraw(); q.redraw(); say(out, "The curve costs ", [num(now.cost, 1)], " and misses a reading by ", [`${small(Math.sqrt(now.bad))} °C`], now.bad < 1e-4 ? " on average. It goes through every dot." : now.cost < 4 ? " on average. It gives up the readings to stay cheap." : " on average."); };
   now = at19(NOISE); lam.input.oninput = go; go();
 }
@@ -142,7 +142,7 @@ function agree(box, alt) {
 }
 
 function test(box, alt) {
-  const tools = make("div", box, "tools"), start = slider(tools, "First reading at", 0, 36, 1, 0, (v) => `${v} km`), ell = slider(tools, "Lengthscale", 10, 120, 5, 40, (v) => `${v} km`); let now;
+  const tools = make("div", box, "tools"), start = slider(tools, "First reading at", 0, 36, 1, 0, (v) => `${v} km`), ell = slider(tools, "Lengthscale", 10, 120, 5, ELL, (v) => `${v} km`); let now;
   const solve = () => {
     const x = DATA.moved[start.value].map((p) => p[0]), y = DATA.moved[start.value].map((p) => p[1]), m = y.reduce((a, b) => a + b, 0) / y.length, k = kernelWith(ell.value), L = cholesky(plusRidge(table(x, x, k), NOISE ** 2)), a = solveWith(L, y.map((v) => v - m));
     const rows = DATA.all.map((p) => p).filter((p) => p[0] >= x[0] && p[0] <= x[x.length - 1]), xs = rows.map((r) => r[0]), f = curve(a, xs, k, x).map((v) => v + m), sd = xs.map((q) => { const c = forward(L, x.map((p) => k(p, q))); return Math.sqrt(Math.max(SIZE ** 2 - dotted(c, c), 0) + NOISE ** 2); });

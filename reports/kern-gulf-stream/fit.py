@@ -50,11 +50,10 @@ def test(x, t):
 
 def lengths(X, y, x, t):
     """The width of the similarity, judged by leaving out one reading at a time and by the minutes."""
-    out = []
+    out, every = [], np.arange(len(X))
     inside = x <= X[-1]
     for ell in (10, 15, 20, 25, 30, 40, 50, 60, 80, 120):
-        A = np.linalg.inv(kernel(X, X, ell) + NOISE**2 * np.eye(len(X)))
-        left = A @ (y - y.mean()) / np.diag(A)
+        left = np.array([y[n] - y[rest].mean() - similarity(X[rest], y[rest], X[[n]], ell)[0][0] for n in every for rest in [every != n]])
         out.append(dict(ell=ell, left_out=rmse(left), minutes=rmse(y.mean() + similarity(X, y, x[inside], ell)[0] - t[inside])))
     return out
 

@@ -9,8 +9,8 @@ stages:
       size: 23426
     - path: fit.py
       hash: md5
-      md5: 762c0c5213923c542808e8bb55359118
-      size: 3322
+      md5: 169acf5f52cdc978e94cbabc6a64de5a
+      size: 3367
     - path: model.py
       hash: md5
       md5: 91cfceeddf0d3b531b28981bf1bcc6ed
@@ -18,8 +18,8 @@ stages:
     outs:
     - path: fits/four.json
       hash: md5
-      md5: 336541196a8288716caceaa7159f4ef9
-      size: 12162
+      md5: e2be0c471cc62ff2152a661205985345
+      size: 12158
   draw:
     cmd: python draw.py
     deps:
@@ -69,12 +69,12 @@ stages:
       size: 11859
     - path: draw.py
       hash: md5
-      md5: d1ad85a2f64aae3999a68c86280e0556
-      size: 1779
+      md5: 655e8e6a895673c115cabb44a5a5b323
+      size: 1865
     - path: fits/four.json
       hash: md5
-      md5: 336541196a8288716caceaa7159f4ef9
-      size: 12162
+      md5: e2be0c471cc62ff2152a661205985345
+      size: 12158
     - path: kern.js
       hash: md5
       md5: e72a423706a3e1f3cd70c8a1f4f25fb6
@@ -89,11 +89,11 @@ stages:
       size: 3277
     - path: readings.js
       hash: md5
-      md5: 8b0ed42195f35bd23e4037e766c255ab
-      size: 19237
+      md5: 07f334f4e74365f58853271e4c0bb46f
+      size: 19224
     outs:
     - path: html
       hash: md5
-      md5: 7883dbc29415f0641ef67ce05d38b34b.dir
-      size: 537908
+      md5: 261adc901f474489dc9adb7da072b045.dir
+      size: 538252
       nfiles: 8
