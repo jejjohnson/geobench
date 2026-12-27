@@ -1,0 +1,31 @@
+# The figures of the page on differences and distances: `pixi run dvc repro reports/kern-cold-waves/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/line.npz
+      - fit.py
+      - waves.py
+    outs:
+      - fits/difference.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - data/line.npz
+      - difference.js
+      - draw.py
+      - fits/difference.json
+      - waves.py
+    outs:
+      - html
