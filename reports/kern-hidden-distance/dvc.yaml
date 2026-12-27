@@ -1,0 +1,35 @@
+# The figures of the page on the distance hidden in a kernel: `pixi run dvc repro reports/kern-hidden-distance/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-two-oceans/data/march.npz
+      - ../kern-two-oceans/oceans.py
+      - ../kern-world-map/data/december.npz
+      - data/twenty.npz
+      - fit.py
+      - hidden.py
+    outs:
+      - fits/hidden.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-two-oceans/data/march.npz
+      - ../kern-two-oceans/oceans.py
+      - draw.py
+      - fits/hidden.json
+      - hidden.js
+      - hidden.py
+    outs:
+      - html
