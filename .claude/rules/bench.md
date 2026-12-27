@@ -4,6 +4,7 @@ paths:
   - "dvc.yaml"
   - "dvc.lock"
   - "scripts/**"
+  - "reports/**"
   - "data/**"
   - "results/**"
   - "references/**"
@@ -21,6 +22,7 @@ paths:
 | `configs/scores/` | What a scenario's saved maps are scored with (`<scenario>.yaml`: the variants, the diagnostics, the predictions), the comparison of deciding rules (`deciding_rules_v1.yaml`), and what two mapping challenges published for their maps, with the tolerances ours have to meet (`mapping_challenges.yaml`) |
 | `configs/mapping/` | Maps from the passes of real altimeters: the satellites, the box, what scores them, and every number of each run; `task` says which passes a map may use (`geobench.core.task`), `starts` holds what a fit begins from, and `sweeps` the grids of settings to try, on an experiment with tuning `windows` only. `patches`, `classes`, `fade` and `fallback` are for a wide ocean ([Patched maps](../../docs/design/patched_maps.md)). `deep_current: [east, north]` [m/s] in the `flow`, `physics` or `nudging` of a run lets QG ride on a deep current; it is off without the key, and does not work with `land`. `squares` in a run maps it in overlapping squares, `kept_days` keeps the broad part and the maps that a run is `around`, in stretches of so many days, for the runs that share them, `group` is how many days share one solve (10 is 4 times faster than 1 with the same error; the scored runs up to December 2026 have 1), `cell_km` is the cells that an amplitude or a blend is read from in a `curved` run, `gain` in `score` says how `compare` redraws blocks of days for the range of a gain, and a file with `seas` names the experiments that `join_seas.py` joins |
 | `configs/costs/` | The cost batches: strategies of the knowledge base to time, the sizes for each (bracketing the sizes its clauses ask for), a small size to check the output at, the seed and the repeats; `packages_default.json` and `packages_libraries.json` are the locked packages each environment's batches run on, written by the `cost_packages` stage from `pixi.lock` |
+| `reports/`, `configs/reports/` | The tutorial reports, a folder and a `dvc.yaml` each, and the settings of their scripts: "Reports" below |
 | `references/geoknowledge/` | geoknowledge as a shallow git submodule, pinned; the bench reads `kb/` from it and installs its tool, `geokb` (the `geoknowledge` distribution), from it |
 | `references/geostack/` | geostack as a shallow git submodule, pinned; its own submodules give the commits of the GeoStack libraries the `geostack` environment installs |
 | `results/metrics/diagnostics/` | The diagnostics of saved maps, and what each deciding rule did: committed, beside `results/metrics/kb/` and not in it, since geoknowledge copies all of that folder |
@@ -51,6 +53,17 @@ The `add-scenario` skill is the step-by-step; `add-toy-test` is the one for a cl
 - A `run_costs` stage is reproduced alone, on a machine that does nothing else: `pixi run dvc repro run_costs`, never beside other stages.
 
 After a change: `pixi run dvc status`, `pixi run dvc dag`, and `pixi run dvc repro <stage>` for the stages you touched.
+
+## Reports
+
+[`reports/README.md`](../../reports/README.md) says how a report is laid out. In short:
+
+- Each script reads its section of `configs/reports/<report>.yaml` with `read_settings(__file__)`; a number that a run depends on is a key there, not a literal in Python.
+- A function that a second report needs goes into `src/geobench/tutorials/`, with a test. It imports NumPy, SciPy and PyYAML only.
+- A stage lists as `deps` the scripts and the `geobench` modules it imports, and as `params` the section of every script it runs or imports. `tutorials/settings.py` and `core/download.py` are left out: DVC follows the settings themselves, and a changed download shows in the data.
+- A stage in an environment of its own (`uvx`, `uv run`) starts with `env PYTHONPATH=../../src`, and its environment has `pyyaml`.
+
+`tests/tutorials/test_settings.py` checks the first and the third.
 
 ## Results
 

@@ -14,8 +14,10 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 | `src/geobench/worlds/` | The truth of a scenario (`referees/`) and what an instrument sees of it (`observers/`) |
 | `src/geobench/scores/` | What a saved forecast looked like (`fronts`) and which rule turns scores into a verdict (`rules`) |
 | `src/geobench/figures/` | Light figures: HTML pages that hold their own data (`interactive`), PNGs in 256 colours (`compact`), and the standard plots (`standard/`) |
+| `src/geobench/tutorials/` | What the tutorial reports share: their settings, the pages of their figures, and small numerics in NumPy |
 | `src/geobench/kb/` | The knowledge base's code: `knowledge.py` reads it, `runners/` puts its plans to a scenario and scores them, `backends/` runs the steps |
 | `configs/scenarios/`, `configs/costs/` | The scenarios and the cost batches, as plain YAML |
+| `reports/`, `configs/reports/` | The tutorial reports, a folder and a DVC pipeline each, and the settings of their scripts, a file per report ([`reports/README.md`](reports/README.md)) |
 | `references/geoknowledge/`, `references/geostack/` | The knowledge base and the GeoStack libraries' commits, as pinned shallow submodules |
 | `scripts/`, `dvc.yaml` | The entry points, and the pipeline that runs them: a stage per scenario and per batch |
 | `results/metrics/kb/` | The committed metrics, one JSON per scenario, which geoknowledge copies as its evidence |
@@ -38,7 +40,7 @@ Claude Code loads a rule file when it opens a matching file. With any other agen
 
 | Before you change… | Read | It holds |
 |---|---|---|
-| `configs/**`, `dvc.yaml`, `dvc.lock`, `scripts/**`, `data/**`, `results/**`, `references/**`, `docs/kb/**` | [`.claude/rules/bench.md`](.claude/rules/bench.md) | Where things are, Scenarios and batches, Stages, Results |
+| `configs/**`, `dvc.yaml`, `dvc.lock`, `scripts/**`, `reports/**`, `data/**`, `results/**`, `references/**`, `docs/kb/**` | [`.claude/rules/bench.md`](.claude/rules/bench.md) | Where things are, Scenarios and batches, Stages, Results |
 | `src/**`, `scripts/**` | [`.claude/rules/code.md`](.claude/rules/code.md) | Module map, The package, Reuse before you write, Python |
 | `tests/**` | [`.claude/rules/tests.md`](.claude/rules/tests.md) | Test tiers, Tests that assert on random draws, What enforces the rules |
 | `docs/**`, `notebooks/**`, `marimo_notebooks/**`, `myst.yml`, `references.bib`, `CITATION.cff`, `README.md` | [`.claude/rules/docs.md`](.claude/rules/docs.md) | Building the site, Notebooks, Prose and diagrams, Maths notation |
