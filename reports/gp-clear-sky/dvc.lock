@@ -1,0 +1,167 @@
+schema: '2.0'
+stages:
+  days:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python days.py
+    deps:
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: ac5993943e94f55352e03f94e233a8c5
+      size: 15719
+    - path: ../gp-smoke-day/work.py
+      hash: md5
+      md5: 77337a7c7e52af95b6e68632c77c6b59
+      size: 895
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: days.py
+      hash: md5
+      md5: 021df7623dc8e5ad0085b2c43622acbb
+      size: 4634
+    - path: model.py
+      hash: md5
+      md5: 7651e83217db1b09471cce4e9b38d016
+      size: 10092
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/days.json
+      hash: md5
+      md5: 10d9e0030be1fe7646fbe3939cdb4058
+      size: 251705
+  month:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python month.py
+    deps:
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: ac5993943e94f55352e03f94e233a8c5
+      size: 15719
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: model.py
+      hash: md5
+      md5: 7651e83217db1b09471cce4e9b38d016
+      size: 10092
+    - path: month.py
+      hash: md5
+      md5: d3eee8bd5205e4f8fd718776fc29e147
+      size: 13522
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: fits/month.npz
+      hash: md5
+      md5: bc6c6dcad6d77a285834e82fcb01f78f
+      size: 1556223
+  cost:
+    cmd: uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: ac5993943e94f55352e03f94e233a8c5
+      size: 15719
+    - path: cost.py
+      hash: md5
+      md5: 6f56af62701a8077a5c5e9c719895c80
+      size: 2333
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: model.py
+      hash: md5
+      md5: 7651e83217db1b09471cce4e9b38d016
+      size: 10092
+    - path: month.py
+      hash: md5
+      md5: d3eee8bd5205e4f8fd718776fc29e147
+      size: 13522
+    - path: needs.txt
+      hash: md5
+      md5: fe0481c1d392439d514a546c386ee013
+      size: 39
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: 1c4878f0d00e45fd94d71ce54f19a1c9
+      size: 1151
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../gp-four-forms/draw.py
+      hash: md5
+      md5: a5db5db600b215bf70647a842752ed34
+      size: 4501
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: ec5746e613ca9894bdf9f48447a073dc
+      size: 6614
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: draw.py
+      hash: md5
+      md5: 080c45cd16873399c05a8b280ff7ad52
+      size: 7152
+    - path: fits/days.json
+      hash: md5
+      md5: 10d9e0030be1fe7646fbe3939cdb4058
+      size: 251705
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: fits/month.npz
+      hash: md5
+      md5: bc6c6dcad6d77a285834e82fcb01f78f
+      size: 1556223
+    - path: vi.js
+      hash: md5
+      md5: 4e453a7b72abd12fdea4a22d29552dbe
+      size: 22946
+    outs:
+    - path: html
+      hash: md5
+      md5: 6c32a14edaac1ca0fd700637a207db55.dir
+      size: 1874507
+      nfiles: 10
