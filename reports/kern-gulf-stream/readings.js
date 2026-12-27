@@ -40,7 +40,7 @@ function similar(box, alt) {
   const p = plot(box, alt, (W) => {
     const f = sea(W, 230), v = here.value, x = f.X(v); let s = f.s + inside(f, W, 230, fill(area(GRID.map(f.X), GRID.map(() => f.Y(11)), GRID.map((q) => f.Y(11 + 6 * Math.exp(-0.5 * ((q - v) / ELL) ** 2)))), "f4", 0.2)) + line(shown(f, FIRST), "f4");
     X.forEach((q, n) => { const c = Math.exp(-0.5 * ((q - v) / ELL) ** 2); s += dot(f.X(q), f.Y(Y[n]), c > 0.01 ? "f4" : "muted", 3 + 5 * c); });
-    return [230, s + upright(x, f.T, 230 - f.B) + dot(x, f.Y(MEAN + curve(ALPHA, [v])[0]), "ink", 5)];
+    return [230, s + plumb(x, f.T, 230 - f.B) + dot(x, f.Y(MEAN + curve(ALPHA, [v])[0]), "ink", 5)];
   });
   make("b", box, "title", "What each reading adds at this place: similarity times weight");
   const q = plot(box, "One bar for each reading: its similarity to the place times its weight", (W) => {
@@ -88,7 +88,7 @@ function oceans(box, alt) {
   }
   button(g, "Draw 100 more", () => more(100)); button(g, "Draw 2,000 more", () => more(2000)); button(g, "Start again", () => { A.forEach((r) => r.fill(0)); B.forEach((r) => r.fill(0)); total = 0; last = []; cloud = []; more(100); });
   const [a, b] = halves(box, ["Made-up crossings, and the real readings", "Each made-up crossing as one dot"]); let guess = null;
-  const p = plot(a, alt, (W) => { const f = frame(W, 270, [-8, 675], [8, 33], { yticks: [12, 16, 20, 24, 28, 32], x: KM, y: DEG }), px = step.map(f.X); let s = ""; for (const v of last) s += line(path(px, [...v].map((q) => f.Y(MEAN + q))), "f3", 1, 'opacity="0.6"'); if (guess) s += line(path(px, guess.map((q) => f.Y(MEAN + q))), "f3", 2.6); return [270, f.s + inside(f, W, 270, s) + upright(f.X(far.value), f.T, 270 - f.B) + dots(f)]; });
+  const p = plot(a, alt, (W) => { const f = frame(W, 270, [-8, 675], [8, 33], { yticks: [12, 16, 20, 24, 28, 32], x: KM, y: DEG }), px = step.map(f.X); let s = ""; for (const v of last) s += line(path(px, [...v].map((q) => f.Y(MEAN + q))), "f3", 1, 'opacity="0.6"'); if (guess) s += line(path(px, guess.map((q) => f.Y(MEAN + q))), "f3", 2.6); return [270, f.s + inside(f, W, 270, s) + plumb(f.X(far.value), f.T, 270 - f.B) + dots(f)]; });
   const q = plot(b, "Scatter of the temperature at the place against the nearest reading, over the made-up crossings", (W) => {
     const f = frame(W, 270, [-13, 13], [-13, 13], { yticks: [-10, 0, 10], xticks: [[-10, "−10"], [0, "0"], [10, "10"]], x: "at the nearest reading, °C from the mean", y: "at the place" }), i = nearest(), j = Math.round(far.value / 12); let s = "";
     for (const [u, v] of cloud) s += `<circle cx="${f.X(u[i]).toFixed(1)}" cy="${f.Y(v[j]).toFixed(1)}" r="1.8" fill="var(--f3)" opacity="0.55"/>`;
@@ -152,7 +152,7 @@ function test(box, alt) {
   key(box, [["f1", "every minute of the ship"], ["f4", "predicted from the dots"], ["f4", "two standard deviations", "band"], ["ink", "readings", "dot"]]);
   make("b", box, "title", "The same test from 37 starting points");
   const kinds = [["rbf", "kernel"], ["lines", "straight lines"], ["nearest", "nearest reading"]];
-  const q = plot(box, "The error of the kernel, of straight lines and of the nearest reading, for 37 starting points", (W) => { const f = frame(W, 150, [0.4, 0.92], [0, 3], { yticks: [], xticks: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((v) => [v, num(v, 1)]), x: "typical error over every minute, °C", y: " ", left: 108, top: 8 }); let s = f.s; kinds.forEach(([k, w], i) => { const y = f.Y(2.5 - i), m = DATA.test.reduce((t, r) => t + r[k], 0) / 37; s += text(f.L - 8, y + 4, w, "end"); for (const r of DATA.test) s += `<circle cx="${f.X(r[k]).toFixed(1)}" cy="${y.toFixed(1)}" r="${r.start === start.value ? 5.5 : 3}" fill="var(--${r.start === start.value ? "ink" : "muted"})" opacity="${r.start === start.value ? 1 : 0.45}"/>`; s += upright(f.X(m), y - 12, y + 12, "f1", 'stroke-width="2.5"'); }); return [150, s]; });
+  const q = plot(box, "The error of the kernel, of straight lines and of the nearest reading, for 37 starting points", (W) => { const f = frame(W, 150, [0.4, 0.92], [0, 3], { yticks: [], xticks: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((v) => [v, num(v, 1)]), x: "typical error over every minute, °C", y: " ", left: 108, top: 8 }); let s = f.s; kinds.forEach(([k, w], i) => { const y = f.Y(2.5 - i), m = DATA.test.reduce((t, r) => t + r[k], 0) / 37; s += text(f.L - 8, y + 4, w, "end"); for (const r of DATA.test) s += `<circle cx="${f.X(r[k]).toFixed(1)}" cy="${y.toFixed(1)}" r="${r.start === start.value ? 5.5 : 3}" fill="var(--${r.start === start.value ? "ink" : "muted"})" opacity="${r.start === start.value ? 1 : 0.45}"/>`; s += plumb(f.X(m), y - 12, y + 12, "f1", 'stroke-width="2.5"'); }); return [150, s]; });
   key(box, [["muted", "one starting point", "dot"], ["ink", "the one above", "dot"], ["f1", "mean of the 37"]]);
   const out = quiet(box), go = () => { start.put(); ell.put(); now = solve(); p.redraw(); q.redraw(); say(out, `With ${ell.value} km the curve is off by `, [`${num(now.bad, 2)} °C`], " over the whole record, and ", [`${num(100 * now.held, 0)} %`], " of the record is inside the band."); };
   now = solve(); start.input.oninput = ell.input.oninput = go; go();

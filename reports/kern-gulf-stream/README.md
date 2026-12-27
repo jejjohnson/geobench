@@ -1,6 +1,6 @@
 # One kernel, read four ways
 
-The figures and numbers of tutorial 1.1 of kernellib's [kernel tutorials](https://jejjohnson.github.io/kernellib/kern-readings/): a ship crosses the Gulf Stream and sends its water temperature once an hour, and one curve through the 19 readings is computed with similarities, with features, with a covariance and with a penalty.
+The figures and numbers of tutorial 1.1 of kernellib's [kernel tutorials](https://jejjohnson.github.io/kernellib/kern-readings/): a ship crosses the Gulf Stream and sends its water temperature every 37 km (about every two hours), and one curve through the 19 readings is computed with similarities, with features, with a covariance and with a penalty.
 
 - **The same curve four times.** The largest difference along 667 km is 1e-14 °C between 19 similarities, 115 bumps, and 81 waves with a price. Learned from 100,000 simulated crossings it is about 0.01 °C.
 - **Sooner than rounding error:** 39 bumps are 0.02 °C away, 20 wavelengths 0.001 °C.

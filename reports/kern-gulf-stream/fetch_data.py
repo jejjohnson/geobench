@@ -25,7 +25,7 @@ SHIP = (
     "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/fsuNoaaShipWTEC.csv"
     "?time,latitude,longitude,seaTemperature&time%3E=2022-12-07T10:00:00Z&time%3C=2022-12-08T23:00:00Z"
 )
-LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
+LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
 WEST, EAST, SOUTH, NORTH = -77.0, -64.0, 34.0, 43.0
 
 

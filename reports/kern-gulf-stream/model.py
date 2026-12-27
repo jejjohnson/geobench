@@ -6,7 +6,7 @@ import numpy as np
 
 
 HERE = Path(__file__).parent
-EVERY = 37.04  # km between two readings: one hour at 20 knots
+EVERY = 37.04  # km between two readings: 20 nautical miles, about two hours of this ship
 ELL, SIZE, NOISE = 40.0, 4.0, 0.3  # km, °C, °C
 RING, WAVES = 1200.0, 40  # km around the ring of the penalty, and the waves on it
 EDGE = 6 * ELL  # km of bumps beyond both ends

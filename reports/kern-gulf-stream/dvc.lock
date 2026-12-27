@@ -13,8 +13,8 @@ stages:
       size: 3322
     - path: model.py
       hash: md5
-      md5: 655a6bc368d7f6671bde9d0026fbdd24
-      size: 3773
+      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
+      size: 3800
     outs:
     - path: fits/four.json
       hash: md5
@@ -23,6 +23,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
     - path: ../gp-four-forms/draw.py
       hash: md5
       md5: a5db5db600b215bf70647a842752ed34
@@ -47,6 +51,10 @@ stages:
       hash: md5
       md5: 050675c4421c28db86a51a797b41cf00
       size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
     - path: ../gp-two-coasts/graph.js
       hash: md5
       md5: 02a1006486a06a9db5c6073f260adeb9
@@ -69,23 +77,23 @@ stages:
       size: 12162
     - path: kern.js
       hash: md5
-      md5: 2b3f63a62020a02051ac8fee5cc305b8
-      size: 1764
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
     - path: model.py
       hash: md5
-      md5: 655a6bc368d7f6671bde9d0026fbdd24
-      size: 3773
+      md5: 91cfceeddf0d3b531b28981bf1bcc6ed
+      size: 3800
     - path: module.py
       hash: md5
-      md5: 439cd41edb9673082ae7663860a4cc08
-      size: 3152
+      md5: 632f5075e7ed591395caf9f856a638c1
+      size: 3277
     - path: readings.js
       hash: md5
-      md5: 415a94ad51341f3548abb5fdd776027f
-      size: 19243
+      md5: 8b0ed42195f35bd23e4037e766c255ab
+      size: 19237
     outs:
     - path: html
       hash: md5
-      md5: a24ffadcce4f1294ec1311fe258f49e9.dir
-      size: 537972
+      md5: 7883dbc29415f0641ef67ce05d38b34b.dir
+      size: 537908
       nfiles: 8

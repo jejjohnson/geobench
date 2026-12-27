@@ -11,12 +11,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+      - ../gp-every-unknown/unknowns.js
       - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-ozone-hole/ozone.js
       - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
       - ../gp-two-coasts/graph.js
       - data/brown.npz
       - data/land.json

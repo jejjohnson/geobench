@@ -17,6 +17,8 @@ HERE = Path(__file__).parent
 REPORTS = HERE.parent
 INTRO = REPORTS / "gp-four-forms"
 BORROWED = {
+    REPORTS / "gp-every-unknown/unknowns.js": ("dotted",),
+    REPORTS / "gp-three-approximations/approx.js": ("backward",),
     REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose", "rgb"),
     REPORTS / "gp-two-coasts/graph.js": ("mix", "onTheme", "scale"),
     REPORTS / "gp-ozone-hole/ozone.js": ("halves",),
