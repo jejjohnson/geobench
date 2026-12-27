@@ -44,12 +44,14 @@ if __name__ == "__main__":
         for rate in (1.0, 0.7):
             row[f"vi_{rate}"], row[f"rounds_{rate}"] = clock(lambda rate=rate: climb_sites(L, p[0], y, rate, tol=1e-6)[2], few), int(climb_sites(L, p[0], y, rate, tol=1e-6)[5])
         row |= dict(ep=clock(lambda: smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[2], few), ep_rounds=int(smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[5]), laplace=clock(lambda: smoke.top(L, q, data)[0], few), laplace_steps=int(smoke.top(L, q, data)[3]))
-        if n <= 1000:  # 100 steps of Adam on a mean and a factor, without the time to compile
-            start = time.perf_counter()
-            plain(L, p, y, True, 0.03, 1)
-            middle = time.perf_counter()
-            plain(L, p, y, True, 0.03, 101)
-            row["adam_100"] = time.perf_counter() - middle - (middle - start)
+        if n <= 1000:  # 100 steps of Adam on a mean and a factor: long minus short, since each call compiles again
+            taken = {k: [] for k in (1, 501)}
+            for _ in range(3):
+                for k, times in taken.items():
+                    start = time.perf_counter()
+                    plain(L, p, y, True, 0.03, k)
+                    times.append(time.perf_counter() - start)
+            row["adam_100"] = float(np.median(taken[501]) - np.median(taken[1])) / 5
         rows.append(row)
         print(row, flush=True)
     (HERE / "fits/cost.json").write_text(json.dumps(rows, indent=1))

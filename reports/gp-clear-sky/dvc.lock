@@ -73,8 +73,8 @@ stages:
       size: 15719
     - path: cost.py
       hash: md5
-      md5: 6f56af62701a8077a5c5e9c719895c80
-      size: 2333
+      md5: 8b989a161b5f4a3e0f4dec57a15f0cbf
+      size: 2478
     - path: data/sky.npz
       hash: md5
       md5: c23e16dcbf5e9ce7ff5b974da49af54d
@@ -98,7 +98,7 @@ stages:
     outs:
     - path: fits/cost.json
       hash: md5
-      md5: 1c4878f0d00e45fd94d71ce54f19a1c9
+      md5: b25f887471c9c8276570600b39756f26
       size: 1151
   draw:
     cmd: python draw.py
