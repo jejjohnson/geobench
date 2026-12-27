@@ -4,12 +4,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import cho_factor, cho_solve
 
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-split-window"))
-from model import rbf  # noqa: E402, F401
+from model import rbf, solve  # noqa: E402, F401
 
 
 NAMES = "at 11.2 µm", "11.2 less 12.3 µm", "11.2 less 8.4 µm", "3.9 less 11.2 µm", "log of the spread", "slant"
@@ -49,10 +48,6 @@ def labels(y):
 
 def line(A, B):
     return 100 * (1 + A @ B.T)
-
-
-def solve(K, Y, ridge):
-    return cho_solve(cho_factor(K + ridge * np.eye(len(K)), lower=True), Y)
 
 
 def hinge(K, Y, ridge, tries=50):

@@ -21,8 +21,8 @@ stages:
       size: 6416
     - path: sky.py
       hash: md5
-      md5: aebb9eb19f6aad9557be4598386525c4
-      size: 3710
+      md5: b57b31cf2c93c92c12fa0b94f15994f4
+      size: 3568
     outs:
     - path: fits/guesses.npz
       hash: md5
@@ -30,7 +30,7 @@ stages:
       size: 54559
     - path: fits/sky.json
       hash: md5
-      md5: b3a9d4e4a6019cd3d899fbb48d2d39c7
+      md5: 7d41aa229bdfdbcd0b2d2935dc058a5f
       size: 5693
   draw:
     cmd: python draw.py
@@ -97,7 +97,7 @@ stages:
       size: 54559
     - path: fits/sky.json
       hash: md5
-      md5: b3a9d4e4a6019cd3d899fbb48d2d39c7
+      md5: 7d41aa229bdfdbcd0b2d2935dc058a5f
       size: 5693
     - path: sky.js
       hash: md5
@@ -105,8 +105,8 @@ stages:
       size: 11701
     - path: sky.py
       hash: md5
-      md5: aebb9eb19f6aad9557be4598386525c4
-      size: 3710
+      md5: b57b31cf2c93c92c12fa0b94f15994f4
+      size: 3568
     outs:
     - path: html
       hash: md5
