@@ -25,4 +25,4 @@ if __name__ == "__main__":
     sea = sea.reshape(-1, len(longitude))
     (HERE / "data").mkdir(exist_ok=True)
     np.savez_compressed(HERE / "data/line.npz", longitude=longitude, sea=sea.astype("float32"))
-    print(sea.shape, longitude[[0, -1]], sea.min(), sea.max(), np.isfinite(sea).all())
+    print(sea.shape, sea.min(), sea.max(), np.isfinite(sea).all())
