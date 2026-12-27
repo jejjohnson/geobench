@@ -1,0 +1,37 @@
+# The figures of the page on maps of the input: `pixi run dvc repro reports/kern-warm-layer/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-ligurian-sea/data/station.npz
+      - ../kern-ligurian-sea/fits/base.json
+      - fit.py
+      - maps.py
+      - ../kern-season-weather/combine.py
+      - ../kern-ligurian-sea/model.py
+    outs:
+      - fits/input.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-ligurian-sea/data/station.npz
+      - ../kern-ligurian-sea/fits/base.json
+      - input.js
+      - draw.py
+      - fits/input.json
+      - ../kern-gulf-stream/kern.js
+      - maps.py
+      - ../kern-season-weather/combine.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-gulf-stream/module.py
+    outs:
+      - html
