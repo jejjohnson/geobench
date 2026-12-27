@@ -89,11 +89,11 @@ stages:
       size: 2256
     - path: verbs.js
       hash: md5
-      md5: 7a14492ef9bfceab121faec35649a648
-      size: 16992
+      md5: a82a2e0357c635b0342799d1eab72913
+      size: 16676
     outs:
     - path: html
       hash: md5
-      md5: 7a42f8bd3912007b1408c5a3ef805b5e.dir
-      size: 662280
+      md5: b91167da579cee8b543c77a73b03fb04.dir
+      size: 660068
       nfiles: 7

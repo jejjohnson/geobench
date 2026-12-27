@@ -13,12 +13,10 @@ const TS = { x: "salinity", y: "temperature, °C", xticks: [33, 33.5, 34].map((v
 const sheet = (W, H = 300) => frame(W, H, [32.65, 34.45], [4.5, 23.5], TS), sx = (i) => Sn[i] + 33;
 const std = (s, t) => [(t - DATA.mean[0]) / DATA.sd[0], (s - DATA.mean[1]) / DATA.sd[1]];
 const speck = (f, i, fill, r = 2.4, o = 1, more = "") => `<circle cx="${f.X(sx(i)).toFixed(1)}" cy="${f.Y(Tn[i]).toFixed(1)}" r="${r}" fill="${fill}" opacity="${o}" ${more}/>`;
-const css = ([r, g, b]) => `rgb(${r | 0},${g | 0},${b | 0})`;
-const ramp = (from, to) => { const a = rgb(from), b = rgb(to); return (t) => css(a.map((v, k) => v + clamp(t, 0, 1) * (b[k] - v))); };
+const ramp = (from, to) => { const a = rgb(from), b = rgb(to); return (t) => `rgb(${mix(a, b, t)})`; };
 const both = () => { const lo = ramp("rule", "f4"), hi = ramp("rule", "f1"); return (t) => (t < 0 ? lo(-t) : hi(t)); };
-const legend = (box, low, high, from, to, middle) => { const s = make("div", box, "key"), put = () => { s.replaceChildren(); make("span", s, "plain", low); const b = make("i", s); b.style.cssText = `display:inline-block;width:8rem;height:.7rem;margin:0 .5rem;vertical-align:middle;background:linear-gradient(90deg,var(--${from}),${middle ? `var(--${middle}),` : ""}var(--${to}))`; make("span", s, "plain", high); }; put(); };
+const legend = (box, low, high, from, to, middle) => { const s = make("div", box, "key"); make("span", s, "plain", low); const b = make("i", s); b.style.cssText = `display:inline-block;width:8rem;height:.7rem;margin:0 .5rem;vertical-align:middle;background:linear-gradient(90deg,var(--${from}),${middle ? `var(--${middle}),` : ""}var(--${to}))`; make("span", s, "plain", high); };
 const nearestTo = (f, rows, x, y, reach = 18) => { let q = reach, k = null; for (const i of rows) { const e = Math.hypot(f.X(sx(i)) - x, f.Y(Tn[i]) - y); if (e < q) { q = e; k = i; } } return k; };
-const watch = (p) => new MutationObserver(p.redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 // the value of a function of temperature and salinity in small tiles, only where the bottles of `rows` are near
 function tiles(f, W, H, value, colour, rows, dense = 0.02) {
   const n = 46, m = 38, near = density(rows); let s = "";
@@ -44,7 +42,7 @@ function bottles(box, alt) {
   choose(tools, [["a", "Autumn 2012"], ["b", "Autumn 2015"]], "a", (k) => { year = +(k === "b"); near = null; go(); })();
   hover(p.svg, (x, y) => { const k = nearestTo(p.f, rows(), x, y); if (k !== near) { near = k; go(); } }, () => { near = null; go(); });
   hover(map.svg, (x, y) => { let q = 20, k = null; for (const [c, d, n] of spots) { const e = Math.hypot(c - x, d - y); if (e < q) { q = e; k = n; } } const i = k === null ? null : rows().find((r) => STN[r] === k); if (i !== near) { near = i; go(); } }, () => { near = null; go(); });
-  watch(p);
+  onTheme(p.redraw);
 }
 
 function matrix(box, alt) {
@@ -59,7 +57,7 @@ function matrix(box, alt) {
   const pick = (e) => { const r = canvas.getBoundingClientRect(), v = Math.round(clamp((e.clientY - r.top) / r.height, 0, 1) * (M - 1)); if (v !== at0) { at0 = v; go(); } };
   canvas.addEventListener("pointermove", pick); canvas.addEventListener("pointerdown", pick);
   hover(p.svg, (x, y) => { const k = nearestTo(p.f, order, x, y, 30); if (k !== null && order[at0] !== k) { at0 = order.indexOf(k); go(); } }, () => {});
-  draw(); go(); new MutationObserver(() => { draw(); p.redraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  draw(); go(); onTheme(() => { draw(); p.redraw(); });
 }
 
 function average(box, alt) {
@@ -68,7 +66,7 @@ function average(box, alt) {
   const p = plot(a, alt, (W) => { const f = sheet(W, 300), c = show === "gap" ? both() : ramp("paper", "f4"), v = show === "gap" ? (x, y) => (d15(x, y) - d12(x, y)) / 0.09 : show === "a" ? (x, y) => d12(x, y) / 0.27 : (x, y) => d15(x, y) / 0.27; return [300, f.s + tiles(f, W, 300, v, c, every)]; });
   plot(b, "The distance between the two years is far to the right of all shuffled ones", (W) => { const bins = new Array(37).fill(0); for (const v of s.shuffled) bins[Math.min(36, Math.floor(v / 0.001))]++; const f = frame(W, 300, [0, 0.037], [0, 1.25 * Math.max(...bins)], { yticks: [], left: 10, xticks: [0, 0.01, 0.02, 0.03].map((v) => [v, num(v, 2)]), x: "squared distance between two groups of stations", y: "shuffles" }); let q = f.s; bins.forEach((n, i) => { if (n) q += `<rect x="${f.X(i * 0.001).toFixed(1)}" width="${(f.X(0.001) - f.X(0) - 1).toFixed(1)}" y="${f.Y(n).toFixed(1)}" height="${(f.Y(0) - f.Y(n)).toFixed(1)}" fill="var(--muted)"/>`; }); return [300, q + plumb(f.X(s.gap), f.T + 24, 300 - f.B, "f1", 'stroke-width="3"') + text(f.X(s.gap) + 6, f.T + 14, "2012 against 2015", "end") + plumb(f.X(s.halves), f.T + 24, 300 - f.B, "f4", 'stroke-width="3"') + text(f.X(s.halves) + 8, f.T + 34, "two halves of 2012", "start")]; });
   key(box, [["f1", "more of this water in 2015"], ["f4", "less (or, for one year, much of it)"]]); const out = quiet(box);
-  choose(tools, [["gap", "2015 minus 2012"], ["a", "2012"], ["b", "2015"]], "gap", (k) => { show = k; p.redraw(); say(out, k === "gap" ? "The difference of two averages. " : `The mean similarity to the bottles of ${k === "a" ? 2012 : 2015}. `, "Its squared size is ", [num(s.gap, 3)], `, and the largest of 5,000 shuffles has ${num(s.largest, 3)}.`); })(); watch(p);
+  choose(tools, [["gap", "2015 minus 2012"], ["a", "2012"], ["b", "2015"]], "gap", (k) => { show = k; p.redraw(); say(out, k === "gap" ? "The difference of two averages. " : `The mean similarity to the bottles of ${k === "a" ? 2012 : 2015}. `, "Its squared size is ", [num(s.gap, 3)], `, and the largest of 5,000 shuffles has ${num(s.largest, 3)}.`); })(); onTheme(p.redraw);
 }
 
 function solve(box, alt) {
@@ -79,7 +77,7 @@ function solve(box, alt) {
   legend(box, "no nitrate", "35 µmol/kg", "rule", "f3"); const out = quiet(box);
   const go = () => { p.redraw(); q.redraw(); const g = all(part), e = Math.sqrt(part.reduce((t, i, n) => t + (g[n] - No[i]) ** 2, 0) / part.length); near === null ? say(out, part === HIDDEN ? "Stations of 2012 that the matrix has not seen: " : "The same weights, three years later: ", "typical error ", [`${num(e, 2)} µmol/kg`], ` over ${count(part.length)} bottles.`) : say(out, `A bottle from ${num(Dp[part[near]], 0)} m with ${num(Tn[part[near]], 1)} °C: predicted `, [num(g[near], 1)], ", measured ", [`${num(No[part[near]], 1)} µmol/kg`], "."); };
   hover(q.svg, (x, y) => { let r = 16, k = null; const g = all(part); part.forEach((i, n) => { const e = Math.hypot(q.f.X(No[i]) - x, q.f.Y(g[n]) - y); if (e < r) { r = e; k = n; } }); if (k !== near) { near = k; go(); } }, () => { near = null; go(); });
-  choose(tools, [["a", "Hidden stations, 2012"], ["b", "All of 2015"]], "a", (k) => { part = k === "a" ? HIDDEN : LATER; near = null; go(); })(); watch(p);
+  choose(tools, [["a", "Hidden stations, 2012"], ["b", "All of 2015"]], "a", (k) => { part = k === "a" ? HIDDEN : LATER; near = null; go(); })(); onTheme(p.redraw);
 }
 
 function decompose(box, alt) {
@@ -89,18 +87,18 @@ function decompose(box, alt) {
   const q = plot(b, "The share of the eigenvalues falls from 35 percent; the solve keeps nearly all of the first twenty and nothing after about forty", (W) => { const f = frame(W, 310, [0, 61], [0, 1.02], { yticks: [0, 0.5, 1], digits: 1, xticks: [1, 20, 40, 60].map((v) => [v, v]), x: "component", y: "share" }); let s = f.s; DATA.share.forEach((v, j) => { s += `<rect x="${(f.X(j + 1) - W / 160).toFixed(1)}" width="${(W / 80).toFixed(1)}" y="${f.Y(v).toFixed(1)}" height="${(f.Y(0) - f.Y(v)).toFixed(1)}" fill="var(--${j + 1 === which.value ? "ink" : "f2"})"/>`; }); return [310, s + line(path(DATA.kept.map((_, j) => f.X(j + 1)), DATA.kept.map((v) => f.Y(v))), "f3", 2)]; });
   key(box, [["f2", "share of the matrix"], ["f3", "kept by the solve"], ["f1", "component above zero"], ["f4", "below zero"]]); const out = quiet(box);
   const go = () => { which.put(); p.redraw(); q.redraw(); const j = which.value - 1; say(out, `Component ${j + 1} holds `, [`${num(100 * DATA.share[j], 0)} %`], " of the matrix. Its correlation with nitrate, which it has never seen, is ", [num(DATA.corr[j], 2)], ". Without it the solve would explain ", [`${num(100 * DATA.adds[j], 1)} %`], " less of the nitrate."); };
-  which.input.oninput = go; go(); watch(p);
+  which.input.oninput = go; go(); onTheme(p.redraw);
 }
 
 function differentiate(box, alt) {
   const tools = make("div", box, "tools"); let k = 0, at0 = null, f0;
   const [a, b] = halves(box, ["How nitrate changes", "Both slopes, by temperature of the water"]);
   const p = plot(a, alt, (W) => { const f = (f0 = sheet(W, 310)), c = both(); return [310, f.s + tiles(f, W, 310, (x, y) => slope(x, y)[k] / 5, c, MINE) + (at0 ? `<circle cx="${f.X(at0[0]).toFixed(1)}" cy="${f.Y(at0[1]).toFixed(1)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>` : "")]; });
-  plot(b, "Bars of the mean slope in five bands of temperature. Below 15 degrees nitrate falls by 2 to 3 for one degree and rises by 1 to 2 for 0.1 of salinity. Above 15 degrees both are zero", (W) => { const f = frame(W, 310, [0, 5], [-3.6, 3.6], { yticks: [-3, -2, -1, 0, 1, 2, 3], xticks: DATA.bands.map((r, i) => [i + 0.5, W < 330 ? `${r.low}` : `${r.low} to ${r.high}`]), x: W < 330 ? "from, °C" : "temperature of the water, °C", y: "µmol/kg" }); let s = f.s; DATA.bands.forEach((r, i) => { [[r.warm, "f1", 0.14], [r.salt, "f2", 0.52]].forEach(([v, c, o]) => { const y0 = f.Y(0), y1 = f.Y(v), w = (f.X(1) - f.X(0)) * 0.34; s += `<rect x="${f.X(i + o).toFixed(1)}" width="${w.toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" fill="var(--${c})"/>`; }); }); return [310, s]; });
+  plot(b, "Bars of the mean slope in five bands of temperature. Below 15 degrees nitrate falls by 2 to 3 for one degree and rises by 1 to 2 for 0.1 of salinity. Above 15 degrees both are zero on average", (W) => { const f = frame(W, 310, [0, 5], [-3.6, 3.6], { yticks: [-3, -2, -1, 0, 1, 2, 3], xticks: DATA.bands.map((r, i) => [i + 0.5, W < 330 ? `${r.low}` : `${r.low} to ${r.high}`]), x: W < 330 ? "from, °C" : "temperature of the water, °C", y: "µmol/kg" }); let s = f.s; DATA.bands.forEach((r, i) => { [[r.warm, "f1", 0.14], [r.salt, "f2", 0.52]].forEach(([v, c, o]) => { const y0 = f.Y(0), y1 = f.Y(v), w = (f.X(1) - f.X(0)) * 0.34; s += `<rect x="${f.X(i + o).toFixed(1)}" width="${w.toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" fill="var(--${c})"/>`; }); }); return [310, s]; });
   legend(box, "−5 µmol/kg", "+5, on the left", "f4", "f1", "rule"); key(box, [["f1", "for 1 °C more (bars)"], ["f2", "for 0.1 more salinity (bars)"]]); const out = quiet(box);
   const go = () => { p.redraw(); if (!at0) return say(out, "Point at the picture on the left to read both slopes."); const g = slope(...std(...at0)); say(out, `Water with ${num(at0[1], 1)} °C and salinity ${num(at0[0], 2)}: one degree warmer means `, [`${num(g[0], 1)} µmol/kg`], ", and 0.1 more salinity ", [`${num(g[1], 1)}`], "."); };
   choose(tools, [["t", "with temperature"], ["s", "with salinity"]], "t", (v) => { k = +(v === "s"); go(); })();
-  hover(p.svg, (x, y) => { const s = f0.back(x), t = f0.up(y), ok = density(MINE)(...std(s, t)) >= 0.02; at0 = ok ? [s, t] : null; go(); }, () => { at0 = null; go(); }); watch(p);
+  hover(p.svg, (x, y) => { const s = f0.back(x), t = f0.up(y), ok = density(MINE)(...std(s, t)) >= 0.02; at0 = ok ? [s, t] : null; go(); }, () => { at0 = null; go(); }); onTheme(p.redraw);
 }
 
 const FIGURES = { bottles, matrix, average, solve, decompose, differentiate };
