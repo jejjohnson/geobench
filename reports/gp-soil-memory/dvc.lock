@@ -109,11 +109,11 @@ stages:
       size: 127247
     - path: memory.js
       hash: md5
-      md5: 15c05cd166710d6f00853e013afe535f
-      size: 9163
+      md5: 51a0e87d6421b29adbd4bd8d99a4387e
+      size: 9191
     outs:
     - path: html
       hash: md5
-      md5: c02dd572f54b577edf88962df431a779.dir
-      size: 488813
+      md5: ca9c3f3f134c3a34fd7d522ae5fbf486.dir
+      size: 489009
       nfiles: 7
