@@ -326,6 +326,8 @@ def method_of(
         "land": _land(settings, run) if shown else None,
         "curved": run.get("curved", False),
     }
+    if "packets" in run and ("waves" in run or "blend" in run):
+        raise ValueError("a run with packets takes no waves and no blend")
     if "packets" not in run:
         blend = None
         if "blend" in run:
@@ -1133,7 +1135,8 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
     first, options = dict(settings["starts"][start]), settings["fit"]
     if "fitted_in" in first:
         settings = {**settings, "box": first.pop("fitted_in")}
-    every = first.pop("every", options["every"])
+    # a start may say its own
+    every, max_steps = (first.pop(key, options[key]) for key in ("every", "max_steps"))
     windows = [
         passes_of(settings, first, tuple(days)).isel(points=slice(None, None, every))
         for days in options["windows"]
@@ -1142,7 +1145,7 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
     level = _amplitude(settings, first)
     shared = {
         "noise": first["noise"],
-        "max_steps": options["max_steps"],
+        "max_steps": max_steps,
         "amplitude": None if level is None else amplitude_map(level, plane),
     }
     if "packets" in first:
@@ -1170,6 +1173,7 @@ def fit(name: str, start: str, *, store: bool = False) -> None:
             drift=first.get("drift"),
             drift_spread=options["drift_spread"],
             waves=first.get("waves"),
+            wave_spread=options["spread"],
             **shared,
         )
         fitted = {**first, "scales": scales, "noise": noise}
@@ -1421,7 +1425,7 @@ def seams(name: str, run: str, *, whole: str | None = None) -> None:
         whole: Maps of the same days without patches, as ``<experiment>/<run>``.
 
     Raises:
-        ValueError: If the experiment has no patches.
+        ValueError: If the experiment has no patches, or `whole` is of another task.
     """
     from xrops.metrics import seam_scores
 
@@ -1434,7 +1438,15 @@ def seams(name: str, run: str, *, whole: str | None = None) -> None:
     level = scored_level(settings, _all_maps(settings, run, folder))
     others = None
     if whole is not None:
-        others = scored_level(experiment(whole.split("/")[0]), read_maps(MAPS / whole))
+        name_of_whole, run_of_whole = whole.split("/")
+        settings_of_whole = experiment(name_of_whole)
+        tasks = [
+            task_of_maps(settings, run, folder),
+            task_of_maps(settings_of_whole, run_of_whole, MAPS / whole),
+        ]
+        if tasks[0] != tasks[1]:
+            raise ValueError(f"{run} is a {tasks[0]} and {whole} a {tasks[1]}")
+        others = scored_level(settings_of_whole, read_maps(MAPS / whole))
     parts, sampled, beside, tracks = [], [], [], []
     for period, days in periods(settings).items():
         here = level.sel(time=slice(*days))
@@ -1572,15 +1584,17 @@ def table(name: str, *runs: str) -> None:
         scores = json.loads(path.read_text(encoding="utf-8"))
         rows[run] = {**scores, "git_commit": ", ".join(commits_of(folder))}
         gains = {
-            each.stem.removeprefix("gain_over_"): json.loads(each.read_text())["all"]
+            each.stem.removeprefix("gain_over_"): {
+                **found["all"],
+                "git_commit": found["git_commit"],
+            }
             for each in sorted(folder.glob("gain_over_*.json"))
+            for found in [json.loads(each.read_text())]
         }
         if gains:
             rows[run]["gain_over"] = gains
         if (folder / "seams.json").exists():
-            found = json.loads((folder / "seams.json").read_text())
-            found.pop("git_commit")
-            rows[run]["seams"] = found
+            rows[run]["seams"] = json.loads((folder / "seams.json").read_text())
     path = METRICS / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, indent=2) + "\n")

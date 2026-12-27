@@ -503,7 +503,7 @@ def test_a_patch_that_is_off_shows_at_its_seams(ocean, monkeypatch):
     monkeypatch.setattr(script, "METRICS", ocean.folder)
     script.table("lake", "oi")
     row = json.loads((ocean.folder / "lake.json").read_text())["oi"]
-    assert row["gain_over"] == {"sea_oi": told["all"]}
+    assert row["gain_over"] == {"sea_oi": {**told["all"], "git_commit": "made up"}}
     assert row["seams"]["whole"] == "sea/oi"
     with pytest.raises(ValueError, match="not mapped in patches"):
         settings = {k: v for k, v in settings.items() if k not in ("patches", "fade")}

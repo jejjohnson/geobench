@@ -76,7 +76,7 @@ runs:
     average: 5
     around: strong
     pad: 10
-    # both from `map_altimeters.py coast natl_2020 data/processed/natl_2020_mdt.nc data/processed/natl_2020_land.nc`
+    # both from `map_altimeters.py coast natl_2020_patches data/processed/natl_2020_mdt.nc data/processed/natl_2020_land.nc`
     land: data/processed/natl_2020_land.nc
     wide: {lon: [289.0, 313.0, 0.2], lat: [25.0, 45.0, 0.2], topography: data/processed/natl_2020_mdt.nc}
     scales:

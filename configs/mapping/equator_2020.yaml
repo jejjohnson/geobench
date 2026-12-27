@@ -39,7 +39,7 @@ fit:
   spread: 0.7
   drift_spread: 15.0
   packet_spread: 1.0
-  max_steps: 120
+  max_steps: 250
 
 runs:
   still:
@@ -92,5 +92,6 @@ starts:
   waves:
     <<: *still
     every: 8
+    max_steps: 120
     drift: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
     waves: {speed: 2.6, std: [0.03, 0.03, 0.02], length: [1000.0, 700.0, 700.0], lifetime: [30.0, 40.0, 40.0]}

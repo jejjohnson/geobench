@@ -2,6 +2,8 @@
 # https://github.com/jejjohnson/sesmax/issues/563: is a new covariance or model form kept?
 # The scales were fitted by the evidence on the passes of February and August 2020 of the
 # satellites that make the maps. CryoSat-2 judges, and no fit saw it. SARAL is not read.
+# The fits are those of the plan for the global maps, with one drift for all scales. They are
+# not made by `map_altimeters.py fit`, which gives each scale its own.
 
 record: tracks_2020/gyre_npac
 task: reanalysis

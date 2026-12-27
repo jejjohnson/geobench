@@ -360,6 +360,8 @@ def test_a_map_of_sizes_is_read_on_a_curved_plane():
     read = jax.vmap(amplitude_map(level, plane))(points)
     exact = 1.0 + 0.1 * (lat - 38) + 0.05 * (lon - 300)
     np.testing.assert_allclose(read, exact, atol=2e-3)
+    turned = jax.vmap(amplitude_map(level.transpose("lon", "lat"), plane))(points)
+    np.testing.assert_allclose(turned, read)
 
 
 def test_a_blend_is_each_covariance_in_its_own_water():
@@ -372,6 +374,15 @@ def test_a_blend_is_each_covariance_in_its_own_water():
         quiet={"scales": SCALES[1:]},
         strong={"scales": SCALES[:1], "drift": DRIFT[:1]},
     )
+    with pytest.raises(ValueError, match="give none beside it"):
+        OptimalInterpolation(
+            scales=SCALES,
+            blend=blend,
+            noise=0.03,
+            reach=2.0,
+            days=("2017-01-10",) * 2,
+            **GRID,
+        )
     assert float(blend.share().sel(lon=298.5, lat=38.0, method="nearest")) == 0.0
     plane = Plane(np.datetime64("2020-01-01"), 300.0, 38.0)
     west, east = np.array([0.0, 0.0, -150.0]), np.array([0.0, 0.0, 150.0])

@@ -105,14 +105,13 @@ def amplitude_map(field: xr.DataArray, plane: Plane) -> Partial:
         cell = (point[1:] - origin) / step
         return map_coordinates(values, list(cell), order=1, mode="nearest")
 
+    field = field.transpose("lat", "lon")
     if plane.curved:
         # evenly spaced cells of a plane of its own, 25 km apart
         field = _on_plane(field, plane)
         corners = np.column_stack([field["y"].values[:2], field["x"].values[:2]])
     else:
         corners = plane.places(field["lon"].values[:2], field["lat"].values[:2])
-    if not plane.curved:
-        field = field.transpose("lat", "lon")
     values = jnp.asarray(field.values, float)
     return Partial(
         read, values, jnp.asarray(corners[0]), jnp.asarray(corners[1] - corners[0])
@@ -323,7 +322,8 @@ class OptimalInterpolation(Operator):
             all, so a part is what the points say of it beside the rest. `None` is all.
         land: True on land, on `(lat, lon)`. Its cells have no value and take no time.
         waves: Long waves along the equator to add, as in `wave_covariance`.
-        blend: Two covariances that share the ocean, instead of `scales`.
+        blend: Two covariances that share the ocean, instead of `scales`. It goes with
+            no `scales`, `drift`, `amplitude` or `waves` beside it.
         curved: Whether distances are those of a `curved` plane, for a wide box.
     """
 
@@ -352,6 +352,9 @@ class OptimalInterpolation(Operator):
         self.amplitude = amplitude
         self.group, self.part, self.land = group, part, land
         self.waves, self.blend, self.curved = waves, blend, curved
+        beside = (drift, amplitude, waves)
+        if blend is not None and (scales or any(one is not None for one in beside)):
+            raise ValueError("a blend holds its scales and drifts: give none beside it")
 
     def plane(self) -> Plane:
         """The coordinates of the solve, around the middle of the grid."""
@@ -504,6 +507,7 @@ def fit_scales(
     drift_spread: float = 5.0,
     amplitude: Partial | None = None,
     waves: Mapping[str, Any] | None = None,
+    wave_spread: float = 0.7,
     max_steps: int,
 ) -> tuple[list[dict[str, float]], list[list[float]] | None, float, CovarianceFit]:
     """The scales, drifts and noise under which the passes of some windows are likely.
@@ -521,8 +525,8 @@ def fit_scales(
         drift: The drifts to start from [km/day]; `None` fits none.
         drift_spread: The standard deviation of the prior of a drift [km/day].
         amplitude: a(s), which is not fitted.
-        waves: Long waves along the equator to start from, as in `wave_covariance`. The
-            logarithm of each of their settings has a spread of 0.7.
+        waves: Long waves along the equator to start from, as in `wave_covariance`.
+        wave_spread: As `spread`, of each of their settings.
         max_steps: The most steps of the minimiser.
 
     Returns:
@@ -558,7 +562,7 @@ def fit_scales(
             total = total - 0.5 * jnp.sum((away["drift"] / drift_spread) ** 2)
         if waves is not None:
             each = jax.tree.leaves(away["log_waves"])
-            total = total - 0.5 * sum(jnp.sum((one / 0.7) ** 2) for one in each)
+            total = total - 0.5 * sum(jnp.sum((one / wave_spread) ** 2) for one in each)
         return total
 
     fit = fit_covariance(

@@ -41,7 +41,7 @@ fit:
   spread: 0.7
   drift_spread: 3.0
   packet_spread: 1.0
-  max_steps: 120
+  max_steps: 250
 
 runs:
   one:
