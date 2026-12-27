@@ -1,0 +1,33 @@
+# The figures of the page on kernels with many outputs: `pixi run dvc repro reports/kern-salt-from-heat/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../kern-ligurian-sea/data/station.npz
+      - fit.py
+      - output.py
+      - ../kern-ligurian-sea/model.py
+    outs:
+      - fits/output.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-ligurian-sea/data/station.npz
+      - output.js
+      - draw.py
+      - fits/output.json
+      - ../kern-gulf-stream/kern.js
+      - output.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-gulf-stream/module.py
+    outs:
+      - html

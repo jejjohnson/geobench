@@ -59,6 +59,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-warm-layer/` | Tutorial 2.3 of the kernel series: temperature against time and depth at the same station, one RBF, and five maps in front of it: scales, doublings of the depth, a circle for the year, a tilt |
 | `kern-three-patterns/` | Tutorial 2.4 of the kernel series: kernels made of features and weights: waves of a year, sines on a box, Legendre polynomials, and three patterns learned from 42 temperature profiles, which fill in a profile from two readings |
 | `kern-buoy-gaps/` | Tutorial 2.5 of the kernel series: kernels made by putting weight on frequencies: the spectrum of the hourly sea surface temperature at a buoy, a long tail with a peak at one day, and 36 hidden hours in 23 summer windows |
+| `kern-salt-from-heat/` | Tutorial 2.6 of the kernel series: one kernel for two outputs: the salinity of the deep water off Nice, known on one cruise in six, guessed from the temperature of all cruises |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report
