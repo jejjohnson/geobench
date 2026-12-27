@@ -68,7 +68,8 @@
         "chance": 0.99125,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 78025
+        "points": 78025,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   },
@@ -111,7 +112,8 @@
         "chance": 0.0075,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 78025
+        "points": 78025,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "still": {
         "rmse_before": 0.03378222022161502,
@@ -122,7 +124,8 @@
         "chance": 0.77775,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 78025
+        "points": 78025,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   }

@@ -68,7 +68,8 @@
         "chance": 0.80025,
         "chance_2": 0.0,
         "blocks": 28,
-        "points": 19456
+        "points": 19456,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   }

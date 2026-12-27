@@ -38,10 +38,12 @@
         "chance": 0.90175,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     },
     "seams": {
+      "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a",
       "neighbour_rms": 0.0020645750772795195,
       "excess": 0.10947685934161844,
       "rmse_strip": 0.05508137849164214,
@@ -90,10 +92,12 @@
         "chance": 0.0,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 81858
+        "points": 81858,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     },
     "seams": {
+      "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a",
       "neighbour_rms": 0.0014963842157311958,
       "excess": 0.11099589642079422,
       "rmse_strip": 0.05798686749390118,
@@ -142,10 +146,12 @@
         "chance": 1.0,
         "chance_2": 0.57925,
         "blocks": 29,
-        "points": 81858
+        "points": 81858,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     },
     "seams": {
+      "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a",
       "neighbour_rms": 0.002334083277255447,
       "excess": 0.09495996678005114,
       "rmse_strip": 0.053741577680741226,
@@ -194,7 +200,8 @@
         "chance": 1.0,
         "chance_2": 1.0,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "one": {
         "rmse_before": 0.053480790943777744,
@@ -205,7 +212,8 @@
         "chance": 1.0,
         "chance_2": 1.0,
         "blocks": 29,
-        "points": 81858
+        "points": 81858,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "strong": {
         "rmse_before": 0.05236279734883228,
@@ -216,10 +224,12 @@
         "chance": 1.0,
         "chance_2": 1.0,
         "blocks": 29,
-        "points": 81858
+        "points": 81858,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     },
     "seams": {
+      "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a",
       "neighbour_rms": 0.010168258733765189,
       "excess": 0.08087552764617834,
       "rmse_strip": 0.049253154883992935,
@@ -268,10 +278,12 @@
         "chance": 0.46925,
         "chance_2": 0.005,
         "blocks": 29,
-        "points": 81858
+        "points": 81858,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     },
     "seams": {
+      "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a",
       "neighbour_rms": 0.0063231529147977925,
       "excess": 0.10327869149389501,
       "rmse_strip": 0.055046864198909515,

@@ -68,7 +68,8 @@
         "chance": 0.47025,
         "chance_2": 0.0665,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   },
@@ -111,7 +112,20 @@
         "chance": 0.0,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
+      },
+      "natl_2020_patches_strong": {
+        "rmse_before": 0.05782779567270941,
+        "rmse_after": 0.05779533542261763,
+        "gain": 0.0005613260840080514,
+        "low": -0.006627963889092914,
+        "high": 0.007304226601084916,
+        "chance": 0.56625,
+        "chance_2": 0.0,
+        "blocks": 29,
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "one": {
         "rmse_before": 0.05969338410416239,
@@ -122,7 +136,8 @@
         "chance": 0.99875,
         "chance_2": 0.88375,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   },
@@ -165,7 +180,8 @@
         "chance": 0.0,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "natl_2020_patches_packets": {
         "rmse_before": 0.05933426721682747,
@@ -176,7 +192,8 @@
         "chance": 0.0,
         "chance_2": 0.0,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       },
       "one": {
         "rmse_before": 0.05969338410416239,
@@ -187,7 +204,8 @@
         "chance": 0.2915,
         "chance_2": 0.018,
         "blocks": 29,
-        "points": 39348
+        "points": 39348,
+        "git_commit": "1baea277783ac3a4f1ade9b36f88c884db527b7a"
       }
     }
   }
