@@ -1,0 +1,41 @@
+# The figures of the page on priors in three fast forms: `pixi run dvc repro reports/gp-soil-memory/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`), which chapter 13 shares.
+stages:
+  price:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python price.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/soil.npz
+      - model.py
+      - price.py
+    outs:
+      - fits/price.json
+  ways:
+    cmd: uv run --project ../gp-ships-and-drifters --locked python ways.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/soil.npz
+      - model.py
+      - ways.py
+    outs:
+      - fits/ways.json
+      - fits/ways.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../gp-four-forms/draw.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - data/soil.npz
+      - draw.py
+      - fits/price.json
+      - fits/ways.json
+      - fits/ways.npz
+      - memory.js
+    outs:
+      - html
