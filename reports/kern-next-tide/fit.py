@@ -166,7 +166,7 @@ def job(way, first, bumps, seed):
     else:
         if way == "bell":
             kind, bumps = "bell", 1
-            first_dials = np.log([1.0, 0.2, CONFIG["ridge"]])
+            first_dials = np.log([CONFIG["plain"]["weight"], CONFIG["plain"]["length"], CONFIG["ridge"]])  # fmt: skip
             bounds = [tuple(np.log(CONFIG[k])) for k in ("weights", "lengths", "ridges")]  # fmt: skip
         else:
             first_dials, bounds = start(y, bumps), limits(bumps)

@@ -27,6 +27,9 @@ fit:
   widths: [1.0e-4, 2.7]
   ridges: [6.0e-6, 20]
   lengths: [0.02, 60]  # days, of the plain RBF
+  plain:  # the RBF at the start
+    weight: 1.0  # m²
+    length: 0.2  # days
   steps: 200
   needle:  # the error along one frequency
     from: 1.75

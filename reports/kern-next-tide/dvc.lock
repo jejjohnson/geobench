@@ -14,8 +14,8 @@ stages:
       size: 12149
     - path: fit.py
       hash: md5
-      md5: a9e29e88e78bd9089c66a857b694a9ce
-      size: 9372
+      md5: bd27b39c2d14def649f9a0a6acbc0098
+      size: 9429
     - path: needs.txt
       hash: md5
       md5: 1fba0a3c5aae2f045de0ba27d59e08aa
@@ -69,6 +69,9 @@ stages:
           lengths:
           - 0.02
           - 60
+          plain:
+            weight: 1.0
+            length: 0.2
           steps: 200
           needle:
             from: 1.75
@@ -193,6 +196,9 @@ stages:
           lengths:
           - 0.02
           - 60
+          plain:
+            weight: 1.0
+            length: 0.2
           steps: 200
           needle:
             from: 1.75
