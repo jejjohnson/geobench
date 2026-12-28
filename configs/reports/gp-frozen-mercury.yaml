@@ -1,0 +1,35 @@
+# The settings of reports/gp-frozen-mercury, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  station: "24959099999"  # Yakutsk airport, Siberia
+  years: [1975, 2020]
+  reports: 4  # a day, at the least
+
+model:
+  winters: [1975, 2019]  # the years in which they start
+  days: 150  # from 1 November
+  limit: -38.83  # °C, where mercury freezes
+  forgotten: 0.1  # share of the days without an entry, for no reason
+  seed: 0
+  learn: 4  # every so many winters, the others are the test
+  start: {level: -33.0, bend: 12.0, winter: 3.0, size: 7.0, length: 4.0, noise: 1.0, lost: 0.2}  # °C, °C, °C, °C, days, °C, share
+  sweeps: 40
+  damp: 0.7
+  steps: 200
+  grid: {low: -75.0, high: 5.0, step: 0.05}  # °C, for the law of a hidden temperature
+
+forms:
+  days: 4096
+  gaps: 0.1
+  size: 6.0  # °C
+  length: 2.0  # days
+  noise: 1.0  # °C
+  tolerance: 1.0e-8
+  iterations: 5000  # of conjugate gradients, at the most
+  ends: 100  # days at each end that the comparison leaves out
+  repeats: 5
+  seconds: 0.2  # of timing, at the least
+  seed: 0
+
+winters:
+  shown: [1982, 1989, 2002, 2016]  # drawn day by day
