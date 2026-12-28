@@ -80,7 +80,7 @@ def lava(seed, clean):
     rest = np.random.default_rng(seed + 100).choice(
         np.setdiff1d(np.flatnonzero(~bad), np.r_[learn, held]), TEST, replace=False
     )
-    test = np.r_[np.flatnonzero(bad), rest]
+    test = np.r_[np.setdiff1d(np.flatnonzero(bad), np.r_[learn, held]), rest]
     scores, chosen = everything(
         x[learn], y[learn], x[test], y[test], (x[held], y[held])
     )

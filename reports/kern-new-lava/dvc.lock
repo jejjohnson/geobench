@@ -21,8 +21,8 @@ stages:
       size: 4051637
     - path: fit.py
       hash: md5
-      md5: 411c04573f25453c4f45a6abe3dfa3b7
-      size: 6907
+      md5: e4f16f59198562404c5458c6237032b6
+      size: 6941
     params:
       ../../configs/reports/kern-new-lava.yaml:
         change:
@@ -59,8 +59,8 @@ stages:
     outs:
     - path: fits/change.json
       hash: md5
-      md5: 4a8fe251ac023d71fa630a5cfec7e045
-      size: 2817467
+      md5: 680c07d0a6b77ae6d5cc4f5cb80a33bb
+      size: 2817479
   draw:
     cmd: python draw.py
     deps:
@@ -130,8 +130,8 @@ stages:
       size: 1858
     - path: fits/change.json
       hash: md5
-      md5: 4a8fe251ac023d71fa630a5cfec7e045
-      size: 2817467
+      md5: 680c07d0a6b77ae6d5cc4f5cb80a33bb
+      size: 2817479
     params:
       ../../configs/reports/kern-new-lava.yaml:
         change:
@@ -149,6 +149,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 0b2658f36024059090c66294bc6bc2b8.dir
-      size: 3106479
+      md5: 455deff2f05db9226b560e5e05d5ebbe.dir
+      size: 3106509
       nfiles: 5
