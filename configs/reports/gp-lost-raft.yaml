@@ -1,0 +1,43 @@
+# The settings of reports/gp-lost-raft, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  frame: [-60.0, 36.0, -32.0, 54.0]  # west, south, east, north, degrees
+  first: "2012-04-01"
+  days: 91  # April to June
+  months: ["2012-04", "2012-05", "2012-06"]
+  drifter: 7  # platform type of ICOADS
+  reports: 12  # a day, at the least
+  jump: 2.0  # degrees in one day, at the most
+  average: 2  # cells of the temperature map, to 0.1°
+
+model:
+  reach: {current: 300.0, water: 260.0}  # km, half the width of the piece of map
+  every: {current: 2, water: 2}  # one cell in so many, 0.25° and 0.2°
+
+settings:
+  days: [3, 10, 17, 24]  # in April
+  places: [[42.0, -50.0], [44.0, -44.0], [48.0, -44.0], [40.0, -56.0], [46.0, -38.0]]  # lat, lon
+  start: {current: [35.0, 80.0, 1.0], water: [3.0, 60.0, 0.2]}  # size, length km, noise
+  until: 30  # the buoys of April set the drift that the map misses
+  every: 3  # one buoy day in so many
+
+drift:
+  first: 31  # 2 May
+  every: 5  # days between two losses of a buoy
+  ahead: 7  # days
+  steps: 2  # a day
+  particles: 1000
+  cold: 10.0  # °C
+  seed: 0
+
+one:
+  buoy: "44721"
+  day: 71  # 11 June
+  half: 330.0  # km, of the map in the figure
+
+draw:
+  cells: 2  # of the temperature map in one cell of the overview
+  shown: 250  # particles
+  day: 71  # as in one
+  frame: [-60.0, 36.0, -32.0, 54.0]  # as in fetch_data
+  cold: 10.0  # as in drift
