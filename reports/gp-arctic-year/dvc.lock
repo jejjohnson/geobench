@@ -1,0 +1,188 @@
+schema: '2.0'
+stages:
+  sweep:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python sweep.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/days.npz
+      hash: md5
+      md5: 604ea2ddc40353005d0ab86004a4b743
+      size: 29953
+    - path: model.py
+      hash: md5
+      md5: c92dcbebfd12904a04730ac5d791b9cb
+      size: 6512
+    - path: sweep.py
+      hash: md5
+      md5: cc7ae03469bf9f31d532feb34f1f0f70
+      size: 2029
+    params:
+      ../../configs/reports/gp-arctic-year.yaml:
+        model:
+          climate:
+          - 1981
+          - 2005
+          start:
+            size_f: 8.0
+            length_f: 50.0
+            size_g: 1.0
+            length_g: 40.0
+            noise: 20.0
+          level: 10.0
+          jitter: 1e-06
+          steps: 300
+          window: 15
+          truth: 10
+        sweep:
+          years:
+          - 1
+          - 3
+          - 5
+          every:
+          - 1
+          - 3
+          - 8
+          - 16
+          usual: 8
+          spaced: 1
+          draws: 12
+          seed: 0
+    outs:
+    - path: fits/sweep.json
+      hash: md5
+      md5: 0a72bd9572def17aef6b496bc0a23875
+      size: 76486
+  one:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python one.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/days.npz
+      hash: md5
+      md5: 604ea2ddc40353005d0ab86004a4b743
+      size: 29953
+    - path: model.py
+      hash: md5
+      md5: c92dcbebfd12904a04730ac5d791b9cb
+      size: 6512
+    - path: one.py
+      hash: md5
+      md5: 1fae393bf8529ae1bbbd5a65e3cc4daf
+      size: 3262
+    params:
+      ../../configs/reports/gp-arctic-year.yaml:
+        model:
+          climate:
+          - 1981
+          - 2005
+          start:
+            size_f: 8.0
+            length_f: 50.0
+            size_g: 1.0
+            length_g: 40.0
+            noise: 20.0
+          level: 10.0
+          jitter: 1e-06
+          steps: 300
+          window: 15
+          truth: 10
+        one:
+          years:
+          - 1985
+          - 1990
+          - 1995
+          every: 8
+          alone: 1992
+          grid: 5
+          summer:
+          - 2020
+          - 7
+          - 28
+          winter:
+            months:
+            - 1
+            - 2
+            years:
+            - 2006
+            - 2020
+    outs:
+    - path: fits/one.json
+      hash: md5
+      md5: 999300871649aeab76cb12e784994688
+      size: 67226
+    - path: fits/one.npz
+      hash: md5
+      md5: 36c0ac61f3a3f76dcff14598949314a5
+      size: 22192
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw.py
+      hash: md5
+      md5: 4128f455de5af393963ea0a1ee6d8d04
+      size: 2681
+    - path: fits/one.json
+      hash: md5
+      md5: 999300871649aeab76cb12e784994688
+      size: 67226
+    - path: fits/one.npz
+      hash: md5
+      md5: 36c0ac61f3a3f76dcff14598949314a5
+      size: 22192
+    - path: fits/sweep.json
+      hash: md5
+      md5: 0a72bd9572def17aef6b496bc0a23875
+      size: 76486
+    - path: noise.js
+      hash: md5
+      md5: a59fa1c812e20b9514eaf31b642b81d3
+      size: 8083
+    outs:
+    - path: html
+      hash: md5
+      md5: b4a0984ad8fd95130735b0eb141bfb4a.dir
+      size: 616945
+      nfiles: 7
