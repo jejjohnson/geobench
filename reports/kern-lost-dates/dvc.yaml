@@ -3,6 +3,7 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/graphs.py
       - ../../src/geobench/tutorials/kernels.py
       - data/gulf.npz
       - fit.py
@@ -17,6 +18,7 @@ stages:
     cmd: python draw.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
       - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
       - ../gp-four-forms/start.css

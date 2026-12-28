@@ -3,6 +3,10 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/graphs.py
+      hash: md5
+      md5: 9fcabab2c2a152ecf50d7a4f12629c1a
+      size: 1657
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -13,12 +17,12 @@ stages:
       size: 1016362
     - path: fit.py
       hash: md5
-      md5: c5614a0a1424e7cfa5aa83ed2a6a5507
-      size: 6043
+      md5: 0358721267dd4a09453280c83d57c6f3
+      size: 6080
     - path: order.py
       hash: md5
-      md5: 742a177908eb2a32d7c681d9110a74ba
-      size: 2093
+      md5: d4c204bb0a48469e57233c79a1d3702f
+      size: 1507
     params:
       ../../configs/reports/kern-lost-dates.yaml:
         fit:
@@ -57,8 +61,8 @@ stages:
     outs:
     - path: fits/order.json
       hash: md5
-      md5: f041ac214b198b4f2031b45a21840804
-      size: 73269
+      md5: 0c351449c8fd55d3f5aa4b641336c9a6
+      size: 73268
   draw:
     cmd: python draw.py
     deps:
@@ -66,6 +70,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/graphs.py
+      hash: md5
+      md5: 9fcabab2c2a152ecf50d7a4f12629c1a
+      size: 1657
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -120,16 +128,16 @@ stages:
       size: 1771
     - path: fits/order.json
       hash: md5
-      md5: f041ac214b198b4f2031b45a21840804
-      size: 73269
+      md5: 0c351449c8fd55d3f5aa4b641336c9a6
+      size: 73268
     - path: order.js
       hash: md5
       md5: 11cf4232ea5bc1cc2ea5d413fbd4fda2
       size: 8314
     - path: order.py
       hash: md5
-      md5: 742a177908eb2a32d7c681d9110a74ba
-      size: 2093
+      md5: d4c204bb0a48469e57233c79a1d3702f
+      size: 1507
     params:
       ../../configs/reports/kern-lost-dates.yaml:
         draw:

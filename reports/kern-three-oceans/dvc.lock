@@ -3,14 +3,14 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/graphs.py
+      hash: md5
+      md5: 9fcabab2c2a152ecf50d7a4f12629c1a
+      size: 1657
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
       size: 9937
-    - path: ../kern-lost-dates/order.py
-      hash: md5
-      md5: 742a177908eb2a32d7c681d9110a74ba
-      size: 2093
     - path: data/profiles.npz
       hash: md5
       md5: 26184958f0dc1d95d7441e75bb2c1572
@@ -21,15 +21,9 @@ stages:
       size: 7025
     - path: groups.py
       hash: md5
-      md5: a8981b95729e8a59f386f85cd6887d01
-      size: 7390
+      md5: 866736bea1dee9dfdb3721c992c95048
+      size: 7312
     params:
-      ../../configs/reports/kern-lost-dates.yaml:
-        order:
-          eddies:
-          - '2019'
-          - '2020'
-          - '2022'
       ../../configs/reports/kern-three-oceans.yaml:
         fit:
           samples: 1200
@@ -110,8 +104,8 @@ stages:
     outs:
     - path: fits/groups.json
       hash: md5
-      md5: f5603cfa89c9114d2b13cb48280371a9
-      size: 159989
+      md5: e0e8abbc8833a2edd48b15a45da9edc8
+      size: 159984
   draw:
     cmd: python draw.py
     deps:
@@ -119,6 +113,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/graphs.py
+      hash: md5
+      md5: 9fcabab2c2a152ecf50d7a4f12629c1a
+      size: 1657
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -163,33 +161,23 @@ stages:
       hash: md5
       md5: f284984a4db7c2aa58f64f8fc9bc76af
       size: 1574
-    - path: ../kern-lost-dates/order.py
-      hash: md5
-      md5: 742a177908eb2a32d7c681d9110a74ba
-      size: 2093
     - path: draw.py
       hash: md5
       md5: 1076685db79ec740d656bebb67afb372
       size: 1426
     - path: fits/groups.json
       hash: md5
-      md5: f5603cfa89c9114d2b13cb48280371a9
-      size: 159989
+      md5: e0e8abbc8833a2edd48b15a45da9edc8
+      size: 159984
     - path: groups.js
       hash: md5
       md5: 1862e931306778a592960e24d961d174
       size: 7642
     - path: groups.py
       hash: md5
-      md5: a8981b95729e8a59f386f85cd6887d01
-      size: 7390
+      md5: 866736bea1dee9dfdb3721c992c95048
+      size: 7312
     params:
-      ../../configs/reports/kern-lost-dates.yaml:
-        order:
-          eddies:
-          - '2019'
-          - '2020'
-          - '2022'
       ../../configs/reports/kern-three-oceans.yaml:
         groups:
           north:

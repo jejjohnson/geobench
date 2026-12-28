@@ -3,8 +3,8 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/graphs.py
       - ../../src/geobench/tutorials/kernels.py
-      - ../kern-lost-dates/order.py
       - data/profiles.npz
       - fit.py
       - groups.py
@@ -12,14 +12,13 @@ stages:
       - ../../configs/reports/kern-three-oceans.yaml:
           - fit
           - groups
-      - ../../configs/reports/kern-lost-dates.yaml:
-          - order
     outs:
       - fits/groups.json
   draw:
     cmd: python draw.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
       - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
       - ../gp-four-forms/start.css
@@ -31,7 +30,6 @@ stages:
       - ../gp-two-coasts/graph.js
       - ../kern-gulf-stream/kern.js
       - ../kern-gulf-stream/module.py
-      - ../kern-lost-dates/order.py
       - groups.js
       - draw.py
       - fits/groups.json
@@ -39,7 +37,5 @@ stages:
     params:
       - ../../configs/reports/kern-three-oceans.yaml:
           - groups
-      - ../../configs/reports/kern-lost-dates.yaml:
-          - order
     outs:
       - html

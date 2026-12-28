@@ -1,19 +1,15 @@
 """Groups without labels: k-means written with a kernel matrix, and spectral clustering of a graph of neighbours."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from geobench.tutorials.graphs import distances, graph
 from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
-sys.path.insert(1, str(HERE.parent / "kern-lost-dates"))
-from order import distances, graph, pieces  # noqa: E402, F401
-
-
 CONFIG = read_settings(__file__)
 NORTH, SOUTH = CONFIG["north"], CONFIG["south"]  # ocean, latitudes and longitudes of each sea
 

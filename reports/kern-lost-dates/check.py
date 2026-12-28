@@ -1,8 +1,9 @@
 """The graph's coordinates against the textbook, and on points along a curve. `python check.py`"""
 
 import numpy as np
-from order import distances, eddy, eigenmap, graph, linear, pieces, ranks
+from order import eddy, eigenmap, linear, ranks
 
+from geobench.tutorials.graphs import distances, graph, pieces
 from geobench.tutorials.kernels import KernelComponents
 
 

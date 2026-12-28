@@ -1,7 +1,9 @@
 """k-means from a kernel matrix against k-means with real means, and groups whose answer is known. `python check.py`"""
 
 import numpy as np
-from groups import descend, distances, draw, graph, kernel_kmeans, leading, mixture, named, normal, one_by_one, pieces, right, seas, spectral, start, to_means, vote
+from groups import descend, distances, draw, graph, kernel_kmeans, leading, mixture, named, normal, one_by_one, right, seas, spectral, start, to_means, vote
+
+from geobench.tutorials.graphs import pieces
 
 
 if __name__ == "__main__":

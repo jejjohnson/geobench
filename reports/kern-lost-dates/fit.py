@@ -4,8 +4,9 @@ import json
 import time
 
 import numpy as np
-from order import EDDIES, HERE, distances, eddy, eigenmap, graph, linear, pieces, ranks
+from order import EDDIES, HERE, eddy, eigenmap, linear, ranks
 
+from geobench.tutorials.graphs import distances, graph, pieces
 from geobench.tutorials.kernels import KernelComponents, typical_distance
 from geobench.tutorials.settings import read_settings
 

@@ -5,7 +5,6 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import rankdata
 
-from geobench.tutorials.kernels import squared_distances
 from geobench.tutorials.settings import read_settings
 
 
@@ -21,23 +20,6 @@ def eddy(name):
         level, day = d[f"level_{name}"].reshape(len(d[f"day_{name}"]), -1), d[f"day_{name}"]
         good = (level > -32768).all(0)
         return day, level[:, good] / 10, good
-
-
-def distances(A, B):
-    return np.sqrt(squared_distances(A, B))
-
-
-def graph(D, k):
-    """1 where one of two maps is among the k nearest of the other, else 0."""
-    D = D + np.diag(np.full(len(D), np.inf))
-    W = np.zeros_like(D)
-    np.put_along_axis(W, np.argsort(D, 1, kind="stable")[:, :k], 1, 1)
-    return np.maximum(W, W.T)
-
-
-def pieces(W):
-    """How many parts the graph has that no edge connects: the number of eigenvalues that are zero."""
-    return int((np.linalg.eigvalsh(np.diag(W.sum(1)) - W) < 1e-9).sum())
 
 
 def eigenmap(W, many=2):

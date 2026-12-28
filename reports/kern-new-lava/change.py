@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import rankdata
 
 from geobench.tutorials.kernels import rbf, solve_ridge
 from geobench.tutorials.settings import read_settings
@@ -108,7 +109,7 @@ KERNEL = {
 
 def ranked(score, bad):
     """The chance that a bad pair gets a higher score than a good one (the area under the curve)."""
-    place, many = score.argsort().argsort(), bad.sum()
+    place, many = rankdata(score) - 1, bad.sum()
     return float((place[bad].mean() - (many - 1) / 2) / (len(score) - many))
 
 
