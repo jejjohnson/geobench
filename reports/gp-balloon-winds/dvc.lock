@@ -1,0 +1,284 @@
+schema: '2.0'
+stages:
+  fits:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python fits.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: balloons.py
+      hash: md5
+      md5: 39a3889e944af67e79d8bb11f4230861
+      size: 2766
+    - path: data/balloons.npz
+      hash: md5
+      md5: 3d322120283ead926694df459a7157ef
+      size: 683237
+    - path: fits.py
+      hash: md5
+      md5: deaec6259992c74fb5044791d650be84
+      size: 972
+    - path: model.py
+      hash: md5
+      md5: 1a1c495168a71b2078d1cf115e1b7dfe
+      size: 7048
+    params:
+      ../../configs/reports/gp-balloon-winds.yaml:
+        balloons:
+          box:
+            lat:
+            - 22.0
+            - 57.0
+            lon:
+            - -130.0
+            - -60.0
+          map:
+            middle:
+            - 40.0
+            - -97.0
+            parallels:
+            - 33.0
+            - 50.0
+          level: 500
+          seasons:
+          - - 0
+            - 90
+          - - 304
+            - 356
+          every: 3
+          least: 60
+        model:
+          wind: 30.0
+          height: 300.0
+          slope: 200.0
+          usual: 5500.0
+          start:
+            size: 12.0
+            noise: 3.0
+            height_size: 150.0
+            height_noise: 8.0
+            rest_length: 0.8
+            rest_size: 4.0
+            other_size: 2.0
+          lengths:
+          - 0.5
+          - 1.0
+          - 2.0
+          steps: 100
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 193a7f06231cc4871d866c0762865353
+      size: 1197
+  scores:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python scores.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: balloons.py
+      hash: md5
+      md5: 39a3889e944af67e79d8bb11f4230861
+      size: 2766
+    - path: data/balloons.npz
+      hash: md5
+      md5: 3d322120283ead926694df459a7157ef
+      size: 683237
+    - path: fits.py
+      hash: md5
+      md5: deaec6259992c74fb5044791d650be84
+      size: 972
+    - path: fits/settings.json
+      hash: md5
+      md5: 193a7f06231cc4871d866c0762865353
+      size: 1197
+    - path: model.py
+      hash: md5
+      md5: 1a1c495168a71b2078d1cf115e1b7dfe
+      size: 7048
+    - path: scores.py
+      hash: md5
+      md5: 38245254d014134ade21590af52b4c21
+      size: 3961
+    params:
+      ../../configs/reports/gp-balloon-winds.yaml:
+        balloons:
+          box:
+            lat:
+            - 22.0
+            - 57.0
+            lon:
+            - -130.0
+            - -60.0
+          map:
+            middle:
+            - 40.0
+            - -97.0
+            parallels:
+            - 33.0
+            - 50.0
+          level: 500
+          seasons:
+          - - 0
+            - 90
+          - - 304
+            - 356
+          every: 3
+          least: 60
+        model:
+          wind: 30.0
+          height: 300.0
+          slope: 200.0
+          usual: 5500.0
+          start:
+            size: 12.0
+            noise: 3.0
+            height_size: 150.0
+            height_noise: 8.0
+            rest_length: 0.8
+            rest_size: 4.0
+            other_size: 2.0
+          lengths:
+          - 0.5
+          - 1.0
+          - 2.0
+          steps: 100
+        scores:
+          folds: 5
+          counts:
+          - 10
+          - 20
+          - 40
+          seed: 0
+    outs:
+    - path: fits/scores.json
+      hash: md5
+      md5: 3c0c8c43a502d9ec38de46d022b61cb0
+      size: 5209
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: balloons.py
+      hash: md5
+      md5: 39a3889e944af67e79d8bb11f4230861
+      size: 2766
+    - path: data/balloons.npz
+      hash: md5
+      md5: 3d322120283ead926694df459a7157ef
+      size: 683237
+    - path: data/outlines.npz
+      hash: md5
+      md5: 6148597cd3176c4e4be9c9d6ac236ba2
+      size: 45916
+    - path: draw.py
+      hash: md5
+      md5: ec4ea4b91cd58a7c27713db616dd3b2e
+      size: 3807
+    - path: fits/scores.json
+      hash: md5
+      md5: 3c0c8c43a502d9ec38de46d022b61cb0
+      size: 5209
+    - path: fits/settings.json
+      hash: md5
+      md5: 193a7f06231cc4871d866c0762865353
+      size: 1197
+    - path: winds.js
+      hash: md5
+      md5: 305a35d94ab00b6b58550c18ddf1ba32
+      size: 13119
+    params:
+      ../../configs/reports/gp-balloon-winds.yaml:
+        balloons:
+          box:
+            lat:
+            - 22.0
+            - 57.0
+            lon:
+            - -130.0
+            - -60.0
+          map:
+            middle:
+            - 40.0
+            - -97.0
+            parallels:
+            - 33.0
+            - 50.0
+          level: 500
+          seasons:
+          - - 0
+            - 90
+          - - 304
+            - 356
+          every: 3
+          least: 60
+        draw:
+          storms:
+          - 15
+          - 27
+          - 75
+          - 349
+          seed: 1
+        model:
+          wind: 30.0
+          height: 300.0
+          slope: 200.0
+          usual: 5500.0
+          start:
+            size: 12.0
+            noise: 3.0
+            height_size: 150.0
+            height_noise: 8.0
+            rest_length: 0.8
+            rest_size: 4.0
+            other_size: 2.0
+          lengths:
+          - 0.5
+          - 1.0
+          - 2.0
+          steps: 100
+    outs:
+    - path: html
+      hash: md5
+      md5: 5b9f397d6ac5dfb556da9e92bd76fd06.dir
+      size: 280047
+      nfiles: 5
