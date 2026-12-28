@@ -18,6 +18,8 @@ project:
     - title: Apps
       children:
         - file: docs/apps/browser
+        - file: docs/apps/plots.md
+        - file: docs/apps/plots-static.md
     - title: Design
       children:
         - file: docs/design/structure
