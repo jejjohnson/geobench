@@ -15,6 +15,9 @@ project:
     '\op': '\mathrm{#1}'
   toc:
     - file: docs/index
+    - title: Apps
+      children:
+        - file: docs/apps/browser
     - title: Design
       children:
         - file: docs/design/structure
