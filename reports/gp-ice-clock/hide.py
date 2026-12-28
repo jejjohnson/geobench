@@ -14,26 +14,26 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-def hidden(N, length, seed):
-    """Pieces of `length` readings, at random places of a grid of such pieces, until a share of the readings is hidden."""
-    rng, pieces = np.random.default_rng([seed, length]), N // length
-    chosen = rng.permutation(pieces)[: max(1, round(CONFIG["share"] * pieces))]
-    return np.isin(np.arange(N) // length, chosen)
+def turns(N, length, first):
+    """For each reading the turn in which it is hidden: pieces of `length` readings are dealt out in a random order."""
+    pieces = N // length
+    return (np.random.default_rng([CONFIG["seed"], length, int(first)]).permutation(pieces) % CONFIG["turns"])[np.arange(N) // length]
 
 
 def job(first, kind):
-    """One window and one kernel, with every criterion, length and seed."""
+    """One window and one kernel, with every criterion, length and turn."""
     t, y = readings(first, first + CONFIG["windows"][2])
     rows = []
     for length in CONFIG["lengths"]:
-        for seed in CONFIG["seeds"]:
-            out = hidden(len(t), length, seed)
+        turn = turns(len(t), length, first)
+        for k in range(CONFIG["turns"]):
+            out = turn == k
             old, new, middle = t[~out], t[out], y[~out].mean()
             for criterion in CONFIG["criteria"]:
                 s, own = fit(criterion, kind, old, y[~out] - middle, CONFIG["piece"])
                 mean, var = predict(kind, s, old, y[~out] - middle, new)
                 off = y[out] - middle - mean
-                rows.append([length, seed, criterion, own, float(log_density(off, var).mean()), float((off**2).mean()), float((np.abs(off) < 1.6449 * np.sqrt(var)).mean()), np.exp(s).tolist()])
+                rows.append([length, k, criterion, own, float(log_density(off, var).mean()), float((off**2).mean()), float((np.abs(off) < 1.6449 * np.sqrt(var)).mean()), np.exp(s).tolist()])
     return dict(first=first, kind=kind, rows=rows)
 
 
@@ -41,20 +41,21 @@ def table(done):
     """For each length and criterion: the score of a hidden reading, the typical error and the share of 90 % ranges that hold.
 
     With red noise, and with the kernel that the criterion likes best in each window (`chosen`). `lead` is how much better
-    the evidence is than single readings left out, over all kernels, and its standard error between the windows.
+    the evidence is than single readings left out, for each kernel and for all, and its standard error between the windows.
     """
     rows = {(w["first"], w["kind"], *r[:3]): r[3:7] for w in done for r in w["rows"]}
     cases = sorted({(k[0], k[3]) for k in rows})
     out = []
     for length in CONFIG["lengths"]:
         for criterion in CONFIG["criteria"]:
-            get = lambda w, kind, seed: rows[w, kind, length, seed, criterion]  # noqa: B023
-            best = [max(CONFIG["kernels"], key=lambda k: get(w, k, seed)[0]) for w, seed in cases]
+            get = lambda w, kind, turn: rows[w, kind, length, turn, criterion]  # noqa: B023
+            best = [max(CONFIG["kernels"], key=lambda k: get(w, k, turn)[0]) for w, turn in cases]
             for name, kinds in {"rough": ["rough"] * len(cases), "chosen": best}.items():
-                nats, square, inside = np.mean([get(w, k, seed)[1:] for (w, seed), k in zip(cases, kinds, strict=True)], axis=0)
+                nats, square, inside = np.mean([get(w, k, turn)[1:] for (w, turn), k in zip(cases, kinds, strict=True)], axis=0)
                 out.append(dict(length=length, criterion=criterion, kernel=name, nats=nats, error=square**0.5, inside=inside))
-        gaps = [np.mean([rows[w, k, length, s, "evidence"][1] - rows[w, k, length, s, "one"][1] for k in CONFIG["kernels"] for s in CONFIG["seeds"]]) for w in sorted({w for w, _ in cases})]
-        out.append(dict(length=length, lead=np.mean(gaps), spread=np.std(gaps, ddof=1) / len(gaps) ** 0.5))
+        for kinds in (*([k] for k in CONFIG["kernels"]), CONFIG["kernels"]):
+            gaps = [np.mean([rows[w, k, length, s, "evidence"][1] - rows[w, k, length, s, "one"][1] for k in kinds for s in range(CONFIG["turns"])]) for w in sorted({w for w, _ in cases})]
+            out.append(dict(length=length, kernels=" ".join(kinds), lead=np.mean(gaps), spread=np.std(gaps, ddof=1) / len(gaps) ** 0.5))
     return out
 
 
@@ -73,4 +74,4 @@ if __name__ == "__main__":
     curve = by_length()
     summary = [{k: float(v) if isinstance(v, np.floating) else v for k, v in row.items()} for row in table(done)]
     print(*curve, *summary, sep="\n")
-    (HERE / "fits/hide.json").write_text(json.dumps(dict(columns=["length", "seed", "criterion", "own", "nats", "square", "inside", "settings"], windows=done, table=summary, curve=curve)))
+    (HERE / "fits/hide.json").write_text(json.dumps(dict(columns=["length", "turn", "criterion", "own", "nats", "square", "inside", "settings"], windows=done, table=summary, curve=curve)))

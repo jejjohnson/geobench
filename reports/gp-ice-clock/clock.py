@@ -14,6 +14,7 @@ from model import covariance, evidence, fit, left_out, log_density
 from scipy.optimize import minimize
 from scipy.special import logsumexp
 
+from geobench.tutorials.kernels import yearly_waves
 from geobench.tutorials.settings import read_settings
 
 
@@ -22,8 +23,8 @@ PERIODS = np.geomspace(*CONFIG["periods"])
 
 
 def wave(t, period):
-    angle = 2 * np.pi * np.asarray(t) / period
-    return np.stack([np.cos(angle), np.sin(angle)], 1)
+    """Its cosine and its sine."""
+    return yearly_waves(np.asarray(t) / period, pairs=1)[:, 1:]
 
 
 class Gains:
@@ -73,7 +74,7 @@ def refitted(period):
     y, H = jnp.asarray(y - y.mean()), jnp.asarray(CONFIG["width"] * wave(t, period))
     s, total = fit("evidence", "rough", t, y)
     loss = lambda s: -float(evidence(covariance("rough", jnp.asarray(s), jnp.asarray(t)) + H @ H.T, y))
-    return -minimize(loss, s, method="Nelder-Mead", options=dict(maxfev=60, xatol=0.01, fatol=0.01)).fun - total
+    return -minimize(loss, s, method="Nelder-Mead", options=CONFIG["again"]).fun - total
 
 
 if __name__ == "__main__":

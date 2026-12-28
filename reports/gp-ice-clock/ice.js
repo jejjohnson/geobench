@@ -28,7 +28,7 @@ function core(box, alt) {
 function piece(box, alt) {
   const live = DATA.live, at = T.map((t, i) => i).filter((i) => T[i] > live[0] && T[i] <= live[1] + 1e-9), t = at.map((i) => T[i]), y = at.map((i) => Y[i]), N = t.length, middle = sum(y) / N;
   let kind = "rough", out = null; const tools = make("div", box, "tools"), long = slider(tools, "Missing piece", 1, 60, 1, 1, (v) => `${v * 20} years`), where = slider(tools, "Where", 0, N - 1, 1, 91, (v) => `${num(t[v], 1)} thousand years ago`);
-  const cov = (r) => { const s = DATA.kernels[kind]; return s.size ** 2 * (kind === "rough" ? Math.exp(-Math.abs(r) / s.reach) : Math.exp(-0.5 * (r / s.reach) ** 2)) + 25; };
+  const cov = (r) => { const s = DATA.kernels[kind]; return s.size ** 2 * (kind === "rough" ? Math.exp(-Math.abs(r) / s.reach) : Math.exp(-0.5 * (r / s.reach) ** 2)) + DATA.middle ** 2; };
   const solve = () => {
     const a = clamp(where.value - Math.floor(long.value / 2), 0, N - long.value), gone = (i) => i >= a && i < a + long.value, rest = range(0, N - 1, 1).filter((i) => !gone(i)), noise = DATA.kernels[kind].noise ** 2;
     const L = cholesky(rest.map((i, m) => rest.map((j, n) => (n > m ? 0 : cov(t[i] - t[j]) + (i === j ? noise : 0))))), z = forward(L, rest.map((i) => y[i] - middle));

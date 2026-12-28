@@ -8,11 +8,12 @@ Matérn-3/2). All have an unknown mean with a wide prior, and noise. The three c
 - `piece`: the readings are cut into pieces, and it is the sum of log p(y_n | everything outside of its piece).
 """
 
+import gaussx_infer as gi
 import jax
 import jax.numpy as jnp
 import kernellib as kl
+import lineax as lx
 import numpy as np
-from jax.scipy.linalg import solve_triangular
 from jax.scipy.stats import norm
 from scipy.optimize import minimize
 
@@ -41,8 +42,7 @@ def covariance(kind, s, t):
 
 
 def evidence(A, y):
-    L = jnp.linalg.cholesky(A)
-    return norm.logpdf(solve_triangular(L, y, lower=True)).sum() - jnp.log(jnp.diag(L)).sum()
+    return gi.gaussian_log_prob(jnp.zeros(len(y)), lx.MatrixLinearOperator(A, lx.positive_semidefinite_tag), y)
 
 
 def left_out(A, y, length=1):

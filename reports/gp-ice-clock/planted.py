@@ -23,11 +23,12 @@ if __name__ == "__main__":
     rng, L, H = np.random.default_rng(CONFIG["seed"]), np.linalg.cholesky(A), wave(t, CLOCK["claimed"])
     noise = L @ rng.normal(size=(len(t), CONFIG["records"]))
     phase = rng.uniform(0, 2 * np.pi, CONFIG["records"])
+    tried = PERIODS[:: CONFIG["every"]]
     out = dict(heights=CONFIG["heights"], evidence=[], one=[], any_period=[], median=[])
     for height in CONFIG["heights"]:
         gains = Gains(A, noise + height * H @ np.stack([np.cos(phase), np.sin(phase)]))
         known, one = gains(H, CLOCK["width"])
-        unknown = logsumexp([gains(wave(t, p), CLOCK["width"])[0] for p in PERIODS[::3]], axis=0) - np.log(len(PERIODS[::3]))
+        unknown = logsumexp([gains(wave(t, p), CLOCK["width"])[0] for p in tried], axis=0) - np.log(len(tried))
         for name, gain in (("evidence", known), ("one", one), ("any_period", unknown)):
             out[name].append(float((gain > 0).mean()))
         out["median"].append([float(np.median(known)), float(np.median(one)), float(np.median(unknown))])

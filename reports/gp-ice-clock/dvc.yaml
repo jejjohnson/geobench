@@ -1,9 +1,10 @@
 # The figures of the page on evidence and leave-one-out: `pixi run dvc repro reports/gp-ice-clock/dvc.yaml`
-# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`): four minutes on four cores, a third of it for `hide`.
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`): five minutes on four cores, half of it for `hide`.
 stages:
   clock:
     cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python clock.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-ships-and-drifters/pyproject.toml
       - ../gp-ships-and-drifters/uv.lock
       - clock.py
@@ -20,6 +21,7 @@ stages:
   planted:
     cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python planted.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-ships-and-drifters/pyproject.toml
       - ../gp-ships-and-drifters/uv.lock
       - clock.py
@@ -39,6 +41,7 @@ stages:
   chain:
     cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python chain.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-ships-and-drifters/pyproject.toml
       - ../gp-ships-and-drifters/uv.lock
       - chain.py
@@ -92,5 +95,6 @@ stages:
           - clock
           - draw
           - ice
+          - model
     outs:
       - html

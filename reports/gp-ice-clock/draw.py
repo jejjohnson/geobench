@@ -42,7 +42,7 @@ def figure_data():
     return dict(
         age=rounded(t, 2), isotopes=rounded(y, 2), mean=float(y.mean()), claimed=CLOCK["claimed"], live=CONFIG["live"],
         scan=dict(settings=span["settings"], periods=rounded(span["periods"], 4), products=rounded(span["products"], 3), widths=span["widths"], width=CLOCK["width"], one=rounded(np.array(span["gains"])[..., 1], 3)),
-        product=rounded(span["claimed_product"], 3), kernels=chain["settings"],
+        product=rounded(span["claimed_product"], 3), kernels=chain["settings"], middle=read_settings(HERE / "model.py")["middle"],
         chain=dict(n=shown.tolist(), **{k: rounded(np.array(v)[shown - 1], 2) for k, v in chain["gains"].items()}),
         planted=planted, curve=hide["curve"],
     )  # fmt: skip

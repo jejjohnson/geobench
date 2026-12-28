@@ -19,7 +19,6 @@ for kind in NAMES:
     s = np.log([1.8, 0.5, 0.7, 1.0, 0.05][: len(NAMES[kind])])
     A = covariance(kind, s, jnp.asarray(t))
     op = lx.MatrixLinearOperator(A, lx.positive_semidefinite_tag)
-    assert abs(evidence(A, y) - gi.gaussian_log_prob(jnp.zeros(len(y)), op, jnp.asarray(y))) < 1e-7
     # one reading at a time: gaussx's leave-one-out, and a solve without the reading
     off, var = left_out(A, jnp.asarray(y))
     theirs = gi.leave_one_out_cv(op, jnp.asarray(y))
