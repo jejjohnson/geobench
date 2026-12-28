@@ -294,8 +294,8 @@ stages:
       size: 175706
     - path: layers.js
       hash: md5
-      md5: 60c76287068a153f9a50e6fbc125e067
-      size: 16711
+      md5: 11f04c8e847d854ecdc10246344c9291
+      size: 16716
     params:
       ../../configs/reports/gp-ice-edge.yaml:
         draw:
@@ -369,6 +369,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 8f97c8ec9a4b9ce521b2faee86bec9d9.dir
-      size: 925707
+      md5: 5d4ea1b3192187ea4c5f4b9a0ad3a851.dir
+      size: 925747
       nfiles: 8
