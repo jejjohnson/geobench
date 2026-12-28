@@ -118,6 +118,7 @@ pixi run data-pull --recursive reports                 # every report
 | `<script>.py` | Reads its section with `read_settings(__file__)`, then fits, hides or draws |
 | `dvc.yaml` | A stage for each step, with the scripts and the package modules it uses as `deps` and the sections as `params` |
 | `src/geobench/tutorials/` | What two reports or more need: the pages of the figures, kernels, flat maps, jobs side by side |
+| `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 
 ```python
 from geobench.tutorials.settings import read_settings

@@ -50,6 +50,8 @@ def test_everything_the_repository_holds_is_in_the_browser(shown):
         "records": {p.stem for p in (ROOT / "configs" / "records").glob("*.yaml")},
         "reports": {p.parent.name for p in (ROOT / "reports").glob("*/README.md")},
     }
+    # the source of the two apps of plots, and not a report on data
+    present["reports"].discard("plot-standards")
     lines = records.missing(shown, present, _yaml(CONFIGS / "not_shown.yaml"))
     assert not lines, (
         "\n".join(lines) + "\nAdd its record to configs/browser/ in this change; "

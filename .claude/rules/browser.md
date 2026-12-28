@@ -22,7 +22,7 @@ paths:
 | A scenario or a tutorial report | A bench in `configs/browser/benches/` that names it under `scenario` or `report`, with its parts, its results and its plots | `tests/test_browser.py` |
 | A variant, a method or a score to a scenario that has a bench | A result or a part of that bench | The reviewer |
 | A plot of a result (in a report, a notebook or the docs) | The same plot on the bench's page, as a function in `docs/apps/browser/plots.js` named under `plots` | The reviewer |
-| A standard plot in `geobench.figures.standard` | Its interactive version in the app of plots, `docs/apps/plots/`, once that app is in the repository | The reviewer |
+| A standard plot in `geobench.figures.standard` | Its line in `docs/apps/plots/plots.yaml`, with the plot in both apps of plots (`docs/apps/plots.md`, `docs/apps/plots-static.md`) | `tests/test_plot_apps.py` |
 
 `configs/browser/not_shown.yaml` lists what was here before the browser and has no page yet. It only shrinks: a pull request that adds a line to it is asked to add the page instead.
 

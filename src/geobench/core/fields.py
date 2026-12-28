@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import xarray as xr
@@ -76,9 +77,13 @@ def _write(
     masks: tuple[str, ...] = (),
 ) -> None:
     axes = ("time", "latitude", "longitude")
-    maps = {name: (axes, getattr(fields, name).astype("f4")) for name in _MAPS}
+    maps: dict[str, Any] = {
+        name: (axes, getattr(fields, name).astype("f4")) for name in _MAPS
+    }
     maps |= {name: (axes, getattr(fields, name).astype("i1")) for name in masks}
-    coordinates = {name: ("time", getattr(fields, name)) for name in days}
+    coordinates: dict[str, Any] = {
+        name: ("time", getattr(fields, name)) for name in days
+    }
     coordinates |= {"latitude": fields.latitudes, "longitude": fields.longitudes}
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

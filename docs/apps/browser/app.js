@@ -79,7 +79,7 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
   }
   const noPage = (p) => (p.page ? "" : ` ${EMPTY("no page yet")}`);
   const benchesOf = (key, x) => benches.filter((b) => b[key] === x.id);
-  const wait = `The rest of GeoBench is still to come: ${n(waiting.scenarios, "scenario")} and ${n(waiting.reports, "tutorial report")} have no page here yet. <a href="../../kb/results">What the bench measured</a> has the scenarios’ tables.`;
+  const wait = `The rest of GeoBench is still to come: ${n(waiting.scenarios, "scenario")} and ${n(waiting.reports, "tutorial report")} have no page here yet. <a href="../../results">What the bench measured</a> has the scenarios’ tables.`;
 
   /* ---------- pages ---------- */
 

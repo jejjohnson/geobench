@@ -8831,8 +8831,8 @@ stages:
       size: 21826
     - path: src/geobench/core
       hash: md5
-      md5: 7b5325677606f06aaec523dd90344731.dir
-      size: 33084
+      md5: e761a918466d376160a118aba55c4d37.dir
+      size: 33167
       nfiles: 8
     - path: src/geobench/kb
       hash: md5
@@ -8888,8 +8888,8 @@ stages:
       size: 8747
     - path: src/geobench/core/fields.py
       hash: md5
-      md5: 64c05f9121167a585fbccc4e0666ca56
-      size: 4763
+      md5: 26fc712b9b4bc8965597fb6c371b2842
+      size: 4846
     - path: src/geobench/core/record.py
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
