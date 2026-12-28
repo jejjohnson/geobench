@@ -94,6 +94,9 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-lost-salt/` | Kernel tutorial 7.2: Argo salinities that experts later rejected, flagged with a one-class model that has seen only good samples |
 | `kern-new-lava/` | Kernel tutorial 7.3: two satellite images of La Palma, before and after the lava of 2021, and seven scores for an unusual change |
 | `kern-edge-of-track/` | Kernel tutorials 8.1 to 8.4: a microwave sounder whose channels depend on its viewing angle; measure this link, take it out of a regression and of kernel PCA, and train a network without it |
+| `kern-long-equator/` | Kernel tutorial 9.1: the temperature at 100 m under the tropical Pacific from Argo profiles; the lengths of a kernel learned with the gradient of a held-out error |
+| `kern-next-tide/` | Kernel tutorial 9.2: the tide at San Francisco, 60 days learned and 60 forecast; the frequencies of a kernel learned from the peaks of the spectrum |
+| `kern-reef-depth/` | Kernel tutorials 9.3 and 9.4: the depth of the reef off Key Largo from the colours of a Sentinel-2 image; a network in front of a kernel, and the kernel inside a network |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

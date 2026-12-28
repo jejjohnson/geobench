@@ -1,0 +1,273 @@
+schema: '2.0'
+stages:
+  inputs:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python inputs.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/reef.npz
+      hash: md5
+      md5: e37b8efc7dfc6fd6ee8cdb75b269fea9
+      size: 4721969
+    - path: inputs.py
+      hash: md5
+      md5: e6481c0707164f2de37a8232fe1bc11c
+      size: 8459
+    - path: needs.txt
+      hash: md5
+      md5: beabf5ac6aa9d133207d9d76779811e9
+      size: 52
+    - path: reef.py
+      hash: md5
+      md5: f37b250114b1017697635e1174fb0127
+      size: 1835
+    params:
+      ../../configs/reports/kern-reef-depth.yaml:
+        fetch_data:
+          scenes:
+          - 2020/1/S2B_17RNH_20200126_1_L2A
+          - 2020/5/S2A_17RNH_20200520_1_L2A
+          - 2023/3/S2B_17RNH_20230301_0_L2A
+          - 2023/12/S2A_17RNH_20231231_0_L2A
+          surveys:
+          - n25x25_w080x50
+          - n25x50_w080x50
+          - n25x50_w080x25
+          west: 550500
+          north: 2788000
+          wide: 420
+          high: 500
+          cell: 60
+        inputs:
+          draws: 10
+          samples:
+          - 100
+          - 300
+          - 1000
+          hidden:
+          - 32
+          - 32
+          outputs: 2
+          batch: 250
+          steps: 1000
+          ridge: 0.1
+          least_ridge: 0.001
+          rate:
+            lengths: 0.03
+            network: 0.003
+          main: 300
+          shots:
+          - 0
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+        reef:
+          shallow: 0.5
+          deep: 25
+          dry: 0.05
+          south: 378
+          shore:
+          - 170
+          - 0.4
+          block: 42
+          squares: 200
+          smallest: 0.0001
+          test: 4000
+    outs:
+    - path: fits/inputs.json
+      hash: md5
+      md5: 4bf91e363582c5c39e541c6c3e5b1209
+      size: 3051076
+  wide:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python wide.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/reef.npz
+      hash: md5
+      md5: e37b8efc7dfc6fd6ee8cdb75b269fea9
+      size: 4721969
+    - path: needs.txt
+      hash: md5
+      md5: beabf5ac6aa9d133207d9d76779811e9
+      size: 52
+    - path: reef.py
+      hash: md5
+      md5: f37b250114b1017697635e1174fb0127
+      size: 1835
+    - path: wide.py
+      hash: md5
+      md5: 2d4e43e008233acd0c13c8fcc1f6da78
+      size: 7261
+    params:
+      ../../configs/reports/kern-reef-depth.yaml:
+        reef:
+          shallow: 0.5
+          deep: 25
+          dry: 0.05
+          south: 378
+          shore:
+          - 170
+          - 0.4
+          block: 42
+          squares: 200
+          smallest: 0.0001
+          test: 4000
+        wide:
+          draws: 5
+          samples: 300
+          units:
+          - 16
+          - 64
+          - 256
+          - 1024
+          - 4096
+          step: 0.5
+          steps: 20000
+          ridges:
+          - 0.001
+          - 0.003
+          - 0.01
+          - 0.03
+          - 0.1
+          - 0.3
+          - 1.0
+          - 3.0
+          folds: 5
+          line: 60
+          smooth: 0.4
+    outs:
+    - path: fits/wide.json
+      hash: md5
+      md5: 1f552a78e98cf49a5890e7f5f1bfde55
+      size: 58266
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: data/reef.npz
+      hash: md5
+      md5: e37b8efc7dfc6fd6ee8cdb75b269fea9
+      size: 4721969
+    - path: draw.py
+      hash: md5
+      md5: 1c34af2aae9156275b0efa6a3d141b69
+      size: 4681
+    - path: fits/inputs.json
+      hash: md5
+      md5: 4bf91e363582c5c39e541c6c3e5b1209
+      size: 3051076
+    - path: fits/wide.json
+      hash: md5
+      md5: 1f552a78e98cf49a5890e7f5f1bfde55
+      size: 58266
+    - path: reef.js
+      hash: md5
+      md5: 699db002d29df6a40687e323b780e4a0
+      size: 7039
+    - path: reef.py
+      hash: md5
+      md5: f37b250114b1017697635e1174fb0127
+      size: 1835
+    - path: wide.js
+      hash: md5
+      md5: e9e413caaa4c668971ce5bb53ec97b74
+      size: 5354
+    params:
+      ../../configs/reports/kern-reef-depth.yaml:
+        draw:
+          most_red: 0.25
+        inputs:
+          draws: 10
+          samples:
+          - 100
+          - 300
+          - 1000
+          hidden:
+          - 32
+          - 32
+          outputs: 2
+          batch: 250
+          steps: 1000
+          ridge: 0.1
+          least_ridge: 0.001
+          rate:
+            lengths: 0.03
+            network: 0.003
+          main: 300
+          shots:
+          - 0
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+        reef:
+          shallow: 0.5
+          deep: 25
+          dry: 0.05
+          south: 378
+          shore:
+          - 170
+          - 0.4
+          block: 42
+          squares: 200
+          smallest: 0.0001
+          test: 4000
+    outs:
+    - path: html
+      hash: md5
+      md5: f4d44c66484b7381ed72d441140225b8.dir
+      size: 1659671
+      nfiles: 10

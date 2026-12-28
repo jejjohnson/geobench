@@ -1,0 +1,40 @@
+# The settings of reports/kern-long-equator, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  first: "2023-11-01"
+  days: 61
+  longitudes: [140, 280]  # degrees east
+  latitudes: [-20, 20]
+  depth: 100  # dbar, nearly metres
+  gap: 25  # dbar between the two readings around that depth, at most
+  cell: [2, 1]  # degrees, longitude and latitude, of the maps
+
+fit:
+  hidden: 200  # whole floats, which only judge
+  learn: 1000  # profiles of the other floats
+  draws: 5  # of the hidden floats and of the profiles to learn from
+  start: 1.0  # each length, in its unit; the ridge starts at 0.1
+  ridge: 0.1
+  lengths: [0.02, 400]  # the smallest and the largest that a fit may reach, in units
+  ridges: [1.0e-4, 20]
+  starts: 5  # for the race and the table of the starts
+  spread: 1.0  # of the starts, in logarithms
+  race_seed: 1  # of the random starts and the random settings
+  guesses: 200  # random settings, for the race
+  guessed:  # a smaller box than that of the fits, so that random guesses get a fair chance
+    lengths: [0.05, 30]
+    ridges: [1.0e-3, 10]
+  shown:  # the surface over the two lengths [1000 km]
+    east: [0.3, 30]
+    north: [0.05, 5]
+    cells: 21
+    from: [[1, 1], [0.5, 0.1], [20, 0.1], [20, 4]]
+  counts: [50, 100, 200, 500, 1000]  # profiles, for the figure of how many are needed
+  many: 8  # draws for each count
+  day: 30  # of the map
+  carried_seed: 3  # of the choice of those profiles
+  carried: 400  # profiles for the page's code, to learn from and to test
+
+draw:
+  warmest: 30
+  coldest: 14
