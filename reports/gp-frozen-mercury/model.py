@@ -10,7 +10,6 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from jax.flatten_util import ravel_pytree
-from jax.scipy.linalg import cho_solve
 from jax.scipy.stats import norm
 from scipy.optimize import minimize
 
@@ -78,10 +77,10 @@ def tilted(kind, m, v, p):
 
 def posterior(K, tau, nu):
     """Mean and covariance of N(0, K) times exp(ν f − τ f²/2), and the log of its integral."""
-    root = jnp.sqrt(tau)
-    L = jnp.linalg.cholesky(jnp.eye(len(tau)) + root[:, None] * K * root)
-    S = K - (root[:, None] * K).T @ cho_solve((L, True), root[:, None] * K)
-    return S @ nu, S, 0.5 * nu @ S @ nu - jnp.log(jnp.diag(L)).sum()
+    B = jnp.eye(len(tau)) + K * tau  # not symmetric, since the sites of a gap without a reason can have τ < 0
+    S = jnp.linalg.solve(B, K)
+    S = (S + S.T) / 2
+    return S @ nu, S, 0.5 * nu @ S @ nu - 0.5 * jnp.linalg.slogdet(B)[1]
 
 
 def cavity(mean, S, tau, nu):
@@ -101,7 +100,7 @@ def sites(y, kind, p):
         mean, S, _ = posterior(K, tau, nu)
         m, v = cavity(mean, S, tau, nu)
         _, a, b = tilted(kind, m0 + m, v, p)
-        new_tau = jnp.maximum(1 / b - 1 / v, 1e-9)
+        new_tau = 1 / b - 1 / v
         new_nu = (a - m0) * (new_tau + 1 / v) - m / v
         w = CONFIG["damp"]
         return jnp.where(open_, (1 - w) * tau + w * new_tau, tau), jnp.where(open_, (1 - w) * nu + w * new_nu, nu)

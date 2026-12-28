@@ -22,8 +22,8 @@ stages:
       size: 58589
     - path: model.py
       hash: md5
-      md5: 7a9719d966df87669bdff88ca768f504
-      size: 7338
+      md5: fd9ea705f48dc521e05044cc5105dff7
+      size: 7274
     - path: winters.py
       hash: md5
       md5: 1feba2187b788774d03a7c9e6815cf73
@@ -63,12 +63,16 @@ stages:
     outs:
     - path: fits/winters.json
       hash: md5
-      md5: d6b1d256d58b4173e20833258bab444e
-      size: 404868
+      md5: 8556050480c553097cc2b9f02fc05f11
+      size: 404857
   forms:
     cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
       --locked python forms.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -83,12 +87,12 @@ stages:
       size: 49782
     - path: forms.py
       hash: md5
-      md5: 48d24df72ff650a7443c0732931176c5
-      size: 4559
+      md5: a339ea847f78e4e180b9c752b348ad97
+      size: 4611
     - path: model.py
       hash: md5
-      md5: 7a9719d966df87669bdff88ca768f504
-      size: 7338
+      md5: fd9ea705f48dc521e05044cc5105dff7
+      size: 7274
     params:
       ../../configs/reports/gp-frozen-mercury.yaml:
         forms:
@@ -127,8 +131,8 @@ stages:
     outs:
     - path: fits/forms.json
       hash: md5
-      md5: b6ebdc71fc9483079f5a088475db045a
-      size: 473
+      md5: c19fbf8d037bb1fdf018e57e171a20bf
+      size: 474
   draw:
     cmd: python draw.py
     deps:
@@ -162,8 +166,8 @@ stages:
       size: 2244
     - path: fits/winters.json
       hash: md5
-      md5: d6b1d256d58b4173e20833258bab444e
-      size: 404868
+      md5: 8556050480c553097cc2b9f02fc05f11
+      size: 404857
     - path: mercury.js
       hash: md5
       md5: af84228ccc536b37cc6d4e4d62ec987e
@@ -197,6 +201,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 18d91fc16d7834e90943baa6f7d07526.dir
-      size: 459923
+      md5: 30c6160abc81df3c8aac649100368565.dir
+      size: 459935
       nfiles: 6

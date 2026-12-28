@@ -10,6 +10,7 @@ from model import HERE
 from scipy.linalg import cho_factor, cho_solve, solveh_banded, toeplitz
 from scipy.sparse.linalg import LinearOperator, cg
 
+from geobench.tutorials.kernels import matern
 from geobench.tutorials.runs import median_seconds
 from geobench.tutorials.settings import read_settings
 
@@ -21,13 +22,13 @@ FIRST = CONFIG["size"] ** 2 * np.diag([1.0, RATE**2])
 JUMP = FIRST - STEP @ FIRST @ STEP.T
 
 
-def matern(days):
-    return CONFIG["size"] ** 2 * (1 + RATE * days) * np.exp(-RATE * days)
+def covariance(days):
+    return CONFIG["size"] ** 2 * matern(days, CONFIG["length"])
 
 
 def moment(y, seen):
     """K_oo + σ²I, a Cholesky factor of it, and the mean on every day."""
-    K = toeplitz(matern(np.arange(N)))
+    K = toeplitz(covariance(np.arange(N)))
     row = np.flatnonzero(seen)
     return K[:, row] @ cho_solve(cho_factor(K[np.ix_(row, row)] + NOISE * np.eye(len(row)), lower=True), y[row])
 
@@ -54,7 +55,7 @@ ITERATIONS = {}
 def spectral(y, seen):
     """A record that closes to a ring: one FFT solve, or conjugate gradients when days are missing."""
     far = np.minimum(np.arange(N), N - np.arange(N))
-    power = np.fft.rfft(matern(far)).real
+    power = np.fft.rfft(covariance(far)).real
     times = lambda x, p: np.fft.irfft(np.fft.rfft(x) * p, N)
     if seen.all():
         return times(y, power / (power + NOISE))
@@ -99,7 +100,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(CONFIG["seed"])
     every = np.ones(N, bool)
     some = rng.random(N) >= CONFIG["gaps"]
-    y = np.linalg.cholesky(toeplitz(matern(np.arange(N)))) @ rng.standard_normal(N) + np.sqrt(NOISE) * rng.standard_normal(N)
+    y = np.linalg.cholesky(toeplitz(covariance(np.arange(N)))) @ rng.standard_normal(N) + np.sqrt(NOISE) * rng.standard_normal(N)
     inner = slice(100, -100)  # the ring of the spectral form differs at the ends
     said = {}
     for name, solve in FORMS.items():

@@ -19,6 +19,7 @@ stages:
   forms:
     cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python forms.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - ../../src/geobench/tutorials/runs.py
       - ../gp-ships-and-drifters/pyproject.toml
       - ../gp-ships-and-drifters/uv.lock

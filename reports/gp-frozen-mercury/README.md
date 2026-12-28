@@ -7,7 +7,7 @@ The data, fits and figures of tutorial 14.4 of the GP series in pyrox (`docs/gp/
 | Leave them out | 8.8 °C | +7.8 °C | 55 % | 0.51 °C |
 | Write down the limit | 5.5 °C | +4.4 °C | 33 % | 0.72 °C |
 | Tell the model that they were colder | 2.9 °C | −1.0 °C | 92 % | 1.03 °C |
-| Give no reason for any gap | 2.9 °C | −0.6 °C | 95 % | 1.00 °C |
+| Give no reason for any gap | 3.0 °C | −0.6 °C | 95 % | 1.00 °C |
 | The truth | | | | 1.07 °C |
 
 What came out:
