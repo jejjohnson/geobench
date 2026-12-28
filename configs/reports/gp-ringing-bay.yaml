@@ -1,0 +1,31 @@
+# The settings of reports/gp-ringing-bay, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  events: {chile: "2010-02-27T06:00:00Z", japan: "2011-03-11T12:00:00Z", tonga: "2022-01-15T10:00:00Z"}
+  periods: [12.4206, 12.0, 12.6583, 11.9672, 23.9345, 25.8193, 24.0659, 26.8684, 6.2103, 6.1033]  # hours, of the tides
+
+model:
+  arrival: {chile: 14.6, japan: 4.0, tonga: 5.0}  # hours after the first reading
+  seen: 120  # seen, hidden: readings of a window, one every six minutes
+  hidden: 30
+  every: 80  # readings: a new window every eight hours
+  windows: 5  # for each tsunami
+  prior: {period: [35.0, 0.5], size: [8.0, 0.7], memory: [6.0, 0.7], noise: [1.5, 0.5]}  # median, spread of the logarithm
+  swings: 3
+  slow: [15.0, 4.0]  # cm, hours: the smooth curve that the tide table and the weather leave over
+
+one:
+  periods: [14, 80, 90]  # minutes, for np.geomspace
+  sizes: [3.0, 5.0, 8.0]  # cm
+  chains: 4  # chains, warmup, draws, depth: of NUTS, where depth 6 is up to 64 steps
+  warmup: 150
+  draws: 100
+  depth: 6
+  seed: 1
+  seed_starts: 2  # of the first points of the chains
+
+starts:
+  starts: 48  # starts, steps, rate: of the ensemble, with Adam
+  steps: 300
+  rate: 0.1
+  same: 0.015  # two starts are on the same top if the logarithms of their sorted periods agree to this

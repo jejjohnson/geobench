@@ -1,0 +1,65 @@
+# The figures of the page on many starts: `pixi run dvc repro reports/gp-ringing-bay/dvc.yaml`
+# Everything runs in the environment of `../gp-ships-and-drifters` (its `uv.lock`), which chapter 13 shares.
+stages:
+  starts:
+    foreach: [chile, japan, tonga]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python starts.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/runs.py
+        - ../gp-ships-and-drifters/pyproject.toml
+        - ../gp-ships-and-drifters/uv.lock
+        - data/harbour.npz
+        - model.py
+        - starts.py
+      params:
+        - ../../configs/reports/gp-ringing-bay.yaml:
+            - model
+            - starts
+      outs:
+        - fits/${item}.json
+        - fits/${item}.npz
+  one:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python one.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/harbour.npz
+      - fits/chile.json
+      - model.py
+      - one.py
+    params:
+      - ../../configs/reports/gp-ringing-bay.yaml:
+          - model
+          - one
+    outs:
+      - fits/one.json
+      - fits/one.npz
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - ../gp-two-coasts/graph.js
+      - data/harbour.npz
+      - draw.py
+      - fits/chile.json
+      - fits/chile.npz
+      - fits/japan.json
+      - fits/japan.npz
+      - fits/one.npz
+      - fits/tonga.json
+      - fits/tonga.npz
+      - model.py
+      - starts.js
+    params:
+      - ../../configs/reports/gp-ringing-bay.yaml:
+          - model
+    outs:
+      - html

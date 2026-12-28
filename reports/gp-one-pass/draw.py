@@ -12,7 +12,19 @@ import json
 from pathlib import Path
 
 import numpy as np
-from model import BEYOND, NOISE, NORTH, PRIORS, SIZE, SOUTH, WIDTH, belief, passes, share
+from model import (
+    BEYOND,
+    NORTH,
+    PRIORS,
+    SIZE,
+    SOUTH,
+    WIDTH,
+    belief,
+    passes,
+    quantiles,
+    scores,
+    share,
+)
 from scipy.interpolate import CubicSpline
 
 from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
@@ -40,7 +52,8 @@ BORROWED = {
     TIDE / "zoo.js": ("quiet",),
     INTRO / "start.js": ("cholesky", "normals"),
 }
-(LOW, HIGH), (SMALL, BIG) = CONFIG["widths"], CONFIG["sizes"]  # km; cm: what the map of the scores shows
+# km; cm: what the map of the scores shows
+(LOW, HIGH), (SMALL, BIG) = CONFIG["widths"], CONFIG["sizes"]
 WAYS = "evidence", "best", "ours", "wide"
 FIGURES = {
     "data": "One pass over the Mozambique Channel",
@@ -87,13 +100,10 @@ def figure_data():
                 },
             )
         )
-    # the width of one pass, for each prior: the grid holds the score with the prior of the noise only
-    score = z[f"{one['cycle']}_score"].astype(float)
-    of = {}
-    for name, prior in PRIORS.items():
-        noise = -0.5 * (np.log(NOISE / prior["noise"][0]) / prior["noise"][1]) ** 2
-        both = belief(prior) - noise
-        of[name] = share(np.logaddexp.reduce(score + both[:, :, 0], axis=0))
+    # the width of one pass, for each prior: from its scores on the whole grid, since each prior has its own noise
+    x, y, n = next(q[1:] for q in passes() if q[0] == one["cycle"])
+    score = scores(x[:n], y[:n])
+    of = {name: share(score + belief(q)).sum((0, 2)) for name, q in PRIORS.items()}
     p = of["ours"]
     per_km = p / WIDTH
     fine = np.geomspace(*CONFIG["fine"])
@@ -110,6 +120,10 @@ def figure_data():
         mode_log=float(fine[a.argmax()]),
         median=float(middle),
     )
+    for name, q in of.items():  # the curve and the range below it are one posterior
+        np.testing.assert_allclose(
+            quantiles(q, WIDTH), one[name]["grid"]["width"], 1e-6
+        )
     k = WIDTH > LOW
     priors = {
         n: dict(
@@ -144,5 +158,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_ridge.md", [HERE / "ridge.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_ridge.md", [HERE / "ridge.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "ridge", module, FIGURES, INTRO / "start.css"))

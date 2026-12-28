@@ -84,7 +84,11 @@ def quantiles(p, at, q=(0.05, 0.5, 0.95)):
 
 def predict(x, y, new, size, width, noise):
     """Mean and variance of a new reading, with the mean of the sea integrated out."""
-    K = size**2 * matern(abs(x[:, None] - x), width) + MEAN**2 + noise**2 * np.eye(len(x))
+    K = (
+        size**2 * matern(abs(x[:, None] - x), width)
+        + MEAN**2
+        + noise**2 * np.eye(len(x))
+    )
     k = size**2 * matern(abs(new[:, None] - x), width) + MEAN**2
     A = np.linalg.solve(K, np.column_stack([y, k.T]))
     return k @ A[:, 0], size**2 + MEAN**2 + noise**2 - (k * A[:, 1:].T).sum(1)

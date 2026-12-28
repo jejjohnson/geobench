@@ -1,0 +1,46 @@
+# The settings of reports/gp-new-buoy, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  days: [1, 2, 4, 7, 14]  # that the new buoy has
+  past: 14  # past, own, ahead: days that the waves show, before and after the forecast, and of the new buoy
+  own: 7
+  ahead: 2
+  start: "2021-12-01"  # of the readings
+  frame: [-77.5, 35.5, -65, 45.2]  # of the map
+
+fetch_data:
+  frame: [-77.5, 35.5, -65.0, 45.2]  # of the map
+  buoys: ["41025", "44005", "44007", "44008", "44009", "44011", "44013", "44014", "44017", "44020", "44025", "44027", "44065", "44066"]
+  months: ["2021/12", "2022/01", "2022/02"]
+  start: "2021-12-01"
+  stop: "2022-03-01"
+
+judge:
+  days: [1, 2, 4, 7, 14]  # that the new buoy has
+  past: 14  # past, ahead: days of each neighbour, and to forecast
+  ahead: 2
+  until: 80  # until, every: days of the winter, for the ends of the records
+  every: 7
+  draws: 60  # settings in an average
+  fewest: 4  # fewest, hidden: readings that a case needs, to fit and to judge
+  hidden: 8
+
+model:
+  left_out: ["41025", "44007"]
+  size: [0.08, 3, 34]  # size, memory, noise: log m, hours, log m, for np.geomspace
+  memory: [3, 600, 40]
+  noise: [0.01, 0.4, 24]
+  mean: {height: 1.4, spread: 0.7}  # m, and of its logarithm
+  alone: {size: [0.5, 1.0], memory: [36.0, 1.0], noise: [0.05, 1.0]}  # median, spread of the logarithm
+  rounds: 60  # of expectation and maximisation
+  imaginary: {members: 2, spread: 0.3}
+
+one:
+  new: "44020"  # in Nantucket Sound
+  own: 7  # days of the new buoy
+  spread: [0.2, 0.5]  # median, spread of the logarithm: the prior of the spread of the group
+  chains: 4  # chains, warmup, draws: of NUTS
+  warmup: 500
+  draws: 500
+  seed: 0
+  kept: 100  # draws of the group that the settings of each buoy are averaged over

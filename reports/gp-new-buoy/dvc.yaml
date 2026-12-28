@@ -1,0 +1,65 @@
+# The figures of the page on groups: `pixi run dvc repro reports/gp-new-buoy/dvc.yaml`
+# Everything runs in the environment of `../gp-ships-and-drifters` (its `uv.lock`), which chapter 13 shares.
+stages:
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/waves.npz
+      - judge.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-new-buoy.yaml:
+          - judge
+          - model
+    outs:
+      - fits/judge.json
+  one:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python one.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/waves.npz
+      - judge.py
+      - model.py
+      - one.py
+    params:
+      - ../../configs/reports/gp-new-buoy.yaml:
+          - judge
+          - model
+          - one
+    outs:
+      - fits/one.json
+      - fits/one.npz
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/waves.npz
+      - draw.py
+      - fits/judge.json
+      - fits/one.json
+      - fits/one.npz
+      - groups.js
+      - model.py
+    params:
+      - ../../configs/reports/gp-new-buoy.yaml:
+          - draw
+          - model
+    outs:
+      - html
