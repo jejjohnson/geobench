@@ -24,9 +24,9 @@ FIVE = 5 / 1440  # days
 
 
 def cases(station, every=CONFIG["every"]):
-    """What the last hour looked like (now, mean, log spread), the clearness in one hour, and the day of the year."""
+    """What the last hour looked like (now, mean, log spread), the clearness in one hour, and the day of the year by the sun, not by UTC."""
     with np.load(HERE / "data/sun.npz") as file:
-        clear, first = file[station] / 1000.0, float(file[f"{station}_first"]) / 1440
+        clear, first = file[station] / 1000.0, float(file[f"{station}_first"]) / 1440 + float(file[f"{station}_place"][1]) / 360
     clear[clear < 0] = np.nan
     hour = CONFIG["hour"]
     last = np.lib.stride_tricks.sliding_window_view(clear, hour)[:-hour]  # each ends at `now`, an hour before `later`
@@ -37,7 +37,10 @@ def cases(station, every=CONFIG["every"]):
 
 
 def halves(station):
-    """The cases of every second week for the fits, and the others for the scores, both scaled by the first half."""
+    """The cases of every second week for the fits, and the others for the scores, both scaled by the first half.
+
+    The weeks change at night, so no case has its last hour in one week and the reading in the next.
+    """
     x, y, day = cases(station)
     learn = (day // 7).astype(int) % 2 == 0
     scale = dict(x=(x[learn].mean(0), x[learn].std(0)), y=(y[learn].mean(), y[learn].std()))
@@ -152,7 +155,7 @@ def predict(deep, noise, between, at):
     """Means and variances of the clearness, a row for each way through the stack, and the log-weights of the ways."""
     if between is None:
         ways = CONFIG["draws"] if deep.hidden_width else 1
-        points, share = jax.random.normal(jax.random.key(7), (ways, len(at), deep.hidden_width)), np.full(ways, -np.log(ways))
+        points, share = jax.random.normal(jax.random.key(CONFIG["thrown"]), (ways, len(at), deep.hidden_width)), np.full(ways, -np.log(ways))
     else:
         points, share = between[0][:, None], np.asarray(between[1])
     mean, var = (np.asarray(a[..., 0]) for a in eqx.filter_jit(px.DeepGP.propagate)(deep, jnp.asarray(at), points))

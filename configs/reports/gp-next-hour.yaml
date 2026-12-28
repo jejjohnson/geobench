@@ -27,6 +27,7 @@ model:
   last: 0.05
   ways: 8  # through the stack, in training
   draws: 32  # through the stack, at a prediction with random draws
+  thrown: 7  # seed of these draws
   analogs: 100  # most similar cases of the rival
   width: 0.05  # spread around each of them
   grid: [-4.0, 4.0, 161]  # where the CRPS compares distributions, in standard deviations

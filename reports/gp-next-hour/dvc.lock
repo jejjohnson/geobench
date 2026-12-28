@@ -22,8 +22,8 @@ stages:
       size: 239782
     - path: model.py
       hash: md5
-      md5: a493b04714e8573a7c979b7e4fdb6664
-      size: 9803
+      md5: acb27dbff6e08a970c783f1452aeb707
+      size: 9991
     - path: sweep.py
       hash: md5
       md5: f4012e3e39cdf87892f8532c537e9589
@@ -52,6 +52,7 @@ stages:
           last: 0.05
           ways: 8
           draws: 32
+          thrown: 7
           analogs: 100
           width: 0.05
           grid:
@@ -77,8 +78,8 @@ stages:
     outs:
     - path: fits/kinds.json
       hash: md5
-      md5: 11970233b511b76d1a05b85123c6b7c1
-      size: 36031
+      md5: eb4ee0ba78d17d49451a148b45d362de
+      size: 36002
   numbers:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project 
       ../gp-ice-edge --locked python sweep.py numbers
@@ -101,8 +102,8 @@ stages:
       size: 239782
     - path: model.py
       hash: md5
-      md5: a493b04714e8573a7c979b7e4fdb6664
-      size: 9803
+      md5: acb27dbff6e08a970c783f1452aeb707
+      size: 9991
     - path: sweep.py
       hash: md5
       md5: f4012e3e39cdf87892f8532c537e9589
@@ -131,6 +132,7 @@ stages:
           last: 0.05
           ways: 8
           draws: 32
+          thrown: 7
           analogs: 100
           width: 0.05
           grid:
@@ -156,8 +158,8 @@ stages:
     outs:
     - path: fits/numbers.json
       hash: md5
-      md5: c90997b54f34dba0e113745fddf4b2a3
-      size: 19757
+      md5: a98f2dea23f8f7ab7f763b0e30ea8372
+      size: 19758
   one:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project 
       ../gp-ice-edge --locked python one.py
@@ -176,8 +178,8 @@ stages:
       size: 239782
     - path: model.py
       hash: md5
-      md5: a493b04714e8573a7c979b7e4fdb6664
-      size: 9803
+      md5: acb27dbff6e08a970c783f1452aeb707
+      size: 9991
     - path: one.py
       hash: md5
       md5: a178a42c89036802d655f3408ddbc846
@@ -206,6 +208,7 @@ stages:
           last: 0.05
           ways: 8
           draws: 32
+          thrown: 7
           analogs: 100
           width: 0.05
           grid:
@@ -241,8 +244,8 @@ stages:
     outs:
     - path: fits/one.npz
       hash: md5
-      md5: 61d56dd06f27e4e2eed13da4575c2a68
-      size: 409180
+      md5: d1bc9151b2032852db4b73d95c7dc6b5
+      size: 409167
   draw:
     cmd: python draw.py
     deps:
@@ -276,20 +279,20 @@ stages:
       size: 239782
     - path: draw.py
       hash: md5
-      md5: eba1cd9cc0f9b569d79464e793618c36
-      size: 4948
+      md5: 5d45399d27f0ebbf6a91bd5885990ded
+      size: 4837
     - path: fits/kinds.json
       hash: md5
-      md5: 11970233b511b76d1a05b85123c6b7c1
-      size: 36031
+      md5: eb4ee0ba78d17d49451a148b45d362de
+      size: 36002
     - path: fits/numbers.json
       hash: md5
-      md5: c90997b54f34dba0e113745fddf4b2a3
-      size: 19757
+      md5: a98f2dea23f8f7ab7f763b0e30ea8372
+      size: 19758
     - path: fits/one.npz
       hash: md5
-      md5: 61d56dd06f27e4e2eed13da4575c2a68
-      size: 409180
+      md5: d1bc9151b2032852db4b73d95c7dc6b5
+      size: 409167
     params:
       ../../configs/reports/gp-next-hour.yaml:
         draw:
@@ -316,6 +319,7 @@ stages:
           last: 0.05
           ways: 8
           draws: 32
+          thrown: 7
           analogs: 100
           width: 0.05
           grid:
@@ -367,6 +371,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: f1899a955066d65833e7417384c6ef40.dir
-      size: 2394011
+      md5: ff842c43f39348296da3043f2dc38404.dir
+      size: 2393808
       nfiles: 7

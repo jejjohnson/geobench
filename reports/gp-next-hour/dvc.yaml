@@ -1,5 +1,5 @@
 # The figures of the page on what passes between the layers of a deep GP: `pixi run dvc repro reports/gp-next-hour/dvc.yaml`
-# The fits run in the environment of `gp-ice-edge`, on four cores: `kinds` for about seven minutes, `numbers` for
+# The fits run in the environment of `gp-ice-edge`, on four cores: `kinds` for about six minutes, `numbers` for
 # about four, `one` for a minute.
 stages:
   kinds:

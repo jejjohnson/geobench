@@ -39,20 +39,19 @@ FIGURES = {
 def days(one):
     """The traces of the days that are shown, the hours that have a forecast, and the forecasts."""
     with np.load(HERE / "data/sun.npz") as file:
-        clear, first = file[ONE["station"]] / 1000.0, float(file[f"{ONE['station']}_first"]) / 1440
-        lon = float(file[f"{ONE['station']}_place"][1])
+        clear, first = file[ONE["station"]] / 1000.0, float(file[f"{ONE['station']}_first"]) / 1440 + float(file[f"{ONE['station']}_place"][1]) / 360  # by the sun, not by UTC
     clear[clear < 0] = np.nan
-    time, turn = first + np.arange(len(clear)) * 5 / 1440, lon / 15  # hours from UTC to the time of the sun
+    time = first + np.arange(len(clear)) * 5 / 1440
     names, at, hours, trace = [], [], [], []
     for day in ONE["days"]:
         when = (np.datetime64("2024-01-01") + np.timedelta64(day, "D")).item()
         names.append(f"{when.day} {when:%B}")
-        rows = np.nonzero((one["day"] + turn / 24).astype(int) == day)[0]  # a day of the sun, not of UTC
-        light = np.nonzero(((time + turn / 24).astype(int) == day) & np.isfinite(clear))[0]
+        rows = np.nonzero(one["day"].astype(int) == day)[0]
+        light = np.nonzero((time.astype(int) == day) & np.isfinite(clear))[0]
         light = np.arange(light[0], light[-1] + 1)
         at.append(rows.tolist())
-        hours.append(rounded(24 * (one["day"][rows] - day) + turn, 3))
-        trace.append(dict(hours=rounded(24 * (time[light] - day) + turn, 3), clear=rounded(clear[light], 2)))
+        hours.append(rounded(24 * (one["day"][rows] - day), 3))
+        trace.append(dict(hours=rounded(24 * (time[light] - day), 3), clear=rounded(clear[light], 2)))
     density = {k: pack(np.minimum(one[f"{k}_density"], 300), scale=100) for k in ONE["models"]}
     return dict(names=names, start=at[0].index(int(one["example"])), at=at, hours=hours, trace=trace, later=rounded(one["later"], 3), grid=rounded(one["grid"], 3), density=density)
 

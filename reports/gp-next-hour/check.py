@@ -10,15 +10,22 @@ import pyrox_gp as px
 from model import CONFIG, HERE, cases, first_numbers, halves, mean_of_logs, scores, stack
 from scipy.special import ndtr
 
+from geobench.tutorials.settings import read_settings
+
+
+SWEEP = read_settings(HERE / "sweep.py")
 
 # a case is the last hour, and the reading an hour later
 x, y, day = cases("CO_Boulder_14_W")
 with np.load(HERE / "data/sun.npz") as file:
-    clear, first = file["CO_Boulder_14_W"] / 1000, float(file["CO_Boulder_14_W_first"]) / 1440
+    clear, first = file["CO_Boulder_14_W"] / 1000, float(file["CO_Boulder_14_W_first"]) / 1440 + float(file["CO_Boulder_14_W_place"][1]) / 360
 now = np.round((day - first) * 288).astype(int)
 assert np.allclose(clear[now], x[:, 0]) and np.allclose(clear[now + 12], y)
 assert np.allclose(np.mean([clear[now - k] for k in range(12)], 0), x[:, 1])
-print("a case is an hour, and what comes an hour later")
+for station in SWEEP["station"]:  # the weeks change at night
+    day = cases(station, every=1)[2]
+    assert np.all((day - 1 / 24) // 7 == (day + 1 / 24) // 7)
+print("a case is an hour, and what comes an hour later, in the same week")
 
 # fixed points give the same bound as many random draws
 a, b, *_ = halves("CO_Boulder_14_W")
