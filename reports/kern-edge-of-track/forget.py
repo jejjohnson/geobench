@@ -51,14 +51,14 @@ def judged(guess, water, angle):
     mean, _ = by_angle(guess - water, angle)
     level, spread = by_angle(guess, angle)
     few = slice(0, CONFIG["for_cka"])
-    s = table(standard(angle[few]), 1.0)
+    s = table(standard(angle[few]), CONFIG["cka_length"])
     return dict(
         error=rms(guess - water),
         stripes=float(mean.std()),
         mean=mean.tolist(),
         level=level.tolist(),
         spread=spread.tolist(),
-        cka=float(cka(table(standard(guess[few]), 1.0), s)),
+        cka=float(cka(table(standard(guess[few]), CONFIG["cka_length"]), s)),
         line=float(cka(table(standard(guess[few]), "line"), s)),
     )
 
@@ -104,7 +104,7 @@ def one(seed, learn):
 
 def few_passes(passage, seed=0):
     """Learn from a single pass, where weather and angle are linked by chance, or from the first six (`passage` is None), and predict the later days."""
-    d, rng = looks(), np.random.default_rng([1, 99 if passage is None else passage, seed])  # fmt: skip
+    d, rng = looks(), np.random.default_rng([CONFIG["pass_seed"], 99 if passage is None else passage, seed])  # fmt: skip
     X, y, s = d["heat"][:, CHANNELS], d["water"], standard(d["angle"])
     half = d["passage"].max() // 2
     pool = d["passage"] <= half if passage is None else d["passage"] == passage
@@ -114,7 +114,7 @@ def few_passes(passage, seed=0):
     Z, Znew = whitened(X[a], X[test])
     K, M = rbf(Znew, Z, LENGTH), penalty(s[a], CONFIG["angle_length"])
     return dict(
-        link=float(cka(table(standard(y[a]), 1.0), table(s[a], 1.0))),
+        link=float(cka(table(standard(y[a]), CONFIG["cka_length"]), table(s[a], CONFIG["cka_length"]))),
         error=[
             rms(y[a].mean() + K @ w - y[test]) for w in forgetful(Z, y[a], M, PRICES)
         ],
@@ -123,7 +123,7 @@ def few_passes(passage, seed=0):
 
 def maps(shown=CONFIG["shown"]):
     """The water vapour of a pass that was not learned from, for each price of `mapped`."""
-    d, rng = looks(), np.random.default_rng(0)
+    d, rng = looks(), np.random.default_rng(CONFIG["seed"])
     with np.load(HERE / "data/track.npz") as whole:
         good = whole["shown_good"]
         new = whole["shown_heat"][good][:, CHANNELS] / 100.0

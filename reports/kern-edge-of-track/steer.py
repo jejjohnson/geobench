@@ -7,7 +7,7 @@ import numpy as np
 from scipy.linalg import eigh
 from track import HERE, centred, looks, standard, table
 
-from geobench.tutorials.kernels import rbf
+from geobench.tutorials.kernels import rbf, solve_ridge
 from geobench.tutorials.runs import rms, run_jobs
 from geobench.tutorials.settings import read_settings
 
@@ -43,8 +43,8 @@ def regressed(Z, t, Znew, length, ridge):
     """A kernel ridge regression from the components to `t`, or a line if the length is 0."""
     if not length:
         return t.mean() + Znew @ np.linalg.lstsq(Z, t - t.mean(), rcond=None)[0]
-    K = rbf(Z, Z, length) + ridge * np.eye(len(Z))
-    return t.mean() + rbf(Znew, Z, length) @ np.linalg.solve(K, t - t.mean())
+    weights = solve_ridge(rbf(Z, Z, length), t - t.mean(), ridge)
+    return t.mean() + rbf(Znew, Z, length) @ weights
 
 
 def found(Z, t, Znew, new, kind, held):
@@ -62,7 +62,7 @@ def found(Z, t, Znew, new, kind, held):
 
 def one(seed, channels, target, weight, kept=KEPT):
     """What is left of the angle and of the water vapour in the components, on later days."""
-    d, rng = looks(), np.random.default_rng([2, seed])
+    d, rng = looks(), np.random.default_rng([CONFIG["seed"], seed])
     late = d["passage"] > d["passage"].max() // 2
     a, b = (
         rng.choice(np.flatnonzero(m), n, replace=False)
@@ -83,7 +83,7 @@ def one(seed, channels, target, weight, kept=KEPT):
 
 def shown():
     """The components of one pass that was not learned from, plain and steered, and 1,000 test looks."""
-    d, rng = looks(), np.random.default_rng(3)
+    d, rng = looks(), np.random.default_rng(CONFIG["shown_seed"])
     with np.load(HERE / "data/track.npz") as whole:
         good = whole["shown_good"]
         new = whole["shown_heat"][good] / 100.0
@@ -127,7 +127,7 @@ if __name__ == "__main__":
         said["scores"][name] = dict(mean=mean, ends=ends)
         print(f"{name:24s}", {k: round(v, 2) for k, v in mean.items()})
     # looks for the page's code: the first half to learn from, the others from later days
-    d, rng = looks(), np.random.default_rng(4)
+    d, rng = looks(), np.random.default_rng(CONFIG["page_seed"])
     late = d["passage"] > d["passage"].max() // 2
     rows = np.concatenate([rng.choice(np.flatnonzero(m), CONFIG["carried"], replace=False) for m in (~late, late)])  # fmt: skip
     said["looks"] = {k: d[k][rows].T.tolist() for k in ("heat", "water", "angle")}

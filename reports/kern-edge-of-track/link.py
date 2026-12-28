@@ -12,6 +12,7 @@ from geobench.tutorials.settings import read_settings
 
 CONFIG = read_settings(__file__)
 CHANNELS, LENGTHS, COUNTS = CONFIG["channels"], CONFIG["lengths"], CONFIG["counts"]
+LENGTH, ALARMS = CONFIG["length"], CONFIG["false_alarms"]
 RULES = ("line", "distance", *LENGTHS)
 
 
@@ -32,11 +33,11 @@ def variable(d, name, rng):
 
 
 def found(name, count, seed):
-    """For each kernel: is the link with the angle found (5 % false alarms) in `count` looks?"""
+    """For each kernel: is the link with the angle found in `count` looks?"""
     d, rng = looks(), np.random.default_rng([seed, count])
     rows = rng.choice(len(d["water"]), count, replace=False)
     x, s = (standard(v[rows]) for v in (variable(d, name, rng), standard(d["angle"])))
-    return {str(r): float(chance(table(x, r), table(s, r), rng) <= 0.05) for r in RULES}
+    return {str(r): float(chance(table(x, r), table(s, r), rng) <= ALARMS) for r in RULES}
 
 
 def water_link(number, count, seed):
@@ -48,13 +49,13 @@ def water_link(number, count, seed):
     pool = len(d["water"]) if number is None else np.flatnonzero(d["passage"] == number)
     rows = rng.choice(pool, count, replace=False)
     x, s = standard(d["water"][rows]), standard(d["angle"][rows])
-    return dict(chance=chance(table(x, 1.0), table(s, 1.0), rng))
+    return dict(chance=chance(table(x, LENGTH), table(s, LENGTH), rng))
 
 
 if __name__ == "__main__":
     began, d = time.perf_counter(), looks()
     said = dict(channels=CHANNELS, counts=COUNTS, rules=[str(r) for r in RULES])
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(CONFIG["seed"])
     rows = rng.choice(len(d["water"]), CONFIG["many"], replace=False)
     s = standard(d["angle"][rows])
     said["values"] = {}
@@ -63,13 +64,13 @@ if __name__ == "__main__":
         mean, spread = by_angle(variable(d, name, rng), d["angle"], 24)
         said["values"][name] = dict(
             correlation=float(np.corrcoef(x, s)[0, 1]),
-            hsic=hsic(table(x, 1.0), table(s, 1.0)),
-            cka=cka(table(x, 1.0), table(s, 1.0)),
+            hsic=hsic(table(x, LENGTH), table(s, LENGTH)),
+            cka=cka(table(x, LENGTH), table(s, LENGTH)),
             distance=cka(table(x, "distance"), table(s, "distance")),
             line=cka(table(x, "line"), table(s, "line")),
             mean=mean.tolist(),
             spread=spread.tolist(),
-            shuffled=cka(table(rng.permutation(x), 1.0), table(s, 1.0)),
+            shuffled=cka(table(rng.permutation(x), LENGTH), table(s, LENGTH)),
         )
     names = (*CONFIG["tested"], CONFIG["tested"][0] + " shuffled")
     tasks = [(n, c, k) for n in names for c in COUNTS for k in range(CONFIG["draws"])]
@@ -108,5 +109,5 @@ if __name__ == "__main__":
     for n, v in said["found"].items():
         print(n, v)
     for n, v in said["water"].items():
-        print(n, "link found in", sum(c <= 0.05 for c in v), "of", len(v))
+        print(n, "link found in", sum(c <= ALARMS for c in v), "of", len(v))
     print(round(said["seconds"], 1), "s")

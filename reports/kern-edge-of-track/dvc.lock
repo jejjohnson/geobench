@@ -18,24 +18,24 @@ stages:
       size: 6736764
     - path: forget.py
       hash: md5
-      md5: 4f937d6de514d72aae4db268f102735f
-      size: 7582
+      md5: 5cc9f2359a11b3a769fdf3b6c09689af
+      size: 7681
     - path: needs.txt
       hash: md5
       md5: 9b935cf3b83fc16f98e204a9a1d02814
       size: 66
     - path: steer.py
       hash: md5
-      md5: 385c639f43f6362f6d0c72653e3afe27
-      size: 6221
+      md5: 9c9105e8c816e2ff07e30bf7e820e49b
+      size: 6274
     - path: track.py
       hash: md5
       md5: 65e60dbcc4866a2e49f47d5b2b818112
       size: 2110
     - path: train.py
       hash: md5
-      md5: 04a6a930b8e7bc53185b4b48f22d6e76
-      size: 8651
+      md5: 854b37511dd0c26638967848950cb447
+      size: 8664
     params:
       ../../configs/reports/kern-edge-of-track.yaml:
         forget:
@@ -64,6 +64,9 @@ stages:
           held: 1000
           test: 4000
           for_cka: 2000
+          cka_length: 1.0
+          seed: 0
+          pass_seed: 1
           draws: 10
           single: 500
           shown: 1
@@ -143,6 +146,9 @@ stages:
           - -100
           - 100
           dots: 1000
+          seed: 2
+          shown_seed: 3
+          page_seed: 4
           carried: 400
         track:
           step: 1.11
@@ -186,6 +192,7 @@ stages:
           finder: 1000
           held: 2
           seeds: 5
+          seed: 3
           every: 20
           shown: 1
           mapped:
@@ -194,8 +201,8 @@ stages:
     outs:
     - path: fits/train.json
       hash: md5
-      md5: 4c61a5e1e18c3172f1785614a2a5d8da
-      size: 401346
+      md5: 51be4034526960456f18fb8a8dd8d6c8
+      size: 401339
   forget:
     cmd: python forget.py
     deps:
@@ -213,8 +220,8 @@ stages:
       size: 6736764
     - path: forget.py
       hash: md5
-      md5: 4f937d6de514d72aae4db268f102735f
-      size: 7582
+      md5: 5cc9f2359a11b3a769fdf3b6c09689af
+      size: 7681
     - path: track.py
       hash: md5
       md5: 65e60dbcc4866a2e49f47d5b2b818112
@@ -247,6 +254,9 @@ stages:
           held: 1000
           test: 4000
           for_cka: 2000
+          cka_length: 1.0
+          seed: 0
+          pass_seed: 1
           draws: 10
           single: 500
           shown: 1
@@ -260,8 +270,8 @@ stages:
     outs:
     - path: fits/forget.json
       hash: md5
-      md5: 334c41834c1f0bf845cea7c8b03fd908
-      size: 902624
+      md5: 14c965ff23fc47c4cc25824c1ba581f8
+      size: 902623
   link:
     cmd: python link.py
     deps:
@@ -279,8 +289,8 @@ stages:
       size: 6736764
     - path: link.py
       hash: md5
-      md5: 85ceb3b1e7784aa50cf5dc4a5c92ff9c
-      size: 4801
+      md5: e809d9a6de929144ec74021c33c0f4fb
+      size: 4881
     - path: track.py
       hash: md5
       md5: 65e60dbcc4866a2e49f47d5b2b818112
@@ -311,6 +321,9 @@ stages:
           - 200
           draws: 100
           shuffles: 200
+          length: 1.0
+          false_alarms: 0.05
+          seed: 0
           few: 200
           more: 1000
           repeats: 40
@@ -320,7 +333,7 @@ stages:
     outs:
     - path: fits/link.json
       hash: md5
-      md5: fca4cef5c7bc28535b6627dc8b85983e
+      md5: 780852de7954347d0785f66336f9725c
       size: 89098
   steer:
     cmd: python steer.py
@@ -339,8 +352,8 @@ stages:
       size: 6736764
     - path: steer.py
       hash: md5
-      md5: 385c639f43f6362f6d0c72653e3afe27
-      size: 6221
+      md5: 9c9105e8c816e2ff07e30bf7e820e49b
+      size: 6274
     - path: track.py
       hash: md5
       md5: 65e60dbcc4866a2e49f47d5b2b818112
@@ -418,14 +431,17 @@ stages:
           - -100
           - 100
           dots: 1000
+          seed: 2
+          shown_seed: 3
+          page_seed: 4
           carried: 400
         track:
           step: 1.11
     outs:
     - path: fits/steer.json
       hash: md5
-      md5: e58860b3c71eb6de9b3fe9f7cf471671
-      size: 1449113
+      md5: 76cb0f2a60e4f9d64c1c185beb11087b
+      size: 1449124
   draw:
     cmd: python draw.py
     deps:
@@ -487,20 +503,20 @@ stages:
       size: 6174
     - path: fits/forget.json
       hash: md5
-      md5: 334c41834c1f0bf845cea7c8b03fd908
-      size: 902624
+      md5: 14c965ff23fc47c4cc25824c1ba581f8
+      size: 902623
     - path: fits/link.json
       hash: md5
-      md5: fca4cef5c7bc28535b6627dc8b85983e
+      md5: 780852de7954347d0785f66336f9725c
       size: 89098
     - path: fits/steer.json
       hash: md5
-      md5: e58860b3c71eb6de9b3fe9f7cf471671
-      size: 1449113
+      md5: 76cb0f2a60e4f9d64c1c185beb11087b
+      size: 1449124
     - path: fits/train.json
       hash: md5
-      md5: 4c61a5e1e18c3172f1785614a2a5d8da
-      size: 401346
+      md5: 51be4034526960456f18fb8a8dd8d6c8
+      size: 401339
     - path: forget.js
       hash: md5
       md5: 4031b64d5bc7cf0eac65d475983ac39f

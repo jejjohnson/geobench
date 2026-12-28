@@ -20,6 +20,9 @@ link:
   counts: [20, 50, 100, 200]  # looks of a test
   draws: 100  # tests for each count
   shuffles: 200
+  length: 1.0  # of both kernels, for the table of the channels and the water vapour
+  false_alarms: 0.05  # a link is found if shuffled pairs give one as large less often than this
+  seed: 0  # of the looks of the table and of the page
   few: 200  # looks for the link of the water vapour, from one pass or from all
   more: 1000
   repeats: 40
@@ -43,6 +46,9 @@ forget:
   held: 1000
   test: 4000
   for_cka: 2000
+  cka_length: 1.0  # of both kernels of the CKA that judges a guess
+  seed: 0  # of the looks of the maps and of the page
+  pass_seed: 1  # of the looks from one pass
   draws: 10
   single: 500  # looks, when we learn from one pass only
   shown: 1  # the pass of the maps, which we then don't learn from
@@ -69,6 +75,9 @@ steer:
   shown: 1  # the pass of the maps, which we then don't learn from
   mapped: [0, -100, 100]
   dots: 1000
+  seed: 2  # of the draws
+  shown_seed: 3  # of the maps
+  page_seed: 4  # of the looks for the page
   carried: 400  # looks for the page's code, to learn from and to test
 
 train:
@@ -92,6 +101,7 @@ train:
   finder: 1000  # looks for the regression that looks for the angle
   held: 2  # passes that choose its settings
   seeds: 5
+  seed: 3  # of the looks, together with the number of the run
   every: 20  # steps, of the curves
   shown: 1  # the pass of the maps, which we don't learn from
   mapped: ["none | 0 | 256 | unbiased", "CKA | 10 | 256 | unbiased"]

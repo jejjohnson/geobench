@@ -105,7 +105,7 @@ def train(kind, batch, biased, price, seed, X, y, s):
 
 def data(seed):
     """Looks to learn from (first half of the days) and to test on, as in the other pages."""
-    d, rng = looks(), np.random.default_rng([3, seed])
+    d, rng = looks(), np.random.default_rng([CONFIG["seed"], seed])
     late = d["passage"] > d["passage"].max() // 2
     early = ~late & (d["passage"] != CONFIG["shown"])
     a, b = (
