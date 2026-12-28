@@ -434,8 +434,8 @@ stages:
       size: 53
     - path: others.py
       hash: md5
-      md5: 64b80024b604e1be499e0c85d2b555d0
-      size: 6013
+      md5: bf19611b8eb384523132c3ec3ae2f255
+      size: 6309
     params:
       ../../configs/reports/gp-smoke-day.yaml:
         model:
@@ -530,12 +530,12 @@ stages:
     outs:
     - path: fits/others.json
       hash: md5
-      md5: 2b54bc6df3b7352515a99f340eaedf12
-      size: 5739
+      md5: e18ef0dc79b1711ae522fbf950a8b759
+      size: 6753
     - path: fits/others.npz
       hash: md5
-      md5: 57518a3a10aad5ee47bd4d9361ba5aea
-      size: 24912
+      md5: 473ef80c98a9dc18a12acbf81a36818b
+      size: 30886
   draw:
     cmd: python draw.py
     deps:
@@ -593,12 +593,12 @@ stages:
       size: 993667
     - path: fits/others.json
       hash: md5
-      md5: 2b54bc6df3b7352515a99f340eaedf12
-      size: 5739
+      md5: e18ef0dc79b1711ae522fbf950a8b759
+      size: 6753
     - path: fits/others.npz
       hash: md5
-      md5: 57518a3a10aad5ee47bd4d9361ba5aea
-      size: 24912
+      md5: 473ef80c98a9dc18a12acbf81a36818b
+      size: 30886
     - path: fits/told.npz
       hash: md5
       md5: d227599b3c88f2c18939bd39d4e1ea3b
