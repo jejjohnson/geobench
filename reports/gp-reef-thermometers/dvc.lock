@@ -1,0 +1,322 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python fit.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/reefs.npz
+      hash: md5
+      md5: fc9993fe7a57562e82ddc9a2cc425d01
+      size: 19806
+    - path: data/temperature.nc
+      hash: md5
+      md5: d9e0e1649dcaff1d36625e560e12fdae
+      size: 7408592
+    - path: fit.py
+      hash: md5
+      md5: 8c2286f918d647e6ada31c9ae59b0f5f
+      size: 1924
+    - path: reef.py
+      hash: md5
+      md5: b37ec8334c871e5cdf8a6cad37db85e8
+      size: 4270
+    params:
+      ../../configs/reports/gp-reef-thermometers.yaml:
+        fit:
+          cells: 600
+          smoothnesses:
+          - 0.5
+          - 1.5
+          - 2.5
+          start:
+            all: 0.4
+            size: 0.3
+            length: 200.0
+            ripple: 0.05
+          seed: 0
+        reef:
+          north: -10.7
+          west: 142.5
+          park:
+          - - -10.683
+            - 145.0
+          - - -13.0
+            - 145.0
+          - - -15.0
+            - 146.0
+          - - -17.5
+            - 147.0
+          - - -21.0
+            - 152.92
+          - - -24.5
+            - 154.0
+          centre:
+          - -18.0
+          - 148.0
+          months:
+          - 1
+          - 2
+          - 3
+          learn:
+          - 1986
+          - 2010
+          judge:
+          - 2011
+          - 2026
+          smoothness: 0.5
+          thermometer: 0.2
+    outs:
+    - path: fits/sea.npz
+      hash: md5
+      md5: 36aa3e41583d918f771afd473b4738bd
+      size: 867665
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a09f5c2809a0721c9fec619c63c117a
+      size: 1043
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python judge.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/reefs.npz
+      hash: md5
+      md5: fc9993fe7a57562e82ddc9a2cc425d01
+      size: 19806
+    - path: data/temperature.nc
+      hash: md5
+      md5: d9e0e1649dcaff1d36625e560e12fdae
+      size: 7408592
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a09f5c2809a0721c9fec619c63c117a
+      size: 1043
+    - path: judge.py
+      hash: md5
+      md5: 10434f319cbdb4e96ef1231306a50425
+      size: 5487
+    - path: reef.py
+      hash: md5
+      md5: b37ec8334c871e5cdf8a6cad37db85e8
+      size: 4270
+    params:
+      ../../configs/reports/gp-reef-thermometers.yaml:
+        judge:
+          most: 30
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 8
+          - 10
+          - 12
+          - 16
+          - 20
+          - 25
+          - 30
+          random: 100
+          wrong:
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          wrong_count: 8
+          few:
+            cells: 40
+            sensors: 4
+          seed: 1
+        reef:
+          north: -10.7
+          west: 142.5
+          park:
+          - - -10.683
+            - 145.0
+          - - -13.0
+            - 145.0
+          - - -15.0
+            - 146.0
+          - - -17.5
+            - 147.0
+          - - -21.0
+            - 152.92
+          - - -24.5
+            - 154.0
+          centre:
+          - -18.0
+          - 148.0
+          months:
+          - 1
+          - 2
+          - 3
+          learn:
+          - 1986
+          - 2010
+          judge:
+          - 2011
+          - 2026
+          smoothness: 0.5
+          thermometer: 0.2
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: a5b91b1c513b391ec79191caee8afbfb
+      size: 137064
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-equatorial-waves/waves.js
+      hash: md5
+      md5: 898ab90f6a91c48bf73e1506f1590e08
+      size: 14237
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/temperature.nc
+      hash: md5
+      md5: d9e0e1649dcaff1d36625e560e12fdae
+      size: 7408592
+    - path: draw.py
+      hash: md5
+      md5: 0beb60c34781a98478f4c9e92561ad26
+      size: 3979
+    - path: fits/judged.json
+      hash: md5
+      md5: a5b91b1c513b391ec79191caee8afbfb
+      size: 137064
+    - path: fits/sea.npz
+      hash: md5
+      md5: 36aa3e41583d918f771afd473b4738bd
+      size: 867665
+    - path: fits/settings.json
+      hash: md5
+      md5: 5a09f5c2809a0721c9fec619c63c117a
+      size: 1043
+    - path: reef.js
+      hash: md5
+      md5: 5f853a60ebce084c1232ce9c1757af88
+      size: 11553
+    params:
+      ../../configs/reports/gp-reef-thermometers.yaml:
+        draw:
+          months:
+          - 2016-02
+          - 2017-03
+          - 2020-02
+          - 2022-03
+          - 2024-03
+          - 2026-02
+          quantiles:
+          - 0.1
+          - 0.5
+          - 0.9
+          steps: 40
+          seed: 5
+        judge:
+          most: 30
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 8
+          - 10
+          - 12
+          - 16
+          - 20
+          - 25
+          - 30
+          random: 100
+          wrong:
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          wrong_count: 8
+          few:
+            cells: 40
+            sensors: 4
+          seed: 1
+        reef:
+          north: -10.7
+          west: 142.5
+          park:
+          - - -10.683
+            - 145.0
+          - - -13.0
+            - 145.0
+          - - -15.0
+            - 146.0
+          - - -17.5
+            - 147.0
+          - - -21.0
+            - 152.92
+          - - -24.5
+            - 154.0
+          centre:
+          - -18.0
+          - 148.0
+          months:
+          - 1
+          - 2
+          - 3
+          learn:
+          - 1986
+          - 2010
+          judge:
+          - 2011
+          - 2026
+          smoothness: 0.5
+          thermometer: 0.2
+    outs:
+    - path: html
+      hash: md5
+      md5: 9ed8c3689fa998ce6852308c0427ef87.dir
+      size: 364225
+      nfiles: 7
