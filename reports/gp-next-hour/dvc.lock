@@ -1,0 +1,372 @@
+schema: '2.0'
+stages:
+  kinds:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project 
+      ../gp-ice-edge --locked python sweep.py kinds
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ice-edge/pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: ../gp-ice-edge/uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    - path: data/sun.npz
+      hash: md5
+      md5: f47ff428a0a433434c976a6001376e84
+      size: 239782
+    - path: model.py
+      hash: md5
+      md5: a493b04714e8573a7c979b7e4fdb6664
+      size: 9803
+    - path: sweep.py
+      hash: md5
+      md5: f4012e3e39cdf87892f8532c537e9589
+      size: 1271
+    params:
+      ../../configs/reports/gp-next-hour.yaml:
+        model:
+          hour: 12
+          every: 6
+          still: 0.02
+          floor: 0.03
+          nu: 2.5
+          inducing: 40
+          inner_points: 20
+          inner_reach:
+          - -2.5
+          - 2.5
+          jitter: 1e-05
+          length: 1.0
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.2
+          batch: 400
+          steps: 1500
+          rate: 0.02
+          last: 0.05
+          ways: 8
+          draws: 32
+          analogs: 100
+          width: 0.05
+          grid:
+          - -4.0
+          - 4.0
+          - 161
+        sweep:
+          station:
+          - CO_Boulder_14_W
+          - HI_Hilo_5_S
+          - FL_Titusville_7_E
+          - CA_Santa_Barbara_11_W
+          seeds:
+          - 0
+          - 1
+          ways:
+          - 2
+          - 4
+          - 16
+          weights:
+          - 0.1
+          - 0.3
+    outs:
+    - path: fits/kinds.json
+      hash: md5
+      md5: 11970233b511b76d1a05b85123c6b7c1
+      size: 36031
+  numbers:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project 
+      ../gp-ice-edge --locked python sweep.py numbers
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ice-edge/pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: ../gp-ice-edge/uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    - path: data/sun.npz
+      hash: md5
+      md5: f47ff428a0a433434c976a6001376e84
+      size: 239782
+    - path: model.py
+      hash: md5
+      md5: a493b04714e8573a7c979b7e4fdb6664
+      size: 9803
+    - path: sweep.py
+      hash: md5
+      md5: f4012e3e39cdf87892f8532c537e9589
+      size: 1271
+    params:
+      ../../configs/reports/gp-next-hour.yaml:
+        model:
+          hour: 12
+          every: 6
+          still: 0.02
+          floor: 0.03
+          nu: 2.5
+          inducing: 40
+          inner_points: 20
+          inner_reach:
+          - -2.5
+          - 2.5
+          jitter: 1e-05
+          length: 1.0
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.2
+          batch: 400
+          steps: 1500
+          rate: 0.02
+          last: 0.05
+          ways: 8
+          draws: 32
+          analogs: 100
+          width: 0.05
+          grid:
+          - -4.0
+          - 4.0
+          - 161
+        sweep:
+          station:
+          - CO_Boulder_14_W
+          - HI_Hilo_5_S
+          - FL_Titusville_7_E
+          - CA_Santa_Barbara_11_W
+          seeds:
+          - 0
+          - 1
+          ways:
+          - 2
+          - 4
+          - 16
+          weights:
+          - 0.1
+          - 0.3
+    outs:
+    - path: fits/numbers.json
+      hash: md5
+      md5: c90997b54f34dba0e113745fddf4b2a3
+      size: 19757
+  one:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project 
+      ../gp-ice-edge --locked python one.py
+    deps:
+    - path: ../gp-ice-edge/pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: ../gp-ice-edge/uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    - path: data/sun.npz
+      hash: md5
+      md5: f47ff428a0a433434c976a6001376e84
+      size: 239782
+    - path: model.py
+      hash: md5
+      md5: a493b04714e8573a7c979b7e4fdb6664
+      size: 9803
+    - path: one.py
+      hash: md5
+      md5: a178a42c89036802d655f3408ddbc846
+      size: 3043
+    params:
+      ../../configs/reports/gp-next-hour.yaml:
+        model:
+          hour: 12
+          every: 6
+          still: 0.02
+          floor: 0.03
+          nu: 2.5
+          inducing: 40
+          inner_points: 20
+          inner_reach:
+          - -2.5
+          - 2.5
+          jitter: 1e-05
+          length: 1.0
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.2
+          batch: 400
+          steps: 1500
+          rate: 0.02
+          last: 0.05
+          ways: 8
+          draws: 32
+          analogs: 100
+          width: 0.05
+          grid:
+          - -4.0
+          - 4.0
+          - 161
+        one:
+          station: CO_Boulder_14_W
+          seed: 0
+          days:
+          - 195
+          - 221
+          - 249
+          models:
+          - samples_mean
+          - samples_log
+          - points_log
+          - analogs
+          opened:
+          - samples_mean
+          - samples_log
+          - points_log
+          grid:
+          - -0.2
+          - 1.6
+          - 91
+          reach:
+          - -3.5
+          - 3.5
+          - 141
+          broken: 0.8
+          like: 200
+    outs:
+    - path: fits/one.npz
+      hash: md5
+      md5: 61d56dd06f27e4e2eed13da4575c2a68
+      size: 409180
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: between.js
+      hash: md5
+      md5: d56a812f23ac7ebd6cdafbe4f52c18ea
+      size: 14133
+    - path: data/sun.npz
+      hash: md5
+      md5: f47ff428a0a433434c976a6001376e84
+      size: 239782
+    - path: draw.py
+      hash: md5
+      md5: eba1cd9cc0f9b569d79464e793618c36
+      size: 4948
+    - path: fits/kinds.json
+      hash: md5
+      md5: 11970233b511b76d1a05b85123c6b7c1
+      size: 36031
+    - path: fits/numbers.json
+      hash: md5
+      md5: c90997b54f34dba0e113745fddf4b2a3
+      size: 19757
+    - path: fits/one.npz
+      hash: md5
+      md5: 61d56dd06f27e4e2eed13da4575c2a68
+      size: 409180
+    params:
+      ../../configs/reports/gp-next-hour.yaml:
+        draw:
+          apart: 0.65
+        model:
+          hour: 12
+          every: 6
+          still: 0.02
+          floor: 0.03
+          nu: 2.5
+          inducing: 40
+          inner_points: 20
+          inner_reach:
+          - -2.5
+          - 2.5
+          jitter: 1e-05
+          length: 1.0
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.2
+          batch: 400
+          steps: 1500
+          rate: 0.02
+          last: 0.05
+          ways: 8
+          draws: 32
+          analogs: 100
+          width: 0.05
+          grid:
+          - -4.0
+          - 4.0
+          - 161
+        one:
+          station: CO_Boulder_14_W
+          seed: 0
+          days:
+          - 195
+          - 221
+          - 249
+          models:
+          - samples_mean
+          - samples_log
+          - points_log
+          - analogs
+          opened:
+          - samples_mean
+          - samples_log
+          - points_log
+          grid:
+          - -0.2
+          - 1.6
+          - 91
+          reach:
+          - -3.5
+          - 3.5
+          - 141
+          broken: 0.8
+          like: 200
+        sweep:
+          station:
+          - CO_Boulder_14_W
+          - HI_Hilo_5_S
+          - FL_Titusville_7_E
+          - CA_Santa_Barbara_11_W
+          seeds:
+          - 0
+          - 1
+          ways:
+          - 2
+          - 4
+          - 16
+          weights:
+          - 0.1
+          - 0.3
+    outs:
+    - path: html
+      hash: md5
+      md5: f1899a955066d65833e7417384c6ef40.dir
+      size: 2394011
+      nfiles: 7

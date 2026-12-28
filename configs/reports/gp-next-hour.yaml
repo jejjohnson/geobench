@@ -1,0 +1,52 @@
+# The settings of reports/gp-next-hour, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  year: 2024
+  stations: [CO_Boulder_14_W, HI_Hilo_5_S, FL_Titusville_7_E, CA_Santa_Barbara_11_W]
+  lowest: 0.3  # sine of the sun's height below which a reading is left out
+  haze: [1098.0, 0.057]  # Haurwitz's clear sky: a * s * exp(-b / s) W/m² for the sine s of the sun's height
+
+model:
+  hour: 12  # readings of five minutes in an hour
+  every: 6  # one case for so many readings
+  still: 0.02  # added to the spread of the last hour before its logarithm
+  floor: 0.03  # the least noise: the clear sky is not known better
+  nu: 2.5  # smoothness of every kernel
+  inducing: 40  # inducing inputs of the first layer, or 20 random waves with a cosine and a sine each
+  inner_points: 20  # inducing inputs of the second layer
+  inner_reach: [-2.5, 2.5]  # where they start
+  jitter: 1.0e-5
+  # where the optimiser starts; inputs and readings have mean 0 and variance 1
+  length: 1.0
+  inner_variance: 0.1
+  inner_scale: 0.01
+  noise: 0.2  # variance
+  batch: 400  # cases in a step
+  steps: 1500  # of Adam
+  rate: 0.02  # learning rate, which falls to `last` of it along a cosine
+  last: 0.05
+  ways: 8  # through the stack, in training
+  draws: 32  # through the stack, at a prediction with random draws
+  analogs: 100  # most similar cases of the rival
+  width: 0.05  # spread around each of them
+  grid: [-4.0, 4.0, 161]  # where the CRPS compares distributions, in standard deviations
+
+sweep:
+  station: [CO_Boulder_14_W, HI_Hilo_5_S, FL_Titusville_7_E, CA_Santa_Barbara_11_W]
+  seeds: [0, 1]
+  ways: [2, 4, 16]
+  weights: [0.1, 0.3]  # of the KL divergence, beside 1
+
+one:
+  station: CO_Boulder_14_W
+  seed: 0
+  days: [195, 221, 249]  # of the year, all from weeks that are not used for the fits
+  models: [samples_mean, samples_log, points_log, analogs]
+  opened: [samples_mean, samples_log, points_log]  # stacks whose layers are kept
+  grid: [-0.2, 1.6, 91]  # clearness, for the densities
+  reach: [-3.5, 3.5, 141]  # hidden numbers, for the curve of the second layer
+  broken: 0.8  # quantile of the spread of the last hour, for the example with broken clouds
+  like: 200  # most similar hours to the example
+
+draw:
+  apart: 0.65  # clearness between clouds and sun, for the two ways of a figure
