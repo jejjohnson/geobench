@@ -88,7 +88,7 @@ def figure_data():
             up=pack(film["up"], "i2", scale=1000), sea=pack(is_sea(south + (np.arange(ny) + 0.5) * step, west + (np.arange(nx) + 0.5) * step), "u1"), nx=nx, ny=ny, south=south, west=west, step=step, quake=FAULT["hypocentre"],
             corners=rounded([row["corners"] for row in everything], 3), without=[row["without"] for row in everything[1:]], rows=[{k: rounded(row[k], 2) for k in ("source", "slip", "magnitude")} for row in everything],
         ),
-        ahead=[dict(name=name, where=CONFIG["where"][int(name)], start=one["hours"][0], measured=rounded(np.array(one["measured"]) - np.mean(one["measured"]), 2), runs=[rounded(np.array(r) - np.mean(r), 2) for r in one["runs"]]) for name, one in use["ahead"].items()],
+        ahead=[dict(name=name, where=CONFIG["where"][int(name)], start=one["hours"][0], step=float(np.round(np.diff(one["hours"]).mean(), 9)), measured=rounded(np.array(one["measured"]) - np.mean(one["measured"]), 2), runs=[rounded(np.array(r) - np.mean(r), 2) for r in one["runs"]]) for name, one in use["ahead"].items()],
     )  # fmt: skip
 
 
