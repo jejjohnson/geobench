@@ -31,7 +31,7 @@ BORROWED = {
 FIGURES = {
     "film": "The tsunami of 29 July 2025 in the simulator",
     "waves": "The first wave at eight recorders, measured and simulated",
-    "line": "Choosing the next run, for one unknown",
+    "trench": "Choosing the next run, for one unknown",
     "plane": "Choosing the next run, for two unknowns",
     "race": "How fast each rule finds the source",
     "answer": "Where the sea floor went up",

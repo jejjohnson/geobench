@@ -638,8 +638,8 @@ stages:
       size: 125519
     - path: draw.py
       hash: md5
-      md5: e39433bc527835fcc8f779236705627a
-      size: 5759
+      md5: 16fa474caa3d50c99896681c7bdcb0fc
+      size: 5761
     - path: fits/film.npz
       hash: md5
       md5: 9dad110b34d8b9828f4bf37dbced2e30
@@ -658,8 +658,8 @@ stages:
       size: 51694
     - path: floor.js
       hash: md5
-      md5: 0da76d33348bdc74e227b82d985909ec
-      size: 14912
+      md5: 1a140159c2e90eb696ee9f43863d267c
+      size: 14908
     params:
       ../../configs/reports/gp-sea-floor.yaml:
         draw:
@@ -834,6 +834,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 7e17effbcc01cbfd7625a664b7f9886c.dir
-      size: 4106368
+      md5: 9dcdccc324810570b9f741c3649769e7.dir
+      size: 4106338
       nfiles: 8

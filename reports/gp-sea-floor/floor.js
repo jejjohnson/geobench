@@ -52,7 +52,7 @@ function waves(box, alt) {
 }
 
 // ---- the loop along the trench (live)
-function line1(box, alt) {
+function trench(box, alt) {
   const L = DATA.line, places = L.along.map((v) => [v]);
   loop(box, { ...L.settings, length: [L.settings.length[0]] }, places, L.share, L.first, (body, get) => plot(body, alt, (W) => {
     const { f, w, runs, next } = get(), F = frame(W, 250, [L.along[0], L.along.at(-1)], [0.2, 1.15], { left: 38, bottom: 14, yticks: [], xticks: [], x: " ", y: "share of the wave that is missed" }), xs = L.along.map(F.X), cut = (v) => F.Y(clamp(v, 0.2, 1.15));
@@ -100,4 +100,4 @@ function ahead(box, alt) {
   key(box, [["ink", "measured"], ["f1", "forecast (thin: without one of the recorders)"]]);
 }
 
-const FIGURES = { film, waves, line: line1, plane, race, answer, ahead };
+const FIGURES = { film, waves, trench, plane, race, answer, ahead };
