@@ -34,7 +34,7 @@ def scores(mean, std, seen, month):
     per_month = np.array([[coverage_gaussian(mean[:, h], std[:, h], seen[:, h], level=LEVEL, valid=month[:, h] == m) for m in range(12)] for h in range(LEADS)])
     return dict(
         rmse=[rms(mean[:, h] - seen[:, h]) for h in range(LEADS)], crps=crps_gaussian(mean, std, seen).mean(0).tolist(), std=std.mean(0).tolist(),
-        coverage=np.asarray(coverage_gaussian(mean, std, seen, level=LEVEL, axis=0)).tolist(), by_month=per_month.round(4).tolist(),
+        coverage=np.asarray(coverage_gaussian(mean, std, seen, level=LEVEL, axis=0)).tolist(), by_month=per_month.tolist(),
         histogram=[np.histogram(pit[:, h], CONFIG["bins"], (0, 1))[0].tolist() for h in range(LEADS)],
     )  # fmt: skip
 

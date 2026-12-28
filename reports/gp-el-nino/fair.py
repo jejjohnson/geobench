@@ -7,6 +7,7 @@ import numpy as np
 from diagnostix.skill import pit_gaussian
 from model import covariance, forecast
 from nino import HERE, Record
+from scipy.stats import binom
 
 from geobench.tutorials.settings import read_settings
 
@@ -25,8 +26,8 @@ if __name__ == "__main__":
         s = np.array(real["logs"])
         L = np.linalg.cholesky(np.asarray(covariance(kind, s, record, first, size)))
         counts, wide, inside = [], [], []
-        for _ in range(CONFIG["records"] // CONFIG["at_once"]):
-            y = np.zeros((CONFIG["at_once"], len(record.y)))
+        for done in range(0, CONFIG["records"], CONFIG["at_once"]):
+            y = np.zeros((min(CONFIG["at_once"], CONFIG["records"] - done), len(record.y)))
             y[:, first : first + size] = rng.standard_normal((len(y), size)) @ L.T
             mean, C = forecast(kind, s, record, starts, PAST, LEADS, y)
             pits = np.asarray(pit_gaussian(mean, np.sqrt(np.diagonal(C, axis1=1, axis2=2)), y[:, starts[:, None] + np.arange(1, LEADS + 1)]))
@@ -38,16 +39,17 @@ if __name__ == "__main__":
         counts, wide, inside = np.array(counts), np.array(wide), np.array(inside)
         real = fits["models"][kind]
         # χ² against an even histogram, and the spread of the coverage between the months: how many perfect forecasts are as bad?
+        # Shares of 46 cases often tie, and a tie counts as "as bad": hence the 1e-9.
         even = len(starts) / BINS
         bad, months = ((counts - even) ** 2 / even).sum(2), np.array(real["by_month"])
         mine = ((np.array(real["histogram"]) - even) ** 2 / even).sum(1)
         out[kind] = dict(
             low=np.quantile(counts, 0.05, (0, 2)).tolist(), high=np.quantile(counts, 0.95, (0, 2)).tolist(),
             coverage=np.quantile(inside, [0.05, 0.95], 0).T.tolist(), spread=np.quantile(wide, [0.5, 0.95], 0).T.tolist(),
-            as_uneven=(bad >= mine).mean(0).tolist(), as_seasonal=(wide >= months.max(1) - months.min(1)).mean(0).tolist(),
+            as_uneven=(bad >= mine).mean(0).tolist(), as_seasonal=(wide >= months.max(1) - months.min(1) - 1e-9).mean(0).tolist(),
         )  # fmt: skip
         for h in (0, 2, 5, 11):
             print(kind, h + 1, {k: np.round(v[h], 3).tolist() for k, v in out[kind].items()}, "spread here", (months[h].max() - months[h].min()).round(2))
     # a perfect forecast of one calendar month: one case a year, so nearly independent
-    out["one_month"] = (np.quantile(rng.binomial(len(starts) // 12, SETUP["level"], 100_000), [0.05, 0.95]) / (len(starts) // 12)).tolist()
+    out["one_month"] = (binom.ppf([0.05, 0.95], len(starts) // 12, SETUP["level"]) / (len(starts) // 12)).tolist()
     (HERE / "fits/fair.json").write_text(json.dumps(out))

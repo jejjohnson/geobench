@@ -30,14 +30,14 @@ The data, forecasts and figures of tutorial 17.2 of the GP series in pyrox (`doc
 
 What came out:
 
-- **The total hides the seasons.** For twelve months ahead, 82 % of 1,000 simulated perfect forecasts have a less even histogram than `calm`, but none has such large differences between the calendar months. The factor for each month repairs it for twelve months, and makes it worse for the first months, where May and June get too narrow:
+- **The total hides the seasons.** For twelve months ahead, 82 % of 1,000 simulated perfect forecasts have a less even histogram than `calm`, but only one has such large differences between the calendar months. The factor for each month repairs it for twelve months, and makes it worse for the first months, where May and June get too narrow:
 
   | Difference between the best and the worst calendar month, and how many perfect forecasts have one as large | `calm` | `season` |
   |---|--:|--:|
-  | 2 months ahead | 13 points, 45 % | 26 points, 0.1 % |
-  | 3 months | 17 points, 18 % | 24 points, 0.4 % |
-  | 6 months | 17 points, 5 % | 20 points, 1 % |
-  | 12 months | 26 points, 0 % | 11 points, 32 % |
+  | 2 months ahead | 13 points, 70 % | 26 points, 0.2 % |
+  | 3 months | 17 points, 18 % | 24 points, 0.9 % |
+  | 6 months | 17 points, 12 % | 20 points, 5 % |
+  | 12 months | 26 points, 0.1 % | 11 points, 60 % |
 
 - **Against a normal year, the GP wins for about seven months.** The forecasts overlap: 552 of them are worth some 40 independent ones in this comparison. `season` beats `calm` clearly for six months (Diebold–Mariano statistic −2.8), not for one or twelve (1.1 and −0.6).
 - **One month ahead, the error bars are too long** (error 0.24 °C, said 0.32 °C).

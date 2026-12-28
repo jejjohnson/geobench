@@ -13,8 +13,8 @@ stages:
       size: 5362
     - path: forecast.py
       hash: md5
-      md5: f1cd3116de4398394c53d815a349b77b
-      size: 4915
+      md5: ec2bd29ada96efed69d9c35cc7be6cdb
+      size: 4906
     - path: model.py
       hash: md5
       md5: 28d538de512ea2de4dcd087d68ce5ff7
@@ -81,8 +81,8 @@ stages:
     outs:
     - path: fits/forecast.json
       hash: md5
-      md5: 3ddd992e6c324d19f913cf6af03c9dff
-      size: 403134
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
   paths:
     cmd: env PYTHONPATH=../../src uv run --locked python paths.py
     deps:
@@ -92,8 +92,8 @@ stages:
       size: 5362
     - path: fits/forecast.json
       hash: md5
-      md5: 3ddd992e6c324d19f913cf6af03c9dff
-      size: 403134
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
     - path: model.py
       hash: md5
       md5: 28d538de512ea2de4dcd087d68ce5ff7
@@ -180,12 +180,12 @@ stages:
       size: 5362
     - path: fair.py
       hash: md5
-      md5: b59f950803e6c150dc686c6e735a6a9c
-      size: 3323
+      md5: b46a417f73547b82233462424111c268
+      size: 3456
     - path: fits/forecast.json
       hash: md5
-      md5: 3ddd992e6c324d19f913cf6af03c9dff
-      size: 403134
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
     - path: model.py
       hash: md5
       md5: 28d538de512ea2de4dcd087d68ce5ff7
@@ -256,8 +256,8 @@ stages:
     outs:
     - path: fits/fair.json
       hash: md5
-      md5: fdd330e6bde626a39a0aee704c00961e
-      size: 2888
+      md5: ccb490e40e1f82c9eb02cfd8504ed850
+      size: 2894
   draw:
     cmd: python draw.py
     deps:
@@ -291,12 +291,12 @@ stages:
       size: 2622
     - path: fits/fair.json
       hash: md5
-      md5: fdd330e6bde626a39a0aee704c00961e
-      size: 2888
+      md5: ccb490e40e1f82c9eb02cfd8504ed850
+      size: 2894
     - path: fits/forecast.json
       hash: md5
-      md5: 3ddd992e6c324d19f913cf6af03c9dff
-      size: 403134
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
     - path: fits/paths.json
       hash: md5
       md5: c3bb8c9f096f083cb6fd7afd6b59976c
@@ -324,6 +324,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: c2b609b57c0b1ba6463a5944aa6d8f12.dir
+      md5: 09ac174ad59c72a7e6ea34e8d233ce42.dir
       size: 2226762
       nfiles: 7
