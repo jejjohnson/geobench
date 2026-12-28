@@ -1,0 +1,41 @@
+# The settings of reports/gp-reef-thermometers, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  first: "1985-04-16"
+  last: "2026-11-16"
+  lat: [-9.0, -25.0]
+  lon: [141.5, 155.5]
+  stride: 5  # of the cells of 0.05 degrees
+
+reef:
+  north: -10.7  # degrees: the box stops at the tip of Cape York
+  west: 142.5  # degrees: without the Gulf of Carpentaria
+  # the outer edge of the marine park [degrees north, degrees east]; the coast is the other one
+  park: [[-10.683, 145.0], [-13.0, 145.0], [-15.0, 146.0], [-17.5, 147.0], [-21.0, 152.92], [-24.5, 154.0]]
+  centre: [-18.0, 148.0]  # of the map
+  months: [1, 2, 3]  # the end of the summer
+  learn: [1986, 2010]  # years for the averages of the months and for the settings
+  judge: [2011, 2026]
+  smoothness: 0.5  # of the Matérn kernel: the best evidence in fits/settings.json
+  thermometer: 0.2  # degC, between a thermometer at one place and the mean of a cell of 0.25 degrees
+
+fit:
+  cells: 600  # spread over the sea, for the settings
+  smoothnesses: [0.5, 1.5, 2.5]
+  start: {all: 0.4, size: 0.3, length: 200.0, ripple: 0.05}  # degC, degC, km, degC
+  seed: 0
+
+judge:
+  most: 30  # thermometers of a design
+  counts: [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 30]
+  random: 100  # sets without any rule
+  wrong: [0.25, 0.5, 1.0, 2.0, 4.0]  # times the length, for a design with the wrong settings
+  wrong_count: 8
+  few: {cells: 40, sensors: 4}  # small enough to try every set
+  seed: 1
+
+draw:
+  months: ["2016-02", "2017-03", "2020-02", "2022-03", "2024-03", "2026-02"]
+  quantiles: [0.1, 0.5, 0.9]  # of the random sets
+  steps: 40  # of a map's numbers in a degree
+  seed: 5  # of the noise of the thermometers in the last figure

@@ -1,0 +1,59 @@
+# The figures of the page on sensor placement: `pixi run dvc repro reports/gp-reef-thermometers/dvc.yaml`
+# The first two stages run in the environment of `../gp-ships-and-drifters` (its `uv.lock`), and take about two minutes on four cores.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python fit.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/reefs.npz
+      - data/temperature.nc
+      - fit.py
+      - reef.py
+    params:
+      - ../../configs/reports/gp-reef-thermometers.yaml:
+          - fit
+          - reef
+    outs:
+      - fits/sea.npz
+      - fits/settings.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python judge.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/reefs.npz
+      - data/temperature.nc
+      - fits/settings.json
+      - judge.py
+      - reef.py
+    params:
+      - ../../configs/reports/gp-reef-thermometers.yaml:
+          - judge
+          - reef
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-equatorial-waves/waves.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - data/temperature.nc
+      - draw.py
+      - fits/judged.json
+      - fits/sea.npz
+      - fits/settings.json
+      - reef.js
+    params:
+      - ../../configs/reports/gp-reef-thermometers.yaml:
+          - draw
+          - judge
+          - reef
+    outs:
+      - html
