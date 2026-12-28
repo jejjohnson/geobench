@@ -1,0 +1,49 @@
+# The settings of reports/gp-ice-edge, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  days: [20150315, 20160315, 20170315, 20180315, 20190315, 20200315, 20210315, 20220315, 20230315, 20240315]
+  lat: [66.0, 86.0]
+  lon: [-25.0, 65.0]
+
+model:
+  middle: [76.0, 20.0]  # latitude and longitude of the middle of the map
+  half: 1.0  # 1000 km, half the side of the square map
+  test: 4000  # cells that are scored, and never read
+  seed: 0  # of the readings, the weights and the samples
+  nu: 1.5  # smoothness of every kernel
+  inducing: 80  # weights of a layer: inducing inputs, or 40 random waves with a cosine and a sine each
+  inner_points: 20  # inducing inputs of a layer that reads one hidden number
+  inner_reach: [-1.5, 1.5]  # where they start, evenly spaced
+  jitter: 1.0e-5
+  steps: 2000  # of Adam, one random sample for each reading in each step
+  rate: 0.02  # learning rate, which falls to `last` of it along a cosine
+  last: 0.05
+  # where the optimiser starts; readings have mean 0 and variance 1, places are in 1000 km
+  length: 0.5
+  inner_variance: 0.1  # of what an inner layer adds to its linear part
+  inner_scale: 0.01  # standard deviation of the weights of an inner layer
+  noise: 0.01  # variance of a reading
+  samples: 30  # ways through the stack at a prediction
+  squash_variance: 9.0  # of the function inside the S-curve
+  nodes: 20  # Gauss-Hermite nodes for the S-curve
+
+sweep:
+  usual: 200  # readings of a map
+  days: [20150315, 20160315, 20170315, 20180315, 20190315, 20200315, 20210315, 20220315, 20230315, 20240315]
+  counts: [50, 100, 200, 400]
+  weights: [20, 40]  # of each layer, beside the usual number
+  depths: [3, 5]
+
+one:
+  day: 20200315
+  readings: 200
+  models: [smooth, squashed, pp, wp]
+  cells: 72  # of a side of the maps that are drawn
+  near: 0.03  # 1000 km: a place with no cell of sea so close is land
+  line: [[0.35, -0.7], [0.35, 0.9]]  # the section, from and to, in 1000 km from the middle
+  along: 161  # places on the section
+
+draw:
+  seed: 0  # of the readings and the waves of the figure of one layer
+  few: 25  # readings of that figure
+  waves: 20

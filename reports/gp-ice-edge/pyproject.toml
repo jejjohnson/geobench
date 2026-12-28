@@ -1,0 +1,40 @@
+# The environment of the fits: `PYTHONPATH=../../src uv run python sweep.py kinds` in this folder. A project and not a
+# list of requirements, because the libraries ask for different versions of one another and only a project can overrule
+# them. The other report of chapter 16 uses it too (`uv run --project ../gp-ice-edge`).
+[project]
+name = "gp-ice-edge"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox @ git+https://github.com/jejjohnson/pyrox@e84fdc734718d10eccf9306fb27bfe5152053559#subdirectory=packages/pyrox",
+    "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@e84fdc734718d10eccf9306fb27bfe5152053559#subdirectory=packages/pyrox-gauss",
+    "pyrox-gp @ git+https://github.com/jejjohnson/pyrox@e84fdc734718d10eccf9306fb27bfe5152053559#subdirectory=packages/pyrox-gp",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.26",
+    "argminax @ git+https://github.com/jejjohnson/argminax@ffa0f8a445523966bb7fb6e9fbe858c20be77f64",
+    "integrix @ git+https://github.com/jejjohnson/integrix@v0.0.18",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "jaxtyping==0.3.9",
+    "lineax==0.1.1",
+    "matfree==0.6.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optax==0.2.9",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@782bba1d138fbe1a73d63d601e70bc0697cb464f#subdirectory=packages/gaussx-infer",
+    "functax[jax] @ git+https://github.com/jejjohnson/functax@6e772eb69c4363dd3a6f40d99522fc118ff323fa",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.26",
+    "integrix @ git+https://github.com/jejjohnson/integrix@v0.0.18",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix@fd978d0b1c163fe0af0cac6cad4f3ae6cb8cbeda",
+]
