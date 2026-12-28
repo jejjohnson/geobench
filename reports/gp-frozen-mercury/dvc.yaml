@@ -1,0 +1,49 @@
+# The figures of the page on gaps and limits: `pixi run dvc repro reports/gp-frozen-mercury/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). `winters` uses all cores for about a minute.
+stages:
+  winters:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python winters.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/days.npz
+      - model.py
+      - winters.py
+    params:
+      - ../../configs/reports/gp-frozen-mercury.yaml:
+          - model
+          - winters
+    outs:
+      - fits/winters.json
+  forms:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python forms.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - forms.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-frozen-mercury.yaml:
+          - forms
+          - model
+    outs:
+      - fits/forms.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - draw.py
+      - fits/winters.json
+      - mercury.js
+    params:
+      - ../../configs/reports/gp-frozen-mercury.yaml:
+          - model
+    outs:
+      - html
