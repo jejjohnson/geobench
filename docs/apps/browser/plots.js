@@ -7,7 +7,7 @@
 
 {
   const { clamp, axis, field, paint, colourScale, colourBar, markBar, player, choice, readout, seriesTable, date, Plot } = Geo;
-  const { read, mapAxes, place, cellOf, walker, linePlot } = Common;
+  const { read, mapAxes, place, cellOf, walker, linePlot, tallness } = Common;
 
   // a result that is `like` another one takes its colour, dashed
   const COLOURS = ["#257de0", "#d95f02", "#b0227f", "#6a4ce2"];
@@ -23,7 +23,7 @@
     const { lon, lat } = box;
     const cursor = { x: (lon[0] + lon[1]) / 2, y: (lat[0] + lat[1]) / 2 };
     const show = readout(at.read);
-    const tall = (lat[1] - lat[0]) / ((lon[1] - lon[0]) * Math.cos((((lat[0] + lat[1]) / 2) * Math.PI) / 180));
+    const tall = tallness(box);
     const narrow = (width) => width < 620;
     const across = (width) => {
       const count = narrow(width) ? 1 : views.length;

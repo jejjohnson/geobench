@@ -183,6 +183,7 @@ stages:
             cache: false
   # A bench of the browser in the docs, scored part by part from the maps its scenario
   # saved, and the data its page draws. Without the data the page still has its scores.
+  # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
   browser_bench:
     foreach:
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1}
@@ -192,6 +193,7 @@ stages:
         - scripts/score_bench.py
         - src/geobench/browser/fills.py
         - src/geobench/figures/packed.py
+        - src/geobench/figures/standard/style.py
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
         - src/geobench/kb/backends/numpy/fields.py

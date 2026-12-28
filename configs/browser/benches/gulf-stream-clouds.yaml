@@ -7,8 +7,8 @@ problem: hole-in-a-map
 dataset: gulf-stream-sst
 name: Gulf Stream temperature under real clouds
 scenario: gulf_stream_cloud_gaps_v1
-hidden: "Where the MODIS satellite saw no sea on that day: {all.cells:,.0f} cells over eight seasons."
-seen: before and after
+hidden: "Where the MODIS satellite saw no sea on that day: {all.cells:,.0f} cells are scored, over eight seasons."
+seen: before and after; with the season taken out, also the six years before
 rival: straight-line
 # How the splits, numbered from 1, are called on the page, and when each begins.
 split_name: season
@@ -47,7 +47,7 @@ results:
   - id: patterns
     short: Patterns
     model: dineof
-    setup: 2 to 20 patterns, chosen on hidden cells
+    setup: "2, 5, 10 or 20 patterns, chosen on clear cells held out"
     from: prediction
     maps: {maps: baseline, readings: satellite_readings}
   - id: one_pattern

@@ -2791,8 +2791,8 @@ stages:
     deps:
     - path: configs/scenarios/gulf_stream_cloud_gaps_v1.yaml
       hash: md5
-      md5: 8a054b99758a072f11af88e008eb3141
-      size: 4807
+      md5: f48204403c394b58b88998f257c0003a
+      size: 5118
     - path: results/metrics/kb/gulf_stream_cloud_gaps_v1.json
       hash: md5
       md5: e87c78025f7669ddccfe160aaa76e80c
@@ -2825,7 +2825,7 @@ stages:
     outs:
     - path: results/metrics/run_costs/gulf_stream_cloud_gaps_v1.json
       hash: md5
-      md5: fad7d56ef8e29c08a223e0245a80840c
+      md5: 80eddbb706a0d86d248f9f20032810fc
       size: 271
   run_costs@gulf_stream_temperature_forecast_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
@@ -8836,8 +8836,8 @@ stages:
       nfiles: 8
     - path: src/geobench/kb
       hash: md5
-      md5: 6b8f11085d468406a35b27d17a9937ed.dir
-      size: 606771
+      md5: 358a7225d21a8aaa69ddec4a74a557e2.dir
+      size: 606759
       nfiles: 75
     - path: src/geobench/scores/rules.py
       hash: md5
@@ -8867,8 +8867,8 @@ stages:
     deps:
     - path: configs/browser/benches/gulf-stream-clouds.yaml
       hash: md5
-      md5: 1e6c6e38b4f42df71f5d65fb3338d33d
-      size: 3909
+      md5: cf44126ed60bdfd3f74ff71d9e210b45
+      size: 3992
     - path: configs/scenarios/gulf_stream_cloud_gaps_v1.yaml
       hash: md5
       md5: f48204403c394b58b88998f257c0003a
@@ -8884,8 +8884,8 @@ stages:
       size: 2198
     - path: src/geobench/browser/fills.py
       hash: md5
-      md5: e5b68df396133bbb5cdefc2e8c88f799
-      size: 8674
+      md5: 8b7924bfb8fe29df75c4166879ade914
+      size: 8747
     - path: src/geobench/core/fields.py
       hash: md5
       md5: 64c05f9121167a585fbccc4e0666ca56
@@ -8898,6 +8898,10 @@ stages:
       hash: md5
       md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
       size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
     - path: src/geobench/kb/backends/numpy/fields.py
       hash: md5
       md5: e803b09a03134966204405bc24cd66bf

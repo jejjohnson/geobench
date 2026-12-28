@@ -289,7 +289,7 @@ def run_forecast(
                 true_maps = maps.values[cast.verify]
                 slopes = fields.steepness(true_maps, maps.latitudes, maps.longitudes)
                 slopes = slopes.reshape(plan.shape)
-                front = slopes >= np.quantile(slopes, 1.0 - scenario["front_share"])
+                front = fields.steepest(slopes, scenario["front_share"])
                 plan, rival = plan[front], rival[front]
             errors.append(plan.ravel())
             rival_errors.append(rival.ravel())

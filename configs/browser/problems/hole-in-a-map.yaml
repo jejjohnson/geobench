@@ -5,11 +5,11 @@ id: hole-in-a-map
 example: gulf-stream-clouds
 hard: >-
   A cloud hides all the neighbours at once, and it comes with the weather that also changes the sea
-  below. The front is what we care about, and it is the first thing lost.
+  below. The front is what we care about, and the errors are largest there.
 contract:
   give:
     - {what: "Daily maps, with holes", carrier: GeoMapSeries, here: "a season of daily temperature maps, empty under the clouds"}
-  ask: {what: The hidden cells, carrier: a mask of the same shape, here: "{all.cells:,.0f} cells over the eight seasons"}
+  ask: {what: The hidden cells, carrier: a mask of the same shape, here: "{all.cells:,.0f} scored cells over the eight seasons"}
   back: {what: Many possible maps of the hidden cells, carrier: "GeoMapSeries (draw, day, y, x)", here: "each one a complete map, so a front can be measured on it"}
   hides: What the maps say under the clouds. We have it, because the product has no holes and we made them.
   left: [whether the clear cells are typical, how a map changes from day to day, how sharp a front can be]
