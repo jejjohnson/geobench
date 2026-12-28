@@ -3,9 +3,9 @@
     python export.py --kit plot-standards            # every plot
     python export.py --kit plot-standards ssh-map    # one
 
-No number is computed anew here. Each function runs the kit's own recipe (the one that draws
-the static plot) and keeps the arrays that the recipe hands to its base functions, or reads
-them back from the finished figure. So a page plot cannot drift away from its static twin.
+Only a few shares and periods for the text are computed anew here. Each function runs the
+kit's own recipe (the one that draws the static plot) and keeps the arrays that the recipe
+hands to its base functions, or reads them back from the finished figure. So a page plot cannot drift away from its static twin.
 
 Each plot becomes one JSON file. Short curves are plain lists. Large arrays are whole numbers
 of a small step, as differences between neighbours, deflated and base64 (see `pack`).

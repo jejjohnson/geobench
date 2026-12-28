@@ -24,20 +24,28 @@ python3 -m http.server -d docs/apps      # then open /plots/ and /plots-static/
 
 ## Run the export
 
+A `pixi run` task starts from the root of the repository, so its paths do too.
+
 ```bash
+pixi run data-pull reports/plot-standards/plot-standards.zip.dvc
 cd reports/plot-standards
-pixi run data-pull plot-standards.zip.dvc
 unzip plot-standards.zip
 python3 -m venv .venv
 .venv/bin/pip install -r plot-standards/requirements.txt
-.venv/bin/python plot-standards/data.py                             # downloads the open records, about 270 MB
+(cd plot-standards && ../.venv/bin/python -c "import data; data.download()")   # the open records, about 270 MB
 .venv/bin/python export.py --kit plot-standards                     # all plots
 .venv/bin/python export.py --kit plot-standards ssh-map             # one plot
 ```
 
 `station-levels` and `sorted-stations` fit every station many times and take two to three minutes each. The others take seconds.
 
-After a change to the numbers or the pictures, track and upload them, and commit the `.dvc` file. The site build fetches what that file names.
+The kit is a copy of its own: `geobench.figures.standard` holds tested versions of the default, ridge and extremes plots, and a change there does not reach the kit or the two pages.
+
+## After a change
+
+`python figures.py ssh-map` in the kit draws one static plot into `out/`. The pages use WebP copies of these files, made with Pillow: `Image.open("out/ssh-map.png").convert("RGB").save("ssh-map.webp", quality=90)` gives a file of about the same size as the current one. `banner.webp`, the picture at the top, has no recipe in the kit.
+
+Track and upload them, and commit the `.dvc` file. The site build fetches what that file names. Run this from the root of the repository.
 
 ```bash
 pixi run dvc add docs/apps/plots/data docs/apps/plots-static/pictures

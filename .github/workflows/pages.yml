@@ -31,7 +31,8 @@ jobs:
           environments: default docs
           cache: true
       # The numbers and the pictures of the apps come from Azure once per version and are then
-      # kept in the cache, so the site still deploys, with them, if the token expires.
+      # kept in the cache, which GitHub drops after a week without a build. With an expired token
+      # and no cache, the site still deploys, with a warning and without the plots of the apps.
       - name: Look for the apps' data in the cache
         id: kept
         uses: actions/cache/restore@v4
