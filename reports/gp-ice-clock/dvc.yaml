@@ -1,0 +1,96 @@
+# The figures of the page on evidence and leave-one-out: `pixi run dvc repro reports/gp-ice-clock/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`): four minutes on four cores, a third of it for `hide`.
+stages:
+  clock:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python clock.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - clock.py
+      - data/ngrip.npz
+      - ice.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-ice-clock.yaml:
+          - clock
+          - ice
+          - model
+    outs:
+      - fits/clock.json
+  planted:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python planted.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - clock.py
+      - data/ngrip.npz
+      - fits/clock.json
+      - ice.py
+      - model.py
+      - planted.py
+    params:
+      - ../../configs/reports/gp-ice-clock.yaml:
+          - clock
+          - ice
+          - model
+          - planted
+    outs:
+      - fits/planted.json
+  chain:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python chain.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - chain.py
+      - clock.py
+      - data/ngrip.npz
+      - ice.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-ice-clock.yaml:
+          - chain
+          - clock
+          - ice
+          - model
+    outs:
+      - fits/chain.json
+  hide:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python hide.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/ngrip.npz
+      - hide.py
+      - ice.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-ice-clock.yaml:
+          - hide
+          - ice
+          - model
+    outs:
+      - fits/hide.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - data/ngrip.npz
+      - draw.py
+      - fits/chain.json
+      - fits/clock.json
+      - fits/hide.json
+      - fits/planted.json
+      - ice.py
+      - ice.js
+    params:
+      - ../../configs/reports/gp-ice-clock.yaml:
+          - clock
+          - draw
+          - ice
+    outs:
+      - html
