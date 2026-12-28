@@ -1,0 +1,109 @@
+# The settings of reports/gp-sea-floor, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  lat: [-14.0, 63.0]
+  lon: [128.0, 240.0]
+  stride: 3  # of the arc minutes of ETOPO1
+  earthquake: [2025, 7, 29, 23, 24, 52]  # UTC, from the USGS
+  hours: [-1.0, 12.0]  # after the earthquake
+
+ocean:
+  cell: 0.2  # degrees
+  near: {lat: [24.0, 62.0], lon: [138.0, 218.0], hours: 4.6}  # the box of the runs that are compared with the recorders
+  far: {lat: [-12.0, 62.0], lon: [130.0, 238.0], hours: 9.6}  # the box of the forecast
+  every: 60.0  # s, between two readings of a recorder
+  courant: 0.6  # of the largest stable step
+  least_depth: 20.0  # m, of a water cell
+
+fault:
+  hypocentre: [52.498, 160.264]  # USGS
+  strike: 217.0  # degrees: along the trench, to the southwest
+  dip: 18.0  # degrees, down to the northwest
+  offshore: 87.0  # km from the trench to the hypocentre, across
+  rigidity: 40.0e+9  # Pa
+
+misfit:
+  # the first wave at each recorder [hours after the earthquake]
+  windows:
+    21416: [0.38, 1.0]
+    21419: [0.5, 1.5]
+    21415: [0.9, 1.65]
+    21414: [1.4, 2.2]
+    21418: [1.4, 2.6]
+    46413: [2.1, 2.9]
+    46408: [2.45, 3.25]
+    46402: [2.95, 3.7]
+  slower: [0.0, 0.04, 21]  # by how much a real wave may be slower than ours: first, last, count
+
+model:
+  smoothness: 2.5  # of the Matérn kernel
+  # normal priors of the settings, mean and spread: lengths in units of the box, the rest in units of the spread of the runs
+  priors: {length: [-0.7, 0.7], size: [0.0, 1.0], mean: [0.0, 1.0], noise: [-5.0, 1.0]}
+  steps: 60  # of the optimiser, at the most
+  waves: 1024  # random waves of a draw
+  sure: 2.0  # standard deviations of the lower confidence bound
+
+search:
+  # the sources that we allow [km]: middle along the trench from the hypocentre, middle across from the trench, length, width
+  least: [-100.0, 20.0, 50.0, 30.0]
+  most: [500.0, 200.0, 600.0, 200.0]
+  rules: [grid, simplex, doubt, improvement, bound, draw, draws, waves]
+  first: 8  # runs that every rule starts with
+  runs: 48  # with the first ones
+  repeats: 12
+  anywhere: 2000  # candidates for the next run, in the whole box
+  near: 500  # and around the best run, for each width
+  widths: [0.03, 0.1]  # of the box
+  batch: 4  # draws that are run side by side
+  parts: 7  # principal components of the waves
+  draws: 64  # of the waves, for their expected improvement
+  simplex: 0.15  # of the box, the first steps of Nelder and Mead
+
+tables:
+  fixed: [238.0, 104.0, 395.0, 107.0]  # km: the best source that any search found, rounded
+  line: 121  # sources along the trench
+  plane: [41, 25]  # sources along the trench and across it
+  everywhere: 256  # sources in the whole box
+  near: 128  # sources around the best one
+  top: [60.0, 30.0, 100.0, 50.0]  # km, half the width of that box
+  seed: 11
+  jobs: 24
+
+use:
+  judged: [grid, doubt, improvement, bound, draw]
+  narrower: [0.2, 0.1, 0.05, 0.02, 0.01]  # of the box: how far the minimum of the emulator is looked for, round by round
+  tries: 1000
+  seed: 3
+  # recorders that no run was compared with, and their first wave [hours after the earthquake]
+  hidden:
+    46403: [3.4, 4.7]
+    21420: [3.5, 5.0]
+    52402: [4.7, 5.9]
+    46416: [5.8, 6.7]
+    46419: [6.3, 7.2]
+    46404: [6.5, 7.4]
+    46407: [6.6, 7.5]
+    46411: [7.0, 7.9]
+    51425: [8.2, 9.0]
+  before: 10  # minutes at the start of a window, for the level before the wave
+  first: [0.0, 87.0, 200.0, 100.0]  # km: a guess, with the hypocentre in the middle
+  frames: [0, 241, 20]  # minutes of the film
+  thin: 2
+  small: {line: 9, plane: 17}  # every so many runs of the tables are used for the settings
+  close: {lat: [45.0, 56.0], lon: [150.0, 167.0], step: 0.1}  # degrees: the map of the uplift
+
+draw:
+  steps: 3  # of the film's numbers in a cm
+  quantiles: [0.1, 0.5, 0.9]  # of the searches
+  line_first: [10, 60, 110]  # runs of the line that the reader starts with
+  plane_first: [[4, 4], [20, 12], [36, 20], [6, 20], [34, 3]]  # columns and rows of the plane
+  where:
+    46403: south of Alaska
+    21420: south of Japan
+    52402: west Pacific
+    46416: west of Vancouver
+    46419: off Seattle
+    46404: off Oregon
+    46407: off Oregon
+    46411: off California
+    51425: near Samoa

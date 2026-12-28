@@ -1,0 +1,104 @@
+# The figures of the page on Bayesian optimisation: `pixi run dvc repro reports/gp-sea-floor/dvc.yaml`
+# The stages run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). On four cores the search takes about eight minutes, the rest four.
+stages:
+  tables:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python tables.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/etopo.nc
+      - data/recorders.npz
+      - fault.py
+      - misfit.py
+      - model.py
+      - ocean.py
+      - search.py
+      - tables.py
+    params:
+      - ../../configs/reports/gp-sea-floor.yaml:
+          - fault
+          - misfit
+          - model
+          - ocean
+          - search
+          - tables
+    outs:
+      - fits/tables.npz
+  race:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python race.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/etopo.nc
+      - data/recorders.npz
+      - fault.py
+      - misfit.py
+      - model.py
+      - ocean.py
+      - race.py
+      - search.py
+    params:
+      - ../../configs/reports/gp-sea-floor.yaml:
+          - fault
+          - misfit
+          - model
+          - ocean
+          - search
+    outs:
+      - fits/race.npz
+  use:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python use.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/etopo.nc
+      - data/recorders.npz
+      - fault.py
+      - fits/race.npz
+      - fits/tables.npz
+      - misfit.py
+      - model.py
+      - ocean.py
+      - search.py
+      - use.py
+    params:
+      - ../../configs/reports/gp-sea-floor.yaml:
+          - fault
+          - misfit
+          - model
+          - ocean
+          - search
+          - use
+    outs:
+      - fits/film.npz
+      - fits/use.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-equatorial-waves/waves.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - data/etopo.nc
+      - data/recorders.npz
+      - draw.py
+      - fits/film.npz
+      - fits/race.npz
+      - fits/tables.npz
+      - fits/use.json
+      - floor.js
+    params:
+      - ../../configs/reports/gp-sea-floor.yaml:
+          - draw
+          - fault
+          - misfit
+          - search
+          - use
+    outs:
+      - html

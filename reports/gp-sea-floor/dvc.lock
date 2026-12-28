@@ -1,0 +1,827 @@
+schema: '2.0'
+stages:
+  tables:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python tables.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/etopo.nc
+      hash: md5
+      md5: dfabe6ecc93a5bc8ded0f19196d487f5
+      size: 6941400
+    - path: data/recorders.npz
+      hash: md5
+      md5: 9395f7f3c8c8cd7006ead6ea3f72c5b7
+      size: 125519
+    - path: fault.py
+      hash: md5
+      md5: e417127945fb4e9ee04fd3d945e3b0e7
+      size: 2612
+    - path: misfit.py
+      hash: md5
+      md5: 7c8efb947e93d63f1e95ea16cb63eca4
+      size: 2963
+    - path: model.py
+      hash: md5
+      md5: 7df0c671cfcf10b46a40d47462a0cd00
+      size: 3594
+    - path: ocean.py
+      hash: md5
+      md5: 77d12d9f3f2e6a43a7f9ddceae094427
+      size: 5166
+    - path: search.py
+      hash: md5
+      md5: a18c11a6a5638b9fe49e3a3993cfc4e9
+      size: 5826
+    - path: tables.py
+      hash: md5
+      md5: 760a572f05a0b94bf6058e76faf9317e
+      size: 1815
+    params:
+      ../../configs/reports/gp-sea-floor.yaml:
+        fault:
+          hypocentre:
+          - 52.498
+          - 160.264
+          strike: 217.0
+          dip: 18.0
+          offshore: 87.0
+          rigidity: 40000000000.0
+        misfit:
+          windows:
+            21416:
+            - 0.38
+            - 1.0
+            21419:
+            - 0.5
+            - 1.5
+            21415:
+            - 0.9
+            - 1.65
+            21414:
+            - 1.4
+            - 2.2
+            21418:
+            - 1.4
+            - 2.6
+            46413:
+            - 2.1
+            - 2.9
+            46408:
+            - 2.45
+            - 3.25
+            46402:
+            - 2.95
+            - 3.7
+          slower:
+          - 0.0
+          - 0.04
+          - 21
+        model:
+          smoothness: 2.5
+          priors:
+            length:
+            - -0.7
+            - 0.7
+            size:
+            - 0.0
+            - 1.0
+            mean:
+            - 0.0
+            - 1.0
+            noise:
+            - -5.0
+            - 1.0
+          steps: 60
+          waves: 1024
+          sure: 2.0
+        ocean:
+          cell: 0.2
+          near:
+            lat:
+            - 24.0
+            - 62.0
+            lon:
+            - 138.0
+            - 218.0
+            hours: 4.6
+          far:
+            lat:
+            - -12.0
+            - 62.0
+            lon:
+            - 130.0
+            - 238.0
+            hours: 9.6
+          every: 60.0
+          courant: 0.6
+          least_depth: 20.0
+        search:
+          least:
+          - -100.0
+          - 20.0
+          - 50.0
+          - 30.0
+          most:
+          - 500.0
+          - 200.0
+          - 600.0
+          - 200.0
+          rules:
+          - grid
+          - simplex
+          - doubt
+          - improvement
+          - bound
+          - draw
+          - draws
+          - waves
+          first: 8
+          runs: 48
+          repeats: 12
+          anywhere: 2000
+          near: 500
+          widths:
+          - 0.03
+          - 0.1
+          batch: 4
+          parts: 7
+          draws: 64
+          simplex: 0.15
+        tables:
+          fixed:
+          - 238.0
+          - 104.0
+          - 395.0
+          - 107.0
+          line: 121
+          plane:
+          - 41
+          - 25
+          everywhere: 256
+          near: 128
+          top:
+          - 60.0
+          - 30.0
+          - 100.0
+          - 50.0
+          seed: 11
+          jobs: 24
+    outs:
+    - path: fits/tables.npz
+      hash: md5
+      md5: a0a7be8a598c0036248e0a29d5db0aaf
+      size: 37825
+  race:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python race.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/etopo.nc
+      hash: md5
+      md5: dfabe6ecc93a5bc8ded0f19196d487f5
+      size: 6941400
+    - path: data/recorders.npz
+      hash: md5
+      md5: 9395f7f3c8c8cd7006ead6ea3f72c5b7
+      size: 125519
+    - path: fault.py
+      hash: md5
+      md5: e417127945fb4e9ee04fd3d945e3b0e7
+      size: 2612
+    - path: misfit.py
+      hash: md5
+      md5: 7c8efb947e93d63f1e95ea16cb63eca4
+      size: 2963
+    - path: model.py
+      hash: md5
+      md5: 7df0c671cfcf10b46a40d47462a0cd00
+      size: 3594
+    - path: ocean.py
+      hash: md5
+      md5: 77d12d9f3f2e6a43a7f9ddceae094427
+      size: 5166
+    - path: race.py
+      hash: md5
+      md5: f406733fa4ac51483511aceadcf041e7
+      size: 909
+    - path: search.py
+      hash: md5
+      md5: a18c11a6a5638b9fe49e3a3993cfc4e9
+      size: 5826
+    params:
+      ../../configs/reports/gp-sea-floor.yaml:
+        fault:
+          hypocentre:
+          - 52.498
+          - 160.264
+          strike: 217.0
+          dip: 18.0
+          offshore: 87.0
+          rigidity: 40000000000.0
+        misfit:
+          windows:
+            21416:
+            - 0.38
+            - 1.0
+            21419:
+            - 0.5
+            - 1.5
+            21415:
+            - 0.9
+            - 1.65
+            21414:
+            - 1.4
+            - 2.2
+            21418:
+            - 1.4
+            - 2.6
+            46413:
+            - 2.1
+            - 2.9
+            46408:
+            - 2.45
+            - 3.25
+            46402:
+            - 2.95
+            - 3.7
+          slower:
+          - 0.0
+          - 0.04
+          - 21
+        model:
+          smoothness: 2.5
+          priors:
+            length:
+            - -0.7
+            - 0.7
+            size:
+            - 0.0
+            - 1.0
+            mean:
+            - 0.0
+            - 1.0
+            noise:
+            - -5.0
+            - 1.0
+          steps: 60
+          waves: 1024
+          sure: 2.0
+        ocean:
+          cell: 0.2
+          near:
+            lat:
+            - 24.0
+            - 62.0
+            lon:
+            - 138.0
+            - 218.0
+            hours: 4.6
+          far:
+            lat:
+            - -12.0
+            - 62.0
+            lon:
+            - 130.0
+            - 238.0
+            hours: 9.6
+          every: 60.0
+          courant: 0.6
+          least_depth: 20.0
+        search:
+          least:
+          - -100.0
+          - 20.0
+          - 50.0
+          - 30.0
+          most:
+          - 500.0
+          - 200.0
+          - 600.0
+          - 200.0
+          rules:
+          - grid
+          - simplex
+          - doubt
+          - improvement
+          - bound
+          - draw
+          - draws
+          - waves
+          first: 8
+          runs: 48
+          repeats: 12
+          anywhere: 2000
+          near: 500
+          widths:
+          - 0.03
+          - 0.1
+          batch: 4
+          parts: 7
+          draws: 64
+          simplex: 0.15
+    outs:
+    - path: fits/race.npz
+      hash: md5
+      md5: 27dcf6f1ccffa074e21dd2314710771f
+      size: 116028
+  use:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python use.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/etopo.nc
+      hash: md5
+      md5: dfabe6ecc93a5bc8ded0f19196d487f5
+      size: 6941400
+    - path: data/recorders.npz
+      hash: md5
+      md5: 9395f7f3c8c8cd7006ead6ea3f72c5b7
+      size: 125519
+    - path: fault.py
+      hash: md5
+      md5: e417127945fb4e9ee04fd3d945e3b0e7
+      size: 2612
+    - path: fits/race.npz
+      hash: md5
+      md5: 27dcf6f1ccffa074e21dd2314710771f
+      size: 116028
+    - path: fits/tables.npz
+      hash: md5
+      md5: a0a7be8a598c0036248e0a29d5db0aaf
+      size: 37825
+    - path: misfit.py
+      hash: md5
+      md5: 7c8efb947e93d63f1e95ea16cb63eca4
+      size: 2963
+    - path: model.py
+      hash: md5
+      md5: 7df0c671cfcf10b46a40d47462a0cd00
+      size: 3594
+    - path: ocean.py
+      hash: md5
+      md5: 77d12d9f3f2e6a43a7f9ddceae094427
+      size: 5166
+    - path: search.py
+      hash: md5
+      md5: a18c11a6a5638b9fe49e3a3993cfc4e9
+      size: 5826
+    - path: use.py
+      hash: md5
+      md5: f3a7a0f26b147a4e48faa49e7d135327
+      size: 8130
+    params:
+      ../../configs/reports/gp-sea-floor.yaml:
+        fault:
+          hypocentre:
+          - 52.498
+          - 160.264
+          strike: 217.0
+          dip: 18.0
+          offshore: 87.0
+          rigidity: 40000000000.0
+        misfit:
+          windows:
+            21416:
+            - 0.38
+            - 1.0
+            21419:
+            - 0.5
+            - 1.5
+            21415:
+            - 0.9
+            - 1.65
+            21414:
+            - 1.4
+            - 2.2
+            21418:
+            - 1.4
+            - 2.6
+            46413:
+            - 2.1
+            - 2.9
+            46408:
+            - 2.45
+            - 3.25
+            46402:
+            - 2.95
+            - 3.7
+          slower:
+          - 0.0
+          - 0.04
+          - 21
+        model:
+          smoothness: 2.5
+          priors:
+            length:
+            - -0.7
+            - 0.7
+            size:
+            - 0.0
+            - 1.0
+            mean:
+            - 0.0
+            - 1.0
+            noise:
+            - -5.0
+            - 1.0
+          steps: 60
+          waves: 1024
+          sure: 2.0
+        ocean:
+          cell: 0.2
+          near:
+            lat:
+            - 24.0
+            - 62.0
+            lon:
+            - 138.0
+            - 218.0
+            hours: 4.6
+          far:
+            lat:
+            - -12.0
+            - 62.0
+            lon:
+            - 130.0
+            - 238.0
+            hours: 9.6
+          every: 60.0
+          courant: 0.6
+          least_depth: 20.0
+        search:
+          least:
+          - -100.0
+          - 20.0
+          - 50.0
+          - 30.0
+          most:
+          - 500.0
+          - 200.0
+          - 600.0
+          - 200.0
+          rules:
+          - grid
+          - simplex
+          - doubt
+          - improvement
+          - bound
+          - draw
+          - draws
+          - waves
+          first: 8
+          runs: 48
+          repeats: 12
+          anywhere: 2000
+          near: 500
+          widths:
+          - 0.03
+          - 0.1
+          batch: 4
+          parts: 7
+          draws: 64
+          simplex: 0.15
+        use:
+          judged:
+          - grid
+          - doubt
+          - improvement
+          - bound
+          - draw
+          narrower:
+          - 0.2
+          - 0.1
+          - 0.05
+          - 0.02
+          - 0.01
+          tries: 1000
+          seed: 3
+          hidden:
+            46403:
+            - 3.4
+            - 4.7
+            21420:
+            - 3.5
+            - 5.0
+            52402:
+            - 4.7
+            - 5.9
+            46416:
+            - 5.8
+            - 6.7
+            46419:
+            - 6.3
+            - 7.2
+            46404:
+            - 6.5
+            - 7.4
+            46407:
+            - 6.6
+            - 7.5
+            46411:
+            - 7.0
+            - 7.9
+            51425:
+            - 8.2
+            - 9.0
+          before: 10
+          first:
+          - 0.0
+          - 87.0
+          - 200.0
+          - 100.0
+          frames:
+          - 0
+          - 241
+          - 20
+          thin: 2
+          small:
+            line: 9
+            plane: 17
+          close:
+            lat:
+            - 45.0
+            - 56.0
+            lon:
+            - 150.0
+            - 167.0
+            step: 0.1
+    outs:
+    - path: fits/film.npz
+      hash: md5
+      md5: 9dad110b34d8b9828f4bf37dbced2e30
+      size: 948917
+    - path: fits/use.json
+      hash: md5
+      md5: dd1c98f8a55b7416a4a4830437391fdb
+      size: 51694
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-equatorial-waves/waves.js
+      hash: md5
+      md5: 898ab90f6a91c48bf73e1506f1590e08
+      size: 14237
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/etopo.nc
+      hash: md5
+      md5: dfabe6ecc93a5bc8ded0f19196d487f5
+      size: 6941400
+    - path: data/recorders.npz
+      hash: md5
+      md5: 9395f7f3c8c8cd7006ead6ea3f72c5b7
+      size: 125519
+    - path: draw.py
+      hash: md5
+      md5: e39433bc527835fcc8f779236705627a
+      size: 5759
+    - path: fits/film.npz
+      hash: md5
+      md5: 9dad110b34d8b9828f4bf37dbced2e30
+      size: 948917
+    - path: fits/race.npz
+      hash: md5
+      md5: 27dcf6f1ccffa074e21dd2314710771f
+      size: 116028
+    - path: fits/tables.npz
+      hash: md5
+      md5: a0a7be8a598c0036248e0a29d5db0aaf
+      size: 37825
+    - path: fits/use.json
+      hash: md5
+      md5: dd1c98f8a55b7416a4a4830437391fdb
+      size: 51694
+    - path: floor.js
+      hash: md5
+      md5: 0da76d33348bdc74e227b82d985909ec
+      size: 14912
+    params:
+      ../../configs/reports/gp-sea-floor.yaml:
+        draw:
+          steps: 3
+          quantiles:
+          - 0.1
+          - 0.5
+          - 0.9
+          line_first:
+          - 10
+          - 60
+          - 110
+          plane_first:
+          - - 4
+            - 4
+          - - 20
+            - 12
+          - - 36
+            - 20
+          - - 6
+            - 20
+          - - 34
+            - 3
+          where:
+            46403: south of Alaska
+            21420: south of Japan
+            52402: west Pacific
+            46416: west of Vancouver
+            46419: off Seattle
+            46404: off Oregon
+            46407: off Oregon
+            46411: off California
+            51425: near Samoa
+        fault:
+          hypocentre:
+          - 52.498
+          - 160.264
+          strike: 217.0
+          dip: 18.0
+          offshore: 87.0
+          rigidity: 40000000000.0
+        misfit:
+          windows:
+            21416:
+            - 0.38
+            - 1.0
+            21419:
+            - 0.5
+            - 1.5
+            21415:
+            - 0.9
+            - 1.65
+            21414:
+            - 1.4
+            - 2.2
+            21418:
+            - 1.4
+            - 2.6
+            46413:
+            - 2.1
+            - 2.9
+            46408:
+            - 2.45
+            - 3.25
+            46402:
+            - 2.95
+            - 3.7
+          slower:
+          - 0.0
+          - 0.04
+          - 21
+        search:
+          least:
+          - -100.0
+          - 20.0
+          - 50.0
+          - 30.0
+          most:
+          - 500.0
+          - 200.0
+          - 600.0
+          - 200.0
+          rules:
+          - grid
+          - simplex
+          - doubt
+          - improvement
+          - bound
+          - draw
+          - draws
+          - waves
+          first: 8
+          runs: 48
+          repeats: 12
+          anywhere: 2000
+          near: 500
+          widths:
+          - 0.03
+          - 0.1
+          batch: 4
+          parts: 7
+          draws: 64
+          simplex: 0.15
+        use:
+          judged:
+          - grid
+          - doubt
+          - improvement
+          - bound
+          - draw
+          narrower:
+          - 0.2
+          - 0.1
+          - 0.05
+          - 0.02
+          - 0.01
+          tries: 1000
+          seed: 3
+          hidden:
+            46403:
+            - 3.4
+            - 4.7
+            21420:
+            - 3.5
+            - 5.0
+            52402:
+            - 4.7
+            - 5.9
+            46416:
+            - 5.8
+            - 6.7
+            46419:
+            - 6.3
+            - 7.2
+            46404:
+            - 6.5
+            - 7.4
+            46407:
+            - 6.6
+            - 7.5
+            46411:
+            - 7.0
+            - 7.9
+            51425:
+            - 8.2
+            - 9.0
+          before: 10
+          first:
+          - 0.0
+          - 87.0
+          - 200.0
+          - 100.0
+          frames:
+          - 0
+          - 241
+          - 20
+          thin: 2
+          small:
+            line: 9
+            plane: 17
+          close:
+            lat:
+            - 45.0
+            - 56.0
+            lon:
+            - 150.0
+            - 167.0
+            step: 0.1
+    outs:
+    - path: html
+      hash: md5
+      md5: 7e17effbcc01cbfd7625a664b7f9886c.dir
+      size: 4106368
+      nfiles: 8
