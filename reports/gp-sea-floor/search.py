@@ -110,7 +110,7 @@ def by_simplex(runs, rng):
     """Nelder and Mead, from the best first run, and from a new place when it stops."""
     start = runs.best()
     while len(runs.waves) < LAST:
-        minimize(lambda u: runs.add(np.clip(u, 0, 1)), start, method="Nelder-Mead", options=dict(maxfev=LAST - len(runs.waves), xatol=0.01, fatol=1e-3, initial_simplex=np.clip(start + CONFIG["simplex"] * np.r_[[np.zeros(4)], np.eye(4) * np.where(start > 0.5, -1, 1)], 0, 1)))
+        minimize(lambda u: runs.add(np.clip(u, 0, 1)), start, method="Nelder-Mead", options=dict(maxfev=LAST - len(runs.waves), xatol=CONFIG["close"]["place"], fatol=CONFIG["close"]["value"], initial_simplex=np.clip(start + CONFIG["simplex"] * np.r_[[np.zeros(4)], np.eye(4) * np.where(start > 0.5, -1, 1)], 0, 1)))
         start = rng.random(4)
 
 
