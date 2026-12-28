@@ -15,10 +15,15 @@ import numpy as np
 import pandas as pd
 from model import CHAIN, FIRST, HERE, NOISE, PARTS, PRODUCT, START, WAVES, anomalies, boxes, fit, gather, read, readings, score, total, whole_score
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 ALL = tuple(PARTS)
 MARCH = [(dt.date(2015, 3, d) - FIRST).days for d in range(1, 32)]
-WINDOW = slice((dt.date(2014, 12, 1) - FIRST).days, (dt.date(2015, 7, 1) - FIRST).days)
+WINDOW = slice(*((dt.date(*day) - FIRST).days for day in CONFIG["window"]))
 
 
 def start(*parts, extra=None):

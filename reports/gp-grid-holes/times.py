@@ -17,10 +17,15 @@ import numpy as np
 from model import HERE, Sheet, bay, centred, clock, distances, save
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-DAYS, PLACES = 60, 200
-SHARES = (0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.98)
-TOL, RANK = 1e-4, 100
+
+CONFIG = read_settings(__file__)
+
+
+DAYS, PLACES = CONFIG["days"], CONFIG["places"]
+SHARES = CONFIG["shares"]
+TOL, RANK = CONFIG["tol"], CONFIG["rank"]
 
 
 class Pairs(Sheet):
@@ -80,7 +85,7 @@ def clouds(rng, apart):
 
 if __name__ == "__main__":
     settings = json.loads((HERE / "fits" / "settings.json").read_text())["settings"]
-    rng = np.random.default_rng(60)
+    rng = np.random.default_rng(CONFIG["seed"])
     full, km, _ = bay()
     # places next to each other, so that the small bay is a bay
     middle = km[np.argmin(np.hypot(*(km - np.median(km, 0)).T))]

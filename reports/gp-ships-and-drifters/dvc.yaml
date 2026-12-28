@@ -2,30 +2,38 @@
 # The fits run in their own environment (`uv.lock`): the default one has no JAX. NUTS uses four cores, one per chain.
 stages:
   ways:
-    cmd: uv run --locked python ways.py
+    cmd: env PYTHONPATH=../../src uv run --locked python ways.py
     deps:
       - data/sea.npz
       - model.py
       - pyproject.toml
       - uv.lock
       - ways.py
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - model
+          - ways
     outs:
       - fits/ways.json
       - fits/ways.npz
   sweep:
-    cmd: uv run --locked python sweep.py
+    cmd: env PYTHONPATH=../../src uv run --locked python sweep.py
     deps:
       - data/sea.npz
       - model.py
       - pyproject.toml
       - sweep.py
       - uv.lock
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - model
+          - sweep
     outs:
       - fits/sweep.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -39,5 +47,8 @@ stages:
       - fits/ways.json
       - fits/ways.npz
       - ways.js
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - draw
     outs:
       - html

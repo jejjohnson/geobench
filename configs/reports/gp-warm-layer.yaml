@@ -1,0 +1,48 @@
+# The settings of reports/gp-warm-layer, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: 365  # the first visit of the figure is close to the pole on this day
+  areas: [1.2, 2.2, 40]  # million km², and the number of bars
+
+explain:
+  visits: 130
+  squares: 60
+  counts: [100, 200, 400, 800, 1600]
+  f: 1024
+  s: 1000
+  more: [500, 1000, 2000, 3000]
+  seed: 0
+
+fetch_profiles:
+  years: [2007, 2008]
+  south: 70.0
+  edges: [95, 746, 10]  # for np.arange; m
+  cell: 50  # cell, deep, strait: km, m, km
+  deep: 1000
+  strait: -850
+
+fit:
+  subsets: 8
+  visits: 160
+  every: 3
+  seed: 0
+
+hide:
+  m: 2000
+  f: 1024
+  s: 400
+  seed: 1
+  far: [0, 50, 100, 200, 1000]  # km to the nearest visit of another instrument
+
+model:
+  guess: {size: 1.2, reach: 700.0, memory: 1500.0, tall: 250.0, ripple: 0.25, ripple_tall: 60.0, noise: 0.05}
+  visit: 4  # days
+  southern: -850.0  # km: the profiles beyond this line are in Fram Strait, where the water comes in
+
+region:
+  s: 200  # day, s, seed, cell, shown: CELL in million km²
+  seed: 2
+  cell: 0.0025000000000000005
+  shown: 6
+  warm: 1.0  # warm, shallow: °C and m
+  shallow: 300.0

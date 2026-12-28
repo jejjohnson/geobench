@@ -1,6 +1,6 @@
 """Every Argo profile off Argentina, Uruguay and southern Brazil, and the sea level above it. Run by hand: the result is `data/`, kept by DVC.
 
-    uvx --python 3.13 --with netCDF4,numpy,pandas,numcodecs,matplotlib python fetch_data.py
+    PYTHONPATH=../../src uvx --python 3.13 --with netCDF4,numpy,pandas,numcodecs,matplotlib,pyyaml python fetch_data.py
 
 Three public sources, no login:
 
@@ -25,16 +25,21 @@ import numpy as np
 import pandas as pd
 from matplotlib.image import imread
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 ARGO = "https://argo-gdac-sandbox.s3.eu-west-3.amazonaws.com/pub"
 LEVEL = "https://s3.waw3-1.cloudferro.com/mdl-arco-geo-045/arco/SEALEVEL_GLO_PHY_L4_MY_008_047/cmems_obs-sl_glo_phy-ssh_my_allsat-l4-duacs-0.125deg_P1D_202411/geoChunked.zarr"
 FLOOR = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
-WEST, EAST, SOUTH, NORTH = -60.0, -46.0, -45.0, -33.0  # degrees
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]  # degrees
 EPOCH, START, END = (np.datetime64(d) for d in ("1950-01-01", "2010-01-01", "2025-01-01"))
-DEEP, NEAR = 400.0, 60.0  # dbar: the level, and how close the readings above and below have to be
-MAPS = tuple(np.datetime64(d) for d in ("2016-02-15", "2016-08-15", "2019-05-15", "2022-11-15"))  # fixed before any fit
+DEEP, NEAR = CONFIG["deep"], CONFIG["near"]  # dbar: the level, and how close the readings above and below have to be
+MAPS = tuple(np.datetime64(d) for d in CONFIG["maps"])  # fixed before any fit
 LEVEL_START = np.datetime64("1993-01-01")
 
 

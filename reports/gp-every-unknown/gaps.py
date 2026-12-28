@@ -8,14 +8,20 @@ The model never sees it.
 
 import numpy as np
 import pandas as pd
-from model import HERE, apart, load, matern, sample
+from model import HERE, apart, load, sample
 from scipy.linalg import cholesky, solve_triangular
 from scipy.optimize import minimize
 from scipy.special import expit
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
 
-FLOOR = -1.93  # °C, just below the freezing point of this water: no reading can be colder
-SWEEPS, WARM_UP, THIN, SEED = 6000, 1000, 10, 0
+
+CONFIG = read_settings(__file__)
+
+
+FLOOR = CONFIG["floor"]  # °C, just below the freezing point of this water: no reading can be colder
+SWEEPS, WARM_UP, THIN, SEED = CONFIG["sweeps"], CONFIG["warm_up"], CONFIG["thin"], CONFIG["seed"]
 
 
 class Gaps:

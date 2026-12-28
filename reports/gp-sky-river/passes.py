@@ -6,14 +6,14 @@ The exact error of a hidden pass needs no new fit: with `P = A⁻¹`, it is `P_k
 import json
 
 import numpy as np
-from model import HERE, SMALL_PASS, Summary, inverse, kernel, read_settings, read_week
+from model import HERE, SMALL_PASS, Summary, fitted_settings, inverse, kernel, read_week
 from patch import STEPS, cut, looks
 from scipy.linalg import cholesky, lapack, solve_triangular
 from whole import nearest, score, total
 
 
 if __name__ == "__main__":
-    s, week = read_settings(), read_week()
+    s, week = fitted_settings(), read_week()
     x, y = cut(week, week.vapour.mean())
     orbit = cut(week._replace(vapour=week.orbit.astype(float)), 0.0)[1].astype(int)
     order = [k for k in np.unique(orbit) if (orbit == k).sum() >= SMALL_PASS]

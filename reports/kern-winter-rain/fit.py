@@ -3,11 +3,17 @@
 import json
 
 import numpy as np
-from model import HERE, RIDGES, dual, forecast, left_out, middle, nino, primal, rms, winters
+from model import HERE, RIDGES, dual, forecast, left_out, middle, nino, primal, winters
+
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-FIRST = 1990  # the first winter that we forecast from the ones before
-SHUFFLES = 1000
+CONFIG = read_settings(__file__)
+
+
+FIRST = CONFIG["first"]  # the first winter that we forecast from the ones before
+SHUFFLES = CONFIG["shuffles"]
 
 
 def by_index(y, index, new):
@@ -32,7 +38,7 @@ if __name__ == "__main__":
     # and with the ridge chosen without that winter
     said["left_out"]["nested"] = rms([y[n] - forecast(K[np.ix_(mask[n], mask[n])], y[mask[n]], K[n : n + 1, mask[n]])[0][0] for n in range(N)])
     # maps that belong to other winters
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(CONFIG["seed"])
     said["shuffled"] = [float(np.sqrt((left_out(K, rng.permutation(y)) ** 2).mean(1).min())) for _ in range(SHUFFLES)]
 
     # the two solves

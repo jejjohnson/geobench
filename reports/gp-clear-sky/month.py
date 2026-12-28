@@ -12,12 +12,17 @@ from jax.scipy.linalg import cho_solve, solve_triangular
 from jax.scipy.stats import norm
 from model import HERE, SEED, average, best, climb_sites, exact, looks, matern, named, places, prior, regression, sky, solve, true_evidence
 
+from geobench.tutorials.settings import read_settings
 
-CHAINS = 4
-MONTHS = dict(january=range(31), february=range(31, 60), march=range(60, 91))
+
+CONFIG = read_settings(__file__)
+
+
+CHAINS = CONFIG["chains"]
+MONTHS = {name: range(*days) for name, days in CONFIG["months"].items()}
 WAYS = "vi", "ep", "laplace"
-THIN = 2  # every second pixel, in both directions
-AHEAD = 23  # looks: the two orbits overlap in a strip that both see in February and March
+THIN = CONFIG["thin"]  # every second pixel, in both directions
+AHEAD = CONFIG["ahead"]  # looks: the two orbits overlap in a strip that both see in February and March
 
 
 def flat_out(L, p, y, start, rounds=400):
@@ -155,7 +160,7 @@ def judged(s, at, cells, days, start):
         m, S, *_ = solve(w, L, p, y)
         f, C = onto(p, x, L, km, m, S)
         chances[name] = np.asarray(norm.cdf(f / jnp.sqrt(1 + jnp.diag(C) + jnp.exp(2 * p[3]))))
-        draws = on_a_day(p, f + jax.random.normal(jax.random.key(1), (2000, len(km))) @ jnp.linalg.cholesky(C + 1e-6 * jnp.eye(len(km))).T).mean(1)
+        draws = on_a_day(p, f + jax.random.normal(jax.random.key(CONFIG["seed"]), (2000, len(km))) @ jnp.linalg.cholesky(C + 1e-6 * jnp.eye(len(km))).T).mean(1)
         out["settings"][name], out["shares"][name] = dict(value=value, **named(p)), [float(q) for q in jnp.quantile(draws, jnp.array([0.025, 0.5, 0.975]))]
     season = np.nanmean(s.clear[:, 1][:, cells], 0)
     logs = {k: scores(c, clear) for k, c in chances.items()}

@@ -1,6 +1,6 @@
 """Make `data/`: the ozone columns of Sentinel-5P south of 45° S on 1 October 2024, and the coast. A download, run once.
 
-    uv run --no-project --with fsspec,h5py,aiohttp,requests python reports/gp-ozone-hole/fetch_ozone.py
+    PYTHONPATH=src uv run --no-project --with fsspec,h5py,aiohttp,requests,pyyaml python reports/gp-ozone-hole/fetch_ozone.py
 
 The files are public and need no login (Copernicus Sentinel data, on the Registry of Open Data on AWS). An orbit is a
 file of 330 MB, and only the pieces that are needed are read. Processes and not threads, since h5py has one lock.
@@ -17,12 +17,17 @@ import h5py
 import numpy as np
 import requests
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://meeo-s5p.s3.amazonaws.com/"
 FOLDER = "OFFL/L2__O3____/2024/10/01/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
-ROWS = slice(0, 2087)  # the southern half of an orbit
-DOBSON = 2241.15  # DU for one mol m⁻²
+ROWS = slice(*CONFIG["rows"])  # the southern half of an orbit
+DOBSON = CONFIG["dobson"]  # DU for one mol m⁻²
 EARTH = 6371.0
 
 

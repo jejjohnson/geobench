@@ -11,10 +11,16 @@ import time
 
 import numpy as np
 from fit import FEATURES, HALF_WIDTHS, MODES, SEED, THIN
-from model import HERE, Fixed, Random, Weights, exact_map, readings, settings, squares
+from model import HERE, Fixed, Random, Weights, exact_map, readings, settings
+
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
 
 
-FOLDS = 10
+CONFIG = read_settings(__file__)
+
+
+FOLDS = CONFIG["folds"]
 
 
 def simple(where, hpa, hidden):
@@ -23,7 +29,7 @@ def simple(where, hpa, hidden):
     for t in np.unique(where[:, 2]):
         mine, others = where[hidden, 2] == t, (where[:, 2] == t) & ~hidden
         mean[mine] = hpa[others].mean()
-        near[mine] = hpa[others][squares(where[hidden][mine, :2], where[others, :2]).argmin(axis=1)]
+        near[mine] = hpa[others][squared_distances(where[hidden][mine, :2], where[others, :2]).argmin(axis=1)]
     return mean, near
 
 

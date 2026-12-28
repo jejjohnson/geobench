@@ -17,16 +17,49 @@ stages:
       size: 56837
     - path: fit.py
       hash: md5
-      md5: acd9676ecf79f7886f5ceaffec043468
-      size: 4597
+      md5: a8e40c53b6390766559802c935cd12b0
+      size: 4640
     - path: model.py
       hash: md5
-      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
-      size: 6441
+      md5: 20f0b5df113deced43b13223311e045d
+      size: 6598
     - path: twin.py
       hash: md5
-      md5: 7b099d12fc125fcfc2d5109f2c39a49d
-      size: 1610
+      md5: 4a6af0c55d0ccd5e42009565915b2467
+      size: 1714
+    params:
+      ../../configs/reports/gp-areas.yaml:
+        fit:
+          apart: 10
+          groups:
+            no buoy:
+            - 0
+            - 0
+            1 to 30 days:
+            - 1
+            - 30
+            more than 30 days:
+            - 31
+            - 366
+        model:
+          world_sd: 1000.0
+          sd_top:
+          - 1.0
+          - 0.01
+          share_low:
+          - 0.5
+          - 0.6666666666666666
+          sds:
+          - 0.05
+          - 3.0
+          - 12
+          share_logits:
+          - -5
+          - 5
+          - 13
+          seed: 2016
+        twin:
+          worlds: 40
     outs:
     - path: fits/twin.csv
       hash: md5
@@ -49,12 +82,43 @@ stages:
       size: 56837
     - path: fit.py
       hash: md5
-      md5: acd9676ecf79f7886f5ceaffec043468
-      size: 4597
+      md5: a8e40c53b6390766559802c935cd12b0
+      size: 4640
     - path: model.py
       hash: md5
-      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
-      size: 6441
+      md5: 20f0b5df113deced43b13223311e045d
+      size: 6598
+    params:
+      ../../configs/reports/gp-areas.yaml:
+        fit:
+          apart: 10
+          groups:
+            no buoy:
+            - 0
+            - 0
+            1 to 30 days:
+            - 1
+            - 30
+            more than 30 days:
+            - 31
+            - 366
+        model:
+          world_sd: 1000.0
+          sd_top:
+          - 1.0
+          - 0.01
+          share_low:
+          - 0.5
+          - 0.6666666666666666
+          sds:
+          - 0.05
+          - 3.0
+          - 12
+          share_logits:
+          - -5
+          - 5
+          - 13
+          seed: 2016
     outs:
     - path: fits/scores.csv
       hash: md5
@@ -75,10 +139,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -109,20 +173,51 @@ stages:
       size: 56837
     - path: draw.py
       hash: md5
-      md5: 550afa426707895861fe2a2d38e8ed4b
-      size: 4061
+      md5: e1e51bdeda9a58f976ac7ee92b0c211b
+      size: 2379
     - path: fit.py
       hash: md5
-      md5: acd9676ecf79f7886f5ceaffec043468
-      size: 4597
+      md5: a8e40c53b6390766559802c935cd12b0
+      size: 4640
     - path: fits/seas.csv
       hash: md5
       md5: 5dd6cae83e64f110aed3254c2df2e2b9
       size: 35678
     - path: model.py
       hash: md5
-      md5: 1cbb3f07f940413cfbd30ce2d370c6c8
-      size: 6441
+      md5: 20f0b5df113deced43b13223311e045d
+      size: 6598
+    params:
+      ../../configs/reports/gp-areas.yaml:
+        fit:
+          apart: 10
+          groups:
+            no buoy:
+            - 0
+            - 0
+            1 to 30 days:
+            - 1
+            - 30
+            more than 30 days:
+            - 31
+            - 366
+        model:
+          world_sd: 1000.0
+          sd_top:
+          - 1.0
+          - 0.01
+          share_low:
+          - 0.5
+          - 0.6666666666666666
+          sds:
+          - 0.05
+          - 3.0
+          - 12
+          share_logits:
+          - -5
+          - 5
+          - 13
+          seed: 2016
     outs:
     - path: html
       hash: md5

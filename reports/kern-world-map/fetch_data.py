@@ -13,9 +13,14 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-YEARS = range(2001, 2021)
+YEARS = range(*CONFIG["years"])
 LINK = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.csvp?ssta%5B({}-12-15)%5D%5B(0.0)%5D%5B(-88):(88)%5D%5B(0):(358)%5D"
 
 

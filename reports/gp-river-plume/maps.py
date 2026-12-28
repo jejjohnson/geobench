@@ -13,8 +13,13 @@ import numpy as np
 from model import HERE, MAIN, WINDOWS, exact_map, read, sparse_map, spread
 from places import middle, start
 
+from geobench.tutorials.settings import read_settings
 
-STEP, COUNT, MERIDIAN, WIDTH = 50.0, 400, -47.0, 1.0  # km, places, degrees
+
+CONFIG = read_settings(__file__)
+
+
+STEP, COUNT, MERIDIAN, WIDTH = CONFIG["step"], CONFIG["count"], CONFIG["meridian"], CONFIG["width"]  # km, places, degrees
 
 
 def theta_of(row):

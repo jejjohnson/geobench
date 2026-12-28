@@ -1,0 +1,30 @@
+# The settings of reports/kern-many-points, a section for each script (geobench.tutorials.settings reads them).
+
+clock:
+  ns: [1000, 3000, 10000, 30000, 97679]
+  k: 20
+  runs: 3
+  seed: 0
+
+draw:
+  shown: 4  # the map shows each fourth reading
+
+fetch_data:
+  satellites: [s6a-lr, s3a, s3b, h2b, c2n, j3n]
+  days: [11, 17]
+  south: -60
+  north: -20
+  west: -70
+  east: -10
+
+fit:
+  test: s3b  # learn, test: the satellite that chooses the settings, and the one that is guessed in the end
+  lengths: [100, 200, 300, 400, 600, 800, 1200]
+  noises: [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1]
+  settled: 80
+  ks: [1, 2, 3, 5, 10, 20, 40, 80, 160, 320]
+  every: 5
+  apart: [0.01, 5000, 58]  # for np.geomspace; km
+  pairs: 2000
+  row: 400
+  seed: 32

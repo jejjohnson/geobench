@@ -3,22 +3,110 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-ligurian-sea/data/buoy.npz
       hash: md5
       md5: 47bbe481eba893727687d078622e6b19
       size: 141729
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: fit.py
       hash: md5
-      md5: d6d3c9d59b5bbf4bfe86e72839799dd7
-      size: 7273
+      md5: d2cdf957edb7bf080bb629e5d9029e38
+      size: 7340
     - path: spectrum.py
       hash: md5
-      md5: 548acaa9b4a2005810683b0db7b7dea8
-      size: 3459
+      md5: f59ae1410bca9b8742b0d8908fa3b746
+      size: 3615
+    params:
+      ../../configs/reports/kern-buoy-gaps.yaml:
+        fit:
+          seed: 0
+        spectrum:
+          long: 240
+          gap:
+          - 102
+          - 138
+          summer:
+          - 0.42
+          - 0.72
+          learn:
+          - 2008
+          - 2009
+          - 2010
+          - 2011
+          - 2012
+          test:
+          - 2013
+          - 2014
+          - 2015
+          latitude: 43.42
+          models_starts:
+            rbf:
+            - 1
+            - 0.5
+            matern:
+            - 1.2
+            - 4
+            day:
+            - 1.2
+            - 4
+            - 0.3
+            - 10
+            turn:
+            - 1.2
+            - 4
+            - 0.3
+            - 10
+            - 0.1
+            - 0.6
+            - 1.4
+            bumps:
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 1
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 0.1
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 2
+            clock:
+            - 1.2
+            - 4
+            - 0.3
+            - 0.1
+            - 10
+            - 16
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
     outs:
     - path: fits/spectrum.json
       hash: md5
@@ -27,14 +115,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -69,16 +161,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-ligurian-sea/data/buoy.npz
       hash: md5
       md5: 47bbe481eba893727687d078622e6b19
       size: 141729
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: draw.py
       hash: md5
       md5: 13cced4efffd251a8a338fb5ff368133
@@ -93,8 +185,86 @@ stages:
       size: 12317
     - path: spectrum.py
       hash: md5
-      md5: 548acaa9b4a2005810683b0db7b7dea8
-      size: 3459
+      md5: f59ae1410bca9b8742b0d8908fa3b746
+      size: 3615
+    params:
+      ../../configs/reports/kern-buoy-gaps.yaml:
+        spectrum:
+          long: 240
+          gap:
+          - 102
+          - 138
+          summer:
+          - 0.42
+          - 0.72
+          learn:
+          - 2008
+          - 2009
+          - 2010
+          - 2011
+          - 2012
+          test:
+          - 2013
+          - 2014
+          - 2015
+          latitude: 43.42
+          models_starts:
+            rbf:
+            - 1
+            - 0.5
+            matern:
+            - 1.2
+            - 4
+            day:
+            - 1.2
+            - 4
+            - 0.3
+            - 10
+            turn:
+            - 1.2
+            - 4
+            - 0.3
+            - 10
+            - 0.1
+            - 0.6
+            - 1.4
+            bumps:
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 1
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 0.1
+            - - 1
+              - 1
+              - 0.3
+              - 5
+              - 0.3
+              - 0.2
+              - 2
+            clock:
+            - 1.2
+            - 4
+            - 0.3
+            - 0.1
+            - 10
+            - 16
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
     outs:
     - path: html
       hash: md5

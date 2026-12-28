@@ -7,19 +7,22 @@ import jax.numpy as jnp
 import jax.random as jr
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
-ARRIVAL = dict(chile=14.6, japan=4.0, tonga=5.0)  # hours after the first reading
-SEEN, HIDDEN = 120, 30  # readings, one every six minutes
-EVERY, WINDOWS = 80, 5  # a new window every eight hours, five for each tsunami
-# (median, spread of the logarithm): minutes, cm, hours, cm
-PRIOR = dict(period=(35.0, 0.5), size=(8.0, 0.7), memory=(6.0, 0.7), noise=(1.5, 0.5))
-SWINGS = 3
-SLOW = (
-    15.0,
-    4.0,
-)  # cm and hours: what the tide table and the weather leave over, a smooth curve
+ARRIVAL = CONFIG["arrival"]  # hours after the first reading
+SEEN, HIDDEN = CONFIG["seen"], CONFIG["hidden"]  # readings, one every six minutes
+# readings between two windows, and windows for each tsunami
+EVERY, WINDOWS = CONFIG["every"], CONFIG["windows"]
+PRIOR = CONFIG["prior"]  # (median, spread of the logarithm): minutes, cm, hours, cm
+SWINGS = CONFIG["swings"]
+# cm and hours: what the tide table and the weather leave over, a smooth curve
+SLOW = CONFIG["slow"]
 
 
 def windows():

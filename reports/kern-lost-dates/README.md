@@ -18,7 +18,7 @@ The figures and numbers of tutorial 6.3 of kernellib's [kernel tutorials](https:
 - **Too few neighbours** and the graph falls into pieces. This also happens with a map for each day and three neighbours. **Too many** (15 to 20 of 50) and edges cut across the bend.
 - **The season** is in the maps too: in 2020 the first component of PCA follows the mean level of the Gulf (0.95). Without the mean of each map the result is the same (PCA 0.84, 0.61, 0.86, and the graph 1.00).
 - **With a map a month** and two neighbours the order depends on the first day: 0.48 to 1.00 in 2020, 0.80 in the middle.
-- **The commute-time kernel**, the pseudo-inverse of the graph Laplacian, gives the same eigenvector as its largest component (`fit.py` asserts it).
+- **The commute-time kernel**, the pseudo-inverse of the graph Laplacian, has as its largest component the smoothest eigenvector of L v = λ v (`fit.py` asserts it). The eigenmap solves L v = λ D v, so the two coordinates are not the same, but the order is as good.
 
 | File | What it is |
 |---|---|

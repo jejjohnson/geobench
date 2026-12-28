@@ -13,12 +13,54 @@ stages:
       size: 1119614
     - path: fit.py
       hash: md5
-      md5: 557854548b6b0c95ac6d8bf024e95da5
-      size: 3198
+      md5: 868151ca90b27347a3c0d71f0fba1104
+      size: 3162
     - path: model.py
       hash: md5
-      md5: 20c267f19414a444049f519a06348e11
-      size: 13684
+      md5: a4b4b74a45d6993024e7baa35fc6cee4
+      size: 13528
+    params:
+      ../../configs/reports/gp-trend-season-space.yaml:
+        fit:
+          places:
+            Gulf of Lion:
+            - 4.5
+            - 42.5
+            Tyrrhenian Sea:
+            - 12.5
+            - 39.5
+            Northern Adriatic:
+            - 13.5
+            - 44.5
+            Ionian Sea:
+            - 18.5
+            - 36.5
+            Levantine Sea:
+            - 31.5
+            - 33.5
+          seed: 3
+        model:
+          start:
+            trend: 0.5
+            trend_years: 10.0
+            season: 3.0
+            season_smooth: 1.0
+            season_years: 50.0
+            local: 0.2
+            local_km: 500.0
+            wide: 0.5
+            wide_km: 1000.0
+            narrow: 0.25
+            narrow_km: 150.0
+            weather_years: 0.12
+            noise: 0.05
+            years: 0.3
+            years_long: 2.0
+          line: 0.05
+          off:
+            years: 0.0
+            years_long: 2.0
+            season_mean: 0.0
     outs:
     - path: fits/cost.json
       hash: md5
@@ -53,16 +95,61 @@ stages:
       size: 1119614
     - path: fit.py
       hash: md5
-      md5: 557854548b6b0c95ac6d8bf024e95da5
-      size: 3198
+      md5: 868151ca90b27347a3c0d71f0fba1104
+      size: 3162
     - path: model.py
       hash: md5
-      md5: 20c267f19414a444049f519a06348e11
-      size: 13684
+      md5: a4b4b74a45d6993024e7baa35fc6cee4
+      size: 13528
     - path: trials.py
       hash: md5
-      md5: cb2f7fcae5dea2e0b25b2de7a4ee3955
-      size: 4523
+      md5: aae8db06b8f6be79cabfe2f6d758e04c
+      size: 4639
+    params:
+      ../../configs/reports/gp-trend-season-space.yaml:
+        fit:
+          places:
+            Gulf of Lion:
+            - 4.5
+            - 42.5
+            Tyrrhenian Sea:
+            - 12.5
+            - 39.5
+            Northern Adriatic:
+            - 13.5
+            - 44.5
+            Ionian Sea:
+            - 18.5
+            - 36.5
+            Levantine Sea:
+            - 31.5
+            - 33.5
+          seed: 3
+        model:
+          start:
+            trend: 0.5
+            trend_years: 10.0
+            season: 3.0
+            season_smooth: 1.0
+            season_years: 50.0
+            local: 0.2
+            local_km: 500.0
+            wide: 0.5
+            wide_km: 1000.0
+            narrow: 0.25
+            narrow_km: 150.0
+            weather_years: 0.12
+            noise: 0.05
+            years: 0.3
+            years_long: 2.0
+          line: 0.05
+          off:
+            years: 0.0
+            years_long: 2.0
+            season_mean: 0.0
+        trials:
+          hidden: 48
+          seas: 12
     outs:
     - path: fits/hidden.csv
       hash: md5
@@ -93,12 +180,54 @@ stages:
       size: 1119614
     - path: fit.py
       hash: md5
-      md5: 557854548b6b0c95ac6d8bf024e95da5
-      size: 3198
+      md5: 868151ca90b27347a3c0d71f0fba1104
+      size: 3162
     - path: model.py
       hash: md5
-      md5: 20c267f19414a444049f519a06348e11
-      size: 13684
+      md5: a4b4b74a45d6993024e7baa35fc6cee4
+      size: 13528
+    params:
+      ../../configs/reports/gp-trend-season-space.yaml:
+        fit:
+          places:
+            Gulf of Lion:
+            - 4.5
+            - 42.5
+            Tyrrhenian Sea:
+            - 12.5
+            - 39.5
+            Northern Adriatic:
+            - 13.5
+            - 44.5
+            Ionian Sea:
+            - 18.5
+            - 36.5
+            Levantine Sea:
+            - 31.5
+            - 33.5
+          seed: 3
+        model:
+          start:
+            trend: 0.5
+            trend_years: 10.0
+            season: 3.0
+            season_smooth: 1.0
+            season_years: 50.0
+            local: 0.2
+            local_km: 500.0
+            wide: 0.5
+            wide_km: 1000.0
+            narrow: 0.25
+            narrow_km: 150.0
+            weather_years: 0.12
+            noise: 0.05
+            years: 0.3
+            years_long: 2.0
+          line: 0.05
+          off:
+            years: 0.0
+            years_long: 2.0
+            season_mean: 0.0
     outs:
     - path: fits/alternatives.csv
       hash: md5
@@ -111,10 +240,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -133,12 +262,12 @@ stages:
       size: 1119614
     - path: draw.py
       hash: md5
-      md5: e31b4ac1aec658b8bc6055242d038390
-      size: 6123
+      md5: 4d8a9aca6fcf4ced79e1fc98d89e98e4
+      size: 4667
     - path: fit.py
       hash: md5
-      md5: 557854548b6b0c95ac6d8bf024e95da5
-      size: 3198
+      md5: 868151ca90b27347a3c0d71f0fba1104
+      size: 3162
     - path: fits/draws.npz
       hash: md5
       md5: 813b7c331d2270129c17295ecc2a7df3
@@ -165,12 +294,56 @@ stages:
       size: 10269
     - path: model.py
       hash: md5
-      md5: 20c267f19414a444049f519a06348e11
-      size: 13684
+      md5: a4b4b74a45d6993024e7baa35fc6cee4
+      size: 13528
     - path: sums.js
       hash: md5
       md5: c5be391aff366ba304ed207ad1313a4d
       size: 14825
+    params:
+      ../../configs/reports/gp-trend-season-space.yaml:
+        draw:
+          seed: 11
+        fit:
+          places:
+            Gulf of Lion:
+            - 4.5
+            - 42.5
+            Tyrrhenian Sea:
+            - 12.5
+            - 39.5
+            Northern Adriatic:
+            - 13.5
+            - 44.5
+            Ionian Sea:
+            - 18.5
+            - 36.5
+            Levantine Sea:
+            - 31.5
+            - 33.5
+          seed: 3
+        model:
+          start:
+            trend: 0.5
+            trend_years: 10.0
+            season: 3.0
+            season_smooth: 1.0
+            season_years: 50.0
+            local: 0.2
+            local_km: 500.0
+            wide: 0.5
+            wide_km: 1000.0
+            narrow: 0.25
+            narrow_km: 150.0
+            weather_years: 0.12
+            noise: 0.05
+            years: 0.3
+            years_long: 2.0
+          line: 0.05
+          off:
+            years: 0.0
+            years_long: 2.0
+            season_mean: 0.0
     outs:
     - path: html
       hash: md5

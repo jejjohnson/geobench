@@ -18,13 +18,18 @@ import numpy as np
 import pandas as pd
 from matplotlib.image import imread
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://argo-gdac-sandbox.s3.eu-west-3.amazonaws.com/pub"
 FLOOR = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
-START, END = np.datetime64("2023-08-01"), np.datetime64("2023-09-10")
-WEST, EAST, NORTH = -55.0, 10.0, -57.0  # degrees
-LEVELS = (10, 20, 300)  # dbar, about the same number in metres
+START, END = np.datetime64(CONFIG["start"]), np.datetime64(CONFIG["end"])
+WEST, EAST, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["north"]  # degrees
+LEVELS = CONFIG["levels"]  # dbar, about the same number in metres
 EPOCH = np.datetime64("1950-01-01")
 
 

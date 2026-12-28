@@ -35,9 +35,14 @@ from model import (
     write_json,
 )
 
+from geobench.tutorials.settings import read_settings
 
-HOLES, RADIUS, LONG = 12, 250.0, 3
-FEW = 5000
+
+CONFIG = read_settings(__file__)
+
+
+HOLES, RADIUS, LONG = CONFIG["holes"], CONFIG["radius"], CONFIG["long"]
+FEW = CONFIG["few"]
 
 
 def between(night, clear, warm):

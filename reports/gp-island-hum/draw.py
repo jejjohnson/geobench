@@ -8,7 +8,6 @@ and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.c
 """
 
 import json
-import re
 
 import jax.numpy as jnp
 import numpy as np
@@ -17,11 +16,19 @@ from model import HERE, MINUTES, calm, one_core, read_hum, read_waves
 from pyrox_ssm import InducingStatesPrior, MaternSDE
 from short import NAMES, matern
 
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("range", "spaced", "choose")  # of many.js
-DAY = 13  # of January: a storm arrives
-SPACINGS = 2, 1, 1 / 2, 1 / 4, 1 / 8  # of the memory
+BORROWED = {
+    KUROSHIO / "many.js": ("range", "spaced", "choose"),
+}
+DAY = CONFIG["day"]  # of January: a storm arrives
+SPACINGS = CONFIG["spacings"]  # of the memory
 FIGURES = {
     "data": "A year of hum and a buoy with holes",
     "past": "One height, many futures",
@@ -81,9 +88,9 @@ def figure_data():
     for (kernel, kind), rows in spacing.groupby(["kernel", "kind"], sort=False):
         curves.setdefault(kernel, {})[kind] = [[int(r.a_day), float(f"{max(r.nats, 1e-3):.3g}"), float(f"{r.mean_error:.3g}")] for r in rows.itertuples()]
     return dict(
-        year=numbers(year["mean"][::3]),
+        year=numbers(year["mean"][::3], 2),
         height=numbers(waves["46025"][::3], 1),
-        day=numbers(np.where(seen, y, np.nan)[day]),
+        day=numbers(np.where(seen, y, np.nan)[day], 2),
         day_map=numbers(year["mean"][start // 60 : start // 60 + 24], 3),
         day_bar=numbers(year["sd"][start // 60 : start // 60 + 24], 3),
         lost={name: [dict(zip(("states", "values"), lost(order, s), strict=True)) for s in SPACINGS] for order, name in enumerate(NAMES)},
@@ -95,7 +102,7 @@ def figure_data():
         cost={way: [[int(r.days), float(f"{r.seconds:.3g}")] for r in rows.itertuples()] for way, rows in cost.groupby("way", sort=False)},
         silent=dict(
             first=str(silent.index[0]),
-            buoy=numbers(silent["46025"]), hum=numbers(silent["hum"]), near=numbers(silent["near"]), line=numbers(silent["line"]),
+            buoy=numbers(silent["46025"], 2), hum=numbers(silent["hum"], 2), near=numbers(silent["near"], 2), line=numbers(silent["line"], 2),
             spread=round(float(silent["spread"].iloc[0]), 4),
         ),
         tested={r.way: round(r.log_error, 3) for r in tested.itertuples()},
@@ -104,29 +111,7 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of two other reports, then this report's figures."""
-    intro, kuroshio = ((folder / name).read_text(encoding="utf-8") for folder, name in ((INTRO, "start.js"), (KUROSHIO, "many.js")))
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", kuroshio, re.M)[0] for name in BORROWED)
-    top = "// The figures of 'gp_inducing_states.md': written by geobench's reports/gp-island-hum/draw.py.\n"
-    mine = (HERE / "hum.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
     one_core()
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), ensure_ascii=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "inducing_states.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]])
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_inducing_states.md", [HERE / "hum.js"], BORROWED), figure_data(), ascii_only=False)
+    print(write_figures(HERE / "html", "inducing_states", module, FIGURES, INTRO / "start.css"))

@@ -1,6 +1,6 @@
 """The two likelihoods against scipy, their slopes and curvatures by autodiff, and every way to a Gaussian against dense algebra.
 
-uvx --python 3.13 --with-requirements needs.txt python check.py
+PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import jax

@@ -11,11 +11,16 @@ import numpy as np
 from jobs import spread
 from model import FEW, HERE, ROUNDS, Units, draw, fit, predict, profiles, score, start, summary
 
+from geobench.tutorials.settings import read_settings
 
-SEEDS = {50: 10, 100: 10, 200: 10, 500: 10, 1000: 5, 2000: 3}
-KINDS = ("plain", 0.0), ("picked", 0.0), ("held", 0.1), ("free", 0.0)
-SHARES = 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0
-DIALS = {200: 10, 1000: 3}
+
+CONFIG = read_settings(__file__)
+
+
+SEEDS = CONFIG["seeds"]
+KINDS = CONFIG["kinds"]
+SHARES = CONFIG["shares"]
+DIALS = CONFIG["dials"]
 
 
 def one(task):

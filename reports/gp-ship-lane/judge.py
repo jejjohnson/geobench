@@ -12,8 +12,13 @@ import model
 import numpy as np
 import solve
 
+from geobench.tutorials.settings import read_settings
 
-LON, NORTH = np.arange(0.25, 6, 0.25) + 84, np.arange(1, 443, 2.0)
+
+CONFIG = read_settings(__file__)
+
+
+LON, NORTH = np.arange(*CONFIG["lon"]) + CONFIG["west"], np.arange(*CONFIG["north"])
 WHAT = ("middle", "width", "strength", "north", "south")
 
 
@@ -35,7 +40,7 @@ def lane(f):
 
 def share_of_a_square(reach):
     """The variance of the mean of a day's field over a square, if the field itself has 1."""
-    at = np.random.default_rng(0).random((2, 200_000, 2)) * solve.SQUARE
+    at = np.random.default_rng(CONFIG["seed"]).random((2, 200_000, 2)) * solve.SQUARE
     return float(np.mean(model.matern(np.linalg.norm(at[0] - at[1], axis=1), reach)))
 
 

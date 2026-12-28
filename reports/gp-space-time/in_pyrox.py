@@ -22,9 +22,14 @@ import pyrox_lgm as lgm
 from gaussx_linalg._sparse import _symbolic
 from model import HERE, NT, NX, NY, STEP, H, Solved, Tracks, readings
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
-LIMIT = 8  # entries of the blocks for each entry of the factor; gaussx has 4
+LIMIT = CONFIG["limit"]  # entries of the blocks for each entry of the factor; gaussx has 4
 
 
 def prefer_blocks():

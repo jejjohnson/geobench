@@ -14,13 +14,18 @@ import numpy as np
 import pandas as pd
 from model import BIG, FIRST_GUESS, FIRST_WAVE, HERE, HOUR, OLDER, QUIET, STATION, STEP, alarm, listen, move, readings, score, sea, sweep
 
+from geobench.tutorials.settings import read_settings
 
-START = 2 * 24 * HOUR  # the first two days are for learning the tide, not for the correlation of the surprises
-LAGS = [1, 2, 4, 10, 20, 40, 80, 240]  # readings
-AHEAD = [10 / 60, 1.0, 6.0]  # hours
-DAYS = 30  # how long to follow the error bars
-WAVE_HOURS = 12
-RISE = 0.05  # stop when a step gains less than this in log evidence
+
+CONFIG = read_settings(__file__)
+
+
+START = CONFIG["start_days"] * 24 * HOUR  # the first two days are for learning the tide, not for the correlation of the surprises
+LAGS = list(CONFIG["lags"])  # readings
+AHEAD = list(CONFIG["ahead"])  # hours
+DAYS = CONFIG["days"]  # how long to follow the error bars
+WAVE_HOURS = CONFIG["wave_hours"]
+RISE = CONFIG["rise"]  # stop when a step gains less than this in log evidence
 
 
 def quiet(settings):

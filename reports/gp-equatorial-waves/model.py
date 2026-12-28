@@ -17,12 +17,17 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-FIRST = dt.date(1987, 1, 1)
-EARTH, BETA, DAY = 6.371e6, 2.28e-11, 86400.0  # m, 1/(m s), s
-KNOTS = np.array([0, 1, 2, 3, 5, 8, 13, 22, 36, 60])  # waves around the Earth where the red noise has its settings
-TEMPOS = np.array([0, 1 / 365, 1 / 120, 1 / 60, 1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2])  # cycles a day, for one product
+FIRST = dt.date(*CONFIG["first"])
+EARTH, BETA, DAY = 6.371e6, CONFIG["beta"], 86400.0  # m, 1/(m s), s
+KNOTS = np.array(CONFIG["knots"])  # waves around the Earth where the red noise has its settings
+TEMPOS = np.array(CONFIG["tempos"])  # cycles a day, for one product
 NOISE = "noise"
 # The settings of each part and where a fit starts:
 PARTS = dict(
@@ -39,13 +44,13 @@ PARTS = dict(
 )
 # Two simpler kinds of red noise, both one product: a chain in time and an exponential kernel in longitude, and
 # the most that one product can do, a free size at every width and at every tempo
-CHAIN = dict(chain=13.0, chain_days=4.0, chain_reach=6.0)
+CHAIN = CONFIG["chain"]
 PRODUCT = {**{f"wide_{k}": 40 / (1 + k / 6) for k in KNOTS}, **{f"tempo_{j}": 1 / (1 + j / 3) for j in range(1, len(TEMPOS))}}
 START = {name: v for part in PARTS.values() for name, v in part.items()} | {NOISE: 2.0}
 WAVES = ("mjo", "kelvin", "rossby")
 # The boxes of the usual way (Wheeler and Kiladis 1999): waves around the Earth from and to, period in days from
 # and to, and for the Kelvin and Rossby waves the range of equivalent depths (m)
-BOXES = dict(mjo=(1, 5, 30, 96, None), kelvin=(1, 14, 2.5, 30, (8, 90)), rossby=(-10, -1, 9.7, 48, (8, 90)))
+BOXES = CONFIG["boxes"]
 
 
 def readings():

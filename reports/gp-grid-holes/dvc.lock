@@ -13,8 +13,21 @@ stages:
       size: 953
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
     outs:
     - path: fits/map.npz
       hash: md5
@@ -33,12 +46,40 @@ stages:
       size: 284467
     - path: dineof.py
       hash: md5
-      md5: 240b472dacd1e9d804d6825226e69c73
-      size: 4182
+      md5: 5714195abf6400b545071220dc4d358e
+      size: 4326
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        dineof:
+          rounds: 4
+          each: 10
+          clouded:
+          - 0.3
+          - 0.9
+          ranks:
+          - 1
+          - 21
+          filters:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          seed: 84
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
     outs:
     - path: fits/dineof.npz
       hash: md5
@@ -53,20 +94,50 @@ stages:
       size: 284467
     - path: dineof.py
       hash: md5
-      md5: 240b472dacd1e9d804d6825226e69c73
-      size: 4182
+      md5: 5714195abf6400b545071220dc4d358e
+      size: 4326
     - path: fits/dineof.npz
       hash: md5
       md5: 583859e37fca8aa7381a6e8cd025bdc3
       size: 2065712
     - path: hide.py
       hash: md5
-      md5: cf669db1a119c30e56cdc6b959c5e5ac
-      size: 7346
+      md5: ec7ea70b1cc955a258e3c828c1fa92cc
+      size: 7449
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        dineof:
+          rounds: 4
+          each: 10
+          clouded:
+          - 0.3
+          - 0.9
+          ranks:
+          - 1
+          - 21
+          filters:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          seed: 84
+        hide:
+          draws: 32
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -89,12 +160,28 @@ stages:
       size: 591
     - path: line.py
       hash: md5
-      md5: 4d8b4767b8851cddad7b57626228227e
-      size: 4373
+      md5: e1801646a247062b34e38104fb35c591
+      size: 4486
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        line:
+          line: 45.6
+          seed: 1
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
     outs:
     - path: fits/line.json
       hash: md5
@@ -113,12 +200,46 @@ stages:
       size: 591
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
     - path: times.py
       hash: md5
-      md5: 9a33af6c12921088ae10246eb3bbb202
-      size: 5252
+      md5: 59cddf19aae265307ba499fbef1fce9a
+      size: 5340
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+        times:
+          days: 60
+          places: 200
+          shares:
+          - 0.01
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.85
+          - 0.9
+          - 0.95
+          - 0.98
+          tol: 0.0001
+          rank: 100
+          seed: 60
     outs:
     - path: fits/times.csv
       hash: md5
@@ -131,10 +252,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -153,8 +274,8 @@ stages:
       size: 284467
     - path: draw.py
       hash: md5
-      md5: 4baca5e625050730b19d8c14a75fee79
-      size: 4000
+      md5: aa665e1299714303f10490c4653710b9
+      size: 2595
     - path: fits/hidden.json
       hash: md5
       md5: e4d384233b45e9eea7c37b5983e4fa36
@@ -173,8 +294,21 @@ stages:
       size: 24944
     - path: model.py
       hash: md5
-      md5: 831be51233082f215cdc781922b2d464
-      size: 11900
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
     outs:
     - path: html
       hash: md5

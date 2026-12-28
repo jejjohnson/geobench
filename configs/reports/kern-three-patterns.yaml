@@ -1,0 +1,5 @@
+# The settings of reports/kern-three-patterns, a section for each script (geobench.tutorials.settings reads them).
+
+basis:
+  deepest: 400  # m: below, the ship measured too seldom
+  seen: [10, 50]  # m: the depths that we may see of a later cruise

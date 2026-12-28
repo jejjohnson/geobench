@@ -3,19 +3,28 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../kern-world-map/data/december.npz
       - fit.py
       - patterns.py
-      - ../kern-ligurian-sea/model.py
       - ../kern-world-map/globe.py
+    params:
+      - ../../configs/reports/kern-ocean-patterns.yaml:
+          - fit
+          - patterns
+      - ../../configs/reports/kern-world-map.yaml:
+          - globe
     outs:
       - fits/maps.npz
       - fits/patterns.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -31,8 +40,12 @@ stages:
       - fits/patterns.json
       - ../kern-gulf-stream/kern.js
       - patterns.py
-      - ../kern-ligurian-sea/model.py
       - ../kern-world-map/globe.py
       - ../kern-gulf-stream/module.py
+    params:
+      - ../../configs/reports/kern-ocean-patterns.yaml:
+          - patterns
+      - ../../configs/reports/kern-world-map.yaml:
+          - globe
     outs:
       - html

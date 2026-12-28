@@ -19,9 +19,14 @@ from model import HERE, MINUTES, Hum, calm, one_core, read_hum, states, summary
 from pyrox_ssm import LaplaceMarkovInference, MarkovGPPrior, MaternSDE
 from short import NAMES, exact_map, exact_score, with_states, with_values
 
+from geobench.tutorials.settings import read_settings
 
-DAYS = 15, 30, 60, 120, 240, 365
-A_DAY = 12
+
+CONFIG = read_settings(__file__)
+
+
+DAYS = CONFIG["days"]
+A_DAY = CONFIG["a_day"]
 
 
 @eqx.filter_jit

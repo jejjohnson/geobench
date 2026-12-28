@@ -9,18 +9,22 @@ introduction's (`../gp-four-forms/start.js` and `start.css`), and a few more com
 three curvatures of one ship and the three Gaussians of one transect are computed in the browser.
 """
 
-import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
 INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
 BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet", "gam")}
-CRUISE = 8401
+CRUISE = CONFIG["cruise"]
 FIGURES = {
     "data": "Fulmars of January 1984",
     "hill": "One transect, one hill",
@@ -36,12 +40,6 @@ FIGURES = {
 
 def load(name):
     return json.loads((HERE / f"fits/{name}.json").read_text())
-
-
-def pack(values, kind):
-    values = np.round(np.asarray(values, float))
-    assert np.iinfo(kind).min <= values.min() and values.max() <= np.iinfo(kind).max, "a number doesn't fit"
-    return base64.b64encode(values.astype(kind).tobytes()).decode()
 
 
 def spot(lat, lon):
@@ -111,26 +109,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of five other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_laplace.md': written by geobench's reports/gp-winter-birds/draw.py.\n"
-    mine = (HERE / "laplace.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "laplace.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_laplace.md", [HERE / "laplace.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "laplace", module, FIGURES, INTRO / "start.css"))

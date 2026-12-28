@@ -5,11 +5,16 @@ import json
 import numpy as np
 from model import HERE, readings, sample
 
+from geobench.tutorials.settings import read_settings
 
-ADDED = 0.2, 0.5, 1.0, 2.0, 4.0  # °C
+
+CONFIG = read_settings(__file__)
+
+
+ADDED = CONFIG["added"]  # °C
 
 if __name__ == "__main__":
-    d, rng, rows = readings()["drifters"], np.random.default_rng(0), []
+    d, rng, rows = readings()["drifters"], np.random.default_rng(CONFIG["seed"]), []
     normal = rng.standard_normal(len(d))
     for added in ADDED:
         noisy = np.column_stack([d[:, 0], d[:, 1] + added * normal])

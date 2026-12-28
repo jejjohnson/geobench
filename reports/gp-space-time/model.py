@@ -18,12 +18,17 @@ from scipy.linalg import cho_solve, cholesky, solve_triangular
 from scipy.optimize import minimize
 from scipy.sparse import csr_matrix
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-WEST, SOUTH, KM, MIDDLE = 8.0, -44.0, 111.2, -40.0  # the corner of the box, km in a degree, the latitude for the km east
-H, NX, NY, MARGIN = 50.0, 28, 25, 150.0  # the lattice (km)
-STEP, NT = 3.0, 21  # the steps (days)
-START = {"range": 300.0, "size": 25.0, "memory": 20.0, "offset": 2.0, "noise": 3.0}  # km, cm, days, cm, cm
+WEST, SOUTH, KM, MIDDLE = CONFIG["west"], CONFIG["south"], 111.2, CONFIG["middle"]  # the corner of the box, km in a degree, the latitude for the km east
+H, NX, NY, MARGIN = CONFIG["h"], CONFIG["nx"], CONFIG["ny"], CONFIG["margin"]  # the lattice (km)
+STEP, NT = CONFIG["step"], CONFIG["nt"]  # the steps (days)
+START = CONFIG["start"]  # km, cm, days, cm, cm
 
 
 def readings():

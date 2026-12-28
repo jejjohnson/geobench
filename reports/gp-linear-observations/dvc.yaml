@@ -3,12 +3,18 @@ stages:
   calibrate:
     cmd: python calibrate.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - calibrate.py
       - data/edge.csv.gz
       - data/ice.csv.gz
       - data/infrared.csv.gz
       - data/pixels.csv.gz
       - model.py
+    params:
+      - ../../configs/reports/gp-linear-observations.yaml:
+          - calibrate
+          - model
     outs:
       - fits/blur.csv
       - fits/shared.csv
@@ -16,6 +22,8 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - calibrate.py
       - data/edge.csv.gz
       - data/ice.csv.gz
@@ -24,6 +32,11 @@ stages:
       - fit.py
       - fits/shared.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-linear-observations.yaml:
+          - calibrate
+          - fit
+          - model
     outs:
       - fits/edge.csv
       - fits/line.npz
@@ -32,6 +45,8 @@ stages:
   twin:
     cmd: python twin.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - calibrate.py
       - data/edge.csv.gz
       - data/ice.csv.gz
@@ -41,12 +56,20 @@ stages:
       - fits/shared.csv
       - model.py
       - twin.py
+    params:
+      - ../../configs/reports/gp-linear-observations.yaml:
+          - calibrate
+          - fit
+          - model
+          - twin
     outs:
       - fits/twin.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -65,5 +88,11 @@ stages:
       - fits/shared.csv
       - linear.js
       - model.py
+    params:
+      - ../../configs/reports/gp-linear-observations.yaml:
+          - calibrate
+          - draw
+          - fit
+          - model
     outs:
       - html

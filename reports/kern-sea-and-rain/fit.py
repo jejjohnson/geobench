@@ -4,13 +4,18 @@ import json
 import time
 
 import numpy as np
-from pair import CHOOSE, HERE, LEARN, correlation, months, near, shared, typical
+from pair import CHOOSE, HERE, LEARN, correlation, months, near, shared
 
-LENGTHS = dict(linear=[None], rbf=[0.5, 0.7, 1.0, 1.4, 2.0, 4.0])  # in typical distances
-PENALTIES = 10.0 ** np.arange(-4, 0.1, 0.5)  # shares of the largest eigenvalue
-PATH = 10.0 ** np.arange(-8, 0.1, 0.5)  # for the figure
-PAIRS = 3  # the settings are chosen for the mean correlation of the first three
-SHUFFLES, DRAWS = 20, 2000
+from geobench.tutorials.kernels import typical_distance
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+LENGTHS = CONFIG["lengths"]  # in typical distances
+PENALTIES = 10.0 ** np.arange(*CONFIG["penalties"])  # shares of the largest eigenvalue
+PATH = 10.0 ** np.arange(*CONFIG["path"])  # for the figure
+PAIRS = CONFIG["pairs"]  # the settings are chosen for the mean correlation of the first three
+SHUFFLES, DRAWS = CONFIG["shuffles"], CONFIG["draws"]
 
 
 def one_number(x, rain, learn, choose, test, boot):
@@ -46,9 +51,9 @@ if __name__ == "__main__":
     learn, choose, test = d["year"] < LEARN, (d["year"] >= LEARN) & (d["year"] < CHOOSE), d["year"] >= CHOOSE
     box = (abs(d["sea"]["lat"]) <= 5) & (d["sea"]["lon"] >= 190) & (d["sea"]["lon"] <= 240)
     nino = d["sea"]["X"][:, box].mean(1)
-    said = dict(months=[int(q.sum()) for q in (learn, choose, test)], cells=[sea.shape[1], rain.shape[1]], typical=[float(typical(x[learn])) for x in (sea, rain)], nino=nino.round(2).tolist())
+    said = dict(months=[int(q.sum()) for q in (learn, choose, test)], cells=[sea.shape[1], rain.shape[1]], typical=[float(typical_distance(x[learn])) for x in (sea, rain)], nino=nino.round(2).tolist())
     years = np.unique(d["year"][test])  # whole years are drawn, because one month is like the next
-    boot = [np.concatenate([np.flatnonzero(d["year"] == y) for y in ys]) for ys in np.random.default_rng(0).choice(years, (DRAWS, len(years)))]
+    boot = [np.concatenate([np.flatnonzero(d["year"] == y) for y in ys]) for ys in np.random.default_rng(CONFIG["seed_draws"]).choice(years, (DRAWS, len(years)))]
     said["one"] = one_number(nino, rain, learn, choose, test, boot)
     # the rain of all months, on the equator, for months in which the box was about so much warmer than normal
     said["steps"], lat, lon = [-2, -1.2, -0.6, 0, 0.6, 1.2, 2, 2.6], d["rain"]["lat"], d["rain"]["lon"]
@@ -78,7 +83,7 @@ if __name__ == "__main__":
             u, v, _ = shared(a, b, p)
             path["right"].append(correlation((Za @ u)[learn], (Zb @ v)[learn])[:PAIRS])
             path["new"].append(correlation((Za @ u)[test], (Zb @ v)[test])[:PAIRS])
-        rng, years = np.random.default_rng(1), learn.sum() // 12
+        rng, years = np.random.default_rng(CONFIG["seed_shuffles"]), learn.sum() // 12
         for _ in range(SHUFFLES):
             ring, other = rng.permutation(years), np.empty(years, int)
             other[ring] = np.roll(ring, 1)  # no year keeps its own rain
@@ -86,7 +91,7 @@ if __name__ == "__main__":
             Zc, one = c(rain[test]), []
             for p in PATH:
                 u, v, _ = shared(a, c, p)
-                one.append([correlation(a.Z @ u, c.Z @ v)[:PAIRS], correlation(Za[test] @ u, Zc @ v)[:PAIRS]])
+                one.append([correlation(a.scores @ u, c.scores @ v)[:PAIRS], correlation(Za[test] @ u, Zc @ v)[:PAIRS]])
             path["wrong"].append([o[0] for o in one])
             path["wrong_new"].append([o[1] for o in one])
         fields = {}

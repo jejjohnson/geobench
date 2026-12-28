@@ -18,8 +18,13 @@ import numpy as np
 import solve
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-REACHES, PASSES, ROWS = (88, 30, 10), (1, 3, 5, 10), 32  # km
+
+CONFIG = read_settings(__file__)
+
+
+REACHES, PASSES, ROWS = CONFIG["reaches"], CONFIG["passes"], CONFIG["rows"]  # km
 
 if __name__ == "__main__":
     everything = model.load()[0]
@@ -35,7 +40,7 @@ if __name__ == "__main__":
         exact = K @ cho_solve(cho_factor(A, lower=True), seen.y)
         off = {"descent": [], "prepared": [], "plain": []}
         for passes in PASSES:
-            solver = gl.StochasticDualDescentSolver(jr.key(0), passes=passes, batch_size=ROWS, throw=False)
+            solver = gl.StochasticDualDescentSolver(jr.key(solve.SEED_ROWS), passes=passes, batch_size=ROWS, throw=False)
             v = np.asarray(gl.solve_rows(model.system(here, x), y[None], solver=solver), float)[0]
             off["descent"].append(K @ v - exact)
 

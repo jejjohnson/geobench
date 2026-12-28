@@ -1,0 +1,12 @@
+# The settings of reports/kern-cold-waves, a section for each script (geobench.tutorials.settings reads them).
+
+fit:
+  speeds: [-1.0, 1.01, 0.1]  # for np.round of np.arange
+  east: [-24, 25]  # for np.arange; half degrees
+  later: [0, 41]  # for np.arange
+
+waves:
+  every: 3  # days between two readings of a buoy
+  buoys: [2, null, 12]  # for slice; every 6 degrees
+  shortest: 0.5  # the shortest length that we allow, in degrees: one cell of the table
+  equal: 0.1  # nats: two settings this close are equally good

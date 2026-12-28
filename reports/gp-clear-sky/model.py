@@ -17,6 +17,12 @@ import numpy as np
 import scipy.optimize as so
 from jax.scipy.special import log_ndtr
 
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
@@ -34,11 +40,11 @@ def borrowed(name, folder="gp-smoke-day"):
 
 smoke = borrowed("model")
 regression, alone, cavity = smoke.regression, smoke.alone, smoke.cavity
-SEED = 0
-JITTER = 1e-4  # on the diagonal of the prior, a constant
-CENTRE = 9.7, -84.0
-STEP = 0.2  # degrees between the places
-MONTH = range(31)  # January
+SEED = CONFIG["seed"]
+JITTER = CONFIG["jitter"]  # on the diagonal of the prior, a constant
+CENTRE = CONFIG["centre"]
+STEP = CONFIG["step"]  # degrees between the places
+MONTH = range(CONFIG["month"])  # January
 NODES, WEIGHTS = (jnp.asarray(c) for c in np.polynomial.hermite_e.hermegauss(40))
 WEIGHTS = WEIGHTS / WEIGHTS.sum()
 
@@ -153,7 +159,7 @@ def solve(way, L, p, y, start=None):
     if way == "vi":
         nat, lam, m, S, value, _, move = climb_sites(L, p[0], y, start=start)
     elif way == "ep":
-        nat, lam, m, S, value, _, move = smoke.moments(L, q, data, 0.7, tol=1e-9, start=start, careful=False)
+        nat, lam, m, S, value, _, move = smoke.moments(L, q, data, CONFIG["damping"], tol=1e-9, start=start, careful=False)
     else:
         m, S, value, _, lam = smoke.top(L, q, data)
         nat, move = look(y, m)[1] + lam * m, 0.0
@@ -177,8 +183,8 @@ def minus(way, K, p, y, m, nat, lam):
     return -smoke.ep_evidence(m, jnp.diag(S), nat, lam, whole, q, data)
 
 
-BOX = [(-15, 15), (-3, 3.5), (np.log(5), np.log(2000)), (-3, 3.5), (np.log(5), np.log(2000))]
-START = np.array([1.0, 0.0, np.log(80.0), 0.0, np.log(80.0)])
+BOX = [ends if i in (0, 1, 3) else tuple(np.log(ends)) for i, ends in enumerate(CONFIG["box"])]
+START = np.array([v if i in (0, 1, 3) else np.log(v) for i, v in enumerate(CONFIG["start"])])
 
 
 def best(way, y, prior_of, start=START, free=(0, 1, 2, 3, 4), steps=80):
@@ -210,14 +216,14 @@ def named(p):
 
 
 # ---- the exact answer
-def exact(key, L, p, y, power=1.0, keep=4000, thin=10, warm=2000):
+def exact(key, L, p, y, power=1.0, keep=CONFIG["keep"], thin=CONFIG["thin"], warm=CONFIG["warm"]):
     """Draws of p(f | y) with the sampler of 11.4, which starts from EP's Gaussian."""
     q, data = as_report(p, y)
     m, S, _, nat, lam, _ = solve("ep", L, p, y)
     return smoke.exact(key, q, m, S, nat, lam, data, power, keep, thin, warm)
 
 
-def true_evidence(key, L, p, y, rungs=6, keep=1500):
+def true_evidence(key, L, p, y, rungs=CONFIG["rungs"], keep=CONFIG["rung_keep"]):
     """log p(y) without an approximation, and its error: from EP's Gaussian to the posterior in small steps, as in 11.4."""
     _, _, _, nat, lam, _ = solve("ep", L, p, y)
     base, t = float(regression(L, p[0], nat, lam)[2]), np.linspace(0, 1, rungs)
@@ -227,5 +233,5 @@ def true_evidence(key, L, p, y, rungs=6, keep=1500):
         half = (b - a) / 2
         up, down = np.exp(half * (u - u.max())), np.exp(-half * (w - w.min()))
         total += np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
-        noise += up.var() / up.mean() ** 2 / smoke.fresh(up) + down.var() / down.mean() ** 2 / smoke.fresh(down)
+        noise += up.var() / up.mean() ** 2 / effective_draws(up) + down.var() / down.mean() ** 2 / effective_draws(down)
     return total, float(np.sqrt(noise))

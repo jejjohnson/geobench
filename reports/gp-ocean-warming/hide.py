@@ -10,8 +10,13 @@ import json
 import numpy as np
 from model import HERE, LONGER, MODELS, SUMMER, YEARS, fit, predict, record, seen_days, summers
 
+from geobench.tutorials.settings import read_settings
 
-GAPS = (15, 36), (36, 57), (57, 78)  # days after 1 June
+
+CONFIG = read_settings(__file__)
+
+
+GAPS = CONFIG["gaps"]  # days after 1 June
 
 
 def scored(mu, V, weights, truth):

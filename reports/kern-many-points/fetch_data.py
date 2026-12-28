@@ -14,13 +14,18 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://s3.waw3-1.cloudferro.com/mdl-native-07"
 FOLDER = "native/SEALEVEL_GLO_PHY_L3_MY_008_062/cmems_obs-sl_glo_phy-ssh_my_{}-l3-duacs_PT1S_202411/2022/06/"
-SATELLITES = ("s6a-lr", "s3a", "s3b", "h2b", "c2n", "j3n")
-DAYS = tuple(f"202206{day}" for day in range(11, 17))
-SOUTH, NORTH, WEST, EAST = -60, -20, -70, -10
+SATELLITES = CONFIG["satellites"]
+DAYS = tuple(f"202206{day}" for day in range(*CONFIG["days"]))
+SOUTH, NORTH, WEST, EAST = CONFIG["south"], CONFIG["north"], CONFIG["west"], CONFIG["east"]
 
 
 def read(address):

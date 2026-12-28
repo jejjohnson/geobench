@@ -1,6 +1,6 @@
 """This report's fit against pyrox-lgm, which is what the tutorial calls. Prints the gaps and saves nothing.
 
-    uv run --package pyrox-lgm --with pandas python ../geobench/reports/gp-areas/compare.py      # from a clone of pyrox
+    PYTHONPATH=../geobench/src uv run --package pyrox-lgm --with pandas --with pyyaml python ../geobench/reports/gp-areas/compare.py      # from a clone of pyrox
 
 Both fit the BYM2 to the first record of every tenth day. The report averages over a full grid of small dense
 matrices, pyrox-lgm over a few points with a sparse precision. The shares differ by at most 2.3 points, and

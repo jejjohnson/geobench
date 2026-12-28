@@ -4,19 +4,24 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-LEFT_OUT = "41025", "44007"  # more than a quarter of the winter is missing
+LEFT_OUT = CONFIG["left_out"]  # more than a quarter of the winter is missing
 DAY = 8  # readings
-SIZE, MEMORY, NOISE = (
-    np.geomspace(0.08, 3, 34),
-    np.geomspace(3, 600, 40),
-    np.geomspace(0.01, 0.4, 24),
-)  # log m, hours, log m
+# log m, hours, log m
+SIZE, MEMORY, NOISE = (np.geomspace(*CONFIG[k]) for k in ("size", "memory", "noise"))
 AXES = dict(size=SIZE, memory=MEMORY, noise=NOISE)
-MEAN = np.log(1.4), 0.7  # of the logarithm of the height
+# of the logarithm of the height
+MEAN = np.log(CONFIG["mean"]["height"]), CONFIG["mean"]["spread"]
 # (median, spread of the logarithm): what we believe without neighbours
-ALONE = dict(size=(0.5, 1.0), memory=(36.0, 1.0), noise=(0.05, 1.0))
+ALONE = CONFIG["alone"]
+IMAGINARY, THEIRS = CONFIG["imaginary"]["members"], CONFIG["imaginary"]["spread"]
 
 
 def buoys():
@@ -31,12 +36,6 @@ def buoys():
     )
 
 
-def shape(d, memory):
-    """Matérn-3/2, with size one."""
-    a = np.sqrt(3) * abs(d) / memory
-    return (1 + a) * np.exp(-a)
-
-
 def record(z, first, last):
     """Hours and readings of a stretch, without the holes."""
     t, y = 3.0 * np.arange(first, last), z[first:last]
@@ -48,7 +47,7 @@ def scores(t, y):
     """log p(y | size, memory, noise) on the grid, with the mean integrated out. One eigenproblem for each memory."""
     out, y = np.empty((len(SIZE), len(MEMORY), len(NOISE))), y - MEAN[0]
     for j, memory in enumerate(MEMORY):
-        w, V = np.linalg.eigh(shape(t[:, None] - t, memory))
+        w, V = np.linalg.eigh(matern(abs(t[:, None] - t), memory))
         v = np.maximum(w, 0) * SIZE[:, None, None] ** 2 + NOISE[:, None] ** 2
         c, o = V.T @ y, V.T @ np.ones(len(t))
         yy, oy, oo = (c**2 / v).sum(-1), (c * o / v).sum(-1), (o**2 / v).sum(-1)
@@ -91,10 +90,10 @@ def quantiles(p, q=(0.05, 0.5, 0.95)):
     return out
 
 
-def group(logs, rounds=60):
+def group(logs, rounds=CONFIG["rounds"]):
     """The centre and the spread of the group, from the scores of its members (expectation, maximisation, and again).
 
-    The spread gets two imaginary members with a spread of 0.3, so that it can't fall to zero.
+    The spread gets a few imaginary members, so that it can't fall to zero.
     """
     x = [np.log(at) for at in AXES.values()]
     centre, spread = np.log([m for m, _ in ALONE.values()]), np.ones(3)
@@ -108,7 +107,8 @@ def group(logs, rounds=60):
         )
         centre = mean.mean(0)
         spread = np.sqrt(
-            ((var + (mean - centre) ** 2).sum(0) + 2 * 0.3**2) / (len(logs) + 2)
+            ((var + (mean - centre) ** 2).sum(0) + IMAGINARY * THEIRS**2)
+            / (len(logs) + IMAGINARY)
         )
     return centre, spread
 
@@ -116,11 +116,11 @@ def group(logs, rounds=60):
 def predict(t, y, new, size, memory, noise):
     """Mean and variance of a new reading, with the mean of the sea integrated out."""
     K = (
-        size**2 * shape(t[:, None] - t, memory)
+        size**2 * matern(abs(t[:, None] - t), memory)
         + MEAN[1] ** 2
         + noise**2 * np.eye(len(t))
     )
-    k = size**2 * shape(new[:, None] - t, memory) + MEAN[1] ** 2
+    k = size**2 * matern(abs(new[:, None] - t), memory) + MEAN[1] ** 2
     A = np.linalg.solve(K, np.column_stack([y - MEAN[0], k.T]))
     return MEAN[0] + k @ A[:, 0], size**2 + MEAN[1] ** 2 + noise**2 - (
         k * A[:, 1:].T

@@ -6,8 +6,13 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from model import HERE, SEED, Settings, fit_exact, read_week
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, READINGS = 8, 2500
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, READINGS = CONFIG["draws"], CONFIG["readings"]
 
 
 def one(draw):

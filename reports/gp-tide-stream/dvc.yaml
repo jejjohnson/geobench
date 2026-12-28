@@ -7,6 +7,10 @@ stages:
       - data/dart.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-tide-stream.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.csv
       - fits/settle.csv
@@ -19,6 +23,11 @@ stages:
       - fetch_data.py
       - fits/settings.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-tide-stream.yaml:
+          - compare
+          - fetch_data
+          - model
     outs:
       - fits/crests.csv
       - fits/figure.npz
@@ -26,7 +35,7 @@ stages:
       - fits/quiet.csv
       - fits/rings.csv
   explain:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python explain.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python explain.py
     deps:
       - compare.py
       - data/dart.npz
@@ -36,6 +45,12 @@ stages:
       - fits/settings.csv
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-tide-stream.yaml:
+          - compare
+          - explain
+          - fetch_data
+          - model
     outs:
       - fits/jumps.csv
       - fits/named.csv
@@ -43,16 +58,20 @@ stages:
   timing:
     cmd: python timing.py
     deps:
+      - ../../src/geobench/core/timing.py
       - data/dart.npz
       - fits/settings.csv
       - model.py
       - timing.py
+    params:
+      - ../../configs/reports/gp-tide-stream.yaml:
+          - model
     outs:
       - fits/timing.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -67,5 +86,10 @@ stages:
       - fits/settle.csv
       - model.py
       - stream.js
+    params:
+      - ../../configs/reports/gp-tide-stream.yaml:
+          - draw
+          - fetch_data
+          - model
     outs:
       - html

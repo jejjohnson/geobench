@@ -3,17 +3,23 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - data/buoy.npz
       - data/station.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - fit
+          - model
     outs:
       - fits/base.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -31,5 +37,8 @@ stages:
       - model.py
       - ../kern-gulf-stream/module.py
       - recipe.js
+    params:
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - model
     outs:
       - html

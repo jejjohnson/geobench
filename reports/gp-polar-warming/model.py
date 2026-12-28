@@ -18,22 +18,23 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import blas, cho_factor, cho_solve, lapack, solve_triangular
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 EARTH = 6371.0  # km
-DAYS = 25
+DAYS = CONFIG["days"]
 NAMES = ("size", "reach", "memory", "noise")  # K, Earth radii, days, K
-BLOCK = 4096
-
-
-def on_sphere(lat, lon):
-    p, q = np.radians(lat), np.radians(lon)
-    return np.stack([np.cos(p) * np.cos(q), np.cos(p) * np.sin(q), np.sin(p)], axis=1)
+BLOCK = CONFIG["block"]
 
 
 def grid(lat, lon):
     """Every latitude with every longitude."""
-    return on_sphere(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
+    return on_globe(*(g.ravel() for g in np.meshgrid(lat, lon, indexing="ij")))
 
 
 def readings():
@@ -41,7 +42,7 @@ def readings():
     with np.load(HERE / "data/warming.npz") as data:
         good = ~data["strange"]
         lat, lon = (data[name][good].astype(float) for name in ("lat", "lon"))
-        return on_sphere(lat, lon), data["hour"][good] / 24.0, data["kelvin"][good].astype(float), data["mission"][good]
+        return on_globe(lat, lon), data["hour"][good] / 24.0, data["kelvin"][good].astype(float), data["mission"][good]
 
 
 # ---- the kernel that was meant
@@ -201,7 +202,7 @@ class Cap(Summary):
         low = np.cos(np.radians(cap))
         z, w = low + (z + 1) / 2 * (1 - low), w * (1 - low) / 2
         around = np.arange(2 * L + 2) * pi / (L + 1)
-        nodes = on_sphere(np.repeat(np.degrees(np.arcsin(z)), len(around)), np.tile(np.degrees(around), len(z)))
+        nodes = on_globe(np.repeat(np.degrees(np.arcsin(z)), len(around)), np.tile(np.degrees(around), len(z)))
         Y = harmonics(nodes, L)
         inside, C = np.linalg.eigh((Y * np.repeat(w * pi / (L + 1), len(around))[:, None]).T @ Y)
         self.inside, self.all = inside[::-1], C[:, ::-1]
@@ -302,11 +303,11 @@ def exact(theta, places, days, y, new=None, new_days=None):
 
 # ---- what the stages share
 
-GUESS = dict(size=5.0, reach=0.45, memory=5.0, noise=2.0)
+GUESS = CONFIG["guess"]
 # degree L and pairs of waves F. The interval leaves 8 days free at both ends, where the waves would meet themselves
-SIZES = dict(small=(10, 6), large=(16, 14))
-INTERVAL = (-8.0, DAYS + 8.0)
-NORTH = np.sin(np.radians(40))
+SIZES = CONFIG["sizes"]
+INTERVAL = (-CONFIG["beyond"], DAYS + CONFIG["beyond"])
+NORTH = np.sin(np.radians(CONFIG["north"]))
 
 
 def day_of(days):

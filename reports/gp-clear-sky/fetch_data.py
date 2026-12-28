@@ -1,6 +1,6 @@
 """Was the sky clear over Costa Rica when Sentinel-2 came by? January to March 2024. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 1. The passes of Sentinel-2, with the outline of each image and its own cloud cover: the open catalogue of Element 84.
 2. The cloud mask of the weather satellite GOES-16 at 16:00, 16:10 and 16:20 UTC of each day (ABI-L2-ACMF, 2 km,
@@ -22,16 +22,21 @@ from shapely import contains_xy
 from shapely.geometry import LineString, box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 CATALOGUE = "https://earth-search.aws.element84.com/v1/search"
 BUCKET = "https://noaa-goes16.s3.amazonaws.com/"
 NATURAL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson"
-START, DAYS = date(2024, 1, 1), 91
-WEST, EAST, SOUTH, NORTH = -86.0, -82.0, 8.0, 11.4
-TIMES = 960, 970, 980  # minutes of the day: the three orbits of Sentinel-2 over this window
-CLEAR = 1  # 0 clear, 1 probably clear, 2 probably cloudy, 3 cloudy
-FAR = 2  # pixels on each side: a square of 10 km
+START, DAYS = date(*CONFIG["start"]), CONFIG["days"]
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+TIMES = CONFIG["times"]  # minutes of the day: the three orbits of Sentinel-2 over this window
+CLEAR = CONFIG["clear"]  # 0 clear, 1 probably clear, 2 probably cloudy, 3 cloudy
+FAR = CONFIG["far"]  # pixels on each side: a square of 10 km
 
 
 def fetch(url, body=None):

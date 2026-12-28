@@ -11,8 +11,13 @@ from time import perf_counter
 import numpy as np
 from points import HERE, in_batches, neighbours, readings
 
+from geobench.tutorials.settings import read_settings
 
-NS, K, RUNS = (1000, 3000, 10_000, 30_000, 97_679), 20, 3
+
+CONFIG = read_settings(__file__)
+
+
+NS, K, RUNS = CONFIG["ns"], CONFIG["k"], CONFIG["runs"]
 
 
 def seconds(run):
@@ -26,7 +31,7 @@ def seconds(run):
 
 if __name__ == "__main__":
     _, X, _, _, _ = readings()
-    X, out = X[np.random.default_rng(0).permutation(len(X))], dict(n=NS, k=K, batches=[], tree=[])
+    X, out = X[np.random.default_rng(CONFIG["seed"]).permutation(len(X))], dict(n=NS, k=K, batches=[], tree=[])
     neighbours(X, X, K)  # wake up the threads
     for n in NS:
         some = X[:n]

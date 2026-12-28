@@ -4,12 +4,17 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-EVERY = 37.04  # km between two readings: 20 nautical miles, about two hours of this ship
-ELL, SIZE, NOISE = 40.0, 4.0, 0.3  # km, °C, °C
-RING, WAVES = 1200.0, 40  # km around the ring of the penalty, and the waves on it
-EDGE = 6 * ELL  # km of bumps beyond both ends
+EVERY = CONFIG["every"]  # km between two readings: 20 nautical miles, about two hours of this ship
+ELL, SIZE, NOISE = CONFIG["ell"], CONFIG["size"], CONFIG["noise"]  # km, °C, °C
+RING, WAVES = CONFIG["ring"], CONFIG["waves"]  # km around the ring of the penalty, and the waves on it
+EDGE = CONFIG["edge"] * ELL  # km of bumps beyond both ends
 
 
 def record():

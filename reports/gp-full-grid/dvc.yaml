@@ -6,6 +6,10 @@ stages:
       - data/temperature.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-full-grid.yaml:
+          - fit
+          - model
     outs:
       - fits/alike.csv
       - fits/hidden.csv
@@ -15,16 +19,20 @@ stages:
   timing:
     cmd: python timing.py
     deps:
+      - ../../src/geobench/core/timing.py
       - data/temperature.csv
       - fits/settings.json
       - model.py
       - timing.py
+    params:
+      - ../../configs/reports/gp-full-grid.yaml:
+          - model
     outs:
       - fits/timing.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - data/temperature.csv
@@ -33,5 +41,9 @@ stages:
       - fits/map.npz
       - grid.js
       - model.py
+    params:
+      - ../../configs/reports/gp-full-grid.yaml:
+          - draw
+          - model
     outs:
       - html

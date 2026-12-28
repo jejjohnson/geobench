@@ -5,16 +5,72 @@ stages:
     deps:
     - path: clean.py
       hash: md5
-      md5: 66ba72ff271b53fa370730bf67fd6550
-      size: 2865
+      md5: 109e14608c37f24f08f6510a9dcb7f70
+      size: 2969
     - path: data/sea.npz
       hash: md5
       md5: 57bbcaa53f78f57dd9e6019b4a9c13fc
       size: 4447737
     - path: model.py
       hash: md5
-      md5: 13a0ee4192d9003536e512ec76a6adf1
-      size: 12052
+      md5: 46cb29e705236050589f87ad7a22e694
+      size: 11621
+    params:
+      ../../configs/reports/gp-coast-state-space.yaml:
+        clean:
+          hole_h: 6
+        model:
+          gauges:
+            San Diego:
+            - 9410170
+            - 0
+            Los Angeles:
+            - 9410660
+            - 152
+            Port San Luis:
+            - 9412110
+            - 430
+            Monterey:
+            - 9413450
+            - 620
+            San Francisco:
+            - 9414290
+            - 763
+            Point Reyes:
+            - 9415020
+            - 812
+            Arena Cove:
+            - 9416841
+            - 933
+            North Spit:
+            - 9418767
+            - 1143
+            Crescent City:
+            - 9419750
+            - 1252
+            Charleston:
+            - 9432780
+            - 1430
+            South Beach:
+            - 9435380
+            - 1575
+            Neah Bay:
+            - 9443090
+            - 1993
+          widest: 60
+          first_guess:
+            wave_size: 5.0
+            wave_range: 500.0
+            wave_memory: 6.0
+            speed: 220.0
+            still_size: 5.0
+            still_range: 1500.0
+            still_memory: 60.0
+            own_size: 2.0
+            own_memory: 5.0
+            noise: 0.1
+          last_fit_day: '2018-12-31'
+          settled: 1e-08
     outs:
     - path: fits/anomalies.csv
       hash: md5
@@ -29,16 +85,77 @@ stages:
     deps:
     - path: fit.py
       hash: md5
-      md5: fa9566a113639a6aecc0c8b08d204aec
-      size: 6905
+      md5: 5437215194a65eaa81f7b08ffa0e1acc
+      size: 6921
     - path: fits/anomalies.csv
       hash: md5
       md5: 55574220e3bea034b0a10074132c4c2e
       size: 658424
     - path: model.py
       hash: md5
-      md5: 13a0ee4192d9003536e512ec76a6adf1
-      size: 12052
+      md5: 46cb29e705236050589f87ad7a22e694
+      size: 11621
+    params:
+      ../../configs/reports/gp-coast-state-space.yaml:
+        fit:
+          narrow:
+            wave_range: 70.0
+            wave_memory: 30.0
+            still_range: 100.0
+            own_size: 4.0
+            own_memory: 15.0
+        model:
+          gauges:
+            San Diego:
+            - 9410170
+            - 0
+            Los Angeles:
+            - 9410660
+            - 152
+            Port San Luis:
+            - 9412110
+            - 430
+            Monterey:
+            - 9413450
+            - 620
+            San Francisco:
+            - 9414290
+            - 763
+            Point Reyes:
+            - 9415020
+            - 812
+            Arena Cove:
+            - 9416841
+            - 933
+            North Spit:
+            - 9418767
+            - 1143
+            Crescent City:
+            - 9419750
+            - 1252
+            Charleston:
+            - 9432780
+            - 1430
+            South Beach:
+            - 9435380
+            - 1575
+            Neah Bay:
+            - 9443090
+            - 1993
+          widest: 60
+          first_guess:
+            wave_size: 5.0
+            wave_range: 500.0
+            wave_memory: 6.0
+            speed: 220.0
+            still_size: 5.0
+            still_range: 1500.0
+            still_memory: 60.0
+            own_size: 2.0
+            own_memory: 5.0
+            noise: 0.1
+          last_fit_day: '2018-12-31'
+          settled: 1e-08
     outs:
     - path: fits/settings.json
       hash: md5
@@ -57,12 +174,79 @@ stages:
       size: 11843
     - path: jumps.py
       hash: md5
-      md5: 0cae8ecfc45b59beb0784072034680bd
-      size: 5498
+      md5: 1acb57abc256bd0ad44393a83c13e5a5
+      size: 5579
     - path: model.py
       hash: md5
-      md5: 13a0ee4192d9003536e512ec76a6adf1
-      size: 12052
+      md5: 46cb29e705236050589f87ad7a22e694
+      size: 11621
+    params:
+      ../../configs/reports/gp-coast-state-space.yaml:
+        jumps:
+          sizes:
+          - 2.0
+          - 5.0
+          - 10.0
+          trials: 20
+          edge: 30
+          apart: 60
+          example:
+            gauge: North Spit
+            first: '2021-07-01'
+            day: 180
+            size: 5.0
+        model:
+          gauges:
+            San Diego:
+            - 9410170
+            - 0
+            Los Angeles:
+            - 9410660
+            - 152
+            Port San Luis:
+            - 9412110
+            - 430
+            Monterey:
+            - 9413450
+            - 620
+            San Francisco:
+            - 9414290
+            - 763
+            Point Reyes:
+            - 9415020
+            - 812
+            Arena Cove:
+            - 9416841
+            - 933
+            North Spit:
+            - 9418767
+            - 1143
+            Crescent City:
+            - 9419750
+            - 1252
+            Charleston:
+            - 9432780
+            - 1430
+            South Beach:
+            - 9435380
+            - 1575
+            Neah Bay:
+            - 9443090
+            - 1993
+          widest: 60
+          first_guess:
+            wave_size: 5.0
+            wave_range: 500.0
+            wave_memory: 6.0
+            speed: 220.0
+            still_size: 5.0
+            still_range: 1500.0
+            still_memory: 60.0
+            own_size: 2.0
+            own_memory: 5.0
+            noise: 0.1
+          last_fit_day: '2018-12-31'
+          settled: 1e-08
     outs:
     - path: fits/jumps.json
       hash: md5
@@ -89,12 +273,74 @@ stages:
       size: 11843
     - path: forecast.py
       hash: md5
-      md5: a99202e01e02514958c3288780c15fd4
-      size: 6035
+      md5: 3a58db9fe7305c321a8e562fa7660b51
+      size: 6178
     - path: model.py
       hash: md5
-      md5: 13a0ee4192d9003536e512ec76a6adf1
-      size: 12052
+      md5: 46cb29e705236050589f87ad7a22e694
+      size: 11621
+    params:
+      ../../configs/reports/gp-coast-state-space.yaml:
+        forecast:
+          lead: 12
+          north:
+          - 6
+          - 12
+          block: 30
+          warm_up: '2018-01-01'
+          seed: 0
+        model:
+          gauges:
+            San Diego:
+            - 9410170
+            - 0
+            Los Angeles:
+            - 9410660
+            - 152
+            Port San Luis:
+            - 9412110
+            - 430
+            Monterey:
+            - 9413450
+            - 620
+            San Francisco:
+            - 9414290
+            - 763
+            Point Reyes:
+            - 9415020
+            - 812
+            Arena Cove:
+            - 9416841
+            - 933
+            North Spit:
+            - 9418767
+            - 1143
+            Crescent City:
+            - 9419750
+            - 1252
+            Charleston:
+            - 9432780
+            - 1430
+            South Beach:
+            - 9435380
+            - 1575
+            Neah Bay:
+            - 9443090
+            - 1993
+          widest: 60
+          first_guess:
+            wave_size: 5.0
+            wave_range: 500.0
+            wave_memory: 6.0
+            speed: 220.0
+            still_size: 5.0
+            still_range: 1500.0
+            still_memory: 60.0
+            own_size: 2.0
+            own_memory: 5.0
+            noise: 0.1
+          last_fit_day: '2018-12-31'
+          settled: 1e-08
     outs:
     - path: fits/forecast.csv
       hash: md5
@@ -115,10 +361,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -137,8 +383,8 @@ stages:
       size: 15524
     - path: draw.py
       hash: md5
-      md5: 89442f2a50fbd3657241d08c197325c0
-      size: 6152
+      md5: feaaa99cce2a980f9cec13695a44cd0e
+      size: 4666
     - path: fits/anomalies.csv
       hash: md5
       md5: 55574220e3bea034b0a10074132c4c2e
@@ -165,8 +411,67 @@ stages:
       size: 11843
     - path: model.py
       hash: md5
-      md5: 13a0ee4192d9003536e512ec76a6adf1
-      size: 12052
+      md5: 46cb29e705236050589f87ad7a22e694
+      size: 11621
+    params:
+      ../../configs/reports/gp-coast-state-space.yaml:
+        draw:
+          window: 90
+          past: 25
+          place: South Beach
+          every: 7
+        model:
+          gauges:
+            San Diego:
+            - 9410170
+            - 0
+            Los Angeles:
+            - 9410660
+            - 152
+            Port San Luis:
+            - 9412110
+            - 430
+            Monterey:
+            - 9413450
+            - 620
+            San Francisco:
+            - 9414290
+            - 763
+            Point Reyes:
+            - 9415020
+            - 812
+            Arena Cove:
+            - 9416841
+            - 933
+            North Spit:
+            - 9418767
+            - 1143
+            Crescent City:
+            - 9419750
+            - 1252
+            Charleston:
+            - 9432780
+            - 1430
+            South Beach:
+            - 9435380
+            - 1575
+            Neah Bay:
+            - 9443090
+            - 1993
+          widest: 60
+          first_guess:
+            wave_size: 5.0
+            wave_range: 500.0
+            wave_memory: 6.0
+            speed: 220.0
+            still_size: 5.0
+            still_range: 1500.0
+            still_memory: 60.0
+            own_size: 2.0
+            own_memory: 5.0
+            noise: 0.1
+          last_fit_day: '2018-12-31'
+          settled: 1e-08
     outs:
     - path: html
       hash: md5

@@ -15,16 +15,22 @@ from typing import NamedTuple
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-SEED = 0
+SEED = CONFIG["seed"]
 EARTH = 6371.0
-CENTRE = (32.0, 215.0)  # 32° N, 145° W: the middle of the flat map
-HOURS = 120.0
-SATELLITES = ("NOAA-15", "NOAA-16", "NOAA-18", "NOAA-19", "Metop-A")
-JITTER = 1e-6
-BLOCK = 4096
-SMALL_PASS = 200  # passes with fewer readings than this are never hidden
+CENTRE = CONFIG["centre"]  # 32° N, 145° W: the middle of the flat map
+HOURS = CONFIG["hours"]
+SATELLITES = CONFIG["satellites"]
+JITTER = CONFIG["jitter"]
+BLOCK = CONFIG["block"]
+SMALL_PASS = CONFIG["small_pass"]  # passes with fewer readings than this are never hidden
 
 
 class Settings(NamedTuple):
@@ -34,7 +40,7 @@ class Settings(NamedTuple):
     noise: float  # kg m⁻²
 
 
-GUESS = Settings(11.0, 750.0, 33.0, 1.5)
+GUESS = Settings(*CONFIG["guess"])
 
 
 class Week(NamedTuple):
@@ -45,10 +51,8 @@ class Week(NamedTuple):
 
 
 def flat(lat, lon):
-    """Degrees to km on a flat map that keeps every area (Lambert's, around 32° N, 145° W)."""
-    a, b, a0 = np.radians(lat), np.radians(np.asarray(lon) - CENTRE[1]), np.radians(CENTRE[0])
-    k = EARTH * np.sqrt(2 / (1 + np.sin(a0) * np.sin(a) + np.cos(a0) * np.cos(a) * np.cos(b)))
-    return np.stack([k * np.cos(a) * np.sin(b), k * (np.cos(a0) * np.sin(a) - np.sin(a0) * np.cos(a) * np.cos(b))], -1)
+    """Degrees to km on a flat map that keeps every area."""
+    return equal_area_map(lat, lon, CENTRE)
 
 
 def round_again(x, y):
@@ -67,7 +71,7 @@ def read_week(flags=False):
         return Week(where, file["vapour"][keep].astype(float), file["satellite"][keep].astype(int), file["orbit"][keep].astype(int))
 
 
-def read_settings():
+def fitted_settings():
     return Settings(**json.loads((HERE / "fits/settings.json").read_text())["settings"])
 
 

@@ -14,8 +14,13 @@ from pathlib import Path
 import jax
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
 
-SIZES = {"moment": (508, 1016, 2032, 4064), "precision": (508, 2032, 8128), "spectral": (508, 2032, 8128, 32512), "state": (508, 2032, 8128, 32512)}
+
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]
 
 
 def page_code(folder):

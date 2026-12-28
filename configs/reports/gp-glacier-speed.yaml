@@ -1,0 +1,60 @@
+# The settings of reports/gp-glacier-speed, a section for each script (geobench.tutorials.settings reads them).
+
+day:
+  final: [6.0, 15.0]  # km and days between two places of Z
+  draws: 200  # fields
+  seed: 0
+
+draw:
+  spots: [0, 4, 10, 20, 40]  # km inland, the places that a figure can show alone
+  # km inland, years, and the most readings: the GP that runs in the browser
+  strip: [4.0, [2019.0, 2022.0], 400]
+  bin: 10  # days
+  crop: [-196000, -112000, -2300000, -2252000]  # m, the piece of the map
+  seed: 0
+
+explain:
+  grids: [[12.0, 120.0], [8.0, 60.0], [6.0, 45.0], [6.0, 30.0], [6.0, 20.0], [6.0, 15.0]]
+  steps: [1, 10000000.0, 57]
+  climb: [[8.0, 60.0], [6.0, 15.0]]
+  year: 2021
+  pairs: 100
+  places: 2000
+  seed_judged: 0
+  seed_main: 1
+
+fetch_speed:
+  # x, and the range of y with the trunk of the glacier, m (EPSG:3413)
+  start: [-120000.0, [-2282000.0, -2262000.0]]
+  first: 12.0  # first, last: km along the line, from its start to near the front
+  last: 60.0
+  longest: 33  # longest, since: days between two images, and 15 March 2013 in days since 1970
+  since: 15779
+  fill: -32767
+
+fit:
+  grids: [[12.0, 120.0], [8.0, 60.0], [6.0, 30.0], [6.0, 15.0]]  # km and days between two places of Z
+  few: 3000
+  seed: 1
+
+hide:
+  few: 5000
+  grids: {coarse: [12.0, 120.0], middle: [6.0, 45.0], fine: [6.0, 15.0]}
+  winter: [11, 1.5]  # from the start of November to the middle of February, in months
+  seed: 0
+  seed_polar_night: 0
+
+model:
+  share: 10  # places in 5 km, whose readings of one pair share their error
+  # near, far: a reading is dropped if it is more than FAR errors from the median within NEAR years
+  near_days: 30
+  far: 5.0
+  small: 3.0  # %, the size of the small detail in that rule
+  jitter: 1.0e-09  # times the prior variance, in each factor of K_ZZ
+  hidden: 45  # days, the length of a hidden window
+  span: [2013.2, 2025.45]  # span, length: years, km
+  length: 48.0
+  start: [12.0, 40.0, 30.0, 0.25, 2.0, 1.2]  # for np.array; %, km, km, years, %, —
+  seed_windows: 3
+  seed_one_in_ten: 4
+  seed_one_of_each_group: 0

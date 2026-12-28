@@ -3,16 +3,19 @@
 import json
 
 import numpy as np
-from combine import BUOY, CENTRE, HERE, MODELS, YEAR, Fit, cruises, daily, season, weather
+from combine import BUOY, CENTRE, HERE, MODELS, YEAR, cruises, daily, season, weather
 from scipy.optimize import minimize
 
+from geobench.tutorials.kernels import GaussianProcess
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-TOLD, LEADS, EVERY = 20, 30, 10  # days of weather that a forecast sees, days that it looks ahead, days between two forecasts
-BUOY_SPLIT = 2012.0
+
+CONFIG = read_settings(__file__)
 
 
-def rmse(v):
-    return float(np.sqrt(np.mean(np.asarray(v) ** 2)))
+TOLD, LEADS, EVERY = CONFIG["told"], CONFIG["leads"], CONFIG["every"]  # days of weather that a forecast sees, days that it looks ahead, days between two forecasts
+BUOY_SPLIT = CONFIG["buoy_split"]
 
 
 def nats(error, spread):
@@ -23,7 +26,7 @@ def settings(name, x, y):
     """The settings with the largest evidence, rounded to two digits so that the page can print them."""
     k, start = MODELS[name]
     middle = np.log([*start, 0.5])
-    loss = lambda t: -Fit(lambda a, b: k(a, b, *np.exp(t[:-1])), x, y, np.exp(t[-1])).evidence
+    loss = lambda t: -GaussianProcess(lambda a, b: k(a, b, *np.exp(t[:-1])), x, y, np.exp(t[-1])).evidence
     found = min((minimize(loss, middle + d, method="L-BFGS-B", bounds=[(m - 2.3, m + 2.3) for m in middle]) for d in (0, 0.4, -0.4)), key=lambda r: r.fun)
     return [float(f"{v:.2g}") for v in np.exp(found.x)]
 
@@ -35,20 +38,20 @@ def compare():
     out = {}
     for name, (k, _) in MODELS.items():
         *q, noise = settings(name, x, y)
-        fit = Fit(lambda a, b, k=k, q=q: k(a, b, *q), x, y, noise)
+        fit = GaussianProcess(lambda a, b, k=k, q=q: k(a, b, *q), x, y, noise)
         guess, spread = fit(late)
         error = guess - later
         inside = abs(error) < 1.645 * spread
-        out[name] = dict(settings=q, noise=noise, evidence=fit.evidence, left_out=rmse(fit.left_out[0]), later=rmse(error), nats=nats(error, spread), cover={p: float(inside[c].mean()) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))}, spread={p: float(spread[c].mean()) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))}, error={p: rmse(error[c]) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))})
+        out[name] = dict(settings=q, noise=noise, evidence=fit.evidence, left_out=rms(fit.left_out[0]), later=rms(error), nats=nats(error, spread), cover={p: float(inside[c].mean()) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))}, spread={p: float(spread[c].mean()) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))}, error={p: rms(error[c]) for p, c in (("winter", cold(late)), ("rest", ~cold(late)))})
     return dict(models=out, winter=int(cold(late).sum()), rest=int((~cold(late)).sum()))
 
 
 def months():
     """The spread of all cruises around two waves a year, month by month."""
-    from model import harmonics
+    from geobench.tutorials.kernels import yearly_waves
 
     year, value, _ = cruises()
-    H = harmonics(year)
+    H = yearly_waves(year)
     rest = value - H @ np.linalg.lstsq(H, value, rcond=None)[0]
     month = (12 * year).astype(int) % 12
     return dict(spread=[float(rest[month == m].std()) for m in range(12)], count=[int((month == m).sum()) for m in range(12)], phase=(year % 1).round(4).tolist(), rest=rest.round(3).tolist())
@@ -65,7 +68,7 @@ def lead_times():
     grid = [(w, n) for w in (0.8, 1.0, 1.2, 1.4) for n in (0.1, 0.2, 0.3)]
     ship = settings("sum", *(lambda a, b, m: (a[m] - CENTRE, b[m]))(*cruises()))
     base = lambda a, b: season(a, b, *ship[:2])
-    size, noise = max(grid, key=lambda g: Fit(lambda a, b: base(a, b) + weather(a, b, g[0], forget / YEAR), x, y, g[1]).evidence)
+    size, noise = max(grid, key=lambda g: GaussianProcess(lambda a, b: base(a, b) + weather(a, b, g[0], forget / YEAR), x, y, g[1]).evidence)
     both = lambda a, b: base(a, b) + weather(a, b, size, forget / YEAR)
     level = y.mean()
     known = dict(zip(day.tolist(), value.tolist(), strict=True))
@@ -87,7 +90,7 @@ def lead_times():
                     errors[k][i].append(float(e))
         if (d - first) % (3 * EVERY) == 0 and np.isfinite(truth).all() and len(recent) == TOLD:
             shown.append(dict(day=int(d), past=[round(known[q], 2) for q in recent], truth=truth.round(2).tolist(), season=parts["season"].round(2).tolist(), both=parts["both"].round(2).tolist()))
-    return dict(starts=len(starts), size=size, noise=noise, forget=forget, rmse={k: [rmse(e) for e in v] for k, v in errors.items()}, shown=shown)
+    return dict(starts=len(starts), size=size, noise=noise, forget=forget, rmse={k: [rms(e) for e in v] for k, v in errors.items()}, shown=shown)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,35 @@
+# The settings of reports/gp-stopping-early, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  # pass, longest, each: hours around the highest reading, km, and every so many readings of the
+  # pass
+  pass: 0.13333333333333333
+  longest: 2800
+  each: 30
+
+fetch_waves:
+  satellites: [al, c2, cfo, h2b, h2c, j3, s3a, s3b, s6a]
+  months: ["2022-12", "2023-12"]
+
+fit:
+  start: [0.4, 250.0, 15.0, 0.03]
+  every: 3
+
+hide:
+  steps: 40
+  read: 300
+  more: 10
+  every: 2
+  few: 20  # every so many readings, what fits into a fifth of a second
+  z: 1.959964  # half the width of a 95 % bar, in standard deviations
+
+storm:
+  ways: {cg: [0, 200], read: [1000, 0], both: [300, 60]}
+  shown:
+    cg: [0, 1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200]
+    read: [0, 1, 2, 5, 10, 20, 50, 100, 200, 300, 400, 500, 700, 1000]
+    both: [0, 10, 50, 100, 200, 300, 301, 302, 303, 305, 310, 315, 320, 330, 340, 360]
+  fewer: [100, 50, 30, 20, 15, 10, 7, 5, 4, 3, 2]  # every so many readings
+  extra: 5  # steps that BayesCG looks ahead
+  ship: [[45.0, -39.5], [48.4, -5.5]]
+  too_high: 9.0  # m

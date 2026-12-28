@@ -13,17 +13,22 @@ import pandas as pd
 from fetch_data import STATIONS
 from model import BIG, HERE, HOUR, OLDER, PERIODS, QUIET, SHOCK, STATION, STEP, alarm, back, listen, move, readings, sea, sweep
 
+from geobench.tutorials.settings import read_settings
 
-END = 280 * HOUR  # 12 March 16:00: no reading is missing before
-TEST = slice(5 * 24 * HOUR, 10 * 24 * HOUR)  # the quiet days for the forecasts
-LEADS = [0.25, 10, 60, 120, 180, 360]  # minutes
-CUBIC_CM = 3.0  # NOAA's threshold
-EPICENTRES = {"9 March": (38.424, 142.836), "11 March": (38.297, 142.373)}
-FAR = 2 * HOUR  # the shaking is over two hours after the earthquake, and no wave is here yet
-FASTEST = 250.0  # m/s, for the wave: an ocean of 6.4 km everywhere
-JOIN = 6 * HOUR  # alarms closer than this belong together
-WAVE = 12 * HOUR
-WINDOW = (-180, 300)  # readings around the alarm, for the figure
+
+CONFIG = read_settings(__file__)
+
+
+END = CONFIG["end_hours"] * HOUR  # 12 March 16:00: no reading is missing before
+TEST = slice(*(day * 24 * HOUR for day in CONFIG["test_days"]))  # the quiet days for the forecasts
+LEADS = list(CONFIG["leads"])  # minutes
+CUBIC_CM = CONFIG["cubic_cm"]  # NOAA's threshold
+EPICENTRES = CONFIG["epicentres"]
+FAR = CONFIG["far_hours"] * HOUR  # the shaking is over two hours after the earthquake, and no wave is here yet
+FASTEST = CONFIG["fastest"]  # m/s, for the wave: an ocean of 6.4 km everywhere
+JOIN = CONFIG["join_hours"] * HOUR  # alarms closer than this belong together
+WAVE = CONFIG["wave_hours"] * HOUR
+WINDOW = CONFIG["window"]  # readings around the alarm, for the figure
 
 
 def tide_table(y):

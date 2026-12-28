@@ -16,12 +16,18 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import blas, cho_solve, cholesky, solve_triangular
 
+from geobench.tutorials.kernels import matern, squared_distances
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 NAMES = ("size", "reach", "memory", "tall", "ripple", "ripple_tall", "noise")
-GUESS = dict(size=1.2, reach=700.0, memory=1500.0, tall=250.0, ripple=0.25, ripple_tall=60.0, noise=0.05)
-VISIT = 4  # days
-SOUTHERN = -850.0  # km: the profiles beyond this line are in Fram Strait, where the water comes in
+GUESS = CONFIG["guess"]
+VISIT = CONFIG["visit"]  # days
+SOUTHERN = CONFIG["southern"]  # km: the profiles beyond this line are in Fram Strait, where the water comes in
 
 
 def profiles():
@@ -50,26 +56,17 @@ class Visits:
         self.g = (self.celsius - self.m) / self.s
 
 
-def squares(a, b):
-    return np.maximum((a**2).sum(axis=1)[:, None] + (b**2).sum(axis=1) - 2 * a @ b.T, 0)
-
-
-def matern(r, nu=2.5):
-    a = np.sqrt(2 * nu) * r
-    return (1 + a + (a**2 / 3 if nu == 2.5 else 0)) * np.exp(-a)
-
-
 def lengths(theta):
     return np.array([theta["reach"], theta["reach"], theta["memory"], theta["tall"]])
 
 
 def kernel(theta, a, b, nu=2.5):
-    return theta["size"] ** 2 * matern(np.sqrt(squares(a / lengths(theta), b / lengths(theta))), nu)
+    return theta["size"] ** 2 * matern(np.sqrt(squared_distances(a / lengths(theta), b / lengths(theta))), 1.0, nu)
 
 
 def ripples(theta, z):
     """R (L, L), the covariance of what belongs to one visit only."""
-    return theta["ripple"] ** 2 * matern(np.abs(z[:, None] - z) / theta["ripple_tall"], 1.5) + theta["noise"] ** 2 * np.eye(len(z))
+    return theta["ripple"] ** 2 * matern(np.abs(z[:, None] - z) / theta["ripple_tall"], 1.0, 1.5) + theta["noise"] ** 2 * np.eye(len(z))
 
 
 def inputs(place, z):

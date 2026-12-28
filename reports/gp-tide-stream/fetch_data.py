@@ -14,16 +14,15 @@ import urllib.request
 import numpy as np
 from model import HERE, HOUR, MISSING
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 FOLDER = "https://www.ngdc.noaa.gov/hazard/data/DART/20110311_honshu"
-READINGS = 19 * 24 * HOUR + 1
-STATIONS = {  # latitude and longitude, degrees
-    "21414": (48.937, 178.251), "21415": (50.176, 171.849), "32411": (4.936, -90.653), "32412": (-17.972, -86.392),
-    "32413": (-7.4003, -93.4989), "43413": (10.840, -100.085), "46402": (51.068, -164.005), "46403": (52.649, -156.921),
-    "46404": (45.858, -128.797), "46408": (49.624, -169.853), "46409": (55.300, -148.492), "46410": (57.617, -143.800),
-    "46411": (39.328, -127.013), "46412": (32.455, -120.557), "46419": (48.7596, -129.6104), "51407": (19.620, -156.511),
-    "51425": (-9.504, -176.230), "51426": (-22.9911, -168.1031), "52405": (12.881, 132.334),
-}  # fmt: skip
+READINGS = CONFIG["days"] * 24 * HOUR + 1
+STATIONS = CONFIG["stations"]  # fmt: skip
 
 
 def fetch(station, tries=8):

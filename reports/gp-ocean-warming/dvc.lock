@@ -1,8 +1,8 @@
 schema: '2.0'
 stages:
   summers:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
-      needs.txt python summers.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 
+      --with-requirements needs.txt python summers.py
     deps:
     - path: data/papa.npz
       hash: md5
@@ -10,24 +10,101 @@ stages:
       size: 202008
     - path: model.py
       hash: md5
-      md5: 0812d980e450b4c91a88e5402bea3128
-      size: 11406
+      md5: 2d8dde8e4eea2e18cb9895f00441f4fe
+      size: 11354
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: summers.py
       hash: md5
-      md5: 328b26a48547278504962fac7fb3c0fd
-      size: 7373
+      md5: fa318fe5ca83361314f998ac58c9a4d7
+      size: 7426
+    params:
+      ../../configs/reports/gp-ocean-warming.yaml:
+        model:
+          years:
+          - 2010
+          - 2011
+          - 2012
+          - 2013
+          - 2014
+          - 2015
+          - 2016
+          - 2017
+          - 2018
+          - 2019
+          - 2021
+          summer: 92
+          longer: 113
+          albedo: 0.055
+          emissivity: 0.97
+          stefan: 5.67e-08
+          deep_light: 0.23
+          fades: 14.0
+          fog: 97.0
+          colder: 0.2
+          depths:
+          - 4
+          - 120
+          - 160
+          level: 10.0
+          level_sd: 10.0
+          stir_sd: 1.0
+          jitter: 1e-06
+          models:
+            constant:
+            - false
+            - false
+            - 0.0
+            line in time:
+            - false
+            - false
+            - 20.0
+            heat:
+            - true
+            - false
+            - 0.0
+            heat, drift:
+            - true
+            - false
+            - 10.0
+            heat, wind:
+            - true
+            - true
+            - 0.0
+        summers:
+          drifts:
+          - 0.0
+          - 0.5
+          - 1.0
+          - 2.0
+          - 3.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          lags:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 10
+          - 12
+          - 15
+          bottom: 120
     outs:
     - path: fits/summers.json
       hash: md5
       md5: df758d207517227b6180e9e049ea0e6c
       size: 58373
   settings:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
-      needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 
+      --with-requirements needs.txt python settings.py
     deps:
     - path: data/papa.npz
       hash: md5
@@ -39,24 +116,88 @@ stages:
       size: 58373
     - path: model.py
       hash: md5
-      md5: 0812d980e450b4c91a88e5402bea3128
-      size: 11406
+      md5: 2d8dde8e4eea2e18cb9895f00441f4fe
+      size: 11354
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: settings.py
       hash: md5
-      md5: ab558b788c2fc0141aab8c816f22f4ea
-      size: 3462
+      md5: 17f0375085d95016319544a0640d262a
+      size: 3620
+    params:
+      ../../configs/reports/gp-ocean-warming.yaml:
+        model:
+          years:
+          - 2010
+          - 2011
+          - 2012
+          - 2013
+          - 2014
+          - 2015
+          - 2016
+          - 2017
+          - 2018
+          - 2019
+          - 2021
+          summer: 92
+          longer: 113
+          albedo: 0.055
+          emissivity: 0.97
+          stefan: 5.67e-08
+          deep_light: 0.23
+          fades: 14.0
+          fog: 97.0
+          colder: 0.2
+          depths:
+          - 4
+          - 120
+          - 160
+          level: 10.0
+          level_sd: 10.0
+          stir_sd: 1.0
+          jitter: 1e-06
+          models:
+            constant:
+            - false
+            - false
+            - 0.0
+            line in time:
+            - false
+            - false
+            - 20.0
+            heat:
+            - true
+            - false
+            - 0.0
+            heat, drift:
+            - true
+            - false
+            - 10.0
+            heat, wind:
+            - true
+            - true
+            - 0.0
+        settings:
+          seed: 121
+          draws: 2000
+          reaches:
+          - 0.5
+          - 60
+          - 28
+          shares:
+          - 0.001
+          - 1.0
+          - 10
     outs:
     - path: fits/settings.json
       hash: md5
       md5: b85e9d651482e4656b96c3992efa33fc
       size: 1800
   hide:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
-      needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 
+      --with-requirements needs.txt python hide.py
     deps:
     - path: data/papa.npz
       hash: md5
@@ -64,51 +205,171 @@ stages:
       size: 202008
     - path: hide.py
       hash: md5
-      md5: 54ad7c7f613ed8af188e3779963f1a10
-      size: 4302
+      md5: c981d51d40753160eaea10db9bd50f39
+      size: 4378
     - path: model.py
       hash: md5
-      md5: 0812d980e450b4c91a88e5402bea3128
-      size: 11406
+      md5: 2d8dde8e4eea2e18cb9895f00441f4fe
+      size: 11354
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-ocean-warming.yaml:
+        hide:
+          gaps:
+          - - 15
+            - 36
+          - - 36
+            - 57
+          - - 57
+            - 78
+        model:
+          years:
+          - 2010
+          - 2011
+          - 2012
+          - 2013
+          - 2014
+          - 2015
+          - 2016
+          - 2017
+          - 2018
+          - 2019
+          - 2021
+          summer: 92
+          longer: 113
+          albedo: 0.055
+          emissivity: 0.97
+          stefan: 5.67e-08
+          deep_light: 0.23
+          fades: 14.0
+          fog: 97.0
+          colder: 0.2
+          depths:
+          - 4
+          - 120
+          - 160
+          level: 10.0
+          level_sd: 10.0
+          stir_sd: 1.0
+          jitter: 1e-06
+          models:
+            constant:
+            - false
+            - false
+            - 0.0
+            line in time:
+            - false
+            - false
+            - 20.0
+            heat:
+            - true
+            - false
+            - 0.0
+            heat, drift:
+            - true
+            - false
+            - 10.0
+            heat, wind:
+            - true
+            - true
+            - 0.0
     outs:
     - path: fits/hidden.json
       hash: md5
       md5: 46055dd2390955a9a602375b413b6a8a
       size: 41299
   cost:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1
-      taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python 
-      cost.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false 
+      OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements 
+      needs.txt python cost.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: cost.py
       hash: md5
-      md5: ad500620f508df2e417975228521f2a1
-      size: 1399
+      md5: a150a4ad5a235b517ebb1af844aefcc5
+      size: 1277
     - path: model.py
       hash: md5
-      md5: 0812d980e450b4c91a88e5402bea3128
-      size: 11406
+      md5: 2d8dde8e4eea2e18cb9895f00441f4fe
+      size: 11354
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-ocean-warming.yaml:
+        cost:
+          seed: 0
+        model:
+          years:
+          - 2010
+          - 2011
+          - 2012
+          - 2013
+          - 2014
+          - 2015
+          - 2016
+          - 2017
+          - 2018
+          - 2019
+          - 2021
+          summer: 92
+          longer: 113
+          albedo: 0.055
+          emissivity: 0.97
+          stefan: 5.67e-08
+          deep_light: 0.23
+          fades: 14.0
+          fog: 97.0
+          colder: 0.2
+          depths:
+          - 4
+          - 120
+          - 160
+          level: 10.0
+          level_sd: 10.0
+          stir_sd: 1.0
+          jitter: 1e-06
+          models:
+            constant:
+            - false
+            - false
+            - 0.0
+            line in time:
+            - false
+            - false
+            - 20.0
+            heat:
+            - true
+            - false
+            - 0.0
+            heat, drift:
+            - true
+            - false
+            - 10.0
+            heat, wind:
+            - true
+            - true
+            - 0.0
     outs:
     - path: fits/cost.json
       hash: md5
       md5: 3dc377980f72c29dac3e8a15fedd5b7f
       size: 770
   draw:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements 
-      needs.txt python draw.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 
+      --with-requirements needs.txt python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -139,8 +400,8 @@ stages:
       size: 202008
     - path: draw.py
       hash: md5
-      md5: 40a8d1fa35c79599ad72dded9ccf9363
-      size: 5850
+      md5: 1f560aeb69804813699a37863b9eb095
+      size: 4551
     - path: fits/hidden.json
       hash: md5
       md5: 46055dd2390955a9a602375b413b6a8a
@@ -159,12 +420,72 @@ stages:
       size: 19172
     - path: model.py
       hash: md5
-      md5: 0812d980e450b4c91a88e5402bea3128
-      size: 11406
+      md5: 2d8dde8e4eea2e18cb9895f00441f4fe
+      size: 11354
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-ocean-warming.yaml:
+        draw:
+          levels:
+          - 1
+          - 82
+          - 2.0
+          cold: 4.0
+          warm: 17.0
+        model:
+          years:
+          - 2010
+          - 2011
+          - 2012
+          - 2013
+          - 2014
+          - 2015
+          - 2016
+          - 2017
+          - 2018
+          - 2019
+          - 2021
+          summer: 92
+          longer: 113
+          albedo: 0.055
+          emissivity: 0.97
+          stefan: 5.67e-08
+          deep_light: 0.23
+          fades: 14.0
+          fog: 97.0
+          colder: 0.2
+          depths:
+          - 4
+          - 120
+          - 160
+          level: 10.0
+          level_sd: 10.0
+          stir_sd: 1.0
+          jitter: 1e-06
+          models:
+            constant:
+            - false
+            - false
+            - 0.0
+            line in time:
+            - false
+            - false
+            - 20.0
+            heat:
+            - true
+            - false
+            - 0.0
+            heat, drift:
+            - true
+            - false
+            - 10.0
+            heat, wind:
+            - true
+            - true
+            - 0.0
     outs:
     - path: html
       hash: md5

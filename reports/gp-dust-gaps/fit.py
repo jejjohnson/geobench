@@ -9,8 +9,13 @@ import time
 from cores import share
 from model import HERE, WAYS, fit, read
 
+from geobench.tutorials.settings import read_settings
 
-DAYS = range(18, 25)
+
+CONFIG = read_settings(__file__)
+
+
+DAYS = range(*CONFIG["days"])
 
 
 def one(task):

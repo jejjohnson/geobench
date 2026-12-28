@@ -1,6 +1,6 @@
 """Make `data/`: the temperature under the Arctic sea ice from ice-tethered profilers, and the coast. A download, run once.
 
-    uv run --no-project --with netCDF4,requests,scipy python reports/gp-warm-layer/fetch_profiles.py
+    PYTHONPATH=src uv run --no-project --with netCDF4,requests,scipy,pyyaml python reports/gp-warm-layer/fetch_profiles.py
 
 The World Ocean Database of NOAA, one file a year with every drifting buoy (`drb`), from its public bucket without an
 account. A profiler hangs on a cable under an ice floe, climbs it a few times a day and measures at every metre. A
@@ -20,16 +20,21 @@ import numpy as np
 import requests
 from scipy.ndimage import label
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://noaa-wod-pds.s3.amazonaws.com/{year}/wod_drb_{year}.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
 FLOOR = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B(66):6:(90)%5D%5B(-180):15:(180)%5D"
-YEARS = (2007, 2008)
-SOUTH = 70.0
-EDGES = np.arange(95, 746, 10)  # m
+YEARS = CONFIG["years"]
+SOUTH = CONFIG["south"]
+EDGES = np.arange(*CONFIG["edges"])  # m
 SINCE = np.datetime64("2007-01-01")
 EARTH = 6371.0  # km
-CELL, DEEP, STRAIT = 50, 1000, -850  # km, m, km
+CELL, DEEP, STRAIT = CONFIG["cell"], CONFIG["deep"], CONFIG["strait"]  # km, m, km
 
 
 def flat(lon, lat):

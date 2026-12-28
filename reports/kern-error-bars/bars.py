@@ -6,10 +6,12 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.kernels import standardise
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-two-dials"))
-from ridge import bell, both, drawn, line, pixels, rbf, rms, scaled, some  # noqa: E402, F401
+from ridge import bell, both, drawn, line, pixels, some  # noqa: E402, F401
 
 
 def process(A, z, B, kernel, c, size=None):
@@ -29,7 +31,7 @@ def process(A, z, B, kernel, c, size=None):
 
 def guess(d, old, new, kernel, c):
     """Mean, variance of the unknown and variance of the noise for the rows `new`, learned from the rows `old`."""
-    A, B = scaled(d["X"][old], d["X"][new])
+    A, B = standardise(d["X"][old], d["X"][new])
     mean = d["y"][old].mean()
     f, unknown, size, _ = process(A, d["y"][old] - mean, B, kernel, c)
     return mean + f, unknown, c * size

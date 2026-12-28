@@ -13,11 +13,14 @@ import pandas as pd
 import scipy.linalg as sl
 from model import DAY, HALF, HERE, SATELLITE, STEP, SUNRISE, WARMEST, both_ways, forward, looks, meant, read, sea, solar_steps
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HOUR = 7  # readings in the mean around one time
-WAYS = {
-    "page": ("page", True), "one": ("one", True), "matern": ("matern", True), "loose": ("loose", True), "flat": ("flat", True), "alone": ("page", False),
-}  # fmt: skip
+WAYS = CONFIG["ways"]  # fmt: skip
 
 
 def smooth(values, width=HOUR):

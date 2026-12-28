@@ -15,9 +15,14 @@ import pyrox_lgm as lgm
 from argminax.solve import laplace_mode
 from model import HERE, SEED, counts, day, on_the_map, record
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 z = record()
-DRAWS = 400
+DRAWS = CONFIG["draws"]
 
 if __name__ == "__main__":
     fitted, out = json.loads((HERE / "fits/maps.json").read_text()), {}

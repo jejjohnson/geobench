@@ -1,0 +1,22 @@
+# The settings of reports/kern-lost-dates, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  seed: 0
+
+fetch_data:
+  eddies:  # the first and the last day of each
+    "2019": ["2019-07-10", "2019-12-15"]
+    "2020": ["2020-03-10", "2020-11-15"]
+    "2022": ["2022-07-20", "2023-01-20"]
+
+fit:
+  step: 5  # days between two maps that we learn from
+  k: 3  # neighbours
+  lengths: [0.1, 0.2, 0.3, 0.5, 1.0, 2.0]  # of the RBF, in typical distances
+  shown: 0.5  # the length in the figures
+  neighbours: [1, 21]  # for range
+  steps: [1, 2, 5, 10, 15, 20, 30]
+  many: [3, 5, 10, 20, 30]  # components of PCA before the linear projection
+
+order:
+  eddies: ["2019", "2020", "2022"]

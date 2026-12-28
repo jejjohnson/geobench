@@ -1,0 +1,39 @@
+# The settings of reports/gp-three-approximations, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  satellites: [c2n, h2b, j3n, s3a, s3b, s6a-lr, swon]
+  pass: [c2n, 8]  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
+
+fetch_tracks:
+  centre: 230.5  # degrees east: the lowest sea on the ring
+  half_width: 500.0  # half_width, half_height: km
+  half_height: 400.0
+  every: 3  # one reading in three, about 20 km apart
+
+fit:
+  settings: {sd: 8.9, length: 61.0, memory: 17.0, noise: 2.23}  # cm, km, days, cm: the best, rounded
+  day: 5.0  # the day of the maps
+  east: [-500, 500, 81]  # for np.linspace; east, north: km, 12.5 km apart
+  north: [-400, 400, 65]  # for np.linspace
+  steps: [0, 1, 2, 3, 5, 8, 12, 20, 30, 50, 80]  # of the solver
+  rank: 400  # places the preconditioner looks at
+  neighbours: [1, 2, 3, 5, 8, 12, 20, 30, 50]
+  buoys: [25, 50, 100, 200, 400, 800, 1600]
+  seed: 0
+
+retune:
+  counts: [100, 200, 400, 800]
+
+time_ways:
+  sd: 8.9
+  length: 61.0
+  memory: 17.0
+  noise: 2.23
+  density: 0.0049875  # readings per km² in ten days
+  sizes: [998, 1995, 3990, 7980]
+  rank: 400
+  steps: 28
+  near: 12
+  buoys: 400
+  seed_places: 0
+  seed_readings: 1

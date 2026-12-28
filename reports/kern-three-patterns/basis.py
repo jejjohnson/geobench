@@ -6,14 +6,19 @@ from pathlib import Path
 import numpy as np
 from scipy.special import eval_legendre, ive
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-ligurian-sea"))
-from model import CENTRE, KERNELS, RATIO, SPLIT, START, YEAR, Ridge, cruises, harmonics  # noqa: E402, F401
+from model import CENTRE, RATIO, SPLIT, START, YEAR, cruises  # noqa: E402, F401
 
 
-DEEPEST = 400  # m: below, the ship measured too seldom
-SEEN = [10, 50]  # m: the depths that we may see of a later cruise
+CONFIG = read_settings(__file__)
+
+
+DEEPEST = CONFIG["deepest"]  # m: below, the ship measured too seldom
+SEEN = list(CONFIG["seen"])  # m: the depths that we may see of a later cruise
 
 
 def from_features(features, S):

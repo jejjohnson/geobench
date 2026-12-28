@@ -1,0 +1,53 @@
+# The settings of reports/gp-winter-birds, a section for each script (geobench.tutorials.settings reads them).
+
+cost:
+  sizes: [250, 500, 1000, 2000, 4000]
+  close: 0.001  # in f, the largest distance from the mode
+
+draw:
+  cruise: 8401
+
+fetch_data:
+  west: -73.0
+  east: -65.5
+  south: 39.5
+  north: 44.6
+  strip: 0.3  # strip, mile: km: the width that is watched, and a nautical mile
+  mile: 1.852
+  ship: [5]  # ship, cast, buoy: platform types of ICOADS
+  cast: [10, 12]
+  buoy: [6]
+
+hide:
+  folds: 5
+  near: 10
+  nothing: 1.0e-12  # km²
+
+maps:
+  day: 8.0  # 18 January, the middle of the cruise
+  near: 15.0  # km from the track
+  rules: {full: [1.0, "true"], half: [0.5, "true"], fifth: [0.2, "true"], fisher: [1.0, fisher]}
+  chains: 4
+  # the ship lay still: these are in the archive, but nobody knows the km²
+  still: [6, 47, 54, 118, 119, 218, 238, 314, 341]
+
+model:
+  seed: 0
+  centre: [42.0, -69.0]  # of the flat map
+  jitter: 0.0001  # on the diagonal of the prior, a constant
+  floor: 1.0e-06  # the smallest precision of a site where only positive ones are allowed
+  nu: 4.0  # degrees of freedom of the thermometers' noise
+  cruise: 8401
+  start_birds: [0.0, 1.5, 60.0, 6.0, 0.0]
+  start_water: [7.0, 0.5, 80.0, 15.0, 0.0]
+  box: [[-15, 15], [-3, 3], [2, 1500], [0.3, 200], [-5, 6]]
+
+ships:
+  rounds: 12000
+  warm: 500
+
+surveys:
+  least: 100
+  with: 40
+  most: 200  # steps of a fixed length
+  area: 1.4  # km² of a typical transect

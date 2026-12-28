@@ -17,11 +17,16 @@ from fit import OTHERS
 from model import FIRST, HERE, NOISE, START, WAVES, Ahead, anomalies, boxes, fit, gather, grid, in_box, read, readings
 from scipy.ndimage import uniform_filter
 
+from geobench.tutorials.settings import read_settings
 
-SEED, FIELDS, SIZE = 5, range(10, 18), 4.0  # fields 0 to 3 were used to decide that the MJO only goes east
-SPLIT = (dt.date(2010, 1, 1) - FIRST).days
-PAST, LEADS, AHEAD = 365, (5, 10, 20), 30
-STAND = (dt.date(2015, 3, 16) - FIRST).days  # the forecast of the figure
+
+CONFIG = read_settings(__file__)
+
+
+SEED, FIELDS, SIZE = CONFIG["seed"], range(*CONFIG["fields"]), CONFIG["size"]  # fields 0 to 3 were used to decide that the MJO only goes east
+SPLIT = (dt.date(*CONFIG["split"]) - FIRST).days
+PAST, LEADS, AHEAD = CONFIG["past"], CONFIG["leads"], CONFIG["ahead"]
+STAND = (dt.date(*CONFIG["stand"]) - FIRST).days  # the forecast of the figure
 
 
 def made_up(seed, power):

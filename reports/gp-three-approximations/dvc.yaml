@@ -5,6 +5,9 @@ stages:
     deps:
       - data/tracks.csv
       - fit.py
+    params:
+      - ../../configs/reports/gp-three-approximations.yaml:
+          - fit
     outs:
       - fits/maps.npz
   retune:
@@ -13,17 +16,24 @@ stages:
       - data/tracks.csv
       - fit.py
       - retune.py
+    params:
+      - ../../configs/reports/gp-three-approximations.yaml:
+          - fit
+          - retune
     outs:
       - fits/retuned.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - approx.js
       - data/times.csv
       - draw.py
       - fits/maps.npz
+    params:
+      - ../../configs/reports/gp-three-approximations.yaml:
+          - draw
     outs:
       - html

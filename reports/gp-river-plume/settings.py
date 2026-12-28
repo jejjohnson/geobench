@@ -7,7 +7,8 @@ import json
 
 import numpy as np
 from model import GUESS, HERE, WINDOWS, climb, exact_score, named, read
-from work import share
+
+from geobench.tutorials.runs import run_jobs
 
 
 def one(window):
@@ -17,5 +18,5 @@ def one(window):
 
 
 if __name__ == "__main__":
-    rows = share(one, [(w,) for w in range(len(WINDOWS))])
+    rows = run_jobs(one, [(w,) for w in range(len(WINDOWS))])
     (HERE / "fits/settings.json").write_text(json.dumps(rows, indent=1))

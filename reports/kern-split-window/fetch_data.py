@@ -1,7 +1,7 @@
 """The sea as a satellite sees it in five infrared channels, next to the thermometer of a drifting buoy in the same pixel in the same hour.
 Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,numcodecs python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,numcodecs,pyyaml python fetch_data.py
 
 1. The drifters of the Global Drifter Program, one position and temperature every hour (version 2.01.1, NOAA's open data on
    Amazon, a zarr store). We read only the pieces with drifters that were at sea in 2021.
@@ -26,15 +26,20 @@ import numcodecs
 import numpy as np
 from geometry import places
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 DRIFTERS = "https://noaa-oar-hourly-gdp-pds.s3.amazonaws.com/latest/gdp-v2.01.1.zarr/"
 GOES = "https://noaa-goes16.s3.amazonaws.com/"
-TIMES = [datetime(2021, month, 15, hour, tzinfo=UTC) for month in range(1, 13) for hour in (3, 9, 15, 21)]
-BANDS = 7, 11, 13, 14, 15  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
-PICTURE = datetime(2021, 3, 15, 15, tzinfo=UTC)  # the hour of the picture on the page
-THIN = 24  # and one pixel of so many
-FARTHEST = 68  # degrees, how slanted the satellite may look
+TIMES = [datetime(2021, month, CONFIG["day"], hour, tzinfo=UTC) for month in range(1, 13) for hour in CONFIG["hours"]]
+BANDS = CONFIG["bands"]  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
+PICTURE = datetime(*CONFIG["picture"], tzinfo=UTC)  # the hour of the picture on the page
+THIN = CONFIG["thin"]  # and one pixel of so many
+FARTHEST = CONFIG["farthest"]  # degrees, how slanted the satellite may look
 
 
 def get(link):

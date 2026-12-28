@@ -21,8 +21,13 @@ from model import (
     write_json,
 )
 
+from geobench.tutorials.settings import read_settings
 
-RUNS = {"grouped_250": (250, True), "grouped_500": (500, True), "grouped": (PLACES, True), "alone": (PLACES, False)}
+
+CONFIG = read_settings(__file__)
+
+
+RUNS = {name: (PLACES if places is None else places, grouped) for name, (places, grouped) in CONFIG["runs"].items()}
 
 if __name__ == "__main__":
     sea = Sea()

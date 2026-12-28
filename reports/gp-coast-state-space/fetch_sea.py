@@ -26,16 +26,20 @@ import numpy as np
 import pandas as pd
 
 import model
+from geobench.tutorials.settings import read_settings
 
 
-START, STOP = pd.Timestamp("2004-12-25"), pd.Timestamp("2025-01-06")
+CONFIG = read_settings(__file__)
+
+
+START, STOP = pd.Timestamp(CONFIG["start"]), pd.Timestamp(CONFIG["stop"])
 LEVEL = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/nosCoopsWLV60.csvp"
 STORE = "https://storage.googleapis.com"
 COARSE = f"{STORE}/weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr"
 FINE = f"{STORE}/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
-SWITCH = pd.Timestamp("2023-01-08")
-LAT = np.array([32.7142, 33.7199, 35.1688, 36.605, 37.8063, 37.9942, 38.9146, 40.7663, 41.7456, 43.345, 44.6254, 48.3703])
-LON = 360 - np.array([117.1736, 118.2729, 120.7542, 121.8881, 122.4659, 122.9736, 123.7111, 124.2172, 124.1844, 124.322, 124.0449, 124.6019])
+SWITCH = pd.Timestamp(CONFIG["switch"])
+LAT = np.array(CONFIG["lat"])
+LON = 360 - np.array(CONFIG["west"])
 PIECES = model.HERE / "data/pieces"
 MISSING = -32768
 

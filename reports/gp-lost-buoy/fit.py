@@ -12,10 +12,14 @@ import numpy as np
 from model import HERE, NAMES, data, matern, readings, reaches
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
+from geobench.tutorials.settings import read_settings
 
 
-START = dict(size=25.0, reach=150.0, memory=20.0, noise=3.0)
-LOW, HIGH = dict(size=2.0, reach=20.0, memory=1.0, noise=0.2), dict(size=200.0, reach=2000.0, memory=400.0, noise=30.0)
+CONFIG = read_settings(__file__)
+
+
+START = CONFIG["start"]
+LOW, HIGH = CONFIG["low"], CONFIG["high"]
 
 
 def score(t, X, y):

@@ -5,11 +5,15 @@ stages:
     deps:
       - data/crossings.csv
       - fit.py
+    params:
+      - ../../configs/reports/gp-four-forms.yaml:
+          - fit
     outs:
       - fits
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
       - data/land.json
       - data/times.csv
       - draw.py

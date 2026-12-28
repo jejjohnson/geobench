@@ -4,23 +4,16 @@
 """
 
 import json
-import time
 
 import jax
-import numpy as np
 from model import HERE, Units, draw, evidence_of_waves, predict, profiles, start, value_and_slope, waves
+
+from geobench.tutorials.runs import median_seconds
 
 
 def seconds(go, *a):
-    """The median of the runs after the first one, which also compiles."""
     go = jax.jit(go)
-    jax.block_until_ready(go(*a))
-    out = []
-    while len(out) < 3 or (sum(out) < 1 and len(out) < 50):
-        t = time.perf_counter()
-        jax.block_until_ready(go(*a))
-        out.append(time.perf_counter() - t)
-    return float(np.median(out))
+    return median_seconds(lambda: jax.block_until_ready(go(*a)))
 
 
 if __name__ == "__main__":

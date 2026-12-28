@@ -2,75 +2,102 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX.
 stages:
   settings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python settings.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/bottles.npz
       - model.py
       - needs.txt
       - settings.py
       - softmax.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - model
+          - softmax
     outs:
       - fits/settings.json
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hide.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/bottles.npz
       - fits/settings.json
       - hide.py
       - model.py
       - needs.txt
       - softmax.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - hide
+          - model
+          - softmax
     outs:
       - fits/hidden.json
       - fits/hidden.npz
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python maps.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/bottles.npz
       - data/places.npz
       - fits/settings.json
       - maps.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
   salinity:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python salinity.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python salinity.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/bottles.npz
       - hide.py
       - model.py
       - needs.txt
       - salinity.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - hide
+          - model
+          - salinity
     outs:
       - fits/salinity.json
   casts:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python casts.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python casts.py
     deps:
       - casts.py
       - data/casts.npz
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - casts
+          - model
     outs:
       - fits/casts.json
       - fits/casts.npz
   storms:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python storms.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python storms.py
     deps:
       - data/storms.npz
       - model.py
       - needs.txt
       - storms.py
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - model
+          - storms
     outs:
       - fits/storms.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -88,5 +115,8 @@ stages:
       - fits/settings.json
       - fits/storms.json
       - zoo.js
+    params:
+      - ../../configs/reports/gp-red-tide.yaml:
+          - draw
     outs:
       - html

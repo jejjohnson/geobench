@@ -3,17 +3,24 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/december.npz
       - fit.py
       - globe.py
-      - ../kern-ligurian-sea/model.py
+    params:
+      - ../../configs/reports/kern-world-map.yaml:
+          - fit
+          - globe
     outs:
       - fits/valid.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -27,7 +34,10 @@ stages:
       - draw.py
       - ../kern-gulf-stream/kern.js
       - globe.py
-      - ../kern-ligurian-sea/model.py
       - ../kern-gulf-stream/module.py
+    params:
+      - ../../configs/reports/kern-world-map.yaml:
+          - draw
+          - globe
     outs:
       - html

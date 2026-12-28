@@ -16,8 +16,13 @@ from model import HERE, ORBITS, RIM, SEED, Kiss, Nystrom, Settings, Waves, add_o
 from scipy.linalg import cholesky, solve_triangular
 from shared import correlation, shared_reach, side_of_square
 
+from geobench.tutorials.settings import read_settings
 
-SQUARE, EVERY, THIN, BINS, DRAWS = 50.0, 20, 1000, 24, 4000
+
+CONFIG = read_settings(__file__)
+
+
+SQUARE, EVERY, THIN, BINS, DRAWS = CONFIG["square"], CONFIG["every"], CONFIG["thin"], CONFIG["bins"], CONFIG["draws"]
 
 
 def only_one(day):

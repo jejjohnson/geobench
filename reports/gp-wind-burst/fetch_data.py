@@ -1,6 +1,6 @@
 """How `data/` was made: the wind over the central Pacific in September and October 2026, from three kinds of instruments.
 
-    uvx --python 3.13 --with netCDF4==1.7.4 --with numpy==2.4.6 python fetch_data.py
+    PYTHONPATH=../../src uvx --python 3.13 --with netCDF4==1.7.4 --with pyyaml --with numpy==2.4.6 python fetch_data.py
 
 Nothing here needs an account. Everything is inside 12.5° S to 12.5° N and 160° E to 150° W, for the days in `DAYS`.
 
@@ -24,6 +24,11 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://s3.waw3-1.cloudferro.com"
@@ -31,11 +36,11 @@ WAVES = "mdl-native-05", "native/WAVE_GLO_PHY_SWH_L3_NRT_014_001/"
 WINDS = "mdl-native-04", "native/WIND_GLO_PHY_L3_NRT_012_002/"
 TAO = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/pmelTaoDyW.csv0?station,latitude,longitude,time,WU_422,WV_423,QWS_5401"
 # without AltiKa and HY-2B, which never cross ASCAT within an hour in these days, and CFOSAT, which has no wind speed here
-SATELLITES = ("c2", "j3", "s3a", "s3b", "s6a")
+SATELLITES = CONFIG["satellites"]
 SCATTEROMETERS = tuple(f"metop{m}-ascat-{way}" for m in "bc" for way in ("asc", "des"))
-SOUTH, NORTH, WEST, EAST = -12.5, 12.5, 160.0, 210.0
+SOUTH, NORTH, WEST, EAST = CONFIG["south"], CONFIG["north"], CONFIG["west"], CONFIG["east"]
 # the first ten days are for the settings, the last ten for the map
-DAYS = np.concatenate([np.arange(a, a + 10) for a in (np.datetime64("2026-09-25"), np.datetime64("2026-10-05"))])
+DAYS = np.concatenate([np.arange(a, a + 10) for a in map(np.datetime64, CONFIG["tens"])])
 EPOCH = np.datetime64("2026-09-25T00")  # all hours count from here
 BAD = 65536 | 131072 | 32768 | 8192  # two quality controls failed, land in the cell, no wind found
 

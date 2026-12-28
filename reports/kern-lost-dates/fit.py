@@ -4,13 +4,18 @@ import json
 import time
 
 import numpy as np
-from order import EDDIES, HERE, Components, distances, eddy, eigenmap, graph, linear, pieces, ranks, typical
+from order import EDDIES, HERE, distances, eddy, eigenmap, graph, linear, pieces, ranks
 
-STEP, K = 5, 3  # days between two maps that we learn from, and neighbours
-LENGTHS = 0.1, 0.2, 0.3, 0.5, 1.0, 2.0  # of the RBF, in typical distances
-SHOWN = 0.5  # the length in the figures
-NEIGHBOURS, STEPS = range(1, 21), (1, 2, 5, 10, 15, 20, 30)
-MANY = 3, 5, 10, 20, 30  # components of PCA before the linear projection
+from geobench.tutorials.kernels import KernelComponents, typical_distance
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+STEP, K = CONFIG["step"], CONFIG["k"]  # days between two maps that we learn from, and neighbours
+LENGTHS = CONFIG["lengths"]  # of the RBF, in typical distances
+SHOWN = CONFIG["shown"]  # the length in the figures
+NEIGHBOURS, STEPS = range(*CONFIG["neighbours"]), CONFIG["steps"]
+MANY = CONFIG["many"]  # components of PCA before the linear projection
 
 
 def off(old, day, new, truth):
@@ -28,18 +33,19 @@ if __name__ == "__main__":
         rest = np.arange(len(X)) % STEP > 0
         rest &= np.arange(len(X)) < (len(A) - 1) * STEP
         D = distances(A, A)
-        pca = Components(A, 30)
+        pca = KernelComponents(A, 30)
         W = graph(D, K)
         values, Y = eigenmap(W)
-        order = {"PCA": ranks(pca.Z[:, 0], when), "PCA, angle": ranks(np.arctan2(pca.Z[:, 1], pca.Z[:, 0]), when)}
-        bent = {length: Components(A, 2, length * typical(A)).Z for length in LENGTHS}
+        order = {"PCA": ranks(pca.scores[:, 0], when), "PCA, angle": ranks(np.arctan2(pca.scores[:, 1], pca.scores[:, 0]), when)}
+        bent = {length: KernelComponents(A, 2, length * typical_distance(A)).scores for length in LENGTHS}
         order["RBF"] = {length: ranks(Z[:, 0], when) for length, Z in bent.items()}
         order["graph"] = ranks(Y[:, 0], when)
         # the whole Gulf also rises and falls with the seasons: is this what they see?
         flat = A - A.mean(1, keepdims=True)
-        order["level"] = float(abs(np.corrcoef(pca.Z[:, 0], A.mean(1))[0, 1]))
-        order["without the mean level"] = dict(PCA=ranks(Components(flat, 1).Z[:, 0], when), graph=ranks(eigenmap(graph(distances(flat, flat), K))[1][:, 0], when))
-        # the same coordinate from a kernel: the largest component of the pseudo-inverse of the Laplacian
+        order["level"] = float(abs(np.corrcoef(pca.scores[:, 0], A.mean(1))[0, 1]))
+        order["without the mean level"] = dict(PCA=ranks(KernelComponents(flat, 1).scores[:, 0], when), graph=ranks(eigenmap(graph(distances(flat, flat), K))[1][:, 0], when))
+        # the kernel of the commute time is the pseudo-inverse of the Laplacian. Its largest component is the smoothest
+        # eigenvector of L v = λ v. The eigenmap solves L v = λ D v, so this is another coordinate; its order is as good
         L = np.diag(W.sum(1)) - W
         low, U = np.linalg.eigh(L)
         inverse = np.linalg.pinv(L, hermitian=True)
@@ -52,8 +58,8 @@ if __name__ == "__main__":
         placed = {"neighbours": w @ Y[:, 0] / w.sum(1)}
         for many in MANY:
             if many < len(A) - 1:
-                a = linear(pca.Z[:, :many], W)[:, 0]
-                placed[f"linear {many}"] = (pca.Z[:, :many] @ a, pca(X[rest])[:, :many] @ a)
+                a = linear(pca.scores[:, :many], W)[:, 0]
+                placed[f"linear {many}"] = (pca.scores[:, :many] @ a, pca(X[rest])[:, :many] @ a)
         new = {}
         for way, p in placed.items():
             old, p = (Y[:, 0], p) if way == "neighbours" else p
@@ -75,7 +81,7 @@ if __name__ == "__main__":
         if name == "2020":
             flip = lambda v: v * np.sign(np.corrcoef(v, when)[0, 1])
             said["shown"] = dict(
-                day=when.tolist(), PCA=np.c_[flip(pca.Z[:, 0]), pca.Z[:, 1]].tolist(), RBF=np.c_[flip(bent[SHOWN][:, 0]), bent[SHOWN][:, 1]].tolist(),
+                day=when.tolist(), PCA=np.c_[flip(pca.scores[:, 0]), pca.scores[:, 1]].tolist(), RBF=np.c_[flip(bent[SHOWN][:, 0]), bent[SHOWN][:, 1]].tolist(),
                 graph=np.c_[flip(Y[:, 0]), Y[:, 1]].tolist(), by_k=[flip(eigenmap(graph(D, k))[1][:, 0]).tolist() for k in NEIGHBOURS], distances=D.round(1).tolist(),
                 new=dict(day=day[rest].tolist(), coordinate=Y[:, 0].tolist(), neighbours=placed["neighbours"].tolist(), linear={m: [placed[f"linear {m}"][0].tolist(), placed[f"linear {m}"][1].tolist()] for m in (10, 30)}),
             )  # fmt: skip

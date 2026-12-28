@@ -1,0 +1,44 @@
+# The settings of reports/gp-one-pass, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  widths: [20, 1600]  # widths, sizes: km; cm: what the map of the scores shows
+  sizes: [2, 150]
+  fine: [20, 2000, 400]  # km, for np.geomspace: the curves of one pass
+  frame: [32, -27, 51, -11]  # of the map
+
+fetch_data:
+  south: -27.0
+  north: -11.0
+  west: 34.0
+  east: 48.0
+  first: [2022, 1, 1]  # for dt.datetime
+  visits: 74
+
+model:
+  south: -24.0  # south, north, beyond: we fit the first stretch, and hide the second one
+  north: -20.5
+  beyond: -18.3
+  size: [1, 400, 72]  # size, width, noise: cm, km, cm, for np.geomspace
+  width: [8, 8000, 80]
+  noise: [0.5, 8, 48]
+  mean: 20.0  # cm, the prior spread of the mean
+  priors:  # median, spread of the logarithm
+    ours: {size: [15.0, 0.7], width: [100.0, 0.7], noise: [2.0, 0.5]}
+    wide: {size: [15.0, 3.0], width: [100.0, 3.0], noise: [2.0, 3.0]}
+  fitted: 55  # fitted, hidden: readings that a visit needs
+  hidden: 30
+
+one:
+  cycle: 104
+  warmup: 500  # warmup, draws, chains: of NUTS
+  draws: 1000
+  chains: 4
+  seed: 0
+  flat_size: [1, 1.0e+6, 260]  # flat_size, flat_width, flat_noise: the wider grid of the flat prior, for np.geomspace
+  flat_width: [8, 1.0e+5, 160]
+  flat_noise: [0.5, 4, 12]
+  ends: [1000, 3000, 10000, 100000]  # km, where the flat prior is cut
+
+passes:
+  draws: 200  # settings in an average
+  parts: {near: [0, 60], middle: [60, 140], far: [140, 300], all: [0, 300]}  # km after the last reading that we fit

@@ -14,10 +14,15 @@ import numpy as np
 from jobs import spread
 from model import FEW, HERE, KNOWN_NOISE, ROUNDS, WIDTHS, Units, adam, draw, evidence_of_waves, fit, fit_waves, nats_each, predict, predict_waves, profiles, score, start, summary, waves
 
+from geobench.tutorials.settings import read_settings
 
-COUNT, KEEP = 300, 100  # waves, and how often we look during a fit
-SMALL, DRAWS, NETS = 200, 3, 10
-EXACT_FROM = 2000  # the exact models take their settings from this many profiles
+
+CONFIG = read_settings(__file__)
+
+
+COUNT, KEEP = CONFIG["count"], CONFIG["keep"]  # waves, and how often we look during a fit
+SMALL, DRAWS, NETS = CONFIG["small"], CONFIG["draws"], CONFIG["nets"]
+EXACT_FROM = CONFIG["exact_from"]  # the exact models take their settings from this many profiles
 
 
 def load():

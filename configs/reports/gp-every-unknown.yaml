@@ -1,0 +1,62 @@
+# The settings of reports/gp-every-unknown, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: 60  # draws of a float's path
+  seed: 0
+
+fetch_floats:
+  start: "2023-08-01"  # for np.datetime64
+  end: "2023-09-10"  # for np.datetime64
+  west: -55.0  # west, east, north: degrees
+  east: 10.0
+  north: -57.0
+  levels: [10, 20, 300]  # dbar, about the same number in metres
+
+fit:
+  step: 40.0  # km between two cells of the map
+  reach: 300.0  # km: no map farther than this from every profile
+  deep: -300.0  # m: the water has to be there
+  sweeps: 1200  # sweeps, keep, seed: the first quarter of the sweeps is thrown away
+  keep: 90
+  seed: 0
+  spans: [80, 160, 240]  # days hidden, to learn how a float drifts
+  start: [0.7, 200, 0.03]  # size, width, noise
+
+gaps:
+  floor: -1.93  # °C, just below the freezing point of this water: no reading can be colder
+  sweeps: 6000
+  warm_up: 1000
+  thin: 10
+  seed: 0
+
+hide:
+  before: -100  # before, after: days
+  after: 140
+  sweeps: 600
+  warm_up: 150
+  seed: 1
+
+left_out:
+  sweeps: 600
+  models:
+    "1110": [true, true, true, false]
+    "1111": [true, true, true, true]
+    "0000": [false, false, false, false]
+    "1100": [true, true, false, false]
+    "0011": [false, false, true, true]
+
+model:
+  radius: 6371.0  # radius, centre: km; degrees
+  centre: [-22.5, -64.0]
+  fixed: [1, 2]  # the flags of a position from a satellite; 8 is an estimate
+  longest: 400  # days between the two fixes around a profile
+  # km a day, km, days, km: `fit_drift` in fit.py finds the middle two
+  drift: {speed: 1.5, wander: 47.0, memory: 41.0, fix: 2.0}
+  roughness: 400.0  # km: how fast the noise may change from south to north
+  priors: [[0.7, 0.5], [200.0, 0.7], [0.05, 1.0]]  # log of size (°C), width (km), noise (°C)
+  trend: [3.0, 0.5]  # °C, and °C per 100 km: prior sd of the level and the slope
+  nodes: [-900, 800, 12]  # for np.linspace; km north, where the noise is described
+
+ridge:
+  sizes: [0.35, 3.0, 45]  # for np.geomspace; sizes, widths: °C, km
+  widths: [80, 1200, 55]  # for np.geomspace

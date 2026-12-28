@@ -6,11 +6,16 @@ import time
 import numpy as np
 from sensors import HERE, NITRATE, as_inputs, cruise, settings, straight, together
 
+from geobench.tutorials.settings import read_settings
 
-HIDDEN, SPLITS = 15, 10
-STATIONS = 3, 6, 12, 24, 60  # where the nitrate was measured
-NOISES = 0.0, 4.0, 8.0  # added to the nitrate, µmol/kg
-SHOWN = 6  # stations with nitrate, in the figure with the profiles
+
+CONFIG = read_settings(__file__)
+
+
+HIDDEN, SPLITS = CONFIG["hidden"], CONFIG["splits"]
+STATIONS = CONFIG["stations"]  # where the nitrate was measured
+NOISES = CONFIG["noises"]  # added to the nitrate, µmol/kg
+SHOWN = CONFIG["shown"]  # stations with nitrate, in the figure with the profiles
 
 
 def rms(v):
@@ -22,7 +27,7 @@ if __name__ == "__main__":
     X0, Y0, S0 = cruise(2015)
     mean, spread = Y0.mean(0), Y0.std(0)
     # the settings come from the cruise of 2015, from every third station
-    q = np.isin(S0, np.random.default_rng(0).permutation(S0.max() + 1)[:22])
+    q = np.isin(S0, np.random.default_rng(CONFIG["seed"]).permutation(S0.max() + 1)[:22])
     Z0 = (Y0[q] - mean) / spread
     joint, evidence = settings(X0[q], Z0, 60)
     own, own_evidence = settings(X0[q], Z0[:, [NITRATE]], 60)

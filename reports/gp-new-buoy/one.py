@@ -31,9 +31,18 @@ from model import (
 from numpyro.diagnostics import summary
 from numpyro.infer import MCMC, NUTS
 
+from geobench.tutorials.settings import read_settings
 
-NEW, END = "44020", PAST + 7 * DAY  # the new buoy, and when its first week is over
-CHAINS, WARMUP, DRAWS = 4, 500, 500
+
+CONFIG = read_settings(__file__)
+
+
+NEW = CONFIG["new"]
+OWN = CONFIG["own"] * DAY  # readings of the new buoy
+END = PAST + OWN  # when it has them
+CHAINS, WARMUP, DRAWS = CONFIG["chains"], CONFIG["warmup"], CONFIG["draws"]
+# median, spread of the logarithm: our belief about the spread of the group
+SPREAD = CONFIG["spread"]
 
 
 def group_model(chance):
@@ -43,7 +52,7 @@ def group_model(chance):
     centre = numpyro.sample("centre", dist.Normal(jnp.log(m), s).to_event(1))
     # hardly below 0.09, since the grid has steps of 0.11 to 0.16
     spread = numpyro.sample(
-        "spread", dist.LogNormal(jnp.log(0.2), 0.5).expand([3]).to_event(1)
+        "spread", dist.LogNormal(jnp.log(SPREAD[0]), SPREAD[1]).expand([3]).to_event(1)
     )
     shares = [
         jax.nn.softmax(-0.5 * ((jnp.log(at) - centre[a]) / spread[a]) ** 2)
@@ -58,7 +67,7 @@ if __name__ == "__main__":
     new = names.tolist().index(NEW)
     order = [new, *(b for b in range(len(z)) if b != new)]
     y = z[order, END - PAST : END].copy()
-    y[0, : PAST - 7 * DAY] = np.nan
+    y[0, : PAST - OWN] = np.nan
     t = 3.0 * np.arange(PAST)
     # on the grid
     logs = [scores(*record(row, 0, PAST)) for row in y]
@@ -78,7 +87,7 @@ if __name__ == "__main__":
     kept = dict(y=y, truth=z[new, END : END + AHEAD])
     seen = np.isfinite(y[0])
     for k, v in ways.items():
-        m, var = forecast(t[seen], y[0, seen], ahead, v, 0)
+        m, var = forecast(t[seen], y[0, seen], ahead, v, CONFIG["seed"])
         kept[f"next_{k}"] = np.stack([m, np.sqrt(var)])
     print(said["ways"], np.exp(centre), spread, flush=True)
     # with NUTS, where the spread of the group isn't known either, and the group learns from the new one too
@@ -94,13 +103,16 @@ if __name__ == "__main__":
         progress_bar=False,
     )
     begin = time.perf_counter()
-    mcmc.run(jr.key(0), chance, extra_fields=("num_steps", "diverging"))
+    mcmc.run(jr.key(CONFIG["seed"]), chance, extra_fields=("num_steps", "diverging"))
     draws, extra = (
         {k: np.asarray(v) for k, v in mcmc.get_samples(group_by_chain=True).items()},
         mcmc.get_extra_fields(),
     )
     table = summary(draws)
-    flat = {k: v.reshape(-1, 3)[:: CHAINS * DRAWS // 100] for k, v in draws.items()}
+    flat = {
+        k: v.reshape(-1, 3)[:: CHAINS * DRAWS // CONFIG["kept"]]
+        for k, v in draws.items()
+    }
     whole = [
         np.mean(
             [

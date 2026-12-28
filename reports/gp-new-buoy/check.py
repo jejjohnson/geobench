@@ -1,6 +1,6 @@
 """The scores against dense algebra, the group against a group that we made up, and the grid against NUTS.
 
-uv run --project ../gp-ships-and-drifters --locked python check.py
+env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python check.py
 """
 
 import json
@@ -20,10 +20,11 @@ from model import (
     quantiles,
     record,
     scores,
-    shape,
     share,
 )
 from scipy.stats import multivariate_normal, norm
+
+from geobench.tutorials.kernels import matern
 
 
 def made_up(rng, centre, spread, members, t):
@@ -33,7 +34,7 @@ def made_up(rng, centre, spread, members, t):
         centre + spread * rng.standard_normal((members, 3))
     ):
         K = (
-            size**2 * shape(t[:, None] - t, memory)
+            size**2 * matern(abs(t[:, None] - t), memory)
             + MEAN[1] ** 2
             + noise**2 * np.eye(len(t))
         )
@@ -46,7 +47,7 @@ if __name__ == "__main__":
     t, y = record(z[0], 0, 57)
     i, j, k = 15, 12, 10
     K = (
-        SIZE[i] ** 2 * shape(t[:, None] - t, MEMORY[j])
+        SIZE[i] ** 2 * matern(abs(t[:, None] - t), MEMORY[j])
         + MEAN[1] ** 2
         + NOISE[k] ** 2 * np.eye(len(t))
     )

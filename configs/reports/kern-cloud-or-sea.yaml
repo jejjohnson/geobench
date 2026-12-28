@@ -1,0 +1,23 @@
+# The settings of reports/kern-cloud-or-sea, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  few: 150
+  per_day: 250
+  seed: 1
+
+fetch_data:
+  bands: [7, 11, 13, 14, 15]  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
+  middle: [4.0, -33.0]  # latitude and longitude, in the Atlantic between Brazil and Africa
+  half: 240  # pixels of 2 km to each side
+
+fit:
+  shown: 1000  # pixels that we learn from
+  ridges: [0.01, 0.1, 1.0, 10.0]
+  lengths: [1.0, 2.0, 4.0]
+  inner: 3
+  seed: 0
+
+sky:
+  low: 2.0  # low, high: °C that the satellite is colder than the buoy
+  high: 12.0
+  farthest: 68  # degrees, how slanted the satellite may look

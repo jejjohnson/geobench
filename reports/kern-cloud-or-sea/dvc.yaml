@@ -3,20 +3,30 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../kern-split-window/data/pairs.npz
       - ../kern-split-window/model.py
       - ../kern-two-dials/ridge.py
       - data/scene.npz
       - fit.py
       - sky.py
+    params:
+      - ../../configs/reports/kern-cloud-or-sea.yaml:
+          - fit
+          - sky
+      - ../../configs/reports/kern-two-dials.yaml:
+          - ridge
     outs:
       - fits/guesses.npz
       - fits/sky.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -34,5 +44,11 @@ stages:
       - fits/sky.json
       - sky.py
       - sky.js
+    params:
+      - ../../configs/reports/kern-cloud-or-sea.yaml:
+          - draw
+          - sky
+      - ../../configs/reports/kern-two-dials.yaml:
+          - ridge
     outs:
       - html

@@ -10,10 +10,15 @@ The records from white noise are computed in the browser.
 """
 
 import json
-import re
 from pathlib import Path
 
 import numpy as np
+
+from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
@@ -25,19 +30,13 @@ BORROWED = {
     KUROSHIO / "many.js": ("range", "spaced", "choose"),
     OZONE / "ozone.js": ("halves",),
     TIDE / "zoo.js": ("quiet",),
+    INTRO / "start.js": ("cholesky", "normals"),
 }
 WAYS = "walk", "centred", "white"
-PRIOR = dict(
-    mean=(30.0, 10.0),
-    size=(np.log10(7.0), 0.7 / np.log(10)),
-    memory=(np.log10(15.0), 1 / np.log(10)),
-)  # as in model.py, which needs JAX
-RANGES = dict(
-    mean=(14.0, 40.0),
-    size=(np.log10(4.5), np.log10(30.0)),
-    memory=(np.log10(2.5), np.log10(110.0)),
-)
-FIRST, DAYS = 90, 183  # 1 April, and the days until 30 September
+# as in model.py, which needs JAX; size and memory on a scale of powers of ten
+PRIOR = {k: (m, s) if k == "mean" else (np.log10(m), s / np.log(10)) for k, (m, s) in CONFIG["prior"].items()}
+RANGES = {k: r if k == "mean" else tuple(np.log10(r)) for k, r in CONFIG["ranges"].items()}
+FIRST, DAYS = CONFIG["first"], CONFIG["days"]  # 1 April, and the days until 30 September
 FIGURES = {
     "data": "Water in the soil, and the rain",
     "noise": "The same noise, another memory",
@@ -107,55 +106,6 @@ def figure_data():
     )
 
 
-def source():
-    """The module without its numbers: the tools of four other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    names = {file: names for file, names in BORROWED.items()} | {
-        INTRO / "start.js": ("cholesky", "normals")
-    }
-    borrowed = "\n".join(
-        re.search(
-            rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M
-        )[0]
-        for file, wanted in names.items()
-        for name in wanted
-    )
-    top = "// The figures of 'gp_fast_priors.md': written by geobench's reports/gp-soil-memory/draw.py.\n"
-    mine = (HERE / "memory.js").read_text(encoding="utf-8")
-    return "\n".join(
-        [
-            top + "const DATA = JSON.parse(`__DATA__`);",
-            palette,
-            tools,
-            borrowed,
-            mine,
-            intro[intro.index("export default") :],
-        ]
-    )
-
-
 if __name__ == "__main__":
-    shell = re.search(
-        r'^PAGE = """(.*?)"""$',
-        (INTRO / "draw.py").read_text(encoding="utf-8"),
-        re.S | re.M,
-    )[1]
-    module = source().replace(
-        "__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False)
-    )
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "fast_priors.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title,
-            css=style,
-            script=module.replace("export default", "const figures ="),
-            model=json.dumps([["figure", name], ["alt", title]]),
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_fast_priors.md", [HERE / "memory.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "fast_priors", module, FIGURES, INTRO / "start.css"))

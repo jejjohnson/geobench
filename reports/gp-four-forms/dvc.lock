@@ -9,8 +9,20 @@ stages:
       size: 68513
     - path: fit.py
       hash: md5
-      md5: 0aff89004561294e97c8d126c2bc913b
-      size: 4434
+      md5: 19216d44b9d5c2c6d27051eee1a1aaaa
+      size: 4521
+    params:
+      ../../configs/reports/gp-four-forms.yaml:
+        fit:
+          latitude: -57.477
+          n: 508
+          pair:
+          - j3n
+          - s6a-lr
+          settings:
+            sd: 9.2
+            length: 75.5
+            noise: 2.16
     outs:
     - path: fits
       hash: md5
@@ -20,6 +32,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: data/land.json
       hash: md5
       md5: d5b4f243ed25158c3c45a6ba0cfa59df
@@ -30,8 +46,8 @@ stages:
       size: 393
     - path: draw.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 52228b781a24256ad3480e9bdd6d5620
+      size: 3751
     - path: fits
       hash: md5
       md5: d36b8b59d2dde97cde4d606c2c69559b.dir

@@ -7,6 +7,10 @@ stages:
       - data/sst.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-two-coasts.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   hide:
@@ -17,6 +21,11 @@ stages:
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-two-coasts.yaml:
+          - fit
+          - hide
+          - model
     outs:
       - fits/hidden.csv
       - fits/hidden.json
@@ -28,12 +37,16 @@ stages:
       - fits/settings.json
       - model.py
       - times.py
+    params:
+      - ../../configs/reports/gp-two-coasts.yaml:
+          - model
+          - times
     outs:
       - fits/times.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -45,5 +58,10 @@ stages:
       - fits/times.csv
       - graph.js
       - model.py
+    params:
+      - ../../configs/reports/gp-two-coasts.yaml:
+          - draw
+          - fit
+          - model
     outs:
       - html

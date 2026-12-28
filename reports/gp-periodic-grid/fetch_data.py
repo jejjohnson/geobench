@@ -20,12 +20,17 @@ import numpy as np
 import pandas as pd
 from model import HERE
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 STORE = "https://s3.waw3-1.cloudferro.com/mdl-native-07"
 FOLDER = "native/SEALEVEL_GLO_PHY_L3_MY_008_062/cmems_obs-sl_glo_phy-ssh_my_{}-l3-duacs_PT1S_202411/{}/"
 MONTHS = ["2022/06", "2022/07", "2022/08"]
-OTHERS = ["s3a", "s3b", "h2b", "c2n", "j3n"]
-SHORTEST = 1000  # readings in a row
+OTHERS = list(CONFIG["others"])
+SHORTEST = CONFIG["shortest"]  # readings in a row
 COLUMNS = ["time", "latitude", "longitude", "sla_unfiltered", "sla_filtered", "track", "cycle"]
 
 

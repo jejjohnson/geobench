@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from waves import HERE, KNOTS, LEARN, WEEKS, maps
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -25,7 +30,7 @@ FIGURES = {
     "cheap": "Cheaper versions of the same attention",
 }
 SHOWN = LEARN + 7  # the first map of `drift`, in the years of the test
-ROWS = 13.125, 22.125, 31.125
+ROWS = CONFIG["rows"]
 
 
 if __name__ == "__main__":

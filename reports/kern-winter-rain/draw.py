@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from model import HERE, winters
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -25,7 +30,7 @@ FIGURES = {
     "similar": "A forecast from similarities",
     "ahead": "Every winter from the ones before",
 }
-STEP = 0.05  # °C, one step of the coarse maps
+STEP = CONFIG["step"]  # °C, one step of the coarse maps
 
 
 def coarse(X, cells, share):

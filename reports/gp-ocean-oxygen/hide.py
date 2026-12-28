@@ -16,10 +16,15 @@ import model
 import numpy as np
 from explain import in_km
 
+from geobench.tutorials.settings import read_settings
 
-BOX, LAYER = 5, 100  # °, m
-BANDS = (0, 50, 150, 300, 1501)  # m
-DRAWS = 40  # of the ocean at the bottles, for the error bar of the last row
+
+CONFIG = read_settings(__file__)
+
+
+BOX, LAYER = CONFIG["box"], CONFIG["layer"]  # °, m
+BANDS = CONFIG["bands"]  # m
+DRAWS = CONFIG["draws"]  # of the ocean at the bottles, for the error bar of the last row
 
 
 def boxes(seen, y, new):
@@ -93,7 +98,7 @@ def ocean(theta, x, y, there, count):
         prior = colour(one)
         return predict(a, (prior - smooth(prior + noise * two)[0])[beside])
 
-    misses = jax.lax.map(miss, jax.random.split(jax.random.key(0), DRAWS), batch_size=20)
+    misses = jax.lax.map(miss, jax.random.split(jax.random.key(CONFIG["seed"]), DRAWS), batch_size=20)
     spread = jnp.mean(misses**2, 0)
     return np.asarray(predict(a, f[beside])), np.asarray(v + spread)
 

@@ -14,8 +14,13 @@ from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 from scipy.spatial.distance import cdist
 
+from geobench.tutorials.settings import read_settings
 
-START = dict(size=3.0, reach=60.0, noise=6.4, day_size=2.0, day_reach=60.0)
+
+CONFIG = read_settings(__file__)
+
+
+START = CONFIG["start"]
 
 
 def field(r, size, reach):

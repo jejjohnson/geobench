@@ -14,16 +14,21 @@ from kernellib import Matern
 from numpyro.diagnostics import summary
 from numpyro.infer import MCMC, NUTS
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 numpyro.set_host_device_count(4)
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SHIP, DRIFTER, DAYS = 5, 7, 46
+SHIP, DRIFTER, DAYS = CONFIG["ship"], CONFIG["drifter"], CONFIG["days"]
 SETTINGS = "mean", "size", "width", "noise"
 # (median, spread of the logarithm); the mean is normal, in °C
-PRIOR = dict(mean=(24.0, 3.0), size=(1.5, 0.7), width=(5.0, 0.7), noise=(0.5, 1.0))
-JITTER = 1e-6
+PRIOR = CONFIG["prior"]
+JITTER = CONFIG["jitter"]
 
 
 def readings():
@@ -59,7 +64,7 @@ def model(way, days, y=None, tails=None):
     return numpyro.sample("y", noise, obs=y)
 
 
-def sample(way, d, tails=None, warmup=400, draws=400, depth=10, seed=1):
+def sample(way, d, tails=None, warmup=400, draws=400, depth=10, seed=CONFIG["seed"]):
     """Four chains. Returns the draws (chain, draw, ...) and what they cost."""
     days, y = jnp.asarray(d.T)
     nuts = NUTS(model, max_tree_depth=depth)

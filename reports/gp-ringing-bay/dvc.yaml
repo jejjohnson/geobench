@@ -4,18 +4,23 @@ stages:
   starts:
     foreach: [chile, japan, tonga]
     do:
-      cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py ${item}
+      cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python starts.py ${item}
       deps:
+        - ../../src/geobench/tutorials/runs.py
         - ../gp-ships-and-drifters/pyproject.toml
         - ../gp-ships-and-drifters/uv.lock
         - data/harbour.npz
         - model.py
         - starts.py
+      params:
+        - ../../configs/reports/gp-ringing-bay.yaml:
+            - model
+            - starts
       outs:
         - fits/${item}.json
         - fits/${item}.npz
   one:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python one.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python one.py
     deps:
       - ../gp-ships-and-drifters/pyproject.toml
       - ../gp-ships-and-drifters/uv.lock
@@ -23,13 +28,17 @@ stages:
       - fits/chile.json
       - model.py
       - one.py
+    params:
+      - ../../configs/reports/gp-ringing-bay.yaml:
+          - model
+          - one
     outs:
       - fits/one.json
       - fits/one.npz
   draw:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python draw.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -49,5 +58,8 @@ stages:
       - fits/tonga.npz
       - model.py
       - starts.js
+    params:
+      - ../../configs/reports/gp-ringing-bay.yaml:
+          - model
     outs:
       - html

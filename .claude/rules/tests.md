@@ -27,6 +27,7 @@ paths:
 | `tests/kb/test_costs.py` | The timing helpers; every strategy a cost batch times gives the right answer at its check's size (a library's strategy skips outside the `libraries` environment; CI runs it in it) |
 | `tests/kb/test_results_page.py` | The results page's tables are what the committed metrics files give |
 | `tests/kb/test_record.py` | Metrics are flat numbers; every scenario has a stage; every committed metrics file has as many variants as expected as it has variants |
+| `tests/tutorials/test_settings.py` | Every setting a report's script reads is in `configs/reports/`; every stage of a report declares its settings and the package code it imports |
 | `tests/test_capabilities.py` | `docs/api/capabilities.md` is current; no name bound to two objects |
 | `tests/test_review_guidelines.py` | Copilot's review instructions carry the current "Review guidelines" of `AGENTS.md` |
 | ruff (`pixi run lint`), ty (`pixi run typecheck`) | Lint (`E F I UP B SIM RUF`) and types on `src/` |

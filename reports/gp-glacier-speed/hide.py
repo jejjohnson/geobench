@@ -30,10 +30,15 @@ from model import (
     windows,
 )
 
+from geobench.tutorials.settings import read_settings
 
-FEW = 5000
-GRIDS = {"coarse": (12.0, 120.0), "middle": (6.0, 45.0), "fine": (6.0, 15.0)}
-WINTER = (11, 1.5)  # from the start of November to the middle of February, in months
+
+CONFIG = read_settings(__file__)
+
+
+FEW = CONFIG["few"]
+GRIDS = CONFIG["grids"]
+WINTER = CONFIG["winter"]  # from the start of November to the middle of February, in months
 
 
 def between(train, x, t):
@@ -75,7 +80,7 @@ def every_way(settings, train, x, t):
     """Mean and variance at (x, t) for each method."""
     out = {"season": (season(train, x, t), None), "line": (between(train, x, t), None)}
     few = train.take(
-        np.sort(np.random.default_rng(0).choice(len(train.y), FEW, replace=False))
+        np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(train.y), FEW, replace=False))
     )
     # with so few readings, hardly two of them share their error
     few = few._replace(group=group_sizes(few.pair, few.place))
@@ -170,7 +175,7 @@ def polar_night(settings, data):
     """The radar in winter. What it reads differently from the others all year is taken out, place by place."""
     radar, _ = load(radar=True)
     radar = radar.take((radar.t > 2016.5) & (radar.t < 2022))
-    radar = radar.take(np.random.default_rng(0).random(len(radar.y)) < 0.5)
+    radar = radar.take(np.random.default_rng(CONFIG["seed_polar_night"]).random(len(radar.y)) < 0.5)
     month = radar.t % 1 * 12
     dark = (month > WINTER[0] - 1) | (month < WINTER[1])
     ways, offset = every_way(settings, data, radar.x, radar.t), {}

@@ -1,6 +1,6 @@
 """Salinity of the Amazon plume from SMOS, one row per cell and pass. Run by hand: the result is `data/`, kept by DVC.
 
-    uvx --python 3.13 --with-requirements needs.txt python fetch_salinity.py
+    PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python fetch_salinity.py
 
 The daily files (CATDS L3 2Q, one for ascending and one for descending passes, cells of 25 km) are in Copernicus
 Marine's public bucket, without a login. About 3.6 GB go through memory, and only the box of the page is kept: the
@@ -18,15 +18,20 @@ from pathlib import Path
 import h5py
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 BUCKET = "https://s3.waw3-1.cloudferro.com/mdl-native-12/"
 FOLDER = "native/MULTIOBS_GLO_PHY_SSS_L3_MYNRT_015_014/cmems_obs-mob_glo_phy-sss_mynrt_smos-{way}_P1D_202411/2024/"
-WEST, EAST, SOUTH, NORTH = -60.0, -36.0, 2.0, 17.0
-START = dt.date(2024, 1, 1)
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+START = dt.date(*CONFIG["start"])
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
-SEASON = (dt.date(2024, 7, 1), 92)
-WINDOWS = tuple(dt.date(2024, month, day) for month, day in ((1, 20), (3, 5), (4, 20), (6, 5), (10, 15), (11, 30)))
+SEASON = (dt.date(*CONFIG["season"]), CONFIG["season_days"])
+WINDOWS = tuple(dt.date(2024, month, day) for month, day in CONFIG["windows"])
 
 
 def wanted():

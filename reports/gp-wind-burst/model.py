@@ -14,16 +14,21 @@ import jax.numpy as jnp
 import numpy as np
 from jax.scipy.linalg import cho_solve, solve_triangular
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
+SEED = CONFIG["seed"]
 DEGREE = 111.2  # km. The box is within 12.5° of the equator, so we don't correct for the latitude (2 % at most)
-PIECES = 4  # in one reading
-PIECE = 0.45  # degrees along the track, 50 km
-START = 240.0  # hours since 25 September: the map begins on 5 October
-END = START + 240.0
+PIECES = CONFIG["pieces"]  # in one reading
+PIECE = CONFIG["piece"]  # degrees along the track, 50 km
+START = CONFIG["start"]  # hours since 25 September: the map begins on 5 October
+END = START + CONFIG["length"]
 # a buoy measures at 4 m, and the satellites speak of 10 m: a logarithmic profile over a sea with a roughness of 0.15 mm
 RISE = np.log(10 / 1.5e-4) / np.log(4 / 1.5e-4)
 

@@ -11,10 +11,15 @@ import numpy as np
 import pandas as pd
 from model import HERE, Solved, distances, fit, readings, usual, whole_sea
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 # boxes to look at closely: the middle of a one-degree box, east and north
-PLACES = {"Gulf of Lion": (4.5, 42.5), "Tyrrhenian Sea": (12.5, 39.5), "Northern Adriatic": (13.5, 44.5), "Ionian Sea": (18.5, 36.5), "Levantine Sea": (31.5, 33.5)}
-SEED = 3
+PLACES = CONFIG["places"]
+SEED = CONFIG["seed"]
 
 
 def ends(months, years=10):

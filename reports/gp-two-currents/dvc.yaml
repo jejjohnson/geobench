@@ -3,27 +3,35 @@
 # `cost` measures seconds on one core, so run it on a quiet machine.
 stages:
   grow:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python grow.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python grow.py
     deps:
       - data/profiles.csv
       - grow.py
       - jobs.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - grow
+          - model
     outs:
       - fits/grow.json
   everything:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python everything.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python everything.py
     deps:
       - data/profiles.csv
       - everything.py
       - jobs.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - everything
+          - model
     outs:
       - fits/everything.json
   look:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python look.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python look.py
     deps:
       - data/maps.npz
       - data/profiles.csv
@@ -31,31 +39,43 @@ stages:
       - look.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - look
+          - model
     outs:
       - fits/look.json
   made:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python made.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python made.py
     deps:
       - data/profiles.csv
       - jobs.py
       - made.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - made
+          - model
     outs:
       - fits/made.json
   cost:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - cost.py
       - data/profiles.csv
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - model
     outs:
       - fits/cost.json
   draw:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -70,5 +90,9 @@ stages:
       - fits/look.json
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - draw
+          - model
     outs:
       - html

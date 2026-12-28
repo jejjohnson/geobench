@@ -1,7 +1,9 @@
 """The formulas against slow versions of themselves. `python check.py`"""
 
 import numpy as np
-from model import dual, forecast, left_out, middle, primal, rms
+from model import dual, forecast, left_out, middle, primal
+
+from geobench.tutorials.runs import rms
 
 
 if __name__ == "__main__":

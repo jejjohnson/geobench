@@ -14,9 +14,14 @@ import pandas as pd
 from fit import ends
 from model import HERE, Solved, distances, fit, readings, usual, whole_sea
 
+from geobench.tutorials.settings import read_settings
 
-HIDDEN = 48
-SEAS = 12
+
+CONFIG = read_settings(__file__)
+
+
+HIDDEN = CONFIG["hidden"]
+SEAS = CONFIG["seas"]
 
 
 def inside(error, sd):

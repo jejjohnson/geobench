@@ -13,8 +13,13 @@ import pandas as pd
 from fit import HERE, SETTINGS, pivots, with_buoys
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-COUNTS = (100, 200, 400, 800)
+
+CONFIG = read_settings(__file__)
+
+
+COUNTS = CONFIG["counts"]
 
 
 def best(m, x, y, first, changed_model):

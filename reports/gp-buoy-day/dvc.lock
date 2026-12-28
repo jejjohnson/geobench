@@ -1,36 +1,127 @@
 schema: '2.0'
 stages:
   fit:
-    cmd: env OPENBLAS_NUM_THREADS=1 
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 
       XLA_FLAGS="--xla_cpu_multi_thread_eigen=false 
       intra_op_parallelism_threads=1" uv run --no-project --python 3.13 
       --with-requirements needs.txt python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoy.csv
       hash: md5
       md5: 03dbcc341bc57bb9286ef1aeaeb0f775
       size: 1579143
     - path: fit.py
       hash: md5
-      md5: 56081db7f8778105a7534f44d1704303
-      size: 2874
+      md5: bd87983a7ce79c42206bb5b996214882
+      size: 2811
     - path: model.py
       hash: md5
-      md5: 71ec030cabea7199bde0d0f0dd93754d
-      size: 5646
+      md5: 76ede28fb1db296915d8b98236feebdc
+      size: 5344
     - path: needs.txt
       hash: md5
-      md5: 56d64625368b32b2fb97ecaf4dbd9852
-      size: 528
+      md5: 713c4e0983c7b3c65c19e1be0cd9376d
+      size: 542
+    params:
+      ../../configs/reports/gp-buoy-day.yaml:
+        fit:
+          bounds:
+            slow:
+            - 0.1
+            - 5
+            slow_memory:
+            - 1
+            - 100
+            steady:
+            - 0.02
+            - 3
+            day:
+            - 0.02
+            - 3
+            shape:
+            - 0.3
+            - 5
+            change:
+            - 0.5
+            - 400
+            rough:
+            - 0.02
+            - 1
+            rough_memory:
+            - 0.02
+            - 5
+            noise:
+            - 0.01
+            - 0.2
+        model:
+          longitude: -89.66
+          sunrise: 6.5
+          satellite: 13.5
+          night: 1.5
+          warmest: 16.5
+          half: '2023-07-01'
+          june:
+          - '2023-06-05'
+          - '2023-06-19'
+          starts:
+            slow rest:
+              slow: 0.8
+              slow_memory: 7.0
+              steady: 0.2
+              day: 0.2
+              shape: 1.0
+              change: 10.0
+              rough: 0.18
+              rough_memory: 0.3
+              noise: 0.055
+            fast rest:
+              slow: 1.6
+              slow_memory: 15.0
+              steady: 0.36
+              day: 0.23
+              shape: 2.0
+              change: 0.84
+              rough: 0.08
+              rough_memory: 0.08
+              noise: 0.02
+          models:
+            page:
+            - 4
+            - rbf
+            - 4
+            one:
+            - 1
+            - rbf
+            - 4
+            matern:
+            - 4
+            - matern
+            - 2
+            flat:
+            - 
+            - rbf
+            - 4
+            loose:
+            - 4
+            - rbf
+            - 4
     outs:
     - path: fits/settings.json
       hash: md5
       md5: af01c8f2baad7c6a62f22e45521c383c
       size: 3727
   year:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      year.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python year.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoy.csv
       hash: md5
       md5: 03dbcc341bc57bb9286ef1aeaeb0f775
@@ -41,20 +132,94 @@ stages:
       size: 3727
     - path: hide.py
       hash: md5
-      md5: 292e3f28fba35c3a53e85ce480b00701
-      size: 6687
+      md5: f11b4da5fe0f02bd25c18c242fcd1f58
+      size: 6634
     - path: model.py
       hash: md5
-      md5: 71ec030cabea7199bde0d0f0dd93754d
-      size: 5646
+      md5: 76ede28fb1db296915d8b98236feebdc
+      size: 5344
     - path: needs.txt
       hash: md5
-      md5: 56d64625368b32b2fb97ecaf4dbd9852
-      size: 528
+      md5: 713c4e0983c7b3c65c19e1be0cd9376d
+      size: 542
     - path: year.py
       hash: md5
       md5: 229d0c3b2bda6113a0c82df32bea18c3
       size: 3118
+    params:
+      ../../configs/reports/gp-buoy-day.yaml:
+        hide:
+          ways:
+            page:
+            - page
+            - true
+            one:
+            - one
+            - true
+            matern:
+            - matern
+            - true
+            loose:
+            - loose
+            - true
+            flat:
+            - flat
+            - true
+            alone:
+            - page
+            - false
+        model:
+          longitude: -89.66
+          sunrise: 6.5
+          satellite: 13.5
+          night: 1.5
+          warmest: 16.5
+          half: '2023-07-01'
+          june:
+          - '2023-06-05'
+          - '2023-06-19'
+          starts:
+            slow rest:
+              slow: 0.8
+              slow_memory: 7.0
+              steady: 0.2
+              day: 0.2
+              shape: 1.0
+              change: 10.0
+              rough: 0.18
+              rough_memory: 0.3
+              noise: 0.055
+            fast rest:
+              slow: 1.6
+              slow_memory: 15.0
+              steady: 0.36
+              day: 0.23
+              shape: 2.0
+              change: 0.84
+              rough: 0.08
+              rough_memory: 0.08
+              noise: 0.02
+          models:
+            page:
+            - 4
+            - rbf
+            - 4
+            one:
+            - 1
+            - rbf
+            - 4
+            matern:
+            - 4
+            - matern
+            - 2
+            flat:
+            - 
+            - rbf
+            - 4
+            loose:
+            - 4
+            - rbf
+            - 4
     outs:
     - path: fits/timing.json
       hash: md5
@@ -69,9 +234,13 @@ stages:
       md5: af735060b5c83580324e24ca778818a5
       size: 24541
   hide:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      hide.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoy.csv
       hash: md5
       md5: 03dbcc341bc57bb9286ef1aeaeb0f775
@@ -82,16 +251,90 @@ stages:
       size: 3727
     - path: hide.py
       hash: md5
-      md5: 292e3f28fba35c3a53e85ce480b00701
-      size: 6687
+      md5: f11b4da5fe0f02bd25c18c242fcd1f58
+      size: 6634
     - path: model.py
       hash: md5
-      md5: 71ec030cabea7199bde0d0f0dd93754d
-      size: 5646
+      md5: 76ede28fb1db296915d8b98236feebdc
+      size: 5344
     - path: needs.txt
       hash: md5
-      md5: 56d64625368b32b2fb97ecaf4dbd9852
-      size: 528
+      md5: 713c4e0983c7b3c65c19e1be0cd9376d
+      size: 542
+    params:
+      ../../configs/reports/gp-buoy-day.yaml:
+        hide:
+          ways:
+            page:
+            - page
+            - true
+            one:
+            - one
+            - true
+            matern:
+            - matern
+            - true
+            loose:
+            - loose
+            - true
+            flat:
+            - flat
+            - true
+            alone:
+            - page
+            - false
+        model:
+          longitude: -89.66
+          sunrise: 6.5
+          satellite: 13.5
+          night: 1.5
+          warmest: 16.5
+          half: '2023-07-01'
+          june:
+          - '2023-06-05'
+          - '2023-06-19'
+          starts:
+            slow rest:
+              slow: 0.8
+              slow_memory: 7.0
+              steady: 0.2
+              day: 0.2
+              shape: 1.0
+              change: 10.0
+              rough: 0.18
+              rough_memory: 0.3
+              noise: 0.055
+            fast rest:
+              slow: 1.6
+              slow_memory: 15.0
+              steady: 0.36
+              day: 0.23
+              shape: 2.0
+              change: 0.84
+              rough: 0.08
+              rough_memory: 0.08
+              noise: 0.02
+          models:
+            page:
+            - 4
+            - rbf
+            - 4
+            one:
+            - 1
+            - rbf
+            - 4
+            matern:
+            - 4
+            - matern
+            - 2
+            flat:
+            - 
+            - rbf
+            - 4
+            loose:
+            - 4
+            - rbf
+            - 4
     outs:
     - path: fits/days.csv
       hash: md5
@@ -106,9 +349,13 @@ stages:
       md5: 7f8b299c691699325fb51da43ade4e13
       size: 653736
   nats:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      nats.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python nats.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/buoy.csv
       hash: md5
       md5: 03dbcc341bc57bb9286ef1aeaeb0f775
@@ -119,29 +366,92 @@ stages:
       size: 3727
     - path: model.py
       hash: md5
-      md5: 71ec030cabea7199bde0d0f0dd93754d
-      size: 5646
+      md5: 76ede28fb1db296915d8b98236feebdc
+      size: 5344
     - path: nats.py
       hash: md5
-      md5: 12c8234204ddbe375baa7dbe6e173829
-      size: 3644
+      md5: 9bff1539a3db43b54ceda8f066722db2
+      size: 3766
     - path: needs.txt
       hash: md5
-      md5: 56d64625368b32b2fb97ecaf4dbd9852
-      size: 528
+      md5: 713c4e0983c7b3c65c19e1be0cd9376d
+      size: 542
+    params:
+      ../../configs/reports/gp-buoy-day.yaml:
+        model:
+          longitude: -89.66
+          sunrise: 6.5
+          satellite: 13.5
+          night: 1.5
+          warmest: 16.5
+          half: '2023-07-01'
+          june:
+          - '2023-06-05'
+          - '2023-06-19'
+          starts:
+            slow rest:
+              slow: 0.8
+              slow_memory: 7.0
+              steady: 0.2
+              day: 0.2
+              shape: 1.0
+              change: 10.0
+              rough: 0.18
+              rough_memory: 0.3
+              noise: 0.055
+            fast rest:
+              slow: 1.6
+              slow_memory: 15.0
+              steady: 0.36
+              day: 0.23
+              shape: 2.0
+              change: 0.84
+              rough: 0.08
+              rough_memory: 0.08
+              noise: 0.02
+          models:
+            page:
+            - 4
+            - rbf
+            - 4
+            one:
+            - 1
+            - rbf
+            - 4
+            matern:
+            - 4
+            - matern
+            - 2
+            flat:
+            - 
+            - rbf
+            - 4
+            loose:
+            - 4
+            - rbf
+            - 4
+        nats:
+          harmonics: 6
+          numbers:
+          - 1
+          - 7
     outs:
     - path: fits/nats.json
       hash: md5
       md5: f7c8035bc533c5a20a36b2bd0c6d7433
       size: 1686
   draw:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      draw.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -164,8 +474,8 @@ stages:
       size: 1579143
     - path: draw.py
       hash: md5
-      md5: 21f2a08ece7f12d97581f93027f7781c
-      size: 5016
+      md5: 8ef225b47debd891a1d23a902b5874e3
+      size: 3586
     - path: fits/hidden.csv
       hash: md5
       md5: d6e99eed43703228b72fdf2dd4347021
@@ -184,12 +494,70 @@ stages:
       size: 24541
     - path: model.py
       hash: md5
-      md5: 71ec030cabea7199bde0d0f0dd93754d
-      size: 5646
+      md5: 76ede28fb1db296915d8b98236feebdc
+      size: 5344
     - path: needs.txt
       hash: md5
-      md5: 56d64625368b32b2fb97ecaf4dbd9852
-      size: 528
+      md5: 713c4e0983c7b3c65c19e1be0cd9376d
+      size: 542
+    params:
+      ../../configs/reports/gp-buoy-day.yaml:
+        draw:
+          shown:
+          - '2023-08-08'
+          - '2023-08-14'
+        model:
+          longitude: -89.66
+          sunrise: 6.5
+          satellite: 13.5
+          night: 1.5
+          warmest: 16.5
+          half: '2023-07-01'
+          june:
+          - '2023-06-05'
+          - '2023-06-19'
+          starts:
+            slow rest:
+              slow: 0.8
+              slow_memory: 7.0
+              steady: 0.2
+              day: 0.2
+              shape: 1.0
+              change: 10.0
+              rough: 0.18
+              rough_memory: 0.3
+              noise: 0.055
+            fast rest:
+              slow: 1.6
+              slow_memory: 15.0
+              steady: 0.36
+              day: 0.23
+              shape: 2.0
+              change: 0.84
+              rough: 0.08
+              rough_memory: 0.08
+              noise: 0.02
+          models:
+            page:
+            - 4
+            - rbf
+            - 4
+            one:
+            - 1
+            - rbf
+            - 4
+            matern:
+            - 4
+            - matern
+            - 2
+            flat:
+            - 
+            - rbf
+            - 4
+            loose:
+            - 4
+            - rbf
+            - 4
     outs:
     - path: html
       hash: md5

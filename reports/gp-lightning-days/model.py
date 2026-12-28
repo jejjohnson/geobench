@@ -12,15 +12,20 @@ import pyrox_lgm as lgm
 import pyrox_ssm as ps
 from kernellib.functional import matern_kernel
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
-FIRST, SEED = dt.date(1987, 1, 1), 116
+FIRST, SEED = dt.date(*CONFIG["first"]), CONFIG["seed"]
 YEAR = 2 * np.pi / 365.25  # radians a day
 LIKELIHOOD = lgm.Bernoulli()  # P(yes) = 1 / (1 + exp(-f))
-WIDE = 100.0  # prior variance of each of the five numbers of the season
-EDGE = 150.0  # km of extra grid around the cells
-SPACING = 30.0  # km between the nodes of the grid
+WIDE = CONFIG["wide"]  # prior variance of each of the five numbers of the season
+EDGE = CONFIG["edge"]  # km of extra grid around the cells
+SPACING = CONFIG["spacing"]  # km between the nodes of the grid
 
 
 # ---- the record
@@ -110,7 +115,7 @@ def counts(km, k, n, origin=None):
 
 
 # ---- the exact answer, slowly
-def draws(key, mean, cov, information, precision, score, start_mean, keep=4000, thin=10, warm=2000):
+def draws(key, mean, cov, information, precision, score, start_mean, keep=CONFIG["keep"], thin=CONFIG["thin"], warm=CONFIG["warm"]):
     """Draws of p(f | data) for f ~ N(mean, cov), by elliptical slice sampling around a Gaussian that is already close.
 
     That Gaussian has the sites (information, precision). The ellipse is drawn from it, and the slice corrects with

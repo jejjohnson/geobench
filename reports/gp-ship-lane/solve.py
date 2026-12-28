@@ -19,13 +19,20 @@ import model
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 FITS = model.HERE / "fits"
-ROWS, PASSES, MOMENTUM = 512, 30, 0.9
-LANDMARKS, MORE = 500, 2000  # readings whose columns prepare conjugate gradients
-SAMPLES, WAVES = 64, 2048
-SQUARE, ENOUGH = 20.0, 10  # km; pixels that a square of a hidden day needs
-CELLS = (0.1, 0.25, 0.5)  # degrees, of the simple means
+ROWS, PASSES, MOMENTUM = CONFIG["rows"], CONFIG["passes"], CONFIG["momentum"]
+LANDMARKS, MORE = CONFIG["landmarks"], CONFIG["more"]  # readings whose columns prepare conjugate gradients
+SAMPLES, WAVES = CONFIG["samples"], CONFIG["waves"]
+SQUARE, ENOUGH = CONFIG["square"], CONFIG["enough"]  # km; pixels that a square of a hidden day needs
+SEED_ROWS, SEED_DRAWS = CONFIG["seed_rows"], CONFIG["seed_draws"]  # the order of the rows; the draws of the prior
+CELLS = CONFIG["cells"]  # degrees, of the simple means
 
 
 def settings(which):
@@ -69,7 +76,7 @@ def product(theta, x):
 
 def prepare(theta, x, noise, landmarks=LANDMARKS):
     """r → P⁻¹ r with P = K_XZ K_ZZ⁻¹ K_ZX + noise² I, from the columns of a few random readings Z."""
-    z = np.random.default_rng(1).choice(len(x), landmarks, replace=False)
+    z = np.random.default_rng(CONFIG["seed_prepare"]).choice(len(x), landmarks, replace=False)
     C = np.asarray(model.kernel(theta, x, x[z]), float)
     W = C[z] + 1e-4 * theta["size"] ** 2 * np.eye(landmarks)
     inner = cho_factor(noise**2 * W + C.T @ C)
@@ -100,7 +107,7 @@ def descent(theta, x, y, report):
     """`gaussx.stochastic_dual_descent`, written out to look at the average after every pass."""
     N, steps = len(y), -(-len(y) // ROWS)
     share = max(100 / (PASSES * steps), 1 / steps)
-    first = gl.stochastic_dual_descent(model.system(theta, x[: 40 * ROWS]), y[: 40 * ROWS], key=jr.key(0), passes=1)
+    first = gl.stochastic_dual_descent(model.system(theta, x[: 40 * ROWS]), y[: 40 * ROWS], key=jr.key(SEED_ROWS), passes=1)
     stride = float(first.step_size)  # from four batches, as the full run would do
     noise = theta["noise"] ** 2
 
@@ -120,7 +127,7 @@ def descent(theta, x, y, report):
         return state, jnp.sqrt(squares.mean() / ROWS * N) / jnp.linalg.norm(y)
 
     state = (jnp.zeros(N, jnp.float32),) * 3
-    for done, key in enumerate(jr.split(jr.key(0), PASSES), 1):
+    for done, key in enumerate(jr.split(jr.key(SEED_ROWS), PASSES), 1):
         begin = time.perf_counter()
         state, missing = one_pass(state, key)
         missing = float(missing)
@@ -131,7 +138,7 @@ def race(which):
     seen, hidden, _ = model.load()
     theta = settings(which)
     # in a random order, so that any 512 neighbours in the list are a random batch
-    order = np.random.default_rng(2).permutation(len(seen.y))
+    order = np.random.default_rng(CONFIG["seed_race"]).permutation(len(seen.y))
     x, y = jnp.asarray(seen.x[order], jnp.float32), seen.y[order]
     at, truth, count, _ = hidden_squares(hidden)
     places = jnp.asarray(np.r_[grid(), at], jnp.float32)
@@ -141,7 +148,7 @@ def race(which):
         said = model.to_map(theta, places, x, jnp.asarray(v, jnp.float32))
         for k, name in enumerate(names):
             maps[f"{name}_{done}"] = said[:2400, k].astype(np.float32)
-            error = float(np.sqrt(np.mean((said[2400:, k] - truth) ** 2)))
+            error = rms(said[2400:, k] - truth)
             rows.append(dict(method=name, passes=done, hidden=error, residual=float(missing[k]), seconds=took))
             print(rows[-1], flush=True)
 
@@ -153,7 +160,7 @@ def race(which):
 
     exact = maps[f"prepared_{PASSES}"]
     for row in rows:
-        row["off"] = float(np.sqrt(np.mean((maps[f"{row['method']}_{row['passes']}"] - exact) ** 2)))
+        row["off"] = rms(maps[f"{row['method']}_{row['passes']}"] - exact)
     simple = {}
     for cell in CELLS:
         begin = time.perf_counter()
@@ -162,8 +169,8 @@ def race(which):
         n = np.bincount(where(seen.x), minlength=nx * round(4 / cell))
         mean = np.bincount(where(seen.x), seen.y, len(n)) / np.maximum(n, 1)
         took = time.perf_counter() - begin
-        simple[f"{cell:g}"] = dict(hidden=float(np.sqrt(np.mean((mean[where(at)] - truth) ** 2))), seconds=took)
-    zero = float(np.sqrt(np.mean(truth**2)))
+        simple[f"{cell:g}"] = dict(hidden=rms(mean[where(at)] - truth), seconds=took)
+    zero = rms(truth)
     out = dict(squares=len(truth), pixels=float(np.median(count)), flat=zero, building=building, simple=simple, rows=rows)
     (FITS / f"race_{which}.json").write_text(json.dumps(out, indent=1) + "\n")
     np.savez_compressed(FITS / f"maps_{which}.npz", **{k: v for k, v in maps.items() if k.split("_")[1] in ("1", "2", "3", "5", "10", "30")})
@@ -173,13 +180,13 @@ def more(which):
     """The first ten steps of conjugate gradients, prepared with 2,000 readings, against the last map of the race."""
     seen = model.load()[0]
     theta = settings(which)
-    order = np.random.default_rng(2).permutation(len(seen.y))
+    order = np.random.default_rng(CONFIG["seed_more"]).permutation(len(seen.y))
     x, places = jnp.asarray(seen.x[order], jnp.float32), jnp.asarray(grid(), jnp.float32)
     final, rows = np.load(FITS / f"maps_{which}.npz")[f"prepared_{PASSES}"], []
 
     def report(names, done, v, missing, took):
         said = model.to_map(theta, places, x, jnp.asarray(v, jnp.float32))[:, 0]
-        rows.append(dict(method="more", passes=done, off=float(np.sqrt(np.mean((said - final) ** 2)))))
+        rows.append(dict(method="more", passes=done, off=rms(said - final)))
         print(rows[-1], flush=True)
 
     begin = time.perf_counter()
@@ -234,13 +241,13 @@ def sections():
 def lane(which):
     seen, hidden, _ = model.load()
     theta = settings(which)
-    order = np.random.default_rng(2).permutation(len(seen.y))
+    order = np.random.default_rng(CONFIG["seed_lane"]).permutation(len(seen.y))
     x, y = jnp.asarray(seen.x[order], jnp.float32), jnp.asarray(seen.y[order], jnp.float32)
     at = hidden_squares(hidden)[0]
     places = jnp.asarray(np.r_[grid(), sections(), at], jnp.float32)
-    f0, y0 = draws(theta, x, places, SAMPLES, jr.key(3))
+    f0, y0 = draws(theta, x, places, SAMPLES, jr.key(SEED_DRAWS))
     print("draws", f0.shape, float(f0.std()), float(y0.std()), flush=True)
-    solver = gl.StochasticDualDescentSolver(jr.key(0), passes=PASSES, batch_size=ROWS, throw=False)
+    solver = gl.StochasticDualDescentSolver(jr.key(SEED_ROWS), passes=PASSES, batch_size=ROWS, throw=False)
     right = jnp.concatenate([y[None], y - y0])
     begin = time.perf_counter()
     v = jax.jit(lambda right: gl.solve_rows(model.system(theta, x), right, solver=solver))(right)

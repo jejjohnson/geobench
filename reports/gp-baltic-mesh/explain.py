@@ -20,12 +20,17 @@ import numpy as np
 from model import matern
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-PATCH = dict(range=300.0, size=2.0, noise=0.4, year=2014, middle=(-130.0, -430.0), half=170.0, most=800)  # a calm part of the sea
-SEED = 0
-PLACES = dict(kattegat=(-480, -261), kalmar=(-177, -286), riga=(245, -204), gotland=(30, -245), bothnia=(0, 279), finland=(391, 65))  # km
-BINS = np.arange(0, 625, 25)  # km
-GRID = 18  # places a side, for the maps of the patch
+
+CONFIG = read_settings(__file__)
+
+
+PATCH = CONFIG["patch"]  # a calm part of the sea
+SEED = CONFIG["seed"]
+PLACES = CONFIG["places"]  # km
+BINS = np.arange(*CONFIG["bins"])  # km
+GRID = CONFIG["grid"]  # places a side, for the maps of the patch
 
 
 def binned(correlation, distance):

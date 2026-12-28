@@ -3,22 +3,45 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-ligurian-sea/data/station.npz
       hash: md5
       md5: d80792ffd1a331531ce8bc85d93a5737
       size: 13876
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: basis.py
       hash: md5
-      md5: f0833db64bc73f3756f604091d90b945
-      size: 3027
+      md5: 967c6c73ab825ad6ca2c8882caa3b204
+      size: 3116
     - path: fit.py
       hash: md5
-      md5: 2d41e16be3b74de549904ee0a78d401f
-      size: 5391
+      md5: 86ecaf6dc87e417e4f1f7fbe0bca6b2b
+      size: 5416
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-three-patterns.yaml:
+        basis:
+          deepest: 400
+          seen:
+          - 10
+          - 50
     outs:
     - path: fits/basis.json
       hash: md5
@@ -27,14 +50,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -69,16 +92,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-ligurian-sea/data/station.npz
       hash: md5
       md5: d80792ffd1a331531ce8bc85d93a5737
       size: 13876
     - path: ../kern-ligurian-sea/model.py
       hash: md5
-      md5: 1eadb13721b9da603a0f98c1fefa0701
-      size: 3595
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
     - path: ../kern-ligurian-sea/recipe.js
       hash: md5
       md5: 94cc9b1d9da949718304fc5874fda5dc
@@ -89,8 +112,8 @@ stages:
       size: 13989
     - path: basis.py
       hash: md5
-      md5: f0833db64bc73f3756f604091d90b945
-      size: 3027
+      md5: 967c6c73ab825ad6ca2c8882caa3b204
+      size: 3116
     - path: draw.py
       hash: md5
       md5: 02c0d7cd1d0fdad39bc976bbcb84d3e5
@@ -99,6 +122,21 @@ stages:
       hash: md5
       md5: 93ac4a38276305ce282d273cda53dac6
       size: 7608
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-three-patterns.yaml:
+        basis:
+          deepest: 400
+          seen:
+          - 10
+          - 50
     outs:
     - path: html
       hash: md5

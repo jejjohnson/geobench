@@ -1,8 +1,8 @@
 schema: '2.0'
 stages:
   fit:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --no-project --python 3.13 
-      --with-requirements needs.txt python fit.py
+    cmd: env OPENBLAS_NUM_THREADS=1 env PYTHONPATH=../../src uv run --no-project
+      --python 3.13 --with-requirements needs.txt python fit.py
     deps:
     - path: cores.py
       hash: md5
@@ -14,25 +14,61 @@ stages:
       size: 380591
     - path: fit.py
       hash: md5
-      md5: fea15797456ebda4eba46000c2cc08c0
-      size: 934
+      md5: 3f0e734abc8cfd122670fea2e0b37f01
+      size: 1033
     - path: model.py
       hash: md5
-      md5: 9fdb5cd20ad3c5474162a624ba9a73aa
-      size: 8352
+      md5: 36e31cd916dccfe970e9230c30ca2161
+      size: 8416
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-dust-gaps.yaml:
+        fit:
+          days:
+          - 18
+          - 25
+        model:
+          batch: 256
+          west: -62.0
+          south: 5.0
+          wide: 48.0
+          high: 27.0
+          middle_latitude: 18.5
+          north_km: 111.2
+          first_guess:
+            plume: 0.65
+            plume_reach: 800.0
+            streak: 0.15
+            streak_east: 140.0
+            streak_north: 60.0
+            noise: 0.09
+          ways:
+            both:
+            - 96
+            - 10
+            neighbours:
+            - 0
+            - 40
+            inducing:
+            - 140
+            - 0
+          seed: 0
     outs:
     - path: fits/settings.json
       hash: md5
       md5: fcc5260ed60b9db9e8b85fe9ef288705
       size: 7745
   hide:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --no-project --python 3.13 
-      --with-requirements needs.txt python hide.py
+    cmd: env OPENBLAS_NUM_THREADS=1 env PYTHONPATH=../../src uv run --no-project
+      --python 3.13 --with-requirements needs.txt python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: cores.py
       hash: md5
       md5: 18f36662798a04d84d6e309f7bd5e621
@@ -47,16 +83,67 @@ stages:
       size: 7745
     - path: hide.py
       hash: md5
-      md5: f130e9147ed18f3907f9ff21d92ef4c8
-      size: 4797
+      md5: 51c69820d61884b85fbd8ef34363b636
+      size: 4864
     - path: model.py
       hash: md5
-      md5: 9fdb5cd20ad3c5474162a624ba9a73aa
-      size: 8352
+      md5: 36e31cd916dccfe970e9230c30ca2161
+      size: 8416
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-dust-gaps.yaml:
+        hide:
+          days:
+          - 19
+          - 26
+          width: 12.0
+          starts:
+          - -59.0
+          - -53.0
+          - -47.0
+          - -41.0
+          - -35.0
+          - -29.0
+          hidden: 1000
+          beside: 100
+          edges:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 300
+          - 400
+          - 600
+          - 1200
+        model:
+          batch: 256
+          west: -62.0
+          south: 5.0
+          wide: 48.0
+          high: 27.0
+          middle_latitude: 18.5
+          north_km: 111.2
+          first_guess:
+            plume: 0.65
+            plume_reach: 800.0
+            streak: 0.15
+            streak_east: 140.0
+            streak_north: 60.0
+            noise: 0.09
+          ways:
+            both:
+            - 96
+            - 10
+            neighbours:
+            - 0
+            - 40
+            inducing:
+            - 140
+            - 0
+          seed: 0
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -67,9 +154,13 @@ stages:
       md5: a807c50c2ab0a451b3203c2d7c9952d7
       size: 3635151
   patch:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      patch.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python patch.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: data/dust.npz
       hash: md5
       md5: 3a17283b48043056d6f6b34277d0cf0b
@@ -80,16 +171,87 @@ stages:
       size: 7745
     - path: model.py
       hash: md5
-      md5: 9fdb5cd20ad3c5474162a624ba9a73aa
-      size: 8352
+      md5: 36e31cd916dccfe970e9230c30ca2161
+      size: 8416
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: patch.py
       hash: md5
-      md5: 92c6a06dfd448774f8406de80ad71ce6
-      size: 5451
+      md5: acd7bf8a487d89f54dd18c151ad511fa
+      size: 5470
+    params:
+      ../../configs/reports/gp-dust-gaps.yaml:
+        model:
+          batch: 256
+          west: -62.0
+          south: 5.0
+          wide: 48.0
+          high: 27.0
+          middle_latitude: 18.5
+          north_km: 111.2
+          first_guess:
+            plume: 0.65
+            plume_reach: 800.0
+            streak: 0.15
+            streak_east: 140.0
+            streak_north: 60.0
+            noise: 0.09
+          ways:
+            both:
+            - 96
+            - 10
+            neighbours:
+            - 0
+            - 40
+            inducing:
+            - 140
+            - 0
+          seed: 0
+        patch:
+          places:
+          - 0
+          - 24
+          - 96
+          - 220
+          neighbours:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 40
+          places_alone:
+          - 24
+          - 96
+          - 220
+          - 400
+          - 700
+          again:
+          - - 96
+            - 0
+          - - 0
+            - 10
+          - - 0
+            - 20
+          - - 0
+            - 40
+          - - 24
+            - 10
+          - - 96
+            - 10
+          shown:
+            near:
+            - 0
+            - 20
+            low:
+            - 96
+            - 0
+            both:
+            - 96
+            - 10
+          close: 100.0
+          far: 250.0
     outs:
     - path: fits/patch.json
       hash: md5
@@ -100,8 +262,8 @@ stages:
       md5: 982516a6d04384661d6f4701241ec909
       size: 151422
   times:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      times.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python times.py
     deps:
     - path: data/dust.npz
       hash: md5
@@ -109,29 +271,69 @@ stages:
       size: 380591
     - path: model.py
       hash: md5
-      md5: 9fdb5cd20ad3c5474162a624ba9a73aa
-      size: 8352
+      md5: 36e31cd916dccfe970e9230c30ca2161
+      size: 8416
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: times.py
       hash: md5
-      md5: ba1b049c867c3a6624fa543d49b25afb
-      size: 2319
+      md5: 580c735953319fda0c45ab42abc4a936
+      size: 2403
+    params:
+      ../../configs/reports/gp-dust-gaps.yaml:
+        model:
+          batch: 256
+          west: -62.0
+          south: 5.0
+          wide: 48.0
+          high: 27.0
+          middle_latitude: 18.5
+          north_km: 111.2
+          first_guess:
+            plume: 0.65
+            plume_reach: 800.0
+            streak: 0.15
+            streak_east: 140.0
+            streak_north: 60.0
+            noise: 0.09
+          ways:
+            both:
+            - 96
+            - 10
+            neighbours:
+            - 0
+            - 40
+            inducing:
+            - 140
+            - 0
+          seed: 0
+        times:
+          sizes:
+          - 1000
+          - 2000
+          - 4000
+          - 8000
+          - 16000
+          - 27505
+          - 55000
+          - 100000
+          largest_table: 8000
+          seed: 1
     outs:
     - path: fits/times.json
       hash: md5
       md5: e73c64eb84fdf30cd0f60480e79ab66e
       size: 3081
   draw:
-    cmd: uv run --no-project --python 3.13 --with-requirements needs.txt python 
-      draw.py
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -150,8 +352,8 @@ stages:
       size: 380591
     - path: draw.py
       hash: md5
-      md5: 45a61af778ebd76db3b0ceb649b5b16e
-      size: 4884
+      md5: 28e4035d373d9333f27734d89cebf8b2
+      size: 3480
     - path: dust.js
       hash: md5
       md5: c792cc0dc8fa3d767654e8bfa4e252f4
@@ -174,12 +376,40 @@ stages:
       size: 3081
     - path: model.py
       hash: md5
-      md5: 9fdb5cd20ad3c5474162a624ba9a73aa
-      size: 8352
+      md5: 36e31cd916dccfe970e9230c30ca2161
+      size: 8416
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-dust-gaps.yaml:
+        model:
+          batch: 256
+          west: -62.0
+          south: 5.0
+          wide: 48.0
+          high: 27.0
+          middle_latitude: 18.5
+          north_km: 111.2
+          first_guess:
+            plume: 0.65
+            plume_reach: 800.0
+            streak: 0.15
+            streak_east: 140.0
+            streak_north: 60.0
+            noise: 0.09
+          ways:
+            both:
+            - 96
+            - 10
+            neighbours:
+            - 0
+            - 40
+            inducing:
+            - 140
+            - 0
+          seed: 0
     outs:
     - path: html
       hash: md5

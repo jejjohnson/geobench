@@ -1,0 +1,39 @@
+# The settings of reports/gp-equatorial-waves, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  january: [2015, 1, 1]
+  long: 8000  # long, lon: days and boxes of the grid on which the figures of the model are drawn
+  lon: 120
+  side: 15  # side, rows, cell: the plane of waves: -15 to 15 around the Earth, 41 rows of 0.005 cycles a day
+  rows: 41
+  cell: 0.005
+
+fetch_olr:
+  years: [1987, 2025]  # for range
+  band: [75, 105]  # for slice; the rows from 15° S to 15° N
+
+fit:
+  window: [[2014, 12, 1], [2015, 7, 1]]
+
+model:
+  first: [1987, 1, 1]  # for dt.date
+  beta: 2.28e-11  # earth, beta, day: m, 1/(m s), s
+  # for np.array; waves around the Earth where the red noise has its settings
+  knots: [0, 1, 2, 3, 5, 8, 13, 22, 36, 60]
+  # for np.array; cycles a day, for one product
+  tempos: [
+    0, 0.0027397260273972603, 0.008333333333333333, 0.016666666666666666, 0.03333333333333333,
+    0.06666666666666667, 0.125, 0.25, 0.5
+  ]
+  chain: {chain: 13.0, chain_days: 4.0, chain_reach: 6.0}
+  boxes: {mjo: [1, 5, 30, 96, null], kelvin: [1, 14, 2.5, 30, [8, 90]], rossby: [-10, -1, 9.7, 48, [8, 90]]}
+
+trials:
+  seed: 5  # seed, fields, size: fields 0 to 3 were used to decide that the MJO only goes east
+  fields: [10, 18]  # for range
+  size: 4.0
+  split: [2010, 1, 1]
+  past: 365
+  leads: [5, 10, 20]
+  ahead: 30
+  stand: [2015, 3, 16]  # the forecast of the figure

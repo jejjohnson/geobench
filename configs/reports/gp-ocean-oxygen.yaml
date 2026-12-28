@@ -1,0 +1,72 @@
+# The settings of reports/gp-ocean-oxygen, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  levels:
+    "75 to 125 m": [75, 125]
+    "250 to 350 m": [250, 350]
+    "500 to 700 m": [500, 700]
+    "900 to 1,100 m": [900, 1100]
+  cruise: 1045  # along about 110° W, November 2016 to January 2017
+  west: 245  # west, east, south, north: the patch of explain.py
+  east: 262
+  south: -5
+  north: 20
+  toy: 48  # bottles in the little matrices
+  seed: 1
+
+explain:
+  patch: [245, 262, -5, 20]  # ° E and ° N
+  counts: [1, 2, 5, 10, 20, 30, 50, 80]
+  ridge: [1, 2, 4, 8]
+  field: [5, 10, 20, 30]
+  pairs: [5, 10, 30, 80]
+  lats: [-5, 20, 51]  # for np.linspace
+  depths: [0, 1500, 51]  # for np.linspace
+  west_110: 250.0
+  seed: 0
+  seed_main: 0
+
+fetch_bottles:
+  west: 150
+  east: 290
+  south: -30
+  north: 30
+  deep: 1500
+
+fit:
+  rounds: 5
+  still: 0.02
+
+hide:
+  box: 5  # box, layer: °, m
+  layer: 100
+  bands: [0, 50, 150, 300, 1501]  # m
+  draws: 40  # of the ocean at the bottles, for the error bar of the last row
+  seed: 0
+
+maps:
+  step: 2
+  draws: 100
+  # neighbours of a place: between the tracks of the ships, the closest 30 all hang at one or two
+  # stations
+  wide: 200
+  narrow: [30, 80]  # and what the volume would be with fewer
+  many: 1000  # many, some: neighbours, and places, to judge the map and the draws with
+  some: 200
+  upper: [12.5, 500, 25]  # the middles of the layers
+  lower: [525, 1500, 50]
+  # for np.array
+  spine: [
+    [260, 20], [265.5, 16.8], [270, 14.8], [275, 11.5], [277, 8.9], [279.5, 8.9], [282.5, 7.5],
+    [283.5, 4], [284, -4]
+  ]
+  seed: 0
+  seed_main: 0
+
+model:
+  neighbours: 30
+  low: 20.0  # µmol/kg: "almost no oxygen"
+  every: 10  # every tenth cruise is hidden from the fit
+  # for np.array
+  levels: [0, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1250, 1500.0]
+  guess: {east: 4000.0, north: 1000.0, down: 250.0, noise: 15.0}

@@ -5,10 +5,15 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-WEEKS = 8  # from the map that we see to the map that we want
-LEARN = 261  # maps of 2018 to 2022. The other 104 are of 2023 and 2024
+WEEKS = CONFIG["weeks"]  # from the map that we see to the map that we want
+LEARN = CONFIG["learn"]  # maps of 2018 to 2022. The other 104 are of 2023 and 2024
 
 
 def maps():
@@ -31,7 +36,7 @@ def pairs(Z):
     return (Z[: LEARN - WEEKS], Z[WEEKS:LEARN]), (Z[LEARN:-WEEKS], Z[LEARN + WEEKS :])
 
 
-KNOTS = np.linspace(-14, 14, 8)
+KNOTS = np.linspace(*CONFIG["knots"])
 
 
 def asks(at, bend=True):

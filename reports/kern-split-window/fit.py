@@ -4,15 +4,22 @@ import json
 import time
 
 import numpy as np
-from model import HERE, columns, left_days, pixels, polynomial, powers, rbf, rms, tree, waves, with_columns, with_kernel
+from model import HERE, columns, left_days, pixels, polynomial, powers, tree, waves, with_columns, with_kernel
+
+from geobench.tutorials.kernels import rbf
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-RIDGES = 1e-4, 1e-3, 0.01, 0.1, 1.0, 10.0, 100.0
-LENGTHS = 3.0, 5.0, 8.0
-WAVES = 5, 10, 20, 50, 100, 200, 500
-DRAWS = 5
-INNER = 3
-ANGLES = range(0, 91, 10)
+CONFIG = read_settings(__file__)
+
+
+RIDGES = CONFIG["ridges"]
+LENGTHS = CONFIG["lengths"]
+WAVES = CONFIG["waves"]
+DRAWS = CONFIG["draws"]
+INNER = CONFIG["inner"]
+ANGLES = range(*CONFIG["angles"])
 
 
 def chosen(d, fits):
@@ -61,7 +68,7 @@ if __name__ == "__main__":
         said["routes"][p] = dict(columns=len(powers(4, p)), largest=float(abs(one - two).max()), seconds=[b - a, time.perf_counter() - b])
 
     # random waves instead of the RBF, with the settings that each day's RBF got from the other days
-    rng, K = np.random.default_rng(0), rbf(Z[:1000], Z[:1000], length)
+    rng, K = np.random.default_rng(CONFIG["seed"]), rbf(Z[:1000], Z[:1000], length)
     said["waves"] = []
     for many in WAVES:
         errors, apart, off = [], [], []

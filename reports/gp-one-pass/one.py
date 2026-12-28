@@ -31,9 +31,15 @@ from model import (
 from numpyro.diagnostics import summary
 from numpyro.infer import MCMC, NUTS
 
+from geobench.tutorials.settings import read_settings
 
-CYCLE = 104
-numpyro.set_host_device_count(4)
+
+CONFIG = read_settings(__file__)
+
+
+CYCLE = CONFIG["cycle"]
+WARMUP, DRAWS, CHAINS = CONFIG["warmup"], CONFIG["draws"], CONFIG["chains"]
+numpyro.set_host_device_count(CHAINS)
 jax.config.update("jax_enable_x64", True)
 
 
@@ -60,14 +66,14 @@ if __name__ == "__main__":
     for name, prior in PRIORS.items():
         mcmc = MCMC(
             NUTS(model),
-            num_warmup=500,
-            num_samples=1000,
-            num_chains=4,
+            num_warmup=WARMUP,
+            num_samples=DRAWS,
+            num_chains=CHAINS,
             progress_bar=False,
         )
         start = time.perf_counter()
         mcmc.run(
-            jr.key(0),
+            jr.key(CONFIG["seed"]),
             jnp.asarray(x),
             jnp.asarray(y),
             prior,
@@ -108,9 +114,9 @@ if __name__ == "__main__":
     )
     # flat in cm and km: a wider grid of sizes, cut at larger and larger widths
     grid.SIZE, grid.WIDTH, grid.NOISE = (
-        np.geomspace(1, 1e6, 260),
-        np.geomspace(8, 1e5, 160),
-        np.geomspace(0.5, 4, 12),
+        np.geomspace(*CONFIG["flat_size"]),
+        np.geomspace(*CONFIG["flat_width"]),
+        np.geomspace(*CONFIG["flat_noise"]),
     )
     long = (
         grid.scores(x, y)
@@ -120,7 +126,7 @@ if __name__ == "__main__":
     )
     of_width = np.logaddexp.reduce(np.logaddexp.reduce(long, 2), 0)
     said["flat"] = {}
-    for end in (1000, 3000, 10000, 100000):
+    for end in CONFIG["ends"]:
         p = share(np.where(grid.WIDTH <= end * 1.001, of_width, -np.inf))
         said["flat"][end] = float(
             np.exp(np.interp(0.5, np.cumsum(p) - p / 2, np.log(grid.WIDTH)))

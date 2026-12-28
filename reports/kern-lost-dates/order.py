@@ -1,16 +1,18 @@
 """Maps without dates, put in order: a graph of neighbours, its smoothest eigenvector, and two ways to place a new map."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import rankdata
 
-HERE = Path(__file__).parent
-sys.path[1:1] = [str(HERE.parent / "kern-moving-layer"), str(HERE.parent / "kern-split-window")]
-from layer import Components, typical  # noqa: E402, F401
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
 
-EDDIES = "2019", "2020", "2022"
+
+HERE = Path(__file__).parent
+
+CONFIG = read_settings(__file__)
+EDDIES = CONFIG["eddies"]
 
 
 def eddy(name):
@@ -22,7 +24,7 @@ def eddy(name):
 
 
 def distances(A, B):
-    return np.sqrt(np.maximum((A**2).sum(1)[:, None] + (B**2).sum(1) - 2 * A @ B.T, 0))
+    return np.sqrt(squared_distances(A, B))
 
 
 def graph(D, k):

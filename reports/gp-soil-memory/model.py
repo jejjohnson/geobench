@@ -16,17 +16,21 @@ import pyrox_ssm as ps
 from numpyro.diagnostics import summary
 from numpyro.infer import MCMC, NUTS
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEASON = slice(
-    90, 273
-)  # April to September, the days of a year that we use. We fit 2013, and judge with 2014 to 2019
+# April to September, the days of a year that we use. We fit 2013, and judge with 2014 to 2019
+SEASON, YEARS = slice(*CONFIG["season"]), range(*CONFIG["years"])
 SETTINGS = "mean", "size", "memory", "noise"
 # (median, spread of the logarithm); the mean is normal, in % of the volume; the memory in days
-PRIOR = dict(mean=(30.0, 10.0), size=(7.0, 0.7), memory=(15.0, 1.0), noise=(0.3, 1.0))
-KNOWN = 0.3  # the noise if we hold it fixed, % of the volume
+PRIOR = CONFIG["prior"]
+KNOWN = CONFIG["known"]  # the noise if we hold it fixed, % of the volume
 
 
 def soil():
@@ -36,7 +40,7 @@ def soil():
     years = np.array(
         [
             np.flatnonzero(days == np.datetime64(f"{y}-01-01"))[0]
-            for y in range(2013, 2020)
+            for y in YEARS
         ]
     )
     cut = lambda v: np.stack([v[y:][SEASON] for y in years])
@@ -142,7 +146,7 @@ def model(way, y, seen, known=None):
         numpyro.sample("y", dist.Normal(f, theta["noise"]), obs=y)
 
 
-def sample(way, record, known=None, warmup=300, draws=300, seed=1):
+def sample(way, record, known=None, warmup=CONFIG["warmup"], draws=CONFIG["draws"], seed=CONFIG["seed"]):
     """Four chains side by side in one program: the solvers of the chain don't share cores well. Returns the draws of the settings (chain, draw) and what they cost."""
     seen = ~np.isnan(record)
     y = jnp.asarray(np.where(seen, record, 0.0))
@@ -150,7 +154,7 @@ def sample(way, record, known=None, warmup=300, draws=300, seed=1):
         NUTS(model),
         num_warmup=warmup,
         num_samples=draws,
-        num_chains=4,
+        num_chains=CONFIG["chains"],
         chain_method="vectorized",
         progress_bar=False,
     )

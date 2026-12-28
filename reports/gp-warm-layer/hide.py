@@ -12,10 +12,14 @@ import numpy as np
 from geobench.kb.backends.numpy.prediction import quantile_crps
 from model import HERE, Places, Samples, Visits, Waves, Weights, choose, gram, inputs, ripples, settings, whitened
 from scipy.linalg import cholesky, solve_triangular
+from geobench.tutorials.settings import read_settings
 
 
-M, F, S, SEED = 2000, 1024, 400, 1
-FAR = (0, 50, 100, 200, 1000)  # km to the nearest visit of another instrument
+CONFIG = read_settings(__file__)
+
+
+M, F, S, SEED = CONFIG["m"], CONFIG["f"], CONFIG["s"], CONFIG["seed"]
+FAR = CONFIG["far"]  # km to the nearest visit of another instrument
 
 
 def cores(celsius, z):

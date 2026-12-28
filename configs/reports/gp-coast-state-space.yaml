@@ -1,0 +1,70 @@
+# The settings of reports/gp-coast-state-space, a section for each script (geobench.tutorials.settings reads them).
+
+clean:
+  hole_h: 6  # the longest hole that a straight line may fill, hours
+
+draw:
+  window: 90  # window, past: days
+  past: 25
+  place: South Beach
+  every: 7  # days between two points of the 20-year curves
+
+fetch_sea:
+  start: "2004-12-25"  # for pd.Timestamp
+  stop: "2025-01-06"  # for pd.Timestamp
+  switch: "2023-01-08"  # for pd.Timestamp
+  # for np.array
+  lat: [
+    32.7142, 33.7199, 35.1688, 36.605, 37.8063, 37.9942, 38.9146, 40.7663, 41.7456, 43.345,
+    44.6254, 48.3703
+  ]
+  west: [
+    117.1736, 118.2729, 120.7542, 121.8881, 122.4659, 122.9736, 123.7111, 124.2172, 124.1844,
+    124.322, 124.0449, 124.6019
+  ]
+
+fit:
+  narrow: {wave_range: 70.0, wave_memory: 30.0, still_range: 100.0, own_size: 4.0, own_memory: 15.0}
+
+forecast:
+  lead: 12
+  north: [6, 12]  # for slice; the six northern gauges, Arena Cove to Neah Bay
+  block: 30  # days that are drawn together for the error bar of a difference
+  warm_up: "2018-01-01"  # the filter starts here when a gauge is hidden
+  seed: 0
+
+jumps:
+  sizes: [2.0, 5.0, 10.0]  # cm
+  trials: 20  # for each gauge and size
+  edge: 30  # year, edge, week: days: the record of a trial, how far a jump stays from its ends, and a hit
+  apart: 60  # days between two finds of the same gauge in the real record
+  example: {gauge: North Spit, first: "2021-07-01", day: 180, size: 5.0}
+
+model:
+  gauges:
+    San Diego: [9410170, 0]
+    Los Angeles: [9410660, 152]
+    Port San Luis: [9412110, 430]
+    Monterey: [9413450, 620]
+    San Francisco: [9414290, 763]
+    Point Reyes: [9415020, 812]
+    Arena Cove: [9416841, 933]
+    North Spit: [9418767, 1143]
+    Crescent City: [9419750, 1252]
+    Charleston: [9432780, 1430]
+    South Beach: [9435380, 1575]
+    Neah Bay: [9443090, 1993]
+  widest: 60  # km between two places of the state
+  first_guess:
+    wave_size: 5.0
+    wave_range: 500.0
+    wave_memory: 6.0
+    speed: 220.0
+    still_size: 5.0
+    still_range: 1500.0
+    still_memory: 60.0
+    own_size: 2.0
+    own_memory: 5.0
+    noise: 0.1
+  last_fit_day: "2018-12-31"
+  settled: 1.0e-08  # cm², the change from a day to the next at which the covariance counts as settled

@@ -15,8 +15,13 @@ import numpy as np
 import scipy.optimize
 from model import HALF, HERE, MODELS, NAMES, STARTS, WITHOUT, read, score
 
+from geobench.tutorials.settings import read_settings
 
-BOUNDS = dict(slow=(0.1, 5), slow_memory=(1, 100), steady=(0.02, 3), day=(0.02, 3), shape=(0.3, 5), change=(0.5, 400), rough=(0.02, 1), rough_memory=(0.02, 5), noise=(0.01, 0.2))
+
+CONFIG = read_settings(__file__)
+
+
+BOUNDS = CONFIG["bounds"]
 
 
 def fit(job):

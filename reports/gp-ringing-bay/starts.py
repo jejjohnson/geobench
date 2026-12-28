@@ -18,9 +18,16 @@ from jax.flatten_util import ravel_pytree
 from model import HERE, HIDDEN, SEEN, log_joint, predict, start, windows
 from pyrox.inference import EnsembleMAP
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-STARTS, STEPS = 48, 300
-SAME = 0.015  # two starts are on the same top if their sorted periods agree to 1.5 %
+
+CONFIG = read_settings(__file__)
+
+
+STARTS, STEPS, RATE = CONFIG["starts"], CONFIG["steps"], CONFIG["rate"]
+# two starts are on the same top if the logarithms of their sorted periods agree to this
+SAME = CONFIG["same"]
 
 
 def in_order(p):
@@ -83,7 +90,7 @@ if __name__ == "__main__":
     many = EnsembleMAP(
         log_joint,
         start,
-        optax.adam(optax.cosine_decay_schedule(0.1, STEPS)),
+        optax.adam(optax.cosine_decay_schedule(RATE, STEPS)),
         ensemble_size=STARTS,
     )
     ahead = jax.jit(jax.vmap(predict, (0, None, None, None)))
@@ -143,11 +150,8 @@ if __name__ == "__main__":
                 since=since,
                 seconds=seconds,
                 nats=judged,
-                error={
-                    k: float(np.sqrt(((truth - f[0]) ** 2).mean()))
-                    for k, f in forecasts.items()
-                }
-                | {"nothing": float(np.sqrt((truth**2).mean()))},
+                error={k: rms(truth - f[0]) for k, f in forecasts.items()}
+                | {"nothing": rms(truth)},
                 inside={
                     k: float((abs(truth - f[0]) < 1.96 * np.sqrt(f[1])).mean())
                     for k, f in forecasts.items()

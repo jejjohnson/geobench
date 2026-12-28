@@ -17,8 +17,13 @@ from model import FLOOR, GUESS, HERE, Sheet, bay, centred, distances, fit, save
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS = 32  # gives an error bar to 12 %
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS = CONFIG["draws"]  # gives an error bar to 12 %
 WAYS = ("mean", "last", "line", "dineof", "day", "grid")
 
 

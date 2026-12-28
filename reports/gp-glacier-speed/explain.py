@@ -33,11 +33,16 @@ from scipy.linalg import (
     solve_triangular,
 )
 
+from geobench.tutorials.settings import read_settings
 
-GRIDS = ((12.0, 120.0), (8.0, 60.0), (6.0, 45.0), (6.0, 30.0), (6.0, 20.0), (6.0, 15.0))
-STEPS = np.unique(np.rint(np.geomspace(1, 1e7, 57)).astype(int))
-CLIMB = ((8.0, 60.0), (6.0, 15.0))
-YEAR, PAIRS, PLACES = 2021, 100, 2000
+
+CONFIG = read_settings(__file__)
+
+
+GRIDS = CONFIG["grids"]
+STEPS = np.unique(np.rint(np.geomspace(*CONFIG["steps"])).astype(int))
+CLIMB = CONFIG["climb"]
+YEAR, PAIRS, PLACES = CONFIG["year"], CONFIG["pairs"], CONFIG["places"]
 
 
 def ratio(A):
@@ -164,7 +169,7 @@ def finer(settings, data):
 
 def judged(settings, data):
     """A hundred pairs of one year, with the exact GP next to every Z."""
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(CONFIG["seed_judged"])
     pairs = np.unique(data.pair[np.floor(data.t) == YEAR])
     part = data.take(np.isin(data.pair, rng.choice(pairs, PAIRS, replace=False)))
     x, t = rng.uniform(0, 48, PLACES), rng.uniform(YEAR, YEAR + 1, PLACES)
@@ -191,7 +196,7 @@ def judged(settings, data):
 if __name__ == "__main__":
     data, usual = load()
     settings = saved_settings()
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(CONFIG["seed_main"])
     where = rng.uniform(0, 48, PLACES), rng.uniform(2014, 2025, PLACES)
     said = dict(
         uneven=uneven(settings, data, where),

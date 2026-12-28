@@ -13,10 +13,15 @@ import numpy as np
 from model import HERE, SEED, Settings, around, kernel, places, prepare, ready_with, ships, solve, trend
 from scipy.linalg import cho_solve, cholesky, eigh, eigh_tridiagonal, eigvalsh
 
+from geobench.tutorials.settings import read_settings
 
-RANKS, SHOWN, MOST = (0, 25, 50, 100, 200, 400, 800, 1600), 301, 400
-PROBES, LANCZOS = 64, 30
-NOON = (date(2016, 8, 15) - date(2015, 1, 1)).days + 0.5
+
+CONFIG = read_settings(__file__)
+
+
+RANKS, SHOWN, MOST = CONFIG["ranks"], CONFIG["shown"], CONFIG["most"]
+PROBES, LANCZOS = CONFIG["probes"], CONFIG["lanczos"]
+NOON = (date(*CONFIG["day"]) - date(2015, 1, 1)).days + 0.5
 
 
 def lanczos(product, z, steps):

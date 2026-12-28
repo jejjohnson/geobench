@@ -15,17 +15,23 @@ import scipy.optimize as so
 from jax.scipy.linalg import cho_solve, solve_triangular
 from jax.scipy.special import gammaln
 
+from geobench.tutorials.globe import local_map
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
+SEED = CONFIG["seed"]
 DEGREE = 111.2  # km
-CENTRE = 42.0, -69.0  # of the flat map
-JITTER = 1e-4  # on the diagonal of the prior, a constant
-FLOOR = 1e-6  # the smallest precision of a site where only positive ones are allowed
-NU = 4.0  # degrees of freedom of the thermometers' noise
-CRUISE, BIRD = 8401, "fulmar"
+CENTRE = CONFIG["centre"]  # of the flat map
+JITTER = CONFIG["jitter"]  # on the diagonal of the prior, a constant
+FLOOR = CONFIG["floor"]  # the smallest precision of a site where only positive ones are allowed
+NU = CONFIG["nu"]  # degrees of freedom of the thermometers' noise
+CRUISE, BIRD = CONFIG["cruise"], "fulmar"
 KINDS = ("fulmar", "kittiwake", "gannet", "shearwater", "storm_petrel", "herring_gull", "black_backed_gull", "dovekie")
 NODES, WEIGHTS = np.polynomial.hermite_e.hermegauss(40)
 WEIGHTS = WEIGHTS / WEIGHTS.sum()
@@ -39,7 +45,7 @@ class Data(NamedTuple):
 
 def flat(lat, lon):
     """Degrees to km east and km north of the middle of the map."""
-    return np.stack([(np.asarray(lon) - CENTRE[1]) * DEGREE * np.cos(np.radians(CENTRE[0])), (np.asarray(lat) - CENTRE[0]) * DEGREE], -1)
+    return local_map(lat, lon, CENTRE)
 
 
 def birds(cruise=CRUISE, kind=BIRD):
@@ -197,8 +203,8 @@ evidence = jax.jit(lambda lik, p, x, data, f: score(lik, prior(p, x), p[0], f, d
 grad_evidence = jax.jit(jax.value_and_grad(lambda p, lik, x, data, f: score(lik, prior(p, x), p[0], f, data, p[4])), static_argnums=1)
 
 
-START = {BIRDS: np.array([0.0, np.log(1.5), np.log(60.0), np.log(6.0), 0.0]), WATER: np.array([7.0, 0.5, np.log(80.0), np.log(15.0), 0.0])}
-BOX = [(-15, 15), (-3, 3), (np.log(2), np.log(1500)), (np.log(0.3), np.log(200)), (-5, 6)]
+START = {BIRDS: np.array([CONFIG["start_birds"][0], *np.log(CONFIG["start_birds"][1:4]), CONFIG["start_birds"][4]]), WATER: np.array([*CONFIG["start_water"][:2], *np.log(CONFIG["start_water"][2:4]), CONFIG["start_water"][4]])}
+BOX = [tuple(np.log(ends)) if i in (2, 3) else ends for i, ends in enumerate(CONFIG["box"])]
 
 
 def climb(lik, data, start=None, steps=80):
@@ -289,17 +295,6 @@ def exact(lik, key, f, S, data, extra, keep=4000, thin=20, warm=4000):
     begin, onward = jax.random.split(key)
     state, _ = jax.lax.scan(move, (jnp.zeros(n), wrong(f)), jax.random.split(begin, warm))
     return jax.lax.scan(several, state, jax.random.split(onward, keep))[1]
-
-
-def fresh(chain):
-    """How many independent draws a chain is worth."""
-    c = np.asarray(chain) - np.mean(chain)
-    size = 2 ** int(np.ceil(np.log2(2 * len(c))))
-    rho = np.fft.irfft(np.abs(np.fft.rfft(c, size)) ** 2)[: len(c)]
-    rho = rho / rho[0]
-    pairs = rho[0:-1:2] + rho[1::2]
-    stop = np.argmax(pairs < 0) if (pairs < 0).any() else len(pairs)
-    return float(len(c) / max(2 * pairs[:stop].sum() - 1, 1e-3))
 
 
 def named(p):

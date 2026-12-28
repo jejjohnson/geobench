@@ -4,24 +4,22 @@
 """
 
 import json
-import time
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 from model import DEPTHS, HERE, matern
 
+from geobench.tutorials.runs import median_seconds
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 def seconds(go, *a):
-    """The median of the runs after the first one, which also compiles."""
     go = jax.jit(go)
-    jax.block_until_ready(go(*a))
-    out = []
-    while len(out) < 3 or (sum(out) < 1 and len(out) < 50):
-        t = time.perf_counter()
-        jax.block_until_ready(go(*a))
-        out.append(time.perf_counter() - t)
-    return float(np.median(out))
+    return median_seconds(lambda: jax.block_until_ready(go(*a)))
 
 
 def factor(t):
@@ -31,7 +29,7 @@ def factor(t):
 half = lambda L, b: jax.scipy.linalg.solve_triangular(L, b, lower=True)
 
 if __name__ == "__main__":
-    rows, rng = [], np.random.default_rng(0)
+    rows, rng = [], np.random.default_rng(CONFIG["seed"])
     for n in (92, 500, 1000, 2000, 4000):
         t, y, B, G = jnp.arange(n, dtype=float), jnp.asarray(rng.normal(size=n)), jnp.asarray(rng.normal(size=(n, 3))), jnp.asarray(rng.normal(size=(n, len(DEPTHS))))
         L = factor(t)

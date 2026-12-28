@@ -4,13 +4,19 @@ import json
 import time
 
 import numpy as np
-from sky import HERE, HIGH, KINDS, LOW, hinge, labels, line, pixels, rbf, regress, scores, six
+from sky import HERE, HIGH, KINDS, LOW, hinge, labels, line, pixels, scores, six
+
+from geobench.tutorials.kernels import kernel_ridge, rbf
+from geobench.tutorials.settings import read_settings
 
 
-SHOWN = 1000  # pixels that we learn from
-RIDGES = 0.01, 0.1, 1.0, 10.0
-LENGTHS = 1.0, 2.0, 4.0
-INNER = 3
+CONFIG = read_settings(__file__)
+
+
+SHOWN = CONFIG["shown"]  # pixels that we learn from
+RIDGES = CONFIG["ridges"]
+LENGTHS = CONFIG["lengths"]
+INNER = CONFIG["inner"]
 WAYS = {
     "line_squares": ("squares", {("line", c): line for c in RIDGES}),
     "line_hinge": ("hinge", {("line", c): line for c in RIDGES}),
@@ -39,15 +45,15 @@ def cuts(t, y):
 
 def one_number(X, y, cold, day, new):
     """Two rivals that guess one number and cut it. A straight line for 0, 1, 2 with the best two cuts, and the RBF for the °C themselves, cut at the limits."""
-    order = regress(X, y.astype(float), np.r_[X, new], line, 1.0)
+    order = kernel_ridge(X, y.astype(float), np.r_[X, new], line, 1.0)
     group = np.unique(day, return_inverse=True)[1] % INNER
     best = {}
     for ell in LENGTHS:
         for c in RIDGES:
-            off = [wrong(np.digitize(regress(X[group != g], cold[group != g], X[group == g], lambda A, B, ell=ell: rbf(A, B, ell), c), [LOW, HIGH]), y[group == g]) for g in range(INNER)]
+            off = [wrong(np.digitize(kernel_ridge(X[group != g], cold[group != g], X[group == g], lambda A, B, ell=ell: rbf(A, B, ell), c), [LOW, HIGH]), y[group == g]) for g in range(INNER)]
             best[ell, c] = np.mean(off)
     ell, c = min(best, key=best.get)
-    return 2 - np.digitize(-order[len(X) :], cuts(-order[: len(X)], y)), np.digitize(regress(X, cold, new, lambda A, B: rbf(A, B, ell), c), [LOW, HIGH])
+    return 2 - np.digitize(-order[len(X) :], cuts(-order[: len(X)], y)), np.digitize(kernel_ridge(X, cold, new, lambda A, B: rbf(A, B, ell), c), [LOW, HIGH])
 
 
 def judge(guess, d):
@@ -60,7 +66,7 @@ if __name__ == "__main__":
     d = pixels()
     X, y, day = d["X"], d["y"], d["day"]
     known = np.zeros(len(y), bool)
-    known[np.random.default_rng(0).permutation(len(y))[:SHOWN]] = True
+    known[np.random.default_rng(CONFIG["seed"]).permutation(len(y))[:SHOWN]] = True
     said = dict(N=len(y), shown=SHOWN, kinds=np.bincount(y).tolist(), names=KINDS, settings={}, ways={}, sure={})
     guess = {k: np.empty((len(y), 3)) for k in WAYS}
     simple, ordered, degrees = (np.empty(len(y), int) for _ in range(3))

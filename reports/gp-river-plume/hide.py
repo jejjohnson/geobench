@@ -16,10 +16,15 @@ import numpy as np
 from model import HERE, MAIN, SEED, WINDOWS, climb, exact_map, exact_score, read, score, sparse_map, spread
 from places import start
 from windows import MOVE, STAY, moving
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-GAP, FEWEST = 0.03, 20  # days between two passes, and readings that a pass needs
+CONFIG = read_settings(__file__)
+
+
+GAP, FEWEST = CONFIG["gap"], CONFIG["fewest"]  # days between two passes, and readings that a pass needs
 METHODS = ("exact", "vfe", "fitc", "fitc_moved", "vfe_moved", "subset", "mean")
 
 
@@ -71,7 +76,7 @@ def one(number):
 if __name__ == "__main__":
     number = passes(read(WINDOWS[MAIN]))
     counts = np.bincount(number)
-    rows = share(one, [(int(k),) for k in np.flatnonzero(counts >= FEWEST)])
+    rows = run_jobs(one, [(int(k),) for k in np.flatnonzero(counts >= FEWEST)])
     weight = np.array([row["hidden"] for row in rows])
     said = {}
     for method in METHODS:

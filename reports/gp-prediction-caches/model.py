@@ -11,23 +11,25 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-FIT_MONTH = 202001
+FIT_MONTH = CONFIG["fit_month"]
 NAMES = ("size", "reach", "noise", "own")
 # where the search starts, and how far it may go
-START = dict(size=40.0, reach=1000.0, noise=12.0, own=8.0)
-BOUNDS = dict(
-    size=(5.0, 200.0), reach=(100.0, 10_000.0), noise=(0.5, 50.0), own=(0.5, 50.0)
-)
+START = CONFIG["start"]
+BOUNDS = CONFIG["bounds"]
 
 
 def on_sphere(lat, lon):
     """Degrees north and east to a point on the sphere, km, (n, 3)."""
-    lat, lon = np.radians(lat), np.radians(lon)
-    return 6371.0 * np.stack(
-        [np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=-1
-    )
+    return on_globe(lat, lon, 6371.0)
 
 
 def load(month):
@@ -43,9 +45,7 @@ def load(month):
 
 def distance(a, b):
     """Straight through the Earth, km."""
-    return np.sqrt(
-        np.maximum(0.0, (a**2).sum(1)[:, None] + (b**2).sum(1) - 2 * a @ b.T)
-    )
+    return np.sqrt(squared_distances(a, b))
 
 
 def kernel(a, b, theta):

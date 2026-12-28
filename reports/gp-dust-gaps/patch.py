@@ -15,11 +15,17 @@ from model import FIRST_GUESS, HERE, HIGH, SOUTH, WEST, WIDE, choose, inducing, 
 from scipy.linalg import cho_solve, cholesky, solve_triangular
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-PAIRS = [(M, m) for M in (0, 24, 96, 220) for m in (2, 5, 10, 20, 40)] + [(M, 0) for M in (24, 96, 220, 400, 700)]
-AGAIN = [(96, 0), (0, 10), (0, 20), (0, 40), (24, 10), (96, 10)]
-SHOWN = {"near": (0, 20), "low": (96, 0), "both": (96, 10)}
-CLOSE, FAR = 100.0, 250.0  # km to the nearest reading
+
+CONFIG = read_settings(__file__)
+
+
+PAIRS = [(M, m) for M in CONFIG["places"] for m in CONFIG["neighbours"]] + [(M, 0) for M in CONFIG["places_alone"]]
+AGAIN = list(CONFIG["again"])
+SHOWN = CONFIG["shown"]
+CLOSE, FAR = CONFIG["close"], CONFIG["far"]  # km to the nearest reading
 
 
 def places(step):
@@ -65,10 +71,6 @@ def divergence(exact, M, m):
     logdet = np.log(d).sum() + 2 * np.log(np.diag(L_C)).sum()
     remainder = np.linalg.slogdet(exact.A - np.asarray(U @ U.T))[1]
     return 0.5 * (logdet - exact.logdet + trace - N), 0.5 * (np.log(d).sum() - remainder)
-
-
-def rms(gap):
-    return float(np.sqrt(np.mean(gap**2)))
 
 
 def compare(exact, day, pairs):

@@ -1,6 +1,6 @@
 """The two records of the page. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy,shapely python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,shapely,pyyaml python fetch_data.py
 
 1. Birds counted from ships off New England, 1980 to 1988: the Cetacean and Seabird Assessment Program (CSAP) in the
    Atlantic Offshore Seabird Dataset Catalog of the USGS, archived by NCEI (accession 0115356, 91 MB).
@@ -26,19 +26,24 @@ from shapely import contains_xy
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 NCEI = "https://www.ncei.noaa.gov/data"
 BIRDS = f"{NCEI}/oceans/archive/arc0070/0115356/1.1/data/0-data/seabird_data_archive_NODC_30Dec2013.csv"
 WATER = f"{NCEI}/international-comprehensive-ocean-atmosphere/v3/archive/netcdf/1980/ICOADS_R3.0.0_1984-01.nc"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson"
-WEST, EAST, SOUTH, NORTH = -73.0, -65.5, 39.5, 44.6
-STRIP, MILE = 0.3, 1.852  # km: the width that is watched, and a nautical mile
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]
+STRIP, MILE = CONFIG["strip"], CONFIG["mile"]  # km: the width that is watched, and a nautical mile
 NAMES = {
     "fulmar": "Northern Fulmar", "kittiwake": "Black-legged Kittiwake", "gannet": "Northern Gannet", "shearwater": "Greater Shearwater",
     "storm_petrel": "Wilson's Storm-petrel", "herring_gull": "Herring Gull", "black_backed_gull": "Great Black-backed Gull", "dovekie": "Dovekie",
 }  # fmt: skip
-SHIP, CAST, BUOY = (5,), (10, 12), (6,)  # platform types of ICOADS
+SHIP, CAST, BUOY = CONFIG["ship"], CONFIG["cast"], CONFIG["buoy"]  # platform types of ICOADS
 
 
 def fetch(url):

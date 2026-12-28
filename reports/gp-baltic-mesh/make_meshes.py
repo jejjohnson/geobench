@@ -1,6 +1,6 @@
 """The coast and the triangles, once: DVC keeps `data/meshes.npz` and `data/land.json`.
 
-    uv run --with numpy,scipy,shapely,pyproj,triangle,matplotlib python reports/gp-baltic-mesh/make_meshes.py
+    PYTHONPATH=src uv run --with numpy,scipy,shapely,pyproj,triangle,matplotlib,pyyaml python reports/gp-baltic-mesh/make_meshes.py
 
 The coast is Natural Earth's at 1:10 million. All places are in km on a flat map of equal area around 59.5° N, 19.5° E.
 The sea is widened by a few km before the corners of its coast are taken off, so that the narrow straits stay open. The
@@ -24,6 +24,11 @@ from matplotlib.tri import Triangulation
 from shapely.geometry import Polygon, box, shape
 from shapely.ops import transform, unary_union
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 COAST = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
@@ -33,9 +38,9 @@ BALTIC = Polygon([(9.0, 56.9), (8.8, 58.5), (10.5, 59.0), (11.6, 59.0), (12.5, 5
 WEST = box(4.5, 57.1, 9.2, 59.2)
 FJORD = Polygon([(8.9, 56.3), (10.28, 56.3), (10.28, 57.09), (9.95, 57.1), (8.9, 57.1)])
 # edge: how far the sea is widened, how much its coast is smoothed (km), the smallest island that is kept (km²)
-SEAS = {40: (3, 2.5, 150), 20: (3, 2.5, 150), 12: (3, 2, 60), 6: (2.5, 1.5, 40)}
-PATCH_MIDDLE, PATCH_HALF = (-130, -430), 170  # a square south of Gotland, the same as PATCH in explain.py
-PATCH_EDGES, PATCH_RANGE, SHIFTS = (150, 120, 100, 75, 60, 50, 40, 30, 20, 15), 300.0, {15: 2, 20: 2}
+SEAS = CONFIG["seas"]
+PATCH_MIDDLE, PATCH_HALF = CONFIG["patch_middle"], CONFIG["patch_half"]  # a square south of Gotland, the same as PATCH in explain.py
+PATCH_EDGES, PATCH_RANGE, SHIFTS = CONFIG["patch_edges"], CONFIG["patch_range"], CONFIG["shifts"]
 SHOWN = box(-740, -690, 640, 800)
 
 flat = pyproj.Proj(proj="laea", lat_0=59.5, lon_0=19.5, units="km")
@@ -89,7 +94,7 @@ if __name__ == "__main__":
     meshes["box"] = mesh(box(*(low - 300), *(high + 300)), 20)
     middle = np.array(PATCH_MIDDLE)
     for edge in PATCH_EDGES:
-        rng = np.random.default_rng(1)
+        rng = np.random.default_rng(CONFIG["seed"])
         for shift in range(SHIFTS.get(edge, 6)):
             off = rng.uniform(0, edge, 2)
             out = PATCH_HALF + PATCH_RANGE

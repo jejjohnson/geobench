@@ -3,22 +3,52 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: fit.py
       hash: md5
-      md5: c2cc4361edaed0b5b0b8c2a2ecda57ca
-      size: 3118
+      md5: 11405969478535844129f03ece9bacc6
+      size: 3349
     - path: ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
+    params:
+      ../../configs/reports/kern-two-dials.yaml:
+        fit:
+          log2_lengths:
+          - -2
+          - 6
+          log10_ridges:
+          - -6
+          - 4
+          shown: 1000
+          sizes:
+          - 50
+          - 100
+          - 200
+          - 500
+          - 1000
+          - 2000
+          draws: 5
+          far: 50
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: fits/dials.json
       hash: md5
@@ -27,14 +57,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -69,32 +107,40 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: ../kern-split-window/data/pairs.npz
       hash: md5
       md5: 685df2336998c6db0f3d8d1b5b7a6c1b
       size: 3936939
     - path: ../kern-split-window/model.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
     - path: dials.js
       hash: md5
       md5: 1e3557fa13ae96ff959824121c7d0651
       size: 9036
     - path: draw.py
       hash: md5
-      md5: 3527fec631e1ae8131f4f766db269531
-      size: 1149
+      md5: 8e9876cf70c4939d52e19e5d583b110c
+      size: 1263
     - path: fits/dials.json
       hash: md5
       md5: 5aa2f832fbe75e0c11b688bd00073c85
       size: 27303
     - path: ridge.py
       hash: md5
-      md5: cf54022360212e64f743f0ab8c48628a
-      size: 2674
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
+    params:
+      ../../configs/reports/kern-two-dials.yaml:
+        draw:
+          few: 60
+          seed: 3
+        ridge:
+          seed: 0
+          seed_some: 0
     outs:
     - path: html
       hash: md5

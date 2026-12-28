@@ -6,12 +6,17 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-EVERY = 3  # days between two readings of a buoy
-BUOYS = slice(2, None, 12)  # every 6 degrees
-SHORTEST = 0.5  # the shortest length that we allow, in degrees: one cell of the table
-EQUAL = 0.1  # nats: two settings this close are equally good
+EVERY = CONFIG["every"]  # days between two readings of a buoy
+BUOYS = slice(*CONFIG["buoys"])  # every 6 degrees
+SHORTEST = CONFIG["shortest"]  # the shortest length that we allow, in degrees: one cell of the table
+EQUAL = CONFIG["equal"]  # nats: two settings this close are equally good
 
 
 def line():
@@ -87,7 +92,3 @@ def fit(X, y, speed=None, moving=False):
     while not moving and p[2] < np.log(20) and lost(p + [0, 0, 0.02, 0]) < top + EQUAL:
         p[2] += 0.02
     return [float(v) for v in open_(p)], -float(lost(p))
-
-
-def rms(v):
-    return float(np.sqrt(np.mean(np.square(v))))

@@ -14,26 +14,25 @@ import jax.numpy as jnp
 import numpy as np
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
-YEARS = 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021  # with thermometers on the wire all summer
-SUMMER, LONGER = 92, 113  # days from 1 June: to the end of August, and to 21 September
+YEARS = CONFIG["years"]  # with thermometers on the wire all summer
+SUMMER, LONGER = CONFIG["summer"], CONFIG["longer"]  # days from 1 June: to the end of August, and to 21 September
 HEAT_CAPACITY = 1025 * 3990.0  # J per m³ and K
-ALBEDO, EMISSIVITY, STEFAN = 0.055, 0.97, 5.67e-8
-DEEP_LIGHT, FADES = 0.23, 14.0  # clear water of type II: this share of the sunlight fades with this depth, in m
-FOG = 97.0  # humidity in % when the sensor sends nothing: it does so on foggy days
-COLDER = 0.2  # K below the surface: the end of the mixed layer
-DEPTHS = np.exp(np.linspace(np.log(4), np.log(120), 160))  # the grid over h, in m; equal weights are a flat prior on log h
-LEVEL, LEVEL_SD, STIR_SD = 10.0, 10.0, 1.0  # the wide priors: T₀ in °C, and c in °C for a day with 10 m/s
-JITTER = 1e-6
-MODELS = {  # which columns the mean has: heat, wind, and the size in °C of an unknown drift by the end of August
-    "constant": (False, False, 0.0),
-    "line in time": (False, False, 20.0),
-    "heat": (True, False, 0.0),
-    "heat, drift": (True, False, 10.0),
-    "heat, wind": (True, True, 0.0),
-}
+ALBEDO, EMISSIVITY, STEFAN = CONFIG["albedo"], CONFIG["emissivity"], CONFIG["stefan"]
+DEEP_LIGHT, FADES = CONFIG["deep_light"], CONFIG["fades"]  # clear water of type II: this share of the sunlight fades with this depth, in m
+FOG = CONFIG["fog"]  # humidity in % when the sensor sends nothing: it does so on foggy days
+COLDER = CONFIG["colder"]  # K below the surface: the end of the mixed layer
+DEPTHS = np.exp(np.linspace(*np.log(CONFIG["depths"][:2]), CONFIG["depths"][2]))  # the grid over h, in m; equal weights are a flat prior on log h
+LEVEL, LEVEL_SD, STIR_SD = CONFIG["level"], CONFIG["level_sd"], CONFIG["stir_sd"]  # the wide priors: T₀ in °C, and c in °C for a day with 10 m/s
+JITTER = CONFIG["jitter"]
+MODELS = CONFIG["models"]
 
 
 # ---- the heat that goes in

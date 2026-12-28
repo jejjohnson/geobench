@@ -8,11 +8,17 @@ import json
 import numpy as np
 from model import HERE, KNOWN, SETTINGS, sample, soil
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-AHEAD = 1, 2, 3, 5, 7, 10, 14, 21, 30  # days
+
+CONFIG = read_settings(__file__)
 
 
-def forecast(draws, seasons, every=10):
+AHEAD = CONFIG["ahead"]  # days
+
+
+def forecast(draws, seasons, every=CONFIG["every"]):
     """From the reading of today to `h` days ahead, for all later seasons. The draws are averaged."""
     mean, size, memory, noise = (draws[k].reshape(-1)[::every, None] for k in SETTINGS)
     out = {}
@@ -26,7 +32,6 @@ def forecast(draws, seasons, every=10):
         m = mean + share * (now - mean)
         v = size**2 * (1 - share * np.exp(-h / memory)) + noise**2
         middle, sd = m.mean(0), np.sqrt(v.mean(0) + m.var(0))
-        rms = lambda e: float(np.sqrt((e**2).mean()))
         out[h] = dict(
             days=len(now),
             error=rms(then - middle),
@@ -52,9 +57,9 @@ if __name__ == "__main__":
     ten = moisture[10][0]
     for way in ("walk", "centred", "white"):
         fit(f"{way}_known", way, ten, KNOWN)
-    fit("centred_free", "centred", ten, warmup=200, draws=200)
+    fit("centred_free", "centred", ten, **CONFIG["free"])
     for depth, seasons in moisture.items():
-        draws = fit(f"depth_{depth}", "walk", seasons[0], warmup=200, draws=250)
+        draws = fit(f"depth_{depth}", "walk", seasons[0], **CONFIG["depths"])
         said[f"depth_{depth}"]["ahead"] = forecast(draws, seasons[1:])
         print(
             depth,

@@ -4,6 +4,9 @@ import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
+
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")  # four fits at the same time, one core each
 import numpy as np  # noqa: E402
@@ -12,12 +15,11 @@ from scipy.linalg import solve_triangular  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
 
-DEPTHS = 10, 600, 800
-TINY = 1e-8
+CONFIG = read_settings(__file__)
 
 
-def rmse(v):
-    return float(np.sqrt(np.mean(np.asarray(v) ** 2)))
+DEPTHS = CONFIG["depths"]
+TINY = CONFIG["tiny"]
 
 
 def evidence(parts, X, o, y):
@@ -64,7 +66,7 @@ def simple(depth):
         line.append(slope * T[~seen] + zero - S[~seen])
         time.append(np.interp(x[~seen], x[seen], S[seen]) - S[~seen])
         mean.append(S[seen].mean() - S[~seen])
-    return dict(line=rmse(np.concatenate(line)), time=rmse(np.concatenate(time)), mean=rmse(np.concatenate(mean)), slopes=slopes, line_offsets=[rmse(e) for e in line], time_offsets=[rmse(e) for e in time], cruises=len(x), correlation=float(np.corrcoef(T, S)[0, 1]), spread=[float(T.std()), float(S.std())])
+    return dict(line=rms(np.concatenate(line)), time=rms(np.concatenate(time)), mean=rms(np.concatenate(mean)), slopes=slopes, line_offsets=[rms(e) for e in line], time_offsets=[rms(e) for e in time], cruises=len(x), correlation=float(np.corrcoef(T, S)[0, 1]), spread=[float(T.std()), float(S.std())])
 
 
 if __name__ == "__main__":
@@ -77,10 +79,10 @@ if __name__ == "__main__":
         for name in MODELS:
             mine = [f for f in fits if f["depth"] == z and f["model"] == name]
             said[z]["models"][name] = dict(
-                error=rmse(np.concatenate([f["error"] for f in mine])),
+                error=rms(np.concatenate([f["error"] for f in mine])),
                 held=float(np.mean([f["held"] for f in mine])),
                 evidence=float(np.mean([f["evidence"] for f in mine])),
-                offsets=[dict(settings=f["settings"], error=rmse(f["error"]), evidence=f["evidence"]) for f in mine],
+                offsets=[dict(settings=f["settings"], error=rms(f["error"]), evidence=f["evidence"]) for f in mine],
             )
     (HERE / "fits/output.json").write_text(json.dumps(said, indent=1) + "\n")
     for z in DEPTHS:

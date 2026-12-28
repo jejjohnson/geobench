@@ -1,28 +1,94 @@
 schema: '2.0'
 stages:
   passes:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python passes.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python passes.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/passes.npz
       hash: md5
       md5: a82bb6ecf27e15d920ceea7d54a424a4
       size: 115742
     - path: model.py
       hash: md5
-      md5: fe7390857420d89b7e7cde960f84e0b0
-      size: 3418
+      md5: e7a6ae8133a8cc937cad0ec8e52dbdc4
+      size: 3424
     - path: passes.py
       hash: md5
-      md5: 358e85b0c0339d6ec06531364c5176a8
-      size: 6155
+      md5: e82c68b2b294bf497cd5e634b8cdf89e
+      size: 6219
+    params:
+      ../../configs/reports/gp-one-pass.yaml:
+        model:
+          south: -24.0
+          north: -20.5
+          beyond: -18.3
+          size:
+          - 1
+          - 400
+          - 72
+          width:
+          - 8
+          - 8000
+          - 80
+          noise:
+          - 0.5
+          - 8
+          - 48
+          mean: 20.0
+          priors:
+            ours:
+              size:
+              - 15.0
+              - 0.7
+              width:
+              - 100.0
+              - 0.7
+              noise:
+              - 2.0
+              - 0.5
+            wide:
+              size:
+              - 15.0
+              - 3.0
+              width:
+              - 100.0
+              - 3.0
+              noise:
+              - 2.0
+              - 3.0
+          fitted: 55
+          hidden: 30
+        passes:
+          draws: 200
+          parts:
+            near:
+            - 0
+            - 60
+            middle:
+            - 60
+            - 140
+            far:
+            - 140
+            - 300
+            all:
+            - 0
+            - 300
     outs:
     - path: fits/passes.json
       hash: md5
@@ -33,28 +99,98 @@ stages:
       md5: 886eb320c894418ee3d37bd8542e94a8
       size: 1481420
   one:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python one.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python one.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/passes.npz
       hash: md5
       md5: a82bb6ecf27e15d920ceea7d54a424a4
       size: 115742
     - path: model.py
       hash: md5
-      md5: fe7390857420d89b7e7cde960f84e0b0
-      size: 3418
+      md5: e7a6ae8133a8cc937cad0ec8e52dbdc4
+      size: 3424
     - path: one.py
       hash: md5
-      md5: 9e5ef4aee2eff31c64f314dcb34f7818
-      size: 4235
+      md5: b684d7d11a3b84e36a8bf97d9fd46f05
+      size: 4457
+    params:
+      ../../configs/reports/gp-one-pass.yaml:
+        model:
+          south: -24.0
+          north: -20.5
+          beyond: -18.3
+          size:
+          - 1
+          - 400
+          - 72
+          width:
+          - 8
+          - 8000
+          - 80
+          noise:
+          - 0.5
+          - 8
+          - 48
+          mean: 20.0
+          priors:
+            ours:
+              size:
+              - 15.0
+              - 0.7
+              width:
+              - 100.0
+              - 0.7
+              noise:
+              - 2.0
+              - 0.5
+            wide:
+              size:
+              - 15.0
+              - 3.0
+              width:
+              - 100.0
+              - 3.0
+              noise:
+              - 2.0
+              - 3.0
+          fitted: 55
+          hidden: 30
+        one:
+          cycle: 104
+          warmup: 500
+          draws: 1000
+          chains: 4
+          seed: 0
+          flat_size:
+          - 1
+          - 1000000.0
+          - 260
+          flat_width:
+          - 8
+          - 100000.0
+          - 160
+          flat_noise:
+          - 0.5
+          - 4
+          - 12
+          ends:
+          - 1000
+          - 3000
+          - 10000
+          - 100000
     outs:
     - path: fits/one.json
       hash: md5
@@ -67,10 +203,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -105,8 +245,8 @@ stages:
       size: 115742
     - path: draw.py
       hash: md5
-      md5: 3884f238aa45bff1140844359f10228d
-      size: 7544
+      md5: 6be13a1c0880705427330f4027cb92ae
+      size: 5841
     - path: fits/one.json
       hash: md5
       md5: 7b17e2f5ab8b8c30997ded9990302d82
@@ -125,12 +265,70 @@ stages:
       size: 1481420
     - path: model.py
       hash: md5
-      md5: fe7390857420d89b7e7cde960f84e0b0
-      size: 3418
+      md5: e7a6ae8133a8cc937cad0ec8e52dbdc4
+      size: 3424
     - path: ridge.js
       hash: md5
       md5: d601797926f3399034c28886dca12315
       size: 12182
+    params:
+      ../../configs/reports/gp-one-pass.yaml:
+        draw:
+          widths:
+          - 20
+          - 1600
+          sizes:
+          - 2
+          - 150
+          fine:
+          - 20
+          - 2000
+          - 400
+          frame:
+          - 32
+          - -27
+          - 51
+          - -11
+        model:
+          south: -24.0
+          north: -20.5
+          beyond: -18.3
+          size:
+          - 1
+          - 400
+          - 72
+          width:
+          - 8
+          - 8000
+          - 80
+          noise:
+          - 0.5
+          - 8
+          - 48
+          mean: 20.0
+          priors:
+            ours:
+              size:
+              - 15.0
+              - 0.7
+              width:
+              - 100.0
+              - 0.7
+              noise:
+              - 2.0
+              - 0.5
+            wide:
+              size:
+              - 15.0
+              - 3.0
+              width:
+              - 100.0
+              - 3.0
+              noise:
+              - 2.0
+              - 3.0
+          fitted: 55
+          hidden: 30
     outs:
     - path: html
       hash: md5

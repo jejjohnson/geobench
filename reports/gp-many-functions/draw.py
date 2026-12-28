@@ -7,13 +7,13 @@ pyrox's pages load (`docs/gp/figures/many.mjs`). The small tools that draw a sli
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-import base64
-import json
-import re
 
 import numpy as np
 import pandas as pd
 from model import HERE, NAMES, readings, tuned
+
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.runs import rms
 
 
 INTRO = HERE.parent / "gp-four-forms"
@@ -29,21 +29,6 @@ FIGURES = {
     "together": "Switch the ties on and off",
 }
 SCALES = dict(height=100, warmth=1000, stack=1000, east=10000, north=10000, one=100, ratio=1000, noaa=1000)
-
-
-def pack(values, scale=1):
-    """Whole numbers in base64: `values` times `scale`."""
-    whole = np.round(np.asarray(values, float) * scale)
-    assert np.abs(whole).max() < 2**15
-    return base64.b64encode(whole.astype(np.int16).tobytes()).decode()
-
-
-def rounded(values, digits):
-    return np.round(np.asarray(values, float), digits).tolist()
-
-
-def rms(values):
-    return float(np.sqrt(np.mean(np.square(values))))
 
 
 def open_npz(name):
@@ -81,11 +66,11 @@ def figure_data():
     names = {name: k + 1 for k, name in enumerate(buoys["buoy"].unique())}
     pairs = ["00", "01", "10", "11"]
     return dict(
-        heights=dict(lon=pack(heights["lon"], 100), lat=pack(heights["lat"], 100), day=pack(heights["day"], 100), cm=pack(heights["height_cm"], 10), sat=heights["satellite"].tolist()),
+        heights=dict(lon=pack(heights["lon"], scale=100), lat=pack(heights["lat"], scale=100), day=pack(heights["day"], scale=100), cm=pack(heights["height_cm"], scale=10), sat=heights["satellite"].tolist()),
         buoys=dict(lon=rounded(buoys["lon"], 3), lat=rounded(buoys["lat"], 3), day=rounded(buoys["day"], 2), u=rounded(buoys["east_ms"], 3), v=rounded(buoys["north_ms"], 3), temp=rounded(buoys["temp_c"], 2),
             drogue=buoys["drogue"].astype(int).tolist(), group=buoys["group"].tolist(), name=[names[b] for b in buoys["buoy"]]),
         grid=dict(cell=pack(np.floor((grid["lat"] - 30) * 4) * 48 + np.floor((grid["lon"] - 141) * 4))),
-        maps={key: dict(values=pack(values, SCALES[key.split("_")[0]]), scale=SCALES[key.split("_")[0]]) for key, values in maps.items()},
+        maps={key: dict(values=pack(values, scale=SCALES[key.split("_")[0]]), scale=SCALES[key.split("_")[0]]) for key, values in maps.items()},
         settings=dict(sea=rounded(tuned(), 3), ratio=float(settings.loc["11", "ratio"]), noise=float(settings.loc["01", "noise_current"]), mixed=rounded(settings.loc["11", ["own", "own_wide"]], 3), alone=rounded(settings.loc["00", ["own", "own_wide"]], 3),
             stray=rounded(settings.loc["01", ["stray", "stray_wide"]], 3), current=rounded(settings.loc["00", ["stray", "stray_wide"]], 3)),
         ratio=dict(ratio=rounded(ratio["ratio"], 2), score=rounded(ratio["score"], 2), own=rounded(ratio["own"], 3), error=rounded(ratio["error"], 3)),
@@ -96,26 +81,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    normals = re.search(r"^function normals.*$", intro, re.M)[0]
-    top = "// The figures of the 'gp_many*.md' pages: written by geobench's reports/gp-many-functions/draw.py.\n"
-    mine = (HERE / "many.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, normals, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "many.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_many*.md", [HERE / "many.js"], {INTRO / "start.js": ("normals",)}), figure_data())
+    print(write_figures(HERE / "html", "many", module, FIGURES, INTRO / "start.css"))

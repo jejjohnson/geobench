@@ -18,9 +18,14 @@ import numpy as np
 from jax.scipy.linalg import cho_solve
 from model import FIRST_GUESS, HERE, WAYS, choose, inducing, kernel, read, solve
 
+from geobench.tutorials.settings import read_settings
 
-SIZES = (1000, 2000, 4000, 8000, 16000, 27505, 55000, 100000)
-LARGEST_TABLE = 8000  # one score with slopes keeps several tables of 0.5 GB
+
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]
+LARGEST_TABLE = CONFIG["largest_table"]  # one score with slopes keeps several tables of 0.5 GB
 
 
 @jax.jit
@@ -40,7 +45,7 @@ if __name__ == "__main__":
     days = [read(number) for number in (22, 21, 20, 19)]
     whole = days[0]
     x_all, y_all = np.concatenate([day.x for day in days]), np.concatenate([day.y for day in days])
-    shuffle = np.random.default_rng(1).permutation(len(y_all))
+    shuffle = np.random.default_rng(CONFIG["seed"]).permutation(len(y_all))
     s, rows = FIRST_GUESS, []
     slopes, exact_slopes = jax.jit(jax.value_and_grad(lambda s, *rest: solve(s, *rest)[0])), jax.jit(jax.value_and_grad(exact))
     for N in SIZES:

@@ -12,6 +12,10 @@ from figures import REPORTS, chance, co2_figure, density, either_way, fit, heat,
 from geobench.figures.interactive import read_figure
 from scipy.linalg import cho_solve, solve_triangular
 from scipy.special import expit, gamma
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 PAGE = "spectral"
@@ -23,10 +27,10 @@ XY = TRACKS[["x_1000km", "y_1000km"]].to_numpy()
 LEVEL, RAIN = TRACKS["sla_cm"].to_numpy(), TRACKS["rain"].to_numpy(float)
 MU, SD = np.nanmean(LEVEL), np.nanstd(LEVEL)  # the fits are of standardised sea level
 WINDOW = np.abs(XY[:, 0]) <= 2
-WHOLE = dict(sizes=(36, 22), half_widths=(10.2, 3.2))
-NARROW = dict(half_widths=(3.0, 3.2))  # the window's box
+WHOLE = CONFIG["whole"]
+NARROW = CONFIG["narrow"]  # the window's box
 
-EAST, NORTH = np.arange(-8.5, 8.7, 0.05), np.arange(-2.2, 2.2001, 0.05)
+EAST, NORTH = np.arange(*CONFIG["east"]), np.arange(*CONFIG["north"])
 MESH = np.meshgrid(EAST, NORTH)
 PLACES = np.stack([m.ravel() for m in MESH], 1)
 
@@ -230,7 +234,7 @@ def laplace_score(phi, y):
     return (y * f - np.logaddexp(0, f)).sum() - 0.5 * w @ w - 0.5 * np.linalg.slogdet(hessian)[1]
 
 
-RAIN_SETTINGS = (9.0, 1.4, 2.4, 1.05)  # plain round settings, not a fit
+RAIN_SETTINGS = CONFIG["rain_settings"]  # plain round settings, not a fit
 
 
 def scores_by_size():

@@ -10,10 +10,15 @@ import pandas as pd
 from model import HERE, Stopped, covariance, days, kernel, readings, scaled, settings
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
 
-STEPS, READ, MORE, EVERY = 40, 300, 10, 2
-FEW = 20  # every so many readings, what fits into a fifth of a second
-Z = 1.959964  # half the width of a 95 % bar, in standard deviations
+
+CONFIG = read_settings(__file__)
+
+
+STEPS, READ, MORE, EVERY = CONFIG["steps"], CONFIG["read"], CONFIG["more"], CONFIG["every"]
+FEW = CONFIG["few"]  # every so many readings, what fits into a fifth of a second
+Z = CONFIG["z"]  # half the width of a 95 % bar, in standard deviations
 
 
 def without_each(theta, a, height, satellite):

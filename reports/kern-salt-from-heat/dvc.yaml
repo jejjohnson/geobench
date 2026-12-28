@@ -3,17 +3,26 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../kern-ligurian-sea/data/station.npz
       - fit.py
       - output.py
       - ../kern-ligurian-sea/model.py
+    params:
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - model
+      - ../../configs/reports/kern-salt-from-heat.yaml:
+          - fit
+          - output
     outs:
       - fits/output.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -29,5 +38,10 @@ stages:
       - output.py
       - ../kern-ligurian-sea/model.py
       - ../kern-gulf-stream/module.py
+    params:
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - model
+      - ../../configs/reports/kern-salt-from-heat.yaml:
+          - output
     outs:
       - html

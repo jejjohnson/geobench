@@ -3,7 +3,9 @@
 import json
 
 import numpy as np
-from waves import HERE, difference, evidence, guess, hidden, likeness, line, pairs, readings, rms
+from waves import HERE, difference, evidence, guess, hidden, likeness, line, pairs, readings
+
+from geobench.tutorials.runs import rms
 
 
 if __name__ == "__main__":

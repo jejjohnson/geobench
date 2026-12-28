@@ -12,13 +12,18 @@ import json
 import jax
 import jax.numpy as jnp
 import numpy as np
-from model import BIRDS, HERE, KINDS, NODES, SEED, WEIGHTS, birds, climb, exact, fresh, named, prior, smooth, spread, top, walk
-from work import share
+from model import BIRDS, HERE, KINDS, NODES, SEED, WEIGHTS, birds, climb, exact, named, prior, smooth, spread, top, walk
+
+from geobench.tutorials.runs import effective_draws, run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-LEAST, WITH = 100, 40
-MOST = 200  # steps of a fixed length
-AREA = 1.4  # km² of a typical transect
+CONFIG = read_settings(__file__)
+
+
+LEAST, WITH = CONFIG["least"], CONFIG["with"]
+MOST = CONFIG["most"]  # steps of a fixed length
+AREA = CONFIG["area"]  # km² of a typical transect
 
 
 def all_surveys():
@@ -58,11 +63,11 @@ def one(cruise, kind):
         off = np.asarray(middle) - m
         chance = abs(none(middle, s, alpha) - empty)
         out[name] = dict(mean=float(off.mean()), worst=float(abs(off).max()), sd=float((s / sd).mean()), chance=float(chance.mean()), chance_worst=float(chance.max()))
-    return dict(cruise=cruise, kind=kind, n=len(data.y), seen=int((data.y > 0).sum()), evidence=value, **named(p), p=np.asarray(p).tolist(), steps=steps, fresh=min(fresh(draws[:, k]) for k in range(0, len(m), 25)), against=out)
+    return dict(cruise=cruise, kind=kind, n=len(data.y), seen=int((data.y > 0).sum()), evidence=value, **named(p), p=np.asarray(p).tolist(), steps=steps, fresh=min(effective_draws(draws[:, k]) for k in range(0, len(m), 25)), against=out)
 
 
 if __name__ == "__main__":
-    rows = share(one, all_surveys())
+    rows = run_jobs(one, all_surveys(), tasks_per_process=8)
     (HERE / "fits/surveys.json").write_text(json.dumps(rows, indent=1))
     fine = [r for r in rows if r["fresh"] > 100]
     print(len(rows), "surveys;", len(fine), "with more than 100 independent draws")

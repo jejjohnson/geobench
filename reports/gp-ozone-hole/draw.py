@@ -8,19 +8,23 @@ introduction's (`../gp-four-forms/start.js` and `start.css`), and a few more com
 and `../gp-two-coasts/graph.js`.
 """
 
-import base64
 import json
-import re
 
 import numpy as np
 from model import HERE
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
 BORROWED = {INTRO / "start.js": ("cholesky",), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
-PAIRS = (0, 3, 7, 12)  # the pairs of orbits that the figure shows
-AREAS = (19.7, 20.6, 90)  # million km², and the number of bars
+PAIRS = CONFIG["pairs"]  # the pairs of orbits that the figure shows
+AREAS = CONFIG["areas"]  # million km², and the number of bars
 FIGURES = {
     "data": "The ozone hole on 1 October 2024",
     "waves": "Rings and waves as a prior",
@@ -33,10 +37,6 @@ FIGURES = {
     "result": "The whole day, and the size of the hole",
     "hidden": "14 hidden orbits",
 }
-
-
-def pack(values, kind):
-    return base64.b64encode(np.asarray(values, kind).tobytes()).decode()
 
 
 def colours(field):
@@ -99,30 +99,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of three other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(
-        re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names
-    )
-    top = "// The figures of 'gp_lowrank.md': written by geobench's reports/gp-ozone-hole/draw.py.\n"
-    mine = (HERE / "ozone.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "lowrank.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(
-            title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]])
-        )
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_lowrank.md", [HERE / "ozone.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "lowrank", module, FIGURES, INTRO / "start.css"))

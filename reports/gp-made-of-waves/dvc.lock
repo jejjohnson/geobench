@@ -3,18 +3,53 @@ stages:
   fit@hours:
     cmd: python fit.py hours
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/hours.json
       hash: md5
@@ -23,22 +58,88 @@ stages:
   compare:
     cmd: python compare.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: compare.py
       hash: md5
-      md5: f8fdde6e05a36ef07463e263bc7a78a8
-      size: 4968
+      md5: 81f5ddcafa3181006962f74e2104ae9a
+      size: 5111
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        compare:
+          nu:
+            rbf:
+            m52: 2.5
+            m12: 0.5
+          hour: 54
+          half_day:
+          - 84
+          - 96
+          in_2d:
+          - 3
+          - 4
+          - 6
+          - 8
+          - 11
+          - 16
+          - 22
+          - 32
+          in_3d:
+          - - 5
+            - 5
+            - 8
+          - - 8
+            - 8
+            - 14
+          - fixed_small
+          - - 14
+            - 14
+            - 26
+          - fixed_large
+          seed: 0
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/compare.json
       hash: md5
@@ -47,18 +148,53 @@ stages:
   fit@fixed_small:
     cmd: python fit.py fixed_small
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/fixed_small.json
       hash: md5
@@ -67,18 +203,53 @@ stages:
   fit@fixed_large:
     cmd: python fit.py fixed_large
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/fixed_large.json
       hash: md5
@@ -87,18 +258,53 @@ stages:
   fit@random:
     cmd: python fit.py random
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/random.json
       hash: md5
@@ -107,18 +313,53 @@ stages:
   fit@exact:
     cmd: python fit.py exact
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/exact.json
       hash: md5
@@ -127,26 +368,74 @@ stages:
   week:
     cmd: python week.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: fits/fixed_large.json
       hash: md5
       md5: 1150abe15b86936b683665db0fed1eae
       size: 249
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
     - path: week.py
       hash: md5
-      md5: 3cd5d362848b170bb785cc75bfa7d3e6
-      size: 1329
+      md5: 1969d51f8bf9875a5a4dcd3230619b13
+      size: 1419
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
+        week:
+          lat:
+          - 59.5
+          - 22
+          - -1.0
+          lon:
+          - -179.25
+          - -120
+          - 1.5
+          hour:
+          - 0
+          - 192
+          - 4.0
     outs:
     - path: fits/week.npz
       hash: md5
@@ -155,14 +444,22 @@ stages:
   hide:
     cmd: python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: fits/exact.json
       hash: md5
       md5: dbd0055ddef0e28d02ce5d33c695a781
@@ -185,12 +482,41 @@ stages:
       size: 233
     - path: hide.py
       hash: md5
-      md5: 81d7b925a48d95a8b84e6e6ca453a323
-      size: 4457
+      md5: 4e4ee2da318146c27d464e0ba609cc38
+      size: 4618
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        hide:
+          folds: 10
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -203,10 +529,18 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -229,8 +563,8 @@ stages:
       size: 133136
     - path: draw.py
       hash: md5
-      md5: e86508ff52f4fa43cb9a6c77dd54b72d
-      size: 5826
+      md5: 798f19dc7a04e305fced537d2b964631
+      size: 4339
     - path: fits/compare.json
       hash: md5
       md5: 44c933a3e4757e8620cda53c5ff48101
@@ -245,12 +579,26 @@ stages:
       size: 487853
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
     - path: waves.js
       hash: md5
       md5: f215587c3d0c655dab9989b487408339
       size: 25981
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        draw:
+          hour: 54
+          every: 4
+          shown: 8
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: html
       hash: md5
@@ -260,26 +608,63 @@ stages:
   offsets:
     cmd: python offsets.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/pressure.npz
       hash: md5
       md5: 73cd77fa230d3f39e424947e1a7425ad
       size: 133136
     - path: fit.py
       hash: md5
-      md5: 09574b30395dedead983a7a8aca561cf
-      size: 3056
+      md5: 587ca341d40f8fb80801ab1914ea8331
+      size: 3230
     - path: hide.py
       hash: md5
-      md5: 81d7b925a48d95a8b84e6e6ca453a323
-      size: 4457
+      md5: 4e4ee2da318146c27d464e0ba609cc38
+      size: 4618
     - path: model.py
       hash: md5
-      md5: cecf2b268aad3816480a3413144f6bee
-      size: 10746
+      md5: 78d17a1f002d5489cf1abc936179a8ce
+      size: 10540
     - path: offsets.py
       hash: md5
       md5: 07907d80fd985f002c56f42f5fdffde2
       size: 3009
+    params:
+      ../../configs/reports/gp-made-of-waves.yaml:
+        fit:
+          half_width: 4.1
+          half_width_hours:
+          - 1.2
+          - 95.5
+          modes:
+            fixed_small:
+            - 11
+            - 11
+            - 20
+            fixed_large:
+            - 16
+            - 16
+            - 34
+          features: 2420
+          seed: 0
+          thin: 4
+        hide:
+          folds: 10
+        model:
+          guess:
+            size: 12.0
+            reach: 1100.0
+            memory: 15.0
+            noise: 1.0
+          centre: 95.5
+          block: 4096
     outs:
     - path: fits/offsets.json
       hash: md5

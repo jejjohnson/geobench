@@ -4,15 +4,22 @@ import json
 import time
 
 import numpy as np
-from ridge import HERE, bell, both, drawn, guess, left_days, line, on_itself, pixels, rbf, rms, scaled, some
+from ridge import HERE, bell, both, drawn, guess, left_days, line, on_itself, pixels, some
+
+from geobench.tutorials.kernels import rbf, standardise
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-LENGTHS = tuple(2.0**k for k in range(-2, 6))
-RIDGES = tuple(10.0**k for k in range(-6, 4))
-SHOWN = 1000  # pixels for the map of the dials
-SIZES = 50, 100, 200, 500, 1000, 2000
-DRAWS = 5
-FAR = 50  # degrees: learn below, guess above
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = tuple(2.0**k for k in range(*CONFIG["log2_lengths"]))
+RIDGES = tuple(10.0**k for k in range(*CONFIG["log10_ridges"]))
+SHOWN = CONFIG["shown"]  # pixels for the map of the dials
+SIZES = CONFIG["sizes"]
+DRAWS = CONFIG["draws"]
+FAR = CONFIG["far"]  # degrees: learn below, guess above
 
 
 if __name__ == "__main__":
@@ -20,7 +27,7 @@ if __name__ == "__main__":
     d = pixels()
     small = some(d, SHOWN)
     y = small["y"]
-    Z = scaled(small["X"], small["X"])[0]
+    Z = standardise(small["X"], small["X"])[0]
     said = dict(N=len(d["y"]), shown=SHOWN, lengths=LENGTHS, ridges=RIDGES, seen=[], one_out=[], free=[], days=[], values=[])
     for length in LENGTHS:
         table, values = on_itself(rbf(Z, Z, length), y, RIDGES)

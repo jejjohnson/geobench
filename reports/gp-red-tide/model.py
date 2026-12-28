@@ -15,20 +15,25 @@ import scipy.optimize as so
 from jax.scipy.linalg import cho_solve, solve_triangular
 from jax.scipy.special import gammaln, log_ndtr, ndtr
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
-SEED = 0
-LITRES = 0.003  # what the laboratory puts under the microscope
+SEED = CONFIG["seed"]
+LITRES = CONFIG["litres"]  # what the laboratory puts under the microscope
 LIMIT = np.log(1 / LITRES)  # one cell in 3 mL
 BOUNDS = np.log([1 / LITRES, 1e4, 1e5, 1e6])  # between the five categories of the archive
-FISH = np.log(1e5)  # cells per litre from which fish probably die
-TURN = np.radians(28.0)  # the coast runs from the south-east to the north-west
+FISH = np.log(CONFIG["fish"])  # cells per litre from which fish probably die
+TURN = np.radians(CONFIG["turn"])  # the coast runs from the south-east to the north-west
 DEGREE = 111.2  # km
 # On the diagonal of the prior. It must not grow with the size of the field: Poisson then takes a huge size, to get the
 # scatter between bottles that it lacks, and Laplace is no longer accurate.
-JITTER = 1e-4
+JITTER = CONFIG["jitter"]
 
 
 class Bottles(NamedTuple):
@@ -110,11 +115,11 @@ def student(y, f, extra, nu=4.0):
 
 
 LIKELIHOODS = dict(poisson=poisson, negbin=negbin, seen=seen, fish=seen, censored=censored, plus_one=gaussian, ordered=ordered)
-START = np.array([8.0, np.log(4.0), np.log(40.0), np.log(15.0), np.log(10.0), 0.0])
+START = np.array([v if i in (0, 5) else np.log(v) for i, v in enumerate(CONFIG["start"])])
 GUESS = {name: START.copy() for name in LIKELIHOODS}
-GUESS["negbin"][5] = np.log(0.4)
+GUESS["negbin"][5] = np.log(CONFIG["start_negbin"])
 GUESS["seen"][0] = GUESS["fish"][0] = 0.0
-FIXED = dict(poisson=(5,), seen=(5,), fish=(5,))  # settings that the likelihood doesn't have
+FIXED = CONFIG["fixed"]  # settings that the likelihood doesn't have
 
 
 def as_read(name, b):

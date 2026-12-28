@@ -8,9 +8,14 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 URL = "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/{year}/CRND0103-{year}-OK_Stillwater_2_W.txt"
-YEARS = range(2013, 2020)
+YEARS = range(*CONFIG["years"])
 
 if __name__ == "__main__":
     rows = []

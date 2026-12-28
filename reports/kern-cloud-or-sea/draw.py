@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from sky import HERE, pixels
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -24,13 +29,13 @@ FIGURES = {
     "mixup": "What is taken for what",
     "sure": "The lead of the winner",
 }
-FEW, PER_DAY = 150, 250
+FEW, PER_DAY = CONFIG["few"], CONFIG["per_day"]
 
 
 if __name__ == "__main__":
     said = json.loads((HERE / "fits/sky.json").read_text())
     d = pixels()
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(CONFIG["seed"])
     few = np.sort(rng.permutation(len(d["y"]))[:FEW])
     with np.load(HERE / "fits/guesses.npz") as g:
         known = np.flatnonzero(g["known"])

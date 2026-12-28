@@ -9,12 +9,50 @@ stages:
       size: 457722
     - path: fit.py
       hash: md5
-      md5: fbda5218368d1f32e77232bf1f372cfb
-      size: 2806
+      md5: 33f415c032c584989c65d8a6aa9d5a85
+      size: 2846
     - path: model.py
       hash: md5
-      md5: b7ccc548e4702f1bf439d465a8b530a7
-      size: 10205
+      md5: aee4d4ed9eea27eb643b593aa78e9611
+      size: 10326
+    params:
+      ../../configs/reports/gp-space-time.yaml:
+        fit:
+          memories:
+          - 0.5
+          - 1
+          - 1.5
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 10
+          - 13
+          - 18
+          - 25
+          - 40
+          - 70
+          - 130
+          - 400
+        model:
+          west: 8.0
+          south: -44.0
+          middle: -40.0
+          h: 50.0
+          nx: 28
+          ny: 25
+          margin: 150.0
+          step: 3.0
+          nt: 21
+          start:
+            range: 300.0
+            size: 25.0
+            memory: 20.0
+            offset: 2.0
+            noise: 3.0
     outs:
     - path: fits/cost.json
       hash: md5
@@ -45,12 +83,37 @@ stages:
       size: 457722
     - path: model.py
       hash: md5
-      md5: b7ccc548e4702f1bf439d465a8b530a7
-      size: 10205
+      md5: aee4d4ed9eea27eb643b593aa78e9611
+      size: 10326
     - path: trials.py
       hash: md5
-      md5: ac4ac805aec94abfc56fe9773dcc8328
-      size: 3837
+      md5: 396c1ff4c4187c0189589fd3611ce2da
+      size: 3876
+    params:
+      ../../configs/reports/gp-space-time.yaml:
+        model:
+          west: 8.0
+          south: -44.0
+          middle: -40.0
+          h: 50.0
+          nx: 28
+          ny: 25
+          margin: 150.0
+          step: 3.0
+          nt: 21
+          start:
+            range: 300.0
+            size: 25.0
+            memory: 20.0
+            offset: 2.0
+            noise: 3.0
+        trials:
+          models:
+            space_time:
+            no_offsets:
+            three_days: 3.0
+            ten_days: 10.0
+          days: 60.0
     outs:
     - path: fits/hidden.csv
       hash: md5
@@ -69,16 +132,45 @@ stages:
       size: 457722
     - path: drift.py
       hash: md5
-      md5: 98977b27846c481f2502acab650a980e
-      size: 1432
+      md5: 73af88c54136060b454cb694e03ea2aa
+      size: 1527
     - path: fits/settings.json
       hash: md5
       md5: 2fca2ec1c709f52ca3c4ac66c49f9fcf
       size: 377
     - path: model.py
       hash: md5
-      md5: b7ccc548e4702f1bf439d465a8b530a7
-      size: 10205
+      md5: aee4d4ed9eea27eb643b593aa78e9611
+      size: 10326
+    params:
+      ../../configs/reports/gp-space-time.yaml:
+        drift:
+          west:
+          - 0.0
+          - 2.0
+          - 4.0
+          - 6.0
+          north:
+          - 0.0
+          - 1.5
+          - 3.0
+          days: 60
+        model:
+          west: 8.0
+          south: -44.0
+          middle: -40.0
+          h: 50.0
+          nx: 28
+          ny: 25
+          margin: 150.0
+          step: 3.0
+          nt: 21
+          start:
+            range: 300.0
+            size: 25.0
+            memory: 20.0
+            offset: 2.0
+            noise: 3.0
     outs:
     - path: fits/drift.csv
       hash: md5
@@ -87,10 +179,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -105,8 +197,8 @@ stages:
       size: 457722
     - path: draw.py
       hash: md5
-      md5: aeba06fa04a3b88dc53004a85dba8a6b
-      size: 4997
+      md5: ac003de8a8b1d0d6c19289c3fa31d1d7
+      size: 3504
     - path: fits/hidden_passes.csv
       hash: md5
       md5: 32bb37c094b5a6d995cf436e02c4743b
@@ -125,12 +217,32 @@ stages:
       size: 377
     - path: model.py
       hash: md5
-      md5: b7ccc548e4702f1bf439d465a8b530a7
-      size: 10205
+      md5: aee4d4ed9eea27eb643b593aa78e9611
+      size: 10326
     - path: spacetime.js
       hash: md5
       md5: 06658e8be8d67b53b573000a51268a98
       size: 14995
+    params:
+      ../../configs/reports/gp-space-time.yaml:
+        draw:
+          complete: 25
+        model:
+          west: 8.0
+          south: -44.0
+          middle: -40.0
+          h: 50.0
+          nx: 28
+          ny: 25
+          margin: 150.0
+          step: 3.0
+          nt: 21
+          start:
+            range: 300.0
+            size: 25.0
+            memory: 20.0
+            offset: 2.0
+            noise: 3.0
     outs:
     - path: html
       hash: md5
@@ -154,8 +266,26 @@ stages:
       size: 377
     - path: model.py
       hash: md5
-      md5: b7ccc548e4702f1bf439d465a8b530a7
-      size: 10205
+      md5: aee4d4ed9eea27eb643b593aa78e9611
+      size: 10326
+    params:
+      ../../configs/reports/gp-space-time.yaml:
+        model:
+          west: 8.0
+          south: -44.0
+          middle: -40.0
+          h: 50.0
+          nx: 28
+          ny: 25
+          margin: 150.0
+          step: 3.0
+          nt: 21
+          start:
+            range: 300.0
+            size: 25.0
+            memory: 20.0
+            offset: 2.0
+            noise: 3.0
     outs:
     - path: fits/entries.csv
       hash: md5

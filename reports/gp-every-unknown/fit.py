@@ -8,6 +8,7 @@ About twenty minutes on four cores: sixteen models with 270 readings, sampled si
 import itertools
 import os
 from concurrent.futures import ProcessPoolExecutor
+from geobench.tutorials.settings import read_settings
 
 
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -19,11 +20,14 @@ from scipy.optimize import minimize  # noqa: E402
 from model import DRIFT, HERE, NODES, Everything, apart, around, load, north_of, project, readings, sample, where_was_it  # noqa: E402
 
 
-STEP = 40.0  # km between two cells of the map
-REACH = 300.0  # km: no map farther than this from every profile
-DEEP = -300.0  # m: the water has to be there
-SWEEPS, KEEP, SEED = 1200, 90, 0  # the first quarter of the sweeps is thrown away
-SPANS = (80, 160, 240)  # days hidden, to learn how a float drifts
+CONFIG = read_settings(__file__)
+
+
+STEP = CONFIG["step"]  # km between two cells of the map
+REACH = CONFIG["reach"]  # km: no map farther than this from every profile
+DEEP = CONFIG["deep"]  # m: the water has to be there
+SWEEPS, KEEP, SEED = CONFIG["sweeps"], CONFIG["keep"], CONFIG["seed"]  # the first quarter of the sweeps is thrown away
+SPANS = CONFIG["spans"]  # days hidden, to learn how a float drifts
 
 
 def cells(places):
@@ -82,7 +86,7 @@ def best_settings(table, mean, factor, trend):
     def lost(logs):
         return -Everything(table, mean, factor, np.exp(logs), trend, False, False, False)(np.zeros(3 + len(NODES) + 2 * len(table)))
 
-    run = minimize(lost, np.log([0.7, 200, 0.03]), method="Nelder-Mead", options=dict(xatol=1e-4, fatol=1e-5, maxiter=400))
+    run = minimize(lost, np.log(CONFIG["start"]), method="Nelder-Mead", options=dict(xatol=1e-4, fatol=1e-5, maxiter=400))
     return np.exp(run.x), -run.fun
 
 

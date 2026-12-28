@@ -10,15 +10,21 @@ import jax.numpy as jnp
 import numpy as np
 from jax.scipy.linalg import cho_solve
 from jax.scipy.stats import norm
-from model import HERE, SEED, cavity, climb, exact, flat, fresh, full, kernel, likelihood, moments, named, prior, regression, reports, sweep, top, true_evidence, yes_no
+from model import HERE, SEED, cavity, climb, exact, flat, full, kernel, likelihood, moments, named, prior, regression, reports, sweep, top, true_evidence, yes_no
+
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
 
 
-HOUR = 66.0  # 7 June, 18 UTC
-LINE = np.log(3.0)
-NEAR = 100.0  # km from a station
-CHAINS = 4
+CONFIG = read_settings(__file__)
+
+
+HOUR = CONFIG["hour"]  # 7 June, 18 UTC
+LINE = np.log(CONFIG["line"])
+NEAR = CONFIG["near"]  # km from a station
+CHAINS = CONFIG["chains"]
 TILE = 0.2  # degrees
-RATES = 1.0, 0.7, 0.5, 0.2
+RATES = CONFIG["rates"]
 
 
 def laplace_type(L, p, data, m, nat, lam):
@@ -67,7 +73,7 @@ def study(name, data, p, key):
     mc, vc = cavity(m, jnp.diag(S), nat, lam)
     ways = dict(laplace=(f, C), ep=(m, S))
     judge, judge_error = true_evidence(jax.random.fold_in(key, 1), p, data)
-    out = dict(p=np.asarray(p).tolist(), **named(p), rounds=int(rounds), steps=int(steps), rhat=float(np.sqrt(1 + chains.mean(1).var(0, ddof=1) / chains.var(1).mean(0)).max()), fresh=float(sum(min(fresh(c[:, j]) for j in range(0, n, 25)) for c in chains)))
+    out = dict(p=np.asarray(p).tolist(), **named(p), rounds=int(rounds), steps=int(steps), rhat=float(np.sqrt(1 + chains.mean(1).var(0, ddof=1) / chains.var(1).mean(0)).max()), fresh=float(sum(min(effective_draws(c[:, j]) for j in range(0, n, 25)) for c in chains)))
     out["evidence"] = dict(ep=float(value), laplace=float(summit), laplace_type=laplace_type(L, p, data, m, nat, lam), exact=float(judge), error=judge_error)
     out["path"] = walk(L, p, data, m)
     arrays = dict(exact=mean, exact_sd=sd, skew=((draws - mean) ** 3).mean(0) / sd**3, exact_low=(draws < LINE).mean(0), precision=lam, information=nat, cavity=mc, cavity_sd=jnp.sqrt(vc), bend=bend)

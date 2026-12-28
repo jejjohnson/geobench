@@ -15,12 +15,19 @@ import pandas as pd
 from scipy.linalg import cho_solve, cholesky, solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.globe import local_map
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-LON0, LAT0, DEGREE = 147.0, 36.0, np.pi * 6371.0 / 180  # the middle of the box; km in a degree
-NOON = 5.5  # the day of the map: noon of 10 February
-LEVEL_CM, LEVEL_C = 100.0, 10.0  # how well we know the two averages beforehand
-ALIKE_KM = 150.0  # buoys that come closer than this travel together
+LON0, LAT0, DEGREE = CONFIG["lon0"], CONFIG["lat0"], np.pi * 6371.0 / 180  # the middle of the box; km in a degree
+NOON = CONFIG["noon"]  # the day of the map: noon of 10 February
+LEVEL_CM, LEVEL_C = CONFIG["level_cm"], CONFIG["level_c"]  # how well we know the two averages beforehand
+ALIKE_KM = CONFIG["alike_km"]  # buoys that come closer than this travel together
 
 # The settings of the buoys' part, and how far (in factors of e) we expect them from these values:
 #   ratio (°C per cm), and the size (°C), width (km) and memory (days) of the temperature's own map
@@ -28,12 +35,12 @@ ALIKE_KM = 150.0  # buoys that come closer than this travel together
 #   the noise of a current (m/s) and of a temperature (°C)
 #   the size (°C) and width (cm) of the curve from height to temperature
 NAMES = ("ratio", "own", "own_wide", "own_days", "stray", "stray_wide", "stray_days", "noise_current", "noise_warmth", "curve", "curve_wide")
-START = np.log([0.08, 1.5, 150, 10, 0.1, 100, 8, 0.05, 0.1, 5, 60])
-SPREAD = np.array([1, 1, 0.7, 0.7, 1, 0.7, 0.7, 1, 1, 0.7, 0.7])
+START = np.log(CONFIG["start"])
+SPREAD = np.array(CONFIG["spread"])
 
 
 def to_km(lon, lat):
-    return np.stack([(lon - LON0) * DEGREE * np.cos(np.radians(LAT0)), (lat - LAT0) * DEGREE], -1)
+    return local_map(lat, lon, (LAT0, LON0), DEGREE)
 
 
 def speed_of_slope(lat):
@@ -74,11 +81,6 @@ def stack(*parts):
 
 def apart(a, b):
     return np.sqrt(((a[:, None] - b[None]) ** 2).sum(-1))
-
-
-def matern52(r, wide):
-    s = np.sqrt(5) * r / wide
-    return (1 + s + s * s / 3) * np.exp(-s)
 
 
 def memory(a, b, days):
@@ -142,8 +144,8 @@ def own_maps(kind_a, kind_b, r, a_day, b_day, t):
     same = kind_a[:, None] == kind_b[None]
     warm = same & (kind_a == "warmth")[:, None]
     flow = same & ~warm & (kind_a != "height")[:, None]
-    K = warm * (LEVEL_C**2 + t["own"] ** 2 * matern52(r, t["own_wide"]) * memory(a_day, b_day, t["own_days"]))
-    return K + flow * t["stray"] ** 2 * matern52(r, t["stray_wide"]) * memory(a_day, b_day, t["stray_days"])
+    K = warm * (LEVEL_C**2 + t["own"] ** 2 * matern(r, t["own_wide"], 2.5) * memory(a_day, b_day, t["own_days"]))
+    return K + flow * t["stray"] ** 2 * matern(r, t["stray_wide"], 2.5) * memory(a_day, b_day, t["stray_days"])
 
 
 class Buoys:

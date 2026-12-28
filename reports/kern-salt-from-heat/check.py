@@ -1,7 +1,9 @@
 """The kernel for two outputs against what it should be. `python check.py`"""
 
 import numpy as np
-from output import KERNELS, MODELS, ZERO, kernel, stack
+from output import MODELS, ZERO, kernel, stack
+
+from geobench.tutorials.kernels import KERNELS
 
 
 if __name__ == "__main__":

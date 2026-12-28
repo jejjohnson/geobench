@@ -9,11 +9,16 @@ The buoy at 15° N, 38° W is one of PIRATA's (PMEL, daily means at 1 m). The sa
 import pandas as pd
 from model import HERE
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 ERDDAP = "https://coastwatch.pfeg.noaa.gov/erddap"
 BUOY = "/tabledap/pmelTaoDySst.csvp?time,T_25&station=%2215n38w%22&time%3C2024-01-01"
 NIGHT = "/griddap/nceiPH53sstn1day.csvp"
-YEARS = range(1998, 2024)  # the buoy starts in 1998, the satellite's record ends in 2023
+YEARS = range(*CONFIG["years"])  # the buoy starts in 1998, the satellite's record ends in 2023
 
 
 def satellite(year):

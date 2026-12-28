@@ -10,13 +10,17 @@ import numpy as np
 import pandas as pd
 
 import model
+from geobench.tutorials.settings import read_settings
 
 
-SIZES = (2.0, 5.0, 10.0)  # cm
-TRIALS = 20  # for each gauge and size
-YEAR, EDGE, WEEK = 365, 30, 7  # days: the record of a trial, how far a jump stays from its ends, and a hit
-APART = 60  # days between two finds of the same gauge in the real record
-EXAMPLE = dict(gauge="North Spit", first="2021-07-01", day=180, size=5.0)
+CONFIG = read_settings(__file__)
+
+
+SIZES = CONFIG["sizes"]  # cm
+TRIALS = CONFIG["trials"]  # for each gauge and size
+YEAR, EDGE, WEEK = 365, CONFIG["edge"], 7  # days: the record of a trial, how far a jump stays from its ends, and a hit
+APART = CONFIG["apart"]  # days between two finds of the same gauge in the real record
+EXAMPLE = CONFIG["example"]
 
 
 def gains(way, y, settings):

@@ -3,45 +3,62 @@
 # `cost` measures seconds on one core, so run it on a quiet machine.
 stages:
   summers:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python summers.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python summers.py
     deps:
       - data/papa.npz
       - model.py
       - needs.txt
       - summers.py
+    params:
+      - ../../configs/reports/gp-ocean-warming.yaml:
+          - model
+          - summers
     outs:
       - fits/summers.json
   settings:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python settings.py
     deps:
       - data/papa.npz
       - fits/summers.json
       - model.py
       - needs.txt
       - settings.py
+    params:
+      - ../../configs/reports/gp-ocean-warming.yaml:
+          - model
+          - settings
     outs:
       - fits/settings.json
   hide:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python hide.py
     deps:
       - data/papa.npz
       - hide.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-warming.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.json
   cost:
-    cmd: env XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - cost.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-warming.yaml:
+          - cost
+          - model
     outs:
       - fits/cost.json
   draw:
-    cmd: env OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -56,5 +73,9 @@ stages:
       - mean.js
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-warming.yaml:
+          - draw
+          - model
     outs:
       - html

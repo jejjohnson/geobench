@@ -15,12 +15,17 @@ import model
 import numpy as np
 from scipy.linalg import cho_solve, cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-PATCH = (245, 262, -5, 20)  # ° E and ° N
-COUNTS = [1, 2, 5, 10, 20, 30, 50, 80]
-RIDGE = [1, 2, 4, 8]
-FIELD, PAIRS = [5, 10, 20, 30], [5, 10, 30, 80]
-LATS, DEPTHS, WEST_110 = np.linspace(-5, 20, 51), np.linspace(0, 1500, 51), 250.0
+
+CONFIG = read_settings(__file__)
+
+
+PATCH = CONFIG["patch"]  # ° E and ° N
+COUNTS = list(CONFIG["counts"])
+RIDGE = list(CONFIG["ridge"])
+FIELD, PAIRS = list(CONFIG["field"]), list(CONFIG["pairs"])
+LATS, DEPTHS, WEST_110 = np.linspace(*CONFIG["lats"]), np.linspace(*CONFIG["depths"]), CONFIG["west_110"]
 
 
 def patch():
@@ -41,7 +46,7 @@ def in_km(a, b):
 def orders(theta, bottles):
     return {
         "spread": model.spread_out(theta, bottles.x),
-        "random": np.random.default_rng(0).permutation(len(bottles.lon)),
+        "random": np.random.default_rng(CONFIG["seed"]).permutation(len(bottles.lon)),
         "file": np.arange(len(bottles.lon)),
         "depth": np.lexsort((bottles.lat, bottles.depth)),
     }
@@ -100,7 +105,7 @@ if __name__ == "__main__":
         print("field", count, out["field"][count], flush=True)
 
     # the covariance that we got, for random pairs of bottles
-    i, j = np.random.default_rng(0).integers(0, n, (2, 1500))
+    i, j = np.random.default_rng(CONFIG["seed_main"]).integers(0, n, (2, 1500))
     scaled = x / np.asarray(model.reach(theta))
     out["pair_r"] = np.linalg.norm(scaled[order[i]] - scaled[order[j]], axis=1).round(3).tolist()
     out["pair_k"] = (K[order[i], order[j]] / theta["size"] ** 2).round(4).tolist()

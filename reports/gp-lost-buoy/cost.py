@@ -10,10 +10,15 @@ import numpy as np
 from model import HERE, by_factor, data, factor, height, matern, readings, squares, waves
 from scipy.linalg import solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, F, RANK, SEED = 100, 1024, 400, 3
-TOLERANCES = (1e-1, 1e-2, 1e-3)  # of the residual, against the right side
-BLOCK = 256
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, F, RANK, SEED = CONFIG["draws"], CONFIG["f"], CONFIG["rank"], CONFIG["seed"]
+TOLERANCES = CONFIG["tolerances"]  # of the residual, against the right side
+BLOCK = CONFIG["block"]
 
 
 def times(X, V, theta):
@@ -92,7 +97,7 @@ if __name__ == "__main__":
     with get_context("spawn").Pool(1) as pool:
         more, found = pool.apply(solver, (X, B, theta, data(readings(in_a_row=1))[0]))
     out.update(more)
-    P = np.random.default_rng(0).uniform([-650, -600, 0], [650, 600, 20], size=(500, 3))
+    P = np.random.default_rng(CONFIG["seed_main"]).uniform([-650, -600, 0], [650, 600, 20], size=(500, 3))
     K = matern(squares(P, X, theta), theta["size"])
     out["gradients"] = [dict(about, error_cm=float(np.abs(K @ (V - exact)).max()), typical_cm=float(np.sqrt(np.mean((K @ (V - exact)) ** 2)))) for about, V in found]
     (HERE / "fits/cost.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -1,6 +1,6 @@
 """The scores against dense algebra, the starts against the grid of two periods, and the weights against NUTS.
 
-uv run --project ../gp-ships-and-drifters --locked python check.py
+env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python check.py
 """
 
 import json

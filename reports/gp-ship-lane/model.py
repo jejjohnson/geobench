@@ -18,11 +18,16 @@ import jax.numpy as jnp
 import lineax as lx
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-EAST, NORTH = 110.7, 110.6  # km in a degree, at 6° N
-HIDDEN = (7, 14, 21, 28)  # February
-FIT = 10_000  # readings for the settings and for the check against the factor
+EAST, NORTH = CONFIG["east"], CONFIG["north"]  # km in a degree, at 6° N
+HIDDEN = CONFIG["hidden"]  # February
+FIT = CONFIG["fit"]  # readings for the settings and for the check against the factor
 SETTINGS = {"month": ("size", "reach", "noise"), "days": ("size", "reach", "noise", "day_size", "day_reach")}
 
 
@@ -42,7 +47,7 @@ def load():
 
 
 def some(pixels, count=FIT):
-    chosen = np.random.default_rng(0).choice(len(pixels.y), count, replace=False)
+    chosen = np.random.default_rng(CONFIG["seed"]).choice(len(pixels.y), count, replace=False)
     return Pixels(pixels.x[chosen], pixels.y[chosen])
 
 

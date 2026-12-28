@@ -2,30 +2,43 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX.
 stages:
   hours:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hours.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hours.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/reports.npz
       - hours.py
       - model.py
       - needs.txt
-      - work.py
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - hours
+          - model
     outs:
       - fits/hours.json
       - fits/told.npz
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python maps.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/places.npz
       - data/reports.npz
       - maps.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
   others:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python others.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python others.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-winter-birds/data/transects.npz
       - ../gp-winter-birds/data/water.npz
       - ../gp-winter-birds/fits/ships.json
@@ -35,33 +48,50 @@ stages:
       - model.py
       - needs.txt
       - others.py
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - model
+          - others
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - model
     outs:
       - fits/others.json
       - fits/others.npz
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hide.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/reports.npz
       - hide.py
       - model.py
       - needs.txt
-      - work.py
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.json
   cost:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python cost.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python cost.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - cost.py
       - data/reports.npz
       - fits/maps.json
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - cost
+          - model
     outs:
       - fits/cost.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -77,5 +107,8 @@ stages:
       - fits/others.json
       - fits/others.npz
       - fits/told.npz
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - draw
     outs:
       - html

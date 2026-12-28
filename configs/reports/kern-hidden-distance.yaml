@@ -1,0 +1,15 @@
+# The settings of reports/kern-hidden-distance, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  years: [2001, 2021]  # for range
+
+fit:
+  bins: [0, 2000, 200]  # for np.arange; km
+  lengths: [50, 20000, 27]  # for np.geomspace; km
+  "n": 300
+  counts: [50, 100]
+  draws: 20
+  close: 250
+  keep: [2, 3, 4, 6]
+  seed_main: 1942
+  seed_main_2: 1977

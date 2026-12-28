@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from reach import HERE, NOISE, crowded, december, readings
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -23,7 +28,7 @@ FIGURES = {
     "crowded": "Where the readings are",
     "stretch": "A shorter reach from north to south",
 }
-YEAR = 2015
+YEAR = CONFIG["year"]
 
 
 def small(one):

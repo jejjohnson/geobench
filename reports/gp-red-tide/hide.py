@@ -13,11 +13,16 @@ import json
 import jax.numpy as jnp
 import numpy as np
 from model import HERE, LIKELIHOODS, SEED, answers, as_read, chance, climb, predict, read
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-FOLDS, PIECE, WEEK = 10, 40.0, 7
-REACH = np.array([50.0, 20.0, 40.0])  # for the neighbours
+CONFIG = read_settings(__file__)
+
+
+FOLDS, PIECE, WEEK = CONFIG["folds"], CONFIG["piece"], CONFIG["week"]
+REACH = np.array(CONFIG["reach"])  # for the neighbours
 
 
 def pieces(where):
@@ -48,10 +53,10 @@ def one(name, fold):
     if name == "softmax":
         import softmax
 
-        p, _, f, onehot = softmax.climb(x, b.kind[~out], start=start[1:5], steps=15)
+        p, _, f, onehot = softmax.climb(x, b.kind[~out], start=start[1:5], steps=CONFIG["steps_softmax"])
         said = softmax.answers(*softmax.predict(jnp.asarray(p), jnp.asarray(x), onehot, f, jnp.asarray(new)))
     else:
-        p, _, f = climb(name, x, y[~out], start=start, steps=20)
+        p, _, f = climb(name, x, y[~out], start=start, steps=CONFIG["steps"])
         mean, var = predict(LIKELIHOODS[name], jnp.asarray(p), jnp.asarray(x), jnp.asarray(y[~out]), f, jnp.asarray(new))
         said = chance(mean, var)[:, None] if name in ("seen", "fish") else answers(name, p, mean, var)
     return dict(name=name, fold=fold, p=np.asarray(p).tolist(), rows=np.flatnonzero(out).tolist(), said=np.asarray(said).round(6).tolist())
@@ -59,7 +64,7 @@ def one(name, fold):
 
 if __name__ == "__main__":
     b, number = read(), folds(read().where)
-    rows = share(one, [(name, k) for name in (*LIKELIHOODS, "softmax") for k in range(FOLDS)])
+    rows = run_jobs(one, [(name, k) for name in (*LIKELIHOODS, "softmax") for k in range(FOLDS)])
     tables = {}
     for row in rows:
         table = tables.setdefault(row["name"], np.zeros((len(b.kind), len(row["said"][0]))))

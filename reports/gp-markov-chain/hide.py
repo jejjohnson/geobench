@@ -15,11 +15,16 @@ import numpy as np
 import pandas as pd
 from model import HALVES, HERE, NOISE_FLOOR_C, PAGE, anomalies, posterior, readings, usual
 
+from geobench.tutorials.settings import read_settings
 
-LENGTHS = [5, 10, 20, 30, 60, 90, 180]
-AROUND = 365  # days on each side that the chain sees; its memory is some weeks
+
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = list(CONFIG["lengths"])
+AROUND = CONFIG["around"]  # days on each side that the chain sees; its memory is some weeks
 SPLIT = pd.Timestamp(HALVES["late"].start)
-DRAWS, SEED = 2000, 0  # of the stretches, for the error bars of the scores
+DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]  # of the stretches, for the error bars of the scores
 
 
 def stretches(buoy, length):

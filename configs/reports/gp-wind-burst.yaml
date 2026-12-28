@@ -1,0 +1,51 @@
+# The settings of reports/gp-wind-burst, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  # start, days, places, dots: hours since 25 September; days on the map; places and draws in the
+  # figure of the judge
+  start: 240.0
+  days: 10
+  places: 9
+  dots: 160
+
+fetch_data:
+  satellites: [c2, j3, s3a, s3b, s6a]
+  south: -12.5
+  north: 12.5
+  west: 160.0
+  east: 210.0
+  tens: ["2026-09-25", "2026-10-05"]
+
+judge:
+  particles: 128
+  keep: 0.7
+  leaps: 32
+  moves: 6
+  runs: 4
+  pieces_of_time: [[0.0, 48.0], [96.0, 144.0], [192.0, 240.0]]
+  half: 1200.0  # km to the west and east of 185° E
+  seed: 0
+
+maps:
+  scale: [1.0, 1.0, 25.0]  # for np.array; an hour counts like 25 km
+  # how well the buoys know the direction: |mean| over the standard deviation
+  known: [0.0, 1.0, 2.0, 3.0, 100.0]
+  strong: 8.0  # m/s, a fresh breeze
+  draws: 2000
+
+model:
+  seed: 0
+  pieces: 4  # in one reading
+  piece: 0.45  # degrees along the track, 50 km
+  start: 240.0  # hours since 25 September: the map begins on 5 October
+  length: 240.0
+
+rules:
+  lengths: [1, 2, 4, 8, 16]
+  readings: 60
+  most: 300000  # points
+
+settings:
+  first: [4.0, 900.0, 600.0, 30.0, 0.0, 1.2, 100.0, 1.0]  # for np.array
+  scale: [1.0, 1.0, 25.0]  # for np.array; an hour counts like 25 km
+  noise: 0.2  # m/s, of ASCAT itself

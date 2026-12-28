@@ -1,6 +1,6 @@
 """The hot days of 98 named seas in 2016, from the web into `data/`. Run once; DVC keeps the result.
 
-    uv run --with h5py,numcodecs,numpy,pandas,pyshp,scipy,shapely python reports/gp-areas/fetch_seas.py
+    PYTHONPATH=src uv run --with h5py,numcodecs,numpy,pandas,pyshp,scipy,shapely,pyyaml python reports/gp-areas/fetch_seas.py
 
 It takes a few minutes, and reads the daily maps without keeping them.
 
@@ -34,20 +34,25 @@ from shapely.ops import nearest_points, unary_union
 from shapely.strtree import STRtree
 from shapely.validation import make_valid
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 EARTH = "https://naturalearth.s3.amazonaws.com/{scale}_physical/ne_{scale}_{name}.zip"
 MAPS = "https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr/{day:%Y%m}/oisst-avhrr-v02r01.{day:%Y%m%d}.nc"
 BUOYS = "https://noaa-oar-hourly-gdp-pds.s3.amazonaws.com/latest/gdp-v2.01.1.zarr/"
-YEAR, FIRST, LAST = 2016, 1991, 2020
-HOT, WINDOW = 0.9, 5  # above 90 % of the days within 5 days of the date, as in Hobday et al. (2016)
-TOUCH_KM, SMALLEST = 6.0, 1.0  # a gap that still counts as touching; square degrees
-MANY = 400  # a sea with more cells than this gives every second one, east and north
+YEAR, FIRST, LAST = CONFIG["year"], CONFIG["first"], CONFIG["last"]
+HOT, WINDOW = CONFIG["hot"], CONFIG["window"]  # above 90 % of the days within 5 days of the date, as in Hobday et al. (2016)
+TOUCH_KM, SMALLEST = CONFIG["touch_km"], CONFIG["smallest"]  # a gap that still counts as touching; square degrees
+MANY = CONFIG["many"]  # a sea with more cells than this gives every second one, east and north
 LEFT_OUT = """Hudson Bay|James Bay|Foxe Basin|Ungava Bay|Hudson Strait|Frobisher Bay|Cumberland Sound|Hamilton Inlet|
 Amazon River|Saint Lawrence River|Lago de Maracaibo|Lagoa dos Patos|Yangtze River|Caspian Sea|Garabogaz Bay|Pamlico Sound|
 Trondheimsfjorden|Estrecho de Magellanes|Bay Inútil|Vestfjorden|Norton Sound|Gulf of Anadyr'|Shelikhova Gulf|
 Kotzebue Sound|Karaginskiy Gulf|Canal Perigoso|Uda Bay|Gulf of Sakhalin|Weddell Sea""".replace("\n", "").split("|")
-NORTHERN = ("Norwegian Sea", "Gulf of Bothnia")  # the only ones kept beyond 60.5 degrees
+NORTHERN = CONFIG["northern"]  # the only ones kept beyond 60.5 degrees
 
 
 def read(address):

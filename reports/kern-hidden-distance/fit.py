@@ -9,15 +9,21 @@ import numpy as np
 from hidden import HERE, coordinates, departures, maps, squared, straight, turned
 from oceans import EARTH, FAR, by_sea, fit, great_circle
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.settings import read_settings
 
-BINS = np.arange(0, 2000, 200)  # km
-LENGTHS = np.geomspace(50, 20000, 27)  # km
-N, COUNTS, DRAWS, CLOSE, KEEP = 300, (50, 100), 20, 250, (2, 3, 4, 6)
+
+CONFIG = read_settings(__file__)
+
+
+BINS = np.arange(*CONFIG["bins"])  # km
+LENGTHS = np.geomspace(*CONFIG["lengths"])  # km
+N, COUNTS, DRAWS, CLOSE, KEEP = CONFIG["n"], CONFIG["counts"], CONFIG["draws"], CONFIG["close"], CONFIG["keep"]
 
 
 def in_space(places):
-    lon, lat = np.deg2rad(places).T
-    return EARTH * np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]
+    lon, lat = places.T
+    return on_globe(lat, lon, EARTH)
 
 
 def tested(d):
@@ -72,7 +78,7 @@ if __name__ == "__main__":
     middle = [across[np.ix_(ocean == i, ocean == j)] for i, j in ((0, 0), (1, 1), (0, 1))]
     said["typical"] = [float(np.median(m[m > 0])) for m in middle]
     # 2. which distances give a kernel
-    rng = np.random.default_rng(1942)
+    rng = np.random.default_rng(CONFIG["seed_main"])
     cells, _, which, _ = maps()
     some = rng.choice(np.flatnonzero(which == 0), N, replace=False)
     here, globe = cells[some], world(N, rng)
@@ -84,7 +90,7 @@ if __name__ == "__main__":
     d, said["repair"] = tables["2"]
     said["off"] = {k: [t[1][o]["off"] for o in ("Pacific", "Caribbean")] for k, t in tables.items()}
     _, sea, _, _ = maps()
-    rng, said["errors"] = np.random.default_rng(1977), {}  # not the places of the last page
+    rng, said["errors"] = np.random.default_rng(CONFIG["seed_main_2"]), {}  # not the places of the last page
     straight_ = great_circle(cells, cells)
     for n in COUNTS:
         runs = {k: [] for k in ("by sea", *tables)}  # mean squared error of each draw: everywhere, close to the other ocean

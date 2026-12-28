@@ -8,6 +8,10 @@ stages:
       - data/monthly.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-trend-season-space.yaml:
+          - fit
+          - model
     outs:
       - fits/cost.json
       - fits/draws.npz
@@ -22,6 +26,10 @@ stages:
       - data/monthly.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-trend-season-space.yaml:
+          - fit
+          - model
     outs:
       - fits/alternatives.csv
       - fits/leak.npz
@@ -33,6 +41,11 @@ stages:
       - fit.py
       - model.py
       - trials.py
+    params:
+      - ../../configs/reports/gp-trend-season-space.yaml:
+          - fit
+          - model
+          - trials
     outs:
       - fits/hidden.csv
       - fits/hidden.npz
@@ -40,7 +53,7 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - data/boxes.csv
@@ -55,5 +68,10 @@ stages:
       - fits/warming.csv
       - model.py
       - sums.js
+    params:
+      - ../../configs/reports/gp-trend-season-space.yaml:
+          - draw
+          - fit
+          - model
     outs:
       - html

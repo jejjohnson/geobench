@@ -9,10 +9,15 @@ import numpy as np
 from jobs import spread
 from model import FEW, HERE, ROUNDS, Units, draw, fit, predict, profiles, score, start, summary
 
+from geobench.tutorials.settings import read_settings
 
-SEEDS = {200: 5, 500: 5, 2000: 2}
-NOISE = 0.5  # °C
-KINDS = ("plain", 0.0), ("held", 0.1), ("held", 0.3), ("free", 0.0)
+
+CONFIG = read_settings(__file__)
+
+
+SEEDS = CONFIG["seeds"]
+NOISE = CONFIG["noise"]  # °C
+KINDS = CONFIG["kinds"]
 
 
 def front(x):
@@ -24,7 +29,7 @@ def one(task):
     n, seed, kind, c = task
     d = profiles()
     truth = front(Units(d).x(d["raw"]))
-    d["celsius"] = truth + NOISE * np.random.default_rng(5 + seed).normal(size=len(truth))
+    d["celsius"] = truth + NOISE * np.random.default_rng(CONFIG["seed_noise"] + seed).normal(size=len(truth))
     units = Units(d)
     x, y, i, at = units.x(d["raw"]), units.y(d["celsius"]), draw(d, n, seed), d["hidden"]
     plain = fit(start("plain"), "plain", x[i], y[i], rounds=FEW)[0] if kind == "held" else None

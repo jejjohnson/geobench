@@ -7,6 +7,10 @@ stages:
       - data/hourly.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   explain:
@@ -16,6 +20,10 @@ stages:
       - explain.py
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
       - fits/explain.npz
@@ -26,6 +34,10 @@ stages:
       - fits/settings.json
       - maps.py
       - model.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
@@ -36,6 +48,10 @@ stages:
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.csv
       - fits/hidden.json
@@ -48,12 +64,18 @@ stages:
       - hide.py
       - model.py
       - quiet.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - fit
+          - hide
+          - model
+          - quiet
     outs:
       - fits/quiet.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -67,5 +89,9 @@ stages:
       - fits/maps.npz
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-preconditioned-cg.yaml:
+          - draw
+          - model
     outs:
       - html

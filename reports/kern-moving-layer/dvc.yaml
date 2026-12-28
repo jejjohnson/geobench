@@ -3,17 +3,23 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-      - ../kern-split-window/model.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - data/profiles.npz
       - fit.py
       - layer.py
+    params:
+      - ../../configs/reports/kern-moving-layer.yaml:
+          - fit
+          - layer
     outs:
       - fits/layer.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -23,11 +29,13 @@ stages:
       - ../gp-two-coasts/graph.js
       - ../kern-gulf-stream/kern.js
       - ../kern-gulf-stream/module.py
-      - ../kern-split-window/model.py
       - bend.js
       - data/profiles.npz
       - draw.py
       - fits/layer.json
       - layer.py
+    params:
+      - ../../configs/reports/kern-moving-layer.yaml:
+          - layer
     outs:
       - html

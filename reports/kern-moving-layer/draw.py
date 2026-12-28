@@ -11,8 +11,10 @@ import sys
 import numpy as np
 from layer import HERE, LEARN, profiles, some
 
+
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
 
 FIGURES = {
     "moves": "Slide along the first component",

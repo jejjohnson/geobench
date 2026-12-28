@@ -4,24 +4,29 @@ import json
 import time
 
 import numpy as np
-from layer import CHOOSE, HERE, LEARN, Components, curved, profiles, rms, some, straight, typical, warm_layer
+from layer import CHOOSE, HERE, LEARN, curved, profiles, some, straight, warm_layer
+
+from geobench.tutorials.kernels import KernelComponents, typical_distance
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
 
-EACH = 100  # days of each mooring
-MANY = 1, 2, 3, 4, 6, 8  # components
-MORE = (1, 2, 4, 8, 16, 32, 64)  # components for the depth of the warm layer; the plain ones end at 16
-LENGTHS = 5.0, 7.5, 10.0, 15.0, 20.0, 30.0, 45.0  # °C, the kernel of the components
-WIDTHS, RIDGES = (0.5, 1.0, 2.0), (0.001, 0.01, 0.1, 1.0, 10.0)  # the kernel of the way back
-NOISES = 0.0, 2.0  # °C, added to every thermometer
-SHOWN = None, 7.5, 15.0, 45.0  # lengths in the figure with the plane
-PLACES = 21  # of the slider along the first component
-DAYS = 16  # test days in the figure with the rebuilt profiles
+CONFIG = read_settings(__file__)
+EACH = CONFIG["each"]  # days of each mooring
+MANY = CONFIG["many"]  # components
+MORE = CONFIG["more"]  # components for the depth of the warm layer; the plain ones end at 16
+LENGTHS = CONFIG["lengths"]  # °C, the kernel of the components
+WIDTHS, RIDGES = CONFIG["widths"], CONFIG["ridges"]  # the kernel of the way back
+NOISES = CONFIG["noises"]  # °C, added to every thermometer
+SHOWN = CONFIG["shown"]  # lengths in the figure with the plane
+PLACES = CONFIG["places"]  # of the slider along the first component
+DAYS = CONFIG["days"]  # test days in the figure with the rebuilt profiles
 
 
 def figures(d, rows, seen, deep, mean, placed, chosen):
     """What the page draws, all without noise. The curved way back has the settings that were chosen for its number of components."""
     A, plain = seen["learn"], placed["plain", None]
-    out = dict(plane={}, moves={}, days={}, typical=float(typical(A)))
+    out = dict(plane={}, moves={}, days={}, typical=float(typical_distance(A)))
 
     def back(Z, new):
         _, width, ridge = chosen[Z.shape[1]]
@@ -85,11 +90,11 @@ if __name__ == "__main__":
     values = np.linalg.eigvalsh(A.T @ A)[::-1]
     said["share"] = (values / values.sum())[:6].tolist()
     for noise in NOISES:
-        rng = np.random.default_rng(0)
+        rng = np.random.default_rng(CONFIG["seed"])
         seen = {k: v + noise * rng.normal(size=v.shape) for k, v in clean.items()}
         A = seen["learn"]
-        ways = {("plain", None): Components(A, len(d["depth"]))} | {("kernel", length): Components(A, max(MORE), length) for length in LENGTHS}
-        placed = {way: (c.Z, c(seen["choose"]), c(seen["test"])) for way, c in ways.items()}
+        ways = {("plain", None): KernelComponents(A, len(d["depth"]))} | {("kernel", length): KernelComponents(A, max(MORE), length) for length in LENGTHS}
+        placed = {way: (c.scores, c(seen["choose"]), c(seen["test"])) for way, c in ways.items()}
         for many in MANY:
             for kind in ("plain", "kernel"):
                 for back in ("straight", "curved"):

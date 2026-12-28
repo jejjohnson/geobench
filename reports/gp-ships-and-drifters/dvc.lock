@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   ways:
-    cmd: uv run --locked python ways.py
+    cmd: env PYTHONPATH=../../src uv run --locked python ways.py
     deps:
     - path: data/sea.npz
       hash: md5
@@ -9,20 +9,44 @@ stages:
       size: 17884
     - path: model.py
       hash: md5
-      md5: 787c84cbd6e33f7f7416a4e25744a1af
-      size: 3781
+      md5: c653da6a52821663a552752883273a0e
+      size: 3877
     - path: pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: ways.py
       hash: md5
-      md5: 14f7cdf79ea84c34df497dcc34b01aa2
-      size: 3982
+      md5: d2765446f5036fea183d6b0f757cfbc8
+      size: 4098
+    params:
+      ../../configs/reports/gp-ships-and-drifters.yaml:
+        model:
+          ship: 5
+          drifter: 7
+          days: 46
+          prior:
+            mean:
+            - 24.0
+            - 3.0
+            size:
+            - 1.5
+            - 0.7
+            width:
+            - 5.0
+            - 0.7
+            noise:
+            - 0.5
+            - 1.0
+          jitter: 1e-06
+          seed: 1
+        ways:
+          new_step: 0.25
+          tails: 4.0
     outs:
     - path: fits/ways.json
       hash: md5
@@ -33,7 +57,7 @@ stages:
       md5: e14393f79ea8959902f766cc47ce24aa
       size: 1067920
   sweep:
-    cmd: uv run --locked python sweep.py
+    cmd: env PYTHONPATH=../../src uv run --locked python sweep.py
     deps:
     - path: data/sea.npz
       hash: md5
@@ -41,20 +65,49 @@ stages:
       size: 17884
     - path: model.py
       hash: md5
-      md5: 787c84cbd6e33f7f7416a4e25744a1af
-      size: 3781
+      md5: c653da6a52821663a552752883273a0e
+      size: 3877
     - path: pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: sweep.py
       hash: md5
-      md5: 61f9b6c029b2877c87d3c1098d4b7503
-      size: 755
+      md5: b5f42fb85beb35c1deabfdfd99821741
+      size: 850
     - path: uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    params:
+      ../../configs/reports/gp-ships-and-drifters.yaml:
+        model:
+          ship: 5
+          drifter: 7
+          days: 46
+          prior:
+            mean:
+            - 24.0
+            - 3.0
+            size:
+            - 1.5
+            - 0.7
+            width:
+            - 5.0
+            - 0.7
+            noise:
+            - 0.5
+            - 1.0
+          jitter: 1e-06
+          seed: 1
+        sweep:
+          added:
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          seed: 0
     outs:
     - path: fits/sweep.json
       hash: md5
@@ -63,10 +116,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -101,8 +154,8 @@ stages:
       size: 17884
     - path: draw.py
       hash: md5
-      md5: 07cd218f36fc731569c74547a16de88f
-      size: 6912
+      md5: 00f0788490ccfa3622586d5e584840d3
+      size: 5192
     - path: fits/sweep.json
       hash: md5
       md5: 47a7ca691e98c16cdb2e19d42c25a42b
@@ -119,6 +172,35 @@ stages:
       hash: md5
       md5: 9ffb3f630ad06801d26629693c29c273
       size: 15076
+    params:
+      ../../configs/reports/gp-ships-and-drifters.yaml:
+        draw:
+          kinds:
+            ships: 5
+            drifters: 7
+          prior:
+            mean:
+            - 24.0
+            - 3.0
+            size:
+            - 1.5
+            - 0.7
+            width:
+            - 5.0
+            - 0.7
+            noise:
+            - 0.5
+            - 1.0
+          ranges:
+            size:
+            - 0.6
+            - 9.0
+            width:
+            - 0.8
+            - 28.0
+            noise:
+            - 0.012
+            - 4.0
     outs:
     - path: html
       hash: md5

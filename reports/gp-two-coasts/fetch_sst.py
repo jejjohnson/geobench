@@ -24,12 +24,16 @@ import pandas as pd
 from scipy.io import netcdf_file
 
 import model
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiPH53sstn1day.nc"
-YEARS = range(2003, 2023)
+YEARS = range(*CONFIG["years"])
 BOX = "%5B(32.7):{0}:(20.5)%5D%5B(-118.5):{0}:(-105)%5D"
-APART, FIT, TEST = 3, 10, 20
+APART, FIT, TEST = CONFIG["apart"], CONFIG["fit"], CONFIG["test"]
 PAGE = "2013-06-18"
 MISSING = -32768
 

@@ -1,0 +1,8 @@
+# The settings of reports/kern-warm-layer, a section for each script (geobench.tutorials.settings reads them).
+
+maps:
+  # fitted, hidden: m: the depths that the fits see, and those that they don't
+  fitted: [10, 20, 50, 100, 200, 400]
+  hidden: [30, 75, 150, 300]
+  top: 10  # m: from here we count how often the depth doubles
+  maps_starts: {one: [30], columns: [0.2, 30], log: [0.2, 1], circle: [1, 1], tilt: [1, 1, 0.1]}

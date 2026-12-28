@@ -11,9 +11,14 @@ from scipy.fft import fft, ifft, irfft, rfft
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-FIRST_GUESS = np.log([10.0, 100.0, 2.0])
+FIRST_GUESS = np.log(CONFIG["first_guess"])
 NAMES = ["size_cm", "reach_km", "noise_cm"]
 SHAPES = ["matern12", "matern32", "matern52", "gauss"]
 

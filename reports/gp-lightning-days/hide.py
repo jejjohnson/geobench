@@ -16,9 +16,14 @@ from maps import START
 from model import HERE, LAPLACE, SEED, at_the_pads, averaged, counts, ep, fit, of_the_month, on_the_map, record, season
 from scipy.stats import betabinom, binom
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 z = record()
-FOLDS, YEAR = 5, 2021
+FOLDS, YEAR = CONFIG["folds"], CONFIG["year"]
 
 
 # ---- the map: squares of 6 x 6 cells

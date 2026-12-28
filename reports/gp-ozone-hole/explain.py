@@ -12,12 +12,17 @@ import scipy.sparse as sp
 from model import GUESS, HERE, HOLE, ORBITS, RIM, SEED, Kiss, Nystrom, Waves, add_up, centres, exact, flat, kernel, map_places, raster, read_day, solve
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-JUDGE = 5000
-COUNTS = (25, 50, 100, 200, 400, 800, 1600, 3000)
-WEDGE_COUNTS = (10, 25, 50, 100, 200, 400)
-STEPS = (800, 565, 400, 283, 200, 141, 100)
-WEDGE = (60, 120, 1500.0)  # degrees east, and km from the pole: the readings that are taken away
+
+CONFIG = read_settings(__file__)
+
+
+JUDGE = CONFIG["judge"]
+COUNTS = CONFIG["counts"]
+WEDGE_COUNTS = CONFIG["wedge_counts"]
+STEPS = CONFIG["steps"]
+WEDGE = CONFIG["wedge"]  # degrees east, and km from the pole: the readings that are taken away
 
 
 def rings_and_waves(day, y, waves):

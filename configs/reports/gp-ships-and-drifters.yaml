@@ -1,0 +1,33 @@
+# The settings of reports/gp-ships-and-drifters, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  kinds: {ships: 5, drifters: 7}
+  # as in model.py, which needs JAX
+  prior: {mean: [24.0, 3.0], size: [1.5, 0.7], width: [5.0, 0.7], noise: [0.5, 1.0]}
+  ranges: {size: [0.6, 9.0], width: [0.8, 28.0], noise: [0.012, 4.0]}
+
+fetch_data:
+  west: 3.0
+  east: 6.0
+  south: 40.0
+  north: 42.0
+  frame: [0.0, 39.0, 9.5, 44.0]  # of the map
+  days: 46  # 1 August to 15 September
+  ship: 5  # ship, drifter: platform types of ICOADS
+  drifter: 7
+
+model:
+  ship: 5
+  drifter: 7
+  days: 46
+  prior: {mean: [24.0, 3.0], size: [1.5, 0.7], width: [5.0, 0.7], noise: [0.5, 1.0]}
+  jitter: 1.0e-06
+  seed: 1
+
+sweep:
+  added: [0.2, 0.5, 1.0, 2.0, 4.0]  # °C
+  seed: 0
+
+ways:
+  new_step: 0.25
+  tails: 4.0  # degrees of freedom

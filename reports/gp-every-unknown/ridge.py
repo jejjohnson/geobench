@@ -6,8 +6,13 @@
 import numpy as np
 from model import HERE, NODES, Everything, readings
 
+from geobench.tutorials.settings import read_settings
 
-SIZES, WIDTHS = np.geomspace(0.35, 3.0, 45), np.geomspace(80, 1200, 55)  # °C, km
+
+CONFIG = read_settings(__file__)
+
+
+SIZES, WIDTHS = np.geomspace(*CONFIG["sizes"]), np.geomspace(*CONFIG["widths"])  # °C, km
 
 if __name__ == "__main__":
     table, mean, factor = readings()

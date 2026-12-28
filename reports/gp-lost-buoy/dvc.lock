@@ -3,18 +3,61 @@ stages:
   fit:
     cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/heights.csv
       hash: md5
       md5: 57cc36965ef5bd51906b49416d3676e1
       size: 2359467
     - path: fit.py
       hash: md5
-      md5: ccdba7da2a1234eff369dcc7a2e13eb3
-      size: 3270
+      md5: e586ca1a4ee986caff7729425d0c698a
+      size: 3244
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        fit:
+          start:
+            size: 25.0
+            reach: 150.0
+            memory: 20.0
+            noise: 3.0
+          low:
+            size: 2.0
+            reach: 20.0
+            memory: 1.0
+            noise: 0.2
+          high:
+            size: 200.0
+            reach: 2000.0
+            memory: 400.0
+            noise: 30.0
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: fits/settings.json
       hash: md5
@@ -23,22 +66,66 @@ stages:
   exact:
     cmd: python exact.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/heights.csv
       hash: md5
       md5: 57cc36965ef5bd51906b49416d3676e1
       size: 2359467
     - path: exact.py
       hash: md5
-      md5: d3c62b77a5628e3317b720ce78c3af3e
-      size: 2872
+      md5: c0c0e42ccbe4d3feefe0264c30064fd0
+      size: 2915
     - path: fits/settings.json
       hash: md5
       md5: 36872a55b84fd1d0945f8a680278beb3
       size: 1267
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        exact:
+          draws: 4000
+          places: 200
+          seed: 2
+          cases:
+            '16':
+            - 16
+            - true
+            '64':
+            - 64
+            - true
+            '1024':
+            - 1024
+            - true
+            1024, the same for all:
+            - 1024
+            - false
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: fits/exact.json
       hash: md5
@@ -47,6 +134,10 @@ stages:
   hide:
     cmd: python hide.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/heights.csv
       hash: md5
       md5: 57cc36965ef5bd51906b49416d3676e1
@@ -61,8 +152,31 @@ stages:
       size: 1210
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: fits/hidden.json
       hash: md5
@@ -71,10 +185,14 @@ stages:
   buoys:
     cmd: env OPENBLAS_NUM_THREADS=1 python buoys.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: buoys.py
       hash: md5
-      md5: 181891d112a781dbda3028dc3531045e
-      size: 7035
+      md5: 3fd5877cfedaab74411464507436608c
+      size: 7204
     - path: data/buoys.csv
       hash: md5
       md5: d615f0eaeca1004d9a4ae44cd47abeba
@@ -89,8 +207,39 @@ stages:
       size: 1267
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        buoys:
+          draws: 500
+          f: 1024
+          seed: 1
+          days: 20
+          cell: 10.0
+          window: 0.5
+          pairs: 100
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: fits/buoys.json
       hash: md5
@@ -103,10 +252,14 @@ stages:
   cost:
     cmd: python cost.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: cost.py
       hash: md5
-      md5: dbd278f37e1eb6b9e873e72955ccb809
-      size: 4329
+      md5: c36aca773bf66439f103d86e81ee9bf8
+      size: 4494
     - path: data/heights.csv
       hash: md5
       md5: 57cc36965ef5bd51906b49416d3676e1
@@ -117,8 +270,42 @@ stages:
       size: 1267
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        cost:
+          draws: 100
+          f: 1024
+          rank: 400
+          seed: 3
+          tolerances:
+          - 0.1
+          - 0.01
+          - 0.001
+          block: 256
+          seed_main: 0
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: fits/cost.json
       hash: md5
@@ -127,10 +314,14 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -154,8 +345,8 @@ stages:
       nfiles: 3
     - path: draw.py
       hash: md5
-      md5: a0e7106c0abcdfb55b6be4fb23e47a70
-      size: 4718
+      md5: 27745733bcd513df239afd4cedbe1598
+      size: 3020
     - path: fits/buoys.json
       hash: md5
       md5: e80ae3d2f70d8cec2323ee26c7dfa811
@@ -174,8 +365,31 @@ stages:
       size: 24969
     - path: model.py
       hash: md5
-      md5: df5fb615f830a1016742f53ebb2090db
-      size: 6834
+      md5: 18b923446629bedb218fd07b0d4fe929
+      size: 6930
+    params:
+      ../../configs/reports/gp-lost-buoy.yaml:
+        model:
+          day0: '2023-11-10'
+          east:
+          - 150.0
+          - 165.0
+          north:
+          - -40.0
+          - -28.0
+          satellites:
+          - alg
+          - c2n
+          - h2b
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          test: j3n
+          lost: 6801911
+          middle: 34
+          block: 512
+          step: 0.125
     outs:
     - path: html
       hash: md5

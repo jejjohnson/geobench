@@ -5,15 +5,12 @@ from math import factorial, prod
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import cho_factor, cho_solve
+
+from geobench.tutorials.kernels import solve_ridge
 
 
 HERE = Path(__file__).parent
 NAMES = "at 11.2 µm", "11.2 less 12.3 µm", "11.2 less 8.4 µm", "slant"
-
-
-def rms(v):
-    return float(np.sqrt(np.mean(np.square(v))))
 
 
 def pixels():
@@ -50,29 +47,21 @@ def polynomial(A, B, degree):
     return (1 + A @ B.T) ** degree
 
 
-def rbf(A, B, length):
-    return np.exp(-np.maximum((A**2).sum(1)[:, None] + (B**2).sum(1) - 2 * A @ B.T, 0) / (2 * length**2))
-
-
 def waves(Z, W):
     """Random waves: the dot product of two rows is close to the RBF if W is drawn from a normal with 1 / length."""
     return np.c_[np.cos(Z @ W.T), np.sin(Z @ W.T)] / np.sqrt(len(W))
 
 
-def solve(S, b, ridge):
-    return cho_solve(cho_factor(S + ridge * np.eye(len(S))), b)
-
-
 def with_columns(ridge, make):
     def fit(A, z, new):
         F = make(A)
-        return make(new) @ solve(F.T @ F, F.T @ z, ridge)
+        return make(new) @ solve_ridge(F.T @ F, F.T @ z, ridge)
 
     return fit
 
 
 def with_kernel(ridge, k):
-    return lambda A, z, new: k(new, A) @ solve(k(A, A), z, ridge)
+    return lambda A, z, new: k(new, A) @ solve_ridge(k(A, A), z, ridge)
 
 
 def tree(A, z, new, fewest=10):

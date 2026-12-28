@@ -22,8 +22,15 @@ from model import (
     share,
 )
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-DRAWS = 200
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS = CONFIG["draws"]
+PARTS = CONFIG["parts"]  # km after the last reading that we fit
 AXES = dict(size=SIZE, width=WIDTH, noise=NOISE)
 
 
@@ -117,17 +124,12 @@ if __name__ == "__main__":
     for name, rows in collected.items():
         far, off, v = (np.concatenate(q) for q in zip(*rows, strict=True))
         said["ways"][name] = {}
-        for label, low, high in (
-            ("near", 0, 60),
-            ("middle", 60, 140),
-            ("far", 140, 300),
-            ("all", 0, 300),
-        ):
+        for label, (low, high) in PARTS.items():
             k = (far > low) & (far <= high)
             nats = -0.5 * (off[k] ** 2 / v[k] + np.log(2 * np.pi * v[k]))
             said["ways"][name][label] = dict(
                 readings=int(k.sum()),
-                error=float(np.sqrt((off[k] ** 2).mean())),
+                error=rms(off[k]),
                 sd=float(np.sqrt(v[k].mean())),
                 inside=float((off[k] ** 2 < 1.96**2 * v[k]).mean()),
                 nats=float(nats.mean()),

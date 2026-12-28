@@ -7,6 +7,10 @@ stages:
       - data/ozone.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   shared:
@@ -15,6 +19,10 @@ stages:
       - data/ozone.npz
       - model.py
       - shared.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - model
+          - shared
     outs:
       - fits/shared.json
       - fits/shared.npz
@@ -24,6 +32,10 @@ stages:
       - data/ozone.npz
       - explain.py
       - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
       - fits/explain.npz
@@ -35,6 +47,10 @@ stages:
       - fits/settings.json
       - fits/shared.json
       - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - day
+          - model
     outs:
       - fits/day.json
       - fits/day.npz
@@ -47,13 +63,18 @@ stages:
       - hide.py
       - model.py
       - shared.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - hide
+          - model
+          - shared
     outs:
       - fits/hidden.csv
       - fits/hidden.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -70,5 +91,9 @@ stages:
       - fits/shared.npz
       - model.py
       - ozone.js
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - draw
+          - model
     outs:
       - html

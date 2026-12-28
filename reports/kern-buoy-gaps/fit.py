@@ -4,6 +4,9 @@ import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
+
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")  # four models at the same time, one core each
 import numpy as np  # noqa: E402
@@ -12,13 +15,12 @@ from scipy.optimize import minimize  # noqa: E402
 from spectrum import GAP, HERE, INERTIAL, LEARN, LONG, MODELS, TEST, beat, rough, windows  # noqa: E402
 
 
+CONFIG = read_settings(__file__)
+
+
 T = np.arange(LONG) / 24  # days
 HIDDEN = np.zeros(LONG, bool)
 HIDDEN[GAP] = True
-
-
-def rmse(v):
-    return float(np.sqrt(np.mean(np.asarray(v) ** 2)))
 
 
 def evidence(k, noise, data):
@@ -55,7 +57,7 @@ def model(name):
         error.append(e)
         inside.append(abs(e) < 1.645 * np.sqrt(v))
         nats.append(-0.5 * (e**2 / v + np.log(2 * np.pi * v)))
-    return name, dict(settings=q, noise=noise, evidence=float(evidence(lambda a, b: k(a, b, *q), noise, learn)), error=rmse(np.concatenate(error)), held=float(np.concatenate(inside).mean()), nats=float(np.concatenate(nats).mean()), windows=[rmse(e) for e in error])
+    return name, dict(settings=q, noise=noise, evidence=float(evidence(lambda a, b: k(a, b, *q), noise, learn)), error=rms(np.concatenate(error)), held=float(np.concatenate(inside).mean()), nats=float(np.concatenate(nats).mean()), windows=[rms(e) for e in error])
 
 
 def line():
@@ -71,7 +73,7 @@ def line():
         ends = (day[GAP.start - 3 : GAP.start].mean(), day[GAP.stop : GAP.stop + 3].mean())
         alone.append((straight - y)[b])
         with_day.append((straight + day - np.interp(T, [T[GAP.start - 2], T[GAP.stop + 1]], ends) - y)[b])
-    return dict(line=rmse(np.concatenate(alone)), line_day=rmse(np.concatenate(with_day)), line_windows=[rmse(e) for e in alone], line_day_windows=[rmse(e) for e in with_day])
+    return dict(line=rms(np.concatenate(alone)), line_day=rms(np.concatenate(with_day)), line_windows=[rms(e) for e in alone], line_day_windows=[rms(e) for e in with_day])
 
 
 def through_window(K):
@@ -121,7 +123,7 @@ def mean_day():
 
 def random_waves():
     """How far the kernel from R random waves is from its target: the largest error over ten days, the mean of 200 tries."""
-    rng, lag, out = np.random.default_rng(0), T[:, None], {}
+    rng, lag, out = np.random.default_rng(CONFIG["seed"]), T[:, None], {}
     exact = rough(T, T[:1], 1.0, 4.0)[:, 0]
     for R in (10, 100, 1000, 10000):
         f = rng.standard_cauchy((200, R)) / (2 * np.pi * 4.0)  # the spectrum of a Matérn 1/2 is a Cauchy law

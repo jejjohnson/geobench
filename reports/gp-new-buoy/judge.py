@@ -23,12 +23,21 @@ from model import (
     share,
 )
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-DAYS = 1, 2, 4, 7, 14  # that the new buoy has
-PAST = 14 * DAY  # readings of each neighbour
-AHEAD = 2 * DAY
-WEEKS = range(PAST, 80 * DAY, 7 * DAY)  # when the new buoy has its readings
-DRAWS = 60
+
+CONFIG = read_settings(__file__)
+
+
+DAYS = CONFIG["days"]  # that the new buoy has
+# readings of each neighbour, and to forecast
+PAST, AHEAD = CONFIG["past"] * DAY, CONFIG["ahead"] * DAY
+# when the new buoy has its readings
+WEEKS = range(PAST, CONFIG["until"] * DAY, CONFIG["every"] * DAY)
+DRAWS = CONFIG["draws"]
+# readings that a case needs, to fit and to judge
+FEWEST, HIDDEN = CONFIG["fewest"], CONFIG["hidden"]
 
 
 def look(job):
@@ -66,7 +75,7 @@ def case(job):
     rows = {}
     for days, log in own.items():
         t, y = record(z, end - days * DAY, end)
-        if len(y) < 4 or len(truth) < 8:
+        if len(y) < FEWEST or len(truth) < HIDDEN:
             continue
         ways = dict(
             alone=log + alone(),
@@ -148,19 +157,12 @@ if __name__ == "__main__":
             said["table"][d][way] = dict(
                 cases=len(rows),
                 nats=float(nats.mean()),
-                error=float(np.sqrt((off**2).mean())),
-                sd=float(np.sqrt((sd**2).mean())),
+                error=rms(off),
+                sd=rms(sd),
                 inside=float((abs(off) < 1.96 * sd).mean()),
                 miss={
-                    k: float(
-                        np.sqrt(
-                            np.mean(
-                                [
-                                    np.log(r["settings"][k][1] / truth[b][k][1]) ** 2
-                                    for b, r in rows
-                                ]
-                            )
-                        )
+                    k: rms(
+                        [np.log(r["settings"][k][1] / truth[b][k][1]) for b, r in rows]
                     )
                     for k in AXES
                 },
@@ -192,7 +194,7 @@ if __name__ == "__main__":
         off = np.concatenate(
             [c["days"][d]["last"]["off"] for c in cases if d in c["days"]]
         )
-        said["table"][d]["last"] = dict(error=float(np.sqrt((off**2).mean())))
+        said["table"][d]["last"] = dict(error=rms(off))
         print(d, "last", said["table"][d]["last"])
     for (e, b), c in zip(index, cases, strict=True):
         said["cases"].append(

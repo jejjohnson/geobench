@@ -2,18 +2,25 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX.
 stages:
   surveys:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python surveys.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python surveys.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/transects.npz
       - model.py
       - needs.txt
       - surveys.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - model
+          - surveys
     outs:
       - fits/surveys.json
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python maps.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/places.npz
       - data/transects.npz
       - fits/surveys.json
@@ -21,46 +28,68 @@ stages:
       - model.py
       - needs.txt
       - surveys.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - maps
+          - model
+          - surveys
     outs:
       - fits/maps.json
       - fits/maps.npz
   ships:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python ships.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python ships.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/water.npz
       - model.py
       - needs.txt
       - ships.py
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - model
+          - ships
     outs:
       - fits/ships.json
       - fits/ships.npz
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hide.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - data/transects.npz
       - fits/surveys.json
       - hide.py
       - model.py
       - needs.txt
       - surveys.py
-      - work.py
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - hide
+          - model
+          - surveys
     outs:
       - fits/hidden.json
   cost:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python cost.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python cost.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - cost.py
       - data/transects.npz
       - fits/surveys.json
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - cost
+          - model
     outs:
       - fits/cost.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -77,5 +106,8 @@ stages:
       - fits/ships.npz
       - fits/surveys.json
       - laplace.js
+    params:
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - draw
     outs:
       - html

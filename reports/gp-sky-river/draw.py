@@ -8,20 +8,24 @@ introduction's (`../gp-four-forms/start.js` and `start.css`), and a few more com
 and `../gp-two-coasts/graph.js`.
 """
 
-import base64
 import json
-import re
 
 import numpy as np
 from model import HERE, HOURS, SATELLITES, flat, read_week
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
 BORROWED = {INTRO / "start.js": ("cholesky",), KUROSHIO / "many.js": ("unpack", "range", "choose", "spaced", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
-CELL, HALF = 100.0, (3300.0, 2100.0)  # km, the map of whole.py
-WINDOW = 12.0  # hours
-NONE, RAIN = 255, 254
+CELL, HALF = CONFIG["cell"], CONFIG["half"]  # km, the map of whole.py
+WINDOW = CONFIG["window"]  # hours
+NONE, RAIN = CONFIG["none"], CONFIG["rain"]
 FAMILY = dict(full="full", each="each", each_white="white")
 FIGURES = {
     "data": "Five days of water vapour over the North Pacific",
@@ -33,10 +37,6 @@ FIGURES = {
     "result": "The atmospheric river, and the water off California",
     "hidden": "The mean of every hidden pass",
 }
-
-
-def pack(values, kind):
-    return base64.b64encode(np.asarray(values, kind).tobytes()).decode()
 
 
 def read(name):
@@ -152,26 +152,6 @@ def figure_data():
     return dict(land=land, net=net, seen=seen(), together=together, race=race, split=split, families=families, result=result, water=water, hidden=hidden)
 
 
-def source():
-    """The module without its numbers: the tools of three other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_guides.md': written by geobench's reports/gp-sky-river/draw.py.\n"
-    mine = (HERE / "river.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "guides.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_guides.md", [HERE / "river.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "guides", module, FIGURES, INTRO / "start.css"))

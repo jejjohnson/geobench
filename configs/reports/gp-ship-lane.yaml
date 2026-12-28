@@ -1,0 +1,55 @@
+# The settings of reports/gp-ship-lane, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  east: 110.7  # east, north: km in a degree, as in model.py
+  north: 110.6
+  hidden: [7, 14, 21, 28]
+  day: 13
+  strip: 87.0  # strip, groups: ° E, and the means from south to north that the browser solves for
+  groups: 150
+
+fetch_no2:
+  west: 84
+  east: 90
+  south: 4
+  north: 8
+  rows: [2086, null]  # for slice; the northern half of an orbit, a bit more
+
+fit:
+  start: {size: 3.0, reach: 60.0, noise: 6.4, day_size: 2.0, day_reach: 60.0}
+
+judge:
+  lon: [0.25, 6, 0.25]
+  west: 84
+  north: [1, 443, 2.0]  # for np.arange
+  seed: 0
+
+model:
+  east: 110.7  # east, north: km in a degree, at 6° N
+  north: 110.6
+  hidden: [7, 14, 21, 28]  # February
+  fit: 10000  # readings for the settings and for the check against the factor
+  seed: 0
+
+reach:
+  reaches: [88, 30, 10]  # reaches, passes, rows: km
+  passes: [1, 3, 5, 10]
+  rows: 32
+
+solve:
+  rows: 512
+  passes: 30
+  momentum: 0.9
+  landmarks: 500  # landmarks, more: readings whose columns prepare conjugate gradients
+  more: 2000
+  samples: 64
+  waves: 2048
+  square: 20.0  # square, enough: km; pixels that a square of a hidden day needs
+  enough: 10
+  cells: [0.1, 0.25, 0.5]  # degrees, of the simple means
+  seed_prepare: 1
+  seed_race: 2
+  seed_more: 2
+  seed_lane: 2
+  seed_rows: 0  # seed_rows, seed_draws: the order of the rows; the draws of the prior
+  seed_draws: 3

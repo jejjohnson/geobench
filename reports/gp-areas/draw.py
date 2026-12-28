@@ -8,14 +8,13 @@ and the styles, are the introduction's (`../gp-four-forms/`); the colours of a m
 (`../gp-many-functions/many.js`).
 """
 
-import base64
-import json
-import re
 
 import numpy as np
 import pandas as pd
 from fit import APART
 from model import HERE, counts, map_of_seas
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
 
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
@@ -28,15 +27,10 @@ FIGURES = {
     "shrink": "Counted, model and satellite",
     "maps": "The answer on the map",
 }
-BORROWED = ("unpack", "range", "spaced", "choose", "rgb", "palette", "css", "spot")  # of many.js
-
-
-def pack(values):
-    """Whole numbers from 0 to 255 in base64."""
-    whole = np.asarray(values)
-    assert whole.min() >= 0
-    assert whole.max() < 256
-    return base64.b64encode(whole.astype(np.uint8).tobytes()).decode()
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "palette", "css", "spot"),
+    INTRO / "start.js": ("cholesky", "normals"),
+}
 
 
 def figure_data():
@@ -52,30 +46,10 @@ def figure_data():
     }
     return dict(
         seas=outlines["seas"], links=outlines["links"], part=part.tolist(), land=outlines["land"], days=table["all_days"].tolist(), apart=APART,
-        days_hot=pack((100 * hot).round()), days_read=pack(read), fits=dict(fits, satellite=table["satellite"].round(4).tolist()),
+        days_hot=pack((100 * hot).round(), "u1"), days_read=pack(read, "u1"), fits=dict(fits, satellite=table["satellite"].round(4).tolist()),
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, the Kuroshio's colours, then this report's figures."""
-    intro, kuroshio = ((folder / name).read_text(encoding="utf-8") for folder, name in ((INTRO, "start.js"), (KUROSHIO, "many.js")))
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", text, re.M)[0] for text, names in ((kuroshio, BORROWED), (intro, ("cholesky", "normals"))) for name in names)
-    top = "// The figures of 'gp_areas.md': written by geobench's reports/gp-areas/draw.py.\n"
-    mine = (HERE / "areas.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":"), allow_nan=False, ensure_ascii=False))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "areas.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({path.name: path.stat().st_size for path in sorted(folder.iterdir())})
+    module = with_data(figure_module(INTRO / "start.js", "gp_areas.md", [HERE / "areas.js"], BORROWED), figure_data(), ascii_only=False)
+    print(write_figures(HERE / "html", "areas", module, FIGURES, INTRO / "start.css"))

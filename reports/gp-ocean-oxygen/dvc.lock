@@ -1,8 +1,8 @@
 schema: '2.0'
 stages:
   fit:
-    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
-      python fit.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python fit.py
     deps:
     - path: data/bottles.npz
       hash: md5
@@ -10,24 +10,56 @@ stages:
       size: 504884
     - path: fit.py
       hash: md5
-      md5: ef35204370a3f5ebe7ff9ba33b8a53ea
-      size: 2953
+      md5: 01003503bae6ff35afde8b778079d48e
+      size: 3069
     - path: model.py
       hash: md5
-      md5: 8184b452100d45e04d13db1d3f40a863
-      size: 3442
+      md5: c858448260fcdb0ceb2d10758295c108
+      size: 3463
     - path: needs.txt
       hash: md5
-      md5: 78bf006b67a921091f71eb2dae4b586e
-      size: 1256
+      md5: 480708e594919b45e9784b3e08e6b0ec
+      size: 1270
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        fit:
+          rounds: 5
+          still: 0.02
+        model:
+          neighbours: 30
+          low: 20.0
+          every: 10
+          levels:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 150
+          - 200
+          - 250
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000
+          - 1250
+          - 1500.0
+          guess:
+            east: 4000.0
+            north: 1000.0
+            down: 250.0
+            noise: 15.0
     outs:
     - path: fits/settings.json
       hash: md5
       md5: 2c77abf44467ee1f9da2cda38f534ff8
       size: 1495
   explain:
-    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
-      python explain.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python explain.py
     deps:
     - path: data/bottles.npz
       hash: md5
@@ -35,20 +67,90 @@ stages:
       size: 504884
     - path: explain.py
       hash: md5
-      md5: 989fdf1f9dbfb0576d578fb4887d2ab9
-      size: 6598
+      md5: 8470133fb82baeab5f4a528136f004e6
+      size: 6754
     - path: fits/settings.json
       hash: md5
       md5: 2c77abf44467ee1f9da2cda38f534ff8
       size: 1495
     - path: model.py
       hash: md5
-      md5: 8184b452100d45e04d13db1d3f40a863
-      size: 3442
+      md5: c858448260fcdb0ceb2d10758295c108
+      size: 3463
     - path: needs.txt
       hash: md5
-      md5: 78bf006b67a921091f71eb2dae4b586e
-      size: 1256
+      md5: 480708e594919b45e9784b3e08e6b0ec
+      size: 1270
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        explain:
+          patch:
+          - 245
+          - 262
+          - -5
+          - 20
+          counts:
+          - 1
+          - 2
+          - 5
+          - 10
+          - 20
+          - 30
+          - 50
+          - 80
+          ridge:
+          - 1
+          - 2
+          - 4
+          - 8
+          field:
+          - 5
+          - 10
+          - 20
+          - 30
+          pairs:
+          - 5
+          - 10
+          - 30
+          - 80
+          lats:
+          - -5
+          - 20
+          - 51
+          depths:
+          - 0
+          - 1500
+          - 51
+          west_110: 250.0
+          seed: 0
+          seed_main: 0
+        model:
+          neighbours: 30
+          low: 20.0
+          every: 10
+          levels:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 150
+          - 200
+          - 250
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000
+          - 1250
+          - 1500.0
+          guess:
+            east: 4000.0
+            north: 1000.0
+            down: 250.0
+            noise: 15.0
     outs:
     - path: fits/explain.json
       hash: md5
@@ -59,8 +161,8 @@ stages:
       md5: 159541be6a9e590890af27cd7c1e0e68
       size: 191238
   hide:
-    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
-      python hide.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python hide.py
     deps:
     - path: data/bottles.npz
       hash: md5
@@ -68,32 +170,113 @@ stages:
       size: 504884
     - path: explain.py
       hash: md5
-      md5: 989fdf1f9dbfb0576d578fb4887d2ab9
-      size: 6598
+      md5: 8470133fb82baeab5f4a528136f004e6
+      size: 6754
     - path: fits/settings.json
       hash: md5
       md5: 2c77abf44467ee1f9da2cda38f534ff8
       size: 1495
     - path: hide.py
       hash: md5
-      md5: 6e1d94276e8d2ad63e1f2fcdc6b2c86f
-      size: 6180
+      md5: c00086e4965bf6ff3349212e62348608
+      size: 6312
     - path: model.py
       hash: md5
-      md5: 8184b452100d45e04d13db1d3f40a863
-      size: 3442
+      md5: c858448260fcdb0ceb2d10758295c108
+      size: 3463
     - path: needs.txt
       hash: md5
-      md5: 78bf006b67a921091f71eb2dae4b586e
-      size: 1256
+      md5: 480708e594919b45e9784b3e08e6b0ec
+      size: 1270
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        explain:
+          patch:
+          - 245
+          - 262
+          - -5
+          - 20
+          counts:
+          - 1
+          - 2
+          - 5
+          - 10
+          - 20
+          - 30
+          - 50
+          - 80
+          ridge:
+          - 1
+          - 2
+          - 4
+          - 8
+          field:
+          - 5
+          - 10
+          - 20
+          - 30
+          pairs:
+          - 5
+          - 10
+          - 30
+          - 80
+          lats:
+          - -5
+          - 20
+          - 51
+          depths:
+          - 0
+          - 1500
+          - 51
+          west_110: 250.0
+          seed: 0
+          seed_main: 0
+        hide:
+          box: 5
+          layer: 100
+          bands:
+          - 0
+          - 50
+          - 150
+          - 300
+          - 1501
+          draws: 40
+          seed: 0
+        model:
+          neighbours: 30
+          low: 20.0
+          every: 10
+          levels:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 150
+          - 200
+          - 250
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000
+          - 1250
+          - 1500.0
+          guess:
+            east: 4000.0
+            north: 1000.0
+            down: 250.0
+            noise: 15.0
     outs:
     - path: fits/hidden.json
       hash: md5
       md5: 023730b8e4a6b6233aad735d5d449cd4
       size: 4656
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
-      python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python maps.py
     deps:
     - path: data/bottles.npz
       hash: md5
@@ -109,16 +292,83 @@ stages:
       size: 1495
     - path: maps.py
       hash: md5
-      md5: 4fd979d0deb83c6f2419fe10d000adaa
-      size: 6017
+      md5: ced44a4c64f312eed8555cf6350a4e9b
+      size: 6109
     - path: model.py
       hash: md5
-      md5: 8184b452100d45e04d13db1d3f40a863
-      size: 3442
+      md5: c858448260fcdb0ceb2d10758295c108
+      size: 3463
     - path: needs.txt
       hash: md5
-      md5: 78bf006b67a921091f71eb2dae4b586e
-      size: 1256
+      md5: 480708e594919b45e9784b3e08e6b0ec
+      size: 1270
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        maps:
+          step: 2
+          draws: 100
+          wide: 200
+          narrow:
+          - 30
+          - 80
+          many: 1000
+          some: 200
+          upper:
+          - 12.5
+          - 500
+          - 25
+          lower:
+          - 525
+          - 1500
+          - 50
+          spine:
+          - - 260
+            - 20
+          - - 265.5
+            - 16.8
+          - - 270
+            - 14.8
+          - - 275
+            - 11.5
+          - - 277
+            - 8.9
+          - - 279.5
+            - 8.9
+          - - 282.5
+            - 7.5
+          - - 283.5
+            - 4
+          - - 284
+            - -4
+          seed: 0
+          seed_main: 0
+        model:
+          neighbours: 30
+          low: 20.0
+          every: 10
+          levels:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 150
+          - 200
+          - 250
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000
+          - 1250
+          - 1500.0
+          guess:
+            east: 4000.0
+            north: 1000.0
+            down: 250.0
+            noise: 15.0
     outs:
     - path: fits/maps.json
       hash: md5
@@ -129,8 +379,8 @@ stages:
       md5: 0122a226f1d52f47b85a4e99f8f48025
       size: 119607
   cost:
-    cmd: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt 
-      python cost.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python cost.py
     deps:
     - path: cost.py
       hash: md5
@@ -146,12 +396,41 @@ stages:
       size: 1495
     - path: model.py
       hash: md5
-      md5: 8184b452100d45e04d13db1d3f40a863
-      size: 3442
+      md5: c858448260fcdb0ceb2d10758295c108
+      size: 3463
     - path: needs.txt
       hash: md5
-      md5: 78bf006b67a921091f71eb2dae4b586e
-      size: 1256
+      md5: 480708e594919b45e9784b3e08e6b0ec
+      size: 1270
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        model:
+          neighbours: 30
+          low: 20.0
+          every: 10
+          levels:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 150
+          - 200
+          - 250
+          - 300
+          - 400
+          - 500
+          - 600
+          - 800
+          - 1000
+          - 1250
+          - 1500.0
+          guess:
+            east: 4000.0
+            north: 1000.0
+            down: 250.0
+            noise: 15.0
     outs:
     - path: fits/cost.json
       hash: md5
@@ -160,10 +439,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -186,8 +465,8 @@ stages:
       size: 8665
     - path: draw.py
       hash: md5
-      md5: e9e17c32b34b30dcf640843002e1a7cb
-      size: 6869
+      md5: f32c738b7911eeba8dd55f9518d6686a
+      size: 5417
     - path: fits/explain.json
       hash: md5
       md5: cc4cb52e46fe1136a5fcb401af303f15
@@ -208,6 +487,29 @@ stages:
       hash: md5
       md5: 0eaa90453ba362d02b1675202c2145fb
       size: 23865
+    params:
+      ../../configs/reports/gp-ocean-oxygen.yaml:
+        draw:
+          levels:
+            75 to 125 m:
+            - 75
+            - 125
+            250 to 350 m:
+            - 250
+            - 350
+            500 to 700 m:
+            - 500
+            - 700
+            900 to 1,100 m:
+            - 900
+            - 1100
+          cruise: 1045
+          west: 245
+          east: 262
+          south: -5
+          north: 20
+          toy: 48
+          seed: 1
     outs:
     - path: html
       hash: md5

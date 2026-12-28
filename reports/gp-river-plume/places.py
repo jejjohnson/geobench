@@ -12,10 +12,15 @@ import json
 import jax.numpy as jnp
 import numpy as np
 from model import DAYS, HERE, MAIN, SEED, WAYS, WINDOWS, climb, exact_map, exact_score, named, read, score, sparse_map, spread
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-COUNTS = (25, 50, 100, 200, 400, 800, 1600)
+CONFIG = read_settings(__file__)
+
+
+COUNTS = CONFIG["counts"]
 
 
 def start():
@@ -59,7 +64,7 @@ def one(way, count):
 if __name__ == "__main__":
     # the long ones first
     tasks = [(way, count) for count in reversed(COUNTS) for way in (*WAYS, "subset")]
-    rows = share(one, tasks)
+    rows = run_jobs(one, tasks)
     x, y, theta = read(WINDOWS[MAIN]).where, read(WINDOWS[MAIN]).y, start()
     said = dict(exact=dict(score=float(exact_score(theta, x, y)), bar=float(np.sqrt(np.asarray(exact_map(theta, x, y, middle())[1]).mean())), **named(theta)), rows=rows)
     (HERE / "fits/places.json").write_text(json.dumps(said, indent=1))

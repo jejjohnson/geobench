@@ -11,9 +11,14 @@ import scipy.optimize as so
 from jax.scipy.linalg import cho_solve, solve_triangular
 from model import SEED, START, kernel, prior
 
+from geobench.tutorials.settings import read_settings
 
-KINDS = 5
-LEVEL = 9.0  # variance of the constant of each function
+
+CONFIG = read_settings(__file__)
+
+
+KINDS = CONFIG["kinds"]
+LEVEL = CONFIG["level"]  # variance of the constant of each function
 STEPS = 0.5 ** jnp.arange(10)
 
 

@@ -2,13 +2,17 @@
 # Every stage runs in this folder's own environment (`uv.lock`): the default one has no JAX, and the bench pins an older pyrox.
 stages:
   short:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python short.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python short.py
     deps:
       - data/hum.npz
       - model.py
       - pyproject.toml
       - short.py
       - uv.lock
+    params:
+      - ../../configs/reports/gp-island-hum.yaml:
+          - model
+          - short
     outs:
       - fits/averages.csv
       - fits/exact.json
@@ -16,18 +20,22 @@ stages:
       - fits/refit.csv
       - fits/spacing.csv
   year:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python year.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python year.py
     deps:
       - data/hum.npz
       - model.py
       - pyproject.toml
       - uv.lock
       - year.py
+    params:
+      - ../../configs/reports/gp-island-hum.yaml:
+          - model
+          - year
     outs:
       - fits/year.json
       - fits/year.npz
   cost:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python cost.py
     deps:
       - cost.py
       - data/hum.npz
@@ -37,10 +45,15 @@ stages:
       - pyproject.toml
       - short.py
       - uv.lock
+    params:
+      - ../../configs/reports/gp-island-hum.yaml:
+          - cost
+          - model
+          - short
     outs:
       - fits/cost.csv
   waves:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python waves.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python waves.py
     deps:
       - data/hum.npz
       - data/waves.csv
@@ -49,15 +62,19 @@ stages:
       - pyproject.toml
       - uv.lock
       - waves.py
+    params:
+      - ../../configs/reports/gp-island-hum.yaml:
+          - model
+          - waves
     outs:
       - fits/line.json
       - fits/pieces.csv
       - fits/silent.csv
       - fits/waves.csv
   draw:
-    cmd: env OPENBLAS_NUM_THREADS=1 uv run --locked python draw.py
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -77,5 +94,10 @@ stages:
       - pyproject.toml
       - short.py
       - uv.lock
+    params:
+      - ../../configs/reports/gp-island-hum.yaml:
+          - draw
+          - model
+          - short
     outs:
       - html

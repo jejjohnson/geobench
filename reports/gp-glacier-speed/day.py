@@ -21,9 +21,14 @@ from model import (
 )
 from scipy.linalg import solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-FINAL = (6.0, 15.0)  # km and days between two places of Z
-DRAWS = 200  # fields
+
+CONFIG = read_settings(__file__)
+
+
+FINAL = CONFIG["final"]  # km and days between two places of Z
+DRAWS = CONFIG["draws"]  # fields
 
 
 def drawn(settings, Z, L_B, m_w, x, t, rng):
@@ -100,7 +105,7 @@ if __name__ == "__main__":
     )
     days = np.arange(2021 + 120 / YEAR, 2021 + 330 / YEAR, 0.5 / YEAR)
     fields, summer = (
-        drawn(settings, Z, L_B, m_w, x, when, np.random.default_rng(0))
+        drawn(settings, Z, L_B, m_w, x, when, np.random.default_rng(CONFIG["seed"]))
         for when in (t, days)
     )
     # places run from the far end to the front

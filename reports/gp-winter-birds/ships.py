@@ -10,10 +10,16 @@ import jax.numpy as jnp
 import numpy as np
 import scipy.optimize as so
 from jax.scipy.linalg import cho_solve
-from model import BOX, FLOOR, HERE, NU, SEED, START, WATER, climb, fresh, height, kernel, named, prior, regression, smooth, top, walk, water
+from model import BOX, FLOOR, HERE, NU, SEED, START, WATER, climb, height, kernel, named, prior, regression, smooth, top, walk, water
+
+from geobench.tutorials.runs import effective_draws
+from geobench.tutorials.settings import read_settings
 
 
-ROUNDS, WARM = 12000, 500
+CONFIG = read_settings(__file__)
+
+
+ROUNDS, WARM = CONFIG["rounds"], CONFIG["warm"]
 
 
 def true_draws(key, p, data):
@@ -101,7 +107,7 @@ if __name__ == "__main__":
     _, le, me, Se, rounds_ep = smooth(WATER, K, mean, ships, extra, ep=True)
     out["rounds"] = dict(averaged=int(rounds), averaged_floor=int((lam < 2 * FLOOR).sum()), moments=int(rounds_ep), moments_floor=int((le < 2 * FLOOR).sum()))
     draws = np.asarray(jax.jit(true_draws)(jax.random.key(SEED), p, ships))
-    out["fresh"] = min(fresh(draws[:, j]) for j in range(0, n, 20))
+    out["fresh"] = min(effective_draws(draws[:, j]) for j in range(0, n, 20))
     m, C = draws.mean(0), np.cov(draws.T)
     sd = np.sqrt(np.diag(C))
     ways = {name: (f, S) for name, S in covs.items()} | dict(averaged=(mp, Sp), moments=(me, Se))

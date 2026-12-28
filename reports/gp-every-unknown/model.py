@@ -10,22 +10,28 @@ import numpy as np
 import pandas as pd
 from scipy.linalg import cholesky, solve_triangular
 
+from geobench.tutorials.globe import equal_area_map
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-RADIUS, CENTRE = 6371.0, (-22.5, -64.0)  # km; degrees
-FIXED = (1, 2)  # the flags of a position from a satellite; 8 is an estimate
-LONGEST = 400  # days between the two fixes around a profile
-DRIFT = dict(speed=1.5, wander=47.0, memory=41.0, fix=2.0)  # km a day, km, days, km: `fit_drift` in fit.py finds the middle two
-ROUGHNESS = 400.0  # km: how fast the noise may change from south to north
-PRIORS = np.array([[np.log(0.7), 0.5], [np.log(200.0), 0.7], [np.log(0.05), 1.0]])  # log of size (°C), width (km), noise (°C)
-TREND = (3.0, 0.5)  # °C, and °C per 100 km: prior sd of the level and the slope
-NODES = np.linspace(-900, 800, 12)  # km north, where the noise is described
+RADIUS, CENTRE = CONFIG["radius"], CONFIG["centre"]  # km; degrees
+FIXED = CONFIG["fixed"]  # the flags of a position from a satellite; 8 is an estimate
+LONGEST = CONFIG["longest"]  # days between the two fixes around a profile
+DRIFT = CONFIG["drift"]  # km a day, km, days, km: `fit_drift` in fit.py finds the middle two
+ROUGHNESS = CONFIG["roughness"]  # km: how fast the noise may change from south to north
+PRIORS = np.array([[np.log(middle), width] for middle, width in CONFIG["priors"]])  # log of size (°C), width (km), noise (°C)
+TREND = CONFIG["trend"]  # °C, and °C per 100 km: prior sd of the level and the slope
+NODES = np.linspace(*CONFIG["nodes"])  # km north, where the noise is described
 
 
 def project(lon, lat):
-    turn, lat, lat0 = np.radians(lon - CENTRE[0]), np.radians(lat), np.radians(CENTRE[1])
-    k = RADIUS * np.sqrt(2 / (1 + np.sin(lat0) * np.sin(lat) + np.cos(lat0) * np.cos(lat) * np.cos(turn)))
-    return np.stack([k * np.cos(lat) * np.sin(turn), k * (np.cos(lat0) * np.sin(lat) - np.sin(lat0) * np.cos(lat) * np.cos(turn))], -1)
+    """km east and north of the centre."""
+    return equal_area_map(lat, lon, CENTRE[::-1], RADIUS)
 
 
 def north_of(places):
@@ -33,11 +39,6 @@ def north_of(places):
     far = np.maximum(np.hypot(places[..., 0], places[..., 1]), 1e-9)
     angle, lat0 = 2 * np.arcsin(far / (2 * RADIUS)), np.radians(CENTRE[1])
     return RADIUS * (np.arcsin(np.cos(angle) * np.sin(lat0) + places[..., 1] * np.sin(angle) * np.cos(lat0) / far) - lat0)
-
-
-def matern(distance, length):
-    a = np.sqrt(3) * distance / length
-    return (1 + a) * np.exp(-a)
 
 
 def apart(one, two):

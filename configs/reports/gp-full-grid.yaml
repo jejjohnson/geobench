@@ -1,0 +1,23 @@
+# The settings of reports/gp-full-grid, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  pattern_days: 2  # every second day is enough to draw a pattern
+
+fetch_data:
+  end: "1998-01-21T23:59:59Z"
+  depths: [1, 10, 25, 45, 60, 80, 100, 120, 140, 200, 500]
+
+fit:
+  orders: [[0.5, "1/2"], [1.5, "3/2"]]
+  window: 40  # days, as long as the longer of the two silent spells
+  starts: [60, 140, 220, 300, 450, 520]  # first days of the hidden windows, all of them days with readings
+  month: 30  # days
+  map_depths: [0.0, 200.1, 2.5]  # for np.arange
+
+model:
+  start: "1996-06-01"
+  half_way_m: 50.0  # the depth at which the stretched axis has slowed down to half
+  spare: 80  # the thermometer that went silent
+  # the accuracy PMEL gives for its better thermometers: https://pmel.noaa.gov/gtmba/node/18
+  noise_floor_c: 0.02
+  rough: [0.5, 0.5]  # the order of the Matérn kernel in time and in depth: 1/2 is exp(−distance / width)

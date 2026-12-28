@@ -10,9 +10,14 @@ import json
 import numpy as np
 from model import HERE, covariance, data, height, readings, squares, to_current, waves
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, PLACES, SEED = 4000, 200, 2
-CASES = {"16": (16, True), "64": (64, True), "1024": (1024, True), "1024, the same for all": (1024, False)}
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, PLACES, SEED = CONFIG["draws"], CONFIG["places"], CONFIG["seed"]
+CASES = CONFIG["cases"]
 
 
 def slopes(P, X, theta):

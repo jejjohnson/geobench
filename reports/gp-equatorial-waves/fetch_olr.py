@@ -21,11 +21,16 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://noaa-cdr-outgoing-longwave-radiation-daily-pds.s3.amazonaws.com/data/v02r00"
-YEARS = range(1987, 2025)
-BAND = slice(75, 105)  # the rows from 15° S to 15° N
+YEARS = range(*CONFIG["years"])
+BAND = slice(*CONFIG["band"])  # the rows from 15° S to 15° N
 
 
 def one_year(year):

@@ -22,15 +22,20 @@ import numcodecs
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 STORE = "https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr-zarr"
-MONTHS = pd.period_range("1982-01", "2024-12", freq="M")
+MONTHS = pd.period_range(*CONFIG["months"], freq="M")
 MAPS = STORE.replace("avhrr-zarr", "avhrr")  # the same maps as NetCDF files
 NO_ZARR = ("20041102", "20150528")  # the two days that the zarr copy lacks
-CHUNK = 180  # cells a side: 45 degrees
-WEST, EAST, SOUTH, NORTH = -6, 37, 30, 45  # the row of chunks ends at 45° N, so the last corner of the Adriatic is out
-HALF = 8  # sea cells, of the sixteen in a box
+CHUNK = CONFIG["chunk"]  # cells a side: 45 degrees
+WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]  # the row of chunks ends at 45° N, so the last corner of the Adriatic is out
+HALF = CONFIG["half"]  # sea cells, of the sixteen in a box
 
 
 def read(address):

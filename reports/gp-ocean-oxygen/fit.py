@@ -20,8 +20,13 @@ import model
 import numpy as np
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-ROUNDS, STILL = 5, 0.02
+
+CONFIG = read_settings(__file__)
+
+
+ROUNDS, STILL = CONFIG["rounds"], CONFIG["still"]
 
 
 def climb(start, x, y, near):

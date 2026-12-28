@@ -2,24 +2,34 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
 # The libraries pin each other at older commits, so the same file also overrides those pins.
 vars:
-  - run: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
+  - run: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
 stages:
   shared:
     cmd: ${run} shared.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/goes.npz
       - model.py
       - needs.txt
       - shared.py
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - model
+          - shared
     outs:
       - fits/shared.json
   fit:
     cmd: ${run} fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/goes.npz
       - fit.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - fit
+          - model
     outs:
       - fits/alone.npz
       - fits/fit.json
@@ -29,27 +39,38 @@ stages:
   explain:
     cmd: ${run} explain.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/goes.npz
       - explain.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
   whole:
     cmd: ${run} whole.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/goes.npz
       - fits/fit.json
       - fits/grouped.npz
       - model.py
       - needs.txt
       - whole.py
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - model
+          - whole
     outs:
       - fits/whole.json
       - fits/whole.npz
   wake:
     cmd: ${run} wake.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/goes.npz
       - data/track.csv
       - fits/alone.npz
@@ -58,12 +79,17 @@ stages:
       - model.py
       - needs.txt
       - wake.py
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - model
+          - wake
     outs:
       - fits/maps.npz
       - fits/wake.json
   hide:
     cmd: ${run} hide.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - data/buoy_41043.nc
       - data/buoy_41044.nc
       - data/buoy_41046.nc
@@ -78,12 +104,18 @@ stages:
       - hide.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - explain
+          - hide
+          - model
     outs:
       - fits/hidden.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -98,5 +130,8 @@ stages:
       - fits/shared.json
       - fits/wake.json
       - wake.js
+    params:
+      - ../../configs/reports/gp-hurricane-wake.yaml:
+          - draw
     outs:
       - html

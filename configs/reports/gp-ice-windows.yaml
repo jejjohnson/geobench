@@ -1,0 +1,68 @@
+# The settings of reports/gp-ice-windows, a section for each script (geobench.tutorials.settings reads them).
+
+arctic:
+  step: 20.0  # km
+  east: [-3400, 2400]
+  north: [-2700, 3200]
+  centres_east: [-3300, 2400, 200]
+  centres_north: [-2600, 3200, 200]
+
+draw:
+  shown: [[-2600, 2000], [-2300, 2600]]  # km, east and north
+  low: -5  # low, high, bar: cm
+  high: 55
+  bar: 8
+  from: [707.5, -122.5]  # for np.array; from, heading: the pass of the page, km
+  heading: [-0.98986579, -0.14200606]  # for np.array
+  piece: 25  # piece, first, pieces: km
+  first: 4
+  pieces: 51
+
+fetch_ice:
+  periods: [17880, 17911, 17935, 17956, 17987]  # days since 1970: 15 Dec, 15 Jan, 8 Feb, 1 Mar, 1 Apr
+  days: 4  # days, cell: days on both sides, and km
+  cell: 5
+  lowest: -0.35  # lowest, highest: m
+  highest: 0.65
+  marks:
+    CS2: [
+      [0, 17866], [0.2, 17884], [0.4, 17902], [0.6, 17921], [0.8, 17939], [1.0, 17957],
+      [1.2, 17975], [1.4, 17992], [1.6, 18009]
+    ]
+    S3A: [[1.8, 17862], [2.0, 17890], [2.2, 17918], [2.4, 17946], [2.6, 17971], [2.8, 17995]]
+    S3B: [[3.0, 17863], [3.2, 17891], [3.4, 17919], [3.6, 17947], [3.8, 17972], [4.0, 17996]]
+
+hide:
+  near: 100.0  # radius of the plain mean, km
+  some: 60  # windows that fit the one setting for all
+  smooth: 200.0  # width of the average over the settings of the windows, km
+  far: 3  # an expert speaks about places up to this many windows away
+  centres_east: [-3300, 2400, 200]
+  centres_north: [-2600, 3200, 200]
+
+model:
+  width: 200.0  # side of a window, km
+  borrow: 50.0  # how far a window reads outside, km
+  fit: 450  # fit, seats, fewest: readings in a fit, at most in a solve, and at least in a window
+  seats: 3000
+  fewest: 150
+  spread: [1, 0.7, 0.7, 0.5, 0.7, 0.5]  # for np.array; of the prior on the logarithm of each setting
+  start: [4, 150, 8, 7, 3, 30.0]  # for np.array; cm, km, days, cm, cm, km
+
+patch:
+  corner: [-900.0, 500.0]  # for np.array; corner, side, pixels: km
+  side: 600.0
+  pixels: 60
+  start: [8, 150, 6, 9]  # cm, km, days, cm
+  some: 1500  # some, times: readings of a fit, and fits to average
+  times: 3
+  nearest: [10, 30, 100, 300]
+  seed: 1
+
+score:
+  z: 1.959964
+  block: 50.0  # block, enough: km, and readings in a block of that size
+  enough: 5
+  thick: 20.0  # thick, beside, few: cm, km, and readings within NEAR km
+  beside: 150.0
+  few: 300

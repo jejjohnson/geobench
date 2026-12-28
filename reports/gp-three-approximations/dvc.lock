@@ -9,8 +9,57 @@ stages:
       size: 193284
     - path: fit.py
       hash: md5
-      md5: 75b74c61ffd968e71f596bac85de6599
-      size: 9016
+      md5: 63d2d8fbee2be5c245bdcf179f55ef69
+      size: 9060
+    params:
+      ../../configs/reports/gp-three-approximations.yaml:
+        fit:
+          settings:
+            sd: 8.9
+            length: 61.0
+            memory: 17.0
+            noise: 2.23
+          day: 5.0
+          east:
+          - -500
+          - 500
+          - 81
+          north:
+          - -400
+          - 400
+          - 65
+          steps:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          - 30
+          - 50
+          - 80
+          rank: 400
+          neighbours:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          - 30
+          - 50
+          buoys:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+          seed: 0
     outs:
     - path: fits/maps.npz
       hash: md5
@@ -25,12 +74,67 @@ stages:
       size: 193284
     - path: fit.py
       hash: md5
-      md5: 75b74c61ffd968e71f596bac85de6599
-      size: 9016
+      md5: 63d2d8fbee2be5c245bdcf179f55ef69
+      size: 9060
     - path: retune.py
       hash: md5
-      md5: 5ee24204f5e5753b402f7cbc4de14a50
-      size: 1973
+      md5: 7cc0806b2121888b4ed6db791a3a85b3
+      size: 2059
+    params:
+      ../../configs/reports/gp-three-approximations.yaml:
+        fit:
+          settings:
+            sd: 8.9
+            length: 61.0
+            memory: 17.0
+            noise: 2.23
+          day: 5.0
+          east:
+          - -500
+          - 500
+          - 81
+          north:
+          - -400
+          - 400
+          - 65
+          steps:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          - 30
+          - 50
+          - 80
+          rank: 400
+          neighbours:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          - 30
+          - 50
+          buoys:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+          seed: 0
+        retune:
+          counts:
+          - 100
+          - 200
+          - 400
+          - 800
     outs:
     - path: fits/retuned.csv
       hash: md5
@@ -39,10 +143,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -61,12 +165,26 @@ stages:
       size: 362
     - path: draw.py
       hash: md5
-      md5: 6b3ac21f0e227888352b4d30375709ea
-      size: 5680
+      md5: 17e6370abe06cc548643d471c3adb962
+      size: 4591
     - path: fits/maps.npz
       hash: md5
       md5: 83491f20c527e0980f31e39ba57649fc
       size: 1776518
+    params:
+      ../../configs/reports/gp-three-approximations.yaml:
+        draw:
+          satellites:
+          - c2n
+          - h2b
+          - j3n
+          - s3a
+          - s3b
+          - s6a-lr
+          - swon
+          pass:
+          - c2n
+          - 8
     outs:
     - path: html
       hash: md5

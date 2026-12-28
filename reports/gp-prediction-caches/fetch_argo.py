@@ -16,10 +16,15 @@ import netCDF4
 import numpy as np
 from model import HERE, on_sphere
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://argo-gdac-sandbox.s3.amazonaws.com/pub/geo/pacific_ocean/"
-MONTHS = [(year, month) for year in range(2017, 2022) for month in (1, 7)]
-DEPTH, REACH = 1500.0, 200.0  # dbar
+MONTHS = [(year, month) for year in range(*CONFIG["years"]) for month in CONFIG["months"]]
+DEPTH, REACH = CONFIG["depth"], CONFIG["reach"]  # dbar
 TOPO = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.csv?altitude[(-60.5):30:(60.5)][(119.5):30:(290.5)]"
 FIELDS = ("month", "name", "lat", "lon", "sent", "judged", "expert", "useless")
 

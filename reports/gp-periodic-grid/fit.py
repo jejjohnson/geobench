@@ -10,9 +10,14 @@ import numpy as np
 import pandas as pd
 from model import HERE, NAMES, SHAPES, climb, half_wave, line_score, load_runs, periodogram, ring_score, wave_variances
 
+from geobench.tutorials.settings import read_settings
 
-SHAPE = "matern32"  # the kernel of the page
-EDGES = np.geomspace(12, 17000, 41)  # km, of the bins of the spectrum
+
+CONFIG = read_settings(__file__)
+
+
+SHAPE = CONFIG["shape"]  # the kernel of the page
+EDGES = np.geomspace(*CONFIG["edges"])  # km, of the bins of the spectrum
 
 
 def spectrum(runs, summer):

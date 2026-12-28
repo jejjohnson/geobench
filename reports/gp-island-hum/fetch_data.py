@@ -1,6 +1,6 @@
 """Make `data/`: a year of ground hum on Santa Barbara Island and of wave heights around it, without an account.
 
-    uv run --no-project --python 3.13 --with numpy --with obspy --with pandas python reports/gp-island-hum/fetch_data.py
+    PYTHONPATH=src uv run --no-project --python 3.13 --with numpy --with pyyaml --with obspy --with pandas python reports/gp-island-hum/fetch_data.py
 
 - `hum.npz`: `power`, one number a minute of 2021 (UTC), the mean power of the ground's motion between 0.25 and
   0.35 Hz (counts squared, NaN where the record has a hole). From channel LHZ of station CI.SBI, one sample a
@@ -21,13 +21,18 @@ import numpy as np
 import obspy
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = "https://scedc-pds.s3.amazonaws.com/continuous_waveforms"
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet.csvp"
-YEAR, DAYS, MINUTE = 2021, 365, 60
-BUOYS = "46025", "46221", "46222", "46086"
-BAND = 0.25, 0.35  # Hz
+YEAR, DAYS, MINUTE = CONFIG["year"], CONFIG["days"], 60
+BUOYS = CONFIG["buoys"]
+BAND = CONFIG["band"]  # Hz
 
 
 def one_day(day):

@@ -1,7 +1,8 @@
 schema: '2.0'
 stages:
   settings:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python settings.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python settings.py
     deps:
     - path: data/buoys.npz
       hash: md5
@@ -17,23 +18,47 @@ stages:
       size: 1711079
     - path: model.py
       hash: md5
-      md5: c636d63eda8b9ea20be017086ca3bac2
-      size: 12490
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: settings.py
       hash: md5
-      md5: 420056118c880aa3297ced96380a1cc7
-      size: 4390
+      md5: ae5c009fd4633a142c12e4585016e156
+      size: 4459
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+        settings:
+          first:
+          - 4.0
+          - 900.0
+          - 600.0
+          - 30.0
+          - 0.0
+          - 1.2
+          - 100.0
+          - 1.0
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          noise: 0.2
     outs:
     - path: fits/settings.json
       hash: md5
       md5: 3efcb34492b53e274d9fc92c556e7b19
       size: 1533
   maps:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python maps.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python maps.py
     deps:
     - path: data/buoys.npz
       hash: md5
@@ -53,16 +78,37 @@ stages:
       size: 1533
     - path: maps.py
       hash: md5
-      md5: 71ec130a745d3b0880d9f2afccc3220a
-      size: 9569
+      md5: 85d8402ac74eeeb917195e10fe2abaf7
+      size: 9676
     - path: model.py
       hash: md5
-      md5: c636d63eda8b9ea20be017086ca3bac2
-      size: 12490
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        maps:
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          known:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 100.0
+          strong: 8.0
+          draws: 2000
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
     outs:
     - path: fits/maps.json
       hash: md5
@@ -73,7 +119,8 @@ stages:
       md5: 35ccde7e76fb5e866ddf4f73bfd573fa
       size: 345138
   rules:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python rules.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python rules.py
     deps:
     - path: data/buoys.npz
       hash: md5
@@ -89,23 +136,41 @@ stages:
       size: 1533
     - path: model.py
       hash: md5
-      md5: c636d63eda8b9ea20be017086ca3bac2
-      size: 12490
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
     - path: rules.py
       hash: md5
-      md5: 879cf6e5277c4688f0a1b666e1ebaf6d
-      size: 4567
+      md5: ea7c924744c29a7b6f11239316ee36c9
+      size: 4687
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+        rules:
+          lengths:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          readings: 60
+          most: 300000
     outs:
     - path: fits/rules.json
       hash: md5
       md5: 9b8b4d0a5de38866935a037492874e10
       size: 6456
   judge:
-    cmd: uvx --python 3.13 --with-requirements needs.txt python judge.py
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python judge.py
     deps:
     - path: data/buoys.npz
       hash: md5
@@ -125,20 +190,56 @@ stages:
       size: 1533
     - path: judge.py
       hash: md5
-      md5: 5d956c98e3ace5b224d1035c6d1e6991
-      size: 8097
+      md5: 5d49b8e4fa44bbeada37e1fbd9934cae
+      size: 8261
     - path: maps.py
       hash: md5
-      md5: 71ec130a745d3b0880d9f2afccc3220a
-      size: 9569
+      md5: 85d8402ac74eeeb917195e10fe2abaf7
+      size: 9676
     - path: model.py
       hash: md5
-      md5: c636d63eda8b9ea20be017086ca3bac2
-      size: 12490
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
     - path: needs.txt
       hash: md5
-      md5: fe0481c1d392439d514a546c386ee013
-      size: 39
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        judge:
+          particles: 128
+          keep: 0.7
+          leaps: 32
+          moves: 6
+          runs: 4
+          pieces_of_time:
+          - - 0.0
+            - 48.0
+          - - 96.0
+            - 144.0
+          - - 192.0
+            - 240.0
+          half: 1200.0
+          seed: 0
+        maps:
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          known:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 100.0
+          strong: 8.0
+          draws: 2000
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
     outs:
     - path: fits/judge.json
       hash: md5
@@ -151,10 +252,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -189,8 +290,8 @@ stages:
       size: 1711079
     - path: draw.py
       hash: md5
-      md5: db8c15c4fe12f599ccb9124cd0f50a2c
-      size: 9266
+      md5: 21773ebb98a4333296008b94cb3cb611
+      size: 7752
     - path: fits/judge.npz
       hash: md5
       md5: a0bab7cf208eeb9e8cf015d4528a2e91
@@ -211,6 +312,13 @@ stages:
       hash: md5
       md5: 299d7e0e9ed91af601ff4101536f3df6
       size: 22892
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        draw:
+          start: 240.0
+          days: 10
+          places: 9
+          dots: 160
     outs:
     - path: html
       hash: md5

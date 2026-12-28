@@ -7,7 +7,8 @@ import json
 
 import numpy as np
 from model import HERE, LIKELIHOODS, as_read, climb, named, read
-from work import share
+
+from geobench.tutorials.runs import run_jobs
 
 
 def one(name):
@@ -22,5 +23,5 @@ def one(name):
 
 
 if __name__ == "__main__":
-    rows = share(one, [(name,) for name in (*LIKELIHOODS, "softmax")])
+    rows = run_jobs(one, [(name,) for name in (*LIKELIHOODS, "softmax")])
     (HERE / "fits/settings.json").write_text(json.dumps(rows, indent=1))

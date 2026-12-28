@@ -5,35 +5,35 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import kernel_ridge, rbf
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-split-window"))
-from model import pixels, rbf, rms, solve  # noqa: E402, F401
+from model import pixels  # noqa: E402, F401
 
 
-def drawn(d, many, seed=0):
+CONFIG = read_settings(__file__)
+
+
+def drawn(d, many, seed=CONFIG["seed"]):
     """True for `many` pixels drawn at random."""
     i = np.zeros(len(d["y"]), bool)
     i[np.random.default_rng(seed).permutation(len(i))[:many]] = True
     return i
 
 
-def some(d, many, seed=0):
+def some(d, many, seed=CONFIG["seed_some"]):
     """`many` pixels drawn at random, still in the order of time."""
     i = drawn(d, many, seed)
     return {k: d[k][i] for k in ("X", "y", "day", "slant")}
 
 
-def scaled(old, new):
-    m, s = old.mean(0), old.std(0)
-    return (old - m) / s, (new - m) / s
-
-
 def guess(d, old, new, kernel, ridge):
     """The guess for the rows `new` from the rows `old`; the scale and the mean come from `old`."""
-    A, B = scaled(d["X"][old], d["X"][new])
-    mean = d["y"][old].mean()
-    return mean + kernel(B, A) @ solve(kernel(A, A), d["y"][old] - mean, ridge)
+    return kernel_ridge(d["X"][old], d["y"][old], d["X"][new], kernel, ridge)
 
 
 def left_days(d, kernel, ridge, known=None):

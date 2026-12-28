@@ -9,9 +9,14 @@ import numpy as np
 import pandas as pd
 from model import HERE, Everything, around, load, readings, sample, where_was_it
 
+from geobench.tutorials.settings import read_settings
 
-BEFORE, AFTER = -100, 140  # days
-SWEEPS, WARM_UP, SEED = 600, 150, 1
+
+CONFIG = read_settings(__file__)
+
+
+BEFORE, AFTER = CONFIG["before"], CONFIG["after"]  # days
+SWEEPS, WARM_UP, SEED = CONFIG["sweeps"], CONFIG["warm_up"], CONFIG["seed"]
 
 if __name__ == "__main__":
     floats, _ = load()

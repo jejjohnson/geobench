@@ -15,11 +15,16 @@ import scipy.optimize as so
 from model import BIRDS, HERE, NODES, SEED, WEIGHTS, Data, birds, climb, prior, smooth, spread
 from scipy.special import gammaln, logsumexp
 from surveys import all_surveys
-from work import share
+
+from geobench.tutorials.runs import run_jobs
+from geobench.tutorials.settings import read_settings
 
 
-FOLDS, NEAR = 5, 10
-NOTHING = 1e-12  # km²
+CONFIG = read_settings(__file__)
+
+
+FOLDS, NEAR = CONFIG["folds"], CONFIG["near"]
+NOTHING = CONFIG["nothing"]  # km²
 
 
 def counts(y, rate, alpha):
@@ -80,7 +85,7 @@ def one(cruise, kind, start):
 
 if __name__ == "__main__":
     start = {(r["cruise"], r["kind"]): r["p"] for r in json.loads((HERE / "fits/surveys.json").read_text())}
-    rows = share(one, [(*key, start[key]) for key in all_surveys()])
+    rows = run_jobs(one, [(*key, start[key]) for key in all_surveys()], tasks_per_process=8)
     n = np.array([r["n"] for r in rows])
     said = {}
     for name in rows[0]["logs"]:

@@ -11,8 +11,13 @@ from caches import RANK, preconditioner
 from model import FIT_MONTH, HERE, covariance, kernel, lanczos, load, sea
 from scipy.linalg import cho_solve, cholesky, solve_triangular
 
+from geobench.tutorials.settings import read_settings
 
-STEPS, MISSES, TOLERANCE, BATCH = 400, 100, 1e-4, 4096
+
+CONFIG = read_settings(__file__)
+
+
+STEPS, MISSES, TOLERANCE, BATCH = CONFIG["steps"], CONFIG["misses"], CONFIG["tolerance"], CONFIG["batch"]
 
 
 def solve_all(A, B, ready):
@@ -38,7 +43,7 @@ def clock(f):
 if __name__ == "__main__":
     theta = json.loads((HERE / "fits/settings.json").read_text())["offset"]["settings"]
     data, (places, _) = load(FIT_MONTH), sea("fine")
-    A, rng, size = covariance(data, theta), np.random.default_rng(0), theta["size"] ** 2
+    A, rng, size = covariance(data, theta), np.random.default_rng(CONFIG["seed"]), theta["size"] ** 2
     parts = [places[i : i + BATCH] for i in range(0, len(places), BATCH)]
 
     L, factor_once = clock(lambda: cholesky(A, lower=True))

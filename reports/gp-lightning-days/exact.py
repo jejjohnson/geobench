@@ -16,11 +16,16 @@ import pyrox_ssm as ps
 import scipy.optimize as so
 from model import HERE, LAPLACE, SEED, at_the_pads, ep, fit, record, season
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 y, seen = (jnp.asarray(v) for v in at_the_pads(record()))
 times = jnp.arange(len(y), dtype=float)
-SIZES = 1.5, 2.0, 2.75, 3.5, 4.25, 5.0, 6.0
-PARTICLES, RUNS = 20_000, 4
+SIZES = CONFIG["sizes"]
+PARTICLES, RUNS = CONFIG["particles"], CONFIG["runs"]
 
 
 @jax.jit

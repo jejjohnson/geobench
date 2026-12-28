@@ -4,9 +4,14 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-ELL, RIDGE, SEED = 0.7, 1e-4, 0  # in standard deviations of each input; λ of the ridge regression; which stations are hidden
+ELL, RIDGE, SEED = CONFIG["ell"], CONFIG["ridge"], CONFIG["seed"]  # in standard deviations of each input; λ of the ridge regression; which stations are hidden
 
 
 def bottles():

@@ -1,0 +1,31 @@
+# The settings of reports/gp-matheron-rule, a section for each script (geobench.tutorials.settings reads them).
+
+boxes:
+  draws: 1000
+  seed: 2
+
+fetch_floor:
+  rows: 43200  # rows, columns, cell: the whole Earth, and the cells of GEBCO in one arc minute
+  cell: 4
+  samoa: [-170.0, -9.6]  # west and south edge
+  share: 0.85
+  shallow: 500.0
+  region: 10
+  seed: 0
+
+fit:
+  draws: 1000
+  seed: 1
+  every: 37  # 312 places, for the comparison with the dense posterior
+  sizes: [100, 1000, 10000]
+
+model:
+  nx: 96
+  ny: 120
+  first: 10  # first, last: the rows of the first and the last crossing: the sill is searched between them
+  last: 110
+  mile: 1.843  # km in one arc minute of latitude
+  start: {size: 400.0, reach: 25.0, noise: 20.0}
+  low: {size: 10.0, reach: 2.0, noise: 1.0}
+  high: {size: 5000.0, reach: 300.0, noise: 1000.0}
+  smooth: {"1/2": 0.5, "3/2": 1.5, "5/2": 2.5}

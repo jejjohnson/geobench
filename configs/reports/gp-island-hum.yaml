@@ -1,0 +1,39 @@
+# The settings of reports/gp-island-hum, a section for each script (geobench.tutorials.settings reads them).
+
+cost:
+  days: [15, 30, 60, 120, 240, 365]
+  a_day: 12
+
+draw:
+  day: 13  # of January: a storm arrives
+  spacings: [2, 1, 0.5, 0.25, 0.125]  # of the memory
+
+fetch_data:
+  year: 2021
+  days: 365
+  buoys: ["46025", "46221", "46222", "46086"]
+  band: [0.25, 0.35]  # Hz
+
+model:
+  minutes: 1440  # readings a day
+  winter: 60  # days, the piece that is short enough for every rival
+  wide: 16.0  # an earthquake's reading can lie anywhere in this range of the logarithm
+
+short:
+  starts: [[3.4, 12.0], [1.3, 0.6], [1.1, 0.34]]
+  per_day: [1, 2, 4, 8, 12, 24, 48, 96]  # inducing times
+  most_values: 800  # inducing values: every reading depends on all of them
+  a_day: [1, 2, 4, 8, 12, 24]
+  averages: [10, 30, 60, 120, 360]  # minutes
+
+waves:
+  buoy: "46025"
+  near: "46221"
+  silent: ["2021-12-06 15:00", "2021-12-15 23:00"]
+  piece: 225  # hours
+  enough: 48  # hours with a reading, or a piece is not scored
+
+year:
+  a_day: 12  # states: one every two hours
+  start: [1.3, 0.6, 3.7, 0.0005]  # for np.log; variance, memory (days), nu, quake
+  bounds: [[-2, 3], [-3, 3], [0, 3], [-10, -3]]

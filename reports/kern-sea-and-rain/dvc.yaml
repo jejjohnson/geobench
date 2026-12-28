@@ -3,18 +3,24 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-      - ../kern-moving-layer/layer.py
-      - ../kern-split-window/model.py
+      - ../../src/geobench/kb/backends/numpy/fields.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/months.npz
       - fit.py
       - pair.py
+    params:
+      - ../../configs/reports/kern-sea-and-rain.yaml:
+          - fit
+          - pair
     outs:
       - fits/pair.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/fields.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -24,12 +30,14 @@ stages:
       - ../gp-two-coasts/graph.js
       - ../kern-gulf-stream/kern.js
       - ../kern-gulf-stream/module.py
-      - ../kern-moving-layer/layer.py
-      - ../kern-split-window/model.py
       - pair.js
       - data/months.npz
       - draw.py
       - fits/pair.json
       - pair.py
+    params:
+      - ../../configs/reports/kern-sea-and-rain.yaml:
+          - draw
+          - pair
     outs:
       - html

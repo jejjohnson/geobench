@@ -14,11 +14,16 @@ import numpy as np
 import pandas as pd
 from model import HERE, hourly_median, read_hum, read_waves
 
+from geobench.tutorials.settings import read_settings
 
-BUOY, NEAR = "46025", "46221"
-SILENT = pd.Timestamp("2021-12-06 15:00"), pd.Timestamp("2021-12-15 23:00")
-PIECE = 225  # hours
-ENOUGH = 48  # hours with a reading, or a piece is not scored
+
+CONFIG = read_settings(__file__)
+
+
+BUOY, NEAR = CONFIG["buoy"], CONFIG["near"]
+SILENT = tuple(pd.Timestamp(hour) for hour in CONFIG["silent"])
+PIECE = CONFIG["piece"]  # hours
+ENOUGH = CONFIG["enough"]  # hours with a reading, or a piece is not scored
 
 
 def line(columns, target, use):

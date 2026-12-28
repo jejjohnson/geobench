@@ -7,18 +7,19 @@ pyrox's page loads (`docs/gp/figures/fft.mjs`). The small tools that draw a slid
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-import base64
-import json
-import re
 
 import numpy as np
 import pandas as pd
 from fit import SHAPE
 from model import HERE, NAMES, load_runs, periodogram, ring_guess
 
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
-BORROWED = ("unpack", "range", "spaced", "choose")  # of many.js
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose"),
+}
 FIGURES = {
     "data": "One satellite pass, 2,608 readings",
     "matrix": "The same sixteen places, on a ring and on a line",
@@ -30,13 +31,6 @@ FIGURES = {
 }
 
 
-def pack(values, scale):
-    """Whole numbers in base64: `values` times `scale`."""
-    whole = np.round(np.asarray(values, float) * scale)
-    assert np.abs(whole).max() < 2**15
-    return base64.b64encode(whole.astype(np.int16).tobytes()).decode()
-
-
 def figure_data():
     runs = load_runs()
     page = runs[0]
@@ -46,8 +40,8 @@ def figure_data():
     power = np.maximum(periodogram(page["y"])[: page["length"] // 2 + 1], 1e-20)  # wave 0 is the mean, taken off
     waves = pd.read_csv(HERE / "fits/spectrum.csv").query("waves >= 100")
     return dict(
-        **{"pass": dict(raw=pack(page["raw"], 100), guess=pack(page["mean"] + guess, 100), archive=pack(page["archive"], 100), bar=round(float(bar), 4))},
-        power=pack(1000 * np.log10(power), 1),
+        **{"pass": dict(raw=pack(page["raw"], scale=100), guess=pack(page["mean"] + guess, scale=100), archive=pack(page["archive"], scale=100), bar=round(float(bar), 4))},
+        power=pack(1000 * np.log10(power)),
         best=best["page"],
         summer=best["summer"],
         runs=len(runs),
@@ -55,26 +49,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of two other reports, then this report's figures."""
-    intro, kuroshio = ((folder / name).read_text(encoding="utf-8") for folder, name in ((INTRO, "start.js"), (KUROSHIO, "many.js")))
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", kuroshio, re.M)[0] for name in BORROWED)
-    top = "// The figures of 'gp_fft.md': written by geobench's reports/gp-periodic-grid/draw.py.\n"
-    mine = (HERE / "fft.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "fft.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_fft.md", [HERE / "fft.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "fft", module, FIGURES, INTRO / "start.css"))

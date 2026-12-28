@@ -3,43 +3,64 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/speed.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-glacier-speed.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   explain:
     cmd: python explain.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/speed.npz
       - explain.py
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-glacier-speed.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
   day:
     cmd: python day.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/speed.npz
       - day.py
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-glacier-speed.yaml:
+          - day
+          - model
     outs:
       - fits/map.json
       - fits/map.npz
   hide:
     cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
     deps:
+      - ../../src/geobench/tutorials/kernels.py
       - data/speed.npz
       - fits/settings.json
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-glacier-speed.yaml:
+          - hide
+          - model
     outs:
       - fits/hidden.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -53,5 +74,9 @@ stages:
       - fits/settings.json
       - glacier.js
       - model.py
+    params:
+      - ../../configs/reports/gp-glacier-speed.yaml:
+          - draw
+          - model
     outs:
       - html

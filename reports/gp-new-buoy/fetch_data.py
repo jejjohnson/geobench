@@ -1,7 +1,7 @@
 """Wave heights of the buoys off the northeast of the United States, winter 2021 to 2022, from the web into `data/`. Run
 once; DVC keeps the result.
 
-    uv run --no-project --with netCDF4,numpy,shapely python reports/gp-new-buoy/fetch_data.py
+    env PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,pyyaml,shapely python reports/gp-new-buoy/fetch_data.py
 
 NOAA's National Data Buoy Center through NCEI, without an account: a file of one or two megabytes for a buoy and a month.
 
@@ -21,17 +21,20 @@ import netCDF4
 import numpy as np
 from shapely.geometry import box, shape
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 SERVER = "https://www.ncei.noaa.gov/data/oceans/ndbc/cmanwx"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson"
-FRAME = -77.5, 35.5, -65.0, 45.2
-BUOYS = "41025 44005 44007 44008 44009 44011 44013 44014 44017 44020 44025 44027 44065 44066".split()
-MONTHS = "2021/12", "2022/01", "2022/02"
+FRAME, BUOYS, MONTHS = CONFIG["frame"], CONFIG["buoys"], CONFIG["months"]
+START, STOP = CONFIG["start"], CONFIG["stop"]
 STEP = 3 * 3600  # seconds
 FIRST, LAST = (
-    np.datetime64(d).astype("datetime64[s]").astype(int)
-    for d in ("2021-12-01", "2022-03-01")
+    np.datetime64(d).astype("datetime64[s]").astype(int) for d in (START, STOP)
 )
 
 
@@ -120,7 +123,7 @@ if __name__ == "__main__":
         lat=lat,
         lon=lon,
         name=names,
-        start="2021-12-01",
+        start=START,
     )
     with urllib.request.urlopen(LAND, timeout=120) as page:
         world, land = json.load(page), []

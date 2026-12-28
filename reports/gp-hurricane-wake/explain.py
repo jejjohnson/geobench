@@ -31,12 +31,16 @@ from model import (
     write_json,
 )
 from scipy.optimize import minimize
+from geobench.tutorials.settings import read_settings
 
 
-COUNT, PLACES = 4000, 300
-SIZES = (10, 30, 100, 300, 1000)
-MANY = (50, 100, 200, 400, 800)
-SCAN = (18, 24.0)  # night and latitude
+CONFIG = read_settings(__file__)
+
+
+COUNT, PLACES = CONFIG["count"], CONFIG["places"]
+SIZES = CONFIG["sizes"]
+MANY = CONFIG["many"]
+SCAN = CONFIG["scan"]  # night and latitude
 
 
 @jax.jit
@@ -75,7 +79,7 @@ if __name__ == "__main__":
     x, y = jnp.asarray(x), jnp.asarray(y - level)
     new = jnp.asarray(sea.batch(rng, 2000, True)[0])
     theta = guess()
-    places = px.init_inducing(x, PLACES, kernel=kernel(theta), method="greedy", key=jax.random.key(0))
+    places = px.init_inducing(x, PLACES, kernel=kernel(theta), method="greedy", key=jax.random.key(CONFIG["seed"]))
     top, exact = best(theta, places, x, y), float(exact_score(theta, x, y))
     said = dict(count=COUNT, places=PLACES, settings=np.exp(theta).tolist(), exact=exact, collapsed=float(collapsed(theta, places, x, y)), scan=scan(sea))
     whole = float(bound(theta, places, top.guide(), x, y))
@@ -90,7 +94,7 @@ if __name__ == "__main__":
     guide = top.guide()
     guesses = []
     for size in SIZES:
-        picks = jnp.asarray(rng.integers(COUNT, size=(400, size)))
+        picks = jnp.asarray(rng.integers(COUNT, size=(CONFIG["repeats"], size)))
         scaled = jax.lax.map(lambda i: bound(theta, places, guide, x[i], y[i], COUNT), picks)
         plain = jax.lax.map(lambda i: bound(theta, places, guide, x[i], y[i]), picks)
         guesses.append(dict(size=size, mean=float(scaled.mean()), sd=float(scaled.std()), plain=float(plain.mean()), sample=np.round(np.asarray(scaled[:60]), 0).tolist()))
@@ -100,10 +104,10 @@ if __name__ == "__main__":
     look = jax.jit(lambda guide: bound(theta, places, guide, x, y))
     ways = {}
 
-    def follow(name, state, step, guide_of, steps=1200):
+    def follow(name, state, step, guide_of, steps=CONFIG["steps"]):
         rows, spent = [], 0.0
         for n in range(1, steps + 1):
-            i = jnp.asarray(rng.integers(COUNT, size=100))
+            i = jnp.asarray(rng.integers(COUNT, size=CONFIG["batch"]))
             start = time.perf_counter()
             state = jax.block_until_ready(step(state, n, x[i], y[i]))
             spent += (time.perf_counter() - start) * (n > 1)
@@ -133,7 +137,7 @@ if __name__ == "__main__":
     fitted, value = climb_settings(lambda t: exact_score(t, x, y), theta)
     rows = [dict(places=COUNT, score=value, settings=np.exp(fitted).tolist())]
     for count in MANY:
-        z = px.init_inducing(x, count, kernel=kernel(theta), method="greedy", key=jax.random.key(0))
+        z = px.init_inducing(x, count, kernel=kernel(theta), method="greedy", key=jax.random.key(CONFIG["seed_main"]))
         t, value = climb_settings(lambda t, z=z: collapsed(t, z, x, y), theta)
         rows.append(dict(places=count, score=value, settings=np.exp(t).tolist(), at_exact=float(collapsed(fitted, z, x, y))))
         print(rows[-1], flush=True)

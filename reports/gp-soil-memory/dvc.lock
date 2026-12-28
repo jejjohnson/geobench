@@ -1,56 +1,147 @@
 schema: '2.0'
 stages:
   price:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python price.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python price.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/soil.npz
       hash: md5
       md5: b9f82053353394762f04bf9797147d32
       size: 25740
     - path: model.py
       hash: md5
-      md5: 94b4809e1f73fe152c7f26c94e58c53d
-      size: 6559
+      md5: 6cc3b0102a2bdbedfea272ec85a990e4
+      size: 6674
     - path: price.py
       hash: md5
-      md5: b018993c72567ea3538cd7c344f976cf
-      size: 2275
+      md5: 9860ade34767f2fc1ab527296d15251a
+      size: 2388
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        model:
+          season:
+          - 90
+          - 273
+          years:
+          - 2013
+          - 2020
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+            noise:
+            - 0.3
+            - 1.0
+          known: 0.3
+          warmup: 300
+          draws: 300
+          chains: 4
+          seed: 1
+        price:
+          days:
+          - 183
+          - 365
+          - 732
+          - 1281
+          longest: 732
+          runs: 7
+          seed: 0
     outs:
     - path: fits/price.json
       hash: md5
       md5: e29c1f8581a2798daf41e1a71d48217e
       size: 2040
   ways:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python ways.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python ways.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/soil.npz
       hash: md5
       md5: b9f82053353394762f04bf9797147d32
       size: 25740
     - path: model.py
       hash: md5
-      md5: 94b4809e1f73fe152c7f26c94e58c53d
-      size: 6559
+      md5: 6cc3b0102a2bdbedfea272ec85a990e4
+      size: 6674
     - path: ways.py
       hash: md5
-      md5: e917e454c5741586a3e664cfd823726c
-      size: 2550
+      md5: 773dd551025bfe7a2dc53c5bda5160e8
+      size: 2617
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        model:
+          season:
+          - 90
+          - 273
+          years:
+          - 2013
+          - 2020
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+            noise:
+            - 0.3
+            - 1.0
+          known: 0.3
+          warmup: 300
+          draws: 300
+          chains: 4
+          seed: 1
+        ways:
+          ahead:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 21
+          - 30
+          every: 10
+          free:
+            warmup: 200
+            draws: 200
+          depths:
+            warmup: 200
+            draws: 250
     outs:
     - path: fits/ways.json
       hash: md5
@@ -63,10 +154,10 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -93,8 +184,8 @@ stages:
       size: 25740
     - path: draw.py
       hash: md5
-      md5: adf97105f88761195a2399e9bf189eed
-      size: 5853
+      md5: 9e82f956bc5b1aab0c310fa073f89c8c
+      size: 4217
     - path: fits/price.json
       hash: md5
       md5: e29c1f8581a2798daf41e1a71d48217e
@@ -111,6 +202,31 @@ stages:
       hash: md5
       md5: 51a0e87d6421b29adbd4bd8d99a4387e
       size: 9191
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        draw:
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+          ranges:
+            mean:
+            - 14.0
+            - 40.0
+            size:
+            - 4.5
+            - 30.0
+            memory:
+            - 2.5
+            - 110.0
+          first: 90
+          days: 183
     outs:
     - path: html
       hash: md5

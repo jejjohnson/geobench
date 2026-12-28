@@ -20,11 +20,16 @@ from typing import NamedTuple
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
-EARTH, YEAR, BLOCK = 6371.0, 365.25, 512
-SEED = 0
-TINY = -80.0  # exp(−80) is zero for us, and smaller numbers make a processor slow
+EARTH, YEAR, BLOCK = 6371.0, 365.25, CONFIG["block"]
+SEED = CONFIG["seed"]
+TINY = CONFIG["tiny"]  # exp(−80) is zero for us, and smaller numbers make a processor slow
 
 
 class Settings(NamedTuple):
@@ -50,7 +55,7 @@ class Settings(NamedTuple):
         return self.size_s**2 + self.size_w**2 + self.size_d**2
 
 
-FIRST_GUESS = Settings(20.0, 800.0, 12.0, 400.0, 30.0, 8.0, 80.0, 1.0, 3.0)
+FIRST_GUESS = Settings(*CONFIG["first_guess"])
 
 
 def places(lon, lat, day):

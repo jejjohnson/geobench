@@ -16,8 +16,13 @@ import numpy as np
 from model import GUESS, NAMES, NORTH, day_of, exact, readings, save, summary
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-SOME, SOME_OF_A_DAY, SEED = 4000, 2000, 0
+
+CONFIG = read_settings(__file__)
+
+
+SOME, SOME_OF_A_DAY, SEED = CONFIG["some"], CONFIG["some_of_a_day"], CONFIG["seed"]
 
 
 def groups(way, places, days):

@@ -1,0 +1,52 @@
+# The settings of reports/gp-preconditioned-cg, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  crossing: "642B20160806"  # 99 readings from 35° N, 54° W to 49° N, 14° W in August 2016
+  seasons: [[1, 2, 3], [7, 8, 9]]
+
+explain:
+  ranks: [0, 25, 50, 100, 200, 400, 800, 1600]
+  shown: 301
+  most: 400
+  probes: 64
+  lanczos: 30
+  day: [2016, 8, 15]
+
+fit:
+  draws: 4
+  part: 11
+  years: [2006, 2011, 2016, 2021]
+  # for np.log
+  limits: [
+    [2, 100], [100, 5000], [2, 100], [50, 3000], [1, 365], [1, 50], [5, 500], [0.02, 30], [0.5, 20]
+  ]
+
+hide:
+  rank: 4000
+  tolerance: 0.01
+  bars: 300
+  draws: 2000
+
+in_pyrox:
+  tolerance: 0.01
+  probes: 50
+  lanczos: 30
+  seed: 0
+
+maps:
+  rank: 4000
+  tolerance: 0.01
+  tight: 0.0001
+  probes: 8
+  days: {feb: [2016, 2, 15], aug: [2016, 8, 15]}
+  lon: [-69.75, 0, 0.5]  # for np.arange
+  lat: [35.25, 65, 0.5]  # for np.arange
+
+model:
+  block: 512
+  seed: 0
+  tiny: -80.0  # exp(−80) is zero for us, and smaller numbers make a processor slow
+  first_guess: [20.0, 800.0, 12.0, 400.0, 30.0, 8.0, 80.0, 1.0, 3.0]  # for Settings
+
+quiet:
+  year_away: 2016

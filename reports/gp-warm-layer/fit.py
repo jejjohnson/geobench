@@ -7,8 +7,13 @@ import numpy as np
 from model import GUESS, HERE, NAMES, Visits, exact_score
 from scipy.optimize import minimize
 
+from geobench.tutorials.settings import read_settings
 
-SUBSETS, VISITS, EVERY = 8, 160, 3
+
+CONFIG = read_settings(__file__)
+
+
+SUBSETS, VISITS, EVERY = CONFIG["subsets"], CONFIG["visits"], CONFIG["every"]
 
 
 def fit(place, z, g, nu):
@@ -21,7 +26,7 @@ def fit(place, z, g, nu):
 
 
 if __name__ == "__main__":
-    visits, rng = Visits(), np.random.default_rng(0)
+    visits, rng = Visits(), np.random.default_rng(CONFIG["seed"])
     subsets = [rng.choice(len(visits.g), VISITS, replace=False) for _ in range(SUBSETS)]
     out = {}
     with ProcessPoolExecutor(4) as pool:

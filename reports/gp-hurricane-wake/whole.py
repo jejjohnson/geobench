@@ -14,8 +14,13 @@ import jax.numpy as jnp
 import numpy as np
 from model import HERE, Sea, Summary, bound, load, predict, sums, write_json
 
+from geobench.tutorials.settings import read_settings
 
-BLOCK = 100_000
+
+CONFIG = read_settings(__file__)
+
+
+BLOCK = CONFIG["block"]
 
 
 @jax.jit
@@ -46,7 +51,7 @@ if __name__ == "__main__":
 
     said = dict(seconds=seconds, readings=len(rows), groups=sea.groups)
     # the bound of both summaries over the groups, from two million random readings
-    rng = np.random.default_rng(7)
+    rng = np.random.default_rng(CONFIG["seed"])
     draws = [sea.batch(rng, 20_000, True) for _ in range(100)]
     for name, summary in (("batches", small), ("whole", state)):
         said[name] = float(np.mean([bound(theta, places, summary.guide(), jnp.asarray(x), jnp.asarray(y - level), sea.groups) for x, y in draws]))

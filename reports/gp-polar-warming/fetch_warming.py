@@ -1,4 +1,4 @@
-"""How `data/warming.npz` was made: `uvx --with h5py --with numpy --with scipy python fetch_warming.py`.
+"""How `data/warming.npz` was made: `PYTHONPATH=../../src uvx --with h5py --with pyyaml --with numpy --with scipy python fetch_warming.py`.
 
 Radio occultation: a receiver in a low orbit watches a navigation satellite set behind the Earth, and how much the air
 bends the signal gives the temperature on the way down. UCAR's retrievals of eight missions lie in a public bucket of
@@ -26,13 +26,18 @@ import h5py
 import numpy as np
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 BUCKET = "https://gnss-ro-data.s3.amazonaws.com/"
 COAST = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_land.geojson"
-MISSIONS = ["cosmic2", "metop", "spire", "geoopt", "kompsat5", "paz", "tsx", "tdx"]
-START, DAYS = datetime.datetime(2020, 12, 21), 25
+MISSIONS = list(CONFIG["missions"])
+START, DAYS = datetime.datetime(*CONFIG["start"]), CONFIG["days"]
 GPS = datetime.datetime(1980, 1, 6)  # the clock of the files starts here, and `seconds since` means UTC in them
-LEVEL = 1000.0  # Pa
+LEVEL = CONFIG["level"]  # Pa
 
 
 def get(address, tries=5):

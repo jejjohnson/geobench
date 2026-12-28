@@ -6,17 +6,22 @@ import sys
 import numpy as np
 from patterns import HERE, NAMES, NOISE, few_places, held, kernel, off, readings, solve_map
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-world-map"))
 from globe import LEARN, TEST  # noqa: E402
 
 
-LENGTHS = {"rbf": (0.7, 1, 1.5, 2), "matern32": (1, 1.5, 2, 3, 5), "matern12": (1, 2, 3, 5, 8)}  # 1,000 km
-SIZES = (0.3, 0.5, 0.8, 1.2, 1.8)  # °C
-COUNTS = (100, 200, 300, 600, 1000, 2000, 3000)
-KEEP = (10, 25, 50, 100, 200, 300, 500, 1000, 2000)
-SHOWN = (1, 2, 3, 5, 10, 30, 100, 300)
-YEAR = 2015
+CONFIG = read_settings(__file__)
+
+
+LENGTHS = CONFIG["lengths"]  # 1,000 km
+SIZES = CONFIG["sizes"]  # °C
+COUNTS = CONFIG["counts"]
+KEEP = CONFIG["keep"]
+SHOWN = CONFIG["shown"]
+YEAR = CONFIG["year"]
 
 
 def split(year, n):

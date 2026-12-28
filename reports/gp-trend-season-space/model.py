@@ -18,6 +18,11 @@ from scipy.linalg import cholesky, eigh, solve_triangular
 from scipy.optimize import minimize
 from scipy.special import i0e, i1e
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).resolve().parent
 KM = np.pi * 6371.0 / 180  # km in a degree
@@ -28,14 +33,11 @@ KM = np.pi * 6371.0 / 180  # km in a degree
 #   the size (°C) and width (km) of the wide and of the narrow weather, and their memory (years)
 #   the noise (°C)
 #   the size (°C) and memory (years) of spells of a few years, if they are a part of their own
-START = dict(
-    trend=0.5, trend_years=10.0, season=3.0, season_smooth=1.0, season_years=50.0, local=0.2, local_km=500.0,
-    wide=0.5, wide_km=1000.0, narrow=0.25, narrow_km=150.0, weather_years=0.12, noise=0.05, years=0.3, years_long=2.0,
-)  # fmt: skip
+START = CONFIG["start"]  # fmt: skip
 # The two choices that the comparison (`compare.py`) turns on: a part of its own for spells of a few years, and a
 # season that keeps its mean over the year (1) and so can hold a trend as well
-LINE = 0.05  # °C a year: how steep a straight line shared by the whole sea may be, where one is added
-OFF = dict(years=0.0, years_long=2.0, season_mean=0.0)
+LINE = CONFIG["line"]  # °C a year: how steep a straight line shared by the whole sea may be, where one is added
+OFF = CONFIG["off"]
 
 
 def readings():

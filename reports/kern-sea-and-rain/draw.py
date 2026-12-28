@@ -11,8 +11,12 @@ import sys
 import numpy as np
 from pair import HERE, months
 
+from geobench.tutorials.settings import read_settings
+
+
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import pack, write  # noqa: E402
+
 
 FIGURES = {
     "months": "The sea and the rain of one month",
@@ -20,8 +24,9 @@ FIGURES = {
     "penalty": "The penalty",
     "one": "The sea as one number",
 }
-SHOWN = (1997, 12), (1988, 12), (1982, 12), (2010, 10), (2015, 11), (2023, 12)
-KEPT = 40  # patterns of each set of maps, for the code on the page
+CONFIG = read_settings(__file__)
+SHOWN = CONFIG["shown"]
+KEPT = CONFIG["kept"]  # patterns of each set of maps, for the code on the page
 
 
 if __name__ == "__main__":

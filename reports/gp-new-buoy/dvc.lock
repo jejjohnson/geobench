@@ -1,60 +1,187 @@
 schema: '2.0'
 stages:
   judge:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python judge.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python judge.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/waves.npz
       hash: md5
       md5: eed28628b883d988ce0917711ae7ce58
       size: 24535
     - path: judge.py
       hash: md5
-      md5: efdfd4cca755091e8913ef3d61ab6aa2
-      size: 7048
+      md5: dd5fd94eb15cf1a3d58a7a25aeaffa2c
+      size: 7055
     - path: model.py
       hash: md5
-      md5: 726794fdba43c5f8c01ff3bd7a4dced8
-      size: 4252
+      md5: ee4a7825072bc5de7db013da29e90e64
+      size: 4346
+    params:
+      ../../configs/reports/gp-new-buoy.yaml:
+        judge:
+          days:
+          - 1
+          - 2
+          - 4
+          - 7
+          - 14
+          past: 14
+          ahead: 2
+          until: 80
+          every: 7
+          draws: 60
+          fewest: 4
+          hidden: 8
+        model:
+          left_out:
+          - '41025'
+          - '44007'
+          size:
+          - 0.08
+          - 3
+          - 34
+          memory:
+          - 3
+          - 600
+          - 40
+          noise:
+          - 0.01
+          - 0.4
+          - 24
+          mean:
+            height: 1.4
+            spread: 0.7
+          alone:
+            size:
+            - 0.5
+            - 1.0
+            memory:
+            - 36.0
+            - 1.0
+            noise:
+            - 0.05
+            - 1.0
+          rounds: 60
+          imaginary:
+            members: 2
+            spread: 0.3
     outs:
     - path: fits/judge.json
       hash: md5
       md5: 11f420d8b8e3b0f08183684455c5ce4a
       size: 112132
   one:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python one.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python one.py
     deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/waves.npz
       hash: md5
       md5: eed28628b883d988ce0917711ae7ce58
       size: 24535
     - path: judge.py
       hash: md5
-      md5: efdfd4cca755091e8913ef3d61ab6aa2
-      size: 7048
+      md5: dd5fd94eb15cf1a3d58a7a25aeaffa2c
+      size: 7055
     - path: model.py
       hash: md5
-      md5: 726794fdba43c5f8c01ff3bd7a4dced8
-      size: 4252
+      md5: ee4a7825072bc5de7db013da29e90e64
+      size: 4346
     - path: one.py
       hash: md5
-      md5: 4d9ada78ce156b76dbf3f176a29697aa
-      size: 4676
+      md5: f0848497c8cad8bf13cb1828d85e76fc
+      size: 5002
+    params:
+      ../../configs/reports/gp-new-buoy.yaml:
+        judge:
+          days:
+          - 1
+          - 2
+          - 4
+          - 7
+          - 14
+          past: 14
+          ahead: 2
+          until: 80
+          every: 7
+          draws: 60
+          fewest: 4
+          hidden: 8
+        model:
+          left_out:
+          - '41025'
+          - '44007'
+          size:
+          - 0.08
+          - 3
+          - 34
+          memory:
+          - 3
+          - 600
+          - 40
+          noise:
+          - 0.01
+          - 0.4
+          - 24
+          mean:
+            height: 1.4
+            spread: 0.7
+          alone:
+            size:
+            - 0.5
+            - 1.0
+            memory:
+            - 36.0
+            - 1.0
+            noise:
+            - 0.05
+            - 1.0
+          rounds: 60
+          imaginary:
+            members: 2
+            spread: 0.3
+        one:
+          new: '44020'
+          own: 7
+          spread:
+          - 0.2
+          - 0.5
+          chains: 4
+          warmup: 500
+          draws: 500
+          seed: 0
+          kept: 100
     outs:
     - path: fits/one.json
       hash: md5
@@ -65,12 +192,17 @@ stages:
       md5: f3e12e1ff13dffb0a8326c9e7c65ae6d
       size: 10240
   draw:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python draw.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -93,12 +225,12 @@ stages:
       size: 23852
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: ../gp-two-coasts/graph.js
       hash: md5
       md5: 02a1006486a06a9db5c6073f260adeb9
@@ -113,8 +245,8 @@ stages:
       size: 24535
     - path: draw.py
       hash: md5
-      md5: 79065ca0d45213ee796610de063e29cc
-      size: 5725
+      md5: 57039e2f37ccfcdd707b67765ff2a175
+      size: 4137
     - path: fits/judge.json
       hash: md5
       md5: 11f420d8b8e3b0f08183684455c5ce4a
@@ -133,8 +265,59 @@ stages:
       size: 9316
     - path: model.py
       hash: md5
-      md5: 726794fdba43c5f8c01ff3bd7a4dced8
-      size: 4252
+      md5: ee4a7825072bc5de7db013da29e90e64
+      size: 4346
+    params:
+      ../../configs/reports/gp-new-buoy.yaml:
+        draw:
+          days:
+          - 1
+          - 2
+          - 4
+          - 7
+          - 14
+          past: 14
+          own: 7
+          ahead: 2
+          start: '2021-12-01'
+          frame:
+          - -77.5
+          - 35.5
+          - -65
+          - 45.2
+        model:
+          left_out:
+          - '41025'
+          - '44007'
+          size:
+          - 0.08
+          - 3
+          - 34
+          memory:
+          - 3
+          - 600
+          - 40
+          noise:
+          - 0.01
+          - 0.4
+          - 24
+          mean:
+            height: 1.4
+            spread: 0.7
+          alone:
+            size:
+            - 0.5
+            - 1.0
+            memory:
+            - 36.0
+            - 1.0
+            noise:
+            - 0.05
+            - 1.0
+          rounds: 60
+          imaginary:
+            members: 2
+            spread: 0.3
     outs:
     - path: html
       hash: md5

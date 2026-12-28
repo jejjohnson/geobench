@@ -22,10 +22,14 @@ import pandas as pd
 
 import fit
 import model
+from geobench.tutorials.settings import read_settings
 
 
-FEWEST = 8
-STRIP, CLOUD, SQUARE = (200.0, 100.0), (400.0, 300.0), 200.0  # km along and km out, km
+CONFIG = read_settings(__file__)
+
+
+FEWEST = CONFIG["fewest"]
+STRIP, CLOUD, SQUARE = CONFIG["strip"], CONFIG["cloud"], CONFIG["square"]  # km along and km out, km
 
 
 def holes(sea, side, away, down):

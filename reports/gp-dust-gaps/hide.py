@@ -16,12 +16,18 @@ from cores import share
 from model import EAST_KM, HERE, WAYS, inducing, predict, read
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-DAYS = range(19, 26)
-WIDTH = 12.0  # degrees, 1,270 km
-STARTS = (-59.0, -53.0, -47.0, -41.0, -35.0, -29.0)
-HIDDEN, BESIDE = 1000, 100  # the fewest readings in a strip, and in the degree on each side of it
-EDGES = (0, 50, 100, 200, 300, 400, 600, 1200)  # km to the nearest reading that is left
+
+CONFIG = read_settings(__file__)
+
+
+DAYS = range(*CONFIG["days"])
+WIDTH = CONFIG["width"]  # degrees, 1,270 km
+STARTS = CONFIG["starts"]
+HIDDEN, BESIDE = CONFIG["hidden"], CONFIG["beside"]  # the fewest readings in a strip, and in the degree on each side of it
+EDGES = CONFIG["edges"]  # km to the nearest reading that is left
 
 
 def between(rest, hidden, start):
@@ -64,10 +70,6 @@ def one(task):
 
 
 FITS = json.loads((HERE / "fits/settings.json").read_text())
-
-
-def rms(gap):
-    return float(np.sqrt(np.mean(gap**2)))
 
 
 def main():

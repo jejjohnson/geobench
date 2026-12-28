@@ -2,7 +2,7 @@
 # The fits run in their own environment (`needs.txt`): the default one has no JAX, and the bench pins an older gaussx.
 # The libraries pin each other at older commits, so the same file also overrides those pins.
 vars:
-  - run: uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
+  - run: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python
 stages:
   fit:
     cmd: ${run} fit.py
@@ -11,6 +11,10 @@ stages:
       - fit.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   explain:
@@ -21,6 +25,10 @@ stages:
       - fits/settings.json
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - explain
+          - model
     outs:
       - fits/explain.json
       - fits/explain.npz
@@ -33,6 +41,11 @@ stages:
       - hide.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - explain
+          - hide
+          - model
     outs:
       - fits/hidden.json
   maps:
@@ -44,6 +57,10 @@ stages:
       - maps.py
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - maps
+          - model
     outs:
       - fits/maps.json
       - fits/maps.npz
@@ -55,12 +72,15 @@ stages:
       - fits/settings.json
       - model.py
       - needs.txt
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - model
     outs:
       - fits/cost.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -72,5 +92,8 @@ stages:
       - fits/maps.npz
       - fits/settings.json
       - oxygen.js
+    params:
+      - ../../configs/reports/gp-ocean-oxygen.yaml:
+          - draw
     outs:
       - html

@@ -1,29 +1,66 @@
 schema: '2.0'
 stages:
   starts@chile:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
-      chile
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python starts.py chile
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/harbour.npz
       hash: md5
       md5: f18701c51a87b1fb9c85613874eda84f
       size: 12856
     - path: model.py
       hash: md5
-      md5: 4bdf12e143510a5e8fdb45afdcd041b9
-      size: 3037
+      md5: ac7c2085e923448cc66a3facf4a6e5aa
+      size: 3108
     - path: starts.py
       hash: md5
-      md5: 5f743e361cbe3596a2c815710371e074
-      size: 7254
+      md5: 3576dfd53db1af17bd79ac44522b1fbc
+      size: 7350
+    params:
+      ../../configs/reports/gp-ringing-bay.yaml:
+        model:
+          arrival:
+            chile: 14.6
+            japan: 4.0
+            tonga: 5.0
+          seen: 120
+          hidden: 30
+          every: 80
+          windows: 5
+          prior:
+            period:
+            - 35.0
+            - 0.5
+            size:
+            - 8.0
+            - 0.7
+            memory:
+            - 6.0
+            - 0.7
+            noise:
+            - 1.5
+            - 0.5
+          swings: 3
+          slow:
+          - 15.0
+          - 4.0
+        starts:
+          starts: 48
+          steps: 300
+          rate: 0.1
+          same: 0.015
     outs:
     - path: fits/chile.json
       hash: md5
@@ -34,29 +71,66 @@ stages:
       md5: 7644feccba904be93fe8516f0a36ae5b
       size: 46157
   starts@japan:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
-      japan
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python starts.py japan
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/harbour.npz
       hash: md5
       md5: f18701c51a87b1fb9c85613874eda84f
       size: 12856
     - path: model.py
       hash: md5
-      md5: 4bdf12e143510a5e8fdb45afdcd041b9
-      size: 3037
+      md5: ac7c2085e923448cc66a3facf4a6e5aa
+      size: 3108
     - path: starts.py
       hash: md5
-      md5: 5f743e361cbe3596a2c815710371e074
-      size: 7254
+      md5: 3576dfd53db1af17bd79ac44522b1fbc
+      size: 7350
+    params:
+      ../../configs/reports/gp-ringing-bay.yaml:
+        model:
+          arrival:
+            chile: 14.6
+            japan: 4.0
+            tonga: 5.0
+          seen: 120
+          hidden: 30
+          every: 80
+          windows: 5
+          prior:
+            period:
+            - 35.0
+            - 0.5
+            size:
+            - 8.0
+            - 0.7
+            memory:
+            - 6.0
+            - 0.7
+            noise:
+            - 1.5
+            - 0.5
+          swings: 3
+          slow:
+          - 15.0
+          - 4.0
+        starts:
+          starts: 48
+          steps: 300
+          rate: 0.1
+          same: 0.015
     outs:
     - path: fits/japan.json
       hash: md5
@@ -67,29 +141,66 @@ stages:
       md5: c4b306f1cfee809781bb8b541ce868be
       size: 60790
   starts@tonga:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python starts.py 
-      tonga
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python starts.py tonga
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/harbour.npz
       hash: md5
       md5: f18701c51a87b1fb9c85613874eda84f
       size: 12856
     - path: model.py
       hash: md5
-      md5: 4bdf12e143510a5e8fdb45afdcd041b9
-      size: 3037
+      md5: ac7c2085e923448cc66a3facf4a6e5aa
+      size: 3108
     - path: starts.py
       hash: md5
-      md5: 5f743e361cbe3596a2c815710371e074
-      size: 7254
+      md5: 3576dfd53db1af17bd79ac44522b1fbc
+      size: 7350
+    params:
+      ../../configs/reports/gp-ringing-bay.yaml:
+        model:
+          arrival:
+            chile: 14.6
+            japan: 4.0
+            tonga: 5.0
+          seen: 120
+          hidden: 30
+          every: 80
+          windows: 5
+          prior:
+            period:
+            - 35.0
+            - 0.5
+            size:
+            - 8.0
+            - 0.7
+            memory:
+            - 6.0
+            - 0.7
+            noise:
+            - 1.5
+            - 0.5
+          swings: 3
+          slow:
+          - 15.0
+          - 4.0
+        starts:
+          starts: 48
+          steps: 300
+          rate: 0.1
+          same: 0.015
     outs:
     - path: fits/tonga.json
       hash: md5
@@ -100,16 +211,17 @@ stages:
       md5: 44a9c636274642471d3a7622ade6cdcb
       size: 51359
   one:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python one.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python one.py
     deps:
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: data/harbour.npz
       hash: md5
       md5: f18701c51a87b1fb9c85613874eda84f
@@ -120,12 +232,55 @@ stages:
       size: 25893
     - path: model.py
       hash: md5
-      md5: 4bdf12e143510a5e8fdb45afdcd041b9
-      size: 3037
+      md5: ac7c2085e923448cc66a3facf4a6e5aa
+      size: 3108
     - path: one.py
       hash: md5
-      md5: 02a48f02d817a4595d5d115c5bea981d
-      size: 3614
+      md5: f087e316b3c33a359e43e04f345e86fb
+      size: 3774
+    params:
+      ../../configs/reports/gp-ringing-bay.yaml:
+        model:
+          arrival:
+            chile: 14.6
+            japan: 4.0
+            tonga: 5.0
+          seen: 120
+          hidden: 30
+          every: 80
+          windows: 5
+          prior:
+            period:
+            - 35.0
+            - 0.5
+            size:
+            - 8.0
+            - 0.7
+            memory:
+            - 6.0
+            - 0.7
+            noise:
+            - 1.5
+            - 0.5
+          swings: 3
+          slow:
+          - 15.0
+          - 4.0
+        one:
+          periods:
+          - 14
+          - 80
+          - 90
+          sizes:
+          - 3.0
+          - 5.0
+          - 8.0
+          chains: 4
+          warmup: 150
+          draws: 100
+          depth: 6
+          seed: 1
+          seed_starts: 2
     outs:
     - path: fits/one.json
       hash: md5
@@ -136,12 +291,13 @@ stages:
       md5: bb29d73672560fbfa5f3885f26b1a57c
       size: 27891
   draw:
-    cmd: uv run --project ../gp-ships-and-drifters --locked python draw.py
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python draw.py
     deps:
-    - path: ../gp-four-forms/draw.py
+    - path: ../../src/geobench/tutorials/figures.py
       hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -164,12 +320,12 @@ stages:
       size: 23852
     - path: ../gp-ships-and-drifters/pyproject.toml
       hash: md5
-      md5: 1647fb78d9fd2fea350a9e5e11449d18
-      size: 2714
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
     - path: ../gp-ships-and-drifters/uv.lock
       hash: md5
-      md5: 91147aedc320b62dff508a8354a1db78
-      size: 46092
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
     - path: ../gp-two-coasts/graph.js
       hash: md5
       md5: 02a1006486a06a9db5c6073f260adeb9
@@ -180,8 +336,8 @@ stages:
       size: 12856
     - path: draw.py
       hash: md5
-      md5: 784c42666303d3406c07bcdb048126b9
-      size: 6080
+      md5: ab80682a517116e4b5c59d7bce778bf6
+      size: 4119
     - path: fits/chile.json
       hash: md5
       md5: c719ddeae7fac2344d85f6b301319d84
@@ -212,12 +368,40 @@ stages:
       size: 51359
     - path: model.py
       hash: md5
-      md5: 4bdf12e143510a5e8fdb45afdcd041b9
-      size: 3037
+      md5: ac7c2085e923448cc66a3facf4a6e5aa
+      size: 3108
     - path: starts.js
       hash: md5
       md5: 60fa4f5287bfa1fb8c5bf1dfadd80772
       size: 10911
+    params:
+      ../../configs/reports/gp-ringing-bay.yaml:
+        model:
+          arrival:
+            chile: 14.6
+            japan: 4.0
+            tonga: 5.0
+          seen: 120
+          hidden: 30
+          every: 80
+          windows: 5
+          prior:
+            period:
+            - 35.0
+            - 0.5
+            size:
+            - 8.0
+            - 0.7
+            memory:
+            - 6.0
+            - 0.7
+            noise:
+            - 1.5
+            - 0.5
+          swings: 3
+          slow:
+          - 15.0
+          - 4.0
     outs:
     - path: html
       hash: md5

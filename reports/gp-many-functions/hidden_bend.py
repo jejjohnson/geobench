@@ -9,19 +9,25 @@ its best value is learned with the settings. It lost, and `fits/hidden_bend.csv`
 
 import numpy as np
 import pandas as pd
-from model import HERE, matern52
+from model import HERE
 from scipy.linalg import cho_solve, cholesky, solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
 
-NODES = np.linspace(-3.2, 3.2, 14)  # where g is described, in units of 2° of latitude from 36° N
-CENTRE, WIDTH = np.log([1.0, 1.0, 0.03]), np.array([0.7, 1.0, 1.0])  # size, width and noise of the outer GP
-CENTRE_BEND, WIDTH_BEND = np.log([1.0, 1.5]), 0.5  # size and width of g
-JITTER = 1e-6
+
+CONFIG = read_settings(__file__)
+
+
+NODES = np.linspace(*CONFIG["nodes"])  # where g is described, in units of 2° of latitude from 36° N
+CENTRE, WIDTH = np.log(CONFIG["centre"]), np.array(CONFIG["width"])  # size, width and noise of the outer GP
+CENTRE_BEND, WIDTH_BEND = np.log(CONFIG["centre_bend"]), CONFIG["width_bend"]  # size and width of g
+JITTER = CONFIG["jitter"]
 
 
 def kernel(a, b, width):
-    return matern52(np.abs(a[:, None] - b[None]), width)
+    return matern(np.abs(a[:, None] - b[None]), width, 2.5)
 
 
 def outer(p, h, y):

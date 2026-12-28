@@ -1,6 +1,6 @@
 """The formulas of `model.py` against brute force: dense algebra, integrals on a grid, and a problem whose answer is known.
 
-    uv run --locked python check.py
+    PYTHONPATH=../../src uv run --locked python check.py
 """
 
 import gaussx_infer as gi

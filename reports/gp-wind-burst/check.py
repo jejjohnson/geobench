@@ -1,6 +1,6 @@
 """The rules against closed forms, the sites against dense algebra, and the sampler against a million weighted draws.
 
-uvx --python 3.13 --with-requirements needs.txt python check.py
+PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import json

@@ -1,0 +1,66 @@
+# The settings of reports/gp-buoy-day, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: ["2023-08-08", "2023-08-14"]
+
+fit:
+  bounds:
+    slow: [0.1, 5]
+    slow_memory: [1, 100]
+    steady: [0.02, 3]
+    day: [0.02, 3]
+    shape: [0.3, 5]
+    change: [0.5, 400]
+    rough: [0.02, 1]
+    rough_memory: [0.02, 5]
+    noise: [0.01, 0.2]
+
+hide:
+  ways:
+    page: [page, true]
+    one: [one, true]
+    matern: [matern, true]
+    loose: [loose, true]
+    flat: [flat, true]
+    alone: [page, false]
+
+model:
+  longitude: -89.66  # degrees east
+  sunrise: 6.5  # sunrise, satellite, night, warmest: solar time, hours
+  satellite: 13.5
+  night: 1.5
+  warmest: 16.5
+  half: "2023-07-01"  # for pd.Timestamp
+  june: ["2023-06-05", "2023-06-19"]
+  # the score has more than one peak: a rest that lasts for days, or one of some hours
+  starts:
+    slow rest:
+      slow: 0.8
+      slow_memory: 7.0
+      steady: 0.2
+      day: 0.2
+      shape: 1.0
+      change: 10.0
+      rough: 0.18
+      rough_memory: 0.3
+      noise: 0.055
+    fast rest:
+      slow: 1.6
+      slow_memory: 15.0
+      steady: 0.36
+      day: 0.23
+      shape: 2.0
+      change: 0.84
+      rough: 0.08
+      rough_memory: 0.08
+      noise: 0.02
+  models:
+    page: [4, rbf, 4]
+    one: [1, rbf, 4]
+    matern: [4, matern, 2]
+    flat: [null, rbf, 4]
+    loose: [4, rbf, 4]
+
+nats:
+  harmonics: 6  # for range
+  numbers: [1, 7]  # for range

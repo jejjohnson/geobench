@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path[1:1] = [str(HERE.parent / "kern-ocean-patterns"), str(HERE.parent / "kern-world-map")]
@@ -12,8 +14,11 @@ from globe import area, december, of_distance, on_globe  # noqa: E402
 from patterns import NOISE, readings  # noqa: E402
 
 
+CONFIG = read_settings(__file__)
+
+
 NAMES = ("rbf", "matern32", "matern12")
-ATLANTIC = (20, 60, 280, 350)  # latitude and longitude of the busy corner
+ATLANTIC = CONFIG["atlantic"]  # latitude and longitude of the busy corner
 
 
 def points(places, stretch=1.0):

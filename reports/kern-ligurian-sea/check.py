@@ -1,7 +1,9 @@
 """The kernels against another way to compute them, and the shortcut for the leave-one-out errors. `python check.py`"""
 
 import numpy as np
-from model import CENTRE, KERNELS, Ridge, cruises
+from model import CENTRE, cruises
+
+from geobench.tutorials.kernels import KERNELS, KernelRidge
 
 
 if __name__ == "__main__":
@@ -11,8 +13,8 @@ if __name__ == "__main__":
     # the shortcut against really leaving each cruise out
     for name, ell in (("rbf", 0.2), ("periodic", 0.5), ("cubic", 2.0)):
         k = lambda a, b, name=name, ell=ell: KERNELS[name](a, b, ell)
-        slow = [y[n] - Ridge(k, np.delete(x, n), np.delete(y, n), 0.1)(x[[n]])[0] for n in range(len(x))]
-        assert np.allclose(Ridge(k, x, y, 0.1).left_out, slow)
+        slow = [y[n] - KernelRidge(k, np.delete(x, n), np.delete(y, n), 0.1)(x[[n]])[0] for n in range(len(x))]
+        assert np.allclose(KernelRidge(k, x, y, 0.1).left_out, slow)
     # the rational quadratic is a mean of RBFs whose squared lengths differ
     r = np.linspace(-3, 3, 61)
     weight = np.random.default_rng(0).gamma(3, 1 / 3, 200_000)

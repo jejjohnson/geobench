@@ -14,19 +14,20 @@ import numpy as np
 import pandas as pd
 from model import HERE
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 RECORD = "https://zenodo.org/api/records/13218449/files"
 MEANS, RAW = f"{RECORD}/GPOD_5km_binned_freeboard_2018-2019.csv/content", f"{RECORD}/GPOD_elevation_2018-2019.csv/content"
 COLUMNS = "x y t lon lat date elevation interpSLA class SAT track".split()
-PERIODS = (17880, 17911, 17935, 17956, 17987)  # days since 1970: 15 Dec, 15 Jan, 8 Feb, 1 Mar, 1 Apr
-DAYS, CELL = 4, 5  # days on both sides, and km
-LOWEST, HIGHEST = -0.35, 0.65  # m
+PERIODS = CONFIG["periods"]  # days since 1970: 15 Dec, 15 Jan, 8 Feb, 1 Mar, 1 Apr
+DAYS, CELL = CONFIG["days"], CONFIG["cell"]  # days on both sides, and km
+LOWEST, HIGHEST = CONFIG["lowest"], CONFIG["highest"]  # m
 # where some days start in the file: gigabytes, and days since 1970
-MARKS = {
-    "CS2": ((0, 17866), (0.2, 17884), (0.4, 17902), (0.6, 17921), (0.8, 17939), (1.0, 17957), (1.2, 17975), (1.4, 17992), (1.6, 18009)),
-    "S3A": ((1.8, 17862), (2.0, 17890), (2.2, 17918), (2.4, 17946), (2.6, 17971), (2.8, 17995)),
-    "S3B": ((3.0, 17863), (3.2, 17891), (3.4, 17919), (3.6, 17947), (3.8, 17972), (4.0, 17996)),
-}
+MARKS = CONFIG["marks"]
 
 
 def part(first, last):

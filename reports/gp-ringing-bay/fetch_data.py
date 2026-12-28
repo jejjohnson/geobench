@@ -18,26 +18,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/tabledap"
-EVENTS = {
-    "chile": "2010-02-27T06:00:00Z",
-    "japan": "2011-03-11T12:00:00Z",
-    "tonga": "2022-01-15T10:00:00Z",
-}
-PERIODS = (
-    12.4206,
-    12.0,
-    12.6583,
-    11.9672,
-    23.9345,
-    25.8193,
-    24.0659,
-    26.8684,
-    6.2103,
-    6.1033,
-)  # hours
+EVENTS = CONFIG["events"]  # when the readings start
+PERIODS = CONFIG["periods"]  # hours
 
 
 def series(start, stop):

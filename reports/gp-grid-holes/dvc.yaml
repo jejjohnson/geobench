@@ -7,6 +7,9 @@ stages:
       - data/bay.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - model
     outs:
       - fits/map.npz
       - fits/settings.json
@@ -16,6 +19,10 @@ stages:
       - data/bay.npz
       - dineof.py
       - model.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - dineof
+          - model
     outs:
       - fits/dineof.npz
   hide:
@@ -26,6 +33,11 @@ stages:
       - fits/dineof.npz
       - hide.py
       - model.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - dineof
+          - hide
+          - model
     outs:
       - fits/hidden.json
       - fits/hidden.npz
@@ -36,6 +48,10 @@ stages:
       - fits/settings.json
       - line.py
       - model.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - line
+          - model
     outs:
       - fits/line.json
   times:
@@ -45,13 +61,17 @@ stages:
       - fits/settings.json
       - model.py
       - times.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - model
+          - times
     outs:
       - fits/times.csv
       - fits/times.json
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -62,5 +82,8 @@ stages:
       - fits/times.csv
       - holes.js
       - model.py
+    params:
+      - ../../configs/reports/gp-grid-holes.yaml:
+          - model
     outs:
       - html

@@ -12,6 +12,10 @@ from scipy.linalg import block_diag
 from scipy.optimize import minimize
 
 import model
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 NAMES = list(model.FIRST_GUESS)
@@ -67,7 +71,7 @@ def shuffled(y):
 
 # A second start: narrow waves that crawl. A speed can also stand in for a sea that changes smoothly at one place, so
 # the search must have the chance to use it like that, in both directions.
-NARROW = model.FIRST_GUESS | dict(wave_range=70.0, wave_memory=30.0, still_range=100.0, own_size=4.0, own_memory=15.0)
+NARROW = model.FIRST_GUESS | CONFIG["narrow"]
 
 
 def starts(speed):

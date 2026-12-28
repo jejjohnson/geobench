@@ -14,15 +14,17 @@ from model import HERE, SEEN, log_joint, start, windows
 from numpyro.diagnostics import summary
 from numpyro.infer import MCMC, NUTS
 
+from geobench.tutorials.settings import read_settings
 
-PERIODS = np.geomspace(14, 80, 90)  # minutes
-SIZES = 3.0, 5.0, 8.0  # cm
+
+CONFIG = read_settings(__file__)
+
+
+PERIODS, SIZES = np.geomspace(*CONFIG["periods"]), CONFIG["sizes"]  # minutes, cm
+# short, since every step solves with 120 readings up to 64 times
 CHAINS, WARMUP, DRAWS, DEPTH = (
-    4,
-    150,
-    100,
-    6,
-)  # short, since every step solves with 120 readings up to 64 times
+    CONFIG[k] for k in ("chains", "warmup", "draws", "depth")
+)
 
 
 if __name__ == "__main__":
@@ -78,8 +80,8 @@ if __name__ == "__main__":
     )
     begin = time.perf_counter()
     mcmc.run(
-        jr.key(1),
-        init_params=jax.vmap(start)(jr.split(jr.key(2), CHAINS)),
+        jr.key(CONFIG["seed"]),
+        init_params=jax.vmap(start)(jr.split(jr.key(CONFIG["seed_starts"]), CHAINS)),
         extra_fields=("num_steps", "potential_energy", "diverging"),
     )
     draws, extra = (

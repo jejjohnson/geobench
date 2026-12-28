@@ -7,6 +7,8 @@ Only floats with a fix, because for the others we don't know the place to compar
 
 import os
 
+from geobench.tutorials.settings import read_settings
+
 
 os.environ |= {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}  # one thread a fit
 
@@ -18,8 +20,11 @@ from fit import best_settings, open_up
 from model import HERE, NODES, north_of, readings
 
 
-SWEEPS = 600
-MODELS = {"1110": (True, True, True, False), "1111": (True, True, True, True), "0000": (False,) * 4, "1100": (True, True, False, False), "0011": (False, False, True, True)}
+CONFIG = read_settings(__file__)
+
+
+SWEEPS = CONFIG["sweeps"]
+MODELS = CONFIG["models"]
 
 
 def predict(job):

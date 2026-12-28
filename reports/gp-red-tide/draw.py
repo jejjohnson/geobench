@@ -9,19 +9,23 @@ Writes `html/<figure>.html`, one figure a file, and `html/zoo.mjs`, the module w
 keeps, and the map with one odd reading are computed in the browser.
 """
 
-import base64
 import json
-import re
 from pathlib import Path
 
 import numpy as np
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
 INTRO, KUROSHIO, COASTS, OZONE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole"))
 BORROWED = {INTRO / "start.js": ("cholesky", "forward"), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",)}
-TURN = np.radians(28.0)  # as in model.py, which needs jax
-STATIONS = 12  # of each kind of cast
+TURN = np.radians(CONFIG["turn"])  # as in model.py, which needs jax
+STATIONS = CONFIG["stations"]  # of each kind of cast
 WORDS = {
     "ordered": "Ordered category", "negbin": "Negative binomial", "plus_one": "log(count + 1)", "censored": "Censored", "softmax": "Softmax", "near_10": "10 nearest bottles",
     "near_1": "Nearest bottle", "all": "Base rate", "poisson": "Poisson",
@@ -41,12 +45,6 @@ FIGURES = {
 
 def load(name):
     return json.loads((HERE / f"fits/{name}.json").read_text())
-
-
-def pack(values, kind):
-    values = np.round(np.asarray(values, float))
-    assert np.iinfo(kind).min <= values.min() and values.max() <= np.iinfo(kind).max, "a number doesn't fit"
-    return base64.b64encode(values.astype(kind).tobytes()).decode()
 
 
 def flat(lat, lon):
@@ -122,26 +120,6 @@ def figure_data():
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the tools of four other reports, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    palette = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    borrowed = "\n".join(re.search(rf"^(?:const|function) {name}\b.*$", file.read_text(encoding="utf-8"), re.M)[0] for file, names in BORROWED.items() for name in names)
-    top = "// The figures of 'gp_zoo.md': written by geobench's reports/gp-red-tide/draw.py.\n"
-    mine = (HERE / "zoo.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", palette, tools, borrowed, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "zoo.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_zoo.md", [HERE / "zoo.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "zoo", module, FIGURES, INTRO / "start.css"))

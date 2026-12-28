@@ -1,0 +1,20 @@
+# The settings of reports/kern-slow-waves, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  rows: [13.125, 22.125, 31.125]
+
+fetch_data:
+  first: "2018-01-03"  # for np.datetime64
+  weeks: 365
+
+fit:
+  widths: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+  some: 400  # places whose future we learn from
+  ranks: [10, 30, 100, 300, 1000]
+  seed: 0
+  seed_main: 0
+
+waves:
+  weeks: 8  # from the map that we see to the map that we want
+  learn: 261  # maps of 2018 to 2022. The other 104 are of 2023 and 2024
+  knots: [-14, 14, 8]  # for np.linspace

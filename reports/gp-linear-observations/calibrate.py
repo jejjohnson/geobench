@@ -11,18 +11,24 @@ distance, as a standard deviation that a few warm readings cannot spoil. For eac
 
 import numpy as np
 import pandas as pd
-from model import BEAM, FREEZING, HERE, Day, apart, matern32, tables, to_lonlat
+from model import BEAM, FREEZING, HERE, Day, apart, tables, to_lonlat
 from scipy.optimize import minimize
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.settings import read_settings
 
-WIDE_BOX = (-61.0, -41.0, 42.0, 57.0)
-SCORED = (3, 5, 13, 21, 22, 23, 24, 27)  # the days with an edge, pixels and a clear sky near each other
-BINS = np.array([0, 1, 22, 35, 50, 70, 100])  # km; the pixels are 17 to 28 km apart
-CLEAR = 0.85  # the part of the footprint that the infrared must cover
-CELL_KM2 = 123.6  # one infrared cell, 0.1° x 0.1°, on the equator
-CLEAR_FOR = 80.0  # km: the widest footprint that the comparison of blurs has to cover
-FEWEST = 150  # pixels a day
-AT_ICE = 12.0  # km
+
+CONFIG = read_settings(__file__)
+
+
+WIDE_BOX = CONFIG["wide_box"]
+SCORED = CONFIG["scored"]  # the days with an edge, pixels and a clear sky near each other
+BINS = np.array(CONFIG["bins"])  # km; the pixels are 17 to 28 km apart
+CLEAR = CONFIG["clear"]  # the part of the footprint that the infrared must cover
+CELL_KM2 = CONFIG["cell_km2"]  # one infrared cell, 0.1° x 0.1°, on the equator
+CLEAR_FOR = CONFIG["clear_for"]  # km: the widest footprint that the comparison of blurs has to cover
+FEWEST = CONFIG["fewest"]  # pixels a day
+AT_ICE = CONFIG["at_ice"]  # km
 
 
 def footprint(d, area, beam=BEAM):
@@ -54,7 +60,7 @@ def shared(rows):
 
     def loss(p):
         size, wide, noise = np.exp(p)
-        return (((size**2 * matern32(middle, wide) + np.r_[noise**2, np.zeros(len(middle) - 1)]) - seen) ** 2).sum()
+        return (((size**2 * matern(middle, wide) + np.r_[noise**2, np.zeros(len(middle) - 1)]) - seen) ** 2).sum()
 
     return np.exp(minimize(loss, np.log([0.24, 30, 0.1]), method="Nelder-Mead", options=dict(maxiter=2000, xatol=1e-5, fatol=1e-12)).x), middle, seen
 

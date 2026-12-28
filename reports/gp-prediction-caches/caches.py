@@ -16,10 +16,15 @@ from model import (
 from months import per_float, without_floats
 from scipy.linalg import cho_factor, cho_solve, cholesky
 
+from geobench.tutorials.settings import read_settings
 
-STEPS = (10, 20, 40, 70, 100, 150, 200, 300, 400, 600, 800, 1000)
-SOLVES = (10, 30, 100, 300, 1000)
-RANK, SEED = 400, 0
+
+CONFIG = read_settings(__file__)
+
+
+STEPS = CONFIG["steps"]
+SOLVES = CONFIG["solves"]
+RANK, SEED = CONFIG["rank"], CONFIG["seed"]
 
 
 def preconditioner(K, shift, rank):

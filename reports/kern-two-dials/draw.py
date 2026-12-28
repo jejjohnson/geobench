@@ -11,9 +11,14 @@ import sys
 import numpy as np
 from ridge import HERE, pixels, some
 
+from geobench.tutorials.settings import read_settings
+
 
 sys.path.insert(1, str(HERE.parent / "kern-gulf-stream"))
 from module import write  # noqa: E402
+
+
+CONFIG = read_settings(__file__)
 
 
 FIGURES = {
@@ -23,12 +28,12 @@ FIGURES = {
     "beyond": "Guess the edge from the middle",
     "enough": "How many pixels are enough",
 }
-FEW = 60
+FEW = CONFIG["few"]
 
 
 if __name__ == "__main__":
     said = json.loads((HERE / "fits/dials.json").read_text())
-    s = some(pixels(), FEW, seed=3)
+    s = some(pixels(), FEW, seed=CONFIG["seed"])
     x = s["X"][:, 1]
     keep = {k: said[k] for k in ("lengths", "ridges", "far", "edges", "sizes", "beyond")}
     keep |= {k: np.round(said[k], 3).tolist() for k in ("seen", "one_out", "days", "free")}

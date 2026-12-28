@@ -1,0 +1,43 @@
+# The settings of reports/gp-clear-sky, a section for each script (geobench.tutorials.settings reads them).
+
+cost:
+  sizes: [250, 500, 1000, 2000]
+  seed: 0
+
+days:
+  rates: [1.0, 0.7, 0.5]
+  few: 5  # clear or cloudy places
+  start: [1.0, 0.7, 80.0]
+
+fetch_data:
+  start: [2024, 1, 1]  # for date
+  days: 91
+  west: -86.0
+  east: -82.0
+  south: 8.0
+  north: 11.4
+  times: [960, 970, 980]  # minutes of the day: the three orbits of Sentinel-2 over this window
+  clear: 1  # 0 clear, 1 probably clear, 2 probably cloudy, 3 cloudy
+  far: 2  # pixels on each side: a square of 10 km
+
+model:
+  seed: 0
+  jitter: 0.0001  # on the diagonal of the prior, a constant
+  centre: [9.7, -84.0]
+  step: 0.2  # degrees between the places
+  month: 31  # for range; January
+  box: [[-15, 15], [-3, 3.5], [5, 2000], [-3, 3.5], [5, 2000]]
+  start: [1.0, 0.0, 80.0, 0.0, 80.0]
+  damping: 0.7  # of EP
+  keep: 4000  # keep, thin, warm: of the exact sampler
+  thin: 10
+  warm: 2000
+  rungs: 6  # rungs, rung_keep: from EP's Gaussian to the posterior, for the evidence
+  rung_keep: 1500
+
+month:
+  chains: 4
+  months: {january: [0, 31], february: [31, 60], march: [60, 91]}
+  thin: 2  # every second pixel, in both directions
+  ahead: 23  # looks: the two orbits overlap in a strip that both see in February and March
+  seed: 1

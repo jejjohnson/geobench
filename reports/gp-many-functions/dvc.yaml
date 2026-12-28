@@ -3,11 +3,16 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/buoys.csv
       - data/heights.csv
       - data/temperature.csv
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-many-functions.yaml:
+          - model
     outs:
       - fits/left_out.csv
       - fits/maps.npz
@@ -16,6 +21,8 @@ stages:
   sweeps:
     cmd: python sweeps.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/buoys.csv
       - data/heights.csv
       - data/temperature.csv
@@ -23,6 +30,10 @@ stages:
       - fits/sea.json
       - model.py
       - sweeps.py
+    params:
+      - ../../configs/reports/gp-many-functions.yaml:
+          - model
+          - sweeps
     outs:
       - fits/one_satellite.csv
       - fits/one_satellite.npz
@@ -30,6 +41,8 @@ stages:
   stack:
     cmd: python stack.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/buoys.csv
       - data/heights.csv
       - data/temperature.csv
@@ -37,6 +50,10 @@ stages:
       - fits/sea.json
       - model.py
       - stack.py
+    params:
+      - ../../configs/reports/gp-many-functions.yaml:
+          - model
+          - stack
     outs:
       - fits/stack.csv
       - fits/stack.npz
@@ -44,15 +61,24 @@ stages:
   hidden_bend:
     cmd: python hidden_bend.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
       - data/temperature.csv
       - hidden_bend.py
       - model.py
+    params:
+      - ../../configs/reports/gp-many-functions.yaml:
+          - hidden_bend
+          - model
     outs:
       - fits/hidden_bend.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - data/buoys.csv
@@ -69,5 +95,8 @@ stages:
       - fits/stack.npz
       - many.js
       - model.py
+    params:
+      - ../../configs/reports/gp-many-functions.yaml:
+          - model
     outs:
       - html

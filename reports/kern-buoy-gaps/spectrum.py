@@ -5,16 +5,22 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.kernels import KERNELS
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-ligurian-sea"))
-from model import KERNELS, START, YEAR, buoy  # noqa: E402
+from model import START, YEAR, buoy  # noqa: E402
 
 
-LONG, GAP = 240, slice(102, 138)  # hours: a window of ten days, and the 36 hours in its middle that we hide
-SUMMER = 0.42, 0.72  # June to the middle of September, as parts of a year
-LEARN, TEST = (2008, 2009, 2010, 2011, 2012), (2013, 2014, 2015)
-LATITUDE = 43.42  # °N, the buoy
+CONFIG = read_settings(__file__)
+
+
+LONG, GAP = CONFIG["long"], slice(*CONFIG["gap"])  # hours: a window of ten days, and the 36 hours in its middle that we hide
+SUMMER = CONFIG["summer"]  # June to the middle of September, as parts of a year
+LEARN, TEST = CONFIG["learn"], CONFIG["test"]
+LATITUDE = CONFIG["latitude"]  # °N, the buoy
 INERTIAL = 2 * np.sin(np.deg2rad(LATITUDE)) * 24 / 23.9345  # cycles per day: how often a current turns because the Earth does
 
 
@@ -42,12 +48,12 @@ def clock(a, b, along, across, ell, hour):
 
 # name: kernel, where the search for its settings starts (more than once, if it gets stuck). The noise is always the last setting.
 MODELS = {
-    "rbf": (lambda a, b, s, m: bump(a, b, s, m, 0), (1, 0.5)),
-    "matern": (rough, (1.2, 4)),
-    "day": (lambda a, b, s, m, s1, m1: rough(a, b, s, m) + beat(a, b, s1, m1), (1.2, 4, 0.3, 10)),
-    "turn": (lambda a, b, s, m, s1, m1, s2, m2, f: rough(a, b, s, m) + beat(a, b, s1, m1) + bump(a, b, s2, m2, f), (1.2, 4, 0.3, 10, 0.1, 0.6, 1.4)),
-    "bumps": (lambda a, b, s0, m0, s1, m1, s2, m2, f: bump(a, b, s0, m0, 0) + bump(a, b, s1, m1, 1) + bump(a, b, s2, m2, f), (1, 1, 0.3, 5, 0.3, 0.2, 1), (1, 1, 0.3, 5, 0.3, 0.2, 0.1), (1, 1, 0.3, 5, 0.3, 0.2, 2)),
-    "clock": (lambda a, b, s, m, along, across, m1, hour: rough(a, b, s, m) + clock(a, b, along, across, m1, hour), (1.2, 4, 0.3, 0.1, 10, 16)),
+    "rbf": (lambda a, b, s, m: bump(a, b, s, m, 0), CONFIG["models_starts"]["rbf"]),
+    "matern": (rough, CONFIG["models_starts"]["matern"]),
+    "day": (lambda a, b, s, m, s1, m1: rough(a, b, s, m) + beat(a, b, s1, m1), CONFIG["models_starts"]["day"]),
+    "turn": (lambda a, b, s, m, s1, m1, s2, m2, f: rough(a, b, s, m) + beat(a, b, s1, m1) + bump(a, b, s2, m2, f), CONFIG["models_starts"]["turn"]),
+    "bumps": (lambda a, b, s0, m0, s1, m1, s2, m2, f: bump(a, b, s0, m0, 0) + bump(a, b, s1, m1, 1) + bump(a, b, s2, m2, f), *CONFIG["models_starts"]["bumps"]),
+    "clock": (lambda a, b, s, m, along, across, m1, hour: rough(a, b, s, m) + clock(a, b, along, across, m1, hour), CONFIG["models_starts"]["clock"]),
 }
 
 

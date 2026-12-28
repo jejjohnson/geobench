@@ -7,8 +7,13 @@ import numpy as np
 import pandas as pd
 from model import FIRST, HERE, LAST, LOW, NX, SMOOTH, Rule, fit, floor, readings, sill, steps
 
+from geobench.tutorials.settings import read_settings
 
-DRAWS, SEED = 1000, 2
+
+CONFIG = read_settings(__file__)
+
+
+DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]
 
 
 def ask(depth):

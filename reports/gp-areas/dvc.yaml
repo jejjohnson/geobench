@@ -9,6 +9,10 @@ stages:
       - data/seas.json
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/gp-areas.yaml:
+          - fit
+          - model
     outs:
       - fits/scores.csv
       - fits/seas.csv
@@ -23,12 +27,17 @@ stages:
       - fit.py
       - model.py
       - twin.py
+    params:
+      - ../../configs/reports/gp-areas.yaml:
+          - fit
+          - model
+          - twin
     outs:
       - fits/twin.csv
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -40,5 +49,9 @@ stages:
       - fit.py
       - fits/seas.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-areas.yaml:
+          - fit
+          - model
     outs:
       - html

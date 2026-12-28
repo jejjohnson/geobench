@@ -10,12 +10,17 @@ styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 import base64
 import datetime as dt
 import json
-import re
 
 import numpy as np
 import pandas as pd
 from fit import ALL, FIRST, WINDOW
 from model import HERE, NOISE, WAVES, anomalies, grid, in_box, readings, spectra
+
+from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
 
 
 INTRO = HERE.parent / "gp-four-forms"
@@ -26,9 +31,9 @@ FIGURES = {
     "split": "The clouds, taken apart",
     "ahead": "Thirty days ahead",
 }
-JANUARY = (dt.date(2015, 1, 1) - FIRST).days
-LONG, LON = 8000, 120  # days and boxes of the grid on which the figures of the model are drawn
-SIDE, ROWS, CELL = 15, 41, 0.005  # the plane of waves: -15 to 15 around the Earth, 41 rows of 0.005 cycles a day
+JANUARY = (dt.date(*CONFIG["january"]) - FIRST).days
+LONG, LON = CONFIG["long"], CONFIG["lon"]  # days and boxes of the grid on which the figures of the model are drawn
+SIDE, ROWS, CELL = CONFIG["side"], CONFIG["rows"], CONFIG["cell"]  # the plane of waves: -15 to 15 around the Earth, 41 rows of 0.005 cycles a day
 
 
 def small(values, step):
@@ -36,10 +41,6 @@ def small(values, step):
     whole = np.round(np.asarray(values, float) / step)
     assert np.abs(whole).max() < 128
     return base64.b64encode(whole.astype(np.int8).tobytes()).decode()
-
-
-def pack(values):
-    return base64.b64encode(np.asarray(values, np.float32).tobytes()).decode()
 
 
 def cells(table):
@@ -68,33 +69,14 @@ def figure_data():
     waves = lambda table: cells(table[:half])  # noqa: E731
     return dict(
         maps=maps, ahead=ahead, pick=pick, bars=json.loads((HERE / "fits/bars.json").read_text())["bars"], noise=s[NOISE] ** 2,
-        plane={k: pack(waves(v)) for k, v in tables.items()}, seen=pack(cells(power)),
+        plane={k: pack(waves(v), "f4") for k, v in tables.items()}, seen=pack(cells(power), "f4"),
         boxes={k: small(waves(in_box(k, m, w).astype(float)) > 0.5, 1) for k in WAVES},
-        mm={k: pack([v[:, j % LON].mean() for j in range(-SIDE, SIDE + 1)]) for k, v in tables.items()},
-        ww={k: pack(waves(np.repeat(v.mean(axis=1, keepdims=True), LON, axis=1))[:, 0]) for k, v in tables.items()},
-        cov={k: pack(v[near]) for k, v in kernels.items()},
+        mm={k: pack([v[:, j % LON].mean() for j in range(-SIDE, SIDE + 1)], "f4") for k, v in tables.items()},
+        ww={k: pack(waves(np.repeat(v.mean(axis=1, keepdims=True), LON, axis=1))[:, 0], "f4") for k, v in tables.items()},
+        cov={k: pack(v[near], "f4") for k, v in kernels.items()},
     )  # fmt: skip
 
 
-def source():
-    """The module without its numbers: the introduction's tools, then this report's figures."""
-    intro = (INTRO / "start.js").read_text(encoding="utf-8")
-    colours = re.search(r"^const COLOURS = `.*?`;$", intro, re.S | re.M)[0]
-    tools = intro[intro.index("// ---- small tools") : intro.index("// ---- the model")]
-    tools = re.sub(r"^const place = .*\n", "", tools, flags=re.M)  # only for the ring
-    top = "// The figures of 'gp_waves.md': written by geobench's reports/gp-equatorial-waves/draw.py.\n"
-    mine = (HERE / "waves.js").read_text(encoding="utf-8")
-    return "\n".join([top + "const DATA = JSON.parse(`__DATA__`);", colours, tools, mine, intro[intro.index("export default") :]])
-
-
 if __name__ == "__main__":
-    shell = re.search(r'^PAGE = """(.*?)"""$', (INTRO / "draw.py").read_text(encoding="utf-8"), re.S | re.M)[1]
-    module = source().replace("__DATA__", json.dumps(figure_data(), separators=(",", ":")))
-    style = (INTRO / "start.css").read_text(encoding="utf-8").replace(":host", ":root")
-    folder = HERE / "html"
-    folder.mkdir(exist_ok=True)
-    (folder / "waves.mjs").write_text(module, encoding="utf-8")
-    for name, title in FIGURES.items():
-        page = shell.format(title=title, css=style, script=module.replace("export default", "const figures ="), model=json.dumps([["figure", name], ["alt", title]]))
-        (folder / f"{name}.html").write_text(page, encoding="utf-8")
-    print({name: (folder / f"{name}.html").stat().st_size for name in FIGURES})
+    module = with_data(figure_module(INTRO / "start.js", "gp_waves.md", [HERE / "waves.js"]), figure_data())
+    print(write_figures(HERE / "html", "waves", module, FIGURES, INTRO / "start.css"))

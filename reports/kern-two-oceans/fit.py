@@ -6,13 +6,20 @@
 import json
 
 import numpy as np
-from oceans import FAR, HERE, LENGTHS, by_sea, distances, fit, flat, great_circle, maps, matern, network, rms
+from oceans import FAR, HERE, LENGTHS, by_sea, distances, fit, flat, great_circle, maps, network
 from scipy.sparse.csgraph import dijkstra
 
+from geobench.tutorials.kernels import matern
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
 
-COUNTS, DRAWS, CLOSE = (50, 100), 20, 250  # readings, random sets of places, and "close to the other ocean" in km
+
+CONFIG = read_settings(__file__)
+
+
+COUNTS, DRAWS, CLOSE = CONFIG["counts"], CONFIG["draws"], CONFIG["close"]  # readings, random sets of places, and "close to the other ocean" in km
 YEAR = 7  # 2018, the map of the figures
-COLON, PANAMA_CITY = (-79.875, 9.625), (-79.375, 8.625)  # the sea cells in front of the two cities
+COLON, PANAMA_CITY = CONFIG["colon"], CONFIG["panama_city"]  # the sea cells in front of the two cities
 
 
 def around_south_america():
@@ -54,7 +61,7 @@ if __name__ == "__main__":
     two = places[[a]], places[[b]]
     said = dict(cells=len(places), spread=rms(sea - sea.mean(1, keepdims=True)), canal=float(great_circle(*two)[0, 0]), canal_flat=float(flat(*two, 9)[0, 0]), around=around_south_america(), across=[sea[:, a].tolist(), sea[:, b].tolist()])
     assert by_sea([a])[b, 0] == FAR
-    rng = np.random.default_rng(1903)
+    rng = np.random.default_rng(CONFIG["seed"])
     said["first"] = sorted(rng.choice(len(places), COUNTS[0], replace=False).tolist())  # the readings of the figures
     said["runs"] = {str(n): compare(n, rng) for n in COUNTS}
     # by sea, the matrix of all cells has negative eigenvalues at the length that the figures use

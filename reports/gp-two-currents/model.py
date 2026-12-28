@@ -16,17 +16,22 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
 INPUTS = "longitude", "latitude", "sea level", "sea floor", "season, cosine", "season, sine", "year"
-PICKED = 0, 1, 2  # sea level and the place
-HIDDEN_FLOATS, CHOOSING_FLOATS, SPLIT_SEED = 80, 40, 0  # whole floats: the test, and the ones that choose a setting
-WIDTHS = 7, 64, 64, 2  # the free network
-STEPS_OF, INSIDE = 3, 32  # the held one: three steps, each through 32 numbers
-JITTER = 1e-4  # r is never smaller: the noise is at least 1 % of the size
-KNOWN_NOISE = 1.1  # °C, when we say it: what the plain model finds with 500 to 2,000 profiles
-ROUNDS, FEW, RATE, SLOW = 1000, 300, 0.03, 3e-3  # of Adam: rounds with and without a network, the step for the settings, and for the weights
+PICKED = CONFIG["picked"]  # sea level and the place
+HIDDEN_FLOATS, CHOOSING_FLOATS, SPLIT_SEED = CONFIG["hidden_floats"], CONFIG["choosing_floats"], CONFIG["split_seed"]  # whole floats: the test, and the ones that choose a setting
+WIDTHS = CONFIG["widths"]  # the free network
+STEPS_OF, INSIDE = CONFIG["steps_of"], CONFIG["inside"]  # the held one: three steps, each through 32 numbers
+JITTER = CONFIG["jitter"]  # r is never smaller: the noise is at least 1 % of the size
+KNOWN_NOISE = CONFIG["known_noise"]  # °C, when we say it: what the plain model finds with 500 to 2,000 profiles
+ROUNDS, FEW, RATE, SLOW = CONFIG["rounds"], CONFIG["few"], CONFIG["rate"], CONFIG["slow"]  # of Adam: rounds with and without a network, the step for the settings, and for the weights
 
 
 # ---- the data
@@ -61,11 +66,11 @@ class Units:
 
 def draw(d, n, seed, also=True):
     """`n` of the profiles that a fit may see. A larger n holds the smaller one."""
-    return np.random.default_rng(100 + seed).permutation(np.flatnonzero(d["open"] & also))[:n]
+    return np.random.default_rng(CONFIG["seed_draw"] + seed).permutation(np.flatnonzero(d["open"] & also))[:n]
 
 
 # ---- the functions g
-def start(kind, seed=0, plain=None):
+def start(kind, seed=CONFIG["seed"], plain=None):
     p = dict(stretch=jnp.full(len(PICKED) if kind == "picked" else 7, -1.0), share=jnp.log(0.4))
     keys = jax.random.split(jax.random.key(seed), 8)
     if kind == "free":
@@ -184,7 +189,7 @@ def predict(p, kind, x, y, new, c=0.0, noise=None):
 
 
 # ---- the last layer as a regression on random waves: N M² and not N³
-def waves(count, size, seed=0):
+def waves(count, size, seed=CONFIG["seed_waves"]):
     """Frequencies of a Matérn-5/2 with reach one (a Student-t with five degrees of freedom) and phases."""
     rng = np.random.default_rng(seed)
     return jnp.asarray(rng.normal(size=(count, size)) / np.sqrt(rng.chisquare(5, (count, 1)) / 5)), jnp.asarray(rng.uniform(0, 2 * np.pi, count))

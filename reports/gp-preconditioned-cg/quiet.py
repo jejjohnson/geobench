@@ -16,8 +16,13 @@ from fit import DRAWS, PART, YEARS, fit
 from hide import RANK, TOLERANCE, box_cycles, compare
 from model import HERE, SEED, Settings, around, ships, solve_all, times_kernel, trend
 
+from geobench.tutorials.settings import read_settings
 
-YEAR_AWAY = 2016
+
+CONFIG = read_settings(__file__)
+
+
+YEAR_AWAY = CONFIG["year_away"]
 
 
 def lists(seen, y):

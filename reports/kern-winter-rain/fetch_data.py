@@ -1,6 +1,6 @@
 """A map of the sea and the rain that followed it. Run by hand: the result is `data/`, kept by DVC.
 
-    uv run --no-project --with netCDF4,numpy python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,pyyaml python fetch_data.py
 
 1. How much warmer or colder than normal the sea was in each November from 1950 to 2026, on a grid of 2 degrees: NOAA's
    Extended Reconstructed Sea Surface Temperature, version 5, from CoastWatch's ERDDAP (5 MB).
@@ -16,12 +16,17 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 HERE = Path(__file__).parent
-YEARS = np.arange(1950, 2027)  # of the Novembers. The winter after the last one is not over yet
+YEARS = np.arange(*CONFIG["years"])  # of the Novembers. The winter after the last one is not over yet
 SEA = f"https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.nc?ssta%5B({YEARS[0]}-11-15):12:({YEARS[-1]}-11-15)%5D%5B(0.0)%5D%5B(-88):(88)%5D%5B(0):(358)%5D"
 RAIN = "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/"
-FLORIDA, INCH = "008", 25.4  # the state's number, and mm
+FLORIDA, INCH = "008", CONFIG["inch"]  # the state's number, and mm
 
 
 def fetch(url):

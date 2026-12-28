@@ -8,24 +8,22 @@ from model import EARTH, HERE, STORM, Stopped, covariance, finish, kernel, readi
 from scipy.linalg import cho_factor, cho_solve
 from scipy.sparse.linalg import LinearOperator, eigsh
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.runs import rms
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+
 
 # directions of each kind, readings first: (readings, steps), and the counts that the page can show
-WAYS = {"cg": (0, 200), "read": (1000, 0), "both": (300, 60)}
-SHOWN = {
-    "cg": (0, 1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200),
-    "read": (0, 1, 2, 5, 10, 20, 50, 100, 200, 300, 400, 500, 700, 1000),
-    "both": (0, 10, 50, 100, 200, 300, 301, 302, 303, 305, 310, 315, 320, 330, 340, 360),
-}
-FEWER = (100, 50, 30, 20, 15, 10, 7, 5, 4, 3, 2)  # every so many readings
-EXTRA = 5  # steps that BayesCG looks ahead
-SHIP = ((45.0, -39.5), (48.4, -5.5))
-TOO_HIGH = 9.0  # m
+WAYS = CONFIG["ways"]
+SHOWN = CONFIG["shown"]
+FEWER = CONFIG["fewer"]  # every so many readings
+EXTRA = CONFIG["extra"]  # steps that BayesCG looks ahead
+SHIP = CONFIG["ship"]
+TOO_HIGH = CONFIG["too_high"]  # m
 LAT, LON = (axis.ravel() for axis in np.meshgrid(np.arange(40.25, 62, 0.5), np.arange(-39.75, 0, 0.5), indexing="ij"))
-
-
-def on_globe(lat, lon):
-    lat, lon = np.radians(lat), np.radians(lon)
-    return np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=-1)
 
 
 def route(places=81):
@@ -35,10 +33,6 @@ def route(places=81):
     u = np.linspace(0, 1, places)[:, None]
     path = (np.sin((1 - u) * whole) * start + np.sin(u * whole) * end) / np.sin(whole)
     return np.degrees(np.arcsin(path[:, 2])), np.degrees(np.arctan2(path[:, 1], path[:, 0])), u[:, 0] * whole * EARTH
-
-
-def rms(v):
-    return float(np.sqrt(np.mean(v**2)))
 
 
 def condition(A, factor):

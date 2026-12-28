@@ -3,16 +3,21 @@ stages:
   fit:
     cmd: python fit.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - data/bottles.npz
       - fit.py
       - model.py
+    params:
+      - ../../configs/reports/kern-water-bottles.yaml:
+          - fit
+          - model
     outs:
       - fits/verbs.json
   draw:
     cmd: python draw.py
     deps:
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-every-unknown/unknowns.js
-      - ../gp-four-forms/draw.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -28,5 +33,8 @@ stages:
       - model.py
       - ../kern-gulf-stream/module.py
       - verbs.js
+    params:
+      - ../../configs/reports/kern-water-bottles.yaml:
+          - model
     outs:
       - html

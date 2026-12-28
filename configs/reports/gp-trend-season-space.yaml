@@ -1,0 +1,48 @@
+# The settings of reports/gp-trend-season-space, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  seed: 11
+
+fetch_sea:
+  months: ["1982-01", "2024-12"]
+  chunk: 180  # cells a side: 45 degrees
+  # west, east, south, north: the row of chunks ends at 45° N, so the last corner of the Adriatic
+  # is out
+  west: -6
+  east: 37
+  south: 30
+  north: 45
+  half: 8  # sea cells, of the sixteen in a box
+
+fit:
+  places:
+    Gulf of Lion: [4.5, 42.5]
+    Tyrrhenian Sea: [12.5, 39.5]
+    Northern Adriatic: [13.5, 44.5]
+    Ionian Sea: [18.5, 36.5]
+    Levantine Sea: [31.5, 33.5]
+  seed: 3
+
+model:
+  start:
+    trend: 0.5
+    trend_years: 10.0
+    season: 3.0
+    season_smooth: 1.0
+    season_years: 50.0
+    local: 0.2
+    local_km: 500.0
+    wide: 0.5
+    wide_km: 1000.0
+    narrow: 0.25
+    narrow_km: 150.0
+    weather_years: 0.12
+    noise: 0.05
+    years: 0.3
+    years_long: 2.0
+  line: 0.05  # °C a year: how steep a straight line shared by the whole sea may be, where one is added
+  "off": {years: 0.0, years_long: 2.0, season_mean: 0.0}
+
+trials:
+  hidden: 48
+  seas: 12

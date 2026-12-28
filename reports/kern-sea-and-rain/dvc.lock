@@ -3,26 +3,55 @@ stages:
   fit:
     cmd: python fit.py
     deps:
-    - path: ../kern-moving-layer/layer.py
+    - path: ../../src/geobench/kb/backends/numpy/fields.py
       hash: md5
-      md5: 8bed08aa05b5520cf5724a62fa471bb9
-      size: 3155
-    - path: ../kern-split-window/model.py
+      md5: 8326f91819ee43d09128154dc52a0fd5
+      size: 4658
+    - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: data/months.npz
       hash: md5
       md5: b5c160590464acee6610c6c4ad6a9a03
       size: 1806858
     - path: fit.py
       hash: md5
-      md5: be9c2d86ead3515fd31c639b0dd39333
-      size: 6783
+      md5: cf2e86dd06714cef7c44ea446fb4e7a2
+      size: 6993
     - path: pair.py
       hash: md5
-      md5: 24805a9ee88067680b01e898f92c45b5
-      size: 2599
+      md5: e8b3cec5ad57b9e2bf1a42c8e2daf80a
+      size: 2680
+    params:
+      ../../configs/reports/kern-sea-and-rain.yaml:
+        fit:
+          lengths:
+            linear:
+            - 
+            rbf:
+            - 0.5
+            - 0.7
+            - 1.0
+            - 1.4
+            - 2.0
+            - 4.0
+          penalties:
+          - -4
+          - 0.1
+          - 0.5
+          path:
+          - -8
+          - 0.1
+          - 0.5
+          pairs: 3
+          shuffles: 20
+          draws: 2000
+          seed_draws: 0
+          seed_shuffles: 1
+        pair:
+          learn: 2005
+          choose: 2012
     outs:
     - path: fits/pair.json
       hash: md5
@@ -31,14 +60,22 @@ stages:
   draw:
     cmd: python draw.py
     deps:
+    - path: ../../src/geobench/kb/backends/numpy/fields.py
+      hash: md5
+      md5: 8326f91819ee43d09128154dc52a0fd5
+      size: 4658
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
     - path: ../gp-every-unknown/unknowns.js
       hash: md5
       md5: 64f4033fd3021761aef559f533d7a51a
       size: 28317
-    - path: ../gp-four-forms/draw.py
-      hash: md5
-      md5: a5db5db600b215bf70647a842752ed34
-      size: 4501
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -73,24 +110,16 @@ stages:
       size: 1454
     - path: ../kern-gulf-stream/module.py
       hash: md5
-      md5: 49e3ffce5be09317076b550934b31e8f
-      size: 3404
-    - path: ../kern-moving-layer/layer.py
-      hash: md5
-      md5: 8bed08aa05b5520cf5724a62fa471bb9
-      size: 3155
-    - path: ../kern-split-window/model.py
-      hash: md5
-      md5: 4fc209d7d954a60c891ce58d79040545
-      size: 4677
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
     - path: data/months.npz
       hash: md5
       md5: b5c160590464acee6610c6c4ad6a9a03
       size: 1806858
     - path: draw.py
       hash: md5
-      md5: 6c0689ab70c0e5f349816473646873fc
-      size: 2088
+      md5: 636b7197707045f0dfbbc5b430b880d8
+      size: 2135
     - path: fits/pair.json
       hash: md5
       md5: 42d8860570ac00a03e6f9a9709b0996f
@@ -101,8 +130,28 @@ stages:
       size: 7426
     - path: pair.py
       hash: md5
-      md5: 24805a9ee88067680b01e898f92c45b5
-      size: 2599
+      md5: e8b3cec5ad57b9e2bf1a42c8e2daf80a
+      size: 2680
+    params:
+      ../../configs/reports/kern-sea-and-rain.yaml:
+        draw:
+          shown:
+          - - 1997
+            - 12
+          - - 1988
+            - 12
+          - - 1982
+            - 12
+          - - 2010
+            - 10
+          - - 2015
+            - 11
+          - - 2023
+            - 12
+          kept: 40
+        pair:
+          learn: 2005
+          choose: 2012
     outs:
     - path: html
       hash: md5

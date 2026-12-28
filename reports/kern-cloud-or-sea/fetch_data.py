@@ -1,7 +1,7 @@
 """One piece of a GOES-16 picture in five infrared channels, with the agency's cloud mask, for the map of the page.
 Run by hand: the result is `data/`, kept by DVC. The pixels with buoys come from `../kern-split-window/data/`.
 
-    uv run --no-project --with netCDF4,numpy python fetch_data.py
+    PYTHONPATH=../../src uv run --no-project --with netCDF4,numpy,pyyaml python fetch_data.py
 
 GOES-16 is NOAA's open data on Amazon. It needs no login. Six files, about 150 MB, read and thrown away.
 """
@@ -15,17 +15,22 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 
+from geobench.tutorials.settings import read_settings
+
 
 HERE = Path(__file__).parent
 sys.path.insert(1, str(HERE.parent / "kern-split-window"))
 from geometry import places  # noqa: E402
 
 
+CONFIG = read_settings(__file__)
+
+
 GOES = "https://noaa-goes16.s3.amazonaws.com/"
 FOLDER = "2021/074/15/"  # 15 March 2021, 15 UTC
-BANDS = 7, 11, 13, 14, 15  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
-MIDDLE = 4.0, -33.0  # latitude and longitude, in the Atlantic between Brazil and Africa
-HALF = 240  # pixels of 2 km to each side
+BANDS = CONFIG["bands"]  # 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres
+MIDDLE = CONFIG["middle"]  # latitude and longitude, in the Atlantic between Brazil and Africa
+HALF = CONFIG["half"]  # pixels of 2 km to each side
 
 
 def read(name, variable):

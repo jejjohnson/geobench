@@ -7,6 +7,10 @@ stages:
       - clean.py
       - data/sea.npz
       - model.py
+    params:
+      - ../../configs/reports/gp-coast-state-space.yaml:
+          - clean
+          - model
     outs:
       - fits/anomalies.csv
       - fits/gauges.csv
@@ -16,6 +20,10 @@ stages:
       - fit.py
       - fits/anomalies.csv
       - model.py
+    params:
+      - ../../configs/reports/gp-coast-state-space.yaml:
+          - fit
+          - model
     outs:
       - fits/settings.json
   forecast:
@@ -25,6 +33,10 @@ stages:
       - fits/settings.json
       - forecast.py
       - model.py
+    params:
+      - ../../configs/reports/gp-coast-state-space.yaml:
+          - forecast
+          - model
     outs:
       - fits/forecast.csv
       - fits/forecast.json
@@ -37,6 +49,10 @@ stages:
       - fits/settings.json
       - jumps.py
       - model.py
+    params:
+      - ../../configs/reports/gp-coast-state-space.yaml:
+          - jumps
+          - model
     outs:
       - fits/jumps.json
       - fits/jumps.npz
@@ -44,7 +60,7 @@ stages:
   draw:
     cmd: python draw.py
     deps:
-      - ../gp-four-forms/draw.py
+      - ../../src/geobench/tutorials/figures.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -57,5 +73,9 @@ stages:
       - fits/jumps.npz
       - fits/settings.json
       - model.py
+    params:
+      - ../../configs/reports/gp-coast-state-space.yaml:
+          - draw
+          - model
     outs:
       - html

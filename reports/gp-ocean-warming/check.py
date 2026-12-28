@@ -1,6 +1,6 @@
 """The formulas of `model.py` against dense algebra, integrals and answers that are known.
 
-    uvx --python 3.13 --with-requirements needs.txt python check.py
+    PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import jax.numpy as jnp
