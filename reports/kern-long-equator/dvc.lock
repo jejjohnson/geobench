@@ -14,8 +14,8 @@ stages:
       size: 100424
     - path: fit.py
       hash: md5
-      md5: fb2689905800db78eafcf4ea17a356bc
-      size: 10687
+      md5: 4d997f139eb701e516e3bcbe2ba73053
+      size: 10716
     - path: needs.txt
       hash: md5
       md5: 1fba0a3c5aae2f045de0ba27d59e08aa
@@ -36,6 +36,7 @@ stages:
           - 20
           starts: 5
           spread: 1.0
+          race_seed: 1
           guesses: 200
           guessed:
             lengths:
@@ -69,12 +70,13 @@ stages:
           - 1000
           many: 8
           day: 30
+          carried_seed: 3
           carried: 400
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: 60de74847edd8c1c27b1171e3c90c840
-      size: 81831
+      md5: 4562cfb8aceac8ce3fa4420d1d4aa4e1
+      size: 81830
   draw:
     cmd: python draw.py
     deps:
@@ -132,8 +134,8 @@ stages:
       size: 2359
     - path: fits/fit.json
       hash: md5
-      md5: 60de74847edd8c1c27b1171e3c90c840
-      size: 81831
+      md5: 4562cfb8aceac8ce3fa4420d1d4aa4e1
+      size: 81830
     - path: lengths.js
       hash: md5
       md5: 2e9559e578906febd731854453ac0198

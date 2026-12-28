@@ -19,6 +19,7 @@ fit:
   ridges: [1.0e-4, 20]
   starts: 5  # for the race and the table of the starts
   spread: 1.0  # of the starts, in logarithms
+  race_seed: 1  # of the random starts and the random settings
   guesses: 200  # random settings, for the race
   guessed:  # a smaller box than that of the fits, so that random guesses get a fair chance
     lengths: [0.05, 30]
@@ -31,6 +32,7 @@ fit:
   counts: [50, 100, 200, 500, 1000]  # profiles, for the figure of how many are needed
   many: 8  # draws for each count
   day: 30  # of the map
+  carried_seed: 3  # of the choice of those profiles
   carried: 400  # profiles for the page's code, to learn from and to test
 
 draw:

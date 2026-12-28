@@ -34,5 +34,7 @@ stages:
     params:
       - ../../configs/reports/kern-next-tide.yaml:
           - draw
+          - fetch_data
+          - fit
     outs:
       - html

@@ -131,23 +131,74 @@ stages:
       size: 12149
     - path: draw.py
       hash: md5
-      md5: b62ca9350a7dc5773698352d33589362
-      size: 2404
+      md5: 7f3364b4abf07cb2f0cabb6bfe0ca8e5
+      size: 2575
     - path: fits/fit.json
       hash: md5
       md5: 7a06797b8cb1a49df76bce9e7b023e68
       size: 320178
     - path: tides.js
       hash: md5
-      md5: d8047ad7bc31cb0aeb479fa7c2df4eea
-      size: 6481
+      md5: feaae7e6c130693c7f321b90a4201563
+      size: 6507
     params:
       ../../configs/reports/kern-next-tide.yaml:
         draw:
           shown: 14
+        fetch_data:
+          station: '9414290'
+          first: '2023-01-01'
+          pieces: 12
+          every: 3
+        fit:
+          learn: 60
+          test: 60
+          windows:
+          - 0
+          - 45
+          - 90
+          - 135
+          - 180
+          - 225
+          block: 20
+          short_block: 10
+          bumps: 9
+          several:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 9
+          - 12
+          width: 0.002
+          ridge: 0.01
+          weight: 0.1
+          slowest: 0.5
+          random:
+            bumps: 5
+            starts: 8
+            width: 0.02
+          weights:
+          - 6e-06
+          - 20
+          widths:
+          - 0.0001
+          - 2.7
+          ridges:
+          - 6e-06
+          - 20
+          lengths:
+          - 0.02
+          - 60
+          steps: 200
+          needle:
+            from: 1.75
+            to: 2.1
+            values: 281
     outs:
     - path: html
       hash: md5
-      md5: 7a41531e6ce48162976fbbfe0ff6e8f0.dir
-      size: 224574
+      md5: ae04143342ea219af076e6f71c5bce9b.dir
+      size: 224809
       nfiles: 5

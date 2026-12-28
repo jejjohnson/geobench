@@ -15,6 +15,8 @@ from module import pack, write  # noqa: E402
 
 
 CONFIG = read_settings(__file__)
+FIT = read_settings(HERE / "fit.py")
+A_DAY = 24 // read_settings(HERE / "fetch_data.py")["every"]  # readings
 FIGURES = dict(
     ahead="Two weeks that nobody has seen",
     spectrum="The frequencies in the record, and the learned ones",
@@ -34,14 +36,16 @@ def data():
     pick = lambda way: [
         g for g in jobs if g["way"] == way and (way == "bell" or g["bumps"] == full)
     ]
-    day = len(jobs[0]["guess"]) // 60  # readings a day
-    learned = height[first * day : (first + 60) * day]
+    learned = height[first * A_DAY : (first + FIT["learn"]) * A_DAY]
+    record = height[first * A_DAY : (first + FIT["learn"] + FIT["test"]) * A_DAY]
     best = np.array(pick("all")[0]["dials"])
     f, size = (np.array(said["spectrum"][k]) for k in ("frequency", "size"))
     short = lambda v, digits=4: np.round(v, digits).tolist()
     return dict(
-        day=day,
-        height=pack(height[first * day : (first + 120) * day], scale=1000),
+        day=A_DAY,
+        learn=FIT["learn"],
+        test=FIT["test"],
+        height=pack(record, scale=1000),
         mean=float(learned.mean()),
         shown=CONFIG["shown"],
         guesses={way: pack(pick(way)[0]["guess"], scale=1000) for way in SHOWN},

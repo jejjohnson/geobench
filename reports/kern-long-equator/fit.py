@@ -164,7 +164,7 @@ if __name__ == "__main__":
         # the same dials, when only single profiles are left out and not whole floats
         alone = np.arange(len(data[1]))[:, None]
         said.setdefault("alone", []).append(judged(SETS["and time"], data, alone))
-        said.setdefault("guess", []).append(float(np.std(data[4] - data[1].mean())))
+        said.setdefault("guess", []).append(rms(data[4] - data[1].mean()))
     for name in said["sets"]:
         got = said["sets"][name]
         print(
@@ -221,7 +221,7 @@ if __name__ == "__main__":
     lap("surface")
 
     # the race: the gradient from random starts against random guesses, over all five dials
-    every, rng = SETS["and the hour"], np.random.default_rng(1)
+    every, rng = SETS["and the hour"], np.random.default_rng(CONFIG["race_seed"])
     said["race"] = dict(gradient=[], guesses=[])
     middle = np.log([CONFIG["start"]] * 4 + [CONFIG["ridge"]])
     for _ in range(CONFIG["starts"]):
@@ -286,7 +286,7 @@ if __name__ == "__main__":
     rows, hidden = split(d, [CONFIG["learn"], 0], CONFIG["learn"])
     said["learned"] = rows.tolist()
     # profiles for the page's code: whole floats on each side
-    rng = np.random.default_rng(3)
+    rng = np.random.default_rng(CONFIG["carried_seed"])
     order = rng.permutation(np.unique(d["number"]))
     half = np.isin(d["number"], order[: len(order) // 2])
     said["page"] = [

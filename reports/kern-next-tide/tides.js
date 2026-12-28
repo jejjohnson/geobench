@@ -1,5 +1,5 @@
 // ---- page 9.2: the frequencies of a kernel, found by a gradient
-const A_DAY = DATA.day, WHOLE = Array.from(unpack(DATA.height, Int16Array), (v) => v / 10 - 100 * DATA.mean), LEARNED = 60 * A_DAY, average = (v) => v.reduce((a, b) => a + b, 0) / v.length;   // cm
+const A_DAY = DATA.day, WHOLE = Array.from(unpack(DATA.height, Int16Array), (v) => v / 10 - 100 * DATA.mean), LEARNED = DATA.learn * A_DAY, average = (v) => v.reduce((a, b) => a + b, 0) / v.length;   // cm
 const GUESS = Object.fromEntries(Object.entries(DATA.guesses).map(([k, v]) => [k, Array.from(unpack(v, Int16Array), (q) => q / 10)]));
 const WAY = { bell: ["one RBF", "muted"], start: ["starting values", "f2"], weights: ["only the weights learned", "f3"], all: ["everything learned", "f1"], short: ["learned with blocks of ten days", "ink"], known: ["known tides", "f4"] };
 const hours = (f) => 24 / f, half = (v) => Math.sqrt(average(v.map((q) => q * q)));
@@ -8,7 +8,7 @@ function ahead(parent, alt) {
   const tools = make("div", parent, "tools"); let id = "all", from = 0;
   const p = plot(parent, alt, (W) => { const a = LEARNED + from * A_DAY, n = DATA.shown * A_DAY, k = range(0, n, 1), f = frame(W, 270, [from, from + DATA.shown], [-160, 130], { left: 40, yticks: [-100, -50, 0, 50, 100], xticks: range(from, from + DATA.shown, W < 500 ? 7 : 2).map((d) => [d, count(d)]), x: "days after the last reading", y: "sea level, cm" }), X = k.map((i) => f.X(from + i / A_DAY)).filter((_, i) => a + i < WHOLE.length);
     return [270, f.s + inside(f, W, 270, X.map((x, i) => dot(x, f.Y(WHOLE[a + i]), "muted", 2.4)).join("") + line(path(X, X.map((_, i) => f.Y(GUESS[id][from * A_DAY + i] ?? 0))), WAY[id][1], 2.2))]; });
-  const s = slider(parent, "From day", 0, 60 - DATA.shown, 1, 0, (v) => String(v)), out = quiet(parent);
+  const s = slider(parent, "From day", 0, DATA.test - DATA.shown, 1, 0, (v) => String(v)), out = quiet(parent);
   const go = () => { from = s.value; p.redraw(); const e = range(0, DATA.shown * A_DAY - 1, 1).map((i) => GUESS[id][from * A_DAY + i] - WHOLE[LEARNED + from * A_DAY + i]); say(out, `Error in these ${DATA.shown} days: `, [`${num(half(e), 1)} cm`], "."); };
   s.input.oninput = () => { s.put(); go(); }; key(parent, [["muted", "the tide gauge", "dot"], ["ink", "the forecast (in the colour of the method)"]]);
   choose(tools, [["bell", "One RBF"], ["all", "Nine learned frequencies"], ["known", "Known tides"]], id, (a) => { id = a; go(); })();
@@ -24,7 +24,7 @@ function spectrum(parent, alt) {
     s += line(path(xs.map((i) => f.X(i * S.step)), xs.map((i) => f.Y(S.size[i]))), "muted", 2);
     for (const [m] of DATA.bumps) if (m > a && m < b) s += `<path d="M${f.X(m)},${290 - f.B}l-6,10h12z" fill="var(--f1)"/>`;
     return [300, f.s + inside(f, W, 300, s) + words.join("")]; });
-  key(parent, [["muted", "60 days of the tide gauge"], ["f1", "a learned frequency", "dot"], ["f4", "a tide known from astronomy"]]);
+  key(parent, [["muted", `${DATA.learn} days of the tide gauge`], ["f1", "a learned frequency", "dot"], ["f4", "a tide known from astronomy"]]);
   choose(tools, Object.entries(SPANS).map(([k, v]) => [k, v[0]]), id, (a) => { id = a; p.redraw(); })();
 }
 
