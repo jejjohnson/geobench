@@ -1,0 +1,71 @@
+# The figures of the page on many GPs at once: `pixi run dvc repro reports/gp-green-circles/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). Together they take about three minutes.
+stages:
+  hide:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python hide.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/fields.npz
+      - hide.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-green-circles.yaml:
+          - hide
+          - model
+    outs:
+      - fits/hide.json
+  fields:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python fields.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/fields.npz
+      - fields.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-green-circles.yaml:
+          - fields
+          - model
+    outs:
+      - fits/fields.json
+      - fits/fields.npz
+  speed:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python speed.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/fields.npz
+      - fits/fields.json
+      - model.py
+      - speed.py
+    params:
+      - ../../configs/reports/gp-green-circles.yaml:
+          - model
+          - speed
+    outs:
+      - fits/speed.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - circles.js
+      - data/fields.npz
+      - draw.py
+      - fits/fields.json
+      - fits/fields.npz
+      - fits/speed.json
+    params:
+      - ../../configs/reports/gp-green-circles.yaml:
+          - draw
+          - model
+    outs:
+      - html
