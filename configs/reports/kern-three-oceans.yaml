@@ -1,0 +1,33 @@
+# The settings of reports/kern-three-oceans, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  year: 2020
+  months: [1, 4, 7, 10]
+  days: [5, 15, 25]
+  pressure: [100, 1501, 50]  # dbar, for arange
+
+fit:
+  samples: 1200
+  groups: 3
+  near: 15  # neighbours of the main run
+  draws: 10
+  as_they_come: 3  # draws in which a big sea gives more samples
+  south: 3  # draws of the southern oceans
+  lengths: [0.1, 0.15, 0.2, 0.3, 0.5, 1.0, 2.0]  # of the RBF, on standardized salinity and temperature
+  neighbours: [3, 5, 7, 10, 15, 20, 30, 40, 60, 100]
+  salt: [2, 4, 8]  # how many times more a salinity counts
+  many: [2, 8]  # numbers of groups, for range
+  starts: 100  # random starts of k-means
+  moves: 20  # random starts of the slower search on the graph
+  halves: 6  # pairs of halves for the stability
+  seed: 1  # of the draw in the figures
+
+groups:
+  north:  # ocean, latitudes, longitudes
+    Pacific: [pacific_ocean, [15, 50], [-180, 180]]
+    Atlantic: [atlantic_ocean, [15, 50], [-100, -10]]
+    Mediterranean: [atlantic_ocean, [30, 46], [-5, 37]]
+  south:
+    Pacific: [pacific_ocean, [-50, -15], [-180, 180]]
+    Atlantic: [atlantic_ocean, [-50, -15], [-180, 180]]
+    Indian: [indian_ocean, [-50, -15], [-180, 180]]

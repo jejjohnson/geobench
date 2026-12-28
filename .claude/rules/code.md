@@ -30,6 +30,7 @@ paths:
 | `src/geobench/tutorials/settings.py` | `read_settings`: the settings of a report's script, from `configs/reports/` |
 | `src/geobench/tutorials/figures.py` | The figure files of a tutorial page: `pack` and `rounded` (numbers), `figure_module` (the drawing code with the shared tools), `with_data`, `write_figures` (the module and a page per figure) |
 | `src/geobench/tutorials/kernels.py` | Kernels and regression as the tutorials write them, dense and in NumPy: `rbf`, `matern`, `KERNELS`, `kernel_ridge`, `KernelRidge`, `GaussianProcess`, `KernelComponents` (kernel PCA), `typical_distance`, `yearly_waves` |
+| `src/geobench/tutorials/graphs.py` | Graphs of neighbours: `distances`, `graph`, `pieces` |
 | `src/geobench/tutorials/globe.py` | Places as points in space (`on_globe`) and on flat maps in km (`equal_area_map`, `local_map`) |
 | `src/geobench/tutorials/runs.py` | `run_jobs` (fits side by side, one thread each), `median_seconds`, `effective_draws`, `rms` |
 | `src/geobench/kb/knowledge.py` | `load(root, scenarios)`: the knowledge base's entries and the scenarios, as one dict; the only module that reads the knowledge base's files |
