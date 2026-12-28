@@ -71,7 +71,7 @@ def figure_data():
         sea=dict(water=pack(small, "i1", scale=5, missing=-128), nx=small.shape[1], ny=small.shape[0], frame=CONFIG["frame"], land=json.loads((HERE / "data/land.json").read_text()), tracks=tracks, buoys=len(np.unique(buoys["name"])), low=float(np.nanmin(near[0])), high=float(np.nanmax(near[0]))),
         near=dict(
             water=pack(near, "i1", scale=5, missing=-128), nx=near.shape[2], ny=near.shape[1], dx=float(np.diff(z["east"]).mean()), dy=float(np.diff(z["north"]).mean()), x0=float(z["east"][0] - np.diff(z["east"]).mean() / 2), y0=float(z["north"][0] - np.diff(z["north"]).mean() / 2),
-            before=z["before"].round(1).tolist(), truth=z["truth"].round(1).tolist(), shown=shown, cloud=pack(z["cloud"][:, :shown], "i2", scale=10), warm=pack(z["warm"][:, :shown], "i2", scale=100),
+            before=z["before"].round(1).tolist(), truth=z["truth"].round(1).tolist(), shown=shown, cloud=pack(z["cloud"][:, :shown], "i2", scale=10), warm=pack(z["warm"][:, :shown], "i2", scale=100), warm_var=pack(z["warm_var"][:, :shown], "i2", scale=1000),
             **{w: dict(m=z[f"{w}_m"].round(1).tolist(), S=cells(z[f"{w}_S"])) for w in WAYS[:3]},
         ),
         rows=[{k: round(v, 4) for k, v in r.items() if isinstance(v, float)} for r in one["rows"]], table=table(every["rows"]),

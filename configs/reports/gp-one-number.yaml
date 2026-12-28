@@ -1,0 +1,40 @@
+# The settings of reports/gp-one-number, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  frame: [130.0, -62.0, 150.0, -44.0]  # west, south, east, north, degrees
+  first: "2010-01-01"
+  last: "2021-01-01"
+  levels: [10, 50, 100, 160, 200, 300, 400, 500, 700, 1000, 1400, 1800]  # dbar
+  gap: 160.0  # dbar between two readings, at the most
+
+model:
+  seed: 0
+  floats: {test: 85, spare: 40}  # floats kept for the test, and to set the error bars
+  profiles: {fit: 300, spare: 200, test: 300}
+  seen: 300  # dbar: a new profile is known down to here, the rest is the question
+  places: 25  # inducing places, at the most
+  length: 2.0  # the first guess of every length
+  noise: 0.22  # the first guess of the noise, as a share of the spread of a level
+  spread: 0.32  # the first guess of the error bar of a hidden number
+  jitter: 1.0e-6
+
+sweep:
+  many: [30, 100, 300]  # profiles to learn from
+  draws: 6  # of the smaller sets, out of the 300
+  seed: 0
+  numbers: [1, 2, 5]  # hidden numbers
+  linear: [1, 2, 3, 4, 5, 6]
+  steps: {bayes: 600, point: 150}  # of L-BFGS, at the most
+  infer: 200  # the same, for the new profiles
+  jobs: 3
+
+one:
+  numbers: 2
+  many: 300
+  steps: 1200
+  infer: 200
+  grid: [-2.6, 2.6, 105]  # of the first hidden number, for the curves
+  float: 0  # which test profile is the example, by its error (0 is the median)
+
+draw:
+  frame: [130.0, -62.0, 150.0, -44.0]  # as in fetch_data
