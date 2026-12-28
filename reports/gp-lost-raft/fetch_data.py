@@ -91,8 +91,10 @@ def cube(store, name, cells, origin, day0, average):
     def one(key):
         try:
             raw = np.frombuffer(codec.decode(get(f"{store}/{name}/" + ".".join(map(str, key)))), about["dtype"]).reshape(size)
-        except urllib.error.HTTPError:
-            return  # only land
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            return  # the store has no chunk here: only land
         low = [k * s for k, s in zip(key, size, strict=True)]
         cut = [(max(a, k), min(b, k + s)) for (a, b), k, s in zip(spans, low, size, strict=True)]
         part = raw[tuple(slice(a - k, b - k) for (a, b), k in zip(cut, low, strict=True))]

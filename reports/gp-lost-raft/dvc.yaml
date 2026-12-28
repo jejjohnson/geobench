@@ -4,6 +4,7 @@ stages:
   settings:
     cmd: python settings.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/kernels.py
       - data/buoys.npz
       - data/maps.npz
@@ -18,6 +19,7 @@ stages:
   drift:
     cmd: python drift.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/kernels.py
       - ../../src/geobench/tutorials/runs.py
       - data/buoys.npz
@@ -34,6 +36,7 @@ stages:
   one:
     cmd: python one.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/kernels.py
       - ../../src/geobench/tutorials/runs.py
       - data/buoys.npz

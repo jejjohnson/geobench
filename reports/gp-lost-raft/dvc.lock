@@ -3,6 +3,10 @@ stages:
   settings:
     cmd: python settings.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -17,8 +21,8 @@ stages:
       size: 15887895
     - path: model.py
       hash: md5
-      md5: a58c26f487d0765bf2f45629d465834e
-      size: 7032
+      md5: 9d882b96782d642cdd2c90b4028c098b
+      size: 7028
     - path: settings.py
       hash: md5
       md5: c985f4b1b1c1cdb692152eaf48beb5d8
@@ -68,6 +72,10 @@ stages:
   drift:
     cmd: python drift.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -94,8 +102,8 @@ stages:
       size: 322
     - path: model.py
       hash: md5
-      md5: a58c26f487d0765bf2f45629d465834e
-      size: 7032
+      md5: 9d882b96782d642cdd2c90b4028c098b
+      size: 7028
     params:
       ../../configs/reports/gp-lost-raft.yaml:
         drift:
@@ -121,6 +129,10 @@ stages:
   one:
     cmd: python one.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/kernels.py
       hash: md5
       md5: 65c9a4635c14450a03f1439978c69c03
@@ -147,8 +159,8 @@ stages:
       size: 322
     - path: model.py
       hash: md5
-      md5: a58c26f487d0765bf2f45629d465834e
-      size: 7032
+      md5: 9d882b96782d642cdd2c90b4028c098b
+      size: 7028
     - path: one.py
       hash: md5
       md5: aba58c45095e7cedbb2dd1624eeb50da

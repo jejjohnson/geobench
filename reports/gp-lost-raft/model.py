@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
+from geobench.tutorials.globe import local_map
 from geobench.tutorials.kernels import squared_distances
 from geobench.tutorials.settings import read_settings
 
@@ -148,4 +149,4 @@ def tracks():
 
 
 def km(place, home):
-    return np.array([(place[1] - home[1]) * KM * np.cos(np.radians(home[0])), (place[0] - home[0]) * KM])
+    return local_map(place[0], place[1], home[:2], KM)
