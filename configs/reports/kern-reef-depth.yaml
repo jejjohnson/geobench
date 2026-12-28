@@ -20,6 +20,7 @@ reef:  # what both pages share
   south: 378  # rows that we use
   shore: [170, 0.4]  # the ocean side: column > 170 − 0.4 row
   block: 42  # cells, the side of a square that is hidden as a whole
+  squares: 200  # more than the largest number of a square
   smallest: 0.0001  # reflectance, before the logarithm
   test: 4000  # cells
 

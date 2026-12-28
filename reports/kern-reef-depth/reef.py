@@ -23,6 +23,7 @@ def reef(day=0):
     use &= column > shore - slope * row
     down = -(-CONFIG["south"] // CONFIG["block"])  # squares from north to south
     square = row // CONFIG["block"] + down * (column // CONFIG["block"])
+    assert square[use].max() < CONFIG["squares"], "more squares than reef.squares"
     return use, light[day, :4, use], -height[use].astype(float), square[use]
 
 

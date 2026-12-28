@@ -11,6 +11,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import optax
+from reef import CONFIG as REEF
 from reef import HERE, logs, reef, scaled, split
 
 from geobench.tutorials.runs import rms, run_jobs
@@ -71,7 +72,7 @@ def halves(key, square, hide):
     half = len(square) // 2
     batch = min(CONFIG["batch"], half)
     squares, one, other = jax.random.split(key, 3)
-    order = jnp.argsort(jax.random.uniform(squares, (200,))[square])
+    order = jnp.argsort(jax.random.uniform(squares, (REEF["squares"],))[square])
     learn = jax.random.permutation(one, order[:half])[:batch]
     if not hide:
         return learn, learn, jnp.ones(batch, bool)
