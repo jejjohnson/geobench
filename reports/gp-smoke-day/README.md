@@ -18,7 +18,7 @@ What came out:
 - **Laplace is too low where a report has an open end**, because the likelihood is flat behind the limit. With full reports this doesn't matter for the 3 miles, with yes or no it does.
 - **Laplace's evidence runs away** in 3 of 40 moments with full reports and in 10 of 25 with yes or no, to a tiny reach or a tiny noise. There it claims −16 where the exact value is −161.
 - **Settling:** all sites together with full steps never settle in 3 of the 25 yes-or-no moments. Steps of 0.7 or less, or one site after the other, always do.
-- **Negative precisions:** on 372 ship temperatures with Student-t noise, EP with a floor on the precision, as in pyrox, is up to 1.2 °C off. It is 1.9 °C if the site loses its reading, and at most 0.02 °C without a floor.
+- **Negative precisions:** on 372 ship temperatures with Student-t noise, EP with a floor on the precision and the information left as it is, as in pyrox before its PR 755, is up to 1.2 °C off. It is 1.9 °C if the site loses its reading, and at most 0.02 °C if the information is computed from the floored precision, as in pyrox now, or without a floor.
 - **The seven surveys of tutorial 11.3 where EP gave no number** have nothing to do with negative precisions. A count of 100 to 751 birds fits between two of the 40 nodes that stand on the cavity. With a fine grid all seven settle.
 - **Hidden squares of 150 km:** EP −1.373 nats per report, Laplace −1.386, "10 miles or more" taken for 10 miles −1.684, open reports left out −1.967. For the chance of less than 3 miles the ten nearest stations are as good as the GP (Brier score 0.044). With only yes or no, Laplace has 0.113 and EP 0.059.
 
@@ -27,7 +27,7 @@ What came out:
 | `data/` | The reports, the coast and the places on land, from `fetch_data.py`, which names the sources |
 | `fits/hours.json`, `told.npz` | 40 moments: settings by EP and by Laplace, rounds of each rule, both Gaussians against exact draws; and what each station reported |
 | `fits/maps.json`, `maps.npz` | The main moment: exact draws, the evidence along three settings, the map and the area |
-| `fits/others.json`, `others.npz` | The ships with and without negative precisions, and the seven seabird surveys. Uses the data and fits of [`gp-winter-birds/`](../gp-winter-birds/) |
+| `fits/others.json`, `others.npz` | The ships with three ways to keep a precision at the floor and with negative precisions, and the seven seabird surveys. Uses the data and fits of [`gp-winter-birds/`](../gp-winter-birds/) |
 | `fits/hidden.json` | Hidden squares at 20 moments with refitted settings, and sensors that stop at 5 miles |
 | `fits/cost.json` | Seconds and rounds for 250 to 2,000 stations |
 | `html/<figure>.html` | One figure a file, that needs no network |
