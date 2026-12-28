@@ -1,0 +1,549 @@
+schema: '2.0'
+stages:
+  clock:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python clock.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: clock.py
+      hash: md5
+      md5: c29384583bcdda4f491a1cbb765ab20b
+      size: 4748
+    - path: data/ngrip.npz
+      hash: md5
+      md5: 9ba4eeec20ecd35e5055bda9eef5ed13
+      size: 24504
+    - path: ice.py
+      hash: md5
+      md5: f6f0c358cd0d1c35a0fe004ab29670b5
+      size: 554
+    - path: model.py
+      hash: md5
+      md5: bbc7d20dcb3fcb7ca8d7ab4711d6cd2f
+      size: 3744
+    params:
+      ../../configs/reports/gp-ice-clock.yaml:
+        clock:
+          claimed: 1.47
+          periods:
+          - 0.5
+          - 6.0
+          - 300
+          widths:
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          width: 1.0
+          again:
+            maxfev: 60
+            xatol: 0.01
+            fatol: 0.01
+          whole:
+          - 10.0
+          - 60.0
+        ice:
+          span:
+          - 30.0
+          - 50.0
+        model:
+          middle: 5.0
+          jitter: 1e-06
+          start:
+            size: 2.0
+            noise: 0.6
+            fast_size: 1.0
+            fast_reach: 0.05
+          reaches:
+          - 0.3
+          - 1.2
+          bounds:
+            size:
+            - 0.1
+            - 20.0
+            reach:
+            - 0.005
+            - 20.0
+            noise:
+            - 0.03
+            - 5.0
+            fast_size:
+            - 0.1
+            - 20.0
+            fast_reach:
+            - 0.005
+            - 20.0
+          steps: 80
+    outs:
+    - path: fits/clock.json
+      hash: md5
+      md5: 10a31ffbb86af4b0b3e8e468c96b739d
+      size: 160819
+  planted:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python planted.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: clock.py
+      hash: md5
+      md5: c29384583bcdda4f491a1cbb765ab20b
+      size: 4748
+    - path: data/ngrip.npz
+      hash: md5
+      md5: 9ba4eeec20ecd35e5055bda9eef5ed13
+      size: 24504
+    - path: fits/clock.json
+      hash: md5
+      md5: 10a31ffbb86af4b0b3e8e468c96b739d
+      size: 160819
+    - path: ice.py
+      hash: md5
+      md5: f6f0c358cd0d1c35a0fe004ab29670b5
+      size: 554
+    - path: model.py
+      hash: md5
+      md5: bbc7d20dcb3fcb7ca8d7ab4711d6cd2f
+      size: 3744
+    - path: planted.py
+      hash: md5
+      md5: 3c110b40c47cd1d46f951f4b6f4f4f12
+      size: 1731
+    params:
+      ../../configs/reports/gp-ice-clock.yaml:
+        clock:
+          claimed: 1.47
+          periods:
+          - 0.5
+          - 6.0
+          - 300
+          widths:
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          width: 1.0
+          again:
+            maxfev: 60
+            xatol: 0.01
+            fatol: 0.01
+          whole:
+          - 10.0
+          - 60.0
+        ice:
+          span:
+          - 30.0
+          - 50.0
+        model:
+          middle: 5.0
+          jitter: 1e-06
+          start:
+            size: 2.0
+            noise: 0.6
+            fast_size: 1.0
+            fast_reach: 0.05
+          reaches:
+          - 0.3
+          - 1.2
+          bounds:
+            size:
+            - 0.1
+            - 20.0
+            reach:
+            - 0.005
+            - 20.0
+            noise:
+            - 0.03
+            - 5.0
+            fast_size:
+            - 0.1
+            - 20.0
+            fast_reach:
+            - 0.005
+            - 20.0
+          steps: 80
+        planted:
+          heights:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1.0
+          - 1.5
+          - 2.0
+          every: 3
+          records: 500
+          seed: 0
+    outs:
+    - path: fits/planted.json
+      hash: md5
+      md5: a36cad5fb6c74c2ac7384a09bf523118
+      size: 685
+  chain:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python chain.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: chain.py
+      hash: md5
+      md5: 3801f4b26a79b0bb2203af9744b0eec3
+      size: 1743
+    - path: clock.py
+      hash: md5
+      md5: c29384583bcdda4f491a1cbb765ab20b
+      size: 4748
+    - path: data/ngrip.npz
+      hash: md5
+      md5: 9ba4eeec20ecd35e5055bda9eef5ed13
+      size: 24504
+    - path: ice.py
+      hash: md5
+      md5: f6f0c358cd0d1c35a0fe004ab29670b5
+      size: 554
+    - path: model.py
+      hash: md5
+      md5: bbc7d20dcb3fcb7ca8d7ab4711d6cd2f
+      size: 3744
+    params:
+      ../../configs/reports/gp-ice-clock.yaml:
+        chain:
+          orders: 200
+          widths:
+          - 1.0
+          - 10.0
+          seed: 0
+        clock:
+          claimed: 1.47
+          periods:
+          - 0.5
+          - 6.0
+          - 300
+          widths:
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          width: 1.0
+          again:
+            maxfev: 60
+            xatol: 0.01
+            fatol: 0.01
+          whole:
+          - 10.0
+          - 60.0
+        ice:
+          span:
+          - 30.0
+          - 50.0
+        model:
+          middle: 5.0
+          jitter: 1e-06
+          start:
+            size: 2.0
+            noise: 0.6
+            fast_size: 1.0
+            fast_reach: 0.05
+          reaches:
+          - 0.3
+          - 1.2
+          bounds:
+            size:
+            - 0.1
+            - 20.0
+            reach:
+            - 0.005
+            - 20.0
+            noise:
+            - 0.03
+            - 5.0
+            fast_size:
+            - 0.1
+            - 20.0
+            fast_reach:
+            - 0.005
+            - 20.0
+          steps: 80
+    outs:
+    - path: fits/chain.json
+      hash: md5
+      md5: 50424e531da2edb21ec9da2be72fc254
+      size: 27748
+  hide:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/ngrip.npz
+      hash: md5
+      md5: 9ba4eeec20ecd35e5055bda9eef5ed13
+      size: 24504
+    - path: hide.py
+      hash: md5
+      md5: 5d6ea4a487df57ca80bd72f16c3ed9df
+      size: 4258
+    - path: ice.py
+      hash: md5
+      md5: f6f0c358cd0d1c35a0fe004ab29670b5
+      size: 554
+    - path: model.py
+      hash: md5
+      md5: bbc7d20dcb3fcb7ca8d7ab4711d6cd2f
+      size: 3744
+    params:
+      ../../configs/reports/gp-ice-clock.yaml:
+        hide:
+          windows:
+          - 10.0
+          - 60.0
+          - 5.0
+          kernels:
+          - rough
+          - bends
+          - smooth
+          - two
+          criteria:
+          - evidence
+          - one
+          - piece
+          lengths:
+          - 1
+          - 10
+          - 50
+          turns: 5
+          piece: 10
+          seed: 0
+          curve:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 75
+          - 100
+        ice:
+          span:
+          - 30.0
+          - 50.0
+        model:
+          middle: 5.0
+          jitter: 1e-06
+          start:
+            size: 2.0
+            noise: 0.6
+            fast_size: 1.0
+            fast_reach: 0.05
+          reaches:
+          - 0.3
+          - 1.2
+          bounds:
+            size:
+            - 0.1
+            - 20.0
+            reach:
+            - 0.005
+            - 20.0
+            noise:
+            - 0.03
+            - 5.0
+            fast_size:
+            - 0.1
+            - 20.0
+            fast_reach:
+            - 0.005
+            - 20.0
+          steps: 80
+    outs:
+    - path: fits/hide.json
+      hash: md5
+      md5: d256ea4719129e9055920f70d015e383
+      size: 289824
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/ngrip.npz
+      hash: md5
+      md5: 9ba4eeec20ecd35e5055bda9eef5ed13
+      size: 24504
+    - path: draw.py
+      hash: md5
+      md5: f22c3ac8547190c792fd24205fb333d2
+      size: 2392
+    - path: fits/chain.json
+      hash: md5
+      md5: 50424e531da2edb21ec9da2be72fc254
+      size: 27748
+    - path: fits/clock.json
+      hash: md5
+      md5: 10a31ffbb86af4b0b3e8e468c96b739d
+      size: 160819
+    - path: fits/hide.json
+      hash: md5
+      md5: d256ea4719129e9055920f70d015e383
+      size: 289824
+    - path: fits/planted.json
+      hash: md5
+      md5: a36cad5fb6c74c2ac7384a09bf523118
+      size: 685
+    - path: ice.js
+      hash: md5
+      md5: 34fec9bf48a38c6a387664c218fa9733
+      size: 11209
+    - path: ice.py
+      hash: md5
+      md5: f6f0c358cd0d1c35a0fe004ab29670b5
+      size: 554
+    params:
+      ../../configs/reports/gp-ice-clock.yaml:
+        clock:
+          claimed: 1.47
+          periods:
+          - 0.5
+          - 6.0
+          - 300
+          widths:
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          width: 1.0
+          again:
+            maxfev: 60
+            xatol: 0.01
+            fatol: 0.01
+          whole:
+          - 10.0
+          - 60.0
+        draw:
+          live:
+          - 36.0
+          - 40.0
+        ice:
+          span:
+          - 30.0
+          - 50.0
+        model:
+          middle: 5.0
+          jitter: 1e-06
+          start:
+            size: 2.0
+            noise: 0.6
+            fast_size: 1.0
+            fast_reach: 0.05
+          reaches:
+          - 0.3
+          - 1.2
+          bounds:
+            size:
+            - 0.1
+            - 20.0
+            reach:
+            - 0.005
+            - 20.0
+            noise:
+            - 0.03
+            - 5.0
+            fast_size:
+            - 0.1
+            - 20.0
+            fast_reach:
+            - 0.005
+            - 20.0
+          steps: 80
+    outs:
+    - path: html
+      hash: md5
+      md5: 938ef8a0e53b4c007b1accddf233c45d.dir
+      size: 511143
+      nfiles: 7
