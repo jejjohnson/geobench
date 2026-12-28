@@ -1,0 +1,154 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: change.py
+      hash: md5
+      md5: f07258a83c2b031fba01347f33b2cf02
+      size: 4294
+    - path: data/island.npz
+      hash: md5
+      md5: 67cb36e3d706a6902bc598143dc6eed6
+      size: 4051637
+    - path: fit.py
+      hash: md5
+      md5: 411c04573f25453c4f45a6abe3dfa3b7
+      size: 6907
+    params:
+      ../../configs/reports/kern-new-lava.yaml:
+        change:
+          floor: 0.02
+          lengths:
+          - 0.75
+          - 1.5
+          - 3
+          - 6
+          - 24
+          ridges:
+          - 0.01
+          - 0.1
+          - 1
+        fit:
+          samples: 1000
+          planted: 1000
+          draws: 10
+          clean_draws: 5
+          levels:
+          - 0.9
+          - 0.95
+          - 0.99
+          near: 8
+          test: 10000
+          alarms:
+          - 0.01
+          - 0.05
+          sizes:
+          - 300
+          - 1000
+          - 3000
+          size_draws: 3
+    outs:
+    - path: fits/change.json
+      hash: md5
+      md5: d67da0449facc1e08e411bc0a6ad1327
+      size: 2817465
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: change.js
+      hash: md5
+      md5: f6eb0d011b1c3e6ec4f2bad425c5414d
+      size: 7530
+    - path: change.py
+      hash: md5
+      md5: f07258a83c2b031fba01347f33b2cf02
+      size: 4294
+    - path: data/island.npz
+      hash: md5
+      md5: 67cb36e3d706a6902bc598143dc6eed6
+      size: 4051637
+    - path: draw.py
+      hash: md5
+      md5: b7eb8bd7a8098e5f54e77ff7725e64d9
+      size: 1858
+    - path: fits/change.json
+      hash: md5
+      md5: d67da0449facc1e08e411bc0a6ad1327
+      size: 2817465
+    params:
+      ../../configs/reports/kern-new-lava.yaml:
+        change:
+          floor: 0.02
+          lengths:
+          - 0.75
+          - 1.5
+          - 3
+          - 6
+          - 24
+          ridges:
+          - 0.01
+          - 0.1
+          - 1
+    outs:
+    - path: html
+      hash: md5
+      md5: 0b2658f36024059090c66294bc6bc2b8.dir
+      size: 3106479
+      nfiles: 5

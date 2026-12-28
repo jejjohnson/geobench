@@ -86,6 +86,7 @@ One folder per report: its scripts and a README that says what each file is and 
 | `kern-lost-dates/` | Kernel tutorial 6.3: sea level maps of an eddy in the Gulf of Mexico without their dates, put in order with a graph of neighbours |
 | `kern-three-oceans/` | Kernel tutorial 7.1: water samples from three seas without labels, sorted by k-means, kernel k-means and a graph of neighbours |
 | `kern-lost-salt/` | Kernel tutorial 7.2: Argo salinities that experts later rejected, flagged with a one-class model that has seen only good samples |
+| `kern-new-lava/` | Kernel tutorial 7.3: two satellite images of La Palma, before and after the lava of 2021, and seven scores for an unusual change |
 
 ```bash
 pixi run data-pull reports/gp-spectral-toys/fits.dvc   # one folder of one report

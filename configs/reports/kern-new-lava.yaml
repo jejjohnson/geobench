@@ -1,0 +1,34 @@
+# The settings of reports/kern-new-lava, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  scenes:  # folder of the image, on the bucket
+    before: 2021/8/S2A_27RYM_20210821_1_L2A
+    after: 2022/4/S2A_27RYM_20220418_0_L2A
+    old 1: 2020/3/S2A_27RYM_20200309_1_L2A
+    old 2: 2020/9/S2B_27RYM_20200920_1_L2A
+    new 1: 2022/11/S2A_27RYM_20221114_0_L2A
+    new 2: 2023/3/S2A_27RYM_20230324_0_L2A
+    new 3: 2023/12/S2A_27RYM_20231209_0_L2A
+  corner: [797720, 3176860]  # easting and northing of the upper left corner, m, UTM 27 north
+  size: [301, 534]  # cells to the east and to the south
+  cell: 40  # m
+  shore: 3  # cells next to the sea or a cloud that we leave out
+  bare: 0.2  # the lava: an earlier image has a vegetation index above this, and no later one has,
+  drop: 0.05  # and the largest one fell by at least this
+
+change:
+  floor: 0.02  # added to the variances before the scaling
+  lengths: [0.75, 1.5, 3, 6, 24]
+  ridges: [0.01, 0.1, 1]
+
+fit:
+  samples: 1000  # pixels to learn from
+  planted: 1000  # changes that we plant
+  draws: 10
+  clean_draws: 5  # that learn from pixels without lava
+  levels: [0.9, 0.95, 0.99]  # of the maps: the share of pixels without lava below each
+  near: 8  # cells round the lava that are not in the test with planted changes
+  test: 10000  # pixels that are scored next to the planted ones or the lava
+  alarms: [0.01, 0.05]
+  sizes: [300, 1000, 3000]  # pixels to learn from
+  size_draws: 3
