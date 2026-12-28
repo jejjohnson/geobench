@@ -14,8 +14,8 @@ stages:
       size: 4721969
     - path: inputs.py
       hash: md5
-      md5: 46e6ec7f9b6842994456cf7643ab6740
-      size: 8358
+      md5: 3ca5561d3faeaaa36352374cb221e442
+      size: 8425
     - path: needs.txt
       hash: md5
       md5: beabf5ac6aa9d133207d9d76779811e9
@@ -26,6 +26,21 @@ stages:
       size: 1835
     params:
       ../../configs/reports/kern-reef-depth.yaml:
+        fetch_data:
+          scenes:
+          - 2020/1/S2B_17RNH_20200126_1_L2A
+          - 2020/5/S2A_17RNH_20200520_1_L2A
+          - 2023/3/S2B_17RNH_20230301_0_L2A
+          - 2023/12/S2A_17RNH_20231231_0_L2A
+          surveys:
+          - n25x25_w080x50
+          - n25x50_w080x50
+          - n25x50_w080x25
+          west: 550500
+          north: 2788000
+          wide: 420
+          high: 500
+          cell: 60
         inputs:
           draws: 10
           samples:

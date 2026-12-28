@@ -10,6 +10,7 @@ stages:
       - reef.py
     params:
       - ../../configs/reports/kern-reef-depth.yaml:
+          - fetch_data
           - inputs
           - reef
     outs:

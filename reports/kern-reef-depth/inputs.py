@@ -19,6 +19,7 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
+SCENES = len(read_settings(HERE / "fetch_data.py")["scenes"])
 # the input, the dials, and what the training looks at
 WAYS = {
     "lengths": ("light", "lengths", True),
@@ -146,7 +147,7 @@ def job(way, samples, seed, shots):
     result = dict(way=way, samples=samples, seed=seed, error=hidden, seen=seen, ridge=float(1e-3 + jnp.exp(dials["ridge"])))  # fmt: skip
     # the same places on another day, with the scaling of the first day
     others = []
-    for day in range(1, 4):
+    for day in range(1, SCENES):
         v = form(reef(day)[1])
         v = (v - form(light)[learn].mean(0)) / form(light)[learn].std(0)
         others.append(rms(guess(dials, put(v[ask])) - depth[ask]))
