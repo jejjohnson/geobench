@@ -22,6 +22,7 @@ hide:
   folds: 5
   spell: 2  # clear dates in a row that are hidden together
   share: 0.5  # of the box that must be clear for a date to count
+  least_weight: 1.0e-4  # settings below it are left out of a pixel's average
   looks: [6, 12, 0]  # dates that the fit may use, 0 for all
   seed: 0
 

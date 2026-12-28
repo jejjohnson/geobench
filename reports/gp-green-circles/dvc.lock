@@ -41,8 +41,8 @@ stages:
       size: 2391391
     - path: draw.py
       hash: md5
-      md5: 3502d2266f499802e69156c4b28699da
-      size: 3005
+      md5: f08b4478235447eb700cfcd57d36e6fc
+      size: 3009
     - path: fits/fields.json
       hash: md5
       md5: 52edef929b643ee7b8f5a0af00dd5164
@@ -111,8 +111,8 @@ stages:
       size: 2391391
     - path: hide.py
       hash: md5
-      md5: c55855eb2327c037814c1b78c95d4c3f
-      size: 3525
+      md5: 59b6a9b7bf5fe5cf32e3c38348caf4be
+      size: 3472
     - path: model.py
       hash: md5
       md5: 842204ea196557ff85ca6ead1609b025
@@ -124,6 +124,7 @@ stages:
           folds: 5
           spell: 2
           share: 0.5
+          least_weight: 0.0001
           looks:
           - 6
           - 12

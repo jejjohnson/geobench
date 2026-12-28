@@ -13,7 +13,6 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-FEW = 1e-4  # settings with a smaller weight are left out of an average
 
 
 def one(fold, count):
@@ -38,7 +37,7 @@ def one(fold, count):
     mean, var = (np.concatenate([np.asarray(p[k]) for p in parts]) for k in (0, 1))  # (P, G, hidden)
     sd = np.sqrt(var + NOISE**2)
     z = (np.nan_to_num(truth)[:, None] - mean) / sd
-    for way, w in dict(shared=best, own=own, group=np.where(weight > FEW, weight, 0)).items():
+    for way, w in dict(shared=best, own=own, group=np.where(weight > CONFIG["least_weight"], weight, 0)).items():
         w = w / w.sum(1, keepdims=True)
         off = truth - np.einsum("pg,pgh->ph", w, mean)
         with np.errstate(divide="ignore"):

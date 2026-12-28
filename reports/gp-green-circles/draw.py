@@ -42,7 +42,7 @@ def figure_data():
     said, speed = (json.loads((HERE / f"fits/{name}.json").read_text()) for name in ("fields", "speed"))
     side, thin = index.shape[1], CONFIG["thin"]
     box = lambda v: v.reshape(*v.shape[:-1], side, side)[..., ::thin, ::thin]
-    small = side // thin
+    small = -(-side // thin)
     place = lambda spots: [(row // thin) * small + col // thin for row, col in spots]
     days = slice(None, None, CONFIG["every"])
     clip = lambda v: np.clip(v, -0.1, 1.05)
