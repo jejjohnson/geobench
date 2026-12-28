@@ -30,6 +30,7 @@ paths:
   seed: 0
   high: 1.5  # °C, a strong El Niño
   shift: 0.5  # °C, added to a forecast that cries El Niño
+  example: [1997, 6]  # the last month that the forecast in the figure sees
 
 draw:
   first: 1950  # the first year that the figures hold

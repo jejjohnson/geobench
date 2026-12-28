@@ -32,7 +32,11 @@ if __name__ == "__main__":
         out[name] = row
         print(name, {k: (round(v, 3) if isinstance(v, float) else {a: round(b, 3) for a, b in v.items() if a != "ranks"}) for k, v in row.items()})
     # one start, for the figure
-    k = int(np.flatnonzero((record.year[starts] == 1997) & (record.month[starts] == 5))[0])
+    year, month = CONFIG["example"]
+    k = np.flatnonzero((record.year[starts] == year) & (record.month[starts] == month - 1))
+    if not k.size:
+        raise ValueError(f"paths.example in the settings is not the start of a forecast: {CONFIG['example']}")
+    k = int(k[0])
     out["example"] = dict(start=int(starts[k]), paths=paths[:12, k].round(3).tolist(), shuffled=shuffled[:12, k].round(3).tolist())
     # who is best on the strong El Niños?
     std, high = np.sqrt(np.diagonal(C, axis1=1, axis2=2)), seen > CONFIG["high"]

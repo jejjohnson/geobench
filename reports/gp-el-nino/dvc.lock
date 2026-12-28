@@ -104,8 +104,8 @@ stages:
       size: 1283
     - path: paths.py
       hash: md5
-      md5: 461decd588c29007c9cc21e5de0d85a3
-      size: 2913
+      md5: ea528b4c67008f5ad10fbc60d3c6b60f
+      size: 3097
     - path: pyproject.toml
       hash: md5
       md5: 2bba123f5793fd344eda298a5a1621f0
@@ -166,6 +166,9 @@ stages:
           seed: 0
           high: 1.5
           shift: 0.5
+          example:
+          - 1997
+          - 6
     outs:
     - path: fits/paths.json
       hash: md5
