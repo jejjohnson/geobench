@@ -117,7 +117,7 @@ def by_simplex(runs, rng):
 def search(rule, seed):
     """The places in the unit box, (runs, 4), and what the comparison said, (runs, 3)."""
     rng, runs = np.random.default_rng([seed, 7]), Runs()
-    spread = qmc.Sobol(4, seed=seed).random(64)
+    spread = qmc.Sobol(4, seed=seed).random_base2(int(np.ceil(np.log2(LAST))))
     for u in spread[: LAST if rule == "grid" else FIRST]:
         runs.add(u)
     if rule in RULES:

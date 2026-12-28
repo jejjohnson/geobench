@@ -7,15 +7,14 @@ NOAA's NCEI, which has a file for each recorder, with the tide already taken off
 """
 
 import re
-import time
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -26,20 +25,9 @@ RECORDERS = "https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka"
 MISSING = 9000.0  # m, and more
 
 
-def read(url, tries=6):
-    """One file. The archive often answers 503, so it is asked a few times."""
-    for turn in range(tries):
-        try:
-            return urllib.request.urlopen(url, timeout=120).read()
-        except OSError:
-            if turn == tries - 1:
-                raise
-            time.sleep(5 * (turn + 1))
-
-
 def record(name):
     """Hours after the earthquake, and the height of the water without the tide [cm]."""
-    text = read(f"{RECORDERS}/{name}").decode()
+    text = download(f"{RECORDERS}/{name}").decode()
     table = np.array([line.split()[:10] for line in text.splitlines() if line.strip() and line[0] != "#"], float)
     year, month, day, hour, minute, second = CONFIG["earthquake"]
     start = datetime(year, month, day, hour, minute, second)
@@ -51,9 +39,9 @@ def record(name):
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
     ask = "altitude" + "".join(f"[({low}):{CONFIG['stride']}:({high})]" for low, high in (CONFIG["lat"], CONFIG["lon"]))
-    (HERE / "data/etopo.nc").write_bytes(read(f"{DEPTHS}?{urllib.parse.quote(ask, safe='():')}"))
-    files = sorted(set(re.findall(r'href="(dart(\d{5})[^"]*\.txt)"', read(f"{RECORDERS}/").decode())))
-    places = {row[:5]: [float(v) for v in re.findall(r"\t\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)", row)[0]] for row in read(f"{RECORDERS}/DART_deployment_coord.txt").decode().splitlines() if row[:5].isdigit()}
+    (HERE / "data/etopo.nc").write_bytes(download(f"{DEPTHS}?{urllib.parse.quote(ask, safe='():')}"))
+    files = sorted(set(re.findall(r'href="(dart(\d{5})[^"]*\.txt)"', download(f"{RECORDERS}/").decode())))
+    places = {row[:5]: [float(v) for v in re.findall(r"\t\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)", row)[0]] for row in download(f"{RECORDERS}/DART_deployment_coord.txt").decode().splitlines() if row[:5].isdigit()}
     with ThreadPoolExecutor(8) as pool:
         records = list(pool.map(record, [name for name, _ in files]))
     kept = {"station": np.array([s for _, s in files]), "place": np.array([places[s] for _, s in files])}
