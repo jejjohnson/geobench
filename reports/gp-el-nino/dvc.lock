@@ -1,0 +1,332 @@
+schema: '2.0'
+stages:
+  forecast:
+    cmd: env PYTHONPATH=../../src uv run --locked python forecast.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/nino34.npz
+      hash: md5
+      md5: 5715fc1fd238a4c8b45bc6ddba1b704d
+      size: 5362
+    - path: forecast.py
+      hash: md5
+      md5: ec2bd29ada96efed69d9c35cc7be6cdb
+      size: 4906
+    - path: model.py
+      hash: md5
+      md5: 28d538de512ea2de4dcd087d68ce5ff7
+      size: 3457
+    - path: nino.py
+      hash: md5
+      md5: e2bb10b7a49514b666585b91c2f008f6
+      size: 1283
+    - path: pyproject.toml
+      hash: md5
+      md5: 2bba123f5793fd344eda298a5a1621f0
+      size: 2156
+    - path: uv.lock
+      hash: md5
+      md5: 4e2ed54a42c97f384532ac926e7799fd
+      size: 39092
+    params:
+      ../../configs/reports/gp-el-nino.yaml:
+        forecast:
+          past: 120
+          leads: 12
+          level: 0.9
+          bins: 10
+          normal: 30
+        model:
+          middle: 1.0
+          start:
+            swing: 0.6
+            memory: 1.5
+            period: 4.0
+            slow: 0.4
+            noise: 0.1
+          slow_memories:
+          - 0.5
+          - 10.0
+          bounds:
+            swing:
+            - 0.02
+            - 5.0
+            memory:
+            - 0.05
+            - 50.0
+            period:
+            - 1.5
+            - 10.0
+            slow:
+            - 0.02
+            - 5.0
+            slow_memory:
+            - 0.02
+            - 50.0
+            noise:
+            - 0.005
+            - 1.0
+          steps: 80
+        nino:
+          train:
+          - 1900
+          - 1979
+          tested: 1980
+          last_test:
+          - 2026
+          - 11
+    outs:
+    - path: fits/forecast.json
+      hash: md5
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
+  paths:
+    cmd: env PYTHONPATH=../../src uv run --locked python paths.py
+    deps:
+    - path: data/nino34.npz
+      hash: md5
+      md5: 5715fc1fd238a4c8b45bc6ddba1b704d
+      size: 5362
+    - path: fits/forecast.json
+      hash: md5
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
+    - path: model.py
+      hash: md5
+      md5: 28d538de512ea2de4dcd087d68ce5ff7
+      size: 3457
+    - path: nino.py
+      hash: md5
+      md5: e2bb10b7a49514b666585b91c2f008f6
+      size: 1283
+    - path: paths.py
+      hash: md5
+      md5: ea528b4c67008f5ad10fbc60d3c6b60f
+      size: 3097
+    - path: pyproject.toml
+      hash: md5
+      md5: 2bba123f5793fd344eda298a5a1621f0
+      size: 2156
+    - path: uv.lock
+      hash: md5
+      md5: 4e2ed54a42c97f384532ac926e7799fd
+      size: 39092
+    params:
+      ../../configs/reports/gp-el-nino.yaml:
+        forecast:
+          past: 120
+          leads: 12
+          level: 0.9
+          bins: 10
+          normal: 30
+        model:
+          middle: 1.0
+          start:
+            swing: 0.6
+            memory: 1.5
+            period: 4.0
+            slow: 0.4
+            noise: 0.1
+          slow_memories:
+          - 0.5
+          - 10.0
+          bounds:
+            swing:
+            - 0.02
+            - 5.0
+            memory:
+            - 0.05
+            - 50.0
+            period:
+            - 1.5
+            - 10.0
+            slow:
+            - 0.02
+            - 5.0
+            slow_memory:
+            - 0.02
+            - 50.0
+            noise:
+            - 0.005
+            - 1.0
+          steps: 80
+        nino:
+          train:
+          - 1900
+          - 1979
+          tested: 1980
+          last_test:
+          - 2026
+          - 11
+        paths:
+          members: 100
+          seed: 0
+          high: 1.5
+          shift: 0.5
+          example:
+          - 1997
+          - 6
+    outs:
+    - path: fits/paths.json
+      hash: md5
+      md5: c3bb8c9f096f083cb6fd7afd6b59976c
+      size: 5064
+  fair:
+    cmd: env PYTHONPATH=../../src uv run --locked python fair.py
+    deps:
+    - path: data/nino34.npz
+      hash: md5
+      md5: 5715fc1fd238a4c8b45bc6ddba1b704d
+      size: 5362
+    - path: fair.py
+      hash: md5
+      md5: b46a417f73547b82233462424111c268
+      size: 3456
+    - path: fits/forecast.json
+      hash: md5
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
+    - path: model.py
+      hash: md5
+      md5: 28d538de512ea2de4dcd087d68ce5ff7
+      size: 3457
+    - path: nino.py
+      hash: md5
+      md5: e2bb10b7a49514b666585b91c2f008f6
+      size: 1283
+    - path: pyproject.toml
+      hash: md5
+      md5: 2bba123f5793fd344eda298a5a1621f0
+      size: 2156
+    - path: uv.lock
+      hash: md5
+      md5: 4e2ed54a42c97f384532ac926e7799fd
+      size: 39092
+    params:
+      ../../configs/reports/gp-el-nino.yaml:
+        fair:
+          records: 1000
+          at_once: 50
+          seed: 0
+        forecast:
+          past: 120
+          leads: 12
+          level: 0.9
+          bins: 10
+          normal: 30
+        model:
+          middle: 1.0
+          start:
+            swing: 0.6
+            memory: 1.5
+            period: 4.0
+            slow: 0.4
+            noise: 0.1
+          slow_memories:
+          - 0.5
+          - 10.0
+          bounds:
+            swing:
+            - 0.02
+            - 5.0
+            memory:
+            - 0.05
+            - 50.0
+            period:
+            - 1.5
+            - 10.0
+            slow:
+            - 0.02
+            - 5.0
+            slow_memory:
+            - 0.02
+            - 50.0
+            noise:
+            - 0.005
+            - 1.0
+          steps: 80
+        nino:
+          train:
+          - 1900
+          - 1979
+          tested: 1980
+          last_test:
+          - 2026
+          - 11
+    outs:
+    - path: fits/fair.json
+      hash: md5
+      md5: ccb490e40e1f82c9eb02cfd8504ed850
+      size: 2894
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/nino34.npz
+      hash: md5
+      md5: 5715fc1fd238a4c8b45bc6ddba1b704d
+      size: 5362
+    - path: draw.py
+      hash: md5
+      md5: 70792751351830dfa6c33bae15165c8a
+      size: 2622
+    - path: fits/fair.json
+      hash: md5
+      md5: ccb490e40e1f82c9eb02cfd8504ed850
+      size: 2894
+    - path: fits/forecast.json
+      hash: md5
+      md5: 327b92d7d859eaf5ea3464cdf63e557f
+      size: 409550
+    - path: fits/paths.json
+      hash: md5
+      md5: c3bb8c9f096f083cb6fd7afd6b59976c
+      size: 5064
+    - path: nino.py
+      hash: md5
+      md5: e2bb10b7a49514b666585b91c2f008f6
+      size: 1283
+    - path: scores.js
+      hash: md5
+      md5: 08f1a5a5f7033e69459691b48f16e16c
+      size: 9811
+    params:
+      ../../configs/reports/gp-el-nino.yaml:
+        draw:
+          first: 1950
+        nino:
+          train:
+          - 1900
+          - 1979
+          tested: 1980
+          last_test:
+          - 2026
+          - 11
+    outs:
+    - path: html
+      hash: md5
+      md5: 09ac174ad59c72a7e6ea34e8d233ce42.dir
+      size: 2226762
+      nfiles: 7
