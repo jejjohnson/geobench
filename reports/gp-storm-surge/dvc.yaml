@@ -1,0 +1,138 @@
+# The figures of the page on mixed GPs: `pixi run dvc repro reports/gp-storm-surge/dvc.yaml`
+# The stages run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). The two simulators take about six minutes, the fits two.
+stages:
+  storms:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python storms.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/etopo.nc
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - storms
+          - surge
+    outs:
+      - fits/storms.npz
+  line:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python line.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/etopo.nc
+      - line.py
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - line
+          - storms
+          - surge
+    outs:
+      - fits/line.npz
+  budget:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python budget.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - budget.py
+      - fits/storms.npz
+      - model.py
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - budget
+          - model
+          - storms
+          - surge
+    outs:
+      - fits/budget.json
+  latent:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python latent.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - fits/storms.npz
+      - latent.py
+      - model.py
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - latent
+          - model
+          - storms
+          - surge
+    outs:
+      - fits/latent.json
+  broken:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python broken.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - broken.py
+      - fits/storms.npz
+      - model.py
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - broken
+          - model
+          - storms
+          - surge
+    outs:
+      - fits/broken.json
+  slice:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python slice.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - fits/line.npz
+      - model.py
+      - slice.py
+      - storms.py
+      - surge.py
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - model
+          - slice
+          - storms
+          - surge
+    outs:
+      - fits/slice.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - draw.py
+      - fits/budget.json
+      - fits/latent.json
+      - fits/line.npz
+      - fits/slice.json
+      - fits/storms.npz
+      - surge.js
+    params:
+      - ../../configs/reports/gp-storm-surge.yaml:
+          - budget
+          - draw
+          - line
+          - slice
+          - storms
+          - surge
+    outs:
+      - html
