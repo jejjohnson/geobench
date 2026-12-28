@@ -10,6 +10,8 @@ The data, fits and figures of tutorial 13.4 of the GP series in pyrox (`docs/gp/
 | Tops by weight | 10.4 cm | 98 % | −3.60 |
 | Best top | 10.6 cm | 98 % | −3.59 |
 
+The two averages are scored as one Gaussian with the mean and the variance of the mixture. For the tops by weight, the score of the mixture itself differs by less than 0.001 nats.
+
 What came out:
 
 - **One start finds the best top with a chance of 25 %**, eight starts with 72 %, 32 with 93 %.
