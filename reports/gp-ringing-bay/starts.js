@@ -1,0 +1,54 @@
+// ---- many starts in Monterey Bay: orange the most popular answer, green the best top, blue the forecast, black the truth
+const floats = (s, by) => Array.from(unpack(s, Int16Array), (v) => v / by), L10 = Math.log10, EV = DATA.events, WN = DATA.windows, big = (w) => w[0].toUpperCase() + w.slice(1);
+EV.forEach((e) => (e.y = floats(e.y, 10))); WN.forEach((w) => { w.y = floats(w.y, 10); w.truth = floats(w.truth, 10); w.climb = floats(w.climb, 20); w.one = floats(w.one, 50); w.out = Object.fromEntries(Object.entries(w.out).map(([k, v]) => [k, v.map((q) => floats(q, 50))])); });
+const dots = (F, xs, ys, colour, r, o = 1) => xs.map((x, i) => `<circle cx="${F.X(x).toFixed(1)}" cy="${F.Y(ys[i]).toFixed(1)}" r="${r}" fill="var(--${colour})" opacity="${o}"/>`).join("");
+const pick = (box, act) => { const s = slider(make("div", box, "tools"), "Window", 0, WN.length - 1, 1, 0, (v) => `${+v + 1} of ${WN.length}, ${WN[v].event}, from hour ${WN[v].since}`); s.input.oninput = () => { s.put(); act(); }; return s; };
+const three = (p) => `${num(p[0], 0)}, ${num(p[1], 0)} and ${num(p[2], 0)} min`, MINUTES = [15, 20, 30, 40, 60, 80].map((v) => [L10(v), `${v}`]);
+
+// ---- the harbour after each tsunami (real)
+function data(box, alt) {
+  let e = 0, out = null; const p = plot(make("div", box), alt, (W) => { const q = EV[e], n = q.y.length, F = frame(W, 300, [0, 72], [-80, 80], { left: 34, yticks: [-50, 0, 50], xticks: [0, 12, 24, 36, 48, 60, 72].map((v) => [v, `${v}`]), x: "hours", y: "sea level above the tide, cm" }), a = q.arrival + 1, X = (v) => F.X(v), box_ = (from, to, c, o) => `<rect x="${X(from)}" width="${X(to) - X(from)}" y="${F.Y(80)}" height="${F.Y(-80) - F.Y(80)}" fill="var(--${c})" opacity="${o}"/>`; return [300, box_(a, a + 12, "f1", 0.16) + box_(a + 12, a + 15, "f4", 0.22) + F.s + line(path(q.y.map((_, i) => X(i / 10)), q.y.map((v) => F.Y(v))), "ink", 1.2)]; });
+  key(box, [["ink", "one reading every six minutes"], ["f1", "the first window that we fit", "band"], ["f4", "the three hours to forecast", "band"]]); const go = choose(box, EV.map((q, i) => [String(i), `${q.name} ${["2010", "2011", "2022"][i]}`]), "0", (w) => { e = +w; p.redraw(); if (!out) return; const q = EV[e], y = q.y.slice(Math.round(10 * q.arrival)); say(out, "After the wave came, the sea level was between ", [`${num(Math.min(...y), 0)} and ${num(Math.max(...y), 0)} cm`], " above the tide."); }); out = quiet(box); go();
+}
+
+// ---- one period moves (computed)
+function period(box, alt) {
+  const [x, y] = DATA.line; plot(make("div", box), alt, (W) => { const F = frame(W, 290, [L10(14), L10(80)], [-12, 1], { left: 34, yticks: [-10, -5, 0], xticks: MINUTES, x: "the third period, minutes", y: "log posterior, nats below the best" }); return [290, F.s + line(path(x.map((v) => F.X(L10(v))), y.map((v) => F.Y(clamp(v, -12, 1)))), "f4", 2)]; });
+  const tops = y.filter((v, i) => i && i < y.length - 1 && v > y[i - 1] && v > y[i + 1]).length; say(quiet(box), "Along this line alone there are ", [`${tops} tops`], ".");
+}
+
+// ---- two periods move (computed)
+function land(box, alt) {
+  const P = DATA.periods, n = P.length, z = Uint8Array.from(atob(DATA.land), (q) => q.charCodeAt(0)), lp = P.map(L10), c = make("canvas", make("div", box)), T = WN[0].tops.filter((t) => t.p[2] > 50 && t.p[2] < 60 && t.lost < 10); c.setAttribute("role", "img"); c.setAttribute("aria-label", alt); let width = 0;
+  const redraw = () => { const W = c.clientWidth; if (!W) return; width = W; const S = Math.min(W - 40, 430), H = S + 46, d = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d"), L = 36, top = 14, h = S / n, at = (v) => ((L10(v) - lp[0]) / (lp[n - 1] - lp[0])) * (n - 1) * h + h / 2, X = (v) => L + at(v), Y = (v) => top + S - at(v); c.width = W * d; c.height = H * d; c.style.height = H + "px"; g.scale(d, d); g.fillStyle = ink("paper"); g.fillRect(0, 0, W, H); const from = rgb("panel"), to = rgb("f4");
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const lost = z[i * n + j] / 5; g.fillStyle = `rgb(${mix(from, to, Math.exp(-lost / 9))})`; g.fillRect(L + j * h, top + (n - 1 - i) * h, h + 0.6, h + 0.6); }
+    g.font = "12px ui-sans-serif, system-ui, sans-serif"; g.fillStyle = ink("muted"); g.textAlign = "right"; for (const v of [15, 20, 30, 40, 60]) g.fillText(`${v}`, L - 6, Y(v) + 4); g.textAlign = "center"; for (const v of [15, 20, 30, 40, 60]) g.fillText(`${v}`, X(v), top + S + 15); g.fillText("first period, minutes", L + S / 2, top + S + 30); g.textAlign = "left"; g.fillText("second period, minutes", 0, 10);
+    T.forEach((t, i) => { for (const [a, b] of [[t.p[0], t.p[1]], [t.p[1], t.p[0]]]) if (a > 14 && b > 14) { g.beginPath(); g.arc(X(a), Y(b), i ? 4 : 6, 0, 7); g.fillStyle = ink(i ? "f1" : "f3"); g.fill(); g.lineWidth = 2; g.strokeStyle = ink("paper"); g.stroke(); } }); };
+  new ResizeObserver(() => { if (c.clientWidth !== width) redraw(); }).observe(c); onTheme(redraw); key(box, [["f3", "the best top", "dot"], ["f1", "other tops that starts ended on", "dot"], ["f4", "darker: fits better", "band"]]);
+}
+
+// ---- the 48 climbs (computed)
+function climbs(box, alt) {
+  let out = null, k = null; const p = plot(make("div", box), alt, (W) => { const q = WN[k ? k.value : 0], F = frame(W, 310, [0, 300], [-70, 4], { left: 34, yticks: [-60, -40, -20, 0], xticks: [0, 100, 200, 300].map((v) => [v, `${v}`]), x: "steps of the optimizer", y: "log posterior, nats below the best top" }), one = (i) => { const y = q.climb.slice(i * q.steps, (i + 1) * q.steps); return path(y.map((_, j) => F.X(j * 5)), y.map((v) => F.Y(clamp(v, -70, 4)))); }; let s = F.s; for (const best of [false, true]) q.which.forEach((w, i) => { if ((w === 0) === best) s += line(one(i), best ? "f3" : "f1", best ? 2 : 1, best ? "" : 'opacity="0.45"'); }); return [310, s]; });
+  key(box, [["f3", "ends on the best top"], ["f1", "ends somewhere else"]]); k = pick(box, () => go()); out = quiet(box); const go = () => { p.redraw(); const q = WN[k.value]; say(out, [`${q.tops[0].n} of 48`], ` starts end on the best top: ${three(q.tops[0].p)}. There are ${q.tops.length} ends.`); }; go();
+}
+
+// ---- popular against heavy (computed)
+function tops(box, alt) {
+  let out = null, k = null; const p = plot(make("div", box), alt, (W) => { const q = WN[k ? k.value : 0], T = q.tops.slice(0, 8), h = 34, H = T.length * h + 44, L = W < 520 ? 92 : 130, w = (W - L - 20) / 2, x2 = L + w + 14, bar = (x, y, v, c, words) => `<rect x="${x}" y="${y}" width="${Math.max(1, v * (w - 44))}" height="16" fill="var(--${c})"/>` + text(x + Math.max(1, v * (w - 44)) + 5, y + 13, words, "start"); let s = text(L, 14, "of 48 starts", "start") + text(x2, 14, "weight", "start"); T.forEach((t, i) => { const y = 26 + i * h; s += text(L - 8, y + 13, t.p.map((v) => num(v, 0)).join("  "), "end") + bar(L, y, t.n / 48, "f1", `${t.n}`) + bar(x2, y, t.w, "f3", t.w < 0.005 ? "0 %" : `${num(100 * t.w, 0)} %`); }); return [H, s + text(L - 8, H - 4, "periods, min", "end")]; });
+  key(box, [["f1", "how many starts end here", "band"], ["f3", "share of the posterior", "band"]]); k = pick(box, () => go()); out = quiet(box); const go = () => { p.redraw(); const q = WN[k.value], m = q.tops.reduce((a, b) => (b.n > a.n ? b : a)); if (m === q.tops[0]) say(out, "The most popular end is also the best: ", [`${m.n} starts`], "."); else say(out, `The most popular end (${three(m.p)}, ${m.n} starts) is `, [`${num(m.lost, 1)} nats`], " below the best."); }; go();
+}
+
+// ---- the next three hours (computed), against the hidden readings (real)
+function next(box, alt) {
+  let w = "best", out = null, k = null; const S = { best: "Best top", equal: "All 48 the same", weighted: "Tops by weight" }; const p = plot(make("div", box), alt, (W) => { const q = WN[k ? k.value : 0], n = DATA.seen, F = frame(W, 310, [6, 15], [-70, 70], { left: 34, yticks: [-50, 0, 50], xticks: [6, 8, 10, 12, 14].map((v) => [v, `${v}`]), x: "hours in the window (the first six are not shown)", y: "sea level above the tide, cm" }), [m, s] = q.out[w], X = m.map((_, i) => F.X((n + i) / 10)), e = (a) => m.map((v, i) => F.Y(clamp(v + a * s[i], -70, 70))), old = q.y.map((v, i) => [i / 10, v]).filter((v) => v[0] >= 6); return [310, F.s + fill(area(X, e(-1.96), e(1.96)), "f4", 0.2) + line(path(X, e(0)), "f4", 2.4) + dots(F, old.map((v) => v[0]), old.map((v) => v[1]), "muted", 2.4) + dots(F, q.truth.map((_, i) => (n + i) / 10), q.truth, "ink", 2.8)]; });
+  key(box, [["muted", "fitted", "dot"], ["ink", "hidden", "dot"], ["f4", "forecast, and where 95 % should be", "band"]]); k = pick(box, () => tell()); const tell = () => { p.redraw(); if (!out) return; say(out, "This window: ", [`${num(WN[k.value].nats[w], 2)} nats`], ` for a reading. All 15 windows: ${num(DATA.judge[w], 2)}.`); }; const go = choose(box, Object.entries(S), "best", (v) => { w = v; tell(); }); out = quiet(box); go();
+}
+
+// ---- the chord of the bay (computed), against the periods of a paper (real)
+function chord(box, alt) {
+  const bands = [[21, 22], [26, 27], [34, 35], [52, 57]]; let w = "weight", out = null; const p = plot(make("div", box), alt, (W) => { const h = 21, H = WN.length * h + 56, L = 66, X = (v) => L + ((L10(v) - L10(14)) / (L10(75) - L10(14))) * (W - L - 10), top = 10; let s = ""; for (const [a, b] of bands) s += `<rect x="${X(a) - 2}" width="${X(b) - X(a) + 4}" y="${top}" height="${WN.length * h}" fill="var(--f3)" opacity="0.28"/>`; WN.forEach((q, i) => { const y = top + i * h + h / 2; if (i % 5 === 2) s += text(L - 10, y + 4, q.event, "end"); if (i % 5 === 0 && i) s += `<line x1="0" x2="${W}" y1="${top + i * h}" y2="${top + i * h}" stroke="var(--rule)"/>`; const T = w === "weight" ? q.tops : [q.tops.reduce((a, b) => (b.n > a.n ? b : a))]; for (const t of T) { const share = w === "weight" ? t.w : 1; if (share > 0.03) for (const v of t.p) if (v > 14 && v < 75) s += `<circle cx="${X(v)}" cy="${y}" r="${7 * Math.sqrt(share)}" fill="var(--${w === "weight" ? "f4" : "f1"})" opacity="0.75"/>`; } }); for (const v of [15, 20, 30, 40, 60]) s += text(X(v), H - 24, `${v}`, "middle"); return [H, s + text((L + W) / 2, H - 6, "period, minutes", "middle")]; });
+  key(box, [["f3", "periods from another method and the same tsunami of 2010", "band"], ["f4", "ours: larger dot, more weight", "dot"], ["f1", "ours: the most popular end", "dot"]]); const near = (v) => bands.some(([a, b]) => v > a * 0.95 && v < b * 1.05), go = choose(box, [["weight", "Tops by weight"], ["popular", "Most popular end"]], "weight", (v) => { w = v; p.redraw(); if (!out) return; let a = 0, b = 0; for (const q of WN) { const T = w === "weight" ? q.tops : [q.tops.reduce((x, y) => (y.n > x.n ? y : x))]; for (const t of T) for (const z of t.p) { const g = w === "weight" ? t.w : 1; b += g; if (near(z)) a += g; } } say(out, [`${num((100 * a) / b, 0)} %`], " of the dots lie within 5 % of a band."); }); out = quiet(box); go();
+}
+
+const FIGURES = { data, period, land, climbs, tops, next, chord };
