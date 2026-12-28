@@ -188,3 +188,7 @@ PAGES = {
 if __name__ == "__main__":
     for name, (data, figures) in PAGES.items():
         write(HERE, name, figures, data(), shared=[HERE / "track.js"])
+        # two pages have a figure called `maps`, so each file also gets the name of its page
+        for figure in figures:
+            file = HERE / "html" / f"{figure}.html"
+            file.replace(file.with_name(f"{name}-{figure}.html"))

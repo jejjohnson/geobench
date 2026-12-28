@@ -17,7 +17,7 @@ The figures and numbers of chapter 8 of kernellib's [kernel tutorials](https://j
 |---|---|
 | `data/track.npz` | The looks, tracked with DVC. `fetch_data.py` got them from NOAA's public buckets on AWS |
 | `fits/link.json`, `forget.json`, `steer.json`, `train.json` | The numbers of the four pages |
-| `html/<figure>.html` | One figure a file, that needs no network |
+| `html/<page>-<figure>.html` | One figure a file, that needs no network |
 | `html/link.mjs`, `forget.mjs`, `steer.mjs`, `train.mjs` | The figures of a page in one module: what the tutorial loads |
 | `track.py`, `track.js` | What the pages share: the looks, HSIC and CKA; the maps |
 | `link.py`, `forget.py`, `steer.py`, `train.py`, and a `.js` next to each | The fits and the figures of a page. `train.py` runs in its own environment (`needs.txt`), since it needs JAX |
