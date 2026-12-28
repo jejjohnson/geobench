@@ -1,0 +1,46 @@
+# The settings of reports/gp-ice-clock, a section for each script (geobench.tutorials.settings reads them).
+
+ice:
+  span: [30.0, 50.0]  # thousand years before 2000, the piece of the core that is asked for a clock
+
+model:
+  middle: 5.0  # ‰, prior spread of the mean, around the average of the readings
+  jitter: 1.0e-6  # ‰²
+  # where the optimiser starts: sizes and noise in ‰, reaches in thousand years; the best end of all first reaches is kept
+  start: {size: 2.0, noise: 0.6, fast_size: 1.0, fast_reach: 0.05}
+  reaches: [0.3, 1.2]
+  # the reaches are kept between a quarter of the distance of two readings and 20 thousand years
+  bounds: {size: [0.1, 20.0], reach: [0.005, 20.0], noise: [0.03, 5.0], fast_size: [0.1, 20.0], fast_reach: [0.005, 20.0]}
+  steps: 80  # of the optimiser, at the most
+
+clock:
+  claimed: 1.47  # thousand years
+  periods: [0.5, 6.0, 300]  # thousand years: first, last, how many, evenly spaced in the logarithm
+  widths: [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]  # ‰, prior spread of the two weights of a clock
+  width: 1.0  # ‰, the one of the main result
+  again: {maxfev: 60, xatol: 0.01, fatol: 0.01}  # when the settings are fitted again together with a clock (Nelder-Mead)
+  whole: [10.0, 60.0]  # thousand years, the same question for everything that was counted in the ice age
+
+planted:
+  heights: [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]  # ‰, of a clock that is put into a made-up core
+  every: 3  # of the periods of `clock`, every third is tried for a clock of any period
+  records: 500  # made-up cores for each height
+  seed: 0
+
+chain:
+  orders: 200  # random orders of the readings
+  widths: [1.0, 10.0]  # ‰
+  seed: 0
+
+hide:
+  windows: [10.0, 60.0, 5.0]  # thousand years: from, to, length of a window
+  kernels: [rough, bends, smooth, two]
+  criteria: [evidence, one, piece]
+  lengths: [1, 10, 50]  # readings of 20 years that are missing in a row
+  turns: 5  # each piece is hidden in one of them
+  piece: 10  # readings, the length that the criterion `piece` leaves out
+  seed: 0
+  curve: [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 75, 100]  # readings: how the error grows with the missing piece, on `span`
+
+draw:
+  live: [36.0, 40.0]  # thousand years, the readings of the figures that compute in the browser

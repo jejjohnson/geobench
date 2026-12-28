@@ -42,8 +42,8 @@ stages:
       size: 5166
     - path: search.py
       hash: md5
-      md5: c2225caf301940d37cfeaf85a3d816ae
-      size: 5857
+      md5: 839d784f3a6b292b4b8b58d870a995fc
+      size: 5897
     - path: tables.py
       hash: md5
       md5: 760a572f05a0b94bf6058e76faf9317e
@@ -159,6 +159,9 @@ stages:
           parts: 7
           draws: 64
           simplex: 0.15
+          close:
+            place: 0.01
+            value: 0.001
         tables:
           fixed:
           - 238.0
@@ -229,8 +232,8 @@ stages:
       size: 909
     - path: search.py
       hash: md5
-      md5: c2225caf301940d37cfeaf85a3d816ae
-      size: 5857
+      md5: 839d784f3a6b292b4b8b58d870a995fc
+      size: 5897
     params:
       ../../configs/reports/gp-sea-floor.yaml:
         fault:
@@ -342,6 +345,9 @@ stages:
           parts: 7
           draws: 64
           simplex: 0.15
+          close:
+            place: 0.01
+            value: 0.001
     outs:
     - path: fits/race.npz
       hash: md5
@@ -393,8 +399,8 @@ stages:
       size: 5166
     - path: search.py
       hash: md5
-      md5: c2225caf301940d37cfeaf85a3d816ae
-      size: 5857
+      md5: 839d784f3a6b292b4b8b58d870a995fc
+      size: 5897
     - path: use.py
       hash: md5
       md5: f3a7a0f26b147a4e48faa49e7d135327
@@ -510,6 +516,9 @@ stages:
           parts: 7
           draws: 64
           simplex: 0.15
+          close:
+            place: 0.01
+            value: 0.001
         use:
           judged:
           - grid
@@ -754,6 +763,9 @@ stages:
           parts: 7
           draws: 64
           simplex: 0.15
+          close:
+            place: 0.01
+            value: 0.001
         use:
           judged:
           - grid
