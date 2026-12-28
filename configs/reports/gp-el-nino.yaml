@@ -1,0 +1,36 @@
+# The settings of reports/gp-el-nino, a section for each script (geobench.tutorials.settings reads them).
+
+nino:
+  train: [1900, 1979]  # the first and the last year that the settings are fitted to
+  tested: 1980  # the first year that is forecast; forecasts start in every month from the December before
+  last_test: [2026, 11]  # the last month that is forecast and known
+
+model:
+  middle: 1.0  # °C, prior spread of the unknown mean
+  # where the optimiser starts, and its bounds: sizes and noise in °C, times in years
+  start: {swing: 0.6, memory: 1.5, period: 4.0, slow: 0.4, noise: 0.1}
+  slow_memories: [0.5, 10.0]  # years, the optimiser starts from each, and the best end is kept
+  bounds: {swing: [0.02, 5.0], memory: [0.05, 50.0], period: [1.5, 10.0], slow: [0.02, 5.0], slow_memory: [0.02, 50.0], noise: [0.005, 1.0]}
+  steps: 80  # of the optimiser, at the most
+
+forecast:
+  past: 120  # months before the start that a forecast sees
+  leads: 12  # months
+  level: 0.9  # of the range whose coverage is counted
+  bins: 10  # of the histogram
+  normal: 30  # years before the start, for the forecast "a normal year"
+
+fair:
+  records: 1000  # made-up records, for which the forecasts are perfect
+  at_once: 50
+  seed: 0
+
+paths:
+  members: 100  # of each ensemble
+  seed: 0
+  high: 1.5  # °C, a strong El Niño
+  shift: 0.5  # °C, added to a forecast that cries El Niño
+  example: [1997, 6]  # the last month that the forecast in the figure sees
+
+draw:
+  first: 1950  # the first year that the figures hold
