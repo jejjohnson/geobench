@@ -19,6 +19,7 @@ from geobench.tutorials.settings import read_settings
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
 USE, FAULT, SEARCH, MISFIT = (read_settings(HERE / f"{name}.py") for name in ("use", "fault", "search", "misfit"))
+EVERY = read_settings(HERE / "ocean.py")["every"]  # s, between two levels of a run
 REPORTS = HERE.parent
 BORROWED = {
     REPORTS / "gp-four-forms/start.js": ("cholesky", "forward"),
@@ -57,7 +58,7 @@ def recorders(film):
     for r, (name, (start, end)) in enumerate(MISFIT["windows"].items()):
         hours = np.arange(np.ceil(start * 60), end * 60) / 60
         level = lambda h, v: rounded((lambda y: y - y.mean())(np.interp(hours, h, v)), 2)
-        runs = [level(np.arange(len(w)) / 60 * (1 + slower), 100 * slip * w[:, r]) for w, (_, slip, slower) in zip(film["waves"], film["said"], strict=True)]
+        runs = [level(np.arange(len(w)) * EVERY / 3600 * (1 + slower), 100 * slip * w[:, r]) for w, (_, slip, slower) in zip(film["waves"], film["said"], strict=True)]
         place = raw["place"][list(raw["station"]).index(str(name))]
         out.append(dict(name=str(name), place=[float(place[0]), float(place[1] % 360)], start=float(hours[0]), measured=level(raw[f"hours_{name}"], raw[f"height_{name}"]), runs=runs))
     return dict(recorders=out, said=rounded(film["said"], 4))

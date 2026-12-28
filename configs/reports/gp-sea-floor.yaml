@@ -21,6 +21,7 @@ fault:
   dip: 18.0  # degrees, down to the northwest
   offshore: 87.0  # km from the trench to the hypocentre, across
   rigidity: 40.0e+9  # Pa
+  buried: 1.0  # km down the plane from the trench: the least depth of the upper edge
 
 misfit:
   # the first wave at each recorder [hours after the earthquake]

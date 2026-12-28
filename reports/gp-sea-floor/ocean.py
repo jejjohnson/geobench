@@ -97,4 +97,4 @@ def film(source, box, minutes, thin):
     lat, lon, _ = basin(box)
     lat, lon = lat[thin // 2 :: thin], lon[thin // 2 :: thin]
     spots = tuple((a, b) for a in lat.tolist() for b in lon.tolist())
-    return np.asarray(simulate(source, box, spots))[np.asarray(minutes)].reshape(len(minutes), len(lat), -1), lat, lon
+    return np.asarray(simulate(source, box, spots))[np.round(np.asarray(minutes) * 60 / CONFIG["every"]).astype(int)].reshape(len(minutes), len(lat), -1), lat, lon

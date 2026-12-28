@@ -26,8 +26,8 @@ stages:
       size: 125519
     - path: fault.py
       hash: md5
-      md5: e417127945fb4e9ee04fd3d945e3b0e7
-      size: 2612
+      md5: ef811e1c011b93fc568514dd63747702
+      size: 2643
     - path: misfit.py
       hash: md5
       md5: 7c8efb947e93d63f1e95ea16cb63eca4
@@ -38,8 +38,8 @@ stages:
       size: 3594
     - path: ocean.py
       hash: md5
-      md5: 77d12d9f3f2e6a43a7f9ddceae094427
-      size: 5166
+      md5: 493406bbcd3dbd834a9eda5642c1a88a
+      size: 5211
     - path: search.py
       hash: md5
       md5: 839d784f3a6b292b4b8b58d870a995fc
@@ -58,6 +58,7 @@ stages:
           dip: 18.0
           offshore: 87.0
           rigidity: 40000000000.0
+          buried: 1.0
         misfit:
           windows:
             21416:
@@ -212,8 +213,8 @@ stages:
       size: 125519
     - path: fault.py
       hash: md5
-      md5: e417127945fb4e9ee04fd3d945e3b0e7
-      size: 2612
+      md5: ef811e1c011b93fc568514dd63747702
+      size: 2643
     - path: misfit.py
       hash: md5
       md5: 7c8efb947e93d63f1e95ea16cb63eca4
@@ -224,8 +225,8 @@ stages:
       size: 3594
     - path: ocean.py
       hash: md5
-      md5: 77d12d9f3f2e6a43a7f9ddceae094427
-      size: 5166
+      md5: 493406bbcd3dbd834a9eda5642c1a88a
+      size: 5211
     - path: race.py
       hash: md5
       md5: f406733fa4ac51483511aceadcf041e7
@@ -244,6 +245,7 @@ stages:
           dip: 18.0
           offshore: 87.0
           rigidity: 40000000000.0
+          buried: 1.0
         misfit:
           windows:
             21416:
@@ -375,8 +377,8 @@ stages:
       size: 125519
     - path: fault.py
       hash: md5
-      md5: e417127945fb4e9ee04fd3d945e3b0e7
-      size: 2612
+      md5: ef811e1c011b93fc568514dd63747702
+      size: 2643
     - path: fits/race.npz
       hash: md5
       md5: 27dcf6f1ccffa074e21dd2314710771f
@@ -395,8 +397,8 @@ stages:
       size: 3594
     - path: ocean.py
       hash: md5
-      md5: 77d12d9f3f2e6a43a7f9ddceae094427
-      size: 5166
+      md5: 493406bbcd3dbd834a9eda5642c1a88a
+      size: 5211
     - path: search.py
       hash: md5
       md5: 839d784f3a6b292b4b8b58d870a995fc
@@ -415,6 +417,7 @@ stages:
           dip: 18.0
           offshore: 87.0
           rigidity: 40000000000.0
+          buried: 1.0
         misfit:
           windows:
             21416:
@@ -638,8 +641,8 @@ stages:
       size: 125519
     - path: draw.py
       hash: md5
-      md5: 16fa474caa3d50c99896681c7bdcb0fc
-      size: 5761
+      md5: 290f6c75f898098eeb3db1e8955977f1
+      size: 5855
     - path: fits/film.npz
       hash: md5
       md5: 9dad110b34d8b9828f4bf37dbced2e30
@@ -701,6 +704,7 @@ stages:
           dip: 18.0
           offshore: 87.0
           rigidity: 40000000000.0
+          buried: 1.0
         misfit:
           windows:
             21416:
@@ -731,6 +735,27 @@ stages:
           - 0.0
           - 0.04
           - 21
+        ocean:
+          cell: 0.2
+          near:
+            lat:
+            - 24.0
+            - 62.0
+            lon:
+            - 138.0
+            - 218.0
+            hours: 4.6
+          far:
+            lat:
+            - -12.0
+            - 62.0
+            lon:
+            - 130.0
+            - 238.0
+            hours: 9.6
+          every: 60.0
+          courant: 0.6
+          least_depth: 20.0
         search:
           least:
           - -100.0

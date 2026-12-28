@@ -40,10 +40,10 @@ def along_and_across(lat, lon):
 
 
 def cut(source):
-    """The rectangle without its part above the sea floor: middle along, near and far edge down the plane [km], length."""
+    """The rectangle without its part above the sea floor, or just below it: middle along, near and far edge down the plane [km], length."""
     middle, across, length, width = source
     down = across / np.cos(DIP)
-    return middle, jnp.maximum(down - width / 2, 1.0), down + width / 2, length
+    return middle, jnp.maximum(down - width / 2, CONFIG["buried"]), down + width / 2, length
 
 
 def uplift(source, lat, lon):
