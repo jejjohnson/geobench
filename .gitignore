@@ -61,6 +61,9 @@ results/metrics/*
 !results/metrics/.gitkeep
 !results/metrics/*.json
 # The bench's metrics, one file per scenario (dvc.yaml, kb_scenario).
+!results/metrics/browser/
+results/metrics/browser/*
+!results/metrics/browser/*.json
 !results/metrics/kb/
 results/metrics/kb/*
 !results/metrics/kb/*.json

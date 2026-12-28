@@ -1,6 +1,6 @@
 """Copy the apps of ``docs/apps/`` into the built site.
 
-Each folder of ``docs/apps/`` is an app: plain files that open at ``<site>/apps/<name>/``.
+Each folder there is an app: plain files that open at ``<site>/apps/<name>/``.
 MyST builds pages and leaves such files alone, so ``pixi run docs`` runs this after it.
 ``shared/`` holds the drawing code and the fonts that the apps load.
 """

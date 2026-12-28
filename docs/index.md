@@ -16,6 +16,7 @@ Every scenario but one still sits on the first rungs of realism: the truth comes
 
 | You want to… | Read |
 | --- | --- |
+| Browse the problems, their data and the scores of each method, with interactive maps | [GeoBench browser](apps/browser.md) |
 | Run a scenario yourself | [Getting started](tutorials/getting_started.md) |
 | See what the bench measured, variant by variant | [What the bench measured](kb/results.md) |
 | Know why the bench exists and what it does not claim | [Background](notes/background.md) |

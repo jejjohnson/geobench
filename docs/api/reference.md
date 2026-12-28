@@ -54,3 +54,15 @@ numpy.mapping.local_optimal_interpolation(obs_values, obs_locations, grid_locati
 geostack.methane.GEOSTACK_STEPS
 geostack.mapping.local_optimal_interpolation(...)  # the same arguments as the NumPy step
 ```
+
+## The browser of the docs: `geobench.browser`
+
+What the browser shows is read from `configs/browser/` and `results/metrics/browser/`; `.claude/rules/browser.md` says what goes where.
+
+```python
+records.read_records(configs, metrics) -> dict
+records.filled(entry, metrics) -> Any
+records.missing(records, present, waiting) -> list[str]
+fills.score_bench(bench, scenario, read) -> dict[str, float]
+fills.bench_maps(bench, read) -> dict[str, dict]
+```

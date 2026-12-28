@@ -372,7 +372,7 @@ gh-show = { cmd = "bash .github/scripts/link-issues.sh show {{ issue }}", args =
 # --- Docs and notebooks environments -------------------------------------------
 
 [tool.pixi.feature.docs.tasks]
-docs = { cmd = "myst build --html && python scripts/build_apps.py", description = "Build the docs and their apps into _build/html (what pages.yml runs)" }
+docs = { cmd = "myst build --html && python scripts/build_apps.py && python scripts/build_browser.py", description = "Build the docs and their apps into _build/html (what pages.yml runs)" }
 docs-serve = { cmd = "myst start", description = "Serve the docs with live preview" }
 
 [tool.pixi.feature.figures.tasks]

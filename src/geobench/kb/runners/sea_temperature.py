@@ -11,7 +11,7 @@ import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float
 
-from geobench.core.fields import ForecastMaps
+from geobench.core.fields import FilledMaps, ForecastMaps
 from geobench.kb.backends.numpy import fields, forecast, gaps
 from geobench.kb.runners.held_out_years import (
     Outcome,
@@ -32,20 +32,6 @@ Filled = tuple[Maps, Maps, list[int]]
 # --- what is under the clouds ---
 
 
-def _inside(hidden: Bool[np.ndarray, "time y x"]) -> Bool[np.ndarray, "time y x"]:
-    # hidden cells whose four neighbours are hidden too, so that a slope there is the
-    # fill's own and not the edge of a cloud
-    inside = np.zeros_like(hidden)
-    inside[:, 1:-1, 1:-1] = (
-        hidden[:, 1:-1, 1:-1]
-        & hidden[:, :-2, 1:-1]
-        & hidden[:, 2:, 1:-1]
-        & hidden[:, 1:-1, :-2]
-        & hidden[:, 1:-1, 2:]
-    )
-    return inside
-
-
 def _relaid(observed: Seen, relaid: Entry, rng: np.random.Generator) -> Seen:
     # clear cells to hide: on a share of the days, those under the clouds of a later day
     days = rng.random(observed.shape[0]) < relaid["share_of_days"]
@@ -53,7 +39,11 @@ def _relaid(observed: Seen, relaid: Entry, rng: np.random.Generator) -> Seen:
 
 
 def run_clouds(
-    knowledge_base: KnowledgeBase, scenario: Entry, maps: DailyMaps, clear: DailyMaps
+    knowledge_base: KnowledgeBase,
+    scenario: Entry,
+    maps: DailyMaps,
+    clear: DailyMaps,
+    keep: Callable[[str, FilledMaps], None] | None = None,
 ) -> list[Outcome]:
     """Hide the maps under the clouds a satellite met on the same days, fill them, and
     compare with what was hidden.
@@ -64,6 +54,8 @@ def run_clouds(
         maps: The temperature, with no gaps   [°C].
         clear: The satellite's own maps: where they have a value the sky was clear, and
             one variant is checked against the values themselves   [°C].
+        keep: Called with the name and the maps of every variant marked
+            ``save_fields``, to save them.
     """
     require_plan(knowledge_base, scenario, ("eof_reconstruction",))
     settings = knowledge_base["eof_reconstruction"]["settings"]
@@ -118,20 +110,18 @@ def run_clouds(
 
     slope = slopes.reshape(cells)
     front = np.concatenate(
-        [
-            slope[days] >= np.quantile(slope[days], 1.0 - scenario["front_share"])
-            for days in seasons
-        ]
+        [fields.steepest(slope[days], scenario["front_share"]) for days in seasons]
     )
-    inside = _inside(~seen).reshape(cells) & front
+    inside = fields.surrounded(~seen) & front.reshape(truth.shape)
 
     def front_kept(estimate: Maps) -> float:
-        # the estimate's mean slope along the hidden front, over the true one
-        found = fields.steepness(
-            estimate.reshape(truth.shape), maps.latitudes, maps.longitudes
-        ).reshape(cells)
-        usable = inside & np.isfinite(found)
-        return float(found[usable].sum() / slope[usable].sum())
+        return fields.slope_kept(
+            estimate.reshape(truth.shape),
+            slopes,
+            inside,
+            maps.latitudes,
+            maps.longitudes,
+        )
 
     limits = scenario["expected"]
     outcomes = []
@@ -145,6 +135,24 @@ def run_clouds(
         # a cell with no clear day all season has nothing to fill it from
         judged = np.isfinite(line) & (relaid if readings else ~observed)
         checked = (clear.values if readings else truth).reshape(cells)
+        if keep is not None and variant.get("save_fields"):
+            given = observed & ~relaid if readings else observed
+            keep(
+                variant["id"],
+                FilledMaps(
+                    days=clear.dates,
+                    splits=np.repeat(
+                        np.arange(1, len(seasons) + 1), [days.size for days in seasons]
+                    ),
+                    latitudes=maps.latitudes,
+                    longitudes=maps.longitudes,
+                    prediction=fill.reshape(truth.shape),
+                    rival=line.reshape(truth.shape),
+                    reference=checked.reshape(truth.shape),
+                    seen=given.reshape(truth.shape),
+                    judged=judged.reshape(truth.shape),
+                ),
+            )
         if "gap_days" in variant:
             shortest, longest = variant["gap_days"]
             judged &= (lengths >= shortest) & (lengths <= longest)

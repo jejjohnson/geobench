@@ -1,0 +1,32 @@
+# The page of a problem in the browser: a problem of categories.yaml, with its contract, its
+# scores and its plots. A name in braces is a metric of the bench named under `example`
+# (results/metrics/browser/<example>.json), so no number is typed here.
+id: hole-in-a-map
+example: gulf-stream-clouds
+hard: >-
+  A cloud hides all the neighbours at once, and it comes with the weather that also changes the sea
+  below. The front is what we care about, and it is the first thing lost.
+contract:
+  give:
+    - {what: "Daily maps, with holes", carrier: GeoMapSeries, here: "a season of daily temperature maps, empty under the clouds"}
+  ask: {what: The hidden cells, carrier: a mask of the same shape, here: "{all.cells:,.0f} cells over the eight seasons"}
+  back: {what: Many possible maps of the hidden cells, carrier: "GeoMapSeries (draw, day, y, x)", here: "each one a complete map, so a front can be measured on it"}
+  hides: What the maps say under the clouds. We have it, because the product has no holes and we made them.
+  left: [whether the clear cells are typical, how a map changes from day to day, how sharp a front can be]
+  call: FillMap.predict(maps, mask) -> draws
+# role: main (what ranks the methods), beside (read with it), or blind (what the main one misses).
+# A score without an `example` is not computed yet.
+scores:
+  - {role: main, name: RMSE in the hidden cells, formula: "√ mean (guess − truth)²", question: "How far off is a cell?", example: "Line in time {line.all.rmse:.2f} °C, patterns {patterns.all.rmse:.2f} °C"}
+  - {role: beside, name: Error by days hidden, formula: RMSE for each length of the hole, question: "How long may a cloud stay?", example: "Line in time: {line.hidden_1_to_1_days.rmse:.2f} °C after 1 day, {line.hidden_21_to_92_days.rmse:.2f} °C after 21 or more"}
+  - {role: beside, name: 90 % range holds, formula: share of cells inside the range, question: "Can I trust the range?"}
+  - {role: blind, name: Slope kept, formula: slope of the guess along the front ÷ the true one, question: "Was the RMSE won by blurring?", example: "Line in time {line.slope_kept:.2f}, patterns {patterns.slope_kept:.2f}. 1 is right"}
+win: It beats the simple rival by more than the gain itself varies from one hidden part to the next.
+# What every bench of this problem plots, one for each question of the browser.
+plots:
+  right: The day’s map beside the truth
+  where: "The error by days hidden, and on the map"
+  range: Calibration curve
+  blind: The slope kept along the front
+links:
+  - {text: "Lexicon: fill a cloudy season in the Gulf Stream", url: "https://jejjohnson.github.io/geoknowledge/lexicon.html#fill_a_cloudy_season_in_the_gulf_stream"}
