@@ -1,0 +1,77 @@
+# The figures of the page on scores: `pixi run dvc repro reports/gp-el-nino/dvc.yaml`
+# The first three stages run in the environment of this folder (its `uv.lock`), about a minute on four cores.
+stages:
+  forecast:
+    cmd: env PYTHONPATH=../../src uv run --locked python forecast.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/nino34.npz
+      - forecast.py
+      - model.py
+      - nino.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-el-nino.yaml:
+          - forecast
+          - model
+          - nino
+    outs:
+      - fits/forecast.json
+  fair:
+    cmd: env PYTHONPATH=../../src uv run --locked python fair.py
+    deps:
+      - data/nino34.npz
+      - fair.py
+      - fits/forecast.json
+      - model.py
+      - nino.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-el-nino.yaml:
+          - fair
+          - forecast
+          - model
+          - nino
+    outs:
+      - fits/fair.json
+  paths:
+    cmd: env PYTHONPATH=../../src uv run --locked python paths.py
+    deps:
+      - data/nino34.npz
+      - fits/forecast.json
+      - model.py
+      - nino.py
+      - paths.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-el-nino.yaml:
+          - forecast
+          - model
+          - nino
+          - paths
+    outs:
+      - fits/paths.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - data/nino34.npz
+      - draw.py
+      - fits/fair.json
+      - fits/forecast.json
+      - fits/paths.json
+      - nino.py
+      - scores.js
+    params:
+      - ../../configs/reports/gp-el-nino.yaml:
+          - draw
+          - nino
+    outs:
+      - html
