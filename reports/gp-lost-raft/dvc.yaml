@@ -1,0 +1,79 @@
+# The figures of the page on uncertain inputs: `pixi run dvc repro reports/gp-lost-raft/dvc.yaml`
+# Everything runs in the default environment (NumPy and SciPy). `drift` uses four cores for about four minutes.
+stages:
+  settings:
+    cmd: python settings.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - data/buoys.npz
+      - data/maps.npz
+      - model.py
+      - settings.py
+    params:
+      - ../../configs/reports/gp-lost-raft.yaml:
+          - model
+          - settings
+    outs:
+      - fits/settings.json
+  drift:
+    cmd: python drift.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/buoys.npz
+      - data/maps.npz
+      - drift.py
+      - fits/settings.json
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-raft.yaml:
+          - drift
+          - model
+    outs:
+      - fits/drift.json
+  one:
+    cmd: python one.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/buoys.npz
+      - data/maps.npz
+      - drift.py
+      - fits/settings.json
+      - model.py
+      - one.py
+    params:
+      - ../../configs/reports/gp-lost-raft.yaml:
+          - drift
+          - model
+          - one
+    outs:
+      - fits/one.json
+      - fits/one.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/buoys.npz
+      - data/land.json
+      - data/maps.npz
+      - draw.py
+      - fits/drift.json
+      - fits/one.json
+      - fits/one.npz
+      - fits/settings.json
+      - raft.js
+    params:
+      - ../../configs/reports/gp-lost-raft.yaml:
+          - draw
+    outs:
+      - html

@@ -1,0 +1,284 @@
+schema: '2.0'
+stages:
+  settings:
+    cmd: python settings.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/buoys.npz
+      hash: md5
+      md5: e9e7bd82bdb923cb28fe9413508a3f23
+      size: 42319
+    - path: data/maps.npz
+      hash: md5
+      md5: 10f37ce5d8302c73db97a770b422124a
+      size: 15887895
+    - path: model.py
+      hash: md5
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
+    - path: settings.py
+      hash: md5
+      md5: c985f4b1b1c1cdb692152eaf48beb5d8
+      size: 2662
+    params:
+      ../../configs/reports/gp-lost-raft.yaml:
+        model:
+          reach:
+            current: 300.0
+            water: 260.0
+          every:
+            current: 2
+            water: 2
+        settings:
+          days:
+          - 3
+          - 10
+          - 17
+          - 24
+          places:
+          - - 42.0
+            - -50.0
+          - - 44.0
+            - -44.0
+          - - 48.0
+            - -44.0
+          - - 40.0
+            - -56.0
+          - - 46.0
+            - -38.0
+          start:
+            current:
+            - 35.0
+            - 80.0
+            - 1.0
+            water:
+            - 3.0
+            - 60.0
+            - 0.2
+          until: 30
+          every: 3
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 85689239b6f2971f53ab0bfdc228f059
+      size: 322
+  drift:
+    cmd: python drift.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/buoys.npz
+      hash: md5
+      md5: e9e7bd82bdb923cb28fe9413508a3f23
+      size: 42319
+    - path: data/maps.npz
+      hash: md5
+      md5: 10f37ce5d8302c73db97a770b422124a
+      size: 15887895
+    - path: drift.py
+      hash: md5
+      md5: 9514bbd9884099bc4109393e865046ae
+      size: 6130
+    - path: fits/settings.json
+      hash: md5
+      md5: 85689239b6f2971f53ab0bfdc228f059
+      size: 322
+    - path: model.py
+      hash: md5
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
+    params:
+      ../../configs/reports/gp-lost-raft.yaml:
+        drift:
+          first: 31
+          every: 5
+          ahead: 7
+          steps: 2
+          last: 1.0
+          particles: 1000
+          cold: 10.0
+          seed: 0
+        model:
+          reach:
+            current: 300.0
+            water: 260.0
+          every:
+            current: 2
+            water: 2
+    outs:
+    - path: fits/drift.json
+      hash: md5
+      md5: 3d7541dccf21267cc5087accd17d8e6b
+      size: 4882800
+  one:
+    cmd: python one.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/buoys.npz
+      hash: md5
+      md5: e9e7bd82bdb923cb28fe9413508a3f23
+      size: 42319
+    - path: data/maps.npz
+      hash: md5
+      md5: 10f37ce5d8302c73db97a770b422124a
+      size: 15887895
+    - path: drift.py
+      hash: md5
+      md5: 9514bbd9884099bc4109393e865046ae
+      size: 6130
+    - path: fits/settings.json
+      hash: md5
+      md5: 85689239b6f2971f53ab0bfdc228f059
+      size: 322
+    - path: model.py
+      hash: md5
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
+    - path: one.py
+      hash: md5
+      md5: aba58c45095e7cedbb2dd1624eeb50da
+      size: 1875
+    params:
+      ../../configs/reports/gp-lost-raft.yaml:
+        drift:
+          first: 31
+          every: 5
+          ahead: 7
+          steps: 2
+          last: 1.0
+          particles: 1000
+          cold: 10.0
+          seed: 0
+        model:
+          reach:
+            current: 300.0
+            water: 260.0
+          every:
+            current: 2
+            water: 2
+        one:
+          buoy: '44721'
+          day: 71
+          half: 330.0
+    outs:
+    - path: fits/one.json
+      hash: md5
+      md5: 574557834413d7eec108e74447a2bb9e
+      size: 12460
+    - path: fits/one.npz
+      hash: md5
+      md5: 08a20d4251e84f4e4dd668234a25ebe6
+      size: 161728
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/buoys.npz
+      hash: md5
+      md5: e9e7bd82bdb923cb28fe9413508a3f23
+      size: 42319
+    - path: data/land.json
+      hash: md5
+      md5: 6f5173bd8dd69aa40dec4d8c6046857c
+      size: 3976
+    - path: data/maps.npz
+      hash: md5
+      md5: 10f37ce5d8302c73db97a770b422124a
+      size: 15887895
+    - path: draw.py
+      hash: md5
+      md5: 3eacd9affd18581681c19837e5b719cd
+      size: 4460
+    - path: fits/drift.json
+      hash: md5
+      md5: 3d7541dccf21267cc5087accd17d8e6b
+      size: 4882800
+    - path: fits/one.json
+      hash: md5
+      md5: 574557834413d7eec108e74447a2bb9e
+      size: 12460
+    - path: fits/one.npz
+      hash: md5
+      md5: 08a20d4251e84f4e4dd668234a25ebe6
+      size: 161728
+    - path: fits/settings.json
+      hash: md5
+      md5: 85689239b6f2971f53ab0bfdc228f059
+      size: 322
+    - path: raft.js
+      hash: md5
+      md5: 097247ee5429c264e7c3155337bd69b3
+      size: 13492
+    params:
+      ../../configs/reports/gp-lost-raft.yaml:
+        draw:
+          cells: 2
+          shown: 250
+          day: 71
+          frame:
+          - -60.0
+          - 36.0
+          - -32.0
+          - 54.0
+          cold: 10.0
+    outs:
+    - path: html
+      hash: md5
+      md5: 0bf605207254c4e98c3c90cd2f0aec40.dir
+      size: 1235023
+      nfiles: 7
