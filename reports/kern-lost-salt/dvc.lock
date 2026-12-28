@@ -17,8 +17,8 @@ stages:
       size: 629838
     - path: fit.py
       hash: md5
-      md5: 6df3f3d60b491d3aff7dacdfd2bcb94a
-      size: 8983
+      md5: 38bde68faf390f4a424527b97139cf6a
+      size: 9114
     - path: salt.py
       hash: md5
       md5: 6e3977ac061a542b1fd9dc1db169bf42
@@ -89,8 +89,8 @@ stages:
     outs:
     - path: fits/salt.json
       hash: md5
-      md5: cbe3d50d0ad19a9952f07c42978e3906
-      size: 424132
+      md5: 5ad2e2c93409a21b330a546e491b2099
+      size: 424098
   draw:
     cmd: python draw.py
     deps:
@@ -148,8 +148,8 @@ stages:
       size: 1332
     - path: fits/salt.json
       hash: md5
-      md5: cbe3d50d0ad19a9952f07c42978e3906
-      size: 424132
+      md5: 5ad2e2c93409a21b330a546e491b2099
+      size: 424098
     - path: salt.js
       hash: md5
       md5: a256fe98e558dc24ffbf6fbf8c0ee3f1

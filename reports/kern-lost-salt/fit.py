@@ -35,7 +35,9 @@ def one(name, seed, dirt=0.0, full=True):
     learn, choose, new = split(d, rng)
     i = some(learn, N, rng)
     if dirt:
-        early = d["bad"] & ((d["year"] >= LEARN[0]) & (d["year"] <= LEARN[1]))
+        # rejected ones of the same floats, so that `choose` stays unseen
+        own = np.isin(d["float"], d["float"][learn])
+        early = d["bad"] & own & (d["year"] >= LEARN[0]) & (d["year"] <= LEARN[1])
         i = np.r_[i[round(dirt * N) :], some(early, round(dirt * N), rng)]
     held = some(choose, 5 * N, rng)
     X, bad = d["X"], d["bad"][new]
