@@ -1,0 +1,40 @@
+# The figures of the page on what looks unusual: `pixi run dvc repro reports/kern-lost-salt/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/readings.npz
+      - fit.py
+      - salt.py
+    params:
+      - ../../configs/reports/kern-lost-salt.yaml:
+          - fit
+          - salt
+    outs:
+      - fits/salt.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - salt.js
+      - draw.py
+      - fits/salt.json
+      - salt.py
+    params:
+      - ../../configs/reports/kern-lost-salt.yaml:
+          - salt
+    outs:
+      - html
