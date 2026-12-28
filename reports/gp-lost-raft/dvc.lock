@@ -21,8 +21,8 @@ stages:
       size: 15887895
     - path: model.py
       hash: md5
-      md5: 9d882b96782d642cdd2c90b4028c098b
-      size: 7028
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
     - path: settings.py
       hash: md5
       md5: c985f4b1b1c1cdb692152eaf48beb5d8
@@ -94,16 +94,16 @@ stages:
       size: 15887895
     - path: drift.py
       hash: md5
-      md5: 35beb52982b7a4e3dedc279b84e29e40
-      size: 6112
+      md5: 9514bbd9884099bc4109393e865046ae
+      size: 6130
     - path: fits/settings.json
       hash: md5
       md5: 85689239b6f2971f53ab0bfdc228f059
       size: 322
     - path: model.py
       hash: md5
-      md5: 9d882b96782d642cdd2c90b4028c098b
-      size: 7028
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
     params:
       ../../configs/reports/gp-lost-raft.yaml:
         drift:
@@ -111,6 +111,7 @@ stages:
           every: 5
           ahead: 7
           steps: 2
+          last: 1.0
           particles: 1000
           cold: 10.0
           seed: 0
@@ -151,16 +152,16 @@ stages:
       size: 15887895
     - path: drift.py
       hash: md5
-      md5: 35beb52982b7a4e3dedc279b84e29e40
-      size: 6112
+      md5: 9514bbd9884099bc4109393e865046ae
+      size: 6130
     - path: fits/settings.json
       hash: md5
       md5: 85689239b6f2971f53ab0bfdc228f059
       size: 322
     - path: model.py
       hash: md5
-      md5: 9d882b96782d642cdd2c90b4028c098b
-      size: 7028
+      md5: 964b140a317a11a4341c076220725092
+      size: 6934
     - path: one.py
       hash: md5
       md5: aba58c45095e7cedbb2dd1624eeb50da
@@ -172,6 +173,7 @@ stages:
           every: 5
           ahead: 7
           steps: 2
+          last: 1.0
           particles: 1000
           cold: 10.0
           seed: 0

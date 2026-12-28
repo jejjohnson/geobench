@@ -26,6 +26,7 @@ drift:
   every: 5  # days between two losses of a buoy
   ahead: 7  # days
   steps: 2  # a day
+  last: 1.0  # km, the error of the last known place
   particles: 1000
   cold: 10.0  # °C
   seed: 0

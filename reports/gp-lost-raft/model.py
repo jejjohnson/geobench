@@ -9,7 +9,7 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
 from geobench.tutorials.globe import local_map
-from geobench.tutorials.kernels import squared_distances
+from geobench.tutorials.kernels import rbf, squared_distances
 from geobench.tutorials.settings import read_settings
 
 
@@ -45,19 +45,19 @@ class Field:
     def __init__(self, x, y, size, length, noise):
         self.x, self.size, self.length = x, size, length
         self.mean = y.mean(0)
-        K = size**2 * np.exp(-squared_distances(x, x) / (2 * length**2))
+        K = size**2 * rbf(x, x, length)
         self.factor = cho_factor(K + noise**2 * np.eye(len(x)), lower=True)
         self.alpha = cho_solve(self.factor, y - self.mean)
         self.evidence = float(-0.5 * np.sum((y - self.mean) * self.alpha) - y.shape[1] * (np.log(np.diag(self.factor[0])).sum() + 0.5 * len(x) * np.log(2 * np.pi)))
 
     def at(self, new):
         """m(x) (…, outputs) and v(x) at known places."""
-        k = self.size**2 * np.exp(-squared_distances(new, self.x) / (2 * self.length**2))
+        k = self.size**2 * rbf(new, self.x, self.length)
         return self.mean + k @ self.alpha, np.maximum(self.size**2 - np.sum(k.T * cho_solve(self.factor, k.T), 0), 0)
 
     def slope(self, place):
         """dm/dx at one place, (outputs, 2)."""
-        k = self.size**2 * np.exp(-squared_distances(place[None], self.x) / (2 * self.length**2))[0]
+        k = self.size**2 * rbf(place[None], self.x, self.length)[0]
         return (self.alpha * k[:, None]).T @ (self.x - place) / self.length**2
 
     def under(self, m, S):
