@@ -87,8 +87,8 @@ stages:
       size: 49782
     - path: forms.py
       hash: md5
-      md5: a339ea847f78e4e180b9c752b348ad97
-      size: 4611
+      md5: e2aafaa354d496977decf22aec1dcb25
+      size: 4663
     - path: model.py
       hash: md5
       md5: fd9ea705f48dc521e05044cc5105dff7
@@ -102,7 +102,10 @@ stages:
           length: 2.0
           noise: 1.0
           tolerance: 1e-08
+          iterations: 5000
+          ends: 100
           repeats: 5
+          seconds: 0.2
           seed: 0
         model:
           winters:
@@ -131,8 +134,8 @@ stages:
     outs:
     - path: fits/forms.json
       hash: md5
-      md5: c19fbf8d037bb1fdf018e57e171a20bf
-      size: 474
+      md5: afc1a5b9cd8dd959cce787e4968f8abc
+      size: 473
   draw:
     cmd: python draw.py
     deps:

@@ -67,7 +67,7 @@ def spectral(y, seen):
         full[row] = x
         return times(full, power)[row] + NOISE * x
 
-    x, failed = cg(LinearOperator((len(row),) * 2, product), y[row], rtol=CONFIG["tolerance"], maxiter=5000, callback=count.append)
+    x, failed = cg(LinearOperator((len(row),) * 2, product), y[row], rtol=CONFIG["tolerance"], maxiter=CONFIG["iterations"], callback=count.append)
     assert not failed
     ITERATIONS["spectral"] = len(count)
     full = np.zeros(N)
@@ -101,10 +101,10 @@ if __name__ == "__main__":
     every = np.ones(N, bool)
     some = rng.random(N) >= CONFIG["gaps"]
     y = np.linalg.cholesky(toeplitz(covariance(np.arange(N)))) @ rng.standard_normal(N) + np.sqrt(NOISE) * rng.standard_normal(N)
-    inner = slice(100, -100)  # the ring of the spectral form differs at the ends
+    inner = slice(CONFIG["ends"], -CONFIG["ends"])  # the ring of the spectral form differs at the ends
     said = {}
     for name, solve in FORMS.items():
-        seconds = [median_seconds(lambda seen=seen, solve=solve: solve(y, seen), fewest=CONFIG["repeats"], at_least=0.2) for seen in (every, some)]
+        seconds = [median_seconds(lambda seen=seen, solve=solve: solve(y, seen), fewest=CONFIG["repeats"], at_least=CONFIG["seconds"]) for seen in (every, some)]
         off = [float(abs(solve(y, seen) - moment(y, seen))[inner].max()) for seen in (every, some)]
         said[name] = dict(every=seconds[0], some=seconds[1], off=max(off))
         print(name, said[name])

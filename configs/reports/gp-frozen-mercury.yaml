@@ -25,7 +25,10 @@ forms:
   length: 2.0  # days
   noise: 1.0  # °C
   tolerance: 1.0e-8
+  iterations: 5000  # of conjugate gradients, at the most
+  ends: 100  # days at each end that the comparison leaves out
   repeats: 5
+  seconds: 0.2  # of timing, at the least
   seed: 0
 
 winters:
