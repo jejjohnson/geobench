@@ -94,8 +94,8 @@ stages:
       size: 15887895
     - path: drift.py
       hash: md5
-      md5: 9514bbd9884099bc4109393e865046ae
-      size: 6130
+      md5: ba2c50b13242a31c248d423f103749fa
+      size: 6143
     - path: fits/settings.json
       hash: md5
       md5: 85689239b6f2971f53ab0bfdc228f059
@@ -152,8 +152,8 @@ stages:
       size: 15887895
     - path: drift.py
       hash: md5
-      md5: 9514bbd9884099bc4109393e865046ae
-      size: 6130
+      md5: ba2c50b13242a31c248d423f103749fa
+      size: 6143
     - path: fits/settings.json
       hash: md5
       md5: 85689239b6f2971f53ab0bfdc228f059
@@ -164,8 +164,8 @@ stages:
       size: 6934
     - path: one.py
       hash: md5
-      md5: aba58c45095e7cedbb2dd1624eeb50da
-      size: 1875
+      md5: 968376c8799fe786a0ca486888a888a9
+      size: 1936
     params:
       ../../configs/reports/gp-lost-raft.yaml:
         drift:
@@ -195,8 +195,8 @@ stages:
       size: 12460
     - path: fits/one.npz
       hash: md5
-      md5: 08a20d4251e84f4e4dd668234a25ebe6
-      size: 161728
+      md5: 6aea233eb392f465bd010d0b0f784596
+      size: 170756
   draw:
     cmd: python draw.py
     deps:
@@ -242,8 +242,8 @@ stages:
       size: 15887895
     - path: draw.py
       hash: md5
-      md5: 3eacd9affd18581681c19837e5b719cd
-      size: 4460
+      md5: 55d14ad1aae498130864e01eb3b7605c
+      size: 4519
     - path: fits/drift.json
       hash: md5
       md5: 3d7541dccf21267cc5087accd17d8e6b
@@ -254,16 +254,16 @@ stages:
       size: 12460
     - path: fits/one.npz
       hash: md5
-      md5: 08a20d4251e84f4e4dd668234a25ebe6
-      size: 161728
+      md5: 6aea233eb392f465bd010d0b0f784596
+      size: 170756
     - path: fits/settings.json
       hash: md5
       md5: 85689239b6f2971f53ab0bfdc228f059
       size: 322
     - path: raft.js
       hash: md5
-      md5: 097247ee5429c264e7c3155337bd69b3
-      size: 13492
+      md5: b6e2947f1591d4802188ea0f2858aa7f
+      size: 13551
     params:
       ../../configs/reports/gp-lost-raft.yaml:
         draw:
@@ -279,6 +279,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 0bf605207254c4e98c3c90cd2f0aec40.dir
-      size: 1235023
+      md5: 800a51fed0f84824b8cbe0ebdb9e2ff2.dir
+      size: 1268210
       nfiles: 7

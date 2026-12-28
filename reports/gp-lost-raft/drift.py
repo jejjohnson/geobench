@@ -87,7 +87,7 @@ def lost(name, day, keep=False):
         row |= dict(particles_mean=float(some.mean()), particles_var=float(some.var() + v2.mean() - noise), particles_nats=float(logsumexp(normal(celsius, some, v2)) - np.log(len(some))), particles_cold=float(below(CONFIG["cold"], some, v2).mean()), particles_rank=float((0.5 * (1 + erf((celsius - some) / np.sqrt(2 * v2)))).mean()))
         rows.append(row)
         if keep:
-            kept.append(dict(truth=at, celsius=celsius, cloud=cloud[:, :2].copy(), warm=some, means={o: p[0] for o, p in places.items()}, covs={o: p[1] for o, p in places.items()}))
+            kept.append(dict(truth=at, celsius=celsius, cloud=cloud[:, :2].copy(), warm=some, warm_var=v2, means={o: p[0] for o, p in places.items()}, covs={o: p[1] for o, p in places.items()}))
     return dict(rows=rows, seconds={k: v / AHEAD / STEPS for k, v in seconds.items()}, kept=kept)
 
 

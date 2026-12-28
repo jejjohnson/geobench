@@ -31,7 +31,7 @@ if __name__ == "__main__":
         HERE / "fits/one.npz",
         home=home[:2], before=before, k=[r["k"] for r in part["rows"]],
         truth=[q["truth"] for q in kept], celsius=[q["celsius"] for q in kept],
-        cloud=np.array([q["cloud"] for q in kept], "float32"), warm=np.array([q["warm"] for q in kept], "float32"),
+        cloud=np.array([q["cloud"] for q in kept], "float32"), warm=np.array([q["warm"] for q in kept], "float32"), warm_var=np.array([q["warm_var"] for q in kept], "float32"),
         **{f"{o}_m": [q["means"][o] for q in kept] for o in (*WAYS, "particles")}, **{f"{o}_S": [q["covs"][o] for q in kept] for o in (*WAYS, "particles")},
         water=maps.water[day : day + AHEAD + 1][:, i][:, :, j, 0], north=(lat[i] - home[0]) * KM, east=(lon[j] - home[1]) * narrow,
     )  # fmt: skip
