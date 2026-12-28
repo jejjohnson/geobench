@@ -1,0 +1,374 @@
+schema: '2.0'
+stages:
+  kinds:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python 
+      sweep.py kinds
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/ice.npz
+      hash: md5
+      md5: 2d1f4bdcfea8f3b278af61c2dac54619
+      size: 59750
+    - path: model.py
+      hash: md5
+      md5: e86f80573a1bb49d512c6ee841fa2cf8
+      size: 9977
+    - path: pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: sweep.py
+      hash: md5
+      md5: a5b1208bebb7cfb08d3043ea21f11044
+      size: 1377
+    - path: uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    params:
+      ../../configs/reports/gp-ice-edge.yaml:
+        model:
+          middle:
+          - 76.0
+          - 20.0
+          half: 1.0
+          test: 4000
+          seed: 0
+          nu: 1.5
+          inducing: 80
+          inner_points: 20
+          inner_reach:
+          - -1.5
+          - 1.5
+          jitter: 1e-05
+          steps: 2000
+          rate: 0.02
+          last: 0.05
+          length: 0.5
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.01
+          samples: 30
+          squash_variance: 9.0
+          nodes: 20
+        sweep:
+          usual: 200
+          days:
+          - 20150315
+          - 20160315
+          - 20170315
+          - 20180315
+          - 20190315
+          - 20200315
+          - 20210315
+          - 20220315
+          - 20230315
+          - 20240315
+          counts:
+          - 50
+          - 100
+          - 200
+          - 400
+          weights:
+          - 20
+          - 40
+          depths:
+          - 3
+          - 5
+    outs:
+    - path: fits/kinds.json
+      hash: md5
+      md5: 629f43135d405d4a4dd5402c64a1cb3e
+      size: 17737
+  numbers:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python 
+      sweep.py numbers
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/ice.npz
+      hash: md5
+      md5: 2d1f4bdcfea8f3b278af61c2dac54619
+      size: 59750
+    - path: model.py
+      hash: md5
+      md5: e86f80573a1bb49d512c6ee841fa2cf8
+      size: 9977
+    - path: pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: sweep.py
+      hash: md5
+      md5: a5b1208bebb7cfb08d3043ea21f11044
+      size: 1377
+    - path: uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    params:
+      ../../configs/reports/gp-ice-edge.yaml:
+        model:
+          middle:
+          - 76.0
+          - 20.0
+          half: 1.0
+          test: 4000
+          seed: 0
+          nu: 1.5
+          inducing: 80
+          inner_points: 20
+          inner_reach:
+          - -1.5
+          - 1.5
+          jitter: 1e-05
+          steps: 2000
+          rate: 0.02
+          last: 0.05
+          length: 0.5
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.01
+          samples: 30
+          squash_variance: 9.0
+          nodes: 20
+        sweep:
+          usual: 200
+          days:
+          - 20150315
+          - 20160315
+          - 20170315
+          - 20180315
+          - 20190315
+          - 20200315
+          - 20210315
+          - 20220315
+          - 20230315
+          - 20240315
+          counts:
+          - 50
+          - 100
+          - 200
+          - 400
+          weights:
+          - 20
+          - 40
+          depths:
+          - 3
+          - 5
+    outs:
+    - path: fits/numbers.json
+      hash: md5
+      md5: 90c30df15a6b560b45fd9d1fe4da4a40
+      size: 41340
+  one:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python 
+      one.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/ice.npz
+      hash: md5
+      md5: 2d1f4bdcfea8f3b278af61c2dac54619
+      size: 59750
+    - path: model.py
+      hash: md5
+      md5: e86f80573a1bb49d512c6ee841fa2cf8
+      size: 9977
+    - path: one.py
+      hash: md5
+      md5: 60e50aab57e8fa63e38c30a66908eae5
+      size: 3283
+    - path: pyproject.toml
+      hash: md5
+      md5: 8e470a096274ba6551cf05abb58311b3
+      size: 2512
+    - path: uv.lock
+      hash: md5
+      md5: 808269a2935d3a80673dc4d7dca71ac8
+      size: 48348
+    params:
+      ../../configs/reports/gp-ice-edge.yaml:
+        model:
+          middle:
+          - 76.0
+          - 20.0
+          half: 1.0
+          test: 4000
+          seed: 0
+          nu: 1.5
+          inducing: 80
+          inner_points: 20
+          inner_reach:
+          - -1.5
+          - 1.5
+          jitter: 1e-05
+          steps: 2000
+          rate: 0.02
+          last: 0.05
+          length: 0.5
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.01
+          samples: 30
+          squash_variance: 9.0
+          nodes: 20
+        one:
+          day: 20200315
+          readings: 200
+          models:
+          - smooth
+          - squashed
+          - pp
+          - wp
+          cells: 72
+          near: 0.03
+          line:
+          - - 0.35
+            - -0.7
+          - - 0.35
+            - 0.9
+          along: 161
+    outs:
+    - path: fits/one.npz
+      hash: md5
+      md5: d1e47d057dada0dc50755c42f39cc202
+      size: 175706
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw.py
+      hash: md5
+      md5: 90887e2c5cfa12aea278db08b3282ec2
+      size: 4007
+    - path: fits/kinds.json
+      hash: md5
+      md5: 629f43135d405d4a4dd5402c64a1cb3e
+      size: 17737
+    - path: fits/numbers.json
+      hash: md5
+      md5: 90c30df15a6b560b45fd9d1fe4da4a40
+      size: 41340
+    - path: fits/one.npz
+      hash: md5
+      md5: d1e47d057dada0dc50755c42f39cc202
+      size: 175706
+    - path: layers.js
+      hash: md5
+      md5: 11f04c8e847d854ecdc10246344c9291
+      size: 16716
+    params:
+      ../../configs/reports/gp-ice-edge.yaml:
+        draw:
+          seed: 0
+          few: 25
+          waves: 20
+        model:
+          middle:
+          - 76.0
+          - 20.0
+          half: 1.0
+          test: 4000
+          seed: 0
+          nu: 1.5
+          inducing: 80
+          inner_points: 20
+          inner_reach:
+          - -1.5
+          - 1.5
+          jitter: 1e-05
+          steps: 2000
+          rate: 0.02
+          last: 0.05
+          length: 0.5
+          inner_variance: 0.1
+          inner_scale: 0.01
+          noise: 0.01
+          samples: 30
+          squash_variance: 9.0
+          nodes: 20
+        one:
+          day: 20200315
+          readings: 200
+          models:
+          - smooth
+          - squashed
+          - pp
+          - wp
+          cells: 72
+          near: 0.03
+          line:
+          - - 0.35
+            - -0.7
+          - - 0.35
+            - 0.9
+          along: 161
+        sweep:
+          usual: 200
+          days:
+          - 20150315
+          - 20160315
+          - 20170315
+          - 20180315
+          - 20190315
+          - 20200315
+          - 20210315
+          - 20220315
+          - 20230315
+          - 20240315
+          counts:
+          - 50
+          - 100
+          - 200
+          - 400
+          weights:
+          - 20
+          - 40
+          depths:
+          - 3
+          - 5
+    outs:
+    - path: html
+      hash: md5
+      md5: 5d4ea1b3192187ea4c5f4b9a0ad3a851.dir
+      size: 925747
+      nfiles: 8

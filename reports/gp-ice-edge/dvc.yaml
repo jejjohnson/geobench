@@ -1,0 +1,66 @@
+# The figures of the page on the layers of a deep GP: `pixi run dvc repro reports/gp-ice-edge/dvc.yaml`
+# The fits run in this folder's environment (`uv.lock`), on four cores: `kinds` for about three minutes, `numbers` for
+# about ten, `one` for half a minute.
+stages:
+  kinds:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python sweep.py kinds
+    deps: &fitted
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/ice.npz
+      - model.py
+      - pyproject.toml
+      - sweep.py
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-ice-edge.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/kinds.json
+  numbers:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python sweep.py numbers
+    deps: *fitted
+    params:
+      - ../../configs/reports/gp-ice-edge.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/numbers.json
+  one:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python one.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/ice.npz
+      - model.py
+      - one.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-ice-edge.yaml:
+          - model
+          - one
+    outs:
+      - fits/one.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw.py
+      - fits/kinds.json
+      - fits/numbers.json
+      - fits/one.npz
+      - layers.js
+    params:
+      - ../../configs/reports/gp-ice-edge.yaml:
+          - draw
+          - model
+          - one
+          - sweep
+    outs:
+      - html
