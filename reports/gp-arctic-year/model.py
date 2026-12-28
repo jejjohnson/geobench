@@ -19,7 +19,7 @@ jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
 YEAR, FLOOR = 365.25, np.log(2 * np.pi)
-NODES, WEIGHTS = (np.asarray(a) for a in np.polynomial.hermite_e.hermegauss(30))
+NODES, WEIGHTS = (np.asarray(a) for a in np.polynomial.hermite_e.hermegauss(CONFIG["nodes"]))
 
 
 class Days:

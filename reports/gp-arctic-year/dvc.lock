@@ -22,12 +22,12 @@ stages:
       size: 29953
     - path: model.py
       hash: md5
-      md5: c92dcbebfd12904a04730ac5d791b9cb
-      size: 6512
+      md5: e8503e14188af5df46732c5bfcdbf18d
+      size: 6525
     - path: sweep.py
       hash: md5
-      md5: cc7ae03469bf9f31d532feb34f1f0f70
-      size: 2029
+      md5: bca108bf83ca22c945f0a03dcd181eb2
+      size: 1978
     params:
       ../../configs/reports/gp-arctic-year.yaml:
         model:
@@ -45,6 +45,7 @@ stages:
           steps: 300
           window: 15
           truth: 10
+          nodes: 30
         sweep:
           years:
           - 1
@@ -58,6 +59,7 @@ stages:
           usual: 8
           spaced: 1
           draws: 12
+          grid: 5
           seed: 0
     outs:
     - path: fits/sweep.json
@@ -82,12 +84,12 @@ stages:
       size: 29953
     - path: model.py
       hash: md5
-      md5: c92dcbebfd12904a04730ac5d791b9cb
-      size: 6512
+      md5: e8503e14188af5df46732c5bfcdbf18d
+      size: 6525
     - path: one.py
       hash: md5
-      md5: 1fae393bf8529ae1bbbd5a65e3cc4daf
-      size: 3262
+      md5: 596e83a8bf723b492b1012149d234fb7
+      size: 3316
     params:
       ../../configs/reports/gp-arctic-year.yaml:
         model:
@@ -105,6 +107,7 @@ stages:
           steps: 300
           window: 15
           truth: 10
+          nodes: 30
         one:
           years:
           - 1985
@@ -127,7 +130,7 @@ stages:
     outs:
     - path: fits/one.json
       hash: md5
-      md5: 999300871649aeab76cb12e784994688
+      md5: 5e83368878fb568dffb827f739924dc5
       size: 67226
     - path: fits/one.npz
       hash: md5
@@ -166,7 +169,7 @@ stages:
       size: 2681
     - path: fits/one.json
       hash: md5
-      md5: 999300871649aeab76cb12e784994688
+      md5: 5e83368878fb568dffb827f739924dc5
       size: 67226
     - path: fits/one.npz
       hash: md5
@@ -178,11 +181,11 @@ stages:
       size: 76486
     - path: noise.js
       hash: md5
-      md5: a59fa1c812e20b9514eaf31b642b81d3
-      size: 8083
+      md5: d9af90a5837c8bd2fa5c93c115dece1f
+      size: 8175
     outs:
     - path: html
       hash: md5
-      md5: b4a0984ad8fd95130735b0eb141bfb4a.dir
-      size: 616945
+      md5: 219d3f79934417d147224650fbfc591d.dir
+      size: 617589
       nfiles: 7

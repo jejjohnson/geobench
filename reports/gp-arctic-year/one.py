@@ -7,7 +7,8 @@ import datetime as dt
 import json
 
 import numpy as np
-from model import HERE, WAYS, Days
+from model import CONFIG as MODEL
+from model import HERE, WAYS, Days, apart
 from scipy.stats import norm
 
 from geobench.tutorials.settings import read_settings
@@ -48,7 +49,7 @@ if __name__ == "__main__":
     for i in (k, j):
         d, c = days.day[i : i + 1], days.celsius[i]
         row = dict(date=str(dt.date(int(days.year[i]), 1, 1) + dt.timedelta(int(d[0]) - 1)), celsius=float(c), off=float(off[i]))
-        near = days.celsius[days.climate & (abs(days.day - d[0]) <= 10)]
+        near = days.celsius[days.climate & (apart(days.day, d[0]) <= MODEL["truth"])]
         row["warmer"] = [int((near >= c).sum()), len(near)]
         for name, way in ways.items():
             m, spread = float(way.at(d)[0][0]), float(way.spread(d)[0])

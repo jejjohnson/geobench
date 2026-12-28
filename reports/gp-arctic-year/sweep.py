@@ -14,7 +14,6 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-MIDDLES = np.arange(15.0, 366, 30.4375)  # of the months, about
 
 
 def one(name, many, every, draw):
@@ -23,7 +22,7 @@ def one(name, many, every, draw):
     years = np.random.default_rng([CONFIG["seed"], draw]).permutation(np.arange(first, last + 1))
     way = WAYS[name](*days.of(years[:many], every))
     day, celsius = days.of(years[max(CONFIG["years"]) :])
-    grid = np.arange(1.0, 366, 5)
+    grid = np.arange(1.0, 366, CONFIG["grid"])
     f, s = days.truth(grid)
     mean, var, *_ = way.at(grid)
     z = (celsius - way.at(day)[0]) / way.spread(day)

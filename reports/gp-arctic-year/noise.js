@@ -14,10 +14,11 @@ function data(box, alt) {
 
 // ---- how well do some readings know a noise? (live)
 function few(box, alt) {
-  const tools = make("div", box, "tools"), many = slider(tools, "Readings", 1, 100, 1, 5, (v) => `${v}`), ss = range(0.02, 3, 0.02); let out = null;
-  const law = (n) => { const l = ss.map((s) => -n * Math.log(s) - n / (2 * s * s)), m = Math.max(...l), p = l.map((v) => Math.exp(v - m)), t = p.reduce((a, b) => a + b, 0); let c = 0, low = ss[0], high = ss.at(-1), seen = false; p.forEach((v, i) => { c += v / t; if (c < 0.05) low = ss[i]; if (c > 0.95 && !seen) { high = ss[i]; seen = true; } }); return { p, low, high }; };
+  const tools = make("div", box, "tools"), many = slider(tools, "Readings", 1, 100, 1, 5, (v) => `${v}`), us = range(-4, 12, 0.005), ss = range(0.02, 3, 0.02); let out = null;
+  // the logarithm u of the noise has a flat prior, so the ends come from a wide grid of u; the drawn density of s = e^u has the factor 1 / s
+  const law = (n) => { const w = us.map((u) => Math.exp(n / 2 - n * u - (n / 2) * Math.exp(-2 * u))), t = w.reduce((a, b) => a + b, 0), end = (q) => { let c = 0; return Math.exp(us.find((u, i) => (c += w[i] / t) >= q)); }, l = ss.map((s) => -(n + 1) * Math.log(s) - n / (2 * s * s)), m = Math.max(...l); return { p: l.map((v) => Math.exp(v - m)), low: end(0.05), high: end(0.95) }; };
   const a = plot(make("div", box), alt, (W) => { const F = frame(W, 250, [0, 3], [0, 1.08], { left: 8, yticks: [], xticks: [0, 0.5, 1, 1.5, 2, 2.5, 3].map((v) => [v, num(v, 1)]), x: "size of the noise, in units of the scatter that we saw", y: " " }), q = law(many.value), X = ss.map(F.X); return [250, F.s + fill(area(X, X.map(() => F.Y(0)), q.p.map(F.Y)), "f4", 0.25) + line(path(X, q.p.map(F.Y)), "f4", 2.4) + `<line x1="${F.X(1)}" x2="${F.X(1)}" y1="${F.Y(1.05)}" y2="${F.Y(0)}" stroke="var(--ink)" stroke-dasharray="5 4"/>`]; });
-  out = quiet(box); const go = () => { many.put(); a.redraw(); const q = law(many.value), n = many.value; say(out, `With ${n} reading${n > 1 ? "s" : ""}, the noise is `, [q.high > 2.95 ? `larger than ${num(q.low, 2)}` : `between ${num(q.low, 2)} and ${num(q.high, 2)}`], q.high > 2.95 ? ", and there is no useful upper end." : " times the scatter (90 %)."); }; many.input.oninput = go; go();
+  out = quiet(box); const go = () => { many.put(); a.redraw(); const q = law(many.value), n = many.value; say(out, `With ${n} reading${n > 1 ? "s" : ""}, the noise is `, [`between ${num(q.low, 2)} and ${num(q.high, q.high > 9.5 ? 0 : 2)}`], " times the scatter (90 %)."); }; many.input.oninput = go; go();
 }
 
 // ---- the three ways (computed), against all 25 years (real)
