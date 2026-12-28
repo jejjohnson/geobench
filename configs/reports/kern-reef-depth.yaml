@@ -32,6 +32,7 @@ inputs:  # page 9.3
   batch: 250  # samples on each side of a step
   steps: 1000
   ridge: 0.1  # at the start, for depths scaled to a spread of 1
+  least_ridge: 0.001  # added to the learned one
   rate: {lengths: 0.03, network: 0.003}
   main: 300  # samples in the figures
   shots: [0, 10, 30, 100, 300, 1000]  # steps that the figure shows

@@ -14,8 +14,8 @@ stages:
       size: 4721969
     - path: inputs.py
       hash: md5
-      md5: 3ca5561d3faeaaa36352374cb221e442
-      size: 8425
+      md5: e6481c0707164f2de37a8232fe1bc11c
+      size: 8459
     - path: needs.txt
       hash: md5
       md5: beabf5ac6aa9d133207d9d76779811e9
@@ -54,6 +54,7 @@ stages:
           batch: 250
           steps: 1000
           ridge: 0.1
+          least_ridge: 0.001
           rate:
             lengths: 0.03
             network: 0.003
@@ -240,6 +241,7 @@ stages:
           batch: 250
           steps: 1000
           ridge: 0.1
+          least_ridge: 0.001
           rate:
             lengths: 0.03
             network: 0.003

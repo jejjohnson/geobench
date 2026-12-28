@@ -14,8 +14,8 @@ stages:
       size: 12149
     - path: fit.py
       hash: md5
-      md5: 95ecf371be918731afdbb087ffef6414
-      size: 9355
+      md5: a9e29e88e78bd9089c66a857b694a9ce
+      size: 9372
     - path: needs.txt
       hash: md5
       md5: 1fba0a3c5aae2f045de0ba27d59e08aa
@@ -50,6 +50,7 @@ stages:
           - 12
           width: 0.002
           ridge: 0.01
+          known_ridge: 0.001
           weight: 0.1
           slowest: 0.5
           random:
@@ -173,6 +174,7 @@ stages:
           - 12
           width: 0.002
           ridge: 0.01
+          known_ridge: 0.001
           weight: 0.1
           slowest: 0.5
           random:

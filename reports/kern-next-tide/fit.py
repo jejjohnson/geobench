@@ -146,7 +146,7 @@ def known(t, y, new):
         [np.cos(t[:, None] * turns), np.sin(t[:, None] * turns)], 1
     )
     W = waves(t)
-    return waves(new) @ np.linalg.solve(W.T @ W + 1e-3 * np.eye(W.shape[1]), W.T @ y)
+    return waves(new) @ np.linalg.solve(W.T @ W + CONFIG["known_ridge"] * np.eye(W.shape[1]), W.T @ y)
 
 
 def fortnights(errors):

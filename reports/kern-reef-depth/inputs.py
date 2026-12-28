@@ -54,7 +54,7 @@ def rbf(a, b):
 
 def predict(dials, X, y, new, kind):
     A, B = warp(dials, X, kind), warp(dials, new, kind)
-    ridge = 1e-3 + jnp.exp(dials["ridge"])
+    ridge = CONFIG["least_ridge"] + jnp.exp(dials["ridge"])
     return rbf(B, A) @ jnp.linalg.solve(rbf(A, A) + ridge * jnp.eye(len(X)), y)
 
 
@@ -144,7 +144,7 @@ def job(way, samples, seed, shots):
         curve.append(dict(step=stop, seen=seen, hidden=hidden))
         if shots:
             curve[-1]["sees"] = np.round(np.asarray(warp(dials, X, kind)), 4).tolist()
-    result = dict(way=way, samples=samples, seed=seed, error=hidden, seen=seen, ridge=float(1e-3 + jnp.exp(dials["ridge"])))  # fmt: skip
+    result = dict(way=way, samples=samples, seed=seed, error=hidden, seen=seen, ridge=float(CONFIG["least_ridge"] + jnp.exp(dials["ridge"])))  # fmt: skip
     # the same places on another day, with the scaling of the first day
     others = []
     for day in range(1, SCENES):

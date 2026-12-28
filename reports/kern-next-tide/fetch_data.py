@@ -9,10 +9,10 @@ public server (no login).
 import datetime as dt
 from pathlib import Path
 from urllib.parse import quote
-from urllib.request import urlopen
 
 import numpy as np
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -29,8 +29,8 @@ def piece(first):
         f'time,waterLevel&stationID="{CONFIG["station"]}"&datum="MSL"'
         f"&time>={first:%Y-%m-%dT%H:%M:%SZ}&time<={last:%Y-%m-%dT%H:%M:%SZ}"
     )
-    with urlopen(SERVER + quote(asked, safe="=&,"), timeout=120) as answer:
-        rows = [r.split(",") for r in answer.read().decode().split()[2:]]
+    answer = download(SERVER + quote(asked, safe="=&,")).decode()
+    rows = [r.split(",") for r in answer.split()[2:]]
     return [
         (dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ"), float(v)) for t, v in rows
     ]

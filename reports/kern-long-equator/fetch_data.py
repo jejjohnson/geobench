@@ -10,13 +10,13 @@ import datetime as dt
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.request import urlopen
 
 import netCDF4
 import numpy as np
 from shapely import contains_xy, union_all
 from shapely.geometry import shape
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -29,16 +29,11 @@ ORIGIN = dt.date(1950, 1, 1)  # of the days in the files
 (WEST, EAST), (SOUTH, NORTH) = CONFIG["longitudes"], CONFIG["latitudes"]
 
 
-def fetch(address):
-    with urlopen(address, timeout=120) as answer:
-        return answer.read()
-
-
 def profiles(number):
     """The float, place, day and temperature at the depth, for each profile of one day."""
     date = FIRST + dt.timedelta(number)
     with netCDF4.Dataset(
-        "day", memory=fetch(SERVER + date.strftime("%Y/%m/%Y%m%d_prof.nc"))
+        "day", memory=download(SERVER + date.strftime("%Y/%m/%Y%m%d_prof.nc"))
     ) as f:
         lat, lon, day = (
             f[k][:].filled(np.nan) for k in ("LATITUDE", "LONGITUDE", "JULD")
@@ -79,7 +74,7 @@ def profiles(number):
 def land():
     """Which cells of the maps are land, northernmost row first."""
     parts = union_all(
-        [shape(f["geometry"]).buffer(0) for f in json.loads(fetch(LAND))["features"]]
+        [shape(f["geometry"]).buffer(0) for f in json.loads(download(LAND))["features"]]
     )
     wide, high = CONFIG["cell"]
     lon = np.arange(WEST + wide / 2, EAST, wide)
