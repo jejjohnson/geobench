@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from model import NOISE, PRIORS, SIZE, WIDTH, belief, passes, share
+from model import PRIORS, SIZE, WIDTH, belief, passes, quantiles, scores, share
 from scipy.interpolate import CubicSpline
 
 
@@ -88,13 +88,10 @@ def figure_data():
                 },
             )
         )
-    # the width of one pass, for each prior: the grid holds the score with the prior of the noise only
-    score = z[f"{one['cycle']}_score"].astype(float)
-    of = {}
-    for name, prior in PRIORS.items():
-        noise = -0.5 * (np.log(NOISE / prior["noise"][0]) / prior["noise"][1]) ** 2
-        both = belief(prior) - noise
-        of[name] = share(np.logaddexp.reduce(score + both[:, :, 0], axis=0))
+    # the width of one pass, for each prior: from its scores on the whole grid, since each prior has its own noise
+    x, y, n = next(q[1:] for q in passes() if q[0] == one["cycle"])
+    score = scores(x[:n], y[:n])
+    of = {name: share(score + belief(q)).sum((0, 2)) for name, q in PRIORS.items()}
     p = of["ours"]
     per_km = p / WIDTH
     fine = np.geomspace(20, 2000, 400)
@@ -111,6 +108,10 @@ def figure_data():
         mode_log=float(fine[a.argmax()]),
         median=float(middle),
     )
+    for name, q in of.items():  # the curve and the range below it are one posterior
+        np.testing.assert_allclose(
+            quantiles(q, WIDTH), one[name]["grid"]["width"], 1e-6
+        )
     k = WIDTH > 20
     priors = {
         n: dict(
