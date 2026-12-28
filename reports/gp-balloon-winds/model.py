@@ -128,7 +128,7 @@ def fit(kind, got):
     back = ravel_pytree(first_settings(kind, 1.0))[1]
     step = jax.jit(jax.value_and_grad(lambda v: -evidence(*covariance(kind, back(v), x, push), Y)))
     value = lambda v: [np.asarray(a, float) for a in step(v)]
-    ends = [minimize(value, ravel_pytree(first_settings(kind, length))[0], jac=True, method="L-BFGS-B", options=dict(maxiter=CONFIG["steps"], ftol=1e-7)) for length in CONFIG["lengths"]]
+    ends = [minimize(value, ravel_pytree(first_settings(kind, length))[0], jac=True, method="L-BFGS-B", options=dict(maxiter=CONFIG["steps"], ftol=CONFIG["tolerance"])) for length in CONFIG["lengths"]]
     found = min(ends, key=lambda end: end.fun)
     return back(jnp.asarray(found.x)), -float(found.fun)
 

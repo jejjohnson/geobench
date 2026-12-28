@@ -25,6 +25,7 @@ model:
   start: {size: 12.0, noise: 3.0, height_size: 150.0, height_noise: 8.0, rest_length: 0.8, rest_size: 4.0, other_size: 2.0}
   lengths: [0.5, 1.0, 2.0]  # 1000 km, where the first length starts: the best of the three ends is kept
   steps: 100  # of the optimiser, at the most
+  tolerance: 1.0e-7  # relative change of the loss at which it stops
 
 scores:
   folds: 5  # groups of stations that are hidden in turn

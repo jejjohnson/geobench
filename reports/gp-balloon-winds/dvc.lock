@@ -26,8 +26,8 @@ stages:
       size: 972
     - path: model.py
       hash: md5
-      md5: 1a1c495168a71b2078d1cf115e1b7dfe
-      size: 7048
+      md5: 8fb0d1091d425c85481118526349a520
+      size: 7063
     params:
       ../../configs/reports/gp-balloon-winds.yaml:
         balloons:
@@ -71,6 +71,7 @@ stages:
           - 1.0
           - 2.0
           steps: 100
+          tolerance: 1e-07
     outs:
     - path: fits/settings.json
       hash: md5
@@ -106,8 +107,8 @@ stages:
       size: 1197
     - path: model.py
       hash: md5
-      md5: 1a1c495168a71b2078d1cf115e1b7dfe
-      size: 7048
+      md5: 8fb0d1091d425c85481118526349a520
+      size: 7063
     - path: scores.py
       hash: md5
       md5: 38245254d014134ade21590af52b4c21
@@ -155,6 +156,7 @@ stages:
           - 1.0
           - 2.0
           steps: 100
+          tolerance: 1e-07
         scores:
           folds: 5
           counts:
@@ -276,6 +278,7 @@ stages:
           - 1.0
           - 2.0
           steps: 100
+          tolerance: 1e-07
     outs:
     - path: html
       hash: md5
