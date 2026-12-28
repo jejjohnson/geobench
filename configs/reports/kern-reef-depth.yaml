@@ -1,0 +1,50 @@
+# The settings of reports/kern-reef-depth, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  scenes:  # clear days; the first one is used for everything but the change of day
+    - 2020/1/S2B_17RNH_20200126_1_L2A
+    - 2020/5/S2A_17RNH_20200520_1_L2A
+    - 2023/3/S2B_17RNH_20230301_0_L2A
+    - 2023/12/S2A_17RNH_20231231_0_L2A
+  surveys: [n25x25_w080x50, n25x50_w080x50, n25x50_w080x25]
+  west: 550500  # m, UTM zone 17
+  north: 2788000
+  wide: 420  # cells
+  high: 500
+  cell: 60  # m
+
+reef:  # what both pages share
+  shallow: 0.5  # m
+  deep: 25
+  dry: 0.05  # reflectance in the near infrared, above it there is land or a cloud
+  south: 378  # rows that we use
+  shore: [170, 0.4]  # the ocean side: column > 170 − 0.4 row
+  block: 42  # cells, the side of a square that is hidden as a whole
+  smallest: 0.0001  # reflectance, before the logarithm
+  test: 4000  # cells
+
+inputs:  # page 9.3
+  draws: 10
+  samples: [100, 300, 1000]
+  hidden: [32, 32]
+  outputs: 2
+  batch: 250  # samples on each side of a step
+  steps: 1000
+  ridge: 0.1  # at the start, for depths scaled to a spread of 1
+  rate: {lengths: 0.03, network: 0.003}
+  main: 300  # samples in the figures
+  shots: [0, 10, 30, 100, 300, 1000]  # steps that the figure shows
+
+wide:  # page 9.4
+  draws: 5
+  samples: 300
+  units: [16, 64, 256, 1024, 4096]
+  step: 0.5  # over the largest eigenvalue
+  steps: 20000
+  ridges: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]
+  folds: 5
+  line: 60  # points of the curve in the figure
+  smooth: 0.4  # of the colours around it, in units of their spread
+
+draw:
+  most_red: 0.25

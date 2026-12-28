@@ -1,0 +1,58 @@
+# The figures of kernel tutorials 9.3 and 9.4: `pixi run dvc repro reports/kern-reef-depth/dvc.yaml`
+stages:
+  inputs:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python inputs.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/reef.npz
+      - inputs.py
+      - needs.txt
+      - reef.py
+    params:
+      - ../../configs/reports/kern-reef-depth.yaml:
+          - inputs
+          - reef
+    outs:
+      - fits/inputs.json
+  wide:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python wide.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/reef.npz
+      - needs.txt
+      - reef.py
+      - wide.py
+    params:
+      - ../../configs/reports/kern-reef-depth.yaml:
+          - reef
+          - wide
+    outs:
+      - fits/wide.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - data/reef.npz
+      - draw.py
+      - fits/inputs.json
+      - fits/wide.json
+      - reef.js
+      - reef.py
+      - wide.js
+    params:
+      - ../../configs/reports/kern-reef-depth.yaml:
+          - draw
+          - inputs
+          - reef
+    outs:
+      - html

@@ -1,0 +1,148 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/tide.npz
+      hash: md5
+      md5: 0f23e84afc33d287b6cafa6e180ae10e
+      size: 12149
+    - path: fit.py
+      hash: md5
+      md5: 2648f7b6494cc4fdecd69c448cdbdad7
+      size: 9200
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/kern-next-tide.yaml:
+        fit:
+          learn: 60
+          test: 60
+          windows:
+          - 0
+          - 45
+          - 90
+          - 135
+          - 180
+          - 225
+          block: 20
+          short_block: 10
+          bumps: 9
+          several:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 9
+          - 12
+          width: 0.002
+          ridge: 0.01
+          weight: 0.1
+          slowest: 0.5
+          random:
+            bumps: 5
+            starts: 8
+            width: 0.02
+          weights:
+          - 6e-06
+          - 20
+          widths:
+          - 0.0001
+          - 2.7
+          ridges:
+          - 6e-06
+          - 20
+          lengths:
+          - 0.02
+          - 60
+          steps: 200
+          needle:
+            from: 1.75
+            to: 2.1
+            values: 281
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: ff83da926bef2a6e35fc614a59b05f60
+      size: 320181
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: data/tide.npz
+      hash: md5
+      md5: 0f23e84afc33d287b6cafa6e180ae10e
+      size: 12149
+    - path: draw.py
+      hash: md5
+      md5: b62ca9350a7dc5773698352d33589362
+      size: 2404
+    - path: fits/fit.json
+      hash: md5
+      md5: ff83da926bef2a6e35fc614a59b05f60
+      size: 320181
+    - path: tides.js
+      hash: md5
+      md5: d8047ad7bc31cb0aeb479fa7c2df4eea
+      size: 6481
+    params:
+      ../../configs/reports/kern-next-tide.yaml:
+        draw:
+          shown: 14
+    outs:
+    - path: html
+      hash: md5
+      md5: 21d178410a239437e09036a3836fedaf.dir
+      size: 224594
+      nfiles: 5

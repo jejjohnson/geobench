@@ -1,0 +1,37 @@
+# The figures of kernel tutorial 9.1: `pixi run dvc repro reports/kern-long-equator/dvc.yaml`
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python fit.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/floats.npz
+      - fit.py
+      - needs.txt
+    params:
+      - ../../configs/reports/kern-long-equator.yaml:
+          - fit
+    outs:
+      - fits/fit.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - data/floats.npz
+      - draw.py
+      - fits/fit.json
+      - lengths.js
+    params:
+      - ../../configs/reports/kern-long-equator.yaml:
+          - draw
+    outs:
+      - html
