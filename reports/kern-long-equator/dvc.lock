@@ -14,8 +14,8 @@ stages:
       size: 100424
     - path: fit.py
       hash: md5
-      md5: 52c81340261339e53d15f0034080e871
-      size: 10663
+      md5: fb2689905800db78eafcf4ea17a356bc
+      size: 10687
     - path: needs.txt
       hash: md5
       md5: 1fba0a3c5aae2f045de0ba27d59e08aa
@@ -37,6 +37,13 @@ stages:
           starts: 5
           spread: 1.0
           guesses: 200
+          guessed:
+            lengths:
+            - 0.05
+            - 30
+            ridges:
+            - 0.001
+            - 10
           shown:
             east:
             - 0.3

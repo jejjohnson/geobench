@@ -9,6 +9,7 @@ stages:
       - needs.txt
     params:
       - ../../configs/reports/kern-next-tide.yaml:
+          - fetch_data
           - fit
     outs:
       - fits/fit.json

@@ -4,14 +4,14 @@ The figures and numbers of kernellib's [kernel tutorial 9.2](https://jejjohnson.
 
 | Way | Error of the next eight weeks (mean of six stretches) |
 |:--|--:|
-| One RBF | 54.6 cm |
-| Nine peaks of the spectrum, nothing learned | 19.4 cm |
-| … only the weights learned | 19.6 cm |
-| … everything learned, 20 days hidden at a time | 16.0 cm |
-| … the same with 10 days hidden at a time | 22.8 cm |
+| One RBF | 55.0 cm |
+| Nine peaks of the spectrum, nothing learned | 19.6 cm |
+| … only the weights learned | 19.2 cm |
+| … everything learned, 20 days hidden at a time | 15.4 cm |
+| … the same with 10 days hidden at a time | 22.5 cm |
 | Ten tides with known frequencies, least squares | 9.9 cm |
 
-- **Random starts fail**: eight of them end between 48 and 52 cm.
+- **Random starts fail**: eight of them end between 49 and 54 cm.
 - **The errors** are means over the six stretches of the error in the first 56 of the 60 days.
 
 | File | What it is |

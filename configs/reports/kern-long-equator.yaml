@@ -20,6 +20,9 @@ fit:
   starts: 5  # for the race and the table of the starts
   spread: 1.0  # of the starts, in logarithms
   guesses: 200  # random settings, for the race
+  guessed:  # a smaller box than that of the fits, so that random guesses get a fair chance
+    lengths: [0.05, 30]
+    ridges: [1.0e-3, 10]
   shown:  # the surface over the two lengths [1000 km]
     east: [0.3, 30]
     north: [0.05, 5]

@@ -20,7 +20,7 @@ from geobench.tutorials.settings import read_settings
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
-A_DAY = 8  # readings
+A_DAY = 24 // read_settings(HERE / "fetch_data.py")["every"]  # readings
 # speeds of the main tides, degrees an hour (Schureman, 1958)
 TIDES = dict(M2=28.9841042, S2=30.0, N2=28.4397295, K1=15.0410686, O1=13.9430356)
 MORE = dict(P1=14.9589314, Q1=13.3986609, K2=30.0821373, M4=57.9682084, M6=86.9523127)
@@ -150,7 +150,8 @@ def known(t, y, new):
 
 
 def fortnights(errors):
-    return [rms(e) for e in np.split(errors, np.arange(1, 4) * 14 * A_DAY)[:4]]
+    """The error in each of the first four fortnights; what comes after them is not judged."""
+    return [rms(e) for e in errors[: 4 * 14 * A_DAY].reshape(4, -1)]
 
 
 def job(way, first, bumps, seed):
@@ -194,7 +195,7 @@ def job(way, first, bumps, seed):
         first=first,
         bumps=bumps,
         said=value,
-        error=rms(guess - truth),
+        error=rms((guess - truth)[: 4 * 14 * A_DAY]),
         solves=solves,
         seconds=time.perf_counter() - began,
         parts=fortnights(guess - truth),

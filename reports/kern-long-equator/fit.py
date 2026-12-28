@@ -229,7 +229,8 @@ if __name__ == "__main__":
             every, A, y0, rows, middle + CONFIG["spread"] * rng.normal(size=5)
         )
         said["race"]["gradient"].append([v for v, _ in seen])
-    low, high = np.log([0.05] * 4 + [1e-3]), np.log([30] * 4 + [10])
+    box = CONFIG["guessed"]
+    low, high = np.log([box["lengths"]] * 4 + [box["ridges"]]).T
     for _ in range(CONFIG["guesses"]):
         dials = jnp.asarray(rng.uniform(low, high))
         said["race"]["guesses"].append(float(held_out(dials, every, A, y0, rows)))

@@ -14,14 +14,19 @@ stages:
       size: 12149
     - path: fit.py
       hash: md5
-      md5: 2648f7b6494cc4fdecd69c448cdbdad7
-      size: 9200
+      md5: 95ecf371be918731afdbb087ffef6414
+      size: 9355
     - path: needs.txt
       hash: md5
       md5: 1fba0a3c5aae2f045de0ba27d59e08aa
       size: 53
     params:
       ../../configs/reports/kern-next-tide.yaml:
+        fetch_data:
+          station: '9414290'
+          first: '2023-01-01'
+          pieces: 12
+          every: 3
         fit:
           learn: 60
           test: 60
@@ -71,8 +76,8 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: ff83da926bef2a6e35fc614a59b05f60
-      size: 320181
+      md5: 7a06797b8cb1a49df76bce9e7b023e68
+      size: 320178
   draw:
     cmd: python draw.py
     deps:
@@ -130,8 +135,8 @@ stages:
       size: 2404
     - path: fits/fit.json
       hash: md5
-      md5: ff83da926bef2a6e35fc614a59b05f60
-      size: 320181
+      md5: 7a06797b8cb1a49df76bce9e7b023e68
+      size: 320178
     - path: tides.js
       hash: md5
       md5: d8047ad7bc31cb0aeb479fa7c2df4eea
@@ -143,6 +148,6 @@ stages:
     outs:
     - path: html
       hash: md5
-      md5: 21d178410a239437e09036a3836fedaf.dir
-      size: 224594
+      md5: 7a41531e6ce48162976fbbfe0ff6e8f0.dir
+      size: 224574
       nfiles: 5
