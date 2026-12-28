@@ -1,0 +1,34 @@
+# The settings of reports/gp-arctic-year, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  station: "01008099999"  # Longyearbyen airport, Svalbard
+  years: [1981, 2020]
+  reports: 4  # a day, at the least
+
+model:
+  climate: [1981, 2005]  # the years that the fits and the tests come from
+  start: {size_f: 8.0, length_f: 50.0, size_g: 1.0, length_g: 40.0, noise: 20.0}  # °C, days, -, days, °C²
+  level: 10.0  # °C, the prior spread of the yearly mean
+  jitter: 1.0e-6
+  steps: 300
+  window: 15  # days on both sides
+  truth: 10  # the same, for the spread of all years
+  nodes: 30  # of the average over g
+
+sweep:
+  years: [1, 3, 5]
+  every: [1, 3, 8, 16]  # one day in so many
+  usual: 8  # for the comparison of the ways
+  spaced: 1  # years, for the comparison of the distances
+  draws: 12  # of the years
+  grid: 5  # days, where the spread is compared
+  seed: 0
+
+one:
+  years: [1985, 1990, 1995]
+  every: 8
+  alone: 1992  # the year for every day against one day in eight
+  grid: 5  # days
+  summer: [2020, 7, 28]  # the warmest day of the record
+  winter: {months: [1, 2], years: [2006, 2020]}  # the day here with the same distance from the mean
+
