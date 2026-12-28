@@ -22,8 +22,8 @@ stages:
       size: 52
     - path: reef.py
       hash: md5
-      md5: de78b51b35a511625729fd95e99b033c
-      size: 1668
+      md5: cbf9c57d115f27f7a4c04fe1fdd4e85f
+      size: 1752
     params:
       ../../configs/reports/kern-reef-depth.yaml:
         inputs:
@@ -84,8 +84,8 @@ stages:
       size: 52
     - path: reef.py
       hash: md5
-      md5: de78b51b35a511625729fd95e99b033c
-      size: 1668
+      md5: cbf9c57d115f27f7a4c04fe1fdd4e85f
+      size: 1752
     - path: wide.py
       hash: md5
       md5: 2d4e43e008233acd0c13c8fcc1f6da78
@@ -200,8 +200,8 @@ stages:
       size: 7039
     - path: reef.py
       hash: md5
-      md5: de78b51b35a511625729fd95e99b033c
-      size: 1668
+      md5: cbf9c57d115f27f7a4c04fe1fdd4e85f
+      size: 1752
     - path: wide.js
       hash: md5
       md5: e9e413caaa4c668971ce5bb53ec97b74

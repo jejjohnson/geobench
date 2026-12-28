@@ -21,7 +21,8 @@ def reef(day=0):
     use = (height < -CONFIG["shallow"]) & (height > -CONFIG["deep"])
     use &= (light[0, 4] < CONFIG["dry"]) & (row < CONFIG["south"])
     use &= column > shore - slope * row
-    square = row // CONFIG["block"] + 9 * (column // CONFIG["block"])
+    down = -(-CONFIG["south"] // CONFIG["block"])  # squares from north to south
+    square = row // CONFIG["block"] + down * (column // CONFIG["block"])
     return use, light[day, :4, use], -height[use].astype(float), square[use]
 
 
