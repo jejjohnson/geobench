@@ -120,6 +120,7 @@ pixi run data-pull --recursive reports                 # every report
 | `src/geobench/tutorials/` | What two reports or more need: the pages of the figures, kernels, flat maps, jobs side by side |
 | `xev-seville-hottest-day/` | Tutorial 1.1 of the extremes series: the hottest day of each year at Seville airport since 1951, a GEV, and the temperature that comes once in a hundred years, with the ranges tested on made-up records and on the years that came later |
 | `xev-valencia-wettest-day/` | Tutorial 1.2 of the extremes series: the wettest day of each year in València since 1938, under a normal law and under a GEV, and how far apart the two are in the tail |
+| `xev-seville-block-maxima/` | Tutorial 2.1 of the extremes series: what to keep of 72 years in Seville. Blocks of a week to a year, a law for each season, one to ten days or heatwaves a year, and missing days, with the ranges tested on simulated records |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 | `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
 
