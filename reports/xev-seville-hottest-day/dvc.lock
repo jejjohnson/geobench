@@ -303,8 +303,8 @@ stages:
       size: 441627
     - path: draw.py
       hash: md5
-      md5: 1524e54a0aaf8fdd3bac73d1167f66de
-      size: 2556
+      md5: c47e5c62d13b19c2bcd172e77b7f34ea
+      size: 2831
     - path: fits/draws.npz
       hash: md5
       md5: 86976bbf5723af4a00c089dd5050a0f9
@@ -327,6 +327,51 @@ stages:
       size: 53140
     params:
       ../../configs/reports/xev-seville-hottest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          first_end: 1970
+          halves: 1986
+          grid:
+            location:
+            - 36.0
+            - 46.0
+            - 101
+            scale:
+            - 0.5
+            - 5.0
+            - 91
+            shape:
+            - -1.0
+            - 0.8
+            - 121
+          corner:
+            below: -0.7
+            grid:
+              location:
+              - -9.9863
+              - 50.0137
+              - 241
+              scale:
+              - 0.5046
+              - 60.5046
+              - 241
+              shape:
+              - -1.4
+              - -0.6
+              - 41
+          averaged_over:
+          - 43.0
+          - 60.0
+          - 3401
+          seed: 0
+          kept: 2000
+          chance: 1000
         seville:
           last: 2022
           months:

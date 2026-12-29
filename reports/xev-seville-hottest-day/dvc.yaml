@@ -68,6 +68,7 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - fit
           - seville
     outs:
       - ../../docs/apps/browser/data/seville-hottest-day
