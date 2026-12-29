@@ -13,8 +13,8 @@ stages:
       size: 441627
     - path: judge.py
       hash: md5
-      md5: ebae3dbdf3d7bae1d7a702e51b1d1caa
-      size: 5644
+      md5: 2a7d9dbfb3c938c18818cc7cc6b87d7d
+      size: 5804
     - path: maxima.py
       hash: md5
       md5: c301bcde7b55a1ea2f7aa46a9f8e0f01
@@ -89,8 +89,8 @@ stages:
       size: 441627
     - path: fit.py
       hash: md5
-      md5: 3e0f262dc9bf49c412ea5eb3fda7e8dc
-      size: 8279
+      md5: 4b846abde27a8fd2653ab4448f126aee
+      size: 8298
     - path: maxima.py
       hash: md5
       md5: c301bcde7b55a1ea2f7aa46a9f8e0f01
@@ -203,6 +203,13 @@ stages:
               - 0.6
               - 57
           draws: 4000
+          averaged_over:
+          - 38.0
+          - 56.0
+          - 3601
+          curve:
+          - 1.5
+          - 1000
           kept: 40
           gaps:
             shares:
@@ -284,8 +291,8 @@ stages:
       size: 15234
     - path: blocks.js
       hash: md5
-      md5: 0f0f4c5054e16b1a2291162005e4971d
-      size: 15234
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
     - path: draw.py
       hash: md5
       md5: 89cbd680aa0d1ba0583027a72360c892
@@ -402,6 +409,13 @@ stages:
               - 0.6
               - 57
           draws: 4000
+          averaged_over:
+          - 38.0
+          - 56.0
+          - 3601
+          curve:
+          - 1.5
+          - 1000
           kept: 40
           gaps:
             shares:
@@ -440,11 +454,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/seville-block-maxima
       hash: md5
-      md5: 13ab78fdf3fdd7d1a45c6a39544cee99.dir
-      size: 1102027
+      md5: df0f9876f452ac7eb8d369f113173f32.dir
+      size: 1102203
       nfiles: 8
     - path: html
       hash: md5
-      md5: 13ab78fdf3fdd7d1a45c6a39544cee99.dir
-      size: 1102027
+      md5: df0f9876f452ac7eb8d369f113173f32.dir
+      size: 1102203
       nfiles: 8

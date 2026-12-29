@@ -22,7 +22,7 @@ T, ENDS = (
 )
 SEASONS = {12: "winter", 3: "spring", 6: "summer", 9: "autumn"}
 CURVE = np.unique(
-    [*np.geomspace(1.5, 1000, CONFIG["kept"]), T]
+    [*np.geomspace(*CONFIG["curve"], CONFIG["kept"]), T]
 )  # return periods, years
 
 
@@ -81,7 +81,7 @@ def by_seasons(days, rng):
     found = temporal_block_maxima(
         days, "QS-DEC", min_periods=CONFIG["days_at_least"], keep_time=True
     )
-    out, inside, ys = {}, 1.0, np.linspace(38, 56, 3601)
+    out, inside, ys = {}, 1.0, np.linspace(*CONFIG["averaged_over"])
     for month, name in SEASONS.items():
         mine = found[found.time.dt.month == month].dropna("time")
         grid = on_grid(CONFIG["season_grids"][name], CONFIG["season_prior"])

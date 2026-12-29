@@ -24,11 +24,13 @@ fit:
     summer: {location: [40.0, 44.0, 51], scale: [0.8, 3.8, 51], shape: [-0.8, 0.6, 57]}
     autumn: {location: [35.0, 39.0, 51], scale: [1.2, 4.8, 51], shape: [-0.8, 0.6, 57]}
   draws: 4000  # of each season's law, to put the four together
-  kept: 40  # points of a curve of return levels, besides the period
+  averaged_over: [38.0, 56.0, 3601]  # degC, where the four seasons are put together
+  curve: [1.5, 1000]  # years, the ends of a curve of return levels
+  kept: 40  # its points, besides the period
   gaps:
     shares: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]  # of the days of a year, lost one by one
     lengths: [7, 14, 21, 30, 45, 60]  # days in a row, lost from the hot season
-    hot: [152, 273]  # the days of the year from which a hole is taken: June to September
+    hot: [152, 273]  # the days of the year from which a hole is taken: June to September, a day earlier in leap years
     months: [6, 7, 8]  # each lost as a whole, in every year
     repeats: 100
   seed: 0

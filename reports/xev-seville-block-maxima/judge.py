@@ -58,7 +58,7 @@ class Climate:
 
 
 def largest_of(y, r, apart=1):
-    """The r largest values of each row, and their places. If they have to be some days apart, only a day that is hotter than its two neighbours counts, as in `maxima.spells`."""
+    """The r largest values of each row, and their places. If they have to be some days apart, only a day that is hotter than its two neighbours counts, as in `maxima.spells`, which is a few times slower on this many years (`check.py` compares the two)."""
     left, rows, place = y.copy(), np.arange(len(y)), np.arange(y.shape[1])
     if apart > 1:
         around = np.pad(y, ((0, 0), (1, 1)), constant_values=-np.inf)
@@ -103,8 +103,9 @@ if __name__ == "__main__":
         max(CONFIG["orders"]),
     )
     tops, near = [], []
-    for _ in range(CONFIG["many"] // 10000):
-        found, at = largest_of(climate.seasons(10000, rng), r)
+    for done in range(0, CONFIG["many"], 10000):  # in parts, to save memory
+        years = min(10000, CONFIG["many"] - done)
+        found, at = largest_of(climate.seasons(years, rng), r)
         tops.append(found)
         near.append(np.abs(at[:, 0] - at[:, 1]) == 1)
     tops = np.concatenate(tops)

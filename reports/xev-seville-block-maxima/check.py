@@ -61,11 +61,13 @@ second = quad(
 assert np.isclose(second, float(np.exp(gev_log_prob(44.0, *at))[0]))
 print("the law of the two largest gives the GEV when the second is integrated out")
 
+PRIOR = CONFIG["prior"]
+
 
 def model(top):
-    location = numpyro.sample("location", dist.Normal(40.0, 5.0))
-    scale = numpyro.sample("scale", dist.HalfNormal(5.0))
-    shape = numpyro.sample("shape", dist.Normal(0.0, 0.2))
+    location = numpyro.sample("location", dist.Normal(PRIOR["centre"], PRIOR["reach"]))
+    scale = numpyro.sample("scale", dist.HalfNormal(PRIOR["spread"]))
+    shape = numpyro.sample("shape", dist.Normal(0.0, PRIOR["shape"]))
     each = jax.vmap(
         lambda row: log_density(
             row, *(jnp.atleast_1d(v) for v in (location, scale, shape))
