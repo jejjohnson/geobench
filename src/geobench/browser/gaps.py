@@ -11,7 +11,7 @@ import numpy as np
 from jaxtyping import Bool, Float, Int
 from scipy import ndimage, stats
 
-from geobench.browser.fills import Entry, add_rmse, lasting
+from geobench.browser.fills import EPOCH, Entry, add_rmse, half_width, lasting
 from geobench.core.fields import FilledSeries
 from geobench.figures.packed import pack_field
 from geobench.kb.backends.numpy.fields import gap_lengths
@@ -192,17 +192,16 @@ def gap_files(
     gaps = gap_numbers(series.seen)
     runs = [np.flatnonzero(hidden & (gaps == gap)) for gap in np.unique(gaps[hidden])]
     share = scenario["expected"]["interval"]
-    epoch = datetime.date(1970, 1, 1).toordinal()
     stated = np.arange(1, 100) / 100
     files: dict[str, dict[str, Any]] = {
         "record": {
-            "start": int(series.days[0]) - epoch,
+            "start": int(series.days[0]) - EPOCH,
             "readings": pack_field(truth, step, (1,)),
             "seen": pack_field(np.where(series.seen, 1.0, np.nan), 1.0, (0,)),
             "gaps": [[int(run[0]), int(run[-1])] for run in runs],
             "share": share,
             # Φ⁻¹(½ + p/2)
-            "half": round(float(stats.norm.ppf(0.5 + share / 2)), 4),
+            "half": half_width(share),
         },
         "calibration": {"stated": stated.tolist(), "inside": {}},
     }

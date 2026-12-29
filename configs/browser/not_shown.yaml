@@ -4,7 +4,6 @@
 # tests/test_browser.py fails on anything that is in neither place.
 scenarios:
   - annual_emissions_from_overpasses_v1
-  - argo_lost_salinity_v1
   - argo_missing_depths_v1
   - basin_xch4_field_v1
   - cell_count_path_v1
@@ -39,7 +38,6 @@ scenarios:
   - temperature_carried_three_days_v1
   - track_covariance_features_v1
 records:
-  - argo_4901707
   - climate_indices
   - gulf_stream_height
   - madrid_retiro

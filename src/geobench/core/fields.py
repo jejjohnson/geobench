@@ -1,6 +1,6 @@
-"""The maps, or the filled record, of one variant of a run, saved so that they can be
-scored again without running the method. Apart from ``record``, which the timed stages
-depend on."""
+"""The maps, the filled record or the estimated readings of one variant of a run, saved
+so that they can be scored again without running the method. Apart from ``record``,
+which the timed stages depend on."""
 
 from __future__ import annotations
 
@@ -89,6 +89,40 @@ class FilledSeries:
     judged: Bool[np.ndarray, " time"]
 
 
+@dataclasses.dataclass(frozen=True)
+class EstimatedReadings:
+    """What a method and its rival gave for one quantity of a profile, from the others.
+
+    One row for each reading that was asked about, in each split and each draw of the
+    readings learnt from.
+
+    Args:
+        splits: Which held-out part the reading belongs to, from 1.
+        draws: Which draw of the readings learnt from, from 1.
+        profiles: The number of its profile, from 0, in the order they were made.
+        days: The day of its profile, as ``datetime.date.toordinal`` counts them   [d].
+        pressure: Where it was taken   [dbar].
+        temperature: The temperature there, which both were given   [°C].
+        reference: The quantity itself, which was hidden.
+        prediction: The method's value.
+        spread: The standard deviation that the method states for a reading.
+        rival: The rival's value.
+        rival_spread: The one that the rival states.
+    """
+
+    splits: Int[np.ndarray, " row"]
+    draws: Int[np.ndarray, " row"]
+    profiles: Int[np.ndarray, " row"]
+    days: Int[np.ndarray, " row"]
+    pressure: Float[np.ndarray, " row"]
+    temperature: Float[np.ndarray, " row"]
+    reference: Float[np.ndarray, " row"]
+    prediction: Float[np.ndarray, " row"]
+    spread: Float[np.ndarray, " row"]
+    rival: Float[np.ndarray, " row"]
+    rival_spread: Float[np.ndarray, " row"]
+
+
 _MAPS = ("prediction", "rival", "reference")
 _DAYS = ("starts", "targets", "splits")
 _MASKS = ("seen", "judged")
@@ -156,25 +190,25 @@ def read_filled(path: str | Path) -> FilledMaps:
         )
 
 
-def write_series(path: str | Path, series: FilledSeries) -> None:
-    """Write a filled record as one NetCDF file, in double precision."""
+def write_columns(path: str | Path, table: FilledSeries | EstimatedReadings) -> None:
+    """Write arrays of one length as one NetCDF file, in double precision."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     columns = {
-        field.name: ("time", getattr(series, field.name))
-        for field in dataclasses.fields(series)
-        if field.name != "days"
+        field.name: ("row", getattr(table, field.name))
+        for field in dataclasses.fields(table)
     }
-    columns |= {name: ("time", getattr(series, name).astype("i1")) for name in _MASKS}
-    xr.Dataset(columns, {"days": ("time", series.days)}).to_netcdf(path)
+    encoding = {name: {"zlib": True, "complevel": 1} for name in columns}
+    xr.Dataset(columns).to_netcdf(path, encoding=encoding)
 
 
-def read_series(path: str | Path) -> FilledSeries:
-    """Read the record that ``write_series`` wrote."""
+def read_columns[Table: (FilledSeries, EstimatedReadings)](
+    path: str | Path, kind: type[Table]
+) -> Table:
+    """Read the arrays that ``write_columns`` wrote, as the class they came from."""
     with xr.open_dataset(path) as saved:
         columns = {
             field.name: saved[field.name].to_numpy()
-            for field in dataclasses.fields(FilledSeries)
+            for field in dataclasses.fields(kind)
         }
-    masks = {name: columns[name].astype(bool) for name in _MASKS}
-    return FilledSeries(**columns | masks)
+    return kind(**columns)

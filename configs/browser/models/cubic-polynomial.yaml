@@ -1,0 +1,5 @@
+id: cubic-polynomial
+name: Cubic polynomial
+kind: Line or curve
+gives: a range
+what: Fits one smooth surface, with all products of the inputs up to the third degree.

@@ -1,7 +1,7 @@
 """Score what the methods of a bench answered, and write what its page shows.
 
-The DVC stage ``browser_bench@<bench>`` runs this on the maps, or the record, that the
-scenario saved. No method runs again.
+The DVC stage ``browser_bench@<bench>`` runs this on what the scenario
+saved. No method runs again.
 """
 
 from __future__ import annotations
@@ -15,9 +15,14 @@ import cyclopts
 import yaml
 from loguru import logger
 
-from geobench.browser import fills, gaps
+from geobench.browser import estimates, fills, gaps
 from geobench.core import record
-from geobench.core.fields import read_filled, read_series
+from geobench.core.fields import (
+    EstimatedReadings,
+    FilledSeries,
+    read_columns,
+    read_filled,
+)
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -44,9 +49,17 @@ def score(bench: str) -> None:
 
     folder = PREDICTIONS / entry["scenario"]
     if scenario["runner"] == "series_gaps":
-        read = functools.cache(lambda name: read_series(folder / f"{name}.nc"))
+        read = functools.cache(
+            lambda name: read_columns(folder / f"{name}.nc", FilledSeries)
+        )
         metrics = gaps.score_gaps(entry, scenario, read)
         files = gaps.gap_files(entry, scenario, read)
+    elif scenario["runner"] == "float_salinity":
+        read = functools.cache(
+            lambda name: read_columns(folder / f"{name}.nc", EstimatedReadings)
+        )
+        metrics = estimates.score_estimates(entry, scenario, read)
+        files = estimates.profile_files(entry, scenario, read)
     else:
         read = functools.cache(lambda name: read_filled(folder / f"{name}.nc"))
         metrics = fills.score_bench(entry, scenario, read)

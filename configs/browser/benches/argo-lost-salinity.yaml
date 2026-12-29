@@ -1,0 +1,98 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The scenario runs the methods and saves their estimates;
+# scripts/score_bench.py scores them (stage browser_bench@argo-lost-salinity), so no number is
+# typed here. .claude/rules/browser.md says what each key is.
+id: argo-lost-salinity
+problem: one-quantity-from-another
+dataset: argo-float
+name: A float that lost its salinity sensor
+scenario: argo_lost_salinity_v1
+hidden: "The salinity of each third of the float’s {profiles:.0f} good profiles in turn. One reading in ten is scored, {readings:,.0f} in all."
+seen: "the temperature and the depth everywhere, and {learnt:.0f} readings with a salinity from the other two thirds"
+rival: cubic-polynomial
+# How the splits, numbered from 1, are called on the page, and when each begins.
+split_name: third
+split_axis: First month of the third of the float’s life
+splits: [Sep 2014, Feb 2015, Jul 2015]
+# A practical salinity has no unit.
+score: {name: RMSE, unit: "", better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  It depends on the depth. Below 200 dbar a Gaussian process misses by {gp.below.rmse:.3f}, and a
+  cubic polynomial by {polynomial.below.rmse:.3f}. Above 200 dbar the polynomial is the safer choice, with
+  {polynomial.upper.rmse:.2f} against {gp.upper.rmse:.2f}.
+why: >-
+  In deep water the temperature nearly fixes the salinity, along a curve that one cubic for all
+  depths misses.
+  Near the surface the float crossed two waters, one fresher than the other, and in the second third
+  it met only the saltier one, while the other two thirds had taught a mix of both. The Gaussian
+  process follows what it was taught more closely, so it is farther off there. Each third was tried
+  with {draws:.0f} random draws of the readings to learn from. The Gaussian process beats the polynomial in
+  {gp.upper.draws_won:.0f} % of these tries, but it loses by more than it wins. The 90 % ranges do not
+  warn of this: near the surface that of the Gaussian process holds {gp.upper.inside:.0f} % of the readings,
+  and that of the polynomial {polynomial.upper.inside:.0f} %. Hide random readings instead of a whole
+  third, and the error of the Gaussian process there falls to {gp.random.rmse:.2f}, because every profile
+  is then one that it has partly seen. That is not the question of a lost sensor.
+next: >-
+  A Gaussian process that also gets the place and the season, which could tell the two waters apart,
+  and a noise that changes with the depth.
+
+# One score for each part. The parts with `main` are the ones that lists show, side by side: there
+# is no score over all depths, since the answer turns with the depth. `depths` are in dbar, and
+# `hides` names another way of hiding, for which a result needs its own saved variant.
+parts:
+  - {id: upper, label: Above 200 dbar, depths: [0, 200], main: true}
+  - {id: below, label: Below 200 dbar, depths: [200, 3000], main: true}
+  - {id: random, label: "Above 200 dbar, if random readings were hidden", depths: [0, 200], hides: random}
+
+# Who answered. `maps` names the variant of the scenario that holds the answer for each way of
+# hiding, and `from` which column of its file it is. Without `random` that part was not run.
+# `short` is the name in a plot, and `like` names the result whose colour it shares there.
+results:
+  - id: polynomial
+    short: Cubic polynomial
+    model: cubic-polynomial
+    setup: "in temperature and pressure, on {learnt:.0f} readings"
+    from: rival
+    maps: {maps: baseline, random: interval_in_the_same_water}
+  - id: gp
+    short: Gaussian process
+    model: gp
+    setup: "in temperature and pressure, on the same {learnt:.0f} readings"
+    from: prediction
+    maps: {maps: baseline, random: interval_in_the_same_water}
+  - id: gp_more
+    short: "Gaussian process, 4 × the readings"
+    model: gp
+    setup: in temperature and pressure, on four times as many readings
+    from: prediction
+    maps: {maps: four_times_the_readings}
+  - id: gp_few_profiles
+    short: "Gaussian process, 8 profiles"
+    model: gp
+    setup: "in temperature and pressure, on {learnt:.0f} readings of only eight profiles"
+    from: prediction
+    maps: {maps: readings_of_eight_profiles}
+  - id: gp_short
+    short: "Gaussian process, too wiggly"
+    like: gp
+    model: gp
+    setup: in temperature and pressure, with a length scale a tenth of the fitted one
+    from: prediction
+    maps: {maps: length_scale_too_short}
+
+# The edges of the layers whose error is drawn   [dbar].
+layers: [0, 50, 100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2100]
+
+# What the page's plots hold: the profile to start with, counted from 0, the draw of the readings
+# learnt from, from 1, the step that values are rounded to, and what they are.
+shown: {profile: 35, draw: 1, split: 2, step: 0.001, axis: Practical salinity}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: [estimated-profile, estimated-section]}
+  where: {plot: error-by-depth}
+  range: {plot: inside-by-depth}
+  blind: {plot: ts-diagram}
+  # and the margin: does the gain hold in every third?
+  steady: {plot: error-by-split}
