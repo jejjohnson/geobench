@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Interactive geoscience plots</title>
+<meta name="claude:search" content="Interactive versions of all 103 standard geoscience plots, drawn from real ocean, climate, weather, rain and methane data. A start page groups 22 of them by kind of data, and nine sections hold the rest: maps, time and depth, climate and atmosphere, ridge plots, spectra, predictions, scores, extremes and uncertainty. A table finds the uncertainty plot for a question and a shape of data. Each plot has its question, a reading note, its plotting rule and its data source.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<nav aria-label="Sections">
+  <a href="#start" aria-current="page">Start</a><a href="#maps">Maps</a><a href="#time">Time and depth</a><a href="#climate">Climate and atmosphere</a><a href="#ridges">Ridge plots</a><a href="#spectra">Spectra</a><a href="#predictions">Predictions</a><a href="#scores">Scores</a><a href="#extremes">Extremes</a><a href="#uncertainty">Uncertainty</a>
+</nav>
+
+<main>
+<div class="view" id="start" data-scripts="series maps space-time profiles plumes">
+<header>
+  <div class="words">
+    <h1>Interactive geoscience plots</h1>
+    <p>The plot standards, made to be touched. Each plot keeps its question, its real data and its rule, and adds the one movement that helps to answer the question.</p>
+    <p class="small">This page holds all 103 plots of the standards: 22 to start from here, and the rest by section. The moving picture is the Gulf Stream on 15 June 2017, the same currents as in <a href="#currents">the plot of speed</a>.</p>
+  </div>
+  <div class="title" data-plot="title" aria-hidden="true"><div class="stage"></div></div>
+</header>
+
+<div class="index">
+  <div><h2><a href="#every-method">Every method</a></h2><ul><li><a href="#calibration-curve">Calibration curve, as a difference</a></li></ul></div>
+  <div><h2><a href="#series">1D series</a></h2><ul><li><a href="#gappy-series">Series with gaps</a></li><li><a href="#forecast-band">Forecast with bands</a></li><li><a href="#fitted-curve">Fitted curve with its band</a></li><li><a href="#scores-by-lead">Honesty and score by lead time</a></li><li><a href="#coverage-series">Coverage along a series</a></li></ul></div>
+  <div><h2><a href="#map">2D map</a></h2><ul><li><a href="#ssh-map">Field map with contours</a></li><li><a href="#currents">Speed with moving water or arrows</a></li><li><a href="#mean-and-spread">Prediction and its spread</a></li><li><a href="#difference-maps">Difference map, two types</a></li><li><a href="#wavenumber-spectrum">Isotropic wavenumber spectrum</a></li></ul></div>
+  <div><h2><a href="#space-time">Space-time field</a></h2><ul><li><a href="#hovmoller">Hovmöller diagram</a></li><li><a href="#error-maps">Error map</a></li><li><a href="#space-time-score">Space-time score</a></li><li><a href="#coverage-map">Coverage map</a></li></ul></div>
+  <div><h2><a href="#profile">Profile</a></h2><ul><li><a href="#depth-section">Depth section</a></li><li><a href="#ts-diagram">Temperature-salinity diagram</a></li><li><a href="#density-scatter">Density scatter</a></li><li><a href="#error-by-depth">Error by depth</a></li></ul></div>
+  <div><h2><a href="#plume">Plume</a></h2><ul><li><a href="#source-map">Source map</a></li><li><a href="#exceedance">Exceedance curve</a></li><li><a href="#roc">ROC and precision-recall</a></li></ul></div>
+</div>
+
+<div class="group" id="every-method"><h2>Every method</h2><p>Any method that states how sure it is.</p></div>
+
+<section id="calibration-curve" data-plot="calibration-curve"><div class="inner">
+  <div class="head"><h3>Do the intervals hold as much truth as they say?</h3><p>Calibration curve, as a difference</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Maps of sea level from three sets of satellites</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across the plot to read what an interval of each size really holds.</p>
+    <p>Zero is honest. All three maps are too cautious in the middle: four altimeters hold 90&nbsp;% of the truth at 90&nbsp;%, but their 50&nbsp;% interval holds 67&nbsp;%.</p>
+    <p><b>Standard.</b> Draw the difference from the ideal, because on the usual diagonal plot small gaps vanish. The grey range allows for neighbours that are alike; for independent pixels it would be far too thin.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<div class="group" id="series"><h2>1D series</h2><p>One value through time.</p></div>
+
+<section id="gappy-series" class="wide" data-plot="gappy-series"><div class="inner">
+  <div class="head"><h3>How does it change, and what is missing?</h3><p>Series with gaps</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw">
+    <ul class="legend"><li><i class="thin"></i>Daily</li><li><i></i>30-day mean</li><li><i class="gap"></i>No data for 30 days or more</li></ul>
+    <div class="stage"></div>
+  </div>
+  <div class="words">
+    <div><p class="hint">Drag across the strip below the plot to zoom in, then drag the plot to move along. Two fingers, a double click, or Ctrl and the wheel also zoom.</p></div>
+    <p>Thin grey is daily, the thick line is the 30-day mean. One sverdrup (Sv) is a million cubic metres of water each second.</p>
+    <div><p><b>Standard.</b> Never draw a line across a gap. Long gaps are shaded.</p><p class="src">Florida Current cable transport, NOAA AOML</p></div>
+    <details><summary>The gaps as a table</summary><div class="more"></div></details>
+  </div>
+</div></section>
+
+<section id="forecast-band" data-plot="forecast-band"><div class="inner">
+  <div class="head"><h3>How sure is the forecast?</h3><p>Forecast with bands</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Mauna Loa, forecast from 2003</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along the forecast to see whether the truth stayed in the bands. Choose the Florida Current to slide the start through 13 years, for example to 26 October 2012, just before Hurricane Sandy.</p>
+    <p>The bands widen with time. For carbon dioxide the truth climbs above the 50&nbsp;% band in later years but stays inside 90&nbsp;%.</p>
+    <p><b>Standard.</b> 50&nbsp;% and 90&nbsp;% bands, a line where the forecast starts, and what came next as open circles.</p>
+    <p class="src">Mauna Loa CO₂ (NOAA GML) and Florida Current cable transport (NOAA AOML), saved Gaussian process fits</p>
+  </div>
+</div></section>
+
+<section id="fitted-curve" data-plot="fitted-curve"><div class="inner">
+  <div class="head"><h3>What did the fit make of these readings?</h3><p>Fitted curve with its band</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">A station in the Pyrenees minus its neighbours</p><ul class="legend"><li><i class="dot"></i>Reading</li><li><i class="dot open"></i>Doubtful reading</li><li><i class="blue"></i>Fitted curve</li><li><i class="blue wash"></i>90&nbsp;% band of the curve</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along either curve: both show the same day. Choose “The doubtful months” to see where the two fits part.</p>
+    <p>From January to June 2016 some readings carry a wrong date. With Gaussian noise the curve chases them, with Student-t noise, which expects a wild reading now and then, it ignores them.</p>
+    <p><b>Standard.</b> Say what the band holds: the curve, or a new reading (wider). Here it holds the curve. Show doubtful readings, never drop them silently.</p>
+    <p class="src">Pyrenees station against its neighbours, saved Gaussian process fits</p>
+  </div>
+</div></section>
+
+<section id="scores-by-lead" data-plot="scores-by-lead"><div class="inner">
+  <div class="head"><h3>How far ahead is it honest and useful?</h3><p>Honesty and score by lead time</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Florida Current, a forecast every day since 2010</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across the plot to choose how many days ahead. Both panels follow.</p>
+    <p>Above, the 90&nbsp;% band holds a little too much after one day and 88&nbsp;% after a month. Below, the forecast beats both simple rivals at every lead. The score (CRPS) is the average distance between the forecast and the truth, and it also rewards a band that is no wider than needed.</p>
+    <p><b>Standard.</b> Show both together, with a forecast from every day and rivals that need no model. The grey ranges are what chance alone gives.</p>
+    <p class="src">Florida Current, NOAA AOML, 2010 to 2022</p>
+  </div>
+</div></section>
+
+<section id="coverage-series" class="wide" data-plot="coverage-series"><div class="inner">
+  <div class="head"><h3>When do the bands fail?</h3><p>Coverage along a series</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><ul class="legend"><li><i></i>Measured</li><li><i class="blue wash"></i>90&nbsp;% band, forecast 7 days ahead</li><li><i class="dot red"></i>Outside the band</li><li><i class="blue"></i>Share inside over a year</li><li><i class="gap"></i>What chance gives</li></ul><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Drag the amber window in the lower panel, or its edges, to look at another part of the record above. Move over either panel to read one day.</p>
+    <p>Above, forecasts from 7 days before and their misses, at first the nine months around Hurricane Sandy at the end of October 2012. Below, the share inside over a moving year: it leaves the grey range only briefly.</p>
+    <div><p><b>Standard.</b> Misses come in runs, so a run is not many failures. The grey range comes from 40 series drawn from the model itself.</p><p class="src">Florida Current, NOAA AOML; forecasts by the saved Gaussian process from past days only (its settings were fitted to the whole record)</p></div>
+  </div>
+</div></section>
+
+<div class="group" id="map"><h2>2D map</h2><p>One field at one moment, or one average.</p></div>
+
+<section id="ssh-map" data-plot="ssh-map"><div class="inner">
+  <div class="head"><h3>What does the field look like?</h3><p>Field map with contours</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">15 June 2017</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the map to read the height. Press play to see the year, one real map a week.</p>
+    <p>Close contours mean a strong current. The thick one is zero.</p>
+    <p><b>Standard.</b> A height gets a sequential map and thin contours at a fixed step (10 cm). The colours keep the limits of 15 June all year, so that the weeks can be compared.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map</p>
+  </div>
+</div></section>
+
+<section id="currents" class="deep" data-plot="currents"><div class="inner">
+  <div class="head"><h3>Where does it flow, and how fast?</h3><p>Speed with moving water or arrows</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the map. The amber line shows where water would go from there in ten days, with a dot for each day, if the current stayed as it is.</p>
+    <p>Colour gives the speed. The particles or the arrows give the direction. One second on the screen is one day in the sea.</p>
+    <p><b>Standard.</b> Speed starts at zero. One arrow of known length is always the key. For the particles, the key is a drop that moves at 1 m/s.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 15 June 2017), NeurOST map. The currents come from the slope of the sea surface.</p>
+  </div>
+</div></section>
+
+<section id="mean-and-spread" class="wide" data-plot="mean-and-spread"><div class="inner">
+  <div class="head"><h3>Where can I trust the map?</h3><p>Prediction and its spread</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over either map to read the estimate with its doubt. Slide to cover every place that is less sure than you need.</p>
+    <p>Above, the best estimate. Below, dark means unsure: near the coasts and islands, where no readings are.</p>
+    <div><p><b>Standard.</b> The two maps go together, with the same frame. Spread is in purple from zero, never in the colours of the field.</p><p class="src">Jason-2 sea level, saved Gaussian process fit</p></div>
+  </div>
+</div></section>
+
+<section id="difference-maps" class="wide" data-plot="difference-maps"><div class="inner">
+  <div class="head"><h3>Where do they differ, and by how much?</h3><p>Difference map, two types</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">NeurOST minus DUACS, 15 June 2017</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over either map. The cursor stands at the same place in both, and the line above gives the two heights behind the difference.</p>
+    <p>Left, red means that the second product (NeurOST) is higher and blue lower. Right, darker red means a larger gap of either sign.</p>
+    <div><p><b>Standard.</b> Red and blue centred on zero when the sign matters, reds from zero when only the size does. Both have the same top value. Contours of the first product (DUACS), every 20 cm, show the flow.</p><p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST minus DUACS</p></div>
+  </div>
+</div></section>
+
+<section id="wavenumber-spectrum" data-plot="wavenumber-spectrum"><div class="inner">
+  <div class="head"><h3>Which scales does the map hold?</h3><p>Isotropic wavenumber spectrum</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across the plot to compare the four maps at one wavelength.</p>
+    <p>The maps agree above 150 km and part below it. A flat tail is grid noise, not ocean.</p>
+    <p><b>Standard.</b> Wavelength on top, −5 and −11/3 slopes for reference (quasi-geostrophic and surface quasi-geostrophic, two theories of how eddies pass energy between sizes).</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), four maps, all year</p>
+  </div>
+</div></section>
+
+<div class="group" id="space-time"><h2>Space-time field</h2><p>A field that moves, or errors gathered over time.</p></div>
+
+<section id="hovmoller" data-plot="hovmoller"><div class="inner">
+  <div class="head"><h3>Does the feature move?</h3><p>Hovmöller diagram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Sea level along 34°N, 2017</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the amber grips to lay the line along a stripe and read its speed. The curves beside and below the map are cuts through the cursor.</p>
+    <p>A slanted stripe is an eddy moving west. The line starts at 4&nbsp;km/day.</p>
+    <p><b>Standard.</b> Time runs downwards, with one reference speed to judge slopes against.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map along 34°N</p>
+  </div>
+</div></section>
+
+<section id="error-maps" class="wide" data-plot="error-maps"><div class="inner">
+  <div class="head"><h3>Where does it fail?</h3><p>Error map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Typical error along a satellite that neither map has seen, 2017</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over either map to compare the two errors in one cell. Choose “Cells as counted” to see what the smooth map is made from.</p>
+    <p>Errors gather on the Gulf Stream front. The typical error is the root mean square error (RMSE): square the errors, average them, take the root.</p>
+    <div><p><b>Standard.</b> One shared scale from zero. Cells with fewer than 30 readings stay empty.</p><p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), two maps against CryoSat-2</p></div>
+  </div>
+</div></section>
+
+<section id="space-time-score" data-plot="space-time-score"><div class="inner">
+  <div class="head"><h3>At which sizes and periods is the map right?</h3><p>Space-time score</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">How far each set of satellites can see</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over any panel. The cursor stands at the same wavelength and period in all four.</p>
+    <p>Top: each map is right below and to the left of its line. Darker grey holds more power, so it matters more. Bottom: the full score behind each line. A score of 1 is a perfect map. Pale grey is a score below 0.1.</p>
+    <p><b>Standard.</b> The limits go in one panel, because that is the comparison. Red to blue, with the 0.5 line, and the axes stop where nothing is resolved. Neighbouring bins are averaged and drawn smoothly, so the lengths differ a little from the leaderboard's, most of all past 21 days, where 42 days of data give only two bins.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean</p>
+  </div>
+</div></section>
+
+<section id="coverage-map" data-plot="coverage-map"><div class="inner">
+  <div class="head"><h3>Where do the bands fail?</h3><p>Coverage map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters, 42 days. Outlined: more than chance</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Choose another interval to see whether the same places fail. White always stands for the stated share.</p>
+    <p>Red places hold the truth too rarely, blue ones too often. The outlined ones, along the Gulf Stream, are worse than chance explains. At 90&nbsp;%, the map holds the truth 90&nbsp;% of the time overall.</p>
+    <p><b>Standard.</b> White is the stated share. The outline shows only what chance cannot explain; 42 days that resemble each other are few tests.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<div class="group" id="profile"><h2>Profile</h2><p>Values down through the ocean, and predictions against readings.</p></div>
+
+<section id="depth-section" class="wide" data-plot="depth-section"><div class="inner">
+  <div class="head"><h3>What is below the surface?</h3><p>Depth section</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">One Argo float, two years</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over the section. The strip on the right shows the whole profile at the cursor, and the next plot marks the same water.</p>
+    <p>The float drifts between warm Gulf Stream water and cold slope water.</p>
+    <div><p><b>Standard.</b> Depth runs downwards. Ticks on top mark each real profile, missing ones stay grey.</p><p class="src">Argo float 4901707, 2014 to 2016</p></div>
+  </div>
+</div></section>
+
+<section id="ts-diagram" data-plot="ts-diagram"><div class="inner">
+  <div class="head"><h3>Which water is it?</h3><p>Temperature-salinity diagram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Water masses under the same float</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a dot to see its depth and day, and the whole profile it belongs to. The section above moves along.</p>
+    <p>Points along one line of equal density can mix easily.</p>
+    <p><b>Standard.</b> TEOS-10 variables: absolute salinity and conservative temperature.</p>
+    <p class="src">Argo float 4901707, 2014 to 2016</p>
+  </div>
+</div></section>
+
+<section id="density-scatter" data-plot="density-scatter"><div class="inner">
+  <div class="head"><h3>Does it match what was observed?</h3><p>Density scatter</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Sea surface height against CryoSat-2, 2017</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the error you accept to see how many readings lie between the orange lines. Move over the cells to read their counts.</p>
+    <p>On the line is perfect. Colour counts the readings in each cell.</p>
+    <p><b>Standard.</b> Count per cell, not 47,000 overlapping dots. Equal axes, and four numbers beside the plot: error, bias, correlation (r) and count.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), four maps against CryoSat-2</p>
+  </div>
+</div></section>
+
+<section id="error-by-depth" data-plot="error-by-depth"><div class="inner">
+  <div class="head"><h3>At which depth is it wrong, and does it know?</h3><p>Error by depth</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Salinity from temperature and depth, one Argo float</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move down the plot to read one layer in both panels.</p>
+    <p>Solid is the true error, dashed the stated one. Below 200 m the Gaussian process (GP) wins and is too cautious. In the upper 100 m both errors are several times larger than stated, and the 90&nbsp;% interval holds only about a quarter of the truth.</p>
+    <p><b>Standard.</b> Stretch the depth axis near the surface, where the error changes most. The pale range draws whole profiles again, because readings of one profile are alike.</p>
+    <p class="src">Argo float 4901707, geobench’s lost-salinity test: each third of its life predicted from the rest</p>
+  </div>
+</div></section>
+
+<div class="group" id="plume"><h2>Plume</h2><p>Sources of gas, and events that must be caught. To compare rates with readings, use the <a href="#density-scatter">density scatter</a>.</p></div>
+
+<section id="source-map" data-plot="source-map"><div class="inner">
+  <div class="head"><h3>Where are the emitters, and how big?</h3><p>Source map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">1,756 methane sources, Permian Basin 2019</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a circle to read its rate and its rank. Slide to leave only the large sources.</p>
+    <p>Area and colour both follow the emission rate.</p>
+    <p><b>Standard.</b> A log colour scale, with small sources drawn on top of large ones.</p>
+    <p class="src">Permian Basin airborne methane surveys, 2019</p>
+  </div>
+</div></section>
+
+<section id="exceedance" data-plot="exceedance"><div class="inner">
+  <div class="head"><h3>Do a few sources dominate?</h3><p>Exceedance curve</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">The same 1,756 methane sources</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the amber line. Everything to its right is at least that large, and the bars compare how many sources that is with how much methane they emit.</p>
+    <p>A slow fall on the right is a heavy tail: few sources, much of the total.</p>
+    <p><b>Standard.</b> Log axes, and the share of the largest 20&nbsp;% written on the plot. The line starts there.</p>
+    <p class="src">Permian Basin airborne methane surveys, 2019</p>
+  </div>
+</div></section>
+
+<section id="roc" class="wide" data-plot="roc"><div class="inner">
+  <div class="head"><h3>How many events are caught, at what cost?</h3><p>ROC and precision-recall</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Rain at weather stations, 23 May 2017</p><div class="stage"></div></div>
+  <div class="words">
+    <div class="table"></div>
+    <div>    <p class="hint">Slide the warning level, or point at a curve. Warn earlier and you catch more rain, but more warnings are false.</p>
+    <p>Further to the top left is better on the left panel, to the top right on the other. Here the two methods tie. ROC stands for receiver operating characteristic.</p></div>
+    <div><p><b>Standard.</b> Show both: with rare events, ROC alone looks too good. The dashed line is guessing.</p><p class="src">GHCN-Daily rain, 23 May 2017, saved predictions</p></div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="maps" data-scripts="atlas" hidden>
+<div class="opening"><h1>Maps</h1><p>One field at one moment, on a map that keeps its shape.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#derived-maps">Height, speed, vorticity, strain</a></li><li><a href="#compare-maps">Height and currents, side by side</a></li><li><a href="#cloud-gaps">Scene with gaps</a></li><li><a href="#swath">Swath image, raw and filtered</a></li><li><a href="#track-map">Track or station map</a></li><li><a href="#global-map">Global map, equal area</a></li><li><a href="#drifter-paths">Drifter paths over height</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#ssh-map">Field map with contours</a></li><li><a href="#currents">Speed with moving water or arrows</a></li><li><a href="#difference-maps">Difference map, two types</a></li><li><a href="#source-map">Source map</a></li></ul></div>
+</div>
+
+<section id="derived-maps" class="wide" data-plot="derived-maps"><div class="inner">
+  <div class="head"><h3>Is the physics right, not just the height?</h3><p>Height, speed, vorticity, strain</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">15 June 2017, one map and what follows from it</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over any map. The cursor stands at the same place in all four, and the line above reads all four values.</p>
+    <p>Each panel after the first is a derivative, so it shows small-scale errors the height hides.</p>
+    <div><p><b>Standard.</b> The four OceanBench panels, in this order. Vorticity and strain are divided by f, the rate at which the Earth turns the water at that latitude. Height keeps its contours, speed its arrows.</p><p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map</p></div>
+  </div>
+</div></section>
+
+<section id="compare-maps" class="wide" data-plot="compare-maps"><div class="inner">
+  <div class="head"><h3>Do two products show the same ocean?</h3><p>Height and currents, side by side</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">15 June 2017</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over either map to read both. Choose “One over the other” and drag the white line to wipe from one product to the other.</p>
+    <p>Look for a feature that is sharp in one map and weak in the other, like the small eddy at 37°N, 58°W.</p>
+    <div><p><b>Standard.</b> Each panel is drawn like <a href="#ssh-map">the single map</a>, and both share one scale.</p><p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), DUACS and NeurOST</p></div>
+  </div>
+</div></section>
+
+<section id="cloud-gaps" data-plot="cloud-gaps"><div class="inner">
+  <div class="head"><h3>What did the satellite really see?</h3><p>Scene with gaps</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">One satellite pass, 25 May 2018</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Press play for the passes of the same week: the clouds move, and with them the gaps. Move over the scene to read a pixel.</p>
+    <p>Grey is no reading.</p>
+    <p><b>Standard.</b> Observations keep their pixels and gaps stay grey. Only predictions are smoothed.</p>
+    <p class="src">AVHRR Pathfinder sea surface temperature, 25 May 2018</p>
+  </div>
+</div></section>
+
+<section id="swath" class="wide" data-plot="swath"><div class="inner">
+  <div class="head"><h3>What does a wide swath show that a map cannot?</h3><p>Swath image, raw and filtered</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">23 April 2023, one pass of SWOT</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Drag the white line: raw data lies left of it, filtered data right. Move over a strip to read both values at one place.</p>
+    <p>The round blue shape is one cold eddy. In the raw vorticity it drowns in noise; after the filter it shows.</p>
+    <div><p><b>Standard.</b> The filtered field sets the colour range of both. Height, speed and vorticity always go together, because each derivative makes the noise larger. The gap in the middle, below the satellite, stays grey.</p><p class="src">SWOT, 23 April 2023, Gulf Stream; ocean data challenge 2024b, U-Net filter</p></div>
+  </div>
+</div></section>
+
+<section id="track-map" data-plot="track-map"><div class="inner">
+  <div class="head"><h3>Where are the readings?</h3><p>Track or station map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Five days from 15 June 2017, five satellites</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Press play to watch the satellites fill the map. Point at a dot to see which satellite read it, and when.</p>
+    <p>Each dot is one reading along an altimeter&#x27;s ground track.</p>
+    <p><b>Standard.</b> Raw points, no interpolation, with land drawn for orientation.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), along-track sea level</p>
+  </div>
+</div></section>
+
+<section id="global-map" class="wide" data-plot="global-map"><div class="inner">
+  <div class="head"><h3>What is happening worldwide?</h3><p>Global map, equal area</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">One day, against the normal for its date</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Drag the map sideways, or slide, to put another ocean in the middle. Move over it to read a place.</p>
+    <p>Red is warmer than normal for the date. The tongue in the Pacific is El Niño.</p>
+    <div><p><b>Standard.</b> Equal-area projection, so the poles do not look too big. The cells here are half a degree wide, the mean of four cells of the original.</p><p class="src">NOAA OISST v2.1, one day</p></div>
+  </div>
+</div></section>
+
+<section id="drifter-paths" data-plot="drifter-paths"><div class="inner">
+  <div class="head"><h3>Does the water really go where the map says?</h3><p>Drifter paths over height</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Height on 15 October 2017, buoys from 5 to 25 October</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Press play to let the buoys drift. Point at a path to read how fast that buoy went.</p>
+    <p>White lines are buoys, the dot is where each one ends. They should follow the contours.</p>
+    <p><b>Standard.</b> Outlined lines, so they show on dark and light. The height map follows the same rule as the one among <a href="#ssh-map">the plots to start from</a>.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map; NOAA Global Drifter Program</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="time" data-scripts="time" hidden>
+<div class="opening"><h1>Time and depth</h1><p>Values through time, and down through the ocean.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#data-periods">Data periods</a></li><li><a href="#anomaly-bars">Anomaly series</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#gappy-series">Series with gaps</a></li><li><a href="#hovmoller">Hovmöller diagram</a></li><li><a href="#depth-section">Depth section</a></li><li><a href="#ts-diagram">Temperature-salinity diagram</a></li></ul></div>
+</div>
+
+<section id="data-periods" data-plot="data-periods"><div class="inner">
+  <div class="head"><h3>Who measured when, and what is it used for?</h3><p>Data periods</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Five altimeters, December 2016 to January 2018</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across the bars to see which satellites measured on that day, and whether the day is scored.</p>
+    <p>Each bar is one satellite, a break is a gap. The black one, white on a dark page, is hidden from the maps and scores them.</p>
+    <p><b>Standard.</b> Put it first in any benchmark. Shade the part that is scored, and draw withheld data in black, or in white on a dark ground.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), five altimeters</p>
+  </div>
+</div></section>
+
+<section id="anomaly-bars" class="wide" data-plot="anomaly-bars"><div class="inner">
+  <div class="head"><h3>When was it above or below normal?</h3><p>Anomaly series</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">El Niño (red) and La Niña (blue), against 1991 to 2020</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Drag the threshold, or slide, to count how many months lie past it. Move along the series to read one month.</p>
+    <p>Dark colour is past the threshold, ±0.5 °C to begin with.</p>
+    <div><p><b>Standard.</b> The caption names the reference period, here 1991 to 2020. The colours turn dark at the threshold, ±0.5 °C in the standard.</p><p class="src">Niño 3.4 monthly index, NOAA PSL</p></div>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="climate" data-scripts="climate" hidden>
+<div class="opening"><h1>Climate and atmosphere</h1><p>What is normal, what varies together, and the air above.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#seasonal-range">Seasonal range</a></li><li><a href="#series-parts">Trend, season and rest</a></li><li><a href="#lagged-correlation">Lagged correlation</a></li><li><a href="#eof">EOF pattern and its series</a></li><li><a href="#regression-map">Regression map with significance</a></li><li><a href="#polar-map">Polar map</a></li><li><a href="#wind-rose">Wind or current rose</a></li><li><a href="#sounding">Skew-T sounding</a></li></ul></div>
+</div>
+
+<section id="seasonal-range" data-plot="seasonal-range"><div class="inner">
+  <div class="head"><h3>Is this year unusual?</h3><p>Seasonal range</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Reference period 1981 to 2010</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to lay any other year since 1950 over the range. Move across the months to read all three years.</p>
+    <p>The darker band is what eight years in ten did, the pale one is the full range. 2023 and 2024 lie above everything seen from 1981 to 2010.</p>
+    <p><b>Standard.</b> The reference period is named, and only one or two years get a colour.</p>
+    <p class="src">NOAA ERSST v5, 0 to 60°N, 76°W to 2°W</p>
+  </div>
+</div></section>
+
+<section id="series-parts" data-plot="series-parts"><div class="inner">
+  <div class="head"><h3>What is trend, what is season?</h3><p>Trend, season and rest</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Carbon dioxide in the air since 1960</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along any panel: the table adds the three parts up for that month. Choose the last ten years to see the season itself.</p>
+    <p>The top line is the sum of the three below it.</p>
+    <p><b>Standard.</b> Each part gets its own panel and the same time axis. Always show what is left over.</p>
+    <p class="src">NOAA GML, monthly CO₂ at Mauna Loa</p>
+  </div>
+</div></section>
+
+<section id="lagged-correlation" data-plot="lagged-correlation"><div class="inner">
+  <div class="head"><h3>Which one moves first, and by how long?</h3><p>Lagged correlation</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">El Niño warms the tropical North Atlantic months later</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide, or move over the upper panel, to shift the Atlantic against El Niño. Below, the two series line up best at the highest correlation.</p>
+    <p>A peak right of zero means El Niño leads. In the grey band, two unrelated series would do as well.</p>
+    <p><b>Standard.</b> The grey band allows for the memory of both series. State which side means what.</p>
+    <p class="src">NOAA ERSST v5, Niño 3.4 box and tropical North Atlantic, 1950 to 2025</p>
+  </div>
+</div></section>
+
+<section id="eof" data-plot="eof"><div class="inner">
+  <div class="head"><h3>What is the main way the field varies?</h3><p>EOF pattern and its series</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">First pattern: 42&nbsp;% of the variance</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the bars to pick a month, and choose “Its part in one month” to see the pattern as strong as it was then.</p>
+    <p>The map is the pattern, the bars say how strong it was each month. This one is El Niño.</p>
+    <p><b>Standard.</b> Cells weighted by area, the share of variance in the title, and the map in real units.</p>
+    <p class="src">NOAA ERSST v5, tropical Pacific, 1950 to 2025, trend removed</p>
+  </div>
+</div></section>
+
+<section id="regression-map" class="wide" data-plot="regression-map"><div class="inner">
+  <div class="head"><h3>What else changes when the index does?</h3><p>Regression map with significance</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">What an El Niño winter does to the sea, 1951 to 2025</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Slide the share of false alarms you accept, and see which dots stay. Drag the map to turn it.</p>
+    <p>Red warms and blue cools as the Niño 3.4 box warms by 1 °C. Dots mark cells that pass the test.</p>
+    <div><p><b>Standard.</b> One value per winter, and a test that allows for the thousands of cells (a false discovery rate of 10&nbsp;% in the standard). The projection keeps areas true.</p><p class="src">NOAA ERSST v5, December to February, 1951 to 2025</p></div>
+  </div>
+</div></section>
+
+<section id="polar-map" data-plot="polar-map"><div class="inner">
+  <div class="head"><h3>What happens at the pole?</h3><p>Polar map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Arctic sea ice, 16 September 2012</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the share that counts as ice. The orange line moves, and the area inside it is counted again.</p>
+    <p>The orange line is the ice edge, where 15&nbsp;% of the sea is covered. This was the record low of 2012.</p>
+    <p><b>Standard.</b> A polar projection in a round frame, never a stretched latitude-longitude map.</p>
+    <p class="src">NOAA OISST v2.1, 16 September 2012</p>
+  </div>
+</div></section>
+
+<section id="wind-rose" data-plot="wind-rose"><div class="inner">
+  <div class="head"><h3>Where does the wind blow from?</h3><p>Wind or current rose</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Midland airport, every hour of 2019</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a bar to read how often the wind comes from there, and at which speed. Choose a season to see the rose change.</p>
+    <p>The longest bar points south: the wind mostly comes FROM the south. For currents, say &#x27;towards&#x27; instead.</p>
+    <p><b>Standard.</b> The share of calm hours goes in the middle. Speed classes are printed next to it.</p>
+    <p class="src">Midland airport, Texas, hourly, 2019 (NOAA)</p>
+  </div>
+</div></section>
+
+<section id="sounding" data-plot="sounding"><div class="inner">
+  <div class="head"><h3>Will the air rise?</h3><p>Skew-T sounding</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Midland, Texas, 11 September 2019, 7 pm local time</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to warm or cool the air at the ground, and see whether it can still rise. Move up and down the plot to read one level.</p>
+    <p>Where the dashed line is right of the red one, lifted air is warmer than its surroundings and keeps rising (shaded).</p>
+    <p><b>Standard.</b> Every value is computed with MetPy, the standard tool. Pressure on a log axis, wind barbs in knots: half a line is 5, a full line 10, a flag 50.</p>
+    <p class="src">Midland radiosonde, 12 September 2019 00 UTC (NOAA IGRA)</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="ridges" data-scripts="ridges" hidden>
+<div class="opening"><h1>Ridge plots</h1><p>Many curves above each other, to see a whole spread move.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#ridge-decades">Ridges by decade</a></li><li><a href="#ridge-seasons">Ridges by season</a></li><li><a href="#ridge-months">Ridges by month, then and now</a></li><li><a href="#ridge-ocean">Ocean temperature by decade</a></li><li><a href="#ridge-errors">Errors by lead time</a></li><li><a href="#ridge-spectra">Stacked spectra</a></li><li><a href="#ridge-lines">Stacked sections</a></li></ul></div>
+</div>
+
+<section id="ridge-decades" data-plot="ridge-decades"><div class="inner">
+  <div class="head"><h3>How has the whole season shifted?</h3><p>Ridges by decade</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Summer days, June to August</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the threshold, or slide, to count the days above any temperature. Point at a decade to read its middle half.</p>
+    <p>Summer days above 36 °C went from 1&nbsp;% in the 1920s to 30&nbsp;% in the 2020s. The whole hump moved, not only its tail.</p>
+    <p><b>Standard.</b> Oldest at the top. One threshold line, and the share past it at the right. The 2020s stop at 2024.</p>
+    <p class="src">Madrid daily highs 1920-2024, Copernicus in-situ</p>
+  </div>
+</div></section>
+
+<section id="ridge-seasons" class="wide" data-plot="ridge-seasons"><div class="inner">
+  <div class="head"><h3>Which season changed most?</h3><p>Ridges by season</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Daily highs in Madrid by decade</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Point at a decade in any season to compare its middle day in all four.</p>
+    <p>Summer moved most: its median day is 2.8 °C hotter in 1995-2024 than in 1950-1979, against 1.2 °C in winter.</p>
+    <div><p><b>Standard.</b> The same order of decades in every panel. Each panel has its own temperature axis and its own reds.</p><p class="src">Madrid daily highs 1920-2024, Copernicus in-situ</p></div>
+  </div>
+</div></section>
+
+<section id="ridge-months" data-plot="ridge-months"><div class="inner">
+  <div class="head"><h3>Which months changed, and how?</h3><p>Ridges by month, then and now</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Filled: 1995 to 2024. Dashed: 1950 to 1979</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a month to read its middle day and its middle half, now and then.</p>
+    <p>June changed most, by 3.4 °C. The dashed outline is 1950-1979.</p>
+    <p><b>Standard.</b> Two periods of the same length. Print the change of the median at the right.</p>
+    <p class="src">Madrid daily highs 1920-2024, Copernicus in-situ</p>
+  </div>
+</div></section>
+
+<section id="ridge-ocean" data-plot="ridge-ocean"><div class="inner">
+  <div class="head"><h3>Is the whole ocean warming?</h3><p>Ocean temperature by decade</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Difference from the mean of 1951 to 1980</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the threshold, or slide, to ask how much of the ocean was warmer than that. Point at a decade to read it.</p>
+    <p>Until the 1970s, 3 to 4&nbsp;% of the ocean was more than 1 °C above normal. In the 2020s it is 31&nbsp;%.</p>
+    <p><b>Standard.</b> Name the reference years. Count each cell by its area. Red is warmer, blue is colder.</p>
+    <p class="src">NOAA ERSST v5, 60°S to 60°N, monthly on 2°</p>
+  </div>
+</div></section>
+
+<section id="ridge-errors" data-plot="ridge-errors"><div class="inner">
+  <div class="head"><h3>How do the errors spread with lead time?</h3><p>Errors by lead time</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Filled: the errors that happened. Dashed: the errors the forecast stated</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the orange line to count the errors smaller than any size. Point at a lead time to compare what happened with what was stated.</p>
+    <p>The errors spread fast for five days and then grow slowly. The dashed outline is what the forecast said, and it is close.</p>
+    <p><b>Standard.</b> Always with the stated errors, so that sharpness and honesty show together. RMSE at the right.</p>
+    <p class="src">Florida Current, daily forecasts since 2010</p>
+  </div>
+</div></section>
+
+<section id="ridge-spectra" data-plot="ridge-spectra"><div class="inner">
+  <div class="head"><h3>How does the spectrum change with latitude?</h3><p>Stacked spectra</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Currents that turn clockwise, by latitude</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a curve to read the period and how strong it is there, next to the time in which the Earth’s rotation alone turns the water.</p>
+    <p>One peak slides to longer periods towards the equator, along the inertial period (orange). The peak at one day stays where it is.</p>
+    <p><b>Standard.</b> Power times frequency on a log axis, so that equal areas are equal energy. Each row is scaled to its own peak, so compare places, not heights.</p>
+    <p class="src">Drifting buoys, 2019, clockwise part</p>
+  </div>
+</div></section>
+
+<section id="ridge-lines" data-plot="ridge-lines"><div class="inner">
+  <div class="head"><h3>How does the feature travel?</h3><p>Stacked sections</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Sea level along 34°N, one curve a week in 2017</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Press play to follow the red hump west, week by week. Point at a curve to read the height at one place.</p>
+    <p>One curve a week. The large red hump is an eddy that moves west from July to October.</p>
+    <p><b>Standard.</b> A height bar replaces the vertical axis. Red is above the mean of the year and blue below. For exact values use the <a href="#hovmoller">Hovmöller diagram</a>.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map along 34°N</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="spectra" data-scripts="spectra" hidden>
+<div class="opening"><h1>Spectra</h1><p>Which sizes and which rhythms hold the energy, and which are right.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#frequency-spectrum">Frequency spectrum</a></li><li><a href="#effective-resolution">Spectral score</a></li><li><a href="#space-time-spectrum">Space-time frequency spectrum</a></li><li><a href="#wavenumber-frequency">Space-time spectrum with direction (wavenumber-frequency)</a></li><li><a href="#wavelet">Wavelet frequency diagram</a></li><li><a href="#wavelet-coherence">Wavelet coherence</a></li><li><a href="#coherence">Coherence and gain</a></li><li><a href="#rotary-spectrum">Rotary spectrum</a></li><li><a href="#rotary-latitude">Rotary spectrum by latitude</a></li><li><a href="#signal-to-noise">Signal over noise</a></li><li><a href="#energy-flux">Spectral energy flux</a></li><li><a href="#variogram">Variogram</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#wavenumber-spectrum">Isotropic wavenumber spectrum</a></li><li><a href="#space-time-score">Space-time score</a></li></ul></div>
+</div>
+
+<section id="frequency-spectrum" data-plot="frequency-spectrum"><div class="inner">
+  <div class="head"><h3>Which periods hold the variance?</h3><p>Frequency spectrum</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Florida Current, runs without a gap</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along the curve to read the power of a period with its 95&nbsp;% range. Slide to tilt the dashed line and compare the slope.</p>
+    <p>Power drops steeply at periods shorter than about ten days. A real peak must stand out by more than the 95&nbsp;% bar.</p>
+    <p><b>Standard.</b> Log axes, the period on top, and one confidence bar. Windows with a gap are skipped.</p>
+    <p class="src">Florida Current cable transport, NOAA AOML</p>
+  </div>
+</div></section>
+
+<section id="effective-resolution" data-plot="effective-resolution"><div class="inner">
+  <div class="head"><h3>Down to what scale is the map right?</h3><p>Spectral score</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four maps against CryoSat-2</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to ask for a better score than one half: the dots show how much each map then loses. Move across to compare the scores at one wavelength.</p>
+    <p>Where the curve crosses one half is the effective resolution. Further right is better.</p>
+    <p><b>Standard.</b> Scored on a satellite that no map used (CryoSat-2).</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), four maps against CryoSat-2</p>
+  </div>
+</div></section>
+
+<section id="space-time-spectrum" data-plot="space-time-spectrum"><div class="inner">
+  <div class="head"><h3>How big and how slow is the motion?</h3><p>Space-time frequency spectrum</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Simulated ocean, 42 days</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the plot. The pale corner is everything larger and slower than the cursor, and the line above gives its share of the variance.</p>
+    <p>Large and slow is at the lower left, small and fast at the upper right. Each shade is a factor of ten.</p>
+    <p><b>Standard.</b> Wavelength and period, both on log axes and both reversed, as in the OceanBench paper.</p>
+    <p class="src">Ocean data challenge 2020a: NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="wavenumber-frequency" data-plot="wavenumber-frequency"><div class="inner">
+  <div class="head"><h3>Which way do the waves go?</h3><p>Space-time spectrum with direction (wavenumber-frequency)</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the amber dot, or slide, to lay the dashed line along the ridge and read its speed. Move elsewhere to read the speed of any wave.</p>
+    <p>More power on the left means westward motion. The dashed line starts at 4 km/day.</p>
+    <p><b>Standard.</b> West on the left, east on the right, always labelled.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), NeurOST map, 33 to 37°N</p>
+  </div>
+</div></section>
+
+<section id="wavelet" class="wide" data-plot="wavelet"><div class="inner">
+  <div class="head"><h3>Did the rhythm change over time?</h3><p>Wavelet frequency diagram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over the plot to read which rhythm was strong and when. The index above follows the same date.</p>
+    <p>Inside a black line, power is above 95&nbsp;% of red noise. Hatching marks where the ends of the record interfere.</p>
+    <div><p><b>Standard.</b> Always show both the red-noise line and the edge zone.</p><p class="src">Niño 3.4 monthly index, NOAA PSL</p></div>
+  </div>
+</div></section>
+
+<section id="wavelet-coherence" class="wide" data-plot="wavelet-coherence"><div class="inner">
+  <div class="head"><h3>When did two series move together?</h3><p>Wavelet coherence</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Two climate indices, as departures from their mean</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over the plot to read how close the two series were at one rhythm, and which of them came first.</p>
+    <p>Inside a black line, the link is stronger than chance. Arrows: right is in step, left is opposite, up is El Niño a quarter cycle ahead.</p>
+    <div><p><b>Standard.</b> The black line comes from 100 pairs of unrelated red noise. Hatching marks the edges.</p><p class="src">Niño 3.4 and Pacific Decadal Oscillation, monthly (NOAA PSL)</p></div>
+  </div>
+</div></section>
+
+<section id="coherence" data-plot="coherence"><div class="inner">
+  <div class="head"><h3>Is the pattern right, or only the size?</h3><p>Coherence and gain</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Two maps against CryoSat-2</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across either panel: both follow. Compare the pattern above with the height kept below.</p>
+    <p>Coherence asks if the map has the right pattern at that scale. Gain asks if it keeps the full height.</p>
+    <p><b>Standard.</b> Show both: a smooth map can have a fair pattern and still lose the amplitude.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), two maps against CryoSat-2</p>
+  </div>
+</div></section>
+
+<section id="rotary-spectrum" data-plot="rotary-spectrum"><div class="inner">
+  <div class="head"><h3>Which way does the current turn?</h3><p>Rotary spectrum</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Drifting buoys, 33 to 43°N</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to compare the two senses at one period. Slide the latitude to see where its inertial period falls.</p>
+    <p>The clockwise peak near one day is the inertial circle: water pushed by wind and turned by the Earth&#x27;s rotation.</p>
+    <p><b>Standard.</b> Both senses in one plot, with the inertial band shaded for the latitudes used.</p>
+    <p class="src">NOAA Global Drifter Program, 6-hourly, Gulf Stream 2017</p>
+  </div>
+</div></section>
+
+<section id="rotary-latitude" data-plot="rotary-latitude"><div class="inner">
+  <div class="head"><h3>Where do currents turn with the Earth&#x27;s spin?</h3><p>Rotary spectrum by latitude</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Buoys near the surface, 2019</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the map to choose a latitude. The cut below shows its peak on the dashed line, on one side only.</p>
+    <p>The bright ridge follows the dashed line, the inertial period: clockwise in the north, anticlockwise in the south. The thin upright line at one day is the daily tide.</p>
+    <p><b>Standard.</b> Clockwise left, anticlockwise right, slow motion in the middle. Always draw the inertial line.</p>
+    <p class="src">Drifting buoys of 2019, ocean data challenge 2023a</p>
+  </div>
+</div></section>
+
+<section id="signal-to-noise" data-plot="signal-to-noise"><div class="inner">
+  <div class="head"><h3>Down to what size is it signal, not noise?</h3><p>Signal over noise</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Simulated passes of the SWOT satellite</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to ask for a signal several times stronger than the noise. The dots move to the smallest size that each filter can then show.</p>
+    <p>A line above 1 is ocean, below 1 it is noise. Each dot is the smallest size that can still be seen.</p>
+    <p><b>Standard.</b> Spectra above, their ratio below, same colours. Near 1 a flat line makes the size uncertain: the challenge&#x27;s own table gives the neural network 11 km, not 13.</p>
+    <p class="src">Ocean data challenge 2022a: filters scored on simulated SWOT passes</p>
+  </div>
+</div></section>
+
+<section id="energy-flux" data-plot="energy-flux"><div class="inner">
+  <div class="head"><h3>Does energy go to larger or smaller eddies?</h3><p>Spectral energy flux</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four maps of the Gulf Stream, 2017</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to compare the four maps at one wavelength. Hide a map by its switch to see the others better.</p>
+    <p>Below zero, energy moves to larger scales. Compare the shapes: mapping smooths the small scales, so the flux there is not the ocean&#x27;s.</p>
+    <p><b>Standard.</b> A zero line, and both directions written on the plot.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), currents of four maps</p>
+  </div>
+</div></section>
+
+<section id="variogram" data-plot="variogram"><div class="inner">
+  <div class="head"><h3>How far does one reading speak for its neighbours?</h3><p>Variogram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Sentinel-3A along its tracks</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to try another lengthscale. The best fit stays as a dashed red line, and the line above says how far each curve misses the dots.</p>
+    <p>It rises until readings no longer resemble each other. That distance sets the lengthscale of a Gaussian process.</p>
+    <p><b>Standard.</b> Dots from the data, a line from the model, and its noise, size and lengthscale written out. Fitted below 200 km.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), Sentinel-3A sea level</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="predictions" data-scripts="predictions" hidden>
+<div class="opening"><h1>Predictions</h1><p>An estimate, and how sure it is.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#filled-gap">Filled gap</a></li><li><a href="#posterior-pair">Posterior of two settings</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#forecast-band">Forecast with bands</a></li><li><a href="#fitted-curve">Fitted curve with its band</a></li><li><a href="#mean-and-spread">Prediction and its spread</a></li></ul></div>
+</div>
+
+<section id="filled-gap" data-plot="filled-gap"><div class="inner">
+  <div class="head"><h3>What happened while nobody was measuring?</h3><p>Filled gap</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Dots are readings, the line is the estimate</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move through the gap to read the estimate and its bands day by day. Slide to change how much the wide band holds.</p>
+    <p>The band is narrow near readings and opens in the gap. The estimate falls back to the usual season.</p>
+    <p><b>Standard.</b> Never a bare line through a gap: always with its band, and with the readings on top.</p>
+    <p class="src">Florida Current cable transport, saved Gaussian process fit</p>
+  </div>
+</div></section>
+
+<section id="posterior-pair" data-plot="posterior-pair"><div class="inner">
+  <div class="head"><h3>Which settings fit the data?</h3><p>Posterior of two settings</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Each dot is one pair that fits the data</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move the cross to count the pairs beyond it. Slide to draw the outline that holds another share.</p>
+    <p>Inside the thick line lies half of the draws, inside the thin one 90&nbsp;%. The slant means the two settings trade off.</p>
+    <p><b>Standard.</b> Draws, 50&nbsp;% and 90&nbsp;% outlines, each setting alone on the side, and the single best fit as a star.</p>
+    <p class="src">Mean daytime highs at 149 Spanish stations, saved NUTS draws</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="scores" data-scripts="scores" hidden>
+<div class="opening"><h1>Scores</h1><p>How good a map or a forecast is, where, and when.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#taylor-diagram">Taylor diagram</a></li><li><a href="#score-through-time">Score through time</a></li><li><a href="#resolution-map">Resolution map</a></li><li><a href="#gain-map">Gain map with a test</a></li><li><a href="#scores-by-region">Scores by region</a></li><li><a href="#drift-error">Error by forecast day</a></li><li><a href="#across-swath">Error across the swath</a></li><li><a href="#value-distribution">Distribution of values, log axis</a></li><li><a href="#rank-histogram">Rank histogram (PIT)</a></li><li><a href="#return-levels">Return level plot</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#error-maps">Error map</a></li><li><a href="#density-scatter">Density scatter</a></li><li><a href="#error-by-depth">Error by depth</a></li><li><a href="#exceedance">Exceedance curve</a></li><li><a href="#roc">ROC and precision-recall</a></li></ul></div>
+</div>
+
+<section id="taylor-diagram" data-plot="taylor-diagram"><div class="inner">
+  <div class="head"><h3>Which method is closest overall?</h3><p>Taylor diagram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a dot, or at any place, to read its correlation, spread and error. Choose “Close up” to separate the four maps.</p>
+    <p>The closer to the black dot, the better. Dashed rings are the error.</p>
+    <p><b>Standard.</b> Use anomalies: with the mean included, every map looks perfect.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), four maps against CryoSat-2</p>
+  </div>
+</div></section>
+
+<section id="score-through-time" data-plot="score-through-time"><div class="inner">
+  <div class="head"><h3>When does it fail?</h3><p>Score through time</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Gulf Stream, against CryoSat-2</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move through the year to compare the four maps in the same two weeks. The table names the weeks in which each map was worst.</p>
+    <p>All four maps get worse and better together, so some weeks are simply harder.</p>
+    <p><b>Standard.</b> The axis starts at zero. A method keeps its colour in every figure.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017), four maps against CryoSat-2</p>
+  </div>
+</div></section>
+
+<section id="resolution-map" class="wide" data-plot="resolution-map"><div class="inner">
+  <div class="head"><h3>Down to what size is the map right, and where?</h3><p>Resolution map</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Drag to turn the globe</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Slide the size of the feature you care about. Only the places where the map gets it right keep their colour.</p>
+    <p>Pale places resolve eddies of about 100 km. Near the equator only features larger than 500 km are right.</p>
+    <div><p><b>Standard.</b> One number for each 5° cell, from the spectra of the track pieces in it and its neighbours. No value where there are too few pieces.</p><p class="src">Ocean data challenge 2023a: DUACS against SARAL/AltiKa, 2019</p></div>
+  </div>
+</div></section>
+
+<section id="gain-map" class="wide" data-plot="gain-map"><div class="inner">
+  <div class="head"><h3>Where is the new method better?</h3><p>Gain map with a test</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Drag to turn the globe</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Slide to a stricter or a looser test and watch which gains survive it. Point at a cell to read its change.</p>
+    <p>Blue is a smaller error, red a larger one. A dot means that the difference could be chance.</p>
+    <div><p><b>Standard.</b> Change in percent, centred on zero, and a paired test over blocks of ten days in each cell.</p><p class="src">Ocean data challenge 2023a: MIOST against DUACS, 2019</p></div>
+  </div>
+</div></section>
+
+<section id="scores-by-region" data-plot="scores-by-region"><div class="inner">
+  <div class="head"><h3>In which kind of ocean is it better?</h3><p>Scores by region</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Drag to turn the globe</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a region on the map or at a row below. The other regions fade, and the table gives both errors with their intervals.</p>
+    <p>The space between two dots is the gain. MIOST wins in the energetic currents and loses a little at the equator.</p>
+    <p><b>Standard.</b> The map shows what each region is. The pale bars are 95&nbsp;% intervals from blocks of ten days.</p>
+    <p class="src">Ocean data challenge 2023a, its regions, 2019</p>
+  </div>
+</div></section>
+
+<section id="drift-error" data-plot="drift-error"><div class="inner">
+  <div class="head"><h3>How far off is a drift forecast?</h3><p>Error by forecast day</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along the days to compare the maps. Choose “Against staying put” to see what share of the error is left.</p>
+    <p>After five days the best map is about 80 km from the real buoy. Staying put is off by 130 km.</p>
+    <p><b>Standard.</b> Always draw the forecast that does nothing, and judge every method on the same buoys.</p>
+    <p class="src">Ocean data challenge 2021a (Gulf Stream, 2017) against drifting buoys, NOAA GDP</p>
+  </div>
+</div></section>
+
+<section id="across-swath" data-plot="across-swath"><div class="inner">
+  <div class="head"><h3>Where across the instrument is the error?</h3><p>Error across the swath</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across the swath to compare the filters at one distance, in both panels.</p>
+    <p>The error grows towards both edges. Every filter lowers it, and the neural network lowers it most.</p>
+    <p><b>Standard.</b> A log axis, because a good filter takes the error down by a factor of ten.</p>
+    <p class="src">Ocean data challenge 2022a: filters scored on simulated SWOT passes</p>
+  </div>
+</div></section>
+
+<section id="value-distribution" data-plot="value-distribution"><div class="inner">
+  <div class="head"><h3>Are the extremes right?</h3><p>Distribution of values, log axis</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the orange lines, or move over a panel, to set the limit. The table gives the share of values beyond it.</p>
+    <p>The filter leaves the heights alone and makes the vorticity three times narrower. The dashed normal law has fewer extremes than the ocean.</p>
+    <p><b>Standard.</b> A log axis, so that the rare values show. Compare a derivative too, because the height hides the noise.</p>
+    <p class="src">21 SWOT passes, April to May 2023; ocean data challenge 2024b</p>
+  </div>
+</div></section>
+
+<section id="rank-histogram" data-plot="rank-histogram"><div class="inner">
+  <div class="head"><h3>Are the error bars honest?</h3><p>Rank histogram (PIT)</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Hidden readings of Jason-2</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide to make every error bar narrower or wider and watch the shape change. Point at a bar to read it.</p>
+    <p>Flat is honest. A hump in the middle, as here, means the bands are a little too wide for most readings.</p>
+    <p><b>Standard.</b> Count over expected, with the range of chance. Readings close together are alike, so the true range is wider than drawn.</p>
+    <p class="src">Jason-2 sea level, readings hidden by whole passes</p>
+  </div>
+</div></section>
+
+<section id="return-levels" data-plot="return-levels"><div class="inner">
+  <div class="head"><h3>How rare is this extreme?</h3><p>Return level plot</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Dots are the hottest days of single years</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along the curve, or choose a period, to read its level and interval. Point at a dot to see its year.</p>
+    <p>Read up from 100 years to get the level expected once a century.</p>
+    <p><b>Standard.</b> Always with an interval. One fixed fit ignores the warming trend.</p>
+    <p class="src">Madrid Retiro station, GHCN-Daily</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="extremes" data-scripts="extremes" hidden>
+<div class="opening"><h1>Extremes</h1><p>Which readings count, does the law fit, how rare is an event, does that change, and where.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#block-maxima">Yearly maxima</a></li><li><a href="#peaks-over-threshold">Peaks over a threshold</a></li><li><a href="#threshold-choice">Threshold choice</a></li><li><a href="#fit-check">Fit check</a></li><li><a href="#tail-types">Three kinds of tail</a></li><li><a href="#shape-of-tail">Shape of the tail</a></li><li><a href="#warming-maxima">Maxima against warming</a></li><li><a href="#two-climates">Return levels in two climates</a></li><li><a href="#moving-level">Moving return level</a></li><li><a href="#changed-period">Then and now</a></li><li><a href="#events-since">Events against a steady rate</a></li><li><a href="#station-levels">Return levels at stations</a></li><li><a href="#sorted-stations">Sorted stations</a></li></ul></div>
+</div>
+
+<section id="block-maxima" class="wide" data-plot="block-maxima"><div class="inner">
+  <div class="head"><h3>Which readings count as extremes?</h3><p>Yearly maxima</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Madrid, daily highs since 1985</p><ul class="legend"><li><i class="dot raw"></i>Each day</li><li><i class="dot"></i>Hottest of the year</li></ul><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move across the years. The line above names the hottest day of each and counts the days that are missing.</p>
+    <p>Every day is a faint dot, and the hottest of each year a large one. Only the large ones go into the fit.</p>
+    <div><p><b>Standard.</b> Show all the readings behind the maxima, so that a missing summer is seen.</p><p class="src">Madrid daily highs since 1985, Copernicus in-situ</p></div>
+  </div>
+</div></section>
+
+<section id="peaks-over-threshold" data-plot="peaks-over-threshold"><div class="inner">
+  <div class="head"><h3>Is this one event or five?</h3><p>Peaks over a threshold</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid, summer of 2022</p><ul class="legend"><li><i class="dot"></i>Counts as one event</li><li><i class="dot open"></i>Same spell</li><li><i class="red"></i>Threshold</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Drag the orange grip to move the threshold. Slide how long a pause ends a spell, and watch the events merge or split.</p>
+    <p>In the summer of 2022, 36 °C was passed on many days but in few separate spells. Each spell counts once, at its peak.</p>
+    <p><b>Standard.</b> State the threshold and the gap that ends a spell (here 3 days). Counting every day makes the fit too sure.</p>
+    <p class="src">Madrid, summer 2022, Copernicus in-situ</p>
+  </div>
+</div></section>
+
+<section id="threshold-choice" data-plot="threshold-choice"><div class="inner">
+  <div class="head"><h3>Where does the tail begin?</h3><p>Threshold choice</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Hot spells in Madrid, 1920 to 2024</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to try a threshold. The line above says how many events it leaves and what the fit then gives.</p>
+    <p>Look for a threshold after which the top curve is straight and the bottom one is flat. From 36 °C to 37 °C both hold, and enough events are left.</p>
+    <p><b>Standard.</b> Always show this before a peaks-over-threshold result. Bands of 90&nbsp;%.</p>
+    <p class="src">Madrid daily highs 1920-2024, Copernicus in-situ</p>
+  </div>
+</div></section>
+
+<section id="fit-check" data-plot="fit-check"><div class="inner">
+  <div class="head"><h3>Does the law fit the maxima?</h3><p>Fit check</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Hottest day of each year in Zaragoza</p><ul class="legend"><li><i class="gap"></i>Each year, and the range of chance</li><li><i class="blue"></i>Fitted law</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a year in the second panel to see where it stands in the histogram, and how far chance could have moved it.</p>
+    <p>In the second panel, points inside the grey range are as far from the line as chance alone puts them.</p>
+    <p><b>Standard.</b> The histogram hides the tail, so the quantile plot always goes with it, with its range of chance.</p>
+    <p class="src">Zaragoza, hottest day of each year, AEMET</p>
+  </div>
+</div></section>
+
+<section id="tail-types" data-plot="tail-types"><div class="inner">
+  <div class="head"><h3>How much does the kind of tail matter?</h3><p>Three kinds of tail</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Valencia, 88 years of rain</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move to the right, past the end of the record, and watch the three laws part.</p>
+    <p>Inside the record the three laws nearly agree. Read off at 1 000 years, they differ by a factor of more than two.</p>
+    <p><b>Standard.</b> Shade the part beyond the record. Reading a level there is a choice of tail, not a measurement.</p>
+    <p class="src">Valencia, wettest day of each year, AEMET</p>
+  </div>
+</div></section>
+
+<section id="shape-of-tail" data-plot="shape-of-tail"><div class="inner">
+  <div class="head"><h3>Is there an upper limit?</h3><p>Shape of the tail</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Each fit again on 400 records drawn by chance</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to read the share of fits on either side of any shape.</p>
+    <p>Left of zero the law has a highest possible value. Heat in Zaragoza has one, and rain in Valencia very likely does not.</p>
+    <p><b>Standard.</b> Give the share on each side of zero, not only the best value.</p>
+    <p class="src">Zaragoza heat and Valencia rain, AEMET</p>
+  </div>
+</div></section>
+
+<section id="warming-maxima" data-plot="warming-maxima"><div class="inner">
+  <div class="head"><h3>Do the extremes follow the warming?</h3><p>Maxima against warming</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid, 1920 to 2024</p><ul class="legend"><li><i class="dot"></i>Each year</li><li><i class="blue"></i>Middle</li><li><i class="blue wash"></i>50&nbsp;% and 90&nbsp;% of years</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move along the line to read the law at one global temperature. Point at a dot to see its year.</p>
+    <p>Each degree of global warming adds about 3 °C to the hottest day of the year in Madrid (90&nbsp;% interval 2.4 to 3.7).</p>
+    <p><b>Standard.</b> Put the driver on the axis, not the year, and show bands for the single years.</p>
+    <p class="src">Madrid, AEMET; global temperature, NOAAGlobalTemp</p>
+  </div>
+</div></section>
+
+<section id="two-climates" data-plot="two-climates"><div class="inner">
+  <div class="head"><h3>How rare is it now, and how rare was it?</h3><p>Return levels in two climates</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the year of the red line to watch the climate move. Point at a dot to see its year and its rarity.</p>
+    <p>The level passed once a century was 38.5 °C in the climate of 1920 and is 42.6 °C in that of 2024. Each point stands at its rarity in its own year.</p>
+    <p><b>Standard.</b> Name the year of each curve. Colour the points by year.</p>
+    <p class="src">Madrid, AEMET; global temperature, NOAAGlobalTemp</p>
+  </div>
+</div></section>
+
+<section id="moving-level" data-plot="moving-level"><div class="inner">
+  <div class="head"><h3>Is the design level out of date?</h3><p>Moving return level</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid, 1920 to 2024</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move through the years to read how wrong the fixed level is. Choose a rarer or a more common event.</p>
+    <p>The 100-year level that ignores warming (orange) was too high for 1920 and is too low since about 2000.</p>
+    <p><b>Standard.</b> Draw the fixed level as well. The gap between the two is the message.</p>
+    <p class="src">Madrid, AEMET; global temperature, NOAAGlobalTemp</p>
+  </div>
+</div></section>
+
+<section id="changed-period" data-plot="changed-period"><div class="inner">
+  <div class="head"><h3>How much more often does it happen?</h3><p>Then and now</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid, 400 redrawn fits</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the temperature to see how the odds changed for milder and for hotter years. Point at a bar to read it.</p>
+    <p>A year that reaches 39 °C came about once in 560 years in the climate of 1920, with a wide doubt, and comes in most years now.</p>
+    <p><b>Standard.</b> Log axis. Show all the fits, and pile the ones that say (almost) never at the right edge.</p>
+    <p class="src">Madrid, AEMET; global temperature, NOAAGlobalTemp</p>
+  </div>
+</div></section>
+
+<section id="events-since" data-plot="events-since"><div class="inner">
+  <div class="head"><h3>Do the events come at a steady rate?</h3><p>Events against a steady rate</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Madrid, 1920 to 2024</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move through the years to compare the count with a steady rate. Choose another threshold to see whether the change stays.</p>
+    <p>The line falls while spells are rarer than average and climbs while they are more frequent. It leaves the grey range, so the rate changed, around 1985.</p>
+    <p><b>Standard.</b> Subtract the steady rate, or the change hides in a rising line. Show the range of chance.</p>
+    <p class="src">Madrid hot spells 1920-2024, Copernicus in-situ</p>
+  </div>
+</div></section>
+
+<section id="station-levels" class="wide" data-plot="station-levels"><div class="inner">
+  <div class="head"><h3>Where are the extremes worst, and where are we sure?</h3><p>Return levels at stations</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Point at a station to see it on both maps. Choose how rare the day is: the rarer, the less certain.</p>
+    <p>The Mediterranean coast gets the heaviest days, and there the level is also the least certain.</p>
+    <div><p><b>Standard.</b> Always the pair: the level, and the width of its interval. Keep stations as points.</p><p class="src">101 stations with 40 years of rain or more, AEMET</p></div>
+  </div>
+</div></section>
+
+<section id="sorted-stations" data-plot="sorted-stations"><div class="inner">
+  <div class="head"><h3>Do the stations really differ, or is it noise?</h3><p>Sorted stations</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Wettest day of the year at 101 stations</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a station in either panel. The other panel shows where the same station stands.</p>
+    <p>The location runs far outside the grey band, so stations differ. The shape stays mostly inside it, so its differences are mostly noise and stations can share it.</p>
+    <p><b>Standard.</b> Sort by value, show each interval, and show how far noise alone would spread them.</p>
+    <p class="src">101 stations with 40 years of rain or more, AEMET</p>
+  </div>
+</div></section>
+</div>
+
+<div class="view" id="uncertainty" data-scripts="uncertainty" hidden>
+<div class="opening"><h1>Uncertainty</h1><p>A band is honest when a 90&nbsp;% band holds the truth nine times in ten: on average, and in each place.</p></div>
+<div class="index two">
+  <div><h2>On this page</h2><ul><li><a href="#recalibration">Calibration before and after</a></li><li><a href="#spread-error">Spread against error (binned)</a></li><li><a href="#sharpness">Sharpness</a></li><li><a href="#ordered-intervals">Ordered intervals</a></li><li><a href="#worst-block">Calibration by block</a></li><li><a href="#error-of-averages">Error of averages</a></li><li><a href="#reliability">Reliability diagram without bins</a></li><li><a href="#murphy-diagram">Murphy diagram</a></li><li><a href="#score-plane">Miscalibration against discrimination</a></li><li><a href="#tail-calibration">Tail calibration</a></li><li><a href="#possible-futures">Possible futures</a></li><li><a href="#spread-error-maps">Stated error, true error, ratio</a></li><li><a href="#possible-maps">Possible maps</a></li><li><a href="#map-with-doubt">Map with doubt in its colours</a></li><li><a href="#front-with-doubt">Contour with doubt</a></li><li><a href="#spread-by-scale">Spectrum of stated and true error</a></li><li><a href="#skill-map">Skill map (CRPS)</a></li><li><a href="#coverage-section">Coverage over longitude and time</a></li><li><a href="#doubt-sections">Error, stated error and their ratio</a></li><li><a href="#error-by-distance">Error by distance to the nearest reading</a></li></ul></div>
+  <div><h2>Among the plots to start from</h2><ul><li><a href="#calibration-curve">Calibration curve, as a difference</a></li><li><a href="#scores-by-lead">Honesty and score by lead time</a></li><li><a href="#coverage-series">Coverage along a series</a></li><li><a href="#coverage-map">Coverage map</a></li></ul></div>
+</div>
+
+<div class="pick"><h2>Which plot answers which question</h2><table><caption>Choose the row of your question and the column of your data. The plots of the last row work for any shape of data.</caption><thead><tr><th scope="col">1D series</th><th scope="col">2D map</th><th scope="col">Space and time</th></tr></thead><tbody><tr><th colspan="3" scope="colgroup">Does the truth stay inside the bands?</th></tr><tr><td><a href="#coverage-series">Coverage along a series</a></td><td><a href="#coverage-map">Coverage map</a></td><td><a href="#coverage-section">Coverage over longitude and time</a></td></tr><tr><th colspan="3" scope="colgroup">Is the error as large as stated?</th></tr><tr><td><a href="#scores-by-lead">Honesty and score by lead time</a></td><td><a href="#spread-error-maps">Stated error, true error, ratio</a><a href="#spread-by-scale">Spectrum of stated and true error</a></td><td><a href="#doubt-sections">Error, stated error and their ratio</a><a href="#error-by-distance">Error by distance to the nearest reading</a></td></tr><tr><th colspan="3" scope="colgroup">What else could the truth be?</th></tr><tr><td><a href="#possible-futures">Possible futures</a></td><td><a href="#possible-maps">Possible maps</a></td><td><a href="#possible-maps">Possible maps</a></td></tr><tr><th colspan="3" scope="colgroup">How do I show value and doubt together?</th></tr><tr><td><a href="#forecast-band">Forecast with bands</a><a href="#filled-gap">Filled gap</a></td><td><a href="#mean-and-spread">Prediction and its spread</a><a href="#map-with-doubt">Map with doubt in its colours</a><a href="#front-with-doubt">Contour with doubt</a></td><td><a href="#doubt-sections">Error, stated error and their ratio</a></td></tr><tr><th colspan="3" scope="colgroup">Is it better than a rival?</th></tr><tr><td><a href="#scores-by-lead">Honesty and score by lead time</a></td><td><a href="#skill-map">Skill map (CRPS)</a></td><td><a href="#score-through-time">Score through time</a></td></tr><tr><th colspan="3" scope="colgroup">Is it honest only on average?</th></tr><tr><td><a href="#coverage-series">Coverage along a series</a></td><td><a href="#coverage-map">Coverage map</a></td><td><a href="#worst-block">Calibration by block</a><a href="#error-of-averages">Error of averages</a></td></tr><tr><th colspan="3" scope="colgroup">Any shape, once the points are pooled</th></tr><tr><td><a href="#calibration-curve">Calibration curve, as a difference</a><a href="#recalibration">Calibration before and after</a><a href="#rank-histogram">Rank histogram (PIT)</a></td><td><a href="#spread-error">Spread against error (binned)</a><a href="#sharpness">Sharpness</a><a href="#ordered-intervals">Ordered intervals</a><a href="#tail-calibration">Tail calibration</a></td><td><a href="#reliability">Reliability diagram without bins</a><a href="#murphy-diagram">Murphy diagram</a><a href="#score-plane">Miscalibration against discrimination</a></td></tr></tbody></table></div>
+
+<section id="recalibration" data-plot="recalibration"><div class="inner">
+  <div class="head"><h3>Can one number repair the bands?</h3><p>Calibration before and after</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Factor from the first 3 weeks, tested on the next 3</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the correction from nothing to more than all of it. Move across to read one interval.</p>
+    <p>One factor on the spread removes more than half of the gap. The rest is shape: the errors have more small values and more extremes than a normal law.</p>
+    <p><b>Standard.</b> Learn the factor on one period and test it on another, never on the same days.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="spread-error" data-plot="spread-error"><div class="inner">
+  <div class="head"><h3>Is the error larger where the method says so?</h3><p>Spread against error (binned)</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Each dot is a twelfth of the places and days</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a dot to compare the two errors. Choose “Up to 26 cm” to see where the lines cross.</p>
+    <p>On the line, stated and true error agree. The line of four altimeters crosses it: they are overconfident where they feel sure, and too cautious where they do not.</p>
+    <p><b>Standard.</b> The same number of places in each dot, equal axes, and root mean squares on both sides (not means).</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="sharpness" data-plot="sharpness"><div class="inner">
+  <div class="head"><h3>Which honest method says the most?</h3><p>Sharpness</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the share that the interval should hold, and watch the widths and the truth inside change together.</p>
+    <p>Narrow is better, but only when the truth still stays inside. One altimeter is right 99&nbsp;% of the time with bands of 1.6 m, which says little.</p>
+    <p><b>Standard.</b> Always write the share inside next to the width.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="ordered-intervals" data-plot="ordered-intervals"><div class="inner">
+  <div class="head"><h3>What do the intervals look like, one by one?</h3><p>Ordered intervals</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters, one place in 36 on 12 November 2012</p><ul class="legend"><li><i class="dot"></i>Truth</li><li><i class="cautious wash"></i>Interval that holds the truth</li><li><i class="red wash"></i>Interval that misses</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the share to widen or narrow all the bars and count the misses. Point at a bar to read its place.</p>
+    <p>Each bar is one place, sorted by the true height. Red bars miss.</p>
+    <p><b>Standard.</b> Take places far enough apart, so that they are nearly independent tests. About one in ten should be red.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="worst-block" data-plot="worst-block"><div class="inner">
+  <div class="head"><h3>Is it honest everywhere, or only on average?</h3><p>Calibration by block</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters, cut into 1, 8, 27 and 125 blocks</p><ul class="legend"><li><i class="dot cautious"></i>Most cautious block</li><li><i class="dot red"></i>Most overconfident block</li><li><i class="gap"></i>Range of chance</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the share stated. Point at a block size to compare its worst block with what chance gives.</p>
+    <p>The whole field looks perfect at 90&nbsp;%. Cut into blocks of 2° and 8 days, the worst one holds only 51&nbsp;%.</p>
+    <p><b>Standard.</b> The worst of many blocks is always bad, so compare it with the range that chance alone gives.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="error-of-averages" data-plot="error-of-averages"><div class="inner">
+  <div class="head"><h3>Is the average of a box as sure as it claims?</h3><p>Error of averages</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to choose the size of the box, and read how wrong each claim is.</p>
+    <p>The red line treats pixels as independent. For a box of 500 km it claims an error four times too small.</p>
+    <p><b>Standard.</b> For a mean, a total or a transport, use the full covariance or draws, never the error map alone.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="reliability" data-plot="reliability"><div class="inner">
+  <div class="head"><h3>Can I trust the stated chance of an event?</h3><p>Reliability diagram without bins</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">14,861 hidden US stations</p><ul class="legend"><li><i class="blue"></i>Forecast</li><li><i class="gap"></i>An honest forecast, 90&nbsp;%</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to read what a forecast chance was worth. Switch to the simple forecast from the neighbours to compare.</p>
+    <p>On the line, a 70&nbsp;% chance comes true 70&nbsp;% of the time. Here chances of about 60&nbsp;% are too low. The numbers split the Brier score: miscalibration minus discrimination plus uncertainty.</p>
+    <p><b>Standard.</b> No bins to choose (isotonic regression). The grey range treats stations as independent, so the true one is wider. Bars below show how often each chance was given.</p>
+    <p class="src">GHCN-Daily, 23 May 2017, saved Gaussian process predictions</p>
+  </div>
+</div></section>
+
+<section id="murphy-diagram" data-plot="murphy-diagram"><div class="inner">
+  <div class="head"><h3>Better for which user?</h3><p>Murphy diagram</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Did it rain?</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to choose a user, and read who loses less with which forecast.</p>
+    <p>Left are users who act on a small chance, right those who need to be nearly sure. A method that is lower everywhere is better for all of them. The Gaussian process (GP) and the neighbours are nearly equal except at the right end.</p>
+    <p><b>Standard.</b> The area under a line is its Brier score. When two lines cross, the winner depends on the user.</p>
+    <p class="src">GHCN-Daily rain, 23 May 2017, saved predictions</p>
+  </div>
+</div></section>
+
+<section id="score-plane" data-plot="score-plane"><div class="inner">
+  <div class="head"><h3>Why does one method score better?</h3><p>Miscalibration against discrimination</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Did it rain? Along each slanted line, the Brier score is the same</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a dot to draw the line of its score. The rings mark the same test fold for the other forecasts.</p>
+    <p>Down is more honest, right tells wet from dry better. The Gaussian process (GP) wins on honesty, the neighbours by a hair on telling cases apart.</p>
+    <p><b>Standard.</b> Small dots are the five test folds: their scatter is larger than the gap between the methods. Along a grey line the score is the same.</p>
+    <p class="src">GHCN-Daily rain, 23 May 2017, saved predictions</p>
+  </div>
+</div></section>
+
+<section id="tail-calibration" data-plot="tail-calibration"><div class="inner">
+  <div class="head"><h3>Are the extremes honest too?</h3><p>Tail calibration</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Hottest sea surface of the year</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move from just above the limit to far out in the tail, and compare the count with the straight line.</p>
+    <p>The right end counts the extremes: 1 is as many as stated. The slope says if they are as far out as stated. The extreme value law states too many days above 30.5 °C.</p>
+    <p><b>Standard.</b> A forecast can be honest overall and wrong in its tail. The same hot summer covers many cells, so 179 cases are far fewer independent ones.</p>
+    <p class="src">Hottest sea surface of the year, 448 cells, 2005 to 2024, saved Gaussian process predictions</p>
+  </div>
+</div></section>
+
+<section id="possible-futures" data-plot="possible-futures"><div class="inner">
+  <div class="head"><h3>Series: what could happen next?</h3><p>Possible futures</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Florida Current, from 20 October 2012</p><ul class="legend"><li><i></i>Known</li><li><i class="blue wash"></i>90&nbsp;% band</li><li><i class="blue thin"></i>Possible futures</li><li><i class="dot open ink"></i>What came next</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Point at a thin line to follow that future alone. Slide to draw more of them: does one fall as low as the hurricane brought it?</p>
+    <p>Each thin line is a whole month that the model finds possible. None of the first twelve falls as low as the hurricane brought it.</p>
+    <p><b>Standard.</b> A band hides how fast a series moves. Draw whole futures when timing, a total or a maximum matters.</p>
+    <p class="src">Florida Current, NOAA AOML; forecast from 20 October 2012</p>
+  </div>
+</div></section>
+
+<section id="spread-error-maps" class="wide" data-plot="spread-error-maps"><div class="inner">
+  <div class="head"><h3>Map: does it know where it is wrong?</h3><p>Stated error, true error, ratio</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Four altimeters, 42 days</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over any map. All three read the same place.</p>
+    <p>The stated error follows the satellite tracks. The true one follows the Gulf Stream. So the ratio is red in the current, where the map is overconfident, and blue around it, where it is too cautious.</p>
+    <div><p><b>Standard.</b> The first two share a scale. The ratio is on a doubling scale, with 1 in white.</p><p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p></div>
+  </div>
+</div></section>
+
+<section id="possible-maps" class="wide" data-plot="possible-maps"><div class="inner">
+  <div class="head"><h3>Map: what else could it look like?</h3><p>Possible maps</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Four altimeters, 12 November 2012</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Press play to see all 40 possible maps, four at a time. Move over one to compare the same place in all.</p>
+    <p>All four agree with the readings. What they share is known, what differs is not. The true ocean is smoother than any of them in the calm south.</p>
+    <div><p><b>Standard.</b> Draw possible maps when the shape matters: eddies, fronts, currents. The best estimate alone is too smooth between the tracks.</p><p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p></div>
+  </div>
+</div></section>
+
+<section id="map-with-doubt" data-plot="map-with-doubt"><div class="inner">
+  <div class="head"><h3>Map: can one picture show value and doubt?</h3><p>Map with doubt in its colours</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">12 November 2012</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the map to find its colour in the fan. Choose better satellites, and the colours come back.</p>
+    <p>Where the map is sure it has eight colours. With doubt they merge to four, two and one, and fade to grey.</p>
+    <p><b>Standard.</b> For a reader who will look at only one map. The key is a fan, and the steps of doubt are round numbers.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="front-with-doubt" data-plot="front-with-doubt"><div class="inner">
+  <div class="head"><h3>Map: where could the front be?</h3><p>Contour with doubt</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters, 12 November 2012</p><ul class="legend"><li><i></i>True line</li><li><i class="blue"></i>Best estimate</li><li><i class="mid"></i>50&nbsp;% of its places</li><li><i class="pale"></i>90&nbsp;%</li></ul><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Slide the height to move the line. Point anywhere to read the chance that the sea is higher there.</p>
+    <p>The true line should lie in the pale band nine times in ten. In the north it is narrow, in the flat south the line could be almost anywhere.</p>
+    <p><b>Standard.</b> For fronts, eddy edges and coastlines of a spill. One level only, and the shading comes from the chance of being above it.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="spread-by-scale" data-plot="spread-by-scale"><div class="inner">
+  <div class="head"><h3>Map: at which sizes is it overconfident?</h3><p>Spectrum of stated and true error</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters, 42 days</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move across to read which part of the true error is stated at each size.</p>
+    <p>The stated error is about half of the true one above 200 km in amplitude, and vanishes below 80 km, where the real ocean still has motion. A Gaussian kernel is that smooth.</p>
+    <p><b>Standard.</b> Spectra of the possible maps minus the estimate, against the spectrum of the real error.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="skill-map" data-plot="skill-map"><div class="inner">
+  <div class="head"><h3>Map: where is the new forecast better, bands included?</h3><p>Skill map (CRPS)</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">One wide swath (SWOT) against four altimeters</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the map to read both scores. Switch to the error alone, and most of the red goes.</p>
+    <p>Blue: the wide swath wins, mostly in the energetic current. Red: four altimeters win. The swath has the smaller error overall, but its bands are too wide, so it loses on this score.</p>
+    <p><b>Standard.</b> The CRPS counts the error and the width of the bands together, in the unit of the data.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="coverage-section" data-plot="coverage-section"><div class="inner">
+  <div class="head"><h3>Space and time: where and when do the bands fail?</h3><p>Coverage over longitude and time</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Four altimeters. Outlined: more than chance</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move over the section to read one day at one longitude. Slide the share to see whether the same places fail.</p>
+    <p>A tall outline is a place that fails for weeks, a wide one is a bad day everywhere. Here one longitude fails for two weeks.</p>
+    <p><b>Standard.</b> Averaged over latitude, time downwards, and the same colours as the coverage map.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+
+<section id="doubt-sections" class="wide" data-plot="doubt-sections"><div class="inner">
+  <div class="head"><h3>Space and time: does the error move with the ocean?</h3><p>Error, stated error and their ratio</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="controls"></div>
+  <div class="draw"><p class="when">Four altimeters</p><div class="stage"></div></div>
+  <div class="words">
+    <p class="hint">Move over any section. Slide the latitude to look for the stripes elsewhere.</p>
+    <p>The errors are slanted stripes, so they move with the eddies. The stated error is not: it knows the satellites and nothing of the flow.</p>
+    <div><p><b>Standard.</b> Error and stated error share a scale. The ratio keeps its sign, in orange and purple, so that it is not read as a difference.</p><p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p></div>
+  </div>
+</div></section>
+
+<section id="error-by-distance" data-plot="error-by-distance"><div class="inner">
+  <div class="head"><h3>Space and time: does doubt grow as it should?</h3><p>Error by distance to the nearest reading</p></div>
+  <output class="read" aria-live="off"></output>
+  <div class="draw"><p class="when">Lines are stated errors, dots are true ones</p><div class="stage"></div></div>
+  <div class="controls"></div>
+  <div class="words">
+    <p class="hint">Move away from the readings, to the right, and compare each line with its dots.</p>
+    <p>Stated error should pass through the dots. For one altimeter it grows three times too fast with distance.</p>
+    <p><b>Standard.</b> One distance for space and time together, in units of the kernel&#x27;s lengths. This tests the kernel directly.</p>
+    <p class="src">Ocean data challenge 2020a: baseline maps against the NATL60 simulated ocean, 42 days</p>
+  </div>
+</div></section>
+</div>
+</main>
+
+<footer>
+  <p>Every number was computed with the functions of the plot standards kit. The page only draws them.</p>
+  <p>All 103 plots of the standards are here, under the same names as on <a href="../plots-static/">the page with the static plots</a>, which also holds the rules that they share and the code of each one.</p>
+  <p>With a keyboard: move to a plot with Tab, then use the arrow keys, with Shift for larger steps. In the series with gaps, + and − zoom.</p>
+</footer>
+
+<script src="../shared/engine.js"></script>
+<script src="../shared/common.js"></script>
+<script src="plots/start.js"></script>
+</body></html>

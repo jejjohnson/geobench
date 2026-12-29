@@ -38,6 +38,8 @@ A new page is added to the `toc` in `myst.yml`, written like the existing entrie
   (the path is relative to the page).
 - Equations in `$…$` / `$$…$$` in the `eman-style-math` notation: the kind-named macros (`\vect{x}`, `\gmat{\Sigma}`) that `myst.yml` loads, every symbol defined with its shape before its first use, each expression on one source line, no spacing macros (`\,`, `\quad`). Give a key result a label to refer to it (after the closing `$$` on the same line, or the `{math}` directive with `:label:`).
 
+A new plot also goes into the apps of the docs, as an interactive one ([`.claude/rules/browser.md`](../../rules/browser.md)).
+
 ## 2b. Prose
 
 - In the maintainer's voice: plain words, "we", varied sentence length, parentheses rather than em dashes, honest about limits. Never add a result, a citation or a claim that is not in the pipeline outputs or the maintainer's notes; leave a `[TODO: …]` instead.

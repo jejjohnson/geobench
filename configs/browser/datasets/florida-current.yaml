@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: florida-current
+name: Florida Current
+what: "How much water flows north between Florida and the Bahamas, one transport a day"
+# The files behind it, in configs/records/.
+records: [florida_current]
+unit: Sv
+carrier: GeoTimeSeries
+place: Florida Straits, 27° N
+years: "March 1982 to December 2022, with a silence of 605 days from October 1998"
+size: 13,495 measured days of 14,899
+source: "NOAA Western Boundary Time Series, from the voltage on a seabed cable"
+reference: {text: "NCEI accession 0087879, the first of thirteen", url: "https://www.ncei.noaa.gov/archive/accession/0087879"}
+get: {text: "NCEI, one file a year: the list of all 40", url: "https://github.com/jejjohnson/geobench/blob/main/configs/records/florida_current.yaml"}
+used: []
+trap: >-
+  NOAA filters most of these daily values, so neighbouring days share something. That may make the
+  first and the last day of a gap easier to guess.

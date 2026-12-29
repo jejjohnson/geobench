@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -9,7 +10,17 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.core.fields import ForecastMaps, read_fields, write_fields
+from geobench.core.fields import (
+    FilledMaps,
+    FilledSeries,
+    ForecastMaps,
+    read_fields,
+    read_filled,
+    read_series,
+    write_fields,
+    write_filled,
+    write_series,
+)
 from geobench.scores import rules
 from geobench.scores.published import compare_published
 from geobench.scores.rules import Rule, RuleRecord, Scores
@@ -32,6 +43,44 @@ def test_maps_come_back_as_they_were_saved(tmp_path):
     # single precision holds seven digits
     np.testing.assert_allclose(found.rival, maps[1], rtol=1e-6)
     np.testing.assert_array_equal(found.longitudes, np.arange(5.0))
+
+
+def test_filled_maps_come_back_with_their_masks_and_gaps(tmp_path):
+    rng = np.random.default_rng(0)
+    maps = rng.normal(15.0, 3.0, (3, 4, 2, 3))
+    maps[1, 0, 0, 0] = np.nan
+    seen = rng.random((4, 2, 3)) > 0.5
+    saved = FilledMaps(
+        days=np.arange(736695, 736699),
+        splits=np.array([1, 1, 2, 2]),
+        latitudes=np.array([33.0, 34.0]),
+        longitudes=np.array([-65.0, -64.0, -63.0]),
+        prediction=maps[0],
+        rival=maps[1],
+        reference=maps[2],
+        seen=seen,
+        judged=~seen,
+    )
+    write_filled(tmp_path / "a.nc", saved)
+    found = read_filled(tmp_path / "a.nc")
+    for field in dataclasses.fields(FilledMaps):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_allclose(kept, was, atol=1e-5)
+    assert found.seen.dtype == bool
+
+
+def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
+    values = np.random.default_rng(0).normal(32.0, 3.0, (4, 6))
+    values[3, 2] = np.nan
+    seen = np.array([True, True, False, False, True, True])
+    judged = np.array([False, False, False, True, False, False])
+    saved = FilledSeries(np.arange(723600, 723606), *values, seen, judged)
+    write_series(tmp_path / "a.nc", saved)
+    found = read_series(tmp_path / "a.nc")
+    for field in dataclasses.fields(FilledSeries):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_array_equal(kept, was)
+    assert found.judged.dtype == bool
 
 
 # --- the rules ---

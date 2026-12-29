@@ -47,7 +47,7 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 
 ## 6. Test, write up, review
 
-Follow steps 5 to 7 of `add-scenario`: tests with a known answer, `pixi run dvc repro`, the tables and the prose on the results page. Run the two reviewers of `.claude/agents/` once, then open the pull request.
+Follow steps 5 to 8 of `add-scenario`: tests with a known answer, `pixi run dvc repro`, the tables and the prose on the results page, and the page in the browser. Run the two reviewers of `.claude/agents/` once, then open the pull request.
 
 ## 7. Report
 

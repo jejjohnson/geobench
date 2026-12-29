@@ -11,7 +11,7 @@ paths:
 | Path | Owns |
 |---|---|
 | `src/geobench/core/record.py` | What a run writes, whatever the bench measures: `outcome_metrics` (`<variant>.<quantity>` keys, `variants`, `as_expected`), `summary_metrics` (min, max, mean, count of repeated measurements), `write_metrics`, `write_rows` |
-| `src/geobench/core/fields.py` | The maps a scenario saves to be scored again: `ForecastMaps`, `write_fields`, `read_fields` (netCDF). Not in `record`, on which the cost batches depend |
+| `src/geobench/core/fields.py` | The maps a scenario saves to be scored again: `ForecastMaps`, `write_fields`, `read_fields`, and `FilledMaps`, `write_filled`, `read_filled` for maps with holes (netCDF). Not in `record`, on which the cost batches depend |
 | `src/geobench/core/store.py` | `store_folder`: copies the new and changed files of a run to `geobench/browse` on Azure, in the folder the environment names; deletes nothing |
 | `src/geobench/core/download.py` | `download`: what an address answers, asked again when its server is busy, and not when the address is wrong |
 | `src/geobench/core/timing.py` | What a call costs on this machine: `best_seconds`, `peak_bytes`, `arithmetic_rate` (operations per second of `w ← x ⊙ y + z`), `constant_of` (the constant and spread of a cost c·f(n)), `held_bytes` (the arrays and byte buffers a call is given), `combine_rounds` (the rounds of a strategy as medians per size), `Timed` (one strategy's measurements, as `outcome_metrics` writes them) |
@@ -24,6 +24,8 @@ paths:
 | `src/geobench/scores/published.py` | `compare_published`: our scores of published maps beside the published ones, each with a tolerance |
 | `src/geobench/figures/interactive.py` | Figures as one HTML file each that holds its own data: `write_figure`, `read_figure`, `colour_scale`; `interactive.html` is the page |
 | `src/geobench/figures/standard/` | The standard plots, as functions of arrays and an axis: `DEFAULTS` (which plots a report on each kind of data starts from), `EXTRAS` (the ridge plots and those of extremes), `style` (`VARIABLES`: a variable's colours, the same in every plot; `use_style`, `new_figure`, `add_grid`), `maps`, `series`, `profiles`, `spectra`, `scores`, `ridges`, `extremes` |
+| `src/geobench/figures/packed.py` | `pack_field`: an array as the apps of the docs read it |
+| `src/geobench/browser/` | The browser of the docs: `records` (`read_records`, `filled`, `missing`) and `fills` (`score_bench`, `bench_maps`: a bench with holes in maps) |
 | `src/geobench/figures/compact.py` | `save_compact_png`: a matplotlib figure as a PNG in 256 colours |
 | `src/geobench/figures/altimeters.py` | What figures of maps scored along an altimeter share: `draw_level`, `draw_resolution`, `write_video` |
 | `src/geobench/figures/mapping.py` | `mapping_figures`: the four figures of a mapping method (its map beside the truth, that day's error, the error over the period, the spectral score), each as a PNG and as an HTML |

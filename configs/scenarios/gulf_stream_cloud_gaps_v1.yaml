@@ -53,11 +53,16 @@ expected:
   margin_spreads: 1.0
   front_kept_above: 0.9
 
+# `save_fields` keeps a variant's maps under results/predictions/kb/, for the bench record
+# configs/browser/benches/gulf-stream-clouds.yaml: the variants left out score other cells
+# or other days of maps that are kept.
+#
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
 variants:
   - id: baseline
     label: "a few patterns, against a line in time"
+    save_fields: true
     # The method does not know the order of the days, and the line knows nothing else.
     predicted: pass
     expect: fail
@@ -87,6 +92,7 @@ variants:
     tests: strategy/linear_interpolation
   - id: one_pattern
     label: "one pattern only"
+    save_fields: true
     modes: [1]
     expect: fail
     tests: strategy/eof_reconstruction
@@ -94,6 +100,7 @@ variants:
   # is what lost: with the season taken out of both, and only on days with something to see.
   - id: season_taken_out
     label: "the season of the years before taken out of both"
+    save_fields: true
     season_out: true
     expect: fail
     tests: strategy/eof_reconstruction
@@ -107,6 +114,7 @@ variants:
   # favour a line in time. The satellite's readings are not.
   - id: satellite_readings
     label: "checked against the satellite's own readings"
+    save_fields: true
     satellite_readings: true
     expect: fail
     tests: sentence/fill_a_cloudy_season_in_the_gulf_stream

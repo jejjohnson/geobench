@@ -43,6 +43,7 @@ The same in every repository of the stack; the plugin's reviewers hold the full 
 - Settings: every value a run uses comes from its scenario or cost batch in `configs/`, or from the knowledge base's entries; no literal in Python.
 - Seeds and the truth: randomness comes from a generator the caller passes, seeded from the scenario; a plan sees only what the scenario lists in `visible_to_solver`.
 - Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
+- Apps: a change that adds data (a record, a scenario, a report, a variant or a method) or a plot also puts it into the apps of the docs, with its record in `configs/browser/` and its interactive plot in `docs/apps/`. A miss is a High finding, and so is a new line in `configs/browser/not_shown.yaml`, which only shrinks. The table in `.claude/rules/browser.md` says what goes where.
 - Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
 
 ### Commands a reviewer may run
