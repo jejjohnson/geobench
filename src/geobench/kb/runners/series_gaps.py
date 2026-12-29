@@ -216,9 +216,17 @@ def run_scenario(
         stated = np.sqrt(variance + assumed.noise_variance)
         spread = stated[withheld]
         if keep is not None and variant.get("save_fields"):
+            drawn = scenario["paths"]
+            chance = np.random.default_rng(drawn["seed"])
+            paths = series.smoother_paths(
+                days, visible, assumed, drawn["count"], chance
+            )
+            # as the instrument would read them, its error included
+            noise = np.sqrt(assumed.noise_variance)
+            paths += noise * chance.standard_normal(paths.shape)
             keep(
                 variant["id"],
-                FilledSeries(days, mean, stated, filled, values, seen, withheld),
+                FilledSeries(days, mean, stated, filled, values, seen, withheld, paths),
             )
         error = float(np.sqrt(np.mean(residual**2)))
         held = prediction.inside_normal_interval(residual, spread, expected["interval"])

@@ -90,7 +90,7 @@ shown: {profile: 35, draw: 1, split: 2, step: 0.001, axis: Practical salinity}
 
 # The plots of the page, by the question each answers. A question with no plot says why.
 plots:
-  right: {plot: [estimated-profile, estimated-section]}
+  right: {plot: [estimated-profile, estimated-section, predicted-against-read]}
   where: {plot: error-by-depth}
   range: {plot: inside-by-depth}
   blind: {plot: ts-diagram}

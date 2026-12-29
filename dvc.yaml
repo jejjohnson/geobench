@@ -187,22 +187,25 @@ stages:
   # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
   browser_bench:
     foreach:
-      argo-lost-salinity: {scenario: argo_lost_salinity_v1}
-      florida-gaps: {scenario: florida_current_gaps_v1}
-      gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1}
+      argo-lost-salinity: {scenario: argo_lost_salinity_v1, environment: default}
+      florida-gaps: {scenario: florida_current_gaps_v1, environment: default}
+      # its spectrum and the shift of its front come from diagnostix
+      gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1, environment: geostack}
     do:
-      cmd: python scripts/score_bench.py ${key}
+      cmd: pixi run -e ${item.environment} python scripts/score_bench.py ${key}
       deps:
         - scripts/score_bench.py
         - src/geobench/browser/estimates.py
         - src/geobench/browser/fills.py
         - src/geobench/browser/gaps.py
+        - src/geobench/browser/whole_maps.py
         - src/geobench/figures/packed.py
         - src/geobench/figures/standard/style.py
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
         - src/geobench/kb/backends/numpy
         - src/geobench/scores/calibration.py
+        - src/geobench/scores/fronts.py
         - configs/browser/benches/${key}.yaml
         - configs/scenarios/${item.scenario}.yaml
         - results/predictions/kb/${item.scenario}

@@ -78,6 +78,7 @@ class FilledSeries:
         reference: The readings, NaN on a day without one.
         seen: The days whose reading the method was given.
         judged: The days whose reading was hidden, which count for the score.
+        draws: Whole records that the method holds possible, as they would be read.
     """
 
     days: Int[np.ndarray, " time"]
@@ -87,6 +88,7 @@ class FilledSeries:
     reference: Float[np.ndarray, " time"]
     seen: Bool[np.ndarray, " time"]
     judged: Bool[np.ndarray, " time"]
+    draws: Float[np.ndarray, "draw time"]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -191,12 +193,16 @@ def read_filled(path: str | Path) -> FilledMaps:
 
 
 def write_columns(path: str | Path, table: FilledSeries | EstimatedReadings) -> None:
-    """Write arrays of one length as one NetCDF file, in double precision."""
+    """Write arrays of one length, and draws of them, as one NetCDF file.
+
+    They are kept in double precision.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    arrays = {f.name: getattr(table, f.name) for f in dataclasses.fields(table)}
     columns = {
-        field.name: ("row", getattr(table, field.name))
-        for field in dataclasses.fields(table)
+        name: (("draw", "row")[-values.ndim :], values)
+        for name, values in arrays.items()
     }
     encoding = {name: {"zlib": True, "complevel": 1} for name in columns}
     xr.Dataset(columns).to_netcdf(path, encoding=encoding)

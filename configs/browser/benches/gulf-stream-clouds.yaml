@@ -75,16 +75,22 @@ results:
 # The error by how many days in a row a cell stayed hidden   [d].
 ages: [[1, 1], [2, 2], [3, 4], [5, 7], [8, 13], [14, 20], [21, 92]]
 
+# How sharp a map is: this quantile of its slopes, over that of the true ones.
+steep_quantile: 0.9
+
 # What the page's maps hold. Of the eight seasons, the sixth (April to June 2019) hides a
 # share of the sea closest to the mean of all. The steps are what values are rounded to
 # [°C].
 shown: {split: 6, day: 45, step: 0.1, error_step: 0.01}
+
+# The wavelengths that the spectrum's upper axis names   [km].
+wavelengths: [1000, 500, 300, 200, 150, 100, 70, 50]
 
 # The plots of the page, by the question each answers. A question with no plot says why.
 plots:
   right: {plot: fill-maps}
   where: {plot: [error-by-age, error-map]}
   range: {none: Neither method gives a range. The first one that does gets a calibration curve here.}
-  blind: {plot: slope-kept}
+  blind: {plot: [front-position, wavenumber-spectrum, slope-kept]}
   # and the margin: does the gain hold in every season?
   steady: {plot: error-by-split}

@@ -38,6 +38,74 @@ A report may add others. It should not leave one of these out without saying why
 The same table is in the code as `geobench.figures.standard.DEFAULTS`.
 The Taylor diagram is left out on purpose: it packs three scores into one point, and says nothing about where or at what scale a method fails.
 
+(design-plots-by-problem)=
+## Which plots for which problem
+
+The kind of data decides how a plot is drawn: the table above. It does not say which plots a page needs.
+That depends on the problem. A hole in a cloudy temperature map and a forecast of the same temperatures are both maps, but only the forecast needs a plot of the score by days ahead.
+So the page of every problem in the [browser](../apps/browser.md) answers four questions, and the problem decides which plots answer them (agreed on 29 December 2026):
+
+```
+              does the answer      where is the        is the range       what can't the
+              look right?          main score lost?    honest?            main score see?
+              ───────────────      ────────────────    ─────────────      ───────────────
+ a hole       the filled map       a map of the        a calibration      is the front in
+ in a map     beside the truth     error               curve              the right place?
+```
+
+| Problem | Does the answer look right? | Where is the main score lost? | Is the range honest? | What can't the main score see? |
+| --- | --- | --- | --- | --- |
+| A gap in a record | `filled-gap` | `error-by-distance` | `calibration`, `coverage-by-split` | `possible-paths` |
+| A hole in a map | `fill-maps` | `error-map` | `calibration` | `front-position`, `wavenumber-spectrum` |
+| Spatial mapping | `mean-and-spread`, `predicted-against-read` | `error-by-nearest` | `calibration` | `error-map`, `wavenumber-spectrum` |
+| One quantity from another | `estimated-section`, `predicted-against-read` | `error-by-depth` | `inside-by-depth` | `ts-diagram` |
+| Instrument to instrument | `two-instrument-scene` | `predicted-against-read`, `score-by-group` | `calibration` | `wavenumber-spectrum` |
+| Parameters and trends | `filled-gap` | `score-by-group` | `calibration` | `posterior-pair` |
+| Extreme values | `maxima-against-driver` | `score-by-group` | `calibration` | `tail-calibration` |
+| Detection | `flagged-record` | `hits-and-precision` | none | `hits-and-precision` |
+| Data assimilation | `possible-places` | `score-by-lead` | `calibration` | `possible-tracks` |
+| Short-range | `forecast-band` | `score-by-lead` | `calibration`, `coverage-by-split` | `score-by-lead` |
+| Medium-range | `hovmoller` | `score-by-lead` | `calibration` | `hovmoller` |
+
+A bench that cannot draw one of its plots says why in its record, for example because no method gives a range. It may add plots that its own story needs.
+Every score has a plot that shows it, and a plot that shows neither a score nor a blind spot does not belong in this table.
+A score by lead time of a gap counts the days to the nearest reading. Detection has no plot of a range, because a suspicion is not a probability.
+
+The plots by name, with the plot of the [plot standards](../apps/plots.md) that each is drawn as:
+
+| Name | What it shows | Standard plot |
+| --- | --- | --- |
+| `filled-gap` | The gap with its answer, its range and what was read | `filled-gap` |
+| `error-by-distance` | The error by days to the nearest reading | `scores-by-lead` |
+| `calibration` | A calibration curve | `calibration-curve` |
+| `coverage-by-split` | The share inside the range through time | `coverage-series` |
+| `possible-paths` | A few possible paths across the gap, with the peaks that their mean loses | `possible-futures` |
+| `fill-maps` | What was seen, the answer, the truth and the simple rival, side by side | `compare-maps` |
+| `error-map` | A map of the error | `error-maps` |
+| `front-position` | How far the front moved, against how sharp it stayed | to be drawn |
+| `wavenumber-spectrum` | A wavenumber spectrum of the whole maps | `wavenumber-spectrum` |
+| `mean-and-spread` | The map and its spread, with the hidden readings as dots | `mean-and-spread` |
+| `predicted-against-read` | Predicted against read | `density-scatter` |
+| `error-by-nearest` | The error by distance to the nearest reading | `error-by-distance` |
+| `estimated-section` | The section over depth and time, as read and as answered | `depth-section` |
+| `error-by-depth` | The error by depth | `error-by-depth` |
+| `inside-by-depth` | The share inside the range, by depth | `error-by-depth` |
+| `ts-diagram` | A temperature-salinity diagram, which shows water that does not exist | `ts-diagram` |
+| `two-instrument-scene` | One scene three times: the first instrument, the answer, the second instrument | to be drawn |
+| `score-by-group` | The score for each kind of scene, period or decade | `scores-by-region` |
+| `posterior-pair` | The two numbers with their range, and the value from the complete record | `posterior-pair` |
+| `maxima-against-driver` | The maxima against what drives them, with the hidden years on top | `warming-maxima` |
+| `tail-calibration` | Whether the largest ones are as far out as stated | `tail-calibration` |
+| `flagged-record` | The record with what was found, missed and flagged wrongly | to be drawn |
+| `hits-and-precision` | Hits against false alarms, and the precision | `roc` |
+| `possible-places` | The cloud of possible places, the last message and the true place | to be drawn |
+| `score-by-lead` | The score by days ahead, against the rival | `scores-by-lead` |
+| `possible-tracks` | Some possible paths over the real one | `drifter-paths` |
+| `forecast-band` | The forecast with its range | `forecast-band` |
+| `hovmoller` | A Hovmöller diagram of the answer and of the truth, with a line at the true speed | `hovmoller` |
+
+`configs/browser/plots.yaml` holds both tables for the code, and `tests/test_browser.py` compares the two and checks every bench against them.
+
 ## More plots, for when a report asks their question
 
 These are not defaults: a report adds one when it asks its question. The code lists them as `EXTRAS`.

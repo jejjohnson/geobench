@@ -44,6 +44,24 @@ def test_the_smoother_is_the_gaussian_process_given_every_reading():
     np.testing.assert_allclose(variance, dense_variance, atol=1e-9)
 
 
+def test_the_paths_are_draws_of_the_gaussian_process():
+    days, values = _record(60)
+    # a gap of ten days, across which a path has to hold together
+    values[20:30] = np.nan
+    paths = series.smoother_paths(days, values, PRIOR, 20000, np.random.default_rng(0))
+    mean, variance = series.kalman_smoother(days, values, PRIOR)
+    np.testing.assert_allclose(paths.mean(axis=0), mean, atol=0.1)
+    np.testing.assert_allclose(paths.var(axis=0), variance, rtol=0.06)
+    # two days of one path: the covariance given the readings, by conditioning
+    read = np.isfinite(values)
+    kernel = PRIOR.variance * np.exp(-np.abs(np.subtract.outer(days, days)) / 8.0)
+    noisy = kernel[np.ix_(read, read)] + PRIOR.noise_variance * np.eye(read.sum())
+    given = kernel - kernel[:, read] @ np.linalg.solve(noisy, kernel[read])
+    assert np.cov(paths[:, 23], paths[:, 26])[0, 1] == pytest.approx(
+        given[23, 26], abs=0.15
+    )
+
+
 def test_the_filter_is_the_gaussian_process_given_the_past_alone():
     days, values = _record(300)
     passed = series.kalman_filter(days, values, PRIOR)

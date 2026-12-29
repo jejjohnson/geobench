@@ -77,7 +77,7 @@ shown: {gap: 86, around: 20, step: 0.01, axis: Transport}
 plots:
   right: {plot: filled-gap}
   where: {plot: error-by-distance}
-  range: {plot: calibration}
-  blind: {plot: movement-kept}
+  range: {plot: [calibration, coverage-by-split]}
+  blind: {plot: [possible-paths, movement-kept]}
   # and the margin: does the gain hold in every period?
   steady: {plot: error-by-split}
