@@ -110,7 +110,6 @@ stages:
       spain_mean_high_map_v1: {record: spanish_network}
       spain_error_on_unseen_regions_v1: {record: spanish_network}
       spain_yearly_rain_v1: {record: spanish_network}
-      gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
       argo_missing_depths_v1: {record: argo_4901707}
       argo_lost_salinity_v1: {record: argo_4901707}
       climate_indices_forecast_v1: {record: climate_indices}
@@ -140,6 +139,7 @@ stages:
   # The same, for a scenario that saves the maps of its variants, to be scored again.
   kb_scenario_fields:
     foreach:
+      gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
       gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
     do:
       cmd: python scripts/run_scenario.py ${key}
@@ -180,6 +180,30 @@ stages:
         - pixi.lock
       metrics:
         - results/metrics/diagnostics/${item}.json:
+            cache: false
+  # A bench of the browser in the docs, scored part by part from the maps its scenario
+  # saved, and the data its page draws. Without the data the page still has its scores.
+  # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
+  browser_bench:
+    foreach:
+      gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1}
+    do:
+      cmd: python scripts/score_bench.py ${key}
+      deps:
+        - scripts/score_bench.py
+        - src/geobench/browser/fills.py
+        - src/geobench/figures/packed.py
+        - src/geobench/figures/standard/style.py
+        - src/geobench/core/fields.py
+        - src/geobench/core/record.py
+        - src/geobench/kb/backends/numpy/fields.py
+        - configs/browser/benches/${key}.yaml
+        - configs/scenarios/${item.scenario}.yaml
+        - results/predictions/kb/${item.scenario}
+      outs:
+        - docs/apps/browser/data/${key}
+      metrics:
+        - results/metrics/browser/${key}.json:
             cache: false
   # Which rule should turn scores into a verdict: the candidates on made-up fronts, on
   # copies of one method, and on the diagnostics of a scenario. It changes no verdict.

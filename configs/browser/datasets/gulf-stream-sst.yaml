@@ -1,0 +1,17 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: gulf-stream-sst
+name: Gulf Stream temperature
+what: Daily maps of sea surface temperature, and the clouds of the same days
+# The files behind it, in configs/records/.
+records: [gulf_stream_sst]
+unit: °C
+carrier: GeoMapSeries
+place: Gulf Stream, 33 to 43° N, 55 to 65° W
+years: 2018 and 2019, with 2012 to 2017 for the usual season
+size: 40 × 40 cells a day; 1,168,000 values in 2018 and 2019
+source: NOAA OISST v2.1, with clouds from NASA MODIS Aqua
+reference: {text: Huang et al. 2021, url: "https://doi.org/10.1175/JCLI-D-20-0166.1"}
+get: {text: NOAA CoastWatch ERDDAP, url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180.html"}
+used: []
+trap: The maps are interpolated themselves. That may favour a straight line in time.

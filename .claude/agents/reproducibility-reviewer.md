@@ -1,6 +1,6 @@
 ---
 name: reproducibility-reviewer
-description: Read-only reviewer that checks a diff in this research project for reproducibility defects — unseeded or multiply-seeded randomness, hard-coded settings that bypass the scenarios, DVC stages with missing deps or outputs that clash with git, a plan that sees more of the truth than its scenario allows, metrics written where the pipeline or notebooks do not read them, paths that depend on the working directory, and numbers in the docs that no pipeline output produces. Use proactively on any change to src/, scripts/, configs/, dvc.yaml, notebooks or the results write-up, before committing or during code review.
+description: Read-only reviewer that checks a diff in this research project for reproducibility defects — unseeded or multiply-seeded randomness, hard-coded settings that bypass the scenarios, DVC stages with missing deps or outputs that clash with git, a plan that sees more of the truth than its scenario allows, metrics written where the pipeline or notebooks do not read them, paths that depend on the working directory, numbers in the docs that no pipeline output produces, and new data or plots that the apps in the docs do not show. Use proactively on any change to src/, scripts/, configs/, dvc.yaml, notebooks or the results write-up, before committing or during code review.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -8,7 +8,7 @@ You review changes to this research project for **reproducibility defects**: cod
 
 ## Inputs
 
-The diff (`git diff <base>...HEAD`, default base `main`) or the files you are given. Read `.claude/rules/bench.md`.
+The diff (`git diff <base>...HEAD`, default base `main`) or the files you are given. Read `.claude/rules/bench.md` and `.claude/rules/browser.md`.
 
 ## What to check
 
@@ -21,6 +21,7 @@ The diff (`git diff <base>...HEAD`, default base `main`) or the files you are gi
 7. **Paths.** Paths built from the current working directory instead of the repository root or an argument; `os.path` strings; absolute paths to one machine.
 8. **Results in the write-up.** A number, table or figure in `docs/` that no committed pipeline output or notebook produces; a table of `docs/kb/results.md` edited by hand; a figure under `docs/images/` without the script or notebook that makes it.
 9. **Environment.** A dependency used but not declared in `[tool.pixi.*]` in `pyproject.toml` (`pixi.lock` not regenerated); a GeoStack library or one of the `libraries` packages imported outside its backend, so the default environment breaks.
+10. **The apps in the docs.** List every record, scenario, report, variant, method and plot the diff adds, and check that the apps show each one, by the table in `.claude/rules/browser.md`. Report a miss, a new line in `configs/browser/not_shown.yaml`, a score typed into `configs/browser/` or `docs/apps/`, and a bench whose `browser_bench` stage does not list what it reads.
 
 ## Verify before reporting
 

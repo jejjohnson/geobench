@@ -14,7 +14,7 @@ import cyclopts
 from loguru import logger
 
 from geobench.core import record
-from geobench.core.fields import ForecastMaps, write_fields
+from geobench.core.fields import FilledMaps, ForecastMaps, write_fields, write_filled
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
@@ -276,7 +276,11 @@ def _sea_maps(
 def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "oisst", "sst")
     clear = _sea_maps(scenario, "modis", "sstMasked")
-    return sea_temperature.run_clouds(knowledge_base, scenario, maps, clear)
+
+    def keep(variant: str, fields: FilledMaps) -> None:
+        write_filled(PREDICTIONS / scenario["id"] / f"{variant}.nc", fields)
+
+    return sea_temperature.run_clouds(knowledge_base, scenario, maps, clear, keep)
 
 
 def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:

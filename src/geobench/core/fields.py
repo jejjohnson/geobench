@@ -5,10 +5,11 @@ from __future__ import annotations
 
 import dataclasses
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import xarray as xr
-from jaxtyping import Float, Int
+from jaxtyping import Bool, Float, Int
 
 
 @dataclasses.dataclass(frozen=True)
@@ -37,8 +38,57 @@ class ForecastMaps:
     reference: Float[np.ndarray, "time y x"]
 
 
+@dataclasses.dataclass(frozen=True)
+class FilledMaps:
+    """Maps with holes, what a method and its rival put in them, and what was there.
+
+    Args:
+        days: The day of each map, as ``datetime.date.toordinal`` counts them   [d].
+        splits: Which part each belongs to, from 1. Each part was filled on its own.
+        latitudes: The rows, south to north   [° north].
+        longitudes: The columns, west to east   [° east].
+        prediction: The method's maps, which keep the cells it was given.
+        rival: The rival's maps, not finite in a cell that was never seen.
+        reference: The true maps, not finite where nothing was measured.
+        seen: The cells that the method was given.
+        judged: The hidden cells that count for the score.
+    """
+
+    days: Int[np.ndarray, " time"]
+    splits: Int[np.ndarray, " time"]
+    latitudes: Float[np.ndarray, " y"]
+    longitudes: Float[np.ndarray, " x"]
+    prediction: Float[np.ndarray, "time y x"]
+    rival: Float[np.ndarray, "time y x"]
+    reference: Float[np.ndarray, "time y x"]
+    seen: Bool[np.ndarray, "time y x"]
+    judged: Bool[np.ndarray, "time y x"]
+
+
 _MAPS = ("prediction", "rival", "reference")
 _DAYS = ("starts", "targets", "splits")
+_MASKS = ("seen", "judged")
+
+
+def _write(
+    path: str | Path,
+    fields: ForecastMaps | FilledMaps,
+    days: tuple[str, ...],
+    masks: tuple[str, ...] = (),
+) -> None:
+    axes = ("time", "latitude", "longitude")
+    maps: dict[str, Any] = {
+        name: (axes, getattr(fields, name).astype("f4")) for name in _MAPS
+    }
+    maps |= {name: (axes, getattr(fields, name).astype("i1")) for name in masks}
+    coordinates: dict[str, Any] = {
+        name: ("time", getattr(fields, name)) for name in days
+    }
+    coordinates |= {"latitude": fields.latitudes, "longitude": fields.longitudes}
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    encoding = {name: {"zlib": True, "complevel": 1} for name in maps}
+    xr.Dataset(maps, coordinates).to_netcdf(path, encoding=encoding)
 
 
 def write_fields(path: str | Path, fields: ForecastMaps) -> None:
@@ -48,16 +98,12 @@ def write_fields(path: str | Path, fields: ForecastMaps) -> None:
         path: The file, under the folder the DVC stage declares as an output.
         fields: The maps.
     """
-    maps = {
-        name: (("time", "latitude", "longitude"), getattr(fields, name).astype("f4"))
-        for name in _MAPS
-    }
-    coordinates = {name: ("time", getattr(fields, name)) for name in _DAYS}
-    axes = {"latitude": fields.latitudes, "longitude": fields.longitudes}
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    encoding = {name: {"zlib": True, "complevel": 1} for name in _MAPS}
-    xr.Dataset(maps, coordinates | axes).to_netcdf(path, encoding=encoding)
+    _write(path, fields, _DAYS)
+
+
+def write_filled(path: str | Path, fields: FilledMaps) -> None:
+    """Write filled maps as ``write_fields`` writes forecasts, the masks as 0 and 1."""
+    _write(path, fields, ("days", "splits"), _MASKS)
 
 
 def read_fields(path: str | Path) -> ForecastMaps:
@@ -70,4 +116,17 @@ def read_fields(path: str | Path) -> ForecastMaps:
             longitudes=saved["longitude"].to_numpy(),
             **days,
             **maps,
+        )
+
+
+def read_filled(path: str | Path) -> FilledMaps:
+    """Read the maps that ``write_filled`` wrote, in double precision."""
+    with xr.open_dataset(path) as saved:
+        return FilledMaps(
+            days=saved["days"].to_numpy(),
+            splits=saved["splits"].to_numpy(),
+            latitudes=saved["latitude"].to_numpy(),
+            longitudes=saved["longitude"].to_numpy(),
+            **{name: saved[name].to_numpy().astype(float) for name in _MAPS},
+            **{name: saved[name].to_numpy().astype(bool) for name in _MASKS},
         )

@@ -66,12 +66,18 @@ Skip anything ruff, ty or the tests already enforce (formatting, import order, u
 - A number or figure quoted in the docs comes from a pipeline output or a notebook that reads one.
 - A new page is in the `myst.yml` toc; references are BibTeX entries in `references.bib` cited with `[@key]`; `CITATION.cff` is updated when the authors, title or version change.
 
-### 6. Tests
+### 6. The apps in the docs
+
+- Everything the diff adds that a reader could look at is in the apps, by the table in [`.claude/rules/browser.md`](.claude/rules/browser.md): a record, a scenario or a report has its page, a new variant or method is a result of its bench, and a new plot has its interactive version. List what the diff adds, and say for each where the app shows it. What is missing is a **High** finding.
+- `configs/browser/not_shown.yaml` gained no line.
+- No score is typed into a record or into `docs/apps/`; a name in braces reads it from the metrics.
+
+### 7. Tests
 
 - New package code has tests in `tests/` against a hand computation, a closed form or a small fixture (`tmp_path` for files); no network, no real data, well under a second each.
 - Incidental randomness is seeded; a test on a random quantity bounds it by its sampling distribution, with the bound's source in a comment.
 
-### 7. Python, dependencies and security
+### 8. Python, dependencies and security
 
 - Type hints on every public function; `X | None`; specific exceptions with `raise … from …`; guard clauses over deep nesting; Google-style docstrings in the `python-style` layout with the defining equation in Unicode (`σ² = ∑ᵢ (xᵢ − μ)² / N`, `eman-style-math`; `$…$` in a docstring is a finding)
 - `python-style` comments and naming: comments above the line, never beside it; a Unicode equation above each mathematical line; descriptive names, with the symbol only in the comment; one operation per line. In JAX code, its JAX rules too.

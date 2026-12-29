@@ -30,7 +30,7 @@ jobs:
           pixi-version: latest
           environments: default docs
           cache: true
-      # The numbers and the pictures of the apps come from Azure once per version and are then
+      # The numbers and the pictures of the apps (browser_bench is a stage of dvc.yaml) come from Azure once per version and are then
       # kept in the cache, which GitHub drops after a week without a build. With an expired token
       # and no cache, the site still deploys, with a warning and without the plots of the apps.
       - name: Look for the apps' data in the cache
@@ -38,15 +38,16 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
+            docs/apps/browser/data
             docs/apps/plots/data
             docs/apps/plots-static/pictures
-          key: apps-${{ hashFiles('docs/apps/**/*.dvc') }}
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock') }}
       - name: Pull the apps' data from Azure
         id: pull
         if: steps.kept.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 5
-        run: pixi run data-pull docs/apps/plots/data.dvc docs/apps/plots-static/pictures.dvc
+        run: pixi run data-pull docs/apps/plots/data.dvc docs/apps/plots-static/pictures.dvc browser_bench
         env:
           AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
           AZURE_STORAGE_CONTAINER: ${{ secrets.AZURE_STORAGE_CONTAINER }}
@@ -57,9 +58,10 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: |
+            docs/apps/browser/data
             docs/apps/plots/data
             docs/apps/plots-static/pictures
-          key: apps-${{ hashFiles('docs/apps/**/*.dvc') }}
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock') }}
       - name: Say that the data could not be pulled
         if: steps.pull.outcome == 'failure'
         run: echo "::warning title=The apps' data was not pulled::Set the four AZURE_STORAGE_* secrets, or replace AZURE_STORAGE_SAS_TOKEN if it has expired, then run this workflow again. The site is deployed with the last data in the cache, if there is any."
@@ -68,6 +70,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
+            docs/apps/browser/data
             docs/apps/plots/data
             docs/apps/plots-static/pictures
           key: apps-none

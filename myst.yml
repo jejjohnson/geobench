@@ -17,7 +17,7 @@ project:
     - file: docs/index
     - title: Apps
       children:
-        - file: docs/apps/browser
+        - file: docs/apps/browser.md
         - file: docs/apps/plots.md
         - file: docs/apps/plots-static.md
     - title: Design

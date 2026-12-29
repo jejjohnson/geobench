@@ -1,0 +1,255 @@
+"""The browser of the docs: its scores against a hand computation, and its records
+against what the repository holds. New data and plots go into the browser with the
+change that adds them (``.claude/rules/browser.md``)."""
+
+from __future__ import annotations
+
+import base64
+import json
+import re
+import zlib
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from geobench.browser import fills, records
+from geobench.core.fields import FilledMaps
+from geobench.figures.packed import pack_field
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIGS = ROOT / "configs" / "browser"
+METRICS = ROOT / "results" / "metrics" / "browser"
+PLOTS = ROOT / "docs" / "apps" / "browser" / "plots.js"
+if not CONFIGS.is_dir():
+    # A built distribution ships tests/ without the repository root.
+    pytest.skip("configs/browser is not present", allow_module_level=True)
+
+
+def _yaml(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+BENCHES = [_yaml(path) for path in sorted((CONFIGS / "benches").glob("*.yaml"))]
+RAN = [bench for bench in BENCHES if bench.get("results")]
+
+
+@pytest.fixture(scope="module")
+def shown() -> dict:
+    return records.read_records(CONFIGS, METRICS)
+
+
+# --- what the repository holds ---
+
+
+def test_everything_the_repository_holds_is_in_the_browser(shown):
+    present = {
+        "scenarios": {p.stem for p in (ROOT / "configs" / "scenarios").glob("*.yaml")},
+        "records": {p.stem for p in (ROOT / "configs" / "records").glob("*.yaml")},
+        "reports": {p.parent.name for p in (ROOT / "reports").glob("*/README.md")},
+    }
+    # the source of the two apps of plots, and not a report on data
+    present["reports"].discard("plot-standards")
+    lines = records.missing(shown, present, _yaml(CONFIGS / "not_shown.yaml"))
+    assert not lines, (
+        "\n".join(lines) + "\nAdd its record to configs/browser/ in this change; "
+        ".claude/rules/browser.md says how. Do not add it to not_shown.yaml."
+    )
+
+
+@pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
+def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
+    scenario = _yaml(ROOT / "configs" / "scenarios" / f"{bench['scenario']}.yaml")
+    saved = {v["id"] for v in scenario["variants"] if v.get("save_fields")}
+    used = {name for result in bench["results"] for name in result["maps"].values()}
+    # a variant saved and not shown would be new data that nobody sees
+    assert used == saved
+    stage = _yaml(ROOT / "dvc.yaml")["stages"]["browser_bench"]["foreach"]
+    assert stage[bench["id"]]["scenario"] == bench["scenario"]
+
+
+@pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
+def test_a_bench_answers_every_question_with_a_plot_or_a_reason(bench):
+    drawn = set(re.findall(r'PLOTS\["([\w-]+)"\]', PLOTS.read_text(encoding="utf-8")))
+    for question in records.QUESTIONS:
+        answer = bench["plots"][question]
+        assert ("plot" in answer) != ("none" in answer), question
+    named = [answer.get("plot", []) for answer in bench["plots"].values()]
+    names = {n for name in named for n in ([name] if isinstance(name, str) else name)}
+    assert names <= drawn
+
+
+def test_the_browser_has_the_scores_the_scenario_reported():
+    # two ways to the same numbers: the run itself, and the maps it saved
+    kb = ROOT / "results" / "metrics" / "kb" / "gulf_stream_cloud_gaps_v1.json"
+    reported = json.loads(kb.read_text())
+    scored = json.loads((METRICS / "gulf-stream-clouds.json").read_text())
+    same = {
+        "all": "baseline",
+        "two_days": "hidden_two_days_at_most",
+        "ten_days": "hidden_ten_days_or_more",
+        "front": "along_the_front",
+        "readings": "satellite_readings",
+    }
+    for part, variant in same.items():
+        for result, name in (("patterns", "rmse"), ("line", "baseline_rmse")):
+            expected = pytest.approx(reported[f"{variant}.{name}"], rel=1e-6)
+            assert scored[f"{result}.{part}.rmse"] == expected
+    for result, variant in (("patterns", "baseline"), ("one_pattern", "one_pattern")):
+        expected = pytest.approx(reported[f"{variant}.front_kept"], rel=1e-6)
+        assert scored[f"{result}.slope_kept"] == expected
+
+
+# --- the records ---
+
+
+def test_a_typed_name_that_is_no_metric_is_an_error():
+    assert records.filled(["{a.b:.1f} of {n:,.0f}"], {"a.b": 1.26, "n": 1e3}) == [
+        "1.3 of 1,000"
+    ]
+    with pytest.raises(KeyError):
+        records.filled("{gone}", {})
+
+
+def test_the_list_of_what_is_not_shown_has_to_shrink():
+    known = {"benches": [{"scenario": "a"}], "datasets": []}
+    present = {"scenarios": {"a", "b", "c"}}
+    lines = records.missing(known, present, {"scenarios": ["a", "b", "gone"]})
+    assert [line.split(":")[1].split()[0] for line in lines] == ["c", "a", "gone"]
+
+
+def _write(folder: Path, name: str, content: object) -> None:
+    path = folder / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(content), encoding="utf-8")
+
+
+def test_records_that_do_not_fit_together_are_errors(tmp_path):
+    _write(tmp_path, "categories.yaml", [{"id": "c", "kinds": [{"id": "p"}]}])
+    bench = {"id": "b", "problem": "p", "dataset": "d", "rival": "m"}
+    _write(tmp_path, "benches/b.yaml", bench)
+    with pytest.raises(ValueError, match="b names d"):
+        records.read_records(tmp_path, tmp_path)
+    _write(tmp_path, "datasets/d.yaml", {"id": "d"})
+    _write(tmp_path, "models/m.yaml", {"id": "m"})
+    found = records.read_records(tmp_path, tmp_path)
+    assert found["problems"] == [{"id": "p", "category": "c", "page": False}]
+
+    _write(tmp_path, "benches/b.yaml", bench | {"results": [{"model": "m"}]})
+    with pytest.raises(FileNotFoundError, match="browser_bench"):
+        records.read_records(tmp_path, tmp_path)
+    _write(tmp_path, "benches/b.yaml", bench)
+    _write(tmp_path, "problems/q.yaml", {"id": "q"})
+    with pytest.raises(ValueError, match="no category lists: q"):
+        records.read_records(tmp_path, tmp_path)
+    _write(tmp_path, "problems/q.yaml", {"id": "p"})
+    with pytest.raises(ValueError, match=r"q\.yaml holds the record p"):
+        records.read_records(tmp_path, tmp_path)
+
+
+# --- the scores of maps with holes ---
+
+
+def _filled() -> FilledMaps:
+    # two splits of five days on 6 by 6 cells, the temperature rising by a degree a row
+    truth = np.broadcast_to(np.arange(6.0)[:, None], (10, 6, 6)).copy()
+    seen = np.ones(truth.shape, bool)
+    seen[1, 2:5, 2:5] = False
+    seen[6:9, 1:5, 1:5] = False
+    # the method is off by 2 in the first split and by 1 in the second
+    off = np.where(np.arange(10) < 5, 2.0, 1.0)[:, None, None]
+    return FilledMaps(
+        days=np.arange(737000, 737010),
+        splits=np.repeat([1, 2], 5),
+        latitudes=np.arange(33.0, 39.0),
+        longitudes=np.arange(-65.0, -59.0),
+        prediction=np.where(seen, truth, truth + off),
+        rival=np.where(seen, truth, truth - 3.0),
+        reference=truth,
+        seen=seen,
+        judged=~seen,
+    )
+
+
+BENCH = {
+    "score": {"unit": "°C"},
+    "parts": [{"id": "all"}, {"id": "one_day", "gap_days": [1, 1]}],
+    "results": [
+        {"id": "method", "from": "prediction", "maps": {"maps": "run"}},
+        {"id": "rival", "from": "rival", "maps": {"maps": "run"}},
+    ],
+    "ages": [[1, 1], [2, 5]],
+    "shown": {"split": 2, "step": 0.1, "error_step": 0.01},
+}
+
+
+def test_a_bench_scores_each_part_by_hand():
+    metrics = fills.score_bench(BENCH, {"front_share": 0.5}, lambda _: _filled())
+    # 9 cells hidden for a day and off by 2, 48 hidden for three days and off by 1
+    assert metrics["all.cells"] == 57
+    assert metrics["method.all.rmse"] == pytest.approx(np.sqrt((9 * 4 + 48) / 57))
+    assert metrics["method.all.rmse_split_1"] == pytest.approx(2.0)
+    assert metrics["method.one_day.rmse"] == pytest.approx(2.0)
+    assert metrics["method.hidden_2_to_5_days.rmse"] == pytest.approx(1.0)
+    assert metrics["hidden_2_to_5_days.cells"] == 48
+    assert metrics["rival.all.rmse"] == pytest.approx(3.0)
+    # a fill that is off by a constant inside the hole keeps the slope there
+    assert metrics["method.slope_kept"] == pytest.approx(1.0)
+
+
+def test_a_part_that_a_result_did_not_run_has_no_score():
+    part = {"id": "readings", "truth": "readings"}
+    metrics = fills.score_bench(
+        BENCH | {"parts": [*BENCH["parts"], part]},
+        {"front_share": 0.5},
+        lambda _: _filled(),
+    )
+    assert not [name for name in metrics if "readings" in name]
+
+
+def _unpack(packed: dict) -> np.ndarray:
+    # what `unpack` of docs/apps/shared/engine.js does
+    raw = zlib.decompress(base64.b64decode(packed["packed"]), -15)
+    low, high = np.frombuffer(raw, np.uint8).reshape(2, -1).astype(np.int64)
+    zigzag = low | (high << 8)
+    whole = np.where(zigzag & 1, -(zigzag + 1) // 2, zigzag // 2)
+    whole = whole.reshape(packed["shape"])
+    for axis, times in enumerate(packed["along"]):
+        for _ in range(times):
+            whole = np.cumsum(whole, axis=axis)
+    whole %= 65536
+    values = packed["low"] + (whole - 1) * packed["step"]
+    return np.where(whole == 0, np.nan, values)
+
+
+@pytest.mark.parametrize("along", [(0, 0, 0), (1, 1, 1), (2, 0, 1)])
+def test_a_packed_field_comes_back_to_half_a_step(along):
+    values = np.random.default_rng(0).normal(15, 8, (4, 5, 6))
+    values[1, 2, 3] = np.nan
+    back = _unpack(pack_field(values, 0.1, along))
+    np.testing.assert_allclose(back, values, atol=0.0501)
+
+
+def test_a_step_too_small_for_16_bits_is_an_error():
+    with pytest.raises(ValueError, match="too small"):
+        pack_field(np.array([0.0, 1.0]), 1e-6, (0,))
+
+
+def test_the_maps_of_a_page_are_those_of_the_split_it_shows():
+    files = fills.bench_maps(BENCH, lambda _: _filled())
+    assert set(files) == {"maps", "fill-method", "fill-rival", "errors"}
+    maps = files["maps"]
+    # days since 1970, as the engine counts them
+    assert maps["days"][0] == 737005 - 719163
+    truth = _filled().reference[5:]
+    np.testing.assert_allclose(_unpack(maps["truth"]), truth, atol=0.0501)
+    fill = _unpack(files["fill-method"]["fill"])
+    assert np.isfinite(fill).sum() == 48
+    np.testing.assert_allclose(fill[1, 2, 2], truth[1, 2, 2] + 1.0, atol=0.0501)
+    # hidden on one day of the first split and three of the second: √((4 + 3) / 4)
+    errors = _unpack(files["errors"]["rmse"]["method"])
+    assert errors[2, 2] == pytest.approx(np.sqrt(7 / 4), abs=0.01)
+    # a cell that was never hidden has no error
+    assert np.isnan(errors[0, 0])
