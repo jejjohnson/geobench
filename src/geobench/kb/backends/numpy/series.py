@@ -133,6 +133,42 @@ def kalman_smoother(
     return prior.mean + mean, variance
 
 
+def smoother_paths(
+    times: Float[np.ndarray, " time"],
+    values: Float[np.ndarray, " time"],
+    prior: ExponentialCovariance,
+    count: int,
+    rng: np.random.Generator,
+) -> Float[np.ndarray, "draw time"]:
+    """Whole series drawn given every reading, from the last time back to the first.
+
+    x_K ~ N(m_K, P_K), then x_k = m_k + J (x_{k+1} − m⁻_{k+1}) + √(P_k − J² P⁻_{k+1}) ε,
+    with J as in ``kalman_smoother``, whose mean and variance the draws have.
+
+    Args:
+        times: t, in order   [d].
+        values: y, NaN where nothing was read   [value].
+        prior: The covariance, its mean and the noise.
+        count: How many series to draw.
+        rng: Gives ε.
+
+    Returns:
+        The series itself, without the reading error.
+    """
+    passed = kalman_filter(times, values, prior)
+    paths = rng.standard_normal((count, times.size))
+    paths[:, -1] = passed.mean[-1] + np.sqrt(passed.variance[-1]) * paths[:, -1]
+    for k in range(times.size - 2, -1, -1):
+        after = k + 1
+        forecast = passed.forecast_variance[after]
+        back = passed.decay[after] * passed.variance[k] / forecast
+        # P_k − J² P⁻ is zero where a perfect reading fixes the state
+        left = max(passed.variance[k] - back**2 * forecast, 0.0)
+        ahead = paths[:, after] - passed.forecast_mean[after]
+        paths[:, k] = passed.mean[k] + back * ahead + np.sqrt(left) * paths[:, k]
+    return prior.mean + paths
+
+
 def gaussian_process(
     times: Float[np.ndarray, " time"],
     values: Float[np.ndarray, " time"],

@@ -21,12 +21,8 @@ scores:
   - {role: beside, name: Error by days hidden, formula: RMSE for each length of the hole, question: "How long may a cloud stay?", example: "Line in time: {line.hidden_1_to_1_days.rmse:.2f} °C after 1 day, {line.hidden_21_to_92_days.rmse:.2f} °C after 21 or more"}
   - {role: beside, name: 90 % range holds, formula: share of cells inside the range, question: "Can I trust the range?"}
   - {role: blind, name: Slope kept, formula: slope of the guess along the front ÷ the true one, question: "Was the RMSE won by blurring?", example: "Line in time {line.slope_kept:.2f}, patterns {patterns.slope_kept:.2f}. 1 is right"}
+  - {role: blind, name: Front moved, formula: "mean over the days of the shift, in whole cells, that best lines up the slopes of the guess with the true ones", question: "Is the front in the right place?", example: "Line in time {line.front_moved:.1f} km, patterns {patterns.front_moved:.1f} km, on the {whole.days:.0f} of {whole.of:.0f} days that every method filled"}
+  - {role: blind, name: Power by wavelength, formula: spectrum of the filled maps ÷ that of the true ones, question: "Which sizes did it smooth away or invent?"}
 win: It beats the simple rival by more than the gain itself varies from one hidden part to the next.
-# What every bench of this problem plots, one for each question of the browser.
-plots:
-  right: The day’s map beside the truth
-  where: "The error by days hidden, and on the map"
-  range: Calibration curve
-  blind: The slope kept along the front
 links:
   - {text: "Lexicon: fill a cloudy season in the Gulf Stream", url: "https://jejjohnson.github.io/geoknowledge/lexicon.html#fill_a_cloudy_season_in_the_gulf_stream"}

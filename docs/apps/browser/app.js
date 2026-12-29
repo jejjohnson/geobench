@@ -151,7 +151,7 @@ ${categories.map((c) => {
 <h2>How an answer is scored</h2>${table(["Role", "Score", "Question", "On the bench below"], p.scores.map((s) => [ROLES[s.role], `<b>${esc(s.name)}</b><br><span class="dim">${esc(s.formula)}</span>`, esc(s.question), s.example ? esc(s.example) : EMPTY("not computed yet")]))}<p style="margin-top:14px"><b>When a method wins:</b> ${esc(p.win)}</p>
 <h2>How the methods do today</h2><p>On <a href="#b-${b.id}">${esc(b.name)}</a>. ${esc(b.verdict)}</p><div data-ranking="${b.id}">${ranking(b)}</div>
 <h2>All benches of this problem</h2>${benchTable(benchesOf("problem", p))}
-<h2>What every bench of this problem plots</h2>${table(["Question", "Plot"], Object.entries(p.plots).map(([key, text]) => [QUESTIONS[key], esc(text)]))}
+<h2>What every bench of this problem plots</h2>${table(["Question", "Plot"], Object.entries(p.plots).map(([key, plots]) => [QUESTIONS[key], plots.map(esc).join("<br>") || "—"]))}
 ${p.links?.length ? `<p style="margin-top:20px">${p.links.map(ext).join("<br>")}</p>` : ""}`;
     },
     d: (d) => `${trail('<a href="#datasets">Datasets</a>')}<h1 tabindex="-1">${esc(d.name)}</h1><p class="lead">${esc(d.what)}.</p>

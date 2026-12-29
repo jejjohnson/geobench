@@ -82,6 +82,44 @@ def test_a_bench_answers_every_question_with_a_plot_or_a_reason(bench):
     assert names <= drawn
 
 
+RULE = _yaml(CONFIGS / "plots.yaml")
+KINDS = [kind for one in _yaml(CONFIGS / "categories.yaml") for kind in one["kinds"]]
+
+
+@pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
+def test_a_page_has_the_plots_of_its_problem(bench):
+    assert records.departures(bench, RULE) == []
+
+
+def test_every_problem_has_its_plots():
+    assert set(RULE["problems"]) == {kind["id"] for kind in KINDS}
+    for problem, plots in RULE["problems"].items():
+        assert tuple(plots) == tuple(records.QUESTIONS), problem
+    questions = [
+        names for plots in RULE["problems"].values() for names in plots.values()
+    ]
+    named = {name for names in questions for name in names}
+    assert named == set(RULE["plots"])
+
+
+def test_a_plot_is_drawn_as_a_standard_one_that_exists():
+    named = {plot["standard"] for plot in RULE["plots"].values()} - {None}
+    assert named <= set(_yaml(ROOT / "docs" / "apps" / "plots" / "plots.yaml"))
+
+
+def test_the_table_of_plots_for_readers_is_the_rule():
+    page = ROOT / "docs" / "design" / "standard_plots.md"
+    lines = page.read_text(encoding="utf-8").splitlines()
+    for kind in KINDS:
+        plots = RULE["problems"][kind["id"]].values()
+        cells = [", ".join(f"`{name}`" for name in names) or "none" for names in plots]
+        assert " | ".join([f"| {kind['name']}", *cells]) + " |" in lines
+    for name, plot in RULE["plots"].items():
+        what = plot["what"][0].upper() + plot["what"][1:]
+        standard = f"`{plot['standard']}`" if plot["standard"] else "to be drawn"
+        assert f"| `{name}` | {what} | {standard} |" in lines
+
+
 def test_the_browser_has_the_scores_the_scenario_reported():
     # two ways to the same numbers: the run itself, and the maps it saved
     kb = ROOT / "results" / "metrics" / "kb" / "gulf_stream_cloud_gaps_v1.json"
@@ -162,6 +200,8 @@ def _write(folder: Path, name: str, content: object) -> None:
 
 def test_records_that_do_not_fit_together_are_errors(tmp_path):
     _write(tmp_path, "categories.yaml", [{"id": "c", "kinds": [{"id": "p"}]}])
+    rule = {"plots": {"map": {"what": "a map"}}, "problems": {"p": {"right": ["map"]}}}
+    _write(tmp_path, "plots.yaml", rule)
     bench = {"id": "b", "problem": "p", "dataset": "d", "rival": "m"}
     _write(tmp_path, "benches/b.yaml", bench)
     with pytest.raises(ValueError, match="b names d"):
@@ -169,7 +209,8 @@ def test_records_that_do_not_fit_together_are_errors(tmp_path):
     _write(tmp_path, "datasets/d.yaml", {"id": "d"})
     _write(tmp_path, "models/m.yaml", {"id": "m"})
     found = records.read_records(tmp_path, tmp_path)
-    assert found["problems"] == [{"id": "p", "category": "c", "page": False}]
+    problem = {"id": "p", "category": "c", "page": False, "plots": {"right": ["a map"]}}
+    assert found["problems"] == [problem]
 
     _write(tmp_path, "benches/b.yaml", bench | {"results": [{"model": "m"}]})
     with pytest.raises(FileNotFoundError, match="browser_bench"):
@@ -309,6 +350,8 @@ def _filled_series() -> FilledSeries:
         reference=truth,
         seen=~judged & np.isfinite(truth),
         judged=judged,
+        # one path that moves twice as much as the readings, and one that stands still
+        draws=np.stack([2 * np.arange(20.0), np.zeros(20)]),
     )
 
 
@@ -351,6 +394,10 @@ def test_a_record_with_gaps_is_scored_by_hand():
     # an answer that is off by a constant in each gap moves as the readings do
     assert metrics["method.movement_kept"] == pytest.approx(1.0)
     assert metrics["rival.movement_kept"] == 0.0
+    assert metrics["method.draws_movement_kept"] == pytest.approx(1.0)
+    assert "rival.draws_movement_kept" not in metrics
+    assert metrics["method.inside_split_1"] == pytest.approx(100.0)
+    assert metrics["method.inside_split_2"] == 0.0
     # CRPS of a normal: σ (z (2 Φ(z) − 1) + 2 φ(z) − 1 / √π), at z = 1 and z = 2
     assert metrics["method.crps"] == pytest.approx((3 * 0.6024 + 5 * 1.4528) / 8, 1e-3)
     # and of a single value: |4 − y|, over 2, 3, 4 and 10 to 14
@@ -359,7 +406,13 @@ def test_a_record_with_gaps_is_scored_by_hand():
 
 def test_the_files_of_a_record_hold_its_gaps_and_the_ranges():
     files = gaps.gap_files(GAPS, SCENARIO, lambda _: _filled_series())
-    assert set(files) == {"record", "calibration", "fill-method", "fill-rival"}
+    assert set(files) == {
+        "record",
+        "calibration",
+        "fill-method",
+        "fill-rival",
+        "paths-method",
+    }
     record = files["record"]
     # days since 1970, as the engine counts them
     assert (
@@ -375,6 +428,10 @@ def test_the_files_of_a_record_hold_its_gaps_and_the_ranges():
     fill = _unpack(files["fill-method"]["fill"])
     assert np.flatnonzero(np.isfinite(fill)).tolist() == [2, 3, 4, *range(10, 15), 17]
     assert "spread" not in files["fill-rival"]
+    paths = _unpack(files["paths-method"]["paths"])
+    assert paths.shape == (2, 20)
+    assert np.array_equal(np.isfinite(paths[0]), np.isfinite(fill))
+    assert paths[:, 12] == pytest.approx([24.0, 0.0])
     calibration = files["calibration"]
     assert set(calibration["inside"]) == {"method"}
     # a range of 69 % reaches 1.02, and one of 68 % only 0.99
