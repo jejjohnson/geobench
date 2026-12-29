@@ -9,10 +9,15 @@ from typing import Any
 import numpy as np
 from jaxtyping import Bool, Float
 
-from geobench.browser.fills import Entry, Read
+from geobench.browser.fills import Entry, Read, maps_of
 from geobench.core.fields import FilledMaps
 from geobench.kb.backends.numpy.fields import steepness
-from geobench.scores.fronts import cell_size, front_shifts, sharpness_ratio
+from geobench.scores.fronts import (
+    cell_size,
+    front_shifts,
+    mean_spectrum,
+    sharpness_ratio,
+)
 
 
 Maps = Float[np.ndarray, "time y x"]
@@ -20,10 +25,11 @@ Maps = Float[np.ndarray, "time y x"]
 
 def _answers(bench: Entry, read: Read) -> dict[str, tuple[FilledMaps, Maps]]:
     # the saved file of each result, and which of its maps are the answer
-    files = {r["id"]: read(r["maps"]["maps"]) for r in bench["results"]}
+    found = {r["id"]: maps_of(r, {}, read) for r in bench["results"]}
     return {
-        r["id"]: (files[r["id"]], getattr(files[r["id"]], r["from"]))
-        for r in bench["results"]
+        name: (one[0], getattr(one[0], one[1]))
+        for name, one in found.items()
+        if one is not None
     }
 
 
@@ -44,14 +50,16 @@ def score_whole_maps(bench: Entry, read: Read) -> dict[str, float]:
         read: Gives the maps a variant of the scenario saved.
 
     Returns:
-        ``<result>.front_moved``, the mean distance between the front of the answer and
-        the true one [km], and ``<result>.sharpness``, the slope of the steep cells over
-        the true one, whole and with ``_split_<k>`` for each split that has such a day;
-        and ``whole.days``, how many days those are.
+        ``<result>.front_moved``, the mean over the days of the shift, in whole cells,
+        that best lines up the slopes of the answer with the true ones [km];
+        ``<result>.front_moved_days``, the share of days on which it is not zero [%];
+        and ``<result>.sharpness``, the slope of the steep cells over the true one. Each
+        is over all those days, and with ``_split_<k>`` for each split that has one.
+        ``whole.days`` is how many days those are, and ``whole.of`` out of how many.
     """
     answers = _answers(bench, read)
     whole = whole_days(answers)
-    metrics = {"whole.days": float(whole.sum())}
+    metrics = {"whole.days": float(whole.sum()), "whole.of": float(whole.size)}
     for name, (fields, estimate) in answers.items():
         axes = fields.latitudes, fields.longitudes
         slopes = steepness(estimate[whole], *axes)
@@ -62,6 +70,8 @@ def score_whole_maps(bench: Entry, read: Read) -> dict[str, float]:
         groups |= {f"_split_{split}": splits == split for split in np.unique(splits)}
         for suffix, days in groups.items():
             metrics[f"{name}.front_moved{suffix}"] = float(moved[days].mean())
+            moves = 100 * float((moved[days] > 0).mean())
+            metrics[f"{name}.front_moved_days{suffix}"] = moves
             metrics[f"{name}.sharpness{suffix}"] = sharpness_ratio(
                 slopes[days], true_slopes[days], bench["steep_quantile"]
             )
@@ -80,20 +90,18 @@ def spectrum_file(bench: Entry, read: Read) -> dict[str, Any]:
         grid holds in both directions; and ``power`` [unit² per cycle/km], the mean over
         the days that every method filled, of the ``truth`` and of each result.
     """
-    from diagnostix import spectra
-
     answers = _answers(bench, read)
     whole = whole_days(answers)
     fields, _ = next(iter(answers.values()))
     spacing = cell_size(fields.latitudes, fields.longitudes)
     maps = {"truth": fields.reference} | {n: maps for n, (_, maps) in answers.items()}
-    found = {n: spectra.isotropic_spectrum(m[whole], spacing) for n, m in maps.items()}
-    wavenumber = np.asarray(found["truth"].wavenumber)
+    found = {n: mean_spectrum(m[whole], spacing) for n, m in maps.items()}
+    wavenumber, _ = found["truth"]
     kept = (wavenumber > 0) & (wavenumber <= 0.5 / max(spacing))
     return {
         "wavenumber": wavenumber[kept].round(7).tolist(),
         "power": {
-            name: [float(f"{v:.4g}") for v in one.power.mean(axis=0)[kept]]
-            for name, one in found.items()
+            name: [float(f"{v:.4g}") for v in power[kept]]
+            for name, (_, power) in found.items()
         },
     }

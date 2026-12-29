@@ -184,12 +184,12 @@ stages:
             cache: false
   # A bench of the browser in the docs, scored part by part from the maps its scenario
   # saved, and the data its page draws. Without the data the page still has its scores.
-  # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
   browser_bench:
     foreach:
       argo-lost-salinity: {scenario: argo_lost_salinity_v1, environment: default}
       florida-gaps: {scenario: florida_current_gaps_v1, environment: default}
-      # its spectrum and the shift of its front come from diagnostix
+      # its spectrum and the shift of its front come from diagnostix, so pixi.lock is a
+      # dependency; no method runs again
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1, environment: geostack}
     do:
       cmd: pixi run -e ${item.environment} python scripts/score_bench.py ${key}
@@ -209,6 +209,7 @@ stages:
         - configs/browser/benches/${key}.yaml
         - configs/scenarios/${item.scenario}.yaml
         - results/predictions/kb/${item.scenario}
+        - pixi.lock
       outs:
         - docs/apps/browser/data/${key}
       metrics:

@@ -203,7 +203,8 @@ def test_whole_maps_are_scored_on_the_days_that_every_method_filled(fronts_drawn
     saved = _filled_fronts(fronts_drawn, cells=2)
     metrics = whole_maps.score_whole_maps(WHOLE, lambda _: saved)
     away = 2 * 0.25 * 111.195
-    assert metrics["whole.days"] == 19
+    assert (metrics["whole.days"], metrics["whole.of"]) == (19, 20)
+    assert metrics["moved.front_moved_days"] == pytest.approx(100 * 10 / 19)
     assert metrics["moved.front_moved_split_1"] == pytest.approx(away, rel=0.05)
     assert metrics["moved.front_moved_split_2"] == 0.0
     assert metrics["moved.front_moved"] == pytest.approx(away * 10 / 19, rel=0.05)

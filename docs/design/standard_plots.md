@@ -68,7 +68,7 @@ So the page of every problem in the [browser](../apps/browser.md) answers four q
 | Medium-range | `hovmoller` | `score-by-lead` | `calibration` | `hovmoller` |
 
 A bench that cannot draw one of its plots says why in its record, for example because no method gives a range. It may add plots that its own story needs.
-Every score has a plot that shows it, and a plot that shows neither a score nor a blind spot does not belong in this table.
+The main score and what it cannot see each have a plot, and a plot that shows neither a score nor a blind spot does not belong in this table.
 A score by lead time of a gap counts the days to the nearest reading. Detection has no plot of a range, because a suspicion is not a probability.
 
 The plots by name, with the plot of the [plot standards](../apps/plots.md) that each is drawn as:

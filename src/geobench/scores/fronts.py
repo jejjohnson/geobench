@@ -71,6 +71,24 @@ def sharpness_ratio(slopes: Maps, true_slopes: Maps, quantile: float) -> float:
     return float(found / np.quantile(true_slopes, quantile))
 
 
+def mean_spectrum(
+    maps: Float[np.ndarray, "time y x"], spacing: tuple[float, float]
+) -> tuple[Float[np.ndarray, " wavenumber"], Float[np.ndarray, " wavenumber"]]:
+    """The isotropic power spectrum of maps without holes, its mean over time.
+
+    Args:
+        maps: One map each time   [value].
+        spacing: The sides of a cell, y first   [km].
+
+    Returns:
+        The wavenumber [cycle/km] and the power [value² per cycle/km].
+    """
+    from diagnostix import spectra
+
+    found = spectra.isotropic_spectrum(maps, spacing)
+    return np.asarray(found.wavenumber), np.asarray(found.power).mean(axis=0)
+
+
 def error_by_scale(
     prediction: Maps,
     reference: Maps,
