@@ -1,0 +1,20 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: german-influenza
+name: Influenza in Germany
+what: "How many cases of influenza the laboratories confirmed, by week, state and age"
+# The files behind it, in configs/records/.
+records: [german_influenza]
+unit: cases
+carrier: GeoTimeSeries
+place: The 16 states of Germany
+years: "January 2020 to December 2026"
+size: one count for each week, state and age group
+source: "Robert Koch-Institut, notifications under the infection protection act"
+reference: {text: "Robert Koch-Institut 2026, Laborbestätigte Influenzafälle in Deutschland (CC BY 4.0)", url: "https://doi.org/10.5281/zenodo.25591853"}
+get: {text: "Zenodo, the edition of 24 December 2026", url: "https://zenodo.org/records/25591853"}
+used: []
+trap: >-
+  These are confirmed cases, and most people with influenza are never tested. The count also moves
+  when doctors test more. The last weeks of an edition still grow, so a bench on whole winters
+  sees numbers that nobody had at the time.

@@ -23,7 +23,7 @@
   }
   const { categories, problems, datasets, models, benches, waiting } = records;
   const [C, P, D, M, B] = [categories, problems, datasets, models, benches].map(by);
-  const QUESTIONS = { right: "Does the answer look right?", where: "Where is the main score lost?", range: "Is the range honest?", blind: "What can’t the main score see?", steady: "Does the order hold everywhere?" };
+  const QUESTIONS = { right: "Does the answer look right?", curves: "What did each method say?", where: "Where is the main score lost?", range: "Is the range honest?", blind: "What can’t the main score see?", steady: "Does the order hold everywhere?" };
   const ROLES = { main: "The main score", beside: "Read beside it", blind: "What the main score can’t see" };
   const state = { part: {} };
 
@@ -91,6 +91,12 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
     if (!page?.getElementById("figure")) return target.replaceWith(Object.assign(document.createElement("p"), { className: "failed", textContent: `${target.title}: this figure is not here. In a local copy, pixi run data-pull brings it; on the site, the last build could not reach it.` }));
     page.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
     new ResizeObserver(() => (target.style.height = `${Math.ceil(page.documentElement.getBoundingClientRect().height + 40)}px`)).observe(page.body);
+  }
+  function source(b) {
+    const [path, name] = b.scenario ? [`configs/scenarios/${b.scenario}.yaml`, b.scenario] : [`reports/${b.report}`, `report ${b.report}`];
+    if (b.figures) return ext({ url: REPO + path, text: name });
+    if (!b.scenario && !(b.report && b.results)) return EMPTY("proposed, not run");
+    return `${ext({ url: REPO + path, text: name })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}`;
   }
   const noPage = (p) => (p.page ? "" : ` ${EMPTY("no page yet")}`);
   const benchesOf = (key, x) => benches.filter((b) => b[key] === x.id);
@@ -173,7 +179,7 @@ ${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}<h2>Bench
     b: (b) => {
       const [p, d] = [P[b.problem], D[b.dataset]];
       return `${trail('<a href="#problems">Problems</a>', `<a href="#c-${p.category}">${esc(C[p.category].name)}</a>`, `<a href="#p-${p.id}">${esc(p.name)}</a>`)}<h1 tabindex="-1">${esc(b.name)}</h1><p class="lead">${esc(b.verdict)}</p>
-${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", b.scenario ? `${ext({ url: `${REPO}configs/scenarios/${b.scenario}.yaml`, text: b.scenario })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}` : b.figures ? ext({ url: `${REPO}reports/${b.report}`, text: `report ${b.report}` }) : EMPTY("proposed, not run")]])}
+${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", source(b)]])}
 <h2>Ranking</h2><div data-ranking="${b.id}">${ranking(b)}</div>
 ${b.why ? `<h2>Why it comes out this way</h2><p>${esc(b.why)}</p>` : ""}${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}
 ${b.plots ? `<h2>How it looks</h2>${plots(b)}` : ""}${b.figures ? `<h2>The figures of the report</h2>${figures(b)}` : ""}

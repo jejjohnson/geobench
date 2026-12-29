@@ -1,0 +1,5 @@
+id: stocks-and-flows
+name: Stocks and flows
+kind: Balance
+gives: one curve
+what: "Follows how much is in each stock and what flows between them, so nothing appears or gets lost."

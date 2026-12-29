@@ -1,0 +1,5 @@
+id: exponential-curve
+name: Exponential growth
+kind: Line or curve
+gives: one curve
+what: "Grows or shrinks by the same factor each day, and never runs out of anything."

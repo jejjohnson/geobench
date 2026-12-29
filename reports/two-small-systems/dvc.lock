@@ -1,0 +1,198 @@
+schema: '2.0'
+stages:
+  drug:
+    cmd: python drug.py
+    deps:
+    - path: ../../data/raw/theophylline
+      hash: md5
+      md5: b1b92a0c5e2406e48eb084ca65aba6fe.dir
+      size: 3147
+      nfiles: 1
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1931a9befe39ac8d92e879a958695bac
+      size: 6993
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/worlds/observers/theophylline.py
+      hash: md5
+      md5: 2a00b4ce7cbb7561a47d97037eecb99b
+      size: 1424
+    - path: drug.py
+      hash: md5
+      md5: fc5b53ca352657cf36b9a4102451b550
+      size: 4536
+    - path: shared.py
+      hash: md5
+      md5: 08974ec27337fd8a693617c7976cd804
+      size: 2729
+    params:
+      ../../configs/reports/two-small-systems.yaml:
+        drug:
+          bench: drug-hours-ahead
+          record: theophylline/theoph.csv
+          seen_until: 2.5
+          later_from: 12.0
+          planned:
+          - 3.5
+          - 5
+          - 7
+          - 9
+          - 12
+          - 24
+          step: 0.05
+          noise: 0.7
+          wide:
+            absorption:
+            - 1.5
+            - 3.0
+            loss:
+            - 0.08
+            - 2.0
+            volume:
+            - 0.5
+            - 2.0
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: balance
+            rival: average
+            part: all
+            expect: pass
+          - id: dose_only
+            method: dose_only
+            rival: average
+            part: all
+            expect: fail
+          - id: no_gut
+            method: no_gut
+            rival: average
+            part: all
+            expect: fail
+          - id: scaled_average
+            method: balance
+            rival: scaled
+            part: all
+            expect: fail
+    outs:
+    - path: ../../docs/apps/browser/data/drug-hours-ahead
+      hash: md5
+      md5: 65474f2d0c6a9fb4ee6671991e3dd0f0.dir
+      size: 108252
+      nfiles: 1
+    - path: ../../results/metrics/browser/drug-hours-ahead.json
+      hash: md5
+      md5: cfb7a43e3be44e260aac0e6d56b0461d
+      size: 31733
+  epidemic:
+    cmd: python epidemic.py
+    deps:
+    - path: ../../data/raw/german_influenza
+      hash: md5
+      md5: b574424fca46d04dd62cbc6e92e8b25c.dir
+      size: 749215
+      nfiles: 1
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1931a9befe39ac8d92e879a958695bac
+      size: 6993
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/worlds/observers/influenza.py
+      hash: md5
+      md5: 99553df37f7f4ba2371649f2e14102f6
+      size: 2277
+    - path: epidemic.py
+      hash: md5
+      md5: a868231f4a172fc6c1b604138d7f3ae1
+      size: 5283
+    - path: shared.py
+      hash: md5
+      md5: 08974ec27337fd8a693617c7976cd804
+      size: 2729
+    params:
+      ../../configs/reports/two-small-systems.yaml:
+        epidemic:
+          bench: flu-weeks-ahead
+          record: german_influenza/IfSG_Influenzafaelle.tsv
+          winters:
+          - 2022
+          - 2023
+          - 2024
+          - 2025
+          weeks:
+          - 40
+          - 20
+          begins_at: 2.0
+          asked_after:
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          ahead: 4
+          days_ill: 2.6
+          step: 1.0
+          noise: 0.3
+          wide:
+            growth:
+            - 1.3
+            - 1.3
+            pool:
+            - 300.0
+            - 5.0
+            first:
+            - 0.005
+            - 5.0
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: balance
+            rival: last
+            part: all
+            expect: pass
+          - id: nobody_runs_out
+            method: exponential
+            rival: last
+            part: all
+            expect: fail
+          - id: usual_winter
+            method: balance
+            rival: usual
+            part: all
+            expect: fail
+          - id: next_week
+            method: balance
+            rival: last
+            part: week_1
+            expect: fail
+    outs:
+    - path: ../../docs/apps/browser/data/flu-weeks-ahead
+      hash: md5
+      md5: 7c203519c2b5365a6fa39beee40d6ee3.dir
+      size: 126040
+      nfiles: 1
+    - path: ../../results/metrics/browser/flu-weeks-ahead.json
+      hash: md5
+      md5: f3d1c8c45e02c01282868ad2a8bf9bc3
+      size: 6095

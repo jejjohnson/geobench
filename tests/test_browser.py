@@ -36,6 +36,8 @@ def _yaml(path: Path):
 
 BENCHES = [_yaml(path) for path in sorted((CONFIGS / "benches").glob("*.yaml"))]
 RAN = [bench for bench in BENCHES if bench.get("results")]
+OF_SCENARIOS = [bench for bench in RAN if "scenario" in bench]
+OF_REPORTS = [bench for bench in RAN if "report" in bench]
 
 
 @pytest.fixture(scope="module")
@@ -61,7 +63,7 @@ def test_everything_the_repository_holds_is_in_the_browser(shown):
     )
 
 
-@pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
+@pytest.mark.parametrize("bench", OF_SCENARIOS, ids=lambda bench: bench["id"])
 def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
     scenario = _yaml(ROOT / "configs" / "scenarios" / f"{bench['scenario']}.yaml")
     saved = {v["id"] for v in scenario["variants"] if v.get("save_fields")}
@@ -70,6 +72,19 @@ def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
     assert used == saved
     stage = _yaml(ROOT / "dvc.yaml")["stages"]["browser_bench"]["foreach"]
     assert stage[bench["id"]]["scenario"] == bench["scenario"]
+
+
+@pytest.mark.parametrize("bench", OF_REPORTS, ids=lambda bench: bench["id"])
+def test_a_bench_agrees_with_its_report(bench):
+    settings = _yaml(ROOT / "configs" / "reports" / f"{bench['report']}.yaml")
+    (own,) = [part for part in settings.values() if part["bench"] == bench["id"]]
+    results = {result["id"] for result in bench["results"]}
+    scored = json.loads((METRICS / f"{bench['id']}.json").read_text())
+    # every method that was scored is shown, and every split
+    assert results == {name.split(".")[0] for name in scored if ".all.rmse" in name}
+    splits = {name.split("_split_")[1] for name in scored if "_split_" in name}
+    assert len(splits) == len(bench["splits"])
+    assert {case["method"] for case in own["verdicts"]} <= results
 
 
 @pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])

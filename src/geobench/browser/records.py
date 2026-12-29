@@ -12,7 +12,8 @@ import yaml
 
 
 FOLDERS = ("problems", "datasets", "models", "benches")
-# The questions a bench's plots answer. `steady` is ours, and a bench may leave it out.
+# The questions a bench's plots answer. `curves` and `steady` are ours, and a
+# bench may leave them out.
 QUESTIONS = ("right", "where", "range", "blind")
 _NAME = re.compile(r"\{([a-z][\w.]*)(?::([^{}]+))?\}")
 

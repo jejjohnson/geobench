@@ -2,7 +2,8 @@
    the bench's record gives it, and fills the places in `at`: stage (the drawing), read (the
    value under the cursor), controls, and bench (the record with its scores in `metrics`).
    Maps, a filled record and a calibration curve read data/<bench>/*.json, which
-   scripts/score_bench.py writes; the others need only the scores. */
+   scripts/score_bench.py writes (for a report, its own scripts); the others need only the
+   scores. */
 "use strict";
 
 {
@@ -456,6 +457,104 @@
     say: (days, lead, count) => `${days} away from a reading: ${lead}. There were ${count} such days.`,
   });
 
+  /** The readings of one case, the ones a method was given and the ones it was asked for, with
+      what every method said. curves.json lists the cases: `at` and `read`, and for each of its
+      `looks` how many readings were `seen` and the `lines` of the methods. */
+  PLOTS["next-readings"] = async (at) => {
+    const { bench } = at;
+    const cases = await read(`${bench.id}/curves`);
+    const { along, axis: quantity, unit, every } = bench.shown;
+    const { colours, dashed } = looks(bench);
+    const shown = new Set(["readings", ...bench.results.map((r) => r.id)]);
+    const now = { on: true, one: cases[bench.shown.case], look: bench.shown.look, cursor: 0 };
+    const start = () => { now.cursor = now.one.looks[now.look].seen; };
+    start();
+    const show = readout(at.read);
+    /** What a line says at one place, between the places it was saved at. */
+    const says = ({ at: xs, says: ys }, x) => {
+      const j = xs.findIndex((v) => v >= x);
+      if (j < 0 || x < xs[0]) return NaN;
+      return j ? ys[j - 1] + ((ys[j] - ys[j - 1]) * (x - xs[j - 1])) / (xs[j] - xs[j - 1]) : ys[0];
+    };
+    const byName = Object.fromEntries(bench.results.map((r) => [r.short, r.id]));
+    const fill = seriesTable(at.controls, {
+      caption: "At the reading under the cursor", columns: [`Said [${unit}]`, "Minus the reading"],
+      rows: Object.assign([...bench.results.map((r) => ({ name: r.short, colour: colours[r.short], mark: r.like ? "dash" : "" })), { name: "What was read", colour: "#191919", mark: "ring" }], { heading: "Method" }),
+      toggle: (name, on) => (shown[on ? "add" : "delete"](byName[name] ?? "readings"), plot.redraw()),
+    });
+    const plot = new Plot(at.stage, {
+      label: "One case: the readings that were given, those that came later, and what each method said", stretch: true,
+      seen: (on) => (now.on = on),
+      height: (width) => (width < 520 ? 380 : clamp(innerHeight * 0.6, 420, 560)),
+      draw(plot) {
+        const { at: xs, read: ys, looks: all } = now.one;
+        const { seen, lines } = all[now.look];
+        const left = plot.narrow ? 46 : 60;
+        const drawn = bench.results.filter((r) => shown.has(r.id));
+        const top = Math.max(...ys, ...drawn.flatMap((r) => lines[r.id].says).map((v) => Math.min(v, 2.5 * Math.max(...ys))));
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 14, height: plot.height - 54 }, axis({ from: xs[0] - 0.02 * xs.at(-1), to: 1.02 * xs.at(-1), label: along }), axis({ from: 0, to: 1.06 * top, label: quantity }));
+        panel.grid();
+        panel.clip(() => {
+          const border = (xs[seen - 1] + xs[seen]) / 2;
+          panel.line([border, border], [0, 1.06 * top], { colour: plot.colour("soft"), width: 1.4, dash: [3, 4] });
+          for (const r of [...drawn].reverse()) {
+            panel.line(lines[r.id].at, lines[r.id].says, { colour: onGround(colours[r.short], at.stage), width: 2.5, dash: dashed.includes(r.short) ? [7, 5] : [] });
+          }
+          if (!shown.has("readings")) return;
+          panel.points(xs.slice(0, seen), ys.slice(0, seen), { fill: plot.colour("ink"), size: 3.4 });
+          panel.points(xs.slice(seen), ys.slice(seen), { fill: plot.colour("ground"), edge: plot.colour("ink"), size: 3.8, width: 1.6 });
+        });
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { at: xs, read: ys, looks: all, name } = now.one;
+        const { seen, lines } = all[now.look];
+        const [i, x, truth] = [now.cursor, xs[now.cursor], ys[now.cursor]];
+        plot.panels.main.cross(x);
+        const said = Object.fromEntries(bench.results.map((r) => [r.short, i < seen ? NaN : says(lines[r.id], x)]));
+        for (const [method, v] of Object.entries(said)) fill(method, v === v ? [v.toFixed(1), signed(v - truth, 1)] : ["", ""]);
+        fill("What was read", [truth.toFixed(1), ""]);
+        const where = `${name}, ${along.toLowerCase()}: ${+x.toFixed(1)}.`;
+        if (i < seen) return show(`${truth.toFixed(1)} ${unit}, given`, `${where} Every method saw this reading.`);
+        const known = Object.keys(said).filter((method) => said[method] === said[method]);
+        if (!known.length) return show(`${truth.toFixed(1)} ${unit}`, `${where} Later than what was asked.`);
+        const close = known.sort((a, b) => Math.abs(said[a] - truth) - Math.abs(said[b] - truth))[0];
+        show(`${truth.toFixed(1)} ${unit}, hidden`, `${where} The closest is ${close}, with ${said[close].toFixed(1)} ${unit}.`);
+      },
+      point: (_, x) => { now.cursor = nearestIn(now.one.at, x); },
+      step(dx) {
+        if (!dx) return false;
+        now.cursor = clamp(now.cursor + dx, 0, now.one.at.length - 1);
+      },
+    });
+    // the lines to leave out at first are switched off, as a reader would
+    [...at.controls.querySelectorAll("tbody button")].forEach((button, i) => bench.results[i] && !bench.shown.lines.includes(bench.results[i].id) && button.click());
+    player(at.controls, {
+      count: cases.length, first: bench.shown.case, name: "Case", pause: 1200, print: (k) => `${k + 1} of ${cases.length}, ${cases[k].name}`, visible: () => now.on && at.stage.isConnected,
+      change: (k) => ((now.one = cases[k]), start(), plot.redraw()),
+    });
+    if (now.one.looks.length > 1) choice(at.controls, `How many ${every}`, now.one.looks.map(({ seen }, k) => [k, `${seen} ${every}`]), now.look, (k) => ((now.look = k), start(), plot.redraw()));
+  };
+
+  /** The error by how far ahead the reading lies; `leads` of the bench names the part of each. */
+  PLOTS["score-by-lead"] = async (at) => {
+    const { bench } = at;
+    const { title, each } = bench.leads;
+    const unit = unitOf(bench);
+    const xs = each.map((lead) => lead.at);
+    const reach = 0.04 * (xs.at(-1) - xs[0]);
+    scoreLines(at, {
+      label: `Error by ${title.toLowerCase()}`, xs, first: 0,
+      x: () => axis({ from: xs[0] - reach, to: xs.at(-1) + reach, ticks: xs, minors: [], format: String, label: title }),
+      key: (r, i) => `${r.id}.${each[i].part}.rmse`,
+      title: `${bench.score.name} [${unit}]`, caption: "At the cursor", column: `${bench.score.name} [${unit}]`,
+      where: (i, lines) => {
+        const lead = best(lines, i);
+        return [`${lines[lead][i].toFixed(2)} ${unit}`, `The smallest error, ${title.toLowerCase()}: ${xs[i]}. It is of ${lead}, over ${bench.metrics[`${each[i].part}.cells`]} readings.`];
+      },
+    });
+  };
+
   const bySplit = (at, more) => {
     const { bench } = at;
     const xs = bench.splits.map((_, i) => i);
@@ -478,7 +577,7 @@
       where: (i, lines) => {
         const [rival, ...others] = bench.results.map((r) => r.short);
         const ahead = others.map((name) => [name, lines[name].filter((v, k) => v < lines[rival][k]).length]);
-        return [`${best(lines, i)} leads`, `${marked.length > 1 ? `${part.label}, in` : "In"} the ${bench.split_name} from ${bench.splits[i]}, with ${amount(lines[best(lines, i)][i], unit)}. ${rival} is beaten in ${ahead.map(([name, k]) => `${k} of ${lines[rival].length} by ${name}`).join(", ")}.`];
+        return [`${best(lines, i)} leads`, `${marked.length > 1 ? `${part.label}, in the ${bench.split_name} from` : bench.split_says ?? `In the ${bench.split_name} from`} ${bench.splits[i]}, with ${amount(lines[best(lines, i)][i], unit)}. ${rival} is beaten in ${ahead.map(([name, k]) => `${k} of ${lines[rival].length} by ${name}`).join(", ")}.`];
       },
     });
     if (marked.length > 1) choice(at.controls, "Which part", marked.map((x) => [x.id, x.label]), part.id, (id) => ((part = marked.find((x) => x.id === id)), redraw()));
