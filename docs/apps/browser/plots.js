@@ -408,6 +408,20 @@
     const name = (p) => `${p + 1} of ${data.days.length}, ${date(data.days[p])}`;
     return { data, cut, answer, name };
   }
+  /** Buttons that choose whose answer a plot shows. An answer that arrives after another
+      method was chosen is dropped, so a plot never shows one under the other's name. */
+  function methodChoice(at, now, answer, change) {
+    const { results } = at.bench;
+    let asked = now.result.id;
+    choice(at.controls, "Method", results.map((r) => [r.id, r.short]), asked, async (id) => {
+      asked = id;
+      const result = results.find((r) => r.id === id);
+      const { value } = await answer(result);
+      if (asked !== id) return;
+      Object.assign(now, { result, values: value });
+      change();
+    });
+  }
   const drawDial = (at, data, first, change) => dial(at.controls, { name: "Random draw of the readings to learn from", low: 1, high: data.draws, step: 1, value: first, print: (v) => `${v} of ${data.draws}`, change });
 
   /** One profile: what was read, and what every method said from the other quantities. */
@@ -573,12 +587,7 @@
         now.y = clamp(now.y - (dy * now.upper) / 40, 0, now.upper);
       },
     });
-    choice(at.controls, "Method", bench.results.map((r) => [r.id, r.short]), now.result.id, async (id) => {
-      now.result = bench.results.find((r) => r.id === id);
-      now.values = (await answer(now.result)).value;
-      redo();
-      plot.redraw();
-    });
+    methodChoice(at, now, answer, () => (redo(), plot.redraw()));
     drawDial(at, data, bench.shown.draw, (v) => ((now.draw = v - 1), redo(), plot.redraw()));
     choice(at.controls, "Which depths", [[400, "Upper 400 dbar"], [2000, "All depths"]], now.upper, (v) => (Object.assign(now, { upper: v, y: v / 4 }), redo(), plot.redraw()));
   };
@@ -728,11 +737,7 @@
       },
     });
     choice(at.controls, "Which third", bench.splits.map((name, k) => [k + 1, `From ${name}`]), now.split, (k) => (Object.assign(now, { split: k, i: start(k) }), plot.redraw()));
-    choice(at.controls, "Method", bench.results.map((r) => [r.id, r.short]), now.result.id, async (id) => {
-      now.result = bench.results.find((r) => r.id === id);
-      now.values = (await answer(now.result)).value;
-      plot.redraw();
-    });
+    methodChoice(at, now, answer, () => plot.redraw());
     drawDial(at, data, bench.shown.draw, (v) => ((now.draw = v - 1), plot.redraw()));
   };
 }
