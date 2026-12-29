@@ -8,7 +8,7 @@ import pytest
 
 from geobench.kb.backends.numpy import series
 from geobench.kb.runners import series_gaps
-from geobench.worlds.observers.cable import read_cable_transport
+from geobench.worlds.observers.cable import read_dated_transport
 from geobench.worlds.referees.linear_system import run_system
 
 
@@ -85,13 +85,13 @@ def test_withheld_blocks_are_whole_and_were_read():
 def test_the_yearly_files_make_one_series_with_every_day(tmp_path):
     (tmp_path / "1998.dat").write_text("% [Sv]\n 1998 12 30 NaN\n 1998 12 31 30.5\n")
     (tmp_path / "2000.dat").write_text("% [Sv]\n 2000 1 1 NaN 2\n 2000 1 2 31.0 1\n")
-    days, values = read_cable_transport(tmp_path.iterdir())
+    dates, values = read_dated_transport(tmp_path.iterdir())
     # 31 December 1998 to 2 January 2000, the year without a file left empty
-    assert days[-1] == 367
+    assert dates[-1] - dates[0] == np.timedelta64(367, "D")
     assert (values[0], values[-1]) == (30.5, 31.0)
     assert np.isnan(values[1:-1]).all()
     with pytest.raises(ValueError, match="two readings"):
-        read_cable_transport([tmp_path / "1998.dat"] * 2)
+        read_dated_transport([tmp_path / "1998.dat"] * 2)
 
 
 def test_a_record_drawn_from_the_covariance_is_held_as_often_as_the_interval_says(

@@ -308,6 +308,7 @@ GAPS = {
         {"id": "rival", "from": "rival", "maps": {"maps": "run"}},
     ],
     "ages": [[1, 1], [2, 3], [4, 9]],
+    "crps_levels": 200,
     "shown": {"step": 0.01},
 }
 SCENARIO = {"expected": {"interval": 0.9}}

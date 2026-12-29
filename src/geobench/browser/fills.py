@@ -50,9 +50,15 @@ def steep_cells(fields: FilledMaps, share: float) -> Masks:
     return front
 
 
-def _between(
-    lengths: Int[np.ndarray, "time y x"], days: tuple[int, int] | list[int]
-) -> Masks:
+def lasting(
+    lengths: Int[np.ndarray, "*axes"], days: tuple[int, int] | list[int]
+) -> Bool[np.ndarray, "*axes"]:
+    """Where a number of days lies between two others, both included.
+
+    Examples:
+        >>> lasting(np.array([1, 2, 3, 4]), [2, 3]).tolist()
+        [False, True, True, False]
+    """
     return (lengths >= days[0]) & (lengths <= days[1])
 
 
@@ -67,7 +73,7 @@ def part_cells(fields: FilledMaps, part: Entry, front_share: float) -> Masks:
     """
     cells = fields.judged
     if "gap_days" in part:
-        cells = cells & _between(hidden_for(fields), part["gap_days"])
+        cells = cells & lasting(hidden_for(fields), part["gap_days"])
     if part.get("only_front"):
         cells = cells & steep_cells(fields, front_share)
     return cells
@@ -130,7 +136,7 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
         errors = estimate - fields.reference
         lengths = hidden_for(fields)
         for first, last in bench["ages"]:
-            cells = fields.judged & _between(lengths, (first, last))
+            cells = fields.judged & lasting(lengths, (first, last))
             name = f"hidden_{first}_to_{last}_days"
             add_rmse(metrics, f"{result['id']}.{name}.rmse", errors, cells)
             metrics[f"{name}.cells"] = float(cells.sum())

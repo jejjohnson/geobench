@@ -65,6 +65,9 @@ results:
 # The error by how many days a hidden day lies from the nearest reading   [d].
 ages: [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 10]]
 
+# How many quantiles of a normal distribution its CRPS is taken over.
+crps_levels: 200
+
 # What the page’s plots hold: the gap to start with, counted from 0 (ten days, with an error close
 # to that of all gaps, and no other gap beside it), the days to show on both
 # sides of it, and the step that values are rounded to [Sv].

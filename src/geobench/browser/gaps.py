@@ -9,9 +9,9 @@ from typing import Any
 
 import numpy as np
 from jaxtyping import Bool, Float, Int
-from scipy import stats
+from scipy import ndimage, stats
 
-from geobench.browser.fills import Entry, add_rmse
+from geobench.browser.fills import Entry, add_rmse, lasting
 from geobench.core.fields import FilledSeries
 from geobench.figures.packed import pack_field
 from geobench.kb.backends.numpy.fields import gap_lengths
@@ -23,9 +23,6 @@ Days = Bool[np.ndarray, " time"]
 Values = Float[np.ndarray, " time"]
 ReadSeries = Callable[[str], FilledSeries]
 
-# The levels at which a normal distribution is read for its CRPS.
-LEVELS = 200
-
 
 def days_away(seen: Days) -> Int[np.ndarray, " time"]:
     """How many days each day lies from the nearest one that was seen, 0 if it was.
@@ -34,12 +31,7 @@ def days_away(seen: Days) -> Int[np.ndarray, " time"]:
         >>> days_away(np.array([True, False, False, False, True, False])).tolist()
         [0, 1, 2, 1, 0, 1]
     """
-    days = np.arange(seen.size)
-    readings = np.flatnonzero(seen)
-    after = np.searchsorted(readings, days)
-    ahead = np.abs(readings[np.minimum(after, readings.size - 1)] - days)
-    behind = np.abs(days - readings[np.maximum(after - 1, 0)])
-    return np.minimum(ahead, behind)
+    return np.rint(ndimage.distance_transform_edt(~seen)).astype(int)
 
 
 def gap_numbers(seen: Days) -> Int[np.ndarray, " time"]:
@@ -49,8 +41,7 @@ def gap_numbers(seen: Days) -> Int[np.ndarray, " time"]:
         >>> gap_numbers(np.array([False, True, False, False, True, False])).tolist()
         [1, 0, 2, 2, 0, 3]
     """
-    starts = np.diff((~seen).astype(int), prepend=0) == 1
-    return np.where(seen, 0, np.cumsum(starts))
+    return ndimage.label(~seen)[0]
 
 
 def part_days(series: FilledSeries, part: Entry) -> Days:
@@ -64,13 +55,10 @@ def part_days(series: FilledSeries, part: Entry) -> Days:
     """
     days = series.judged
     if "gap_days" in part:
-        first, last = part["gap_days"]
         lengths = gap_lengths(series.seen[:, None])[:, 0]
-        days = days & (lengths >= first) & (lengths <= last)
+        days = days & lasting(lengths, part["gap_days"])
     if "days_away" in part:
-        first, last = part["days_away"]
-        away = days_away(series.seen)
-        days = days & (away >= first) & (away <= last)
+        days = days & lasting(days_away(series.seen), part["days_away"])
     return days
 
 
@@ -118,8 +106,9 @@ def score_gaps(bench: Entry, scenario: Entry, read: ReadSeries) -> dict[str, flo
 
     Args:
         bench: The bench's record, with its ``parts``, its ``results``, the first year
-            of each of its ``splits``, and the groups of days to the nearest reading to
-            score apart, ``ages``.
+            of each of its ``splits``, the groups of days to the nearest reading to
+            score apart, ``ages``, and ``crps_levels``, how many quantiles of a normal
+            distribution its CRPS is taken over.
         scenario: The scenario that ran, for the share its interval should hold.
         read: Gives the record a variant of the scenario saved.
 
@@ -148,7 +137,7 @@ def score_gaps(bench: Entry, scenario: Entry, read: ReadSeries) -> dict[str, flo
         groups[f"away_{first}_to_{last}_days"] = part_days(series, group)
     metrics |= {f"{name}.cells": float(days.sum()) for name, days in groups.items()}
     periods = _periods(series, bench["splits"])
-    quantiles = stats.norm.ppf(midpoint_levels(LEVELS))
+    quantiles = stats.norm.ppf(midpoint_levels(bench["crps_levels"]))
     for result in bench["results"]:
         name = result["id"]
         series, estimate = _answer(result, read)

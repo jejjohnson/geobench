@@ -199,8 +199,7 @@ stages:
         - src/geobench/figures/standard/style.py
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy/fields.py
-        - src/geobench/kb/backends/numpy/prediction.py
+        - src/geobench/kb/backends/numpy
         - src/geobench/scores/calibration.py
         - configs/browser/benches/${key}.yaml
         - configs/scenarios/${item.scenario}.yaml

@@ -8793,8 +8793,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: 367b2d55ba9920bac675b6650bdef88b.dir
-      size: 78864
+      md5: 98ba3bfa9ad5bbf9c237c7066e9694b5.dir
+      size: 78546
       nfiles: 23
     outs:
     - path: results/figures/kb/gulf_stream_cloud_gaps_v1.csv
@@ -8832,12 +8832,12 @@ stages:
       size: 2487
     - path: src/geobench/browser/fills.py
       hash: md5
-      md5: 902bbc87b9e9a2869e5d84858b7e8239
-      size: 8849
+      md5: 4e5036c38eb8ee05c2857f4b12188959
+      size: 9052
     - path: src/geobench/browser/gaps.py
       hash: md5
-      md5: dcf4144057fbd5bd980a0a4c081bd58f
-      size: 9767
+      md5: 9ce80f83d813cdffc0d51fc464e7756a
+      size: 9426
     - path: src/geobench/core/fields.py
       hash: md5
       md5: 278e3b65bdca092fd536fa29479db42e
@@ -8854,14 +8854,11 @@ stages:
       hash: md5
       md5: 9c4fa87b3f596cd74ee196a46492ba8e
       size: 8466
-    - path: src/geobench/kb/backends/numpy/fields.py
+    - path: src/geobench/kb/backends/numpy
       hash: md5
-      md5: e803b09a03134966204405bc24cd66bf
-      size: 6587
-    - path: src/geobench/kb/backends/numpy/prediction.py
-      hash: md5
-      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
-      size: 8177
+      md5: 4d05274c7268188e6eb7a6a5268de0ea.dir
+      size: 166665
+      nfiles: 22
     - path: src/geobench/scores/calibration.py
       hash: md5
       md5: bcbbc4a80ae2c0850a87c61f2ffac78c
@@ -8916,8 +8913,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: 367b2d55ba9920bac675b6650bdef88b.dir
-      size: 78864
+      md5: 98ba3bfa9ad5bbf9c237c7066e9694b5.dir
+      size: 78546
       nfiles: 23
     outs:
     - path: results/figures/kb/florida_current_gaps_v1.csv
@@ -8938,8 +8935,8 @@ stages:
     deps:
     - path: configs/browser/benches/florida-gaps.yaml
       hash: md5
-      md5: b83cae47d4b15265933720c0731307a9
-      size: 3866
+      md5: 8780249c945b70fcea80802d2f69917b
+      size: 3954
     - path: configs/scenarios/florida_current_gaps_v1.yaml
       hash: md5
       md5: a66f64eaa309538b7983afb30e029b2e
@@ -8955,12 +8952,12 @@ stages:
       size: 2487
     - path: src/geobench/browser/fills.py
       hash: md5
-      md5: 902bbc87b9e9a2869e5d84858b7e8239
-      size: 8849
+      md5: 4e5036c38eb8ee05c2857f4b12188959
+      size: 9052
     - path: src/geobench/browser/gaps.py
       hash: md5
-      md5: dcf4144057fbd5bd980a0a4c081bd58f
-      size: 9767
+      md5: 9ce80f83d813cdffc0d51fc464e7756a
+      size: 9426
     - path: src/geobench/core/fields.py
       hash: md5
       md5: 278e3b65bdca092fd536fa29479db42e
@@ -8977,14 +8974,11 @@ stages:
       hash: md5
       md5: 9c4fa87b3f596cd74ee196a46492ba8e
       size: 8466
-    - path: src/geobench/kb/backends/numpy/fields.py
+    - path: src/geobench/kb/backends/numpy
       hash: md5
-      md5: e803b09a03134966204405bc24cd66bf
-      size: 6587
-    - path: src/geobench/kb/backends/numpy/prediction.py
-      hash: md5
-      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
-      size: 8177
+      md5: 4d05274c7268188e6eb7a6a5268de0ea.dir
+      size: 166665
+      nfiles: 22
     - path: src/geobench/scores/calibration.py
       hash: md5
       md5: bcbbc4a80ae2c0850a87c61f2ffac78c

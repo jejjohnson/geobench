@@ -20,6 +20,7 @@ What the page of a bench with holes in maps shows: a score for each part, for ea
 | `add_rmse` | function | Put √ mean e² over some cells into the metrics, unless there are none. |
 | `bench_maps` | function | The data files behind the maps of a bench's page, by name. |
 | `hidden_for` | function | How many days in a row each hidden cell stays hidden, part by part. |
+| `lasting` | function | Where a number of days lies between two others, both included. |
 | `part_cells` | function | The hidden cells that one part of a bench is scored on. |
 | `score_bench` | function | Every score of a bench, as flat metrics. |
 | `steep_cells` | function | The steepest share of the true maps' cells and days, chosen in each part. |
@@ -1301,7 +1302,6 @@ What the seabed cable across the Florida Straits read: one transport a day.
 
 | Name | Kind | What it does |
 |---|---|---|
-| `read_cable_transport` | function | The series of ``read_dated_transport``, its days counted from the first   [d]. |
 | `read_dated_transport` | function | NOAA's yearly files as one series with every day in it. |
 
 ## `geobench.worlds.observers.drifters`
