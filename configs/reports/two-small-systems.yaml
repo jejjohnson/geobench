@@ -32,7 +32,7 @@ drug:
   record: theophylline/theoph.csv
   seen_until: 2.5  # hours after the dose
   later_from: 12.0  # hours: the last samples, on their own
-  planned: [4, 5, 7, 9, 12, 24]  # hours at which the later samples were to be taken
+  planned: [3.5, 5, 7, 9, 12, 24]  # hours at which the later samples were to be taken
   step: 0.05  # hour
   noise: 0.7  # mg/L
   wide:

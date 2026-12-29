@@ -9,7 +9,7 @@ stages:
       - ../../src/geobench/core/record.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
-      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/influenza.py
       - epidemic.py
       - shared.py
@@ -28,7 +28,7 @@ stages:
       - ../../src/geobench/core/record.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
-      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/theophylline.py
       - drug.py
       - shared.py

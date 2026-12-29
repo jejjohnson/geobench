@@ -134,7 +134,7 @@ def run(
 
 @dataclasses.dataclass(frozen=True)
 class Belief:
-    """What is thought of the parameters before a case is seen, each 𝒩(mean, spread²)."""
+    """What is thought of the parameters before a case is seen: 𝒩(mean, spread²)."""
 
     mean: Parameters
     spread: Parameters

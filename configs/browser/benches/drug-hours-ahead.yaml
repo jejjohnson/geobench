@@ -7,7 +7,7 @@ problem: short-range
 dataset: theophylline
 name: The rest of the day after one dose
 report: two-small-systems
-hidden: "{all.cells:.0f} blood samples of {people:.0f} people, taken four hours after the dose or later"
+hidden: "{all.cells:.0f} blood samples of {people:.0f} people, taken three and a half hours after the dose or later"
 seen: "the person’s dose and the samples of the first two and a half hours, and the whole day of the other eleven"
 rival: average-curve
 # How the splits, numbered from 1, are called on the page.
@@ -48,7 +48,7 @@ results:
 # How far ahead each part is, for the plot of the error.
 leads:
   title: Hours after the dose
-  each: [{at: 4, part: hour_4}, {at: 5, part: hour_5}, {at: 7, part: hour_7}, {at: 9, part: hour_9}, {at: 12, part: hour_12}, {at: 24, part: hour_24}]
+  each: [{at: 3.5, part: hour_3.5}, {at: 5, part: hour_5}, {at: 7, part: hour_7}, {at: 9, part: hour_9}, {at: 12, part: hour_12}, {at: 24, part: hour_24}]
 
 # What the page’s first plot shows: its axes, and the case, look and lines to start with.
 shown: {along: Hours after the dose, axis: "Theophylline in the blood [mg/L]", unit: mg/L, look: 0, case: 0, lines: [average, balance, no_gut]}

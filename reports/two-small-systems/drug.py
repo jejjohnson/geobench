@@ -73,12 +73,12 @@ def main():
 
     misses = {name: np.concatenate(value) for name, value in misses.items()}
     hour, split = np.concatenate(hour), np.concatenate(split)
-    late = hour >= CONFIG["later_from"]
-    parts = dict(all=hour > 0, first=~late, late=late)
     # the hour that each blood sample was planned for: the nearest in the list
     planned = np.array(CONFIG["planned"])
     nearest = planned[np.abs(hour[:, None] - planned).argmin(axis=1)]
-    parts |= {f"hour_{k}": nearest == k for k in planned}
+    late = nearest >= CONFIG["later_from"]
+    parts = dict(all=hour > 0, first=~late, late=late)
+    parts |= {f"hour_{k:g}": nearest == k for k in planned}
     metrics = score(misses, parts, split)
     metrics |= judge(metrics, CONFIG, len(people))
     fits = np.exp(whole["balance"])

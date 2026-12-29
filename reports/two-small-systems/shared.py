@@ -7,6 +7,7 @@ import numpy as np
 
 from geobench.core.record import write_metrics
 from geobench.scores.rules import beyond_spread
+from geobench.tutorials.runs import rms
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,10 +29,10 @@ def score(misses, parts, splits):
     metrics = {f"{part}.cells": float(inside.sum()) for part, inside in parts.items()}
     for method, miss in misses.items():
         for part, inside in parts.items():
-            metrics[f"{method}.{part}.rmse"] = float(np.sqrt(np.mean(miss[inside] ** 2)))
+            metrics[f"{method}.{part}.rmse"] = rms(miss[inside])
             for split in np.unique(splits):
                 here = inside & (splits == split)
-                metrics[f"{method}.{part}.rmse_split_{split}"] = float(np.sqrt(np.mean(miss[here] ** 2)))
+                metrics[f"{method}.{part}.rmse_split_{split}"] = rms(miss[here])
     return metrics
 
 
@@ -42,6 +43,7 @@ def judge(metrics, config, count):
         of = lambda method, end="": metrics[f"{method}.{case['part']}.rmse{end}"] ** 2
         gains = [1 - of(case["method"], f"_split_{k}") / of(case["rival"], f"_split_{k}") for k in range(1, count + 1)]
         skill = 1 - of(case["method"]) / of(case["rival"])
+        # the rule of `held_out_years.wins`, which needs the knowledge base to import
         passed = skill > 0 and beyond_spread(gains, config["margin_spreads"])
         found |= {f"verdict.{case['id']}.skill": skill, f"verdict.{case['id']}.gain": float(np.mean(gains)), f"verdict.{case['id']}.gain_spread": float(np.std(gains, ddof=1)), f"verdict.{case['id']}.passed": float(passed)}
         print(f"{case['id']:<16} skill {skill:+.2f}, gain {np.mean(gains):+.2f} ± {np.std(gains, ddof=1):.2f}: {'pass' if passed else 'fail'}, expected {case['expect']}")

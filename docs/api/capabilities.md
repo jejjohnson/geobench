@@ -1208,7 +1208,7 @@ Small models made of stocks and flows, whatever the stocks hold.
 
 | Name | Kind | What it does |
 |---|---|---|
-| `Belief` | class | What is thought of the parameters before a case is seen: 𝒩(mean, spread²) each. |
+| `Belief` | class | What is thought of the parameters before a case is seen: 𝒩(mean, spread²). |
 | `Flow` | class | An amount that moves from one stock to another. |
 | `belief_from` | function | The mean and the spread of the parameters that other cases turned out to have. |
 | `first_order` | function | k x: a fixed share of a stock moves per unit of time. |

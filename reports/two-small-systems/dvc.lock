@@ -18,24 +18,24 @@ stages:
       size: 7030
     - path: ../../src/geobench/tutorials/balances.py
       hash: md5
-      md5: dedf6b819c750a73021e5705759a51e3
-      size: 6998
-    - path: ../../src/geobench/tutorials/settings.py
+      md5: 1931a9befe39ac8d92e879a958695bac
+      size: 6993
+    - path: ../../src/geobench/tutorials/runs.py
       hash: md5
-      md5: c718061a4bf5f8b644c5425223b72e01
-      size: 1505
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../../src/geobench/worlds/observers/theophylline.py
       hash: md5
       md5: 2a00b4ce7cbb7561a47d97037eecb99b
       size: 1424
     - path: drug.py
       hash: md5
-      md5: 03fd130e816955a73683c856d8ebd418
-      size: 4531
+      md5: fc5b53ca352657cf36b9a4102451b550
+      size: 4536
     - path: shared.py
       hash: md5
-      md5: aef3ebfe1791ffaca726d2fd9f7ca0b7
-      size: 2653
+      md5: 08974ec27337fd8a693617c7976cd804
+      size: 2729
     params:
       ../../configs/reports/two-small-systems.yaml:
         drug:
@@ -44,7 +44,7 @@ stages:
           seen_until: 2.5
           later_from: 12.0
           planned:
-          - 4
+          - 3.5
           - 5
           - 7
           - 9
@@ -92,8 +92,8 @@ stages:
       nfiles: 1
     - path: ../../results/metrics/browser/drug-hours-ahead.json
       hash: md5
-      md5: 5b46dddb1197705eaf25be378b09e070
-      size: 31605
+      md5: cfb7a43e3be44e260aac0e6d56b0461d
+      size: 31733
   epidemic:
     cmd: python epidemic.py
     deps:
@@ -112,12 +112,12 @@ stages:
       size: 7030
     - path: ../../src/geobench/tutorials/balances.py
       hash: md5
-      md5: dedf6b819c750a73021e5705759a51e3
-      size: 6998
-    - path: ../../src/geobench/tutorials/settings.py
+      md5: 1931a9befe39ac8d92e879a958695bac
+      size: 6993
+    - path: ../../src/geobench/tutorials/runs.py
       hash: md5
-      md5: c718061a4bf5f8b644c5425223b72e01
-      size: 1505
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../../src/geobench/worlds/observers/influenza.py
       hash: md5
       md5: 99553df37f7f4ba2371649f2e14102f6
@@ -128,8 +128,8 @@ stages:
       size: 5283
     - path: shared.py
       hash: md5
-      md5: aef3ebfe1791ffaca726d2fd9f7ca0b7
-      size: 2653
+      md5: 08974ec27337fd8a693617c7976cd804
+      size: 2729
     params:
       ../../configs/reports/two-small-systems.yaml:
         epidemic:

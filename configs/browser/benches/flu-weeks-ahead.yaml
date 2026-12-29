@@ -22,12 +22,13 @@ verdict: >-
   of the usual winter is as good or better, at {usual.all.rmse:.2f}.
 why: >-
   A wave turns because people run out who can still fall ill. The stocks hold that, and exponential
-  growth does not, so its error is the largest ({exponential.all.rmse:.2f}). But one week ahead “the
-  same as last week” is hard to beat ({last.week_1.rmse:.2f} against {balance.week_1.rmse:.2f}), and
-  the average of the other three winters already tells well when a wave turns.
+  growth does not, so its error is the largest ({exponential.all.rmse:.2f}). But one week ahead the
+  stocks do not beat “the same as last week” ({balance.week_1.rmse:.2f} against
+  {last.week_1.rmse:.2f}), and
+  the average of the other three winters is best there ({usual.week_1.rmse:.2f}).
 next: >-
-  A winter unlike the others, such as the first one after the pandemic, where the usual shape should
-  fail. The usual shape could also be the starting point of the stocks, in place of a rival.
+  A wave unlike the others, in another season or country, where the usual shape should fail. The usual
+  shape could also be the starting point of the stocks, in place of a rival.
 
 # One score for each part. The first is the one that lists show.
 parts:

@@ -29,6 +29,8 @@ What came out:
 - **The drug does not pass its test.** Its error is a quarter lower than the rival's and lower for 8 of 12 people, but person 10 is much worse, and the gain then varies more (0.58) than it amounts to (0.11).
 - **The other winters include later ones**, for the stocks and for the usual winter alike. This tests the methods against each other and is not a record of forecasts that anybody could have made then.
 
+After the first score, two samples taken shortly before hour 12 moved to the part "twelve hours or later" of the drug's bench, and the errors by hour were added. No comparison in the table uses either.
+
 | File | What it is |
 |---|---|
 | `epidemic.py` | The stage `epidemic`: 64 waves (16 states, four winters), each stopped after 3 to 11 weeks |
