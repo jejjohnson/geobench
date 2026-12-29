@@ -56,7 +56,7 @@ def model(y, slope_over=None):
     scale = numpyro.sample("scale", dist.HalfNormal(PRIOR["spread"]))
     shape = numpyro.sample("shape", dist.Normal(0.0, PRIOR["shape"]))
     if slope_over is not None:
-        location = location + numpyro.sample("slope", dist.Normal(0.0, 1.0)) * slope_over
+        location = location + numpyro.sample("slope", dist.Normal(0.0, PRIOR["slope"])) * slope_over
     numpyro.sample("y", GeneralizedExtremeValueDistribution(location, scale, shape), obs=y)
 
 

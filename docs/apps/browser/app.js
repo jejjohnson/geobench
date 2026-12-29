@@ -53,7 +53,7 @@
     return percent ? `${percent} % ${v < base ? "lower" : "higher"} than the rival` : "within 1 % of the rival";
   }
   function ranking(b) {
-    if (!b.results) return `<p>${EMPTY("Nobody has run this bench.")}</p>`;
+    if (!b.results) return `<p>${EMPTY(b.figures ? "The report scores no method, so there is nothing to rank." : "Nobody has run this bench.")}</p>`;
     const part = b.parts.find((x) => x.id === state.part[b.id]) ?? b.parts[0];
     const rows = ranked(b, part);
     const most = Math.max(...rows.map((x) => x.v));
@@ -83,6 +83,14 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
       const { plot, none } = b.plots[key];
       return `<section><h3>${question}</h3>${none ? `<p>${EMPTY("No plot")} ${esc(none)}</p>` : [plot].flat().map((name) => plotPlace(b, name)).join("")}</section>`;
     }).join("");
+  }
+  // the figures of a tutorial report: pages of their own, so each stands in a frame
+  const figures = (b) => Object.entries(b.figures).map(([name, title]) => `<iframe class="figure" loading="lazy" title="${esc(title)}" src="data/${esc(b.id)}/${esc(name)}.html"></iframe>`).join("");
+  function fit({ target }) {
+    const page = target.contentDocument;
+    if (!page?.getElementById("figure")) return target.replaceWith(Object.assign(document.createElement("p"), { className: "failed", textContent: `${target.title}: this figure is not here. In a local copy, pixi run data-pull brings it; on the site, the last build could not reach it.` }));
+    page.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
+    new ResizeObserver(() => (target.style.height = `${Math.ceil(page.documentElement.getBoundingClientRect().height + 40)}px`)).observe(page.body);
   }
   const noPage = (p) => (p.page ? "" : ` ${EMPTY("no page yet")}`);
   const benchesOf = (key, x) => benches.filter((b) => b[key] === x.id);
@@ -165,10 +173,10 @@ ${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}<h2>Bench
     b: (b) => {
       const [p, d] = [P[b.problem], D[b.dataset]];
       return `${trail('<a href="#problems">Problems</a>', `<a href="#c-${p.category}">${esc(C[p.category].name)}</a>`, `<a href="#p-${p.id}">${esc(p.name)}</a>`)}<h1 tabindex="-1">${esc(b.name)}</h1><p class="lead">${esc(b.verdict)}</p>
-${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", b.scenario ? `${ext({ url: `${REPO}configs/scenarios/${b.scenario}.yaml`, text: b.scenario })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}` : EMPTY("proposed, not run")]])}
+${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", b.scenario ? `${ext({ url: `${REPO}configs/scenarios/${b.scenario}.yaml`, text: b.scenario })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}` : b.figures ? ext({ url: `${REPO}reports/${b.report}`, text: `report ${b.report}` }) : EMPTY("proposed, not run")]])}
 <h2>Ranking</h2><div data-ranking="${b.id}">${ranking(b)}</div>
 ${b.why ? `<h2>Why it comes out this way</h2><p>${esc(b.why)}</p>` : ""}${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}
-${b.plots ? `<h2>How it looks</h2>${plots(b)}` : ""}
+${b.plots ? `<h2>How it looks</h2>${plots(b)}` : ""}${b.figures ? `<h2>The figures of the report</h2>${figures(b)}` : ""}
 ${b.next ? `<h2>What to run next</h2><p>${esc(b.next)}</p>` : ""}`;
     },
   };
@@ -210,6 +218,7 @@ ${b.next ? `<h2>What to run next</h2><p>${esc(b.next)}</p>` : ""}`;
     nav.scrollLeft = $("[aria-current]", nav).offsetLeft - nav.offsetLeft - 40;
     document.title = `${one ? one.name : TABS[tab]} · GeoBench browser`;
     document.querySelectorAll("[data-plot]").forEach((place) => near.observe(place));
+    document.querySelectorAll("iframe.figure").forEach((frame) => frame.addEventListener("load", fit));
     const part = hash.startsWith("c-") && document.getElementById(hash);
     if (part) part.scrollIntoView();
     else scrollTo(0, 0);

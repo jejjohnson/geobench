@@ -21,8 +21,8 @@ stages:
       size: 553
     - path: seville.py
       hash: md5
-      md5: 6aff760dca49c52553c04284d490106b
-      size: 5504
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
     - path: uv.lock
       hash: md5
       md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
@@ -85,6 +85,7 @@ stages:
             reach: 5.0
             spread: 5.0
             shape: 0.2
+            slope: 1.0
           warmup: 1000
           draws: 2000
           chains: 4
@@ -116,8 +117,8 @@ stages:
       size: 553
     - path: seville.py
       hash: md5
-      md5: 6aff760dca49c52553c04284d490106b
-      size: 5504
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
     - path: starts.py
       hash: md5
       md5: 9e63f1c656fdaf99756b712f1512f925
@@ -139,6 +140,7 @@ stages:
             reach: 5.0
             spread: 5.0
             shape: 0.2
+            slope: 1.0
           warmup: 1000
           draws: 2000
           chains: 4
@@ -177,8 +179,8 @@ stages:
       size: 553
     - path: seville.py
       hash: md5
-      md5: 6aff760dca49c52553c04284d490106b
-      size: 5504
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
     - path: uv.lock
       hash: md5
       md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
@@ -249,6 +251,7 @@ stages:
             reach: 5.0
             spread: 5.0
             shape: 0.2
+            slope: 1.0
           warmup: 1000
           draws: 2000
           chains: 4
@@ -300,8 +303,8 @@ stages:
       size: 441627
     - path: draw.py
       hash: md5
-      md5: 0475068dbfa13358f031a5c57711948c
-      size: 2274
+      md5: 9e3832e704b12c7a2564379f3e3d369f
+      size: 2519
     - path: fits/draws.npz
       hash: md5
       md5: 86976bbf5723af4a00c089dd5050a0f9
@@ -316,8 +319,8 @@ stages:
       size: 14483
     - path: seville.py
       hash: md5
-      md5: 6aff760dca49c52553c04284d490106b
-      size: 5504
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
     - path: uv.lock
       hash: md5
       md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
@@ -335,12 +338,18 @@ stages:
             reach: 5.0
             spread: 5.0
             shape: 0.2
+            slope: 1.0
           warmup: 1000
           draws: 2000
           chains: 4
           accept: 0.95
           seed: 0
     outs:
+    - path: ../../docs/apps/browser/data/seville-hottest-day
+      hash: md5
+      md5: c3f72b57ab22f4f7be6098dbae1fe7fd.dir
+      size: 460368
+      nfiles: 7
     - path: html
       hash: md5
       md5: c3f72b57ab22f4f7be6098dbae1fe7fd.dir

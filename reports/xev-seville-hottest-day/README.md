@@ -27,6 +27,7 @@ What came out:
 | `fits/fit.json`, `fits/draws.npz` | Every fit, the check, the level year by year, and 2,000 draws |
 | `fits/starts.json`, `fits/judged.json` | The chains that got lost, and the made-up records |
 | `html/<figure>.html` | One figure a file, that needs no network |
+| `docs/apps/browser/data/seville-hottest-day/` | The same figures, for the page of the bench in the browser of the docs |
 | `html/hottest_day.mjs` | Every figure in one module: what the tutorial's page loads |
 | `seville.js` | The drawing code, without the numbers |
 | `seville.py` | The record, the model, NUTS and the grid |

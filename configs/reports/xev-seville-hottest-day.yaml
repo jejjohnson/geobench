@@ -9,7 +9,7 @@ seville:
   last: 2022  # the last year of the AEMET record; later years only judge
   months: [5, 10]  # when the hottest day of a year can come
   days_at_least: 20  # that NOAA needs in a month, to fill one that AEMET leaves out
-  prior: {centre: 40.0, reach: 5.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none
+  prior: {centre: 40.0, reach: 5.0, spread: 5.0, shape: 0.2, slope: 1.0}  # degC, degC, degC, none, degC per ten years
   warmup: 1000
   draws: 2000  # of each chain
   chains: 4

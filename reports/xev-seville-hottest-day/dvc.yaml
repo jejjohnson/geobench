@@ -70,4 +70,5 @@ stages:
       - ../../configs/reports/xev-seville-hottest-day.yaml:
           - seville
     outs:
+      - ../../docs/apps/browser/data/seville-hottest-day
       - html

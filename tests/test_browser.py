@@ -4,6 +4,7 @@ change that adds them (``.claude/rules/browser.md``)."""
 
 from __future__ import annotations
 
+import ast
 import base64
 import datetime
 import json
@@ -89,6 +90,22 @@ KINDS = [kind for one in _yaml(CONFIGS / "categories.yaml") for kind in one["kin
 @pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
 def test_a_page_has_the_plots_of_its_problem(bench):
     assert records.departures(bench, RULE) == []
+
+
+@pytest.mark.parametrize(
+    "bench", [b for b in BENCHES if "figures" in b], ids=lambda bench: bench["id"]
+)
+def test_a_page_shows_every_figure_of_its_report(bench):
+    folder = ROOT / "reports" / bench["report"]
+    drawing = ast.parse((folder / "draw.py").read_text(encoding="utf-8"))
+    (figures,) = [
+        ast.literal_eval(line.value)
+        for line in drawing.body
+        if isinstance(line, ast.Assign) and line.targets[0].id == "FIGURES"
+    ]
+    assert bench["figures"] == figures
+    outs = _yaml(folder / "dvc.yaml")["stages"]["draw"]["outs"]
+    assert f"../../docs/apps/browser/data/{bench['id']}" in outs
 
 
 def test_every_problem_has_its_plots():

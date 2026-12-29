@@ -3,7 +3,8 @@
     pixi run dvc repro reports/xev-seville-hottest-day/dvc.yaml:draw
 
 Writes `html/<figure>.html`, one figure a file, and `html/hottest_day.mjs`, the module with every figure that pyrox's
-page loads (`docs/xtreme/figures/hottest_day.mjs`).
+page loads (`docs/xtreme/figures/hottest_day.mjs`). The same files go to `docs/apps/browser/data/`, for the page of the bench
+`seville-hottest-day` in the browser.
 """
 
 import json
@@ -17,6 +18,7 @@ from geobench.tutorials.figures import figure_module, pack, rounded, with_data, 
 
 HERE = Path(__file__).parent
 REPORTS = HERE.parent
+BROWSER = REPORTS.parent / "docs/apps/browser/data/seville-hottest-day"
 BORROWED = {
     REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose"),
     REPORTS / "gp-ozone-hole/ozone.js": ("halves",),
@@ -56,4 +58,6 @@ def figure_data():
 
 if __name__ == "__main__":
     module = figure_module(REPORTS / "gp-four-forms/start.js", "xev_hottest_day.md", [HERE / "seville.js"], BORROWED)
-    print(write_figures(HERE / "html", "hottest_day", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = with_data(module, figure_data())
+    for folder in (HERE / "html", BROWSER):
+        print(write_figures(folder, "hottest_day", module, FIGURES, REPORTS / "gp-four-forms/start.css"))
