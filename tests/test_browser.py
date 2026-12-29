@@ -5,6 +5,7 @@ change that adds them (``.claude/rules/browser.md``)."""
 from __future__ import annotations
 
 import base64
+import datetime
 import json
 import re
 import zlib
@@ -14,8 +15,8 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.browser import fills, records
-from geobench.core.fields import FilledMaps
+from geobench.browser import fills, gaps, records
+from geobench.core.fields import FilledMaps, FilledSeries
 from geobench.figures.packed import pack_field
 
 
@@ -100,6 +101,22 @@ def test_the_browser_has_the_scores_the_scenario_reported():
     for result, variant in (("patterns", "baseline"), ("one_pattern", "one_pattern")):
         expected = pytest.approx(reported[f"{variant}.front_kept"], rel=1e-6)
         assert scored[f"{result}.slope_kept"] == expected
+
+
+def test_the_florida_gaps_have_the_scores_the_scenario_reported():
+    kb = ROOT / "results" / "metrics" / "kb" / "florida_current_gaps_v1.json"
+    reported = json.loads(kb.read_text())
+    scored = json.loads((METRICS / "florida-gaps.json").read_text())
+    long_memory = "time_scale_ten_times_too_long"
+    for result, name in {
+        "gp": "baseline.error",
+        "line": "baseline.baseline_error",
+        "gp_long_memory": f"{long_memory}.error",
+    }.items():
+        assert scored[f"{result}.all.rmse"] == pytest.approx(reported[name], rel=1e-6)
+    for result, name in {"gp": "baseline", "gp_long_memory": long_memory}.items():
+        held = pytest.approx(100 * reported[f"{name}.coverage"], rel=1e-6)
+        assert scored[f"{result}.inside"] == held
 
 
 # --- the records ---
@@ -253,3 +270,96 @@ def test_the_maps_of_a_page_are_those_of_the_split_it_shows():
     assert errors[2, 2] == pytest.approx(np.sqrt(7 / 4), abs=0.01)
     # a cell that was never hidden has no error
     assert np.isnan(errors[0, 0])
+
+
+# --- the scores of a record with gaps ---
+
+
+def _filled_series() -> FilledSeries:
+    # twenty days across a new year, day k reads k; three hidden days, then five, and
+    # one day on which nothing was ever read
+    truth = np.arange(20.0)
+    judged = np.zeros(20, bool)
+    judged[2:5] = judged[10:15] = True
+    truth[17] = np.nan
+    first = datetime.date(1999, 12, 24).toordinal()
+    return FilledSeries(
+        days=first + np.arange(20),
+        # off by 1 in the first gap, by 2 in the second, with an error of 1 stated
+        prediction=np.arange(20.0) + np.where(np.arange(20) < 8, 1.0, 2.0),
+        spread=np.ones(20),
+        rival=np.full(20, 4.0),
+        reference=truth,
+        seen=~judged & np.isfinite(truth),
+        judged=judged,
+    )
+
+
+GAPS = {
+    "score": {"unit": "Sv"},
+    "splits": [1999, 2000],
+    "parts": [
+        {"id": "all"},
+        {"id": "edge", "days_away": [1, 1]},
+        {"id": "long", "gap_days": [4, 10]},
+    ],
+    "results": [
+        {"id": "method", "from": "prediction", "maps": {"maps": "run"}},
+        {"id": "rival", "from": "rival", "maps": {"maps": "run"}},
+    ],
+    "ages": [[1, 1], [2, 3], [4, 9]],
+    "crps_levels": 200,
+    "shown": {"step": 0.01},
+}
+SCENARIO = {"expected": {"interval": 0.9}}
+
+
+def test_a_record_with_gaps_is_scored_by_hand():
+    metrics = gaps.score_gaps(GAPS, SCENARIO, lambda _: _filled_series())
+    assert (metrics["gaps"], metrics["days"]) == (2, 20)
+    assert (metrics["read"], metrics["given"]) == (19, 11)
+    assert [metrics[f"{part}.cells"] for part in ("all", "edge", "long")] == [8, 4, 5]
+    assert metrics["method.all.rmse"] == pytest.approx(np.sqrt((3 * 1 + 5 * 4) / 8))
+    assert metrics["method.edge.rmse"] == pytest.approx(np.sqrt((2 * 1 + 2 * 4) / 4))
+    assert metrics["method.long.rmse"] == pytest.approx(2.0)
+    assert metrics["method.all.rmse_split_1"] == pytest.approx(1.0)
+    assert metrics["method.all.rmse_split_2"] == pytest.approx(2.0)
+    assert metrics["away_2_to_3_days.cells"] == 4
+    # no hidden day lies that far from a reading
+    assert "method.away_4_to_9_days.rmse" not in metrics
+    assert metrics["method.mean_error"] == pytest.approx(13 / 8)
+    # the 90 % range reaches 1.64 to both sides, which only the first gap is within
+    assert metrics["method.inside"] == pytest.approx(100 * 3 / 8)
+    assert "rival.inside" not in metrics
+    # an answer that is off by a constant in each gap moves as the readings do
+    assert metrics["method.movement_kept"] == pytest.approx(1.0)
+    assert metrics["rival.movement_kept"] == 0.0
+    # CRPS of a normal: σ (z (2 Φ(z) − 1) + 2 φ(z) − 1 / √π), at z = 1 and z = 2
+    assert metrics["method.crps"] == pytest.approx((3 * 0.6024 + 5 * 1.4528) / 8, 1e-3)
+    # and of a single value: |4 − y|, over 2, 3, 4 and 10 to 14
+    assert metrics["rival.crps"] == pytest.approx((2 + 1 + 0 + 6 + 7 + 8 + 9 + 10) / 8)
+
+
+def test_the_files_of_a_record_hold_its_gaps_and_the_ranges():
+    files = gaps.gap_files(GAPS, SCENARIO, lambda _: _filled_series())
+    assert set(files) == {"record", "calibration", "fill-method", "fill-rival"}
+    record = files["record"]
+    # days since 1970, as the engine counts them
+    assert (
+        record["start"]
+        == (datetime.date(1999, 12, 24) - datetime.date(1970, 1, 1)).days
+    )
+    assert record["gaps"] == [[2, 4], [10, 14]]
+    assert record["half"] == pytest.approx(1.6449)
+    readings = _unpack(record["readings"])
+    assert np.isnan(readings[17])
+    assert readings[12] == pytest.approx(12.0)
+    # a value for every day without a reading, the one that nobody read too
+    fill = _unpack(files["fill-method"]["fill"])
+    assert np.flatnonzero(np.isfinite(fill)).tolist() == [2, 3, 4, *range(10, 15), 17]
+    assert "spread" not in files["fill-rival"]
+    calibration = files["calibration"]
+    assert set(calibration["inside"]) == {"method"}
+    # a range of 69 % reaches 1.02, and one of 68 % only 0.99
+    assert calibration["stated"][67:69] == [0.68, 0.69]
+    assert calibration["inside"]["method"][67:69] == [0.0, 3 / 8]

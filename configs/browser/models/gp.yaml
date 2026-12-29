@@ -1,0 +1,5 @@
+id: gp
+name: Gaussian process
+kind: Gaussian process
+gives: "a range, or draws"
+what: Says how alike two readings are by how far apart they are, and gives a range as well as a guess.

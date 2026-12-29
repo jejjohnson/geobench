@@ -16,7 +16,6 @@ scenarios:
   - empty_and_leaking_scenes_v1
   - fast_thermistor_v1
   - florida_current_days_ahead_v1
-  - florida_current_gaps_v1
   - geostrophic_currents_from_a_map_v1
   - gulf_stream_like_field_v1
   - gulf_stream_temperature_forecast_v1
@@ -42,7 +41,6 @@ scenarios:
 records:
   - argo_4901707
   - climate_indices
-  - florida_current
   - gulf_stream_height
   - madrid_retiro
   - mapping_challenge_2020a

@@ -12,11 +12,14 @@ import yaml
 
 from geobench.core.fields import (
     FilledMaps,
+    FilledSeries,
     ForecastMaps,
     read_fields,
     read_filled,
+    read_series,
     write_fields,
     write_filled,
+    write_series,
 )
 from geobench.scores import rules
 from geobench.scores.published import compare_published
@@ -64,6 +67,20 @@ def test_filled_maps_come_back_with_their_masks_and_gaps(tmp_path):
         kept, was = getattr(found, field.name), getattr(saved, field.name)
         np.testing.assert_allclose(kept, was, atol=1e-5)
     assert found.seen.dtype == bool
+
+
+def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
+    values = np.random.default_rng(0).normal(32.0, 3.0, (4, 6))
+    values[3, 2] = np.nan
+    seen = np.array([True, True, False, False, True, True])
+    judged = np.array([False, False, False, True, False, False])
+    saved = FilledSeries(np.arange(723600, 723606), *values, seen, judged)
+    write_series(tmp_path / "a.nc", saved)
+    found = read_series(tmp_path / "a.nc")
+    for field in dataclasses.fields(FilledSeries):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_array_equal(kept, was)
+    assert found.judged.dtype == bool
 
 
 # --- the rules ---

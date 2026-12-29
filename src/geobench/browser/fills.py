@@ -50,9 +50,15 @@ def steep_cells(fields: FilledMaps, share: float) -> Masks:
     return front
 
 
-def _between(
-    lengths: Int[np.ndarray, "time y x"], days: tuple[int, int] | list[int]
-) -> Masks:
+def lasting(
+    lengths: Int[np.ndarray, "*axes"], days: tuple[int, int] | list[int]
+) -> Bool[np.ndarray, "*axes"]:
+    """Where a number of days lies between two others, both included.
+
+    Examples:
+        >>> lasting(np.array([1, 2, 3, 4]), [2, 3]).tolist()
+        [False, True, True, False]
+    """
     return (lengths >= days[0]) & (lengths <= days[1])
 
 
@@ -67,19 +73,22 @@ def part_cells(fields: FilledMaps, part: Entry, front_share: float) -> Masks:
     """
     cells = fields.judged
     if "gap_days" in part:
-        cells = cells & _between(hidden_for(fields), part["gap_days"])
+        cells = cells & lasting(hidden_for(fields), part["gap_days"])
     if part.get("only_front"):
         cells = cells & steep_cells(fields, front_share)
     return cells
 
 
-def _add_rmse(
+def add_rmse(
     metrics: dict[str, float],
     name: str,
-    errors: Float[np.ndarray, "time y x"],
-    cells: Masks,
+    errors: Float[np.ndarray, "*axes"],
+    cells: Bool[np.ndarray, "*axes"],
 ) -> None:
-    # nothing to score is no score, since a metrics file holds no NaN
+    """Put √ mean e² over some cells into the metrics, unless there are none.
+
+    Nothing to score is no score, since a metrics file holds no NaN.
+    """
     if cells.any():
         metrics[name] = float(np.sqrt(np.mean(errors[cells] ** 2)))
 
@@ -117,19 +126,19 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
             errors = getattr(fields, which) - fields.reference
             metrics[f"{part['id']}.cells"] = float(cells.sum())
             name = f"{result['id']}.{part['id']}.rmse"
-            _add_rmse(metrics, name, errors, cells)
+            add_rmse(metrics, name, errors, cells)
             for split in np.unique(fields.splits):
                 days = fields.splits == split
-                _add_rmse(metrics, f"{name}_split_{split}", errors[days], cells[days])
+                add_rmse(metrics, f"{name}_split_{split}", errors[days], cells[days])
     for result in bench["results"]:
         fields = read(result["maps"]["maps"])
         estimate = getattr(fields, result["from"])
         errors = estimate - fields.reference
         lengths = hidden_for(fields)
         for first, last in bench["ages"]:
-            cells = fields.judged & _between(lengths, (first, last))
+            cells = fields.judged & lasting(lengths, (first, last))
             name = f"hidden_{first}_to_{last}_days"
-            _add_rmse(metrics, f"{result['id']}.{name}.rmse", errors, cells)
+            add_rmse(metrics, f"{result['id']}.{name}.rmse", errors, cells)
             metrics[f"{name}.cells"] = float(cells.sum())
         slopes = steepness(fields.reference, fields.latitudes, fields.longitudes)
         front = surrounded(~fields.seen) & steep_cells(fields, share)

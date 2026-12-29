@@ -129,6 +129,7 @@ thead th{border-bottom:2px solid var(--ink)}
 .series .off .key{opacity:.25}
 .series .key{flex:none;width:22px;height:4px;margin:0;border-radius:2px;background:currentColor}
 .series .key.dash{background:linear-gradient(90deg,currentColor 60%,transparent 60%) 0/8px 100%}
+.series .key.ring{width:12px;height:12px;margin-inline:5px;border-radius:50%;background:none;border:2.2px solid}
 footer{border-top:1px solid var(--line);padding-block:18px 40px}
 @media(max-width:900px){
  .bar{flex-wrap:wrap;padding-block:8px;gap:4px 12px}.brand{flex:1}nav{order:3;flex:0 0 100%}

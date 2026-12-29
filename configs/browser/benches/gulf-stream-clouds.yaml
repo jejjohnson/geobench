@@ -12,6 +12,7 @@ seen: before and after; with the season taken out, also the six years before
 rival: straight-line
 # How the splits, numbered from 1, are called on the page, and when each begins.
 split_name: season
+split_axis: First month of the season
 splits: [Jan 2018, Apr 2018, Jul 2018, Oct 2018, Jan 2019, Apr 2019, Jul 2019, Oct 2019]
 score: {name: RMSE, unit: °C, better: low}
 # A name in braces is one of this bench's metrics.

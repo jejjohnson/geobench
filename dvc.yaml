@@ -101,7 +101,6 @@ stages:
   # The scenarios whose truth is a real record: the same script, with the record beside.
   kb_scenario_records:
     foreach:
-      florida_current_gaps_v1: {record: florida_current}
       florida_current_days_ahead_v1: {record: florida_current}
       madrid_next_day_interval_v1: {record: madrid_retiro}
       madrid_rain_tomorrow_v1: {record: madrid_retiro}
@@ -136,9 +135,11 @@ stages:
             cache: false
       plots:
         - results/figures/kb/${key}.csv
-  # The same, for a scenario that saves the maps of its variants, to be scored again.
+  # The same, for a scenario that saves the maps, or the record, of its variants, to be
+  # scored again.
   kb_scenario_fields:
     foreach:
+      florida_current_gaps_v1: {record: florida_current}
       gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
       gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
     do:
@@ -186,17 +187,20 @@ stages:
   # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
   browser_bench:
     foreach:
+      florida-gaps: {scenario: florida_current_gaps_v1}
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1}
     do:
       cmd: python scripts/score_bench.py ${key}
       deps:
         - scripts/score_bench.py
         - src/geobench/browser/fills.py
+        - src/geobench/browser/gaps.py
         - src/geobench/figures/packed.py
         - src/geobench/figures/standard/style.py
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
-        - src/geobench/kb/backends/numpy/fields.py
+        - src/geobench/kb/backends/numpy
+        - src/geobench/scores/calibration.py
         - configs/browser/benches/${key}.yaml
         - configs/scenarios/${item.scenario}.yaml
         - results/predictions/kb/${item.scenario}

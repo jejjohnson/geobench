@@ -1,5 +1,6 @@
-"""The maps of one variant of a run, saved so that they can be scored again without
-running the method. Apart from ``record``, which the timed stages depend on."""
+"""The maps, or the filled record, of one variant of a run, saved so that they can be
+scored again without running the method. Apart from ``record``, which the timed stages
+depend on."""
 
 from __future__ import annotations
 
@@ -63,6 +64,29 @@ class FilledMaps:
     reference: Float[np.ndarray, "time y x"]
     seen: Bool[np.ndarray, "time y x"]
     judged: Bool[np.ndarray, "time y x"]
+
+
+@dataclasses.dataclass(frozen=True)
+class FilledSeries:
+    """A record with days hidden, what a method and its rival put there, and the truth.
+
+    Args:
+        days: Every day in order, as ``datetime.date.toordinal`` counts them   [d].
+        prediction: The method's value on every day.
+        spread: The standard deviation that the method states for a reading.
+        rival: The rival's value on every day, which states none.
+        reference: The readings, NaN on a day without one.
+        seen: The days whose reading the method was given.
+        judged: The days whose reading was hidden, which count for the score.
+    """
+
+    days: Int[np.ndarray, " time"]
+    prediction: Float[np.ndarray, " time"]
+    spread: Float[np.ndarray, " time"]
+    rival: Float[np.ndarray, " time"]
+    reference: Float[np.ndarray, " time"]
+    seen: Bool[np.ndarray, " time"]
+    judged: Bool[np.ndarray, " time"]
 
 
 _MAPS = ("prediction", "rival", "reference")
@@ -130,3 +154,27 @@ def read_filled(path: str | Path) -> FilledMaps:
             **{name: saved[name].to_numpy().astype(float) for name in _MAPS},
             **{name: saved[name].to_numpy().astype(bool) for name in _MASKS},
         )
+
+
+def write_series(path: str | Path, series: FilledSeries) -> None:
+    """Write a filled record as one NetCDF file, in double precision."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    columns = {
+        field.name: ("time", getattr(series, field.name))
+        for field in dataclasses.fields(series)
+        if field.name != "days"
+    }
+    columns |= {name: ("time", getattr(series, name).astype("i1")) for name in _MASKS}
+    xr.Dataset(columns, {"days": ("time", series.days)}).to_netcdf(path)
+
+
+def read_series(path: str | Path) -> FilledSeries:
+    """Read the record that ``write_series`` wrote."""
+    with xr.open_dataset(path) as saved:
+        columns = {
+            field.name: saved[field.name].to_numpy()
+            for field in dataclasses.fields(FilledSeries)
+        }
+    masks = {name: columns[name].astype(bool) for name in _MASKS}
+    return FilledSeries(**columns | masks)
