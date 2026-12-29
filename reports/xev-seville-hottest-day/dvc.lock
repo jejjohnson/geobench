@@ -1,0 +1,402 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: data/aemet.csv
+      hash: md5
+      md5: 805c190f9781d67a2e0cf1caccf9b973
+      size: 20698
+    - path: data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: fit.py
+      hash: md5
+      md5: 0b6c88da0fbe2949fe4b751535243f20
+      size: 5439
+    - path: pyproject.toml
+      hash: md5
+      md5: 5e01dfdf69d9fd9b88523b0408bbd7a5
+      size: 553
+    - path: seville.py
+      hash: md5
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
+    - path: uv.lock
+      hash: md5
+      md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
+      size: 53140
+    params:
+      ../../configs/reports/xev-seville-hottest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          first_end: 1970
+          halves: 1986
+          grid:
+            location:
+            - 36.0
+            - 46.0
+            - 101
+            scale:
+            - 0.5
+            - 5.0
+            - 91
+            shape:
+            - -1.0
+            - 0.8
+            - 121
+          corner:
+            below: -0.7
+            grid:
+              location:
+              - -9.9863
+              - 50.0137
+              - 241
+              scale:
+              - 0.5046
+              - 60.5046
+              - 241
+              shape:
+              - -1.4
+              - -0.6
+              - 41
+          averaged_over:
+          - 43.0
+          - 60.0
+          - 3401
+          seed: 0
+          kept: 2000
+          chance: 1000
+        seville:
+          last: 2022
+          months:
+          - 5
+          - 10
+          days_at_least: 20
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+            slope: 1.0
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: fits/draws.npz
+      hash: md5
+      md5: 86976bbf5723af4a00c089dd5050a0f9
+      size: 44500
+    - path: fits/fit.json
+      hash: md5
+      md5: cc8c098271e41587dc1e7c1dbc5017b7
+      size: 13115
+  starts:
+    cmd: env PYTHONPATH=../../src uv run --locked python starts.py
+    deps:
+    - path: data/aemet.csv
+      hash: md5
+      md5: 805c190f9781d67a2e0cf1caccf9b973
+      size: 20698
+    - path: data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: pyproject.toml
+      hash: md5
+      md5: 5e01dfdf69d9fd9b88523b0408bbd7a5
+      size: 553
+    - path: seville.py
+      hash: md5
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
+    - path: starts.py
+      hash: md5
+      md5: 9e63f1c656fdaf99756b712f1512f925
+      size: 796
+    - path: uv.lock
+      hash: md5
+      md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
+      size: 53140
+    params:
+      ../../configs/reports/xev-seville-hottest-day.yaml:
+        seville:
+          last: 2022
+          months:
+          - 5
+          - 10
+          days_at_least: 20
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+            slope: 1.0
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+        starts:
+          chains: 20
+          warmup: 500
+          draws: 100
+          accept: 0.95
+          lost_below: -0.7
+          seed: 0
+    outs:
+    - path: fits/starts.json
+      hash: md5
+      md5: 69b038e40c3de6abb17fbaf1e756ba7d
+      size: 521
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: fit.py
+      hash: md5
+      md5: 0b6c88da0fbe2949fe4b751535243f20
+      size: 5439
+    - path: fits/fit.json
+      hash: md5
+      md5: cc8c098271e41587dc1e7c1dbc5017b7
+      size: 13115
+    - path: judge.py
+      hash: md5
+      md5: 7df499db053f6a701178848e679957d0
+      size: 1892
+    - path: pyproject.toml
+      hash: md5
+      md5: 5e01dfdf69d9fd9b88523b0408bbd7a5
+      size: 553
+    - path: seville.py
+      hash: md5
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
+    - path: uv.lock
+      hash: md5
+      md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
+      size: 53140
+    params:
+      ../../configs/reports/xev-seville-hottest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          first_end: 1970
+          halves: 1986
+          grid:
+            location:
+            - 36.0
+            - 46.0
+            - 101
+            scale:
+            - 0.5
+            - 5.0
+            - 91
+            shape:
+            - -1.0
+            - 0.8
+            - 121
+          corner:
+            below: -0.7
+            grid:
+              location:
+              - -9.9863
+              - 50.0137
+              - 241
+              scale:
+              - 0.5046
+              - 60.5046
+              - 241
+              shape:
+              - -1.4
+              - -0.6
+              - 41
+          averaged_over:
+          - 43.0
+          - 60.0
+          - 3401
+          seed: 0
+          kept: 2000
+          chance: 1000
+        judge:
+          records: 400
+          years:
+          - 36
+          - 72
+          period: 100
+          inside: 0.9
+          seed: 1
+        seville:
+          last: 2022
+          months:
+          - 5
+          - 10
+          days_at_least: 20
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+            slope: 1.0
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 5c7406e572264ca93f7cc2b6a1a37ff7
+      size: 242
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: data/aemet.csv
+      hash: md5
+      md5: 805c190f9781d67a2e0cf1caccf9b973
+      size: 20698
+    - path: data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: draw.py
+      hash: md5
+      md5: 6029b94c56a7c2e4bf3169a96dfa4e9b
+      size: 3140
+    - path: fits/draws.npz
+      hash: md5
+      md5: 86976bbf5723af4a00c089dd5050a0f9
+      size: 44500
+    - path: fits/fit.json
+      hash: md5
+      md5: cc8c098271e41587dc1e7c1dbc5017b7
+      size: 13115
+    - path: seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: seville.py
+      hash: md5
+      md5: c733d607137d69b7959fb7be48747a95
+      size: 5515
+    - path: uv.lock
+      hash: md5
+      md5: 332a35d5cdc3ea6cc1667bb8a3f4dbed
+      size: 53140
+    params:
+      ../../configs/reports/xev-seville-hottest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          first_end: 1970
+          halves: 1986
+          grid:
+            location:
+            - 36.0
+            - 46.0
+            - 101
+            scale:
+            - 0.5
+            - 5.0
+            - 91
+            shape:
+            - -1.0
+            - 0.8
+            - 121
+          corner:
+            below: -0.7
+            grid:
+              location:
+              - -9.9863
+              - 50.0137
+              - 241
+              scale:
+              - 0.5046
+              - 60.5046
+              - 241
+              shape:
+              - -1.4
+              - -0.6
+              - 41
+          averaged_over:
+          - 43.0
+          - 60.0
+          - 3401
+          seed: 0
+          kept: 2000
+          chance: 1000
+        seville:
+          last: 2022
+          months:
+          - 5
+          - 10
+          days_at_least: 20
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+            slope: 1.0
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: ../../docs/apps/browser/data/seville-hottest-day
+      hash: md5
+      md5: e7ef7d43e0e5d2955c4729f30149fa25.dir
+      size: 926510
+      nfiles: 7
+    - path: html
+      hash: md5
+      md5: e7ef7d43e0e5d2955c4729f30149fa25.dir
+      size: 926510
+      nfiles: 7

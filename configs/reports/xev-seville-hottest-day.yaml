@@ -1,0 +1,46 @@
+# The settings of reports/xev-seville-hottest-day, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  station: "5783"  # Sevilla Aeropuerto, at AEMET
+  noaa: SPE00120512  # the same station, in GHCN-Daily
+
+seville:
+  last: 2022  # the last year of the AEMET record; later years only judge
+  months: [5, 10]  # when the hottest day of a year can come
+  days_at_least: 20  # that NOAA needs in a month, to fill one that AEMET leaves out
+  prior: {centre: 40.0, reach: 5.0, spread: 5.0, shape: 0.2, slope: 1.0}  # degC, degC, degC, none, degC per ten years
+  warmup: 1000
+  draws: 2000  # of each chain
+  chains: 4
+  accept: 0.95
+  seed: 0
+
+fit:
+  period: 100  # years
+  periods: [10, 50, 100, 500]
+  inside: 0.9  # the share of an interval
+  first_end: 1970  # the shortest record that the growing fits use ends here
+  halves: 1986  # the last year of the first half
+  grid: {location: [36.0, 46.0, 101], scale: [0.5, 5.0, 91], shape: [-1.0, 0.8, 121]}
+  corner: {below: -0.7, grid: {location: [-9.9863, 50.0137, 241], scale: [0.5046, 60.5046, 241], shape: [-1.4, -0.6, 41]}}  # where the lost chains of starts.py end; no node puts the ceiling on a maximum, where the density is infinite
+  averaged_over: [43.0, 60.0, 3401]  # degC, the levels tried for the averaged law
+  seed: 0
+  kept: 2000  # draws, for the figures
+  chance: 1000  # records drawn from the fitted law, for the fit check
+
+starts:
+  chains: 20
+  warmup: 500
+  draws: 100
+  accept: 0.95
+  lost_below: -0.7  # a shape that the posterior on the grid rules out
+  seed: 0
+
+judge:
+  records: 400  # made from the fitted law, each fitted again
+  years: [36, 72]
+  period: 100
+  inside: 0.9
+  seed: 1
+

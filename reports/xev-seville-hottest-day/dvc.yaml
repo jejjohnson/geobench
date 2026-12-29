@@ -1,0 +1,75 @@
+# The fits and figures of the page on Seville's hottest day: `pixi run dvc repro reports/xev-seville-hottest-day/dvc.yaml`
+# The first three stages run in the environment of this folder (`uv.lock`), and take one to three minutes each on four cores.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - data/aemet.csv
+      - data/noaa.csv
+      - fit.py
+      - pyproject.toml
+      - seville.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - fit
+          - seville
+    outs:
+      - fits/draws.npz
+      - fits/fit.json
+  starts:
+    cmd: env PYTHONPATH=../../src uv run --locked python starts.py
+    deps:
+      - data/aemet.csv
+      - data/noaa.csv
+      - pyproject.toml
+      - seville.py
+      - starts.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - seville
+          - starts
+    outs:
+      - fits/starts.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - fit.py
+      - fits/fit.json
+      - judge.py
+      - pyproject.toml
+      - seville.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - fit
+          - judge
+          - seville
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - data/aemet.csv
+      - data/noaa.csv
+      - draw.py
+      - fits/draws.npz
+      - fits/fit.json
+      - seville.js
+      - seville.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - fit
+          - seville
+    outs:
+      - ../../docs/apps/browser/data/seville-hottest-day
+      - html
