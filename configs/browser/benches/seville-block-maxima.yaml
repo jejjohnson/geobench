@@ -1,0 +1,26 @@
+# A tutorial report that ranks nothing on held-out data: it compares what can be kept of one record,
+# and tests the ranges on simulated records. So it has no parts and no results, and its page shows
+# the report's figures.
+id: seville-block-maxima
+problem: extreme-values
+dataset: seville-hottest-days
+name: "One value a year, or more"
+report: xev-seville-block-maxima
+hidden: Nothing of the record. The ranges are tested on 400 simulated records whose 100-year level is known.
+seen: "every day from 1951 to 2022, and what is kept of each year: one to ten values"
+rival: normal-maxima
+verdict: >-
+  The ten hottest days of each year give a range a third as wide as the hottest day alone, and an
+  answer that is no closer to the truth, since they come from the same heatwaves. One day per
+  heatwave helps a little.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: Four things to keep of 72 years in Seville
+  season: "One hot season, day by day"
+  lengths: "Blocks of a week, a month, a season and a year"
+  seasons: A law for each season
+  more: One to ten values a year
+  levels: "The law of the hottest day, from more than the hottest day"
+  gaps: What missing days do to a maximum
+next: >-
+  Many stations, each with its later years hidden, and one to five events a year kept of the rest.

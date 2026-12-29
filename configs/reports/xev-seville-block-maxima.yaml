@@ -1,0 +1,47 @@
+# The settings of reports/xev-seville-block-maxima, a section for each script (geobench.tutorials.settings reads them).
+
+maxima:
+  last: 2022  # the last year of AEMET's record, as in xev-seville-hottest-day
+  most: 10  # values kept of each year, at most
+  apart: 5  # days between the peaks of two hot spells, at least
+  prior: {centre: 40.0, reach: 5.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none: those of xev-seville-hottest-day
+
+fit:
+  period: 100  # years
+  periods: [10, 50, 100, 500]
+  inside: 0.9  # the share of an interval
+  grid: {location: [39.0, 45.0, 61], scale: [0.8, 3.8, 61], shape: [-0.8, 0.5, 66]}
+  shown: 3  # the r of the page's table and of the halves
+  halves: 1986  # the last year of the first half
+  apart_tried: [3, 5, 7, 10]  # days
+  blocks: {week: 7D, month: MS, season: QS-DEC, year: YS}
+  blocks_a_year: {week: 52.18, month: 12, season: 4, year: 1}
+  days_at_least: 80  # that a season needs
+  season_prior: {centre: 30.0, reach: 15.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none
+  season_grids:
+    winter: {location: [20.5, 24.5, 51], scale: [0.6, 3.6, 51], shape: [-0.8, 0.6, 57]}
+    spring: {location: [31.5, 36.5, 51], scale: [1.4, 5.4, 51], shape: [-0.9, 0.5, 57]}
+    summer: {location: [40.0, 44.0, 51], scale: [0.8, 3.8, 51], shape: [-0.8, 0.6, 57]}
+    autumn: {location: [35.0, 39.0, 51], scale: [1.2, 4.8, 51], shape: [-0.8, 0.6, 57]}
+  draws: 4000  # of each season's law, to put the four together
+  kept: 40  # points of a curve of return levels, besides the period
+  gaps:
+    shares: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]  # of the days of a year, lost one by one
+    lengths: [7, 14, 21, 30, 45, 60]  # days in a row, lost from the hot season
+    hot: [152, 273]  # the days of the year from which a hole is taken: June to September
+    months: [6, 7, 8]  # each lost as a whole, in every year
+    repeats: 100
+  seed: 0
+
+judge:
+  records: 400  # made from a simulated climate, each fitted with every r
+  years: 72
+  many: 200000  # simulated years that say what the true level is
+  hot: [121, 290]  # the days of the year that are simulated: May to mid-October
+  memory: 0.8  # the correlation of one day with the next, in normal scores
+  tail: 0.95  # above this share of the days, a generalised Pareto law
+  waves: 4  # the degree of the polynomial through the hot season
+  settle: 40  # days before the first one, for the memory to forget its start
+  grid: {location: [40.0, 44.2, 36], scale: [0.8, 3.0, 34], shape: [-0.62, 0.42, 34]}
+  orders: [1, 2, 3, 5, 10]
+  seed: 1
