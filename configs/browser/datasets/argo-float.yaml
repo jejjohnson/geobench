@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: argo-float
+name: One Argo float
+what: "Temperature and salinity from the surface to 2,000 dbar, a profile every few days"
+# The files behind it, in configs/records/.
+records: [argo_4901707]
+unit: °C, and none for the practical salinity
+carrier: GeoProfiles
+place: Gulf Stream and east of it
+years: "September 2014 to November 2016; the salinity is good until February 2016"
+size: "146 profiles of float 4901707, a reading every 2 dbar; 83 have a good salinity over the whole depth"
+source: "Argo, float 4901707, checked and adjusted by its data centre"
+reference: {text: Argo 2000, url: "https://doi.org/10.17882/42182"}
+get: {text: "Argo on AWS, one file of 7 MB", url: "https://argo-gdac-sandbox.s3.eu-west-3.amazonaws.com/pub/dac/aoml/4901707/4901707_prof.nc"}
+used: []
+trap: >-
+  Near 18 °C the float crossed two waters, one fresher than the other, so one temperature means two
+  salinities.

@@ -45,7 +45,9 @@ expected:
   coverage_between: [0.85, 0.95]
   gap_below: 1.0e-6
 
-# `save_fields` keeps a variant's filled record, which the browser of the docs scores.
+# `save_fields` keeps a variant's filled record, which the browser of the docs scores, with
+# this many whole records drawn from what the method holds possible.
+paths: {count: 12, seed: 1}
 variants:
   - id: baseline
     label: "covariance fitted to the visible days"

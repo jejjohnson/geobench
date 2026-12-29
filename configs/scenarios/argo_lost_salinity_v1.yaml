@@ -58,9 +58,11 @@ expected:
 
 # Where the first run did not do what was predicted before it, the variant keeps that
 # prediction in `predicted`, and `expect` is what the record showed, for the reason given.
+# `save_fields` keeps a variant's estimates, which the browser of the docs scores.
 variants:
   - id: baseline
     label: "a Gaussian process, against a cubic polynomial"
+    save_fields: true
     # Near the surface the held-out water is not the water learnt from, and the process is
     # farther off there than the polynomial.
     predicted: pass
@@ -73,6 +75,7 @@ variants:
     tests: principle/sampling_adequacy
   - id: interval_in_the_same_water
     label: "judged on its interval, random readings held out"
+    save_fields: true
     judge_interval: true
     at_random: true
     # One noise for the whole column: too wide below, too narrow above, and in all a
@@ -82,6 +85,7 @@ variants:
     tests: principle/sampling_adequacy
   - id: four_times_the_readings
     label: "2000 readings, against 500"
+    save_fields: true
     readings: 2000
     rival: process
     worthwhile: true
@@ -89,12 +93,14 @@ variants:
     tests: strategy/gaussian_process_regression
   - id: readings_of_eight_profiles
     label: "500 readings of 8 profiles, against 500 of all"
+    save_fields: true
     profiles: 8
     rival: process
     expect: fail
     tests: principle/sampling_adequacy
   - id: length_scale_too_short
     label: "a length scale a tenth of the fitted one"
+    save_fields: true
     length_scale_times: 0.1
     expect: fail
     tests: strategy/gaussian_process_regression

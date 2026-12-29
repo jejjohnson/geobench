@@ -15,8 +15,8 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.browser import fills, gaps, records
-from geobench.core.fields import FilledMaps, FilledSeries
+from geobench.browser import estimates, fills, gaps, records
+from geobench.core.fields import EstimatedReadings, FilledMaps, FilledSeries
 from geobench.figures.packed import pack_field
 
 
@@ -97,6 +97,44 @@ def test_a_bench_answers_every_question_with_a_plot_or_a_reason(bench):
     assert names <= drawn
 
 
+RULE = _yaml(CONFIGS / "plots.yaml")
+KINDS = [kind for one in _yaml(CONFIGS / "categories.yaml") for kind in one["kinds"]]
+
+
+@pytest.mark.parametrize("bench", RAN, ids=lambda bench: bench["id"])
+def test_a_page_has_the_plots_of_its_problem(bench):
+    assert records.departures(bench, RULE) == []
+
+
+def test_every_problem_has_its_plots():
+    assert set(RULE["problems"]) == {kind["id"] for kind in KINDS}
+    for problem, plots in RULE["problems"].items():
+        assert tuple(plots) == tuple(records.QUESTIONS), problem
+    questions = [
+        names for plots in RULE["problems"].values() for names in plots.values()
+    ]
+    named = {name for names in questions for name in names}
+    assert named == set(RULE["plots"])
+
+
+def test_a_plot_is_drawn_as_a_standard_one_that_exists():
+    named = {plot["standard"] for plot in RULE["plots"].values()} - {None}
+    assert named <= set(_yaml(ROOT / "docs" / "apps" / "plots" / "plots.yaml"))
+
+
+def test_the_table_of_plots_for_readers_is_the_rule():
+    page = ROOT / "docs" / "design" / "standard_plots.md"
+    lines = page.read_text(encoding="utf-8").splitlines()
+    for kind in KINDS:
+        plots = RULE["problems"][kind["id"]].values()
+        cells = [", ".join(f"`{name}`" for name in names) or "none" for names in plots]
+        assert " | ".join([f"| {kind['name']}", *cells]) + " |" in lines
+    for name, plot in RULE["plots"].items():
+        what = plot["what"][0].upper() + plot["what"][1:]
+        standard = f"`{plot['standard']}`" if plot["standard"] else "to be drawn"
+        assert f"| `{name}` | {what} | {standard} |" in lines
+
+
 def test_the_browser_has_the_scores_the_scenario_reported():
     # two ways to the same numbers: the run itself, and the maps it saved
     kb = ROOT / "results" / "metrics" / "kb" / "gulf_stream_cloud_gaps_v1.json"
@@ -134,6 +172,23 @@ def test_the_florida_gaps_have_the_scores_the_scenario_reported():
         assert scored[f"{result}.inside"] == held
 
 
+def test_the_lost_salinity_has_the_scores_the_scenario_reported():
+    kb = ROOT / "results" / "metrics" / "kb" / "argo_lost_salinity_v1.json"
+    reported = json.loads(kb.read_text())
+    scored = json.loads((METRICS / "argo-lost-salinity.json").read_text())
+    for part, variant in {
+        "upper": "interval_in_the_upper_200",
+        "below": "below_200",
+    }.items():
+        for name, expected in {
+            f"polynomial.{part}.rmse": reported[f"{variant}.baseline_rmse"],
+            f"gp.{part}.rmse": reported[f"{variant}.rmse"],
+            f"gp.{part}.inside": 100 * reported[f"{variant}.coverage"],
+            f"gp.{part}.draws_won": 100 * reported[f"{variant}.draws_won"],
+        }.items():
+            assert scored[name] == pytest.approx(expected, rel=1e-6), name
+
+
 # --- the records ---
 
 
@@ -160,6 +215,8 @@ def _write(folder: Path, name: str, content: object) -> None:
 
 def test_records_that_do_not_fit_together_are_errors(tmp_path):
     _write(tmp_path, "categories.yaml", [{"id": "c", "kinds": [{"id": "p"}]}])
+    rule = {"plots": {"map": {"what": "a map"}}, "problems": {"p": {"right": ["map"]}}}
+    _write(tmp_path, "plots.yaml", rule)
     bench = {"id": "b", "problem": "p", "dataset": "d", "rival": "m"}
     _write(tmp_path, "benches/b.yaml", bench)
     with pytest.raises(ValueError, match="b names d"):
@@ -167,7 +224,8 @@ def test_records_that_do_not_fit_together_are_errors(tmp_path):
     _write(tmp_path, "datasets/d.yaml", {"id": "d"})
     _write(tmp_path, "models/m.yaml", {"id": "m"})
     found = records.read_records(tmp_path, tmp_path)
-    assert found["problems"] == [{"id": "p", "category": "c", "page": False}]
+    problem = {"id": "p", "category": "c", "page": False, "plots": {"right": ["a map"]}}
+    assert found["problems"] == [problem]
 
     _write(tmp_path, "benches/b.yaml", bench | {"results": [{"model": "m"}]})
     with pytest.raises(FileNotFoundError, match="browser_bench"):
@@ -307,6 +365,8 @@ def _filled_series() -> FilledSeries:
         reference=truth,
         seen=~judged & np.isfinite(truth),
         judged=judged,
+        # one path that moves twice as much as the readings, and one that stands still
+        draws=np.stack([2 * np.arange(20.0), np.zeros(20)]),
     )
 
 
@@ -349,6 +409,10 @@ def test_a_record_with_gaps_is_scored_by_hand():
     # an answer that is off by a constant in each gap moves as the readings do
     assert metrics["method.movement_kept"] == pytest.approx(1.0)
     assert metrics["rival.movement_kept"] == 0.0
+    assert metrics["method.draws_movement_kept"] == pytest.approx(1.0)
+    assert "rival.draws_movement_kept" not in metrics
+    assert metrics["method.inside_split_1"] == pytest.approx(100.0)
+    assert metrics["method.inside_split_2"] == 0.0
     # CRPS of a normal: σ (z (2 Φ(z) − 1) + 2 φ(z) − 1 / √π), at z = 1 and z = 2
     assert metrics["method.crps"] == pytest.approx((3 * 0.6024 + 5 * 1.4528) / 8, 1e-3)
     # and of a single value: |4 − y|, over 2, 3, 4 and 10 to 14
@@ -357,7 +421,13 @@ def test_a_record_with_gaps_is_scored_by_hand():
 
 def test_the_files_of_a_record_hold_its_gaps_and_the_ranges():
     files = gaps.gap_files(GAPS, SCENARIO, lambda _: _filled_series())
-    assert set(files) == {"record", "calibration", "fill-method", "fill-rival"}
+    assert set(files) == {
+        "record",
+        "calibration",
+        "fill-method",
+        "fill-rival",
+        "paths-method",
+    }
     record = files["record"]
     # days since 1970, as the engine counts them
     assert (
@@ -373,8 +443,125 @@ def test_the_files_of_a_record_hold_its_gaps_and_the_ranges():
     fill = _unpack(files["fill-method"]["fill"])
     assert np.flatnonzero(np.isfinite(fill)).tolist() == [2, 3, 4, *range(10, 15), 17]
     assert "spread" not in files["fill-rival"]
+    paths = _unpack(files["paths-method"]["paths"])
+    assert paths.shape == (2, 20)
+    assert np.array_equal(np.isfinite(paths[0]), np.isfinite(fill))
+    assert paths[:, 12] == pytest.approx([24.0, 0.0])
     calibration = files["calibration"]
     assert set(calibration["inside"]) == {"method"}
     # a range of 69 % reaches 1.02, and one of 68 % only 0.99
     assert calibration["stated"][67:69] == [0.68, 0.69]
     assert calibration["inside"]["method"][67:69] == [0.0, 3 / 8]
+
+
+# --- the scores of estimated profiles ---
+
+
+def _estimated(off: float = 1.0) -> EstimatedReadings:
+    # two profiles with a reading at 10 and at 500 dbar, a stretch each, asked in two
+    # draws; the rows go stretch by stretch, as the scenario saves them
+    rows = [(s, d, s - 1, p) for s in (1, 2) for d in (1, 2) for p in (10.0, 500.0)]
+    splits, draws, profiles, pressure = (np.array(c) for c in zip(*rows, strict=True))
+    truth = 35.0 + profiles + pressure / 1000
+    # off by 1 in the first draw and by 3 in the second, and a tenth of it below
+    errors = off * np.where(draws == 1, 1.0, 3.0) * np.where(pressure < 200, 1.0, 0.1)
+    return EstimatedReadings(
+        splits=splits,
+        draws=draws,
+        profiles=profiles,
+        days=datetime.date(1970, 1, 1).toordinal() + 10 * profiles,
+        pressure=pressure,
+        temperature=20.0 - pressure / 100,
+        reference=truth,
+        prediction=truth + errors,
+        spread=np.ones(8),
+        rival=truth - 2.0,
+        rival_spread=np.full(8, 0.5),
+    )
+
+
+ESTIMATES = {
+    "score": {"unit": ""},
+    "rival": "simple",
+    "parts": [
+        {"id": "upper", "depths": [0, 200]},
+        {"id": "below", "depths": [200, 3000]},
+        {"id": "random", "depths": [0, 200], "hides": "random"},
+    ],
+    "results": [
+        {
+            "id": "rival",
+            "model": "simple",
+            "from": "rival",
+            "maps": {"maps": "run", "random": "other"},
+        },
+        {
+            "id": "method",
+            "model": "gp",
+            "from": "prediction",
+            "maps": {"maps": "run", "random": "other"},
+        },
+        {
+            "id": "second",
+            "model": "gp",
+            "from": "prediction",
+            "maps": {"maps": "worse"},
+        },
+    ],
+    "layers": [0, 100, 1000],
+    "shown": {"step": 0.001, "axis": "Practical salinity"},
+}
+DRAWN = {"expected": {"interval": 0.9}, "draws": 2, "readings": 7}
+
+
+def _read(name: str) -> EstimatedReadings:
+    return _estimated({"run": 1.0, "other": 0.5, "worse": 5.0}[name])
+
+
+def test_estimated_profiles_are_scored_by_hand():
+    metrics = estimates.score_estimates(ESTIMATES, DRAWN, _read)
+    counts = [metrics[n] for n in ("profiles", "readings", "draws", "learnt")]
+    assert counts == [2, 4, 2, 7]
+    assert metrics["upper.cells"] == metrics["below.cells"] == 2
+    # off by 1 and by 3 above, and by a tenth of that below
+    assert metrics["method.upper.rmse"] == pytest.approx(np.sqrt(5))
+    assert metrics["method.below.rmse"] == pytest.approx(np.sqrt(0.05))
+    assert metrics["method.upper.rmse_split_2"] == pytest.approx(np.sqrt(5))
+    assert metrics["rival.upper.rmse"] == pytest.approx(2.0)
+    # the range reaches 1.64 for the method, and half of that for the rival
+    assert metrics["method.upper.inside"] == pytest.approx(50.0)
+    assert metrics["method.below.inside"] == pytest.approx(100.0)
+    assert metrics["rival.upper.inside"] == 0.0
+    # the rival is off by 2, more than in the first draw and less than in the second
+    assert metrics["method.upper.draws_won"] == pytest.approx(50.0)
+    assert metrics["method.below.draws_won"] == pytest.approx(100.0)
+    assert "rival.upper.draws_won" not in metrics
+    # the other way of hiding, which one result did not run
+    assert metrics["method.random.rmse"] == pytest.approx(np.sqrt(5) / 2)
+    assert "second.random.rmse" not in metrics
+    assert metrics["second.layer_0_to_100.rmse"] == pytest.approx(5 * np.sqrt(5))
+    assert metrics["second.layer_100_to_1000.inside"] == pytest.approx(100.0)
+
+
+def test_the_files_of_the_profiles_hold_every_draw():
+    files = estimates.profile_files(ESTIMATES, DRAWN, _read)
+    assert set(files) == {
+        "profiles",
+        "answer-rival",
+        "answer-method",
+        "answer-second",
+    }
+    profiles = files["profiles"]
+    assert (profiles["starts"], profiles["days"]) == ([0, 2, 4], [0, 10])
+    assert (profiles["splits"], profiles["draws"]) == ([1, 2], 2)
+    assert (profiles["share"], profiles["half"]) == (0.9, pytest.approx(1.6449))
+    assert profiles["scale"]["title"] == "Practical salinity"
+    truth = np.array([35.01, 35.5, 36.01, 36.5])
+    np.testing.assert_allclose(_unpack(profiles["truth"]), truth, atol=0.0006)
+    pressure = _unpack(profiles["pressure"])
+    np.testing.assert_allclose(pressure, [10, 500, 10, 500], atol=0.051)
+    value = _unpack(files["answer-method"]["value"])
+    np.testing.assert_allclose(value[0] - truth, [1, 0.1, 1, 0.1], atol=0.0011)
+    np.testing.assert_allclose(value[1] - truth, [3, 0.3, 3, 0.3], atol=0.0011)
+    spread = _unpack(files["answer-rival"]["spread"])
+    np.testing.assert_allclose(spread, 0.5, atol=0.0006)

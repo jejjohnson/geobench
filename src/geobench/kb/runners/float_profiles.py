@@ -5,12 +5,13 @@ from __future__ import annotations
 
 import dataclasses
 import functools
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Sequence
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Float
 
+from geobench.core.fields import EstimatedReadings
 from geobench.kb.backends.numpy import kernels, prediction, profiles
 from geobench.kb.runners.held_out_years import (
     Outcome,
@@ -136,12 +137,38 @@ class _Draw:
     among: int | None
 
 
-def _table(readings: Sequence[Profile]) -> Readings:
-    # temperature, pressure and salinity of every reading, profile after profile
-    columns = [
-        np.column_stack([p.temperature, p.pressure, p.salinity]) for p in readings
-    ]
+def _table(readings: Sequence[Profile], numbers: Iterable[int]) -> Readings:
+    # temperature, pressure and salinity of every reading, and the number of its
+    # profile, profile after profile
+    columns = []
+    for number in numbers:
+        p = readings[number]
+        profile = np.full(p.pressure.size, float(number))
+        columns.append(
+            np.column_stack([p.temperature, p.pressure, p.salinity, profile])
+        )
     return np.concatenate(columns)
+
+
+def _estimates(
+    rows: Float[np.ndarray, "column row"], readings: Sequence[Profile]
+) -> EstimatedReadings:
+    # the columns that `run_salinity` stacks, by name; the methods state variances
+    splits, draws, profiles = rows[:3].astype(int)
+    pressure, temperature, truth, guess, variance, rival, rival_variance = rows[3:]
+    return EstimatedReadings(
+        splits=splits,
+        draws=draws,
+        profiles=profiles,
+        days=np.array([profile.day for profile in readings])[profiles],
+        pressure=pressure,
+        temperature=temperature,
+        reference=truth,
+        prediction=guess,
+        spread=np.sqrt(variance),
+        rival=rival,
+        rival_spread=np.sqrt(rival_variance),
+    )
 
 
 def _share_inside(
@@ -155,7 +182,10 @@ def _share_inside(
 
 
 def run_salinity(
-    knowledge_base: KnowledgeBase, scenario: Entry, readings: Sequence[Profile]
+    knowledge_base: KnowledgeBase,
+    scenario: Entry,
+    readings: Sequence[Profile],
+    keep: Callable[[str, EstimatedReadings], None] | None = None,
 ) -> list[Outcome]:
     """Give the salinity of each stretch of the float's life from its temperature and
     pressure, by what readings of the other stretches taught.
@@ -165,6 +195,8 @@ def run_salinity(
         scenario: The scenario.
         readings: The float's profiles, in the order it made them. Those with too few
             readings of a good salinity are left out.
+        keep: Called with the name and the estimates of every variant marked
+            ``save_fields`` in the scenario, at every depth.
     """
     require_plan(knowledge_base, scenario, ("gaussian_process_regression",))
     salted = _full([profile.with_salinity() for profile in readings], scenario)
@@ -178,7 +210,7 @@ def run_salinity(
         # the readings to learn from, in a random order, and those asked about
         rng = np.random.default_rng([scenario["seed"], case.split, case.draw])
         if case.at_random:
-            order = rng.permutation(_table(salted))
+            order = rng.permutation(_table(salted, range(len(salted))))
             size = len(order) // scenario["stretches"]
             asked, pool = order[:size], order[size:]
         else:
@@ -186,8 +218,8 @@ def run_salinity(
             others = np.setdiff1d(np.arange(len(salted)), held)
             if case.among is not None:
                 others = rng.choice(others, case.among, replace=False)
-            asked = _table([salted[i] for i in held])
-            pool = _table([salted[i] for i in others])
+            asked = _table(salted, held)
+            pool = _table(salted, others)
         learnt = pool[rng.choice(len(pool), most, replace=False)]
         return learnt, asked[:: scenario["score_one_in"]]
 
@@ -235,6 +267,7 @@ def run_salinity(
         top, bottom = variant.get("depths", (-np.inf, np.inf))
         misses, rival_misses, variances, rival_variances = [], [], [], []
         draw_skills = []
+        saved: list[np.ndarray] = []
         for split in range(scenario["stretches"]):
             found = []
             for draw in range(scenario["draws"]):
@@ -255,7 +288,11 @@ def run_salinity(
                     rival = by_process(usual, scenario["readings"], 1.0)
                 else:
                     rival = by_polynomial(case)
-                _, pressure, truth = drawn(case)[1].T
+                temperature, pressure, truth, numbers = drawn(case)[1].T
+                if keep is not None and variant.get("save_fields"):
+                    which = np.full((2, truth.size), [[split + 1.0], [draw + 1.0]])
+                    known = [numbers, pressure, temperature, truth]
+                    saved.append(np.stack([*which, *known, *plan, *rival]))
                 asked = (pressure >= top) & (pressure < bottom)
                 miss, rival_miss = (plan[0] - truth)[asked], (rival[0] - truth)[asked]
                 draw_skills.append(1.0 - np.mean(miss**2) / np.mean(rival_miss**2))
@@ -266,6 +303,8 @@ def run_salinity(
                 strict=True,
             ):
                 kept.append(np.concatenate(part))
+        if keep is not None and saved:
+            keep(variant["id"], _estimates(np.concatenate(saved, axis=1), salted))
         errors = [miss**2 for miss in misses]
         rival_errors = [miss**2 for miss in rival_misses]
         coverage = _share_inside(misses, variances, limits["interval"])

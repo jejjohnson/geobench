@@ -55,8 +55,9 @@ shown: {along: Week of the wave, axis: "Cases in 100,000 people", unit: "in 100,
 
 # The plots of the page, by the question each answers. A question with no plot says why.
 plots:
-  right: {plot: next-readings}
-  where: {plot: error-by-lead}
+  right: {none: "This problem asks for a map over place and time, which shows if something travels at the right speed. Each forecast here is of one state, so its curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {plot: score-by-lead}
   range: {none: "No method here states a range, only one curve."}
   blind: {none: "The error does not say if the peak came in the right week. Nobody has scored that yet."}
   # and the margin: does the gain hold in every winter?

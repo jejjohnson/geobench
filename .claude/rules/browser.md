@@ -31,10 +31,11 @@ paths:
 | Path | Owns |
 |---|---|
 | `configs/browser/categories.yaml` | The kinds of problem and the problems of each; a problem without a file in `problems/` is shown as "no page yet" |
-| `configs/browser/problems/` | A problem's page: why it is hard, its contract, its scores, what every bench of it plots |
+| `configs/browser/problems/` | A problem's page: why it is hard, its contract, its scores |
+| `configs/browser/plots.yaml` | Which plots the page of each problem has, by the question they answer, and the standard plot that each is drawn as |
 | `configs/browser/datasets/`, `models/` | A dataset in numbers (carrier, size, reference, download, papers), a model in a line |
 | `configs/browser/benches/` | A bench: one problem on one dataset, a fixed part hidden, a score for each part, who answered, and its plots |
-| `src/geobench/browser/` | `records` (reads and checks the records, and puts the scores in), `fills` (the scores and maps of a bench with holes in maps), `gaps` (the same for a record with gaps) |
+| `src/geobench/browser/` | `records` (reads and checks the records, and puts the scores in), `fills` (the scores and maps of a bench with holes in maps), `whole_maps` (its front, sharpness and spectrum, on the days that every method filled), `gaps` (the same for a record with gaps), `estimates` (the same for profiles with one quantity estimated from the others) |
 | `scripts/score_bench.py` | The stage `browser_bench@<bench>`: scores from the maps, or the record, a scenario saved, into `results/metrics/browser/<bench>.json` (committed) and `docs/apps/browser/data/<bench>/` (DVC, on Azure). No method runs again |
 | `scripts/build_apps.py`, `scripts/build_browser.py` | Copy the apps into the built site, and write `records.json` beside the browser; `pixi run docs` runs both |
 | `docs/apps/shared/` | The drawing code and the fonts that every app loads: one copy |
@@ -43,11 +44,11 @@ paths:
 ## Records
 
 - An id is its file's name. A name in braces in a text, such as `{line.all.rmse:.2f}`, is a metric of the bench (of the bench under `example`, for a problem), so no score is typed.
-- A bench has one score for each part, and no score over all of them. Methods are ranked inside one part only.
 - A result needs its answers saved: mark its variant `save_fields: true` in the scenario. A part that was not run stays empty; nothing is estimated for it.
-- `plots` answers four questions (`right`, `where`, `range`, `blind`), each with a `plot` or with `none` and the reason.
+- `plots` answers four questions (`right`, `where`, `range`, `blind`), each with a `plot` or with `none` and the reason. The kind of data says how a plot is drawn, and the problem says which plots a page has: every plot that `configs/browser/plots.yaml` lists for the problem, and any others the bench needs. A new kind of plot goes into that file and into the table of `docs/design/standard_plots.md`.
 - A contract assumes nothing about noise, priors, smoothness or dynamics, and its answer is a set of draws.
-- `score_bench.py` chooses `fills` or `gaps` by the scenario's `runner`. A bench of another kind needs a module beside them with the same two functions: the scores, and the files behind the plots.
+- A bench has one score for each part, and none over all parts. Methods are ranked inside one part only. Lists show the first part, or every part marked `main: true` when the answer turns from one to the next.
+- `score_bench.py` chooses `fills`, `gaps` or `estimates` by the scenario's `runner`. A bench of another kind needs a module beside them with the same two functions: the scores, and the files behind the plots. A bench whose module needs the GeoStack libraries, as `whole_maps` does, names the `geostack` environment in the stage's item in `dvc.yaml`.
 
 ## Look at it
 

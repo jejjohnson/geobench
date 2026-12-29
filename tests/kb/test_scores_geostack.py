@@ -14,7 +14,8 @@ import yaml
 
 pytest.importorskip("diagnostix", reason="needs the geostack environment")
 
-from geobench.core.fields import ForecastMaps, write_fields
+from geobench.browser import whole_maps
+from geobench.core.fields import FilledMaps, ForecastMaps, write_fields
 from geobench.scores import fronts, rules
 from geobench.scores.made_up import MadeUpYears
 from geobench.worlds.referees.front import FrontWorld
@@ -162,3 +163,65 @@ def test_a_year_of_made_up_fronts_scores_each_answer_as_it_was_made():
     assert second.sharpness < first.sharpness == pytest.approx(1.0, abs=0.1)
     assert first.error == pytest.approx(np.mean(first.errors_by_year))
     assert len(first.errors_by_year) == truth["years"]
+
+
+# --- what the browser's page of a map with holes adds to the root mean square error ---
+
+
+WHOLE = {
+    "steep_quantile": 0.9,
+    "results": [
+        {"id": "moved", "from": "prediction", "maps": {"maps": "run"}},
+        {"id": "right", "from": "rival", "maps": {"maps": "run"}},
+    ],
+}
+
+
+def _filled_fronts(fronts_drawn, cells: int) -> FilledMaps:
+    # ten maps a split, the front moved in the first one alone; the rival is right,
+    # and leaves a cell of the last map empty
+    world, maps = fronts_drawn
+    truth = world.seen(maps)
+    moved = world.answer(maps, NO_NOISE, np.random.default_rng(1), move=cells)
+    splits = np.repeat([1, 2], 10)
+    rival = truth.copy()
+    rival[-1, 3, 3] = np.nan
+    return FilledMaps(
+        days=np.arange(20),
+        splits=splits,
+        latitudes=LATITUDES,
+        longitudes=LONGITUDES,
+        prediction=np.where((splits == 1)[:, None, None], moved, truth),
+        rival=rival,
+        reference=truth,
+        seen=np.zeros(truth.shape, bool),
+        judged=np.ones(truth.shape, bool),
+    )
+
+
+def test_whole_maps_are_scored_on_the_days_that_every_method_filled(fronts_drawn):
+    saved = _filled_fronts(fronts_drawn, cells=2)
+    metrics = whole_maps.score_whole_maps(WHOLE, lambda _: saved)
+    away = 2 * 0.25 * 111.195
+    assert (metrics["whole.days"], metrics["whole.of"]) == (19, 20)
+    assert metrics["moved.front_moved_days"] == pytest.approx(100 * 10 / 19)
+    assert metrics["moved.front_moved_split_1"] == pytest.approx(away, rel=0.05)
+    assert metrics["moved.front_moved_split_2"] == 0.0
+    assert metrics["moved.front_moved"] == pytest.approx(away * 10 / 19, rel=0.05)
+    assert metrics["right.front_moved"] == 0.0
+    assert metrics["right.sharpness"] == 1.0
+
+
+def test_the_spectrum_of_whole_maps_follows_their_size(fronts_drawn):
+    saved = _filled_fronts(fronts_drawn, cells=2)
+    # half the departure from the mean of each map is a quarter of the power
+    level = saved.reference.mean(axis=(1, 2), keepdims=True)
+    half = dataclasses.replace(
+        saved, prediction=level + 0.5 * (saved.reference - level)
+    )
+    found = whole_maps.spectrum_file(WHOLE, lambda _: half)
+    truth = np.array(found["power"]["truth"])
+    assert np.array_equal(found["power"]["right"], truth)
+    np.testing.assert_allclose(found["power"]["moved"], truth / 4, rtol=0.01)
+    # no wave longer than the box of ten degrees, none shorter than two cells
+    assert 1e-4 < found["wavenumber"][0] < found["wavenumber"][-1] <= 0.5 / 27.8 + 1e-6

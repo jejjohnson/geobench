@@ -55,8 +55,9 @@ shown: {along: Hours after the dose, axis: "Theophylline in the blood [mg/L]", u
 
 # The plots of the page, by the question each answers. A question with no plot says why.
 plots:
-  right: {plot: next-readings}
-  where: {plot: error-by-lead}
+  right: {none: "This problem asks for a forecast with its range, and no method here states a range. The curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {plot: score-by-lead}
   range: {none: "No method here states a range, only one curve."}
   blind: {none: "The error counts a level that is too high like one that is too low. For a patient they differ, and nobody has scored that yet."}
   # and the margin: does the gain hold for everyone?

@@ -11,7 +11,7 @@ import numpy as np
 from jaxtyping import Bool, Float, Int
 from scipy import ndimage, stats
 
-from geobench.browser.fills import Entry, add_rmse, lasting
+from geobench.browser.fills import EPOCH, Entry, add_rmse, half_width, lasting
 from geobench.core.fields import FilledSeries
 from geobench.figures.packed import pack_field
 from geobench.kb.backends.numpy.fields import gap_lengths
@@ -117,7 +117,8 @@ def score_gaps(bench: Entry, scenario: Entry, read: ReadSeries) -> dict[str, flo
         the days scored; ``<result>.away_<a>_to_<b>_days.rmse``; and, over all hidden
         days, ``<result>.crps``, ``<result>.mean_error``, ``<result>.movement_kept``
         (also by period) and, for a method that states a range, ``<result>.inside``, how
-        many of 100 hidden readings its interval holds.
+        many of 100 hidden readings its interval holds (also by period), and
+        ``<result>.draws_movement_kept``, the mean of that score over its draws.
         A score with no days is left out. ``gaps``, ``days``, ``read`` and ``given``
         count the gaps, the days, those with a reading and those the method was given.
     """
@@ -165,8 +166,21 @@ def score_gaps(bench: Entry, scenario: Entry, read: ReadSeries) -> dict[str, flo
         metrics[f"{name}.crps"] = float(crps.mean())
         if _gives_range(result):
             stated = np.array([scenario["expected"]["interval"]])
-            inside = share_inside(errors[hidden] / spread, stated)
+            standardised = errors[hidden] / spread
+            inside = share_inside(standardised, stated)
             metrics[f"{name}.inside"] = 100 * float(inside[0])
+            for period in np.unique(periods[hidden]):
+                own = standardised[periods[hidden] == period]
+                key = f"{name}.inside_split_{period}"
+                metrics[key] = 100 * float(share_inside(own, stated)[0])
+            metrics[f"{name}.draws_movement_kept"] = float(
+                np.mean(
+                    [
+                        movement_kept(draw[hidden], truth[hidden], gaps[hidden])
+                        for draw in series.draws
+                    ]
+                )
+            )
     return metrics
 
 
@@ -177,9 +191,9 @@ def gap_files(
 
     ``record`` holds the readings, which of them were given, and the first and the last
     day of each run of hidden days; ``fill-<result>`` holds what a method put on the
-    days without a reading, with its standard deviation if it states one;
-    ``calibration`` holds the share of the readings inside the interval of each stated
-    share.
+    days without a reading, with its standard deviation if it states one, and
+    ``paths-<result>`` the draws of such a method there; ``calibration`` holds the share
+    of the readings inside the interval of each stated share.
 
     Args:
         bench: The bench's record. ``shown`` says the step that values are rounded to.
@@ -192,17 +206,16 @@ def gap_files(
     gaps = gap_numbers(series.seen)
     runs = [np.flatnonzero(hidden & (gaps == gap)) for gap in np.unique(gaps[hidden])]
     share = scenario["expected"]["interval"]
-    epoch = datetime.date(1970, 1, 1).toordinal()
     stated = np.arange(1, 100) / 100
     files: dict[str, dict[str, Any]] = {
         "record": {
-            "start": int(series.days[0]) - epoch,
+            "start": int(series.days[0]) - EPOCH,
             "readings": pack_field(truth, step, (1,)),
             "seen": pack_field(np.where(series.seen, 1.0, np.nan), 1.0, (0,)),
             "gaps": [[int(run[0]), int(run[-1])] for run in runs],
             "share": share,
             # Φ⁻¹(½ + p/2)
-            "half": round(float(stats.norm.ppf(0.5 + share / 2)), 4),
+            "half": half_width(share),
         },
         "calibration": {"stated": stated.tolist(), "inside": {}},
     }
@@ -212,6 +225,8 @@ def gap_files(
         if _gives_range(result):
             spread = np.where(series.seen, np.nan, series.spread)
             fill["spread"] = pack_field(spread, step, (1,))
+            draws = np.where(series.seen, np.nan, series.draws)
+            files[f"paths-{result['id']}"] = {"paths": pack_field(draws, step, (0, 1))}
             standardised = (estimate - truth)[hidden] / series.spread[hidden]
             inside = share_inside(standardised, stated)
             files["calibration"]["inside"][result["id"]] = inside.round(4).tolist()

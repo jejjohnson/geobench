@@ -12,7 +12,8 @@ import yaml
 
 
 FOLDERS = ("problems", "datasets", "models", "benches")
-# The questions a bench's plots answer. `steady` is ours, and a bench may leave it out.
+# The questions a bench's plots answer. `curves` and `steady` are ours, and a
+# bench may leave them out.
 QUESTIONS = ("right", "where", "range", "blind")
 _NAME = re.compile(r"\{([a-z][\w.]*)(?::([^{}]+))?\}")
 
@@ -63,6 +64,7 @@ def read_records(configs: Path, metrics: Path) -> dict[str, Any]:
         filled(bench, bench["metrics"]) for bench in records["benches"]
     ]
 
+    rule = _read_yaml(configs / "plots.yaml")
     pages = {page["id"]: page for page in records["problems"]}
     problems = []
     for category in read:
@@ -70,12 +72,55 @@ def read_records(configs: Path, metrics: Path) -> dict[str, Any]:
             page = pages.pop(kind["id"], {})
             page = filled(page, of_bench.get(page.get("example", ""), {}))
             kind |= {"category": category["id"], "page": bool(page)}
+            kind["plots"] = plots_of(rule, kind["id"])
             problems.append(kind | page)
     if pages:
         raise ValueError(f"problems that no category lists: {', '.join(pages)}")
     records["problems"] = problems
     _check_links(records)
     return {"categories": read, **records}
+
+
+def plots_of(rule: Mapping[str, Any], problem: str) -> dict[str, list[str]]:
+    """What the plots of every bench of a problem show, by the question they answer.
+
+    Args:
+        rule: ``configs/browser/plots.yaml``: ``plots`` says what each one shows, and
+            ``problems`` which ones each problem asks for.
+        problem: The problem's id.
+
+    Examples:
+        >>> rule = {"plots": {"map": {"what": "a map"}}, "problems": {"p": {}}}
+        >>> rule["problems"]["p"] = {"right": ["map"], "range": []}
+        >>> plots_of(rule, "p")
+        {'right': ['a map'], 'range': []}
+    """
+    return {
+        question: [rule["plots"][name]["what"] for name in names]
+        for question, names in rule["problems"][problem].items()
+    }
+
+
+def departures(bench: Mapping[str, Any], rule: Mapping[str, Any]) -> list[str]:
+    """The plots that a bench's problem asks for and its page does not draw.
+
+    A question that the bench answers with ``none``, and its reason, is no departure.
+
+    Examples:
+        >>> rule = {"problems": {"p": {"right": ["map"], "range": ["curve"]}}}
+        >>> plots = {"right": {"plot": "lines"}, "range": {"none": "no range"}}
+        >>> departures({"id": "b", "problem": "p", "plots": plots}, rule)
+        ['b: right: map']
+    """
+    lines = []
+    for question, names in rule["problems"][bench["problem"]].items():
+        answer = bench["plots"][question]
+        if "none" in answer:
+            continue
+        drawn = answer["plot"]
+        drawn = [drawn] if isinstance(drawn, str) else drawn
+        lines += [f"{bench['id']}: {question}: {n}" for n in names if n not in drawn]
+    return lines
 
 
 def _read_yaml(path: Path) -> Any:
