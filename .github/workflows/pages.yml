@@ -28,10 +28,55 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: latest
-          environments: docs
+          environments: default docs
           cache: true
+      # The numbers and the pictures of the apps come from Azure once per version and are then
+      # kept in the cache, which GitHub drops after a week without a build. With an expired token
+      # and no cache, the site still deploys, with a warning and without the plots of the apps.
+      - name: Look for the apps' data in the cache
+        id: kept
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            docs/apps/plots/data
+            docs/apps/plots-static/pictures
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc') }}
+      - name: Pull the apps' data from Azure
+        id: pull
+        if: steps.kept.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: pixi run data-pull docs/apps/plots/data.dvc docs/apps/plots-static/pictures.dvc
+        env:
+          AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
+          AZURE_STORAGE_CONTAINER: ${{ secrets.AZURE_STORAGE_CONTAINER }}
+          AZURE_STORAGE_FOLDER: ${{ secrets.AZURE_STORAGE_FOLDER }}
+          AZURE_STORAGE_SAS_TOKEN: ${{ secrets.AZURE_STORAGE_SAS_TOKEN }}
+      - name: Keep the data for the next build
+        if: steps.pull.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            docs/apps/plots/data
+            docs/apps/plots-static/pictures
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc') }}
+      - name: Say that the data could not be pulled
+        if: steps.pull.outcome == 'failure'
+        run: echo "::warning title=The apps' data was not pulled::Set the four AZURE_STORAGE_* secrets, or replace AZURE_STORAGE_SAS_TOKEN if it has expired, then run this workflow again. The site is deployed with the last data in the cache, if there is any."
+      - name: Fall back on the last data in the cache
+        if: steps.pull.outcome == 'failure'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            docs/apps/plots/data
+            docs/apps/plots-static/pictures
+          key: apps-none
+          restore-keys: apps-
       - name: Build docs
         run: pixi run docs
+        env:
+          # Project Pages are served under /<repo>/, so assets need that prefix.
+          BASE_URL: /${{ github.event.repository.name }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
