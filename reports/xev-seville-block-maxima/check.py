@@ -8,7 +8,7 @@ import numpy as np
 import numpyro
 import numpyro.distributions as dist
 import pandas as pd
-from judge import Climate, largest_of
+from judge import climate_of, largest_of
 from maxima import CONFIG, HERE, SEVILLE, largest, load, log_density, spells
 from numpyro.infer import MCMC, NUTS, init_to_value
 from pyrox_xtreme.primitives import gev_log_prob, gev_return_level
@@ -102,6 +102,6 @@ for name in ("days", "spells"):
         assert np.allclose(level, grid, atol=0.12)
 
 # the simulated climate against the record
-climate = Climate(days)
+climate = climate_of(days)
 print("simulated: the tail of the anomalies has a shape of", round(climate.shape, 2))
 print("all good")

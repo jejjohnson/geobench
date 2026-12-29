@@ -7,9 +7,8 @@ import jax.numpy as jnp
 import numpy as np
 from maxima import CONFIG as KEPT
 from maxima import HERE, NAMES, level, load, log_density, on_grid
-from scipy.signal import lfilter
-from scipy.stats import genpareto, norm
 
+from geobench.tutorials.climate import SimulatedClimate
 from geobench.tutorials.settings import read_settings
 
 
@@ -17,44 +16,17 @@ CONFIG = read_settings(__file__)
 FIT = read_settings(HERE / "fit.py")
 
 
-class Climate:
-    """Hot seasons like those of Seville: the mean and spread of each day of the year, the law of the anomalies, and a memory from one day to the next. Every year is like the others."""
-
-    def __init__(self, days):
-        when = days.time.dt.dayofyear.values
-        hot = (when >= CONFIG["hot"][0]) & (when <= CONFIG["hot"][1])
-        t, y = when[hot].astype(float), days.values[hot]
-        mean = np.polynomial.Polynomial.fit(t, y, CONFIG["waves"])
-        spread = np.polynomial.Polynomial.fit(
-            t, (y - mean(t)) ** 2, CONFIG["waves"] // 2
-        )
-        self.day = np.arange(CONFIG["hot"][0], CONFIG["hot"][1] + 1.0)
-        self.mean, self.sd = mean(self.day), np.sqrt(spread(self.day))
-        self.sorted = np.sort((y - mean(t)) / np.sqrt(spread(t)))
-        self.start = np.quantile(self.sorted, CONFIG["tail"])
-        self.shape, _, self.scale = genpareto.fit(
-            self.sorted[self.sorted > self.start] - self.start, floc=0
-        )
-
-    def anomaly(self, u):
-        """The anomaly that a share u of the days stays below: of the record, and a generalised Pareto law at the top."""
-        middle = np.interp(
-            u, (np.arange(len(self.sorted)) + 0.5) / len(self.sorted), self.sorted
-        )
-        rest = np.maximum(u - CONFIG["tail"], 0) / (1 - CONFIG["tail"])
-        return np.where(
-            rest > 0,
-            self.start + genpareto.ppf(rest, self.shape, scale=self.scale),
-            middle,
-        )
-
-    def seasons(self, years, rng):
-        """Days, °C: (years, day)."""
-        a, early = CONFIG["memory"], CONFIG["settle"]
-        steps = rng.standard_normal((years, early + len(self.day))) * np.sqrt(1 - a**2)
-        return self.mean + self.sd * self.anomaly(
-            norm.cdf(lfilter([1], [1, -a], steps, axis=1)[:, early:])
-        )
+def climate_of(days):
+    """Hot seasons like those of Seville, with a memory from one day to the next. Every year is like the others."""
+    return SimulatedClimate(
+        days.time.dt.dayofyear.values,
+        days.values,
+        season=CONFIG["hot"],
+        waves=CONFIG["waves"],
+        tail=CONFIG["tail"],
+        memory=CONFIG["memory"],
+        settle=CONFIG["settle"],
+    )
 
 
 def largest_of(y, r, apart=1):
@@ -98,14 +70,14 @@ def intervals():
 
 if __name__ == "__main__":
     climate, rng, r = (
-        Climate(load()),
+        climate_of(load()),
         np.random.default_rng(CONFIG["seed"]),
         max(CONFIG["orders"]),
     )
     tops, near = [], []
     for done in range(0, CONFIG["many"], 10000):  # in parts, to save memory
         years = min(10000, CONFIG["many"] - done)
-        found, at = largest_of(climate.seasons(years, rng), r)
+        found, at = largest_of(climate.draw(years, rng), r)
         tops.append(found)
         near.append(np.abs(at[:, 0] - at[:, 1]) == 1)
     tops = np.concatenate(tops)
@@ -118,7 +90,7 @@ if __name__ == "__main__":
     )
     ask, said = intervals(), {"days": [], "spells": []}
     for _ in range(CONFIG["records"]):
-        y = climate.seasons(CONFIG["years"], rng)
+        y = climate.draw(CONFIG["years"], rng)
         for name, apart in (("days", 1), ("spells", KEPT["apart"])):
             said[name].append(ask(jnp.asarray(largest_of(y, r, apart)[0], "f4")))
     for name, all_of in said.items():

@@ -34,6 +34,7 @@ paths:
 | `src/geobench/tutorials/figures.py` | The figure files of a tutorial page: `pack` and `rounded` (numbers), `figure_module` (the drawing code with the shared tools), `with_data`, `write_figures` (the module and a page per figure) |
 | `src/geobench/tutorials/kernels.py` | Kernels and regression as the tutorials write them, dense and in NumPy: `rbf`, `matern`, `KERNELS`, `kernel_ridge`, `KernelRidge`, `GaussianProcess`, `KernelComponents` (kernel PCA), `typical_distance`, `yearly_waves` |
 | `src/geobench/tutorials/grids.py` | `GridPosterior` (the posterior of a law with two or three unknowns, in every cell of a grid), `weighted_quantiles` |
+| `src/geobench/tutorials/climate.py` | `SimulatedClimate`: made-up years like those of a daily record, with its season and its memory, whose extremes are known |
 | `src/geobench/tutorials/storage.py` | `read_stored`: a file of the project's storage, for a record that is not public |
 | `src/geobench/tutorials/graphs.py` | Graphs of neighbours: `distances`, `graph`, `pieces` |
 | `src/geobench/tutorials/globe.py` | Places as points in space (`on_globe`) and on flat maps in km (`equal_area_map`, `local_map`) |

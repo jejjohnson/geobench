@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it compares blocks and windows on one set of
+# maps, and tests the ranges on simulated records. So it has no parts and no results, and its page
+# shows the report's figures.
+id: iberia-space-maxima
+problem: extreme-values
+dataset: iberia-hottest-days
+name: "One cell, its neighbours, or a region"
+report: xev-iberia-space-maxima
+hidden: Nothing of the maps. The ranges are tested on 400 simulated records whose 100-year level is known.
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells"
+rival: normal-maxima
+verdict: >-
+  A block of 25 cells is worth about two places. Count it as two, and the error of the 100-year level
+  falls by a quarter; count it as 25, and the range holds the truth in a third of the simulated
+  records. Windows of a year that slide over the days add nearly nothing, since summer comes once.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: "76 years of maps, and the hottest day of each year"
+  blocks: "Blocks of cells, and where their borders are"
+  size: "The hottest day in a block, as the block grows"
+  neighbours: Which places have their extreme years together
+  somewhere: How much of Iberia passes its own level
+  windows: A window of a year that slides
+next: >-
+  A law for each cell that borrows from its neighbours, with the later years of each cell hidden.

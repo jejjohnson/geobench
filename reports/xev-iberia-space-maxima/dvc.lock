@@ -1,0 +1,303 @@
+schema: '2.0'
+stages:
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/climate.py
+      hash: md5
+      md5: df6e791e1989171c507c86bb8f6418e7
+      size: 4026
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: iberia.py
+      hash: md5
+      md5: 33f76541793e4bfc27a37ef8bfdbf40a
+      size: 6560
+    - path: judge.py
+      hash: md5
+      md5: 065ea60cf9c132eb759b75b19f183673
+      size: 5003
+    - path: pyproject.toml
+      hash: md5
+      md5: b354116dbf4d96b53b696cc0894e7891
+      size: 580
+    - path: uv.lock
+      hash: md5
+      md5: 34c5d37b84e566a625900ca3d1061e24
+      size: 57014
+    params:
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fit:
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+          sides:
+          - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 13
+          land: 0.99
+          periods:
+          - 5
+          - 10
+          - 20
+          - 50
+          window: 365
+          again: 2000
+          seed: 0
+        iberia:
+          prior:
+            centre: 37.0
+            reach: 8.0
+            spread: 5.0
+            shape: 0.2
+          cells: 41
+          reach: 5
+          place: seville
+          side: 5
+          inside: 0.9
+          period: 100
+        judge:
+          records: 400
+          cells: 17
+          room: 320
+          time:
+            years: 72
+            part: 2000
+            parts: 100
+            season:
+            - 121
+            - 290
+            waves: 4
+            tail: 0.95
+            memory: 0.8
+            settle: 40
+          space:
+            years: 76
+            digits: 1
+          seed: 1
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 8f0c31fa72ffbfbe4676047521ea7dbd
+      size: 1189
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: fit.py
+      hash: md5
+      md5: 4d2c62e49ab9816b4dab88c3413ae877
+      size: 7592
+    - path: iberia.py
+      hash: md5
+      md5: 33f76541793e4bfc27a37ef8bfdbf40a
+      size: 6560
+    - path: pyproject.toml
+      hash: md5
+      md5: b354116dbf4d96b53b696cc0894e7891
+      size: 580
+    - path: uv.lock
+      hash: md5
+      md5: 34c5d37b84e566a625900ca3d1061e24
+      size: 57014
+    params:
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fit:
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+          sides:
+          - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 13
+          land: 0.99
+          periods:
+          - 5
+          - 10
+          - 20
+          - 50
+          window: 365
+          again: 2000
+          seed: 0
+        iberia:
+          prior:
+            centre: 37.0
+            reach: 8.0
+            spread: 5.0
+            shape: 0.2
+          cells: 41
+          reach: 5
+          place: seville
+          side: 5
+          inside: 0.9
+          period: 100
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 9146fd7067568bab3b37b8ec5af2a1be
+      size: 12593
+    - path: fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw.py
+      hash: md5
+      md5: 7339f7107c7885eb1e9cdba96e79c2d8
+      size: 3626
+    - path: fits/fit.json
+      hash: md5
+      md5: 9146fd7067568bab3b37b8ec5af2a1be
+      size: 12593
+    - path: fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: space.js
+      hash: md5
+      md5: 488fe4651dd3d0ad4e6668ffd4f9f1d3
+      size: 17342
+    - path: uv.lock
+      hash: md5
+      md5: 34c5d37b84e566a625900ca3d1061e24
+      size: 57014
+    params:
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        draw:
+          shown:
+          - 2012
+          - 2018
+        fit:
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+          sides:
+          - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 13
+          land: 0.99
+          periods:
+          - 5
+          - 10
+          - 20
+          - 50
+          window: 365
+          again: 2000
+          seed: 0
+        iberia:
+          prior:
+            centre: 37.0
+            reach: 8.0
+            spread: 5.0
+            shape: 0.2
+          cells: 41
+          reach: 5
+          place: seville
+          side: 5
+          inside: 0.9
+          period: 100
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-space-maxima
+      hash: md5
+      md5: 80e7eb8586fd42cad8372840d999c61b.dir
+      size: 2313064
+      nfiles: 7
+    - path: html
+      hash: md5
+      md5: 80e7eb8586fd42cad8372840d999c61b.dir
+      size: 2313064
+      nfiles: 7
