@@ -38,8 +38,13 @@
     rows.sort((x, y) => sign * (x.v - y.v));
     return rows.map((x) => ({ ...x, pos: 1 + rows.filter((y) => sign * (y.v - x.v) < 0).length, of: rows.length }));
   }
-  const lead = (b) => (b.results ? ranked(b, b.parts[0])[0] : null);
-  const amount = (b, v) => `${v.toFixed(2)} ${esc(b.score.unit)}`;
+  /** The parts that lists show: those marked `main`, or else the first. */
+  const mains = (b) => {
+    const marked = (b.parts ?? []).filter((part) => part.main);
+    return marked.length ? marked : (b.parts ?? []).slice(0, 1);
+  };
+  const leads = (b) => (b.results ? mains(b).map((part) => ({ part, ...ranked(b, part)[0] })) : []);
+  const amount = (b, v) => Common.amount(v, esc(b.score.unit));
   function against(b, part, { r, v }) {
     const rival = b.results.find((x) => x.model === b.rival);
     if (r === rival) return '<span class="riv">the simple rival</span>';
@@ -55,8 +60,8 @@
     const out = b.results.filter((r) => !rows.some((x) => x.r === r));
     const cells = b.metrics[`${part.id}.cells`];
     return `<div class="seg" role="group" aria-label="Part that is scored">${b.parts.map((x) => `<button type="button" data-part="${esc(x.id)}" aria-pressed="${x === part}">${esc(x.label)}</button>`).join("")}</div>
-<p class="dim" role="status">${esc(part.label)}, ${n(cells, "value")}: ${esc(b.score.name)} in ${esc(b.score.unit)}. ${b.score.better === "high" ? "Higher" : "Lower"} is better.</p>
-<ol class="rank">${rows.map((x) => `<li><span class="pos">${x.pos}</span><div><a class="big" href="#m-${x.r.model}">${esc(M[x.r.model].name)}</a><br><span class="small">${esc(x.r.setup)}</span></div><div class="trk"><i class="${x.pos === 1 ? "one" : ""}" style="width:${(72 * x.v) / most}%"></i><b>${x.v.toFixed(2)}</b></div><div class="small">${against(b, part, x)}</div></li>`).join("")}</ol>
+<p class="dim" role="status">${esc(part.label)}, ${n(cells, "value")}: ${esc(b.score.name)}${b.score.unit ? ` in ${esc(b.score.unit)}` : ""}. ${b.score.better === "high" ? "Higher" : "Lower"} is better.</p>
+<ol class="rank">${rows.map((x) => `<li><span class="pos">${x.pos}</span><div><a class="big" href="#m-${x.r.model}">${esc(M[x.r.model].name)}</a><br><span class="small">${esc(x.r.setup)}</span></div><div class="trk"><i class="${x.pos === 1 ? "one" : ""}" style="width:${(72 * x.v) / most}%"></i><b>${Common.amount(x.v)}</b></div><div class="small">${against(b, part, x)}</div></li>`).join("")}</ol>
 ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc(nameOf(r))).join("; ")}.</p>` : ""}`;
   }
 
@@ -66,8 +71,10 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
   const trail = (...steps) => `<p class="trail">${steps.join(" / ")}</p>`;
   const table = (heads, rows) => `<table class="stack"><thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, i) => `<td${i ? ` data-h="${esc(heads[i])}"` : ""}>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const benchTable = (list) => (list.length ? table(["Bench", "Problem", "Dataset", "What the method may see", "Leads now", "Main score"], list.map((b) => {
-    const first = lead(b);
-    return [link("b", b), `<a href="#p-${b.problem}">${esc(P[b.problem].name)}</a>`, `<a href="#d-${b.dataset}">${esc(D[b.dataset].name)}</a>`, esc(b.seen), first ? esc(nameOf(first.r)) : EMPTY("no results"), first ? `${amount(b, first.v)} <span class="dim">${esc(b.score.name)}</span>` : ""];
+    const first = leads(b);
+    // with more than one main part, each says which it is
+    const of = (x) => (first.length > 1 ? `${esc(x.part.label)}: ` : "");
+    return [link("b", b), `<a href="#p-${b.problem}">${esc(P[b.problem].name)}</a>`, `<a href="#d-${b.dataset}">${esc(D[b.dataset].name)}</a>`, esc(b.seen), first.map((x) => of(x) + esc(nameOf(x.r))).join("<br>") || EMPTY("no results"), first.map((x) => `${of(x)}${amount(b, x.v)} <span class="dim">${esc(b.score.name)}</span>`).join("<br>")];
   })) : `<p>${EMPTY("No bench yet")}</p>`);
   const facts = (rows) => `<dl class="facts">${rows.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
   const plotPlace = (b, name) => `<div class="plot" data-plot="${esc(name)}" data-bench="${esc(b.id)}"><div class="read"></div><div class="stage"></div><div class="controls"></div></div>`;
@@ -110,7 +117,7 @@ ${categories.map((c) => {
 
     models: () => `<h1 tabindex="-1">Models</h1><p class="lead">The simple rivals are models too. Places are counted inside each bench and never averaged, since two benches have different units.</p>${table(["Model", "What it does", "Kind", "Gives", "Leads in"], models.map((m) => {
       const ran = benches.filter((b) => b.results?.some((r) => r.model === m.id));
-      return [link("m", m), esc(m.what), esc(m.kind), esc(m.gives), `${ran.filter((b) => lead(b).r.model === m.id).length} of ${n(ran.length, "bench", "benches")}`];
+      return [link("m", m), esc(m.what), esc(m.kind), esc(m.gives), `${ran.filter((b) => leads(b).some((x) => x.r.model === m.id)).length} of ${n(ran.length, "bench", "benches")}`];
     }))}`,
 
     benches: () => `<h1 tabindex="-1">Benches</h1><p class="lead">A bench is one problem on one dataset, with a fixed part hidden and one score for each part.</p><p>${wait}</p>${benchTable(benches)}`,
@@ -137,7 +144,7 @@ ${categories.map((c) => {
       const { give, ask, back, hides, left, call } = p.contract;
       const item = ({ what, carrier, here }) => `<p><b>${esc(what)}</b><br><code>${esc(carrier)}</code><br><span class="dim">Here: ${esc(here)}</span></p>`;
       const b = B[p.example];
-      return `${head}<h2>What it looks like</h2>${plotPlace(b, b.plots.right.plot)}
+      return `${head}<h2>What it looks like</h2>${plotPlace(b, [b.plots.right.plot].flat()[0])}
 <h2>Why it is hard</h2><p>${esc(p.hard)}</p>
 <h2>The contract</h2><div class="deal"><div><h3>You give</h3>${give.map(item).join("")}</div><div><h3>You ask for</h3>${item(ask)}</div><div class="back"><h3>You get back</h3>${item(back)}</div></div><p class="call"><code>${esc(call)}</code></p>
 <p><b>What we hide:</b> ${esc(hides)}</p><p><b>Left to the method:</b> ${esc(left.join("; "))}.</p>
@@ -151,9 +158,9 @@ ${p.links?.length ? `<p style="margin-top:20px">${p.links.map(ext).join("<br>")}
 ${facts([["Size", esc(d.size)], ["Carrier", `<code>${esc(d.carrier)}</code>`], ["Unit", esc(d.unit)], ["Place", esc(d.place)], ["Years", esc(d.years)], ["Source", esc(d.source)], ["Reference", ext(d.reference)], ["Download", ext(d.get)], ["Papers that used it", d.used.length ? d.used.map(ext).join("<br>") : EMPTY("none noted")]])}
 ${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}<h2>Benches on this dataset</h2>${benchTable(benchesOf("dataset", d))}`,
     m: (m) => {
-      const rows = benches.filter((b) => b.results).flatMap((b) => ranked(b, b.parts[0]).filter((x) => x.r.model === m.id).map((x) => [link("b", b), esc(x.r.setup), `${x.pos} of ${x.of}`, amount(b, x.v), against(b, b.parts[0], x)]));
+      const rows = benches.filter((b) => b.results).flatMap((b) => mains(b).flatMap((part) => ranked(b, part).filter((x) => x.r.model === m.id).map((x) => [link("b", b), esc(part.label), esc(x.r.setup), `${x.pos} of ${x.of}`, amount(b, x.v), against(b, part, x)])));
       return `${trail('<a href="#models">Models</a>', esc(m.kind))}<h1 tabindex="-1">${esc(m.name)}</h1><p class="lead">${esc(m.what)}</p><p>It gives ${esc(m.gives)}.</p>
-<h2>Where it was tried</h2>${rows.length ? table(["Bench", "Setup", "Place", "Main score", "Against the rival"], rows) : `<p>${EMPTY("No results yet")}</p>`}`;
+<h2>Where it was tried</h2>${rows.length ? table(["Bench", "Part", "Setup", "Place", "Main score", "Against the rival"], rows) : `<p>${EMPTY("No results yet")}</p>`}`;
     },
     b: (b) => {
       const [p, d] = [P[b.problem], D[b.dataset]];

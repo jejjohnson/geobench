@@ -92,6 +92,8 @@ const Common = (() => {
 
   /** The index of the value nearest to `v` in a sorted list, or in any list; `of` maps both first. */
   const nearestIn = (list, v, of = (a) => a) => list.reduce((best, one, i) => (Math.abs(of(one) - of(v)) < Math.abs(of(list[best]) - of(v)) ? i : best), 0);
+  /** A score and its unit, if it has one. A small score keeps two digits that count. */
+  const amount = (v, unit) => `${v.toFixed(Math.abs(v) < 0.1 ? 3 : 2)}${unit ? ` ${unit}` : ""}`;
   const monthOf = (day) => new Date(day * 86400000).toLocaleDateString("en-GB", { timeZone: "UTC", month: "long", year: "numeric" });
 
   /** Red above zero, blue below it, and darker past a threshold on either side. */
@@ -300,5 +302,5 @@ const Common = (() => {
   }
 
   return { read, mapBox, mapAxes, place, pairBox, cellOf, walker, signed, small, quiver, quiverKey, nearestIn, monthOf, departures, spinning, inverseAxis,
-    linePlot, hatch, cellDots, logScale, tiles, tallness, verdicts, BLUE, COLOURS };
+    linePlot, hatch, cellDots, logScale, tiles, tallness, verdicts, amount, BLUE, COLOURS };
 })();

@@ -110,7 +110,6 @@ stages:
       spain_error_on_unseen_regions_v1: {record: spanish_network}
       spain_yearly_rain_v1: {record: spanish_network}
       argo_missing_depths_v1: {record: argo_4901707}
-      argo_lost_salinity_v1: {record: argo_4901707}
       climate_indices_forecast_v1: {record: climate_indices}
       el_nino_and_global_temperature_v1: {record: climate_indices}
       same_leak_from_position_v1: {record: permian_plumes}
@@ -135,10 +134,11 @@ stages:
             cache: false
       plots:
         - results/figures/kb/${key}.csv
-  # The same, for a scenario that saves the maps, or the record, of its variants, to be
-  # scored again.
+  # The same, for a scenario that saves the maps, the record or the estimates of its
+  # variants, to be scored again.
   kb_scenario_fields:
     foreach:
+      argo_lost_salinity_v1: {record: argo_4901707}
       florida_current_gaps_v1: {record: florida_current}
       gulf_stream_cloud_gaps_v1: {record: gulf_stream_sst}
       gulf_stream_temperature_forecast_v1: {record: gulf_stream_sst}
@@ -187,12 +187,14 @@ stages:
   # pixi.lock is not a dependency: a new matplotlib moves no score and no map.
   browser_bench:
     foreach:
+      argo-lost-salinity: {scenario: argo_lost_salinity_v1}
       florida-gaps: {scenario: florida_current_gaps_v1}
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1}
     do:
       cmd: python scripts/score_bench.py ${key}
       deps:
         - scripts/score_bench.py
+        - src/geobench/browser/estimates.py
         - src/geobench/browser/fills.py
         - src/geobench/browser/gaps.py
         - src/geobench/figures/packed.py

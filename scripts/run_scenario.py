@@ -17,12 +17,13 @@ from loguru import logger
 
 from geobench.core import record
 from geobench.core.fields import (
+    EstimatedReadings,
     FilledMaps,
     FilledSeries,
     ForecastMaps,
+    write_columns,
     write_fields,
     write_filled,
-    write_series,
 )
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
@@ -224,7 +225,7 @@ def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
 
     def keep(variant: str, series: FilledSeries) -> None:
         dated = dataclasses.replace(series, days=calendar)
-        write_series(PREDICTIONS / scenario["id"] / f"{variant}.nc", dated)
+        write_columns(PREDICTIONS / scenario["id"] / f"{variant}.nc", dated)
 
     return series_gaps.run_scenario(knowledge_base, scenario, days, values, keep)
 
@@ -360,7 +361,11 @@ def _run_float_depths(knowledge_base: dict, scenario: dict) -> list:
 
 
 def _run_float_salinity(knowledge_base: dict, scenario: dict) -> list:
-    return float_profiles.run_salinity(knowledge_base, scenario, _profiles(scenario))
+    def keep(variant: str, estimates: EstimatedReadings) -> None:
+        write_columns(PREDICTIONS / scenario["id"] / f"{variant}.nc", estimates)
+
+    profiles = _profiles(scenario)
+    return float_profiles.run_salinity(knowledge_base, scenario, profiles, keep)
 
 
 def _run_climate_forecast(knowledge_base: dict, scenario: dict) -> list:
