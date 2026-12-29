@@ -840,7 +840,7 @@ The rival is a cubic polynomial in the same two numbers, fitted to the same read
 | the upper 200 dbar, judged on its interval as well | 0.488 | 0.326 | 54.2 % | 38.4 % | 41.6 % |
 <!-- end table -->
 
-- **Below 200 dbar the process is clearly better**, with 60 % less squared error and in all three stretches: temperature nearly fixes the salinity there, along a curve that a cubic cannot follow.
+- **Below 200 dbar the process is clearly better**, with 60 % less squared error and in all three stretches: temperature nearly fixes the salinity there, along a curve that one cubic for the whole column misses.
 - **Above 200 dbar it is worse, and that decides the whole.** Near 18 °C the float crossed two waters, one fresher than the other. In the second stretch it met only the saltier one, while the other two had taught a mix of both, and the process, which follows what it was taught more closely, had about six times the squared error there.
 - **The interval is right on average and wrong at every depth.** It holds 92 % of all readings, but 38 % in the upper 200 dbar and 98.5 % below. One noise is fitted for the whole column. An average over depth hides this, as an average over seasons did at Madrid.
 - **The same method looks good when random readings are held out**: it wins in 23 of 24 draws, since every profile it is asked about is one it has partly seen. That is not the question of a lost sensor.

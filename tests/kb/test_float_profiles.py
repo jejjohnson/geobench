@@ -3,6 +3,7 @@ runner on synthetic profiles whose answer is known."""
 
 from __future__ import annotations
 
+import datetime
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,7 @@ import pytest
 import yaml
 from scipy import io
 
+from geobench.core.fields import EstimatedReadings
 from geobench.kb import knowledge
 from geobench.kb.backends.numpy import profiles
 from geobench.kb.runners import float_profiles
@@ -35,6 +37,8 @@ def _write(path: Path, columns: dict[str, tuple[np.ndarray, list[bytes]]]) -> No
             file.createVariable(f"{name}_ADJUSTED", "f", shape)[:] = values
             marks = np.array([list(row.decode()) for row in flags], dtype="S1")
             file.createVariable(f"{name}_ADJUSTED_QC", "c", shape)[:] = marks
+        # a day and a half after the start of 1950, then ten days later
+        file.createVariable("JULD", "d", ("N_PROF",))[:] = 1.5 + 10.0 * np.arange(rows)
 
 
 # --- the reader ---
@@ -59,6 +63,8 @@ def test_only_good_readings_are_kept_from_the_surface_down(tmp_path):
     assert first.with_salinity().pressure.tolist() == [2.0, 6.0]
     assert second.pressure.tolist() == [2.0, 6.0, 8.0]
     assert second.with_salinity().pressure.size == 0
+    days = [datetime.date(1950, 1, 2), datetime.date(1950, 1, 12)]
+    assert [first.day, second.with_salinity().day] == [d.toordinal() for d in days]
     # a flag that is asked for is taken
     assert np.isfinite(argo.read_float(path, [1, 3])[0].salinity).all()
 
@@ -160,9 +166,13 @@ def test_salinity_is_found_in_the_water_learnt_from_and_not_in_other():
     scenario["variants"] = [v for v in scenario["variants"] if v["id"] in kept]
     entries = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)
 
+    saved_for: dict[str, EstimatedReadings] = {}
+
     def run(offsets: list[float]) -> dict:
         found = [water(offset) for offset in offsets]
-        outcomes = float_profiles.run_salinity(entries, scenario, found)
+        outcomes = float_profiles.run_salinity(
+            entries, scenario, found, saved_for.__setitem__
+        )
         return {outcome.variant: outcome for outcome in outcomes}
 
     alike = run([0.0] * 6)
@@ -176,3 +186,14 @@ def test_salinity_is_found_in_the_water_learnt_from_and_not_in_other():
     assert other["baseline"].extra["rmse"] > 0.2
     mixed = other["interval_in_the_same_water"].extra
     assert mixed["coverage"] > other["baseline"].extra["coverage"]
+    # what is saved for a page gives the same scores again
+    assert set(saved_for) == {
+        v["id"] for v in scenario["variants"] if v.get("save_fields")
+    }
+    saved = saved_for["baseline"]
+    rmse = np.sqrt(np.mean((saved.prediction - saved.reference) ** 2))
+    assert rmse == pytest.approx(other["baseline"].extra["rmse"])
+    inside = np.abs(saved.prediction - saved.reference) <= 1.6449 * saved.spread
+    assert inside.mean() == pytest.approx(other["baseline"].extra["coverage"], abs=0.01)
+    assert set(saved.splits.tolist()) == {1, 2, 3}
+    assert set(saved.draws.tolist()) == set(range(1, scenario["draws"] + 1))

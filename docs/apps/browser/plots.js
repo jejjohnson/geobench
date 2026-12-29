@@ -6,8 +6,8 @@
 "use strict";
 
 {
-  const { clamp, axis, field, paint, colourScale, colourBar, markBar, player, choice, readout, seriesTable, onGround, date, Plot } = Geo;
-  const { read, mapAxes, place, cellOf, walker, linePlot, tallness, nearestIn, signed, verdicts } = Common;
+  const { clamp, axis, field, paint, colourScale, colourBar, markBar, player, choice, dial, readout, seriesTable, onGround, date, Plot } = Geo;
+  const { read, mapAxes, place, cellOf, walker, linePlot, tallness, nearestIn, signed, verdicts, amount } = Common;
 
   // a result that is `like` another one takes its colour, dashed
   const COLOURS = ["#257de0", "#d95f02", "#b0227f", "#6a4ce2"];
@@ -65,6 +65,8 @@
   }
 
   const unitOf = (bench) => bench.score.unit;
+  // a quantity without a unit gets no empty brackets
+  const labelled = (text, unit) => (unit ? `${text} [${unit}]` : text);
 
   /** A day's map as the method got it, as it answered, and the truth. */
   PLOTS["fill-maps"] = async (at) => {
@@ -275,8 +277,13 @@
   /** Lines of one score for each method, over the ages of a hole or over the splits. */
   function scoreLines(at, { label, xs, x, key, title, from = 0, one, caption, column, where, first }) {
     const { bench } = at;
-    const lines = Object.fromEntries(bench.results.map((r) => [r.short, xs.map((_, i) => bench.metrics[key(r, i)] ?? NaN)]));
-    const top = Math.max(one ?? 0, ...Object.values(lines).flat().filter(Number.isFinite));
+    const lines = {};
+    let top = 0;
+    const redo = () => {
+      for (const r of bench.results) lines[r.short] = xs.map((_, i) => bench.metrics[key(r, i)] ?? NaN);
+      top = Math.max(one ?? 0, ...Object.values(lines).flat().filter(Number.isFinite));
+    };
+    redo();
     const { colours, dashed } = looks(bench);
     let drawn = null;
     drawn = linePlot(at, {
@@ -289,9 +296,11 @@
         above: (panel) => dashed.filter((name) => !drawn?.hidden.has(name)).forEach((name) => panel.line(xs, lines[name], { colour: onGround(colours[name], at.stage), width: 2.5, dash: [7, 5] })),
       }],
       caption, columns: [column], heading: "Method",
-      cells: (name, i) => [lines[name][i].toFixed(2)],
+      cells: (name, i) => [Number.isFinite(lines[name][i]) ? amount(lines[name][i]) : "not run"],
       read: (i) => where(i, lines),
     });
+    // for a plot whose `key` depends on a choice
+    return () => (redo(), drawn.plot.redraw());
   }
   const best = (lines, i, near = (v) => v) => Object.keys(lines).filter((name) => Number.isFinite(lines[name][i])).sort((a, b) => near(lines[a][i]) - near(lines[b][i]))[0];
 
@@ -310,7 +319,7 @@
       label, xs, first: 3,
       x: () => axis({ from: 0.85 * xs[0], to: 1.15 * xs[last], kind: "log", ticks: xs, minors: [], format: (v) => name(bench.ages[xs.indexOf(v)], xs.indexOf(v)), label: title }),
       key: (r, i) => `${r.id}.${key(...bench.ages[i])}.rmse`,
-      title: `${bench.score.name} [${unit}]`, caption: "For the group at the cursor", column: `${bench.score.name} [${unit}]`,
+      title: labelled(bench.score.name, unit), caption: "For the group at the cursor", column: labelled(bench.score.name, unit),
       where: (i, lines) => {
         const lead = best(lines, i);
         const count = bench.metrics[`${key(...bench.ages[i])}.cells`].toLocaleString("en-GB");
@@ -334,7 +343,7 @@
   const bySplit = (at, more) => {
     const { bench } = at;
     const xs = bench.splits.map((_, i) => i);
-    scoreLines(at, {
+    return scoreLines(at, {
       xs, first: (bench.shown.split ?? 1) - 1,
       x: (plot) => axis({ from: -0.3, to: xs.length - 0.7, ticks: xs, minors: [], format: (v) => (plot.narrow ? String(bench.splits[v]).replace(/^([A-Z])\w+ \d\d/, "$1 ’") : String(bench.splits[v])), label: bench.split_axis }),
       caption: `For the ${bench.split_name} at the cursor`, ...more,
@@ -343,17 +352,20 @@
 
   PLOTS["error-by-split"] = async (at) => {
     const { bench } = at;
-    const [unit, part] = [unitOf(bench), bench.parts[0].id];
-    bySplit(at, {
+    const unit = unitOf(bench);
+    const marked = bench.parts.filter((x) => x.main);
+    let part = marked[0] ?? bench.parts[0];
+    const redraw = bySplit(at, {
       label: `Error in each ${bench.split_name}`,
-      key: (r, i) => `${r.id}.${part}.rmse_split_${i + 1}`,
-      title: `${bench.score.name} [${unit}]`, column: `${bench.score.name} [${unit}]`,
+      key: (r, i) => `${r.id}.${part.id}.rmse_split_${i + 1}`,
+      title: labelled(bench.score.name, unit), column: labelled(bench.score.name, unit),
       where: (i, lines) => {
         const [rival, ...others] = bench.results.map((r) => r.short);
         const ahead = others.map((name) => [name, lines[name].filter((v, k) => v < lines[rival][k]).length]);
-        return [`${best(lines, i)} leads`, `In the ${bench.split_name} from ${bench.splits[i]}, with ${lines[best(lines, i)][i].toFixed(2)} ${unit}. ${rival} is beaten in ${ahead.map(([name, k]) => `${k} of ${lines[rival].length} by ${name}`).join(", ")}.`];
+        return [`${best(lines, i)} leads`, `${marked.length > 1 ? `${part.label}, in` : "In"} the ${bench.split_name} from ${bench.splits[i]}, with ${amount(lines[best(lines, i)][i], unit)}. ${rival} is beaten in ${ahead.map(([name, k]) => `${k} of ${lines[rival].length} by ${name}`).join(", ")}.`];
       },
     });
+    if (marked.length > 1) choice(at.controls, "Which part", marked.map((x) => [x.id, x.label]), part.id, (id) => ((part = marked.find((x) => x.id === id)), redraw()));
   };
 
   /** A share of the truth that a method keeps, best at 1, in each split. */
@@ -378,4 +390,349 @@
     metric: "movement_kept", label: "Movement of the guess inside the gaps over that of the readings", title: "Movement kept", from: 0,
     say: "At 1 the guess goes up and down as much as the readings did. Below 1 its peaks are too flat, and an RMSE can hide that.",
   });
+
+  /* ---------- profiles ---------- */
+
+  const DEPTHS = [0, 50, 200, 500, 1000, 2000];
+  /** Depth downwards, with more room near the surface, or only the upper part of it. */
+  const depthAxis = (bottom, near) => axis(near
+    ? { from: bottom, to: 0, format: String, label: "Pressure [dbar]" }
+    : { from: bottom, to: 0, kind: "sqrt", ticks: DEPTHS, minors: [10, 20, 30, 40, 100, 150, 300, 400, 600, 700, 800, 900, 1250, 1500, 1750], format: String, label: "Pressure [dbar]" });
+  /** The readings of every profile, and what each method gave for them, loaded when asked. */
+  async function profilesOf(bench) {
+    const data = await read(`${bench.id}/profiles`);
+    const { starts } = data;
+    const size = data.truth.length;
+    const cut = (values, p, draw = 0) => Array.from(values.subarray(draw * size + starts[p], draw * size + starts[p + 1]));
+    const answer = (r) => read(`${bench.id}/answer-${r.id}`);
+    const name = (p) => `${p + 1} of ${data.days.length}, ${date(data.days[p])}`;
+    return { data, cut, answer, name };
+  }
+  const drawDial = (at, data, first, change) => dial(at.controls, { name: "Random draw of the readings to learn from", low: 1, high: data.draws, step: 1, value: first, print: (v) => `${v} of ${data.draws}`, change });
+
+  /** One profile: what was read, and what every method said from the other quantities. */
+  PLOTS["estimated-profile"] = async (at) => {
+    const { bench } = at;
+    const { data, cut, answer, name } = await profilesOf(bench);
+    const { half } = data; // of the range, in standard deviations
+    const percent = `${Math.round(100 * data.share)} %`;
+    const answers = await Promise.all(bench.results.map(answer));
+    const { colours, dashed } = looks(bench);
+    const names = bench.results.map((r) => r.short);
+    const own = bench.shown.axis;
+    // the part whose error in this one profile the table shows
+    const part = bench.parts.find((x) => x.main) ?? bench.parts[0];
+    const [top, bottom] = part.depths;
+    const partLabel = part.label.toLowerCase();
+    const hidden = new Set();
+    const now = { p: bench.shown.profile, draw: bench.shown.draw - 1, range: 1, upper: 0, level: 3, on: true };
+    const redo = () => {
+      now.depth = cut(data.pressure, now.p);
+      now.truth = cut(data.truth, now.p);
+      now.warm = cut(data.temperature, now.p);
+      now.lines = answers.map(({ value }) => cut(value, now.p, now.draw));
+      now.spread = answers.map(({ spread }) => cut(spread, now.p, now.draw));
+      now.errors = now.lines.map((line) => {
+        const near = line.map((v, i) => [(v - now.truth[i]) ** 2, now.depth[i]]).filter(([, d]) => d >= top && d < bottom);
+        return Math.sqrt(near.reduce((sum, [v]) => sum + v, 0) / near.length);
+      });
+      now.level = clamp(now.level, 0, now.depth.length - 1);
+    };
+    redo();
+    const show = readout(at.read);
+    const fill = seriesTable(at.controls, {
+      caption: `At the depth of the cursor, and over the readings ${partLabel} of this profile. Select a row to show or hide it.`,
+      columns: ["There", `${percent} range`, `${bench.score.name} ${partLabel}`],
+      rows: Object.assign([...names.map((n) => ({ name: n, colour: colours[n], mark: dashed.includes(n) ? "dash" : "" })), { name: "What was read", colour: "#191919", mark: "ring" }], { heading: "Method" }),
+      toggle(n, on) {
+        hidden[on ? "delete" : "add"](n);
+        plot.redraw();
+      },
+    });
+    const plot = new Plot(at.stage, {
+      label: `${own} by depth in one profile: what was read, and what each method said`, stretch: true,
+      seen: (on) => (now.on = on),
+      height: (width) => (width < 520 ? 460 : clamp(innerHeight * 0.74, 480, 640)),
+      draw(plot) {
+        const left = plot.narrow ? 50 : 66;
+        const { depth, truth, lines, spread } = now;
+        const span = data.scale;
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 16, height: plot.height - 62 }, axis({ from: Math.floor(2 * span.low) / 2 - 0.5, to: Math.ceil(2 * span.high) / 2 + 0.5, label: labelled(own, unitOf(bench)) }), depthAxis(now.upper || bench.layers.at(-1), now.upper));
+        panel.grid();
+        const tone = (n) => onGround(colours[n], at.stage);
+        panel.clip((ctx) => {
+          const chosen = names[now.range];
+          if (!hidden.has(chosen)) {
+            const edge = (side) => lines[now.range].map((v, i) => [panel.px(v + side * half * spread[now.range][i]), panel.py(depth[i])]);
+            ctx.save();
+            Object.assign(ctx, { fillStyle: tone(chosen), globalAlpha: 0.2 });
+            ctx.beginPath();
+            [...edge(-1), ...edge(1).reverse()].forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"](x, y));
+            ctx.fill();
+            ctx.restore();
+          }
+          names.forEach((n, k) => hidden.has(n) || panel.line(lines[k], depth, { colour: tone(n), width: 2.4, dash: dashed.includes(n) ? [7, 5] : [] }));
+          if (!hidden.has("What was read")) panel.points(truth, depth, { fill: plot.colour("ground"), edge: plot.colour("ink"), size: 3, width: 1.5 });
+        });
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { depth, truth, warm, lines, spread, errors, level: i, range } = now;
+        const { main } = plot.panels;
+        main.cross(null, depth[i]);
+        names.forEach((n, k) => {
+          const reach = half * spread[k][i];
+          fill(n, [lines[k][i].toFixed(2), `${(lines[k][i] - reach).toFixed(2)} to ${(lines[k][i] + reach).toFixed(2)}`, errors[k].toFixed(2)]);
+          if (!hidden.has(n)) main.points([lines[k][i]], [depth[i]], { fill: onGround(colours[n], at.stage), edge: plot.colour("ground"), size: 5.5, width: 2 });
+        });
+        fill("What was read", [truth[i].toFixed(2), "", ""]);
+        const off = Math.abs(lines[range][i] - truth[i]);
+        show(`Off by ${off.toFixed(2)}`, `${names[range]} at ${Math.round(depth[i])} dbar, where it was ${warm[i].toFixed(1)} °C. It says ${lines[range][i].toFixed(2)}, and ${truth[i].toFixed(2)} was read. Its ${percent} range ${off <= half * spread[range][i] ? "holds" : "misses"} the reading.`);
+      },
+      point: (_, x, y) => { now.level = nearestIn(now.depth, y); },
+      step(dx, dy) {
+        if (!dy) return false;
+        now.level = clamp(now.level - Math.sign(dy), 0, now.depth.length - 1);
+      },
+    });
+    // the table starts with every method on, and those that would crowd the first view go off
+    [...at.controls.querySelectorAll("tbody button")].slice(2, names.length).forEach((button) => button.click());
+    player(at.controls, {
+      count: data.days.length, first: now.p, name: "Profile", pause: 900, print: name, visible: () => now.on && at.stage.isConnected,
+      change: (p) => ((now.p = p), redo(), plot.redraw()),
+    });
+    drawDial(at, data, bench.shown.draw, (v) => ((now.draw = v - 1), redo(), plot.redraw()));
+    choice(at.controls, "Which depths", [[0, "All depths"], [300, "Upper 300 dbar"]], now.upper, (v) => ((now.upper = v), plot.redraw()));
+    choice(at.controls, "Whose range", bench.results.slice(0, 2).map((r, k) => [k, `Range: ${r.short}`]), now.range, (k) => ((now.range = k), plot.redraw()));
+  };
+
+  /** The whole life of the float: depth against time, as it was read and as a method says. */
+  PLOTS["estimated-section"] = async (at) => {
+    const { bench } = at;
+    const { data, cut, answer } = await profilesOf(bench);
+    const { days, splits } = data;
+    const now = { result: bench.results[0], draw: bench.shown.draw - 1, upper: 400, x: days[bench.shown.profile], y: 100 };
+    now.values = (await answer(now.result)).value;
+    const maps = {};
+    // the readings of a profile lie at depths of its own, so each is drawn on one ladder
+    const ladder = () => Array.from({ length: 41 }, (_, k) => (now.upper * k) / 40);
+    const onLadder = (values, draw) => {
+      const steps = ladder();
+      const out = new Float32Array(steps.length * days.length);
+      days.forEach((_, p) => {
+        const [depth, v] = [cut(data.pressure, p), cut(values, p, draw)];
+        let i = 0;
+        steps.forEach((d, k) => {
+          while (i < depth.length - 2 && depth[i + 1] < d) i++;
+          const share = clamp((d - depth[i]) / (depth[i + 1] - depth[i]), 0, 1);
+          out[k * days.length + p] = v[i] + share * (v[i + 1] - v[i]);
+        });
+      });
+      return field(Object.assign(out, { shape: [steps.length, days.length] }), days, [0, now.upper]);
+    };
+    const redo = () => {
+      maps.truth = onLadder(data.truth);
+      maps.answer = onLadder(now.values, now.draw);
+    };
+    redo();
+    const scale = colourScale(data.scale);
+    const show = readout(at.read);
+    // the first day of each held-out stretch but the first
+    const turns = days.filter((_, p) => p && splits[p] !== splits[p - 1]);
+    let bar = null;
+    const plot = new Plot(at.stage, {
+      label: `${bench.shown.axis} by depth over the life of the float: as it was read, and as one method says`,
+      height: (width) => 2 * (width < 520 ? 190 : 230) + 164,
+      draw(plot) {
+        const tall = plot.narrow ? 190 : 230;
+        const left = plot.narrow ? 50 : 66;
+        [["truth", "What was read"], ["answer", `Answer: ${now.result.short}`]].forEach(([key, title], k) => {
+          const top = 28 + k * (tall + 40);
+          const panel = plot.panel(key, { left, top, width: plot.width - left - 14, height: tall }, axis({ from: days[0], to: days.at(-1), kind: "time" }), axis({ from: now.upper, to: 0, format: String, label: "Pressure [dbar]" }), { field: maps[key] });
+          panel.fill(plot.colour("missing"));
+          paint(panel, panel.field, scale);
+          for (const day of turns) panel.line([day, day], [0, now.upper], { colour: "#ffffff", width: 2, dash: [6, 5] });
+          panel.frame({ x: k === 1 });
+          // a tick for each profile: between two of them the colours are drawn, not read
+          plot.ctx.fillStyle = plot.colour("ink");
+          for (const day of days) plot.ctx.fillRect(panel.px(day) - 0.5, top - 4, 1, 4);
+          plot.write(title, left, top - 24, { colour: "ink", weight: 650 });
+        });
+        bar = colourBar(plot, scale, { left, top: 28 + 2 * tall + 40 + 40, width: Math.min(420, plot.width - left - 20), height: 11 });
+      },
+      over(plot) {
+        const p = nearestIn(days, now.x);
+        for (const panel of Object.values(plot.panels)) panel.ring(days[p], now.y);
+        const [truth, guess] = [maps.truth, maps.answer].map((one) => one.at(days[p], now.y));
+        markBar(plot, bar, truth);
+        show(`Off by ${Math.abs(guess - truth).toFixed(2)}`, `At ${Math.round(now.y)} dbar on ${date(days[p])}. ${now.result.short} says ${guess.toFixed(2)}, and ${truth.toFixed(2)} was read. The white lines part the thirds: each was guessed from the other two. A tick above the map marks each profile, and the colours between two ticks are only drawn.`);
+      },
+      point: (_, x, y) => Object.assign(now, { x, y: clamp(y, 0, now.upper) }),
+      step(dx, dy) {
+        now.x = days[clamp(nearestIn(days, now.x) + dx, 0, days.length - 1)];
+        now.y = clamp(now.y - (dy * now.upper) / 40, 0, now.upper);
+      },
+    });
+    choice(at.controls, "Method", bench.results.map((r) => [r.id, r.short]), now.result.id, async (id) => {
+      now.result = bench.results.find((r) => r.id === id);
+      now.values = (await answer(now.result)).value;
+      redo();
+      plot.redraw();
+    });
+    drawDial(at, data, bench.shown.draw, (v) => ((now.draw = v - 1), redo(), plot.redraw()));
+    choice(at.controls, "Which depths", [[400, "Upper 400 dbar"], [2000, "All depths"]], now.upper, (v) => (Object.assign(now, { upper: v, y: v / 4 }), redo(), plot.redraw()));
+  };
+
+  /** Lines of one score by layer of depth, the surface at the top. */
+  function byDepth(at, { label, title, key, print, to, stated, say }) {
+    const { bench } = at;
+    const edges = bench.layers;
+    const middles = edges.slice(1).map((b, i) => (b + edges[i]) / 2);
+    const { colours, dashed } = looks(bench);
+    const names = bench.results.map((r) => r.short);
+    const lines = Object.fromEntries(bench.results.map((r) => [r.short, middles.map((_, i) => bench.metrics[`${r.id}.layer_${edges[i]}_to_${edges[i + 1]}.${key}`])]));
+    const top = to ?? 1.05 * Math.max(...Object.values(lines).flat());
+    const hidden = new Set();
+    let i = 0;
+    const show = readout(at.read);
+    const fill = seriesTable(at.controls, {
+      caption: "In the layer at the cursor. Select a method to hide or show it.", columns: [title],
+      rows: Object.assign(names.map((name) => ({ name, colour: colours[name], mark: dashed.includes(name) ? "dash" : "" })), { heading: "Method" }),
+      toggle: (name, on) => (hidden[on ? "delete" : "add"](name), plot.redraw()),
+    });
+    const plot = new Plot(at.stage, {
+      label, stretch: true,
+      height: (width) => (width < 520 ? 430 : clamp(innerHeight * 0.7, 460, 600)),
+      draw(plot) {
+        const left = plot.narrow ? 50 : 66;
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 18, height: plot.height - 62 }, axis({ from: 0, to: top, label: title }), depthAxis(edges.at(-1)));
+        panel.grid();
+        if (stated) panel.line([stated, stated], [0, edges.at(-1)], { colour: plot.colour("ink"), width: 1.4 });
+        panel.clip(() => {
+          for (const name of [...names].reverse()) {
+            if (hidden.has(name)) continue;
+            const colour = onGround(colours[name], at.stage);
+            panel.line(lines[name], middles, { colour, width: 2.5, dash: dashed.includes(name) ? [7, 5] : [] });
+            panel.points(lines[name], middles, { fill: colour, size: 3.6 });
+          }
+        });
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { main } = plot.panels;
+        // the whole layer, since the numbers belong to all of it
+        plot.ctx.save();
+        Object.assign(plot.ctx, { fillStyle: plot.colour("hot"), globalAlpha: 0.16 });
+        plot.ctx.fillRect(main.left, main.py(edges[i]), main.width, main.py(edges[i + 1]) - main.py(edges[i]));
+        plot.ctx.restore();
+        for (const name of names) {
+          fill(name, [print(lines[name][i])]);
+          if (!hidden.has(name)) main.points([lines[name][i]], [middles[i]], { fill: onGround(colours[name], at.stage), edge: plot.colour("ground"), size: 5.5, width: 2 });
+        }
+        show(`${edges[i]} to ${edges[i + 1]} dbar`, say(i, lines));
+      },
+      point: (_, x, y) => { i = clamp(edges.findLastIndex((e) => y >= e), 0, middles.length - 1); },
+      step(dx, dy) {
+        if (!dy) return false;
+        i = clamp(i - Math.sign(dy), 0, middles.length - 1);
+      },
+    });
+  }
+
+  PLOTS["error-by-depth"] = async (at) => byDepth(at, {
+    label: "Error of each method by depth", title: labelled(at.bench.score.name, unitOf(at.bench)), key: "rmse", print: (v) => v.toFixed(3),
+    say(i, lines) {
+      const lead = best(lines, i);
+      return `The smallest error in this layer: ${lead}, with ${amount(lines[lead][i], unitOf(at.bench))}.`;
+    },
+  });
+
+  PLOTS["inside-by-depth"] = async (at) => {
+    const { data } = await profilesOf(at.bench);
+    const stated = Math.round(100 * data.share);
+    byDepth(at, {
+      label: `How many of the readings the ${stated} % range of each method holds, by depth`, title: `Inside the ${stated} % range [%]`, key: "inside", to: 104, stated, print: (v) => `${v.toFixed(0)} %`,
+      say(i, lines) {
+        const [first, second] = at.bench.results.map((r) => r.short);
+        return `Of the readings in this layer, the ${stated} % range of ${first} holds ${lines[first][i].toFixed(0)} %, and that of ${second} ${lines[second][i].toFixed(0)} %. On the upright line a range keeps its promise, and to its left it is overconfident.`;
+      },
+    });
+  };
+
+  /** Temperature against salinity in one held-out stretch: the water that was read, what a
+      method made of it, and the water it had learned from. */
+  PLOTS["ts-diagram"] = async (at) => {
+    const { bench } = at;
+    const { data, answer } = await profilesOf(bench);
+    const { colours } = looks(bench);
+    const { starts, splits, days } = data;
+    const size = data.truth.length;
+    const own = bench.shown.axis;
+    const of = new Uint8Array(size);
+    const profile = new Uint16Array(size);
+    days.forEach((_, p) => {
+      of.fill(splits[p], starts[p], starts[p + 1]);
+      profile.fill(p, starts[p], starts[p + 1]);
+    });
+    const now = { split: bench.shown.split, draw: bench.shown.draw - 1, result: bench.results[1], i: 0 };
+    now.values = (await answer(now.result)).value;
+    // whole axes that hold every reading
+    const span = (values, step) => [Math.floor(Math.min(...values) / step) * step, Math.ceil(Math.max(...values) / step) * step];
+    const [across, up] = [span(data.truth, 0.5), span(data.temperature, 5)];
+    const guess = (i) => now.values[now.draw * size + i];
+    // a reading of the profile that the page starts with, when it lies in this stretch
+    const start = (split) => (splits[bench.shown.profile] === split ? starts[bench.shown.profile] : of.indexOf(split)) + 3;
+    now.i = start(now.split);
+    const show = readout(at.read);
+    const fill = seriesTable(at.controls, {
+      caption: "One dot for each reading.", columns: ["At the cursor"],
+      rows: Object.assign([{ name: "What was read", colour: "#191919", mark: "ring" }, { name: "What the method says", colour: "#d95f02", mark: "ring" }, { name: "The other two thirds, to learn from", colour: "#8a94a3", mark: "ring" }], { heading: "Dots" }),
+    });
+    const dots = { count: size, x: (i) => data.truth[i], y: (i) => data.temperature[i] };
+    const plot = new Plot(at.stage, {
+      label: `Temperature against ${own.toLowerCase()}: what was read in one third of the float’s life, and what a method says`, stretch: true,
+      height: (width) => (width < 520 ? 440 : clamp(innerHeight * 0.76, 480, 660)),
+      draw(plot) {
+        const left = plot.narrow ? 42 : 60;
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 16, height: plot.height - 62 }, axis({ from: across[0], to: across[1], label: labelled(own, unitOf(bench)) }), axis({ from: up[0], to: up[1], label: "Temperature [°C]" }));
+        panel.grid();
+        panel.clip(() => {
+          const small = plot.narrow ? 1.6 : 2;
+          panel.dots({ ...dots, size: small, colour: "#8a94a3", edge: "#8a94a3", alpha: 0.35, keep: (i) => of[i] !== now.split });
+          panel.dots({ ...dots, size: small + 0.4, colour: plot.colour("ink"), keep: (i) => of[i] === now.split });
+          const tone = onGround("#d95f02", at.stage);
+          panel.dots({ ...dots, x: guess, size: small + 0.4, colour: tone, alpha: 0.75, keep: (i) => of[i] === now.split });
+        });
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { main } = plot.panels;
+        const { i } = now;
+        const [truth, warm] = [data.truth[i], data.temperature[i]];
+        main.line([truth, guess(i)], [warm, warm], { colour: plot.colour("hot"), width: 2 });
+        main.points([truth], [warm], { fill: plot.colour("ink"), edge: plot.colour("ground"), size: 6, width: 2 });
+        main.points([guess(i)], [warm], { fill: onGround("#d95f02", at.stage), edge: plot.colour("ground"), size: 6, width: 2 });
+        fill("What was read", [truth.toFixed(2)]);
+        fill("What the method says", [guess(i).toFixed(2)]);
+        fill("The other two thirds, to learn from", [""]);
+        show(`Off by ${Math.abs(guess(i) - truth).toFixed(2)}`, `${now.result.short}, for water of ${warm.toFixed(1)} °C at ${Math.round(data.pressure[i])} dbar on ${date(days[profile[i]])}. Where the grey dots lie apart, one temperature has two salinities, and the method has to choose.`);
+      },
+      point(panel, x, y) {
+        const i = panel.nearest({ ...dots, size: 2, x: (k) => (of[k] === now.split ? data.truth[k] : NaN) }, panel.px(x), panel.py(y), 40);
+        if (i >= 0) now.i = i;
+      },
+      step(dx, dy) {
+        const next = now.i + (dx || -dy);
+        if (of[next] !== now.split) return false;
+        now.i = next;
+      },
+    });
+    choice(at.controls, "Which third", bench.splits.map((name, k) => [k + 1, `From ${name}`]), now.split, (k) => (Object.assign(now, { split: k, i: start(k) }), plot.redraw()));
+    choice(at.controls, "Method", bench.results.map((r) => [r.id, r.short]), now.result.id, async (id) => {
+      now.result = bench.results.find((r) => r.id === id);
+      now.values = (await answer(now.result)).value;
+      plot.redraw();
+    });
+    drawDial(at, data, bench.shown.draw, (v) => ((now.draw = v - 1), plot.redraw()));
+  };
 }

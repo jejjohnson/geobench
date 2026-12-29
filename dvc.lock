@@ -2869,58 +2869,6 @@ stages:
       hash: md5
       md5: 9d6a31edc5281ea2fdc08473ed8cd712
       size: 5448
-  kb_scenario_records@argo_lost_salinity_v1:
-    cmd: python scripts/run_scenario.py argo_lost_salinity_v1
-    deps:
-    - path: configs/knowledge_base.yaml
-      hash: md5
-      md5: 8a34fe33c19ce1d71cf99a5bcb6b638e
-      size: 646
-    - path: configs/scenarios/argo_lost_salinity_v1.yaml
-      hash: md5
-      md5: 6de657e9b8f08a29a8395ba986e346fb
-      size: 4566
-    - path: data/raw/argo_4901707
-      hash: md5
-      md5: 7e550a309381bbee3d918d5321ae8dad.dir
-      size: 6894572
-      nfiles: 1
-    - path: pixi.lock
-      hash: md5
-      md5: f24969172c2c54daccd6439efac75005
-      size: 1212828
-    - path: scripts/run_scenario.py
-      hash: md5
-      md5: 949cc6371432d50ffde419896a33f06f
-      size: 21659
-    - path: src/geobench/core
-      hash: md5
-      md5: b961108f71b398b5677a0ae1a43295b2.dir
-      size: 22573
-      nfiles: 5
-    - path: src/geobench/kb
-      hash: md5
-      md5: 29329da625662eb747e2880f65ee6fd5.dir
-      size: 448248
-      nfiles: 64
-    - path: src/geobench/scores/rules.py
-      hash: md5
-      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
-      size: 7030
-    - path: src/geobench/worlds
-      hash: md5
-      md5: 325e8722dbabd2a67352050b47d17288.dir
-      size: 68879
-      nfiles: 22
-    outs:
-    - path: results/figures/kb/argo_lost_salinity_v1.csv
-      hash: md5
-      md5: 5b36e7b049fe84b8a5cafe0b43b32e46
-      size: 2078
-    - path: results/metrics/kb/argo_lost_salinity_v1.json
-      hash: md5
-      md5: 2ed1bcc833e9f523d31e27e19a41f812
-      size: 6790
   run_costs@argo_missing_depths_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
       argo_missing_depths_v1
@@ -2969,12 +2917,12 @@ stages:
     deps:
     - path: configs/scenarios/argo_lost_salinity_v1.yaml
       hash: md5
-      md5: 6de657e9b8f08a29a8395ba986e346fb
-      size: 4566
+      md5: 5630eaeca36460009564536660a7a9e9
+      size: 4759
     - path: results/metrics/kb/argo_lost_salinity_v1.json
       hash: md5
-      md5: 2ed1bcc833e9f523d31e27e19a41f812
-      size: 6790
+      md5: 6e881313ba05d64708c270fdc7b9f456
+      size: 6785
     - path: scripts/time_scenario.py
       hash: md5
       md5: 10edaa11c55cf6ff6e45a171c081a24d
@@ -3003,8 +2951,8 @@ stages:
     outs:
     - path: results/metrics/run_costs/argo_lost_salinity_v1.json
       hash: md5
-      md5: c52ee21ac2aa8bf31fe6eebe76b21a81
-      size: 275
+      md5: ec772d0403039cd8baa0cd5a10517069
+      size: 271
   record@argo_4901707:
     cmd: python scripts/fetch_record.py argo_4901707
     deps:
@@ -8775,17 +8723,17 @@ stages:
       size: 1456579
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 0035a5ff7fd5e9e76640ad36a47d0fb8
-      size: 22216
+      md5: 166e5cb814c8de9b4919962288e2902d
+      size: 22419
     - path: src/geobench/core
       hash: md5
-      md5: de8963c4a7400380d3c04563cadaba2e.dir
-      size: 35036
+      md5: 660df5ab4ccc39fefd4e746ee18fcc57.dir
+      size: 36419
       nfiles: 8
     - path: src/geobench/kb
       hash: md5
-      md5: cfc7769638f276df3163b43971d01aaf.dir
-      size: 607303
+      md5: aa5045d8b23f3b0f669684889ca70e70.dir
+      size: 608976
       nfiles: 75
     - path: src/geobench/scores/rules.py
       hash: md5
@@ -8793,8 +8741,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: 98ba3bfa9ad5bbf9c237c7066e9694b5.dir
-      size: 78546
+      md5: c6b056509a0a2fe10ab3b7789a7b8849.dir
+      size: 78948
       nfiles: 23
     outs:
     - path: results/figures/kb/gulf_stream_cloud_gaps_v1.csv
@@ -8828,20 +8776,24 @@ stages:
       nfiles: 4
     - path: scripts/score_bench.py
       hash: md5
-      md5: 267029332d991d5c99bbfefee7e2e4a9
-      size: 2487
+      md5: 7eb70ade639eda736d610bd476781417
+      size: 2866
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
     - path: src/geobench/browser/fills.py
       hash: md5
-      md5: 4e5036c38eb8ee05c2857f4b12188959
-      size: 9052
+      md5: 3ef6671f9cf63faafd7f04d74af2437a
+      size: 9555
     - path: src/geobench/browser/gaps.py
       hash: md5
-      md5: 9ce80f83d813cdffc0d51fc464e7756a
-      size: 9426
+      md5: f0a92525fa609c2b5eb5461904f252b0
+      size: 9364
     - path: src/geobench/core/fields.py
       hash: md5
-      md5: 278e3b65bdca092fd536fa29479db42e
-      size: 6715
+      md5: e297448448e6d752dce0217483675064
+      size: 8098
     - path: src/geobench/core/record.py
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
@@ -8895,17 +8847,17 @@ stages:
       size: 1456579
     - path: scripts/run_scenario.py
       hash: md5
-      md5: 0035a5ff7fd5e9e76640ad36a47d0fb8
-      size: 22216
+      md5: 166e5cb814c8de9b4919962288e2902d
+      size: 22419
     - path: src/geobench/core
       hash: md5
-      md5: de8963c4a7400380d3c04563cadaba2e.dir
-      size: 35036
+      md5: 660df5ab4ccc39fefd4e746ee18fcc57.dir
+      size: 36419
       nfiles: 8
     - path: src/geobench/kb
       hash: md5
-      md5: cfc7769638f276df3163b43971d01aaf.dir
-      size: 607303
+      md5: aa5045d8b23f3b0f669684889ca70e70.dir
+      size: 608976
       nfiles: 75
     - path: src/geobench/scores/rules.py
       hash: md5
@@ -8913,8 +8865,8 @@ stages:
       size: 7030
     - path: src/geobench/worlds
       hash: md5
-      md5: 98ba3bfa9ad5bbf9c237c7066e9694b5.dir
-      size: 78546
+      md5: c6b056509a0a2fe10ab3b7789a7b8849.dir
+      size: 78948
       nfiles: 23
     outs:
     - path: results/figures/kb/florida_current_gaps_v1.csv
@@ -8927,8 +8879,8 @@ stages:
       size: 1457
     - path: results/predictions/kb/florida_current_gaps_v1
       hash: md5
-      md5: 9927232092586b79c0950781aa7ca253.dir
-      size: 1269418
+      md5: d7333cc715df0e35110af1d3c6726e9f.dir
+      size: 452374
       nfiles: 2
   browser_bench@florida-gaps:
     cmd: python scripts/score_bench.py florida-gaps
@@ -8943,25 +8895,29 @@ stages:
       size: 2390
     - path: results/predictions/kb/florida_current_gaps_v1
       hash: md5
-      md5: 9927232092586b79c0950781aa7ca253.dir
-      size: 1269418
+      md5: d7333cc715df0e35110af1d3c6726e9f.dir
+      size: 452374
       nfiles: 2
     - path: scripts/score_bench.py
       hash: md5
-      md5: 267029332d991d5c99bbfefee7e2e4a9
-      size: 2487
+      md5: 7eb70ade639eda736d610bd476781417
+      size: 2866
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
     - path: src/geobench/browser/fills.py
       hash: md5
-      md5: 4e5036c38eb8ee05c2857f4b12188959
-      size: 9052
+      md5: 3ef6671f9cf63faafd7f04d74af2437a
+      size: 9555
     - path: src/geobench/browser/gaps.py
       hash: md5
-      md5: 9ce80f83d813cdffc0d51fc464e7756a
-      size: 9426
+      md5: f0a92525fa609c2b5eb5461904f252b0
+      size: 9364
     - path: src/geobench/core/fields.py
       hash: md5
-      md5: 278e3b65bdca092fd536fa29479db42e
-      size: 6715
+      md5: e297448448e6d752dce0217483675064
+      size: 8098
     - path: src/geobench/core/record.py
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
@@ -8993,3 +8949,127 @@ stages:
       hash: md5
       md5: c27427eee1a331796466f208265121a0
       size: 8346
+  kb_scenario_fields@argo_lost_salinity_v1:
+    cmd: python scripts/run_scenario.py argo_lost_salinity_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: 8a34fe33c19ce1d71cf99a5bcb6b638e
+      size: 646
+    - path: configs/scenarios/argo_lost_salinity_v1.yaml
+      hash: md5
+      md5: 5630eaeca36460009564536660a7a9e9
+      size: 4759
+    - path: data/raw/argo_4901707
+      hash: md5
+      md5: 7e550a309381bbee3d918d5321ae8dad.dir
+      size: 6894572
+      nfiles: 1
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: 166e5cb814c8de9b4919962288e2902d
+      size: 22419
+    - path: src/geobench/core
+      hash: md5
+      md5: 660df5ab4ccc39fefd4e746ee18fcc57.dir
+      size: 36419
+      nfiles: 8
+    - path: src/geobench/kb
+      hash: md5
+      md5: aa5045d8b23f3b0f669684889ca70e70.dir
+      size: 608976
+      nfiles: 75
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: c6b056509a0a2fe10ab3b7789a7b8849.dir
+      size: 78948
+      nfiles: 23
+    outs:
+    - path: results/figures/kb/argo_lost_salinity_v1.csv
+      hash: md5
+      md5: 0033103b96cfc13cc061ef833f58e4f6
+      size: 2072
+    - path: results/metrics/kb/argo_lost_salinity_v1.json
+      hash: md5
+      md5: 6e881313ba05d64708c270fdc7b9f456
+      size: 6785
+    - path: results/predictions/kb/argo_lost_salinity_v1
+      hash: md5
+      md5: c33f7dc7b560ff3fd5f78f2cfd2afb0d.dir
+      size: 9389129
+      nfiles: 5
+  browser_bench@argo-lost-salinity:
+    cmd: python scripts/score_bench.py argo-lost-salinity
+    deps:
+    - path: configs/browser/benches/argo-lost-salinity.yaml
+      hash: md5
+      md5: fec3627b562598e98b187a194ad22d6c
+      size: 5232
+    - path: configs/scenarios/argo_lost_salinity_v1.yaml
+      hash: md5
+      md5: 5630eaeca36460009564536660a7a9e9
+      size: 4759
+    - path: results/predictions/kb/argo_lost_salinity_v1
+      hash: md5
+      md5: c33f7dc7b560ff3fd5f78f2cfd2afb0d.dir
+      size: 9389129
+      nfiles: 5
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 7eb70ade639eda736d610bd476781417
+      size: 2866
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 3ef6671f9cf63faafd7f04d74af2437a
+      size: 9555
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: f0a92525fa609c2b5eb5461904f252b0
+      size: 9364
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: e297448448e6d752dce0217483675064
+      size: 8098
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 4d05274c7268188e6eb7a6a5268de0ea.dir
+      size: 166665
+      nfiles: 22
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    outs:
+    - path: docs/apps/browser/data/argo-lost-salinity
+      hash: md5
+      md5: 83494998bbaf240d3a5fe6929cebfe79.dir
+      size: 530767
+      nfiles: 6
+    - path: results/metrics/browser/argo-lost-salinity.json
+      hash: md5
+      md5: 424f9c0dc9dbb6e3fa9ec4b4331af9e8
+      size: 9815

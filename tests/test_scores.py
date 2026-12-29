@@ -14,12 +14,12 @@ from geobench.core.fields import (
     FilledMaps,
     FilledSeries,
     ForecastMaps,
+    read_columns,
     read_fields,
     read_filled,
-    read_series,
+    write_columns,
     write_fields,
     write_filled,
-    write_series,
 )
 from geobench.scores import rules
 from geobench.scores.published import compare_published
@@ -75,8 +75,8 @@ def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
     seen = np.array([True, True, False, False, True, True])
     judged = np.array([False, False, False, True, False, False])
     saved = FilledSeries(np.arange(723600, 723606), *values, seen, judged)
-    write_series(tmp_path / "a.nc", saved)
-    found = read_series(tmp_path / "a.nc")
+    write_columns(tmp_path / "a.nc", saved)
+    found = read_columns(tmp_path / "a.nc", FilledSeries)
     for field in dataclasses.fields(FilledSeries):
         kept, was = getattr(found, field.name), getattr(saved, field.name)
         np.testing.assert_array_equal(kept, was)

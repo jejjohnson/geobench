@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 from jaxtyping import Bool, Float, Int
+from scipy import stats
 
 from geobench.core.fields import FilledMaps
 from geobench.figures.packed import pack_field
@@ -22,6 +23,8 @@ from geobench.kb.backends.numpy.fields import (
 )
 
 
+# the first day of 1970, which the engine of the docs' plots counts days from
+EPOCH = datetime.date(1970, 1, 1).toordinal()
 Entry = Mapping[str, Any]
 Masks = Bool[np.ndarray, "time y x"]
 Read = Callable[[str], FilledMaps]
@@ -157,10 +160,22 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
     return metrics
 
 
-def _scale(
+def half_width(share: float) -> float:
+    """How many standard deviations a central interval holding ``share`` reaches."""
+    return round(float(stats.norm.ppf(0.5 + share / 2)), 4)
+
+
+def packed_scale(
     variable: str, unit: str, fields: list[Float[np.ndarray, "*axes"]]
 ) -> dict[str, Any]:
-    # one colour scale for several fields, as `colourScale` of the apps' engine takes it
+    """One colour scale for several fields, as ``colourScale`` of the apps takes it.
+
+    Args:
+        variable: The name in ``VARIABLES`` that gives the colours, the limits and the
+            title.
+        unit: The unit on the bar.
+        fields: What the scale has to cover.
+    """
     from matplotlib.colors import to_hex
 
     drawn = VARIABLES[variable]
@@ -195,7 +210,6 @@ def bench_maps(bench: Entry, read: Read) -> dict[str, dict[str, Any]]:
     shown = bench["shown"]
     fields = read(bench["results"][0]["maps"]["maps"])
     days = fields.splits == shown["split"]
-    epoch = datetime.date(1970, 1, 1).toordinal()
     grid = {"lon": _ends(fields.longitudes), "lat": _ends(fields.latitudes)}
     step, error_step = shown["step"], shown["error_step"]
     unit = bench["score"]["unit"]
@@ -203,10 +217,10 @@ def bench_maps(bench: Entry, read: Read) -> dict[str, dict[str, Any]]:
     files: dict[str, dict[str, Any]] = {
         "maps": grid
         | {
-            "days": (fields.days[days] - epoch).tolist(),
+            "days": (fields.days[days] - EPOCH).tolist(),
             "truth": pack_field(fields.reference[days], step, (1, 1, 1)),
             "seen": pack_field(seen, 1.0, (0, 1, 1)),
-            "scale": _scale("temperature", unit, [fields.reference[days]]),
+            "scale": packed_scale("temperature", unit, [fields.reference[days]]),
         }
     }
     errors_by_cell: dict[str, Float[np.ndarray, "y x"]] = {}
@@ -220,7 +234,7 @@ def bench_maps(bench: Entry, read: Read) -> dict[str, dict[str, Any]]:
         by_cell = np.sqrt(squares.sum(axis=0) / np.where(times, times, np.nan))
         errors_by_cell[result["id"]] = by_cell
     files["errors"] = grid | {
-        "scale": _scale("error", unit, list(errors_by_cell.values())),
+        "scale": packed_scale("error", unit, list(errors_by_cell.values())),
         "rmse": {
             name: pack_field(values, error_step, (1, 1))
             for name, values in errors_by_cell.items()
