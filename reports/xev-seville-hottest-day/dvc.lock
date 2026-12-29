@@ -303,8 +303,8 @@ stages:
       size: 441627
     - path: draw.py
       hash: md5
-      md5: c47e5c62d13b19c2bcd172e77b7f34ea
-      size: 2831
+      md5: 6029b94c56a7c2e4bf3169a96dfa4e9b
+      size: 3140
     - path: fits/draws.npz
       hash: md5
       md5: 86976bbf5723af4a00c089dd5050a0f9
@@ -315,8 +315,8 @@ stages:
       size: 13115
     - path: seville.js
       hash: md5
-      md5: 09ec5ab60946e2e70f389a6bfceaa43c
-      size: 14497
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
     - path: seville.py
       hash: md5
       md5: c733d607137d69b7959fb7be48747a95
@@ -392,11 +392,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/seville-hottest-day
       hash: md5
-      md5: 2e4070a4d5d55fc6ff09d2c43fa60a1e.dir
-      size: 460550
+      md5: e7ef7d43e0e5d2955c4729f30149fa25.dir
+      size: 926510
       nfiles: 7
     - path: html
       hash: md5
-      md5: 2e4070a4d5d55fc6ff09d2c43fa60a1e.dir
-      size: 460550
+      md5: e7ef7d43e0e5d2955c4729f30149fa25.dir
+      size: 926510
       nfiles: 7

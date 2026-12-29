@@ -14,7 +14,7 @@ verdict: >-
   made from the fitted law instead.
 # The report's figures, by the name of their file: its stage `draw` writes them for this page.
 figures:
-  record: "The hottest day of every month in Seville, and of every year"
+  record: "Every day in Seville, and the hottest of each year"
   law: Three dials for the law of the hottest day
   belief: What 72 years say about the shape of the tail
   levels: "How hot, how often"

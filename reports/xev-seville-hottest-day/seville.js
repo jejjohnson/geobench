@@ -17,21 +17,23 @@ const above = (v, m, s, xi) => -Math.expm1(-reduced((v - m) / s, xi));   // 1 �
 const levelOf = (T, m, s, xi) => { const y = -Math.log1p(-1 / T); return Math.abs(xi) < 1e-6 ? m - s * Math.log(y) : m + (s / xi) * (y ** -xi - 1); };
 const fits = (m, s, xi) => TOP.reduce((t, v) => t + Math.log(density(v, m, s, xi)), 0);
 
-// ---- every month and every year
+// ---- every day and the hottest of each year: the standard plot of yearly maxima (docs/apps/plots, `block-maxima`)
 function record(box, alt) {
   let year = YEARS[TOP.indexOf(HOTTEST)], filled = true;
-  const START = FIRST - 0.5, END = FIRST + COUNT + 0.5; let f;
-  const top = () => (filled ? TOP : DATA.alone), show = choose(box, [["filled", "With June 1965 from NOAA"], ["alone", "AEMET alone"]], "filled", (k) => { filled = k === "filled"; if (!filled) year = 1965; go(); });
+  const START = FIRST - 0.5, END = FIRST + COUNT + 0.5, DAY = 86400000, highs = unpack(DATA.highs, Int16Array); let f;
+  const begins = (y) => Date.UTC(y, 0, 1), when = (ms) => { const y = new Date(ms).getUTCFullYear(); return y + (ms - begins(y)) / (begins(y + 1) - begins(y)); };
+  const at = Array.from(highs, (_, i) => when(begins(FIRST) + i * DAY)), june = (i) => at[i] > 1965.41 && at[i] < 1965.5;   // the month that AEMET leaves out
+  const top = () => (filled ? TOP : DATA.alone), show = choose(box, [["filled", "With June 1965 from NOAA"], ["alone", "AEMET alone"]], "filled", (k) => { filled = k === "filled"; if (!filled) year = 1965; p.redraw(); go(); });
+  const place = (i) => { const [y, m, d] = (top()[i] === TOP[i] ? DATA.days[i] : DATA.alone_day).split("-"); return [f.X(when(Date.UTC(y, m - 1, d))), f.Y(top()[i])]; };
+  const marked = () => `<rect x="${f.X(year).toFixed(1)}" y="${f.T}" width="${(f.X(1) - f.X(0)).toFixed(1)}" height="${f.Y(0) - f.T}" fill="var(--f1)" opacity="0.18"/>` + dot(...place(year - FIRST), "f1", 5.5);
   const p = plot(box, alt, (W) => {
-    const H = 330; f = frame(W, H, [START, END], [8, 49], { yticks: [10, 20, 30, 40], xticks: decades(START, END, W), x: "year", y: "hottest day of the month, °C" });
-    let s = f.s + `<rect x="${f.X(year).toFixed(1)}" y="${f.T}" width="${(f.X(1) - f.X(0)).toFixed(1)}" height="${H - f.T - f.B}" fill="var(--f1)" opacity="0.18"/>`;
-    DATA.months.forEach((v, i) => { if (filled || i !== 12 * (1965 - FIRST) + 5) s += `<circle cx="${f.X(FIRST + (i + 0.5) / 12).toFixed(1)}" cy="${f.Y(v).toFixed(1)}" r="1.5" fill="var(--muted)" opacity="0.55"/>`; });
-    top().forEach((v, i) => { const m = v === TOP[i] ? +DATA.days[i].slice(5, 7) : 8; s += dot(f.X(YEARS[i] + (m - 0.5) / 12), f.Y(v), YEARS[i] === year ? "f1" : "ink", YEARS[i] === year ? 5.5 : 3.2); });
-    return [H, s];
+    const H = W < 480 ? 330 : 400; f = frame(W, H, [START, END], [0, 49], { yticks: [0, 10, 20, 30, 40], xticks: decades(START, END, W), x: "year", y: "highest temperature of the day, °C" });
+    let d = ""; highs.forEach((v, i) => { if (v !== -999 && (filled || !june(i))) d += `M${f.X(at[i]).toFixed(1)} ${f.Y(v / 10).toFixed(1)}h0`; });
+    return [H, f.s + `<path d="${d}" stroke="var(--muted)" stroke-width="${W < 480 ? 1.3 : 1.5}" stroke-linecap="round" opacity="0.5"/>` + YEARS.map((_, i) => dot(...place(i))).join("") + `<g class="now">${marked()}</g>`];
   });
   const out = quiet(box);
-  key(box, [["muted", "hottest day of a month", "dot"], ["ink", "hottest day of a year", "dot"]]);
-  const go = () => { p.redraw(); const i = year - FIRST, lost = top()[i] !== TOP[i]; say(out, [degrees(top()[i])], ` was the hottest day of ${year}`, lost ? `, if we take what AEMET's table has. It has no value for June, and in June it was ${degrees(TOP[i])}.` : `, on ${date(DATA.days[i])}.`); };
+  key(box, [["muted", "every day", "dot"], ["ink", "hottest day of the year", "dot"]]);
+  const go = () => { const now = p.svg.querySelector(".now"), i = year - FIRST, lost = top()[i] !== TOP[i]; if (now) now.innerHTML = marked(); say(out, [degrees(top()[i])], ` was the hottest day of ${year}`, lost ? `, if we take what AEMET's table has. It has no value for June, and in June it was ${degrees(TOP[i])}.` : `, on ${date(DATA.days[i])}. It's the only day of that year that the fit sees.`); };
   const move = (d) => { year = clamp(year + d, FIRST, FIRST + COUNT - 1); go(); };
   hover(p.svg, (x) => { year = clamp(Math.floor(f.back(x)), FIRST, FIRST + COUNT - 1); go(); }, () => {}); arrows(p.svg, move); show();
 }

@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from seville import PRIOR, load
 
 from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
@@ -27,7 +28,7 @@ BORROWED = {
     REPORTS / "gp-trend-season-space/sums.js": ("MONTHS",),
 }
 FIGURES = {
-    "record": "The hottest day of every month in Seville, and of every year",
+    "record": "Every day in Seville, and the hottest of each year",
     "law": "Three dials for the law of the hottest day",
     "belief": "What 72 years say about the shape of the tail",
     "levels": "How hot, how often",
@@ -38,14 +39,18 @@ FIGURES = {
 
 def figure_data():
     months, top, _ = load()
+    days = pd.read_csv(HERE / "data/noaa.csv", index_col="day", parse_dates=True).highest
+    days = days.reindex(pd.date_range(f"{top.index[0]}-01-01", f"{top.index[-1]}-12-31"))
+    alone = months[~months.filled].loc["1965"]
     fit = json.loads((HERE / "fits/fit.json").read_text())
     with np.load(HERE / "fits/draws.npz") as file:
         draws = {k: pack(file[k], "f4") for k in ("location", "scale", "shape")}
     return dict(
         first=int(top.index[0]),
-        months=rounded(months.highest, 1),
+        highs=pack(days, scale=10, missing=-999),
         top=rounded(top.highest, 1),
         alone=rounded(top.alone, 1),
+        alone_day=str(alone.day[alone.highest.idxmax()].date()),
         days=[str(d.date()) for d in top.day],
         draws=draws,
         shape=rounded(fit["all"]["shape"], 5),

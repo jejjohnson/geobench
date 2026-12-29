@@ -2,7 +2,7 @@
 
 The data, fits and figures of tutorial 1.1 of the extremes series in pyrox (`docs/xtreme/xev_hottest_day.md`): one record, one law, one return level. We keep the hottest day of each year at Seville airport from 1951 to 2022, fit a generalised extreme-value distribution (GEV) with NUTS, and read off the temperature that comes once in a hundred years.
 
-The record is AEMET's: the highest temperature of every month, with its day. Four months have no value (June and October 1965, December 2002, June 2020), and we fill them from the days of the same station in NOAA's GHCN-Daily. The 860 months that both have are equal. The years 2023 to 2026 are NOAA's, and no fit has seen them.
+The record is AEMET's: the highest temperature of every month, with its day. Four months have no value (June and October 1965, December 2002, June 2020), and we fill them from the days of the same station in NOAA's GHCN-Daily. The 860 months that both have are equal. The years 2023 to 2026 are NOAA's, and no fit has seen them. The single days in the first figure are NOAA's too, and it is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
 | The 100-year temperature | Median | 90 % |
 |---|--:|--:|
