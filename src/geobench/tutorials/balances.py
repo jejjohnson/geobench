@@ -16,6 +16,9 @@ import numpy as np
 from jaxtyping import Float
 from scipy.optimize import least_squares
 
+from geobench.kb.backends.numpy.stepping import runge_kutta_step
+from geobench.worlds.referees.dynamical_systems import DynamicalSystem
+
 
 Stocks = Mapping[str, np.ndarray]
 Settings = Mapping[str, np.ndarray]
@@ -81,6 +84,21 @@ def net_change(
     return change
 
 
+def _as_system(
+    flows: Sequence[Flow], names: Sequence[str], settings: Settings
+) -> DynamicalSystem:
+    # the stocks as one state, along the last axis
+    def tendency(state: np.ndarray) -> np.ndarray:
+        stocks = {name: state[..., i] for i, name in enumerate(names)}
+        change = net_change(flows, stocks, settings)
+        return np.stack([change[name] for name in names], axis=-1)
+
+    def jacobian(state: np.ndarray) -> np.ndarray:
+        raise NotImplementedError("a model of flows is stepped, never linearised")
+
+    return DynamicalSystem(tendency, jacobian)
+
+
 def run(
     flows: Sequence[Flow],
     start: Stocks,
@@ -112,24 +130,17 @@ def run(
     gaps = np.diff(times)
     if np.any(gaps < 0):
         raise ValueError("the times have to rise")
-    stocks = {name: np.asarray(value, float) for name, value in start.items()}
-
-    def moved(change: Stocks, by: float) -> dict[str, np.ndarray]:
-        return {name: value + by * change[name] for name, value in stocks.items()}
-
-    kept = [stocks]
+    system = _as_system(flows, list(start), settings)
+    values = [np.asarray(value, float) for value in start.values()]
+    state = np.stack(np.broadcast_arrays(*values), axis=-1)
+    kept = [state]
     for gap in gaps:
         count = max(math.ceil(gap / step - 1e-9), 1)
-        h = gap / count
         for _ in range(count):
-            a = net_change(flows, stocks, settings)
-            b = net_change(flows, moved(a, h / 2), settings)
-            c = net_change(flows, moved(b, h / 2), settings)
-            d = net_change(flows, moved(c, h), settings)
-            mean = {n: (a[n] + 2 * b[n] + 2 * c[n] + d[n]) / 6 for n in stocks}
-            stocks = moved(mean, h)
-        kept.append(stocks)
-    return {name: np.stack([state[name] for state in kept]) for name in stocks}
+            state = runge_kutta_step(system, state, gap / count)
+        kept.append(state)
+    path = np.stack(kept)
+    return {name: path[..., i] for i, name in enumerate(start)}
 
 
 @dataclasses.dataclass(frozen=True)
