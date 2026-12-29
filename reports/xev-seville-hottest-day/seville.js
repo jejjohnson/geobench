@@ -62,7 +62,7 @@ function law(box, alt) {
 // ---- the posterior: the shape alone, and the shape against the scale
 function belief(box, alt) {
   const [left, right] = halves(box, ["The shape of the tail", "Shape and level go together"]), LEVEL = MU.map((m, i) => levelOf(100, m, SIGMA[i], XI[i]));
-  const W0 = -0.5, W1 = 0.2, xs = range(W0, W1, 0.005), h = 0.02, curve = xs.map((x) => XI.reduce((t, v) => t + Math.exp(-0.5 * ((x - v) / h) ** 2), 0) / DRAWS / h / 2.5066), prior = xs.map((x) => Math.exp(-0.5 * (x / 0.2) ** 2) / 0.2 / 2.5066);
+  const W0 = -0.5, W1 = 0.2, xs = range(W0, W1, 0.005), h = 0.02, curve = xs.map((x) => XI.reduce((t, v) => t + Math.exp(-0.5 * ((x - v) / h) ** 2), 0) / DRAWS / h / 2.5066), prior = xs.map((x) => Math.exp(-0.5 * (x / DATA.prior) ** 2) / DATA.prior / 2.5066);
   const ticks = [[-0.4, "−0.4"], [-0.2, "−0.2"], [0, "0"], [0.2, "0.2"]];
   plot(left, alt, (W) => {
     const H = 250, f = frame(W, H, [W0, W1], [0, 1.12 * Math.max(...curve)], { yticks: [], left: 6, xticks: ticks, x: "shape ξ", y: "how plausible" }), px = xs.map(f.X), zero = xs.map(() => f.Y(0));

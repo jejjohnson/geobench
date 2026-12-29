@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from seville import load
+from seville import PRIOR, load
 
 from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
 
@@ -48,6 +48,7 @@ def figure_data():
         days=[str(d.date()) for d in top.day],
         draws=draws,
         shape=rounded(fit["all"]["shape"], 5),
+        prior=PRIOR["shape"],
         limited=round(fit["all"]["limited"], 4),
         best=rounded(fit["best"], 4),
         check={k: rounded(fit["check"][k], 2) for k in ("fitted", "low", "high")},
