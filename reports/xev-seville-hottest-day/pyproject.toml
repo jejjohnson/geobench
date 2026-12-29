@@ -1,0 +1,19 @@
+# The environment of every stage but the figures: `PYTHONPATH=../../src uv run python fit.py` in this folder.
+[project]
+name = "xev-seville-hottest-day"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@f697b7b2f3b005ce5c5cee970123680c020d09fd#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyarrow==22.0.0",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false

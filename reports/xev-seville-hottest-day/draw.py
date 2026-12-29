@@ -1,0 +1,59 @@
+"""The figures of the page on Seville's hottest day, from the saved fits. Nothing is fitted here.
+
+    pixi run dvc repro reports/xev-seville-hottest-day/dvc.yaml:draw
+
+Writes `html/<figure>.html`, one figure a file, and `html/hottest_day.mjs`, the module with every figure that pyrox's
+page loads (`docs/xtreme/figures/hottest_day.mjs`).
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+from seville import load
+
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+
+
+HERE = Path(__file__).parent
+REPORTS = HERE.parent
+BORROWED = {
+    REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose"),
+    REPORTS / "gp-ozone-hole/ozone.js": ("halves",),
+    REPORTS / "gp-red-tide/zoo.js": ("quiet",),
+    REPORTS / "gp-trend-season-space/sums.js": ("MONTHS",),
+}
+FIGURES = {
+    "record": "The hottest day of every month in Seville, and of every year",
+    "law": "Three dials for the law of the hottest day",
+    "belief": "What 72 years say about the shape of the tail",
+    "levels": "How hot, how often",
+    "check": "Does the law fit?",
+    "growing": "The 100-year temperature, as the years came in",
+}
+
+
+def figure_data():
+    months, top, _ = load()
+    fit = json.loads((HERE / "fits/fit.json").read_text())
+    with np.load(HERE / "fits/draws.npz") as file:
+        draws = {k: pack(file[k], "f4") for k in ("location", "scale", "shape")}
+    return dict(
+        first=int(top.index[0]),
+        months=rounded(months.highest, 1),
+        top=rounded(top.highest, 1),
+        alone=rounded(top.alone, 1),
+        days=[str(d.date()) for d in top.day],
+        draws=draws,
+        shape=rounded(fit["all"]["shape"], 5),
+        limited=round(fit["all"]["limited"], 4),
+        best=rounded(fit["best"], 4),
+        check={k: rounded(fit["check"][k], 2) for k in ("fitted", "low", "high")},
+        growing=rounded(fit["growing"], 2),
+        later=[[one["year"], one["value"]] for one in fit["later"]],
+    )
+
+
+if __name__ == "__main__":
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "xev_hottest_day.md", [HERE / "seville.js"], BORROWED)
+    print(write_figures(HERE / "html", "hottest_day", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))

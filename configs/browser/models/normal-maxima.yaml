@@ -1,0 +1,5 @@
+id: normal-maxima
+name: Normal law
+kind: Average
+gives: a range for each time
+what: "Takes the mean and the spread of the yearly maxima, and nothing about their tail."
