@@ -73,7 +73,7 @@ def main():
         for name in states:
             cases, people, begun = waves[year, name]
             truth = logs(cases, people)
-            said = {}
+            looks = []
             for seen in CONFIG["asked_after"]:
                 asked = slice(seen, seen + ahead)
                 guess = dict(last=np.full(ahead, truth[seen - 1]), usual=truth[seen - 1] + usual[asked] - usual[seen - 1])
@@ -81,15 +81,16 @@ def main():
                     theta = fitted(flows, cases[:seen], people, belief[method])
                     line = weekly_cases(flows, theta[:, None], seen + ahead)[:, 0]
                     guess[method] = np.log(line[asked] + 1e5 / people)
-                    if method == "balance":
-                        said[seen] = dict(behind=line[:seen].round(2).tolist())
                 for method, value in guess.items():
                     misses[method].append(value - truth[asked])
-                    said[seen][method] = (np.exp(value) - 1e5 / people).round(2).tolist()
+                # each line starts at the last week that was seen
+                at = np.arange(seen, seen + ahead + 1).tolist()
+                lines = {m: dict(at=at, says=(np.exp(np.r_[truth[seen - 1], v]) - 1e5 / people).round(2).tolist()) for m, v in guess.items()}
+                looks.append(dict(seen=seen, lines=lines))
                 week.append(np.arange(1, ahead + 1))
                 split.append(np.full(ahead, number))
-            shown = cases[: longest + 2] / people * 1e5
-            curves.append(dict(name=name, split=number, begins=CONFIG["weeks"][0] + begun, truth=shown.round(2).tolist(), said=said))
+            shown = cases[:longest] / people * 1e5
+            curves.append(dict(name=f"{name}, winter of {year}", at=np.arange(1, longest + 1).tolist(), read=shown.round(2).tolist(), looks=looks))
 
     misses = {name: np.concatenate(value) for name, value in misses.items()}
     week, split = np.concatenate(week), np.concatenate(split)

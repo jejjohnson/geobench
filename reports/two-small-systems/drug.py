@@ -68,12 +68,18 @@ def main():
             misses[method].append(value - person.levels[~seen])
         hour.append(person.hours[~seen])
         split.append(np.full((~seen).sum(), number))
-        curves.append(dict(name=f"Person {person.person}", split=number, dose=person.dose, seen=int(seen.sum()), hours=person.hours.tolist(), levels=person.levels.tolist(), fine=fine.round(3).tolist(), said={m: v.round(3).tolist() for m, v in guess["fine"].items()}))
+        lines = {method: dict(at=fine.round(3).tolist(), says=value.round(3).tolist()) for method, value in guess["fine"].items()}
+        curves.append(dict(name=f"Person {person.person}", at=person.hours.tolist(), read=person.levels.tolist(), looks=[dict(seen=int(seen.sum()), lines=lines)]))
 
     misses = {name: np.concatenate(value) for name, value in misses.items()}
     hour, split = np.concatenate(hour), np.concatenate(split)
     late = hour >= CONFIG["later_from"]
-    metrics = score(misses, dict(all=hour > 0, first=~late, late=late), split)
+    parts = dict(all=hour > 0, first=~late, late=late)
+    # the hour that each blood sample was planned for: the nearest in the list
+    planned = np.array(CONFIG["planned"])
+    nearest = planned[np.abs(hour[:, None] - planned).argmin(axis=1)]
+    parts |= {f"hour_{k}": nearest == k for k in planned}
+    metrics = score(misses, parts, split)
     metrics |= judge(metrics, CONFIG, len(people))
     fits = np.exp(whole["balance"])
     metrics |= {f"fit.{name}": float(value) for name, value in zip(CONFIG["wide"], np.median(fits, axis=0), strict=True)}

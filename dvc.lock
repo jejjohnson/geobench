@@ -8993,3 +8993,77 @@ stages:
       hash: md5
       md5: c27427eee1a331796466f208265121a0
       size: 8346
+  record@theophylline:
+    cmd: python scripts/fetch_record.py theophylline
+    deps:
+    - path: configs/records/theophylline.yaml
+      hash: md5
+      md5: cdbec527f02d0f575a5621008cd3c2a4
+      size: 657
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4ad20ea4450e13efbfb424c9df5366bb
+      size: 6473
+    - path: src/geobench/worlds/observers/indices.py
+      hash: md5
+      md5: 4c5797facbcdc53964bc95d92ab783f6
+      size: 3630
+    - path: src/geobench/worlds/observers/plumes.py
+      hash: md5
+      md5: 0e57a272edf9090bfb3a72d97de4b8ca
+      size: 3871
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
+    outs:
+    - path: data/raw/theophylline
+      hash: md5
+      md5: b1b92a0c5e2406e48eb084ca65aba6fe.dir
+      size: 3147
+      nfiles: 1
+  record@german_influenza:
+    cmd: python scripts/fetch_record.py german_influenza
+    deps:
+    - path: configs/records/german_influenza.yaml
+      hash: md5
+      md5: 840dee605e3ccbf24086fccaa477be80
+      size: 657
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4ad20ea4450e13efbfb424c9df5366bb
+      size: 6473
+    - path: src/geobench/worlds/observers/indices.py
+      hash: md5
+      md5: 4c5797facbcdc53964bc95d92ab783f6
+      size: 3630
+    - path: src/geobench/worlds/observers/plumes.py
+      hash: md5
+      md5: 0e57a272edf9090bfb3a72d97de4b8ca
+      size: 3871
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
+    outs:
+    - path: data/raw/german_influenza
+      hash: md5
+      md5: b574424fca46d04dd62cbc6e92e8b25c.dir
+      size: 749215
+      nfiles: 1

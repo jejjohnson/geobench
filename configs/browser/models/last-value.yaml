@@ -1,0 +1,5 @@
+id: last-value
+name: Last value
+kind: Line or curve
+gives: one number for each time
+what: "Says that nothing will change after the last reading."

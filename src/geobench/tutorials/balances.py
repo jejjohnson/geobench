@@ -2,8 +2,8 @@
 
 A flow takes from one stock what it puts into another, so nothing is lost by accident:
 people who fall ill leave the healthy ones, and a drug that reaches the blood leaves the
-gut. A model is a list of flows, and `run`, `fit` and `belief_from` never ask what it is a
-model of. ``reports/two-small-systems`` runs an epidemic and a drug on them.
+gut. A model is a list of flows, and `run`, `fit` and `belief_from` never ask what it is
+a model of. ``reports/two-small-systems`` runs an epidemic and a drug on them.
 """
 
 from __future__ import annotations
@@ -134,7 +134,7 @@ def run(
 
 @dataclasses.dataclass(frozen=True)
 class Belief:
-    """What is thought of the parameters before a case is seen: 𝒩(mean, spread²) each."""
+    """What is thought of the parameters before a case is seen, each 𝒩(mean, spread²)."""
 
     mean: Parameters
     spread: Parameters

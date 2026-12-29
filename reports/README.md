@@ -119,6 +119,7 @@ pixi run data-pull --recursive reports                 # every report
 | `dvc.yaml` | A stage for each step, with the scripts and the package modules it uses as `deps` and the sections as `params` |
 | `src/geobench/tutorials/` | What two reports or more need: the pages of the figures, kernels, flat maps, jobs side by side |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
+| `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
 
 ```python
 from geobench.tutorials.settings import read_settings

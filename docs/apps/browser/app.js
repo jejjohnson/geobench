@@ -77,6 +77,11 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
       return `<section><h3>${question}</h3>${none ? `<p>${EMPTY("No plot")} ${esc(none)}</p>` : [plot].flat().map((name) => plotPlace(b, name)).join("")}</section>`;
     }).join("");
   }
+  function source(b) {
+    const [path, name] = b.scenario ? [`configs/scenarios/${b.scenario}.yaml`, b.scenario] : [`reports/${b.report}`, `report ${b.report}`];
+    if (!b.scenario && !(b.report && b.results)) return EMPTY("proposed, not run");
+    return `${ext({ url: REPO + path, text: name })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}`;
+  }
   const noPage = (p) => (p.page ? "" : ` ${EMPTY("no page yet")}`);
   const benchesOf = (key, x) => benches.filter((b) => b[key] === x.id);
   const wait = `The rest of GeoBench is still to come: ${n(waiting.scenarios, "scenario")} and ${n(waiting.reports, "tutorial report")} have no page here yet. <a href="../../results">What the bench measured</a> has the scenarios’ tables.`;
@@ -158,7 +163,7 @@ ${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}<h2>Bench
     b: (b) => {
       const [p, d] = [P[b.problem], D[b.dataset]];
       return `${trail('<a href="#problems">Problems</a>', `<a href="#c-${p.category}">${esc(C[p.category].name)}</a>`, `<a href="#p-${p.id}">${esc(p.name)}</a>`)}<h1 tabindex="-1">${esc(b.name)}</h1><p class="lead">${esc(b.verdict)}</p>
-${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", b.scenario ? `${ext({ url: `${REPO}configs/scenarios/${b.scenario}.yaml`, text: b.scenario })}<br>${ext({ url: `${REPO}results/metrics/browser/${b.id}.json`, text: "all scores (JSON)" })}` : EMPTY("proposed, not run")]])}
+${facts([["Problem", link("p", p)], ["Dataset", link("d", d)], ["What is hidden", esc(b.hidden)], ["What the method may see", esc(b.seen)], ["Simple rival", link("m", M[b.rival])], ["Where the numbers come from", source(b)]])}
 <h2>Ranking</h2><div data-ranking="${b.id}">${ranking(b)}</div>
 ${b.why ? `<h2>Why it comes out this way</h2><p>${esc(b.why)}</p>` : ""}${d.trap ? `<p class="trap"><b>Watch out.</b> ${esc(d.trap)}</p>` : ""}
 ${b.plots ? `<h2>How it looks</h2>${plots(b)}` : ""}
