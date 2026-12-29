@@ -7,10 +7,12 @@ stages:
     deps:
       - ../../data/raw/german_influenza
       - ../../src/geobench/core/record.py
+      - ../../src/geobench/kb/backends/numpy/stepping.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/influenza.py
+      - ../../src/geobench/worlds/referees/dynamical_systems.py
       - epidemic.py
       - shared.py
     params:
@@ -26,10 +28,12 @@ stages:
     deps:
       - ../../data/raw/theophylline
       - ../../src/geobench/core/record.py
+      - ../../src/geobench/kb/backends/numpy/stepping.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/theophylline.py
+      - ../../src/geobench/worlds/referees/dynamical_systems.py
       - drug.py
       - shared.py
     params:
