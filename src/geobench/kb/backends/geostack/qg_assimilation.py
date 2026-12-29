@@ -5,13 +5,15 @@ One-layer QG carries the sea level through a window of days, and the unknowns ar
 QG gets wrong: a flux of sea level, and a correction of the first map, both sums of wave
 packets. The edges and the first guess are the maps of an optimal interpolation. sesmax
 has the model, the packets and the problem, argminax the solver, and geopatcher cuts and
-blends the windows.
+blends the windows. A fit may begin on a coarser grid, where a step of the solver is
+cheaper, since the amplitudes of the packets mean the same on both.
 """
 
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Mapping, Sequence
+import functools
+from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -70,13 +72,17 @@ class PacketPrior:
         return DAY * self.days * (wavelength / (1e3 * LARGEST)) ** 0.5
 
 
-def _start_map(prior: PacketPrior, domain: Domain, first: Array) -> Any:
-    """The first map as an unknown: η₀ = η_b(0) + Φ (σ ⊙ w), with w ~ N(0, I)."""
+@functools.cache
+def _start_map_type() -> type:
+    """The class of the first map as an unknown.
+
+    It is made once: JAX compiles again for a class that it has not seen, so one made in
+    every window would cost each of them its own compilation.
+    """
     import einx
     import equinox as eqx
     import jax
     import jax.numpy as jnp
-    from sesmax_param import packet_centers, spatial_from_wave_packets
 
     class StartMap(eqx.Module):
         packets: jax.Array
@@ -92,19 +98,32 @@ def _start_map(prior: PacketPrior, domain: Domain, first: Array) -> Any:
         def init_control(self, *, key: jax.Array | None = None) -> jax.Array:
             return jnp.zeros(self.packets.shape[1], self.packets.dtype)
 
+    return StartMap
+
+
+def _start_map(
+    prior: PacketPrior,
+    domain: Domain,
+    first: Array,
+    lattice: Callable[[float], Float[np.ndarray, "location 2"]],
+) -> Any:
+    """The first map as an unknown: η₀ = η_b(0) + Φ (σ ⊙ w), with w ~ N(0, I)."""
+    import jax.numpy as jnp
+    from sesmax_param import spatial_from_wave_packets
+
     parts = []
     for km in prior.km:
         wavelength = 1e3 * km
         basis = spatial_from_wave_packets(
             domain,
             # the spacing of the packets of the flux, half the width of one
-            packet_centers(domain, 1.75 * wavelength),
+            lattice(1.75 * wavelength),
             wavelength=wavelength,
             directions=9,
             std=prior.start * prior.share(wavelength),
         )
         parts.append(basis.Phi * basis.std)
-    return StartMap(jnp.concatenate(parts, axis=1), first)
+    return _start_map_type()(jnp.concatenate(parts, axis=1), first)
 
 
 def window_problem(
@@ -121,6 +140,7 @@ def window_problem(
     blocks: int = 4,
     land: Bool[np.ndarray, "y x"] | None = None,
     deep_current: Sequence[float] | None = None,
+    packets_of: Problem | None = None,
 ) -> Problem:
     """The 4D-Var of one window.
 
@@ -144,6 +164,8 @@ def window_problem(
         blocks: The blocks of a day. The flux changes from one to the next.
         land: True at the nodes on land; `None` is open water.
         deep_current: A current that carries the eddies, as in `sea_level_qg`.
+        packets_of: The problem of the same box on another grid whose packets this one
+            takes, so that the unknowns of one fit the other. `None` lays its own.
 
     Returns:
         The problem, whose clock is in seconds.
@@ -152,7 +174,7 @@ def window_problem(
     import jax.numpy as jnp
     from sesmax_experiment.problem import Problem, TimeWindow
     from sesmax_ocean.qg import SeaLevelQGState, following_flux
-    from sesmax_param import SumForcing, priors, wave_packet_forcing
+    from sesmax_param import SumForcing, packet_centers, priors, wave_packet_forcing
 
     count = blocks * (len(maps) - 1)
     step = DAY / blocks
@@ -165,12 +187,17 @@ def window_problem(
         land=land,
         deep_current=deep_current,
     )
+    # the ghost nodes make the domain of a coarser grid wider, by which it could hold a
+    # row of packets more
+    laid_on = model.domain if packets_of is None else packets_of.model.domain
+    lattice = functools.partial(packet_centers, laid_on)
     packets = wave_packet_forcing(
         model.domain,
         wavelengths=[1e3 * km for km in prior.km],
         duration=count * step,
         lifetime=lambda wavelength, _: prior.lifetime(wavelength),
         std=lambda wavelength, _: prior.flux * prior.share(wavelength),
+        centers=lattice,
     )
     forcings = packets.forcings
     if follow:
@@ -194,7 +221,7 @@ def window_problem(
     first = jnp.asarray(maps[0])
     unknowns = priors(model)
     if prior.start:
-        unknowns["state.sea_level"] = _start_map(prior, model.domain, first)
+        unknowns["state.sea_level"] = _start_map(prior, model.domain, first, lattice)
     return Problem(
         model=model,
         state=SeaLevelQGState(sea_level=first),
@@ -210,33 +237,88 @@ def _levels(problem: Problem, white: Array) -> tuple[Array, Array]:
     return start.sea_level, problem.run(white).sea_level
 
 
-def solve_window(
-    problem: Problem, *, steps: int, cg_steps: int, blocks: int = 4
-) -> Float[np.ndarray, "day y x"]:
-    """The daily maps of a window at the end of a Gauss-Newton descent.
+def fit_window(
+    problem: Problem, *, steps: int, cg_steps: int, start: Array | None = None
+) -> Float[Array, " unknown"]:
+    """The unknowns of a window at the end of a Gauss-Newton descent.
 
     Args:
         problem: The 4D-Var.
         steps: The Gauss-Newton steps, each of which runs QG around the last maps.
         cg_steps: The most steps of conjugate gradients in each.
+        start: The unknowns to begin from, such as those of the same window on another
+            grid; `None` is zero, QG without corrections.
+
+    Returns:
+        The unknowns w, each N(0, 1) under the prior.
+    """
+    import jax.numpy as jnp
+    from argminax.solve import GaussNewtonCG
+
+    solver = GaussNewtonCG(
+        rtol=1e-3, atol=1e-3, max_cg_steps=cg_steps, cg_rtol=1e-3, cg_atol=1e-3
+    )
+    first = jnp.zeros(problem.size) if start is None else start
+    return _least_squares()(problem, solver, first, steps)
+
+
+@functools.cache
+def _least_squares() -> Callable[..., Array]:
+    # `LeastSquares` of sesmax begins only from zero, and returns the last point whose
+    # cost it saw. That is one look more, with conjugate gradients that nobody uses.
+    # One function for all windows, so that those of one size share their code
+    import equinox as eqx
+    import optimistix as optx
+
+    @eqx.filter_jit
+    def solve(problem: Problem, solver: Any, first: Array, steps: int) -> Array:
+        solution = optx.least_squares(
+            lambda white, _: problem.residual(white),
+            solver,
+            first,
+            max_steps=steps,
+            throw=False,
+        )
+        # where the last step led
+        return solution.state.y_eval
+
+    return solve
+
+
+def solve_window(
+    problem: Problem,
+    *,
+    steps: int,
+    cg_steps: int,
+    blocks: int = 4,
+    start: Array | None = None,
+) -> Float[np.ndarray, "day y x"]:
+    """The daily maps of a window at the end of `fit_window`.
+
+    Args:
+        problem: The 4D-Var.
+        steps: The Gauss-Newton steps.
+        cg_steps: The most steps of conjugate gradients in each.
         blocks: The blocks of a day.
+        start: The unknowns to begin from; `None` is zero.
 
     Returns:
         The maps, the first at the start of the window.
     """
     import equinox as eqx
-    from argminax.solve import GaussNewtonCG
-    from sesmax_experiment.problem import LeastSquares, estimate
 
-    solver = GaussNewtonCG(
-        rtol=1e-3, atol=1e-3, max_cg_steps=cg_steps, cg_rtol=1e-3, cg_atol=1e-3
-    )
-    # the solver counts the look at its start as a step
-    method = LeastSquares(solver, max_steps=steps + 1, posterior=False)
-    white = estimate(problem, method=method).white
+    white = fit_window(problem, steps=steps, cg_steps=cg_steps, start=start)
+    level, path = (np.asarray(each) for each in eqx.filter_jit(_levels)(problem, white))
+    return np.concatenate([level[None], path[blocks - 1 :: blocks]])
 
-    start, path = (np.asarray(each) for each in eqx.filter_jit(_levels)(problem, white))
-    return np.concatenate([start[None], path[blocks - 1 :: blocks]])
+
+@dataclasses.dataclass(frozen=True)
+class _CoarseFit:
+    """The fit of a window on a coarser grid, for the unknowns to begin from."""
+
+    grid: FlatGrid
+    physics: Mapping[str, Any]
+    descent: Mapping[str, int]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -252,6 +334,7 @@ class _Window:
     #: the points that each window has room for. Windows of one size share their code,
     #: which takes about a minute to compile
     room: int
+    coarse: _CoarseFit | None = None
 
     def __call__(self, maps: xr.DataArray) -> Float[np.ndarray, "day y x"]:
         import jax
@@ -268,14 +351,24 @@ class _Window:
         kind = np.float64 if self.double else np.float32
         # the setting belongs to a thread, and each window has its own
         with jax.enable_x64(self.double):
+            passes = passes.assign_coords(time=("points", time))
             problem = window_problem(
-                grid,
-                maps.values.astype(kind),
-                passes.assign_coords(time=("points", time)),
-                self.prior,
-                **self.physics,
+                grid, maps.values.astype(kind), passes, self.prior, **self.physics
             )
-            return solve_window(problem, **self.descent)
+            if self.coarse is None:
+                return solve_window(problem, **self.descent)
+
+            # η = QG(w) on both grids, so the answer on the coarse one is a start here
+            smaller = window_problem(
+                dataclasses.replace(self.coarse.grid, plane=plane),
+                self.coarse.grid.onto(maps).astype(kind),
+                passes,
+                self.prior,
+                packets_of=problem,
+                **self.coarse.physics,
+            )
+            begin = fit_window(smaller, **self.coarse.descent)
+            return solve_window(problem, start=begin, **self.descent)
 
 
 def covered_days(
@@ -329,6 +422,9 @@ class ReducedOrderQG(Operator):
         overlap: The maps that two windows share.
         steps: The Gauss-Newton steps.
         cg_steps: The steps of conjugate gradients in each.
+        coarse: A fit on a coarser grid from which the one above begins, as its
+            `spacing`, `substeps`, `steps` and `cg_steps`. `None` begins from QG
+            without corrections, and needs about nine times the steps.
         workers: How many windows run at once. Each takes 3 to 4 GB in the box of the
             Gulf Stream.
         land: Where there is land, True on a `(lat, lon)` map, for QG. `None` is open
@@ -361,6 +457,7 @@ class ReducedOrderQG(Operator):
         lat: Sequence[float],
         land: xr.DataArray | None = None,
         deep_current: Sequence[float] | None = None,
+        coarse: Mapping[str, Any] | None = None,
         workers: int = 1,
         double: bool = False,
     ) -> None:
@@ -375,6 +472,7 @@ class ReducedOrderQG(Operator):
             "deep_current": deep_current,
         }
         self.descent = {"steps": steps, "cg_steps": cg_steps}
+        self.coarse = None if coarse is None else dict(coarse)
         self.spacing, self.window, self.overlap = spacing, window, overlap
         self.workers, self.double = workers, double
         self.days, self.lon, self.lat = tuple(days), tuple(lon), tuple(lat)
@@ -422,7 +520,14 @@ class ReducedOrderQG(Operator):
             for first in firsts
         )
         fit = _Window(
-            grid, absolute, self.prior, physics, self.descent, self.double, room
+            grid,
+            absolute,
+            self.prior,
+            physics,
+            self.descent,
+            self.double,
+            room,
+            self._coarse_fit(box, grid),
         )
         patches = parallel_map(patcher, field, fit, n_workers=self.workers)
         merged = maps.copy(data=np.asarray(patcher.merge(patches, field.domain)))
@@ -431,9 +536,27 @@ class ReducedOrderQG(Operator):
         cells = merged.sel(time=slice(*self.days)).interp(lat=lat, lon=lon)
         return cells - self.topography.interp(lat=lat, lon=lon)
 
+    def _coarse_fit(
+        self, box: Mapping[str, Sequence[float]], fine: FlatGrid
+    ) -> _CoarseFit | None:
+        if self.coarse is None:
+            return None
+        grid = flat_grid(box, fine.plane.start, self.coarse["spacing"])
+        land = None if self.land is None else grid.land(self.land)
+        physics = {
+            **self.physics,
+            "substeps": self.coarse["substeps"],
+            "land": land,
+        }
+        descent = {name: self.coarse[name] for name in ("steps", "cg_steps")}
+        return _CoarseFit(grid, physics, descent)
+
     def get_config(self) -> dict[str, Any]:
         """What the maps are identified by, but for the topography and the land."""
+        # a run without a coarse fit keeps the name it had before there was one
+        coarse = {} if self.coarse is None else {"coarse": self.coarse}
         return {
+            **coarse,
             "around": self.around.get_config(),
             "prior": dataclasses.asdict(self.prior),
             "descent": self.descent,
