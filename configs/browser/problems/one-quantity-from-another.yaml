@@ -24,11 +24,5 @@ scores:
   - {role: beside, name: Another day’s readings, formula: "RMSE again, with the known quantity of a much later day", question: "Does the known quantity help, or only the depth and the season?"}
   - {role: blind, name: "Do the two fit together?", formula: share of depths with denser water on top, question: "Could this water exist?"}
 win: It beats the simple rival by more than the gain itself varies from one hidden part to the next, in the layer that you care about.
-# What every bench of this problem plots, one for each question of the browser.
-plots:
-  right: "A profile with its answer, its range and what was read; and the whole section"
-  where: The error by depth
-  range: "The share inside the range, by depth"
-  blind: Temperature-salinity diagram
 links:
   - {text: "Lexicon: salinity where the float lost its sensor", url: "https://jejjohnson.github.io/geoknowledge/lexicon.html#salinity_where_the_float_lost_its_sensor"}

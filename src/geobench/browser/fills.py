@@ -96,8 +96,11 @@ def add_rmse(
         metrics[name] = float(np.sqrt(np.mean(errors[cells] ** 2)))
 
 
-def _maps_of(result: Entry, part: Entry, read: Read) -> tuple[FilledMaps, str] | None:
-    # which saved file holds the maps of a result, and which of its maps they are
+def maps_of(result: Entry, part: Entry, read: Read) -> tuple[FilledMaps, str] | None:
+    """The saved file with a result's maps, and which of its maps they are.
+
+    ``None`` if the part was not run. An empty part is one against the reference.
+    """
     variant = result["maps"].get(part.get("truth", "maps"))
     return None if variant is None else (read(variant), result["from"])
 
@@ -121,7 +124,7 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
     metrics: dict[str, float] = {}
     for part in bench["parts"]:
         for result in bench["results"]:
-            found = _maps_of(result, part, read)
+            found = maps_of(result, part, read)
             if found is None:
                 continue
             fields, which = found

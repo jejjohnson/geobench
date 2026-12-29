@@ -15,7 +15,7 @@ import cyclopts
 import yaml
 from loguru import logger
 
-from geobench.browser import estimates, fills, gaps
+from geobench.browser import estimates, fills, gaps, whole_maps
 from geobench.core import record
 from geobench.core.fields import (
     EstimatedReadings,
@@ -63,7 +63,9 @@ def score(bench: str) -> None:
     else:
         read = functools.cache(lambda name: read_filled(folder / f"{name}.nc"))
         metrics = fills.score_bench(entry, scenario, read)
+        metrics |= whole_maps.score_whole_maps(entry, read)
         files = fills.bench_maps(entry, read)
+        files["spectrum"] = whole_maps.spectrum_file(entry, read)
     record.write_metrics(METRICS / f"{bench}.json", metrics)
     folder = DATA / bench
     shutil.rmtree(folder, ignore_errors=True)

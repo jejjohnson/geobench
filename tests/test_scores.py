@@ -74,7 +74,9 @@ def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
     values[3, 2] = np.nan
     seen = np.array([True, True, False, False, True, True])
     judged = np.array([False, False, False, True, False, False])
-    saved = FilledSeries(np.arange(723600, 723606), *values, seen, judged)
+    saved = FilledSeries(
+        np.arange(723600, 723606), *values, seen, judged, np.ones((3, 6))
+    )
     write_columns(tmp_path / "a.nc", saved)
     found = read_columns(tmp_path / "a.nc", FilledSeries)
     for field in dataclasses.fields(FilledSeries):

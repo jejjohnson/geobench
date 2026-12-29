@@ -32,10 +32,10 @@ def cell_size(
     return north, float(round(east * np.cos(np.deg2rad(np.mean(latitudes))), 9))
 
 
-def front_displacement(
+def front_shifts(
     slopes: Maps, true_slopes: Maps, spacing: tuple[float, float]
-) -> float:
-    """d = medianₜ ‖sₜ ⊙ (Δy, Δx)‖, sₜ the shift that best lines up |∇T̂| with |∇T|.
+) -> Float[np.ndarray, " time"]:
+    """dₜ = ‖sₜ ⊙ (Δy, Δx)‖, sₜ the shift that best lines up |∇T̂| with |∇T|   [km].
 
     The shift is in whole cells, one for the whole map. It is taken on the slopes and
     not on the temperature, whose contrast across the box hides a shift.
@@ -44,16 +44,19 @@ def front_displacement(
         slopes: |∇T̂|, the steepness of the forecast maps.
         true_slopes: |∇T|, that of the true ones.
         spacing: (Δy, Δx)   [km].
-
-    Returns:
-        The median displacement over the maps   [km].
     """
     from diagnostix import skill
 
     # s, in cells (time, 2)
     shift = skill.phase_shift_error(slopes, true_slopes, axes=(-2, -1)).shift
-    distances = np.hypot(shift[:, 0] * spacing[0], shift[:, 1] * spacing[1])
-    return float(np.median(distances))
+    return np.hypot(shift[:, 0] * spacing[0], shift[:, 1] * spacing[1])
+
+
+def front_displacement(
+    slopes: Maps, true_slopes: Maps, spacing: tuple[float, float]
+) -> float:
+    """d = medianₜ dₜ, the typical one of ``front_shifts``   [km]."""
+    return float(np.median(front_shifts(slopes, true_slopes, spacing)))
 
 
 def sharpness_ratio(slopes: Maps, true_slopes: Maps, quantile: float) -> float:
@@ -66,6 +69,24 @@ def sharpness_ratio(slopes: Maps, true_slopes: Maps, quantile: float) -> float:
     """
     found = np.quantile(slopes, quantile)
     return float(found / np.quantile(true_slopes, quantile))
+
+
+def mean_spectrum(
+    maps: Float[np.ndarray, "time y x"], spacing: tuple[float, float]
+) -> tuple[Float[np.ndarray, " wavenumber"], Float[np.ndarray, " wavenumber"]]:
+    """The isotropic power spectrum of maps without holes, its mean over time.
+
+    Args:
+        maps: One map each time   [value].
+        spacing: The sides of a cell, y first   [km].
+
+    Returns:
+        The wavenumber [cycle/km] and the power [value² per cycle/km].
+    """
+    from diagnostix import spectra
+
+    found = spectra.isotropic_spectrum(maps, spacing)
+    return np.asarray(found.wavenumber), np.asarray(found.power).mean(axis=0)
 
 
 def error_by_scale(
