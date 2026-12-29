@@ -33,6 +33,8 @@ paths:
 | `src/geobench/tutorials/balances.py` | Small models of stocks and flows: `Flow`, the rates `first_order` and `mass_action`, `net_change`, `run` (Runge–Kutta), `Belief`, `belief_from` (from other cases) and `fit` |
 | `src/geobench/tutorials/figures.py` | The figure files of a tutorial page: `pack` and `rounded` (numbers), `figure_module` (the drawing code with the shared tools), `with_data`, `write_figures` (the module and a page per figure) |
 | `src/geobench/tutorials/kernels.py` | Kernels and regression as the tutorials write them, dense and in NumPy: `rbf`, `matern`, `KERNELS`, `kernel_ridge`, `KernelRidge`, `GaussianProcess`, `KernelComponents` (kernel PCA), `typical_distance`, `yearly_waves` |
+| `src/geobench/tutorials/grids.py` | `GridPosterior` (the posterior of a law with two or three unknowns, in every cell of a grid), `weighted_quantiles` |
+| `src/geobench/tutorials/storage.py` | `read_stored`: a file of the project's storage, for a record that is not public |
 | `src/geobench/tutorials/graphs.py` | Graphs of neighbours: `distances`, `graph`, `pieces` |
 | `src/geobench/tutorials/globe.py` | Places as points in space (`on_globe`) and on flat maps in km (`equal_area_map`, `local_map`) |
 | `src/geobench/tutorials/runs.py` | `run_jobs` (fits side by side, one thread each), `median_seconds`, `effective_draws`, `rms` |

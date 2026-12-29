@@ -1,0 +1,73 @@
+# The fits and figures of the page on the tail of València's rain: `pixi run dvc repro reports/xev-valencia-wettest-day/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` and `judge` take one to two minutes each on four cores.
+# Seville's record and its GEV are those of `../xev-seville-hottest-day`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/fits/fit.json
+      - data/inland.csv
+      - data/noaa.csv
+      - data/station.csv
+      - fit.py
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-hottest-day.yaml:
+          - seville
+      - ../../configs/reports/xev-valencia-wettest-day.yaml:
+          - fit
+          - rain
+    outs:
+      - fits/draws.npz
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - fit.py
+      - fits/fit.json
+      - judge.py
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-wettest-day.yaml:
+          - fit
+          - judge
+          - rain
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/fits/draws.npz
+      - ../xev-seville-hottest-day/seville.js
+      - data/noaa.csv
+      - data/station.csv
+      - draw.py
+      - fits/draws.npz
+      - fits/fit.json
+      - rain.js
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-wettest-day.yaml:
+          - fit
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/valencia-wettest-day
+      - html
