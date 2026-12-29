@@ -68,6 +68,8 @@ stages:
       - argo_4901707
       - climate_indices
       - permian_looks
+      - german_influenza
+      - theophylline
     do:
       cmd: python scripts/fetch_record.py ${item}
       deps:

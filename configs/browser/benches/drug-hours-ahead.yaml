@@ -1,0 +1,64 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `drug` of reports/two-small-systems/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: drug-hours-ahead
+problem: short-range
+dataset: theophylline
+name: The rest of the day after one dose
+report: two-small-systems
+hidden: "{all.cells:.0f} blood samples of {people:.0f} people, taken three and a half hours after the dose or later"
+seen: "the person’s dose and the samples of the first two and a half hours, and the whole day of the other eleven"
+rival: average-curve
+# How the splits, numbered from 1, are called on the page.
+split_name: person
+split_axis: Person
+split_says: For person
+splits: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+score: {name: RMSE, unit: mg/L, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  Two stocks (gut, blood) have a lower error than the average of the other people,
+  {balance.all.rmse:.2f} against {average.all.rmse:.2f} mg/L, but not for everyone. The gain differs
+  too much from person to person to count as a win, which is not what we expected.
+why: >-
+  The stocks helped most for persons 1 and 11, who are unlike the others: for person 11 the average
+  is off by {average.all.rmse_split_11:.2f} mg/L and the stocks by {balance.all.rmse_split_11:.2f}. For
+  person 10 the few early samples misled the fit ({balance.all.rmse_split_10:.2f} against
+  {average.all.rmse_split_10:.2f} mg/L), and one such person is enough to break the margin.
+  Without the gut the error is {no_gut.all.rmse:.2f} mg/L, since the drug then enters the blood at once.
+next: >-
+  More people: the margin asks how much the gain varies, and twelve are few. The rule and the
+  settings were fixed before the first score, so a changed test has to be a new one.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All later samples}
+  - {id: first, label: Before twelve hours}
+  - {id: late, label: Twelve hours or later}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: average, short: Other people, model: average-curve, setup: "the mean of the other people, for the same dose"}
+  - {id: balance, short: Stocks and flows, model: stocks-and-flows, setup: "gut and blood, fitted to the early samples"}
+  - {id: scaled, short: "Other people, scaled", model: average-curve, setup: "the same mean, scaled to the early samples"}
+  - {id: no_gut, short: No gut, model: stocks-and-flows, setup: "blood only, so the whole dose is there at once"}
+  - {id: dose_only, short: "Stocks, dose only", like: balance, model: stocks-and-flows, setup: "gut and blood, without looking at the early samples"}
+
+# How far ahead each part is, for the plot of the error.
+leads:
+  title: Hours after the dose
+  each: [{at: 3.5, part: hour_3.5}, {at: 5, part: hour_5}, {at: 7, part: hour_7}, {at: 9, part: hour_9}, {at: 12, part: hour_12}, {at: 24, part: hour_24}]
+
+# What the page’s first plot shows: its axes, and the case, look and lines to start with.
+shown: {along: Hours after the dose, axis: "Theophylline in the blood [mg/L]", unit: mg/L, look: 0, case: 0, lines: [average, balance, no_gut]}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a forecast with its range, and no method here states a range. The curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {plot: score-by-lead}
+  range: {none: "No method here states a range, only one curve."}
+  blind: {none: "The error counts a level that is too high like one that is too low. For a patient they differ, and nobody has scored that yet."}
+  # and the margin: does the gain hold for everyone?
+  steady: {plot: error-by-split}

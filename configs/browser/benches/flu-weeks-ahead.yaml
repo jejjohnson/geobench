@@ -1,0 +1,64 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `epidemic` of reports/two-small-systems/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: flu-weeks-ahead
+problem: medium-range
+dataset: german-influenza
+name: The next four weeks of a flu wave
+report: two-small-systems
+hidden: "The next four weeks, {forecasts:.0f} times: {waves:.0f} waves (16 states, four winters), each stopped after 3, 5, 7, 9 and 11 weeks"
+seen: "the weeks of the wave so far, and the whole waves of the other three winters"
+rival: last-value
+# How the splits, numbered from 1, are called on the page.
+split_name: winter
+split_axis: Year in which the winter began
+splits: [2022, 2023, 2024, 2025]
+score: {name: RMSE, unit: ln units, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  Three stocks of people (well, ill, over it) beat “the same as last week” over four weeks, with an
+  error of {balance.all.rmse:.2f} against {last.all.rmse:.2f} on the logarithm of the cases. The shape
+  of the usual winter is as good or better, at {usual.all.rmse:.2f}.
+why: >-
+  A wave turns because people run out who can still fall ill. The stocks hold that, and exponential
+  growth does not, so its error is the largest ({exponential.all.rmse:.2f}). But one week ahead the
+  stocks do not beat “the same as last week” ({balance.week_1.rmse:.2f} against
+  {last.week_1.rmse:.2f}), and
+  the average of the other three winters is best there ({usual.week_1.rmse:.2f}).
+next: >-
+  A wave unlike the others, in another season or country, where the usual shape should fail. The usual
+  shape could also be the starting point of the stocks, in place of a rival.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All four weeks}
+  - {id: week_1, label: One week ahead}
+  - {id: week_2, label: Two weeks ahead}
+  - {id: week_3, label: Three weeks ahead}
+  - {id: week_4, label: Four weeks ahead}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: last, short: Same as last week, model: last-value, setup: the last week that was seen}
+  - {id: balance, short: Stocks and flows, model: stocks-and-flows, setup: "people who are well, ill, and over it"}
+  - {id: usual, short: Usual winter, model: average-curve, setup: "the mean shape of the other winters, from the last week seen"}
+  - {id: exponential, short: Exponential growth, model: exponential-curve, setup: "the same stocks, when nobody ever runs out"}
+
+# How far ahead each part is, for the plot of the error.
+leads:
+  title: Weeks ahead
+  each: [{at: 1, part: week_1}, {at: 2, part: week_2}, {at: 3, part: week_3}, {at: 4, part: week_4}]
+
+# What the page’s first plot shows: its axes, and the case, look and lines to start with.
+shown: {along: Week of the wave, axis: "Cases in 100,000 people", unit: "in 100,000", look: 2, case: 17, lines: [last, balance, usual], every: weeks seen}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a map over place and time, which shows if something travels at the right speed. Each forecast here is of one state, so its curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {plot: score-by-lead}
+  range: {none: "No method here states a range, only one curve."}
+  blind: {none: "The error does not say if the peak came in the right week. Nobody has scored that yet."}
+  # and the margin: does the gain hold in every winter?
+  steady: {plot: error-by-split}

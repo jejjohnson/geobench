@@ -1,0 +1,5 @@
+id: average-curve
+name: Average of other cases
+kind: Average
+gives: one curve
+what: "Takes the mean curve of the other cases, such as the usual winter or the other people."
