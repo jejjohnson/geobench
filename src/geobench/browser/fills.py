@@ -73,13 +73,16 @@ def part_cells(fields: FilledMaps, part: Entry, front_share: float) -> Masks:
     return cells
 
 
-def _add_rmse(
+def add_rmse(
     metrics: dict[str, float],
     name: str,
-    errors: Float[np.ndarray, "time y x"],
-    cells: Masks,
+    errors: Float[np.ndarray, "*axes"],
+    cells: Bool[np.ndarray, "*axes"],
 ) -> None:
-    # nothing to score is no score, since a metrics file holds no NaN
+    """Put √ mean e² over some cells into the metrics, unless there are none.
+
+    Nothing to score is no score, since a metrics file holds no NaN.
+    """
     if cells.any():
         metrics[name] = float(np.sqrt(np.mean(errors[cells] ** 2)))
 
@@ -117,10 +120,10 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
             errors = getattr(fields, which) - fields.reference
             metrics[f"{part['id']}.cells"] = float(cells.sum())
             name = f"{result['id']}.{part['id']}.rmse"
-            _add_rmse(metrics, name, errors, cells)
+            add_rmse(metrics, name, errors, cells)
             for split in np.unique(fields.splits):
                 days = fields.splits == split
-                _add_rmse(metrics, f"{name}_split_{split}", errors[days], cells[days])
+                add_rmse(metrics, f"{name}_split_{split}", errors[days], cells[days])
     for result in bench["results"]:
         fields = read(result["maps"]["maps"])
         estimate = getattr(fields, result["from"])
@@ -129,7 +132,7 @@ def score_bench(bench: Entry, scenario: Entry, read: Read) -> dict[str, float]:
         for first, last in bench["ages"]:
             cells = fields.judged & _between(lengths, (first, last))
             name = f"hidden_{first}_to_{last}_days"
-            _add_rmse(metrics, f"{result['id']}.{name}.rmse", errors, cells)
+            add_rmse(metrics, f"{result['id']}.{name}.rmse", errors, cells)
             metrics[f"{name}.cells"] = float(cells.sum())
         slopes = steepness(fields.reference, fields.latitudes, fields.longitudes)
         front = surrounded(~fields.seen) & steep_cells(fields, share)

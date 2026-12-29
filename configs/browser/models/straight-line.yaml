@@ -1,5 +1,5 @@
 id: straight-line
 name: Straight line
 kind: Line or curve
-gives: one number for each place
+gives: one number for each place or day
 what: Joins the readings on both sides of a gap, or fits one line through all of them.

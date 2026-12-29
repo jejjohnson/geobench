@@ -7,14 +7,23 @@ runs it by hand.
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 from typing import Any, Literal
 
 import cyclopts
+import numpy as np
 from loguru import logger
 
 from geobench.core import record
-from geobench.core.fields import FilledMaps, ForecastMaps, write_fields, write_filled
+from geobench.core.fields import (
+    FilledMaps,
+    FilledSeries,
+    ForecastMaps,
+    write_fields,
+    write_filled,
+    write_series,
+)
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
@@ -46,7 +55,7 @@ from geobench.kb.runners import (
     station_maps,
 )
 from geobench.worlds.observers.argo import Profile, read_float
-from geobench.worlds.observers.cable import read_cable_transport, read_dated_transport
+from geobench.worlds.observers.cable import read_dated_transport
 from geobench.worlds.observers.drifters import read_drift
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
@@ -209,8 +218,15 @@ def _measure_draws(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
 def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
     # a real record, which the stage record@<record> downloads
     folder = RECORDS / scenario["record"]
-    days, values = read_cable_transport(sorted(folder.iterdir()))
-    return series_gaps.run_scenario(knowledge_base, scenario, days, values)
+    dates, values = read_dated_transport(sorted(folder.iterdir()))
+    days = (dates - dates[0]).astype(float)
+    calendar = np.array([date.toordinal() for date in dates.tolist()])
+
+    def keep(variant: str, series: FilledSeries) -> None:
+        dated = dataclasses.replace(series, days=calendar)
+        write_series(PREDICTIONS / scenario["id"] / f"{variant}.nc", dated)
+
+    return series_gaps.run_scenario(knowledge_base, scenario, days, values, keep)
 
 
 def _run_cable_forecast(knowledge_base: dict, scenario: dict) -> list:

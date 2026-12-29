@@ -99,9 +99,17 @@ def test_a_record_drawn_from_the_covariance_is_held_as_often_as_the_interval_say
 ):
     days, values = _record(6000)
     scenario = {**knowledge_base["florida_current_gaps_v1"], "dense_check_days": 200}
+    kept = {}
     baseline, too_long = series_gaps.run_scenario(
-        knowledge_base, scenario, days, values
+        knowledge_base, scenario, days, values, kept.__setitem__
     )
     assert baseline.passed
     assert not too_long.passed
     assert max(baseline.smoother_gap, baseline.filter_gap) < 1e-9
+    # what was saved gives the same score, and keeps the readings that were given
+    assert set(kept) == {"baseline", "time_scale_ten_times_too_long"}
+    saved = kept["baseline"]
+    errors = (saved.prediction - saved.reference)[saved.judged]
+    assert np.sqrt(np.mean(errors**2)) == pytest.approx(baseline.error)
+    np.testing.assert_array_equal(saved.rival[saved.seen], values[saved.seen])
+    np.testing.assert_array_equal(saved.seen, np.isfinite(values) & ~saved.judged)

@@ -1,0 +1,35 @@
+# The page of a problem in the browser: a problem of categories.yaml, with its contract, its
+# scores and its plots. A name in braces is a metric of the bench named under `example`
+# (results/metrics/browser/<example>.json), so no number is typed here.
+id: gap-in-a-record
+example: florida-gaps
+hard: >-
+  The gap is one block, so its middle is far from any reading. That is why an error means little
+  without the length of the gap: next to a reading almost any method is good.
+contract:
+  give:
+    - {what: "The record, with its gaps", carrier: GeoTimeSeries, here: "a transport for each of {given:,.0f} days, and nothing on the hidden ones"}
+    - {what: "A second instrument at the same place, if there is one", carrier: GeoTimeSeries, here: none}
+  ask: {what: The days inside the gaps, carrier: TimeAxis, here: "{all.cells:,.0f} days in {gaps:.0f} gaps, with readings on both sides"}
+  back: {what: "Many possible records for those days, each a full curve", carrier: "GeoPoints (draw, day)", here: "their mean is the guess, and their spread is the range"}
+  hides: What the instrument read on those days. We have it, because we made the gaps ourselves.
+  left: [how fast the record forgets, how large the instrument’s error is, why the days are missing]
+  call: FillRecord.predict(record, helper, days) -> draws
+# role: main (what ranks the methods), beside (read with it), or blind (what the main one misses).
+# A score without an `example` is not computed yet.
+scores:
+  - {role: main, name: RMSE on the hidden days, formula: "√ mean (guess − reading)²", question: "How far off is the guess?", example: "Straight line {line.all.rmse:.2f} Sv, Gaussian process {gp.all.rmse:.2f} Sv"}
+  - {role: beside, name: CRPS, formula: "mean |draw − reading| − ½ mean |draw − draw′|", question: "Is the whole range close to the reading?", example: "Gaussian process {gp.crps:.2f} Sv. The straight line gives no range, so its score is its mean error in size, {line.crps:.2f} Sv"}
+  - {role: beside, name: 90 % range holds, formula: share of readings inside the range, question: "Can I trust the range?", example: "{gp.inside:.0f} %, and {gp_long_memory.inside:.0f} % with a memory ten times too long"}
+  - {role: beside, name: Error by days to the nearest reading, formula: RMSE for each distance, question: "How long can a gap be?", example: "Gaussian process: {gp.away_1_to_1_days.rmse:.2f} Sv one day away, {gp.away_5_to_5_days.rmse:.2f} Sv five days away"}
+  - {role: beside, name: Mean error, formula: mean (guess − reading), question: "Is it always too high or too low?", example: "Straight line {line.mean_error:+.2f} Sv, Gaussian process {gp.mean_error:+.2f} Sv"}
+  - {role: blind, name: Movement kept, formula: spread of the guess inside a gap ÷ spread of the readings there, question: "Did a smooth guess flatten the peaks?", example: "Straight line {line.movement_kept:.2f}, Gaussian process {gp.movement_kept:.2f}. 1 is right"}
+win: It beats the simple rival by more than the gain itself varies from one hidden part to the next.
+# What every bench of this problem plots, one for each question of the browser.
+plots:
+  right: "The gap with its answer, its range and what was read"
+  where: The error by days to the nearest reading
+  range: Calibration curve
+  blind: The movement kept inside the gaps
+links:
+  - {text: "Lexicon: fill the gaps of the Florida Current", url: "https://jejjohnson.github.io/geoknowledge/lexicon.html#fill_florida_current_gaps"}
