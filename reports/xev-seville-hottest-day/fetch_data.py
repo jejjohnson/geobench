@@ -7,13 +7,13 @@ GHCN-Daily has the days of the same station and needs no login.
 """
 
 import io
-import os
 from pathlib import Path
 
 import pandas as pd
 
 from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
+from geobench.tutorials.storage import read_stored
 
 
 HERE = Path(__file__).parent
@@ -21,15 +21,9 @@ CONFIG = read_settings(__file__)
 NOAA = "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/{}.csv"
 
 
-def stored(path):
-    """A file of the project's storage."""
-    account, container, folder, token = (os.environ[f"AZURE_STORAGE_{k}"].strip("/ ") for k in ("ACCOUNT", "CONTAINER", "FOLDER", "SAS_TOKEN"))
-    return download(f"https://{account}.blob.core.windows.net/{container}/{folder}/{path}?{token.lstrip('?')}")
-
-
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
-    months = pd.read_parquet(io.BytesIO(stored(CONFIG["aemet"])), columns=["station_id", "time", "temperature_max", "temperature_max_date"])
+    months = pd.read_parquet(io.BytesIO(read_stored(CONFIG["aemet"])), columns=["station_id", "time", "temperature_max", "temperature_max_date"])
     months = months[months.station_id == CONFIG["station"]].sort_values("time")
     months = pd.DataFrame(dict(month=months.time.dt.strftime("%Y-%m"), highest=months.temperature_max, day=months.temperature_max_date.dt.strftime("%Y-%m-%d")))
     months.to_csv(HERE / "data/aemet.csv", index=False)
