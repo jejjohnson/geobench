@@ -26,7 +26,7 @@ function hand(box, alt) {
     bins.forEach((v, k) => { t += `<rect x="${(f.X(k * w) + 0.5).toFixed(1)}" width="${(f.X(w) - f.X(0) - 1).toFixed(1)}" y="${f.Y(v).toFixed(1)}" height="${(f.Y(0) - f.Y(v)).toFixed(1)}" fill="var(--f4)" opacity="0.5"/>`; });
     return [H, t + inBox("ha", f, W, H, line(path(xs.map(f.X), xs.map((e) => f.Y(Math.min(thick(e, s, x), 0.2)))), "f2", 2.8))];
   });
-  const out = quiet(box); key(box, [["f4", `the ${EXCESS.length} storms`, "band"], ["f2", "your law"]]);
+  const out = quiet(box); key(box, [["f4", `the ${EXCESS.length} storms (${EXCESS.filter((v) => v >= 130).length} are further right)`, "band"], ["f2", "your law"]]);
   const go = () => { sg.put(); sh.put(); p.redraw(); const s = sg.value, x = sh.value, off = BEST[2] - fit(s, x), far = EXCESS.length * passes(150 - U, s, x); if (!Number.isFinite(off)) say(out, "This law has a ceiling at ", [mm(U - s / x)], ", and some storms had more. So it's impossible."); else say(out, off < 0.05 ? "This is the best one. " : `${num(off, 1)} nats behind the best one. `, "It expects ", [num(far, 1)], " storms with more than 150 mm. There were ", [String(PEAKS.filter((v) => v > 150).length)], "."); };
   sg.input.oninput = sh.input.oninput = go; go();
 }

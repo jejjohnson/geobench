@@ -1,11 +1,9 @@
 // ---- what the figures of chapter 5 share: València's storms, mm, and the generalised Pareto law of their excess
 const mm = (v, d = 0) => `${num(v, d)} mm`;
-const inBox = (id, f, W, H, inside) => `<clipPath id="${id}"><rect x="${f.L}" y="${f.T}" width="${W - f.L - f.R}" height="${H - f.T - f.B}"/></clipPath><g clip-path="url(#${id})">${inside}</g>`;
 const both = (b, d = 0) => `${num(b[1], d)} to ${num(b[2], d)}`;
 const passes = (e, s, xi) => (Math.abs(xi) < 1e-6 ? Math.exp(-e / s) : Math.max(1 + (xi * e) / s, 0) ** (-1 / xi));   // the chance that an excess passes e
 const thick = (e, s, xi) => (1 + (xi * e) / s <= 0 ? 0 : passes(e, s, xi) / (s * (1 + (xi * e) / s)));   // its density
-const quantileOf = (sorted, q) => { const at = q * (sorted.length - 1), i = Math.floor(at); return sorted[i] + (at - i) * ((sorted[i + 1] ?? sorted[i]) - sorted[i]); };
-const rangeOf = (values) => { const s = Float64Array.from(values).sort(); return [0.5, 0.05, 0.95].map((q) => quantileOf(s, q)); };   // median, and the two ends of 90 %
+const rangeOf = (values) => { const s = Float64Array.from(values).sort(); return [0.5, 0.05, 0.95].map((q) => quantile(s, q)); };   // median, and the two ends of 90 %
 const logTicks = (all, f = count) => all.map((v) => [Math.log10(v), f(v)]);
 // every day of the record: its value, when it was, and its name
 const DAY = 86400000;

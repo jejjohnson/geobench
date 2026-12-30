@@ -3,6 +3,10 @@ stages:
   fit_gpd:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_gpd.py
     deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
     - path: ../../src/geobench/tutorials/grids.py
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
@@ -17,12 +21,12 @@ stages:
       size: 483952
     - path: fit_gpd.py
       hash: md5
-      md5: 51bd180de743252cf1d984d14e8dfaae
-      size: 7921
+      md5: d342944a9054f6f6517bd459662775f0
+      size: 7896
     - path: peaks.py
       hash: md5
-      md5: 911aa5c78068a689d93829e09d7db40b
-      size: 3286
+      md5: b54cf34fb9551f6250a6086890ada5a9
+      size: 3133
     - path: pyproject.toml
       hash: md5
       md5: 3d8e11efea2f332287f45c34f85a0d4e
@@ -95,6 +99,10 @@ stages:
   draw_gpd:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_gpd.py
     deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -131,6 +139,10 @@ stages:
       hash: md5
       md5: 5d23fe4f703998a45af6e9d07e19b3db
       size: 15234
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
     - path: ../xev-valencia-wettest-day/data/noaa.csv
       hash: md5
       md5: fb19e06a92f862005e8564a44b0b05fb
@@ -141,24 +153,24 @@ stages:
       size: 1874
     - path: figures.py
       hash: md5
-      md5: 66f002a39316d65a1ba59b38cd13a177
-      size: 1654
+      md5: 72186f76384fa69d164f82fe93dd47fe
+      size: 1758
     - path: fits/gpd.json
       hash: md5
       md5: f65d2ab082c96c54f10513e05945a881
       size: 132181
     - path: gpd.js
       hash: md5
-      md5: 76cbecd302c54ebb5e0f1ef454df213a
-      size: 10354
+      md5: 22df50ed61adfcc2ea961dab946b1d68
+      size: 10415
     - path: peaks.js
       hash: md5
-      md5: 8a2b487c255106ae7610df19990cbe6a
-      size: 1936
+      md5: 4247caaf07b4565285ac834912f5cc8f
+      size: 1570
     - path: peaks.py
       hash: md5
-      md5: 911aa5c78068a689d93829e09d7db40b
-      size: 3286
+      md5: b54cf34fb9551f6250a6086890ada5a9
+      size: 3133
     - path: uv.lock
       hash: md5
       md5: 0a89e63b783e8558ca7e0649782adf17
@@ -191,11 +203,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-excess
       hash: md5
-      md5: 2020d753c5db7c36163101dfe5385e23.dir
-      size: 866834
+      md5: 0b0fbafd431f8c5da9305e4cf9d239dd.dir
+      size: 867176
       nfiles: 6
     - path: html/gpd
       hash: md5
-      md5: 2020d753c5db7c36163101dfe5385e23.dir
-      size: 866834
+      md5: 0b0fbafd431f8c5da9305e4cf9d239dd.dir
+      size: 867176
       nfiles: 6

@@ -5,8 +5,6 @@ import json
 import numpy as np
 from peaks import (
     CONFIG as SHARED,
-)
-from peaks import (
     HERE,
     YEARS,
     best,
@@ -17,7 +15,7 @@ from peaks import (
     three,
     weigh,
 )
-from pyrox_xtreme.primitives import gpd_icdf, gpd_survival
+from pyrox_xtreme.primitives import gpd_icdf, gpd_mean, gpd_survival
 from scipy import stats
 
 from geobench.tutorials.settings import read_settings
@@ -73,7 +71,7 @@ def raised(peaks, u, cells, w):
                 many=len(over),
                 mean=float(over.mean()),
                 scale=three(moved, w),
-                said_mean=three(moved[ok] / (1 - shape[ok]), (w * ok)[ok]),
+                said_mean=three(np.asarray(gpd_mean(moved[ok], shape[ok])), w[ok]),
                 said_many=float(there.sum() * len(peaks)),
             )
         )
@@ -154,7 +152,7 @@ if __name__ == "__main__":
     grid = posterior()
     w = weigh(grid, excess)
     cells = grid.cells
-    mean = cells["scale"] / np.where(cells["shape"] < 1, 1 - cells["shape"], np.nan)
+    mean = np.asarray(gpd_mean(cells["scale"], cells["shape"]))
     every = days.values[np.isfinite(days.values) & (days.values > u)] - u
     ww = weigh(grid, every)
     joint = np.cov(np.array([cells["scale"], cells["shape"]]), aweights=w)

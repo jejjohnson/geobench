@@ -10,6 +10,7 @@ from pyrox_xtreme.extraction import decluster_runs, quantile_threshold
 from pyrox_xtreme.primitives import gpd_log_prob
 from scipy.optimize import minimize
 
+from geobench.tutorials.events import peak_days
 from geobench.tutorials.grids import weighted_quantiles
 from geobench.tutorials.peaks import peak_grid
 from geobench.tutorials.settings import read_settings
@@ -43,10 +44,7 @@ def storms(days, u):
     """The wettest day of each storm above a line, mm, by runs, and its place in the record. A missing day counts as a dry one."""
     dry = days.fillna(0.0)
     kept = decluster_runs(dry, u, min_separation=CONFIG["quiet"])
-    last = np.flatnonzero(kept.notnull())  # the library gives the last day of a storm
-    above = np.flatnonzero(dry.values > u)
-    each = np.split(above, np.searchsorted(above, last[:-1], side="right"))
-    place = np.array([c[dry.values[c].argmax()] for c in each])
+    place = peak_days(dry.values, u, np.flatnonzero(kept.notnull()))
     return dry.values[place], place
 
 

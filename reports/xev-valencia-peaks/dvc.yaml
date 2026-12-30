@@ -5,6 +5,7 @@ stages:
   fit_gpd:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_gpd.py
     deps:
+      - ../../src/geobench/tutorials/events.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/peaks.py
       - ../xev-valencia-wettest-day/data/noaa.csv
@@ -22,6 +23,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_gpd.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/events.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/peaks.py
       - ../gp-four-forms/start.css
@@ -30,6 +32,7 @@ stages:
       - ../gp-red-tide/zoo.js
       - ../gp-trend-season-space/sums.js
       - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/laws.js
       - ../xev-valencia-wettest-day/data/noaa.csv
       - draw_gpd.py
       - figures.py

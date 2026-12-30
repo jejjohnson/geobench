@@ -16,7 +16,13 @@ BORROWED = {
     REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose"),
     REPORTS / "gp-red-tide/zoo.js": ("quiet",),
     REPORTS / "gp-trend-season-space/sums.js": ("MONTHS",),
-    REPORTS / "xev-seville-hottest-day/seville.js": ("decades", "upright", "arrows"),
+    REPORTS / "xev-seville-hottest-day/seville.js": (
+        "decades",
+        "upright",
+        "arrows",
+        "quantile",
+    ),
+    REPORTS / "xev-three-tails/laws.js": ("inBox",),
 }
 
 

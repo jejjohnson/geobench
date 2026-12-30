@@ -9,8 +9,7 @@ import numpyro
 import numpyro.distributions as dist
 from fit_gpd import CONFIG, PARENTS
 from numpyro.infer import MCMC, NUTS, init_to_value
-from peaks import CONFIG as SHARED
-from peaks import HERE
+from peaks import CONFIG as SHARED, HERE
 from pyrox_xtreme.distributions import GeneralizedParetoDistribution
 from scipy import stats
 
