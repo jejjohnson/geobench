@@ -162,3 +162,50 @@ stages:
     outs:
       - ../../docs/apps/browser/data/valencia-return-levels
       - html/rate_and_tail
+  fit_poisson_gev:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_poisson_gev.py
+    deps:
+      - ../../src/geobench/tutorials/events.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_poisson_gev.py
+      - peaks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-peaks.yaml:
+          - fit_poisson_gev
+          - peaks
+    outs:
+      - fits/poisson_gev.json
+  draw_poisson_gev:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_poisson_gev.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/events.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/laws.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_poisson_gev.py
+      - figures.py
+      - fits/poisson_gev.json
+      - poisson_gev.js
+      - peaks.js
+      - peaks.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-peaks.yaml:
+          - peaks
+    outs:
+      - ../../docs/apps/browser/data/valencia-poisson-gev
+      - html/poisson_gev

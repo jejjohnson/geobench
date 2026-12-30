@@ -87,3 +87,14 @@ def best(excess, weights=None):
     found = minimize(loss, [0.0, 0.05], method="Nelder-Mead", options=CONFIG["search"])
     score = -float(found.fun) - np.log(mean) * weights.sum()
     return [float(np.exp(found.x[0]) * mean), float(found.x[1]), float(score)]
+
+
+def held(ranges, truth):
+    """How often the ranges of made-up records hold the truth, lie below or above it, and how wide they are."""
+    t = np.asarray(ranges)
+    return dict(
+        holds=float(((t[:, 1] <= truth) & (truth <= t[:, 2])).mean()),
+        low=float((t[:, 2] < truth).mean()),
+        high=float((t[:, 1] > truth).mean()),
+        wide=float(np.median(t[:, 2] - t[:, 1])),
+    )

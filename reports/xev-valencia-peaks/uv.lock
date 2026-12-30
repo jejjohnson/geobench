@@ -393,7 +393,7 @@ wheels = [
 [[package]]
 name = "pyrox-xtreme"
 version = "0.0.6"
-source = { git = "https://github.com/jejjohnson/pyrox?subdirectory=packages%2Fpyrox-xtreme&rev=f697b7b2f3b005ce5c5cee970123680c020d09fd#f697b7b2f3b005ce5c5cee970123680c020d09fd" }
+source = { git = "https://github.com/jejjohnson/pyrox?subdirectory=packages%2Fpyrox-xtreme&rev=d66d13da0f2f1c099ca4583214187866340a442e#d66d13da0f2f1c099ca4583214187866340a442e" }
 dependencies = [
     { name = "einops" },
     { name = "equinox" },
@@ -566,7 +566,7 @@ requires-dist = [
     { name = "numpyro", specifier = "==0.21.0" },
     { name = "pandas", specifier = "==2.3.3" },
     { name = "pyarrow", specifier = "==22.0.0" },
-    { name = "pyrox-xtreme", git = "https://github.com/jejjohnson/pyrox?subdirectory=packages%2Fpyrox-xtreme&rev=f697b7b2f3b005ce5c5cee970123680c020d09fd" },
+    { name = "pyrox-xtreme", git = "https://github.com/jejjohnson/pyrox?subdirectory=packages%2Fpyrox-xtreme&rev=d66d13da0f2f1c099ca4583214187866340a442e" },
     { name = "pyyaml", specifier = "==6.0.3" },
     { name = "scipy", specifier = "==1.17.1" },
     { name = "xarray", specifier = "==2025.12.0" },
