@@ -1,0 +1,26 @@
+# A tutorial report that ranks nothing on held-out data: it asks which kind of tail one record has,
+# and tests on simulated records how long it takes to know. So it has no parts and no results, and
+# its page shows the report's figures.
+id: seville-three-types
+problem: extreme-values
+dataset: seville-hottest-days
+name: Which of the three tails
+report: xev-three-tails
+drawn_by: draw_types
+hidden: Nothing of the record. Three made-up laws say how long a record has to be to know its type.
+seen: "the hottest day of each year from 1951 to 2022, and of each two, three and four years"
+rival: normal-maxima
+verdict: >-
+  The law of the yearly maximum also says what the hottest day of two, three or four years looks
+  like, and in Seville it is right. The record is long enough to say that there is a ceiling; two
+  records out of three of this length are.
+# The report's figures, by the name of their file: its stage `draw_types` writes them for this page.
+figures:
+  record: Winners of winners in Seville
+  parents: "The largest of n values, from four laws"
+  dials: "Location, scale and shape on one axis"
+  stable: "The yearly law, asked about longer blocks"
+  types: The best law of each type
+  signs: How long until a record knows its type?
+next: >-
+  Many stations, each with its later years hidden, and one shape for all of them.

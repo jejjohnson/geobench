@@ -112,14 +112,16 @@ def test_a_page_has_the_plots_of_its_problem(bench):
 )
 def test_a_page_shows_every_figure_of_its_report(bench):
     folder = ROOT / "reports" / bench["report"]
-    drawing = ast.parse((folder / "draw.py").read_text(encoding="utf-8"))
+    # a report of several pages has a script, a stage and a bench for each
+    draw = bench.get("drawn_by", "draw")
+    drawing = ast.parse((folder / f"{draw}.py").read_text(encoding="utf-8"))
     (figures,) = [
         ast.literal_eval(line.value)
         for line in drawing.body
         if isinstance(line, ast.Assign) and line.targets[0].id == "FIGURES"
     ]
     assert bench["figures"] == figures
-    outs = _yaml(folder / "dvc.yaml")["stages"]["draw"]["outs"]
+    outs = _yaml(folder / "dvc.yaml")["stages"][draw]["outs"]
     assert f"../../docs/apps/browser/data/{bench['id']}" in outs
 
 

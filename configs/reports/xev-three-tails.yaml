@@ -1,0 +1,24 @@
+# The settings of reports/xev-three-tails, a section for each script (geobench.tutorials.settings reads them).
+
+laws:
+  last: 2022  # the last year of AEMET's record, as in xev-seville-hottest-day
+  inside: 0.9  # the share of an interval
+  prior: {centre: 40.0, reach: 5.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none: those of xev-seville-hottest-day
+
+fit_types:
+  period: 100  # years
+  sizes: [1, 10, 100, 365, 10000]  # values in a block
+  pareto: 4.0  # the tail index of the Pareto parent: its maxima have a shape of 1/4
+  compared_over: [-4.0, 12.0, 4001]  # where the two laws are compared, in widths
+  grid: {location: [40.0, 46.0, 61], scale: [0.4, 3.4, 61], shape: [-0.9, 0.7, 81]}
+  blocks: [1, 2, 3, 4]  # years
+  paper: [-1.9, 7.0, 90]  # -log(-log F), the axis on which a Gumbel law is a line
+  signs:  # records from three laws: how often does the posterior know the sign of the shape?
+    shapes: {ceiling: -0.22, light: 0.0, heavy: 0.18}  # Seville's heat, a Gumbel, Valencia's rain
+    location: 41.7  # degC
+    scale: 1.7  # degC
+    lengths: [15, 30, 50, 72, 150]  # years
+    records: 200
+    sure: 0.95  # the posterior's share on one side of zero
+    grid: {location: [39.0, 44.4, 37], scale: [0.6, 4.6, 41], shape: [-0.9, 0.8, 52]}
+  seed: 0
