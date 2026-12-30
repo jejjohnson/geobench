@@ -5,7 +5,6 @@
 aₜ and log σₜ are waves of the calendar. The states run through a Kalman filter in pyrox-ssm, and each month's likelihood is replaced by a Gaussian (expectation propagation).
 """
 
-from functools import partial
 from typing import NamedTuple
 
 import jax
@@ -149,19 +148,25 @@ def covariance(s, gaps, which):
     return each(jnp.asarray(flat) / 12)[back.reshape(np.shape(gaps))]
 
 
+def nodes(asked):
+    """Where a Gaussian is summed: [reach in standard deviations, how many points]."""
+    reach, many = asked
+    return jnp.linspace(-reach, reach, int(many))
+
+
 class Belief(NamedTuple):
     mean: jax.Array  # (state,)
     spread: jax.Array  # (state, state)
 
 
-@partial(jax.jit, static_argnames="points")
-def forward(s, y, seen, waves, points=61):
+@jax.jit
+def forward(s, y, seen, waves):
     """Month by month, each one before it's seen: log p(month | those before), the chance of a hotter one, and the states of the month after the last. The Gaussian that is kept has the mean and the variance of the exact product, taken on an even grid."""
     kernel = states(s)
     row = kernel.measurement_row()[0]
     a, q = kernel.discretise(1 / 12)  # all months count as equally long
     place, scale = season(s, waves)
-    grid = jnp.linspace(-6, 6, points)
+    grid = nodes(CONFIG["nodes"])
     shares = jax.nn.log_softmax(-0.5 * grid**2)
 
     def one(now, month):

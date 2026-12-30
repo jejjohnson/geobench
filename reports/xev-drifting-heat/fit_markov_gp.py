@@ -16,11 +16,12 @@ from months import (
     covariance,
     fitted,
     forward,
+    nodes,
     record,
     season,
     unpack,
 )
-from pyrox_xtreme.primitives import gev_icdf, gev_survival
+from pyrox_xtreme.primitives import gev_icdf, gev_log_prob, gev_survival
 from walk import HERE, PERIOD
 
 from geobench.tutorials.settings import read_settings
@@ -70,7 +71,7 @@ def heights(s, noise):
         return w, w
 
     weather = s.fast * jax.lax.scan(go, noise[:, 0], noise[:, 1:].T)[1].T
-    axis = jnp.linspace(36, 56, 401)
+    axis = jnp.arange(*CONFIG["axis"])
     passes = lambda x: gev_survival(x, place + weather, scale, s.bend)
     stays = jax.lax.map(lambda x: jnp.exp(jnp.log1p(-passes(x)).sum(1)).mean(), axis)
     return jnp.interp(jnp.array([jnp.exp(-1.0), 1 - 1 / PERIOD]), stays, axis)
@@ -109,14 +110,42 @@ def ranges(values):
     return np.quantile(np.asarray(values), ENDS, axis=0).T.tolist()
 
 
+def sampled(s, y, times, waves, rng):
+    """The evidence from paths of the states, drawn from the approximation and weighted by the true likelihoods: log p(y) = log Z + log E[∏ p(y | state) / N(reading; state, error²)]."""
+    approx = fitted(s, y, times, waves)
+    value, error = (np.asarray(v) for v in readings(approx))
+    place, scale = season(s, waves)
+    gaps = np.asarray(times)[:, None] - np.asarray(times)
+    prior = np.asarray(covariance(s, gaps, 0) + covariance(s, gaps, 1))
+    total = np.linalg.cholesky(prior + np.diag(error**2))
+    half, white = np.linalg.solve(total, prior), np.linalg.solve(total, value)
+    middle, spread = half.T @ white, prior - half.T @ half
+    root = np.linalg.cholesky(spread + 1e-9 * np.eye(len(y)))
+    states_ = middle + rng.normal(size=(int(CONFIG["paths"]), len(y))) @ root.T
+    each = np.asarray(gev_log_prob(y, place + states_, scale, s.bend))
+    each = np.where(np.isfinite(each), each, -np.inf)
+    logs = (each + 0.5 * ((value - states_) / error) ** 2 + np.log(error)).sum(1)
+    w = np.exp(logs - logs.max())
+    seen = jnp.ones(len(y), bool)
+    return dict(
+        sampled=float(
+            logs.max()
+            + np.log(w.mean())
+            - 0.5 * white @ white
+            - np.log(np.diag(total)).sum()
+        ),
+        doubt=float(w.std() / w.mean() / len(w) ** 0.5),
+        ep=float(approx.log_marginal_approx),
+        filter=float(forward(s, y, seen, waves)[1][0].sum()),
+    )
+
+
 def forecasters(y, y_all, waves, many):
     """Settings from the first years only, then month by month through the later ones: log p(month | those before)."""
     out = {}
     for name, v in searched(y[:many]).items():
         s = unpack(jnp.asarray(v))
-        _, (score, above, m, v) = forward(
-            s, y_all, jnp.ones(len(y_all), bool), waves
-        )
+        _, (score, above, m, v) = forward(s, y_all, jnp.ones(len(y_all), bool), waves)
         out[name] = dict(
             score=np.asarray(score[many:]).tolist(),
             above=np.asarray(above[many:]).tolist(),
@@ -131,13 +160,13 @@ def july(s, y, waves):
     junes = np.arange(*CONFIG["june"])
     seen = jnp.arange(at + 2) <= at
     place, scale = season(s, waves[: at + 2])
-    grid = jnp.linspace(-5, 5, 201)
+    grid = nodes(CONFIG["july_nodes"])
     shares = jax.nn.softmax(-0.5 * grid**2)
 
     def one(june, sees):
         z = y[: at + 2].at[at].set(june)
         _, (_, _, m, v) = forward(s, z, seen & sees, waves[: at + 2])
-        axis = jnp.linspace(28, 52, 481)
+        axis = jnp.arange(*CONFIG["july_axis"])
         spots = place[-1] + m[-1] + jnp.sqrt(v[-1]) * grid
         up = gev_survival(axis[:, None], spots, scale[-1], s.bend) @ shares
         ask = jnp.array([0.5, 0.05, 0.95])
@@ -167,7 +196,13 @@ if __name__ == "__main__":
     y_all = jnp.asarray(whole.to_numpy())
     times, waves = clock(len(y))
     months = np.asarray(times)
-    out = dict(first=FIRST, last=int(CONFIG["last"]), y=whole.tolist(), months=len(y), models={})
+    out = dict(
+        first=FIRST,
+        last=int(CONFIG["last"]),
+        y=whole.tolist(),
+        months=len(y),
+        models={},
+    )
 
     best = searched(y)
     for name, v in best.items():
@@ -198,6 +233,13 @@ if __name__ == "__main__":
     ]
     print(out["ways"])
 
+    near = np.random.default_rng(CONFIG["seed"])
+    out["exact"] = []
+    for far in CONFIG["far"]:
+        at = best["both"] + far * UNITS * near.normal(size=len(UNITS))
+        out["exact"].append(sampled(unpack(jnp.asarray(at)), y, times, waves, near))
+        print("off by", far, out["exact"][-1])
+
     # the page's curves at the best settings
     place, scale = season(s, waves)
     value, error = readings(fit)
@@ -226,7 +268,7 @@ if __name__ == "__main__":
     out["settings"] = {
         k: ranges(some[k]) for k in ("bend", "slow", "length", "fast", "memory")
     }
-    z = rng.normal(size=(20, *mean.shape))
+    z = rng.normal(size=(int(CONFIG["copies"]), *mean.shape))
     slow = mean + np.sqrt(np.maximum(var, 0)) * z
     lifted = {"slow": 0, "location": up[:, :1], "level": up[:, 1:]}
     out["years"] = span.tolist()

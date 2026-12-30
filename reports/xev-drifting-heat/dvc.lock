@@ -493,12 +493,12 @@ stages:
       size: 3134
     - path: fit_markov_gp.py
       hash: md5
-      md5: 40e647b1a885c05bdc84a3e5d612a261
-      size: 9391
+      md5: ad820092ef426aff04efd2d54211540a
+      size: 11239
     - path: months.py
       hash: md5
-      md5: cd4ff872be6f864a3ba7c68279759f7a
-      size: 7277
+      md5: 1c738172107743589880d112b278af39
+      size: 7377
     - path: pyproject.toml
       hash: md5
       md5: 76341d9d462e2b6020efd01b8620f941
@@ -525,6 +525,16 @@ stages:
           - 4000
           - 8000
           - 14000
+          copies: 20
+          far:
+          - 0.0
+          - 0.3
+          - 0.6
+          paths: 20000
+          axis:
+          - 36.0
+          - 56.05
+          - 0.05
           chains: 2000
           ahead: 2072
           first_end: 1980
@@ -536,6 +546,13 @@ stages:
           - 33.0
           - 45.0
           - 0.5
+          july_axis:
+          - 28.0
+          - 52.05
+          - 0.05
+          july_nodes:
+          - 5.0
+          - 201
           seed: 1
         months:
           until: 2022
@@ -555,6 +572,9 @@ stages:
           - 1.0
           - 2.0
           - 1.0
+          nodes:
+          - 6.0
+          - 61
           passes: 80
         walk:
           places:
@@ -594,8 +614,8 @@ stages:
     outs:
     - path: fits/markov_gp.json
       hash: md5
-      md5: 454f3c929442b6141a976b85aa5f6c31
-      size: 263871
+      md5: 75c596624a7992ec3ad27d56c4a7403a
+      size: 264258
   draw_markov_gp:
     cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
       --locked python draw_markov_gp.py
@@ -678,8 +698,8 @@ stages:
       size: 2109
     - path: fits/markov_gp.json
       hash: md5
-      md5: 454f3c929442b6141a976b85aa5f6c31
-      size: 263871
+      md5: 75c596624a7992ec3ad27d56c4a7403a
+      size: 264258
     - path: fits/random_walk.json
       hash: md5
       md5: 064aa762104277c45b0f74b432cd3b44

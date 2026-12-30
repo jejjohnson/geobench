@@ -5,7 +5,7 @@ The fits and figures of chapter 10 of the extremes series in pyrox (`docs/xtreme
 | Page | Scripts | Bench in the browser |
 |---|---|---|
 | 10.1 A random walk in the GEV location (`xev_random_walk.md`) | `fit_random_walk.py`, `draw_random_walk.py`, `random_walk.js`, `check_random_walk.py` | `seville-random-walk` |
-| 10.2 A Markov GP with a GEV likelihood (`xev_markov_gp.md`) | `fit_markov_gp.py`, `draw_markov_gp.py`, `markov_gp.js`, `check_markov_gp.py` | `seville-markov-gp` |
+| 10.2 A Markov GP with a GEV likelihood (`xev_markov_gp.md`) | `fit_markov_gp.py`, `draw_markov_gp.py`, `markov_gp.js` | `seville-markov-gp` |
 
 ## What it says
 
