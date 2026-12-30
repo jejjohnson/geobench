@@ -36,6 +36,27 @@ What came out:
 - **All of them miss the third and fourth day after rain:** 6.1 % of those days were wet, and the models say 3.6 to 4.3 %.
 - **Fits of 40 made records find the numbers that made them.**
 
+## 17.4 A latent ODE intensity (`docs/xtreme/xev_latent_ode.md`)
+
+Each year has a hidden start of two numbers, and one network moves it through the year. The log-rate is a season plus a weighted sum of the state. An even grid adds up the starts: a coarse one for the fit, and a fine one for every score. The made years have a wet season that comes early or late.
+
+What came out, in nats over a constant rate on 35 hidden years:
+
+| Rate | València | made, 12 events a year | 25 | 50 |
+|---|--:|--:|--:|--:|
+| season | 42 | 179 | 423 | 872 |
+| season, and one number a year | 39 | 193 | 470 | 960 |
+| latent ODE | 40 | 239 | 604 | 1,271 |
+| how the years are made | | 254 | 648 | 1,297 |
+| the truth | | 313 | 723 | 1,393 |
+
+"How the years are made" knows the recipe but not how late and how wet each year is, so it is the best a model can hope for. The truth knows that too.
+
+- **On València the equation finds nothing** that a season doesn't.
+- **On made years it finds 79, 80 and 94 %** of what can be found beyond a season.
+- **Rare starts are wild:** before the first event it expects 67 events in a year, and 54 would be right.
+- **An encoder in place of the grid** loses 2.5 nats a year (0.8 in the median year, 42 in the worst), and a Gaussian with the grid's mean and spread 0.6 (0.1, 10).
+
 | File | What it is |
 |---|---|
 | `hidden.py` | The model: the sum over the hidden rate, the posterior of its numbers, draws of the hidden rate, made records |
@@ -51,6 +72,10 @@ What came out:
 | `fit_regimes.py` → `fits/regimes.json` | The posterior, the scores, the days since the last rain, the fits of made records |
 | `draw_regimes.py`, `regimes.js` → `html/regimes/` | The figures of 17.3 |
 | `check_regimes.py` | The filter and the look back against made switches and against every path |
+| `starts.py` | The model of 17.4: the equation, the grid over the starts, the made years, the encoder |
+| `fit_starts.py` → `fits/starts.json` | The scores, the paths of some starts, the forecasts from the first days of a year |
+| `draw_starts.py`, `latent_ode.js` → `html/latent_ode/` | The figures of 17.4 |
+| `check_starts.py` | The grid against drawn starts, the solver against a finer one, the made years, the bound |
 | `check_cox.py` | The sum against a finer grid and against a million made paths, and the posterior against a Metropolis chain |
 
 ```bash
