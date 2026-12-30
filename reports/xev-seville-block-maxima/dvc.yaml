@@ -5,6 +5,7 @@ stages:
   fit:
     cmd: env PYTHONPATH=../../src uv run --locked python fit.py
     deps:
+      - ../../src/geobench/tutorials/gev.py
       - ../../src/geobench/tutorials/grids.py
       - ../xev-seville-hottest-day/data/noaa.csv
       - fit.py
@@ -21,6 +22,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
       - ../../src/geobench/tutorials/climate.py
+      - ../../src/geobench/tutorials/gev.py
       - ../../src/geobench/tutorials/grids.py
       - ../xev-seville-hottest-day/data/noaa.csv
       - judge.py
@@ -39,6 +41,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
       - ../../src/geobench/tutorials/grids.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
