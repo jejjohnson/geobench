@@ -1,0 +1,24 @@
+# A tutorial report that lets a small network drive the location of one record. Its test on later years is one place long,
+# so it has no parts and no results, and its page shows the report's figures.
+id: madrid-neural-ode
+problem: extreme-values
+dataset: iberia-hottest-days
+name: A neural ODE under Madrid's hottest days
+report: xev-forced-heat
+drawn_by: draw_neural_ode
+hidden: The 25 years after 1980, after 1990 and after 2000, from fits that end there. Made-up records that stand still, climb, bend or swing say how far off the 100-year level is.
+seen: "the hottest day of each year from 1950 to 2025, in the cell of Madrid"
+rival: normal-maxima
+verdict: >-
+  The network learns a line: 0.53 °C in ten years, with an evidence of −130.6 nats against −130.1 for a line. On later
+  years the line is ahead by 0.3 to 1.0 nats. Trained without a prior until 2000, four networks of four call a later year
+  impossible after 3,000 steps. The network pays off where the warming begins half-way, and fails where a swing of 50 years sits on the trend.
+# The report's figures, by the name of their file: its stage `draw_neural_ode` writes them for this page.
+figures:
+  record: Madrid's hottest days, and a location that a network drives
+  field: The network says how fast, the curve follows
+  kinds: What the network may look at
+  trained: Trained without a prior
+  future: The years after the record
+next: >-
+  A slope with physics in it: the measured forcing, and a box of water that takes its time.

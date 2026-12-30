@@ -1,0 +1,45 @@
+# The settings of reports/xev-forced-heat, a section for each script (geobench.tutorials.settings reads them).
+
+weigh:
+  prior: {spread: 5.0, shape: 0.2}  # degC, none: of the scale and the shape, those of tutorial 7.1
+  temper: 0.6  # the first pick follows a normal law with this share of the evidence
+  lift: 0.5  # the mean of a year lies above the location, in units of the scatter
+  propose: {share: 0.95, scale: 0.25, shape: [-0.18, 0.14]}  # where the scale (a share of the scatter, and the spread of its logarithm) and the shape are drawn from
+  draws: 40000
+
+node:
+  years: [1950, 2025]
+  until: 2075
+  level: 37.5  # degC: where the state is zero
+  unit: 2.0  # degC: a state of one
+  hidden: 8  # units of the network
+  push: 1.0  # of the slope: units in half of the record
+  start: 4.0  # degC: the prior of the location in the first year
+
+rivals:
+  place: madrid
+  reach: 4.0  # degC: the prior of the location in the middle of the record
+  slope: 0.5  # degC per decade: the prior of a line, that of tutorial 8.1
+  process: {length: [25.0, 0.7], size: 1.0, lengths: 512}  # years and the spread of the logarithm, degC: the Gaussian process of tutorial 8.3; how many lengthscales are drawn
+
+fit_neural_ode:
+  period: 100  # years
+  compared: [[1950, 1985], [1990, 2025]]  # years: is the second slope the steeper one?
+  splits: [1980, 1990, 2000]  # the last year of a fit that is asked about the next ones
+  next: 25  # years
+  log_curves: 20  # 2 to this: curves from the prior
+  kept: 12  # networks of the posterior, for the figures
+  dials: {push: [0.3, 3.0], hidden: [2, 32]}
+  trained: {rate: 0.005, steps: [100, 300, 1000, 3000, 10000], starts: 4, split: 2000, law: [1.5, -0.05]}  # the last two: the scale (degC) and the shape that the training starts from
+  made:  # records with a known location
+    law: [36.5, 1.2, -0.25]  # degC, degC, none
+    rise: 3.75  # degC from the first year to the last
+    bend: 35  # years before the rise begins
+    wave: 1.5  # degC
+    turn: 50  # years
+    after: 25  # years after the last one
+    records: 100
+    push: 3.0  # of the network that is asked about the wave once more
+    log_curves: {both: 19, line: 17, still: 16}  # 2 to this, for each prior
+    draws: 10000
+  seed: 0
