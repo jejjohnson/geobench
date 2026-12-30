@@ -63,8 +63,8 @@ stages:
       size: 9956
     - path: fit.py
       hash: md5
-      md5: 200509edffc844619b657b2bd3bef8a2
-      size: 5718
+      md5: fe07d15a88273f9c3b1a5182407fa9a0
+      size: 6024
     - path: pyproject.toml
       hash: md5
       md5: 8bedd53bbdec8ab0a75842960372a0aa
@@ -107,7 +107,7 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: 9222be5bb55a87e4f94a18ba9ad48e5c
+      md5: 6d26b160d8b6bb149c76dfe309a88530
       size: 23308
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
@@ -154,7 +154,7 @@ stages:
       size: 2909
     - path: fits/fit.json
       hash: md5
-      md5: 9222be5bb55a87e4f94a18ba9ad48e5c
+      md5: 6d26b160d8b6bb149c76dfe309a88530
       size: 23308
     - path: hurricanes.js
       hash: md5

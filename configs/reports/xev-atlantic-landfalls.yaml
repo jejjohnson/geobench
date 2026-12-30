@@ -37,6 +37,15 @@ judge:
   dispersions: [1.0, 1.25, 1.5, 2.0, 3.0]  # variance over mean of the counts
   seed: 1
 
+check:
+  warmup: 500
+  draws: 5000  # of each chain
+  chains: 4
+  near: 0.01  # hurricanes a season: how far NUTS may be from the closed form
+  records: 20000  # drawn with the package's own sampler
+  most: 200  # events that fit in one of them
+  seed: 0
+
 draw:
   shown: 1985  # the season that the first figure starts on
   seed: 4  # of the records that the last figure draws

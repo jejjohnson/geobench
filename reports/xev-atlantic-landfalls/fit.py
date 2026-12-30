@@ -36,6 +36,11 @@ def long_waits(rate, dates, years, rng):
     return longest
 
 
+def distance(gap, rate):
+    """The largest distance between the share of the gaps and the exponential law with a rate."""
+    return float(stats.kstest(gap * rate, "expon").statistic)
+
+
 def of(kind, rng):
     """One kind of landfall: all hurricanes, or the major ones."""
     table = landfalls(kind)
@@ -70,20 +75,22 @@ def of(kind, rng):
             mean=float(g.mean()),
             median=float(np.median(g)),
             under=float((g < 1 / 12).mean()),
-            ks=float(stats.kstest(g * rate, "expon").statistic),
+            ks=distance(g, rate),
         )
         for k, g in wait.items()
     }
     # what a record with a constant rate does with the same two clocks
-    clock = {"calendar": [], "season": []}
+    clock, rates = {"calendar": [], "season": []}, []
     for _ in range(CONFIG["simulated"] // 10):
         m = rng.poisson(rate, years)
+        rates.append(m.sum() / years)
         start, u = np.repeat(np.arange(years), m), rng.random(m.sum())
         clock["season"].append(np.diff(np.sort(start + u)))
         dates = np.quantile(every, u) / YEAR
         clock["calendar"].append(np.diff(np.sort(start + dates)))
     for k, found in clock.items():
-        ks = np.array([stats.kstest(g * rate, "expon").statistic for g in found])
+        # each record has a rate of its own, as the real one has
+        ks = np.array([distance(g, r) for g, r in zip(found, rates, strict=True)])
         out["gaps"][k]["ks_usual"] = np.quantile(ks, ENDS).tolist()
         out["gaps"][k]["ks_p"] = float((ks >= out["gaps"][k]["ks"]).mean())
     out["exponential_median"] = float(np.log(2) / rate)
@@ -135,7 +142,10 @@ def of_basin(rng):
         dispersion=d,
         dispersion_p=float((drawn >= d).mean()),
         halves=[three(posterior(int(p.sum()), len(p))) for p in (n[:half], n[half:])],
-        many=[int((n >= many).sum()), float(len(n) * stats.poisson.sf(many - 1, n.mean()))],
+        many=[
+            int((n >= many).sum()),
+            float(len(n) * stats.poisson.sf(many - 1, n.mean())),
+        ],
         seasons_with=[int((n == k).sum()) for k in bars],
         expected=[float(len(n) * stats.poisson.pmf(k, n.mean())) for k in bars],
     )
