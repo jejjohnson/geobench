@@ -75,6 +75,9 @@ fit_waiting:
   every: 20  # steps: the record is asked every fifth day of the year
   copies: 400  # made records
   split: 1982  # the first year that the score is made on
+  parts: {summer: [6, 7, 8, 9], winter: [10, 11]}  # months, from 0: July to October, and November and December
+  redrawn: 4000  # records of the later years drawn again, for the range of a gain
+  long_from: 09-01  # the date from which waits of more than a year are counted
   years_ahead: 6  # of the law of a wait, for its score
   heavier: [30, 50, 75, 100]  # mm in a day
   seed: 0
@@ -91,6 +94,7 @@ fit_skill:
   windows: [1, 3, 7, 14, 30, 60]  # days: warnings that are this long
   ratios: [0.01, 0.8, 60]  # cost over loss: from, to, points
   curve: 60  # thresholds
+  high: 0.3333  # cost over loss: how often the chances get above it
   copies: 2000  # records made of years drawn again
   seed: 0
 

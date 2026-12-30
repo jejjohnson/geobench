@@ -44,6 +44,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -75,6 +76,7 @@ stages:
   fit_coming:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_coming.py
     deps:
+      - ../../src/geobench/tutorials/grids.py
       - coming.py
       - data/hurricanes.csv
       - fit_coming.py

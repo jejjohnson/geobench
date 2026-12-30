@@ -7,7 +7,17 @@ from diagnostix.skill import contingency_table, probability_of_detection
 from rain import CONFIG as RAIN
 from scipy.sparse import csr_array
 from scipy.sparse.csgraph import maximum_bipartite_matching
-from skill import HERE, by_start, chances, matched, record, spells, starts, value
+from skill import (
+    HERE,
+    by_start,
+    chances,
+    matched,
+    measured,
+    record,
+    spells,
+    starts,
+    value,
+)
 
 
 # matched one to one, as many pairs as there can be
@@ -25,7 +35,20 @@ for _ in range(300):
 wet = np.array([0, 1, 1, 0, 0, 1, 0, 1], bool)
 warned = np.array([0, 0, 1, 1, 0, 1, 0, 0], bool)
 assert starts(wet).tolist() == [False, True, False, False, False, True, False, True]
-table = by_start(warned, wet)
+table = by_start(warned, wet, np.ones(8, bool))
+# a day without a measurement: a warning that covers it stays one, and one that only covers it goes
+there = np.array([0, 1, 1, 1, 0, 1, 1, 1], bool)
+warned = np.array([1, 0, 0, 1, 1, 1, 0, 0], bool)
+assert measured(warned, there).tolist() == [
+    False,
+    False,
+    False,
+    True,
+    True,
+    True,
+    False,
+    False,
+]
 counts = [
     int(v)
     for v in (table.hits, table.false_alarms, table.misses, table.correct_negatives)

@@ -22,6 +22,7 @@ from coming import (
 )
 from scipy import stats
 
+from geobench.tutorials.grids import weighted_quantiles
 from geobench.tutorials.settings import read_settings
 
 
@@ -221,15 +222,14 @@ if __name__ == "__main__":
     asked = soon(table)
     waits, came = wait(table)
     belief = believed(counts)
-    alike = belief.alike
-    order = np.argsort(alike)
-    ends = np.searchsorted(np.cumsum(belief.weight[order]), [0.5, 0.05, 0.95])
     out = dict(
         hurricanes=len(table),
         counts=counts.tolist(),
         spread=float(counts.var(ddof=1) / counts.mean()),
         # how much the seasons differ: one standard deviation of the activity
-        differ=(alike[order][ends] ** -0.5).tolist(),
+        differ=weighted_quantiles(
+            belief.alike**-0.5, belief.weight, [0.5, 0.05, 0.95]
+        ).tolist(),
         score=score,
         rows=rows,
         correlation={

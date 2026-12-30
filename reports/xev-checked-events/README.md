@@ -7,7 +7,7 @@ The fits and figures of chapter 18 of the extremes series in pyrox: 18.1 "Time r
 **18.1, the quakes of Central Italy** (`../xev-central-italy`, 1,038 in a year). Four rates get a clock each, and four checks look at it: the gaps, the order, the neighbours, and the sizes. The limits come from 200 made years for each model, each with its own fit.
 
 - No model passes them all. The best one, a power law with magnitudes, has a gap test with p = 0.18 by the textbook and 1.5 % once the fit is counted. Its count is up to 89 quakes behind the clock, where 38 would be usual.
-- The count shows that the shock of Norcia brought more quakes than its magnitude of 6.1 in the catalogue explains. With the 6.5 of Chiaraluce and others (2017) the same model passes, with the gaps just at the limit. It's 45 nats better on the year, and expects 797 of the 836 hidden quakes instead of 626.
+- The count shows that the shock of Norcia brought more quakes than its magnitude of 6.1 in the catalogue explains. With the 6.5 of Chiaraluce and others (2017) the same model passes, with the gaps just at the limit. It's 45 nats better on the year, and expects 797 of the 836 hidden quakes instead of 626. On these hidden months it still fails, with D = 0.073 where the limit is 0.047.
 - On made records of 300 events, a season that was left out is found by the order in every record and by the gaps in a third of them. Children by size are found by the check on the sizes in 71 %, and by the others in about 10 %.
 - The textbook's limit for the gaps gives an alarm in at most 1 % of the records without a mistake, not in 5 %.
 
@@ -20,13 +20,13 @@ The fits and figures of chapter 18 of the extremes series in pyrox: 18.1 "Time r
 **18.3, the storms of València** (226 with 30 mm or more, the rate of `../xev-valencia-rain-season`).
 
 - The mean wait goes from 96 days on 8 September to 175 at the end of January. The rate peaks a month later, on 6 October.
-- Averaged over the dates it's 147 days, and just after a storm 142 on average: a date falls into a long gap more often.
+- Averaged over the dates it's 147 days, and just after a storm 142 on average: the season makes the gaps uneven. In the record it's 133, since the real gaps are more even than the rate says.
 - For storms of 100 mm the season moves a wait of about 1,285 days by 45 days to either side.
 
-**18.4, the wet days of València** (`../xev-valencia-rain-drivers`, 440 from 1990 to 2024 in 345 spells, 20 warned days a year).
+**18.4, the wet days of València** (`../xev-valencia-rain-drivers`, 440 from 1990 to 2024 in 346 spells, 20 warned days a year).
 
-- A forecaster that only knows the rain before hits 26 % of the wet days. By spells, with one day of tolerance, it hits 94 % and every warning is right. Of the first days of spells it hits 5 %.
-- With thresholds that were chosen for the first days, the rain before hits 11 %, the season 10 %, yesterday's lows 15 %, and the lows of the day itself 27 %.
+- A forecaster that knows the date and the rain before hits 25 % of the wet days. By spells, with one day of tolerance, it hits 94 % and every warning is right. Of the first days of spells it hits 5 %.
+- With thresholds that were chosen for the first days, the rain before hits 11 %, the season 10 %, yesterday's lows 15 %, and the lows of the day itself 28 %.
 
 ## Files
 

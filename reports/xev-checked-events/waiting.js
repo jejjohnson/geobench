@@ -18,7 +18,7 @@ function wait(box, alt) {
   hover(p.svg, (x) => { spot = nearest(clamp(((x - f.X(0)) / (f.X(YEAR) - f.X(0))) * YEAR, 0, YEAR)); go(); }, () => { spot = null; go(); }); go();
 }
 
-// ---- the whole law of the wait, in steps of ten days
+// ---- the whole law of the wait, in steps of 15 days
 function law(box, alt) {
   const tools = make("div", box, "tools"), day = slider(tools, "Today is", 0, 364, 1, 243, dayWords), step = 15, LONG = 540;
   const p = plot(box, alt, (W) => {

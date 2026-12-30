@@ -81,17 +81,36 @@ def crps(rate, start, real):
     return np.array([((came - (ahead >= w)) ** 2).sum() * step for w in real])
 
 
-def scored(times):
+def gained(better, rng):
+    """The mean gain over the asked months and years, days, and its range when the years are drawn again."""
+    years = better.mean(0)
+    picks = rng.integers(len(years), size=(CONFIG["redrawn"], len(years)))
+    return [
+        float(years.mean()),
+        *np.quantile(years[picks].mean(1), [0.05, 0.95]).tolist(),
+    ]
+
+
+def scored(times, rng):
     """Fitted to the first years, and asked at the first of each month of the later ones: how far the law of the wait is from the wait that came."""
     split = CONFIG["split"] - FIRST
     early, late = times[times < split], times[times >= split] - split
     flat = np.full(len(EDGES) - 1, len(early) / split)
     rates = dict(season=rate_of(refitted(early, split)), constant=flat)
-    out = {k: [] for k in rates}
+    out, each = {k: [] for k in rates}, {k: [] for k in rates}
     for start in FIRSTS:
         real = real_waits(late, start, YEARS - split)
         for k, rate in rates.items():
-            out[k].append(float(crps(rate, start, real).mean()))
+            each[k].append(crps(rate, start, real))
+            out[k].append(float(each[k][-1].mean()))
+    # a row for each month, a column for each year
+    fewest = min(len(v) for v in each["season"])
+    better = np.array(
+        [
+            c[:fewest] - s[:fewest]
+            for s, c in zip(each["season"], each["constant"], strict=True)
+        ]
+    )
     asked = [real_waits(late, s, YEARS - split) * DAYS for s in FIRSTS]
     said = {
         k: (mean_wait(r)[place_of(FIRSTS)] * DAYS).tolist() for k, r in rates.items()
@@ -99,6 +118,11 @@ def scored(times):
     return dict(
         asked=int(sum(len(a) for a in asked)),
         crps=out,
+        # how much less with the season, all months, and with whole years drawn again
+        gain={
+            name: gained(better[list(months)], rng)
+            for name, months in dict(all=range(12), **CONFIG["parts"]).items()
+        },
         mean={k: float(np.mean(v)) for k, v in out.items()},
         said=said,
         came=[float(a.mean()) for a in asked],
@@ -142,6 +166,8 @@ if __name__ == "__main__":
     made_gaps = [np.diff(r) * DAYS for r in records]
     regular = lambda g: float(g.std() / g.mean())
     months = place_of(FIRSTS)
+    autumn = phase_of(CONFIG["long_from"])
+    long = lambda t: int((real_waits(t, autumn, YEARS) > 1).sum())
     empty = lambda t: int(YEARS - len(np.unique(t[(t % 1 >= phase_of("09-01"))] // 1)))
     out = dict(
         storms=len(table),
@@ -178,6 +204,19 @@ if __name__ == "__main__":
             chance=float((size >= np.abs(ours / off.std(0)).max()).mean()),
             day=float(EDGES[::every][np.abs(ours / off.std(0)).argmax()] * DAYS),
         ),
+        # the mean over all dates, and how often made records are as low
+        lower=dict(
+            ours=float(ours.mean()),
+            below=int((ours < 0).sum()),
+            chance=float((off.mean(1) <= ours.mean()).mean()),
+        ),
+        # waits of more than a year from one date
+        long=dict(
+            said=float(np.exp(-rate.mean())),
+            real=long(times),
+            made=range_of([long(r) for r in records]),
+            chance=float(np.mean([long(r) <= long(times) for r in records])),
+        ),
         gaps=dict(
             mean=float(gaps.mean()),
             spread=regular(gaps),
@@ -187,7 +226,7 @@ if __name__ == "__main__":
         ),
         # autumns, from 1 September on, without a storm
         empty=dict(real=empty(times), made=range_of([empty(r) for r in records])),
-        scored=scored(times),
+        scored=scored(times, rng),
         rarer=rarer(rate, table),
         beta=beta.tolist(),
     )

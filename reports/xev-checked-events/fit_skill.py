@@ -21,6 +21,7 @@ from skill import (
     by_start,
     chances,
     matched,
+    measured,
     record,
     shifted,
     spells,
@@ -52,10 +53,12 @@ def told(table):
     )
 
 
-def by_spell(warned, wet, late):
-    """The warnings and spells that match, and how many spells the same warnings hit in other years."""
-    warnings, came, pairs = matched(warned, wet, late)
-    chance = [matched(w, wet, late)[2] for w in shifted(warned, OTHERS)]
+def by_spell(warned, wet, there, late):
+    """The warnings and spells that match, and how many spells the same warnings hit in other years. A day without a measurement ends a spell but not a warning."""
+    warnings, came, pairs = matched(measured(warned, there), wet, late)
+    chance = [
+        matched(measured(w, there), wet, late)[2] for w in shifted(warned, OTHERS)
+    ]
     return dict(
         warnings=warnings,
         spells=came,
@@ -66,7 +69,12 @@ def by_spell(warned, wet, late):
     )
 
 
-def curve(chance, wet):
+def by_day(warned, wet, there):
+    """The table of the days with a measurement."""
+    return contingency_table(warned, wet, valid=there)
+
+
+def curve(chance, wet, there):
     """Hits, false alarms and the critical success index for a row of thresholds, day by day and by first days."""
     cuts = np.quantile(chance, np.linspace(0, 1, CONFIG["curve"] + 1)[:-1])
     # more of them where the chances are high
@@ -78,7 +86,7 @@ def curve(chance, wet):
     rows = []
     for cut in cuts:
         warned = chance > cut
-        day, first = contingency_table(warned, wet), by_start(warned, wet)
+        day, first = by_day(warned, wet, there), by_start(warned, wet, there)
         rows.append(
             [
                 float(cut),
@@ -97,14 +105,17 @@ def curve(chance, wet):
     return rows
 
 
-def again(warned, wet, years, rng, table=contingency_table):
+def again(warned, wet, there, years, rng, table=by_day):
     """The scores of records that are made of whole years drawn again: an array for each forecaster, a row for each record. All forecasters get the same years."""
     names = np.unique(years)
     picks = rng.integers(len(names), size=(CONFIG["copies"], len(names)))
     out = {}
     for name, w in warned.items():
         tables = np.array(
-            [_cells(table(w[years == y], wet[years == y])) for y in names]
+            [
+                _cells(table(w[years == y], wet[years == y], there[years == y]))
+                for y in names
+            ]
         )
         hits, false, misses = np.moveaxis(tables[picks].sum(1), -1, 0)
         out[name] = np.stack(
@@ -145,10 +156,10 @@ if __name__ == "__main__":
     rain, days = record()
     learn = np.asarray(days.year < RULES["learn_until"])
     chance, gain = chances(rain, days, learn)
-    # days without a measurement can't be scored
-    there = np.isfinite(rain)
-    early, late = there & learn, there & ~learn
-    wet = rain[late] >= RAIN["wet"]
+    # the later years stay on the calendar, but days without a measurement can't be scored
+    early, late = np.isfinite(rain) & learn, ~learn
+    there = np.isfinite(rain[late])
+    wet = np.nan_to_num(rain[late]) >= RAIN["wet"]
     years = days.year.to_numpy()[late]
     count = len(np.unique(days.year[learn]))
     warned = {
@@ -164,11 +175,14 @@ if __name__ == "__main__":
         for k, p in chance.items()
     }
     rng = np.random.default_rng(CONFIG["seed"])
-    drawn = again(usual, wet, years, rng)
+    drawn = again(usual, wet, there, years, rng)
+    drawn_ready = again(ready, wet, there, years, rng, by_start)
+    # chances high enough for a user whose cost is this share of the loss
+    high = {k: (p[late] > CONFIG["high"])[there] for k, p in chance.items()}
     first, last = spells(wet)
     length = last - first + 1
     out = dict(
-        days=int(late.sum()),
+        days=int(there.sum()),
         wet=int(wet.sum()),
         spells=len(first),
         lengths=np.bincount(length).tolist(),
@@ -179,47 +193,55 @@ if __name__ == "__main__":
             }
             for n in CONFIG["warned"]
         },
-        never=float((~wet).mean()),
+        never=float((~wet[there]).mean()),
         day={
-            str(n): {k: told(contingency_table(w, wet)) for k, w in v.items()}
+            str(n): {k: told(by_day(w, wet, there)) for k, w in v.items()}
             for n, v in warned.items()
         },
         start={
-            str(n): {k: told(by_start(w, wet)) for k, w in v.items()}
+            str(n): {k: told(by_start(w, wet, there)) for k, w in v.items()}
             for n, v in warned.items()
         },
-        ready={k: told(by_start(w, wet)) for k, w in ready.items()},
-        ready_error={
-            k: range_of(v) for k, v in again(ready, wet, years, rng, by_start).items()
+        ready={k: told(by_start(w, wet, there)) for k, w in ready.items()},
+        ready_error={k: range_of(v) for k, v in drawn_ready.items()},
+        # the hit rate over that of the rain before
+        ready_better={
+            k: range_of(v[:, 0] - drawn_ready["rain"][:, 0])
+            for k, v in drawn_ready.items()
         },
         spell={
-            str(d): {k: by_spell(w, wet, d) for k, w in usual.items()}
+            str(d): {k: by_spell(w, wet, there, d) for k, w in usual.items()}
             for d in CONFIG["late"]
         },
         error={k: range_of(v) for k, v in drawn.items()},
         # the critical success index over that of the rain before
         better={k: range_of(v[:, 2] - drawn["rain"][:, 2]) for k, v in drawn.items()},
-        curve={k: curve(p[late], wet) for k, p in chance.items()},
+        curve={k: curve(p[late], wet, there) for k, p in chance.items()},
         ratios=np.geomspace(*CONFIG["ratios"]).tolist(),
-        worth={k: worth(p[late], wet)[1] for k, p in chance.items()},
-        fixed={k: fixed_worth(w, wet) for k, w in usual.items()},
+        worth={k: worth(p[late][there], wet[there])[1] for k, p in chance.items()},
+        fixed={k: fixed_worth(w[there], wet[there]) for k, w in usual.items()},
+        high={
+            k: dict(days=int(h.sum()), wet=int((h & wet[there]).sum()))
+            for k, h in high.items()
+        },
+        highest={k: float(p[late][there].max()) for k, p in chance.items()},
         heavier={},
         windows={},
     )
     for heavy in CONFIG["heavier"]:
-        came = rain[late] >= heavy
+        came = np.nan_to_num(rain[late]) >= heavy
         out["heavier"][str(heavy)] = dict(
             days=int(came.sum()),
-            **{k: told(contingency_table(w, came)) for k, w in usual.items()},
+            **{k: told(by_day(w, came, there)) for k, w in usual.items()},
         )
     # warnings without any skill: every so many days, one that is so long
     for long in CONFIG["windows"]:
         gap = round(long * 365.25 / CONFIG["usual"])
         blind = np.arange(len(wet)) % gap < long
         out["windows"][str(long)] = dict(
-            share=float(blind.mean()),
-            spell=by_spell(blind, wet, 0),
-            day=told(contingency_table(blind, wet)),
+            share=float(blind[there].mean()),
+            spell=by_spell(blind, wet, there, 0),
+            day=told(by_day(blind, wet, there)),
         )
     (HERE / "fits/skill.json").write_text(json.dumps(out, indent=1))
     show = lambda d: {
@@ -235,6 +257,7 @@ if __name__ == "__main__":
         for n, v in out[part].items():
             for k, d in v.items():
                 print(part, n, k, show(d) if isinstance(d, dict) else d)
+    print("high", out["high"], out["highest"], "ready better", out["ready_better"])
     print("ready", {k: show(v) for k, v in out["ready"].items()}, out["ready_error"])
     print("error", out["error"], "better", out["better"])
     for k, rows in out["curve"].items():

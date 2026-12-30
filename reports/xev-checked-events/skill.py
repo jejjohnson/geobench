@@ -94,10 +94,10 @@ def starts(wet):
     return wet & ~np.concatenate([[False], wet[:-1]])
 
 
-def by_start(warned, wet):
-    """The strict way: a spell is hit if its first day was warned, and a warned day outside every spell is a false alarm. The days after the first one of a spell don't count, since anybody can see that it rains."""
+def by_start(warned, wet, there):
+    """The strict way: a spell is hit if its first day was warned, and a warned day outside every spell is a false alarm. The days after the first one of a spell don't count, since anybody can see that it rains, and neither do the days without a measurement."""
     first = starts(wet)
-    return contingency_table(warned, first, valid=~wet | first)
+    return contingency_table(warned, first, valid=(~wet | first) & there)
 
 
 def threshold(chance, days):
@@ -105,8 +105,16 @@ def threshold(chance, days):
     return np.sort(chance)[-days - 1]
 
 
+def measured(warned, there):
+    """The warnings without those that nobody can judge, since all of their days are without a measurement."""
+    out = np.array(warned)
+    for a, b in zip(*spells(warned), strict=True):
+        out[a : b + 1] &= there[a : b + 1].any()
+    return out
+
+
 def shifted(warned, years):
-    """The warnings of other years: the same ones, moved by whole years. What they hit is chance and season."""
+    """The warnings of other years: the same ones, one for each day of the calendar, moved by whole years. What they hit is chance and season."""
     for k in years:
         yield np.roll(warned, round(k * 365.25))
 

@@ -9,7 +9,7 @@ hidden: "Which check finds which mistake is tested on simulated records. The ten
 seen: "1,038 quakes in a year"
 rival: constant-rate
 verdict: >-
-  None of the four models passes every check. The order of the quakes on the clock of the best one points to a shock whose magnitude is too small in the catalogue; with the magnitude of other catalogues that model passes.
+  None of the four models passes every check. The order of the quakes on the clock of the best one points to a shock whose magnitude is too small in the catalogue; with the magnitude of other catalogues that model passes on the year that it was fitted to.
 # The report's figures, by the name of their file: its stage `draw_rescaling` writes them for this page.
 figures:
   clocks: "The same quakes on two clocks"
