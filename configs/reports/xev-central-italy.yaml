@@ -1,0 +1,44 @@
+# The settings of reports/xev-central-italy, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  source: https://zenodo.org/api/records/4736089/files/Amatrice_CAT5.v20210504.csv/content
+  md5: 381ed815227c5aeecf849b49bdcf4dc2  # of the file
+  smallest: 2.5  # moment magnitude: smaller quakes are left out
+
+quakes:
+  start: "2016-08-15"  # the first day of the catalogue, time 0
+  days: 366  # until the end of 15 August 2017
+  magnitude: 3.0  # an event is a quake of at least this moment magnitude
+  apart: 10.0  # seconds: quakes that follow each other sooner are one quake that was counted twice
+  inside: 0.9  # the share of an interval
+  seen: 62  # days, until 16 October 2016. The days after them are hidden
+  window: 1.0  # days, the memory of the rival that repeats yesterday
+  reach: 3.0  # width of the weak normal prior on the logarithm of each number, around its start
+  start_at:  # where the search starts: quakes a day, a number of children, days
+    constant: [1.0]
+    yesterday: [0.4, 0.8]
+    exponential: [0.4, 0.8, 0.1]
+
+fit_hawkes:
+  copies: 1000  # made years of each model
+  ahead: 1  # hours: the question is whether a quake comes in the next ones
+  groups: [0, 0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1]  # chances that are looked at together
+  weeks: {children: 0.6, mean: 1.75, delay: 0.05, many: 5, weeks: 200000}  # made weeks: events a week, a mean delay in weeks, a busy week
+  large: 5.0  # magnitude: what the model said just before these quakes
+  seed: 0
+
+judge_hawkes:
+  lengths: [[50, 200, 400], [200, 200, 600], [1000, 100, 2200]]  # events expected, made records, places for events
+  steps: 25  # of Newton's method
+  halvings: 5  # step lengths that are tried: 1, 1/2, 1/4, ...
+  flat: 0.001  # the least bend of the loss that a step divides by
+  slope: 0.1  # a search whose last slope is steeper got stuck
+  batch: 50  # records at a time
+  seed: 0
+
+draw_hawkes:
+  toy: {base: 0.5, days: 10, start: [1.5, 2.2, 5.0], children: 0.7, delay: 1.0}  # the second figure: quakes a day, its length, the first quakes, and where its sliders start
+  windows:  # hours of the record: a name, the start, the end
+    rate: [["24 August", "2016-08-23 18:00", "2016-08-26 00:00"], ["October", "2016-10-26 00:00", "2016-11-02 00:00"], ["18 January", "2017-01-17 18:00", "2017-01-20 00:00"]]
+    family: [["24 August", "2016-08-24 01:00", "2016-08-24 06:00"], ["26 October", "2016-10-26 17:00", "2016-10-27 01:00"], ["18 January", "2017-01-18 09:00", "2017-01-18 16:00"]]
+  seed: 4
