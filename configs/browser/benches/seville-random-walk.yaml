@@ -1,0 +1,24 @@
+# A tutorial report that lets the location of one record walk. Its test on later years is one station long, so it has
+# no parts and no results, and its page shows the report's figures.
+id: seville-random-walk
+problem: extreme-values
+dataset: seville-hottest-days
+name: A random walk under Seville's hottest days
+report: xev-drifting-heat
+drawn_by: draw_random_walk
+hidden: Each year from 1981 to 2026, predicted from the years before it. Made-up records that stand still, walk, climb or jump say how far off the 100-year level of the last year is.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  A walk costs almost nothing when nothing moves (typical error of the 100-year level 0.49 °C, and 0.48 with a law
+  that stands still), and with steps of 0.25 °C a year it is off by 0.70 °C where the law that stands still is off by
+  1.05. The record says that Seville's step is below 0.24 °C a year, and can't tell a small one from none.
+# The report's figures, by the name of their file: its stage `draw_random_walk` writes them for this page.
+figures:
+  walks: What a step size claims
+  steps: One step size at a time
+  known: What the record knows about the step size
+  future: After the last year
+  jump: A station that was moved
+next: >-
+  A state with a memory, for every month in place of every year.
