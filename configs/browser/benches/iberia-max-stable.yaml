@@ -1,0 +1,24 @@
+# A tutorial report on max-stable processes. Networks made up from them are compared with the record, so it has no
+# parts and no results, and its page shows the report's figures.
+id: iberia-max-stable
+problem: extreme-values
+dataset: iberia-days
+name: One storm, many records
+report: xev-iberia-together
+drawn_by: draw_max_stable
+hidden: "Nothing. 300 networks made up from each law, with the years and the gaps of the record, say whether the record could come from it."
+seen: "the hottest day of each summer and the wettest day of each year at 67 stations, as ranks"
+rival: normal-maxima
+verdict: >-
+  A Brown–Resnick process fits the ordinary years and shares the rare ones too generously. At 30 to 75 km, 37 % of the
+  1-in-10 summers are shared, 55 % in its networks and 46 % in those of a Gaussian copula. For the wettest day it is
+  18, 31 and 21 %. A max-stable law shares rare years as much as common ones, and the record doesn't.
+# The report's figures, by the name of their file: its stage `draw_max_stable` writes them for this page.
+figures:
+  record: One storm, two records
+  storms: The highest storm wins
+  theta: What two stations are worth
+  rarer: Rarer and rarer years
+  region: All of Spain in one year
+next: >-
+  A process that can let go of far stations as the years get rarer, between a max-stable law and a Gaussian copula.

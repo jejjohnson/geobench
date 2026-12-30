@@ -1,0 +1,24 @@
+# A tutorial report on a Gaussian copula of many stations. It agrees with the days at one level and is tested at
+# rarer ones, so it has no parts and no results, and its page shows the report's figures.
+id: iberia-gaussian-copula
+problem: extreme-values
+dataset: iberia-days
+name: Stations joined by a normal
+report: xev-iberia-together
+drawn_by: draw_gaussian_copula
+hidden: "Everything above the 1-in-10 level, where the copula of each pair agrees with the days."
+seen: "how often each pair of the 67 stations passes its 1-in-10 level on the same day, of summer or autumn"
+rival: normal-maxima
+verdict: >-
+  At 1 day in 100 and 30 to 75 km, the days say 49 % for heat and the Gaussian copulas 47 %. For rain the days say 32 %
+  and the copulas 47 %: they learned from fronts and are asked about storms. Ten stations or more above their
+  1-in-100 rain come on 1 day in 149, and on 1 in 66 with the copula. Gumbel copulas promise 61 % for both.
+# The report's figures, by the name of their file: its stage `draw_gaussian_copula` writes them for this page.
+figures:
+  dial: Two ways to be alike
+  apart: Not only the distance
+  against: Above the level where they agree
+  crowds: Many stations on one day
+  tell: One pair can't tell you
+next: >-
+  A kernel that also knows the coast and the mountains, since a distance can't explain Málaga.

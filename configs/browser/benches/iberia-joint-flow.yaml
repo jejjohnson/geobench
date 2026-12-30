@@ -1,0 +1,24 @@
+# A tutorial report on a normalising flow for pairs of yearly maxima. It scores the link between two stations and not
+# a forecast, so it has no parts and no results, and its page shows the report's figures.
+id: iberia-joint-flow
+problem: extreme-values
+dataset: iberia-days
+name: A flow for pairs of maxima
+report: xev-iberia-together
+drawn_by: draw_joint_flow
+hidden: "A fifth of the years at a time, the same ones at all stations."
+seen: "the hottest and the wettest day of each year at 1,674 pairs of stations, up to 600 km apart"
+rival: normal-maxima
+verdict: >-
+  One flow for all pairs, which knows their distance, ties with a Gaussian copula: 0.099 nats a year against 0.100 for
+  heat, and 0.005 against 0.006 for rain. A Hüsler–Reiss copula is behind, with 0.073 and 0.004. A flow for one pair has
+  76 years at most, and loses against the formula at 22 of 24 pairs.
+# The report's figures, by the name of their file: its stage `draw_joint_flow` writes them for this page.
+figures:
+  bend: Bending two bell curves
+  learned: What it learned
+  years: How many years does it take?
+  hidden: Years that nobody saw
+  alone: One pair at a time
+next: >-
+  The same flow on a large ensemble of a climate model, where joint extremes come by the thousand.

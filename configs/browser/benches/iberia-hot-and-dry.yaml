@@ -1,0 +1,24 @@
+# A tutorial report on summers that are hot and dry at once. It tells return periods of the past, so it has no parts
+# and no results, and its page shows the report's figures.
+id: iberia-hot-and-dry
+problem: extreme-values
+dataset: iberia-days
+name: Summers that are hot and dry
+report: xev-iberia-together
+drawn_by: draw_hot_and_dry
+hidden: "Nothing. The question is how often heat and drought meet, against chance, and what the warming does to it."
+seen: "the mean maximum temperature from June to August and the rain from May to August, for each year and station"
+rival: normal-maxima
+verdict: >-
+  Dry summers are hot at 61 of 66 stations. Two 1-in-10 extremes meet once in 35 years in Madrid (27 to 52), and not in
+  100. A summer like 2022 comes there once in 120 years (40 to 470), in the climate of 2022. By the lines of 1965,
+  nearly every summer is now hot, so the rain alone decides whether it is both.
+# The report's figures, by the name of their file: its stage `draw_hot_and_dry` writes them for this page.
+figures:
+  summers: Hot, dry, and both
+  periods: Both, or at least one
+  map: Where dry summers are hot
+  warming: The same lines in a warmer climate
+  shares: Spain, summer by summer
+next: >-
+  Soil moisture in place of rain, since that is what the ground has left to lose.

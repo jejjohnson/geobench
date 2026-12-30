@@ -1,0 +1,23 @@
+# A tutorial report on how often two stations are extreme on the same day. It counts and compares, so it has no parts
+# and no results, and its page shows the report's figures.
+id: iberia-tail-dependence
+problem: extreme-values
+dataset: iberia-days
+name: Extremes on the same day
+report: xev-iberia-together
+drawn_by: draw_tail_dependence
+hidden: "Nothing. The question is what the days themselves say at higher and higher levels, with whole years drawn again for the ranges."
+seen: "the hot days of summer and the wet days of autumn at 67 stations, as ranks"
+rival: normal-maxima
+verdict: >-
+  At the 1-in-10 level, heat and rain are shared alike: 63 % of the time at stations 30 to 75 km apart. At 1 day in 100
+  it is 49 % for heat and 32 % for rain. No curve reaches a floor. Close stations can also have nothing in common:
+  Málaga is hot when the wind comes from the land, and Jerez, 140 km away, is hot on other days.
+# The report's figures, by the name of their file: its stage `draw_tail_dependence` writes them for this page.
+figures:
+  cloud: Two stations, day by day
+  curves: Do they let go of each other?
+  from: The map as one station sees it
+  trap: A summer in common
+next: >-
+  The same with a window of a day or two, for storms that travel.
