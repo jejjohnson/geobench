@@ -16,7 +16,7 @@ The record is `data/raw/permian_plumes` (3,067 plumes in 43 flights of autumn 20
 **19.2, sizes that move** (2024, and the dates of 2019).
 
 - With twice the wind the plumes are 1.6 times as large (slope 0.66, 0.56 to 0.76). A line through the dates has no skill on hidden flights.
-- Plumes up to 150 kg/h come 17 times an hour below 2.5 m/s and 2 times an hour above 5 m/s. For those above 500 kg/h there's no clear trend. One law of leaks seen through the wind scores as well as the line. But then the sum of an hour should fall with the wind to the power −0.62 (−0.80 to −0.47), and in the record it's −0.01 (−0.44 to 0.31). So hiding the small ones isn't the whole story, and errors of the wind are the first suspect. The model can't say how many leaks are missed either: 8 to 33 % are seen at 2 m/s.
+- Plumes up to 150 kg/h come 17 times an hour below 2.5 m/s and 2 times an hour above 5 m/s. For those above 500 kg/h there's no clear trend. One law of leaks seen through the wind scores as well as the line. But then the sum of an hour should fall with the wind to the power −0.62 (−0.80 to −0.47), and in the record it's −0.01 (−0.44 to 0.31). So this model of hiding isn't the whole story, and errors of the wind are the first suspect. The model can't say how many leaks are missed either: 8 to 33 % are seen at 2 m/s.
 - The fall of 43 % a month in autumn 2019 is 30 % with a level for each aircraft, with a range of 2 to 50 % once whole flights are drawn again (24 to 58 % for the 43 %). Plumes counted one by one find a false trend in 77 % of made campaigns, where 10 % would be right.
 
 **19.3, a flow** (`gauss_flows` through `pyrox_flows`).
