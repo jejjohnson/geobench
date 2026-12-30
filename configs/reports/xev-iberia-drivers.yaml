@@ -1,0 +1,48 @@
+# The settings of reports/xev-iberia-drivers, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  version: "34.0e"  # of E-OBS
+  days: ["1950-01-01", "2026-05-31"]  # so that the last winter and the last spring are whole
+  globe: "v6.1.0.202611"  # of NOAAGlobalTemp: the file of November 2026
+  months: ["1950-01", "2026-05"]  # of the indices
+  indices: [nao, ao, ea, wp, pna, scand, nina1, nina3, nina34, nina4, tni, censo, noi, pdo, pacwarm, qbo, tna, tsa, amm, whwp]  # NOAA's names of the files
+
+maps:
+  years: [1950, 2025]
+  before: [1850, 1900]  # the years that global warming is counted from
+  smooth: 4  # years: the global temperature of a year is the mean of so many years up to it
+  places:  # degrees north and east, of the middle of a cell
+    seville: [37.375, -5.875]
+    granada: [37.125, -3.625]
+    madrid: [40.375, -3.625]
+    bilbao: [43.125, -2.875]
+    lisbon: [38.875, -9.125]
+    zaragoza: [41.625, -0.875]
+    valencia: [39.625, -0.625]
+    barcelona: [41.625, 2.125]
+
+laws:
+  inside: 0.9  # the share of an interval
+  draws: 4000  # of a posterior
+  steps: 40  # of Newton's method, to the top of a posterior
+  halvings: 12  # of a step that goes too far
+  least_curvature: 1.0e-3
+  degrees: 5  # of freedom of the Student law that the draws come from
+  wider: 1.15  # than the curvature at the top says
+
+fit_warming:
+  place: madrid
+  others: [seville, granada, bilbao, lisbon, zaragoza, valencia, barcelona]
+  prior: {centre: 37.0, reach: 8.0, effect: 5.0, stretch: 0.5, spread: 5.0, shape: 0.2}  # degC, degC, degC for a globe that is 1 degC warmer, none, degC, none
+  calendar: [1987.5, 50]  # years: the middle of the record, and the unit of time
+  period: 100  # years
+  often: 10  # years: a level that is passed often enough to count
+  folds: 8  # every eighth year is hidden at the same time
+  split: 2001  # the first year that the fit to the early years doesn't see
+  bend: 1987  # where the slope may change
+  warmer: [0.0, 2.5, 51]  # degC of warming: the axis of the curves
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  made: {records: 400, draws: 1000, effects: [0.0, 1.0, 3.5]}  # degC per degC of warming
+  seed: 0
