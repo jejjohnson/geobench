@@ -1,0 +1,39 @@
+# The settings of reports/xev-iberia-moving-line, a section for each script (geobench.tutorials.settings reads them).
+
+line:
+  share: 0.95  # of the days that stay below the line
+  middle: 0.5  # the share of the line through the middle
+  months: [6, 7, 8]  # the summer
+  place: [37.4, -5.9]  # Seville, latitude and longitude
+  smooth: 15  # years in a row, for the warmth of the peninsula
+  enough: 8  # years, at the ends of the record
+  quiet: 3  # days below the line that end an event
+  period: 100  # years
+  inside: 0.9  # the share of an interval
+  rates: 9  # values of the yearly number of events, equally likely
+  steepest: 3.0  # degC a year, or for a degree of warmth: slopes are looked for up to here
+  close: 0.001  # degC a year, or for a degree of warmth: how exact a slope is
+
+fit:
+  waves: 2  # a year's wave and half a year's
+  again: 1000  # records made of whole summers, or of single days, drawn again
+  every: 10  # cells: one in so many goes into the range for the whole peninsula
+  maps: 200  # records made of whole summers, for all these cells together
+  cores: 4
+  seed: 0
+  prior: {spread: 5.0, shape: 0.2}  # degC, none
+  grid: {scale: [0.4, 4.0, 91], shape: [-0.8, 0.5, 66]}  # lowest, highest, how many
+
+judge:
+  records: 400
+  again: 100
+  warming: 0.3  # degC in ten years
+  bend: 1975  # the year in which the second climate starts to warm
+  climate: {waves: 4, tail: 0.95, memory: 0.8, settle: 40}  # see geobench.tutorials.climate.SimulatedClimate
+  truth_years: 400000
+  jobs: 8  # the records are split in so many parts
+  cores: 4
+  seed: 1
+
+draw:
+  start: 0.95  # the share where the slider of the second figure begins

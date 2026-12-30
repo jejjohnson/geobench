@@ -38,6 +38,7 @@ paths:
 | `src/geobench/tutorials/grids.py` | `GridPosterior` (the posterior of a law with two or three unknowns, in every cell of a grid), `weighted_quantiles` |
 | `src/geobench/tutorials/climate.py` | `SimulatedClimate`: made-up years like those of a daily record, with its season and its memory, whose extremes are known |
 | `src/geobench/tutorials/years.py` | A daily record as a table of years by dates (`by_date`), and without its weather (`shuffle_years`) |
+| `src/geobench/tutorials/peaks.py` | `peak_grid` and `peak_level`: the posterior of the peaks over a line on a grid, and how far over it a rare one goes |
 | `src/geobench/tutorials/storage.py` | `read_stored`: a file of the project's storage, for a record that is not public |
 | `src/geobench/tutorials/graphs.py` | Graphs of neighbours: `distances`, `graph`, `pieces` |
 | `src/geobench/tutorials/globe.py` | Places as points in space (`on_globe`) and on flat maps in km (`equal_area_map`, `local_map`) |

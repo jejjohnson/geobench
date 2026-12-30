@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../../src/geobench/tutorials/years.py
       hash: md5
       md5: d7eb07debad0407f910831d9a23f3f2a
@@ -29,8 +33,8 @@ stages:
       size: 533
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -97,6 +101,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -119,8 +127,8 @@ stages:
       size: 533
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -178,8 +186,8 @@ stages:
     outs:
     - path: fits/judged.json
       hash: md5
-      md5: 66455e96d132f95b49ec294d7a066480
-      size: 4179
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
@@ -191,6 +199,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -233,16 +245,16 @@ stages:
       size: 10672
     - path: fits/judged.json
       hash: md5
-      md5: 66455e96d132f95b49ec294d7a066480
-      size: 4179
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
     - path: storms.js
       hash: md5
       md5: 41ea7c74a1b79506e29255e59d6f2a0e
       size: 12107
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
