@@ -149,12 +149,14 @@ stages:
       - draw_branching.py
       - figures.py
       - fits/branching.json
+      - posterior.py
       - quakes.js
       - quakes.py
       - uv.lock
     params:
       - ../../configs/reports/xev-central-italy.yaml:
           - draw_branching
+          - posterior
           - quakes
     outs:
       - ../../docs/apps/browser/data/central-italy-branching

@@ -54,11 +54,12 @@ for name, ours in zip(("mu", "n", "w"), draws, strict=True):
     print(name, a.round(3), b.round(3))
     assert (abs(a - b) < 0.15 * theirs.std() + 0.02 * abs(b)).all()
 
-# every posterior is worth enough draws, and the judge's records cover what they should
+# every posterior is worth enough draws, and well below 1 the ranges hold the truth as often as they say
 worths = [r["worth"] for r in fit["priors"] + fit["magnitudes"]]
 worths += [r["worth"] for rows in fit["days"].values() for r in rows]
 print("the least effective draws", min(worths), "of", CONFIG["proposals"])
 judged = json.loads((HERE / "fits/branching_judged.json").read_text())
 for row in judged:
     print(row["children"], row["events"], row["posterior"], row["likely"])
+    assert row["children"] > 0.9 or abs(row["posterior"]["inside"] - 0.9) < 0.05
 print("all good")

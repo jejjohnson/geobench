@@ -78,6 +78,7 @@ posterior:
     flat: {beta: [1, 1]}
     few: {beta: [2, 6]}
     open: {half_normal: 1.0}  # may go above 1
+  start: 0.5  # children, where the search for the peak starts
   places: 1040  # records are filled up to a multiple of this, so that one compiled function does for many
   tails: 5  # degrees of freedom of the t distribution that the draws are proposed from
   widen: 1.1  # it's this much wider than the spread they are made from
@@ -95,6 +96,7 @@ fit_branching:
   priors_at: [12, 62, 366]  # days: each prior is tried on the record until then
   first: 10  # the day after the first shock: from here on there's a fit and a forecast every day
   ahead: 7  # days
+  later: 62  # days: the forecasts from here on are also scored apart, the ones that 16.2 made
   magnitudes: [2.5, 3.0, 3.5, 4.0]
   span: 366  # days: the children that come within a year
   cores: 4

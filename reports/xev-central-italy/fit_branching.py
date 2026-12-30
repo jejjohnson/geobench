@@ -69,6 +69,30 @@ def with_magnitude(kernel, magnitude):
     )
 
 
+def scores(rows):
+    """How good the forecasts are: over all days, the first ones and the later ones, with all the draws and with the peak only."""
+    ends = np.array([r["end"] for r in rows])
+    came = np.array([r["came"] for r in rows])
+    parts = dict(
+        all=ends > 0, first=ends < CONFIG["later"], later=ends >= CONFIG["later"]
+    )
+    out = {}
+    for how in ("draws", "best"):
+        middle, low, high = np.array([r["next"][how] for r in rows]).T
+        inside = (came >= low) & (came <= high)
+        # one more on both sides because of the zeros, as in 16.2
+        off = np.abs(np.log((middle + 1) / (came + 1)))
+        out[how] = {
+            part: dict(
+                days=int(which.sum()),
+                inside=float(inside[which].mean()),
+                factor=float(np.exp(off[which].mean())),
+            )
+            for part, which in parts.items()
+        }
+    return out
+
+
 def job(name, *task):
     return globals()[name](*task)
 
@@ -87,15 +111,12 @@ if __name__ == "__main__":
     found = {"with_prior": [], "one_day": [], "with_magnitude": []}
     for task, result in zip(tasks, done, strict=True):
         found[task[0]].append(result)
+    days = {k: [r for r in found["one_day"] if r["kernel"] == k] for k in KINDS}
     out = dict(
         priors=found["with_prior"],
-        days={k: [r for r in found["one_day"] if r["kernel"] == k] for k in KINDS},
+        days=days,
+        scores={k: scores(rows) for k, rows in days.items()},
         magnitudes=found["with_magnitude"],
     )
     (HERE / "fits/branching.json").write_text(json.dumps(out))
-    for kernel, rows in out["days"].items():
-        for how in ("draws", "best"):
-            low, high = np.array([r["next"][how][1:] for r in rows]).T
-            came = np.array([r["came"] for r in rows])
-            inside = (came >= low) & (came <= high)
-            print(kernel, how, "inside", inside.mean(), len(rows), inside[:8])
+    print(json.dumps(out["scores"], indent=1))

@@ -584,8 +584,8 @@ stages:
       size: 2018
     - path: posterior.py
       hash: md5
-      md5: 7e631ce25d55bed54037a7064ded4530
-      size: 7255
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
     - path: pyproject.toml
       hash: md5
       md5: a4cfffebb534e9aec967530744ffe988
@@ -638,6 +638,7 @@ stages:
               - 6
             open:
               half_normal: 1.0
+          start: 0.5
           places: 1040
           tails: 5
           widen: 1.1
@@ -689,7 +690,7 @@ stages:
     outs:
     - path: fits/branching_judged.json
       hash: md5
-      md5: b80acbb9642d1a98d859e8ea3efc2666
+      md5: 15b4575ec7957411e2634e88bff17b8f
       size: 1447
   fit_branching:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_branching.py
@@ -704,12 +705,12 @@ stages:
       size: 260589
     - path: fit_branching.py
       hash: md5
-      md5: dd8e36f5a1cdf3b15da25cb8a00608f6
-      size: 3645
+      md5: 47ec432131e2d46e922c6cdab21aff9b
+      size: 4345
     - path: posterior.py
       hash: md5
-      md5: 7e631ce25d55bed54037a7064ded4530
-      size: 7255
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
     - path: pyproject.toml
       hash: md5
       md5: a4cfffebb534e9aec967530744ffe988
@@ -731,6 +732,7 @@ stages:
           - 366
           first: 10
           ahead: 7
+          later: 62
           magnitudes:
           - 2.5
           - 3.0
@@ -762,6 +764,7 @@ stages:
               - 6
             open:
               half_normal: 1.0
+          start: 0.5
           places: 1040
           tails: 5
           widen: 1.1
@@ -813,8 +816,8 @@ stages:
     outs:
     - path: fits/branching.json
       hash: md5
-      md5: 57210c9fe5bfcb72715cc0c647901cfa
-      size: 2994288
+      md5: 8e5b62ad52a59e1dac66ba6a9160f68d
+      size: 2995132
   draw_branching:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_branching.py
     deps:
@@ -840,24 +843,28 @@ stages:
       size: 23852
     - path: branching.js
       hash: md5
-      md5: 6dc63b0a5e21604fa1b1535e1e0fafa2
-      size: 8537
+      md5: 9ab2b7adfd0aa398aa2dbbef117acc4e
+      size: 9027
     - path: data/quakes.csv
       hash: md5
       md5: bd09bf01c1eca65b8fde741b3b098352
       size: 260589
     - path: draw_branching.py
       hash: md5
-      md5: 2cd16c4fe07eda0239e2576ffb5e2ba9
-      size: 2744
+      md5: a6ab1804eb89d42786c94d9665e568c5
+      size: 2894
     - path: figures.py
       hash: md5
       md5: 752c19f1492012b67f45a371cd75e1c0
       size: 1446
     - path: fits/branching.json
       hash: md5
-      md5: 57210c9fe5bfcb72715cc0c647901cfa
-      size: 2994288
+      md5: 8e5b62ad52a59e1dac66ba6a9160f68d
+      size: 2995132
+    - path: posterior.py
+      hash: md5
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
     - path: quakes.js
       hash: md5
       md5: d1a24da21498bc97d855b5b6f16a3de1
@@ -875,6 +882,48 @@ stages:
         draw_branching:
           most: 1.6
           bars: 80
+        posterior:
+          background:
+          - 0.5
+          - 1.5
+          exponential:
+          - - 0.1
+            - 1.5
+          power:
+          - - 0.01
+            - 1.5
+          - - 0.2
+            - 1.0
+          children:
+            flat:
+              beta:
+              - 1
+              - 1
+            few:
+              beta:
+              - 2
+              - 6
+            open:
+              half_normal: 1.0
+          start: 0.5
+          places: 1040
+          tails: 5
+          widen: 1.1
+          rounds: 3
+          proposals: 4000
+          kept: 2000
+          at_once: 100
+          rates:
+            first: -20
+            last: 13
+            step: 0.5
+          search_from:
+          - 0.7
+          - 0.5
+          - 0.05
+          search_width: 5.0
+          errors: 1.645
+          least: 200
         quakes:
           start: '2016-08-15'
           days: 366
@@ -908,11 +957,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/central-italy-branching
       hash: md5
-      md5: dc37849d63e152dfa60942794b8a2d38.dir
-      size: 378053
+      md5: daf95e2d08cdcbcfedb2e6ff9afbe97b.dir
+      size: 381329
       nfiles: 6
     - path: html/branching
       hash: md5
-      md5: dc37849d63e152dfa60942794b8a2d38.dir
-      size: 378053
+      md5: daf95e2d08cdcbcfedb2e6ff9afbe97b.dir
+      size: 381329
       nfiles: 6

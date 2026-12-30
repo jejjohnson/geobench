@@ -7,6 +7,7 @@ import json
 
 import numpy as np
 from figures import draw, packed
+from posterior import CONFIG as KEPT
 from quakes import HERE, quakes
 
 from geobench.tutorials.figures import rounded
@@ -77,6 +78,8 @@ if __name__ == "__main__":
                     for kernel, rows in days.items()
                 },
             ),
+            most=CONFIG["most"],
+            laws={k: list(v.values())[0] for k, v in KEPT["children"].items()},
             magnitudes=[sizes[m] for m in sorted(sizes)],
         ),
     )

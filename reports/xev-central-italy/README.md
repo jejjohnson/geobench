@@ -30,11 +30,12 @@ What came out of 16.2:
 
 What came out of 16.3:
 
-- **With a hundred quakes the prior is a good part of the answer, with a thousand it's gone.** After 12 days the branching ratio is 0.92 with a flat prior and 0.79 with one for few children. After the year it's 0.75 and 0.74.
+- **With a hundred quakes the prior is a good part of the answer.** After 12 days the exponential's branching ratio is 0.92 with a flat prior and 0.79 with one for few children. After the year it's 0.75 and 0.74, so the prior is gone. Not so for the power law: within a year it's 0.86 to 0.92 with the flat prior, and 0.93 to 1.04 with one that allows more than 1.
 - **A small range near 1 is a large one for families:** 0.80 to 0.99 children means 5 to 131 quakes.
-- **The kernel matters more than the noise.** Within a year it's 0.71 to 0.80 with the exponential, and 0.86 to 0.92 with the power law.
+- **The kernel matters more than the noise.** Within a year it's 0.71 to 0.80 with the exponential, and 0.86 to 0.92 with the power law, both with the flat prior.
 - **Fitted again each morning the power law's forecast becomes honest.** On the 298 days of 16.2 its 90 % range has the count on 88 % of them, against 68 % with one fit. The exponential gets worse, 40 % against 53 %.
 - **The draws help while the record is short.** In the first 52 days the exponential's range is right on 85 % of the days with all the draws, and on 73 % with the peak only. Later they make no difference.
+- **Near 1 the range is too low.** On made records of 200 events with 0.95 children, the 90 % range has the truth in 82 % of them. At 0.75 it's 90 to 92 %. Only the exponential was tested.
 - **It depends on the smallest quake that counts:** 0.84 from magnitude 2.5 on, 0.75 from 3 and 0.67 from 3.5, with the exponential.
 
 | File | What it is |

@@ -17,7 +17,9 @@ from geobench.tutorials.settings import read_settings
 
 CONFIG = read_settings(__file__)
 RATES = np.exp(
-    np.arange(CONFIG["rates"]["first"], CONFIG["rates"]["last"], CONFIG["rates"]["step"])
+    np.arange(
+        CONFIG["rates"]["first"], CONFIG["rates"]["last"], CONFIG["rates"]["step"]
+    )
 )
 
 
@@ -54,7 +56,7 @@ def exponential_law(times, mask, end, p):
         return left + 1, left
 
     logs = jnp.log(mu + n / w * jax.lax.scan(event, 0.0, fades)[1])
-    come = -jnp.expm1(-(end - times) / w)
+    come = -jnp.expm1(-jnp.where(mask, end - times, 1.0) / w)
     return jnp.where(mask, logs - n * come, 0.0).sum() - mu * end
 
 
@@ -91,9 +93,7 @@ bends = jax.jit(jax.hessian(log_posterior, argnums=2), static_argnums=(0, 1))
 @partial(jax.jit, static_argnums=(0, 1))
 def heights(kernel, prior, qs, *record):
     one = partial(log_posterior, kernel, prior)
-    return jax.lax.map(
-        lambda q: one(q, *record), qs, batch_size=CONFIG["at_once"]
-    )
+    return jax.lax.map(lambda q: one(q, *record), qs, batch_size=CONFIG["at_once"])
 
 
 def filled(times, end):
@@ -108,16 +108,21 @@ def posterior(kernel, prior, times, end, rng):
     """Draws of the numbers given the events before the end, a column each; the most likely ones; and how many independent draws the weighted ones are worth."""
     times, mask, end = filled(times[times < end], end)
     record = times, mask, end, left_over(times)
-    middle = np.array([CONFIG["background"], [0.5, 1.0], *CONFIG[kernel]])[:, 0]
+    middle = np.array([CONFIG["background"], [CONFIG["start"], 1.0], *CONFIG[kernel]])[
+        :, 0
+    ]
     start = np.log(middle)
     if "beta" in CONFIG["children"][prior]:
-        start[1] = 0.0
+        start[1] = np.log(CONFIG["start"] / (1 - CONFIG["start"]))
     peak = minimize(
         lambda q: [-np.asarray(v) for v in slopes(kernel, prior, q, *record)],
         start,
         jac=True,
     ).x
-    middle, spread = peak, np.linalg.inv(-np.asarray(bends(kernel, prior, peak, *record)))
+    middle, spread = (
+        peak,
+        np.linalg.inv(-np.asarray(bends(kernel, prior, peak, *record))),
+    )
     many, tails = CONFIG["proposals"], CONFIG["tails"]
     for _ in range(CONFIG["rounds"]):
         z = rng.standard_normal((many, len(peak)))
