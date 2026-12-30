@@ -1,0 +1,24 @@
+# A tutorial report that compares priors on made-up records and on hidden years of other places, not on
+# Seville's. So it has no parts and no results, and its page shows the report's figures.
+id: seville-shape-priors
+problem: extreme-values
+dataset: seville-hottest-days
+name: Priors on the shape of the heat
+report: xev-seville-fits
+drawn_by: draw_shape_prior
+hidden: Nothing of Seville's record. Made-up records have a known 100-year level, and 56 of 76 years of 842 cells of Iberia are hidden to score each prior.
+seen: "the hottest day of each year from 1951 to 2022, and the most likely shapes of the cells far from Seville"
+rival: normal-maxima
+verdict: >-
+  With 15 made-up years of heat, a prior learned from the rest of Iberia, −0.24 ± 0.08, is off by
+  0.7 °C at the 100-year level in a typical record, and a flat prior by 1.2 °C. Learned again
+  from 20 years, it also scores best on the hidden years of Iberia. For rain the same prior is wrong, and its range misses the true level in
+  63 % of the records. With 72 years of Seville a flat prior, a mild one and Iberia's agree to 0.2 °C.
+# The report's figures, by the name of their file: its stage `draw_shape_prior` writes them for this page.
+figures:
+  alone: What a prior believes about rare heat
+  update: Prior times record
+  elsewhere: The shape of heat in the rest of Iberia
+  judge: The right prior, and the wrong one
+next: >-
+  One model for all places, which learns the prior and the shapes together.
