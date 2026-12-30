@@ -43,3 +43,25 @@ fit_gumbel:
     line: {location: [38.0, 45.4, 75], scale: [0.4, 5.0, 93], shape: [0.0, 0.0, 1]}
   normal: {sizes: [10, 30, 100, 365, 10000], quantiles: 100000}  # normal values in a block
   seed: 0
+
+fit_frechet:
+  first: 1938  # the first full year of València's record
+  last: 2025
+  prior: {centre: 60.0, reach: 40.0, spread: 50.0, shape: 0.2}  # mm, mm, mm, none: those of xev-valencia-wettest-day
+  world: {centre: 0.114, reach: 0.045}  # the shape of daily rain over 15,137 stations, Papalexiou and Koutsoyiannis (2013)
+  grid: {location: [25.0, 95.0, 71], scale: [10.0, 70.0, 73], shape: [-0.4, 0.96, 137]}
+  line: {location: [25.0, 95.0, 141], scale: [10.0, 70.0, 121], shape: [0.0, 0.0, 1]}
+  seville: {location: [40.0, 46.0, 61], scale: [0.4, 3.4, 61], shape: [0.0, 0.7, 71]}  # degC: a Fréchet forced on Seville
+  moments: [2, 3, 4, 5]
+  shares: [50, 88, 1000, 10000]  # years: how much of an average comes from storms rarer than this?
+  broken: [0.5, 0.95]  # of the next record, once the old one falls
+  running: {shapes: [0.18, 0.4, 0.7], years: 100000, records: 4, points: 80}
+  hill: {wet: 1.0, from: 10, to: 1000, points: 60}  # mm; days
+  judge:  # made-up records of rain: which opinion about the shape gets closer to the true level?
+    location: 55.0  # mm
+    scale: 29.0  # mm
+    shapes: {world: null, valencia: 0.18}  # null: a new shape for each record, from `world`
+    lengths: [20, 40, 88]  # years
+    records: 300
+    grid: {location: [15.0, 105.0, 41], scale: [8.0, 80.0, 43], shape: [-0.6, 0.96, 79]}
+  seed: 0

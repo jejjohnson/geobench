@@ -87,3 +87,47 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-straight-line
       - html/gumbel
+  fit_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_frechet.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - ../xev-valencia-wettest-day/data/station.csv
+      - fit_frechet.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_frechet
+          - laws
+    outs:
+      - fits/frechet.json
+  draw_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_frechet.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_frechet.py
+      - figures.py
+      - fits/frechet.json
+      - laws.js
+      - laws.py
+      - frechet.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_frechet
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/valencia-power-tail
+      - html/frechet

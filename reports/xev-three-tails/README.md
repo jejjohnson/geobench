@@ -6,8 +6,9 @@ The fits and figures of chapter 4 of the extremes series in pyrox (`docs/xtreme/
 |---|---|---|
 | 4.1 The GEV: location, scale, shape, three types (`xev_three_types.md`) | `fit_types.py`, `draw_types.py`, `three_types.js`, `check_types.py` | `seville-three-types` |
 | 4.2 Gumbel: the light tail (`xev_gumbel.md`) | `fit_gumbel.py`, `draw_gumbel.py`, `gumbel.js`, `check_gumbel.py` | `seville-straight-line` |
+| 4.3 Fréchet: heavy tails, missing moments (`xev_frechet.md`) | `fit_frechet.py`, `draw_frechet.py`, `frechet.js`, `check_frechet.py` | `valencia-power-tail` |
 
-The data is the hottest day of each year at Seville airport from 1951 to 2022, from the days of `../xev-seville-hottest-day` (NOAA, GHCN-Daily). The priors are those of that report. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
+The data is the hottest day of each year at Seville airport from 1951 to 2022, from the days of `../xev-seville-hottest-day` (NOAA, GHCN-Daily). 4.3 has the rain of València from 1938 to 2025, from `../xev-valencia-wettest-day` (AEMET, NOAA). The priors are those of that report. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
 What came out of 4.1:
 
@@ -21,6 +22,13 @@ What came out of 4.2:
 - **No month of Seville has a straight line.** The shapes go from −0.16 in December to −0.40 in October.
 - **The largest of 365 normal values isn't a Gumbel yet.** The closest GEV has a shape of −0.08.
 - **Two numbers beat three when the shape is zero, or 0.1 and the record has up to 72 years.** Below zero they never do.
+
+What came out of 4.3:
+
+- **A new record of rain can be far above the old one.** Once a year in València passes 262.6 mm, it's as likely above 320 mm as below. A Gumbel says 286 mm.
+- **Averages of damage come from storms nobody has seen.** If damage goes with the cube of the rain, 39 % of its average comes from storms rarer than once in 88 years.
+- **Hill's estimator is about twice too large for rain,** since rain starts at zero and not where the power does.
+- **A prior from 15,137 stations gets closest to the 100-year level** (12 % off after 88 years, 16 % with any shape), and its 90 % range holds the truth in 83 %.
 
 | File | What it is |
 |---|---|
