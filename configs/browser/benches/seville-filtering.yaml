@@ -1,0 +1,24 @@
+# A tutorial report that updates the 100-year level year by year. Its test is the next year of one station, so it has no
+# parts and no results, and its page shows the report's figures.
+id: seville-filtering
+problem: extreme-values
+dataset: seville-hottest-days
+name: Seville's 100-year level as it was known in each year
+report: xev-drifting-heat
+drawn_by: draw_filtering
+hidden: Each year from 1960 to 2026, predicted from the years before it. Made-up records that stand still or begin to climb say how far off the 100-year level of the day is after 10 to 72 years.
+seen: "the hottest day of each year from 1951 on, one at a time"
+rival: normal-maxima
+verdict: >-
+  A bank of filters with a mean and a variance each gives the 100-year level within 0.11 °C of a filter on a grid. Of 67
+  years 8 pass the height that one in ten should pass, and one passes that for one in a hundred. The middle of the
+  forecasts runs behind the warming: 42 of the 67 years are above it.
+# The report's figures, by the name of their file: its stage `draw_filtering` writes them for this page.
+figures:
+  arrive: The years arrive
+  step: One round of the filter
+  turned: What one year can do
+  hindsight: Then and now
+  forecast: Before each year came
+next: >-
+  Many stations that share one signal.
