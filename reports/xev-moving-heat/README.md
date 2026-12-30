@@ -1,12 +1,13 @@
 # A law that moves
 
-The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/`): priors on the trend. Each page has its own script to fit, script to draw, drawing code and checks. The hottest day of each year in Seville comes from [`xev-seville-hottest-day`](../xev-seville-hottest-day/README.md), and the law, its priors and the axis from [`xev-three-tails`](../xev-three-tails/README.md).
+The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/`): priors on the trend. Each page has its own script to fit, script to draw, drawing code and checks. The hottest day of each year in Seville comes from [`xev-seville-hottest-day`](../xev-seville-hottest-day/README.md), those of Iberia from [`xev-iberia-space-maxima`](../xev-iberia-space-maxima/README.md), and the law, its priors and the axis from [`xev-three-tails`](../xev-three-tails/README.md).
 
 | Page | Scripts | Bench in the browser |
 |---|---|---|
 | 8.1 A linear trend in the location (`xev_linear_trend.md`) | `fit_linear_trend.py`, `draw_linear_trend.py`, `linear_trend.js`, `check_linear_trend.py` | `seville-straight-trend` |
 | 8.2 P-splines (`xev_splines.md`) | `fit_splines.py`, `draw_splines.py`, `splines.js`, `check_splines.py` | `seville-smooth-trend` |
 | 8.3 A GP in time on the location (`xev_gp_trend.md`) | `fit_gp_trend.py`, `draw_gp_trend.py`, `gp_trend.js`, `check_gp_trend.py` | `seville-gp-trend` |
+| 8.4 Location, scale and shape all moving (`xev_all_moving.md`) | `fit_all_moving.py`, `draw_all_moving.py`, `all_moving.js`, `check_all_moving.py` | `iberia-three-trends` |
 
 ## What it says
 
@@ -32,19 +33,28 @@ The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/
 - **On made-up records with a steady rise** of 0.2 °C in ten years, the flat mean is 0.7 °C too low ten years after the end and 1.7 °C after fifty. Around a line it is at most 0.3 °C too low.
 - **In gaps of ten years** the line, the spline and the two GPs are within 0.7 nats of each other, and the law that stands still is 0.6 behind the last of them.
 
+**8.4 Location, scale and shape all moving**
+
+- **The location** rises clearly in 93 % of the 997 cells of Iberia. The scale shows a trend in 8 % and the shape in 2 %. A third of the records with shuffled years have as many.
+- **Hidden years** don't like the larger laws better: −0.6 nats in the middle cell with a moving scale, and −0.8 with a moving shape too.
+- **The price** is the range of the 100-year level of 2025: 2.2 °C wide in the middle cell with a moving location, 2.8 with a moving scale, 4.6 with all three.
+- **A trend that doesn't show can still matter.** On made-up records whose scale shrinks by 5 % in ten years, the trend shows in 35 %, and a law without it holds the true level in 52 % of its ranges in place of 90 %.
+
 | File | What it is |
 |---|---|
 | `moving.py` | A GEV whose location, log scale and shape are linear in some coefficients, and its posterior without a chain: a Student t at the top of the posterior for each hyperparameter, and exact weights |
 | `trends.py` | Straight lines in time, and Seville's record |
 | `curves.py` | P-splines, and what pages 8.2 and 8.3 ask of any curve |
+| `iberia.py` | Three lines in time for each cell of Iberia |
+| `maps.py` | The figures of the pages on Iberia, with the map of chapter 7 |
 | `pages.py`, `moving.js` | What the figures of all pages share |
 | `fits/<page>.json` | Every number of a page |
 | `html/<page>/<page>.mjs` | Every figure of a page in one module: what the page loads. Beside it, one HTML file a figure |
 
 ```bash
-pixi run data-pull --recursive reports/xev-seville-hottest-day reports/xev-moving-heat
+pixi run data-pull --recursive reports/xev-seville-hottest-day reports/xev-iberia-space-maxima reports/xev-moving-heat
 pixi run dvc repro reports/xev-moving-heat/dvc.yaml
 cp reports/xev-moving-heat/html/*/*.mjs ../pyrox/docs/xtreme/figures/   # pyrox holds a copy of each module
 ```
 
-Source of the days: Menne et al. (2012), https://doi.org/10.7289/V5D21VHZ.
+Source of the days of Seville: Menne et al. (2012), https://doi.org/10.7289/V5D21VHZ. We acknowledge the E-OBS dataset and the data providers in the ECA&D project (https://www.ecad.eu), Cornes et al. (2018). It is free for research and education that isn't commercial.
