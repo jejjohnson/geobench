@@ -25,6 +25,17 @@ What came out:
 - **Yearly counts that vary 2.3 times more than chance don't need a slow curve.** Records made from the fast curve alone vary 1.5 to 2.9 times more than chance.
 - **On monthly counts the filter is as good as exact:** expectation propagation is 0.001 nats from a sum over a grid, Laplace 0.4. On wet and dry days with a spread of 4.5, expectation propagation is 21 nats off and Laplace 564.
 
+## 17.3 Regimes (`docs/xtreme/xev_regimes.md`)
+
+A chain jumps between a few states at any time of the day, and events come at the rate of the state. A day multiplies the chances of the states by a matrix exponential, one for a dry day and one for a wet day, so the likelihood is exact. The season is in the switching on or in the rates.
+
+What came out:
+
+- **The switch is on for 1.2 days (0.9 to 1.5) and off for 19 (15 to 26),** with 0.7 events a day when it's on. More than half of the times that it's on end without a wet day.
+- **On hidden years it's as good as the hidden curve of 17.1:** 147 to 148 nats over a constant rate with two states and 148 to 150 with three; the curve has 151 and the Hawkes process 148.
+- **All of them miss the third and fourth day after rain:** 6.1 % of those days were wet, and the models say 3.6 to 4.3 %.
+- **Fits of 40 made records find the numbers that made them.**
+
 | File | What it is |
 |---|---|
 | `hidden.py` | The model: the sum over the hidden rate, the posterior of its numbers, draws of the hidden rate, made records |
@@ -36,6 +47,10 @@ What came out:
 | `fit_kalman.py` → `fits/kalman.json` | The posteriors, the scores, the filter against the grid, what made records look like |
 | `draw_kalman.py`, `markov_intensity.js` → `html/markov_intensity/` | The figures of 17.2 |
 | `check_kalman.py` | The filter and the grid against a finer grid and against made paths |
+| `regimes.py` | The model of 17.3: the matrices of a day, the filter, the look back, made records |
+| `fit_regimes.py` → `fits/regimes.json` | The posterior, the scores, the days since the last rain, the fits of made records |
+| `draw_regimes.py`, `regimes.js` → `html/regimes/` | The figures of 17.3 |
+| `check_regimes.py` | The filter and the look back against made switches and against every path |
 | `check_cox.py` | The sum against a finer grid and against a million made paths, and the posterior against a Metropolis chain |
 
 ```bash
