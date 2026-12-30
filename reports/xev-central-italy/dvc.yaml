@@ -1,0 +1,55 @@
+# The fits and figures of the pages of chapter 16 of the extremes series on the quakes of Central Italy: `pixi run dvc repro reports/xev-central-italy/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and takes about a minute on four cores.
+stages:
+  fit_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_hawkes.py
+    deps:
+      - data/quakes.csv
+      - fit_hawkes.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - fit_hawkes
+          - quakes
+    outs:
+      - fits/hawkes.json
+  judge_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_hawkes.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/quakes.csv
+      - judge_hawkes.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - judge_hawkes
+          - quakes
+    outs:
+      - fits/hawkes_judged.json
+  draw_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_hawkes.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - data/quakes.csv
+      - draw_hawkes.py
+      - figures.py
+      - fits/hawkes.json
+      - hawkes.js
+      - quakes.js
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - draw_hawkes
+          - quakes
+    outs:
+      - ../../docs/apps/browser/data/central-italy-hawkes
+      - html/hawkes

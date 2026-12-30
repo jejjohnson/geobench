@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: central-italy-quakes
+name: Quakes of Central Italy, 2016 and 2017
+what: "A year of earthquakes with the shocks of Amatrice, Visso, Norcia and Campotosto: the time, the place, the depth and the size of each"
+# No file in configs/records/: the report's own script fetches it.
+records: []
+unit: moment magnitude
+carrier: Table
+place: Central Apennines, 42.2 to 43.9° N, 11.7 to 13.8° E
+years: "15 August 2016 to 15 August 2017"
+size: "900,050 rows, and 1,038 quakes of magnitude 3 or more without the second copies"
+source: "Stations of INGV, with the arrivals picked by a neural network (Tan and others, 2021)"
+reference: {text: "Tan and others 2021, The Seismic Record 1", url: "https://doi.org/10.1785/0320210001"}
+get: {text: "Amatrice_CAT5.v20210504.csv on Zenodo (106 MB)", url: "https://zenodo.org/records/4736089"}
+used: []
+trap: >-
+  Some quakes stand twice in the table, a few seconds apart. The largest ones have a size that is too small: the shock
+  of 30 October has 6.1 here, and 6.5 in other catalogues. In the first minutes after a large shock the small ones are missing.
