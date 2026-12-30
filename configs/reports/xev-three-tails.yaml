@@ -24,3 +24,22 @@ fit_types:
     sure: 0.95  # the posterior's share on one side of zero
     grid: {location: [39.0, 44.4, 37], scale: [0.6, 4.6, 41], shape: [-0.9, 0.8, 52]}
   seed: 0
+
+fit_gumbel:
+  steps: [10, 100, 1000]  # years
+  warmer: [1.0, 2.0]  # degC
+  grid: {location: [40.0, 46.0, 61], scale: [0.4, 3.4, 61], shape: [-0.9, 0.7, 81]}
+  line: {location: [39.0, 46.0, 141], scale: [0.4, 4.4, 201], shape: [0.0, 0.0, 1]}  # a Gumbel has no shape
+  from: 10  # years: the shortest record in the figure of the growing record
+  months: {width: 6.0, scale: [0.4, 5.0, 47], shape: [-0.9, 0.7, 65], reach: 5.0, places: 61}  # degC around the month's own mean
+  paper: [-1.7, 5.0, 68]  # -log(-log F)
+  trade:  # records from laws with a known shape: which of the two laws gets closer to the true level?
+    shapes: [-0.22, -0.1, 0.0, 0.1, 0.18]
+    location: 41.7  # degC
+    scale: 1.7  # degC
+    lengths: [10, 20, 30, 50, 72, 150]  # years
+    records: 400
+    grid: {location: [38.0, 45.4, 38], scale: [0.6, 4.6, 41], shape: [-0.9, 0.8, 52]}
+    line: {location: [38.0, 45.4, 75], scale: [0.4, 5.0, 93], shape: [0.0, 0.0, 1]}
+  normal: {sizes: [10, 30, 100, 365, 10000], quantiles: 100000}  # normal values in a block
+  seed: 0
