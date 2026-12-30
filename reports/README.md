@@ -134,10 +134,8 @@ pixi run data-pull --recursive reports                 # every report
 ```python
 from geobench.tutorials.settings import read_settings
 
-CONFIG = read_settings(
-    __file__
-)  # the section `fit` of configs/reports/<report>.yaml, for fit.py
-LENGTHS = CONFIG["lengths"]  # a list comes back as a tuple
+CONFIG = read_settings(__file__)   # the section `fit` of configs/reports/<report>.yaml, for fit.py
+LENGTHS = CONFIG["lengths"]        # a list comes back as a tuple
 ```
 
 A new report starts from the layout of the last one: write its settings file, import from `geobench.tutorials` before writing a helper, and add a helper there, with a test, when a second report needs it. A stage that runs in an environment of its own begins with `env PYTHONPATH=../../src` and lists `pyyaml` in `needs.txt`.
@@ -164,11 +162,8 @@ To build another figure on one of them, read its panels back as numpy arrays, or
 
 ```python
 from geobench.figures.interactive import read_figure
-
 figure = read_figure("reports/gp-spectral-toys/html/sla_gaussian.html")
-sea_level = figure["panels"][0]["layers"][0][
-    "values"
-]  # (81, 311), cm, from 20°S to 20°N
+sea_level = figure["panels"][0]["layers"][0]["values"]   # (81, 311), cm, from 20°S to 20°N
 ```
 
 Values read back are good to 1 part in 4,096 of their range; for more, use the saved fits. `src/geobench/figures/interactive.py` lists the layers a figure can have. It needs only NumPy to read, so another project can install geobench or copy that file and the page beside it.
