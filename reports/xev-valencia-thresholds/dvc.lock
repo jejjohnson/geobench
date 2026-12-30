@@ -1,0 +1,351 @@
+schema: '2.0'
+stages:
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: judge.py
+      hash: md5
+      md5: fb69e8d1c104d920ca1e4fb3f17c5973
+      size: 1217
+    - path: made.py
+      hash: md5
+      md5: 1606bd93d8506ab0ccb7ada557d06090
+      size: 3985
+    - path: pyproject.toml
+      hash: md5
+      md5: a67f3e6c67531863f9e3aa17c048cb33
+      size: 537
+    - path: thresholds.py
+      hash: md5
+      md5: cc093b967e173f91651bf023e909cb01
+      size: 6423
+    - path: uv.lock
+      hash: md5
+      md5: 2eac87aaadb9330b803f7b783ecba27e
+      size: 53140
+    params:
+      ../../configs/reports/xev-valencia-thresholds.yaml:
+        judge:
+          records: 300
+          tail: 0.98
+          lines:
+          - constant
+          - monthly
+          - rolling
+          constants:
+          - 10
+          - 50
+          grid:
+            scale:
+            - 0.4
+            - 1.8
+            - 57
+            shape:
+            - -0.4
+            - 0.9
+            - 40
+          gev:
+            location:
+            - 25.0
+            - 100.0
+            - 38
+            scale:
+            - 10.0
+            - 70.0
+            - 41
+            shape:
+            - -0.4
+            - 0.8
+            - 41
+            prior:
+              centre: 60.0
+              reach: 40.0
+          jobs: 12
+          cores: 4
+          seed: 1
+        thresholds:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          wet: 1.0
+          window: 365
+          fewest: 0.9
+          around: 15
+          period: 100
+          inside: 0.9
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.4
+            - 1.8
+            - 141
+            shape:
+            - -0.4
+            - 0.9
+            - 66
+          rates: 9
+          levels:
+          - 3.0
+          - 3000.0
+          - 121
+          steps: 32
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 6f0e0f0a1132b409894a07cb9383dd00
+      size: 1375
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit.py
+      hash: md5
+      md5: 0ae53f7b7384fe5ba1f8b55fd7f290bb
+      size: 6603
+    - path: pyproject.toml
+      hash: md5
+      md5: a67f3e6c67531863f9e3aa17c048cb33
+      size: 537
+    - path: thresholds.py
+      hash: md5
+      md5: cc093b967e173f91651bf023e909cb01
+      size: 6423
+    - path: uv.lock
+      hash: md5
+      md5: 2eac87aaadb9330b803f7b783ecba27e
+      size: 53140
+    params:
+      ../../configs/reports/xev-valencia-thresholds.yaml:
+        fit:
+          periods:
+          - 10
+          - 100
+          each: 10
+          shares:
+          - 0.9
+          - 0.95
+          - 0.98
+          - 0.99
+          constants:
+          - 10
+          - 20
+          - 30
+          - 40
+          - 60
+          - 80
+          drop: 0.1
+          date: 10-11
+          windows:
+          - 15
+          - 31
+          - 91
+          - 365
+          - 3650
+          short:
+            window: 15
+            share: 0.95
+          gaps_from: 2000
+          large: 50.0
+          small: 5.0
+          halves: 1982
+        thresholds:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          wet: 1.0
+          window: 365
+          fewest: 0.9
+          around: 15
+          period: 100
+          inside: 0.9
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.4
+            - 1.8
+            - 141
+            shape:
+            - -0.4
+            - 0.9
+            - 66
+          rates: 9
+          levels:
+          - 3.0
+          - 3000.0
+          - 121
+          steps: 32
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: b3b61f273d1d9e554e0dc42eb12ee2e3
+      size: 30594
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-block-maxima/blocks.js
+      hash: md5
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw.py
+      hash: md5
+      md5: 872c838bd3e91afa475461b037c9929a
+      size: 3551
+    - path: fits/fit.json
+      hash: md5
+      md5: b3b61f273d1d9e554e0dc42eb12ee2e3
+      size: 30594
+    - path: lines.js
+      hash: md5
+      md5: 9f27a4af2cb3c8cda8ebb7255129e496
+      size: 13155
+    - path: thresholds.py
+      hash: md5
+      md5: cc093b967e173f91651bf023e909cb01
+      size: 6423
+    - path: uv.lock
+      hash: md5
+      md5: 2eac87aaadb9330b803f7b783ecba27e
+      size: 53140
+    params:
+      ../../configs/reports/xev-valencia-thresholds.yaml:
+        draw:
+          start: 26
+          view: 1970
+          windows:
+          - 15
+          - 91
+          - 365
+          - 3650
+        fit:
+          periods:
+          - 10
+          - 100
+          each: 10
+          shares:
+          - 0.9
+          - 0.95
+          - 0.98
+          - 0.99
+          constants:
+          - 10
+          - 20
+          - 30
+          - 40
+          - 60
+          - 80
+          drop: 0.1
+          date: 10-11
+          windows:
+          - 15
+          - 31
+          - 91
+          - 365
+          - 3650
+          short:
+            window: 15
+            share: 0.95
+          gaps_from: 2000
+          large: 50.0
+          small: 5.0
+          halves: 1982
+        thresholds:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          wet: 1.0
+          window: 365
+          fewest: 0.9
+          around: 15
+          period: 100
+          inside: 0.9
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.4
+            - 1.8
+            - 141
+            shape:
+            - -0.4
+            - 0.9
+            - 66
+          rates: 9
+          levels:
+          - 3.0
+          - 3000.0
+          - 121
+          steps: 32
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-thresholds
+      hash: md5
+      md5: 3964a16625d28e0c0b430aa40d90f910.dir
+      size: 688239
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: 3964a16625d28e0c0b430aa40d90f910.dir
+      size: 688239
+      nfiles: 6

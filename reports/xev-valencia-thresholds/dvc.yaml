@@ -1,0 +1,62 @@
+# The fits and figures of the page on thresholds: `pixi run dvc repro reports/xev-valencia-thresholds/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes 20 seconds and `judge` two minutes on four cores.
+# The days are those of `../xev-valencia-wettest-day`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit.py
+      - pyproject.toml
+      - thresholds.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-thresholds.yaml:
+          - fit
+          - thresholds
+    outs:
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - judge.py
+      - made.py
+      - pyproject.toml
+      - thresholds.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-thresholds.yaml:
+          - judge
+          - thresholds
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-block-maxima/blocks.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw.py
+      - fits/fit.json
+      - lines.js
+      - thresholds.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-thresholds.yaml:
+          - draw
+          - fit
+          - thresholds
+    outs:
+      - ../../docs/apps/browser/data/valencia-thresholds
+      - html
