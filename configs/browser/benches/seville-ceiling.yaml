@@ -1,0 +1,24 @@
+# A tutorial report that ranks nothing on held-out data: it asks where the ceiling of one record is,
+# and how well simulated records find theirs. So it has no parts and no results, and its page shows
+# the report's figures.
+id: seville-ceiling
+problem: extreme-values
+dataset: seville-hottest-days
+name: Where is the ceiling?
+report: xev-three-tails
+drawn_by: draw_weibull
+hidden: Nothing of the record. Made-up records with a known ceiling say how well one can be found.
+seen: "the hottest day of each year from 1951 to 2022, and the record up to each year"
+rival: normal-maxima
+verdict: >-
+  The heat of Seville has a ceiling, and the record can't say where: 47.3 to 62 °C. In 1994 the most
+  likely one was 45.8 °C, and the next summer had 46.6 °C. The 100-year level moves eight times less
+  than the ceiling that is assumed.
+# The report's figures, by the name of their file: its stage `draw_weibull` writes them for this page.
+figures:
+  approach: The curve and its ceiling
+  growing: The ceiling after each year of the record
+  cap: If you knew the ceiling
+  made: Made-up records with a known ceiling
+next: >-
+  A ceiling that moves with the temperature of the air above.

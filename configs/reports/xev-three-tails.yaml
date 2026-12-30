@@ -65,3 +65,23 @@ fit_frechet:
     records: 300
     grid: {location: [15.0, 105.0, 41], scale: [8.0, 80.0, 43], shape: [-0.6, 0.96, 79]}
   seed: 0
+
+fit_weibull:
+  steps: [100, 1000, 10000]  # years
+  near: 1.0  # degC below the ceiling: how rare is that?
+  grid: {location: [40.0, 46.0, 61], scale: [0.4, 3.4, 61], shape: [-0.9, 0.7, 161]}
+  from: 15  # years: the shortest record in the figure of the growing record
+  ends: 80.0  # degC: a ceiling above this is drawn as none
+  neighbour: 47.6  # degC, La Rambla, 14 August 2021, AEMET
+  caps: [46.7, 60.0, 67]  # degC: ceilings that we pretend to know
+  cap_grid: {location: [40.0, 43.6, 73], scale: [0.6, 3.4, 71]}
+  made:  # made-up records with a known ceiling
+    location: 41.7  # degC
+    scale: 1.7  # degC
+    shape: -0.22
+    lengths: [30, 72, 150, 500]  # years
+    records: 200
+    after: 50  # years: does one of them pass the ceiling of the best law?
+    shown: 60
+    grid: {location: [39.6, 43.8, 43], scale: [0.7, 3.9, 49], shape: [-0.9, 0.5, 141]}
+  seed: 0
