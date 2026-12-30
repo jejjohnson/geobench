@@ -1,0 +1,5 @@
+id: line-from-sizes
+name: A detection line from the sizes alone
+kind: Line or curve
+gives: a chance
+what: "Guesses which leaks can be seen from the sizes of the plumes that were seen, without the looks that saw nothing."

@@ -1,0 +1,5 @@
+id: last-look
+name: As in the last look
+kind: Average
+gives: a chance
+what: "Says that a source is seen again if the look before saw it, with the share of such looks that did."

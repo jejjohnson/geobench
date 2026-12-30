@@ -1,0 +1,20 @@
+# A tutorial report on sources that are looked at now and then. Its page shows the report's figures.
+id: permian-overpasses-and-clouds
+problem: extreme-values
+dataset: permian-overpasses
+name: "What satellite flights let through"
+report: xev-permian-looks
+drawn_by: draw_overpasses
+hidden: "Made events whose rate is known, and the looks that were taken away"
+seen: "The flights of 2024 with their clouds, and 3,048 looks of an aircraft"
+rival: count-as-seen
+verdict: >-
+  Sentinel-2 sees 2 % of leaks that last three hours on average, and 85 % of those that last four weeks on average. Made events are counted seven times too rarely, and the corrected rate is right: 0.48 where the truth is 0.5. But for that you must know how long a leak lasts, and looks that are days apart can't tell you.
+# The report's figures, by the name of their file: its stage `draw_overpasses` writes them for this page.
+figures:
+  year: "A year of flights, and the events that they catch"
+  lengths: "The share seen, by how long an event lasts"
+  corrected: "A made year, counted and corrected"
+  fewer: "The same sources with fewer looks"
+next: >-
+  Clouds at the place itself, and looks at other hours of the day.

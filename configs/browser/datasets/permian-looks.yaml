@@ -8,7 +8,7 @@ unit: kg/h
 carrier: Table
 place: Permian Basin, Texas and New Mexico
 years: "30 April to 17 May 2024"
-size: "1,222 plumes that the authors kept, in 222 flight strips"
+size: "3,048 looks at 497 sources, and the 1,222 plumes that the authors kept, in 222 flight strips"
 source: "The imaging spectrometer of the Global Airborne Observatory (GAO)"
 reference: {text: "Cusworth et al. 2026, Nature Communications", url: "https://doi.org/10.1038/s41467-026-68804-7"}
 get: {text: "The sources and the plumes on Zenodo", url: "https://zenodo.org/records/17862304"}

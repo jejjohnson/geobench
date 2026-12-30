@@ -1,0 +1,5 @@
+id: count-as-seen
+name: Count what was seen
+kind: Average
+gives: one value
+what: "Divides the events or the looks that saw something by the time or by all looks, as if nothing could be missed."

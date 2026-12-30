@@ -1,0 +1,279 @@
+# The fits and figures of the pages of chapter 20 of the extremes series, on sources that are looked at now and then: `pixi run dvc repro reports/xev-permian-looks/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The seven fits take about a quarter of an hour on four cores. `fetch_overpasses` asks an open catalogue for two lists of flights.
+stages:
+  fit_pairs:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_pairs.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-marks/fits/moving_marks.json
+      - ../xev-permian-marks/plumes.py
+      - drawing_lots.py
+      - fit_pairs.py
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - drawing_lots
+          - fit_pairs
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/pairs.json
+  fit_on_off:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_on_off.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - chain.py
+      - drawing_lots.py
+      - fit_on_off.py
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - fit_on_off
+          - looks
+    outs:
+      - fits/on_off.json
+  fit_on_off_study:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_on_off_study.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - chain.py
+      - drawing_lots.py
+      - fit_on_off_study.py
+      - fits/on_off.json
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - fit_on_off_study
+          - looks
+    outs:
+      - fits/on_off_study.json
+  fit_kinds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_kinds.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - chain.py
+      - drawing_lots.py
+      - fit_kinds.py
+      - fits/on_off.json
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - fit_kinds
+          - looks
+    outs:
+      - fits/kinds.json
+  fetch_overpasses:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_overpasses.py
+    deps:
+      - ../../src/geobench/worlds/observers/looks.py
+      - fetch_overpasses.py
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - fetch_overpasses
+          - looks
+    outs:
+      - data/overpasses.json
+  fit_schedule:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_schedule.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - chain.py
+      - data/overpasses.json
+      - drawing_lots.py
+      - fit_schedule.py
+      - fits/kinds.json
+      - fits/pairs.json
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - fit_schedule
+          - looks
+    outs:
+      - fits/schedule.json
+  fit_now:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_now.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - chain.py
+      - drawing_lots.py
+      - fit_now.py
+      - looks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - fit_now
+          - looks
+    outs:
+      - fits/now.json
+  draw_detection:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_detection.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-marks/fits/moving_marks.json
+      - detection.js
+      - draw_detection.py
+      - fits/pairs.json
+      - looks.py
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - fit_pairs
+          - looks
+    outs:
+      - ../../docs/apps/browser/data/permian-which-leaks-are-seen
+      - html/detection
+  draw_on_off:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_on_off.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_on_off.py
+      - fits/on_off.json
+      - fits/on_off_study.json
+      - looks.py
+      - on_off.js
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - ../../docs/apps/browser/data/permian-sources-that-switch
+      - html/on_off
+  draw_overpasses:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_overpasses.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_overpasses.py
+      - fits/schedule.json
+      - looks.py
+      - overpasses.js
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - ../../docs/apps/browser/data/permian-overpasses-and-clouds
+      - html/overpasses
+  draw_panel_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_panel_filter.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_panel_filter.py
+      - fits/kinds.json
+      - fits/on_off.json
+      - looks.py
+      - panel_filter.js
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - ../../docs/apps/browser/data/permian-many-sources
+      - html/panel_filter
+  draw_is_it_on:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_is_it_on.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_is_it_on.py
+      - fits/now.json
+      - is_it_on.js
+      - looks.py
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - fit_now
+          - looks
+    outs:
+      - ../../docs/apps/browser/data/permian-is-it-on-now
+      - html/is_it_on
