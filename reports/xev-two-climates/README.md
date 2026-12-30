@@ -6,6 +6,7 @@ The fits and figures of chapter 9 of the extremes series in pyrox (`docs/xtreme/
 |---|---|---|
 | 9.1 How much more likely? (`xev_probability_ratio.md`) | `fit_probability_ratio.py`, `draw_probability_ratio.py`, `probability_ratio.js`, `check_probability_ratio.py` | `iberia-more-likely-heat` |
 | 9.2 How much more intense? (`xev_intensity.md`) | `fetch_stations.py` (by hand), `fit_intensity.py`, `draw_intensity.py`, `intensity.js`, `check_intensity.py` | `iberia-hotter-and-wetter` |
+| 9.3 Records (`xev_records.md`) | `fit_records.py`, `draw_records.py`, `records.js`, `check_records.py` | `seville-records` |
 
 ## What it says
 
@@ -26,6 +27,14 @@ The fits and figures of chapter 9 of the extremes series in pyrox (`docs/xtreme/
 - **One station says next to nothing about rain:** −7 % (−37 to 37) in València.
 - **Foreseen in 2000, the change of the hottest day is off by 0.9 °C at a typical station**, against 1.6 for "no change". For the wettest day it is off by 17 %, against 9.
 
+**9.3 Records**
+
+- **Seville's hottest day of the year has set 4 records in 75 years, and 4.9 are due** in a climate that stands still. A count sees a warming like Seville's in 9 % of made-up records, and a line that is just as strict in 83 %.
+- **The dates of the calendar show the warming:** 71 hot records and 13 cold ones from 2021 to 2025, with 25 of each due, and 10 to 43 with the years in a random order.
+- **With a drift the chance of a record is a softmax of the locations**, and it levels off at 1 − exp(−β/σ): 22 % a year for the mean of the globe, which had 15 records in 51 years. That holds for a Gumbel. Seville's law has a ceiling, and there the drift counts for more: 3.7 % in year 75, where the formula says 2.3.
+- **Foreseen in 2000:** 327 hot records of the dates later, and 255 came. 84 cold ones, and 91 came. Without a trend it would be 138 and 151, and with the line of all 75 years 277 and 80.
+- **In 60 % of Iberia's cells the hottest day since 1950 came in the last five years.** With the years in a random order it is up to 25 %.
+
 | File | What it is |
 |---|---|
 | `climates.py`, `climates.js` | What the pages share: a ratio that can be infinite, its range, and the standard plot of yearly maxima |
@@ -40,4 +49,4 @@ pixi run dvc repro reports/xev-two-climates/dvc.yaml
 cp reports/xev-two-climates/html/*/*.mjs ../pyrox/docs/xtreme/figures/   # pyrox holds a copy of each module
 ```
 
-We acknowledge the E-OBS dataset and the data providers in the ECA&D project (https://www.ecad.eu). E-OBS is for research and education that isn't commercial. The temperature of the globe is NOAAGlobalTemp 6.1 (Vose et al., 2021). The stations are from AEMET.
+We acknowledge the E-OBS dataset and the data providers in the ECA&D project (https://www.ecad.eu). E-OBS is for research and education that isn't commercial. The temperature of the globe is NOAAGlobalTemp 6.1 (Vose et al., 2021). The stations are from AEMET, and the days of Seville from NOAA's GHCN-Daily.

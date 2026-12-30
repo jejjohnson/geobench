@@ -54,3 +54,22 @@ fit_intensity:
   smooth: 11  # years, of the lines in the figure
   least: 200  # independent draws that a fit must be worth
   seed: 0
+
+fit_records:
+  years: [1951, 2025]  # whole years of NOAA's record of Seville
+  place: seville
+  leap: 59  # the column of 29 February, which most years don't have
+  split: 2001  # the first year that the forecast doesn't see
+  window: 15  # days on each side of a date, whose departures are its weather
+  shuffled: 2000  # orders of the years
+  made: 20000  # records from a law, for the number of records in them
+  level: 0.05  # of a test
+  ahead: 10  # years to come
+  pieces: [[1961, 1980], [1981, 2000], [2001, 2010], [2011, 2020], [2021, 2025]]
+  long: 400  # years of made-up records with a steady drift
+  last: 100  # of them, for the chance of a record in the long run
+  around: 5  # years on each side of the last one of Seville, to smooth the chance there
+  steady: 1975  # the first year of the globe's steady warming
+  late: [2016, 2021]  # first years for the question when the cells had their hottest day
+  least: 200  # independent draws that a fit must be worth
+  seed: 0

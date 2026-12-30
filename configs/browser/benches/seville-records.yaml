@@ -1,0 +1,26 @@
+# A tutorial report that counts how often records fall, against how often they should, and tests a forecast of their number
+# on the years that came after a fit. It ranks nothing on one hidden part, so it has no parts and no results.
+id: seville-records
+problem: extreme-values
+dataset: seville-hottest-days
+name: How often a record of heat should fall
+report: xev-two-climates
+drawn_by: draw_records
+hidden: The 25 years after 2000, for fits that end there. The fits say on how many dates of the calendar a record falls later.
+seen: "every day in Seville from 1951 to 2025, the hottest day of each year from 1950 to 2025 in 997 cells of Iberia, and the warming of the globe"
+rival: normal-maxima
+verdict: >-
+  Seville's yearly maxima have 4 records in 75 years, and 4.9 are due in a climate that stands still: such a count sees a
+  trend like Seville's in 9 of 100 cases, a line in 83. The dates of the calendar show it: from 2021 to 2025 they brought 71
+  hot records and 13 cold ones, with 25 of each due. Fits that end in 2000 foresaw 327 hot records later, 255 came, and 138
+  were due without a trend. In 60 % of Iberia's cells the hottest day fell in the last five years.
+# The report's figures, by the name of their file: its stage `draw_records` writes them for this page.
+figures:
+  years: Four records in 75 years
+  counting: How many records a climate brings
+  dates: Every record of every date
+  pieces: Hot and cold records, against a climate that stands still
+  drift: The chance of a record, with and without a drift
+  map: When each place had its hottest day
+next: >-
+  How far a record goes beyond the one before, with a law for the margins.
