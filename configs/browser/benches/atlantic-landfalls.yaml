@@ -1,0 +1,22 @@
+# A tutorial report that ranks nothing on held-out data: it counts the events of one record under a
+# constant rate, and tests the ranges on simulated ones. So it has no parts and no results, and its
+# page shows the report's figures.
+id: atlantic-landfalls
+problem: extreme-values
+dataset: atlantic-landfalls
+name: "Counts and gaps of hurricanes"
+report: xev-atlantic-landfalls
+hidden: Nothing of the record. The ranges are tested on simulated records whose rate is known.
+seen: "205 landfalls in 126 seasons"
+rival: constant-rate
+verdict: >-
+  A constant rate is enough. The 11.8 years without a major landfall have a chance of 1 in 700 for one
+  gap, but a record of 126 years has such a wait somewhere in 10 cases of 100.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: "Hurricanes that reached the United States, season by season"
+  counts: "Hurricanes in a season, and what a constant rate expects"
+  gaps: "The time from one hurricane to the next, on two clocks"
+  again: More records of 126 years with the same rate
+next: >-
+  A rate that follows the season, the ocean or the NAO, scored on seasons that it hasn't seen.

@@ -1,0 +1,57 @@
+# The fits and figures of the page on the homogeneous Poisson process: `pixi run dvc repro reports/xev-atlantic-landfalls/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and takes seconds.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - data/basin.csv
+      - data/landfalls.csv
+      - fit.py
+      - pyproject.toml
+      - storms.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-atlantic-landfalls.yaml:
+          - fetch_data.seasons
+          - fit
+          - storms
+    outs:
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - judge.py
+      - pyproject.toml
+      - storms.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-atlantic-landfalls.yaml:
+          - fetch_data.seasons
+          - judge
+          - storms
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-block-maxima/blocks.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/landfalls.csv
+      - draw.py
+      - fits/fit.json
+      - hurricanes.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-atlantic-landfalls.yaml:
+          - draw
+          - fetch_data.seasons
+          - storms.major
+    outs:
+      - ../../docs/apps/browser/data/atlantic-landfalls
+      - html
