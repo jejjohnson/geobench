@@ -8,10 +8,10 @@ import numpy as np
 import walk
 from curves import lines, shaped
 from fit_gp_trend import places
-from laws import ENDS
-from moving import Law, posterior, quantiles, told as told_draws, worth
+from laws import ENDS, three
+from moving import posterior, quantiles, told as told_draws, worth
 from pyrox_xtreme.primitives import gev_icdf, gev_return_level
-from trends import NOTHING, PRIOR, decades, later_years, record, straight
+from trends import PRIOR, decades, later_years, record, straight
 from walk import HERE, PERIOD, curves, grid, heights, scores, told, walked, weights
 
 from geobench.tutorials.settings import read_settings
@@ -111,13 +111,6 @@ def judge(kind, years, g, rng):
     return said, np.asarray(y), place
 
 
-def spread(values, chance):
-    """Quantiles of a number of the law, whose values repeat over the grid."""
-    apart, where = np.unique(np.asarray(values), return_inverse=True)
-    total = np.cumsum(np.bincount(where, chance))
-    return np.interp(ENDS, total - np.diff(total, prepend=0) / 2, apart).tolist()
-
-
 def one_curve(y, g):
     """The location of each year and the step size of a record, from all of its years."""
     p = walked(jnp.asarray(y), jnp.ones(len(y), bool), g)
@@ -161,7 +154,7 @@ if __name__ == "__main__":
             for v in (before, w)
         ],
     )
-    out["scale"], out["shape"] = spread(g.scale, laws), spread(g.shape, laws)
+    out["scale"], out["shape"] = three(g.scale, laws), three(g.shape, laws)
     out["walk"] = curves(p, g)
     out["leaning"] = leaning(span, full, seen, years.mean(), g)
     print("steps", np.round(steps, 2), "\n", np.round(w, 3), out["steps"]["said"])

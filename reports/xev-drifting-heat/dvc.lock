@@ -50,8 +50,8 @@ stages:
       size: 3134
     - path: fit_random_walk.py
       hash: md5
-      md5: bb329ae4bf02cc6d01510f8356916604
-      size: 9450
+      md5: a7d4a26ae126eeef1d43bc8528b08439
+      size: 9130
     - path: pyproject.toml
       hash: md5
       md5: 76341d9d462e2b6020efd01b8620f941
@@ -305,8 +305,8 @@ stages:
     outs:
     - path: fits/random_walk.json
       hash: md5
-      md5: f2637f903e8f12d72969d978242725cf
-      size: 99536
+      md5: 064aa762104277c45b0f74b432cd3b44
+      size: 99535
   draw_random_walk:
     cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
       --locked python draw_random_walk.py
@@ -389,8 +389,8 @@ stages:
       size: 2500
     - path: fits/random_walk.json
       hash: md5
-      md5: f2637f903e8f12d72969d978242725cf
-      size: 99536
+      md5: 064aa762104277c45b0f74b432cd3b44
+      size: 99535
     - path: pyproject.toml
       hash: md5
       md5: 76341d9d462e2b6020efd01b8620f941
