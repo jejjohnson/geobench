@@ -17,7 +17,7 @@ On 408 simulated records of 88 summers for each memory, the share whose 90 % ran
 
 | Correlation of a night with the next | Every night | Runs, r = 1 | Runs, r = 30 | Separation, d = 3 |
 |---|--:|--:|--:|--:|
-| 0 | 89 % | 89 % | 76 % | 88 % |
+| 0 | 89 % | 88 % | 76 % | 88 % |
 | 0.7 | 84 % | 90 % | 83 % | 90 % |
 | 0.9 | 61 % | 90 % | 85 % | 82 % |
 
