@@ -1,0 +1,583 @@
+schema: '2.0'
+stages:
+  fetch_data:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_data.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: fetch_data.py
+      hash: md5
+      md5: cdefaa789d48e6d2a913586829e48f65
+      size: 4022
+    - path: pyproject.toml
+      hash: md5
+      md5: 3042d854ec0864dd91f63e09d9b28d53
+      size: 523
+    - path: uv.lock
+      hash: md5
+      md5: dc1bedcf6fca78c8a06ee1d70eda181f
+      size: 39211
+    params:
+      ../../configs/reports/new-methods-small-records.yaml:
+        fetch_data:
+          bottles:
+            url: 
+              https://zenodo.org/api/records/10019903/files/BATS_Bottle.xlsx/content
+            sha256: 
+              71ccfddda92bc113b8fc8135acbc9c084b7d185129109df996a303b609fb691c
+          production:
+            url: 
+              https://zenodo.org/api/records/10019979/files/BATS_Primary_Production.xlsx/content
+            sha256: 
+              286a3525a7adee62744238b41dead13ef57f3d69edfc73283bab615fefca250d
+          pigments:
+            url: 
+              https://zenodo.org/api/records/10020053/files/BATS_Pigments.xlsx/content
+            sha256: 
+              67be4ccebedb33753e904c521fbe969419032a5e1dfadcae9bf8e313c0940aea
+          surface: 12.0
+          ocads: https://www.ncei.noaa.gov/data/oceans/ncei/ocads/data/
+          mooring:
+            0100065/BTM_64W_32N_Oct05_Jul06.csv: 
+              43257664420321adb76fcbe79917ac084246f4ba2c2edf29fe5fbe33d538d552
+            0100065/BTM_64W_32N_Jul06_Mar07.csv: 
+              18ce287f6415f65a515701a3a7c7797c180ed9e68f38ed92ed3be82413c60e48
+            0100065/BTM_64W_32N_Mar07_Oct07.csv: 
+              fdfa9378329f9ad519a20510becc3d00460dbe141f789d7f9112d8f79e922b35
+          ship:
+            0225195/33H420200121.csv: 
+              de30aa29386204cd08559b2f07061454f5782a435f4d34accae1c8ad7e680446
+            0225195/33H420200817.csv: 
+              cdec16765ce30fe0e158f418b6935e666b7d4a5e925984beb5f0abe81a74a167
+            0225195/33H420200916.csv: 
+              9969a9f97a48c782541ff1f3416618c75c340a6b7b6202fbfc847308aebc677a
+            0225195/33H420200923.csv: 
+              a1ec16af820536c9652eba33328edbfbd1f0ada9686412e7a5804db960ea9695
+            0225195/33H420201114.csv: 
+              49089d77af34c4c8913be32b49e9558d7d3b01b292d44fcb4c264b5f759cfd58
+            0225195/33H420201209.csv: 
+              111e9aea85f928466bc34f5a7ccc7de84b864b0ffcf5108f8ef9098bda1a85a2
+            0245560/33H420210211.csv: 
+              6baf3e6a9db8e492931a73e8e8339687f02e603ca25159f851c74c1c0d6aa054
+            0245560/33H420210314.csv: 
+              1a6a2228d028902684bd908239628318da5fedba1a25da022aa57da80b7ee32b
+            0245560/33H420210428.csv: 
+              cf9f8d502194578c9ca2990f24e3025421e80d50231ce717a2b31dabe67f55b6
+            0245560/33H420210511.csv: 
+              0086b5ec4926ef1d4ea34679df0cc4cdfe7db89a3282bd7909b5e40bd9e27eab
+            0245560/33H420210614.csv: 
+              db33ecec7265cc9787c16561357735e2d3924ae8581ae062a7e720806a1178fb
+            0245560/33H420210708.csv: 
+              56c22e6ea865f6fb9d96953b7cd940452fc53d34bd6520a9598ed099334db64f
+            0245560/33H420210815.csv: 
+              4ef2071e8ffb5c543a653a2338d20a25d90a1aeca83c145f62c2d0d2b14409e8
+            0245560/33H420210911.csv: 
+              a20a39623d3c1901bd144db91c5c8a1891cdad7c4e8631402579cd3c133055ee
+            0245560/33H420211208.csv: 
+              eafb92040cfe5100ad1bfcfdf78f1e0fba1f1edb31f36e5e955ae1a87620b35b
+            0276353/33H420220329.csv: 
+              688f10d05223689f4d8645c7f44a8560c24287be6e7edf32441b7cff86db615a
+            0276353/33H420220406.csv: 
+              b77cc109fa523eb902bc5f26c5ec5cd2c8721f0406c10c1478e770541e319b8c
+            0276353/33H420220430.csv: 
+              2cc3ca2e68a621ac8d75735048fc255d158110c4d27cf3b88ca153edc15ae6b7
+            0276353/33H420220713.csv: 
+              83ce5abfe6be23dca771d6bfab11a7494a629593ed1731caeb51e873c897b890
+            0276353/33H420220812.csv: 
+              d9c2c5c3fc4d31abea5c4116569627aa297924348bc2351e72f284f30fb788ea
+            0276353/33H420220915.csv: 
+              a72256501ea393c1cb24fa51911cc86fd000183165ec15e73c7de58c46efd9d9
+            0276353/33H420221123.csv: 
+              32883808f9cb38d1fee9fa5bf8b11f3d7ae2298ff6aa6b86b2ce8ee175b7c4ae
+            0276353/33H420221212.csv: 
+              07f8f80199cb50c6114d195d76e489a8e4e0b56f1211a37d1304cb7e4a9c9578
+          station:
+          - 31.67
+          - -64.17
+          near: 30.0
+          markets:
+            url: 
+              https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/EuStockMarkets.csv
+            sha256: 
+              aa5513f3ca55daf51294accae9a3f946e957ba53f405dc4fafb4e125e5c03818
+          temperature:
+            url: 
+              https://raw.githubusercontent.com/ClimateIndicator/data/0f2765d/data/base/global_mean_temperatures/annual_averages.csv
+            sha256: 
+              21e5f15fedd8c24e2fc39c9c486132b8246ef4666a62e7a1a41410273131d971
+          forcing:
+            url: 
+              https://raw.githubusercontent.com/ClimateIndicator/data/0f2765d/data/base/effective_radiative_forcing/ERF_best_aggregates.csv
+            sha256: 
+              68e66370d5dd13134a275e21998c4ec517ca96d37fd3ee2865dc1a307c2200d9
+    outs:
+    - path: data/bottles.csv
+      hash: md5
+      md5: 405bed72876faba4215387a00db7ef62
+      size: 686659
+    - path: data/climate.csv
+      hash: md5
+      md5: 2281b7189ceae79bcf1b3d9abceca60a
+      size: 4124
+    - path: data/markets.csv
+      hash: md5
+      md5: 6305906f3e2781fae131ad883e975da7
+      size: 53777
+    - path: data/pigments.csv
+      hash: md5
+      md5: 573e1670e1ad085ba216ab106a85d197
+      size: 41070
+    - path: data/pressures.csv
+      hash: md5
+      md5: a483fea20f85d8d14ed640d5ed115065
+      size: 1284968
+    - path: data/production.csv
+      hash: md5
+      md5: ff5177e5c8c099e8e85f06f5242c5149
+      size: 156525
+  plankton:
+    cmd: env PYTHONPATH=../../src uv run --locked python plankton.py
+    deps:
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/kb/backends/numpy/stepping.py
+      hash: md5
+      md5: d6d97e61f2976dba333fa59cfbe42c9a
+      size: 5419
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
+      size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/sea.py
+      hash: md5
+      md5: 49a878848e7a1af00986a8a3d83d5dda
+      size: 8040
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/dynamical_systems.py
+      hash: md5
+      md5: cb0b09ddd322be81cd0c79bc5f68caa3
+      size: 2691
+    - path: data/bottles.csv
+      hash: md5
+      md5: 405bed72876faba4215387a00db7ef62
+      size: 686659
+    - path: data/pigments.csv
+      hash: md5
+      md5: 573e1670e1ad085ba216ab106a85d197
+      size: 41070
+    - path: data/production.csv
+      hash: md5
+      md5: ff5177e5c8c099e8e85f06f5242c5149
+      size: 156525
+    - path: plankton.py
+      hash: md5
+      md5: 41b588d9a1d33618279cf52c1b6bb78e
+      size: 4658
+    - path: pyproject.toml
+      hash: md5
+      md5: 3042d854ec0864dd91f63e09d9b28d53
+      size: 523
+    - path: uv.lock
+      hash: md5
+      md5: dc1bedcf6fca78c8a06ee1d70eda181f
+      size: 39211
+    params:
+      ../../configs/reports/new-methods-small-records.yaml:
+        fetch_data.station:
+        - 31.67
+        - -64.17
+        plankton:
+          bench: bermuda-plankton-growth
+          bottles_at_least: 7
+          deepest: 130.0
+          floor: 140.0
+          apart: 2.0
+          clear: 0.75
+          visible: 2.06
+          shift: 182
+          bloom:
+          - 1
+          - 2
+          - 3
+          - 4
+          periods:
+          - - 1989
+            - 1993
+          - - 1994
+            - 1998
+          - - 1999
+            - 2003
+          - - 2004
+            - 2008
+          - - 2009
+            - 2013
+          - - 2014
+            - 2018
+          - - 2019
+            - 2022
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: model
+            rival: usual
+            part: all
+            expect: fail
+          - id: scaled
+            method: scaled
+            rival: usual
+            part: all
+            expect: fail
+          - id: warm_side
+            method: scaled
+            rival: no_warmth
+            part: all
+            expect: fail
+          - id: wrong_season
+            method: wrong_season
+            rival: usual
+            part: all
+            expect: fail
+    outs:
+    - path: ../../docs/apps/browser/data/bermuda-plankton-growth
+      hash: md5
+      md5: 93d9c22afc5cfba89f6559e6f4a87fd9.dir
+      size: 58976
+      nfiles: 1
+    - path: ../../results/metrics/browser/bermuda-plankton-growth.json
+      hash: md5
+      md5: 663c7b8fa0e240fe44f5642b01f02cd2
+      size: 7392
+  carbon:
+    cmd: env PYTHONPATH=../../src uv run --locked python carbon.py
+    deps:
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/kb/backends/numpy/stepping.py
+      hash: md5
+      md5: d6d97e61f2976dba333fa59cfbe42c9a
+      size: 5419
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
+      size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/sea.py
+      hash: md5
+      md5: 49a878848e7a1af00986a8a3d83d5dda
+      size: 8040
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/dynamical_systems.py
+      hash: md5
+      md5: cb0b09ddd322be81cd0c79bc5f68caa3
+      size: 2691
+    - path: carbon.py
+      hash: md5
+      md5: 195d4cc747ea07faf0bec68dd2f4ccfa
+      size: 3756
+    - path: data/bottles.csv
+      hash: md5
+      md5: 405bed72876faba4215387a00db7ef62
+      size: 686659
+    - path: data/pressures.csv
+      hash: md5
+      md5: a483fea20f85d8d14ed640d5ed115065
+      size: 1284968
+    - path: pyproject.toml
+      hash: md5
+      md5: 3042d854ec0864dd91f63e09d9b28d53
+      size: 523
+    - path: uv.lock
+      hash: md5
+      md5: dc1bedcf6fca78c8a06ee1d70eda181f
+      size: 39211
+    params:
+      ../../configs/reports/new-methods-small-records.yaml:
+        carbon:
+          bench: bermuda-carbon-pressure
+          apart: 0.5
+          near: 30.0
+          periods:
+          - - 2005
+            - 2006
+          - - 2007
+            - 2007
+          - - 2020
+            - 2020
+          - - 2021
+            - 2021
+          - - 2022
+            - 2022
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: chemistry
+            rival: warmth
+            part: all
+            expect: pass
+          - id: no_borate
+            method: no_borate
+            rival: warmth
+            part: all
+            expect: fail
+        fetch_data.station:
+        - 31.67
+        - -64.17
+    outs:
+    - path: ../../docs/apps/browser/data/bermuda-carbon-pressure
+      hash: md5
+      md5: f06d2e0dcfeeaaec3bd1abf6d5e538cd.dir
+      size: 5706
+      nfiles: 1
+    - path: ../../results/metrics/browser/bermuda-carbon-pressure.json
+      hash: md5
+      md5: 9569f3a27b59621f6d68732dd8f77141
+      size: 1836
+  warming:
+    cmd: env PYTHONPATH=../../src uv run --locked python warming.py
+    deps:
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/kb/backends/numpy/stepping.py
+      hash: md5
+      md5: d6d97e61f2976dba333fa59cfbe42c9a
+      size: 5419
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
+      size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/dynamical_systems.py
+      hash: md5
+      md5: cb0b09ddd322be81cd0c79bc5f68caa3
+      size: 2691
+    - path: data/climate.csv
+      hash: md5
+      md5: 2281b7189ceae79bcf1b3d9abceca60a
+      size: 4124
+    - path: pyproject.toml
+      hash: md5
+      md5: 3042d854ec0864dd91f63e09d9b28d53
+      size: 523
+    - path: uv.lock
+      hash: md5
+      md5: dc1bedcf6fca78c8a06ee1d70eda181f
+      size: 39211
+    - path: warming.py
+      hash: md5
+      md5: d7ab2bb08e2e0d897bd04c617510d4d8
+      size: 3752
+    params:
+      ../../configs/reports/new-methods-small-records.yaml:
+        warming:
+          bench: planet-ten-years-ahead
+          begins: 1850
+          counted_from:
+          - 1850
+          - 1900
+          last_seen:
+          - 1955
+          - 1965
+          - 1975
+          - 1985
+          - 1995
+          - 2005
+          - 2015
+          ahead: 10
+          late_from: 1995
+          line: 30
+          noise: 0.1
+          wide:
+            feedback:
+            - 1.16
+            - 1.5
+            capacity:
+            - 10.0
+            - 2.0
+          start:
+          - 0.0
+          - 0.1
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: box
+            rival: stays
+            part: all
+            expect: pass
+          - id: line
+            method: box
+            rival: line
+            part: all
+            expect: fail
+          - id: never_cools
+            method: never_cools
+            rival: line
+            part: all
+            expect: fail
+    outs:
+    - path: ../../docs/apps/browser/data/planet-ten-years-ahead
+      hash: md5
+      md5: 0e1b117a9356f7278c63eb72924d9fe0.dir
+      size: 9753
+      nfiles: 1
+    - path: ../../results/metrics/browser/planet-ten-years-ahead.json
+      hash: md5
+      md5: 4cf5deb7493472238d00ba1bc2269e25
+      size: 20237
+  savings:
+    cmd: env PYTHONPATH=../../src uv run --locked python savings.py
+    deps:
+    - path: ../../src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: ../../src/geobench/kb/backends/numpy/stepping.py
+      hash: md5
+      md5: d6d97e61f2976dba333fa59cfbe42c9a
+      size: 5419
+    - path: ../../src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: ../../src/geobench/tutorials/balances.py
+      hash: md5
+      md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
+      size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/dynamical_systems.py
+      hash: md5
+      md5: cb0b09ddd322be81cd0c79bc5f68caa3
+      size: 2691
+    - path: data/markets.csv
+      hash: md5
+      md5: 6305906f3e2781fae131ad883e975da7
+      size: 53777
+    - path: pyproject.toml
+      hash: md5
+      md5: 3042d854ec0864dd91f63e09d9b28d53
+      size: 523
+    - path: savings.py
+      hash: md5
+      md5: 4933c6cc83dd6160dd04823f933aae95
+      size: 4597
+    - path: uv.lock
+      hash: md5
+      md5: dc1bedcf6fca78c8a06ee1d70eda181f
+      size: 39211
+    params:
+      ../../configs/reports/new-methods-small-records.yaml:
+        savings:
+          bench: markets-next-day
+          fit_days: 1000
+          block: 107
+          recent: 21
+          starts:
+          - - 0.01
+            - 0.08
+            - 50.0
+          - - 0.01
+            - 0.05
+            - 10.0
+          - - 0.01
+            - 0.02
+            - 200.0
+          - - 0.02
+            - 0.05
+            - 1000.0
+          - - 0.01
+            - 0.3
+            - 3.0
+          forgets_in: 1000000.0
+          margin_spreads: 1.0
+          verdicts:
+          - id: main
+            method: roughness
+            rival: usual
+            part: all
+            expect: pass
+          - id: last_month
+            method: roughness
+            rival: month
+            part: all
+            expect: fail
+          - id: only_yesterday
+            method: only_yesterday
+            rival: usual
+            part: all
+            expect: fail
+    outs:
+    - path: ../../docs/apps/browser/data/markets-next-day
+      hash: md5
+      md5: 903f449437679f1fe126f5c774df5b95.dir
+      size: 200707
+      nfiles: 1
+    - path: ../../results/metrics/browser/markets-next-day.json
+      hash: md5
+      md5: 483bc1d288f889f1111e5f99784fc153
+      size: 10371

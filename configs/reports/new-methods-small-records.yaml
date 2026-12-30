@@ -72,6 +72,7 @@ plankton:
   clear: 0.75  # of the sunlight above the air, what reaches the sea under a clear sky
   visible: 2.06  # mol of light that plants can use in a MJ of sunlight: 0.45 of it, 4.57 mol/MJ
   shift: 182  # days: the broken variant reads the chlorophyll of half a year later
+  bloom: [1, 2, 3, 4]  # the months of the spring bloom, scored on their own
   periods: [[1989, 1993], [1994, 1998], [1999, 2003], [2004, 2008], [2009, 2013], [2014, 2018], [2019, 2022]]
   margin_spreads: 1.0
   verdicts:
@@ -87,8 +88,10 @@ savings:
   fit_days: 1000  # the first four years or so; the rest is held out
   block: 107  # days, about five months: the held-out days in eight parts
   recent: 21  # days, about a month
-  start: {usual: 0.01, reaction: 0.08, memory: 50.0}  # systemax's own example, where the fit begins
-  forgets_in: 1.0e6  # days: the broken variant believes every day whole and never calms down
+  # where the fit begins: usual size, reaction and memory [days]. The likelihood has more than
+  # one valley, so the best end of several starts is kept. The first is systemax's own example.
+  starts: [[0.01, 0.08, 50.0], [0.01, 0.05, 10.0], [0.01, 0.02, 200.0], [0.02, 0.05, 1000.0], [0.01, 0.3, 3.0]]
+  forgets_in: 1000000.0  # days: the broken variant believes every day whole and never calms down
   margin_spreads: 1.0
   verdicts:
     - {id: main, method: roughness, rival: usual, part: all, expect: pass}
@@ -99,8 +102,10 @@ savings:
 warming:
   bench: planet-ten-years-ahead
   begins: 1850
+  counted_from: [1850, 1900]  # the record's own zero of the warming; the forcing is counted from 1750
   last_seen: [1955, 1965, 1975, 1985, 1995, 2005, 2015]
   ahead: 10  # years
+  late_from: 1995  # the decades after this year, whose mean error is reported on its own
   line: 30  # years that the straight line is fitted to
   noise: 0.1  # degC: how far a year is from the smooth path
   # before the record is seen, as a mean and a factor for its spread

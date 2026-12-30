@@ -1,0 +1,5 @@
+id: roughness
+name: Roughness
+kind: Balance
+gives: one number for each day
+what: "Holds how rough the market is in one stock: a rough day fills it, and it drains back to the usual level."

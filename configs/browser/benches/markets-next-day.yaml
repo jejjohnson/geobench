@@ -1,0 +1,60 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `savings` of reports/new-methods-small-records/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: markets-next-day
+problem: short-range
+dataset: stock-markets
+name: How far a stock market moves on the next day
+report: new-methods-small-records
+hidden: "The size of each day’s move after the first thousand days, in four markets: {all.cells:.0f} moves of {held_out_days:.0f} days, one day ahead each"
+seen: "every day before it, and the first thousand days to fit the numbers"
+rival: average-curve
+# How the splits, numbered from 1, are called on the page.
+split_name: part
+split_axis: "Part of the hidden days, about five months each"
+split_says: For part
+splits: [1, 2, 3, 4, 5, 6, 7, 8]
+score: {name: RMSE, unit: "%", better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  The roughness of systemax beats “as rough as usual”, but only just: an error of
+  {roughness.all.rmse:.3f} against {usual.all.rmse:.3f} %. It does not beat the mean move of the last month, which has
+  no numbers to fit ({month.all.rmse:.3f} %).
+why: >-
+  Rough days come in groups, and both the model and the last month see that. Most of the error is the
+  luck of a single day, which no method can know. A model that believes yesterday alone is much worse
+  ({only_yesterday.all.rmse:.2f} %). The win is a narrow one: when the numbers are fitted to the first
+  800 days instead of 1,000, the gain no longer counts as a win.
+next: >-
+  A longer record. A thousand days say little about the memory: the fit gives {fit.SMI.memory:.0f} days
+  for one market and {fit.DAX.memory:.0f} for another. This tests a method and is no advice: it says how
+  far a market may move, never which way.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All four markets}
+  - {id: DAX, label: Germany (DAX)}
+  - {id: SMI, label: Switzerland (SMI)}
+  - {id: CAC, label: France (CAC)}
+  - {id: FTSE, label: United Kingdom (FTSE)}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: usual, short: As usual, model: average-curve, setup: "the mean move of the first thousand days"}
+  - {id: roughness, short: Roughness, model: roughness, setup: "three numbers for each market, fitted to the first thousand days"}
+  - {id: month, short: Last month, model: average-curve, setup: "the mean move of the last 21 days"}
+  - {id: only_yesterday, short: Only yesterday, model: roughness, setup: "the same model, when it believes every day whole"}
+
+# What the page’s first plot shows: its axes, and the case, look and lines to start with.
+shown: {along: Day of the hidden part, axis: "Size of the day’s move [%]", unit: "%", look: 0, case: 6, lines: [usual, roughness, month], digits: 2}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a forecast with its range, and the methods here are scored on one number, the size of the move. The curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {none: "Every forecast is for the next day, so there is no error by how far ahead. The parts above say in which market it is lost."}
+  range: {none: "No method here states a range for the size of the move."}
+  blind: {none: "Every forecast is for the next day only. How rare a very large move is was not scored either."}
+  # and the margin: does the gain hold through time?
+  steady: {plot: error-by-split}

@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: stock-markets
+name: Four stock markets
+what: "The closing prices of the main stock index of Germany, Switzerland, France and the United Kingdom, for each day of business"
+# No file in configs/records/: the report's own script fetches the table.
+records: []
+unit: points of the index
+carrier: GeoTimeSeries
+place: Frankfurt, Zurich, Paris and London
+years: 1991 to 1998
+size: 1,860 days of business
+source: "Erste Bank AG, Vienna, in the R package datasets (EuStockMarkets)"
+reference: {text: "The help page of EuStockMarkets in R", url: "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html"}
+get: {text: "Rdatasets, as text", url: "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/EuStockMarkets.csv"}
+used: []
+trap: >-
+  The four markets move together, so four markets are not four independent tests. Hold out stretches of
+  time, never single markets.

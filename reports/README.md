@@ -124,6 +124,7 @@ pixi run data-pull --recursive reports                 # every report
 | `xev-iberia-space-maxima/` | Tutorial 2.2 of the extremes series: maxima in space. 76 years of daily maps of Iberia, blocks of cells and their borders, how many places a block is worth, and windows that slide, with the ranges tested on simulated records |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 | `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
+| `new-methods-small-records/` | Four new methods of the knowledge base and of systemax on small public records, each against a simple rival: the carbon and the plankton off Bermuda, four stock markets and the planet's warming. Its plots are in the browser of the docs |
 
 ```python
 from geobench.tutorials.settings import read_settings

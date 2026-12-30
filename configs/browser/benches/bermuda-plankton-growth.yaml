@@ -1,0 +1,58 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `plankton` of reports/new-methods-small-records/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: bermuda-plankton-growth
+problem: one-quantity-from-another
+dataset: bermuda-station
+name: The growth of plankton off Bermuda, from the green at the surface
+report: new-methods-small-records
+hidden: "The carbon that plankton fixed in a day, measured with {profiles:.0f} profiles of bottles. It is hidden one period after the other"
+seen: "the chlorophyll and the temperature at the surface, the day of the year, and the growth of the other periods"
+rival: average-curve
+# How the splits, numbered from 1, are called on the page.
+split_name: period
+split_axis: First year of the period
+splits: [1989, 1994, 1999, 2004, 2009, 2014, 2019]
+score: {name: RMSE, unit: ln units, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  The model that satellites are read with loses to “what this month usually brings”, with an error of
+  {model.all.rmse:.2f} against {usual.all.rmse:.2f} on the logarithm of the growth, and it loses in
+  every period. We expected that before the first score.
+why: >-
+  The model is too low: its middle value is {model_middle:.0f} mg of carbon in a day under a square
+  metre, and the bottles say {read_middle:.0f}. One factor for the whole record helps only to
+  {scaled.all.rmse:.2f}. Its rate falls in water warmer than 20 °C, and off Bermuda that makes it
+  worse: with one rate for all temperatures the error is {no_warmth.all.rmse:.2f}.
+next: >-
+  A place where the growth differs more from month to month, such as the North Atlantic at 47° N,
+  where the green at the surface should say more. In the bloom off Bermuda (January to April) the model
+  comes close to the usual month, {model.bloom.rmse:.2f} against {usual.bloom.rmse:.2f}.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All profiles}
+  - {id: bloom, label: The bloom (January to April)}
+  - {id: rest, label: The rest of the year}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: usual, short: Usual month, model: average-curve, setup: "the mean of the same month in the other periods"}
+  - {id: model, short: Growth from green, model: production-from-chlorophyll, setup: "as published (Behrenfeld and Falkowski 1997)"}
+  - {id: scaled, short: "Green, scaled", like: model, model: production-from-chlorophyll, setup: "the same, times one factor from the other periods"}
+  - {id: no_warmth, short: "Green, one rate", model: production-from-chlorophyll, setup: "scaled too, with one rate for all temperatures"}
+  - {id: wrong_season, short: Half a year off, model: production-from-chlorophyll, setup: "scaled too, with the chlorophyll of half a year later"}
+
+# The axes of the page’s first plot, and the methods to start with.
+shown: {lines: [usual, model], axis: "Carbon fixed in a day [mg/m²]", unit: mg/m²}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a section over depth. The answer here is one number for the whole water column, so every answer is a dot in the next plot."}
+  curves: {plot: answers-one-by-one}
+  where: {none: "The growth is added up over depth before it is scored, so there is no error by depth. The parts above say in which months it is lost."}
+  range: {none: "No method here states a range, only one number."}
+  blind: {none: "The answer is a growth, and no salinity is estimated that a temperature-salinity diagram could check."}
+  # and the margin: does the loss hold in every period?
+  steady: {plot: error-by-split}

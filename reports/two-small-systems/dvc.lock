@@ -24,6 +24,10 @@ stages:
       hash: md5
       md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
       size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -38,12 +42,8 @@ stages:
       size: 2691
     - path: drug.py
       hash: md5
-      md5: fc5b53ca352657cf36b9a4102451b550
-      size: 4536
-    - path: shared.py
-      hash: md5
-      md5: 08974ec27337fd8a693617c7976cd804
-      size: 2729
+      md5: a1931c14419324e258072b2f76936c5d
+      size: 4648
     params:
       ../../configs/reports/two-small-systems.yaml:
         drug:
@@ -126,6 +126,10 @@ stages:
       hash: md5
       md5: 1cb1e89b23d178ed8c1a4efb1fa3c16c
       size: 7367
+    - path: ../../src/geobench/tutorials/benches.py
+      hash: md5
+      md5: 108cc52977ee0e334748df77b39438f7
+      size: 5214
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -140,12 +144,8 @@ stages:
       size: 2691
     - path: epidemic.py
       hash: md5
-      md5: a868231f4a172fc6c1b604138d7f3ae1
-      size: 5283
-    - path: shared.py
-      hash: md5
-      md5: 08974ec27337fd8a693617c7976cd804
-      size: 2729
+      md5: 6c8affa7c40cb6f54ab908646d508a09
+      size: 5395
     params:
       ../../configs/reports/two-small-systems.yaml:
         epidemic:

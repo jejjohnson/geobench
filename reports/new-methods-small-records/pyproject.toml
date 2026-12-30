@@ -1,0 +1,18 @@
+# The environment of every stage: `env PYTHONPATH=../../src uv run --locked python carbon.py` in this folder.
+[project]
+name = "new-methods-small-records"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    # the commit whose Roughness is put to the test
+    "systemax @ git+https://github.com/jejjohnson/systemax@8ae5de0d49c0ffb7655cc0c2a81b50b19eeb6e5a",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "openpyxl==3.1.5",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

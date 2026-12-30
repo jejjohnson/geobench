@@ -1,0 +1,70 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `warming` of reports/new-methods-small-records/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: planet-ten-years-ahead
+problem: medium-range
+dataset: planet-temperature
+name: The warming of the next ten years
+report: new-methods-small-records
+hidden: "The next ten years of the planet’s temperature, seven times: after 1955, 1965, 1975, 1985, 1995, 2005 and 2015"
+seen: "the temperature until then, and the forcing until the end of the ten years"
+rival: last-value
+# How the splits, numbered from 1, are called on the page.
+split_name: start
+split_axis: Last year seen
+split_says: After
+splits: [1955, 1965, 1975, 1985, 1995, 2005, 2015]
+score: {name: RMSE, unit: °C, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  One store of heat has a lower error than “it stays as warm as the last ten years”,
+  {box.all.rmse:.2f} against {stays.all.rmse:.2f} °C, but not in every decade. The gain differs too much
+  between the decades to count as a win, which is not what we expected.
+why: >-
+  Before 1975 the planet warmed little, so “it stays” is hard to beat. After 2015 it is
+  {stays.all.rmse_split_7:.2f} °C off, and the store of heat {box.all.rmse_split_7:.2f}. A straight line
+  through the last 30 years is about as good as the store of heat ({line.all.rmse:.2f} °C), and it does not need the forcing.
+next: >-
+  Ten years cannot test how the planet cools: a planet that never sends its extra heat to space does as
+  well ({never_cools.all.rmse:.2f} °C). The heat in the ocean, or a longer look ahead, could. The
+  forcing of the ten years is given, so this is a test of the model and not a forecast anybody could have made.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All ten years}
+  - {id: year_1, label: Year 1}
+  - {id: year_2, label: Year 2}
+  - {id: year_3, label: Year 3}
+  - {id: year_4, label: Year 4}
+  - {id: year_5, label: Year 5}
+  - {id: year_6, label: Year 6}
+  - {id: year_7, label: Year 7}
+  - {id: year_8, label: Year 8}
+  - {id: year_9, label: Year 9}
+  - {id: year_10, label: Year 10}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: stays, short: It stays, model: last-value, setup: the mean of the last ten years seen}
+  - {id: box, short: One store of heat, model: one-store-of-heat, setup: "its size and its cooling, fitted to the years since 1850"}
+  - {id: line, short: Straight line, model: straight-line, setup: through the last 30 years seen}
+  - {id: never_cools, short: Never cools, model: one-store-of-heat, setup: "the same, when no extra heat goes back to space"}
+
+# How far ahead each part is, for the plot of the error.
+leads:
+  title: Years ahead
+  each: [{at: 1, part: year_1}, {at: 2, part: year_2}, {at: 3, part: year_3}, {at: 4, part: year_4}, {at: 5, part: year_5}, {at: 6, part: year_6}, {at: 7, part: year_7}, {at: 8, part: year_8}, {at: 9, part: year_9}, {at: 10, part: year_10}]
+
+# What the page’s first plot shows: its axes, and the case, look and lines to start with.
+shown: {along: Year, axis: "Warmer than 1850 to 1900 [°C]", unit: °C, look: 0, case: 6, lines: [stays, box, line], digits: 2}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a map over place and time, which shows if something travels at the right speed. The planet has one temperature here, so its curves are in the next plot."}
+  curves: {plot: next-readings}
+  where: {plot: score-by-lead}
+  range: {none: "No method here states a range, only one curve."}
+  blind: {none: "The error counts a year of El Niño like any other. How much of each miss is the slow warming and how much the weather of a year, nobody has scored yet."}
+  # and the margin: does the gain hold in every decade?
+  steady: {plot: error-by-split}
