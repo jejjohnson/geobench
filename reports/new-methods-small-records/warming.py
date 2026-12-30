@@ -68,6 +68,7 @@ def main():
     parts = dict(all=lead > 0) | {f"year_{k}": lead == k for k in range(1, CONFIG["ahead"] + 1)}
     metrics = score(misses, parts, split)
     metrics |= judge(metrics, CONFIG, len(CONFIG["last_seen"])) | numbers
+    metrics["year_to_year"] = float(np.abs(np.diff(warmth)).mean())
     late = np.array(CONFIG["last_seen"])[split - 1] >= CONFIG["late_from"]
     metrics |= {f"{way}.late.bias": float(miss[late].mean()) for way, miss in misses.items()}
     write_bench(ROOT, CONFIG["bench"], metrics, cases)

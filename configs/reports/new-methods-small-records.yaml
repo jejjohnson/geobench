@@ -71,7 +71,7 @@ plankton:
   apart: 2.0  # days between the profile and the chlorophyll or the temperature, at most
   clear: 0.75  # of the sunlight above the air, what reaches the sea under a clear sky
   visible: 2.06  # mol of light that plants can use in a MJ of sunlight: 0.45 of it, 4.57 mol/MJ
-  shift: 182  # days: the broken variant reads the chlorophyll of half a year later
+  shift: 182  # days: the broken variant reads the chlorophyll of half a year later or earlier
   bloom: [1, 2, 3, 4]  # the months of the spring bloom, scored on their own
   periods: [[1989, 1993], [1994, 1998], [1999, 2003], [2004, 2008], [2009, 2013], [2014, 2018], [2019, 2022]]
   margin_spreads: 1.0
@@ -86,6 +86,7 @@ plankton:
 savings:
   bench: markets-next-day
   fit_days: 1000  # the first four years or so; the rest is held out
+  also_fit_days: [800, 900, 1100, 1200]  # the first comparison again, to see if it hangs on this
   block: 107  # days, about five months: the held-out days in eight parts
   recent: 21  # days, about a month
   # where the fit begins: usual size, reaction and memory [days]. The likelihood has more than

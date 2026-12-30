@@ -7,13 +7,18 @@ import json
 import numpy as np
 import pytest
 
-from geobench.tutorials.benches import as_belief, judge, score, write_bench
+from geobench.tutorials.benches import as_belief, judge, period_of, score, write_bench
 
 
 def test_a_belief_is_of_the_logarithm():
     belief = as_belief({"a": [2.0, 3.0], "b": [1.0, 2.0]})
     np.testing.assert_allclose(belief.mean, np.log([2.0, 1.0]))
     np.testing.assert_allclose(belief.spread, np.log([3.0, 2.0]))
+
+
+def test_a_period_holds_its_first_and_its_last_year():
+    years = np.array([1988, 1989, 1993, 1994, 1999])
+    assert period_of(years, [(1989, 1993), (1994, 1998)]).tolist() == [0, 1, 1, 2, 0]
 
 
 def test_scores_are_by_part_and_by_split():

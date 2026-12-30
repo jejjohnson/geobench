@@ -42,7 +42,7 @@ results:
   - {id: model, short: Growth from green, model: production-from-chlorophyll, setup: "as published (Behrenfeld and Falkowski 1997)"}
   - {id: scaled, short: "Green, scaled", like: model, model: production-from-chlorophyll, setup: "the same, times one factor from the other periods"}
   - {id: no_warmth, short: "Green, one rate", model: production-from-chlorophyll, setup: "scaled too, with one rate for all temperatures"}
-  - {id: wrong_season, short: Half a year off, model: production-from-chlorophyll, setup: "scaled too, with the chlorophyll of half a year later"}
+  - {id: wrong_season, short: Half a year off, model: production-from-chlorophyll, setup: "scaled too, with the chlorophyll of half a year away"}
 
 # The axes of the page’s first plot, and the methods to start with.
 shown: {lines: [usual, model], axis: "Carbon fixed in a day [mg/m²]", unit: mg/m²}

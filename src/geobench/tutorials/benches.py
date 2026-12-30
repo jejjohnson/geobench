@@ -27,6 +27,25 @@ def as_belief(wide: Mapping[str, Sequence[float]]) -> Belief:
     return Belief(table[:, 0], table[:, 1])
 
 
+def period_of(years: np.ndarray, periods: Sequence[Sequence[int]]) -> np.ndarray:
+    """The held-out period each year is in, counted from 1, and 0 for none.
+
+    Args:
+        years: One year for each reading.
+        periods: The first and the last year of each period, which don't overlap.
+
+    Examples:
+        >>> years = np.array([1990, 1995, 2001])
+        >>> period_of(years, [(1989, 1993), (1994, 1998)]).tolist()
+        [1, 2, 0]
+    """
+    years = np.asarray(years)
+    found = np.zeros(years.shape, int)
+    for k, (first, last) in enumerate(periods, 1):
+        found[(years >= first) & (years <= last)] = k
+    return found
+
+
 def score(
     misses: Mapping[str, np.ndarray],
     parts: Mapping[str, np.ndarray],

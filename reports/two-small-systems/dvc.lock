@@ -26,8 +26,8 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: 38e5db230e562828fd101f5b6ce4196c
+      size: 5832
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -128,8 +128,8 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: 38e5db230e562828fd101f5b6ce4196c
+      size: 5832
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382

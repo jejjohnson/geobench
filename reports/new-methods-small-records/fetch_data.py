@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from geobench.core.download import download
+from geobench.tutorials.globe import local_map
 from geobench.tutorials.settings import read_settings
 
 
@@ -38,8 +39,7 @@ def sheet(entry, columns):
 
 
 def km_away(lat, lon):
-    north, east = CONFIG["station"]
-    return 111.2 * np.hypot(lat - north, (lon - east) * np.cos(np.radians(north)))
+    return np.linalg.norm(local_map(lat, lon, CONFIG["station"]), axis=-1)
 
 
 def moored(content):

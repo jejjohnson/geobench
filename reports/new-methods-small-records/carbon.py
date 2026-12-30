@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from geobench.tutorials.benches import judge, score, write_bench
+from geobench.tutorials.benches import judge, period_of, score, write_bench
+from geobench.tutorials.globe import local_map
+from geobench.tutorials.runs import rms
 from geobench.tutorials.sea import carbon_constants, carbonate_system
 from geobench.tutorials.settings import read_settings
 
@@ -23,8 +25,7 @@ DAY = pd.Timedelta("1D")
 def matched():
     """One row for each cruise whose surface water an instrument read on the same day."""
     bottles = pd.read_csv(HERE / "data/bottles.csv", parse_dates=["time"]).dropna()
-    north, east = read_settings(HERE / "fetch_data.py")["station"]
-    away = 111.2 * np.hypot(bottles.lat - north, (bottles.lon - east) * np.cos(np.radians(north)))
+    away = np.linalg.norm(local_map(bottles.lat, bottles.lon, read_settings(HERE / "fetch_data.py")["station"]), axis=-1)
     near = bottles[away < CONFIG["near"]]
     pressures = pd.read_csv(HERE / "data/pressures.csv", parse_dates=["time"])
     rows = []
@@ -38,8 +39,7 @@ def matched():
 
 def main():
     cruises = matched()
-    year = cruises.time.dt.year.to_numpy()
-    split = sum(k * ((year >= first) & (year <= last)) for k, (first, last) in enumerate(CONFIG["periods"], 1))
+    split = period_of(cruises.time.dt.year, CONFIG["periods"])
     cruises, split = cruises[split > 0], split[split > 0]
     read = cruises.read.to_numpy()
 
@@ -64,7 +64,7 @@ def main():
     for part in ("mooring", "ship"):
         inside = source == part
         metrics[f"{part}.cells"] = float(inside.sum())
-        metrics |= {f"{name}.{part}.rmse": float(np.sqrt(np.mean(miss[inside] ** 2))) for name, miss in misses.items()}
+        metrics |= {f"{name}.{part}.rmse": rms(miss[inside]) for name, miss in misses.items()}
     metrics |= {f"{name}.all.bias": float(miss.mean()) for name, miss in misses.items()}
     metrics |= judge(metrics, CONFIG, len(CONFIG["periods"]))
     metrics |= dict(cruises=float(len(read)), read_least=float(read.min()), read_most=float(read.max()), instrument_warmer=float(cruises.warmer.mean()))

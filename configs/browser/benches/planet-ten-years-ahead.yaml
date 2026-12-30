@@ -47,7 +47,7 @@ parts:
 # Who answered. `short` is the name in a plot.
 results:
   - {id: stays, short: It stays, model: last-value, setup: the mean of the last ten years seen}
-  - {id: box, short: One store of heat, model: one-store-of-heat, setup: "its size and its cooling, fitted to the years since 1850"}
+  - {id: box, short: One store of heat, model: one-store-of-heat, setup: "its size and its cooling, fitted to the years since 1850 from today’s estimates (IPCC 2021)"}
   - {id: line, short: Straight line, model: straight-line, setup: through the last 30 years seen}
   - {id: never_cools, short: Never cools, model: one-store-of-heat, setup: "the same, when no extra heat goes back to space"}
 

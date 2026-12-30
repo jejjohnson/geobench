@@ -18,7 +18,7 @@ The plots are on the pages of the four benches in the browser of the docs: [the 
 | Plankton: the model against the usual month | 0.79 | 0.46 | no win | no win |
 | Plankton: the model times one fitted factor | 0.67 | 0.46 | no win | no win |
 | Plankton: one rate for all temperatures as the rival | 0.67 | 0.58 | no win | no win |
-| Plankton: the chlorophyll of half a year later | 0.70 | 0.46 | no win | no win |
+| Plankton: the chlorophyll of half a year away | 0.72 | 0.46 | no win | no win |
 | Markets: roughness against "as rough as usual" | 0.664 % | 0.688 % | win | win, narrowly |
 | Markets: the mean move of the last month as the rival | 0.664 % | 0.665 % | no win | no win |
 | Markets: yesterday alone | 0.913 % | 0.688 % | no win | no win |
@@ -32,14 +32,15 @@ What came out:
 
 - **The carbonate chemistry holds.** It is better than the line in all five periods, with no number fitted to a pressure. Without borate and the water's own ions it is off by two fifths, as the knowledge base says.
 - **The plankton model does not hold off Bermuda.** It is too low by about a third, and its rate, which falls above 20 °C, makes it worse there and not better.
-- **The roughness wins by little, and the win hangs on where the fit ends.** Fitted to the first 800 days in place of 1,000, the gain is 0.04 ± 0.05 and no win. The mean of the last month is as good, with nothing to fit.
+- **The roughness wins by little.** The win also holds when the numbers are fitted to the first 900, 1,100 or 1,200 days in place of 1,000, but not with 800, where the gain is 0.04 ± 0.05. The mean of the last month is as good, with nothing to fit.
 - **One store of heat misses its margin, which we did not expect.** Its error is a third lower than that of "it stays", but the gain varies more between the decades (0.58) than it amounts to (0.29). Ten years also cannot tell a planet that cools from one that never does.
-- **One claim was not seen.** The knowledge base says that one store of heat understates the warming of the last decades. After 1995 it is 0.03 °C too warm on average, less than one year differs from the next.
+- **One claim was not seen.** The knowledge base says that one store of heat understates the warming of the last decades. After 1995 it is 0.03 °C too warm on average, less than one year differs from the next (0.09 °C on average). The model starts from the climate assessment of 2021, which knew those decades, so this is no test of what could have been said in 1995.
 
 After the first score, these things changed, and no verdict of the table did:
 
 - the forcing is counted from the mean of 1850 to 1900, as the temperature is, and no longer from 1750, which had left the planet out of balance at the start;
-- the fit of the roughness keeps the best of five starts, since its likelihood has more than one valley. The start is chosen by the days of the fit alone. With one start the error was 0.669 % and the gain 0.04 ± 0.03;
+- the fit of the roughness keeps the best of five starts, since its likelihood has more than one valley. The start is chosen by the days of the fit alone. With the first start alone the gain is 0.04 ± 0.03, a win too;
+- the chlorophyll of the wrong season is now that of half a year later or earlier. It was only later, and the last profiles have none, so they got a wrong season that was not wrong. The error went from 0.70 to 0.72;
 - the errors of the spring bloom are reported on their own.
 
 Two new pieces have no test here. For the gas that crosses the surface with the wind we found no small record of a measured flux, and the `Account` of systemax is bookkeeping that makes no claim about the world.

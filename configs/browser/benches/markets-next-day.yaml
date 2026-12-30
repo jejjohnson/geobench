@@ -24,8 +24,9 @@ verdict: >-
 why: >-
   Rough days come in groups, and both the model and the last month see that. Most of the error is the
   luck of a single day, which no method can know. A model that believes yesterday alone is much worse
-  ({only_yesterday.all.rmse:.2f} %). The win is a narrow one: when the numbers are fitted to the first
-  800 days instead of 1,000, the gain no longer counts as a win.
+  ({only_yesterday.all.rmse:.2f} %). The win is a narrow one: fitted to the first 800 days
+  instead of 1,000, the gain is {fit_800_days.gain:.2f} ± {fit_800_days.gain_spread:.2f} and no longer counts as a win. With 900,
+  1,100 or 1,200 days it does.
 next: >-
   A longer record. A thousand days say little about the memory: the fit gives {fit.SMI.memory:.0f} days
   for one market and {fit.DAX.memory:.0f} for another. This tests a method and is no advice: it says how

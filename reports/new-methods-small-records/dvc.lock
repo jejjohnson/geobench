@@ -7,14 +7,18 @@ stages:
       hash: md5
       md5: 333aca59484fd7e65e3bf00ad4d8f56c
       size: 1195
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
       size: 1505
     - path: fetch_data.py
       hash: md5
-      md5: cdefaa789d48e6d2a913586829e48f65
-      size: 4022
+      md5: 8ef54b0b6ee2cbcebaf04a5121b744bd
+      size: 4025
     - path: pyproject.toml
       hash: md5
       md5: 3042d854ec0864dd91f63e09d9b28d53
@@ -148,6 +152,10 @@ stages:
       hash: md5
       md5: bdf882e1ff666659bad933e0d8896a85
       size: 4330
+    - path: ../../src/geobench/kb/backends/numpy/fields.py
+      hash: md5
+      md5: e803b09a03134966204405bc24cd66bf
+      size: 6587
     - path: ../../src/geobench/kb/backends/numpy/stepping.py
       hash: md5
       md5: d6d97e61f2976dba333fa59cfbe42c9a
@@ -162,8 +170,8 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: 38e5db230e562828fd101f5b6ce4196c
+      size: 5832
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -194,8 +202,8 @@ stages:
       size: 156525
     - path: plankton.py
       hash: md5
-      md5: 41b588d9a1d33618279cf52c1b6bb78e
-      size: 4658
+      md5: 92ca3472e7770423d869158c1ec5a62e
+      size: 4733
     - path: pyproject.toml
       hash: md5
       md5: 3042d854ec0864dd91f63e09d9b28d53
@@ -263,13 +271,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/bermuda-plankton-growth
       hash: md5
-      md5: 93d9c22afc5cfba89f6559e6f4a87fd9.dir
-      size: 58976
+      md5: fe2627c53186674782b49deab89efc8d.dir
+      size: 58977
       nfiles: 1
     - path: ../../results/metrics/browser/bermuda-plankton-growth.json
       hash: md5
-      md5: 663c7b8fa0e240fe44f5642b01f02cd2
-      size: 7392
+      md5: 01280f413f4aec0d18f5b7c58b066dbd
+      size: 7389
   carbon:
     cmd: env PYTHONPATH=../../src uv run --locked python carbon.py
     deps:
@@ -291,8 +299,12 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: 38e5db230e562828fd101f5b6ce4196c
+      size: 5832
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -311,8 +323,8 @@ stages:
       size: 2691
     - path: carbon.py
       hash: md5
-      md5: 195d4cc747ea07faf0bec68dd2f4ccfa
-      size: 3756
+      md5: 7efab63dc8ce6dc058c698023b9a72f8
+      size: 3693
     - path: data/bottles.csv
       hash: md5
       md5: 405bed72876faba4215387a00db7ef62
@@ -392,8 +404,8 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: 38e5db230e562828fd101f5b6ce4196c
+      size: 5832
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -420,8 +432,8 @@ stages:
       size: 39211
     - path: warming.py
       hash: md5
-      md5: d7ab2bb08e2e0d897bd04c617510d4d8
-      size: 3752
+      md5: 20dabf4e839a750c5662505a37119a58
+      size: 3820
     params:
       ../../configs/reports/new-methods-small-records.yaml:
         warming:
@@ -477,8 +489,8 @@ stages:
       nfiles: 1
     - path: ../../results/metrics/browser/planet-ten-years-ahead.json
       hash: md5
-      md5: 4cf5deb7493472238d00ba1bc2269e25
-      size: 20237
+      md5: af7c156642f896fa6a1295caddf24b8b
+      size: 20276
   savings:
     cmd: env PYTHONPATH=../../src uv run --locked python savings.py
     deps:
@@ -500,8 +512,8 @@ stages:
       size: 7367
     - path: ../../src/geobench/tutorials/benches.py
       hash: md5
-      md5: 108cc52977ee0e334748df77b39438f7
-      size: 5214
+      md5: dcb0c1f59ae004c724174415d1d4fc11
+      size: 5858
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -524,8 +536,8 @@ stages:
       size: 523
     - path: savings.py
       hash: md5
-      md5: 4933c6cc83dd6160dd04823f933aae95
-      size: 4597
+      md5: 3f8d20378fd6b83dffc2965ad5cf2168
+      size: 5361
     - path: uv.lock
       hash: md5
       md5: dc1bedcf6fca78c8a06ee1d70eda181f
@@ -535,6 +547,11 @@ stages:
         savings:
           bench: markets-next-day
           fit_days: 1000
+          also_fit_days:
+          - 800
+          - 900
+          - 1100
+          - 1200
           block: 107
           recent: 21
           starts:
@@ -579,5 +596,5 @@ stages:
       nfiles: 1
     - path: ../../results/metrics/browser/markets-next-day.json
       hash: md5
-      md5: 483bc1d288f889f1111e5f99784fc153
-      size: 10371
+      md5: 577c74044eddd4211915ba2b46ebf97d
+      size: 11184

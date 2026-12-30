@@ -7,6 +7,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fetch_data.py
     deps:
       - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - fetch_data.py
       - pyproject.toml
@@ -29,6 +30,7 @@ stages:
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
       - ../../src/geobench/tutorials/benches.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/sea.py
       - ../../src/geobench/tutorials/settings.py
@@ -51,6 +53,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python plankton.py
     deps:
       - ../../src/geobench/core/record.py
+      - ../../src/geobench/kb/backends/numpy/fields.py
       - ../../src/geobench/kb/backends/numpy/stepping.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py

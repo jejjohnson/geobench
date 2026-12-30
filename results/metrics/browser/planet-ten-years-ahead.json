@@ -402,6 +402,7 @@
   "fit.box.2015.capacity": 49.84483542246436,
   "fit.never_cools.2015.feedback": 0.0,
   "fit.never_cools.2015.capacity": 72.52620433583296,
+  "year_to_year": 0.09167428571428571,
   "box.late.bias": 0.025641234335440306,
   "never_cools.late.bias": 0.054284085435545845,
   "line.late.bias": -0.05191661104931459,

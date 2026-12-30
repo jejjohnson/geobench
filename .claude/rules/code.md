@@ -31,7 +31,7 @@ paths:
 | `src/geobench/figures/mapping.py` | `mapping_figures`: the four figures of a mapping method (its map beside the truth, that day's error, the error over the period, the spectral score), each as a PNG and as an HTML |
 | `src/geobench/tutorials/settings.py` | `read_settings`: the settings of a report's script, from `configs/reports/` |
 | `src/geobench/tutorials/balances.py` | Small models of stocks and flows: `Flow`, the rates `first_order` and `mass_action`, `net_change`, `run` (Runge–Kutta), `Belief`, `belief_from` (from other cases) and `fit` |
-| `src/geobench/tutorials/benches.py` | How a report puts methods to a bench of the browser: `as_belief`, `score` (errors by part and by split), `judge` (which gains count as a win), `write_bench` |
+| `src/geobench/tutorials/benches.py` | How a report puts methods to a bench of the browser: `as_belief`, `period_of`, `score` (errors by part and by split), `judge` (which gains count as a win), `write_bench` |
 | `src/geobench/tutorials/sea.py` | Carbon and plankton in sea water: `carbon_constants` and `carbonate_system`, `growth_per_chlorophyll`, `column_production`, `lit_depth`, `daylight` |
 | `src/geobench/tutorials/figures.py` | The figure files of a tutorial page: `pack` and `rounded` (numbers), `figure_module` (the drawing code with the shared tools), `with_data`, `write_figures` (the module and a page per figure) |
 | `src/geobench/tutorials/kernels.py` | Kernels and regression as the tutorials write them, dense and in NumPy: `rbf`, `matern`, `KERNELS`, `kernel_ridge`, `KernelRidge`, `GaussianProcess`, `KernelComponents` (kernel PCA), `typical_distance`, `yearly_waves` |

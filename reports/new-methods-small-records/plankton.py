@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from geobench.tutorials.benches import judge, score, write_bench
+from geobench.kb.backends.numpy.fields import monthly_departures
+from geobench.tutorials.benches import judge, period_of, score, write_bench
 from geobench.tutorials.sea import column_production, daylight, growth_per_chlorophyll, lit_depth
 from geobench.tutorials.settings import read_settings
 
@@ -45,12 +46,13 @@ def main():
     table["temperature"] = nearest(table.time, bottles, "temperature")
     table = table.dropna()
     table = table[(table.read > 0) & (table.chlorophyll > 0)]
-    # the broken variant: the chlorophyll of the profile nearest to half a year later
-    ahead = np.abs((table.time.to_numpy() - table.time.to_numpy()[:, None]) / DAY - CONFIG["shift"])
-    other = table.chlorophyll.to_numpy()[ahead.argmin(axis=1)]
+    # the broken variant: the chlorophyll of the profile nearest to half a year later or earlier
+    days = (table.time.to_numpy() - table.time.to_numpy()[:, None]) / DAY
+    off = np.abs(np.abs(days) - CONFIG["shift"])
+    other = table.chlorophyll.to_numpy()[off.argmin(axis=1)]
+    print(f"the wrong season is at most {off.min(axis=1).max():.0f} days from half a year away")
 
-    year = table.time.dt.year.to_numpy()
-    split = sum(k * ((year >= first) & (year <= last)) for k, (first, last) in enumerate(CONFIG["periods"], 1))
+    split = period_of(table.time.dt.year, CONFIG["periods"])
     keep = split > 0
     table, split, other = table[keep], split[keep], other[keep]
     length, energy = daylight(table.time.dt.dayofyear.to_numpy(), read_settings(HERE / "fetch_data.py")["station"][0])
@@ -70,8 +72,7 @@ def main():
         # one factor for the whole record, from the other years: the mean of the logarithm
         for name, value in unscaled.items():
             says[name][out] = value[out] + (truth - value)[~out].mean()
-        usual = np.array([truth[~out & (month == m)].mean() for m in range(1, 13)])
-        says["usual"][out] = usual[month[out] - 1]
+        says["usual"][out] = (truth - monthly_departures(truth[:, None], month, ~out)[:, 0])[out]
 
     misses = {name: value - truth for name, value in says.items()}
     bloom = np.isin(month, CONFIG["bloom"])
