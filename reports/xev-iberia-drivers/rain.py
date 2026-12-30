@@ -1,4 +1,4 @@
-"""The rain of a season in Iberia, and the indices over the same months: the data of tutorials 7.2 and 7.3."""
+"""The rain of a season in Iberia, and the indices over the same months: the data of tutorials 7.2, 7.3 and 7.5."""
 
 import numpy as np
 import pandas as pd
@@ -48,3 +48,12 @@ def index_in(name, months, years):
     column = by_month("indices")[name]
     year, inside = season_of(column.index, months)
     return column[inside].groupby(year[inside]).mean().loc[years].to_numpy()
+
+
+def lagged(index, end, lags, years, mean):
+    """The mean of an index over so many months up to the month `end` of each year, and up to `lags` months before: (year, lag). NaN before the record begins."""
+    smooth = index.rolling(mean).mean()
+    months = [pd.Period(year=int(y), month=end, freq="M") for y in years]
+    return np.array(
+        [[smooth.get(m - int(lag), np.nan) for lag in lags] for m in months]
+    )

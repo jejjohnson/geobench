@@ -205,3 +205,51 @@ stages:
     outs:
       - ../../docs/apps/browser/data/valencia-monthly-waves
       - html/harmonics
+  fit_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_which.py
+    deps:
+      - ../xev-iberia-space-maxima/data/days.npz
+      - data/indices.csv
+      - data/rain.npz
+      - fit_which.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - rain.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_which
+          - laws
+          - maps
+          - rain
+    outs:
+      - fits/which.json
+  draw_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_which.py
+      - drivers.js
+      - figures.py
+      - fits/which.json
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+      - which.js
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_which
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/seville-which-index
+      - html/which
