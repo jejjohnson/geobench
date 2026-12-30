@@ -108,14 +108,14 @@ def flow_gain(flow, z, far=None):
     ld = jax.lax.map(
         lambda a: density(flow, a[0], a[1][:, None]),
         (on(there)[:, None], far[:, None]),
-        batch_size=20000,
+        batch_size=CONFIG["rows"],
     )
     return ld[:, 0] - on(alone).sum(-1)
 
 
 FAMILIES = dict(
-    gaussian=(jax.jit(gaussian), (-0.95, 0.99)),
-    husler_reiss=(jax.jit(husler_reiss), (0.02, 40.0)),
+    gaussian=(jax.jit(gaussian), CONFIG["bounds"]["gaussian"]),
+    husler_reiss=(jax.jit(husler_reiss), CONFIG["bounds"]["husler_reiss"]),
 )
 
 
@@ -210,11 +210,11 @@ def look(learn):
     """What a flow that knows the distance looks like: its copula on a grid, how its layers bend a net, and how often the second value passes a level that the first one passes."""
     axis = np.linspace(-CONFIG["edge"], CONFIG["edge"], CONFIG["cells"])
     grid = jnp.asarray(np.stack(np.meshgrid(axis, axis), -1).reshape(-1, 2))
-    lines = np.linspace(-2.4, 2.4, 9)
-    fine = np.linspace(-2.4, 2.4, 25)
+    side, many, points = (CONFIG["net"][k] for k in ("side", "lines", "points"))
+    lines, fine = np.linspace(-side, side, many), np.linspace(-side, side, points)
     net = np.concatenate(
-        [np.stack([np.full(25, v), fine], 1) for v in lines]
-        + [np.stack([fine, np.full(25, v)], 1) for v in lines]
+        [np.stack([np.full(points, v), fine], 1) for v in lines]
+        + [np.stack([fine, np.full(points, v)], 1) for v in lines]
     )
     out = dict(axis=axis.tolist(), density=[], net=[], too=[])
     far = [jnp.array([np.log(h / CONFIG["middle"])]) for h in CONFIG["shown"]]

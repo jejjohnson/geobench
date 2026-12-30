@@ -42,7 +42,9 @@ def train(flow, data, weight, settings, key=None):
         eqx.is_inexact_array,
         is_leaf=lambda x: isinstance(x, paramax.NonTrainable),
     )
-    adam = optax.chain(optax.clip_by_global_norm(1.0), optax.adam(settings["rate"]))
+    adam = optax.chain(
+        optax.clip_by_global_norm(settings["clip"]), optax.adam(settings["rate"])
+    )
 
     def loss(p, w, rows):
         now = data if rows is None else tuple(d[rows] for d in data)

@@ -166,7 +166,9 @@ def correlation(u, i, j, h):
     a, b = a - np.nanmean(a, 0), b - np.nanmean(b, 0)
     rho = np.nansum(a * b, 0) / np.sqrt(np.nansum(a**2, 0) * np.nansum(b**2, 0))
     curve = lambda v, d: np.exp(-((d / np.exp(v[0])) ** (2 / (1 + np.exp(-v[1])))))
-    v = least_squares(lambda v: curve(v, h[i, j][good]) - rho, [np.log(300.0), 0.0]).x
+    v = least_squares(
+        lambda v: curve(v, h[i, j][good]) - rho, [np.log(CONFIG["scale"]), 0.0]
+    ).x
     return [float(np.exp(v[0])), float(2 / (1 + np.exp(-v[1])))], curve(v, h)
 
 
@@ -247,7 +249,7 @@ if __name__ == "__main__":
             fake = make(many * len(y)).reshape(many, *y.shape)
             fake = np.where(seen, fake, np.nan)
             each = np.array([shares(ranks(f), i, j, near)[0] for f in fake])
-            crowds = np.array([crowd(ranks(f), 0.9) for f in fake])
+            crowds = np.array([crowd(ranks(f), CONFIG["passed"]) for f in fake])
             long = make(CONFIG["long"])
             now[f"made_{name}"] = dict(
                 share=np.nanmean(each, 0).tolist(),
@@ -276,7 +278,7 @@ if __name__ == "__main__":
                     for T in CONFIG["rare"]
                 ],
             )
-        real = crowd(u, 0.9)
+        real = crowd(u, CONFIG["passed"])
         now["crowd"] = [float((real >= c - 1e-9).mean()) for c in CONFIG["crowd"]]
         now["by_year"] = np.round(real, 1).tolist()
         print(kind, "share\n", share.round(2))

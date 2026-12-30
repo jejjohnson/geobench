@@ -118,6 +118,8 @@ fit_max_stable:
   long: 20000  # years of a made-up network without gaps
   rare: [10, 20, 50, 100]  # return periods, years
   crowd: [1, 3, 5, 10, 20]  # stations in one year
+  passed: 0.9  # the level that these stations pass in the record and in networks with its gaps
+  scale: 300.0  # km: where the search for the correlation curve starts
   line: {length: 300.0, places: 101, years: 6, storms: 12, reach: 40.0, power: 1.6}  # km, and a power: a picture of storms smoother than those of the fit
   seed: 0
 
@@ -142,11 +144,13 @@ fit_hot_and_dry:
   seed: 0
 
 fit_joint_flow:
-  flow: {knots: 5, interval: 4, layers: 3, width: 16, rate: 0.01, steps: 400}  # of one record; interval in normal scores
-  shared: {knots: 6, interval: 4, layers: 4, width: 24, rate: 0.005, steps: 1000, batch: 4096}  # of all pairs, which also sees the distance
+  flow: {knots: 5, interval: 4, layers: 3, width: 16, rate: 0.01, clip: 1.0, steps: 400}  # of one record; interval in normal scores
+  shared: {knots: 6, interval: 4, layers: 4, width: 24, rate: 0.005, clip: 1.0, steps: 1000, batch: 4096}  # of all pairs, which also sees the distance
   ends: 6.0  # normal scores: the line on which a flow's law of one value is worked out
   points: 161
   between: 32  # distances at which that is done
+  rows: 20000  # scored at a time
+  bounds: {gaussian: [-0.95, 0.99], husler_reiss: [0.02, 40.0]}  # between which the number of a formula is searched
   folds: 5
   reach: 600.0  # km
   middle: 150.0  # km: where the logarithm of the distance is zero
@@ -154,6 +158,7 @@ fit_joint_flow:
   long: 60  # years that they share
   shown: [20, 100, 400]  # km: the distances at which the flow is drawn
   edge: 3.0  # normal scores
+  net: {side: 2.4, lines: 9, points: 25}  # the net that the layers bend
   cells: 41
   levels: [0.5, 0.8, 0.9, 0.95, 0.98, 0.99]
   draws: 200000
@@ -171,6 +176,7 @@ fit_heavy_base:
   spline: {knots: 4, end: 4}  # end: in units of the base
   prior: {bend: 1.0, scale: 50.0, shape: 0.2}  # none, mm, none: the last two are those of chapter 5
   walkers: {num_chains: 100, num_warmup: 3000, num_samples: 3000, thinning: 30}
+  stretch: 0.3  # share of the sampler's moves along a line through one other walker; the rest are along the difference of two
   redrawn: 400  # times that years are drawn again
   together: 11  # years in a row that are hidden at the same time, as in chapter 5
   highest: 20000.0  # mm: the end of the grid of excesses

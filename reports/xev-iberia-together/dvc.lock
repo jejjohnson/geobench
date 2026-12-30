@@ -36,8 +36,8 @@ stages:
       nfiles: 2
     - path: fit_heavy_base.py
       hash: md5
-      md5: 77e3b1a3a92fd43ba9015b4f1f398c1f
-      size: 7142
+      md5: ad8a71a388a5213319bf9a88e394ea5c
+      size: 7232
     - path: fit_heavy_base_tests.py
       hash: md5
       md5: 3d54fd8f0fadf5eb01821ef541d972fe
@@ -78,6 +78,7 @@ stages:
             num_warmup: 3000
             num_samples: 3000
             thinning: 30
+          stretch: 0.3
           redrawn: 400
           together: 11
           highest: 20000.0
@@ -1857,8 +1858,8 @@ stages:
       nfiles: 2
     - path: fit_max_stable.py
       hash: md5
-      md5: 88ac83a0394a23a374fef88c0338f821
-      size: 11660
+      md5: 1fbb59a984248f363adc2632fddb33d7
+      size: 11710
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -1920,6 +1921,8 @@ stages:
           - 5
           - 10
           - 20
+          passed: 0.9
+          scale: 300.0
           line:
             length: 300.0
             places: 101
@@ -2139,8 +2142,8 @@ stages:
       size: 2011
     - path: fit_max_stable.py
       hash: md5
-      md5: 88ac83a0394a23a374fef88c0338f821
-      size: 11660
+      md5: 1fbb59a984248f363adc2632fddb33d7
+      size: 11710
     - path: fits/max_stable.json
       hash: md5
       md5: 9cf900f0cc05d03a32a99438b5d64640
@@ -2219,6 +2222,8 @@ stages:
           - 5
           - 10
           - 20
+          passed: 0.9
+          scale: 300.0
           line:
             length: 300.0
             places: 101
@@ -2408,20 +2413,20 @@ stages:
       nfiles: 2
     - path: fit_joint_flow.py
       hash: md5
-      md5: 768d3a2fac5ce6edabf6c87e4f2be087
-      size: 12138
+      md5: 3ce9a8d07a4fcdb047f6f85f2d12504a
+      size: 12278
     - path: fit_joint_flow_tests.py
       hash: md5
       md5: 6b85fb1c3b94c8e8edf4e030d280ca84
       size: 2647
     - path: fit_max_stable.py
       hash: md5
-      md5: 88ac83a0394a23a374fef88c0338f821
-      size: 11660
+      md5: 1fbb59a984248f363adc2632fddb33d7
+      size: 11710
     - path: flows.py
       hash: md5
-      md5: a2e7a791bc0a867ff55ee92a3cadfdab
-      size: 3761
+      md5: 9ce342a071b5427ef441e2aadfd728f0
+      size: 3788
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -2456,6 +2461,7 @@ stages:
             layers: 3
             width: 16
             rate: 0.01
+            clip: 1.0
             steps: 400
           shared:
             knots: 6
@@ -2463,11 +2469,20 @@ stages:
             layers: 4
             width: 24
             rate: 0.005
+            clip: 1.0
             steps: 1000
             batch: 4096
           ends: 6.0
           points: 161
           between: 32
+          rows: 20000
+          bounds:
+            gaussian:
+            - -0.95
+            - 0.99
+            husler_reiss:
+            - 0.02
+            - 40.0
           folds: 5
           reach: 600.0
           middle: 150.0
@@ -2478,6 +2493,10 @@ stages:
           - 100
           - 400
           edge: 3.0
+          net:
+            side: 2.4
+            lines: 9
+            points: 25
           cells: 41
           levels:
           - 0.5
@@ -2539,6 +2558,8 @@ stages:
           - 5
           - 10
           - 20
+          passed: 0.9
+          scale: 300.0
           line:
             length: 300.0
             places: 101
@@ -2686,8 +2707,8 @@ stages:
       nfiles: 2
     - path: fit_heavy_base.py
       hash: md5
-      md5: 77e3b1a3a92fd43ba9015b4f1f398c1f
-      size: 7142
+      md5: ad8a71a388a5213319bf9a88e394ea5c
+      size: 7232
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -2724,6 +2745,7 @@ stages:
             num_warmup: 3000
             num_samples: 3000
             thinning: 30
+          stretch: 0.3
           redrawn: 400
           together: 11
           highest: 20000.0
@@ -2988,8 +3010,8 @@ stages:
       size: 1261
     - path: fit_heavy_base.py
       hash: md5
-      md5: 77e3b1a3a92fd43ba9015b4f1f398c1f
-      size: 7142
+      md5: ad8a71a388a5213319bf9a88e394ea5c
+      size: 7232
     - path: fit_heavy_base_tests.py
       hash: md5
       md5: 3d54fd8f0fadf5eb01821ef541d972fe
@@ -3052,6 +3074,7 @@ stages:
             num_warmup: 3000
             num_samples: 3000
             thinning: 30
+          stretch: 0.3
           redrawn: 400
           together: 11
           highest: 20000.0
@@ -3296,8 +3319,8 @@ stages:
       nfiles: 2
     - path: fit_heavy_base.py
       hash: md5
-      md5: 77e3b1a3a92fd43ba9015b4f1f398c1f
-      size: 7142
+      md5: ad8a71a388a5213319bf9a88e394ea5c
+      size: 7232
     - path: fit_plain_tail.py
       hash: md5
       md5: 00a26383e6d3f949b46f45e08d7b1ae8
@@ -3342,6 +3365,7 @@ stages:
             num_warmup: 3000
             num_samples: 3000
             thinning: 30
+          stretch: 0.3
           redrawn: 400
           together: 11
           highest: 20000.0
@@ -3501,16 +3525,16 @@ stages:
       nfiles: 2
     - path: fit_joint_flow.py
       hash: md5
-      md5: 768d3a2fac5ce6edabf6c87e4f2be087
-      size: 12138
+      md5: 3ce9a8d07a4fcdb047f6f85f2d12504a
+      size: 12278
     - path: fit_max_stable.py
       hash: md5
-      md5: 88ac83a0394a23a374fef88c0338f821
-      size: 11660
+      md5: 1fbb59a984248f363adc2632fddb33d7
+      size: 11710
     - path: flows.py
       hash: md5
-      md5: a2e7a791bc0a867ff55ee92a3cadfdab
-      size: 3761
+      md5: 9ce342a071b5427ef441e2aadfd728f0
+      size: 3788
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -3545,6 +3569,7 @@ stages:
             layers: 3
             width: 16
             rate: 0.01
+            clip: 1.0
             steps: 400
           shared:
             knots: 6
@@ -3552,11 +3577,20 @@ stages:
             layers: 4
             width: 24
             rate: 0.005
+            clip: 1.0
             steps: 1000
             batch: 4096
           ends: 6.0
           points: 161
           between: 32
+          rows: 20000
+          bounds:
+            gaussian:
+            - -0.95
+            - 0.99
+            husler_reiss:
+            - 0.02
+            - 40.0
           folds: 5
           reach: 600.0
           middle: 150.0
@@ -3567,6 +3601,10 @@ stages:
           - 100
           - 400
           edge: 3.0
+          net:
+            side: 2.4
+            lines: 9
+            points: 25
           cells: 41
           levels:
           - 0.5
@@ -3611,6 +3649,8 @@ stages:
           - 5
           - 10
           - 20
+          passed: 0.9
+          scale: 300.0
           line:
             length: 300.0
             places: 101
@@ -3830,12 +3870,12 @@ stages:
       size: 1485
     - path: fit_joint_flow.py
       hash: md5
-      md5: 768d3a2fac5ce6edabf6c87e4f2be087
-      size: 12138
+      md5: 3ce9a8d07a4fcdb047f6f85f2d12504a
+      size: 12278
     - path: fit_max_stable.py
       hash: md5
-      md5: 88ac83a0394a23a374fef88c0338f821
-      size: 11660
+      md5: 1fbb59a984248f363adc2632fddb33d7
+      size: 11710
     - path: fits/joint_flow.json
       hash: md5
       md5: 763015b78290a38fc192db541fa8e997
@@ -3846,8 +3886,8 @@ stages:
       size: 4905
     - path: flows.py
       hash: md5
-      md5: a2e7a791bc0a867ff55ee92a3cadfdab
-      size: 3761
+      md5: 9ce342a071b5427ef441e2aadfd728f0
+      size: 3788
     - path: joint_flow.js
       hash: md5
       md5: e887be535212838a377135650352082a
@@ -3890,6 +3930,7 @@ stages:
             layers: 3
             width: 16
             rate: 0.01
+            clip: 1.0
             steps: 400
           shared:
             knots: 6
@@ -3897,11 +3938,20 @@ stages:
             layers: 4
             width: 24
             rate: 0.005
+            clip: 1.0
             steps: 1000
             batch: 4096
           ends: 6.0
           points: 161
           between: 32
+          rows: 20000
+          bounds:
+            gaussian:
+            - -0.95
+            - 0.99
+            husler_reiss:
+            - 0.02
+            - 40.0
           folds: 5
           reach: 600.0
           middle: 150.0
@@ -3912,6 +3962,10 @@ stages:
           - 100
           - 400
           edge: 3.0
+          net:
+            side: 2.4
+            lines: 9
+            points: 25
           cells: 41
           levels:
           - 0.5
@@ -3956,6 +4010,8 @@ stages:
           - 5
           - 10
           - 20
+          passed: 0.9
+          scale: 300.0
           line:
             length: 300.0
             places: 101

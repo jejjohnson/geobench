@@ -74,7 +74,13 @@ def model(name, excess):
 
 def fit(name, excess, key):
     """Draws of a flow's numbers by an ensemble of walkers, which the kinks of a spline don't slow down as they do NUTS."""
-    kernel = AIES(model, moves={AIES.DEMove(): 0.7, AIES.StretchMove(): 0.3})
+    kernel = AIES(
+        model,
+        moves={
+            AIES.DEMove(): 1 - CONFIG["stretch"],
+            AIES.StretchMove(): CONFIG["stretch"],
+        },
+    )
     chain = MCMC(
         kernel, chain_method="vectorized", progress_bar=False, **CONFIG["walkers"]
     )
