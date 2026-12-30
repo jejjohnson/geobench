@@ -94,6 +94,7 @@ if __name__ == "__main__":
     before = json.loads((DRIVERS / "fits/fit.json").read_text())["models"]
     still = before["constant"]["hidden"]
     scores = {k: v["hidden"] - still for k, v in before.items()}
+    # both with the chance of a wet day: only the fit of "poisson" takes a day for a count
     for name in ("early", "poisson"):
         found = hidden_score(fits[name]["numbers"], waves, wet, there, late)
         scores["cox" if name == "early" else "cox, poisson"] = found - still
