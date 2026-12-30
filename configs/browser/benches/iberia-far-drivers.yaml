@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it searches for far-away drivers of the
+# extremes of Iberia. So it has no parts and no results, and its page shows the figures of the page.
+id: iberia-far-drivers
+problem: extreme-values
+dataset: iberia-rain
+name: "The Pacific, the slow Atlantic, and the extremes of Iberia"
+report: xev-iberia-drivers
+drawn_by: draw_far
+hidden: "Every eighth year in turn, and the autumns since 1988 from a fit that ends before them."
+seen: "the wettest five days of each season and the hottest day of each year from 1951 to 2025, in 997 cells, with Niño 3.4 and the temperature of the North Atlantic"
+rival: normal-maxima
+verdict: >-
+  Of four seasons and thirteen lags the Pacific passes for autumn rain only (3 % by chance, with the whole
+  search counted), and nearly all of it comes from the years before 1988. The North Atlantic explains the heat
+  of Madrid by 14 nats, and by nothing once the globe is in the model; 54 % of made-up slow series do well too.
+# The figures of the page, by the name of their file: the stage `draw_far` writes them for this page.
+figures:
+  record: "75 autumns in Seville, and the Pacific"
+  search: "Four seasons and thirteen lags"
+  lags: "Seville's autumn and the Pacific, month by month"
+  map: "What the Pacific did in each cell, and when"
+  atlantic: "The slow Atlantic and the globe"
+  wiggles: "Series that mean nothing"
+next: >-
+  An effect that moves with time, and a choice among twenty indices.

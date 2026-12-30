@@ -6,6 +6,7 @@ The fits and figures of chapter 7 of the extremes series in pyrox (`docs/xtreme/
 |---|---|---|
 | 7.1 Global warming as a covariate (`xev_warming.md`) | `fit_warming.py`, `draw_warming.py`, `warming.js`, `check_warming.py` | `iberia-warming-heat` |
 | 7.2 The NAO and winter rain (`xev_nao_rain.md`) | `fit_nao.py`, `draw_nao.py`, `nao.js`, `check_nao.py` | `iberia-nao-rain` |
+| 7.3 ENSO and the AMO (`xev_far_drivers.md`) | `fit_far.py`, `draw_far.py`, `far.js`, `check_far.py` | `iberia-far-drivers` |
 
 The heat is that of `../xev-iberia-space-maxima` (E-OBS 34.0e, 997 cells of 0.25°). The first figure of a page is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`), and the maxima against their driver like its plot of maxima against the warming.
 
@@ -26,11 +27,19 @@ What came out of 7.2:
 - **A forecast with a correlation of 0.6 keeps a third of the gain**, one with 0.4 next to nothing.
 - **The longer the rain is added up, the more it follows the index:** −21 % for the wettest day, −32 % for five days, −47 % for the whole winter.
 
+What came out of 7.3:
+
+- **Of 52 tries (four seasons, thirteen lags) the Pacific passes for autumn rain only**, with a chance of 3 % if the whole search is counted. A search of this size finds something by chance in 53 % of the cases.
+- **In Seville 1 °C in the Pacific of the summer means 15 mm (8 to 23) more in the wettest five days of the autumn.** But it is 23 mm until 1987 and 6 mm since, and a fit of the first half doesn't help in the second (−0.3 nats). In 77 % of the cells the effect is clear in the first half, in 5 % in the second.
+- **The North Atlantic gets the credit of the globe:** +14 nats for the heat of Madrid by itself, −0.6 nats next to the globe.
+- **54 % of made-up series that are as slow as the Atlantic gain more than 2 nats on hidden years**, against 2 % for noise, and 2 % next to the globe.
+
 | File | What it is |
 |---|---|
 | `fetch_data.py` | Gets the rain of E-OBS, the temperature of the globe and 21 monthly indices, by hand |
 | `maps.py` | The data: cells, years, warming |
 | `rain.py` | The rain of a season, and the indices over the same months |
+| `scores.py` | The score of years that a fit did not see (7.3) |
 | `laws.py` | A GEV that follows covariates, and its posterior: Newton's method to the top, and importance sampling round it, for a thousand records at once |
 | `figures.py`, `drivers.js` | What the figures of all pages share |
 | `fits/<page>.json`, `fits/<page>.npz` | Every number of a page, and its maps |

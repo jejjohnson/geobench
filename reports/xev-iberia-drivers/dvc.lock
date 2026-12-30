@@ -636,3 +636,347 @@ stages:
       md5: 20e0d0059434c105598d76b445d362e4.dir
       size: 603810
       nfiles: 7
+  fit_far:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_far.py
+    deps:
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: data/indices.csv
+      hash: md5
+      md5: 2db3cef50051f39a17e78e8ad9612830
+      size: 117964
+    - path: data/rain.npz
+      hash: md5
+      md5: 21a47308ece366c3d1baf0f9d9ef0f38
+      size: 13082323
+    - path: fit_far.py
+      hash: md5
+      md5: ba80855908ff7b2e8b188592e6926725
+      size: 10037
+    - path: laws.py
+      hash: md5
+      md5: a25bd42ad4a16e4135618c30dba20022
+      size: 6626
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: rain.py
+      hash: md5
+      md5: daf350b3f98d119d4f91cd6d6b2b6638
+      size: 1902
+    - path: scores.py
+      hash: md5
+      md5: 4987a5f3457ae6a3e7d981a279698148
+      size: 1371
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_far:
+          years:
+          - 1951
+          - 2025
+          usual:
+          - 1951
+          - 2025
+          seasons:
+            autumn:
+            - 9
+            - 10
+            - 11
+            winter:
+            - 12
+            - 1
+            - 2
+            spring:
+            - 3
+            - 4
+            - 5
+            heat:
+            - 6
+            - 7
+            - 8
+          mean: 3
+          lags: 12
+          shuffles: 1000
+          place: seville
+          lag: 3
+          halves: 1988
+          rain:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.5
+            spread: 1.0
+            shape: 0.2
+          hot: madrid
+          heat:
+            centre: 37.0
+            reach: 8.0
+            effect: 5.0
+            spread: 5.0
+            shape: 0.2
+          folds: 8
+          made:
+            series: 200
+            draws: 500
+            clear: 2.0
+          kept: 500
+          map_draws: 1000
+          least: 200
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+        rain:
+          run: 5
+    outs:
+    - path: fits/far.json
+      hash: md5
+      md5: 4f264cd878c9a1f528d27a6130b80245
+      size: 461278
+    - path: fits/far.npz
+      hash: md5
+      md5: 52a15ae75dce74c6d8bce91f5e0d8f98
+      size: 68858
+  draw_far:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_far.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/rain.npz
+      hash: md5
+      md5: 21a47308ece366c3d1baf0f9d9ef0f38
+      size: 13082323
+    - path: draw_far.py
+      hash: md5
+      md5: 1bd1b4b951667731e2532b28d661014d
+      size: 3296
+    - path: drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: far.js
+      hash: md5
+      md5: cf729bf3f2cc14393bbb5db524424d16
+      size: 11806
+    - path: figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: fits/far.json
+      hash: md5
+      md5: 4f264cd878c9a1f528d27a6130b80245
+      size: 461278
+    - path: fits/far.npz
+      hash: md5
+      md5: 52a15ae75dce74c6d8bce91f5e0d8f98
+      size: 68858
+    - path: laws.py
+      hash: md5
+      md5: a25bd42ad4a16e4135618c30dba20022
+      size: 6626
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: rain.py
+      hash: md5
+      md5: daf350b3f98d119d4f91cd6d6b2b6638
+      size: 1902
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_far:
+          years:
+          - 1951
+          - 2025
+          usual:
+          - 1951
+          - 2025
+          seasons:
+            autumn:
+            - 9
+            - 10
+            - 11
+            winter:
+            - 12
+            - 1
+            - 2
+            spring:
+            - 3
+            - 4
+            - 5
+            heat:
+            - 6
+            - 7
+            - 8
+          mean: 3
+          lags: 12
+          shuffles: 1000
+          place: seville
+          lag: 3
+          halves: 1988
+          rain:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.5
+            spread: 1.0
+            shape: 0.2
+          hot: madrid
+          heat:
+            centre: 37.0
+            reach: 8.0
+            effect: 5.0
+            spread: 5.0
+            shape: 0.2
+          folds: 8
+          made:
+            series: 200
+            draws: 500
+            clear: 2.0
+          kept: 500
+          map_draws: 1000
+          least: 200
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+        rain:
+          run: 5
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-far-drivers
+      hash: md5
+      md5: ef7c9c05e52b5b5d1009f8d06c500b32.dir
+      size: 839027
+      nfiles: 7
+    - path: html/far
+      hash: md5
+      md5: ef7c9c05e52b5b5d1009f8d06c500b32.dir
+      size: 839027
+      nfiles: 7

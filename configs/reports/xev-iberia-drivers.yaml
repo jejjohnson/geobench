@@ -67,3 +67,23 @@ fit_nao:
   least: 200  # independent draws that a cell must be worth
   forecast: {skills: [0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], copies: 40, draws: 500}  # correlation with the index that comes
   seed: 0
+
+fit_far:
+  years: [1951, 2025]
+  usual: [1951, 2025]  # the years that give the usual value of the Pacific in each month
+  seasons: {autumn: [9, 10, 11], winter: [12, 1, 2], spring: [3, 4, 5], heat: [6, 7, 8]}  # months; heat is the hottest day of the year, without what follows the globe
+  mean: 3  # months of the index
+  lags: 12  # months, the longest one that is tried
+  shuffles: 1000  # of the years
+  place: seville  # of the autumn rain
+  lag: 3  # months: the summer before the autumn
+  halves: 1988  # the first year of the second half
+  rain: {centre: 1.0, reach: 1.0, effect: 0.5, spread: 1.0, shape: 0.2}  # priors, in units of the mean of the maxima of a cell; the effect for 1 degC in the Pacific
+  hot: madrid  # the place of the hottest days
+  heat: {centre: 37.0, reach: 8.0, effect: 5.0, spread: 5.0, shape: 0.2}  # priors, degC; the effects for 1 degC of the Atlantic or the globe, or one spread of a made-up series
+  folds: 8  # every eighth year is hidden at the same time
+  made: {series: 200, draws: 500, clear: 2.0}  # made-up series, draws of each fit, and the gain in nats that would convince many
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  seed: 0
