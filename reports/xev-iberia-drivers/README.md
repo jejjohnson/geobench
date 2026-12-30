@@ -8,6 +8,7 @@ The fits and figures of chapter 7 of the extremes series in pyrox (`docs/xtreme/
 | 7.2 The NAO and winter rain (`xev_nao_rain.md`) | `fit_nao.py`, `draw_nao.py`, `nao.js`, `check_nao.py` | `iberia-nao-rain` |
 | 7.3 ENSO and the AMO (`xev_far_drivers.md`) | `fit_far.py`, `draw_far.py`, `far.js`, `check_far.py` | `iberia-far-drivers` |
 | 7.4 Seasons as waves (`xev_harmonics.md`) | `fit_harmonics.py`, `draw_harmonics.py`, `harmonics.js`, `check_harmonics.py` | `valencia-monthly-waves` |
+| 7.5 Which covariates? (`xev_which_covariates.md`) | `fit_which.py`, `draw_which.py`, `which.js`, `check_which.py` | `seville-which-index` |
 
 The heat is that of `../xev-iberia-space-maxima` (E-OBS 34.0e, 997 cells of 0.25°). The first figure of a page is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`), and the maxima against their driver like its plot of maxima against the warming.
 
@@ -43,12 +44,19 @@ What came out of 7.4, on the wettest day of each month in Valencia (`../xev-vale
 - **Dry months must be censored.** With the line at 1 mm in place of 5 mm the shape goes from 0.27 to 0.40, and the level of the year to 439 mm.
 - **The autumn storms fit now:** 54 months from September to November passed 45 mm. One law expects 26 of them, the waves 59 (50 to 68).
 
+What came out of 7.5, on the wettest five days of the winter in Seville and twenty indices:
+
+- **LOO and WAIC from one fit agree with winters that were really left out**, to 0.2 nats for up to five indices. With all twenty LOO is 0.4 nats too high and WAIC 1.6, and LOO warns about 7 winters.
+- **The NAO gains 12.6 nats (standard error 4.3), the AO 9.3 (3.6), and next to the NAO the AO gains nothing.** All twenty together gain 5.6. With a tight prior they gain 9.9.
+- **Picking first and scoring later fools cross-validation.** Of 240 columns in random order the best one gains 2.1 nats on hidden winters if it was picked with all winters, and "helps" in 93 % of the records. Picked inside the folds it loses 3.0.
+- **Hiding single values of a map fools it too.** Ten columns of random numbers gain 82 nats (38 to 212) in one law for 50 cells, and lose 183 (53 to 323) if whole winters are hidden. The NAO gains 285 and 282.
+
 | File | What it is |
 |---|---|
 | `fetch_data.py` | Gets the rain of E-OBS, the temperature of the globe and 21 monthly indices, by hand |
 | `maps.py` | The data: cells, years, warming |
 | `rain.py` | The rain of a season, and the indices over the same months |
-| `scores.py` | The score of years that a fit did not see (7.3 and 7.4) |
+| `scores.py` | The score of years that a fit did not see (7.3 to 7.5), and ranks |
 | `laws.py` | A GEV that follows covariates, and its posterior: Newton's method to the top, and importance sampling round it, for a thousand records at once |
 | `figures.py`, `drivers.js` | What the figures of all pages share |
 | `fits/<page>.json`, `fits/<page>.npz` | Every number of a page, and its maps |
