@@ -16,7 +16,13 @@ INTRO = REPORTS / "gp-four-forms"
 BORROWED = {
     REPORTS / "gp-every-unknown/unknowns.js": ("dotted",),
     REPORTS / "gp-three-approximations/approx.js": ("backward",),
-    REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+    REPORTS / "gp-many-functions/many.js": (
+        "unpack",
+        "range",
+        "spaced",
+        "choose",
+        "rgb",
+    ),
     REPORTS / "gp-two-coasts/graph.js": ("mix", "onTheme", "scale"),
     REPORTS / "gp-ozone-hole/ozone.js": ("halves",),
     REPORTS / "gp-red-tide/zoo.js": ("quiet",),
@@ -28,5 +34,7 @@ __all__ = ["pack", "write"]
 def write(folder, name, figures, data, shared=()):
     """`html/<figure>.html`, one figure a file, and `html/<name>.mjs`, the module that kernellib's page loads. `shared` are more files of drawing code."""
     drawing = [HERE / "kern.js", *shared, folder / f"{name}.js"]
-    module = with_data(figure_module(INTRO / "start.js", f"kern_{name}.md", drawing, BORROWED), data)
+    module = with_data(
+        figure_module(INTRO / "start.js", f"kern_{name}.md", drawing, BORROWED), data
+    )
     print(write_figures(folder / "html", name, module, figures, INTRO / "start.css"))

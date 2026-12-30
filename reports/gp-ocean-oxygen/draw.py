@@ -12,7 +12,13 @@ from pathlib import Path
 
 import numpy as np
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -36,7 +42,12 @@ FIGURES = {
 }
 LEVELS = CONFIG["levels"]
 CRUISE = CONFIG["cruise"]  # along about 110° W, November 2016 to January 2017
-WEST, EAST, SOUTH, NORTH = CONFIG["west"], CONFIG["east"], CONFIG["south"], CONFIG["north"]  # the patch of explain.py
+WEST, EAST, SOUTH, NORTH = (
+    CONFIG["west"],
+    CONFIG["east"],
+    CONFIG["south"],
+    CONFIG["north"],
+)  # the patch of explain.py
 TOY = CONFIG["toy"]  # bottles in the little matrices
 
 
@@ -49,17 +60,34 @@ def rank(order):
 def squares(d, low, high):
     """The mean oxygen between two depths in squares of 2°, 255 where there is none; and two counts."""
     m = (d["depth"] >= low) & (d["depth"] <= high)
-    cell = np.floor((d["latitude"] + 30) / 2).clip(0, 29) * 70 + np.floor((d["longitude"] - 150) / 2).clip(0, 69)
+    cell = np.floor((d["latitude"] + 30) / 2).clip(0, 29) * 70 + np.floor(
+        (d["longitude"] - 150) / 2
+    ).clip(0, 69)
     n = np.bincount(cell[m].astype(int), minlength=2100)
     total = np.bincount(cell[m].astype(int), d["oxygen"][m], minlength=2100)
-    return pack(np.where(n > 0, (total / np.maximum(n, 1)).clip(0, 250), 255).round(), "u1"), int(m.sum()), int((n > 0).sum())
+    return (
+        pack(
+            np.where(n > 0, (total / np.maximum(n, 1)).clip(0, 250), 255).round(), "u1"
+        ),
+        int(m.sum()),
+        int((n > 0).sum()),
+    )
 
 
 def little(patch, theta):
     """48 bottles around 8° N, 105° W and 300 m, spread out."""
-    scaled = np.stack([(patch["longitude"] - 255) * 111.2 / theta["east"], (patch["latitude"] - 8) * 111.2 / theta["north"], (patch["depth"] - 300) / theta["down"]], 1)
+    scaled = np.stack(
+        [
+            (patch["longitude"] - 255) * 111.2 / theta["east"],
+            (patch["latitude"] - 8) * 111.2 / theta["north"],
+            (patch["depth"] - 300) / theta["down"],
+        ],
+        1,
+    )
     near = np.flatnonzero((scaled**2).sum(1) < 0.75**2)
-    chosen = scaled[some := np.random.default_rng(CONFIG["seed"]).choice(near, TOY, replace=False)]
+    chosen = scaled[
+        some := np.random.default_rng(CONFIG["seed"]).choice(near, TOY, replace=False)
+    ]
     order, gap = [0], ((chosen - chosen[0]) ** 2).sum(1)
     while len(order) < TOY:
         gap[order[-1]] = -1
@@ -74,7 +102,12 @@ def figure_data():
     arrays, maps = np.load(HERE / "fits/explain.npz"), np.load(HERE / "fits/maps.npz")
     d = dict(np.load(HERE / "data/bottles.npz"))
     levels = {name: squares(d, *between) for name, between in LEVELS.items()}
-    inside = (d["longitude"] >= WEST) & (d["longitude"] <= EAST) & (d["latitude"] >= SOUTH) & (d["latitude"] <= NORTH)
+    inside = (
+        (d["longitude"] >= WEST)
+        & (d["longitude"] <= EAST)
+        & (d["latitude"] >= SOUTH)
+        & (d["latitude"] <= NORTH)
+    )
     patch = {name: column[inside] for name, column in d.items()}
     n = int(inside.sum())
     assert n == explain["bottles"]  # the same patch as in explain.py
@@ -97,5 +130,10 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_vecchia.md", [HERE / "oxygen.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_vecchia.md", [HERE / "oxygen.js"], BORROWED
+        ),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "vecchia", module, FIGURES, INTRO / "start.css"))

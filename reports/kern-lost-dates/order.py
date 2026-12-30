@@ -17,7 +17,10 @@ EDDIES = CONFIG["eddies"]
 def eddy(name):
     """The days, and one row a map: the sea level in cm at the cells that always have one."""
     with np.load(HERE / "data/gulf.npz") as d:
-        level, day = d[f"level_{name}"].reshape(len(d[f"day_{name}"]), -1), d[f"day_{name}"]
+        level, day = (
+            d[f"level_{name}"].reshape(len(d[f"day_{name}"]), -1),
+            d[f"day_{name}"],
+        )
         good = (level > -32768).all(0)
         return day, level[:, good] / 10, good
 

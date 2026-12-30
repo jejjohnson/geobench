@@ -11,7 +11,13 @@ from pathlib import Path
 
 import numpy as np
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -41,16 +47,39 @@ FIGURES = {
 def figure_data():
     with np.load(HERE / "fits/one.npz") as file:
         one = {k: file[k].astype(float) for k in file.files}
-    rows = [r for part in ("kinds", "numbers") for r in json.loads((HERE / f"fits/{part}.json").read_text())]
+    rows = [
+        r
+        for part in ("kinds", "numbers")
+        for r in json.loads((HERE / f"fits/{part}.json").read_text())
+    ]
     plain = [r for r in rows if not {"weights", "linear", "width"} & set(r)]
     percent = lambda v: rounded(100 * v, 1)
-    grids = {"truth": np.nan_to_num(100 * one["grid_truth"], nan=-1), **{k: 100 * one[f"{k}_grid"] for k in ("smooth", "pp", "squashed")}, "hidden": 1000 * one["pp_hidden_grid"][0]}
+    grids = {
+        "truth": np.nan_to_num(100 * one["grid_truth"], nan=-1),
+        **{k: 100 * one[f"{k}_grid"] for k in ("smooth", "pp", "squashed")},
+        "hidden": 1000 * one["pp_hidden_grid"][0],
+    }
     h, mean, sd = one["pp_curve"]
     length, variance, noise, middle, spread = one["second"]
     start, end = map(np.array, ONE["line"])
-    pick = lambda name, what: [100 * r[what] if what == "error" else r[what] for r in plain if r["name"] == name and r["many"] == SWEEP["usual"]]
-    mean_of = lambda name, what: [np.mean([r[what] * (100 if what == "error" else 1) for r in plain if r["name"] == name and r["many"] == many]) for many in SWEEP["counts"]]
-    waves = np.random.default_rng(CONFIG["seed"]).standard_t(2 * MODEL["nu"], CONFIG["waves"])  # the spectrum of a Matérn kernel
+    pick = lambda name, what: [
+        100 * r[what] if what == "error" else r[what]
+        for r in plain
+        if r["name"] == name and r["many"] == SWEEP["usual"]
+    ]
+    mean_of = lambda name, what: [
+        np.mean(
+            [
+                r[what] * (100 if what == "error" else 1)
+                for r in plain
+                if r["name"] == name and r["many"] == many
+            ]
+        )
+        for many in SWEEP["counts"]
+    ]
+    waves = np.random.default_rng(CONFIG["seed"]).standard_t(
+        2 * MODEL["nu"], CONFIG["waves"]
+    )  # the spectrum of a Matérn kernel
     return dict(
         one=dict(
             cells=ONE["cells"], grids={k: pack(v) for k, v in grids.items()}, x=rounded(one["x"], 3), ice=rounded(100 * one["ice"], 0), hidden=rounded(one["pp_hidden_x"][0], 3),
@@ -66,4 +95,12 @@ def figure_data():
 if __name__ == "__main__":
     tools = REPORTS / "gp-four-forms/start.js"
     module = figure_module(tools, "gp_layers.md", [HERE / "layers.js"], BORROWED)
-    print(write_figures(HERE / "html", "layers", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    print(
+        write_figures(
+            HERE / "html",
+            "layers",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

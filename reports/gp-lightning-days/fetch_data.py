@@ -52,7 +52,11 @@ def number(date):
 
 def year(y):
     """The strikes of a year: which days are in the file at all, and which cells had one or more."""
-    seen, struck, tiles = np.zeros(DAYS, bool), np.zeros((DAYS, ROWS, COLUMNS), bool), set()
+    seen, struck, tiles = (
+        np.zeros(DAYS, bool),
+        np.zeros((DAYS, ROWS, COLUMNS), bool),
+        set(),
+    )
     for line in gzip.decompress(fetch(STRIKES.format(y))).decode().splitlines():
         if line[0] == "#":
             continue
@@ -78,12 +82,24 @@ def thunder(y):
 
 
 def coast():
-    window, out = box(WEST - 0.3, SOUTH - 0.3, WEST + 0.3 * COLUMNS + 0.3, SOUTH + 0.3 * ROWS + 0.3), []
+    window, out = (
+        box(
+            WEST - 0.3,
+            SOUTH - 0.3,
+            WEST + 0.3 * COLUMNS + 0.3,
+            SOUTH + 0.3 * ROWS + 0.3,
+        ),
+        [],
+    )
     for f in json.loads(fetch(LAND))["features"]:
         g = shape(f["geometry"])
         for part in getattr(g, "geoms", [g]):
             cut = LineString(part.exterior.coords).intersection(window).simplify(0.01)
-            out += [np.array(p.coords).round(3).ravel().tolist() for p in getattr(cut, "geoms", [cut]) if p.geom_type == "LineString" and p.length > 0.12]
+            out += [
+                np.array(p.coords).round(3).ravel().tolist()
+                for p in getattr(cut, "geoms", [cut])
+                if p.geom_type == "LineString" and p.length > 0.12
+            ]
     return out
 
 
@@ -98,12 +114,32 @@ if __name__ == "__main__":
         heard = np.full(DAYS, -1)
         for h in pool.map(thunder, range(2010, 2025)):
             heard = np.maximum(heard, h)
-    lat, lon = SOUTH + 0.1 + 0.3 * np.arange(ROWS), WEST + 0.1 + 0.3 * np.arange(COLUMNS)
+    lat, lon = (
+        SOUTH + 0.1 + 0.3 * np.arange(ROWS),
+        WEST + 0.1 + 0.3 * np.arange(COLUMNS),
+    )
     pads = int(np.abs(lat - PADS[0]).argmin()), int(np.abs(lon - PADS[1]).argmin())
     assert np.allclose([lat[pads[0]], lon[pads[1]]], PADS)
     # an archive could hold a day twice under two dates
     busy = [d for d in range(DAYS) if struck[d].sum() > 20]
     assert len({struck[d].tobytes() for d in busy}) == len(busy)
-    print(seen.sum(), "days,", DAYS - seen.sum(), "without a file entry;", struck[:, pads[0], pads[1]].sum(), "with lightning at the pads;", (heard >= 0).sum(), "days of the airfield")
-    np.savez_compressed(folder / "lightning.npz", struck=np.packbits(struck), seen=seen, lat=lat, lon=lon, pads=pads, thunder=heard.astype("i1"))
+    print(
+        seen.sum(),
+        "days,",
+        DAYS - seen.sum(),
+        "without a file entry;",
+        struck[:, pads[0], pads[1]].sum(),
+        "with lightning at the pads;",
+        (heard >= 0).sum(),
+        "days of the airfield",
+    )
+    np.savez_compressed(
+        folder / "lightning.npz",
+        struck=np.packbits(struck),
+        seen=seen,
+        lat=lat,
+        lon=lon,
+        pads=pads,
+        thunder=heard.astype("i1"),
+    )
     (folder / "land.json").write_text(json.dumps(coast(), separators=(",", ":")))

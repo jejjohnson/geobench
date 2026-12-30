@@ -25,7 +25,9 @@ def december(year):
     with np.load(HERE / "data/december.npz") as d:
         good = np.isfinite(d["warmer"]).all(0)
         lat, lon = np.meshgrid(d["latitude"], d["longitude"], indexing="ij")
-        return np.c_[lat[good], lon[good]].astype(float), d["warmer"][list(d["year"]).index(year)][good].astype(float)
+        return np.c_[lat[good], lon[good]].astype(float), d["warmer"][
+            list(d["year"]).index(year)
+        ][good].astype(float)
 
 
 def area(places):
@@ -36,7 +38,9 @@ def area(places):
 
 def draw_places(places, year, n=PLACES):
     """n places, spread evenly over the area of the sea, others for each year."""
-    return np.random.default_rng(year).choice(len(places), n, replace=False, p=area(places))
+    return np.random.default_rng(year).choice(
+        len(places), n, replace=False, p=area(places)
+    )
 
 
 def on_globe(places):

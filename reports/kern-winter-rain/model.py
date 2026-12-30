@@ -25,7 +25,13 @@ def winters():
         cells = np.c_[lat[sea], lon[sea]].astype(float)
         share = np.cos(np.deg2rad(cells[:, 0]))
         share /= share.sum()
-        return d["warmer"][:, sea].astype(float) * np.sqrt(share), d["rain"].astype(float), d["year"], cells, share
+        return (
+            d["warmer"][:, sea].astype(float) * np.sqrt(share),
+            d["rain"].astype(float),
+            d["year"],
+            cells,
+            share,
+        )
 
 
 def primal(X, y, ridge):

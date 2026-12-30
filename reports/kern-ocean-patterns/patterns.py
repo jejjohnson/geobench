@@ -24,7 +24,13 @@ def readings(year, n):
     """n places of one December, and what a ship with noise reads there."""
     places, warmer = december(year)
     seen = draw_places(places, year, n)
-    return places, warmer, seen, warmer[seen] + NOISE * np.random.default_rng(CONFIG["seed_noise"] + year).normal(size=n)
+    return (
+        places,
+        warmer,
+        seen,
+        warmer[seen]
+        + NOISE * np.random.default_rng(CONFIG["seed_noise"] + year).normal(size=n),
+    )
 
 
 def kernel(name, a, b, ell, size):
@@ -38,13 +44,19 @@ def held(values):
 
 def solve_map(K, across, y):
     """The guess for each row of `across`."""
-    return y.mean() + across @ np.linalg.solve(K + NOISE**2 * np.eye(len(K)), y - y.mean())
+    return y.mean() + across @ np.linalg.solve(
+        K + NOISE**2 * np.eye(len(K)), y - y.mean()
+    )
 
 
 def few_places(name, a, seen, new, y, ell, size):
     """All readings, but only functions that are sums of bumps at the places `a` (Nyström)."""
     P, Q = kernel(name, seen, a, ell, size), kernel(name, new, a, ell, size)
-    S = P.T @ P / NOISE**2 + kernel(name, a, a, ell, size) + 1e-8 * size**2 * np.eye(len(a))
+    S = (
+        P.T @ P / NOISE**2
+        + kernel(name, a, a, ell, size)
+        + 1e-8 * size**2 * np.eye(len(a))
+    )
     return y.mean() + Q @ np.linalg.solve(S, P.T @ (y - y.mean()) / NOISE**2)
 
 

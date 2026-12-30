@@ -34,8 +34,21 @@ def figure_data():
     said, out = json.loads((HERE / "fits/output.json").read_text()), {}
     for z, s in said.items():
         x, T, S = series(int(z))
-        models = {k: dict(error=m["error"], offsets=[dict(parts=matrices(k, f["settings"])) for f in m["offsets"]]) for k, m in s["models"].items()}
-        out[z] = dict(x=np.round(x, 5).tolist(), T=np.round(T, 4).tolist(), S=np.round(S, 4).tolist(), correlation=s["simple"]["correlation"], line=s["simple"]["line"], models=models)
+        models = {
+            k: dict(
+                error=m["error"],
+                offsets=[dict(parts=matrices(k, f["settings"])) for f in m["offsets"]],
+            )
+            for k, m in s["models"].items()
+        }
+        out[z] = dict(
+            x=np.round(x, 5).tolist(),
+            T=np.round(T, 4).tolist(),
+            S=np.round(S, 4).tolist(),
+            correlation=s["simple"]["correlation"],
+            line=s["simple"]["line"],
+            models=models,
+        )
     return dict(depths=out)
 
 

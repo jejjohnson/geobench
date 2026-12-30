@@ -8,13 +8,18 @@ and the styles, are the introduction's (`../gp-four-forms/`); the colours of a m
 (`../gp-many-functions/many.js`).
 """
 
-
 import numpy as np
 import pandas as pd
 from fit import LINE_NORTH, ON_PAGE, SHOWN, measured_errors
 from model import HERE, Blurred, Day, Sea, tables, to_km
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.kernels import matern
 from geobench.tutorials.settings import read_settings
 
@@ -32,10 +37,21 @@ FIGURES = {
     "maps": "Four maps of 21 March",
 }
 BORROWED = {
-    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "palette", "css", "spot"),
+    KUROSHIO / "many.js": (
+        "unpack",
+        "range",
+        "spaced",
+        "choose",
+        "rgb",
+        "palette",
+        "css",
+        "spot",
+    ),
 }
 SEA_KM = CONFIG["sea_km"]  # the sea of the footprint's figure
-BESIDE = CONFIG["beside"]  # km: how far from the line a reading may be to be shown with it
+BESIDE = CONFIG[
+    "beside"
+]  # km: how far from the line a reading may be to be shown with it
 
 
 def scaled(values, scale=1):
@@ -58,39 +74,72 @@ def four_kinds(size, wide, along):
         return (f(np.abs(gap + step)) - f(np.abs(gap - step))) / (2 * step)
 
     point, pixel, both = (lambda r: matern(r, wide, 2.5)), blurred.one, blurred.two
-    bend = -(point(np.abs(gap + step)) - 2 * point(d) + point(np.abs(gap - step))) / step**2
-    left = {("p", "p"): point(d), ("p", "a"): pixel(d), ("a", "a"): both(d), ("s", "p"): slope(point), ("s", "a"): slope(pixel), ("s", "s"): bend}
+    bend = (
+        -(point(np.abs(gap + step)) - 2 * point(d) + point(np.abs(gap - step)))
+        / step**2
+    )
+    left = {
+        ("p", "p"): point(d),
+        ("p", "a"): pixel(d),
+        ("a", "a"): both(d),
+        ("s", "p"): slope(point),
+        ("s", "a"): slope(pixel),
+        ("s", "s"): bend,
+    }
     kinds = ("p", "a", "p", "s")
-    whole = np.block([[left[r, c] if (r, c) in left else left[c, r].T for c in kinds] for r in kinds])
+    whole = np.block(
+        [[left[r, c] if (r, c) in left else left[c, r].T for c in kinds] for r in kinds]
+    )
     scale = np.sqrt(np.diag(whole))
     return whole / np.outer(scale, scale)
 
 
 def figure_data():
     day, maps, line = Day(tables(), SHOWN), open_npz("maps.npz"), open_npz("line.npz")
-    scores = pd.read_csv(HERE / "fits/scores.csv").query("day == @SHOWN").set_index("model")
+    scores = (
+        pd.read_csv(HERE / "fits/scores.csv").query("day == @SHOWN").set_index("model")
+    )
     edges = pd.read_csv(HERE / "fits/edge.csv").sort_values("edge_sd", ascending=False)
     at = to_km(maps["lon"], maps["lat"])
-    grid = {f"{name}_{what}": scaled(maps[f"{name}_{what}"], 10000 if what == "front" else 1000) for name in ON_PAGE for what in ("mean", "sd", "front")}
+    grid = {
+        f"{name}_{what}": scaled(
+            maps[f"{name}_{what}"], 10000 if what == "front" else 1000
+        )
+        for name in ON_PAGE
+        for what in ("mean", "sd", "front")
+    }
     for name in ON_PAGE:
         row = scores.loc[name]
         sea = Sea(day.x, day.y, day.edge, name, measured_errors(SHOWN))
         sea.settings = row[["size", "width_km"]].to_numpy(float)
-        sea.L, sea.white, sea.ones, sea.mean, _ = sea.solve(np.log(np.r_[sea.settings, np.nan_to_num(row["noise"], nan=1.0)]))
+        sea.L, sea.white, sea.ones, sea.mean, _ = sea.solve(
+            np.log(np.r_[sea.settings, np.nan_to_num(row["noise"], nan=1.0)])
+        )
         grid[f"{name}_at"] = scaled(sea.predict(day.s)[0], 1000)
 
     near_line = day.line[np.abs(day.line[:, 1] - LINE_NORTH) < 15]
-    ice = np.interp(LINE_NORTH, *near_line[np.argsort(near_line[:, 1])].T[::-1])  # where the line leaves the ice
+    ice = np.interp(
+        LINE_NORTH, *near_line[np.argsort(near_line[:, 1])].T[::-1]
+    )  # where the line leaves the ice
     x = line["east"] - ice
     order = np.argsort(-line["edge_sd"])
 
     def beside(at_, values):
-        here = (np.abs(at_[:, 1] - LINE_NORTH) < BESIDE) & (at_[:, 0] < line["east"][-1]) & np.isfinite(values)
-        return [[round(float(a), 1), round(float(b), 4)] for a, b in zip(at_[here, 0] - ice, values[here], strict=True)]
+        here = (
+            (np.abs(at_[:, 1] - LINE_NORTH) < BESIDE)
+            & (at_[:, 0] < line["east"][-1])
+            & np.isfinite(values)
+        )
+        return [
+            [round(float(a), 1), round(float(b), 4)]
+            for a, b in zip(at_[here, 0] - ice, values[here], strict=True)
+        ]
 
     full, d = np.arange(0, 101, 5), np.arange(0, 201, 5.0)
     blurs = [Blurred(SEA_KM, max(f, 1e-3) / 2.35482) for f in full]
-    match = pd.read_csv(HERE / "fits/blur.csv").pivot(index="footprint_km", columns="day", values="spread")
+    match = pd.read_csv(HERE / "fits/blur.csv").pivot(
+        index="footprint_km", columns="day", values="spread"
+    )
     size, wide = scores.loc["averages_edge", ["size", "width_km"]]
     matrix = four_kinds(size, wide, np.arange(14) * 25.0)
     blocks = np.abs(matrix).reshape(4, 14, 4, 14).max((1, 3))
@@ -112,5 +161,10 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_linear.md", [HERE / "linear.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_linear.md", [HERE / "linear.js"], BORROWED
+        ),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "linear", module, FIGURES, INTRO / "start.css"))

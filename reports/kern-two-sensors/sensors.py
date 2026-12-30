@@ -23,13 +23,25 @@ def cruise(year):
     with np.load(BOTTLES) as d:
         q = d["year"] == year
         lat, lon, z = d["lat"][q], d["lon"][q], d["depth"][q]
-        X = np.c_[(lon + 121) * 93, (lat - 33) * 111, 20 * np.log2(1 + z / 10)].astype(float)
-        return X, np.stack([d[k][q] for k in NAMES], 1).astype(float), np.unique(d["station"][q], return_inverse=True)[1]
+        X = np.c_[(lon + 121) * 93, (lat - 33) * 111, 20 * np.log2(1 + z / 10)].astype(
+            float
+        )
+        return (
+            X,
+            np.stack([d[k][q] for k in NAMES], 1).astype(float),
+            np.unique(d["station"][q], return_inverse=True)[1],
+        )
 
 
 def kernel(A, B, lengths):
     """Matérn 3/2 with one length for the two horizontal directions, and one for the depth."""
-    d = np.sqrt(3 * sum(((A[:, None, j] - B[None, :, j]) / lengths[int(j > 1)]) ** 2 for j in range(3)))
+    d = np.sqrt(
+        3
+        * sum(
+            ((A[:, None, j] - B[None, :, j]) / lengths[int(j > 1)]) ** 2
+            for j in range(3)
+        )
+    )
     return (1 + d) * np.exp(-d)
 
 
@@ -43,32 +55,53 @@ def unpack(v, many):
 def misfit(v, X, y, o, many):
     """Minus the log evidence, without the constant. `o` says which output each number is."""
     lengths, B, noise = unpack(v, many)
-    c = cho_factor(kernel(X, X, lengths) * B[np.ix_(o, o)] + np.diag(noise[o]), lower=True)
+    c = cho_factor(
+        kernel(X, X, lengths) * B[np.ix_(o, o)] + np.diag(noise[o]), lower=True
+    )
     return 0.5 * y @ cho_solve(c, y) + np.log(np.diag(c[0])).sum()
 
 
 def settings(X, Z, steps):
     """The settings with the most evidence. `Z` has one column for each output, all seen at the same places."""
     n, many = Z.shape
-    start = np.r_[np.log([200, 40]), 0.7 * np.eye(many)[np.tril_indices(many)], np.full(many, np.log(0.01))]
-    got = minimize(misfit, start, (np.tile(X, (many, 1)), Z.T.ravel(), np.repeat(np.arange(many), n), many), method="L-BFGS-B", options=dict(maxiter=steps))
+    start = np.r_[
+        np.log([200, 40]),
+        0.7 * np.eye(many)[np.tril_indices(many)],
+        np.full(many, np.log(0.01)),
+    ]
+    got = minimize(
+        misfit,
+        start,
+        (np.tile(X, (many, 1)), Z.T.ravel(), np.repeat(np.arange(many), n), many),
+        method="L-BFGS-B",
+        options=dict(maxiter=steps),
+    )
     return unpack(got.x, many), -got.fun
 
 
 def together(X, Z, seen, new, target, setting):
     """Guess one output at the places `new`. `seen[j]` says where output j was measured."""
     lengths, B, noise = setting
-    A, y = np.concatenate([X[q] for q in seen]), np.concatenate([Z[q, j] for j, q in enumerate(seen)])
+    A, y = (
+        np.concatenate([X[q] for q in seen]),
+        np.concatenate([Z[q, j] for j, q in enumerate(seen)]),
+    )
     o = np.repeat(np.arange(len(seen)), [q.sum() for q in seen])
     K = kernel(A, A, lengths) * B[np.ix_(o, o)] + np.diag(noise[o])
-    return kernel(X[new], A, lengths) * B[target][o] @ cho_solve(cho_factor(K, lower=True), y)
+    return (
+        kernel(X[new], A, lengths)
+        * B[target][o]
+        @ cho_solve(cho_factor(K, lower=True), y)
+    )
 
 
 def as_inputs(X, Z, seen, new, ridge=0.01):
     """The rival: kernel ridge with the temperature and the salinity as columns, an RBF of length one, and no place."""
     bell = lambda P, Q: np.exp(-0.5 * ((P[:, None, :2] - Q[None, :, :2]) ** 2).sum(-1))
     m = Z[seen, NITRATE].mean()
-    return m + bell(Z[new], Z[seen]) @ np.linalg.solve(bell(Z[seen], Z[seen]) + ridge * np.eye(seen.sum()), Z[seen, NITRATE] - m)
+    return m + bell(Z[new], Z[seen]) @ np.linalg.solve(
+        bell(Z[seen], Z[seen]) + ridge * np.eye(seen.sum()), Z[seen, NITRATE] - m
+    )
 
 
 def straight(Z, seen, new):

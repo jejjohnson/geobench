@@ -4,7 +4,17 @@ Needs `data/`. Takes a few seconds.
 """
 
 import numpy as np
-from model import GUESS, NAMES, Fixed, Random, Weights, exact_map, exact_score, kernel, readings
+from model import (
+    GUESS,
+    NAMES,
+    Fixed,
+    Random,
+    Weights,
+    exact_map,
+    exact_score,
+    kernel,
+    readings,
+)
 
 
 where, hpa, _ = (part[::60] for part in readings())
@@ -15,16 +25,25 @@ N, places = len(y), where[::7] + 5.0
 def slopes_agree(score):
     slopes = score(GUESS)[1]
     for name, slope in zip(NAMES, slopes, strict=True):
-        up, down = (score(GUESS | {name: GUESS[name] * np.exp(e)})[0] for e in (1e-4, -1e-4))
+        up, down = (
+            score(GUESS | {name: GUESS[name] * np.exp(e)})[0] for e in (1e-4, -1e-4)
+        )
         np.testing.assert_allclose(slope, (up - down) / 2e-4, rtol=1e-4, atol=1e-3)
 
 
 def dense(U, U_new):
     """Score, mean and variance from the full table U Uᵀ + σ² I."""
     A = U @ U.T + GUESS["noise"] ** 2 * np.eye(N)
-    score = -0.5 * (y @ np.linalg.solve(A, y) + np.linalg.slogdet(A)[1] + N * np.log(2 * np.pi))
+    score = -0.5 * (
+        y @ np.linalg.solve(A, y) + np.linalg.slogdet(A)[1] + N * np.log(2 * np.pi)
+    )
     cross = U_new @ U.T
-    return score, cross @ np.linalg.solve(A, y), (U_new**2).sum(axis=1) - np.einsum("gn,ng->g", cross, np.linalg.solve(A, cross.T))
+    return (
+        score,
+        cross @ np.linalg.solve(A, y),
+        (U_new**2).sum(axis=1)
+        - np.einsum("gn,ng->g", cross, np.linalg.solve(A, cross.T)),
+    )
 
 
 fixed, random = Fixed((4510, 4510, 114.6), (6, 6, 9)), Random(300, 0)
@@ -42,7 +61,9 @@ slopes_agree(lambda theta: exact_score(theta, where, y))
 
 # many waves in a wide box give the kernel back
 many = Fixed((6000, 6000, 160), (24, 24, 40))(GUESS, where[:40])
-np.testing.assert_allclose(many @ many.T, kernel(GUESS, where[:40], where[:40]), atol=2.0)
+np.testing.assert_allclose(
+    many @ many.T, kernel(GUESS, where[:40], where[:40]), atol=2.0
+)
 mean, variance = exact_map(GUESS, where, y, where)
 assert np.abs(mean - y).max() < 5 and (variance > 0).all()
 print("model.py agrees with the dense formulas")

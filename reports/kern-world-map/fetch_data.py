@@ -26,7 +26,9 @@ LINK = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nceiErsstv5.csvp?ssta%5B
 
 def december(year):
     text = urllib.request.urlopen(LINK.format(year), timeout=300).read().decode()
-    return np.genfromtxt(io.StringIO(text), delimiter=",", skip_header=1, usecols=4).reshape(89, 180)
+    return np.genfromtxt(
+        io.StringIO(text), delimiter=",", skip_header=1, usecols=4
+    ).reshape(89, 180)
 
 
 if __name__ == "__main__":
@@ -34,5 +36,11 @@ if __name__ == "__main__":
         maps = np.stack(list(pool.map(december, YEARS)))
     (HERE / "data").mkdir(exist_ok=True)
     latitude, longitude = np.arange(-88, 89, 2), np.arange(0, 360, 2)
-    np.savez_compressed(HERE / "data/december.npz", year=np.array(YEARS), latitude=latitude, longitude=longitude, warmer=maps.astype("float32"))
+    np.savez_compressed(
+        HERE / "data/december.npz",
+        year=np.array(YEARS),
+        latitude=latitude,
+        longitude=longitude,
+        warmer=maps.astype("float32"),
+    )
     print(maps.shape, np.isfinite(maps).all(0).sum(), np.nanmin(maps), np.nanmax(maps))

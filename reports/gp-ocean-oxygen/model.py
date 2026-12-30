@@ -28,7 +28,12 @@ NEIGHBOURS = CONFIG["neighbours"]
 LOW = CONFIG["low"]  # µmol/kg: "almost no oxygen"
 EVERY = CONFIG["every"]  # every tenth cruise is hidden from the fit
 LEVELS = np.array(CONFIG["levels"])
-FITTED = ("east", "north", "down", "noise")  # the size is the scatter of the bottles, see fit.py
+FITTED = (
+    "east",
+    "north",
+    "down",
+    "noise",
+)  # the size is the scatter of the bottles, see fit.py
 GUESS = CONFIG["guess"]
 
 
@@ -50,7 +55,14 @@ class Bottles(NamedTuple):
 
 def load():
     d = np.load(HERE / "data/bottles.npz")
-    return Bottles(d["longitude"], d["latitude"], d["depth"], d["oxygen"], d["cruise"], d["station"])
+    return Bottles(
+        d["longitude"],
+        d["latitude"],
+        d["depth"],
+        d["oxygen"],
+        d["cruise"],
+        d["station"],
+    )
 
 
 def hidden(bottles):
@@ -65,7 +77,9 @@ def places(lon, lat, depth):
 
 def profile(bottles):
     """The mean oxygen at `LEVELS`, straight in between, by least squares."""
-    hats = np.stack([np.interp(bottles.depth, LEVELS, row) for row in np.eye(len(LEVELS))], 1)
+    hats = np.stack(
+        [np.interp(bottles.depth, LEVELS, row) for row in np.eye(len(LEVELS))], 1
+    )
     return np.linalg.lstsq(hats, bottles.oxygen, rcond=None)[0]
 
 
@@ -84,7 +98,9 @@ def spread_out(theta, x):
 
 def score(theta, x, y, near):
     """log p̃(y), what `pyrox_gp.VecchiaGPPrior.log_marginal` gives; here on the pieces that the page explains."""
-    weights, left = gl.vecchia_factors(kernel(theta), x, near, nugget=theta["noise"] ** 2)
+    weights, left = gl.vecchia_factors(
+        kernel(theta), x, near, nugget=theta["noise"] ** 2
+    )
     z = gl.vecchia_whiten(weights, left, near, y)
     return -0.5 * (z @ z + jnp.sum(jnp.log(2 * jnp.pi * left)))
 
@@ -93,6 +109,10 @@ def predict(theta, x, y, there, count=NEIGHBOURS, near=None, chunk=1024):
     """Mean and variance of f at each place from its own `count` readings, one place at a time."""
     k, nugget = kernel(theta), theta["noise"] ** 2
     if near is None:
-        near = gl.vecchia_neighbors(k, x, num_neighbors=count, nugget=nugget, new_inputs=there)
-    weights, left = gl.vecchia_factors(k, x, near, nugget=nugget, new_inputs=there, chunk_size=chunk)
+        near = gl.vecchia_neighbors(
+            k, x, num_neighbors=count, nugget=nugget, new_inputs=there
+        )
+    weights, left = gl.vecchia_factors(
+        k, x, near, nugget=nugget, new_inputs=there, chunk_size=chunk
+    )
     return np.asarray(jax.vmap(jnp.dot)(weights, y[near])), np.asarray(left)

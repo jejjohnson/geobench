@@ -46,7 +46,9 @@ def flat(lat, lon):
 # the numbers that a report can hold, in miles. Old sensors know no 6, 8 and 9
 FINE = np.array(CONFIG["fine"])
 COARSE = FINE[~np.isin(FINE, (6, 8, 9))]
-SUMMIT = CONFIG["summit"]  # Mount Washington stands in the clouds, 1900 m above its neighbours
+SUMMIT = CONFIG[
+    "summit"
+]  # Mount Washington stands in the clouds, 1900 m above its neighbours
 
 
 class Reports(NamedTuple):
@@ -62,8 +64,13 @@ def limits(miles, less, top, coarse):
     """The two limits that a number stands for: halfway to the next number of its scale, and no upper one at the top of the sensor."""
     scale = COARSE if coarse else FINE
     k = int(np.argmin(abs(scale - miles)))
-    low, high = (scale[max(k - 1, 0)] + scale[k]) / 2, (scale[k] + scale[min(k + 1, len(scale) - 1)]) / 2
-    return (0.0, miles) if less else (low if k else 0.0, np.inf if miles == top else high)
+    low, high = (
+        (scale[max(k - 1, 0)] + scale[k]) / 2,
+        (scale[k] + scale[min(k + 1, len(scale) - 1)]) / 2,
+    )
+    return (
+        (0.0, miles) if less else (low if k else 0.0, np.inf if miles == top else high)
+    )
 
 
 def reports(hour):
@@ -79,8 +86,22 @@ def reports(hour):
         k = now[np.argmax(d["hour"][now])]
         coarse = name[0] == "K" and not np.isin(d["miles"][mine], (6, 8, 9)).any()
         # where the sensor stops: 10 miles in the USA, 9 for an automatic station in Canada, and 15 for its observers
-        top = 10 if name[0] == "K" and d["miles"][mine].max() <= 10 else 9 if d["alone"][k] else 15
-        rows.append((name, d["lat"][i], d["lon"][i], d["miles"][k], *limits(d["miles"][k], d["less"][k], top, coarse)))
+        top = (
+            10
+            if name[0] == "K" and d["miles"][mine].max() <= 10
+            else 9
+            if d["alone"][k]
+            else 15
+        )
+        rows.append(
+            (
+                name,
+                d["lat"][i],
+                d["lon"][i],
+                d["miles"][k],
+                *limits(d["miles"][k], d["less"][k], top, coarse),
+            )
+        )
     return Reports(*(np.array(c) for c in zip(*rows, strict=True)))
 
 
@@ -92,13 +113,20 @@ def full(r):
 def yes_no(r, line=np.log(3.0)):
     """The same stations, if they only told whether one can see 3 miles. Below that a pilot needs instruments."""
     clear = r.miles >= np.exp(line) - 1e-9
-    return Data(flat(r.lat, r.lon), np.where(clear, line, -np.inf), np.where(clear, np.inf, line))
+    return Data(
+        flat(r.lat, r.lon),
+        np.where(clear, line, -np.inf),
+        np.where(clear, np.inf, line),
+    )
 
 
 # ---- the prior: a constant and a Matérn-3/2. p = (mean, log size, log reach in km, log sigma)
 def kernel(p, a, b):
     a, b = a / jnp.exp(p[2]), b / jnp.exp(p[2])
-    r = jnp.sqrt(3 * jnp.maximum((a**2).sum(1)[:, None] + (b**2).sum(1)[None] - 2 * a @ b.T, 1e-14))
+    r = jnp.sqrt(
+        3
+        * jnp.maximum((a**2).sum(1)[:, None] + (b**2).sum(1)[None] - 2 * a @ b.T, 1e-14)
+    )
     return jnp.exp(2 * p[1]) * (1 + r) * jnp.exp(-r)
 
 
@@ -142,14 +170,23 @@ def regression(L, mean, nat, lam):
     S = half.T @ half
     r = nat - lam * mean
     up = S @ r
-    integral = 0.5 * r @ up - jnp.log(jnp.diag(root)).sum() + (nat * mean - 0.5 * lam * mean**2).sum()
+    integral = (
+        0.5 * r @ up
+        - jnp.log(jnp.diag(root)).sum()
+        + (nat * mean - 0.5 * lam * mean**2).sum()
+    )
     return mean + up, S, integral
 
 
 def alone(m, v, nat, lam):
     """The same integral for one number: log ∫ N(f; m, v) exp(nat f − ½ lam f²) df."""
     r = nat - lam * m
-    return 0.5 * v * r**2 / (1 + v * lam) - 0.5 * jnp.log1p(v * lam) + nat * m - 0.5 * lam * m**2
+    return (
+        0.5 * v * r**2 / (1 + v * lam)
+        - 0.5 * jnp.log1p(v * lam)
+        + nat * m
+        - 0.5 * lam * m**2
+    )
 
 
 def cavity(m, v, nat, lam):
@@ -165,7 +202,9 @@ def healthy(L, mean, nat, lam):
 
 
 @partial(jax.jit, static_argnames=("most", "careful"))
-def moments(L, p, data, rate=0.5, floor=-jnp.inf, most=500, tol=1e-9, start=None, careful=True):
+def moments(
+    L, p, data, rate=0.5, floor=-jnp.inf, most=500, tol=1e-9, start=None, careful=True
+):
     """Expectation propagation, all sites at once. Returns nat, lam, m, S, the evidence, the rounds and the last move.
 
     If `careful`, a step is halved until all cavities are positive.
@@ -182,15 +221,33 @@ def moments(L, p, data, rate=0.5, floor=-jnp.inf, most=500, tol=1e-9, start=None
         lam_new = jnp.maximum(lam_new, floor)
         step = lambda s: (nat + s * (nat_new - nat), lam + s * (lam_new - lam))
         if careful:
-            size = jax.lax.while_loop(lambda s: ~healthy(L, p[0], *step(s)) & (s > 1e-4), lambda s: s / 2, rate)
+            size = jax.lax.while_loop(
+                lambda s: ~healthy(L, p[0], *step(s)) & (s > 1e-4),
+                lambda s: s / 2,
+                rate,
+            )
         else:
             size = rate
-        return *step(size), jnp.maximum(abs(nat_new - nat).max(), abs(lam_new - lam).max()), k + 1
+        return (
+            *step(size),
+            jnp.maximum(abs(nat_new - nat).max(), abs(lam_new - lam).max()),
+            k + 1,
+        )
 
     nat, lam = (jnp.zeros(n), jnp.zeros(n)) if start is None else start
-    nat, lam, move, k = jax.lax.while_loop(lambda s: (s[2] > tol) & (s[3] < most), go, (nat, lam, jnp.inf, 0))
+    nat, lam, move, k = jax.lax.while_loop(
+        lambda s: (s[2] > tol) & (s[3] < most), go, (nat, lam, jnp.inf, 0)
+    )
     m, S, whole = regression(L, p[0], nat, lam)
-    return nat, lam, m, S, ep_evidence(m, jnp.diag(S), nat, lam, whole, p, data), k, move
+    return (
+        nat,
+        lam,
+        m,
+        S,
+        ep_evidence(m, jnp.diag(S), nat, lam, whole, p, data),
+        k,
+        move,
+    )
 
 
 @jax.jit
@@ -204,7 +261,12 @@ def sweep(m, S, nat, lam, p, data):
         a, b = site(g, h, mc, vc)
         da, db = a - nat[n], b - lam[n]
         column, scale = S[n], 1 / (1 + db * S[n, n])
-        return (m + scale * (da - db * m[n]) * column, S - scale * db * jnp.outer(column, column), nat.at[n].set(a), lam.at[n].set(b)), jnp.maximum(abs(da), abs(db))
+        return (
+            m + scale * (da - db * m[n]) * column,
+            S - scale * db * jnp.outer(column, column),
+            nat.at[n].set(a),
+            lam.at[n].set(b),
+        ), jnp.maximum(abs(da), abs(db))
 
     state, moved = jax.lax.scan(one, (m, S, nat, lam), jnp.arange(len(nat)))
     return *state, moved.max()
@@ -233,10 +295,17 @@ def top(L, p, data, most=200):
         tried = jax.vmap(lambda s: log(u + s * d))(halves)
         up = tried > now
         s = jnp.where(up.any(), halves[jnp.argmax(up)], 0.0)
-        return u + s * d, jnp.where(up.any(), tried[jnp.argmax(up)], now), abs(s * (L @ d)).max(), k + 1
+        return (
+            u + s * d,
+            jnp.where(up.any(), tried[jnp.argmax(up)], now),
+            abs(s * (L @ d)).max(),
+            k + 1,
+        )
 
     u = jnp.zeros(len(data.low))
-    u, height, _, k = jax.lax.while_loop(lambda s: (s[2] > 1e-9) & (s[3] < most), go, (u, log(u), jnp.inf, 0))
+    u, height, _, k = jax.lax.while_loop(
+        lambda s: (s[2] > 1e-9) & (s[3] < most), go, (u, log(u), jnp.inf, 0)
+    )
     f = p[0] + L @ u
     lam = -likelihood(data, f, p)[2]
     root = jnp.linalg.cholesky(jnp.eye(len(u)) + L.T @ (lam[:, None] * L))
@@ -268,8 +337,14 @@ def down_laplace(p, data, f):
 
 BOX = [ends if i < 2 else tuple(np.log(ends)) for i, ends in enumerate(CONFIG["box"])]
 START = np.array([*CONFIG["start"][:2], *np.log(CONFIG["start"][2:])])
-found = jax.jit(lambda p, data, start: moments(jnp.linalg.cholesky(prior(p, data.where)), p, data, 0.7, start=start))
-summit = jax.jit(lambda p, data: top(jnp.linalg.cholesky(prior(p, data.where)), p, data))
+found = jax.jit(
+    lambda p, data, start: moments(
+        jnp.linalg.cholesky(prior(p, data.where)), p, data, 0.7, start=start
+    )
+)
+summit = jax.jit(
+    lambda p, data: top(jnp.linalg.cholesky(prior(p, data.where)), p, data)
+)
 
 
 def climb(data, way="ep", start=START, steps=80, free=(0, 1, 2, 3)):
@@ -285,18 +360,33 @@ def climb(data, way="ep", start=START, steps=80, free=(0, 1, 2, 3)):
             if np.isfinite(value) and move < 1e-4:
                 held[0] = nat, lam
         else:
-            value, slope = down_laplace(jnp.asarray(p), data, summit(jnp.asarray(p), data)[0])
+            value, slope = down_laplace(
+                jnp.asarray(p), data, summit(jnp.asarray(p), data)[0]
+            )
         if not np.isfinite(value):
             return 1e3, np.zeros(len(free))
         return float(value) / len(data.low), np.asarray(slope)[free] / len(data.low)
 
-    best = so.minimize(score, p[free], jac=True, method="L-BFGS-B", bounds=[BOX[i] for i in free], options=dict(maxiter=steps, ftol=1e-11))
+    best = so.minimize(
+        score,
+        p[free],
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[BOX[i] for i in free],
+        options=dict(maxiter=steps, ftol=1e-11),
+    )
     p[free] = best.x
     return jnp.asarray(p), -float(best.fun) * len(data.low)
 
 
 def named(p):
-    return dict(zip(("mean", "size", "km", "sigma"), [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(4).tolist()], strict=True))
+    return dict(
+        zip(
+            ("mean", "size", "km", "sigma"),
+            [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(4).tolist()],
+            strict=True,
+        )
+    )
 
 
 # ---- the exact answer
@@ -313,7 +403,11 @@ def exact(key, p, f, S, nat, lam, data, power=1.0, keep=4000, thin=10, warm=2000
     def move(state, key):
         d, now = state
         a, b, c = jax.random.split(key, 3)
-        other, line, turn = root @ jax.random.normal(a, (n,)), power * now + jnp.log(jax.random.uniform(b)), 2 * jnp.pi * jax.random.uniform(c)
+        other, line, turn = (
+            root @ jax.random.normal(a, (n,)),
+            power * now + jnp.log(jax.random.uniform(b)),
+            2 * jnp.pi * jax.random.uniform(c),
+        )
 
         def shrink(s):
             low, high, turn, key, _, _ = s
@@ -324,7 +418,11 @@ def exact(key, p, f, S, nat, lam, data, power=1.0, keep=4000, thin=10, warm=2000
             return low, high, turn, key, v, wrong(f + v)
 
         first = d * jnp.cos(turn) + other * jnp.sin(turn)
-        *_, v, now = jax.lax.while_loop(lambda s: ~(power * s[5] > line), shrink, (turn - 2 * jnp.pi, turn, turn, c, first, wrong(f + first)))
+        *_, v, now = jax.lax.while_loop(
+            lambda s: ~(power * s[5] > line),
+            shrink,
+            (turn - 2 * jnp.pi, turn, turn, c, first, wrong(f + first)),
+        )
         return (v, now), None
 
     def several(state, key):
@@ -332,7 +430,9 @@ def exact(key, p, f, S, nat, lam, data, power=1.0, keep=4000, thin=10, warm=2000
         return state, (f + state[0], state[1])
 
     begin, onward = jax.random.split(key)
-    state, _ = jax.lax.scan(move, (jnp.zeros(n), wrong(f)), jax.random.split(begin, warm))
+    state, _ = jax.lax.scan(
+        move, (jnp.zeros(n), wrong(f)), jax.random.split(begin, warm)
+    )
     return jax.lax.scan(several, state, jax.random.split(onward, keep))[1]
 
 
@@ -342,11 +442,32 @@ def true_evidence(key, p, data, rungs=6, keep=1500):
     nat, lam, m, S, *_ = moments(L, p, data)
     base = float(regression(L, p[0], nat, lam)[2])
     t = np.linspace(0, 1, rungs)
-    said = [np.asarray(exact(jax.random.fold_in(key, k), p, m, S, nat, lam, data, power, keep, 10, 1000)[1]) for k, power in enumerate(t)]
+    said = [
+        np.asarray(
+            exact(
+                jax.random.fold_in(key, k),
+                p,
+                m,
+                S,
+                nat,
+                lam,
+                data,
+                power,
+                keep,
+                10,
+                1000,
+            )[1]
+        )
+        for k, power in enumerate(t)
+    ]
     total, noise = base, 0.0
     for a, b, u, w in zip(t[:-1], t[1:], said[:-1], said[1:], strict=True):
         half = (b - a) / 2
         up, down = np.exp(half * (u - u.max())), np.exp(-half * (w - w.min()))
-        total += np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
-        noise += up.var() / up.mean() ** 2 / effective_draws(up) + down.var() / down.mean() ** 2 / effective_draws(down)
+        total += (
+            np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
+        )
+        noise += up.var() / up.mean() ** 2 / effective_draws(
+            up
+        ) + down.var() / down.mean() ** 2 / effective_draws(down)
     return total, float(np.sqrt(noise))

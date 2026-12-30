@@ -32,12 +32,31 @@ def figure_data():
     said = json.loads((HERE / "fits/basis.json").read_text())["patterns"]
     _, year, value = profiles()
     later = year >= SPLIT
-    cruises = [dict(year=round(float(t - CENTRE), 4), v=v.round(3).tolist()) for t, v in zip(year[later], value[later], strict=True)]
+    cruises = [
+        dict(year=round(float(t - CENTRE), 4), v=v.round(3).tolist())
+        for t, v in zip(year[later], value[later], strict=True)
+    ]
     # the first cruise to show is one from October 2003, when the warm layer is deep
     first = int(np.argmin(abs(year[later] - 2003.8))) + 1
-    patterns = dict(depth=said["depth"], mean=np.round(said["mean"], 4).tolist(), shape=np.round(said["shape"], 6).tolist(), variance=said["variance"], share=said["share"], rbf=said["error"]["rbf"]["settings"][:3], seen=SEEN, cruises=cruises, first=first)
+    patterns = dict(
+        depth=said["depth"],
+        mean=np.round(said["mean"], 4).tolist(),
+        shape=np.round(said["shape"], 6).tolist(),
+        variance=said["variance"],
+        share=said["share"],
+        rbf=said["error"]["rbf"]["settings"][:3],
+        seen=SEEN,
+        cruises=cruises,
+        first=first,
+    )
     return dict(sea=sea(), patterns=patterns)
 
 
 if __name__ == "__main__":
-    write(HERE, "basis", FIGURES, figure_data(), shared=[HERE.parent / "kern-ligurian-sea/recipe.js"])
+    write(
+        HERE,
+        "basis",
+        FIGURES,
+        figure_data(),
+        shared=[HERE.parent / "kern-ligurian-sea/recipe.js"],
+    )

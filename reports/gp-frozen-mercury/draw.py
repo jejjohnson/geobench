@@ -47,5 +47,18 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_gaps.md", [HERE / "mercury.js"], BORROWED)
-    print(write_figures(HERE / "html", "gaps", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js",
+        "gp_gaps.md",
+        [HERE / "mercury.js"],
+        BORROWED,
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "gaps",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

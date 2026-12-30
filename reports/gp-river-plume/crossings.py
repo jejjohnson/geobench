@@ -25,7 +25,11 @@ def pairs(day):
     cell = day.row * 10_000 + day.column
     order = np.lexsort((day.where[:, 2], cell))
     a, b = order[:-1], order[1:]
-    near = (cell[a] == cell[b]) & (day.where[b, 2] - day.where[a, 2] < APART) & (day.up[a] != day.up[b])
+    near = (
+        (cell[a] == cell[b])
+        & (day.where[b, 2] - day.where[a, 2] < APART)
+        & (day.up[a] != day.up[b])
+    )
     a, b = a[near], b[near]
     sign = np.where(day.up[a], 1.0, -1.0)
     return sign * (day.salinity[a] - day.salinity[b]), a, b
@@ -34,10 +38,18 @@ def pairs(day):
 def correlation(day, gap, a):
     """Of the differences of two cells k steps apart, for one pair of passes: 25 km a step, k = 1 to 8."""
     centred, turn = gap - gap.mean(), np.round(2 * day.where[a, 2]).astype(int)
-    at = {(t, i, j): d for t, i, j, d in zip(turn, day.row[a], day.column[a], centred, strict=True)}
+    at = {
+        (t, i, j): d
+        for t, i, j, d in zip(turn, day.row[a], day.column[a], centred, strict=True)
+    }
     out = []
     for k in range(1, 9):
-        both = [(d, at[other]) for (t, i, j), d in at.items() for other in ((t, i + k, j), (t, i, j + k)) if other in at]
+        both = [
+            (d, at[other])
+            for (t, i, j), d in at.items()
+            for other in ((t, i + k, j), (t, i, j + k))
+            if other in at
+        ]
         out.append(float(np.corrcoef(np.array(both).T)[0, 1]))
     return out
 

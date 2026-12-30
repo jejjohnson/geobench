@@ -13,7 +13,17 @@ import jax.numpy as jnp
 import numpy as np
 import scipy.optimize as so
 from jax.scipy.linalg import solve_triangular
-from model import HERE, SEED, START, altimeters, ask_buoys, buoys, matern, scatterometer, squalls
+from model import (
+    HERE,
+    SEED,
+    START,
+    altimeters,
+    ask_buoys,
+    buoys,
+    matern,
+    scatterometer,
+    squalls,
+)
 from scipy.spatial import cKDTree
 
 from geobench.tutorials.settings import read_settings
@@ -22,27 +32,53 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-NAMES = ["size", "reach_east", "reach_north", "hours", "mean", "squall_size", "squall_reach", "squall_hours"]
+NAMES = [
+    "size",
+    "reach_east",
+    "reach_north",
+    "hours",
+    "mean",
+    "squall_size",
+    "squall_reach",
+    "squall_hours",
+]
 FIRST = np.array(CONFIG["first"])
 SCALE = np.array(CONFIG["scale"])  # an hour counts like 25 km
 NOISE = CONFIG["noise"]  # m/s, of ASCAT itself
 
 
 def evidence(p, x, y, nugget):
-    root = jnp.linalg.cholesky(matern(p, x, x) + (squalls(p, x, x) if nugget is None else 0.0) + (NOISE if nugget is None else nugget) ** 2 * jnp.eye(len(x)))
+    root = jnp.linalg.cholesky(
+        matern(p, x, x)
+        + (squalls(p, x, x) if nugget is None else 0.0)
+        + (NOISE if nugget is None else nugget) ** 2 * jnp.eye(len(x))
+    )
     r = solve_triangular(root, y - p[4], lower=True)
-    return -0.5 * r @ r - jnp.log(jnp.diag(root)).sum() - 0.5 * len(y) * jnp.log(2 * jnp.pi)
+    return (
+        -0.5 * r @ r
+        - jnp.log(jnp.diag(root)).sum()
+        - 0.5 * len(y) * jnp.log(2 * jnp.pi)
+    )
 
 
 def climb(loss, start):
     down = jax.jit(jax.value_and_grad(loss))
-    return so.minimize(lambda q: [np.asarray(v, float) for v in down(q)], start, jac=True, method="L-BFGS-B", options=dict(maxiter=100)).x
+    return so.minimize(
+        lambda q: [np.asarray(v, float) for v in down(q)],
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        options=dict(maxiter=100),
+    ).x
 
 
 def weather(x, y):
     """The large part from cells that are far apart, where a squall is only noise of an own size."""
     whole = lambda q: jnp.concatenate([jnp.exp(q[:4]), q[4:5], jnp.array(FIRST[5:])])
-    q = climb(lambda q: -evidence(whole(q), x, y, jnp.exp(q[5])), np.r_[np.log(FIRST[:4]), 0.0, 0.0])
+    q = climb(
+        lambda q: -evidence(whole(q), x, y, jnp.exp(q[5])),
+        np.r_[np.log(FIRST[:4]), 0.0, 0.0],
+    )
     return np.asarray(whole(jnp.asarray(q)))
 
 
@@ -67,7 +103,16 @@ if __name__ == "__main__":
     fits = []
     for _ in range(5):
         apart, close = rng.choice(len(x), 1400, replace=False), groups(x, rng)
-        fits.append([small(weather(jnp.asarray(x[apart]), jnp.asarray(wind[apart, c])), jnp.asarray(x[close]), jnp.asarray(wind[close, c])) for c in range(2)])
+        fits.append(
+            [
+                small(
+                    weather(jnp.asarray(x[apart]), jnp.asarray(wind[apart, c])),
+                    jnp.asarray(x[close]),
+                    jnp.asarray(wind[close, c]),
+                )
+                for c in range(2)
+            ]
+        )
         print(len(close), np.round(fits[-1], 2).tolist(), flush=True)
     fits = np.array(fits)
     p = np.median(fits, 0)
@@ -76,7 +121,9 @@ if __name__ == "__main__":
     some = rng.choice(len(x), 6000, replace=False)
     field = ask_buoys(p, x[some], wind[some], p[:, 5])
     at, said, _ = buoys(0.0, START)
-    known = np.stack([np.diag(field.cov(jnp.asarray(at), jnp.asarray(at))[c]) for c in range(2)], 1)
+    known = np.stack(
+        [np.diag(field.cov(jnp.asarray(at), jnp.asarray(at))[c]) for c in range(2)], 1
+    )
     error = said - np.asarray(field.mean(jnp.asarray(at)))
     buoy = np.sqrt((error**2 - known).mean(0))
 

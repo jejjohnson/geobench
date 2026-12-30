@@ -27,7 +27,9 @@ SEEN = np.array(CONFIG["seen"])  # m
 POOR = CONFIG["poor"]  # µmol/kg: the stations for the oxygen reach a value below this
 SOFT = CONFIG["soft"]  # µmol/kg: where the softplus bends
 NOISE = CONFIG["noise"]
-STEEP = CONFIG["steep"]  # how sharp the line between a rising and a falling density is, kg/m³ per unit of log depth
+STEEP = CONFIG[
+    "steep"
+]  # how sharp the line between a rising and a falling density is, kg/m³ per unit of log depth
 RISES = CONFIG["rises"]  # the "reading" of a place that only says: rising
 STEPS = CONFIG["steps"]  # places that say it
 
@@ -43,7 +45,11 @@ def matern(a, da, b, db, reach):
     e = jnp.exp(-u)
     one = c**2 / 3 * d * (1 + u) * e
     both = c**2 / 3 * (1 + u - u**2) * e
-    return jnp.where(da[:, None] & db[None], both, jnp.where(db[None], one, jnp.where(da[:, None], -one, (1 + u + u**2 / 3) * e)))
+    return jnp.where(
+        da[:, None] & db[None],
+        both,
+        jnp.where(db[None], one, jnp.where(da[:, None], -one, (1 + u + u**2 / 3) * e)),
+    )
 
 
 def soft(f):
@@ -57,36 +63,68 @@ def positive(y, f, extra):
 
 def rising(y, f, extra):
     slope = y >= RISES
-    return jnp.where(slope, log_ndtr(f / STEEP), gaussian(jnp.where(slope, 0.0, y), jnp.where(slope, 0.0, f), extra))
+    return jnp.where(
+        slope,
+        log_ndtr(f / STEEP),
+        gaussian(jnp.where(slope, 0.0, y), jnp.where(slope, 0.0, f), extra),
+    )
 
 
 def fit(log_p, y, noise, start, slopes=False):
     """The settings (mean, log size, log reach) of all stations together. `y` is (stations, depths)."""
-    places = np.r_[squeeze(SEEN), np.linspace(squeeze(5), squeeze(1000), STEPS) if slopes else []]
+    places = np.r_[
+        squeeze(SEEN), np.linspace(squeeze(5), squeeze(1000), STEPS) if slopes else []
+    ]
     is_slope = jnp.arange(len(places)) >= len(SEEN)
     x, extra = jnp.asarray(places), jnp.log(noise)
-    data = jnp.concatenate([jnp.asarray(y), jnp.full((len(y), len(places) - len(SEEN)), RISES)], 1)
+    data = jnp.concatenate(
+        [jnp.asarray(y), jnp.full((len(y), len(places) - len(SEEN)), RISES)], 1
+    )
 
     def parts(p):
-        return jnp.exp(2 * p[1]) * (matern(x, is_slope, x, is_slope, jnp.exp(p[2])) + 1e-7 * jnp.eye(len(x))), jnp.where(is_slope, 0.0, p[0])
+        return jnp.exp(2 * p[1]) * (
+            matern(x, is_slope, x, is_slope, jnp.exp(p[2])) + 1e-7 * jnp.eye(len(x))
+        ), jnp.where(is_slope, 0.0, p[0])
 
     def total(p):
         K, mean = parts(p)
-        one = lambda row: score(log_p, K, mean, row, jax.lax.stop_gradient(top(log_p, K, mean, row, extra)[0]), extra)
+        one = lambda row: score(
+            log_p,
+            K,
+            mean,
+            row,
+            jax.lax.stop_gradient(top(log_p, K, mean, row, extra)[0]),
+            extra,
+        )
         return -jax.vmap(one)(data).mean()
 
     down = jax.jit(jax.value_and_grad(total))
-    best = so.minimize(lambda p: [np.asarray(v, float) for v in down(jnp.asarray(p))], start, jac=True, method="L-BFGS-B", bounds=[(None, None), (-3, 7), (-3, 3)])
+    best = so.minimize(
+        lambda p: [np.asarray(v, float) for v in down(jnp.asarray(p))],
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[(None, None), (-3, 7), (-3, 3)],
+    )
     p = jnp.asarray(best.x)
 
     def look(row, new):
         K, mean = parts(p)
         f, _ = top(log_p, K, mean, row, extra)
-        cross = jnp.exp(2 * p[1]) * matern(x, is_slope, new, jnp.zeros(len(new), bool), jnp.exp(p[2]))
+        cross = jnp.exp(2 * p[1]) * matern(
+            x, is_slope, new, jnp.zeros(len(new), bool), jnp.exp(p[2])
+        )
         there, t = elsewhere(log_p, K, mean, row, f, extra, cross, p[0])
         return there, jnp.exp(2 * p[1]) - (t**2).sum(0)
 
-    return best.x, -float(best.fun), lambda new: tuple(np.asarray(v) for v in jax.vmap(look, (0, None))(data, jnp.asarray(squeeze(new))))
+    return (
+        best.x,
+        -float(best.fun),
+        lambda new: tuple(
+            np.asarray(v)
+            for v in jax.vmap(look, (0, None))(data, jnp.asarray(squeeze(new)))
+        ),
+    )
 
 
 def judged(truth, mean, var, noise, seen, warp=lambda f: f):
@@ -95,16 +133,27 @@ def judged(truth, mean, var, noise, seen, warp=lambda f: f):
     g = np.asarray(warp(f))
     guess = (g * WEIGHTS).sum(-1)
     spread = np.sqrt(np.maximum(var, 0))
-    low, high = np.asarray(warp(mean - 1.96 * spread)), np.asarray(warp(mean + 1.96 * spread))
+    low, high = (
+        np.asarray(warp(mean - 1.96 * spread)),
+        np.asarray(warp(mean + 1.96 * spread)),
+    )
     nats = np.log((norm.pdf(truth[..., None], g, noise) * WEIGHTS).sum(-1) + 1e-300)
     miss = truth - guess
-    said = dict(rmse=float(np.sqrt((miss[:, ~seen] ** 2).mean())), inside=float(((truth > low - 2 * noise) & (truth < high + 2 * noise))[:, ~seen].mean()), nats=float(np.median(nats[:, ~seen].mean(1))))
+    said = dict(
+        rmse=float(np.sqrt((miss[:, ~seen] ** 2).mean())),
+        inside=float(
+            ((truth > low - 2 * noise) & (truth < high + 2 * noise))[:, ~seen].mean()
+        ),
+        nats=float(np.median(nats[:, ~seen].mean(1))),
+    )
     return said, guess, low, high
 
 
 if __name__ == "__main__":
     with np.load(HERE / "data/casts.npz") as file:
-        depth, oxygen, density, place = (file[name].astype(float) for name in ("depth", "oxygen", "density", "place"))
+        depth, oxygen, density, place = (
+            file[name].astype(float) for name in ("depth", "oxygen", "density", "place")
+        )
     seen = np.isin(depth, SEEN)
     poor = oxygen.min(1) < POOR
     out, said = dict(depth=depth, seen=seen, place=place, poor=poor), {}
@@ -117,18 +166,47 @@ if __name__ == "__main__":
         p, value, look = fit(log_p, truth[:, seen], noise, start, slopes)
         mean, var = look(depth)
         said[name], guess, low, high = judged(truth, mean, var, noise, seen, warp)
-        said[name] |= dict(evidence=value, mean=float(p[0]), size=float(np.exp(p[1])), reach=float(np.exp(p[2])), stations=len(truth))
+        said[name] |= dict(
+            evidence=value,
+            mean=float(p[0]),
+            size=float(np.exp(p[1])),
+            reach=float(np.exp(p[2])),
+            stations=len(truth),
+        )
         if name.startswith("oxygen"):
-            said[name] |= dict(negative=float((low[:, ~seen] < 0).mean()), negative_stations=int((low < 0).any(1).sum()), negative_guess=int((guess < 0).any(1).sum()))
+            said[name] |= dict(
+                negative=float((low[:, ~seen] < 0).mean()),
+                negative_stations=int((low < 0).any(1).sum()),
+                negative_guess=int((guess < 0).any(1).sum()),
+            )
         else:
             falls = np.diff(guess) < -0.002
-            said[name] |= dict(falling_stations=int(falls.any(1).sum()), deepest_fall=float(np.maximum.accumulate(guess, 1).__sub__(guess).max()))
-        out |= {f"{name}_{k}": v.astype("f4") for k, v in dict(guess=guess, low=low, high=high).items()}
+            said[name] |= dict(
+                falling_stations=int(falls.any(1).sum()),
+                deepest_fall=float(
+                    np.maximum.accumulate(guess, 1).__sub__(guess).max()
+                ),
+            )
+        out |= {
+            f"{name}_{k}": v.astype("f4")
+            for k, v in dict(guess=guess, low=low, high=high).items()
+        }
         print(name, {k: round(v, 4) for k, v in said[name].items()}, flush=True)
     # which of the two is closer to the hidden depths, station by station
-    for name, other, truth in (("oxygen", "oxygen_positive", oxygen[poor]), ("density", "density_rising", density)):
-        a, b = (np.sqrt(((out[f"{n}_guess"] - truth)[:, ~seen] ** 2).mean(1)) for n in (name, other))
+    for name, other, truth in (
+        ("oxygen", "oxygen_positive", oxygen[poor]),
+        ("density", "density_rising", density),
+    ):
+        a, b = (
+            np.sqrt(((out[f"{n}_guess"] - truth)[:, ~seen] ** 2).mean(1))
+            for n in (name, other)
+        )
         said[other]["better_at"] = int((b < a).sum())
         print(other, "closer at", said[other]["better_at"], "of", len(a))
     (HERE / "fits/casts.json").write_text(json.dumps(said, indent=1))
-    np.savez_compressed(HERE / "fits/casts.npz", oxygen=oxygen.astype("f4"), density=density.astype("f4"), **out)
+    np.savez_compressed(
+        HERE / "fits/casts.npz",
+        oxygen=oxygen.astype("f4"),
+        density=density.astype("f4"),
+        **out,
+    )

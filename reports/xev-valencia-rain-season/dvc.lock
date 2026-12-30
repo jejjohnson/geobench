@@ -9,16 +9,16 @@ stages:
       size: 483952
     - path: fit.py
       hash: md5
-      md5: cb801ae6e6d5333ad4783a7ca67bf160
-      size: 8545
+      md5: d11db3b8e55a4afb4c56a1888bfa6a1a
+      size: 8732
     - path: pyproject.toml
       hash: md5
       md5: eda12df543990f34780ef2e149d40681
       size: 490
     - path: season.py
       hash: md5
-      md5: e2bb2699c5126b3b5491d2884e0207b4
-      size: 4681
+      md5: 0fa4156f18d157d10bf7e9d786313cfc
+      size: 4789
     - path: uv.lock
       hash: md5
       md5: a0c0311793df3fcf77b1e02c58e901e3
@@ -68,16 +68,17 @@ stages:
             months:
               shape: 1.0
               years: 0.5
+          steps: 30
           grid: 365
     outs:
     - path: fits/draws.npz
       hash: md5
-      md5: bd08661a867e188f40aa59c4f9ce5611
-      size: 640873
+      md5: b520bc756b0cbebde661f87d4a9d1210
+      size: 641104
     - path: fits/fit.json
       hash: md5
-      md5: 0686e06adc8e239f7eed8ea2473ca3b1
-      size: 20452
+      md5: 74476f56ad6e0c37135c9a0c6a77d2ef
+      size: 20440
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
@@ -87,8 +88,8 @@ stages:
       size: 3668
     - path: fits/fit.json
       hash: md5
-      md5: 0686e06adc8e239f7eed8ea2473ca3b1
-      size: 20452
+      md5: 74476f56ad6e0c37135c9a0c6a77d2ef
+      size: 20440
     - path: judge.py
       hash: md5
       md5: 5d3258173b489710a79d699f0d1b8912
@@ -99,8 +100,8 @@ stages:
       size: 490
     - path: season.py
       hash: md5
-      md5: e2bb2699c5126b3b5491d2884e0207b4
-      size: 4681
+      md5: 0fa4156f18d157d10bf7e9d786313cfc
+      size: 4789
     - path: uv.lock
       hash: md5
       md5: a0c0311793df3fcf77b1e02c58e901e3
@@ -136,12 +137,13 @@ stages:
             months:
               shape: 1.0
               years: 0.5
+          steps: 30
           grid: 365
     outs:
     - path: fits/judged.json
       hash: md5
-      md5: d677a3ecd773353f5e87b2f2407cf932
-      size: 1474
+      md5: 625683e8f33873c9ac45a6e5ee655b0e
+      size: 1473
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
@@ -179,24 +181,24 @@ stages:
       size: 483952
     - path: draw.py
       hash: md5
-      md5: 19651594bfbd9e82313461a1bd0229d6
+      md5: f7bcd103fce8ccaeffdc6d2d822ec2d3
       size: 3028
     - path: fits/draws.npz
       hash: md5
-      md5: bd08661a867e188f40aa59c4f9ce5611
-      size: 640873
+      md5: b520bc756b0cbebde661f87d4a9d1210
+      size: 641104
     - path: fits/fit.json
       hash: md5
-      md5: 0686e06adc8e239f7eed8ea2473ca3b1
-      size: 20452
+      md5: 74476f56ad6e0c37135c9a0c6a77d2ef
+      size: 20440
     - path: season.py
       hash: md5
-      md5: e2bb2699c5126b3b5491d2884e0207b4
-      size: 4681
+      md5: 0fa4156f18d157d10bf7e9d786313cfc
+      size: 4789
     - path: storms.js
       hash: md5
-      md5: acd45b2b829a0f362124ec2b860baceb
-      size: 8761
+      md5: 097a28a56bff17037c045aade1e405a7
+      size: 8751
     - path: uv.lock
       hash: md5
       md5: a0c0311793df3fcf77b1e02c58e901e3
@@ -223,15 +225,16 @@ stages:
             months:
               shape: 1.0
               years: 0.5
+          steps: 30
           grid: 365
     outs:
     - path: ../../docs/apps/browser/data/valencia-rain-season
       hash: md5
-      md5: 4c08c65c68cc15836b71065cedcaba5d.dir
-      size: 192645
+      md5: a72abbc80885804bd33cba1e79bb6019.dir
+      size: 192605
       nfiles: 5
     - path: html
       hash: md5
-      md5: 4c08c65c68cc15836b71065cedcaba5d.dir
-      size: 192645
+      md5: a72abbc80885804bd33cba1e79bb6019.dir
+      size: 192605
       nfiles: 5

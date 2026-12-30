@@ -41,7 +41,9 @@ class Pairs(Sheet):
 
 
 def through(kind, table, apart, settings):
-    sheet = kind(table, apart, settings, rank=min(RANK, int(np.isfinite(table).sum()) // 2)).prepare()
+    sheet = kind(
+        table, apart, settings, rank=min(RANK, int(np.isfinite(table).sum()) // 2)
+    ).prepare()
     found = sheet.solve(sheet.y, tol=TOL)
     return found.x[:, 0], found.steps
 
@@ -80,7 +82,11 @@ def clouds(rng, apart):
     """A smooth random field over the days and places: high values are clouds."""
     k_t = np.exp(-np.abs(np.subtract.outer(np.arange(DAYS), np.arange(DAYS))) / 2.0)
     k_s = np.exp(-apart / 300)
-    return np.linalg.cholesky(k_t) @ rng.standard_normal((DAYS, PLACES)) @ np.linalg.cholesky(k_s).T
+    return (
+        np.linalg.cholesky(k_t)
+        @ rng.standard_normal((DAYS, PLACES))
+        @ np.linalg.cholesky(k_s).T
+    )
 
 
 if __name__ == "__main__":
@@ -91,8 +97,15 @@ if __name__ == "__main__":
     middle = km[np.argmin(np.hypot(*(km - np.median(km, 0)).T))]
     apart = distances(km[np.argsort(np.hypot(*(km - middle).T))[:PLACES]])
     whole = Sheet(np.zeros((DAYS, PLACES)), apart, settings)
-    truth = np.linalg.cholesky(whole.k_t) @ rng.standard_normal((DAYS, PLACES)) @ np.linalg.cholesky(whole.k_s).T
-    table, field = truth + settings["noise"] * rng.standard_normal(truth.shape), clouds(rng, apart)
+    truth = (
+        np.linalg.cholesky(whole.k_t)
+        @ rng.standard_normal((DAYS, PLACES))
+        @ np.linalg.cholesky(whole.k_s).T
+    )
+    table, field = (
+        truth + settings["noise"] * rng.standard_normal(truth.shape),
+        clouds(rng, apart),
+    )
     ways = {
         "grid": lambda t: through(Sheet, t, apart, settings),
         "pairs": lambda t: through(Pairs, t, apart, settings),
@@ -105,8 +118,21 @@ if __name__ == "__main__":
         found = {}
         for name, way in ways.items():
             seconds, (found[name], steps) = clock(lambda way=way: way(holed), 2)
-            off = np.abs(found[name] - found["grid"]).max() / np.abs(found["grid"]).max()
-            rows.append({"days": DAYS, "places": PLACES, "share": share, "readings": int(np.isfinite(holed).sum()), "way": name, "seconds": f"{seconds:.4g}", "steps": steps, "off": f"{off:.1e}"})
+            off = (
+                np.abs(found[name] - found["grid"]).max() / np.abs(found["grid"]).max()
+            )
+            rows.append(
+                {
+                    "days": DAYS,
+                    "places": PLACES,
+                    "share": share,
+                    "readings": int(np.isfinite(holed).sum()),
+                    "way": name,
+                    "seconds": f"{seconds:.4g}",
+                    "steps": steps,
+                    "off": f"{off:.1e}",
+                }
+            )
             print(rows[-1], flush=True)
     with open(HERE / "fits" / "times.csv", "w", newline="") as file:
         writer = csv.DictWriter(file, rows[0])
@@ -116,7 +142,18 @@ if __name__ == "__main__":
     ready, _ = clock(sheet.prepare)
     weights, found = clock(lambda: sheet.solve(sheet.y, tol=TOL), 2)
     draws, _ = clock(lambda: sheet.draws(64))
-    score, _ = clock(lambda: (sheet.score(8, tol=TOL), sheet.slopes(["memory", "reach", "size", "noise"], 8, tol=TOL)))
-    out = {"prepare": ready, "weights": weights, "steps": found.steps, "draws_64": draws, "score_with_slopes_8_probes": score}
+    score, _ = clock(
+        lambda: (
+            sheet.score(8, tol=TOL),
+            sheet.slopes(["memory", "reach", "size", "noise"], 8, tol=TOL),
+        )
+    )
+    out = {
+        "prepare": ready,
+        "weights": weights,
+        "steps": found.steps,
+        "draws_64": draws,
+        "score_with_slopes_8_probes": score,
+    }
     save("times.json", out)
     print(out)

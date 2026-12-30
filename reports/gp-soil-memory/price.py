@@ -20,7 +20,10 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-DAYS, LONGEST = CONFIG["days"], CONFIG["longest"]  # of the records, and the longest for the full covariance
+DAYS, LONGEST = (
+    CONFIG["days"],
+    CONFIG["longest"],
+)  # of the records, and the longest for the full covariance
 
 
 def dense(way, y, seen):
@@ -52,7 +55,9 @@ if __name__ == "__main__":
                 continue
             args = (way, jnp.asarray(record[:n]), jnp.ones(n, bool))
             start = initialize_model(
-                jr.key(CONFIG["seed"]), dense if way == "dense" else model, model_args=args
+                jr.key(CONFIG["seed"]),
+                dense if way == "dense" else model,
+                model_args=args,
             )
             value = jax.jit(jax.value_and_grad(start.potential_fn))
             z = start.param_info.z

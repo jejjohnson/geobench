@@ -42,9 +42,18 @@ def outlines(box):
         for name in file.files:
             lon, lat = file[name].astype(float).T
             x = lambert(np.clip(lat, 5, 85), lon)[0]
-            near = np.isfinite(lon) & (np.abs(lon + 95) < 80) & (x > box[:, 0]).all(1) & (x < box[:, 1]).all(1)
+            near = (
+                np.isfinite(lon)
+                & (np.abs(lon + 95) < 80)
+                & (x > box[:, 0]).all(1)
+                & (x < box[:, 1]).all(1)
+            )
             pieces = np.split(x, np.nonzero(~near)[0])
-            kept[name] = [rounded(piece[1:] if i else piece, 3) for i, piece in enumerate(pieces) if len(piece) > 2]
+            kept[name] = [
+                rounded(piece[1:] if i else piece, 3)
+                for i, piece in enumerate(pieces)
+                if len(piece) > 2
+            ]
     return kept
 
 
@@ -59,7 +68,19 @@ def figure_data():
         k = list(got["day"]).index(day)
         when = (np.datetime64("2026-01-01") + int(day)).item()
         there = np.isfinite(got["wind"][k]).all(1)
-        storms.append(dict(name=f"{when.day} {when:%B}", height=[int(h) if a else None for h, a in zip(got["height"][k], there, strict=True)], wind=[rounded(w, 1) if a else None for w, a in zip(got["wind"][k], there, strict=True)]))
+        storms.append(
+            dict(
+                name=f"{when.day} {when:%B}",
+                height=[
+                    int(h) if a else None
+                    for h, a in zip(got["height"][k], there, strict=True)
+                ],
+                wind=[
+                    rounded(w, 1) if a else None
+                    for w, a in zip(got["wind"][k], there, strict=True)
+                ],
+            )
+        )
     L = np.zeros((3, 3))
     L[np.tril_indices(3)] = fits["mix"]["settings"]["mixing"]
     B = L @ L.T
@@ -74,5 +95,15 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_winds.md", [HERE / "winds.js"], BORROWED)
-    print(write_figures(HERE / "html", "winds", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js", "gp_winds.md", [HERE / "winds.js"], BORROWED
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "winds",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

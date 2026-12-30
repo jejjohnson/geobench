@@ -34,7 +34,7 @@ BORROWED = {
 FIGURES = {
     "calendar": "88 years of storms in València, by the day of the year",
     "rate": "Three rates for the storms of the year",
-    "window": "The chance of at least one storm in a window",
+    "chance": "The chance of at least one storm in a window",
     "clock": "The clock of the season",
 }
 

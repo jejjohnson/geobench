@@ -11,7 +11,13 @@ from pathlib import Path
 
 import numpy as np
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -39,7 +45,11 @@ FIGURES = {
 def days(one):
     """The traces of the days that are shown, the hours that have a forecast, and the forecasts."""
     with np.load(HERE / "data/sun.npz") as file:
-        clear, first = file[ONE["station"]] / 1000.0, float(file[f"{ONE['station']}_first"]) / 1440 + float(file[f"{ONE['station']}_place"][1]) / 360  # by the sun, not by UTC
+        clear, first = (
+            file[ONE["station"]] / 1000.0,
+            float(file[f"{ONE['station']}_first"]) / 1440
+            + float(file[f"{ONE['station']}_place"][1]) / 360,
+        )  # by the sun, not by UTC
     clear[clear < 0] = np.nan
     time = first + np.arange(len(clear)) * 5 / 1440
     names, at, hours, trace = [], [], [], []
@@ -51,25 +61,73 @@ def days(one):
         light = np.arange(light[0], light[-1] + 1)
         at.append(rows.tolist())
         hours.append(rounded(24 * (one["day"][rows] - day), 3))
-        trace.append(dict(hours=rounded(24 * (time[light] - day), 3), clear=rounded(clear[light], 2)))
-    density = {k: pack(np.minimum(one[f"{k}_density"], 300), scale=100) for k in ONE["models"]}
-    return dict(names=names, start=at[0].index(int(one["example"])), at=at, hours=hours, trace=trace, later=rounded(one["later"], 3), grid=rounded(one["grid"], 3), density=density)
+        trace.append(
+            dict(
+                hours=rounded(24 * (time[light] - day), 3),
+                clear=rounded(clear[light], 2),
+            )
+        )
+    density = {
+        k: pack(np.minimum(one[f"{k}_density"], 300), scale=100) for k in ONE["models"]
+    }
+    return dict(
+        names=names,
+        start=at[0].index(int(one["example"])),
+        at=at,
+        hours=hours,
+        trace=trace,
+        later=rounded(one["later"], 3),
+        grid=rounded(one["grid"], 3),
+        density=density,
+    )
 
 
 def figure_data():
     with np.load(HERE / "fits/one.npz") as file:
         one = {k: file[k].astype(float) for k in file.files}
-    rows = [r for part in ("kinds", "numbers") for r in json.loads((HERE / f"fits/{part}.json").read_text())]
+    rows = [
+        r
+        for part in ("kinds", "numbers")
+        for r in json.loads((HERE / f"fits/{part}.json").read_text())
+    ]
     plain = [r for r in rows if not {"ways", "weight"} & set(r)]
     names = list(dict.fromkeys(r["kind"] for r in plain))
-    at = lambda kind, what, seeds, rows=plain: [np.mean([r[what] for r in rows if r["kind"] == kind and r["station"] == s and r["seed"] in seeds], 0) for s in SWEEP["station"]]
+    at = lambda kind, what, seeds, rows=plain: [
+        np.mean(
+            [
+                r[what]
+                for r in rows
+                if r["kind"] == kind and r["station"] == s and r["seed"] in seeds
+            ],
+            0,
+        )
+        for s in SWEEP["station"]
+    ]
     h, mean, sd = one["points_log_curve"]
     order = np.argsort(one["points_log_points"][0])
     points, share = one["points_log_points"][:, order]
     many, first = sorted([*SWEEP["ways"], MODEL["ways"]]), SWEEP["seeds"][:1]
-    swept = {k: [np.mean(at(k, "nats", first, plain if n == MODEL["ways"] else [r for r in rows if r.get("ways") == n])) for n in many] for k in ("samples_log", "points_log")}
+    swept = {
+        k: [
+            np.mean(
+                at(
+                    k,
+                    "nats",
+                    first,
+                    plain
+                    if n == MODEL["ways"]
+                    else [r for r in rows if r.get("ways") == n],
+                )
+            )
+            for n in many
+        ]
+        for k in ("samples_log", "points_log")
+    }
     usual = np.mean(at("samples_mean", "nats", first))
-    low, high = min(usual, *map(min, swept.values())), max(usual, *map(max, swept.values()))
+    low, high = (
+        min(usual, *map(min, swept.values())),
+        max(usual, *map(max, swept.values())),
+    )
     like, apart = one["like"], CONFIG["apart"]
     return dict(
         days=days(one), like=rounded(like, 3), share=round(float((like < apart).mean()), 2),
@@ -81,5 +139,18 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_between.md", [HERE / "between.js"], BORROWED)
-    print(write_figures(HERE / "html", "between", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js",
+        "gp_between.md",
+        [HERE / "between.js"],
+        BORROWED,
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "between",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

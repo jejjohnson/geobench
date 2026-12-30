@@ -30,8 +30,14 @@ WHAT = "?sst%5B({0}-01-05):10:({0}-12-31)%5D%5B(0.0)%5D%5B(3.875):6:(14.375)%5D%
 def one_year(year, tries=6):
     for left in range(tries, 0, -1):
         try:
-            text = urllib.request.urlopen(SITE + WHAT.format(year), timeout=300).read().decode()
-            return np.genfromtxt(io.StringIO(text), delimiter=",", skip_header=1, usecols=(2, 3, 4))
+            text = (
+                urllib.request.urlopen(SITE + WHAT.format(year), timeout=300)
+                .read()
+                .decode()
+            )
+            return np.genfromtxt(
+                io.StringIO(text), delimiter=",", skip_header=1, usecols=(2, 3, 4)
+            )
         except urllib.error.HTTPError:  # the server is busy now and then
             if left == 1:
                 raise
@@ -41,7 +47,15 @@ def one_year(year, tries=6):
 if __name__ == "__main__":
     tables = [one_year(year) for year in YEARS]
     latitude, longitude = (np.unique(tables[0][:, k]) for k in (0, 1))
-    sea = np.stack([t[:, 2].reshape(-1, len(latitude), len(longitude)) for t in tables])  # year, date, latitude, longitude
+    sea = np.stack(
+        [t[:, 2].reshape(-1, len(latitude), len(longitude)) for t in tables]
+    )  # year, date, latitude, longitude
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "data/twenty.npz", latitude=latitude, longitude=longitude, year=np.array(YEARS), sea=sea.astype("float32"))
+    np.savez_compressed(
+        HERE / "data/twenty.npz",
+        latitude=latitude,
+        longitude=longitude,
+        year=np.array(YEARS),
+        sea=sea.astype("float32"),
+    )
     print(sea.shape, np.isfinite(sea).all((0, 1)).sum(), np.nanmin(sea), np.nanmax(sea))

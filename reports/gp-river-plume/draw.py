@@ -22,8 +22,16 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole"))
-BORROWED = {INTRO / "start.js": ("cholesky", "forward"), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",)}
+INTRO, KUROSHIO, COASTS, OZONE = (
+    HERE.parent / name
+    for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole")
+)
+BORROWED = {
+    INTRO / "start.js": ("cholesky", "forward"),
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+    OZONE / "ozone.js": ("halves",),
+}
 MAIN = CONFIG["main"]  # the page's window, the 2nd of September
 FIRST = dt.date(*CONFIG["first"])
 GAP = CONFIG["gap"]  # days between two passes
@@ -52,14 +60,32 @@ def cells():
     with np.load(HERE / "data/salinity.npz") as file:
         t = file["day"] - (FIRST - dt.date(2024, 1, 1)).days
         keep = (t >= 0) & (t < 9)
-        lon, lat, salinity, up = (file[name][keep].astype(float) for name in ("lon", "lat", "salinity", "up"))
+        lon, lat, salinity, up = (
+            file[name][keep].astype(float) for name in ("lon", "lat", "salinity", "up")
+        )
     t = t[keep]
     order = np.argsort(t)
     number = np.r_[0, np.cumsum(np.diff(t[order]) > GAP)]
-    names = [dict(day=round(float(t[order][number == k].mean()), 2), up=bool(up[order][number == k].mean() > 0.5), n=int((number == k).sum())) for k in range(number[-1] + 1)]
-    east, north = (lon[order] + 60) * 111.2 * np.cos(np.radians(9.5)), (lat[order] - 2) * 111.2
+    names = [
+        dict(
+            day=round(float(t[order][number == k].mean()), 2),
+            up=bool(up[order][number == k].mean() > 0.5),
+            n=int((number == k).sum()),
+        )
+        for k in range(number[-1] + 1)
+    ]
+    east, north = (
+        (lon[order] + 60) * 111.2 * np.cos(np.radians(9.5)),
+        (lat[order] - 2) * 111.2,
+    )
     value = np.clip(whole_numbers(salinity[order] - 28, 20), 0, 255)
-    return dict(x=pack(whole_numbers(east), np.int16), y=pack(whole_numbers(north), np.int16), v=pack(value, np.uint8), **{"pass": pack(number, np.uint8)}, passes=names)
+    return dict(
+        x=pack(whole_numbers(east), np.int16),
+        y=pack(whole_numbers(north), np.int16),
+        v=pack(value, np.uint8),
+        **{"pass": pack(number, np.uint8)},
+        passes=names,
+    )
 
 
 def places():
@@ -68,12 +94,19 @@ def places():
         dict(way=row["way"], M=row["M"], fixed=round(row["fixed"]["score"], 1), noise=round(row["fitted"]["noise"], 3), north=round(row["fitted"]["north"]), off=round(row["fitted"]["off"], 3))
         for row in said["rows"] if row["way"] != "subset"
     ]  # fmt: skip
-    return {name: round(said["exact"][name], 3) for name in ("score", "noise", "north", "bar")}, rows
+    return {
+        name: round(said["exact"][name], 3)
+        for name in ("score", "noise", "north", "bar")
+    }, rows
 
 
 def moving():
     rows = {row["way"]: row for row in load("move")["rows"]}
-    return dict(at={w: r["at"] for w, r in rows.items()}, noise={w: np.round(r["noise_path"], 4).tolist() for w, r in rows.items()}, score={w: np.round(r["score_path"], 1).tolist() for w, r in rows.items()})
+    return dict(
+        at={w: r["at"] for w, r in rows.items()},
+        noise={w: np.round(r["noise_path"], 4).tolist() for w, r in rows.items()},
+        score={w: np.round(r["score_path"], 1).tolist() for w, r in rows.items()},
+    )
 
 
 def eight():
@@ -111,5 +144,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_fitc_vfe.md", [HERE / "river.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "fitc_vfe", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_fitc_vfe.md", [HERE / "river.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "fitc_vfe", module, FIGURES, INTRO / "start.css")
+    )

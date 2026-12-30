@@ -7,6 +7,7 @@ season:
   waves: 3  # of the smooth rate
   inside: 0.9  # the share of an interval
   prior: {level: 1.0, reach: 1.0, wave: 1.0, months: {shape: 1.0, years: 0.5}}  # log storms a year; log storms a year; none; storms and years, spread over the months
+  steps: 30  # of Newton's method, more than enough
   grid: 365  # points of a year, for the integral
 
 fit:

@@ -9,7 +9,9 @@ import os
 from geobench.tutorials.settings import read_settings
 
 
-os.environ.setdefault("OMP_NUM_THREADS", "1")  # the matrices are 28 x 28: threads only get in the way
+os.environ.setdefault(
+    "OMP_NUM_THREADS", "1"
+)  # the matrices are 28 x 28: threads only get in the way
 from pathlib import Path
 
 import numpy as np
@@ -22,15 +24,26 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).parent
 STEP = CONFIG["step"]  # hours
 HOUR = CONFIG["hour"]  # readings
-QUIET = CONFIG["quiet_hours"] * HOUR  # 1 to 10 March 2011, for the settings and the false alarms
+QUIET = (
+    CONFIG["quiet_hours"] * HOUR
+)  # 1 to 10 March 2011, for the settings and the false alarms
 MISSING = np.iinfo(np.int32).min
 PERIODS = CONFIG["periods"]  # M2, S2, N2, K1, O1, P1
-WAVE_CM = CONFIG["wave_cm"]  # the usual size of a tide and of the level: only the first hours feel it
+WAVE_CM = CONFIG[
+    "wave_cm"
+]  # the usual size of a tide and of the level: only the first hours feel it
 STATION = "46411"  # the recorder of the page: the settings are fitted here, and tested on the others
 FIRST_GUESS = CONFIG["first_guess"]
 FIRST_WAVE = CONFIG["first_wave"]
-SHOCK, BIG = (CONFIG["shock"], CONFIG["big"])  # hours: 9 March 02:45:20, magnitude 7.3, and 11 March 05:46:24, magnitude 9.1
-LOOK_BACK, SIZE, SIDED = (CONFIG["look_back"], CONFIG["size"], CONFIG["sided"])  # the alarm: readings (5 minutes), error bars, one-sidedness
+SHOCK, BIG = (
+    CONFIG["shock"],
+    CONFIG["big"],
+)  # hours: 9 March 02:45:20, magnitude 7.3, and 11 March 05:46:24, magnitude 9.1
+LOOK_BACK, SIZE, SIDED = (
+    CONFIG["look_back"],
+    CONFIG["size"],
+    CONFIG["sided"],
+)  # the alarm: readings (5 minutes), error bars, one-sidedness
 OLDER = CONFIG["older"]  # after an alarm, start from the note of 10 minutes before
 
 
@@ -38,27 +51,55 @@ def readings():
     """The recorders and their readings: height in cm above the mean of the first ten days, NaN where missing."""
     file = np.load(HERE / "data/dart.npz")
     height = np.where(file["tenth_mm"] == MISSING, np.nan, file["tenth_mm"] / 100.0)
-    return (list(file["station"]), height - np.nanmean(height[:, :QUIET], 1, keepdims=True), file["detided_cm"])
+    return (
+        list(file["station"]),
+        height - np.nanmean(height[:, :QUIET], 1, keepdims=True),
+        file["detided_cm"],
+    )
 
 
 def matern(size, memory):
     """Matern-3/2 as (height, speed): the drift matrix, what the kicks add, and the covariance at rest."""
     rate = np.sqrt(3) / memory
     drift = np.array([[0.0, 1.0], [-(rate**2), -2 * rate]])
-    return (drift, np.diag([0.0, 4 * rate**3 * size**2]), np.diag([size**2, (rate * size) ** 2]))
+    return (
+        drift,
+        np.diag([0.0, 4 * rate**3 * size**2]),
+        np.diag([size**2, (rate * size) ** 2]),
+    )
 
 
-def sea(slow, memory, drift, noise, ripple=0.0, ripple_memory=0.0, wave=0.0, wave_memory=0.0):
+def sea(
+    slow, memory, drift, noise, ripple=0.0, ripple_memory=0.0, wave=0.0, wave_memory=0.0
+):
     """The sea as a state: six tides whose size and phase drift (4 numbers each), a level that drifts the same
     way (2) and a slow part (2); then, if they have a size, the ripples (2) and a tsunami (2).
 
     `H` reads the height off the state, and `tide` the height without the ripples and the tsunami."""
     F1, L1, P1 = matern(WAVE_CM, drift)
-    turns = [2 * np.pi / period * np.array([[0.0, -1.0], [1.0, 0.0]]) for period in PERIODS]
-    hands = [(np.kron(F1, np.eye(2)) + np.kron(np.eye(2), turn), np.kron(L1, np.eye(2)), np.kron(P1, np.eye(2))) for turn in turns]
-    fast = [matern(size, time) for size, time in ((ripple, ripple_memory), (wave, wave_memory)) if size]
-    F, L, P = (block_diag(*parts) for parts in zip(*hands, (F1, L1, P1), matern(slow, memory), *fast, strict=True))
-    tide = np.array([1.0, 0.0, 0.0, 0.0] * len(PERIODS) + [1.0, 0.0] * 2 + [0.0, 0.0] * len(fast))
+    turns = [
+        2 * np.pi / period * np.array([[0.0, -1.0], [1.0, 0.0]]) for period in PERIODS
+    ]
+    hands = [
+        (
+            np.kron(F1, np.eye(2)) + np.kron(np.eye(2), turn),
+            np.kron(L1, np.eye(2)),
+            np.kron(P1, np.eye(2)),
+        )
+        for turn in turns
+    ]
+    fast = [
+        matern(size, time)
+        for size, time in ((ripple, ripple_memory), (wave, wave_memory))
+        if size
+    ]
+    F, L, P = (
+        block_diag(*parts)
+        for parts in zip(*hands, (F1, L1, P1), matern(slow, memory), *fast, strict=True)
+    )
+    tide = np.array(
+        [1.0, 0.0, 0.0, 0.0] * len(PERIODS) + [1.0, 0.0] * 2 + [0.0, 0.0] * len(fast)
+    )
     H = np.array([1.0, 0.0, 0.0, 0.0] * len(PERIODS) + [1.0, 0.0] * (2 + len(fast)))
     return {"F": F, "L": L, "P": P, "H": H, "tide": tide, "R": noise**2}
 
@@ -139,7 +180,9 @@ def alarm(e):
     def last(values):
         """The sum of the last LOOK_BACK values, and zero before there are enough."""
         total = np.cumsum(np.pad(values, ((0, 0), (1, 0))), 1)
-        return np.pad(total[:, LOOK_BACK:] - total[:, :-LOOK_BACK], ((0, 0), (LOOK_BACK - 1, 0)))
+        return np.pad(
+            total[:, LOOK_BACK:] - total[:, :-LOOK_BACK], ((0, 0), (LOOK_BACK - 1, 0))
+        )
 
     e = np.atleast_2d(e)
     total, squares = np.abs(last(e)), np.maximum(last(e**2), 1e-12)

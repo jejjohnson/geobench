@@ -19,7 +19,10 @@ CONFIG = read_settings(__file__)
 
 HERE = Path(__file__).resolve().parent
 NX, NY = CONFIG["nx"], CONFIG["ny"]
-FIRST, LAST = CONFIG["first"], CONFIG["last"]  # the rows of the first and the last crossing: the sill is searched between them
+FIRST, LAST = (
+    CONFIG["first"],
+    CONFIG["last"],
+)  # the rows of the first and the last crossing: the sill is searched between them
 MILE = CONFIG["mile"]  # km in one arc minute of latitude
 START = CONFIG["start"]
 LOW, HIGH = CONFIG["low"], CONFIG["high"]
@@ -60,7 +63,13 @@ def score(theta, y, r, nu=1.5):
     M = np.outer(w, w) - cho_solve(factor, np.eye(n))  # slope = ½ tr(M ∂A)
     a = np.sqrt(2 * nu) * r / reach
     bend = {0.5: a, 1.5: a * a, 2.5: a * a * (1 + a) / 3}[nu] * np.exp(-a)
-    return value, np.array([(M * near).sum() * size**2, 0.5 * (M * bend).sum() * size**2, np.trace(M) * noise**2])
+    return value, np.array(
+        [
+            (M * near).sum() * size**2,
+            0.5 * (M * bend).sum() * size**2,
+            np.trace(M) * noise**2,
+        ]
+    )
 
 
 def fit(y, step, nu=1.5):
@@ -69,12 +78,27 @@ def fit(y, step, nu=1.5):
     low, high = np.log([LOW[k] for k in names]), np.log([HIGH[k] for k in names])
     cost = lambda t: tuple(-v for v in score(np.exp(t), y, r, nu))
     found = min(
-        (minimize(cost, np.log([START["size"], reach, START["noise"]]), jac=True, method="L-BFGS-B", bounds=list(zip(low, high))) for reach in (10.0, 60.0)),
+        (
+            minimize(
+                cost,
+                np.log([START["size"], reach, START["noise"]]),
+                jac=True,
+                method="L-BFGS-B",
+                bounds=list(zip(low, high)),
+            )
+            for reach in (10.0, 60.0)
+        ),
         key=lambda f: f.fun,
     )
-    H = np.stack([(cost(found.x + h)[1] - cost(found.x - h)[1]) / 2e-3 for h in 1e-3 * np.eye(3)])
+    H = np.stack(
+        [(cost(found.x + h)[1] - cost(found.x - h)[1]) / 2e-3 for h in 1e-3 * np.eye(3)]
+    )
     bars = np.sqrt(np.abs(np.diag(np.linalg.pinv((H + H.T) / 2))))
-    return dict(zip(names, np.exp(found.x).tolist())), -float(found.fun), dict(zip(names, bars.tolist()))
+    return (
+        dict(zip(names, np.exp(found.x).tolist())),
+        -float(found.fun),
+        dict(zip(names, bars.tolist())),
+    )
 
 
 class Rule:
@@ -82,18 +106,32 @@ class Rule:
 
     def __init__(self, theta, step, nu=1.5):
         self.theta, self.step, self.nu = theta, step, nu
-        for double in (1, 2, 4):  # a wider torus until (almost) no wave has a negative variance
+        for double in (
+            1,
+            2,
+            4,
+        ):  # a wider torus until (almost) no wave has a negative variance
             self.torus = TY, TX = 256 * double, 192 * double
-            north, east = (d * np.minimum(np.arange(n), n - np.arange(n)) for d, n in zip(step, self.torus))
-            self.first = theta["size"] ** 2 * matern(np.hypot(north[:, None], east), theta["reach"], nu)
+            north, east = (
+                d * np.minimum(np.arange(n), n - np.arange(n))
+                for d, n in zip(step, self.torus)
+            )
+            self.first = theta["size"] ** 2 * matern(
+                np.hypot(north[:, None], east), theta["reach"], nu
+            )
             s = np.fft.rfft2(self.first).real
-            self.lost = np.abs(np.fft.irfft2(np.maximum(s, 0), self.torus) - self.first).max() / theta["size"] ** 2
+            self.lost = (
+                np.abs(np.fft.irfft2(np.maximum(s, 0), self.torus) - self.first).max()
+                / theta["size"] ** 2
+            )
             if self.lost < 1e-3:
                 break
         self.s = np.maximum(s, 0)
         self.at = np.divmod(SEEN, NX)
         A = theta["size"] ** 2 * matern(between(SEEN, SEEN, step), theta["reach"], nu)
-        self.factor = cho_factor(A + theta["noise"] ** 2 * np.eye(len(SEEN)), lower=True)
+        self.factor = cho_factor(
+            A + theta["noise"] ** 2 * np.eye(len(SEEN)), lower=True
+        )
 
     def filter(self, torus, weights):
         """F⁻¹ (weights ⊙ F torus), and the corner that is our map, (NY, NX)."""
@@ -117,12 +155,20 @@ class Rule:
 
     def cross(self, places):
         """K_*X for some places, (places, N)."""
-        return self.theta["size"] ** 2 * matern(between(places, SEEN, self.step), self.theta["reach"], self.nu)
+        return self.theta["size"] ** 2 * matern(
+            between(places, SEEN, self.step), self.theta["reach"], self.nu
+        )
 
     def bars(self):
         """The error bar of each place on its own, (NY, NX)."""
         C = self.cross(np.arange(NX * NY))
-        return np.sqrt(np.maximum(self.theta["size"] ** 2 - (C * cho_solve(self.factor, C.T).T).sum(axis=1), 0)).reshape(NY, NX)
+        return np.sqrt(
+            np.maximum(
+                self.theta["size"] ** 2
+                - (C * cho_solve(self.factor, C.T).T).sum(axis=1),
+                0,
+            )
+        ).reshape(NY, NX)
 
 
 def sill(depth):

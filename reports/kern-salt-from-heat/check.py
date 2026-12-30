@@ -26,12 +26,20 @@ if __name__ == "__main__":
     alone = KERNELS["matern12"](new, t, 1.0) @ np.linalg.solve(inside, values[len(t) :])
     assert np.allclose(across @ np.linalg.solve(K, values), alone)
     # coarse and fine: with the temperature of the same cruise the guess is rho times the temperature plus a fit of what is left
-    q = dict(ell=1.2, noise_T=0.3, noise_S=0.05, size=1.0, a_rho=0.9, rest=0.2, ell_rest=0.5)
+    q = dict(
+        ell=1.2, noise_T=0.3, noise_S=0.05, size=1.0, a_rho=0.9, rest=0.2, ell_rest=0.5
+    )
     parts, h = MODELS["fine"][1](**q), hidden
     times, T, seen = X[: len(h)], y[: len(h)], ~h
-    guess = kernel(parts, times[h], np.ones(h.sum(), int), X, o) @ np.linalg.solve(kernel(parts, X, o, X, o), y)
+    guess = kernel(parts, times[h], np.ones(h.sum(), int), X, o) @ np.linalg.solve(
+        kernel(parts, X, o, X, o), y
+    )
     left = y[len(h) :] - 0.9 * T[seen]
-    A = 0.2**2 * KERNELS["matern12"](times[seen], times[seen], 0.5) + 0.05**2 * np.eye(seen.sum())
-    two_steps = 0.9 * T[h] + 0.2**2 * KERNELS["matern12"](times[h], times[seen], 0.5) @ np.linalg.solve(A, left)
+    A = 0.2**2 * KERNELS["matern12"](times[seen], times[seen], 0.5) + 0.05**2 * np.eye(
+        seen.sum()
+    )
+    two_steps = 0.9 * T[h] + 0.2**2 * KERNELS["matern12"](
+        times[h], times[seen], 0.5
+    ) @ np.linalg.solve(A, left)
     assert np.allclose(guess, two_steps)
     print("fine")

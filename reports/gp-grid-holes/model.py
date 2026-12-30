@@ -23,7 +23,9 @@ HERE = Path(__file__).parent
 NAMES = ("memory", "reach", "size", "noise")  # days, km, log10, log10
 # where the search begins. By eye it was 6, 200, 0.24 and 0.08, and a first search from there came close to these, with a noise near zero
 GUESS = CONFIG["guess"]
-FLOOR = CONFIG["floor"]  # of the noise. An exponential kernel is so rough that it takes on the noise too, and the search would end at zero
+FLOOR = CONFIG[
+    "floor"
+]  # of the noise. An exponential kernel is so rough that it takes on the noise too, and the search would end at zero
 FEWEST = CONFIG["fewest"]  # a place counts as sea when it was seen on this many days
 
 
@@ -34,7 +36,11 @@ def bay():
     sea = np.isfinite(maps).sum(0) >= FEWEST
     north, east = np.meshgrid(lat, lon, indexing="ij")
     km = np.stack(
-        [111.2 * (north[sea] - 45.75), 111.3 * np.cos(np.deg2rad(45.75)) * (east[sea] + 5.5)], 1
+        [
+            111.2 * (north[sea] - 45.75),
+            111.3 * np.cos(np.deg2rad(45.75)) * (east[sea] + 5.5),
+        ],
+        1,
     )
     return maps[:, sea], km, sea
 
@@ -70,7 +76,11 @@ class Sheet:
         days = np.arange(len(table), dtype=float) if days is None else days
         self.gap = np.abs(days[:, None] - days[None])
         self.apart = apart
-        self.k_t = np.exp(-self.gap / settings["memory"]) if settings["memory"] else np.eye(len(days))
+        self.k_t = (
+            np.exp(-self.gap / settings["memory"])
+            if settings["memory"]
+            else np.eye(len(days))
+        )
         self.k_s = settings["size"] ** 2 * np.exp(-apart / settings["reach"])
         self.noise = settings["noise"] ** 2
         self.rank = rank
@@ -109,7 +119,9 @@ class Sheet:
         self.root = root
         small = self.noise * np.eye(self.rank) + root.T @ root
         self.small = cho_factor(small, lower=True)
-        self.logdet_p = 2 * np.log(np.diag(self.small[0])).sum() + (len(row) - self.rank) * np.log(self.noise)
+        self.logdet_p = 2 * np.log(np.diag(self.small[0])).sum() + (
+            len(row) - self.rank
+        ) * np.log(self.noise)
         return self
 
     def unprepare(self, r):
@@ -159,15 +171,22 @@ class Sheet:
             self.prepare()
         count = len(self.y)
         rng = np.random.default_rng(seed)
-        z = self.root @ rng.standard_normal((self.rank, probes)) + np.sqrt(self.noise) * rng.standard_normal(
-            (count, probes)
-        )
+        z = self.root @ rng.standard_normal((self.rank, probes)) + np.sqrt(
+            self.noise
+        ) * rng.standard_normal((count, probes))
         z *= np.sqrt(count / (z * self.unprepare(z)).sum(0))
         found = self.solve(np.column_stack([self.y, z]), tol=tol)
-        extra = [count * quadrature(found.alphas[:, i + 1], found.betas[:, i + 1]) for i in range(probes)]
+        extra = [
+            count * quadrature(found.alphas[:, i + 1], found.betas[:, i + 1])
+            for i in range(probes)
+        ]
         logdet = self.logdet_p + np.mean(extra)
         value = -0.5 * (self.y @ found.x[:, 0] + logdet + count * np.log(2 * np.pi))
-        return float(value), float(0.5 * np.std(extra, ddof=1) / np.sqrt(probes)), found.steps
+        return (
+            float(value),
+            float(0.5 * np.std(extra, ddof=1) / np.sqrt(probes)),
+            found.steps,
+        )
 
     def slopes(self, names, probes=8, seed=CONFIG["seed_slopes"], tol=1e-4):
         """The slopes of the score by the logs of the settings, and the average information.
@@ -177,18 +196,29 @@ class Sheet:
         the data leave open. The information, 1/2 (dA_i v)' A^-1 (dA_j v), is that of Gilmour et al. (1995).
         """
         count, rng = len(self.y), np.random.default_rng(seed)
-        z = self.prior(probes, rng)[self.seen] + np.sqrt(self.noise) * rng.standard_normal((count, probes))
+        z = self.prior(probes, rng)[self.seen] + np.sqrt(
+            self.noise
+        ) * rng.standard_normal((count, probes))
         both = self.solve(np.column_stack([self.y, z]), tol=tol).x
         both[:, 1:] *= np.sqrt(count / (both[:, 1:] * z).sum(0))
-        moved = [2 * self.noise * both if n == "noise" else self.through(*self.slopes_of(n), both) for n in names]
+        moved = [
+            2 * self.noise * both
+            if n == "noise"
+            else self.through(*self.slopes_of(n), both)
+            for n in names
+        ]
         parts = [(both * m).sum(0) for m in moved]
         first = np.column_stack([m[:, 0] for m in moved])
-        return np.array([0.5 * (p[0] - p[1:].mean()) for p in parts]), 0.5 * first.T @ self.solve(first, tol=tol).x
+        return np.array(
+            [0.5 * (p[0] - p[1:].mean()) for p in parts]
+        ), 0.5 * first.T @ self.solve(first, tol=tol).x
 
     def prior(self, many, rng):
         """Tables from N(0, K), from the two small Cholesky factors: (days, places, many)."""
         root_t, root_s = np.linalg.cholesky(self.k_t), np.linalg.cholesky(self.k_s)
-        return (root_t @ rng.standard_normal((many, *self.seen.shape)) @ root_s.T).transpose(1, 2, 0)
+        return (
+            root_t @ rng.standard_normal((many, *self.seen.shape)) @ root_s.T
+        ).transpose(1, 2, 0)
 
     def weights(self, tol=1e-4):
         return self.solve(self.y, tol=tol).x
@@ -200,7 +230,11 @@ class Sheet:
         for start in range(0, many, chunk):
             size = min(chunk, many - start)
             free = self.prior(size, rng)
-            miss = self.y[:, None] - free[self.seen] - np.sqrt(self.noise) * rng.standard_normal((len(self.y), size))
+            miss = (
+                self.y[:, None]
+                - free[self.seen]
+                - np.sqrt(self.noise) * rng.standard_normal((len(self.y), size))
+            )
             parts.append(free + self.everywhere(self.solve(miss, tol=tol).x))
         return np.concatenate(parts, axis=2)
 
@@ -228,7 +262,12 @@ def fit(table, apart, start=GUESS, probes=8, rank=300, most=15, say=False):
         sheet = Sheet(table, apart, settings, rank).prepare()
         slope, curve = sheet.slopes(names, probes)
         # a noise at the floor that wants to go lower stays there, and the others move without it
-        free = np.array([n != "noise" or settings[n] > FLOOR * 1.0001 or g > 0 for n, g in zip(names, slope, strict=True)])
+        free = np.array(
+            [
+                n != "noise" or settings[n] > FLOOR * 1.0001 or g > 0
+                for n, g in zip(names, slope, strict=True)
+            ]
+        )
         step = np.zeros(len(names))
         step[free] = np.linalg.solve(curve[np.ix_(free, free)], slope[free])
         gain = 0.5 * float(slope @ step)
@@ -240,8 +279,17 @@ def fit(table, apart, start=GUESS, probes=8, rank=300, most=15, say=False):
         logs[-1] = max(logs[-1], np.log(FLOOR))
     value, error, _ = sheet.score(probes)
     # how well the data know each setting, in percent
-    known = dict(zip(names, (100 * np.sqrt(np.diag(np.linalg.inv(curve)))).tolist(), strict=True))
-    return settings, {"score": value, "score_error": error, "known_to_percent": known, "slopes": dict(zip(names, slope.tolist(), strict=True)), "gain_left": gain, "steps_taken": taken}
+    known = dict(
+        zip(names, (100 * np.sqrt(np.diag(np.linalg.inv(curve)))).tolist(), strict=True)
+    )
+    return settings, {
+        "score": value,
+        "score_error": error,
+        "known_to_percent": known,
+        "slopes": dict(zip(names, slope.tolist(), strict=True)),
+        "gain_left": gain,
+        "steps_taken": taken,
+    }
 
 
 def save(name, what):

@@ -35,7 +35,18 @@ def figure_data():
     boxes = pd.read_csv(HERE / "fits/boxes.csv")
     with np.load(HERE / "fits/passage.npz") as file:
         sills, alone, places = file["sills"], file["alone"], file["places"]
-    names = ["west", "south", "truth", "3/2_best", "3/2_low", "3/2_middle", "3/2_high", "alone_low", "alone_middle", "alone_high"]
+    names = [
+        "west",
+        "south",
+        "truth",
+        "3/2_best",
+        "3/2_low",
+        "3/2_middle",
+        "3/2_high",
+        "alone_low",
+        "alone_middle",
+        "alone_high",
+    ]
     spots = np.argwhere(places)
     return dict(
         depth=pack(ocean["depth"][0]), step=[round(d, 4) for d in steps(ocean["south"][0])[::-1]],
@@ -47,5 +58,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_matheron.md", [HERE / "matheron.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "matheron", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_matheron.md", [HERE / "matheron.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "matheron", module, FIGURES, INTRO / "start.css")
+    )

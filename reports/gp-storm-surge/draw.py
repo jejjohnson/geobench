@@ -11,13 +11,22 @@ from pathlib import Path
 
 import numpy as np
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
-SURGE, STORMS, LINE, SLICE, BUDGET = (read_settings(HERE / f"{name}.py") for name in ("surge", "storms", "line", "slice", "budget"))
+SURGE, STORMS, LINE, SLICE, BUDGET = (
+    read_settings(HERE / f"{name}.py")
+    for name in ("surge", "storms", "line", "slice", "budget")
+)
 REPORTS = HERE.parent
 BORROWED = {
     REPORTS / "gp-four-forms/start.js": ("cholesky",),
@@ -36,19 +45,32 @@ FIGURES = {
 
 
 def figure_data():
-    runs, line = (dict(np.load(HERE / f"fits/{name}.npz")) for name in ("storms", "line"))
-    latent, budget, cut = (json.loads((HERE / f"fits/{name}.json").read_text()) for name in ("latent", "budget", "slice"))
+    runs, line = (
+        dict(np.load(HERE / f"fits/{name}.npz")) for name in ("storms", "line")
+    )
+    latent, budget, cut = (
+        json.loads((HERE / f"fits/{name}.json").read_text())
+        for name in ("latent", "budget", "slice")
+    )
     least, most = np.array([STORMS[k] for k in ("place", "drop", "radius", "speed")]).T
     middle = runs["fine_level"].mean(0)
-    best = next(row for row in latent if row["count"] == CONFIG["latents"] and row["same"])
+    best = next(
+        row for row in latent if row["count"] == CONFIG["latents"] and row["same"]
+    )
     W = np.array(best["mixing"])
     thin, point, cells = CONFIG["thin"], SLICE["point"], SURGE["cells"]
     film = dict(coarse=line["coarse_film"], fine=line["fine_film"][:, ::thin, ::thin])
-    land = dict(coarse=line["coarse_depth"] == 0, fine=line["fine_depth"][::thin, ::thin] == 0)
+    land = dict(
+        coarse=line["coarse_depth"] == 0, fine=line["fine_depth"][::thin, ::thin] == 0
+    )
     levels = {k: np.where(land[k], np.nan, np.clip(v, -6, 6)) for k, v in film.items()}
     first, last = SURGE["hours"]
     kept = {row["count"]: row["kept"] for row in latent}
-    five = np.array(next(row for row in latent if row["count"] == CONFIG["mixing"] and row["same"])["mixing"])
+    five = np.array(
+        next(row for row in latent if row["count"] == CONFIG["mixing"] and row["same"])[
+            "mixing"
+        ]
+    )
     return dict(
         km=SURGE["size"], points=rounded(np.stack([runs["x"], runs["y"]], 1), 1), step=float(np.hypot(*np.diff(np.array([runs["x"], runs["y"]])[:, :2])).item()),
         film={k: dict(size=v.shape[1:], level=pack(v, "i1", scale=20, missing=-128)) for k, v in levels.items()}, cells=cells,
@@ -63,5 +85,15 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_mixed.md", [HERE / "surge.js"], BORROWED)
-    print(write_figures(HERE / "html", "mixed", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js", "gp_mixed.md", [HERE / "surge.js"], BORROWED
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "mixed",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

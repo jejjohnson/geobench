@@ -15,10 +15,13 @@ The report is https://claude.ai/artifact/CeWtDSumNRgJbwdqEc1qrQ . Do not refit: 
 
 ```python
 from saved_fits import load, predict_latent
+
 fit = load("fits/wet_bernoulli.all.0.npz")
-mean, sd = predict_latent(fit, place)              # place (M, 2): east_km, north_km
+mean, sd = predict_latent(fit, place)  # place (M, 2): east_km, north_km
 fit = load("fits/hottest_gev.all.0.npz")
-mean, sd = predict_latent(fit, place, height_km)   # the hottest reading also needs the height
+mean, sd = predict_latent(
+    fit, place, height_km
+)  # the hottest reading also needs the height
 ```
 
 | Case | Readings | Likelihood |

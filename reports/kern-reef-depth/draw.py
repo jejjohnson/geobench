@@ -54,13 +54,27 @@ def inputs():
         light=pack(light[learn], scale=1e4),
         depth=pack(depth[learn], scale=1000),
         square=square[learn].tolist(),
-        new=dict(light=pack(light[ask[:1000]], scale=1e4), depth=pack(depth[ask[:1000]], scale=1000)),  # fmt: skip
+        new=dict(
+            light=pack(light[ask[:1000]], scale=1e4),
+            depth=pack(depth[ask[:1000]], scale=1000),
+        ),  # fmt: skip
         steps=[c["step"] for c in network],
         sees=[pack(c["sees"], scale=1000) for c in network],
-        curves={k: [[round(c["seen"], 3), round(c["hidden"], 3)] for c in shown[k]["curve"]] for k in ("network", "seen")},  # fmt: skip
+        curves={
+            k: [[round(c["seen"], 3), round(c["hidden"], 3)] for c in shown[k]["curve"]]
+            for k in ("network", "seen")
+        },  # fmt: skip
         counts=counts,
-        errors={k: [np.round(pick(k, n, "error"), 3).tolist() for n in counts] for k in ways}
-        | {k: [[round(s[k], 3) for s in said["simple"] if s["samples"] == n] for n in counts] for k in ("line", "mean")},  # fmt: skip
+        errors={
+            k: [np.round(pick(k, n, "error"), 3).tolist() for n in counts] for k in ways
+        }
+        | {
+            k: [
+                [round(s[k], 3) for s in said["simple"] if s["samples"] == n]
+                for n in counts
+            ]
+            for k in ("line", "mean")
+        },  # fmt: skip
     )
 
 
@@ -77,13 +91,22 @@ def wide():
         depth=three(said["depth"]),
         path=three(said["path"]),
         curves={m: three(pick(m, "path")[0]) for m in (0, *units)},
-        shrink={k: [np.round(pick(m, k), 4).tolist() for m in units] for k in ("gap", "off", "drift")},  # fmt: skip
+        shrink={
+            k: [np.round(pick(m, k), 4).tolist() for m in units]
+            for k in ("gap", "off", "drift")
+        },  # fmt: skip
         errors=[three(pick(m, "error")) for m in units],
         limit=three(pick(0, "error")),
-        ridge={k: [[round(r["error"], 3) for r in pick(m, k)] for m in units] for k in ("ridge_before", "ridge_after")},  # fmt: skip
+        ridge={
+            k: [[round(r["error"], 3) for r in pick(m, k)] for m in units]
+            for k in ("ridge_before", "ridge_after")
+        },  # fmt: skip
         ridge_tangent=[round(r["error"], 3) for r in pick(0, "ridge_tangent")],
         logs=pack(logs(light)[learn], scale=1000),
-        new=dict(logs=pack(logs(light)[ask[:1000]], scale=1000), depth=pack(depth[ask[:1000]], scale=1000)),  # fmt: skip
+        new=dict(
+            logs=pack(logs(light)[ask[:1000]], scale=1000),
+            depth=pack(depth[ask[:1000]], scale=1000),
+        ),  # fmt: skip
         square=square[learn].tolist(),
     )
 

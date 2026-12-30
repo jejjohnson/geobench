@@ -24,7 +24,9 @@ jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).resolve().parent
 MINUTES = CONFIG["minutes"]  # readings a day
 WINTER = CONFIG["winter"]  # days, the piece that is short enough for every rival
-WIDE = CONFIG["wide"]  # an earthquake's reading can lie anywhere in this range of the logarithm
+WIDE = CONFIG[
+    "wide"
+]  # an earthquake's reading can lie anywhere in this range of the logarithm
 
 
 def one_core():
@@ -40,7 +42,11 @@ def read_hum():
         power = saved["power"].astype(float)
     seen = np.isfinite(power)
     y = np.log(np.where(seen, power, 1.0))
-    return np.arange(len(y)) / MINUTES, np.where(seen, y - np.median(y[seen]), 0.0), seen
+    return (
+        np.arange(len(y)) / MINUTES,
+        np.where(seen, y - np.median(y[seen]), 0.0),
+        seen,
+    )
 
 
 def read_waves():
@@ -75,20 +81,30 @@ class Hum(Likelihood):
     def log_prob(self, f, y, X=None):
         r = y - f
         hum = self.nu * jnp.log(self.nu) - gammaln(self.nu) + self.nu * (r - jnp.exp(r))
-        return jnp.sum(jnp.logaddexp(jnp.log1p(-self.quake) + hum, jnp.log(self.quake / WIDE)))
+        return jnp.sum(
+            jnp.logaddexp(jnp.log1p(-self.quake) + hum, jnp.log(self.quake / WIDE))
+        )
 
 
 def summary(theta, Z, times, y, seen, order=1):
     """The record in the states at `Z`; `theta` holds the logarithms of variance, memory, nu, quake."""
     kernel = MaternSDE(jnp.exp(theta[0]), jnp.exp(theta[1]), order=order)
-    return InducingStatesPrior(kernel, Z).condition(Hum(jnp.exp(theta[2]), jnp.exp(theta[3])), times, y, mask=seen)
+    return InducingStatesPrior(kernel, Z).condition(
+        Hum(jnp.exp(theta[2]), jnp.exp(theta[3])), times, y, mask=seen
+    )
 
 
 def plain(theta, Z, times, y, seen, order=1):
     """The same with Gaussian noise; `theta` holds log variance, log memory, log noise sd, mean."""
     kernel = MaternSDE(jnp.exp(theta[0]), jnp.exp(theta[1]), order=order)
     prior = InducingStatesPrior(kernel, Z, mean_fn=lambda t: jnp.full_like(t, theta[3]))
-    return prior.condition(GaussianLikelihood(jnp.exp(2 * theta[2])), times, y, mask=seen)
+    return prior.condition(
+        GaussianLikelihood(jnp.exp(2 * theta[2])), times, y, mask=seen
+    )
 
 
-bound = eqx.filter_jit(lambda theta, Z, times, y, seen, order: summary(theta, Z, times, y, seen, order).bound)
+bound = eqx.filter_jit(
+    lambda theta, Z, times, y, seen, order: (
+        summary(theta, Z, times, y, seen, order).bound
+    )
+)

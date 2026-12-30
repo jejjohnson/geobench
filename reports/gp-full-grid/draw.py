@@ -7,12 +7,17 @@ pyrox's page loads (`docs/gp/figures/grid.mjs`). The small tools that draw a sli
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-
 import numpy as np
 import pandas as pd
 from model import HERE, SPARE, readings
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -69,5 +74,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_grid.md", [HERE / "grid.js"]), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_grid.md", [HERE / "grid.js"]),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "grid", module, FIGURES, INTRO / "start.css"))

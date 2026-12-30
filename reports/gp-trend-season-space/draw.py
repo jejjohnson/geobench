@@ -15,7 +15,13 @@ import pandas as pd
 from fit import PLACES
 from model import HERE, both, distances, matern, parts, readings
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -44,31 +50,57 @@ def toy(boxes):
     """A year at five places with settings that are easy to see: the covariance, whitened, and rotated."""
     t = np.arange(12) / 12
     lag = np.abs(t[:, None] - t)
-    slow = 0.5 * np.exp(-0.5 * (lag / 15) ** 2) + 9 * np.exp(-2 * np.sin(np.pi * lag) ** 2 / 1.4**2)
+    slow = 0.5 * np.exp(-0.5 * (lag / 15) ** 2) + 9 * np.exp(
+        -2 * np.sin(np.pi * lag) ** 2 / 1.4**2
+    )
     fast, distance = np.exp(-lag / 0.25), distances(boxes)
-    S_slow, S_fast = matern(distance, 1500.0)[0], 0.6 * matern(distance, 400.0)[0] + 0.05 * np.eye(5)
+    S_slow, S_fast = (
+        matern(distance, 1500.0)[0],
+        0.6 * matern(distance, 400.0)[0] + 0.05 * np.eye(5),
+    )
     A = np.kron(slow, S_slow) + np.kron(fast, S_fast)
-    white = np.kron(np.linalg.inv(np.linalg.cholesky(fast)), np.linalg.inv(np.linalg.cholesky(S_fast)))
+    white = np.kron(
+        np.linalg.inv(np.linalg.cholesky(fast)),
+        np.linalg.inv(np.linalg.cholesky(S_fast)),
+    )
     W = np.kron(both(fast, slow)[0][:, ::-1], both(S_fast, S_slow)[0][:, ::-1])
     B, D = white @ A @ white.T, W.T @ A @ W
     assert np.abs(D - np.diag(np.diag(D))).max() < 1e-8 * D.max()
     root = lambda M: np.sign(M) * np.sqrt(np.abs(M) / np.abs(M).max())  # noqa: E731
-    return dict(nt=12, ns=5, A=pack(A / A.max(), scale=99), B=pack(root(B), scale=99), D=pack(root(np.diag(np.diag(D))), scale=99))
+    return dict(
+        nt=12,
+        ns=5,
+        A=pack(A / A.max(), scale=99),
+        B=pack(root(B), scale=99),
+        D=pack(root(np.diag(np.diag(D))), scale=99),
+    )
 
 
 def figure_data():
     boxes, t, y = readings()
-    fit, versions, hidden, leak = (open_npz(f"{name}.npz") for name in ("parts", "draws", "hidden", "leak"))
+    fit, versions, hidden, leak = (
+        open_npz(f"{name}.npz") for name in ("parts", "draws", "hidden", "leak")
+    )
     s = json.loads((HERE / "fits/settings.json").read_text())["settings"]
-    places, months = versions.pop("places"), y[:-48].reshape(-1, 12, y.shape[1]).mean(axis=0)
+    places, months = (
+        versions.pop("places"),
+        y[:-48].reshape(-1, 12, y.shape[1]).mean(axis=0),
+    )
     usual = np.tile(months, (43, 1))
     # what the kernels look like before they see a reading: twenty years at one place, and the covariance of the lags
     lag = np.arange(240) / 12
     trend, _, season, fast, _ = parts(s, np.abs(lag[:, None] - lag))
     slow = 1 + s["local"] ** 2
-    kernels = {"trend": slow * trend, "season": slow * season, "weather": (s["wide"] ** 2 + s["narrow"] ** 2) * fast}
+    kernels = {
+        "trend": slow * trend,
+        "season": slow * season,
+        "weather": (s["wide"] ** 2 + s["narrow"] ** 2) * fast,
+    }
     rng = np.random.default_rng(SEED)
-    before = {k: np.linalg.cholesky(K + 1e-8 * np.eye(240)) @ rng.normal(size=240) for k, K in kernels.items()}
+    before = {
+        k: np.linalg.cholesky(K + 1e-8 * np.eye(240)) @ rng.normal(size=240)
+        for k, K in kernels.items()
+    }
     names = ("trend", "season", "weather")
     warm = pd.read_csv(HERE / "fits/warming.csv")
     return dict(
@@ -85,5 +117,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_sums.md", [HERE / "sums.js"]), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_sums.md", [HERE / "sums.js"]),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "sums", module, FIGURES, INTRO / "start.css"))

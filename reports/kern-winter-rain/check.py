@@ -21,8 +21,12 @@ if __name__ == "__main__":
     for n in range(30):
         q = np.delete(np.arange(30), n)
         m = X[q].mean(0)
-        slow.append(y[n] - y[q].mean() - (X[n] - m) @ primal(X[q] - m, y[q] - y[q].mean(), 3.0))
+        slow.append(
+            y[n] - y[q].mean() - (X[n] - m) @ primal(X[q] - m, y[q] - y[q].mean(), 3.0)
+        )
     assert np.allclose(left_out(K, y, [3.0])[0], slow)
     guess, ridge = forecast(K, y, new @ X.T)
-    assert np.allclose(guess, y.mean() + (new - mean) @ primal(X - mean, y - y.mean(), ridge))
+    assert np.allclose(
+        guess, y.mean() + (new - mean) @ primal(X - mean, y - y.mean(), ridge)
+    )
     print("fine", rms(slow))

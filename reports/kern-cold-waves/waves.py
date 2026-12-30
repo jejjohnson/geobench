@@ -15,14 +15,20 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).parent
 EVERY = CONFIG["every"]  # days between two readings of a buoy
 BUOYS = slice(*CONFIG["buoys"])  # every 6 degrees
-SHORTEST = CONFIG["shortest"]  # the shortest length that we allow, in degrees: one cell of the table
+SHORTEST = CONFIG[
+    "shortest"
+]  # the shortest length that we allow, in degrees: one cell of the table
 EQUAL = CONFIG["equal"]  # nats: two settings this close are equally good
 
 
 def line():
     """Longitudes, days, and the temperature as a table of days by longitudes."""
     with np.load(HERE / "data/line.npz") as d:
-        return d["longitude"], np.arange(len(d["sea"]), dtype=float), d["sea"].astype(float)
+        return (
+            d["longitude"],
+            np.arange(len(d["sea"]), dtype=float),
+            d["sea"].astype(float),
+        )
 
 
 def pairs(longitude, days):
@@ -53,21 +59,33 @@ def difference(A, B):
 
 def likeness(delta, across, along, speed=0.0):
     """The RBF of a distance: `across` degrees and `along` days, measured in a frame that moves with `speed` degrees a day."""
-    return np.exp(-0.5 * (((delta[..., 0] - speed * delta[..., 1]) / across) ** 2 + (delta[..., 1] / along) ** 2))
+    return np.exp(
+        -0.5
+        * (
+            ((delta[..., 0] - speed * delta[..., 1]) / across) ** 2
+            + (delta[..., 1] / along) ** 2
+        )
+    )
 
 
 def guess(settings, X, y, at):
     """The kernel's guess at `at`; settings are size, noise, across, along, speed."""
     size, noise, *shape = settings
     K = size**2 * likeness(difference(X, X), *shape) + noise**2 * np.eye(len(y))
-    return y.mean() + size**2 * likeness(difference(at, X), *shape) @ np.linalg.solve(K, y - y.mean())
+    return y.mean() + size**2 * likeness(difference(at, X), *shape) @ np.linalg.solve(
+        K, y - y.mean()
+    )
 
 
 def evidence(settings, X, y):
     size, noise, *shape = settings
     K = size**2 * likeness(difference(X, X), *shape) + noise**2 * np.eye(len(y))
     L, z = cho_factor(K, lower=True), y - y.mean()
-    return -0.5 * z @ cho_solve(L, z) - np.log(np.diag(L[0])).sum() - 0.5 * len(y) * np.log(2 * np.pi)
+    return (
+        -0.5 * z @ cho_solve(L, z)
+        - np.log(np.diag(L[0])).sum()
+        - 0.5 * len(y) * np.log(2 * np.pi)
+    )
 
 
 def fit(X, y, speed=None, moving=False):
@@ -81,12 +99,21 @@ def fit(X, y, speed=None, moving=False):
 
     def lost(p):
         size, noise, across, *_ = open_(p)
-        return 1e9 if noise < 0.05 or size > 10 or across < SHORTEST else -evidence(open_(p), X, y)
+        return (
+            1e9
+            if noise < 0.05 or size > 10 or across < SHORTEST
+            else -evidence(open_(p), X, y)
+        )
 
     best = None
     for across, along in ((1.5, 4.0), (3.0, 8.0), (6.0, 3.0)):
         start = np.log([1.0, 0.3, across, along])
-        one = minimize(lost, [*start, -0.3] if moving else start, method="Nelder-Mead", options=dict(maxiter=500, xatol=1e-3, fatol=1e-3))
+        one = minimize(
+            lost,
+            [*start, -0.3] if moving else start,
+            method="Nelder-Mead",
+            options=dict(maxiter=500, xatol=1e-3, fatol=1e-3),
+        )
         best = one if best is None or one.fun < best.fun else best
     p, top = best.x.copy(), best.fun
     while not moving and p[2] < np.log(20) and lost(p + [0, 0, 0.02, 0]) < top + EQUAL:

@@ -49,15 +49,51 @@ if __name__ == "__main__":
     maps, sd = solved.mean, np.sqrt([np.diag(block) for block in solved.cov[0]])
     after = time.perf_counter() - begin
     left = table["y"] - solved.sea(table["x"], table["z"], table["day"])[0]
-    print(found.message, found.nfev, "scores,", round(once, 2), "s a score,", round(after, 2), "s for the maps")
+    print(
+        found.message,
+        found.nfev,
+        "scores,",
+        round(once, 2),
+        "s a score,",
+        round(after, 2),
+        "s for the maps",
+    )
 
-    write("settings.json", dict(settings=settings, score=solved.score, rho=float(solved.rho), left_rms=float(np.sqrt((left**2).mean())), mean_anomaly_cm=float(table["height_cm"].mean()), smallest=float(table["height_cm"].min()), largest=float(table["height_cm"].max()), spread=float(table["height_cm"].std())))
+    write(
+        "settings.json",
+        dict(
+            settings=settings,
+            score=solved.score,
+            rho=float(solved.rho),
+            left_rms=float(np.sqrt((left**2).mean())),
+            mean_anomaly_cm=float(table["height_cm"].mean()),
+            smallest=float(table["height_cm"].min()),
+            largest=float(table["height_cm"].max()),
+            spread=float(table["height_cm"].std()),
+        ),
+    )
     # in a file of its own, or the other stages would run again whenever the clock differs
-    write("cost.json", dict(scores=found.nfev, seconds_score=once, seconds_maps=after, seconds_dense_factor=dense_factor(len(table))))
+    write(
+        "cost.json",
+        dict(
+            scores=found.nfev,
+            seconds_score=once,
+            seconds_maps=after,
+            seconds_dense_factor=dense_factor(len(table)),
+        ),
+    )
     shape = (len(maps), NX, NY)
-    np.savez_compressed(HERE / "fits/maps.npz", mean=maps.reshape(shape).astype(np.float32), sd=sd.reshape(shape).astype(np.float32))
-    solved.offsets().rename("offset_cm").to_csv(HERE / "fits/offsets.csv", index_label="number", float_format="%.4f")
+    np.savez_compressed(
+        HERE / "fits/maps.npz",
+        mean=maps.reshape(shape).astype(np.float32),
+        sd=sd.reshape(shape).astype(np.float32),
+    )
+    solved.offsets().rename("offset_cm").to_csv(
+        HERE / "fits/offsets.csv", index_label="number", float_format="%.4f"
+    )
     with ProcessPoolExecutor(4) as pool:
-        row = pd.DataFrame(pool.map(at_memory, [(memory, settings) for memory in MEMORIES]))
+        row = pd.DataFrame(
+            pool.map(at_memory, [(memory, settings) for memory in MEMORIES])
+        )
     row.to_csv(HERE / "fits/memory.csv", index=False, float_format="%.6g")
     print(row.round(2).to_string())

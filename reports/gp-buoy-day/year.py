@@ -12,7 +12,18 @@ import jax
 import numpy as np
 import pandas as pd
 from hide import smooth, spread_of_change
-from model import DAY, HERE, JUNE, LONGITUDE, SATELLITE, SUNRISE, both_ways, parts, read, solar_steps
+from model import (
+    DAY,
+    HERE,
+    JUNE,
+    LONGITUDE,
+    SATELLITE,
+    SUNRISE,
+    both_ways,
+    parts,
+    read,
+    solar_steps,
+)
 
 
 if __name__ == "__main__":
@@ -20,7 +31,9 @@ if __name__ == "__main__":
     water = table["water"].to_numpy()
     seen = np.isfinite(water)
     y = water - water[seen].mean()
-    theta = json.loads((HERE / "fits/settings.json").read_text(encoding="utf-8"))["page"]["theta"]
+    theta = json.loads((HERE / "fits/settings.json").read_text(encoding="utf-8"))[
+        "page"
+    ]["theta"]
     listen = jax.jit(lambda y, seen: both_ways(theta, "page", y, seen))
     seconds = []
     for _ in range(4):  # the first call compiles
@@ -31,15 +44,29 @@ if __name__ == "__main__":
     slow, turning, rest = parts(theta)
 
     two = np.flatnonzero((table.index >= JUNE[0]) & (table.index < JUNE[1]))[::3]
-    out = {name: m[two] @ h for name, h in (("slow", slow), ("day", turning), ("rest", rest))}
-    out |= {f"{name}_bar": np.sqrt(np.einsum("d, kde, e -> k", h, S[two], h)) for name, h in (("slow", slow), ("day", turning))}
+    out = {
+        name: m[two] @ h
+        for name, h in (("slow", slow), ("day", turning), ("rest", rest))
+    }
+    out |= {
+        f"{name}_bar": np.sqrt(np.einsum("d, kde, e -> k", h, S[two], h))
+        for name, h in (("slow", slow), ("day", turning))
+    }
     out["slow"] = out["slow"] + water[seen].mean()
 
     # the mean day of June, July and August, in bins of 20 minutes of solar time
     summer = np.isin(table.index.month, [6, 7, 8])
-    without = water - pd.Series(water).rolling(DAY + 1, center=True, min_periods=100).mean().to_numpy()
+    without = (
+        water
+        - pd.Series(water)
+        .rolling(DAY + 1, center=True, min_periods=100)
+        .mean()
+        .to_numpy()
+    )
     solar = (np.arange(len(water)) * 24 / DAY + LONGITUDE / 15) % 24
-    out["mean_day"] = np.array([np.nanmean(without[summer & (np.floor(solar * 3) == k)]) for k in range(72)])
+    out["mean_day"] = np.array(
+        [np.nanmean(without[summer & (np.floor(solar * 3) == k)]) for k in range(72)]
+    )
     np.savez_compressed(HERE / "fits/year.npz", **out)
 
     late = solar_steps(SATELLITE)
@@ -53,10 +80,31 @@ if __name__ == "__main__":
     days["day_bar"] = spread_of_change(theta, "page", y, seen, turning, early, late)
     days["rest"] = (m[late] - m[early]) @ rest
     days.round(4).to_csv(HERE / "fits/warming.csv")
-    (HERE / "fits/timing.json").write_text(json.dumps(dict(first=seconds[0], again=min(seconds[1:]), steps=len(y), state=m.shape[1])), encoding="utf-8")
+    (HERE / "fits/timing.json").write_text(
+        json.dumps(
+            dict(
+                first=seconds[0], again=min(seconds[1:]), steps=len(y), state=m.shape[1]
+            )
+        ),
+        encoding="utf-8",
+    )
 
     print("seconds", np.round(seconds, 2))
-    print(days.groupby(pd.to_datetime(days.index).month)[["measured", "day", "rest", "day_bar"]].mean().round(3).to_string())
-    print(days.groupby(pd.cut(days["wind"], [0, 3, 5, 7, 20]))[["measured", "day", "rest"]].agg(["mean", "count"]).round(3).to_string())
+    print(
+        days.groupby(pd.to_datetime(days.index).month)[
+            ["measured", "day", "rest", "day_bar"]
+        ]
+        .mean()
+        .round(3)
+        .to_string()
+    )
+    print(
+        days.groupby(pd.cut(days["wind"], [0, 3, 5, 7, 20]))[
+            ["measured", "day", "rest"]
+        ]
+        .agg(["mean", "count"])
+        .round(3)
+        .to_string()
+    )
     waves = np.abs(np.fft.rfft(out["mean_day"])) / 36
     print("cosines of the mean summer day", waves[1:7].round(3))

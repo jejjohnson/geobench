@@ -39,7 +39,10 @@ def figure_data():
         day, index = file["day"], file["index"].astype(float)
     with np.load(HERE / "fits/fields.npz") as file:
         fits = {k: file[k] for k in file.files}
-    said, speed = (json.loads((HERE / f"fits/{name}.json").read_text()) for name in ("fields", "speed"))
+    said, speed = (
+        json.loads((HERE / f"fits/{name}.json").read_text())
+        for name in ("fields", "speed")
+    )
     side, thin = index.shape[1], CONFIG["thin"]
     box = lambda v: v.reshape(*v.shape[:-1], side, side)[..., ::thin, ::thin]
     small = -(-side // thin)
@@ -57,5 +60,18 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_batch.md", [HERE / "circles.js"], BORROWED)
-    print(write_figures(HERE / "html", "batch", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js",
+        "gp_batch.md",
+        [HERE / "circles.js"],
+        BORROWED,
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "batch",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

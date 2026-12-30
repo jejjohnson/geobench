@@ -107,5 +107,10 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_caches.md", [HERE / "caches.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_caches.md", [HERE / "caches.js"], BORROWED
+        ),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "caches", module, FIGURES, INTRO / "start.css"))

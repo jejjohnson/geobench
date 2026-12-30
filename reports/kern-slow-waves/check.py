@@ -1,7 +1,23 @@
 """The attention against slow versions of itself. `python check.py`"""
 
 import numpy as np
-from waves import LEARN, WEEKS, asks, attend, flat, learn, loss, low_rank, maps, nearest_only, pairs, patches, random_waves, softmax, start
+from waves import (
+    LEARN,
+    WEEKS,
+    asks,
+    attend,
+    flat,
+    learn,
+    loss,
+    low_rank,
+    maps,
+    nearest_only,
+    pairs,
+    patches,
+    random_waves,
+    softmax,
+    start,
+)
 
 
 if __name__ == "__main__":
@@ -17,7 +33,10 @@ if __name__ == "__main__":
     Y, B = rng.normal(size=(6, 40)), rng.normal(size=(6, 7))
     _, g = loss(v, new, old, Y, B)
     step = 1e-6 * np.eye(len(v))
-    slow = [(loss(v + s, new, old, Y, B)[0] - loss(v - s, new, old, Y, B)[0]) / 2e-6 for s in step]
+    slow = [
+        (loss(v + s, new, old, Y, B)[0] - loss(v - s, new, old, Y, B)[0]) / 2e-6
+        for s in step
+    ]
     assert np.allclose(g, slow, atol=1e-6)
     # waves that move 3 degrees to the west: the head must look 3 degrees to the east
     line = np.c_[np.arange(-25, 25, 0.5), np.zeros(100)]
@@ -27,24 +46,42 @@ if __name__ == "__main__":
     middle = np.arange(25, 75)
     look = {}
     for width in (1.0, 3.0):
-        (heads, mix), _ = learn([width], line[middle], line, wave(line[:, 0]), wave(line[middle, 0] + 3), bend=False)
-        look[width] = attend(*heads[0], line[middle], line) @ line[:, 0] - line[middle, 0]
+        (heads, mix), _ = learn(
+            [width],
+            line[middle],
+            line,
+            wave(line[:, 0]),
+            wave(line[middle, 0] + 3),
+            bend=False,
+        )
+        look[width] = (
+            attend(*heads[0], line[middle], line) @ line[:, 0] - line[middle, 0]
+        )
     assert np.allclose(look[3.0], 3, atol=0.1) and mix[0] > 0.95
-    assert abs(look[1.0] - 3).min() > 1  # a head that starts narrow doesn't see so far, and gets stuck
+    assert (
+        abs(look[1.0] - 3).min() > 1
+    )  # a head that starts narrow doesn't see so far, and gets stuck
     # the cheap versions become exact
     P = softmax(rng.normal(size=(50, 30)))
-    assert np.allclose(nearest_only(P, 30), P) and np.isclose(nearest_only(P, 1).max(1), 1).all()
+    assert (
+        np.allclose(nearest_only(P, 30), P)
+        and np.isclose(nearest_only(P, 1).max(1), 1).all()
+    )
     U, V = low_rank(P, [30], rng)[30]
     assert np.allclose(U @ V, P)
     q, k = rng.normal(size=(2, 20, 2))
     U, V = random_waves(q, k, 200_000, rng)
-    assert np.allclose(U @ V.T, np.exp(-0.5 * ((q[:, None] - k) ** 2).sum(-1)), atol=0.02)
+    assert np.allclose(
+        U @ V.T, np.exp(-0.5 * ((q[:, None] - k) ** 2).sum(-1)), atol=0.02
+    )
     # the maps: no map that we learn from comes after 2022, and a patch is what is around the place
     D = maps()
     (A, B), (C, E) = pairs(D["Z"])
     assert len(A) == len(B) == LEARN - WEEKS and len(C) == len(E) == 104 - WEEKS
     with np.load("data/level.npz") as d:
-        year = d["day"].astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+        year = (
+            d["day"].astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+        )
     assert year[LEARN - 1] == 2022 and year[LEARN] == 2023
     row = 30
     q = np.flatnonzero(np.nonzero(D["sea"])[0] == row)

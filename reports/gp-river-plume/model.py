@@ -31,10 +31,16 @@ jax.config.update("jax_enable_x64", True)
 
 HERE = Path(__file__).parent
 SEED = CONFIG["seed"]
-WEST, SOUTH, MIDDLE = CONFIG["west"], CONFIG["south"], CONFIG["middle"]  # degrees: the corner of the box, and the latitude where its width is right
+WEST, SOUTH, MIDDLE = (
+    CONFIG["west"],
+    CONFIG["south"],
+    CONFIG["middle"],
+)  # degrees: the corner of the box, and the latitude where its width is right
 DEGREE = 111.2  # km
 DAYS = CONFIG["days"]  # length of a window
-EVERY = CONFIG["every"]  # every third cell in both directions: 75 km, so that the readings hardly share an error
+EVERY = CONFIG[
+    "every"
+]  # every third cell in both directions: 75 km, so that the readings hardly share an error
 WINDOWS = tuple(dt.date(2024, m, d) for m, d in CONFIG["windows"])
 MAIN = WINDOWS.index(dt.date(2024, 9, 2))  # the window of the page
 WAYS = ("vfe", "tight", "power", "fitc")
@@ -60,13 +66,26 @@ def read(first, days=DAYS, every=EVERY):
     """The readings of `days` days from the date `first`, of every `every`-th cell."""
     with np.load(HERE / "data/salinity.npz") as file:
         t = file["day"] - (first - dt.date(2024, 1, 1)).days
-        keep = (t >= 0) & (t < days) & (file["row"] % every == 0) & (file["column"] % every == 0)
+        keep = (
+            (t >= 0)
+            & (t < days)
+            & (file["row"] % every == 0)
+            & (file["column"] % every == 0)
+        )
         part = {name: file[name][keep].astype(float) for name in file.files}
     up, s = part["up"].astype(bool), part["salinity"]
     # the two directions have their own level
     y = s - np.where(up, s[up].mean(), s[~up].mean())
     where = np.stack([*flat(part["lon"], part["lat"]), t[keep]], 1)
-    return Readings(where, y, up, s, part["claimed"], part["row"].astype(int), part["column"].astype(int))
+    return Readings(
+        where,
+        y,
+        up,
+        s,
+        part["claimed"],
+        part["row"].astype(int),
+        part["column"].astype(int),
+    )
 
 
 def kernel(a, b, theta):
@@ -78,13 +97,19 @@ def kernel(a, b, theta):
 
 
 def exact_factor(theta, x):
-    return jnp.linalg.cholesky(kernel(x, x, theta) + jnp.exp(2 * theta[4]) * jnp.eye(len(x)))
+    return jnp.linalg.cholesky(
+        kernel(x, x, theta) + jnp.exp(2 * theta[4]) * jnp.eye(len(x))
+    )
 
 
 def exact_score(theta, x, y):
     root = exact_factor(theta, x)
     a = solve_triangular(root, y, lower=True)
-    return -0.5 * (a @ a) - jnp.log(jnp.diag(root)).sum() - 0.5 * len(y) * jnp.log(2 * jnp.pi)
+    return (
+        -0.5 * (a @ a)
+        - jnp.log(jnp.diag(root)).sum()
+        - 0.5 * len(y) * jnp.log(2 * jnp.pi)
+    )
 
 
 @jax.jit
@@ -92,12 +117,16 @@ def exact_map(theta, x, y, new):
     """Mean and variance of the salinity at the new places."""
     root = exact_factor(theta, x)
     t = solve_triangular(root, kernel(x, new, theta), lower=True)
-    return t.T @ solve_triangular(root, y, lower=True), jnp.exp(2 * theta[0]) - (t**2).sum(0)
+    return t.T @ solve_triangular(root, y, lower=True), jnp.exp(2 * theta[0]) - (
+        t**2
+    ).sum(0)
 
 
 def patterns(theta, z, x):
     """`U` at the places `x`, and the variance `v` that the inducing places `z` can't see."""
-    root = jnp.linalg.cholesky(kernel(z, z, theta) + 1e-6 * jnp.exp(2 * theta[0]) * jnp.eye(len(z)))
+    root = jnp.linalg.cholesky(
+        kernel(z, z, theta) + 1e-6 * jnp.exp(2 * theta[0]) * jnp.eye(len(z))
+    )
     u = solve_triangular(root, kernel(z, x, theta), lower=True).T
     return u, jnp.maximum(jnp.exp(2 * theta[0]) - (u**2).sum(1), 0.0)
 
@@ -151,9 +180,22 @@ def spread(x, count, reach=np.exp(GUESS[1:4])):
 def climb(f, start, *rest, steps=60, watch=None):
     """The highest point of `f(p, *rest)` that L-BFGS finds from `start`, its height, and the number of steps."""
     slope = jax.jit(jax.value_and_grad(lambda p: -f(p, *rest)))
-    down = so.minimize(lambda p: [np.asarray(v, float) for v in slope(p)], start, jac=True, method="L-BFGS-B", callback=watch, options=dict(maxiter=steps, maxfun=2 * steps + 20))
+    down = so.minimize(
+        lambda p: [np.asarray(v, float) for v in slope(p)],
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        callback=watch,
+        options=dict(maxiter=steps, maxfun=2 * steps + 20),
+    )
     return down.x, -float(down.fun), int(down.nit)
 
 
 def named(theta):
-    return dict(zip(("size", "east", "north", "days", "noise"), np.exp(np.asarray(theta)[:5]).round(4).tolist(), strict=True))
+    return dict(
+        zip(
+            ("size", "east", "north", "days", "noise"),
+            np.exp(np.asarray(theta)[:5]).round(4).tolist(),
+            strict=True,
+        )
+    )

@@ -30,12 +30,26 @@ def lane(f):
     peak = np.take_along_axis(f, top[..., None], -1)[..., 0]
     k = np.arange(f.shape[-1])
     north, south = k >= top[..., None], k <= top[..., None]
-    beside = (np.where(north, f, np.inf).min(-1) + np.where(south, f, np.inf).min(-1)) / 2
+    beside = (
+        np.where(north, f, np.inf).min(-1) + np.where(south, f, np.inf).min(-1)
+    ) / 2
     low = f < ((peak + beside) / 2)[..., None]
     # the first place below half way on each side, or the edge of the box
     up = np.where(low & north, k, len(k)).min(-1)
     down = np.where(low & south, k, -1).max(-1)
-    return dict(zip(WHAT, (NORTH[top], 2.0 * (up - down - 1), peak - beside, 2.0 * (up - top), 2.0 * (top - down)), strict=True))
+    return dict(
+        zip(
+            WHAT,
+            (
+                NORTH[top],
+                2.0 * (up - down - 1),
+                peak - beside,
+                2.0 * (up - top),
+                2.0 * (top - down),
+            ),
+            strict=True,
+        )
+    )
 
 
 def share_of_a_square(reach):
@@ -62,7 +76,9 @@ if __name__ == "__main__":
         error = truth - best[cuts.stop :]
         variance = samples[:, cuts.stop :].var(0, ddof=1) + theta["noise"] ** 2 / count
         if "day_size" in theta:
-            variance = variance + theta["day_size"] ** 2 * share_of_a_square(theta["day_reach"])
+            variance = variance + theta["day_size"] ** 2 * share_of_a_square(
+                theta["day_reach"]
+            )
         squares = dict(
             count=len(truth),
             inside=float(np.mean(np.abs(error) < 1.96 * np.sqrt(variance))),
@@ -70,7 +86,20 @@ if __name__ == "__main__":
             expected=float(np.sqrt(variance.mean())),
             by_day={int(d): float(error[day == d].mean()) for d in np.unique(day)},
         )
-        out[which] = dict(lane=sides, hidden=squares, bar=float(samples[:, :2400].std(0, ddof=1).mean()), seconds=float(run["seconds"]))
+        out[which] = dict(
+            lane=sides,
+            hidden=squares,
+            bar=float(samples[:, :2400].std(0, ddof=1).mean()),
+            seconds=float(run["seconds"]),
+        )
         at = list(LON).index(87)
-        print(which, {k: [round(v[q][at], 1) for q in ("best", "low", "high")] for k, v in sides.items()}, squares, out[which]["bar"])
+        print(
+            which,
+            {
+                k: [round(v[q][at], 1) for q in ("best", "low", "high")]
+                for k, v in sides.items()
+            },
+            squares,
+            out[which]["bar"],
+        )
     (solve.FITS / "answers.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -37,7 +37,12 @@ class Runs:
         n = len(self.waves)
         y = self.said[:n, 0]
         spread = (y.mean(), y.std())
-        return jnp.asarray(self.X), jnp.asarray(np.r_[(y - spread[0]) / spread[1], np.zeros(LAST - n)]), jnp.arange(LAST) < n, spread
+        return (
+            jnp.asarray(self.X),
+            jnp.asarray(np.r_[(y - spread[0]) / spread[1], np.zeros(LAST - n)]),
+            jnp.arange(LAST) < n,
+            spread,
+        )
 
     def best(self):
         return self.X[self.said[: len(self.waves), 0].argmin()]
@@ -69,7 +74,16 @@ def by_draw(runs, rng, batch):
         X, y, there, _ = runs.table()
         start = fit(X, y, there, *(() if start is None else (start,)))
         at = places(rng, runs.best())
-        chosen = [int(jnp.argmin(drawn(start, X, y, there, at, jax.random.key(int(rng.integers(2**31)))))) for _ in range(batch)]
+        chosen = [
+            int(
+                jnp.argmin(
+                    drawn(
+                        start, X, y, there, at, jax.random.key(int(rng.integers(2**31)))
+                    )
+                )
+            )
+            for _ in range(batch)
+        ]
         for k in chosen:
             runs.add(at[k])
 
@@ -80,7 +94,10 @@ def _shares(flats, X, Y, there, at, parts, key):
     mean, sd = jax.vmap(lambda f, y: predict(f, X, y, there, at), (0, 1))(flats, Y)
     c = mean + sd * jax.random.normal(key, (CONFIG["draws"], *mean.shape))
     c = c * parts["sd"][:, None] + parts["mean"][:, None]
-    with_y, itself = parts["my"] + jnp.einsum("k,skn->sn", parts["Vy"], c), parts["mm"] + 2 * jnp.einsum("k,skn->sn", parts["Vm"], c) + (c**2).sum(1)
+    with_y, itself = (
+        parts["my"] + jnp.einsum("k,skn->sn", parts["Vy"], c),
+        parts["mm"] + 2 * jnp.einsum("k,skn->sn", parts["Vm"], c) + (c**2).sum(1),
+    )
     return jnp.sqrt(jnp.maximum(1 - jnp.maximum(with_y, 0) ** 2 / itself, 0))
 
 
@@ -92,16 +109,33 @@ def by_waves(runs, rng):
         n = len(runs.waves)
         X, _, there, _ = runs.table()
         slower = runs.said[runs.said[:n, 0].argmin(), 2]
-        size = np.prod(scaled(runs.X[:n])[:, 2:], 1)[:, None] / np.prod((LEAST + MOST)[2:] / 2)  # waves for the same moment
+        size = np.prod(scaled(runs.X[:n])[:, 2:], 1)[:, None] / np.prod(
+            (LEAST + MOST)[2:] / 2
+        )  # waves for the same moment
         W = np.stack([as_row(w, slower) for w in runs.waves]) / size
         m = W.mean(0)
         V = np.linalg.svd(W - m, full_matrices=False)[2][:K]
         C = (W - m) @ V.T
-        parts = dict(mean=C.mean(0), sd=C.std(0), my=m @ OWN, mm=m @ m, Vy=V @ OWN, Vm=V @ m)
-        Y = jnp.asarray(np.concatenate([(C - parts["mean"]) / parts["sd"], np.zeros((LAST - n, K))]))
-        flats = [fit(X, Y[:, k], there, *(() if f is None else (f,))) for k, f in enumerate(flats)]
+        parts = dict(
+            mean=C.mean(0), sd=C.std(0), my=m @ OWN, mm=m @ m, Vy=V @ OWN, Vm=V @ m
+        )
+        Y = jnp.asarray(
+            np.concatenate([(C - parts["mean"]) / parts["sd"], np.zeros((LAST - n, K))])
+        )
+        flats = [
+            fit(X, Y[:, k], there, *(() if f is None else (f,)))
+            for k, f in enumerate(flats)
+        ]
         at = places(rng, runs.best())
-        shares = _shares(jnp.stack(flats), X, Y, there, at, parts, jax.random.key(int(rng.integers(2**31))))
+        shares = _shares(
+            jnp.stack(flats),
+            X,
+            Y,
+            there,
+            at,
+            parts,
+            jax.random.key(int(rng.integers(2**31))),
+        )
         gain = jnp.maximum(runs.said[:n, 0].min() - shares, 0).mean(0)
         runs.add(at[int(jnp.argmax(gain))])
 
@@ -110,7 +144,23 @@ def by_simplex(runs, rng):
     """Nelder and Mead, from the best first run, and from a new place when it stops."""
     start = runs.best()
     while len(runs.waves) < LAST:
-        minimize(lambda u: runs.add(np.clip(u, 0, 1)), start, method="Nelder-Mead", options=dict(maxfev=LAST - len(runs.waves), xatol=CONFIG["close"]["place"], fatol=CONFIG["close"]["value"], initial_simplex=np.clip(start + CONFIG["simplex"] * np.r_[[np.zeros(4)], np.eye(4) * np.where(start > 0.5, -1, 1)], 0, 1)))
+        minimize(
+            lambda u: runs.add(np.clip(u, 0, 1)),
+            start,
+            method="Nelder-Mead",
+            options=dict(
+                maxfev=LAST - len(runs.waves),
+                xatol=CONFIG["close"]["place"],
+                fatol=CONFIG["close"]["value"],
+                initial_simplex=np.clip(
+                    start
+                    + CONFIG["simplex"]
+                    * np.r_[[np.zeros(4)], np.eye(4) * np.where(start > 0.5, -1, 1)],
+                    0,
+                    1,
+                ),
+            ),
+        )
         start = rng.random(4)
 
 
@@ -128,4 +178,10 @@ def search(rule, seed):
         by_waves(runs, rng)
     elif rule == "simplex":
         by_simplex(runs, rng)
-    return dict(rule=rule, seed=seed, best=round(runs.said[:, 0].min(), 4), place=runs.X.tolist(), said=runs.said.tolist())
+    return dict(
+        rule=rule,
+        seed=seed,
+        best=round(runs.said[:, 0].min(), 4),
+        place=runs.X.tolist(),
+        said=runs.said.tolist(),
+    )

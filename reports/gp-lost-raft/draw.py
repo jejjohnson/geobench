@@ -41,17 +41,33 @@ def table(rows):
     for k in sorted({r["k"] for r in rows}):
         mine = [r for r in rows if r["k"] == k]
         mean = lambda f: float(np.mean([f(r) for r in mine]))
-        t = dict(k=k, cases=len(mine), place_var=mean(lambda r: r["place_var"]), map_var=mean(lambda r: r["map_var"]), last_error=mean(lambda r: (r["last"] - r["celsius"]) ** 2) ** 0.5)
+        t = dict(
+            k=k,
+            cases=len(mine),
+            place_var=mean(lambda r: r["place_var"]),
+            map_var=mean(lambda r: r["map_var"]),
+            last_error=mean(lambda r: (r["last"] - r["celsius"]) ** 2) ** 0.5,
+        )
         for w in WAYS:
-            t |= {f"{w}_place": mean(lambda r: r[f"{w}_place"]), f"{w}_in": mean(lambda r: r[f"{w}_in"])}
+            t |= {
+                f"{w}_place": mean(lambda r: r[f"{w}_place"]),
+                f"{w}_in": mean(lambda r: r[f"{w}_in"]),
+            }
         for w in ("known", "exact", "particles"):
-            t |= {f"{w}_nats": mean(lambda r: r[f"{w}_nats"]), f"{w}_error": mean(lambda r: (r[f"{w}_mean"] - r["celsius"]) ** 2) ** 0.5}
+            t |= {
+                f"{w}_nats": mean(lambda r: r[f"{w}_nats"]),
+                f"{w}_error": mean(lambda r: (r[f"{w}_mean"] - r["celsius"]) ** 2)
+                ** 0.5,
+            }
         out.append({key: round(v, 4) for key, v in t.items()})
     return out
 
 
 def figure_data():
-    fit, every, one = (json.loads((HERE / f"fits/{n}.json").read_text()) for n in ("settings", "drift", "one"))
+    fit, every, one = (
+        json.loads((HERE / f"fits/{n}.json").read_text())
+        for n in ("settings", "drift", "one")
+    )
     z = np.load(HERE / "fits/one.npz")
     maps, buoys = np.load(HERE / "data/maps.npz"), np.load(HERE / "data/buoys.npz")
     n = CONFIG["cells"]
@@ -62,10 +78,20 @@ def figure_data():
     for name in np.unique(buoys["name"]):
         k = buoys["name"] == name
         cut = np.flatnonzero(np.diff(buoys["day"][k]) > 3) + 1
-        tracks += [[a.round(2).tolist(), b.round(2).tolist()] for a, b in zip(np.split(buoys["lon"][k], cut), np.split(buoys["lat"][k], cut), strict=True) if len(a) > 1]
+        tracks += [
+            [a.round(2).tolist(), b.round(2).tolist()]
+            for a, b in zip(
+                np.split(buoys["lon"][k], cut),
+                np.split(buoys["lat"][k], cut),
+                strict=True,
+            )
+            if len(a) > 1
+        ]
     near = z["water"]
     shown = CONFIG["shown"]
-    cells = lambda S: [[round(float(v), 1) for v in (s[0, 0], s[0, 1], s[1, 1])] for s in S]
+    cells = lambda S: [
+        [round(float(v), 1) for v in (s[0, 0], s[0, 1], s[1, 1])] for s in S
+    ]
     return dict(
         cold=CONFIG["cold"], home=z["home"].round(2).tolist(), reading=round(fit["reading"], 3),
         sea=dict(water=pack(small, "i1", scale=5, missing=-128), nx=small.shape[1], ny=small.shape[0], frame=CONFIG["frame"], land=json.loads((HERE / "data/land.json").read_text()), tracks=tracks, buoys=len(np.unique(buoys["name"])), low=float(np.nanmin(near[0])), high=float(np.nanmax(near[0]))),
@@ -79,5 +105,15 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_raft.md", [HERE / "raft.js"], BORROWED)
-    print(write_figures(HERE / "html", "raft", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js", "gp_raft.md", [HERE / "raft.js"], BORROWED
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "raft",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

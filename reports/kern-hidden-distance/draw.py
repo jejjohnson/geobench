@@ -29,17 +29,39 @@ if __name__ == "__main__":
     pairs, places = said["pairs"], np.array(said["places"])
     step = np.abs(places[:, None] - places[None]).sum(-1)
     ocean = np.array(said["ocean"])
-    links = [[int(a), int(b)] for a, b in np.argwhere(np.isclose(step, 1.5)) if a < b and ocean[a] == ocean[b]]
+    links = [
+        [int(a), int(b)]
+        for a, b in np.argwhere(np.isclose(step, 1.5))
+        if a < b and ocean[a] == ocean[b]
+    ]
     cells, _, which, _ = maps()
     flat = np.deg2rad(cells) * 6371 * [np.cos(np.deg2rad(9)), 1]
     data = dict(
-        pairs=dict(km=pack(pairs["km"]), half=pack(1000 * np.array(pairs["half"])), same=pack(pairs["same"])),
+        pairs=dict(
+            km=pack(pairs["km"]),
+            half=pack(1000 * np.array(pairs["half"])),
+            same=pack(pairs["same"]),
+        ),
         bins={k: np.round(v, 4).tolist() for k, v in said["bins"].items()},
         maps=dict(
-            warm=dict(**{"from": places.tolist(), "to": np.round(said["map"], 3).tolist()}, ocean=ocean.tolist(), links=links),
-            sea=dict(**{"from": np.round(flat).astype(int).tolist(), "to": np.round(said["repair"]["unfolded"]).astype(int).tolist()}, ocean=which.tolist(), links=[]),
+            warm=dict(
+                **{"from": places.tolist(), "to": np.round(said["map"], 3).tolist()},
+                ocean=ocean.tolist(),
+                links=links,
+            ),
+            sea=dict(
+                **{
+                    "from": np.round(flat).astype(int).tolist(),
+                    "to": np.round(said["repair"]["unfolded"]).astype(int).tolist(),
+                },
+                ocean=which.tolist(),
+                links=[],
+            ),
         ),
         lengths=np.round(said["lengths"]).tolist(),
-        tested={k: {m: np.round(t["lowest"], 6).tolist() for m, t in v.items()} for k, v in said["tested"].items()},
+        tested={
+            k: {m: np.round(t["lowest"], 6).tolist() for m, t in v.items()}
+            for k, v in said["tested"].items()
+        },
     )
     write(HERE, "hidden", FIGURES, data)

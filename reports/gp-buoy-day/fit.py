@@ -43,10 +43,25 @@ def fit(job):
         return float(value), np.asarray(slope)
 
     start = np.log([STARTS[begin][n] for n in names])
-    best = scipy.optimize.minimize(step, start, jac=True, method="L-BFGS-B", bounds=[np.log(BOUNDS[n]) for n in names], options=dict(maxiter=150, ftol=1e-10, gtol=1e-6))
+    best = scipy.optimize.minimize(
+        step,
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[np.log(BOUNDS[n]) for n in names],
+        options=dict(maxiter=150, ftol=1e-10, gtol=1e-6),
+    )
     # error bars of the logarithms, from differences of the slope
     size = 1e-3
-    curve = np.array([(step(best.x + size * e)[1] - step(best.x - size * e)[1]) / (2 * size) for e in np.eye(len(names))]) * seen.sum()
+    curve = (
+        np.array(
+            [
+                (step(best.x + size * e)[1] - step(best.x - size * e)[1]) / (2 * size)
+                for e in np.eye(len(names))
+            ]
+        )
+        * seen.sum()
+    )
     values, vectors = np.linalg.eigh((curve + curve.T) / 2)
     bars = np.sqrt((vectors**2 / np.maximum(values, 1e-12)).sum(1))
     return dict(
@@ -70,7 +85,15 @@ if __name__ == "__main__":
         print(model, one["start"], round(one["score"], 1))
         found[model] = max(found.get(model, one), one, key=lambda peak: peak["score"])
     (HERE / "fits").mkdir(exist_ok=True)
-    (HERE / "fits/settings.json").write_text(json.dumps(found, indent=1), encoding="utf-8")
+    (HERE / "fits/settings.json").write_text(
+        json.dumps(found, indent=1), encoding="utf-8"
+    )
     for name, one in found.items():
-        print(name, round(one["score"], 1), one["calls"], one["stopped"], {k: round(v, 3) for k, v in one["theta"].items()})
+        print(
+            name,
+            round(one["score"], 1),
+            one["calls"],
+            one["stopped"],
+            {k: round(v, 3) for k, v in one["theta"].items()},
+        )
         print("   bars", {k: round(v, 2) for k, v in one["bar"].items()})

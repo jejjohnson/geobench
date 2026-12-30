@@ -37,13 +37,14 @@ def storms():
     apart = heavy.index.to_series().diff().dt.days
     which = (~(apart <= CONFIG["apart"])).cumsum().to_numpy()
     first = heavy.index.to_series().groupby(which).first()
-    day = first.dt.dayofyear.to_numpy()
-    long = np.where(first.dt.is_leap_year, 366, 365)
+    # a month has the same place in every year, also when February has 29 days
+    month = first.dt.month.to_numpy() - 1
+    within = (first.dt.day - 0.5) / first.dt.days_in_month
     return pd.DataFrame(
         dict(
             day=first.to_numpy(),
             year=first.dt.year.to_numpy(),
-            phase=(day - 0.5) / long,
+            phase=STARTS[month] + within.to_numpy() * LENGTHS[month],
             rain=heavy.groupby(which).max().to_numpy(),
         )
     )
@@ -77,8 +78,8 @@ def log_joint(beta, phase, mask, years):
     return like + log_prior(beta)
 
 
-@partial(jax.jit, static_argnames=("many", "steps"))
-def fit_waves(phase, mask, years, many, steps=30):
+@partial(jax.jit, static_argnames="many")
+def fit_waves(phase, mask, years, many):
     """The most likely coefficients, by Newton's method, and the covariance of a normal law around them. `mask` says which of the storms count."""
 
     def loss(b):
@@ -90,7 +91,7 @@ def fit_waves(phase, mask, years, many, steps=30):
         return beta - step / jnp.maximum(1.0, jnp.abs(step).max()), None
 
     start = jnp.zeros(2 * many + 1).at[0].set(jnp.log((mask.sum() + 0.5) / years))
-    beta, _ = jax.lax.scan(newton, start, None, length=steps)
+    beta, _ = jax.lax.scan(newton, start, None, length=CONFIG["steps"])
     return beta, jnp.linalg.inv(jax.hessian(loss)(beta))
 
 

@@ -24,8 +24,15 @@ CONFIG = read_settings(__file__)
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
-BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "spot"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
-CORNER, STEP, ACROSS = CONFIG["corner"], CONFIG["step"], CONFIG["across"]  # km and cells: the squares of the readings
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "spot"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+}
+CORNER, STEP, ACROSS = (
+    CONFIG["corner"],
+    CONFIG["step"],
+    CONFIG["across"],
+)  # km and cells: the squares of the readings
 FIGURES = {
     "data": "The casts, and the triangles",
     "equation": "Noise in, a Matérn field out",
@@ -49,9 +56,16 @@ def readings():
     """The casts as a mean per square of 8 km, the salinity in sevenths."""
     places, salt, _ = casts()
     column, row = (((places[:, k] - CORNER[k]) // STEP).astype(int) for k in (0, 1))
-    cell, of, count = np.unique(row * ACROSS + column, return_inverse=True, return_counts=True)
+    cell, of, count = np.unique(
+        row * ACROSS + column, return_inverse=True, return_counts=True
+    )
     mean = np.bincount(of, salt) / count
-    return dict(N=len(salt), cx=pack(cell % ACROSS, np.uint8), cy=pack(cell // ACROSS, np.uint8), cv=pack(np.clip(7 * mean, 0, 255), np.uint8))
+    return dict(
+        N=len(salt),
+        cx=pack(cell % ACROSS, np.uint8),
+        cy=pack(cell // ACROSS, np.uint8),
+        cv=pack(np.clip(7 * mean, 0, 255), np.uint8),
+    )
 
 
 def circles():
@@ -59,9 +73,15 @@ def circles():
     table = pd.read_csv(HERE / "fits/hidden.csv")
     table["square"] = (table["said"] - table["truth"]) ** 2
     each = np.sqrt(table.pivot_table(index="circle", columns="model", values="square"))
-    about = table[table["model"] == "water"].groupby("circle").agg(n=("x", "size"), truth=("truth", "mean"))
+    about = (
+        table[table["model"] == "water"]
+        .groupby("circle")
+        .agg(n=("x", "size"), truth=("truth", "mean"))
+    )
     about["x"], about["y"] = hide.centres(cells(casts()[0]).middle)[about.index].T
-    about = about.join(each[["nearest", "straight", "water"]]).round({"x": 0, "y": 0, "truth": 1, "nearest": 2, "straight": 2, "water": 2})
+    about = about.join(each[["nearest", "straight", "water"]]).round(
+        {"x": 0, "y": 0, "truth": 1, "nearest": 2, "straight": 2, "water": 2}
+    )
     return about.to_dict("records")
 
 
@@ -70,10 +90,29 @@ def figure_data():
     held, maps = np.load(HERE / "fits/explain.npz"), np.load(HERE / "fits/maps.npz")
     meshes = {name: mesh(name) for name in ("40", "20", "12")}
     sizes = explain["sizes"]
-    drawn = {name: dict(v=pack(one.nodes * 20, np.int16), t=pack(one.corners, np.uint16), n=len(one.nodes), m=len(one.corners), fill=sizes[name]["in_factor"]) for name, one in meshes.items()}
-    short = lambda row: {key: (round(value, 4) if isinstance(value, float) else value) for key, value in row.items()}
-    patch = [short(row) | dict(kernel=[None if v is None else round(v, 4) for v in row["kernel"]]) for row in explain["patch"]]
-    places = {name: dict(i=i, c=shares(held[f"from_{name}"])) for name, i in explain["sources"].items()}
+    drawn = {
+        name: dict(
+            v=pack(one.nodes * 20, np.int16),
+            t=pack(one.corners, np.uint16),
+            n=len(one.nodes),
+            m=len(one.corners),
+            fill=sizes[name]["in_factor"],
+        )
+        for name, one in meshes.items()
+    }
+    short = lambda row: {
+        key: (round(value, 4) if isinstance(value, float) else value)
+        for key, value in row.items()
+    }
+    patch = [
+        short(row)
+        | dict(kernel=[None if v is None else round(v, 4) for v in row["kernel"]])
+        for row in explain["patch"]
+    ]
+    places = {
+        name: dict(i=i, c=shares(held[f"from_{name}"]))
+        for name, i in explain["sources"].items()
+    }
     gotland = places.pop("gotland")
     return dict(
         **readings(), land=json.loads((HERE / "data/land.json").read_text()), mesh=drawn, spread=pack(held["spread"] * 50, np.uint8), src=places,
@@ -85,5 +124,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_spde.md", [HERE / "mesh.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_spde.md", [HERE / "mesh.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "spde", module, FIGURES, INTRO / "start.css"))

@@ -1,7 +1,16 @@
 """The shared kernel against what the theory says. `python check.py`"""
 
 import numpy as np
-from sensors import NAMES, as_inputs, cruise, kernel, misfit, settings, straight, together
+from sensors import (
+    NAMES,
+    as_inputs,
+    cruise,
+    kernel,
+    misfit,
+    settings,
+    straight,
+    together,
+)
 from scipy.stats import multivariate_normal
 
 
@@ -29,19 +38,34 @@ if __name__ == "__main__":
     assert not np.allclose(slow, alone, atol=0.05)
     # outputs that have nothing in common don't change each other
     apart = np.diag([1.0, 2.0, 3.0])
-    assert np.allclose(together(X, Z, [seen | True, seen | True, seen], new, 2, (lengths, apart, noise)), together(X, Z[:, [2]], [seen], new, 0, (lengths, apart[2:, 2:], noise[2:])))
+    assert np.allclose(
+        together(
+            X, Z, [seen | True, seen | True, seen], new, 2, (lengths, apart, noise)
+        ),
+        together(X, Z[:, [2]], [seen], new, 0, (lengths, apart[2:, 2:], noise[2:])),
+    )
     # the score is the density of a Gaussian
     v = np.r_[np.log([150, 80]), L[np.tril_indices(3)], np.log(noise)]
     o = np.repeat(np.arange(3), 30)
-    A = np.kron(np.tril(L) @ np.tril(L).T, K[np.ix_(seen, seen)]) + np.kron(np.diag(noise), np.eye(30))
+    A = np.kron(np.tril(L) @ np.tril(L).T, K[np.ix_(seen, seen)]) + np.kron(
+        np.diag(noise), np.eye(30)
+    )
     y = Z[seen].T.ravel()
-    assert np.isclose(-misfit(v, np.tile(X[seen], (3, 1)), y, o, 3), multivariate_normal.logpdf(y, np.zeros(90), A) + 45 * np.log(2 * np.pi))
+    assert np.isclose(
+        -misfit(v, np.tile(X[seen], (3, 1)), y, o, 3),
+        multivariate_normal.logpdf(y, np.zeros(90), A) + 45 * np.log(2 * np.pi),
+    )
     # settings come back from made-up data
     P = np.c_[rng.uniform(0, 1500, (150, 2)), np.zeros(150)]
     true = np.array([[1.0, 0.8], [0.8, 1.0]])
     A = np.kron(true, kernel(P, P, (200.0, 50.0))) + 0.01 * np.eye(300)
-    got = settings(P, (np.linalg.cholesky(A) @ rng.normal(size=300)).reshape(2, 150).T, 40)[0]
-    assert 120 < got[0][0] < 330 and 0.65 < got[1][0, 1] / np.sqrt(got[1][0, 0] * got[1][1, 1]) < 0.95
+    got = settings(
+        P, (np.linalg.cholesky(A) @ rng.normal(size=300)).reshape(2, 150).T, 40
+    )[0]
+    assert (
+        120 < got[0][0] < 330
+        and 0.65 < got[1][0, 1] / np.sqrt(got[1][0, 0] * got[1][1, 1]) < 0.95
+    )
     # the rivals: a straight relation, and a curved one
     Z[:, 2] = 1 + 2 * Z[:, 0] - Z[:, 1]
     assert np.allclose(straight(Z, seen, new), Z[new, 2])

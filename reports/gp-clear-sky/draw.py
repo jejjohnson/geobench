@@ -19,8 +19,22 @@ from geobench.tutorials.figures import figure_module, pack, with_data, write_fig
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
-BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet", "pdf", "cdf")}
+INTRO, KUROSHIO, COASTS, OZONE, TIDE = (
+    HERE.parent / name
+    for name in (
+        "gp-four-forms",
+        "gp-many-functions",
+        "gp-two-coasts",
+        "gp-ozone-hole",
+        "gp-red-tide",
+    )
+)
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+    OZONE / "ozone.js": ("halves",),
+    TIDE / "zoo.js": ("quiet", "pdf", "cdf"),
+}
 WAYS = "vi", "ep", "laplace"
 FIGURES = {
     "data": "The sky of each day, and the looks",
@@ -40,29 +54,57 @@ def load(name):
 
 
 def spot(lat, lon):
-    return dict(lat=pack((np.asarray(lat, float) - 9.7) * 1e4, np.int16), lon=pack((np.asarray(lon, float) + 84) * 1e4, np.int16))
+    return dict(
+        lat=pack((np.asarray(lat, float) - 9.7) * 1e4, np.int16),
+        lon=pack((np.asarray(lon, float) + 84) * 1e4, np.int16),
+    )
 
 
 def pixels(lat, lon, wanted_lat, wanted_lon):
     """Where the pixels of the fits are in the data."""
-    where = {(float(a), float(b)): i for i, (a, b) in enumerate(zip(lat, lon, strict=True))}
-    return np.array([where[float(a), float(b)] for a, b in zip(wanted_lat, wanted_lon, strict=True)])
+    where = {
+        (float(a), float(b)): i for i, (a, b) in enumerate(zip(lat, lon, strict=True))
+    }
+    return np.array(
+        [where[float(a), float(b)] for a, b in zip(wanted_lat, wanted_lon, strict=True)]
+    )
 
 
 def figure_data():
-    said, rows, saved, sky = load("month"), load("days"), np.load(HERE / "fits/month.npz"), np.load(HERE / "data/sky.npz")
+    said, rows, saved, sky = (
+        load("month"),
+        load("days"),
+        np.load(HERE / "fits/month.npz"),
+        np.load(HERE / "data/sky.npz"),
+    )
     n = len(sky["lat"])
-    clear, looks = np.unpackbits(sky["clear"], axis=-1, count=n), np.unpackbits(sky["looks"], axis=-1, count=n)
-    cells, places = pixels(sky["lat"], sky["lon"], saved["lat"], saved["lon"]), pixels(sky["lat"], sky["lon"], saved["place_lat"], saved["place_lon"])
+    clear, looks = (
+        np.unpackbits(sky["clear"], axis=-1, count=n),
+        np.unpackbits(sky["looks"], axis=-1, count=n),
+    )
+    cells, places = (
+        pixels(sky["lat"], sky["lon"], saved["lat"], saved["lon"]),
+        pixels(sky["lat"], sky["lon"], saved["place_lat"], saved["place_lon"]),
+    )
     saw = np.full((len(clear), len(places)), -1)
     for (day, slot), seen in zip(sky["passes"], looks, strict=True):
         if sky["known"][day, slot]:
             saw[day] = np.where(seen[places] == 1, clear[day, slot, places], saw[day])
     main = said["main"]
-    climb = {f"natural_{r}": v for r, v in said["natural"].items() if r in ("1.0", "0.7", "0.1")} | {k: said["plain"][k]["path"] for k in ("white_0.03", "raw_0.01")}
+    climb = {
+        f"natural_{r}": v
+        for r, v in said["natural"].items()
+        if r in ("1.0", "0.7", "0.1")
+    } | {k: said["plain"][k]["path"] for k in ("white_0.03", "raw_0.01")}
     top = main["against"]["vi"]["value"]
     # all paths start at the prior; a natural step is counted from there
-    climb = {k: [round(top - v, 5) for v in (([climb["white_0.03"][0]] + path) if k[0] == "n" else path)] for k, path in climb.items()}
+    climb = {
+        k: [
+            round(top - v, 5)
+            for v in (([climb["white_0.03"][0]] + path) if k[0] == "n" else path)
+        ]
+        for k, path in climb.items()
+    }
     edges = np.linspace(0.5, 0.85, 50)
     kept = [r for r in rows if r["fits"]]
     return dict(
@@ -80,5 +122,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_vi.md", [HERE / "vi.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_vi.md", [HERE / "vi.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "vi", module, FIGURES, INTRO / "start.css"))

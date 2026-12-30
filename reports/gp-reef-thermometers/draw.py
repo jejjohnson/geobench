@@ -12,7 +12,13 @@ from pathlib import Path
 import numpy as np
 from scipy.io import netcdf_file
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 from geobench.tutorials.settings import read_settings
 
 
@@ -39,16 +45,26 @@ FIGURES = {
 
 def figure_data():
     fits = json.loads((HERE / "fits/judged.json").read_text())
-    s = next(row for row in json.loads((HERE / "fits/settings.json").read_text())["sea"] if row["smoothness"] == REEF["smoothness"])
+    s = next(
+        row
+        for row in json.loads((HERE / "fits/settings.json").read_text())["sea"]
+        if row["smoothness"] == REEF["smoothness"]
+    )
     with np.load(HERE / "fits/sea.npz") as file:
         at, reef, month, warmer = (file[k] for k in ("at", "reef", "month", "warmer"))
     with netcdf_file(HERE / "data/temperature.nc", mmap=False) as file:
-        lat, lon = (np.array(file.variables[k][:], float) for k in ("latitude", "longitude"))
+        lat, lon = (
+            np.array(file.variables[k][:], float) for k in ("latitude", "longitude")
+        )
     lat, lon = lat[lat <= at[:, 0].max() + 1e-6], lon[lon >= at[:, 1].min() - 1e-6]
-    cell = np.abs(lat[:, None] - at[:, 0]).argmin(0) * len(lon) + np.abs(lon[:, None] - at[:, 1]).argmin(0)
+    cell = np.abs(lat[:, None] - at[:, 0]).argmin(0) * len(lon) + np.abs(
+        lon[:, None] - at[:, 1]
+    ).argmin(0)
     shown = [int(np.nonzero(month == np.datetime64(m))[0][0]) for m in CONFIG["months"]]
     steps, counts = CONFIG["steps"], JUDGE["wrong_count"]
-    curve = lambda name: {k: [round(row[k], 4) for row in fits["rules"][name]] for k in ("reef", "sea")}
+    curve = lambda name: {
+        k: [round(row[k], 4) for row in fits["rules"][name]] for k in ("reef", "sea")
+    }
     band = np.quantile(np.array(fits["rules"]["random_reef"]), CONFIG["quantiles"], 0)
     return dict(
         sea=dict(
@@ -66,5 +82,18 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_sensors.md", [HERE / "reef.js"], BORROWED)
-    print(write_figures(HERE / "html", "sensors", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js",
+        "gp_sensors.md",
+        [HERE / "reef.js"],
+        BORROWED,
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "sensors",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

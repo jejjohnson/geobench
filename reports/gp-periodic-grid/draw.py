@@ -7,7 +7,6 @@ pyrox's page loads (`docs/gp/figures/fft.mjs`). The small tools that draw a slid
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-
 import numpy as np
 import pandas as pd
 from fit import SHAPE
@@ -34,10 +33,21 @@ FIGURES = {
 def figure_data():
     runs = load_runs()
     page = runs[0]
-    settings = pd.read_csv(HERE / "fits/settings.csv").query("score_of == 'ring' and kernel == @SHAPE").set_index("fitted_to")[NAMES]
-    best = {name: dict(zip(("size", "reach", "noise"), row.round(3).tolist())) for name, row in settings.iterrows()}
-    guess, bar = ring_guess(np.log(settings.loc["page"].to_numpy(float)), page["y"], page["step"])
-    power = np.maximum(periodogram(page["y"])[: page["length"] // 2 + 1], 1e-20)  # wave 0 is the mean, taken off
+    settings = (
+        pd.read_csv(HERE / "fits/settings.csv")
+        .query("score_of == 'ring' and kernel == @SHAPE")
+        .set_index("fitted_to")[NAMES]
+    )
+    best = {
+        name: dict(zip(("size", "reach", "noise"), row.round(3).tolist()))
+        for name, row in settings.iterrows()
+    }
+    guess, bar = ring_guess(
+        np.log(settings.loc["page"].to_numpy(float)), page["y"], page["step"]
+    )
+    power = np.maximum(
+        periodogram(page["y"])[: page["length"] // 2 + 1], 1e-20
+    )  # wave 0 is the mean, taken off
     waves = pd.read_csv(HERE / "fits/spectrum.csv").query("waves >= 100")
     return dict(
         **{"pass": dict(raw=pack(page["raw"], scale=100), guess=pack(page["mean"] + guess, scale=100), archive=pack(page["archive"], scale=100), bar=round(float(bar), 4))},
@@ -50,5 +60,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_fft.md", [HERE / "fft.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_fft.md", [HERE / "fft.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "fft", module, FIGURES, INTRO / "start.css"))

@@ -22,10 +22,17 @@ CONFIG = read_settings(__file__)
 
 
 STEP, DRAWS = CONFIG["step"], CONFIG["draws"]
-WIDE = CONFIG["wide"]  # neighbours of a place: between the tracks of the ships, the closest 30 all hang at one or two stations
+WIDE = CONFIG[
+    "wide"
+]  # neighbours of a place: between the tracks of the ships, the closest 30 all hang at one or two stations
 NARROW = CONFIG["narrow"]  # and what the volume would be with fewer
-MANY, SOME = CONFIG["many"], CONFIG["some"]  # neighbours, and places, to judge the map and the draws with
-DEPTHS = np.r_[np.arange(*CONFIG["upper"]), np.arange(*CONFIG["lower"])]  # the middles of the layers
+MANY, SOME = (
+    CONFIG["many"],
+    CONFIG["some"],
+)  # neighbours, and places, to judge the map and the draws with
+DEPTHS = np.r_[
+    np.arange(*CONFIG["upper"]), np.arange(*CONFIG["lower"])
+]  # the middles of the layers
 THICK = np.r_[np.full(20, 25.0), np.full(20, 50.0)]
 # from the Isthmus of Tehuantepec to Colombia: what lies north-east of this line is the Atlantic
 SPINE = np.array(CONFIG["spine"])
@@ -37,7 +44,9 @@ def sea():
     lat, lon = -29.75 + 0.5 * np.arange(120), 150.25 + 0.5 * np.arange(280)
     line = np.interp(lon, SPINE[:, 0], SPINE[:, 1], left=np.inf, right=-4)
     floor[(lat[:, None] > line) & (lon > 260)] = -1
-    return np.stack([(floor > depth).reshape(30, 4, 70, 4).mean((1, 3)) for depth in DEPTHS])
+    return np.stack(
+        [(floor > depth).reshape(30, 4, 70, 4).mean((1, 3)) for depth in DEPTHS]
+    )
 
 
 def begins(oxygen, wet):
@@ -47,8 +56,12 @@ def begins(oxygen, wet):
     column = np.arange(oxygen.shape[1])
     before = np.maximum(first - 1, 0)
     a, b = oxygen[before, column], oxygen[first, column]
-    part = np.where(first > 0, (a - model.LOW) / np.where(a > b, a - b, 1.0), 1.0).clip(0, 1)
-    return np.where(low.any(0), DEPTHS[before] + part * (DEPTHS[first] - DEPTHS[before]), np.nan)
+    part = np.where(first > 0, (a - model.LOW) / np.where(a > b, a - b, 1.0), 1.0).clip(
+        0, 1
+    )
+    return np.where(
+        low.any(0), DEPTHS[before] + part * (DEPTHS[first] - DEPTHS[before]), np.nan
+    )
 
 
 if __name__ == "__main__":
@@ -63,18 +76,27 @@ if __name__ == "__main__":
     base = np.interp(DEPTHS[layer], model.LEVELS, mean)
     print(len(there), "places", flush=True)
     begin, seconds = time.perf_counter(), {}
-    best, variance = model.predict(theta, jnp.asarray(x), y, jnp.asarray(there), WIDE, chunk=128)
+    best, variance = model.predict(
+        theta, jnp.asarray(x), y, jnp.asarray(there), WIDE, chunk=128
+    )
     seconds["map"] = time.perf_counter() - begin
 
     # the bottles first, then the places, spread out; a prediction needs no neighbours among the bottles
     begin = time.perf_counter()
     order = model.spread_out(theta, there)
-    prior = px.VecchiaGPPrior(k, jnp.asarray(x), jnp.full((len(x), 1), -1), jitter=0.0, chunk_size=128)
+    prior = px.VecchiaGPPrior(
+        k, jnp.asarray(x), jnp.full((len(x), 1), -1), jitter=0.0, chunk_size=128
+    )
     posterior = prior.condition(y, jnp.asarray(nugget))
 
     def draw(count):
         out = np.empty((DRAWS, len(there)), "f4")
-        out[:, order] = posterior.sample(jax.random.key(CONFIG["seed"]), jnp.asarray(there[order]), DRAWS, num_neighbors=count)
+        out[:, order] = posterior.sample(
+            jax.random.key(CONFIG["seed"]),
+            jnp.asarray(there[order]),
+            DRAWS,
+            num_neighbors=count,
+        )
         return out + base.astype("f4")
 
     draws = draw(WIDE)
@@ -83,9 +105,17 @@ if __name__ == "__main__":
 
     # squares × layers, one table per draw
     area = (STEP * 111.2) ** 2 * np.cos(np.radians(lat))  # km²
-    volume = lambda o: float(np.sum((o < model.LOW) * share[layer, row, column] * area * THICK[layer]) / 1e9)  # noqa: E731, 10⁶ km³
-    volumes = {str(count): np.array([volume(one) for one in table]) for count, table in ((WIDE, draws), *((few, draw(few)) for few in NARROW))}
-    volumes = {count: [v.mean(), *np.quantile(v, [0.025, 0.975])] for count, v in volumes.items()}
+    volume = lambda o: float(
+        np.sum((o < model.LOW) * share[layer, row, column] * area * THICK[layer]) / 1e9
+    )  # noqa: E731, 10⁶ km³
+    volumes = {
+        str(count): np.array([volume(one) for one in table])
+        for count, table in ((WIDE, draws), *((few, draw(few)) for few in NARROW))
+    }
+    volumes = {
+        count: [v.mean(), *np.quantile(v, [0.025, 0.975])]
+        for count, v in volumes.items()
+    }
     print(volumes, flush=True)
 
     def top(o):
@@ -98,19 +128,60 @@ if __name__ == "__main__":
     with np.errstate(all="ignore"):
         middle, low, high = np.nanquantile(tops, [0.5, 0.025, 0.975], axis=0)
     # both against a map with many more neighbours, at some of the places
-    some = np.random.default_rng(CONFIG["seed_main"]).choice(len(there), SOME, replace=False)
-    close, exact_bar = model.predict(theta, jnp.asarray(x), y, jnp.asarray(there[some]), MANY, chunk=32)
+    some = np.random.default_rng(CONFIG["seed_main"]).choice(
+        len(there), SOME, replace=False
+    )
+    close, exact_bar = model.predict(
+        theta, jnp.asarray(x), y, jnp.asarray(there[some]), MANY, chunk=32
+    )
     middle_of_draws = draws.mean(0) - base
 
     def judge(mean, bar):
-        return dict(off=np.sqrt(np.mean((mean[some] - close) ** 2)), bar=bar[some].mean())
+        return dict(
+            off=np.sqrt(np.mean((mean[some] - close) ** 2)), bar=bar[some].mean()
+        )
 
-    few, few_variance = model.predict(theta, jnp.asarray(x), y, jnp.asarray(there[some]))
+    few, few_variance = model.predict(
+        theta, jnp.asarray(x), y, jnp.asarray(there[some])
+    )
     check = dict(
-        few=dict(off=np.sqrt(np.mean((few - close) ** 2)), bar=np.sqrt(few_variance).mean()),
-        map=judge(best, np.sqrt(variance)), draws=judge(middle_of_draws, draws.std(0)), many=dict(off=0.0, bar=np.sqrt(exact_bar).mean()))
-    at = {f"{lon_}W_{lat_}N": [float(v[((lat_ + 30) // 2) * 70 + (360 - lon_ - 150) // 2]) for v in (middle, low, high, there_is)] for lon_, lat_ in ((110, 10), (110, 14), (110, -10), (85, -10), (130, 10), (150, 10))}
-    out = dict(places=len(there), draws=DRAWS, volume=volumes, volume_of_mean=volume(draws.mean(0)), seconds=seconds, check=check, top=at)
+        few=dict(
+            off=np.sqrt(np.mean((few - close) ** 2)), bar=np.sqrt(few_variance).mean()
+        ),
+        map=judge(best, np.sqrt(variance)),
+        draws=judge(middle_of_draws, draws.std(0)),
+        many=dict(off=0.0, bar=np.sqrt(exact_bar).mean()),
+    )
+    at = {
+        f"{lon_}W_{lat_}N": [
+            float(v[((lat_ + 30) // 2) * 70 + (360 - lon_ - 150) // 2])
+            for v in (middle, low, high, there_is)
+        ]
+        for lon_, lat_ in (
+            (110, 10),
+            (110, 14),
+            (110, -10),
+            (85, -10),
+            (130, 10),
+            (150, 10),
+        )
+    }
+    out = dict(
+        places=len(there),
+        draws=DRAWS,
+        volume=volumes,
+        volume_of_mean=volume(draws.mean(0)),
+        seconds=seconds,
+        check=check,
+        top=at,
+    )
     print(json.dumps(out, default=float, indent=1))
     (model.HERE / "fits/maps.json").write_text(json.dumps(out, default=float) + "\n")
-    np.savez_compressed(model.HERE / "fits/maps.npz", top=middle, low=low, high=high, share=there_is.astype("f4"), index=np.ravel_multi_index((layer, row, column), share.shape).astype("i4"))
+    np.savez_compressed(
+        model.HERE / "fits/maps.npz",
+        top=middle,
+        low=low,
+        high=high,
+        share=there_is.astype("f4"),
+        index=np.ravel_multi_index((layer, row, column), share.shape).astype("i4"),
+    )

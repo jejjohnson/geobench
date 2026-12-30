@@ -24,14 +24,20 @@ CONFIG = read_settings(__file__)
 
 BOX, LAYER = CONFIG["box"], CONFIG["layer"]  # °, m
 BANDS = CONFIG["bands"]  # m
-DRAWS = CONFIG["draws"]  # of the ocean at the bottles, for the error bar of the last row
+DRAWS = CONFIG[
+    "draws"
+]  # of the ocean at the bottles, for the error bar of the last row
 
 
 def boxes(seen, y, new):
     """The mean of the readings in the same box, or zero (the mean profile) where there is none."""
 
     def cell(b):
-        return (b.lon // BOX).astype(int) * 10_000 + ((b.lat + 90) // BOX).astype(int) * 100 + (b.depth // LAYER).astype(int)
+        return (
+            (b.lon // BOX).astype(int) * 10_000
+            + ((b.lat + 90) // BOX).astype(int) * 100
+            + (b.depth // LAYER).astype(int)
+        )
 
     names, index = np.unique(cell(seen), return_inverse=True)
     means = np.bincount(index, y) / np.bincount(index)
@@ -67,7 +73,9 @@ def ocean(theta, x, y, there, count):
             i, beside, share = row
             return v.at[beside].add(share * v[i]), None
 
-        v, _ = jax.lax.scan(pass_on, v, (jnp.arange(len(v)), near, weights), reverse=True)
+        v, _ = jax.lax.scan(
+            pass_on, v, (jnp.arange(len(v)), near, weights), reverse=True
+        )
         return jnp.sqrt(left) * v
 
     def whiten(f):
@@ -75,8 +83,14 @@ def ocean(theta, x, y, there, count):
 
     whiten_t = jax.linear_transpose(whiten, y)
     shape = jax.eval_shape(lambda: y)
-    system = lx.FunctionLinearOperator(lambda v: colour(colour_t(v)) + noise**2 * v, shape, lx.positive_semidefinite_tag)
-    about = lx.FunctionLinearOperator(lambda v: whiten_t(whiten(v))[0], shape, lx.positive_semidefinite_tag)
+    system = lx.FunctionLinearOperator(
+        lambda v: colour(colour_t(v)) + noise**2 * v,
+        shape,
+        lx.positive_semidefinite_tag,
+    )
+    about = lx.FunctionLinearOperator(
+        lambda v: whiten_t(whiten(v))[0], shape, lx.positive_semidefinite_tag
+    )
 
     @jax.jit
     def smooth(y):
@@ -98,7 +112,9 @@ def ocean(theta, x, y, there, count):
         prior = colour(one)
         return predict(a, (prior - smooth(prior + noise * two)[0])[beside])
 
-    misses = jax.lax.map(miss, jax.random.split(jax.random.key(CONFIG["seed"]), DRAWS), batch_size=20)
+    misses = jax.lax.map(
+        miss, jax.random.split(jax.random.key(CONFIG["seed"]), DRAWS), batch_size=20
+    )
     spread = jnp.mean(misses**2, 0)
     return np.asarray(predict(a, f[beside])), np.asarray(v + spread)
 
@@ -108,28 +124,59 @@ if __name__ == "__main__":
     theta, bottles = fitted["settings"], model.load()
     gone = model.hidden(bottles)
     seen, new = bottles.where(~gone), bottles.where(gone)
-    y, truth = (b.oxygen - np.interp(b.depth, model.LEVELS, fitted["profile"]) for b in (seen, new))
+    y, truth = (
+        b.oxygen - np.interp(b.depth, model.LEVELS, fitted["profile"])
+        for b in (seen, new)
+    )
     x, there = jnp.asarray(seen.x), jnp.asarray(new.x)
     results = {"profile": (np.zeros(len(truth)), None)}
     means, found = boxes(seen, y, new)
     results["boxes"] = (means, None)
     for count in (10, 30, 100):
-        results[f"readings_{count}"] = model.predict(theta, x, jnp.asarray(y), there, count, chunk=256)
+        results[f"readings_{count}"] = model.predict(
+            theta, x, jnp.asarray(y), there, count, chunk=256
+        )
     km = gl.vecchia_neighbors(in_km, x, num_neighbors=30, new_inputs=there)
     results["km_30"] = model.predict(theta, x, jnp.asarray(y), there, near=km)
     begin = time.perf_counter()
     results["ocean_30"] = ocean(theta, seen.x, y, there, 30)
     print("ocean", round(time.perf_counter() - begin), "s")
     cruises = np.unique(new.cruise)
-    out = dict(bottles=len(truth), cruises=len(cruises), without_box=float(np.mean(~found)), rows={})
+    out = dict(
+        bottles=len(truth),
+        cruises=len(cruises),
+        without_box=float(np.mean(~found)),
+        rows={},
+    )
     for name, (mean, variance) in results.items():
         off = truth - mean
-        row = dict(error=np.sqrt(np.mean(off**2)), by_cruise=[np.sqrt(np.mean(off[new.cruise == c] ** 2)) for c in cruises])
+        row = dict(
+            error=np.sqrt(np.mean(off**2)),
+            by_cruise=[np.sqrt(np.mean(off[new.cruise == c] ** 2)) for c in cruises],
+        )
         if variance is not None:
             bar = np.sqrt(variance + theta["noise"] ** 2)
-            row |= dict(inside=np.mean(np.abs(off) < 2 * bar), bar=np.sqrt(np.mean(bar**2)))
+            row |= dict(
+                inside=np.mean(np.abs(off) < 2 * bar), bar=np.sqrt(np.mean(bar**2))
+            )
             band = np.digitize(new.depth, BANDS) - 1
-            row["by_depth"] = [dict(top=top, bottles=int(n.sum()), error=np.sqrt(np.mean(off[n] ** 2)), inside=np.mean(np.abs(off[n]) < 2 * bar[n])) for top, n in ((top, band == i) for i, top in enumerate(BANDS[:-1]))]
+            row["by_depth"] = [
+                dict(
+                    top=top,
+                    bottles=int(n.sum()),
+                    error=np.sqrt(np.mean(off[n] ** 2)),
+                    inside=np.mean(np.abs(off[n]) < 2 * bar[n]),
+                )
+                for top, n in ((top, band == i) for i, top in enumerate(BANDS[:-1]))
+            ]
         out["rows"][name] = row
-        print(name, {key: np.round(value, 3) for key, value in row.items() if not key.startswith("by_")}, flush=True)
+        print(
+            name,
+            {
+                key: np.round(value, 3)
+                for key, value in row.items()
+                if not key.startswith("by_")
+            },
+            flush=True,
+        )
     (model.HERE / "fits/hidden.json").write_text(json.dumps(out, default=float) + "\n")

@@ -10,7 +10,20 @@ end that close to a reading.
 import json
 
 import numpy as np
-from model import DAYS, HERE, MAIN, WINDOWS, climb, exact_score, named, patterns, read, score, sparse_map, spread
+from model import (
+    DAYS,
+    HERE,
+    MAIN,
+    WINDOWS,
+    climb,
+    exact_score,
+    named,
+    patterns,
+    read,
+    score,
+    sparse_map,
+    spread,
+)
 from places import middle, start
 
 from geobench.tutorials.runs import run_jobs
@@ -29,9 +42,14 @@ def one(way):
     f = lambda p, x, y: score(p[:5], p[5:].reshape(COUNT, 3) * unit, x, y, way)
     first = np.r_[theta, (x[spread(x, COUNT, unit)] / unit).ravel()]
     path = [first]
-    p, best, steps = climb(f, first, x, y, steps=STEPS, watch=lambda p: path.append(np.array(p)))
+    p, best, steps = climb(
+        f, first, x, y, steps=STEPS, watch=lambda p: path.append(np.array(p))
+    )
     keep = [k for k in range(len(path)) if k < 20 or k % 10 == 0 or k == len(path) - 1]
-    heights = [float(score(q[:5], q[5:].reshape(COUNT, 3) * unit, x, y, way)) for q in (path[k] for k in keep)]
+    heights = [
+        float(score(q[:5], q[5:].reshape(COUNT, 3) * unit, x, y, way))
+        for q in (path[k] for k in keep)
+    ]
     z = p[5:].reshape(COUNT, 3)
     between = np.sqrt(((z[:, None] - z[None]) ** 2).sum(-1)) + 1e9 * np.eye(COUNT)
     to_reading = np.sqrt(((z[:, None] - x[None] / unit) ** 2).sum(-1))
@@ -48,4 +66,9 @@ def one(way):
 if __name__ == "__main__":
     rows = run_jobs(one, [("fitc",), ("vfe",)], cores=2)
     day = read(WINDOWS[MAIN])
-    (HERE / "fits/move.json").write_text(json.dumps(dict(exact=float(exact_score(start(), day.where, day.y)), rows=rows), indent=1))
+    (HERE / "fits/move.json").write_text(
+        json.dumps(
+            dict(exact=float(exact_score(start(), day.where, day.y)), rows=rows),
+            indent=1,
+        )
+    )

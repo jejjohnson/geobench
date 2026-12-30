@@ -13,7 +13,10 @@ if __name__ == "__main__":
     # the shortcut against really leaving each cruise out
     for name, ell in (("rbf", 0.2), ("periodic", 0.5), ("cubic", 2.0)):
         k = lambda a, b, name=name, ell=ell: KERNELS[name](a, b, ell)
-        slow = [y[n] - KernelRidge(k, np.delete(x, n), np.delete(y, n), 0.1)(x[[n]])[0] for n in range(len(x))]
+        slow = [
+            y[n] - KernelRidge(k, np.delete(x, n), np.delete(y, n), 0.1)(x[[n]])[0]
+            for n in range(len(x))
+        ]
         assert np.allclose(KernelRidge(k, x, y, 0.1).left_out, slow)
     # the rational quadratic is a mean of RBFs whose squared lengths differ
     r = np.linspace(-3, 3, 61)

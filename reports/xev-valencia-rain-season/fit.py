@@ -186,9 +186,11 @@ if __name__ == "__main__":
     )
     n, heavy = by_month(table.phase), heavy_days().index
     late = table.year.to_numpy() >= CONFIG["halves"]
+    before = CONFIG["halves"] - KEPT["years"][0]
+    parts = [(~late, before), (late, YEARS - before)]  # which storms, how many years
     halves = [
-        sampled(jnp.asarray(table.phase[p].to_numpy()), YEARS // 2, many)
-        for p in (~late, late)
+        sampled(jnp.asarray(table.phase[p].to_numpy()), many_years, many)
+        for p, many_years in parts
     ]
     law = month_law(n, YEARS)
     out = dict(
@@ -214,14 +216,16 @@ if __name__ == "__main__":
         clock=clock(table, np.asarray(beta)),
         peak=peak(draws, many),
         # how often two halves with the same rate differ at least as much
-        halves_p=float(stats.binomtest(int(late.sum()), len(table)).pvalue),
+        halves_p=float(
+            stats.binomtest(int(late.sum()), len(table), 1 - before / YEARS).pvalue
+        ),
         halves=[
             dict(
                 storms=int(p.sum()),
                 peak=peak(d, many),
-                chances=chances(d, table[p], YEARS // 2),
+                chances=chances(d, table[p], many_years),
             )
-            for p, d in zip((~late, late), halves, strict=True)
+            for (p, many_years), d in zip(parts, halves, strict=True)
         ],
     )
     (HERE / "fits/fit.json").write_text(json.dumps(out, indent=1))

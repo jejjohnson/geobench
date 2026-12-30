@@ -1,6 +1,6 @@
 """What a step costs: Newton's method against L-BFGS, for more and more transects of the fulmar. Run it on a quiet machine.
 
-    pixi run dvc repro reports/gp-winter-birds/dvc.yaml:cost
+pixi run dvc repro reports/gp-winter-birds/dvc.yaml:cost
 """
 
 import json
@@ -27,8 +27,15 @@ def cruises(n):
     """The first `n` transects of the fulmar, one cruise after the other from January 1984 on."""
     with np.load(HERE / "data/transects.npz") as file:
         late = np.flatnonzero(file["cruise"] >= 8401)[:n]
-        where = np.column_stack([flat(file["lat"][late], file["lon"][late]), file["day"][late] - file["day"][late].min()])
-        return jax.tree.map(jnp.asarray, Data(where, file[BIRD][late].astype(float), file["area"][late]))
+        where = np.column_stack(
+            [
+                flat(file["lat"][late], file["lon"][late]),
+                file["day"][late] - file["day"][late].min(),
+            ]
+        )
+        return jax.tree.map(
+            jnp.asarray, Data(where, file[BIRD][late].astype(float), file["area"][late])
+        )
 
 
 def clock(what, times=5):
@@ -44,21 +51,47 @@ def quasi(down, onto, start, f, most=3000):
         seen.append(float(abs(onto(jnp.asarray(v)) - f).max()))
         return float(value), np.asarray(slope)
 
-    so.minimize(both, np.asarray(start), jac=True, method="L-BFGS-B", options=dict(maxiter=most, maxfun=most, ftol=0, gtol=1e-9, maxcor=10))
+    so.minimize(
+        both,
+        np.asarray(start),
+        jac=True,
+        method="L-BFGS-B",
+        options=dict(maxiter=most, maxfun=most, ftol=0, gtol=1e-9, maxcor=10),
+    )
     close = np.array(seen) < CLOSE
     return int(np.argmax(close)) + 1 if close.any() else 0
 
 
 if __name__ == "__main__":
-    p = jnp.asarray(next(r["p"] for r in json.loads((HERE / "fits/surveys.json").read_text()) if r["cruise"] == 8401 and r["kind"] == BIRD))
+    p = jnp.asarray(
+        next(
+            r["p"]
+            for r in json.loads((HERE / "fits/surveys.json").read_text())
+            if r["cruise"] == 8401 and r["kind"] == BIRD
+        )
+    )
     rows = []
     for n in SIZES:
         data = cruises(n)
         K, mean, extra = prior(p, data.where), p[0], p[4]
         a, f, k, trials = top(BIRDS, K, mean, data, extra)
         L = jnp.linalg.cholesky(K)
-        white = jax.jit(jax.value_and_grad(lambda v: -BIRDS.log(data.y, mean + L @ v, data.known, extra).sum() + 0.5 * v @ v))
-        plain = jax.jit(jax.value_and_grad(lambda u: -BIRDS.log(data.y, u, data.known, extra).sum() + 0.5 * (u - mean) @ cho_solve((L, True), u - mean)))
+        white = jax.jit(
+            jax.value_and_grad(
+                lambda v: (
+                    -BIRDS.log(data.y, mean + L @ v, data.known, extra).sum()
+                    + 0.5 * v @ v
+                )
+            )
+        )
+        plain = jax.jit(
+            jax.value_and_grad(
+                lambda u: (
+                    -BIRDS.log(data.y, u, data.known, extra).sum()
+                    + 0.5 * (u - mean) @ cho_solve((L, True), u - mean)
+                )
+            )
+        )
         zero = jnp.zeros(n)
         one_height = jax.jit(lambda a, f: height(BIRDS, a, f, mean, data, extra))
         row = dict(
@@ -66,7 +99,11 @@ if __name__ == "__main__":
             newton=int(k),
             trials=int(trials),
             table=clock(lambda: prior(p, data.where).block_until_ready()),
-            step=clock(lambda: one_step(BIRDS, K, mean, a, f, data, extra, 1.0, "true")[1].block_until_ready()),
+            step=clock(
+                lambda: one_step(BIRDS, K, mean, a, f, data, extra, 1.0, "true")[
+                    1
+                ].block_until_ready()
+            ),
             trial=clock(lambda: one_height(a, f).block_until_ready(), 50),
             factor=clock(lambda: jnp.linalg.cholesky(K).block_until_ready()),
             gradient=clock(lambda: white(zero)[1].block_until_ready(), 20),

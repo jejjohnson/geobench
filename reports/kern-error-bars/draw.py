@@ -34,12 +34,31 @@ FEW = CONFIG["few"]
 def short(v):
     if isinstance(v, dict):
         return {k: short(q) for k, q in v.items()}
-    return [short(q) for q in v] if isinstance(v, list) else round(v, 3) if isinstance(v, float) else v
+    return (
+        [short(q) for q in v]
+        if isinstance(v, list)
+        else round(v, 3)
+        if isinstance(v, float)
+        else v
+    )
 
 
 if __name__ == "__main__":
     said = json.loads((HERE / "fits/bars.json").read_text())
     s = some(pixels(), FEW, seed=CONFIG["seed"])
-    keep = {k: short(said[k]) for k in ("far", "edges", "shares", "edge", "days")} | {k: said[k] for k in ("lengths", "ridges")}
+    keep = {k: short(said[k]) for k in ("far", "edges", "shares", "edge", "days")} | {
+        k: said[k] for k in ("lengths", "ridges")
+    }
     keep |= {k: np.round(said[k], 1).tolist() for k in ("score", "price")}
-    write(HERE, "bars", FIGURES, keep | dict(few=dict(x=s["X"][:, 1].round(3).tolist(), y=(s["y"] - s["X"][:, 0]).round(2).tolist())))
+    write(
+        HERE,
+        "bars",
+        FIGURES,
+        keep
+        | dict(
+            few=dict(
+                x=s["X"][:, 1].round(3).tolist(),
+                y=(s["y"] - s["X"][:, 0]).round(2).tolist(),
+            )
+        ),
+    )

@@ -114,7 +114,12 @@ def few_passes(passage, seed=0):
     Z, Znew = whitened(X[a], X[test])
     K, M = rbf(Znew, Z, LENGTH), penalty(s[a], CONFIG["angle_length"])
     return dict(
-        link=float(cka(table(standard(y[a]), CONFIG["cka_length"]), table(s[a], CONFIG["cka_length"]))),
+        link=float(
+            cka(
+                table(standard(y[a]), CONFIG["cka_length"]),
+                table(s[a], CONFIG["cka_length"]),
+            )
+        ),
         error=[
             rms(y[a].mean() + K @ w - y[test]) for w in forgetful(Z, y[a], M, PRICES)
         ],

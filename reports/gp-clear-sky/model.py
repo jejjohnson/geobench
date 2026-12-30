@@ -31,7 +31,9 @@ HERE = Path(__file__).parent
 
 def borrowed(name, folder="gp-smoke-day"):
     """A script of another report, as a module."""
-    spec = importlib.util.spec_from_file_location(f"smoke_{name}", HERE.parent / folder / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(
+        f"smoke_{name}", HERE.parent / folder / f"{name}.py"
+    )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -53,8 +55,12 @@ class Sky(NamedTuple):
     km: np.ndarray  # (C, 2) of all pixels on land, km east and km north
     lat: np.ndarray
     lon: np.ndarray
-    clear: np.ndarray  # (91, 3, C): at 16:00, 16:10 and 16:20 UTC, nan if GOES was silent
-    whole: np.ndarray  # (91, C): 1 if the square of 10 km around the pixel was clear at 16:10
+    clear: (
+        np.ndarray
+    )  # (91, 3, C): at 16:00, 16:10 and 16:20 UTC, nan if GOES was silent
+    whole: (
+        np.ndarray
+    )  # (91, C): 1 if the square of 10 km around the pixel was clear at 16:10
     passes: np.ndarray  # (P, 2): day and which of the three times
     looks: np.ndarray  # (P, C): whether Sentinel-2 saw the pixel
     grid: np.ndarray  # (C, 2): row and column in the image
@@ -68,7 +74,13 @@ class Looks(NamedTuple):
 
 
 def flat(lat, lon):
-    return np.stack([(np.asarray(lon, float) - CENTRE[1]) * 111.2 * np.cos(np.radians(10)), (np.asarray(lat, float) - CENTRE[0]) * 111.2], -1)
+    return np.stack(
+        [
+            (np.asarray(lon, float) - CENTRE[1]) * 111.2 * np.cos(np.radians(10)),
+            (np.asarray(lat, float) - CENTRE[0]) * 111.2,
+        ],
+        -1,
+    )
 
 
 def sky():
@@ -78,26 +90,51 @@ def sky():
         silent = ~z["known"]
         clear, whole = bits("clear").astype(float), bits("whole").astype(float)
         clear[silent], whole[silent[:, 1]] = np.nan, np.nan
-        return Sky(flat(z["lat"], z["lon"]), z["lat"], z["lon"], clear, whole, z["passes"], bits("looks").astype(bool), np.column_stack([z["row"], z["column"]]))
+        return Sky(
+            flat(z["lat"], z["lon"]),
+            z["lat"],
+            z["lon"],
+            clear,
+            whole,
+            z["passes"],
+            bits("looks").astype(bool),
+            np.column_stack([z["row"], z["column"]]),
+        )
 
 
 def places(s, step=STEP):
     """The pixels nearest to a regular grid, on land."""
-    km = flat(*(c.ravel() for c in np.meshgrid(np.arange(8 + step / 2, 11.4, step), np.arange(-86 + step / 2, -82, step), indexing="ij")))
+    km = flat(
+        *(
+            c.ravel()
+            for c in np.meshgrid(
+                np.arange(8 + step / 2, 11.4, step),
+                np.arange(-86 + step / 2, -82, step),
+                indexing="ij",
+            )
+        )
+    )
     far = ((km[:, None] - s.km[None]) ** 2).sum(2)
     return far.argmin(1)[np.sqrt(far.min(1)) < 2.0]
 
 
 def looks(s, at, days=MONTH):
     """What Sentinel-2 saw at the pixels `at`. A pass without a cloud mask is left out."""
-    rows = [(at[k], d, 2 * s.clear[d, t, at[k]] - 1, k) for (d, t), seen in zip(s.passes, s.looks, strict=True) if d in days and np.isfinite(s.clear[d, t, 0]) for k in np.flatnonzero(seen[at])]
+    rows = [
+        (at[k], d, 2 * s.clear[d, t, at[k]] - 1, k)
+        for (d, t), seen in zip(s.passes, s.looks, strict=True)
+        if d in days and np.isfinite(s.clear[d, t, 0])
+        for k in np.flatnonzero(seen[at])
+    ]
     pixel, day, y, place = (np.array(c) for c in zip(*rows, strict=True))
     return Looks(s.km[pixel], day.astype(float), y, place)
 
 
 # ---- the prior: p = (mean, log size and log km of the map, log size and log km of the weather)
 def matern(size, km, a, b):
-    r = jnp.sqrt(3 * jnp.maximum(((a[:, None] - b[None]) ** 2).sum(2), 1e-14)) / jnp.exp(km)
+    r = jnp.sqrt(
+        3 * jnp.maximum(((a[:, None] - b[None]) ** 2).sum(2), 1e-14)
+    ) / jnp.exp(km)
     return jnp.exp(2 * size) * (1 + r) * jnp.exp(-r)
 
 
@@ -108,7 +145,11 @@ def lasting(p, a, b):
 
 def prior(p, x, day):
     """The map plus the weather, which knows nothing of the other days."""
-    return lasting(p, x, x) + (day[:, None] == day[None]) * matern(p[3], p[4], x, x) + JITTER * jnp.eye(len(x))
+    return (
+        lasting(p, x, x)
+        + (day[:, None] == day[None]) * matern(p[3], p[4], x, x)
+        + JITTER * jnp.eye(len(x))
+    )
 
 
 # ---- one yes or no: log Φ(y f) and its slope and bend, at one point, and their averages over N(m, v)
@@ -139,10 +180,17 @@ def climb_sites(L, mean, y, rate=0.7, most=500, tol=1e-9, start=None):
         m, S, _ = regression(L, mean, nat, lam)
         _, g, h = average(y, m, jnp.diag(S))
         new, bend = g - h * m, -h
-        return nat + rate * (new - nat), lam + rate * (bend - lam), jnp.maximum(abs(new - nat).max(), abs(bend - lam).max()), k + 1
+        return (
+            nat + rate * (new - nat),
+            lam + rate * (bend - lam),
+            jnp.maximum(abs(new - nat).max(), abs(bend - lam).max()),
+            k + 1,
+        )
 
     nat, lam = (jnp.zeros(n), jnp.zeros(n)) if start is None else start
-    nat, lam, move, k = jax.lax.while_loop(lambda s: (s[2] > tol) & (s[3] < most), go, (nat, lam, jnp.inf, 0))
+    nat, lam, move, k = jax.lax.while_loop(
+        lambda s: (s[2] > tol) & (s[3] < most), go, (nat, lam, jnp.inf, 0)
+    )
     m, S, whole = regression(L, mean, nat, lam)
     return nat, lam, m, S, bound(m, jnp.diag(S), nat, lam, whole, y), k, move
 
@@ -150,7 +198,9 @@ def climb_sites(L, mean, y, rate=0.7, most=500, tol=1e-9, start=None):
 # ---- the other two, from 11.4: a yes is an interval from 0 up, and the noise is 1
 def as_report(p, y):
     zero = jnp.zeros(len(y))
-    return jnp.array([p[0], 0.0, 0.0, 0.0]), smoke.Data(zero, jnp.where(y > 0, 0.0, -jnp.inf), jnp.where(y > 0, jnp.inf, 0.0))
+    return jnp.array([p[0], 0.0, 0.0, 0.0]), smoke.Data(
+        zero, jnp.where(y > 0, 0.0, -jnp.inf), jnp.where(y > 0, jnp.inf, 0.0)
+    )
 
 
 def solve(way, L, p, y, start=None):
@@ -159,7 +209,9 @@ def solve(way, L, p, y, start=None):
     if way == "vi":
         nat, lam, m, S, value, _, move = climb_sites(L, p[0], y, start=start)
     elif way == "ep":
-        nat, lam, m, S, value, _, move = smoke.moments(L, q, data, CONFIG["damping"], tol=1e-9, start=start, careful=False)
+        nat, lam, m, S, value, _, move = smoke.moments(
+            L, q, data, CONFIG["damping"], tol=1e-9, start=start, careful=False
+        )
     else:
         m, S, value, _, lam = smoke.top(L, q, data)
         nat, move = look(y, m)[1] + lam * m, 0.0
@@ -175,7 +227,10 @@ def minus(way, K, p, y, m, nat, lam):
         _, g, h = look(y, m)
         m = regression(L, p[0], g - h * m, -h)[0]
         value, g, h = look(y, m)
-        return -(regression(L, p[0], g - h * m, -h)[2] + (value - (g - h * m) * m - 0.5 * h * m**2).sum())
+        return -(
+            regression(L, p[0], g - h * m, -h)[2]
+            + (value - (g - h * m) * m - 0.5 * h * m**2).sum()
+        )
     m, S, whole = regression(L, p[0], nat, lam)
     if way == "vi":
         return -bound(m, jnp.diag(S), nat, lam, whole, y)
@@ -183,16 +238,27 @@ def minus(way, K, p, y, m, nat, lam):
     return -smoke.ep_evidence(m, jnp.diag(S), nat, lam, whole, q, data)
 
 
-BOX = [ends if i in (0, 1, 3) else tuple(np.log(ends)) for i, ends in enumerate(CONFIG["box"])]
-START = np.array([v if i in (0, 1, 3) else np.log(v) for i, v in enumerate(CONFIG["start"])])
+BOX = [
+    ends if i in (0, 1, 3) else tuple(np.log(ends))
+    for i, ends in enumerate(CONFIG["box"])
+]
+START = np.array(
+    [v if i in (0, 1, 3) else np.log(v) for i, v in enumerate(CONFIG["start"])]
+)
 
 
 def best(way, y, prior_of, start=START, free=(0, 1, 2, 3, 4), steps=80):
     """The settings with the highest number for log p(y), and that number. `prior_of(p)` is the covariance at the looks."""
     y, free, p, n = jnp.asarray(y), list(free), np.array(start, float), len(y)
     held = [None]
-    fit = jax.jit(lambda p, start: solve(way, jnp.linalg.cholesky(prior_of(p)), p, y, start))
-    slope = jax.jit(jax.value_and_grad(lambda p, m, nat, lam: minus(way, prior_of(p), p, y, m, nat, lam)))
+    fit = jax.jit(
+        lambda p, start: solve(way, jnp.linalg.cholesky(prior_of(p)), p, y, start)
+    )
+    slope = jax.jit(
+        jax.value_and_grad(
+            lambda p, m, nat, lam: minus(way, prior_of(p), p, y, m, nat, lam)
+        )
+    )
 
     def score(q):
         p[free] = q
@@ -206,17 +272,39 @@ def best(way, y, prior_of, start=START, free=(0, 1, 2, 3, 4), steps=80):
         held[0] = nat, lam
         return float(value) / n, np.asarray(up)[free] / n
 
-    found = so.minimize(score, p[free], jac=True, method="L-BFGS-B", bounds=[BOX[i] for i in free], options=dict(maxiter=steps, ftol=1e-11))
+    found = so.minimize(
+        score,
+        p[free],
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[BOX[i] for i in free],
+        options=dict(maxiter=steps, ftol=1e-11),
+    )
     p[free] = found.x
     return jnp.asarray(p), -float(found.fun) * n
 
 
 def named(p):
-    return dict(zip(("mean", "size", "km", "weather", "weather_km"), [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(3).tolist()], strict=False))
+    return dict(
+        zip(
+            ("mean", "size", "km", "weather", "weather_km"),
+            [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(3).tolist()],
+            strict=False,
+        )
+    )
 
 
 # ---- the exact answer
-def exact(key, L, p, y, power=1.0, keep=CONFIG["keep"], thin=CONFIG["thin"], warm=CONFIG["warm"]):
+def exact(
+    key,
+    L,
+    p,
+    y,
+    power=1.0,
+    keep=CONFIG["keep"],
+    thin=CONFIG["thin"],
+    warm=CONFIG["warm"],
+):
     """Draws of p(f | y) with the sampler of 11.4, which starts from EP's Gaussian."""
     q, data = as_report(p, y)
     m, S, _, nat, lam, _ = solve("ep", L, p, y)
@@ -227,11 +315,18 @@ def true_evidence(key, L, p, y, rungs=CONFIG["rungs"], keep=CONFIG["rung_keep"])
     """log p(y) without an approximation, and its error: from EP's Gaussian to the posterior in small steps, as in 11.4."""
     _, _, _, nat, lam, _ = solve("ep", L, p, y)
     base, t = float(regression(L, p[0], nat, lam)[2]), np.linspace(0, 1, rungs)
-    said = [np.asarray(exact(jax.random.fold_in(key, k), L, p, y, power, keep, 10, 1000)[1]) for k, power in enumerate(t)]
+    said = [
+        np.asarray(exact(jax.random.fold_in(key, k), L, p, y, power, keep, 10, 1000)[1])
+        for k, power in enumerate(t)
+    ]
     total, noise = base, 0.0
     for a, b, u, w in zip(t[:-1], t[1:], said[:-1], said[1:], strict=True):
         half = (b - a) / 2
         up, down = np.exp(half * (u - u.max())), np.exp(-half * (w - w.min()))
-        total += np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
-        noise += up.var() / up.mean() ** 2 / effective_draws(up) + down.var() / down.mean() ** 2 / effective_draws(down)
+        total += (
+            np.log(up.mean()) + half * u.max() - np.log(down.mean()) + half * w.min()
+        )
+        noise += up.var() / up.mean() ** 2 / effective_draws(
+            up
+        ) + down.var() / down.mean() ** 2 / effective_draws(down)
     return total, float(np.sqrt(noise))

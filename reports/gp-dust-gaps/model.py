@@ -28,8 +28,16 @@ CONFIG = read_settings(__file__)
 jax.config.update("jax_enable_x64", True)
 HERE = Path(__file__).resolve().parent
 BATCH = CONFIG["batch"]
-WEST, SOUTH, WIDE, HIGH = CONFIG["west"], CONFIG["south"], CONFIG["wide"], CONFIG["high"]
-EAST_KM, NORTH_KM = 111.32 * np.cos(np.deg2rad(CONFIG["middle_latitude"])), CONFIG["north_km"]
+WEST, SOUTH, WIDE, HIGH = (
+    CONFIG["west"],
+    CONFIG["south"],
+    CONFIG["wide"],
+    CONFIG["high"],
+)
+EAST_KM, NORTH_KM = (
+    111.32 * np.cos(np.deg2rad(CONFIG["middle_latitude"])),
+    CONFIG["north_km"],
+)
 FIRST_GUESS = CONFIG["first_guess"]
 # (inducing places, neighbours): "neighbours" and "inducing" get as much work per reading as "both"
 WAYS = CONFIG["ways"]
@@ -46,16 +54,26 @@ class Day(NamedTuple):
 
 
 def km(lon, lat):
-    return np.stack([EAST_KM * (np.asarray(lon) + 38), NORTH_KM * (np.asarray(lat) - 18.5)], axis=-1)
+    return np.stack(
+        [EAST_KM * (np.asarray(lon) + 38), NORTH_KM * (np.asarray(lat) - 18.5)], axis=-1
+    )
 
 
 def read(day, every=1, keep=None):
     """One day; `every=3` is the small patch of the page, and `keep(lon, lat)` leaves readings out."""
     with np.load(HERE / "data/dust.npz") as file:
-        depth, lon, lat = file["depth"][list(file["days"]).index(day)].astype(float), file["lon"], file["lat"]
+        depth, lon, lat = (
+            file["depth"][list(file["days"]).index(day)].astype(float),
+            file["lon"],
+            file["lat"],
+        )
     mean = np.log(0.3 + depth[np.isfinite(depth)]).mean() if keep is None else None
     first = 1 if every > 1 else 0
-    depth, lon, lat = depth[first::every, first::every], lon[first::every], lat[first::every]
+    depth, lon, lat = (
+        depth[first::every, first::every],
+        lon[first::every],
+        lat[first::every],
+    )
     row, column = np.nonzero(np.isfinite(depth))
     lon, lat, y = lon[column], lat[row], np.log(0.3 + depth[row, column])
     if keep is not None:
@@ -72,8 +90,14 @@ def inducing(count):
     if count == 0:
         return np.zeros((0, 2))
     shapes = [(a, count // a) for a in range(1, count + 1) if count % a == 0]
-    across, up = min(shapes, key=lambda s: abs(np.log(WIDE * EAST_KM / s[0] / (HIGH * NORTH_KM / s[1]))))
-    lon, lat = WEST + WIDE * (np.arange(across) + 0.5) / across, SOUTH + HIGH * (np.arange(up) + 0.5) / up
+    across, up = min(
+        shapes,
+        key=lambda s: abs(np.log(WIDE * EAST_KM / s[0] / (HIGH * NORTH_KM / s[1]))),
+    )
+    lon, lat = (
+        WEST + WIDE * (np.arange(across) + 0.5) / across,
+        SOUTH + HIGH * (np.arange(up) + 0.5) / up,
+    )
     return km(*np.meshgrid(lon, lat)).reshape(-1, 2)
 
 
@@ -87,7 +111,9 @@ def kernel(s, a, b):
     """(A, 2), (B, 2) → (A, B): a Matérn-3/2 plume and Matérn-1/2 streaks."""
     gap = a[:, None] - b[None]
     r = jnp.sqrt(3.0) * length(jnp.sum(gap**2, -1)) / s["plume_reach"]
-    q = length((gap[..., 0] / s["streak_east"]) ** 2 + (gap[..., 1] / s["streak_north"]) ** 2)
+    q = length(
+        (gap[..., 0] / s["streak_east"]) ** 2 + (gap[..., 1] / s["streak_north"]) ** 2
+    )
     return s["plume"] ** 2 * (1 + r) * jnp.exp(-r) + s["streak"] ** 2 * jnp.exp(-q)
 
 
@@ -112,7 +138,9 @@ def _choose(s, x, U, there, U_there, m, earlier):
         i, place, u = row
         r = kernel(s, place[None], x)[0] - U @ u
         likeness = jnp.abs(r) / jnp.sqrt(own)
-        likeness = jnp.where(jnp.arange(len(x)) < i, likeness, -1.0) if earlier else likeness
+        likeness = (
+            jnp.where(jnp.arange(len(x)) < i, likeness, -1.0) if earlier else likeness
+        )
         best, near = jax.lax.top_k(likeness, m)
         return jnp.where(best >= 0, near, -1)
 
@@ -126,7 +154,9 @@ def choose(s, Z, x, m, there=None):
     if m == 0:
         return jnp.zeros((len(there), 0), int)
     # single precision is enough to pick, and twice as fast
-    s, Z, x, there = jax.tree.map(lambda a: jnp.asarray(a, jnp.float32), (s, Z, x, there))
+    s, Z, x, there = jax.tree.map(
+        lambda a: jnp.asarray(a, jnp.float32), (s, Z, x, there)
+    )
     return _choose(s, x, patterns(s, Z, x), there, patterns(s, Z, there), m, not new)
 
 
@@ -182,17 +212,36 @@ def _map(s, Z, x, y, U, L_C, strengths, near, there):
 def predict(s, Z, m, x, y, there):
     """Mean and variance of the field at new places."""
     _, (U, L_C, strengths) = solve(s, Z, x, y, choose(s, Z, x, m))
-    return tuple(np.asarray(part) for part in _map(s, Z, x, y, U, L_C, strengths, choose(s, Z, x, m, there), there))
+    return tuple(
+        np.asarray(part)
+        for part in _map(
+            s, Z, x, y, U, L_C, strengths, choose(s, Z, x, m, there), there
+        )
+    )
 
 
 def fit(x, y, M, m, start=None, rounds=(8, 12, 40)):
     """The settings with the best score. The neighbours stay fixed in a round, and are chosen again between two."""
     Z, names = inducing(M), list(FIRST_GUESS)
-    slopes = jax.jit(jax.value_and_grad(lambda p, near: -solve(dict(zip(names, jnp.exp(p), strict=True)), Z, x, y, near)[0]))
+    slopes = jax.jit(
+        jax.value_and_grad(
+            lambda p, near: (
+                -solve(dict(zip(names, jnp.exp(p), strict=True)), Z, x, y, near)[0]
+            )
+        )
+    )
     p, steps = np.log([(start or FIRST_GUESS)[name] for name in names]), 0
     for most in rounds:
         near = choose(dict(zip(names, np.exp(p), strict=True)), Z, x, m)
-        found = minimize(lambda p, near=near: tuple(np.asarray(part, float) for part in slopes(p, near)), p, jac=True, method="L-BFGS-B", options=dict(maxiter=most))
+        found = minimize(
+            lambda p, near=near: tuple(
+                np.asarray(part, float) for part in slopes(p, near)
+            ),
+            p,
+            jac=True,
+            method="L-BFGS-B",
+            options=dict(maxiter=most),
+        )
         p, steps = found.x, steps + found.nfev
     s = dict(zip(names, np.exp(p).tolist(), strict=True))
     return s, float(solve(s, Z, x, y, choose(s, Z, x, m))[0]), steps

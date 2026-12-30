@@ -29,8 +29,13 @@ def groups(way, places, days):
     """The readings of each full table."""
     rng = np.random.default_rng(SEED)
     if way == "days":
-        return [np.sort(rng.permutation(np.flatnonzero(day_of(days) == d))[:SOME_OF_A_DAY]) for d in range(2, 25, 5)]
-    who = np.arange(len(days)) if way == "thin" else np.flatnonzero(places[:, 2] > NORTH)
+        return [
+            np.sort(rng.permutation(np.flatnonzero(day_of(days) == d))[:SOME_OF_A_DAY])
+            for d in range(2, 25, 5)
+        ]
+    who = (
+        np.arange(len(days)) if way == "thin" else np.flatnonzero(places[:, 2] > NORTH)
+    )
     return [np.sort(rng.permutation(who)[:SOME])]
 
 
@@ -60,16 +65,43 @@ if __name__ == "__main__":
 
     def cost(logs):
         started = time.perf_counter()
-        value, slopes = score(logs) if way not in ("thin", "north", "days") else (score(logs), None)
+        value, slopes = (
+            score(logs) if way not in ("thin", "north", "days") else (score(logs), None)
+        )
         if slopes is None:
-            slopes = np.array([score(logs + 1e-3 * e) - value for e in np.eye(len(free))]) / 1e-3
+            slopes = (
+                np.array([score(logs + 1e-3 * e) - value for e in np.eye(len(free))])
+                / 1e-3
+            )
         seconds.append(time.perf_counter() - started)
-        print(np.exp(logs).round(3), round(value, 1), round(seconds[-1], 1), "s", flush=True)
+        print(
+            np.exp(logs).round(3),
+            round(value, 1),
+            round(seconds[-1], 1),
+            "s",
+            flush=True,
+        )
         return -value / used, -slopes / used
 
-    best = minimize(cost, np.log([GUESS[k] for k in free]), jac=True, method="L-BFGS-B", options={"ftol": 1e-6})
+    best = minimize(
+        cost,
+        np.log([GUESS[k] for k in free]),
+        jac=True,
+        method="L-BFGS-B",
+        options={"ftol": 1e-6},
+    )
     theta = GUESS | dict(zip(free, np.exp(best.x).tolist(), strict=True))
     if way == "days":
         theta["memory"] = None
-    save(way, dict(settings=theta, score=-best.fun * used, readings=used, before=before, seconds=float(np.median(seconds)), tries=len(seconds)))
+    save(
+        way,
+        dict(
+            settings=theta,
+            score=-best.fun * used,
+            readings=used,
+            before=before,
+            seconds=float(np.median(seconds)),
+            tries=len(seconds),
+        ),
+    )
     print(best.message)

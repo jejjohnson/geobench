@@ -26,22 +26,44 @@ def job(cell, storms):
     where = surge.coast_cells(surge.depths(cell), cell)
     start = time.perf_counter()
     levels = [surge.simulate(tuple(storm), cell)[0][where].tolist() for storm in storms]
-    return dict(cell=cell, runs=len(levels), seconds=time.perf_counter() - start, levels=levels)
+    return dict(
+        cell=cell, runs=len(levels), seconds=time.perf_counter() - start, levels=levels
+    )
 
 
 if __name__ == "__main__":
     fine, coarse = (SURGE["cells"][k] for k in ("fine", "coarse"))
     storms = {k: design(CONFIG["runs"][k], CONFIG["seeds"][k]) for k in CONFIG["runs"]}
-    sets = {"fine": (fine, storms["fine"]), "test": (fine, storms["test"]), "coarse": (coarse, np.concatenate([storms["coarse"], storms["fine"], storms["test"]]))}
+    sets = {
+        "fine": (fine, storms["fine"]),
+        "test": (fine, storms["test"]),
+        "coarse": (
+            coarse,
+            np.concatenate([storms["coarse"], storms["fine"], storms["test"]]),
+        ),
+    }
     tasks, names = [], []
     for name, (cell, rows) in sets.items():
-        for part in np.array_split(rows, max(1, len(rows) // (8 if cell == fine else 200))):
+        for part in np.array_split(
+            rows, max(1, len(rows) // (8 if cell == fine else 200))
+        ):
             tasks.append((cell, part.tolist()))
             names.append(name)
     done = run_jobs(job, tasks)
-    levels = {k: np.concatenate([d["levels"] for d, n in zip(done, names, strict=True) if n == k]) for k in sets}
-    seconds = {c: sum(d["seconds"] for d in done if d["cell"] == c) / sum(d["runs"] for d in done if d["cell"] == c) for c in (fine, coarse)}
-    x, y = surge.along((np.arange(SURGE["points"]) + 0.5) * surge.coast_length() / SURGE["points"])
+    levels = {
+        k: np.concatenate(
+            [d["levels"] for d, n in zip(done, names, strict=True) if n == k]
+        )
+        for k in sets
+    }
+    seconds = {
+        c: sum(d["seconds"] for d in done if d["cell"] == c)
+        / sum(d["runs"] for d in done if d["cell"] == c)
+        for c in (fine, coarse)
+    }
+    x, y = surge.along(
+        (np.arange(SURGE["points"]) + 0.5) * surge.coast_length() / SURGE["points"]
+    )
     pool = len(storms["coarse"])
     split = pool + len(storms["fine"])
     np.savez_compressed(

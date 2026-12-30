@@ -11,7 +11,18 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from model import FIRST_GUESS, HERE, SEED, TINY, YEAR, Settings, around, hidden_cruises, ships, trend
+from model import (
+    FIRST_GUESS,
+    HERE,
+    SEED,
+    TINY,
+    YEAR,
+    Settings,
+    around,
+    hidden_cruises,
+    ships,
+    trend,
+)
 from scipy.linalg import cho_solve, cholesky
 from scipy.linalg.lapack import dpotri
 from scipy.optimize import minimize
@@ -50,7 +61,9 @@ def score(where, y, logs):
     inverse = np.tril(dpotri(root, lower=True)[0])
     inverse += np.tril(inverse, -1).T
     G = 0.5 * (np.outer(v, v) - inverse)
-    return value, np.array([*(np.vdot(G, part) for part in parts), 2 * s.noise**2 * np.trace(G)])
+    return value, np.array(
+        [*(np.vdot(G, part) for part in parts), 2 * s.noise**2 * np.trace(G)]
+    )
 
 
 def lists(sea):
@@ -58,7 +71,9 @@ def lists(sea):
     seen = sea.pick(~hidden_cruises(sea))
     line = trend(seen)
     ids = np.random.default_rng(SEED).permutation(np.unique(seen.cruise))
-    rows = [np.isin(seen.cruise, ids[k::PART]) for k in range(DRAWS)] + [seen.year == year for year in YEARS]
+    rows = [np.isin(seen.cruise, ids[k::PART]) for k in range(DRAWS)] + [
+        seen.year == year for year in YEARS
+    ]
     return [(seen.pick(r).where, around(seen.pick(r), line)) for r in rows]
 
 
@@ -71,8 +86,21 @@ def fit(data, pool, start=FIRST_GUESS):
         print(len(tried), round(tried[-1], 1), np.exp(logs).round(2), flush=True)
         return tried[-1] / 1000, -np.sum(slopes, 0) / 1000
 
-    found = minimize(loss, np.log(start), jac=True, method="L-BFGS-B", bounds=LIMITS, options=dict(gtol=2e-3, ftol=1e-7))
-    return dict(settings=Settings(*np.exp(found.x).round(4))._asdict(), score=round(-1000 * found.fun, 2), start=round(-tried[0], 2), evaluations=len(tried), message=str(found.message))
+    found = minimize(
+        loss,
+        np.log(start),
+        jac=True,
+        method="L-BFGS-B",
+        bounds=LIMITS,
+        options=dict(gtol=2e-3, ftol=1e-7),
+    )
+    return dict(
+        settings=Settings(*np.exp(found.x).round(4))._asdict(),
+        score=round(-1000 * found.fun, 2),
+        start=round(-tried[0], 2),
+        evaluations=len(tried),
+        message=str(found.message),
+    )
 
 
 if __name__ == "__main__":
@@ -81,5 +109,9 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(3) as pool:
         out = dict(both=fit(data, pool))
         best = Settings(**out["both"]["settings"])
-        out |= dict(cruises=fit(data[:DRAWS], pool, best), years=fit(data[DRAWS:], pool, best))
-    (HERE / "fits/settings.json").write_text(json.dumps(dict(lists=[len(y) for _, y in data], **out), indent=1) + "\n")
+        out |= dict(
+            cruises=fit(data[:DRAWS], pool, best), years=fit(data[DRAWS:], pool, best)
+        )
+    (HERE / "fits/settings.json").write_text(
+        json.dumps(dict(lists=[len(y) for _, y in data], **out), indent=1) + "\n"
+    )

@@ -12,7 +12,13 @@ from pathlib import Path
 
 import numpy as np
 
-from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
+from geobench.tutorials.figures import (
+    figure_module,
+    pack,
+    rounded,
+    with_data,
+    write_figures,
+)
 
 
 HERE = Path(__file__).parent
@@ -33,16 +39,39 @@ FIGURES = {
 
 
 def figure_data():
-    one, rows = (json.loads((HERE / f"fits/{n}.json").read_text()) for n in ("one", "sweep"))
+    one, rows = (
+        json.loads((HERE / f"fits/{n}.json").read_text()) for n in ("one", "sweep")
+    )
     z = np.load(HERE / "fits/one.npz")
     every = max(r["every"] for r in rows if r["way"] == "one")
-    mean = lambda w, n, k: rounded(np.mean([r[k] for r in rows if r["way"] == w and r["many"] == n and r["every"] == every], 0), 4)
-    short = lambda q: {k: rounded(v, 2) for k, v in q.items() if k in ("mean", "error", "spread", "noise", "low", "high", "x", "y")}
+    mean = lambda w, n, k: rounded(
+        np.mean(
+            [
+                r[k]
+                for r in rows
+                if r["way"] == w and r["many"] == n and r["every"] == every
+            ],
+            0,
+        ),
+        4,
+    )
+    short = lambda q: {
+        k: rounded(v, 2)
+        for k, v in q.items()
+        if k in ("mean", "error", "spread", "noise", "low", "high", "x", "y")
+    }
     strange = []
     for q in one["strange"]:
         day = dt.date.fromisoformat(q["date"])
         name = f"{day.day} {day:%B %Y}"
-        strange.append(q | dict(day=day.timetuple().tm_yday, short=name, long=f"{name}, {q['celsius']:.1f} °C".replace("-", "−")))
+        strange.append(
+            q
+            | dict(
+                day=day.timetuple().tm_yday,
+                short=name,
+                long=f"{name}, {q['celsius']:.1f} °C".replace("-", "−"),
+            )
+        )
     return dict(
         grid=z["grid"].tolist(), f=rounded(z["f"], 2), s=rounded(z["s"], 2), x=z["x"].tolist(), y=rounded(z["y"], 1),
         all=dict(day=pack(z["all_day"], "i2"), celsius=pack(z["all_celsius"], "i2", scale=10)),
@@ -52,5 +81,18 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_uneven.md", [HERE / "noise.js"], BORROWED)
-    print(write_figures(HERE / "html", "uneven", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))
+    module = figure_module(
+        REPORTS / "gp-four-forms/start.js",
+        "gp_uneven.md",
+        [HERE / "noise.js"],
+        BORROWED,
+    )
+    print(
+        write_figures(
+            HERE / "html",
+            "uneven",
+            with_data(module, figure_data()),
+            FIGURES,
+            REPORTS / "gp-four-forms/start.css",
+        )
+    )

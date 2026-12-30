@@ -24,8 +24,22 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
-BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet",)}
+INTRO, KUROSHIO, COASTS, OZONE, TIDE = (
+    HERE.parent / name
+    for name in (
+        "gp-four-forms",
+        "gp-many-functions",
+        "gp-two-coasts",
+        "gp-ozone-hole",
+        "gp-red-tide",
+    )
+)
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+    OZONE / "ozone.js": ("halves",),
+    TIDE / "zoo.js": ("quiet",),
+}
 WAYS = "one_gaussian", "grid_gaussian", "grid_vb", "grid_sla"
 YEARS = CONFIG["years"]
 FIGURES = {
@@ -59,24 +73,52 @@ def chance(f):
 
 
 def figure_data():
-    said, exact, maps, cells, path, z = load("days"), load("exact"), load("maps"), np.load(HERE / "fits/maps.npz"), np.load(HERE / "fits/days.npz"), np.load(HERE / "data/lightning.npz")
+    said, exact, maps, cells, path, z = (
+        load("days"),
+        load("exact"),
+        load("maps"),
+        np.load(HERE / "fits/maps.npz"),
+        np.load(HERE / "fits/days.npz"),
+        np.load(HERE / "data/lightning.npz"),
+    )
     shape = len(z["seen"]), len(z["lat"]), len(z["lon"])
-    struck, seen = np.unpackbits(z["struck"], count=int(np.prod(shape))).reshape(shape), z["seen"].astype(bool)
+    struck, seen = (
+        np.unpackbits(z["struck"], count=int(np.prod(shape))).reshape(shape),
+        z["seen"].astype(bool),
+    )
     months = []
     for m in range(1, 13):
         days = slice(day(2021, m), day(2021 + m // 12, m % 12 + 1))
-        months.append(dict(k=pack(struck[days][seen[days]].sum(0).ravel(), np.int8), n=int(seen[days].sum())))
+        months.append(
+            dict(
+                k=pack(struck[days][seen[days]].sum(0).ravel(), np.int8),
+                n=int(seen[days].sum()),
+            )
+        )
     years = {}
     for y in YEARS:
         days = slice(day(y), day(y + 1))
-        years[y] = dict(mean=pack(1000 * path["mean"][days], np.int16), sd=pack(1000 * path["sd"][days], np.int16), thunder=pack(z["thunder"][days], np.int8), season=path["season"][days].round(2).tolist())
-    points = lambda k: [[round(float(a)), round(float(b), 3), round(float(w), 4)] for (a, b), w in zip(cells[f"{k}_theta"], cells[f"{k}_weight"], strict=True)]
+        years[y] = dict(
+            mean=pack(1000 * path["mean"][days], np.int16),
+            sd=pack(1000 * path["sd"][days], np.int16),
+            thunder=pack(z["thunder"][days], np.int8),
+            season=path["season"][days].round(2).tolist(),
+        )
+    points = lambda k: [
+        [round(float(a)), round(float(b), 3), round(float(w), 4)]
+        for (a, b), w in zip(cells[f"{k}_theta"], cells[f"{k}_weight"], strict=True)
+    ]
     draws = cells["january_small_draws"][::2]
     shown = {}
     for m in ("august", "january"):
-        q = {s: chance(cells[f"{m}_grid_sla_{s}"]) for s in ("low", "high")} | dict(chance=100 * cells[f"{m}_grid_sla_chance"], raw=100 * cells[f"{m}_count"] / maps[m]["days"])
+        q = {s: chance(cells[f"{m}_grid_sla_{s}"]) for s in ("low", "high")} | dict(
+            chance=100 * cells[f"{m}_grid_sla_chance"],
+            raw=100 * cells[f"{m}_count"] / maps[m]["days"],
+        )
         shown[m] = {k: pack(100 * v, np.int16) for k, v in q.items()}
-    part = lambda w, names: {s: pack(1000 * cells[f"january_small_{w}_{s}"], np.int16) for s in names}
+    part = lambda w, names: {
+        s: pack(1000 * cells[f"january_small_{w}_{s}"], np.int16) for s in names
+    }
     return dict(
         lines=json.loads((HERE / "data/land.json").read_text()), pads=[int(v) for v in z["pads"]], yes=bits(struck[:, z["pads"][0], z["pads"][1]]), seen=bits(seen), months=months,
         swing={k: [round(v, 3) for v in q] for k, q in said["forms"]["swing"].items()}, top=said["forms"]["swing_top"],
@@ -88,5 +130,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_fast_sites.md", [HERE / "fast.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "fast_sites", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_fast_sites.md", [HERE / "fast.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "fast_sites", module, FIGURES, INTRO / "start.css")
+    )

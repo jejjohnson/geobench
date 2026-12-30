@@ -43,7 +43,9 @@ FIGURES = {
     "hidden": "Weeks that nobody saw",
 }
 SPOTS = CONFIG["spots"]  # km inland, the places that a figure can show alone
-STRIP = CONFIG["strip"]  # km inland, years, and the most readings: the GP that runs in the browser
+STRIP = CONFIG[
+    "strip"
+]  # km inland, years, and the most readings: the GP that runs in the browser
 BIN = CONFIG["bin"]  # days
 CROP = CONFIG["crop"]  # m, the piece of the map
 
@@ -144,5 +146,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_whitened.md", [HERE / "glacier.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "whitened", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_whitened.md", [HERE / "glacier.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "whitened", module, FIGURES, INTRO / "start.css")
+    )

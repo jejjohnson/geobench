@@ -15,7 +15,20 @@ if __name__ == "__main__":
     apart = distances(km)
     settings, about = fit(table, apart, GUESS, say=True)
     grid = Sheet(table, apart, settings).prepare()
-    save("settings.json", {"readings": len(grid.y), "holes": int((~grid.seen).sum()), "settings": settings, **about})
+    save(
+        "settings.json",
+        {
+            "readings": len(grid.y),
+            "holes": int((~grid.seen).sum()),
+            "settings": settings,
+            **about,
+        },
+    )
     guess = grid.everywhere(grid.weights())[:, :, 0]
     bar = grid.draws(64).std(axis=2, ddof=1)
-    np.savez_compressed(HERE / "fits" / "map.npz", guess=guess.astype(np.float32), bar=bar.astype(np.float32), level=level.astype(np.float32))
+    np.savez_compressed(
+        HERE / "fits" / "map.npz",
+        guess=guess.astype(np.float32),
+        bar=bar.astype(np.float32),
+        level=level.astype(np.float32),
+    )

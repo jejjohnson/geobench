@@ -18,7 +18,9 @@ WANTED = 'time,WTMP,WSPD&station="42001"&time>=2023-01-01&time<2024-01-01'
 
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
-    with urllib.request.urlopen(f"{SERVER}?{urllib.parse.quote(WANTED, safe='=&,')}", timeout=120) as answer:
+    with urllib.request.urlopen(
+        f"{SERVER}?{urllib.parse.quote(WANTED, safe='=&,')}", timeout=120
+    ) as answer:
         table = answer.read()
     (HERE / "data/buoy.csv").write_bytes(table)
     print(table.count(b"\n") - 1, "rows")

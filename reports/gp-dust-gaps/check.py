@@ -1,6 +1,6 @@
 """`model.py` against dense algebra, on 300 readings: the general case, and the three ends of the dial.
 
-    PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python check.py
+PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python check.py
 """
 
 import numpy as np
@@ -16,11 +16,17 @@ prior = s["plume"] ** 2 + s["streak"] ** 2
 
 
 def density(covariance):
-    return -0.5 * (y @ np.linalg.solve(covariance, y) + np.linalg.slogdet(covariance)[1] + N * np.log(2 * np.pi))
+    return -0.5 * (
+        y @ np.linalg.solve(covariance, y)
+        + np.linalg.slogdet(covariance)[1]
+        + N * np.log(2 * np.pi)
+    )
 
 
 def low_rank(a, b, Z):
-    return np.asarray(kernel(s, a, Z)) @ np.linalg.solve(np.asarray(kernel(s, Z, Z)) + 1e-8 * np.eye(len(Z)), np.asarray(kernel(s, Z, b)))
+    return np.asarray(kernel(s, a, Z)) @ np.linalg.solve(
+        np.asarray(kernel(s, Z, Z)) + 1e-8 * np.eye(len(Z)), np.asarray(kernel(s, Z, b))
+    )
 
 
 def simpler(Z, near):
@@ -46,7 +52,9 @@ for M in (0, 24):
     cross = np.asarray(kernel(s, there, x))
     # one reading of N is not among the neighbours, so the map is close and not equal
     assert np.allclose(mean, cross @ np.linalg.solve(A, y), atol=5e-3), M
-    assert np.allclose(variance, prior - np.sum(cross * np.linalg.solve(A, cross.T).T, 1), atol=5e-3), M
+    assert np.allclose(
+        variance, prior - np.sum(cross * np.linalg.solve(A, cross.T).T, 1), atol=5e-3
+    ), M
 # FITC keeps the variance of every reading
 FITC = simpler(inducing(24), np.zeros((N, 0), int))
 assert np.allclose(np.diag(FITC), np.diag(A))

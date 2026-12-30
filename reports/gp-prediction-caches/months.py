@@ -30,7 +30,9 @@ CONFIG = read_settings(__file__)
 
 
 STEPS = CONFIG["steps"]  # of Lanczos
-SUSPICIOUS = CONFIG["suspicious"]  # 0.001, off from the median of the twenty nearest floats
+SUSPICIOUS = CONFIG[
+    "suspicious"
+]  # 0.001, off from the median of the twenty nearest floats
 BAD, FINE, FALSE = CONFIG["bad"], CONFIG["fine"], CONFIG["false"]
 BANDS = CONFIG["bands"]  # degrees north
 DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]

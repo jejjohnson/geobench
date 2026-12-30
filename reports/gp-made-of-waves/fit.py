@@ -23,7 +23,11 @@ CONFIG = read_settings(__file__)
 
 
 # the box of the rule of Riutort-Mayol et al. (2022) at the first guesses: 4.1 lengthscales, and 1.2 times the week
-HALF_WIDTHS = (CONFIG["half_width"] * GUESS["reach"], CONFIG["half_width"] * GUESS["reach"], CONFIG["half_width_hours"][0] * CONFIG["half_width_hours"][1])
+HALF_WIDTHS = (
+    CONFIG["half_width"] * GUESS["reach"],
+    CONFIG["half_width"] * GUESS["reach"],
+    CONFIG["half_width_hours"][0] * CONFIG["half_width_hours"][1],
+)
 MODES = CONFIG["modes"]
 FEATURES, SEED = CONFIG["features"], CONFIG["seed"]
 THIN = CONFIG["thin"]
@@ -31,8 +35,13 @@ THIN = CONFIG["thin"]
 
 def hours_score(theta, where, y):
     """Each hour alone: the sum of their scores."""
-    parts = [exact_score(theta, where[mine, :2], y[mine]) for mine in (where[:, 2] == t for t in np.unique(where[:, 2]))]
-    return sum(value for value, _ in parts), np.sum([slopes for _, slopes in parts], axis=0)
+    parts = [
+        exact_score(theta, where[mine, :2], y[mine])
+        for mine in (where[:, 2] == t for t in np.unique(where[:, 2]))
+    ]
+    return sum(value for value, _ in parts), np.sum(
+        [slopes for _, slopes in parts], axis=0
+    )
 
 
 def scorer(way, where, y):
@@ -65,8 +74,20 @@ if __name__ == "__main__":
         print({k: round(v, 3) for k, v in theta.items()}, round(value, 1), flush=True)
         return -value, -slopes
 
-    best = minimize(cost, np.log(list(GUESS.values())), jac=True, method="L-BFGS-B", options={"ftol": 1e-8})
-    out = dict(settings=dict(zip(NAMES, np.exp(best.x).tolist(), strict=True)), score=-best.fun, before=before, seconds=float(np.median(seconds)), tries=len(seconds))
+    best = minimize(
+        cost,
+        np.log(list(GUESS.values())),
+        jac=True,
+        method="L-BFGS-B",
+        options={"ftol": 1e-8},
+    )
+    out = dict(
+        settings=dict(zip(NAMES, np.exp(best.x).tolist(), strict=True)),
+        score=-best.fun,
+        before=before,
+        seconds=float(np.median(seconds)),
+        tries=len(seconds),
+    )
     if way == "hours":
         out["settings"]["memory"] = None
     (HERE / "fits").mkdir(exist_ok=True)

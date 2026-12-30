@@ -1,12 +1,19 @@
 """The flu wave of a winter as three stocks of people, and the four weeks after today.
 
-    pixi run dvc repro reports/two-small-systems/dvc.yaml:epidemic
+pixi run dvc repro reports/two-small-systems/dvc.yaml:epidemic
 """
 
 from pathlib import Path
 
 import numpy as np
-from geobench.tutorials.balances import Flow, belief_from, first_order, fit, mass_action, run
+from geobench.tutorials.balances import (
+    Flow,
+    belief_from,
+    first_order,
+    fit,
+    mass_action,
+    run,
+)
 from geobench.tutorials.benches import as_belief, judge, score, write_bench
 from geobench.tutorials.settings import read_settings
 from geobench.worlds.observers.influenza import read_weekly_cases
@@ -72,14 +79,19 @@ def main():
         others = [key for key in waves if key[0] != year]
         belief = {m: belief_from([whole[m, key] for key in others]) for m in models}
         # the average of the other winters, week by week since the wave began
-        usual = np.mean([logs(waves[key][0][:longest], waves[key][1]) for key in others], axis=0)
+        usual = np.mean(
+            [logs(waves[key][0][:longest], waves[key][1]) for key in others], axis=0
+        )
         for name in states:
             cases, people, begun = waves[year, name]
             truth = logs(cases, people)
             looks = []
             for seen in CONFIG["asked_after"]:
                 asked = slice(seen, seen + ahead)
-                guess = dict(last=np.full(ahead, truth[seen - 1]), usual=truth[seen - 1] + usual[asked] - usual[seen - 1])
+                guess = dict(
+                    last=np.full(ahead, truth[seen - 1]),
+                    usual=truth[seen - 1] + usual[asked] - usual[seen - 1],
+                )
                 for method, flows in models.items():
                     theta = fitted(flows, cases[:seen], people, belief[method])
                     line = weekly_cases(flows, theta[:, None], seen + ahead)[:, 0]
@@ -88,12 +100,27 @@ def main():
                     misses[method].append(value - truth[asked])
                 # each line starts at the last week that was seen
                 at = np.arange(seen, seen + ahead + 1).tolist()
-                lines = {m: dict(at=at, says=(np.exp(np.r_[truth[seen - 1], v]) - 1e5 / people).round(2).tolist()) for m, v in guess.items()}
+                lines = {
+                    m: dict(
+                        at=at,
+                        says=(np.exp(np.r_[truth[seen - 1], v]) - 1e5 / people)
+                        .round(2)
+                        .tolist(),
+                    )
+                    for m, v in guess.items()
+                }
                 looks.append(dict(seen=seen, lines=lines))
                 week.append(np.arange(1, ahead + 1))
                 split.append(np.full(ahead, number))
             shown = cases[:longest] / people * 1e5
-            curves.append(dict(name=f"{name}, winter of {year}", at=np.arange(1, longest + 1).tolist(), read=shown.round(2).tolist(), looks=looks))
+            curves.append(
+                dict(
+                    name=f"{name}, winter of {year}",
+                    at=np.arange(1, longest + 1).tolist(),
+                    read=shown.round(2).tolist(),
+                    looks=looks,
+                )
+            )
 
     misses = {name: np.concatenate(value) for name, value in misses.items()}
     week, split = np.concatenate(week), np.concatenate(split)
@@ -101,7 +128,10 @@ def main():
     metrics = score(misses, parts, split)
     metrics |= judge(metrics, CONFIG, len(CONFIG["winters"]))
     fits = np.exp([whole["balance", key] for key in waves])
-    metrics |= {f"fit.{name}": float(value) for name, value in zip(CONFIG["wide"], np.median(fits, axis=0), strict=True)}
+    metrics |= {
+        f"fit.{name}": float(value)
+        for name, value in zip(CONFIG["wide"], np.median(fits, axis=0), strict=True)
+    }
     metrics |= dict(waves=float(len(waves)), forecasts=float(len(split) // ahead))
     write_bench(ROOT, CONFIG["bench"], metrics, curves)
 

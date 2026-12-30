@@ -27,14 +27,23 @@ FIGURES = {
 if __name__ == "__main__":
     said = json.loads((HERE / "fits/difference.json").read_text())
     longitude, days, sea = line()
-    scan = [dict(settings=np.round(s["settings"], 3).tolist(), evidence=round(s["evidence"], 1), error=round(s["error"], 3)) for s in said["scan"]]
+    scan = [
+        dict(
+            settings=np.round(s["settings"], 3).tolist(),
+            evidence=round(s["evidence"], 1),
+            error=round(s["error"], 3),
+        )
+        for s in said["scan"]
+    ]
     data = dict(
         lon=longitude.tolist(),
         buoys=np.arange(len(longitude))[BUOYS].tolist(),
         sea=dict(days=len(days), cells=pack(100 * sea)),
         speeds=said["speeds"],
         scan=scan,
-        lags=dict(east=said["lags"]["east"], corr=pack(1000 * np.array(said["lags"]["corr"]))),
+        lags=dict(
+            east=said["lags"]["east"], corr=pack(1000 * np.array(said["lags"]["corr"]))
+        ),
         round=np.round(said["distance"]["settings"][2:], 3).tolist(),
         tilted=np.round(said["difference"]["settings"][2:], 3).tolist(),
     )

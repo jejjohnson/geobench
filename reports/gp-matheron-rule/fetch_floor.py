@@ -26,12 +26,31 @@ CONFIG = read_settings(__file__)
 
 URL = "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2025/"
 FILES = {
-    "source": ("type_identifier_grid/netcdf/gebco_2025_tid.zip", "tid", np.dtype("i1"), 1060432),
-    "height": ("sub_ice_topography_bathymetry/netcdf/gebco_2025_sub_ice_topo.zip", "sub_ice", np.dtype("<i2"), 1058396),
+    "source": (
+        "type_identifier_grid/netcdf/gebco_2025_tid.zip",
+        "tid",
+        np.dtype("i1"),
+        1060432,
+    ),
+    "height": (
+        "sub_ice_topography_bathymetry/netcdf/gebco_2025_sub_ice_topo.zip",
+        "sub_ice",
+        np.dtype("<i2"),
+        1058396,
+    ),
 }  # path, part of the name inside, type, and where the table begins (h5py: `dataset.id.get_offset()`)
-ROWS, COLUMNS, CELL = CONFIG["rows"], 86400, CONFIG["cell"]  # the whole Earth, and the cells of GEBCO in one arc minute
+ROWS, COLUMNS, CELL = (
+    CONFIG["rows"],
+    86400,
+    CONFIG["cell"],
+)  # the whole Earth, and the cells of GEBCO in one arc minute
 SAMOA = CONFIG["samoa"]  # west and south edge
-SHARE, SHALLOW, REGION, SEED = CONFIG["share"], CONFIG["shallow"], CONFIG["region"], CONFIG["seed"]
+SHARE, SHALLOW, REGION, SEED = (
+    CONFIG["share"],
+    CONFIG["shallow"],
+    CONFIG["region"],
+    CONFIG["seed"],
+)
 
 
 def bands(name, folder):
@@ -39,9 +58,13 @@ def bands(name, folder):
     path, inside, kind, begin = FILES[name]
     file = folder / Path(path).name
     if not file.exists():
-        subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", file, URL + path], check=True)
+        subprocess.run(
+            ["curl", "-sSfL", "--retry", "3", "-o", file, URL + path], check=True
+        )
     with zipfile.ZipFile(file) as archive:
-        member = next(n for n in archive.namelist() if n.endswith(".nc") and inside in n.lower())
+        member = next(
+            n for n in archive.namelist() if n.endswith(".nc") and inside in n.lower()
+        )
         with archive.open(member) as table:
             table.read(begin)
             for _ in range(ROWS // (CELL * NY)):
@@ -57,7 +80,10 @@ def means(fine):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     wide = CELL * NX
-    west, south = np.arange(COLUMNS // wide) * 1.6 - 180, np.arange(ROWS // (CELL * NY)) * 2.0 - 90
+    west, south = (
+        np.arange(COLUMNS // wide) * 1.6 - 180,
+        np.arange(ROWS // (CELL * NY)) * 2.0 - 90,
+    )
     row, column = round((SAMOA[1] + 90) * 240), round((SAMOA[0] + 180) * 240)
     kept, halves = {}, {"source": [], "height": []}
 
@@ -79,17 +105,25 @@ if __name__ == "__main__":
     for b, band in enumerate(bands("height", folder)):
         samoa(b, band, "height")
         for at in [at for at in kept if at[0] == b]:
-            depths[at] = means(-band[:, at[1] * wide : (at[1] + 1) * wide].astype(float))
+            depths[at] = means(
+                -band[:, at[1] * wide : (at[1] + 1) * wide].astype(float)
+            )
     ship = np.concatenate(halves["source"])
     ship = (ship >= 10) & (ship <= 17)
-    boxes = [(*SAMOA, ship.mean(), means(-np.concatenate(halves["height"]).astype(float)))]
+    boxes = [
+        (*SAMOA, ship.mean(), means(-np.concatenate(halves["height"]).astype(float)))
+    ]
     regions = set()
     good = 0
     for i in np.random.default_rng(SEED).permutation(len(kept)):
         b, k = at = list(kept)[i]
         depth, region = depths[at], (south[b] // REGION, west[k] // REGION)
         near = abs(south[b] - SAMOA[1]) < 2.0 and abs(west[k] - SAMOA[0]) < 1.6
-        if depth.min() < SHALLOW or near or not means(kept[at].astype(float))[sill(depth)[1]] > 0.5:
+        if (
+            depth.min() < SHALLOW
+            or near
+            or not means(kept[at].astype(float))[sill(depth)[1]] > 0.5
+        ):
             continue
         good += 1
         if region not in regions:
@@ -98,5 +132,13 @@ if __name__ == "__main__":
     west, south, share, depth = map(np.array, zip(*boxes, strict=True))
     order = np.r_[0, 1 + np.lexsort((west[1:], south[1:]))]
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "data/floor.npz", west=west[order], south=south[order], share=share[order], depth=depth[order].astype(np.float32))
-    print(f"{len(kept)} boxes with {SHARE:.0%} measured, {good} of them deep enough, {len(boxes) - 1} kept")
+    np.savez_compressed(
+        HERE / "data/floor.npz",
+        west=west[order],
+        south=south[order],
+        share=share[order],
+        depth=depth[order].astype(np.float32),
+    )
+    print(
+        f"{len(kept)} boxes with {SHARE:.0%} measured, {good} of them deep enough, {len(boxes) - 1} kept"
+    )

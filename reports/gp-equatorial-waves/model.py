@@ -26,13 +26,21 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).resolve().parent
 FIRST = dt.date(*CONFIG["first"])
 EARTH, BETA, DAY = 6.371e6, CONFIG["beta"], 86400.0  # m, 1/(m s), s
-KNOTS = np.array(CONFIG["knots"])  # waves around the Earth where the red noise has its settings
+KNOTS = np.array(
+    CONFIG["knots"]
+)  # waves around the Earth where the red noise has its settings
 TEMPOS = np.array(CONFIG["tempos"])  # cycles a day, for one product
 NOISE = "noise"
 # The settings of each part and where a fit starts:
 PARTS = dict(
     # its size (W/m²), where its bump is (waves around the Earth, days) and how wide it is
-    mjo=dict(mjo=6.0, mjo_waves=1.8, mjo_period=45.0, mjo_waves_width=1.2, mjo_freq_width=0.006),
+    mjo=dict(
+        mjo=6.0,
+        mjo_waves=1.8,
+        mjo_period=45.0,
+        mjo_waves_width=1.2,
+        mjo_freq_width=0.006,
+    ),
     # their size, how many waves they reach, and the width of the band around the curve (cycles a day);
     # the speed c of the Kelvin waves (m/s) gives both curves
     kelvin=dict(kelvin=4.0, kelvin_reach=5.0, kelvin_width=0.012, speed=15.0),
@@ -40,12 +48,19 @@ PARTS = dict(
     # its size, its width in frequency, its waves around the Earth and how many
     slow=dict(slow=4.0, slow_freq=1 / 500, slow_waves=1.5, slow_waves_width=1.0),
     # its size (W/m² a wave) and memory (days) at each knot, and how fast it drifts to the west (m/s)
-    red={**{f"red_{k}": 40 / (1 + k / 6) for k in KNOTS}, **{f"days_{k}": 6 / (1 + k / 6) for k in KNOTS}, "drift": 2.0},
+    red={
+        **{f"red_{k}": 40 / (1 + k / 6) for k in KNOTS},
+        **{f"days_{k}": 6 / (1 + k / 6) for k in KNOTS},
+        "drift": 2.0,
+    },
 )
 # Two simpler kinds of red noise, both one product: a chain in time and an exponential kernel in longitude, and
 # the most that one product can do, a free size at every width and at every tempo
 CHAIN = CONFIG["chain"]
-PRODUCT = {**{f"wide_{k}": 40 / (1 + k / 6) for k in KNOTS}, **{f"tempo_{j}": 1 / (1 + j / 3) for j in range(1, len(TEMPOS))}}
+PRODUCT = {
+    **{f"wide_{k}": 40 / (1 + k / 6) for k in KNOTS},
+    **{f"tempo_{j}": 1 / (1 + j / 3) for j in range(1, len(TEMPOS))},
+}
 START = {name: v for part in PARTS.values() for name, v in part.items()} | {NOISE: 2.0}
 WAVES = ("mjo", "kelvin", "rossby")
 # The boxes of the usual way (Wheeler and Kiladis 1999): waves around the Earth from and to, period in days from
@@ -83,7 +98,9 @@ def bell(x, width):
 def curves(m, speed):
     """The frequency of Kelvin waves and of the longest Rossby waves, cycles a day."""
     k = m / EARTH
-    return speed * k * DAY / (2 * np.pi), -BETA * k / (k**2 + 3 * BETA / speed) * DAY / (2 * np.pi)
+    return speed * k * DAY / (2 * np.pi), -BETA * k / (
+        k**2 + 3 * BETA / speed
+    ) * DAY / (2 * np.pi)
 
 
 def chain(w, memory):
@@ -103,15 +120,32 @@ def shape(part, s, m, w):
     match part:
         case "mjo":
             # only to the east: a bump with a tail to the west also takes what stands still, and calls it MJO
-            return (m > 0) * bell(m - s["mjo_waves"], s["mjo_waves_width"]) * bell(w - 1 / s["mjo_period"], s["mjo_freq_width"])
+            return (
+                (m > 0)
+                * bell(m - s["mjo_waves"], s["mjo_waves_width"])
+                * bell(w - 1 / s["mjo_period"], s["mjo_freq_width"])
+            )
         case "kelvin":
-            return (m > 0) * np.exp(-a / s["kelvin_reach"]) * bell(w - kelvin, s["kelvin_width"])
+            return (
+                (m > 0)
+                * np.exp(-a / s["kelvin_reach"])
+                * bell(w - kelvin, s["kelvin_width"])
+            )
         case "rossby":
-            return (m < 0) * np.exp(-a / s["rossby_reach"]) * bell(w - rossby, s["rossby_width"])
+            return (
+                (m < 0)
+                * np.exp(-a / s["rossby_reach"])
+                * bell(w - rossby, s["rossby_width"])
+            )
         case "slow":
-            return bell(w, s["slow_freq"]) * bell(a - s["slow_waves"], s["slow_waves_width"])
+            return bell(w, s["slow_freq"]) * bell(
+                a - s["slow_waves"], s["slow_waves_width"]
+            )
         case "red":  # w + ... is the frequency for somebody who drifts along
-            size, days = (between(m[:1], KNOTS, [s[f"{kind}_{k}"] for k in KNOTS]) for kind in ("red", "days"))
+            size, days = (
+                between(m[:1], KNOTS, [s[f"{kind}_{k}"] for k in KNOTS])
+                for kind in ("red", "days")
+            )
             return size**2 * chain(w + curves(m, s["drift"])[0], days)
         case "chain":
             return chain(w, s["chain_days"]) / (1 + (a / s["chain_reach"]) ** 2)
@@ -129,12 +163,20 @@ def spectrum(part, s, m, w, count):
     columns = slice(None), (np.abs(m[0]) == np.abs(m[0]).max()) & (m.shape[1] % 2 == 0)
     for at in (rows, columns):
         out[at] = 0.5 * (shape(part, s, m[at], w[at]) + shape(part, s, -m[at], w[at]))
-    return out if part in ("red", "product") else s[part] ** 2 * out / (np.sum(out * count) / np.sum(count + 0 * m))
+    return (
+        out
+        if part in ("red", "product")
+        else s[part] ** 2 * out / (np.sum(out * count) / np.sum(count + 0 * m))
+    )
 
 
 def parts_of(s):
     """The parts that a set of settings describes."""
-    return [p for p in ("mjo", "kelvin", "rossby", "slow", "chain") if p in s] + ["red"] * ("red_0" in s) + ["product"] * ("wide_0" in s)
+    return (
+        [p for p in ("mjo", "kelvin", "rossby", "slow", "chain") if p in s]
+        + ["red"] * ("red_0" in s)
+        + ["product"] * ("wide_0" in s)
+    )
 
 
 def spectra(s, m, w, count=1.0):
@@ -155,7 +197,9 @@ def gather(Y):
     power = np.abs(np.fft.fft2(Y, norm="ortho")[:half]) ** 2
     edges = [0, 1]
     while edges[-1] < half:
-        edges.append(min(half, edges[-1] + max(1, int(min(0.03 * edges[-1], 0.0015 * n_t)))))
+        edges.append(
+            min(half, edges[-1] + max(1, int(min(0.03 * edges[-1], 0.0015 * n_t))))
+        )
     copies = np.full(half, 2.0)
     copies[0] = 1
     if n_t % 2 == 0:
@@ -191,14 +235,18 @@ def fit(gathered, start=None):
     power, count, m, w = gathered
     at = lambda x: dict(zip(names, np.exp(x), strict=True))  # noqa: E731
     all_settings = {**PARTS, "chain": CHAIN, "product": PRODUCT}
-    users = {name: [p for p in parts_of(start) if name in all_settings[p]] for name in names}
+    users = {
+        name: [p for p in parts_of(start) if name in all_settings[p]] for name in names
+    }
 
     def loss(x):
         """The loss, and its slope: from the table of variances by hand, and from there only the parts that a
         setting changes, by a small step to both sides."""
         s = at(x)
         a = total(s, m, w, count)
-        value = 0.5 * np.sum(count * (power / a + np.log(2 * np.pi * a))) + 0.5 * np.sum((x - centre) ** 2)
+        value = 0.5 * np.sum(
+            count * (power / a + np.log(2 * np.pi * a))
+        ) + 0.5 * np.sum((x - centre) ** 2)
         pull = 0.5 * count * (1 / a - power / a**2)
         slope = x - centre
         for i, name in enumerate(names):
@@ -206,11 +254,24 @@ def fit(gathered, start=None):
                 slope[i] += np.sum(pull) * 2 * s[NOISE] ** 2
             for part in users[name]:
                 up, down = ({**s, name: s[name] * np.exp(d)} for d in (step, -step))
-                slope[i] += np.sum(pull * (spectrum(part, up, m, w, count) - spectrum(part, down, m, w, count))) / (2 * step)
+                slope[i] += np.sum(
+                    pull
+                    * (
+                        spectrum(part, up, m, w, count)
+                        - spectrum(part, down, m, w, count)
+                    )
+                ) / (2 * step)
         return value, slope
 
     bounds = [(c - 3, c + 3) for c in centre]
-    found = minimize(loss, centre, jac=True, method="L-BFGS-B", bounds=bounds, options=dict(maxiter=1000, maxcor=30))
+    found = minimize(
+        loss,
+        centre,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=bounds,
+        options=dict(maxiter=1000, maxcor=30),
+    )
     return {name: float(v) for name, v in at(found.x).items()}, found
 
 
@@ -219,9 +280,20 @@ def read(s, Y):
     parts = spectra(s, *grid(*Y.shape))
     a = sum(parts.values()) + s[NOISE] ** 2
     waves = np.fft.fft2(Y, norm="ortho") / a
-    means = {name: np.fft.ifft2(table * waves, norm="ortho").real for name, table in parts.items()}
-    bars = {name: float(np.sqrt(np.mean(table - table**2 / a))) for name, table in parts.items()}
-    trade = {f"{p} {q}": float(-np.mean(parts[p] * parts[q] / a) / bars[p] / bars[q]) for p in parts for q in parts if p < q}
+    means = {
+        name: np.fft.ifft2(table * waves, norm="ortho").real
+        for name, table in parts.items()
+    }
+    bars = {
+        name: float(np.sqrt(np.mean(table - table**2 / a)))
+        for name, table in parts.items()
+    }
+    trade = {
+        f"{p} {q}": float(-np.mean(parts[p] * parts[q] / a) / bars[p] / bars[q])
+        for p in parts
+        for q in parts
+        if p < q
+    }
     return means, bars, trade
 
 
@@ -232,13 +304,22 @@ class Ahead:
     def __init__(self, s, past, ahead, names, n_l=120, long=8192):
         parts = spectra(s, *grid(long, n_l))
         lags = lambda table: np.fft.ifft(table, axis=0)  # noqa: E731
-        whole, wanted = lags(sum(parts.values()) + s[NOISE] ** 2), lags(sum(parts[name] for name in names))
+        whole, wanted = (
+            lags(sum(parts.values()) + s[NOISE] ** 2),
+            lags(sum(parts[name] for name in names)),
+        )
         old, new = np.arange(past), past + np.arange(ahead)
         self.weights, left = np.empty((n_l, ahead, past), complex), np.zeros(ahead)
         for j in range(n_l):
             cross = wanted[new[:, None] - old, j]
-            self.weights[j] = cho_solve(cho_factor(whole[old[:, None] - old, j]), cross.conj().T).conj().T
-            left += wanted[0, j].real - np.sum(self.weights[j] * cross.conj(), axis=1).real
+            self.weights[j] = (
+                cho_solve(cho_factor(whole[old[:, None] - old, j]), cross.conj().T)
+                .conj()
+                .T
+            )
+            left += (
+                wanted[0, j].real - np.sum(self.weights[j] * cross.conj(), axis=1).real
+            )
         self.sd = np.sqrt(left / n_l)  # of the parts themselves, at each day ahead
         self.past = past
 
@@ -264,4 +345,7 @@ def boxes(Y):
     waves = np.fft.fft2(Y, norm="ortho")
     sides = {name: in_box(name, m, w) for name in WAVES}
     mirror = lambda x: np.roll(x[::-1, ::-1], (1, 1), axis=(0, 1))  # noqa: E731
-    return {name: np.fft.ifft2((keep | mirror(keep)) * waves, norm="ortho").real for name, keep in sides.items()}
+    return {
+        name: np.fft.ifft2((keep | mirror(keep)) * waves, norm="ortho").real
+        for name, keep in sides.items()
+    }

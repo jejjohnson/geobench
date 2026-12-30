@@ -42,7 +42,12 @@ def readings():
     with np.load(HERE / "data/warming.npz") as data:
         good = ~data["strange"]
         lat, lon = (data[name][good].astype(float) for name in ("lat", "lon"))
-        return on_globe(lat, lon), data["hour"][good] / 24.0, data["kelvin"][good].astype(float), data["mission"][good]
+        return (
+            on_globe(lat, lon),
+            data["hour"][good] / 24.0,
+            data["kelvin"][good].astype(float),
+            data["mission"][good],
+        )
 
 
 # ---- the kernel that was meant
@@ -74,7 +79,10 @@ def harmonics(places, L):
     """The real spherical harmonics up to degree L, orthonormal on the unit sphere: (N, (L + 1)²), in the order
     ℓ² + ℓ + m with the sines at m < 0."""
     z, N = np.clip(places[:, 2], -1, 1), len(places)
-    around, flat = np.arctan2(places[:, 1], places[:, 0]), np.sqrt(np.maximum(1 - z**2, 0))
+    around, flat = (
+        np.arctan2(places[:, 1], places[:, 0]),
+        np.sqrt(np.maximum(1 - z**2, 0)),
+    )
     out, top = np.empty((N, (L + 1) ** 2)), np.full(N, 1 / sqrt(4 * pi))
     for m in range(L + 1):
         if m:
@@ -105,7 +113,10 @@ def spectrum(reach, L):
     before, now, out = np.ones_like(NODES), NODES, []
     for deg in range(L + 1):
         out.append(2 * pi * value @ before)
-        before, now = now, ((2 * deg + 3) * NODES * now - (deg + 1) * before) / (deg + 2)
+        before, now = (
+            now,
+            ((2 * deg + 3) * NODES * now - (deg + 1) * before) / (deg + 2),
+        )
     return np.maximum(out, 0)
 
 
@@ -134,7 +145,11 @@ class Waves:
     def covariance(self, memory):
         """K_ZZ for a Matérn-3/2 kernel of size one: a diagonal, and a rank of two from the left end."""
         rate = sqrt(3) / memory
-        density = 4 * rate**3 / (rate**2 + np.concatenate([[0], np.repeat(self.w, 2)]) ** 2) ** 2
+        density = (
+            4
+            * rate**3
+            / (rate**2 + np.concatenate([[0], np.repeat(self.w, 2)]) ** 2) ** 2
+        )
         diagonal = self.long / (2 * density)
         diagonal[0] *= 2
         value, slope = np.ones(self.T), np.zeros(self.T)
@@ -176,13 +191,17 @@ class Summary:
 
     def half(self, theta):
         """K_ZZ⁻¹ in two halves: the root of each harmonic's variance, and the triangle of the waves."""
-        return roots(theta, self.L), np.linalg.cholesky(self.waves.covariance(theta["memory"]))
+        return roots(theta, self.L), np.linalg.cholesky(
+            self.waves.covariance(theta["memory"])
+        )
 
     def whiten(self, theta, rows):
         """U = K_XZ L⁻ᵀ, from the bare features in the rows."""
         root, triangle = self.half(theta)
         cube = rows.reshape(-1, self.waves.T).T
-        cube = solve_triangular(triangle, cube, lower=True).T.reshape(len(rows), self.S, self.waves.T)
+        cube = solve_triangular(triangle, cube, lower=True).T.reshape(
+            len(rows), self.S, self.waves.T
+        )
         return (cube * root[:, None]).reshape(len(rows), self.M)
 
     def solve(self, theta, sums, prior=False):
@@ -202,9 +221,14 @@ class Cap(Summary):
         low = np.cos(np.radians(cap))
         z, w = low + (z + 1) / 2 * (1 - low), w * (1 - low) / 2
         around = np.arange(2 * L + 2) * pi / (L + 1)
-        nodes = on_globe(np.repeat(np.degrees(np.arcsin(z)), len(around)), np.tile(np.degrees(around), len(z)))
+        nodes = on_globe(
+            np.repeat(np.degrees(np.arcsin(z)), len(around)),
+            np.tile(np.degrees(around), len(z)),
+        )
         Y = harmonics(nodes, L)
-        inside, C = np.linalg.eigh((Y * np.repeat(w * pi / (L + 1), len(around))[:, None]).T @ Y)
+        inside, C = np.linalg.eigh(
+            (Y * np.repeat(w * pi / (L + 1), len(around))[:, None]).T @ Y
+        )
         self.inside, self.all = inside[::-1], C[:, ::-1]
         C = self.all[:, self.inside > cut]
         # u = Cᵀ c with c the coefficients of the field: K_ZZ = Cᵀ a C, K_XZ = Y a C, U = K_XZ L⁻ᵀ
@@ -215,11 +239,15 @@ class Cap(Summary):
         self.M = self.S * waves.T
 
     def bare(self, places, days):
-        both = (harmonics(places, self.L) @ self.mix)[:, :, None] * self.waves(days)[:, None, :]
+        both = (harmonics(places, self.L) @ self.mix)[:, :, None] * self.waves(days)[
+            :, None, :
+        ]
         return both.reshape(len(days), self.M)
 
     def half(self, theta):
-        return np.ones(self.S), np.linalg.cholesky(self.waves.covariance(theta["memory"]))
+        return np.ones(self.S), np.linalg.cholesky(
+            self.waves.covariance(theta["memory"])
+        )
 
 
 class Solved:
@@ -228,13 +256,17 @@ class Solved:
     def __init__(self, summary, theta, G, b, yy, N, prior):
         self.summary, self.theta, self.N, self.prior = summary, theta, N, prior
         noise = theta["noise"]
-        self.lost = N * theta["size"] ** 2 - np.trace(G)  # the variance of the readings that the waves cannot see
+        self.lost = N * theta["size"] ** 2 - np.trace(
+            G
+        )  # the variance of the readings that the waves cannot see
         self.B = G / noise**2
         self.B[np.diag_indices_from(self.B)] += 1
         self.factor = cho_factor(self.B, lower=True)
         self.mean = cho_solve(self.factor, b) / noise**2
         logdet = 2 * np.log(np.diag(self.factor[0])).sum() + 2 * N * np.log(noise)
-        self.score = -0.5 * ((yy - b @ self.mean) / noise**2 + logdet + N * np.log(2 * pi))
+        self.score = -0.5 * (
+            (yy - b @ self.mean) / noise**2 + logdet + N * np.log(2 * pi)
+        )
         if not prior:
             self.score -= self.lost / (2 * noise**2)
         # Uᵀ U w = Uᵀ y − σ² w, so |y − U w|² = yᵀ y − wᵀ Uᵀ y − σ² |w|²
@@ -247,7 +279,9 @@ class Solved:
         H = −½ (B⁻¹ + w wᵀ + B − 2 I), or −½ (B⁻¹ + w wᵀ − I) if the waves are the prior.
         """
         theta, S, T = self.theta, self.summary.S, self.summary.waves.T
-        inverse = mirror(np.asfortranarray(np.tril(lapack.dpotri(self.factor[0], lower=True)[0]).T))
+        inverse = mirror(
+            np.asfortranarray(np.tril(lapack.dpotri(self.factor[0], lower=True)[0]).T)
+        )
         unseen = np.trace(inverse)
         H = inverse
         H += np.outer(self.mean, self.mean)
@@ -256,9 +290,15 @@ class Solved:
         H[np.diag_indices_from(H)] -= 1 if self.prior else 2
         H *= -0.5
         step = 1e-5
-        up, down = (np.log(spectrum(theta["reach"] * np.exp(e), self.summary.L)) for e in (step, -step))
+        up, down = (
+            np.log(spectrum(theta["reach"] * np.exp(e), self.summary.L))
+            for e in (step, -step)
+        )
         by_degree = ((up - down) / (2 * step))[degrees(self.summary.L)]
-        up, down = (self.summary.waves.covariance(theta["memory"] * np.exp(e)) for e in (step, -step))
+        up, down = (
+            self.summary.waves.covariance(theta["memory"] * np.exp(e))
+            for e in (step, -step)
+        )
         triangle = np.linalg.cholesky(self.summary.waves.covariance(theta["memory"]))
         half = solve_triangular(triangle, (up - down) / (2 * step), lower=True)
         by_wave = solve_triangular(triangle, half.T, lower=True)
@@ -268,7 +308,9 @@ class Solved:
             size -= self.N * (theta["size"] / theta["noise"]) ** 2
             noise += self.lost / theta["noise"] ** 2
         reach = np.diag(H).reshape(S, T).sum(axis=1) @ -by_degree
-        memory = sum((H[i : i + T, i : i + T] * by_wave).sum() for i in range(0, S * T, T))
+        memory = sum(
+            (H[i : i + T, i : i + T] * by_wave).sum() for i in range(0, S * T, T)
+        )
         return np.array([size, reach, memory, noise])
 
     def map(self, places, days):
@@ -293,7 +335,9 @@ def exact(theta, places, days, y, new=None, new_days=None):
     A[np.diag_indices_from(A)] += theta["noise"] ** 2
     factor = cho_factor(A, lower=True, overwrite_a=True)
     alpha = cho_solve(factor, y)
-    score = -0.5 * (y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * pi))
+    score = -0.5 * (
+        y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * pi)
+    )
     if new is None:
         return score
     cross = kernel(theta, new, new_days, places, days)

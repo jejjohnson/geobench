@@ -8,7 +8,20 @@ fitted here.
 
 import numpy as np
 import pandas as pd
-from figures import REPORTS, band, co2_figure, co2_record, density, fit, line, panel, points, rounded, save, save_chart
+from figures import (
+    REPORTS,
+    band,
+    co2_figure,
+    co2_record,
+    density,
+    fit,
+    line,
+    panel,
+    points,
+    rounded,
+    save,
+    save_chart,
+)
 from scipy.linalg import block_diag, expm
 from scipy.special import ive
 
@@ -35,7 +48,9 @@ def one_kernel(name):
     with np.load(TOYS / f"fits/{name}.all.0.npz") as stored:
         saved = {k: stored[k] for k in stored.files}
     pairs = zip(saved["setting_names"], saved["search_vector"])
-    return saved, {k: float(v if k in ("level", "shape") else np.exp(v)) for k, v in pairs}
+    return saved, {
+        k: float(v if k in ("level", "shape") else np.exp(v)) for k, v in pairs
+    }
 
 
 # --- kernels as linear SDEs: the drift F and the stationary covariance P of the state
@@ -47,10 +62,14 @@ def matern(variance, length, order):
     if order == 0:
         return np.array([[-rate]]), np.array([[variance]])
     if order == 1:
-        return np.array([[0, 1], [-(rate**2), -2 * rate]]), np.diag([variance, rate**2 * variance])
+        return np.array([[0, 1], [-(rate**2), -2 * rate]]), np.diag(
+            [variance, rate**2 * variance]
+        )
     slope = rate**2 * variance / 3
     drift = np.array([[0, 1, 0], [0, 0, 1], [-(rate**3), -3 * rate**2, -3 * rate]])
-    return drift, np.array([[variance, 0, -slope], [0, slope, 0], [-slope, 0, rate**4 * variance]])
+    return drift, np.array(
+        [[variance, 0, -slope], [0, slope, 0], [-slope, 0, rate**4 * variance]]
+    )
 
 
 def periodic(variance, length, period, harmonics):
@@ -104,12 +123,18 @@ def smooth(kernels, seen_as, times, values, levels, noise):
             mean = mean + gain * (value - levels - mean @ seen_as)[:, None]
             cov = cov - gain[:, :, None] * reach[:, None]
         filtered.append((mean, cov))
-    states, variance = np.empty((draws, len(times), size)), np.empty((draws, len(times)))
+    states, variance = (
+        np.empty((draws, len(times), size)),
+        np.empty((draws, len(times))),
+    )
     for k in reversed(range(len(times))):
         if k < len(times) - 1:
             (m0, p0), (m1, p1) = filtered[k], ahead[k + 1]
             back = np.linalg.solve(p1, moves[k + 1] @ p0).mT
-            mean, cov = m0 + np.matvec(back, mean - m1), p0 + back @ (cov - p1) @ back.mT
+            mean, cov = (
+                m0 + np.matvec(back, mean - m1),
+                p0 + back @ (cov - p1) @ back.mT,
+            )
         states[:, k], variance[:, k] = mean, cov @ seen_as @ seen_as
     return states, variance
 
@@ -127,14 +152,24 @@ def transport_curves(draws):
         )
     ]  # fmt: skip
     seen_as = np.array([1.0, 0, 1, 1, 0, 1, 0, 1, 0])
-    states, variance = smooth(kernels, seen_as, days, values, draws["level"], draws["noise"] ** 2)
+    states, variance = smooth(
+        kernels, seen_as, days, values, draws["level"], draws["noise"] ** 2
+    )
     yearly = states[:, :, 3::2].sum(2) + draws["level"][:, None]
-    return dict(all=states @ seen_as + draws["level"][:, None], variance=variance, quick=states[:, :, 0], slow=states[:, :, 2], wave=yearly)
+    return dict(
+        all=states @ seen_as + draws["level"][:, None],
+        variance=variance,
+        quick=states[:, :, 0],
+        slow=states[:, :, 2],
+        wave=yearly,
+    )
 
 
 def running_year(values):
     """A running mean over a year, where at least half of it was measured."""
-    return pd.Series(values).rolling(365, center=True, min_periods=183).mean().to_numpy()
+    return (
+        pd.Series(values).rolling(365, center=True, min_periods=183).mean().to_numpy()
+    )
 
 
 def dated(*panels, **more):
@@ -173,11 +208,28 @@ def transport():
         kind="series", columns=1, say="day % of the year", decimals=0, height=200,
         panels=[panel("The yearly wave", band(x, low, high, BAND, "f3"), line(x, waves.mean(0).round(2), "average of 50 draws", "f3", 2), unit="Sv", digits=1)],
     ))  # fmt: skip
-    save(PAGE, "tr-parts", "The slow and the quick piece of the transport, at the best settings", dated(
-        panel("The slow piece", line(days, best["slow"][0], "slow piece", "f2", 1.5), unit="Sv", shade=gap, digits=1),
-        panel("The quick piece", line(days, best["quick"][0], "quick piece", "f4", 1.2), unit="Sv", start=three_years, digits=1),
-        height=200,
-    ))
+    save(
+        PAGE,
+        "tr-parts",
+        "The slow and the quick piece of the transport, at the best settings",
+        dated(
+            panel(
+                "The slow piece",
+                line(days, best["slow"][0], "slow piece", "f2", 1.5),
+                unit="Sv",
+                shade=gap,
+                digits=1,
+            ),
+            panel(
+                "The quick piece",
+                line(days, best["quick"][0], "quick piece", "f4", 1.2),
+                unit="Sv",
+                start=three_years,
+                digits=1,
+            ),
+            height=200,
+        ),
+    )
 
 
 # --- two stations
@@ -191,20 +243,49 @@ def stations():
 
     when, apart, table = series("station_gap")
     part = table["date"].between("2015-07-01", "2016-12-31").to_numpy()
-    when, apart, wrong = when[part], np.array(rounded(apart[part], 1)), table["wrong_date"].to_numpy()[part] == 1
+    when, apart, wrong = (
+        when[part],
+        np.array(rounded(apart[part], 1)),
+        table["wrong_date"].to_numpy()[part] == 1,
+    )
 
     def readings(late):
         right, moved = np.where(wrong, np.nan, apart), np.where(wrong, apart, np.nan)
-        return points(when, right, "station minus neighbours", "f4"), points(when, moved, late, "f1", "hidden")
+        return points(when, right, "station minus neighbours", "f4"), points(
+            when, moved, late, "f1", "hidden"
+        )
 
-    save(PAGE, "two-data", "Rain in Madrid, and a station in the Pyrenees with wrong dates", dated(
-        panel("Madrid, 1 mm of rain or more", gauge, unit="", limits=[-0.4, 1.4], ticks=[[0, "dry"], [1, "rain"]], digits=0),
-        panel("The Pyrenees station minus its neighbours", *readings("filed under the wrong date, left in"), unit="°C", digits=1),
-        height=210,
-    ))
+    save(
+        PAGE,
+        "two-data",
+        "Rain in Madrid, and a station in the Pyrenees with wrong dates",
+        dated(
+            panel(
+                "Madrid, 1 mm of rain or more",
+                gauge,
+                unit="",
+                limits=[-0.4, 1.4],
+                ticks=[[0, "dry"], [1, "rain"]],
+                digits=0,
+            ),
+            panel(
+                "The Pyrenees station minus its neighbours",
+                *readings("filed under the wrong date, left in"),
+                unit="°C",
+                digits=1,
+            ),
+            height=210,
+        ),
+    )
 
-    gaussian, student = one_kernel("gap_gaussian_fixed")[0], one_kernel("gap_student_ep")[0]
-    centre, reach = student["latent_mean"][part].round(2), 1.96 * np.sqrt(student["latent_variance"][part]).round(2)
+    gaussian, student = (
+        one_kernel("gap_gaussian_fixed")[0],
+        one_kernel("gap_student_ep")[0],
+    )
+    centre, reach = (
+        student["latent_mean"][part].round(2),
+        1.96 * np.sqrt(student["latent_variance"][part]).round(2),
+    )
     save(PAGE, "gap-fit", "Two kinds of noise on readings with wrong dates", dated(
         panel("Two kinds of noise on the same readings", band(when, centre - reach, centre + reach, "Student-t, 95 % band", "f3"),
               *readings("wrong date"), line(when, gaussian["latent_mean"][part].round(2), "Gaussian noise", "f2", 1.6),
@@ -226,12 +307,22 @@ def stations():
 def co2():
     year, ppm, n = co2_record()
     past, later, level, scale = year[:n], year[n:], ppm[:n].mean(), ppm[:n].std()
-    record = co2_figure("Monthly CO₂ at Mauna Loa", "the 15 years to forecast (shaded)", 5)
-    record["panels"][0]["layers"][1]["y"] = np.full(len(later), np.nan)  # the axis stays open, the answer stays hidden
+    record = co2_figure(
+        "Monthly CO₂ at Mauna Loa", "the 15 years to forecast (shaded)", 5
+    )
+    record["panels"][0]["layers"][1]["y"] = np.full(
+        len(later), np.nan
+    )  # the axis stays open, the answer stays hidden
     save(PAGE, "rec", "Monthly CO₂ at Mauna Loa", record)
 
     best, draws = fit("state-space/co2_ml2"), fit("state-space/co2_fr")
-    ends = {k: ((f["mean"] - 1.96 * f["sd"]).round(1), (f["mean"] + 1.96 * f["sd"]).round(1)) for k, f in (("best", best), ("draws", draws))}
+    ends = {
+        k: (
+            (f["mean"] - 1.96 * f["sd"]).round(1),
+            (f["mean"] + 1.96 * f["sd"]).round(1),
+        )
+        for k, f in (("best", best), ("draws", draws))
+    }
     save(PAGE, "co2-sol", "CO₂ fifteen years ahead", dict(
         kind="series", columns=1, say="%", decimals=2, height=320,
         panels=[panel(
@@ -244,10 +335,25 @@ def co2():
     ))  # fmt: skip
 
     s = {k[3:]: float(v[0]) for k, v in best.items() if k.startswith("th_")}
-    season = product(matern(s["seas_var"], s["seas_ell"], 0), periodic(1.0, s["per_ell"], s["period"], 6))
-    parts = [matern(s["trend_var"], s["trend_ell"], 2), season, matern(s["med_var"], s["med_ell"], 1), matern(s["short_var"], s["short_ell"], 0)]
+    season = product(
+        matern(s["seas_var"], s["seas_ell"], 0),
+        periodic(1.0, s["per_ell"], s["period"], 6),
+    )
+    parts = [
+        matern(s["trend_var"], s["trend_ell"], 2),
+        season,
+        matern(s["med_var"], s["med_ell"], 1),
+        matern(s["short_var"], s["short_ell"], 0),
+    ]
     seen_as = np.array([1.0, 0, 0] + [1, 0] * 7 + [1, 0, 1])
-    state, _ = smooth([add(*parts)], seen_as, past, (ppm[:n] - level) / scale, np.zeros(1), np.array([s["noise_var"]]))
+    state, _ = smooth(
+        [add(*parts)],
+        seen_as,
+        past,
+        (ppm[:n] - level) / scale,
+        np.zeros(1),
+        np.array([s["noise_var"]]),
+    )
     state = scale * state[0]
     pieces = [
         ("Trend, ppm", state[:, 0] + level, "trend", "f4", 1.8, 1),
@@ -262,9 +368,23 @@ def co2():
 
 
 def charts():
-    best, ml2, joint, laplace = (fit(f"state-space/{k}") for k in ("co2_ml2", "g_winml_ml", "rain_joint_nuts", "rain_laplace_fullrank_vi"))
+    best, ml2, joint, laplace = (
+        fit(f"state-space/{k}")
+        for k in (
+            "co2_ml2",
+            "g_winml_ml",
+            "rain_joint_nuts",
+            "rain_laplace_fullrank_vi",
+        )
+    )
     co2_draws = {k: fit(f"state-space/co2_{k}") for k in ("mf", "fr")}
-    names = dict(mf="g_winmf_mf", fr="g_winfr_fr", nuts="g_winnuts_nuts", Fmf="g_fullmf_mf", Ffr="g_fullfr_fr")
+    names = dict(
+        mf="g_winmf_mf",
+        fr="g_winfr_fr",
+        nuts="g_winnuts_nuts",
+        Fmf="g_fullmf_mf",
+        Ffr="g_fullfr_fr",
+    )
     window = {k: fit(f"state-space/{v}") for k, v in names.items()}
     current, wet = one_kernel("transport")[1], one_kernel("wet_day")[1]
 
@@ -291,12 +411,48 @@ def charts():
         ),
     ))  # fmt: skip
     methods = "Blue: mean-field VI. Green: full-rank VI. Purple: NUTS. Orange line: ML-II. Dashed: the best settings of the whole record."
-    save_chart(PAGE, "p-fast", "Lengthscale of the quick piece", numbers, f"{methods} The narrow curves use the whole record.")
-    save_chart(PAGE, "p-slow", "Size of the slow piece", numbers, f"{methods} The narrow curves use the whole record.")
-    save_chart(PAGE, "p-ell", "Lengthscale of the CO₂ trend", numbers, "Blue: mean-field VI. Green: full-rank VI. Orange line: ML-II.")
-    save_chart(PAGE, "p-per", "Period of the CO₂ cycle", numbers, "Blue: mean-field VI. Green: full-rank VI. Orange line: ML-II. Dashed: one year.")
-    save_chart(PAGE, "p-rell", "How long a wet spell lasts", numbers, "Green: joint NUTS. Purple: Laplace evidence. Dashed: the best settings of the whole record.")
-    save_chart(PAGE, "p-rsd", "Size of the swings in the chance of rain", numbers, "Green: joint NUTS. Purple: Laplace evidence. Dashed: the best settings of the whole record.")
+    save_chart(
+        PAGE,
+        "p-fast",
+        "Lengthscale of the quick piece",
+        numbers,
+        f"{methods} The narrow curves use the whole record.",
+    )
+    save_chart(
+        PAGE,
+        "p-slow",
+        "Size of the slow piece",
+        numbers,
+        f"{methods} The narrow curves use the whole record.",
+    )
+    save_chart(
+        PAGE,
+        "p-ell",
+        "Lengthscale of the CO₂ trend",
+        numbers,
+        "Blue: mean-field VI. Green: full-rank VI. Orange line: ML-II.",
+    )
+    save_chart(
+        PAGE,
+        "p-per",
+        "Period of the CO₂ cycle",
+        numbers,
+        "Blue: mean-field VI. Green: full-rank VI. Orange line: ML-II. Dashed: one year.",
+    )
+    save_chart(
+        PAGE,
+        "p-rell",
+        "How long a wet spell lasts",
+        numbers,
+        "Green: joint NUTS. Purple: Laplace evidence. Dashed: the best settings of the whole record.",
+    )
+    save_chart(
+        PAGE,
+        "p-rsd",
+        "Size of the swings in the chance of rain",
+        numbers,
+        "Green: joint NUTS. Purple: Laplace evidence. Dashed: the best settings of the whole record.",
+    )
 
 
 if __name__ == "__main__":

@@ -33,6 +33,9 @@ if __name__ == "__main__":
         errors=said["errors"],
         **{k: said["shown"][k] for k in ("moves", "plane", "layer", "days")},
         # the days to learn from, and then the days of the test, for the code on the page
-        profiles=dict(temperature=pack(100 * d["X"][q].ravel()), learn=int((d["year"][q] < LEARN).sum())),
+        profiles=dict(
+            temperature=pack(100 * d["X"][q].ravel()),
+            learn=int((d["year"][q] < LEARN).sum()),
+        ),
     )
     write(HERE, "bend", FIGURES, data)

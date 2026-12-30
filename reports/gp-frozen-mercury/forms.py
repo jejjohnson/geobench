@@ -1,6 +1,6 @@
 """What a gap costs in each form of the same GP: a long record of daily weather, with every day and with a tenth of them missing.
 
-    pixi run dvc repro reports/gp-frozen-mercury/dvc.yaml:forms
+pixi run dvc repro reports/gp-frozen-mercury/dvc.yaml:forms
 """
 
 import json
@@ -17,7 +17,9 @@ from geobench.tutorials.settings import read_settings
 
 CONFIG = read_settings(__file__)
 N, NOISE, RATE = CONFIG["days"], CONFIG["noise"] ** 2, np.sqrt(3) / CONFIG["length"]
-STEP = np.exp(-RATE) * np.array([[1 + RATE, 1.0], [-(RATE**2), 1 - RATE]])  # the state (f, f′) from day to day
+STEP = np.exp(-RATE) * np.array(
+    [[1 + RATE, 1.0], [-(RATE**2), 1 - RATE]]
+)  # the state (f, f′) from day to day
 FIRST = CONFIG["size"] ** 2 * np.diag([1.0, RATE**2])
 JUMP = FIRST - STEP @ FIRST @ STEP.T
 
@@ -30,7 +32,9 @@ def moment(y, seen):
     """K_oo + σ²I, a Cholesky factor of it, and the mean on every day."""
     K = toeplitz(covariance(np.arange(N)))
     row = np.flatnonzero(seen)
-    return K[:, row] @ cho_solve(cho_factor(K[np.ix_(row, row)] + NOISE * np.eye(len(row)), lower=True), y[row])
+    return K[:, row] @ cho_solve(
+        cho_factor(K[np.ix_(row, row)] + NOISE * np.eye(len(row)), lower=True), y[row]
+    )
 
 
 def precision(y, seen):
@@ -42,8 +46,17 @@ def precision(y, seen):
     main[:, 0, 0] += seen / NOISE
     side = -back @ STEP  # block (n + 1, n)
     band = np.zeros((4, 2 * N))  # the lower diagonals
-    band[0, 0::2], band[0, 1::2], band[1, 0::2] = main[:, 0, 0], main[:, 1, 1], main[:, 1, 0]
-    band[1, 1:-1:2], band[2, 0:-2:2], band[2, 1:-2:2], band[3, 0:-2:2] = side[0, 1], side[0, 0], side[1, 1], side[1, 0]
+    band[0, 0::2], band[0, 1::2], band[1, 0::2] = (
+        main[:, 0, 0],
+        main[:, 1, 1],
+        main[:, 1, 0],
+    )
+    band[1, 1:-1:2], band[2, 0:-2:2], band[2, 1:-2:2], band[3, 0:-2:2] = (
+        side[0, 1],
+        side[0, 0],
+        side[1, 1],
+        side[1, 0],
+    )
     right = np.zeros(2 * N)
     right[0::2] = np.where(seen, y, 0) / NOISE
     return solveh_banded(band, right, lower=True)[0::2]
@@ -67,7 +80,13 @@ def spectral(y, seen):
         full[row] = x
         return times(full, power)[row] + NOISE * x
 
-    x, failed = cg(LinearOperator((len(row),) * 2, product), y[row], rtol=CONFIG["tolerance"], maxiter=CONFIG["iterations"], callback=count.append)
+    x, failed = cg(
+        LinearOperator((len(row),) * 2, product),
+        y[row],
+        rtol=CONFIG["tolerance"],
+        maxiter=CONFIG["iterations"],
+        callback=count.append,
+    )
     assert not failed
     ITERATIONS["spectral"] = len(count)
     full = np.zeros(N)
@@ -94,18 +113,34 @@ def filter_and_smoother(y, seen):
     return m[:, 0]
 
 
-FORMS = dict(moment=moment, precision=precision, spectral=spectral, state=filter_and_smoother)
+FORMS = dict(
+    moment=moment, precision=precision, spectral=spectral, state=filter_and_smoother
+)
 
 if __name__ == "__main__":
     rng = np.random.default_rng(CONFIG["seed"])
     every = np.ones(N, bool)
     some = rng.random(N) >= CONFIG["gaps"]
-    y = np.linalg.cholesky(toeplitz(covariance(np.arange(N)))) @ rng.standard_normal(N) + np.sqrt(NOISE) * rng.standard_normal(N)
-    inner = slice(CONFIG["ends"], -CONFIG["ends"])  # the ring of the spectral form differs at the ends
+    y = np.linalg.cholesky(toeplitz(covariance(np.arange(N)))) @ rng.standard_normal(
+        N
+    ) + np.sqrt(NOISE) * rng.standard_normal(N)
+    inner = slice(
+        CONFIG["ends"], -CONFIG["ends"]
+    )  # the ring of the spectral form differs at the ends
     said = {}
     for name, solve in FORMS.items():
-        seconds = [median_seconds(lambda seen=seen, solve=solve: solve(y, seen), fewest=CONFIG["repeats"], at_least=CONFIG["seconds"]) for seen in (every, some)]
-        off = [float(abs(solve(y, seen) - moment(y, seen))[inner].max()) for seen in (every, some)]
+        seconds = [
+            median_seconds(
+                lambda seen=seen, solve=solve: solve(y, seen),
+                fewest=CONFIG["repeats"],
+                at_least=CONFIG["seconds"],
+            )
+            for seen in (every, some)
+        ]
+        off = [
+            float(abs(solve(y, seen) - moment(y, seen))[inner].max())
+            for seen in (every, some)
+        ]
         said[name] = dict(every=seconds[0], some=seconds[1], off=max(off))
         print(name, said[name])
     said["iterations"], said["seen"] = ITERATIONS["spectral"], int(some.sum())

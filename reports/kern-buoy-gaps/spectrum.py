@@ -17,11 +17,16 @@ from model import START, YEAR, buoy  # noqa: E402
 CONFIG = read_settings(__file__)
 
 
-LONG, GAP = CONFIG["long"], slice(*CONFIG["gap"])  # hours: a window of ten days, and the 36 hours in its middle that we hide
+LONG, GAP = (
+    CONFIG["long"],
+    slice(*CONFIG["gap"]),
+)  # hours: a window of ten days, and the 36 hours in its middle that we hide
 SUMMER = CONFIG["summer"]  # June to the middle of September, as parts of a year
 LEARN, TEST = CONFIG["learn"], CONFIG["test"]
 LATITUDE = CONFIG["latitude"]  # °N, the buoy
-INERTIAL = 2 * np.sin(np.deg2rad(LATITUDE)) * 24 / 23.9345  # cycles per day: how often a current turns because the Earth does
+INERTIAL = (
+    2 * np.sin(np.deg2rad(LATITUDE)) * 24 / 23.9345
+)  # cycles per day: how often a current turns because the Earth does
 
 
 def rough(a, b, size, ell):
@@ -31,7 +36,9 @@ def rough(a, b, size, ell):
 
 def bump(a, b, size, ell, f):
     """A bump of weight around the frequency f, of width 1 / (2π ell): an RBF times a cosine."""
-    return size**2 * KERNELS["rbf"](a, b, ell) * np.cos(2 * np.pi * f * (a[:, None] - b))
+    return (
+        size**2 * KERNELS["rbf"](a, b, ell) * np.cos(2 * np.pi * f * (a[:, None] - b))
+    )
 
 
 def beat(a, b, size, ell):
@@ -42,7 +49,9 @@ def beat(a, b, size, ell):
 def clock(a, b, along, across, ell, hour):
     """The daily cycle with a favourite hour: `along` is the size of the wave that has its top at this hour, `across` of the wave six hours later."""
     wave = lambda t, h: np.cos(2 * np.pi * (t - h / 24))
-    both = along**2 * np.outer(wave(a, hour), wave(b, hour)) + across**2 * np.outer(wave(a, hour + 6), wave(b, hour + 6))
+    both = along**2 * np.outer(wave(a, hour), wave(b, hour)) + across**2 * np.outer(
+        wave(a, hour + 6), wave(b, hour + 6)
+    )
     return KERNELS["matern12"](a, b, ell) * both
 
 
@@ -50,10 +59,28 @@ def clock(a, b, along, across, ell, hour):
 MODELS = {
     "rbf": (lambda a, b, s, m: bump(a, b, s, m, 0), CONFIG["models_starts"]["rbf"]),
     "matern": (rough, CONFIG["models_starts"]["matern"]),
-    "day": (lambda a, b, s, m, s1, m1: rough(a, b, s, m) + beat(a, b, s1, m1), CONFIG["models_starts"]["day"]),
-    "turn": (lambda a, b, s, m, s1, m1, s2, m2, f: rough(a, b, s, m) + beat(a, b, s1, m1) + bump(a, b, s2, m2, f), CONFIG["models_starts"]["turn"]),
-    "bumps": (lambda a, b, s0, m0, s1, m1, s2, m2, f: bump(a, b, s0, m0, 0) + bump(a, b, s1, m1, 1) + bump(a, b, s2, m2, f), *CONFIG["models_starts"]["bumps"]),
-    "clock": (lambda a, b, s, m, along, across, m1, hour: rough(a, b, s, m) + clock(a, b, along, across, m1, hour), CONFIG["models_starts"]["clock"]),
+    "day": (
+        lambda a, b, s, m, s1, m1: rough(a, b, s, m) + beat(a, b, s1, m1),
+        CONFIG["models_starts"]["day"],
+    ),
+    "turn": (
+        lambda a, b, s, m, s1, m1, s2, m2, f: (
+            rough(a, b, s, m) + beat(a, b, s1, m1) + bump(a, b, s2, m2, f)
+        ),
+        CONFIG["models_starts"]["turn"],
+    ),
+    "bumps": (
+        lambda a, b, s0, m0, s1, m1, s2, m2, f: (
+            bump(a, b, s0, m0, 0) + bump(a, b, s1, m1, 1) + bump(a, b, s2, m2, f)
+        ),
+        *CONFIG["models_starts"]["bumps"],
+    ),
+    "clock": (
+        lambda a, b, s, m, along, across, m1, hour: (
+            rough(a, b, s, m) + clock(a, b, along, across, m1, hour)
+        ),
+        CONFIG["models_starts"]["clock"],
+    ),
 }
 
 

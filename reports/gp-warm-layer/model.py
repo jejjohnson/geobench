@@ -27,13 +27,18 @@ HERE = Path(__file__).resolve().parent
 NAMES = ("size", "reach", "memory", "tall", "ripple", "ripple_tall", "noise")
 GUESS = CONFIG["guess"]
 VISIT = CONFIG["visit"]  # days
-SOUTHERN = CONFIG["southern"]  # km: the profiles beyond this line are in Fram Strait, where the water comes in
+SOUTHERN = CONFIG[
+    "southern"
+]  # km: the profiles beyond this line are in Fram Strait, where the water comes in
 
 
 def profiles():
     with np.load(HERE / "data/profiles.npz") as data:
         keep = data["y"] > SOUTHERN
-        out = {name: data[name][keep].astype(float) for name in ("x", "y", "day", "instrument", "celsius")}
+        out = {
+            name: data[name][keep].astype(float)
+            for name in ("x", "y", "day", "instrument", "celsius")
+        }
         return out | {"depth": data["depth"].astype(float)}
 
 
@@ -43,10 +48,19 @@ class Visits:
     def __init__(self):
         data = profiles()
         key = data["instrument"] * 10_000 + data["day"] // VISIT
-        _, first, which, count = np.unique(key, return_index=True, return_inverse=True, return_counts=True)
-        mean = lambda a: np.stack([np.bincount(which, column) for column in a.T], axis=1) / count[:, None]
+        _, first, which, count = np.unique(
+            key, return_index=True, return_inverse=True, return_counts=True
+        )
+        mean = lambda a: (
+            np.stack([np.bincount(which, column) for column in a.T], axis=1)
+            / count[:, None]
+        )
         self.place = mean(np.stack([data["x"], data["y"], data["day"]], axis=1))
-        self.celsius, self.instrument, self.z = (mean(data["celsius"]), data["instrument"][first].astype(int), data["depth"])
+        self.celsius, self.instrument, self.z = (
+            mean(data["celsius"]),
+            data["instrument"][first].astype(int),
+            data["depth"],
+        )
         self.count = count
         # every instrument counts the same, or most of the mean would be the Beaufort Sea
         weight = 1 / np.bincount(self.instrument)[self.instrument]
@@ -61,17 +75,23 @@ def lengths(theta):
 
 
 def kernel(theta, a, b, nu=2.5):
-    return theta["size"] ** 2 * matern(np.sqrt(squared_distances(a / lengths(theta), b / lengths(theta))), 1.0, nu)
+    return theta["size"] ** 2 * matern(
+        np.sqrt(squared_distances(a / lengths(theta), b / lengths(theta))), 1.0, nu
+    )
 
 
 def ripples(theta, z):
     """R (L, L), the covariance of what belongs to one visit only."""
-    return theta["ripple"] ** 2 * matern(np.abs(z[:, None] - z) / theta["ripple_tall"], 1.0, 1.5) + theta["noise"] ** 2 * np.eye(len(z))
+    return theta["ripple"] ** 2 * matern(
+        np.abs(z[:, None] - z) / theta["ripple_tall"], 1.0, 1.5
+    ) + theta["noise"] ** 2 * np.eye(len(z))
 
 
 def inputs(place, z):
     """Every place at every depth, (V L, 4)."""
-    return np.concatenate([np.repeat(place, len(z), axis=0), np.tile(z, len(place))[:, None]], axis=1)
+    return np.concatenate(
+        [np.repeat(place, len(z), axis=0), np.tile(z, len(place))[:, None]], axis=1
+    )
 
 
 def covariance(theta, place, z, nu=2.5):
@@ -86,9 +106,18 @@ def covariance(theta, place, z, nu=2.5):
 
 
 def exact_score(theta, place, z, g, nu=2.5):
-    factor = cholesky(covariance(theta, place, z, nu), lower=True, overwrite_a=True, check_finite=False)
+    factor = cholesky(
+        covariance(theta, place, z, nu),
+        lower=True,
+        overwrite_a=True,
+        check_finite=False,
+    )
     half = solve_triangular(factor, g.ravel(), lower=True, check_finite=False)
-    return -0.5 * half @ half - np.log(np.diag(factor)).sum() - 0.5 * g.size * np.log(2 * np.pi)
+    return (
+        -0.5 * half @ half
+        - np.log(np.diag(factor)).sum()
+        - 0.5 * g.size * np.log(2 * np.pi)
+    )
 
 
 # ---- the summary: what the visits say about g at M places
@@ -100,7 +129,9 @@ def choose(theta, x, M):
     for j in range(M):
         i = int(left.argmax())
         chosen.append(i)
-        U[:, j] = (kernel(theta, x, x[i : i + 1])[:, 0] - U[:, :j] @ U[i, :j]) / np.sqrt(left[i])
+        U[:, j] = (
+            kernel(theta, x, x[i : i + 1])[:, 0] - U[:, :j] @ U[i, :j]
+        ) / np.sqrt(left[i])
         left = np.maximum(left - U[:, j] ** 2, 0)
     return x[chosen]
 
@@ -116,7 +147,9 @@ class Places:
 
     def features(self, x):
         """U = K_XZ L⁻ᵀ, (N, M)."""
-        return solve_triangular(self.L, kernel(self.theta, self.Z, x), lower=True, check_finite=False).T
+        return solve_triangular(
+            self.L, kernel(self.theta, self.Z, x), lower=True, check_finite=False
+        ).T
 
 
 class Waves:
@@ -128,12 +161,18 @@ class Waves:
 
     def features(self, x):
         turns = x @ self.w.T
-        return self.theta["size"] * np.sqrt(1 / len(self.w)) * np.concatenate([np.cos(turns), np.sin(turns)], axis=1)
+        return (
+            self.theta["size"]
+            * np.sqrt(1 / len(self.w))
+            * np.concatenate([np.cos(turns), np.sin(turns)], axis=1)
+        )
 
 
 def student(rng, shape):
     """Wavenumbers of the Matérn-5/2 kernel with lengthscales of one: a Student-t with 5 degrees of freedom, (*shape, 4)."""
-    return rng.normal(size=(*shape, 4)) / np.sqrt(rng.chisquare(5, size=(*shape, 1)) / 5)
+    return rng.normal(size=(*shape, 4)) / np.sqrt(
+        rng.chisquare(5, size=(*shape, 1)) / 5
+    )
 
 
 def whitened(theta, features, place, z):
@@ -143,7 +182,11 @@ def whitened(theta, features, place, z):
     for first in range(0, len(place), 64):
         some = place[first : first + 64]
         U = features(inputs(some, z)).reshape(len(some), len(z), -1)
-        out.append(solve_triangular(root, U.transpose(1, 0, 2).reshape(len(z), -1), lower=True).reshape(len(z), len(some), -1).transpose(1, 0, 2))
+        out.append(
+            solve_triangular(root, U.transpose(1, 0, 2).reshape(len(z), -1), lower=True)
+            .reshape(len(z), len(some), -1)
+            .transpose(1, 0, 2)
+        )
     return np.concatenate(out)
 
 
@@ -156,11 +199,15 @@ class Weights:
 
     def draw(self, rng, S):
         """(M, S)."""
-        return self.mean[:, None] + solve_triangular(self.factor.T, rng.normal(size=(len(self.mean), S)), lower=False)
+        return self.mean[:, None] + solve_triangular(
+            self.factor.T, rng.normal(size=(len(self.mean), S)), lower=False
+        )
 
     def map(self, U):
         """Mean and variance of what the patterns say."""
-        return U @ self.mean, (solve_triangular(self.factor, U.T, lower=True) ** 2).sum(axis=0)
+        return U @ self.mean, (solve_triangular(self.factor, U.T, lower=True) ** 2).sum(
+            axis=0
+        )
 
 
 def gram(U):
@@ -173,7 +220,12 @@ def bound(theta, U, white, z, visits):
     B = cholesky(gram(U) + np.eye(U.shape[1]), lower=True)
     half = solve_triangular(B, U.T @ white, lower=True)
     root = cholesky(ripples(theta, z), lower=True)
-    fit = -0.5 * (white @ white - half @ half) - np.log(np.diag(B)).sum() - visits * np.log(np.diag(root)).sum() - 0.5 * len(white) * np.log(2 * np.pi)
+    fit = (
+        -0.5 * (white @ white - half @ half)
+        - np.log(np.diag(B)).sum()
+        - visits * np.log(np.diag(root)).sum()
+        - 0.5 * len(white) * np.log(2 * np.pi)
+    )
     x = np.stack([np.zeros(len(z))] * 3 + [z], axis=1)
     whole = visits * np.trace(cho_solve((root, True), kernel(theta, x, x)))
     return fit - 0.5 * (whole - (U**2).sum()), fit
@@ -191,23 +243,35 @@ class Samples:
     def __init__(self, theta, F, S, rng, places=None, weights=None):
         self.theta, self.F = theta, F
         self.w = (student(rng, (S, F)) / lengths(theta)).astype("f4")
-        self.b, self.a = (rng.uniform(0, 2 * np.pi, (S, F)).astype("f4"), rng.normal(size=(S, F)).astype("f4"))
+        self.b, self.a = (
+            rng.uniform(0, 2 * np.pi, (S, F)).astype("f4"),
+            rng.normal(size=(S, F)).astype("f4"),
+        )
         self.Z = self.v = None
         if places is not None:
             u = places.L @ weights.draw(rng, S)
-            there = self.waves(places.Z).T + np.sqrt(1e-6) * theta["size"] * rng.normal(size=u.shape)
+            there = self.waves(places.Z).T + np.sqrt(1e-6) * theta["size"] * rng.normal(
+                size=u.shape
+            )
             self.Z, self.v = places.Z, cho_solve((places.L, True), u - there)
 
     def waves(self, x):
         """f₀, (S, N)."""
         x = x.astype("f4")
-        out = np.stack([np.cos(x @ w.T + b) @ a for w, b, a in zip(self.w, self.b, self.a, strict=True)])
+        out = np.stack(
+            [
+                np.cos(x @ w.T + b) @ a
+                for w, b, a in zip(self.w, self.b, self.a, strict=True)
+            ]
+        )
         return self.theta["size"] * np.sqrt(2 / self.F) * out.astype(float)
 
     def __call__(self, x):
         """(S, N)."""
         out = self.waves(x)
-        return out if self.v is None else out + (kernel(self.theta, x, self.Z) @ self.v).T
+        return (
+            out if self.v is None else out + (kernel(self.theta, x, self.Z) @ self.v).T
+        )
 
 
 def settings():

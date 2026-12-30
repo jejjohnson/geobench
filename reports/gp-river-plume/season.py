@@ -46,7 +46,29 @@ if __name__ == "__main__":
             begin = time.perf_counter()
             jax.block_until_ready(look(theta))
             seconds = time.perf_counter() - begin
-            fitted, best, steps = climb(lambda p, x, y: score(p, z, x, y, way), theta, x, y, steps=25)
-            rows.append(dict(way=way, M=count, **named(fitted), score=best, steps=steps, seconds=seconds))
+            fitted, best, steps = climb(
+                lambda p, x, y: score(p, z, x, y, way), theta, x, y, steps=25
+            )
+            rows.append(
+                dict(
+                    way=way,
+                    M=count,
+                    **named(fitted),
+                    score=best,
+                    steps=steps,
+                    seconds=seconds,
+                )
+            )
             print(rows[-1], flush=True)
-    (HERE / "fits/season.json").write_text(json.dumps(dict(readings=len(y), table_gb=8 * len(y) ** 2 / 1e9, cross=cross, rows=rows, subset=few), indent=1))
+    (HERE / "fits/season.json").write_text(
+        json.dumps(
+            dict(
+                readings=len(y),
+                table_gb=8 * len(y) ** 2 / 1e9,
+                cross=cross,
+                rows=rows,
+                subset=few,
+            ),
+            indent=1,
+        )
+    )

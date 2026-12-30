@@ -22,7 +22,10 @@ from geobench.tutorials.settings import read_settings
 
 jax.config.update("jax_enable_x64", True)
 CONFIG = read_settings(__file__)
-NAMES = {"rough": ("size", "reach", "noise"), "two": ("size", "reach", "noise", "fast_size", "fast_reach")}
+NAMES = {
+    "rough": ("size", "reach", "noise"),
+    "two": ("size", "reach", "noise", "fast_size", "fast_reach"),
+}
 NAMES |= dict.fromkeys(("bends", "smooth"), NAMES["rough"])
 
 
@@ -31,8 +34,14 @@ def kernel(kind, s):
     e = jnp.exp(s)
     if kind == "smooth":
         return kl.RBF(lengthscale=e[1], variance=e[0] ** 2)
-    slow = kl.Matern(nu=0.5 if kind == "rough" else 1.5, lengthscale=e[1], variance=e[0] ** 2)
-    return slow + kl.Matern(nu=1.5, lengthscale=e[4], variance=e[3] ** 2) if kind == "two" else slow
+    slow = kl.Matern(
+        nu=0.5 if kind == "rough" else 1.5, lengthscale=e[1], variance=e[0] ** 2
+    )
+    return (
+        slow + kl.Matern(nu=1.5, lengthscale=e[4], variance=e[3] ** 2)
+        if kind == "two"
+        else slow
+    )
 
 
 def covariance(kind, s, t):
@@ -42,7 +51,9 @@ def covariance(kind, s, t):
 
 
 def evidence(A, y):
-    return gi.gaussian_log_prob(jnp.zeros(len(y)), lx.MatrixLinearOperator(A, lx.positive_semidefinite_tag), y)
+    return gi.gaussian_log_prob(
+        jnp.zeros(len(y)), lx.MatrixLinearOperator(A, lx.positive_semidefinite_tag), y
+    )
 
 
 def left_out(A, y, length=1):
@@ -68,20 +79,39 @@ def log_density(off, var):
 
 def score(criterion, kind, s, t, y, length):
     A = covariance(kind, s, t)
-    return evidence(A, y) if criterion == "evidence" else log_density(*left_out(A, y, 1 if criterion == "one" else length)).sum()
+    return (
+        evidence(A, y)
+        if criterion == "evidence"
+        else log_density(*left_out(A, y, 1 if criterion == "one" else length)).sum()
+    )
 
 
-slopes = jax.jit(jax.value_and_grad(lambda s, *a: -score(*a[:2], s, *a[2:])), static_argnums=(1, 2, 5))
+slopes = jax.jit(
+    jax.value_and_grad(lambda s, *a: -score(*a[:2], s, *a[2:])),
+    static_argnums=(1, 2, 5),
+)
 
 
 def fit(criterion, kind, t, y, length=1):
     """The best settings (their logarithms), and their score."""
     names, ends = NAMES[kind], []
     bounds = [np.log(CONFIG["bounds"][k]) for k in names]
-    loss = lambda s: tuple(np.asarray(v, float) for v in slopes(s, criterion, kind, jnp.asarray(t), jnp.asarray(y), length))
+    loss = lambda s: tuple(
+        np.asarray(v, float)
+        for v in slopes(s, criterion, kind, jnp.asarray(t), jnp.asarray(y), length)
+    )
     for reach in CONFIG["reaches"]:
         first = np.log([reach if k == "reach" else CONFIG["start"][k] for k in names])
-        ends.append(minimize(loss, first, jac=True, method="L-BFGS-B", bounds=bounds, options=dict(maxiter=CONFIG["steps"])))
+        ends.append(
+            minimize(
+                loss,
+                first,
+                jac=True,
+                method="L-BFGS-B",
+                bounds=bounds,
+                options=dict(maxiter=CONFIG["steps"]),
+            )
+        )
     best = min(ends, key=lambda e: e.fun)
     return best.x, -float(best.fun)
 

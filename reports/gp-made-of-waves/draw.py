@@ -34,7 +34,10 @@ FIGURES = {
     "hidden": "Hide a barometer, and predict it",
     "cost": "What it costs",
 }
-HOUR, EVERY = CONFIG["hour"], CONFIG["every"]  # the hour that is solved in the browser, and every so many hours of the slider
+HOUR, EVERY = (
+    CONFIG["hour"],
+    CONFIG["every"],
+)  # the hour that is solved in the browser, and every so many hours of the slider
 SHOWN = CONFIG["shown"]  # hidden barometers
 
 
@@ -56,8 +59,18 @@ def hidden_ones(lat, lon, hour, hpa, station):
     for name in order[np.linspace(0, len(order) - 1, SHOWN).round().astype(int)]:
         mine = np.flatnonzero(station == name)
         mine = mine[np.argsort(hour[mine])]
-        one = dict(place=f"{np.median(lat[mine]):.0f}° N, {-np.median(lon[mine]):.0f}° W", hour=hour[mine].astype(int).tolist(), measured=hpa[mine].round(1).tolist())
-        found.append(one | {way: ways[way][:, mine].round(2).astype(float).round(2).tolist() for way in ways})
+        one = dict(
+            place=f"{np.median(lat[mine]):.0f}° N, {-np.median(lon[mine]):.0f}° W",
+            hour=hour[mine].astype(int).tolist(),
+            measured=hpa[mine].round(1).tolist(),
+        )
+        found.append(
+            one
+            | {
+                way: ways[way][:, mine].round(2).astype(float).round(2).tolist()
+                for way in ways
+            }
+        )
     return found
 
 
@@ -66,7 +79,9 @@ def figure_data():
     (lat, lon), hour = places(), where[:, 2] + CENTRE
     shown = np.flatnonzero(hour % EVERY == 0)
     shown = shown[np.argsort(hour[shown], kind="stable")]
-    lows = [np.flatnonzero(hour == t)[hpa[hour == t].argmin()] for t in range(0, 192, EVERY)]
+    lows = [
+        np.flatnonzero(hour == t)[hpa[hour == t].argmin()] for t in range(0, 192, EVERY)
+    ]
     compare = json.loads((HERE / "fits/compare.json").read_text())
     now = hour == HOUR
     with np.load(HERE / "fits/week.npz") as week:
@@ -84,5 +99,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_features.md", [HERE / "waves.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "features", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_features.md", [HERE / "waves.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "features", module, FIGURES, INTRO / "start.css")
+    )

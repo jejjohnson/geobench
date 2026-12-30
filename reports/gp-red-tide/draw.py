@@ -22,8 +22,16 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole"))
-BORROWED = {INTRO / "start.js": ("cholesky", "forward"), KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",)}
+INTRO, KUROSHIO, COASTS, OZONE = (
+    HERE.parent / name
+    for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole")
+)
+BORROWED = {
+    INTRO / "start.js": ("cholesky", "forward"),
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+    OZONE / "ozone.js": ("halves",),
+}
 TURN = np.radians(CONFIG["turn"])  # as in model.py, which needs jax
 STATIONS = CONFIG["stations"]  # of each kind of cast
 WORDS = {
@@ -49,8 +57,17 @@ def load(name):
 
 def flat(lat, lon):
     """Degrees to km along the coast and away from it, as in model.py."""
-    east, north = (np.asarray(lon) + 82.5) * 111.2 * np.cos(np.radians(27.0)), (np.asarray(lat) - 27.0) * 111.2
-    return np.stack([north * np.cos(TURN) - east * np.sin(TURN), east * np.cos(TURN) + north * np.sin(TURN)], -1)
+    east, north = (
+        (np.asarray(lon) + 82.5) * 111.2 * np.cos(np.radians(27.0)),
+        (np.asarray(lat) - 27.0) * 111.2,
+    )
+    return np.stack(
+        [
+            north * np.cos(TURN) - east * np.sin(TURN),
+            east * np.cos(TURN) + north * np.sin(TURN),
+        ],
+        -1,
+    )
 
 
 def bottles():
@@ -63,8 +80,15 @@ def beach(b, saved):
     km, spots = flat(b["lat"], b["lon"]), flat(*saved["beach"].T)
     far = np.sqrt(((km[:, None] - spots[None]) ** 2).sum(2))
     close = far.min(1) < 6
-    near = [[5 * int(far[i].argmin()), int(b["day"][i]), int(round(b["cells"][i] * 0.003))] for i in np.flatnonzero(close)]
-    return dict(mean={n: pack(100 * saved[f"{n}_beach_mean"], np.int16) for n in names}, sd={n: pack(100 * np.sqrt(saved[f"{n}_beach_var"]), np.int16) for n in names}, near=near)
+    near = [
+        [5 * int(far[i].argmin()), int(b["day"][i]), int(round(b["cells"][i] * 0.003))]
+        for i in np.flatnonzero(close)
+    ]
+    return dict(
+        mean={n: pack(100 * saved[f"{n}_beach_mean"], np.int16) for n in names},
+        sd={n: pack(100 * np.sqrt(saved[f"{n}_beach_var"]), np.int16) for n in names},
+        near=near,
+    )
 
 
 def line(b):
@@ -73,10 +97,31 @@ def line(b):
     km = flat(b["lat"], b["lon"])
     odd = (b["day"] == 28) & (b["salinity"] == 8.0)
     here = km[odd][0]
-    keep = np.isfinite(b["salinity"]) & (b["day"] >= 21) & (abs(km[:, 0] - here[0]) < 55) & (abs(km[:, 1] - here[1]) < 12) & ~((b["day"] == 28) & (b["salinity"] == 13.2))
+    keep = (
+        np.isfinite(b["salinity"])
+        & (b["day"] >= 21)
+        & (abs(km[:, 0] - here[0]) < 55)
+        & (abs(km[:, 1] - here[1]) < 12)
+        & ~((b["day"] == 28) & (b["salinity"] == 13.2))
+    )
     along, value = km[keep, 0], b["salinity"][keep]
-    fits = {name: dict(mean=round(row["mean"], 2), size=round(row["size"], 2), reach=round(row["along"], 1), noise=round(row["extra"], 2)) for name, row in said.items()}
-    return dict(x=along.round(2).tolist(), y=value.round(2).tolist(), odd=int(np.flatnonzero(odd[keep])[0]), low=-20, high=80, set=fits)
+    fits = {
+        name: dict(
+            mean=round(row["mean"], 2),
+            size=round(row["size"], 2),
+            reach=round(row["along"], 1),
+            noise=round(row["extra"], 2),
+        )
+        for name, row in said.items()
+    }
+    return dict(
+        x=along.round(2).tolist(),
+        y=value.round(2).tolist(),
+        odd=int(np.flatnonzero(odd[keep])[0]),
+        low=-20,
+        high=80,
+        set=fits,
+    )
 
 
 def casts():
@@ -89,20 +134,44 @@ def casts():
         rows = np.linspace(0, len(truth) - 1, STATIONS).round().astype(int)
         # the station where the plain GP is the most impossible is one of them, and the first to be shown
         guess = saved[f"{what}_guess"]
-        worst = int(guess.min(1).argmin() if what == "oxygen" else (np.maximum.accumulate(guess, 1) - guess).max(1).argmax())
+        worst = int(
+            guess.min(1).argmin()
+            if what == "oxygen"
+            else (np.maximum.accumulate(guess, 1) - guess).max(1).argmax()
+        )
         first[what] = int(abs(rows - worst).argmin()) + 1
         rows[first[what] - 1] = worst
         cut = lambda v, rows=rows: v[rows][:, show]
         out[what] = pack(cut(truth) * scales[what], np.int16)
         for name, tail in ((what, ""), (other, "_sign")):
             for part in ("guess", "low", "high"):
-                out[f"{what}{tail}_{part}"] = pack(cut(saved[f"{name}_{part}"]) * scales[what], np.int16)
-    return dict(depth=depth[show].astype(int).tolist(), seen=np.flatnonzero(seen[show]).tolist(), n=STATIONS, first=first, scale=scales, v=out)
+                out[f"{what}{tail}_{part}"] = pack(
+                    cut(saved[f"{name}_{part}"]) * scales[what], np.int16
+                )
+    return dict(
+        depth=depth[show].astype(int).tolist(),
+        seen=np.flatnonzero(seen[show]).tolist(),
+        n=STATIONS,
+        first=first,
+        scale=scales,
+        v=out,
+    )
 
 
 def storms():
     said = load("storms")
-    rows = [dict(count=r["count"], mean=np.round(r["mean"][2::5], 3).tolist(), sd=np.round(r["sd"][2::5], 3).tolist(), peak=r["peak"], rate=r["rate"], low=r["low"], high=r["high"]) for r in said["rows"]]
+    rows = [
+        dict(
+            count=r["count"],
+            mean=np.round(r["mean"][2::5], 3).tolist(),
+            sd=np.round(r["sd"][2::5], 3).tolist(),
+            peak=r["peak"],
+            rate=r["rate"],
+            low=r["low"],
+            high=r["high"],
+        )
+        for r in said["rows"]
+    ]
     return dict(seasons=said["seasons"], rows=rows)
 
 
@@ -110,10 +179,25 @@ def figure_data():
     b, saved = bottles(), np.load(HERE / "fits/maps.npz")
     fits = {row["name"]: row for row in load("settings")}
     tests = load("hidden")
-    dots = dict(lon=pack((b["lon"] + 84) * 1e4, np.int16), lat=pack((b["lat"] - 27) * 1e4, np.int16), day=pack(b["day"], np.uint8), count=pack(np.maximum(np.round(b["cells"] * 0.003), b["cells"] > 0), np.int32), km=pack(flat(b["lat"], b["lon"])[:, 0], np.int16))
+    dots = dict(
+        lon=pack((b["lon"] + 84) * 1e4, np.int16),
+        lat=pack((b["lat"] - 27) * 1e4, np.int16),
+        day=pack(b["day"], np.uint8),
+        count=pack(np.maximum(np.round(b["cells"] * 0.003), b["cells"] > 0), np.int32),
+        km=pack(flat(b["lat"], b["lon"])[:, 0], np.int16),
+    )
     sea = saved["sea"]
-    chances = dict(lat=pack((sea[:, 0] - 27) * 1e4, np.int16), lon=pack((sea[:, 1] + 84) * 1e4, np.int16), v={n: pack(200 * saved[f"{n}_chance"], np.uint8) for n in ("negbin", "poisson", "ordered", "fish", "seen")})
-    methods = {n: {k: round(v, 4) for k, v in tests["methods"][n].items()} for n in WORDS}
+    chances = dict(
+        lat=pack((sea[:, 0] - 27) * 1e4, np.int16),
+        lon=pack((sea[:, 1] + 84) * 1e4, np.int16),
+        v={
+            n: pack(200 * saved[f"{n}_chance"], np.uint8)
+            for n in ("negbin", "poisson", "ordered", "fish", "seen")
+        },
+    )
+    methods = {
+        n: {k: round(v, 4) for k, v in tests["methods"][n].items()} for n in WORDS
+    }
     return dict(
         land=json.loads((HERE / "data/land.json").read_text()), bottles=dots, set=dict(alpha=fits["negbin"]["extra"], sigma=fits["ordered"]["extra"]), beach=beach(b, saved), storms=storms(), line=line(b), casts=casts(),
         hidden=dict(words=WORDS, methods=methods, bins={n: tests["bins"][n] for n in WORDS}), maps=chances,
@@ -121,5 +205,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_zoo.md", [HERE / "zoo.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_zoo.md", [HERE / "zoo.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "zoo", module, FIGURES, INTRO / "start.css"))

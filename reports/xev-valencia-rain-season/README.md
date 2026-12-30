@@ -7,19 +7,19 @@ The rain is NOAA's daily record of `xev-valencia-wettest-day`, which stores it. 
 | Rate | Numbers | Gain on hidden years, nats |
 |---|--:|--:|
 | constant | 1 | 0 |
-| one a month | 12 | 35.9 |
+| one a month | 12 | 35.4 |
 | 1, 2, **3**, 4, 5 waves | 3, 5, **7**, 9, 11 | 23.6, 37.4, **41.4**, 41.4, 39.8 |
 
 | At least one storm in | 3 waves | One a month | Constant | Years that had one |
 |---|--:|--:|--:|--:|
 | October | 41 % (35 to 48) | 39 % (32 to 46) | 20 % | 30 of 88 |
-| May | 15 % (11 to 20) | 17 % (12 to 24) | 20 % | 15 of 88 |
+| May | 15 % (11 to 20) | 16 % (11 to 23) | 20 % | 14 of 88 |
 | July | 5 % (3 to 7) | 6 % (3 to 11) | 20 % | 5 of 88 |
 
 What came out:
 
-- **The rate is highest on 6 October** (30 September to 14 October), 14 times (8 to 25) that of the quietest days in July.
-- **Within the season there is no memory.** The counts of the months spread 1.00 times as much as a Poisson law, and on the clock of the season the gaps are exponential (distance 3.7 points, 3.0 to 7.3 is usual; by the calendar 7.8).
+- **The rate is highest on 6 October** (29 September to 14 October), 14 times (8 to 25) that of the quietest days in July.
+- **Within the season there is no memory.** The counts of the months spread 1.00 times as much as a Poisson law, and on the clock of the season the gaps are exponential (distance 3.8 points, 3.0 to 7.3 is usual; by the calendar 7.8).
 - **On simulated records the waves have a sixth to a quarter less error than the months.** That is in part because the records are drawn from waves; the hidden years above are the fair test.
 - **The two halves of the record are alike** within their ranges: 103 and 123 storms, with the peak on 5 and 8 October.
 

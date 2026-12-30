@@ -23,7 +23,9 @@ CONFIG = read_settings(__file__)
 
 
 BUCKET = "https://argo-gdac-sandbox.s3.amazonaws.com/pub/geo/pacific_ocean/"
-MONTHS = [(year, month) for year in range(*CONFIG["years"]) for month in CONFIG["months"]]
+MONTHS = [
+    (year, month) for year in range(*CONFIG["years"]) for month in CONFIG["months"]
+]
 DEPTH, REACH = CONFIG["depth"], CONFIG["reach"]  # dbar
 TOPO = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo360.csv?altitude[(-60.5):30:(60.5)][(119.5):30:(290.5)]"
 FIELDS = ("month", "name", "lat", "lon", "sent", "judged", "expert", "useless")

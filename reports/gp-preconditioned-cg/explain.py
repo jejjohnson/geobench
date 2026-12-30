@@ -10,7 +10,19 @@ import json
 from datetime import date
 
 import numpy as np
-from model import HERE, SEED, Settings, around, kernel, places, prepare, ready_with, ships, solve, trend
+from model import (
+    HERE,
+    SEED,
+    Settings,
+    around,
+    kernel,
+    places,
+    prepare,
+    ready_with,
+    ships,
+    solve,
+    trend,
+)
 from scipy.linalg import cho_solve, cholesky, eigh, eigh_tridiagonal, eigvalsh
 
 from geobench.tutorials.settings import read_settings
@@ -55,7 +67,9 @@ def log_determinants(A, ready, z):
 
 
 if __name__ == "__main__":
-    s = Settings(**json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"])
+    s = Settings(
+        **json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"]
+    )
     sea = ships()
     line = trend(sea)
     one = sea.pick(sea.year == 2016)
@@ -65,11 +79,18 @@ if __name__ == "__main__":
     root = cholesky(A, lower=True)
     exact, logdet = cho_solve((root, True), y), 2 * np.log(np.diag(root)).sum()
     lam = np.maximum(eigvalsh(K), 0)
-    lon, lat = (part.ravel() for part in np.meshgrid(np.arange(-69, 0, 1.5), np.arange(36, 65, 1.0)))
+    lon, lat = (
+        part.ravel()
+        for part in np.meshgrid(np.arange(-69, 0, 1.5), np.arange(36, 65, 1.0))
+    )
     cross = kernel(places(lon, lat, np.full(len(lon), NOON)), where, s)
     true = cross @ exact
     full = prepare(where, s, RANKS[-1])
-    residual, wrong, kappa = np.full((len(RANKS), SHOWN), np.nan), np.full((len(RANKS), SHOWN), np.nan), []
+    residual, wrong, kappa = (
+        np.full((len(RANKS), SHOWN), np.nan),
+        np.full((len(RANKS), SHOWN), np.nan),
+        [],
+    )
     largest, steps = {}, {}
     for k, rank in enumerate(RANKS):
         ready = ready_with(full.factor, full.pivots, s, rank)
@@ -92,8 +113,20 @@ if __name__ == "__main__":
         kappa.append(ends[-1] / ends[0])
         print(rank, round(kappa[-1], 1), steps[rank], flush=True)
     z = np.random.default_rng(SEED).choice([-1.0, 1.0], (N, PROBES))
-    probes = {rank: log_determinants(A, ready_with(full.factor, full.pivots, s, rank), z) for rank in (0, 400, 1600)}
-    np.savez_compressed(HERE / "fits/explain.npz", ranks=RANKS, kappa=kappa, residual=residual, wrong=wrong, pivots=full.pivots, probes=np.stack(list(probes.values())), logdet=logdet)
+    probes = {
+        rank: log_determinants(A, ready_with(full.factor, full.pivots, s, rank), z)
+        for rank in (0, 400, 1600)
+    }
+    np.savez_compressed(
+        HERE / "fits/explain.npz",
+        ranks=RANKS,
+        kappa=kappa,
+        residual=residual,
+        wrong=wrong,
+        pivots=full.pivots,
+        probes=np.stack(list(probes.values())),
+        logdet=logdet,
+    )
     said = dict(
         readings=N, cruises=len(set(one.cruise)), fit_term=y @ exact, logdet=logdet, score=-0.5 * (y @ exact + logdet + N * np.log(2 * np.pi)),
         kappa_bound=N * (1 + s.variance / s.noise**2), effective_dimension=(lam / (lam + s.noise**2)).sum(),
@@ -101,5 +134,7 @@ if __name__ == "__main__":
         kappa=dict(zip(RANKS, kappa, strict=True)), steps_to_1_percent=steps, map_error_at_1_percent={r: wrong[k, steps[r]] for k, r in enumerate(RANKS)}, largest_map_error=largest,
         probes={r: dict(mean=p.mean() - logdet, sd=p.std()) for r, p in probes.items()},
     )  # fmt: skip
-    (HERE / "fits/explain.json").write_text(json.dumps(said, indent=1, default=float) + "\n")
+    (HERE / "fits/explain.json").write_text(
+        json.dumps(said, indent=1, default=float) + "\n"
+    )
     print(json.dumps(said, indent=1, default=float))

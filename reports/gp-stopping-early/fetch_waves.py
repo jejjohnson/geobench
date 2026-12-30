@@ -34,7 +34,9 @@ SATELLITES = CONFIG["satellites"]
 NAMES = {"s6a": "s6a_lr"}  # in the names of the files
 MONTHS = np.arange(*CONFIG["months"], dtype="datetime64[M]")
 TEST = MONTHS.astype("datetime64[D]") + np.timedelta64(1, "D")
-FIT = (MONTHS - np.timedelta64(1, "M")).astype("datetime64[D]") + np.timedelta64(15, "D")
+FIT = (MONTHS - np.timedelta64(1, "M")).astype("datetime64[D]") + np.timedelta64(
+    15, "D"
+)
 GROUND = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv0?altitude%5B(40.25):30:(61.75)%5D%5B(-39.75):30:(-0.25)%5D"
 EPOCH = np.datetime64("2000-01-01T00")
 
@@ -52,7 +54,9 @@ def read(address):
 def keys(day, satellite):
     """The three-hour files of the 24 hours before noon."""
     found = []
-    for start in day.astype("datetime64[h]") + np.arange(-12, 12, 3).astype("timedelta64[h]"):
+    for start in day.astype("datetime64[h]") + np.arange(-12, 12, 3).astype(
+        "timedelta64[h]"
+    ):
         year, month, date, hour = str(start).replace("T", "-").split("-")
         folder = f"{PRODUCT}cmems_obs-wave_glo_phy-swh_nrt_{satellite}-l3_PT1S_202211/{year}/{month}/"
         name = f"{folder}global_vavh_l3_rt_{NAMES.get(satellite, satellite)}_{year}{month}{date}T{hour}0000_"
@@ -64,10 +68,26 @@ def keys(day, satellite):
 def table(raw, day):
     """Hours before noon, latitude, longitude, wave height; (reading, 4), inside the box only."""
     with netCDF4.Dataset("memory", memory=raw) as nc:
-        columns = [np.ma.filled(nc[name][:].astype(float), np.nan) for name in ("time", "latitude", "longitude", "VAVH")]
+        columns = [
+            np.ma.filled(nc[name][:].astype(float), np.nan)
+            for name in ("time", "latitude", "longitude", "VAVH")
+        ]
     noon = (day.astype("datetime64[h]") - EPOCH).astype(float) + 12
-    hour, lat, lon, height = columns[0] / 3600 - noon, columns[1], (columns[2] + 180) % 360 - 180, columns[3]
-    inside = (hour > -24) & (hour <= 0) & (lat > 40) & (lat < 62) & (lon > -40) & (lon < 0) & np.isfinite(height)
+    hour, lat, lon, height = (
+        columns[0] / 3600 - noon,
+        columns[1],
+        (columns[2] + 180) % 360 - 180,
+        columns[3],
+    )
+    inside = (
+        (hour > -24)
+        & (hour <= 0)
+        & (lat > 40)
+        & (lat < 62)
+        & (lon > -40)
+        & (lon < 0)
+        & np.isfinite(height)
+    )
     return np.stack([hour, lat, lon, height], axis=1)[inside]
 
 
@@ -75,7 +95,15 @@ if __name__ == "__main__":
     days = np.sort(np.concatenate([FIT, TEST]))
     wanted = [(d, s) for d in range(len(days)) for s in range(len(SATELLITES))]
     with ThreadPoolExecutor(24) as pool:
-        files = [(d, s, key) for (d, s), some in zip(wanted, pool.map(lambda w: keys(days[w[0]], SATELLITES[w[1]]), wanted), strict=True) for key in some]
+        files = [
+            (d, s, key)
+            for (d, s), some in zip(
+                wanted,
+                pool.map(lambda w: keys(days[w[0]], SATELLITES[w[1]]), wanted),
+                strict=True,
+            )
+            for key in some
+        ]
         raws = list(pool.map(lambda f: read(f"{STORE}/{f[2]}"), files))
     # netCDF4 is not safe with threads, so one file after the other here
     tables = [table(raw, days[d]) for (d, _, _), raw in zip(files, raws, strict=True)]

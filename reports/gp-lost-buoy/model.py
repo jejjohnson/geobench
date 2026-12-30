@@ -19,9 +19,15 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).resolve().parent
 DAY0 = pd.Timestamp(CONFIG["day0"])
 EAST, NORTH = CONFIG["east"], CONFIG["north"]
-SATELLITES, TEST = CONFIG["satellites"], CONFIG["test"]  # Jason-3 is never used but to test
+SATELLITES, TEST = (
+    CONFIG["satellites"],
+    CONFIG["test"],
+)  # Jason-3 is never used but to test
 LOST = CONFIG["lost"]
-DEGREE, MIDDLE = 111.32, np.radians(CONFIG["middle"])  # km in a degree of latitude, and the latitude of the flat map
+DEGREE, MIDDLE = (
+    111.32,
+    np.radians(CONFIG["middle"]),
+)  # km in a degree of latitude, and the latitude of the flat map
 NAMES = ("size", "reach", "memory", "noise")
 BLOCK = CONFIG["block"]
 STEP = CONFIG["step"]  # days, one step of Runge-Kutta
@@ -29,7 +35,13 @@ STEP = CONFIG["step"]  # days, one step of Runge-Kutta
 
 def flat(lon, lat):
     """km east and north of the middle of the box, (..., 2)."""
-    return np.stack([DEGREE * np.cos(MIDDLE) * (np.asarray(lon) - 157.5), DEGREE * (np.asarray(lat) + 34)], axis=-1)
+    return np.stack(
+        [
+            DEGREE * np.cos(MIDDLE) * (np.asarray(lon) - 157.5),
+            DEGREE * (np.asarray(lat) + 34),
+        ],
+        axis=-1,
+    )
 
 
 def readings(satellites=SATELLITES, in_a_row=3):
@@ -46,7 +58,11 @@ def readings(satellites=SATELLITES, in_a_row=3):
 def data(table):
     """X (N, 3), y (N,) and the mean that was taken off."""
     mean = table["height_cm"].mean()
-    return table[["east", "north", "day"]].to_numpy(), (table["height_cm"] - mean).to_numpy(), mean
+    return (
+        table[["east", "north", "day"]].to_numpy(),
+        (table["height_cm"] - mean).to_numpy(),
+        mean,
+    )
 
 
 def reaches(theta):
@@ -72,13 +88,23 @@ def covariance(X, theta):
 
 
 def factor(X, theta):
-    return cho_factor(covariance(X, theta), lower=True, overwrite_a=True, check_finite=False)
+    return cho_factor(
+        covariance(X, theta), lower=True, overwrite_a=True, check_finite=False
+    )
 
 
 def waves(theta, F, rng):
     """One random sea before the readings: wavenumbers (F, 3), phases (F,), heights (F,)."""
-    omega = rng.normal(size=(F, 3)) * np.sqrt(5 / rng.chisquare(5, size=(F, 1))) / reaches(theta)
-    return omega, rng.uniform(0, 2 * np.pi, F), theta["size"] * np.sqrt(2 / F) * rng.normal(size=F)
+    omega = (
+        rng.normal(size=(F, 3))
+        * np.sqrt(5 / rng.chisquare(5, size=(F, 1)))
+        / reaches(theta)
+    )
+    return (
+        omega,
+        rng.uniform(0, 2 * np.pi, F),
+        theta["size"] * np.sqrt(2 / F) * rng.normal(size=F),
+    )
 
 
 def height(sea, X):
@@ -100,21 +126,37 @@ class Seas:
 
     def __init__(self, theta, X, weights, seas=None):
         self.X = (X / reaches(theta)).T.astype(np.float32)
-        self.V = (theta["size"] ** 2 * 5 / 3 * weights / theta["reach"]).astype(np.float32)
+        self.V = (theta["size"] ** 2 * 5 / 3 * weights / theta["reach"]).astype(
+            np.float32
+        )
         self.reaches, self.seas = reaches(theta).astype(np.float32), seas
 
     def current(self, places, day, draws):
         """The current of draw s at place s, (len(draws), 2)."""
-        x = np.column_stack([places, np.full(len(places), day)]).astype(np.float32) / self.reaches
+        x = (
+            np.column_stack([places, np.full(len(places), day)]).astype(np.float32)
+            / self.reaches
+        )
         slope = np.zeros((len(places), 2))
         for part in range(0, self.X.shape[1], BLOCK):  # small blocks stay in the cache
-            east, north, time = (x[:, i, None] - self.X[i, part : part + BLOCK] for i in range(3))
+            east, north, time = (
+                x[:, i, None] - self.X[i, part : part + BLOCK] for i in range(3)
+            )
             a = np.sqrt(5 * (east * east + north * north + time * time))
-            a = -(1 + a) * np.exp(-a) * self.V[draws, part : part + BLOCK]  # ∇k = -σ² (5/3) (1 + a) exp(-a) (x - x') / ℓ²
-            slope += np.column_stack([np.einsum("sn,sn->s", a, east), np.einsum("sn,sn->s", a, north)])
+            a = (
+                -(1 + a) * np.exp(-a) * self.V[draws, part : part + BLOCK]
+            )  # ∇k = -σ² (5/3) (1 + a) exp(-a) (x - x') / ℓ²
+            slope += np.column_stack(
+                [np.einsum("sn,sn->s", a, east), np.einsum("sn,sn->s", a, north)]
+            )
         if self.seas is not None:
             omega, phase, w = (part[draws] for part in self.seas)
-            angle = omega[..., 0] * places[:, :1] + omega[..., 1] * places[:, 1:] + omega[..., 2] * day + phase
+            angle = (
+                omega[..., 0] * places[:, :1]
+                + omega[..., 1] * places[:, 1:]
+                + omega[..., 2] * day
+                + phase
+            )
             slope += np.einsum("sf,sfk->sk", -w * np.sin(angle), omega[..., :2])
         return to_current(slope, places[:, 1])
 
@@ -141,8 +183,19 @@ def draw(X, y, theta, solve, S, F, seed):
     """S possible seas: new waves for each, and the weights of y - y₀. `solve` multiplies by A⁻¹, (N, S) -> (N, S)."""
     rngs = [np.random.default_rng([seed, s]) for s in range(S)]
     seas = [waves(theta, F, rng) for rng in rngs]
-    miss = np.stack([y - height(sea, X) - theta["noise"] * rng.normal(size=len(y)) for sea, rng in zip(seas, rngs, strict=True)], axis=1)
-    return Seas(theta, X, solve(miss).T, tuple(np.stack(part) for part in zip(*seas, strict=True)))
+    miss = np.stack(
+        [
+            y - height(sea, X) - theta["noise"] * rng.normal(size=len(y))
+            for sea, rng in zip(seas, rngs, strict=True)
+        ],
+        axis=1,
+    )
+    return Seas(
+        theta,
+        X,
+        solve(miss).T,
+        tuple(np.stack(part) for part in zip(*seas, strict=True)),
+    )
 
 
 def forgetful(size, memory, days, S, rng):

@@ -31,15 +31,35 @@ slope, level = np.polyfit(height[~bad], y[~bad], 1)
 near = (np.hypot(*(place - place[bad][0]).T) < 50) & ~bad
 X = np.column_stack([place / 660, height / 1560])
 folds = np.array_split(np.random.default_rng(0).permutation(np.flatnonzero(~bad)), 10)
-print(f"faulty station reads {y[bad][0]} °C, the line in height says {level + slope * height[bad][0]:.1f} °C")
+print(
+    f"faulty station reads {y[bad][0]} °C, the line in height says {level + slope * height[bad][0]:.1f} °C"
+)
 
-gauss, student = px.GaussianLikelihood(noise_var=1.42), px.StudentTLikelihood(df=4.0, scale=1.0)
+gauss, student = (
+    px.GaussianLikelihood(noise_var=1.42),
+    px.StudentTLikelihood(df=4.0, scale=1.0),
+)
 RUNS = {  # file name: label, likelihood, how the sites are found, leave the fault out?
     "clean_gaussian": ("Gaussian, fault left out", gauss, px.LaplaceInference(), True),
     "fault_gaussian": ("Gaussian, fault in", gauss, px.LaplaceInference(), False),
-    "fault_student_ep": ("Student-t, EP, fault in", student, px.ExpectationPropagation(max_iter=300), False),
-    "fault_student_pl": ("Student-t, posterior linearisation", student, px.PosteriorLinearization(max_iter=300), False),
-    "fault_student_laplace": ("Student-t, damped Laplace", student, px.LaplaceInference(damping=0.5, max_iter=300), False),
+    "fault_student_ep": (
+        "Student-t, EP, fault in",
+        student,
+        px.ExpectationPropagation(max_iter=300),
+        False,
+    ),
+    "fault_student_pl": (
+        "Student-t, posterior linearisation",
+        student,
+        px.PosteriorLinearization(max_iter=300),
+        False,
+    ),
+    "fault_student_laplace": (
+        "Student-t, damped Laplace",
+        student,
+        px.LaplaceInference(damping=0.5, max_iter=300),
+        False,
+    ),
 }
 FITS = Path(sys.argv[1]).resolve().parent / "fits"
 FITS.mkdir(exist_ok=True)
@@ -57,7 +77,9 @@ def saved_fit(name, split, train):
             jitter=1e-5,
         )
         with handlers.seed(rng_seed=0):
-            post = prior.condition_nongauss(likelihood, jnp.asarray(y[train]), strategy=strategy)
+            post = prior.condition_nongauss(
+                likelihood, jnp.asarray(y[train]), strategy=strategy
+            )
         np.savez(
             path,
             likelihood=name,
@@ -85,8 +107,12 @@ for name, (label, _, _, drop) in RUNS.items():
     saved_fit(name, "all.0", keep(np.arange(len(y))))
     error, converged = np.zeros(len(y)), 0
     for part, test in enumerate(folds):
-        fitted = saved_fit(name, f"random.{part}", keep(np.setdiff1d(np.arange(len(y)), test)))
-        mean, _ = predict_latent(fitted, np.column_stack([place / 100, height / 1000])[test])
+        fitted = saved_fit(
+            name, f"random.{part}", keep(np.setdiff1d(np.arange(len(y)), test))
+        )
+        mean, _ = predict_latent(
+            fitted, np.column_stack([place / 100, height / 1000])[test]
+        )
         error[test] = mean - y[test]
         converged += bool(fitted["converged"])
     rmse = [np.sqrt(np.mean(error[k] ** 2)) for k in (~bad, near)]

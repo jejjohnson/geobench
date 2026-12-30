@@ -28,15 +28,45 @@ CHOICES = {
 def one(name):
     boxes, t, y = readings()
     Y, lag, distance = y - y.mean(axis=0), np.abs(t[:, None] - t), distances(boxes)
-    settings, found = fit(lag, distance, Y, fixed=CHOICES[name], line=t - t.mean() if name == "with_line" else None)
-    solved = Solved(settings, lag, distance, Y, t - t.mean() if name == "with_line" else None)
+    settings, found = fit(
+        lag,
+        distance,
+        Y,
+        fixed=CHOICES[name],
+        line=t - t.mean() if name == "with_line" else None,
+    )
+    solved = Solved(
+        settings, lag, distance, Y, t - t.mean() if name == "with_line" else None
+    )
     if name == "with_line":
-        warm, sd = solved.slope * (ends(len(t)) @ t), solved.slope_sd * (ends(len(t)) @ t)
+        warm, sd = (
+            solved.slope * (ends(len(t)) @ t),
+            solved.slope_sd * (ends(len(t)) @ t),
+        )
     else:
-        warm, sd = (float(v[0, 0]) for v in solved.warming(ends(len(t))[None], whole_sea(boxes)[None]))
+        warm, sd = (
+            float(v[0, 0])
+            for v in solved.warming(ends(len(t))[None], whole_sea(boxes)[None])
+        )
     yearly = np.kron(np.eye(len(t) // 12), np.ones(12) / 12)
-    leak = {f"{name}_{part}": np.stack(solved.warming(yearly, whole_sea(boxes)[None], K))[..., 0] for part, K in (("trend", solved.K_trend), ("season", solved.K_season))} if name in ("ours", "season_keeps_mean") else {}
-    return leak, dict(model=name, score=solved.score, warming=warm, warming_sd=sd, ended=found.message, **settings)
+    leak = (
+        {
+            f"{name}_{part}": np.stack(
+                solved.warming(yearly, whole_sea(boxes)[None], K)
+            )[..., 0]
+            for part, K in (("trend", solved.K_trend), ("season", solved.K_season))
+        }
+        if name in ("ours", "season_keeps_mean")
+        else {}
+    )
+    return leak, dict(
+        model=name,
+        score=solved.score,
+        warming=warm,
+        warming_sd=sd,
+        ended=found.message,
+        **settings,
+    )
 
 
 if __name__ == "__main__":
@@ -44,6 +74,9 @@ if __name__ == "__main__":
         found = list(pool.map(one, CHOICES))
     table = pd.DataFrame([row for _, row in found])
     (HERE / "fits").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "fits/leak.npz", **{key: values for leak, _ in found for key, values in leak.items()})
+    np.savez_compressed(
+        HERE / "fits/leak.npz",
+        **{key: values for leak, _ in found for key, values in leak.items()},
+    )
     table.to_csv(HERE / "fits/alternatives.csv", index=False, float_format="%.5g")
     print(table.T.to_string())

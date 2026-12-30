@@ -18,7 +18,9 @@ CONFIG = read_settings(__file__)
 ERDDAP = "https://coastwatch.pfeg.noaa.gov/erddap"
 BUOY = "/tabledap/pmelTaoDySst.csvp?time,T_25&station=%2215n38w%22&time%3C2024-01-01"
 NIGHT = "/griddap/nceiPH53sstn1day.csvp"
-YEARS = range(*CONFIG["years"])  # the buoy starts in 1998, the satellite's record ends in 2023
+YEARS = range(
+    *CONFIG["years"]
+)  # the buoy starts in 1998, the satellite's record ends in 2023
 
 
 def satellite(year):

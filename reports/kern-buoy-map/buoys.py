@@ -22,7 +22,11 @@ def hours():
     with np.load(HERE.parent / "kern-split-window/data/pairs.npz") as d:
         q = (d["flag"] == 5) & (d["error"] < 0.3)
         time, lat, lon, sea = (d[k][q] for k in ("time", "lat", "lon", "sea"))
-    return [dict(places=np.c_[lat, lon][time == t], y=sea[time == t]) for t in np.unique(time) if round(t / 3600) % 24 == 15]
+    return [
+        dict(places=np.c_[lat, lon][time == t], y=sea[time == t])
+        for t in np.unique(time)
+        if round(t / 3600) % 24 == 15
+    ]
 
 
 def on_globe(places):
@@ -42,8 +46,14 @@ def kernel(D, h, shape="bell"):
 
 def shares(D, h, shape="bell"):
     """The share of each buoy in the average at each new place: the kernel, divided by its sum over the buoys."""
-    near = D.min(1, keepdims=True)  # counted from the nearest one, so a lonely place does not divide zero by zero
-    w = np.exp(-0.5 * (D - near) / h**2) if shape == "bell" else np.exp((np.sqrt(near) - np.sqrt(D)) / h)
+    near = D.min(
+        1, keepdims=True
+    )  # counted from the nearest one, so a lonely place does not divide zero by zero
+    w = (
+        np.exp(-0.5 * (D - near) / h**2)
+        if shape == "bell"
+        else np.exp((np.sqrt(near) - np.sqrt(D)) / h)
+    )
     return w / w.sum(1, keepdims=True)
 
 
@@ -53,7 +63,12 @@ def average(old, y, new, h, shape="bell"):
 
 def along_surface(old, y, new, h):
     """The average, with distances along the surface of the Earth. With the RBF this is not a valid kernel (tutorial 3.1), but an average doesn't care."""
-    return shares((2 * RADIUS * np.arcsin(np.sqrt(squares(new, old)) / (2 * RADIUS))) ** 2, h) @ y
+    return (
+        shares(
+            (2 * RADIUS * np.arcsin(np.sqrt(squares(new, old)) / (2 * RADIUS))) ** 2, h
+        )
+        @ y
+    )
 
 
 def fair(old, y, new, h, shape="bell"):
@@ -65,7 +80,10 @@ def fair(old, y, new, h, shape="bell"):
 def east_north(old, place):
     """How far the buoys are to the east and to the north of a place, on the plane that touches the Earth there."""
     P, (lat, lon) = on_globe(old), np.radians(place)
-    return np.c_[P @ [-np.sin(lon), np.cos(lon), 0], P @ [-np.sin(lat) * np.cos(lon), -np.sin(lat) * np.sin(lon), np.cos(lat)]]
+    return np.c_[
+        P @ [-np.sin(lon), np.cos(lon), 0],
+        P @ [-np.sin(lat) * np.cos(lon), -np.sin(lat) * np.sin(lon), np.cos(lat)],
+    ]
 
 
 def local_line(old, y, new, h, shape="bell", small=0.01):
@@ -73,14 +91,18 @@ def local_line(old, y, new, h, shape="bell", small=0.01):
     W, out = shares(squares(new, old), h, shape), np.empty(len(new))
     for i, w in enumerate(W):
         A = np.c_[np.ones(len(old)), east_north(old, new[i]) / h]
-        out[i] = np.linalg.solve(A.T * w @ A + np.diag([0, small, small]), A.T @ (w * y))[0]
+        out[i] = np.linalg.solve(
+            A.T * w @ A + np.diag([0, small, small]), A.T @ (w * y)
+        )[0]
     return out
 
 
 def solve(old, y, new, h, c, shape="bell"):
     """Kernel ridge regression, as in tutorial 5.1."""
     m = y.mean()
-    return m + kernel(squares(new, old), h, shape) @ solve_ridge(kernel(squares(old, old), h, shape), y - m, c)
+    return m + kernel(squares(new, old), h, shape) @ solve_ridge(
+        kernel(squares(old, old), h, shape), y - m, c
+    )
 
 
 def nearest(old, y, new, *_):

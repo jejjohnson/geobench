@@ -45,7 +45,9 @@ def handed_over(name, *functions):
     list of calls, and a call is a dict of its arguments by name.
     """
     calls = {function: [] for _, function in functions}
-    kept = {(module, function): getattr(module, function) for module, function in functions}
+    kept = {
+        (module, function): getattr(module, function) for module, function in functions
+    }
 
     def watch(module, function):
         original = kept[module, function]
@@ -78,7 +80,9 @@ def pack(values, step, along):
     values = np.asarray(values, float)
     low = np.floor(np.nanmin(values) / step) * step
     known = np.isfinite(values)
-    whole = np.where(known, np.round((np.where(known, values, low) - low) / step) + 1, 0)
+    whole = np.where(
+        known, np.round((np.where(known, values, low) - low) / step) + 1, 0
+    )
     if whole.max() > 65535:
         raise ValueError("the step is too small for 16 bits")
     whole = whole.astype(np.int64)
@@ -87,7 +91,9 @@ def pack(values, step, along):
             whole = np.diff(whole, axis=axis, prepend=0)
     whole = (whole + 32768) % 65536 - 32768  # the page adds up modulo 2^16
     whole = np.where(whole < 0, -2 * whole - 1, 2 * whole).astype(np.uint16)
-    raw = (whole & 255).astype(np.uint8).tobytes() + (whole >> 8).astype(np.uint8).tobytes()
+    raw = (whole & 255).astype(np.uint8).tobytes() + (whole >> 8).astype(
+        np.uint8
+    ).tobytes()
     deflate = zlib.compressobj(9, zlib.DEFLATED, -15, 9)
     return {
         "shape": values.shape,
@@ -100,7 +106,10 @@ def pack(values, step, along):
 
 def short(values, digits=5):
     """A plain list with this many digits, `null` for missing."""
-    return [None if not np.isfinite(v) else float(f"{v:.{digits}g}") for v in np.ravel(values)]
+    return [
+        None if not np.isfinite(v) else float(f"{v:.{digits}g}")
+        for v in np.ravel(values)
+    ]
 
 
 def days(times):
@@ -118,7 +127,11 @@ def colours_of(mappable, variable=None):
     from matplotlib.colors import to_hex
 
     low, high = mappable.get_clim()
-    scale = {"low": low, "high": high, "colours": [to_hex(c)[1:] for c in mappable.cmap(np.linspace(0, 1, 256))]}
+    scale = {
+        "low": low,
+        "high": high,
+        "colours": [to_hex(c)[1:] for c in mappable.cmap(np.linspace(0, 1, 256))],
+    }
     if variable:
         scale |= {"title": VARIABLES[variable].label, "unit": VARIABLES[variable].unit}
     scale["extend"] = "max" if low == 0 else "both"
@@ -166,11 +179,22 @@ def scale_with_centre(mappable, title, unit):
 def log_scale(mappable, title, unit, extend):
     """The colours of a logarithmic scale."""
     low, high = mappable.get_clim()
-    return colours_of(mappable) | {"low": low, "high": high, "log": True, "title": title, "unit": unit, "extend": extend}
+    return colours_of(mappable) | {
+        "low": low,
+        "high": high,
+        "log": True,
+        "title": title,
+        "unit": unit,
+        "extend": extend,
+    }
 
 
 # Each set of satellites keeps one colour on the whole page.
-SATELLITES = {"1 altimeter": "#d95f02", "4 altimeters": "#b0227f", "1 wide swath (SWOT)": "#1b6fb8"}
+SATELLITES = {
+    "1 altimeter": "#d95f02",
+    "4 altimeters": "#b0227f",
+    "1 wide swath (SWOT)": "#1b6fb8",
+}
 
 
 # --- the plots ---
@@ -203,18 +227,21 @@ def currents():
     drawn, arrows = calls["current_map"][0], calls["add_arrows"][0]
     ax = figure.axes[0]
     inches = ax.get_window_extent().width / figure.dpi
-    yield "currents", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "scale": colours_of(ax.images[0], "speed"),
-        "every": arrows["every"],
-        "reference": arrows["reference"],
-        # one metre per second, as a share of the width of the map
-        "arrow": round(1 / 6 / inches, 5),
-        "speed": pack(np.hypot(drawn["east"], drawn["north"]), 1e-3, (1, 1)),
-        "east": pack(drawn["east"], 2e-3, (1, 1)),
-        "north": pack(drawn["north"], 2e-3, (1, 1)),
-    }
+    yield (
+        "currents",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "scale": colours_of(ax.images[0], "speed"),
+            "every": arrows["every"],
+            "reference": arrows["reference"],
+            # one metre per second, as a share of the width of the map
+            "arrow": round(1 / 6 / inches, 5),
+            "speed": pack(np.hypot(drawn["east"], drawn["north"]), 1e-3, (1, 1)),
+            "east": pack(drawn["east"], 2e-3, (1, 1)),
+            "north": pack(drawn["north"], 2e-3, (1, 1)),
+        },
+    )
 
 
 @plot("gappy-series")
@@ -223,58 +250,77 @@ def gappy_series():
     drawn, ax = calls["gappy_series"][0], figure.axes[0]
     daily, mean = (line.get_ydata() for line in ax.lines[:2])
     spans = [(p.get_x(), p.get_x() + p.get_width()) for p in ax.patches]
-    yield "gappy-series", {
-        "label": drawn["label"],
-        "smooth_days": drawn["smooth_days"],
-        "start": days(drawn["time"][:1])[0],
-        "daily": pack(daily, 0.01, (1,)),
-        "mean": pack(mean, 0.01, (2,)),
-        "gaps": [[round(a), round(b)] for a, b in spans],
-        "missing": int(np.isnan(daily).sum()),
-        "ylim": short(ax.get_ylim()),
-    }
+    yield (
+        "gappy-series",
+        {
+            "label": drawn["label"],
+            "smooth_days": drawn["smooth_days"],
+            "start": days(drawn["time"][:1])[0],
+            "daily": pack(daily, 0.01, (1,)),
+            "mean": pack(mean, 0.01, (2,)),
+            "gaps": [[round(a), round(b)] for a, b in spans],
+            "missing": int(np.isnan(daily).sum()),
+            "ylim": short(ax.get_ylim()),
+        },
+    )
 
 
 @plot("hovmoller")
 def hovmoller():
-    calls, figure = handed_over("hovmoller", (series, "hovmoller"), (series, "add_speed_line"))
+    calls, figure = handed_over(
+        "hovmoller", (series, "hovmoller"), (series, "add_speed_line")
+    )
     drawn, line = calls["hovmoller"][0], calls["add_speed_line"][0]
-    yield "hovmoller", {
-        "lon": axis_grid(drawn["lon"]),
-        "days": days(drawn["time"][[0, -1]]),
-        "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
-        "line": {
-            "lon": line["x"],
-            "start": days([line["start"]])[0],
-            "speed": line["speed"],
-            "days": line["days"],
-            "km_per_degree": line["km_per_x"],
+    yield (
+        "hovmoller",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "days": days(drawn["time"][[0, -1]]),
+            "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
+            "line": {
+                "lon": line["x"],
+                "start": days([line["start"]])[0],
+                "speed": line["speed"],
+                "days": line["days"],
+                "km_per_degree": line["km_per_x"],
+            },
+            "field": pack(drawn["field"], 5e-4, (1, 1)),
         },
-        "field": pack(drawn["field"], 5e-4, (1, 1)),
-    }
+    )
 
 
 @plot("wavenumber-spectrum")
 def wavenumber_spectrum():
     calls, figure = handed_over(
-        "wavenumber-spectrum", (spectra, "spectrum_lines"), (spectra, "scale_axis"), (spectra, "add_slope")
+        "wavenumber-spectrum",
+        (spectra, "spectrum_lines"),
+        (spectra, "scale_axis"),
+        (spectra, "add_slope"),
     )
     drawn, ax = calls["spectrum_lines"][0], figure.axes[0]
-    yield "wavenumber-spectrum", {
-        "label": drawn["label"],
-        "xlim": short(ax.get_xlim()),
-        "ylim": short(ax.get_ylim()),
-        "wavelengths": calls["scale_axis"][0]["ticks"],
-        "maps": {name: {"k": short(k), "power": short(p)} for name, (k, p) in drawn["spectra"].items()},
-        "slopes": [
-            {
-                "name": str(s["label"] or s["slope"]),
-                "k": short([s["start"], s["end"]]),
-                "power": short(line.get_ydata()),
-            }
-            for s, line in zip(calls["add_slope"], ax.lines[len(drawn["spectra"]) :])
-        ],
-    }
+    yield (
+        "wavenumber-spectrum",
+        {
+            "label": drawn["label"],
+            "xlim": short(ax.get_xlim()),
+            "ylim": short(ax.get_ylim()),
+            "wavelengths": calls["scale_axis"][0]["ticks"],
+            "maps": {
+                name: {"k": short(k), "power": short(p)}
+                for name, (k, p) in drawn["spectra"].items()
+            },
+            "slopes": [
+                {
+                    "name": str(s["label"] or s["slope"]),
+                    "k": short([s["start"], s["end"]]),
+                    "power": short(line.get_ydata()),
+                }
+                for s, line in zip(
+                    calls["add_slope"], ax.lines[len(drawn["spectra"]) :]
+                )
+            ],
+        },
+    )
 
 
 @plot("space-time-score")
@@ -286,25 +332,28 @@ def space_time_score():
     shown_k = slice(0, int(np.sum(1 / k >= top.get_xlim()[1])) + 1)
     shown_f = slice(0, int(np.sum(1 / f >= top.get_ylim()[1])) + 1)
     cut = (shown_f, shown_k)
-    yield "space-time-score", {
-        "wavelength": short(1 / k[shown_k][[0, -1]], 8),
-        "period": short(1 / f[shown_f][[0, -1]], 8),
-        "xlim": short(top.get_xlim()),
-        "ylim": short(top.get_ylim()),
-        "power": pack(np.log10(drawn["power"][cut]), 1e-3, (1, 1)),
-        "power_steps": steps_of(top.collections[0]),
-        "score_steps": steps_of(figure.axes[1].collections[0]),
-        "maps": [
-            {
-                "name": name,
-                "colour": drawn["colours"][name],
-                "resolved": short(spacetime.resolved(k, f, score), 8),
-                # scores far below zero are all drawn alike
-                "score": pack(np.maximum(score[cut], -5), 1e-3, (1, 1)),
-            }
-            for name, score in drawn["scores"].items()
-        ],
-    }
+    yield (
+        "space-time-score",
+        {
+            "wavelength": short(1 / k[shown_k][[0, -1]], 8),
+            "period": short(1 / f[shown_f][[0, -1]], 8),
+            "xlim": short(top.get_xlim()),
+            "ylim": short(top.get_ylim()),
+            "power": pack(np.log10(drawn["power"][cut]), 1e-3, (1, 1)),
+            "power_steps": steps_of(top.collections[0]),
+            "score_steps": steps_of(figure.axes[1].collections[0]),
+            "maps": [
+                {
+                    "name": name,
+                    "colour": drawn["colours"][name],
+                    "resolved": short(spacetime.resolved(k, f, score), 8),
+                    # scores far below zero are all drawn alike
+                    "score": pack(np.maximum(score[cut], -5), 1e-3, (1, 1)),
+                }
+                for name, score in drawn["scores"].items()
+            ],
+        },
+    )
 
 
 @plot("forecast-band")
@@ -336,78 +385,98 @@ def forecast_band():
     }
     counts = np.sum(current["inside"], axis=0)
     current["overall"] = short(counts[:2] / counts[2])
-    yield "forecast-band", {
-        # half of each band, in standard deviations
-        "half": {str(s): round(float(uncertainty.half_width(s)), 6) for s in (0.5, 0.9)},
-        "co2": {
-            "label": drawn["label"],
-            "known": {"days": days(known[0]), "values": short(known[1], 6)},
-            "days": days(drawn["time"]),
-            "mean": short(drawn["mean"], 6),
-            "sd": short(drawn["sd"], 6),
-            "truth": short(truth[1], 6),
-            "inside": inside(np.asarray((truth[1] - drawn["mean"]) / drawn["sd"])),
-            "xlim": short(ax.get_xlim()),
-            "ylim": short(ax.get_ylim()),
+    yield (
+        "forecast-band",
+        {
+            # half of each band, in standard deviations
+            "half": {
+                str(s): round(float(uncertainty.half_width(s)), 6) for s in (0.5, 0.9)
+            },
+            "co2": {
+                "label": drawn["label"],
+                "known": {"days": days(known[0]), "values": short(known[1], 6)},
+                "days": days(drawn["time"]),
+                "mean": short(drawn["mean"], 6),
+                "sd": short(drawn["sd"], 6),
+                "truth": short(truth[1], 6),
+                "inside": inside(np.asarray((truth[1] - drawn["mean"]) / drawn["sd"])),
+                "xlim": short(ax.get_xlim()),
+                "ylim": short(ax.get_ylim()),
+            },
+            "current": current,
         },
-        "current": current,
-    }
+    )
 
 
 @plot("calibration-curve")
 def calibration_curve():
     calls, figure = handed_over("calibration-curve", (uncertainty, "calibration_curve"))
     drawn, ax = calls["calibration_curve"][0], figure.axes[0]
-    yield "calibration-curve", {
-        "stated": short(uncertainty.SHARES),
-        "maps": {name: {"inside": short(share), "colour": SATELLITES[name]} for name, (share, _) in drawn["curves"].items()},
-        "chance": [short(c) for c in drawn["chance"]],
-        "ylim": short(ax.get_ylim()),
-    }
+    yield (
+        "calibration-curve",
+        {
+            "stated": short(uncertainty.SHARES),
+            "maps": {
+                name: {"inside": short(share), "colour": SATELLITES[name]}
+                for name, (share, _) in drawn["curves"].items()
+            },
+            "chance": [short(c) for c in drawn["chance"]],
+            "ylim": short(ax.get_ylim()),
+        },
+    )
 
 
 @plot("fitted-curve")
 def fitted_curve():
     calls, figure = handed_over("fitted-curve", (predictions, "fitted_curve"))
     first = calls["fitted_curve"][0]
-    yield "fitted-curve", {
-        "label": first["label"],
-        "holds": first["holds"],
-        "start": days(first["times"][:1])[0],
-        "readings": pack(first["readings"], 0.01, (1,)),
-        "doubtful": np.flatnonzero(first["doubtful"]).tolist(),
-        "ylim": short(figure.axes[0].get_ylim()),
-        "fits": [
-            {
-                "name": ax.get_title("left") or ax.get_title(),
-                "curve": pack(call["curve"], 0.01, (1,)),
-                "low": pack(call["band"][0], 0.01, (1,)),
-                "high": pack(call["band"][1], 0.01, (1,)),
-            }
-            for call, ax in zip(calls["fitted_curve"], figure.axes)
-        ],
-    }
+    yield (
+        "fitted-curve",
+        {
+            "label": first["label"],
+            "holds": first["holds"],
+            "start": days(first["times"][:1])[0],
+            "readings": pack(first["readings"], 0.01, (1,)),
+            "doubtful": np.flatnonzero(first["doubtful"]).tolist(),
+            "ylim": short(figure.axes[0].get_ylim()),
+            "fits": [
+                {
+                    "name": ax.get_title("left") or ax.get_title(),
+                    "curve": pack(call["curve"], 0.01, (1,)),
+                    "low": pack(call["band"][0], 0.01, (1,)),
+                    "high": pack(call["band"][1], 0.01, (1,)),
+                }
+                for call, ax in zip(calls["fitted_curve"], figure.axes)
+            ],
+        },
+    )
 
 
 @plot("scores-by-lead")
 def scores_by_lead():
     calls, figure = handed_over("scores-by-lead", (uncertainty, "by_lead"))
     drawn = calls["by_lead"][0]
-    yield "scores-by-lead", {
-        "lead": days_ahead(drawn["lead"]),
-        "label": drawn["label"],
-        "bands": [
-            {
-                "share": share,
-                "inside": short(100 * drawn["inside"][share]),
-                "chance_at": days_ahead(at),
-                "chance": [short(100 * c) for c in chance],
-            }
-            for share, (at, chance) in drawn["chance"].items()
-        ],
-        "scores": {name: {"score": short(score), "colour": colour} for name, (score, colour, _) in drawn["scores"].items()},
-        "ylim": [short(ax.get_ylim()) for ax in figure.axes],
-    }
+    yield (
+        "scores-by-lead",
+        {
+            "lead": days_ahead(drawn["lead"]),
+            "label": drawn["label"],
+            "bands": [
+                {
+                    "share": share,
+                    "inside": short(100 * drawn["inside"][share]),
+                    "chance_at": days_ahead(at),
+                    "chance": [short(100 * c) for c in chance],
+                }
+                for share, (at, chance) in drawn["chance"].items()
+            ],
+            "scores": {
+                name: {"score": short(score), "colour": colour}
+                for name, (score, colour, _) in drawn["scores"].items()
+            },
+            "ylim": [short(ax.get_ylim()) for ax in figure.axes],
+        },
+    )
 
 
 def days_ahead(lead):
@@ -418,64 +487,93 @@ def days_ahead(lead):
 def coverage_series():
     calls, figure = handed_over("coverage-series", (uncertainty, "coverage_series"))
     drawn, (above, below) = calls["coverage_series"][0], figure.axes
-    yield "coverage-series", {
-        "label": drawn["label"],
-        "start": days(drawn["time"][:1])[0],
-        "window": [round(x) for x in above.get_xlim()],
-        "xlim": [round(x) for x in below.get_xlim()],
-        "ylim": short(below.get_ylim()),
-        "half": round(float(uncertainty.half_width(0.9)), 6),
-        "observed": pack(drawn["observed"], 0.01, (1,)),
-        "mean": pack(drawn["mean"], 0.01, (1,)),
-        "sd": pack(drawn["sd"], 0.005, (1,)),
-        "running": pack(100 * drawn["running"], 0.05, (1,)),
-        "chance": [pack(100 * c, 0.05, (1,)) for c in drawn["chance"]],
-    }
+    yield (
+        "coverage-series",
+        {
+            "label": drawn["label"],
+            "start": days(drawn["time"][:1])[0],
+            "window": [round(x) for x in above.get_xlim()],
+            "xlim": [round(x) for x in below.get_xlim()],
+            "ylim": short(below.get_ylim()),
+            "half": round(float(uncertainty.half_width(0.9)), 6),
+            "observed": pack(drawn["observed"], 0.01, (1,)),
+            "mean": pack(drawn["mean"], 0.01, (1,)),
+            "sd": pack(drawn["sd"], 0.005, (1,)),
+            "running": pack(100 * drawn["running"], 0.05, (1,)),
+            "chance": [pack(100 * c, 0.05, (1,)) for c in drawn["chance"]],
+        },
+    )
 
 
 @plot("mean-and-spread")
 def mean_and_spread():
     calls, figure = handed_over("mean-and-spread", (predictions, "mean_and_spread"))
     drawn, axes = calls["mean_and_spread"][0], figure.axes
-    yield "mean-and-spread", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "scales": [colours_of(ax.images[0], v) for ax, v in zip(axes, drawn["variables"])],
-        "mean": pack(drawn["mean"], 0.02, (1, 1)),
-        "sd": pack(drawn["sd"], 0.005, (1, 1)),
-        "land": land_of(axes[0]),
-    }
+    yield (
+        "mean-and-spread",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "scales": [
+                colours_of(ax.images[0], v) for ax, v in zip(axes, drawn["variables"])
+            ],
+            "mean": pack(drawn["mean"], 0.02, (1, 1)),
+            "sd": pack(drawn["sd"], 0.005, (1, 1)),
+            "land": land_of(axes[0]),
+        },
+    )
 
 
 @plot("difference-maps")
 def difference_maps():
-    calls, figure = handed_over("difference-maps", (maps, "difference_maps"), (maps, "add_contours"))
+    calls, figure = handed_over(
+        "difference-maps", (maps, "difference_maps"), (maps, "add_contours")
+    )
     drawn, axes = calls["difference_maps"][0], figure.axes
-    yield "difference-maps", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "names": ["DUACS", "NeurOST"],
-        "contour_step": calls["add_contours"][0]["step"],
-        "scales": [colours_of(ax.images[0], v) for ax, v in zip(axes, ("difference", "size_of_difference"))],
-        "one": pack(drawn["one"], 1e-3, (1, 1)),
-        "two": pack(drawn["two"], 1e-3, (1, 1)),
-        "difference": pack(drawn["two"] - drawn["one"], 1e-3, (1, 1)),
-    }
+    yield (
+        "difference-maps",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "names": ["DUACS", "NeurOST"],
+            "contour_step": calls["add_contours"][0]["step"],
+            "scales": [
+                colours_of(ax.images[0], v)
+                for ax, v in zip(axes, ("difference", "size_of_difference"))
+            ],
+            "one": pack(drawn["one"], 1e-3, (1, 1)),
+            "two": pack(drawn["two"], 1e-3, (1, 1)),
+            "difference": pack(drawn["two"] - drawn["one"], 1e-3, (1, 1)),
+        },
+    )
 
 
 @plot("error-maps")
 def error_maps():
-    calls, figure = handed_over("error-maps", (scores, "binned_rmse"), (maps, "field_map"))
+    calls, figure = handed_over(
+        "error-maps", (scores, "binned_rmse"), (maps, "field_map")
+    )
     drawn, first = calls["field_map"], calls["binned_rmse"][0]
-    count, _, _ = np.histogram2d(first["lat"], first["lon"], [first["lat_edges"], first["lon_edges"]])
-    yield "error-maps", {
-        "lon": axis_grid(drawn[0]["lon"]),
-        "lat": axis_grid(drawn[0]["lat"]),
-        "least": first["least"],
-        "scale": colours_of(figure.axes[0].images[0], "error"),
-        "readings": pack(count, 1, (0, 0)),
-        "maps": [{"name": ax.get_title("left") or ax.get_title(), "rmse": pack(d["field"], 0.01, (0, 0))} for d, ax in zip(drawn, figure.axes)],
-    }
+    count, _, _ = np.histogram2d(
+        first["lat"], first["lon"], [first["lat_edges"], first["lon_edges"]]
+    )
+    yield (
+        "error-maps",
+        {
+            "lon": axis_grid(drawn[0]["lon"]),
+            "lat": axis_grid(drawn[0]["lat"]),
+            "least": first["least"],
+            "scale": colours_of(figure.axes[0].images[0], "error"),
+            "readings": pack(count, 1, (0, 0)),
+            "maps": [
+                {
+                    "name": ax.get_title("left") or ax.get_title(),
+                    "rmse": pack(d["field"], 0.01, (0, 0)),
+                }
+                for d, ax in zip(drawn, figure.axes)
+            ],
+        },
+    )
 
 
 @plot("coverage-map")
@@ -492,18 +590,30 @@ def coverage_map():
         within = np.abs(error) < half
         chance = figures.chance_range((made_up < half).mean(1), axis=None)
         if share == drawn["stated"]:
-            assert np.array_equal(within.mean(0), drawn["inside"]) and np.array_equal(chance, drawn["chance"])
+            assert np.array_equal(within.mean(0), drawn["inside"]) and np.array_equal(
+                chance, drawn["chance"]
+            )
         intervals.append(
-            {"stated": share, "days": pack(within.sum(0), 1, (1, 1)), "chance": short(chance), "overall": round(float(within.mean()), 4)}
+            {
+                "stated": share,
+                "days": pack(within.sum(0), 1, (1, 1)),
+                "chance": short(chance),
+                "overall": round(float(within.mean()), 4),
+            }
         )
-    yield "coverage-map", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "days": int(error.shape[0]),
-        "scale": scale_with_centre(figure.axes[0].images[0], "Days inside the interval", "%"),
-        "ticks": [0, 30, 60, 90, 95, 100],
-        "intervals": intervals,
-    }
+    yield (
+        "coverage-map",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "days": int(error.shape[0]),
+            "scale": scale_with_centre(
+                figure.axes[0].images[0], "Days inside the interval", "%"
+            ),
+            "ticks": [0, 30, 60, 90, 95, 100],
+            "intervals": intervals,
+        },
+    )
 
 
 @plot("argo")
@@ -512,25 +622,37 @@ def argo():
     section, figure = handed_over("depth-section", (series, "depth_section"))
     water, diagram = handed_over("ts-diagram", (series, "ts_diagram"))
     drawn, points = section["depth_section"][0], water["ts_diagram"][0]
-    assert np.array_equal(drawn["field"], points["temperature"][:, : len(drawn["depth"])].T, equal_nan=True)
+    assert np.array_equal(
+        drawn["field"],
+        points["temperature"][:, : len(drawn["depth"])].T,
+        equal_nan=True,
+    )
     ax = diagram.axes[0]
-    salinity, temperature = (np.linspace(*limits, 80) for limits in (ax.get_xlim(), ax.get_ylim()))
+    salinity, temperature = (
+        np.linspace(*limits, 80) for limits in (ax.get_xlim(), ax.get_ylim())
+    )
     import gsw
 
-    yield "argo", {
-        "days": short(np.asarray(drawn["time"], "M8[s]").astype(float) / 86400, 9),
-        "depth": axis_grid(points["depth"][0]),
-        "shown": float(drawn["depth"].max()),
-        "contours": drawn["contours"],
-        "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
-        "depth_scale": colours_of(ax.collections[-1]) | {"title": "Depth", "unit": "m", "extend": "neither"},
-        "temperature": pack(points["temperature"], 0.005, (0, 1)),
-        "salinity": pack(points["salinity"], 0.001, (0, 1)),
-        "xlim": short(ax.get_xlim()),
-        "ylim": short(ax.get_ylim()),
-        "density": pack(gsw.sigma0(*np.meshgrid(salinity, temperature)), 1e-3, (1, 1)),
-        "density_step": 0.5,
-    }
+    yield (
+        "argo",
+        {
+            "days": short(np.asarray(drawn["time"], "M8[s]").astype(float) / 86400, 9),
+            "depth": axis_grid(points["depth"][0]),
+            "shown": float(drawn["depth"].max()),
+            "contours": drawn["contours"],
+            "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
+            "depth_scale": colours_of(ax.collections[-1])
+            | {"title": "Depth", "unit": "m", "extend": "neither"},
+            "temperature": pack(points["temperature"], 0.005, (0, 1)),
+            "salinity": pack(points["salinity"], 0.001, (0, 1)),
+            "xlim": short(ax.get_xlim()),
+            "ylim": short(ax.get_ylim()),
+            "density": pack(
+                gsw.sigma0(*np.meshgrid(salinity, temperature)), 1e-3, (1, 1)
+            ),
+            "density_step": 0.5,
+        },
+    )
 
 
 @plot("density-scatter")
@@ -545,35 +667,56 @@ def density_scatter():
         predicted = track[name].values
         if name == "NeurOST":
             assert np.array_equal(predicted, drawn["predicted"])
-        scores.density_scatter(ax, drawn["observed"], predicted, drawn["label"], bins=drawn["bins"])
+        scores.density_scatter(
+            ax, drawn["observed"], predicted, drawn["label"], bins=drawn["bins"]
+        )
         image = ax.collections[0]
         off = np.abs(predicted - drawn["observed"])
         all_maps[name] = {
             "limits": short(ax.get_xlim(), 6),
             "scale": log_scale(image, "Readings per cell", "", "neither"),
-            "counts": pack(image.get_array().filled(np.nan).reshape(drawn["bins"], -1), 1, (0, 0)),
-            "scores": [line.rsplit(" ", 1) for line in ax.texts[0].get_text().split("\n")],
-            "within": [round(float(np.mean(off <= cm / 100)), 4) for cm in range(1, 31)],
+            "counts": pack(
+                image.get_array().filled(np.nan).reshape(drawn["bins"], -1), 1, (0, 0)
+            ),
+            "scores": [
+                line.rsplit(" ", 1) for line in ax.texts[0].get_text().split("\n")
+            ],
+            "within": [
+                round(float(np.mean(off <= cm / 100)), 4) for cm in range(1, 31)
+            ],
         }
     yield "density-scatter", {"maps": all_maps}
 
 
 @plot("error-by-depth")
 def error_by_depth():
-    calls, figure = handed_over("error-by-depth", (scores, "error_by_depth"), (scores, "by_depth"))
+    calls, figure = handed_over(
+        "error-by-depth", (scores, "error_by_depth"), (scores, "by_depth")
+    )
     drawn = calls["error_by_depth"][0]
-    yield "error-by-depth", {
-        "depth": short(drawn["depth"]),
-        "edges": short(calls["by_depth"][0]["edges"]),
-        "ticks": drawn["ticks"],
-        "label": figure.axes[0].get_xlabel(),
-        "stated": drawn["stated"],
-        "xlim": short(figure.axes[0].get_xlim()),
-        "methods": {
-            name: {"true": short(true), "stated": short(claimed), "inside": short(100 * inside), "range": [short(r) for r in range_], "colour": colour}
-            for name, (true, claimed, inside, range_, colour) in drawn["methods"].items()
+    yield (
+        "error-by-depth",
+        {
+            "depth": short(drawn["depth"]),
+            "edges": short(calls["by_depth"][0]["edges"]),
+            "ticks": drawn["ticks"],
+            "label": figure.axes[0].get_xlabel(),
+            "stated": drawn["stated"],
+            "xlim": short(figure.axes[0].get_xlim()),
+            "methods": {
+                name: {
+                    "true": short(true),
+                    "stated": short(claimed),
+                    "inside": short(100 * inside),
+                    "range": [short(r) for r in range_],
+                    "colour": colour,
+                }
+                for name, (true, claimed, inside, range_, colour) in drawn[
+                    "methods"
+                ].items()
+            },
         },
-    }
+    )
 
 
 @plot("sources")
@@ -586,30 +729,44 @@ def sources():
     rate = drawn["rate"][order]
     assert np.allclose(ax.lines[0].get_xdata(), rate)
     cut = int(curve["exceedance"][0]["share"] * len(rate))
-    yield "sources", {
-        "box": drawn["box"],
-        "biggest": drawn["biggest"],
-        "points_per_inch": 72,
-        "map_inches": round(float(figure.axes[0].get_window_extent().width / figure.dpi), 3),
-        "scale": log_scale(figure.axes[0].collections[-1], "Emission rate", "kg/h", "both"),
-        "lon": short(drawn["lon"][order], 7),
-        "lat": short(drawn["lat"][order], 6),
-        "rate": short(rate, 5),
-        "exceed": short(ax.lines[0].get_ydata()),
-        "emitted": short(np.cumsum(rate) / rate.sum()),
-        "cut": cut,
-        "xlim": short(ax.get_xlim()),
-        "ylim": short(ax.get_ylim()),
-    }
+    yield (
+        "sources",
+        {
+            "box": drawn["box"],
+            "biggest": drawn["biggest"],
+            "points_per_inch": 72,
+            "map_inches": round(
+                float(figure.axes[0].get_window_extent().width / figure.dpi), 3
+            ),
+            "scale": log_scale(
+                figure.axes[0].collections[-1], "Emission rate", "kg/h", "both"
+            ),
+            "lon": short(drawn["lon"][order], 7),
+            "lat": short(drawn["lat"][order], 6),
+            "rate": short(rate, 5),
+            "exceed": short(ax.lines[0].get_ydata()),
+            "emitted": short(np.cumsum(rate) / rate.sum()),
+            "cut": cut,
+            "xlim": short(ax.get_xlim()),
+            "ylim": short(ax.get_ylim()),
+        },
+    )
 
 
 @plot("roc")
 def roc():
-    calls, _ = handed_over("roc", (predictions, "roc_and_precision"), (predictions, "roc"))
+    calls, _ = handed_over(
+        "roc", (predictions, "roc_and_precision"), (predictions, "roc")
+    )
     drawn = calls["roc_and_precision"][0]
     happened = drawn["happened"]
     # thousands of corners on a curve of a few hundred pixels: keep those that can be seen
-    result = {"happened": int(happened.sum()), "all": len(happened), "warn_at": list(range(101)), "methods": {}}
+    result = {
+        "happened": int(happened.sum()),
+        "all": len(happened),
+        "warn_at": list(range(101)),
+        "methods": {},
+    }
     for name, (chance, colour) in drawn["methods"].items():
         false, hits, precision, area = predictions.roc(chance, happened)
         levels = np.unique(chance)[::-1]
@@ -617,16 +774,39 @@ def roc():
         at = np.searchsorted(-levels, -np.arange(101) / 100, side="right") - 1
         keep = [0]
         for i in range(1, len(hits)):
-            if max(abs(hits[i] - hits[keep[-1]]), abs(false[i] - false[keep[-1]]), abs(precision[i] - precision[keep[-1]])) > 0.002 or i == len(hits) - 1:
+            if (
+                max(
+                    abs(hits[i] - hits[keep[-1]]),
+                    abs(false[i] - false[keep[-1]]),
+                    abs(precision[i] - precision[keep[-1]]),
+                )
+                > 0.002
+                or i == len(hits) - 1
+            ):
                 keep.append(i)
+
         def value(curve):
-            return short(np.where(at < 0, np.nan if curve is precision else 0, curve[np.maximum(at, 0)]))
+            return short(
+                np.where(
+                    at < 0,
+                    np.nan if curve is precision else 0,
+                    curve[np.maximum(at, 0)],
+                )
+            )
 
         result["methods"][name] = {
             "colour": colour,
             "area": round(float(area), 3),
-            "curve": {"false": short(false[keep], 4), "hits": short(hits[keep], 4), "precision": short(precision[keep], 4)},
-            "warned": {"false": value(false), "hits": value(hits), "precision": value(precision)},
+            "curve": {
+                "false": short(false[keep], 4),
+                "hits": short(hits[keep], 4),
+                "precision": short(precision[keep], 4),
+            },
+            "warned": {
+                "false": value(false),
+                "hits": value(hits),
+                "precision": value(precision),
+            },
         }
     yield "roc", result
 
@@ -638,7 +818,11 @@ def land_rings(resolution, least, box=None):
     """Natural Earth land as `[lon, lat, …]` rings, for maps on a projection."""
     import cartopy.feature as cfeature
 
-    shapes = [part for shape in cfeature.LAND.with_scale(resolution).geometries() for part in getattr(shape, "geoms", [shape])]
+    shapes = [
+        part
+        for shape in cfeature.LAND.with_scale(resolution).geometries()
+        for part in getattr(shape, "geoms", [shape])
+    ]
     rings = [thin(np.asarray(part.exterior.coords)[:, :2], least) for part in shapes]
     return [np.round(ring, 1).ravel().tolist() for ring in rings if len(ring) > 3]
 
@@ -651,39 +835,63 @@ def land():
 
 @plot("derived-maps")
 def derived_maps():
-    calls, figure = handed_over("derived-maps", (maps, "field_map"), (maps, "add_contours"), (maps, "add_arrows"))
+    calls, figure = handed_over(
+        "derived-maps",
+        (maps, "field_map"),
+        (maps, "add_contours"),
+        (maps, "add_arrows"),
+    )
     names = ("ssh", "speed", "vorticity", "strain")
     drawn = {call["variable"]: call for call in calls["field_map"]}
     # height and flow are those of ssh-map.json and currents.json
-    yield "derived-maps", {
-        "lon": axis_grid(drawn["ssh"]["lon"]),
-        "lat": axis_grid(drawn["ssh"]["lat"]),
-        "contour_step": calls["add_contours"][0]["step"],
-        "scales": {name: colours_of(ax.images[0], name) for name, ax in zip(names, figure.axes)},
-        "vorticity": pack(drawn["vorticity"]["field"], 0.002, (1, 1)),
-        "strain": pack(drawn["strain"]["field"], 0.002, (1, 1)),
-    }
+    yield (
+        "derived-maps",
+        {
+            "lon": axis_grid(drawn["ssh"]["lon"]),
+            "lat": axis_grid(drawn["ssh"]["lat"]),
+            "contour_step": calls["add_contours"][0]["step"],
+            "scales": {
+                name: colours_of(ax.images[0], name)
+                for name, ax in zip(names, figure.axes)
+            },
+            "vorticity": pack(drawn["vorticity"]["field"], 0.002, (1, 1)),
+            "strain": pack(drawn["strain"]["field"], 0.002, (1, 1)),
+        },
+    )
 
 
 @plot("compare-maps")
 def compare_maps():
-    calls, figure = handed_over("compare-maps", (maps, "height_map"), (maps, "current_map"), (maps, "add_contours"))
-    yield "compare-maps", {
-        "contour_step": calls["add_contours"][0]["step"],
-        "scales": {"ssh": colours_of(figure.axes[0].images[0], "ssh"), "speed": colours_of(figure.axes[2].images[0], "speed")},
-        # the products have grids of their own
-        "products": [
-            {
-                "name": name,
-                "lon": axis_grid(height["lon"]),
-                "lat": axis_grid(height["lat"]),
-                "ssh": pack(height["ssh"], 1e-3, (1, 1)),
-                "east": pack(flow["east"], 5e-3, (1, 1)),
-                "north": pack(flow["north"], 5e-3, (1, 1)),
-            }
-            for name, height, flow in zip(("DUACS", "NeurOST"), calls["height_map"], calls["current_map"])
-        ],
-    }
+    calls, figure = handed_over(
+        "compare-maps",
+        (maps, "height_map"),
+        (maps, "current_map"),
+        (maps, "add_contours"),
+    )
+    yield (
+        "compare-maps",
+        {
+            "contour_step": calls["add_contours"][0]["step"],
+            "scales": {
+                "ssh": colours_of(figure.axes[0].images[0], "ssh"),
+                "speed": colours_of(figure.axes[2].images[0], "speed"),
+            },
+            # the products have grids of their own
+            "products": [
+                {
+                    "name": name,
+                    "lon": axis_grid(height["lon"]),
+                    "lat": axis_grid(height["lat"]),
+                    "ssh": pack(height["ssh"], 1e-3, (1, 1)),
+                    "east": pack(flow["east"], 5e-3, (1, 1)),
+                    "north": pack(flow["north"], 5e-3, (1, 1)),
+                }
+                for name, height, flow in zip(
+                    ("DUACS", "NeurOST"), calls["height_map"], calls["current_map"]
+                )
+            ],
+        },
+    )
 
 
 @plot("cloud-gaps")
@@ -701,15 +909,18 @@ def cloud_gaps():
 
     scenes = np.stack([scene(day) for day in dates])
     assert np.array_equal(scenes[3], drawn["field"], equal_nan=True)
-    yield "cloud-gaps", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "days": days(dates),
-        "first": 3,
-        "missing": short(np.isnan(scenes).mean((1, 2))),
-        "scale": colours_of(figure.axes[0].images[0], "sst"),
-        "sst": pack(drawn["field"], 0.05, (0, 1)),
-    }
+    yield (
+        "cloud-gaps",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "days": days(dates),
+            "first": 3,
+            "missing": short(np.isnan(scenes).mean((1, 2))),
+            "scale": colours_of(figure.axes[0].images[0], "sst"),
+            "sst": pack(drawn["field"], 0.05, (0, 1)),
+        },
+    )
     yield "cloud-gaps-week", {"sst": pack(scenes, 0.05, (0, 0, 1))}
 
 
@@ -718,17 +929,24 @@ def swath_strips():
     calls, figure = handed_over("swath", (swath, "swath_strip"))
     strips = calls["swath_strip"]
     steps = {"sla": 2e-3, "speed": 0.02, "vorticity": 0.05}
-    yield "swath", {
-        "step": strips[0]["step"],
-        "fields": {
-            raw["variable"]: {
-                "scale": colours_of(ax.images[0], raw["variable"]),
-                "raw": pack(raw["field"].T, steps[raw["variable"]], (0, 1)),
-                "filtered": pack(filtered["field"].T, steps[raw["variable"]], (0, 1)),
-            }
-            for raw, filtered, ax in zip(strips[::2], strips[1::2], figure.axes[::2])
+    yield (
+        "swath",
+        {
+            "step": strips[0]["step"],
+            "fields": {
+                raw["variable"]: {
+                    "scale": colours_of(ax.images[0], raw["variable"]),
+                    "raw": pack(raw["field"].T, steps[raw["variable"]], (0, 1)),
+                    "filtered": pack(
+                        filtered["field"].T, steps[raw["variable"]], (0, 1)
+                    ),
+                }
+                for raw, filtered, ax in zip(
+                    strips[::2], strips[1::2], figure.axes[::2]
+                )
+            },
         },
-    }
+    )
 
 
 @plot("track-map")
@@ -737,24 +955,38 @@ def track_map():
     drawn, ax = calls["points_map"][0], figure.axes[0]
     start = np.datetime64(figures.DAY)
     passes = {name: data.track(key) for key, name in data.SATELLITES.items()}
-    kept = {name: p[p.time.between(start, start + np.timedelta64(5, "D"))] for name, p in passes.items()}
-    assert np.array_equal(np.concatenate([p.sla.values for p in kept.values()]), np.asarray(drawn["values"]), equal_nan=True)
-    yield "track-map", {
-        "box": drawn["box"],
-        "start": days([start])[0],
-        "days": 5,
-        "scale": colours_of(ax.collections[0], "sla"),
-        "land": land_of(ax, 0.05),
-        "satellites": {
-            name: {
-                "minute": pack((p.time.values - start) / np.timedelta64(1, "s") / 60, 0.25, (1,)),
-                "lon": pack(p.lon.values, 0.005, (1,)),
-                "lat": pack(p.lat.values, 0.005, (1,)),
-                "sla": pack(p.sla.values, 1e-3, (1,)),
-            }
-            for name, p in kept.items()
-        },
+    kept = {
+        name: p[p.time.between(start, start + np.timedelta64(5, "D"))]
+        for name, p in passes.items()
     }
+    assert np.array_equal(
+        np.concatenate([p.sla.values for p in kept.values()]),
+        np.asarray(drawn["values"]),
+        equal_nan=True,
+    )
+    yield (
+        "track-map",
+        {
+            "box": drawn["box"],
+            "start": days([start])[0],
+            "days": 5,
+            "scale": colours_of(ax.collections[0], "sla"),
+            "land": land_of(ax, 0.05),
+            "satellites": {
+                name: {
+                    "minute": pack(
+                        (p.time.values - start) / np.timedelta64(1, "s") / 60,
+                        0.25,
+                        (1,),
+                    ),
+                    "lon": pack(p.lon.values, 0.005, (1,)),
+                    "lat": pack(p.lat.values, 0.005, (1,)),
+                    "sla": pack(p.sla.values, 1e-3, (1,)),
+                }
+                for name, p in kept.items()
+            },
+        },
+    )
 
 
 @plot("global-map")
@@ -766,41 +998,53 @@ def global_map():
         warnings.simplefilter("ignore")
         # the page shows half a degree, the mean of the four cells of a quarter
         half = np.nanmean(field.reshape(360, 2, 720, 2), axis=(1, 3))
-    yield "global-map", {
-        "lon": [0.25, 359.75],
-        "lat": [-89.75, 89.75],
-        "scale": colours_of(figure.axes[0].collections[0], "sst_anomaly"),
-        "field": pack(half, 0.1, (0, 1)),
-    }
+    yield (
+        "global-map",
+        {
+            "lon": [0.25, 359.75],
+            "lat": [-89.75, 89.75],
+            "scale": colours_of(figure.axes[0].collections[0], "sst_anomaly"),
+            "field": pack(half, 0.1, (0, 1)),
+        },
+    )
 
 
 @plot("drifter-paths")
 def drifter_paths():
-    calls, figure = handed_over("drifter-paths", (maps, "height_map"), (maps, "paths"), (maps, "add_contours"))
+    calls, figure = handed_over(
+        "drifter-paths", (maps, "height_map"), (maps, "paths"), (maps, "add_contours")
+    )
     drawn, buoys = calls["height_map"][0], calls["paths"][0]
     table = data.drifters()
     middle = np.datetime64("2017-10-15")
     near = table[(table.time - middle).abs() <= np.timedelta64(10, "D")]
     assert np.array_equal(near.lon.values, buoys["lon"])
-    yield "drifter-paths", {
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "scale": colours_of(figure.axes[0].images[0], "ssh"),
-        "contour_step": calls["add_contours"][0]["step"],
-        "ssh": pack(drawn["ssh"], 1e-3, (1, 1)),
-        "start": days([middle])[0] - 10,
-        "days": 20,
-        # days since the start, and where the buoy was
-        "buoys": [
-            {
-                "time": short((one.time.values - (middle - np.timedelta64(10, "D"))) / np.timedelta64(1, "h") / 24),
-                "lon": short(one.lon.values, 6),
-                "lat": short(one.lat.values, 6),
-                "speed": short(np.hypot(one.east.values, one.north.values), 3),
-            }
-            for _, one in near.groupby("id")
-        ],
-    }
+    yield (
+        "drifter-paths",
+        {
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "scale": colours_of(figure.axes[0].images[0], "ssh"),
+            "contour_step": calls["add_contours"][0]["step"],
+            "ssh": pack(drawn["ssh"], 1e-3, (1, 1)),
+            "start": days([middle])[0] - 10,
+            "days": 20,
+            # days since the start, and where the buoy was
+            "buoys": [
+                {
+                    "time": short(
+                        (one.time.values - (middle - np.timedelta64(10, "D")))
+                        / np.timedelta64(1, "h")
+                        / 24
+                    ),
+                    "lon": short(one.lon.values, 6),
+                    "lat": short(one.lat.values, 6),
+                    "speed": short(np.hypot(one.east.values, one.north.values), 3),
+                }
+                for _, one in near.groupby("id")
+            ],
+        },
+    )
 
 
 # --- time and depth ---
@@ -812,27 +1056,41 @@ def data_periods():
     drawn, ax = calls["data_periods"][0], figure.axes[0]
     bars = {name: [] for name in drawn["records"]}
     rows = list(drawn["records"])
-    for patch in ax.patches[len(drawn["uses"]):]:
+    for patch in ax.patches[len(drawn["uses"]) :]:
         row = rows[len(rows) - 1 - round(patch.get_y() + patch.get_height() / 2)]
-        bars[row].append([round(patch.get_x()), round(patch.get_x() + patch.get_width())])
-    yield "data-periods", {
-        "xlim": [round(x) for x in ax.get_xlim()],
-        "uses": [{"name": name, "from": days([a])[0], "to": days([b])[0]} for name, (a, b, _) in drawn["uses"].items()],
-        "records": [{"name": name, "withheld": "withheld" in name, "bars": bars[name]} for name in rows],
-    }
+        bars[row].append(
+            [round(patch.get_x()), round(patch.get_x() + patch.get_width())]
+        )
+    yield (
+        "data-periods",
+        {
+            "xlim": [round(x) for x in ax.get_xlim()],
+            "uses": [
+                {"name": name, "from": days([a])[0], "to": days([b])[0]}
+                for name, (a, b, _) in drawn["uses"].items()
+            ],
+            "records": [
+                {"name": name, "withheld": "withheld" in name, "bars": bars[name]}
+                for name in rows
+            ],
+        },
+    )
 
 
 @plot("anomaly-bars")
 def anomaly_bars():
     calls, figure = handed_over("anomaly-bars", (series, "anomaly_bars"))
     drawn = calls["anomaly_bars"][0]
-    yield "anomaly-bars", {
-        "label": drawn["label"],
-        "threshold": drawn["threshold"],
-        "months": days(drawn["time"]),
-        "anomaly": pack(drawn["anomaly"], 0.01, (1,)),
-        "ylim": short(figure.axes[0].get_ylim()),
-    }
+    yield (
+        "anomaly-bars",
+        {
+            "label": drawn["label"],
+            "threshold": drawn["threshold"],
+            "months": days(drawn["time"]),
+            "anomaly": pack(drawn["anomaly"], 0.01, (1,)),
+            "ylim": short(figure.axes[0].get_ylim()),
+        },
+    )
 
 
 # --- climate and atmosphere ---
@@ -844,85 +1102,126 @@ def seasonal_range():
     drawn, ax = calls["seasonal_range"][0], figure.axes[0]
     table = drawn["table"]
     past = table.loc[drawn["normal"]]
-    yield "seasonal-range", {
-        "label": drawn["label"],
-        "years": [int(y) for y in table.index],
-        "table": pack(table.values, 0.01, (0, 1)),
-        "normal": [drawn["normal"].start, drawn["normal"].stop],
-        "highlight": drawn["highlight"],
-        "median": short(ax.lines[0].get_ydata()),
-        "full": [short(past.min()), short(past.max())],
-        "usual": [short(past.quantile(q)) for q in (0.1, 0.9)],
-        "ylim": short(ax.get_ylim()),
-    }
+    yield (
+        "seasonal-range",
+        {
+            "label": drawn["label"],
+            "years": [int(y) for y in table.index],
+            "table": pack(table.values, 0.01, (0, 1)),
+            "normal": [drawn["normal"].start, drawn["normal"].stop],
+            "highlight": drawn["highlight"],
+            "median": short(ax.lines[0].get_ydata()),
+            "full": [short(past.min()), short(past.max())],
+            "usual": [short(past.quantile(q)) for q in (0.1, 0.9)],
+            "ylim": short(ax.get_ylim()),
+        },
+    )
 
 
 @plot("series-parts")
 def series_parts():
     calls, figure = handed_over("series-parts", (climate, "parts_plot"))
     drawn = calls["parts_plot"][0]
-    yield "series-parts", {
-        "unit": drawn["unit"],
-        "months": days(drawn["time"]),
-        "parts": [
-            {"name": name, "colour": colour, "values": pack(values, 0.01, (1,)), "ylim": short(ax.get_ylim())}
-            for (name, (values, colour)), ax in zip(drawn["parts"].items(), figure.axes)
-        ],
-    }
+    yield (
+        "series-parts",
+        {
+            "unit": drawn["unit"],
+            "months": days(drawn["time"]),
+            "parts": [
+                {
+                    "name": name,
+                    "colour": colour,
+                    "values": pack(values, 0.01, (1,)),
+                    "ylim": short(ax.get_ylim()),
+                }
+                for (name, (values, colour)), ax in zip(
+                    drawn["parts"].items(), figure.axes
+                )
+            ],
+        },
+    )
 
 
 @plot("lagged-correlation")
 def lagged_correlation():
-    calls, figure = handed_over("lagged-correlation", (climate, "lagged_correlation"), (climate, "lag_plot"))
-    series_, drawn, ax = calls["lagged_correlation"][0], calls["lag_plot"][0], figure.axes[0]
-    yield "lagged-correlation", {
-        "lags": drawn["lags"].tolist(),
-        "r": short(drawn["r"]),
-        "chance": round(float(drawn["chance"]), 4),
-        "names": [drawn["first"], drawn["second"]],
-        "ylim": short(ax.get_ylim()),
-        "months": days(data.monthly_sst().time.values),
-        "series": [pack((v - v.mean()) / v.std(), 0.01, (1,)) for v in (series_["x"], series_["y"])],
-    }
+    calls, figure = handed_over(
+        "lagged-correlation", (climate, "lagged_correlation"), (climate, "lag_plot")
+    )
+    series_, drawn, ax = (
+        calls["lagged_correlation"][0],
+        calls["lag_plot"][0],
+        figure.axes[0],
+    )
+    yield (
+        "lagged-correlation",
+        {
+            "lags": drawn["lags"].tolist(),
+            "r": short(drawn["r"]),
+            "chance": round(float(drawn["chance"]), 4),
+            "names": [drawn["first"], drawn["second"]],
+            "ylim": short(ax.get_ylim()),
+            "months": days(data.monthly_sst().time.values),
+            "series": [
+                pack((v - v.mean()) / v.std(), 0.01, (1,))
+                for v in (series_["x"], series_["y"])
+            ],
+        },
+    )
 
 
 @plot("eof")
 def eof():
-    calls, figure = handed_over("eof", (climate, "world_map"), (series, "anomaly_bars"), (climate, "leading_pattern"))
+    calls, figure = handed_over(
+        "eof",
+        (climate, "world_map"),
+        (series, "anomaly_bars"),
+        (climate, "leading_pattern"),
+    )
     drawn, strength = calls["world_map"][0], calls["anomaly_bars"][0]
-    yield "eof", {
-        "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
-        "pattern": pack(drawn["field"], 0.002, (0, 1)),
-        "months": days(strength["time"]),
-        "strength": pack(strength["anomaly"], 0.01, (1,)),
-        "label": strength["label"],
-        "threshold": strength["threshold"],
-    }
+    yield (
+        "eof",
+        {
+            "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
+            "pattern": pack(drawn["field"], 0.002, (0, 1)),
+            "months": days(strength["time"]),
+            "strength": pack(strength["anomaly"], 0.01, (1,)),
+            "label": strength["label"],
+            "threshold": strength["threshold"],
+        },
+    )
 
 
 @plot("regression-map")
 def regression_map():
-    calls, figure = handed_over("regression-map", (climate, "world_map"), (climate, "field_significant"), (climate, "add_dots"))
+    calls, figure = handed_over(
+        "regression-map",
+        (climate, "world_map"),
+        (climate, "field_significant"),
+        (climate, "add_dots"),
+    )
     drawn, p = calls["world_map"][0], calls["field_significant"][0]["p"]
     # for each cell, the strictest of these shares of false alarms at which it still passes
     rates = [0.01, 0.02, 0.05, 0.1, 0.2, 0.4]
     passes = np.stack([climate.field_significant(p, rate) for rate in rates])
     assert np.array_equal(passes[3], calls["add_dots"][0]["where"])
     first = np.where(passes.any(0), passes.argmax(0), len(rates))
-    yield "regression-map", {
-        "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
-        "lon": axis_grid(drawn["lon"]),
-        "lat": axis_grid(drawn["lat"]),
-        "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
-        "slope": pack(drawn["field"], 0.005, (0, 1)),
-        "rates": rates,
-        "passes": pack(first, 1, (0, 0)),
-        "count": [int(w.sum()) for w in passes],
-        "sea": int(np.isfinite(p).sum()),
-    }
+    yield (
+        "regression-map",
+        {
+            "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
+            "lon": axis_grid(drawn["lon"]),
+            "lat": axis_grid(drawn["lat"]),
+            "scale": colours_of(figure.axes[0].collections[0], drawn["variable"]),
+            "slope": pack(drawn["field"], 0.005, (0, 1)),
+            "rates": rates,
+            "passes": pack(first, 1, (0, 0)),
+            "count": [int(w.sum()) for w in passes],
+            "sea": int(np.isfinite(p).sum()),
+        },
+    )
 
 
 @plot("polar-map")
@@ -935,18 +1234,21 @@ def polar_map():
     cell = 6.371**2 * np.cos(np.deg2rad(lat[north])) * np.deg2rad(0.25) ** 2
     cover = np.nan_to_num(ice[north])
     edges = np.arange(5, 100, 5)
-    yield "polar-map", {
-        "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
-        "lon": axis_grid(lon),
-        "lat": axis_grid(lat[north]),
-        "south": drawn["south"],
-        "edge": drawn["edge"],
-        "centre": -45,
-        "scale": colours_of(figure.axes[0].collections[0], "ice"),
-        "ice": pack(np.where(ice[north] > 0, ice[north], np.nan), 1, (0, 1)),
-        "edges": edges.tolist(),
-        "area": short([((cover >= e) * cell[:, None]).sum() for e in edges], 4),
-    }
+    yield (
+        "polar-map",
+        {
+            "title": figure.axes[0].get_title("left") or figure.axes[0].get_title(),
+            "lon": axis_grid(lon),
+            "lat": axis_grid(lat[north]),
+            "south": drawn["south"],
+            "edge": drawn["edge"],
+            "centre": -45,
+            "scale": colours_of(figure.axes[0].collections[0], "ice"),
+            "ice": pack(np.where(ice[north] > 0, ice[north], np.nan), 1, (0, 1)),
+            "edges": edges.tolist(),
+            "area": short([((cover >= e) * cell[:, None]).sum() for e in edges], 4),
+        },
+    )
 
 
 @plot("wind-rose")
@@ -956,12 +1258,22 @@ def wind_rose():
     import matplotlib.pyplot as plt
     from matplotlib.colors import to_hex
 
-    month = pd.to_datetime(pd.read_csv(data.DATA / "midland_wind_2019.csv").time).dt.month.values
-    parts = {"Whole year": month > 0, "Winter": month % 12 < 3, "Spring": (month > 2) & (month < 6), "Summer": (month > 5) & (month < 9), "Autumn": (month > 8) & (month < 12)}
+    month = pd.to_datetime(
+        pd.read_csv(data.DATA / "midland_wind_2019.csv").time
+    ).dt.month.values
+    parts = {
+        "Whole year": month > 0,
+        "Winter": month % 12 < 3,
+        "Spring": (month > 2) & (month < 6),
+        "Summer": (month > 5) & (month < 9),
+        "Autumn": (month > 8) & (month < 12),
+    }
     seasons = {}
     for name, chosen in parts.items():
         ax = plt.figure().add_subplot(projection="polar")
-        climate.wind_rose(ax, drawn["from_degrees"][chosen], drawn["speed"][chosen], drawn["steps"])
+        climate.wind_rose(
+            ax, drawn["from_degrees"][chosen], drawn["speed"][chosen], drawn["steps"]
+        )
         classes = [box.patches for box in ax.containers]
         seasons[name] = {
             "share": [short([bar.get_height() for bar in box]) for box in classes],
@@ -969,12 +1281,17 @@ def wind_rose():
             "hours": int(chosen.sum()),
             "top": float(ax.get_ylim()[1]),
         }
-    yield "wind-rose", {
-        "unit": drawn["unit"],
-        "classes": [box.get_label() for box in ax.containers],
-        "colours": [to_hex(box.patches[0].get_facecolor()) for box in ax.containers],
-        "seasons": seasons,
-    }
+    yield (
+        "wind-rose",
+        {
+            "unit": drawn["unit"],
+            "classes": [box.get_label() for box in ax.containers],
+            "colours": [
+                to_hex(box.patches[0].get_facecolor()) for box in ax.containers
+            ],
+            "seasons": seasons,
+        },
+    )
 
 
 @plot("sounding")
@@ -987,35 +1304,69 @@ def sounding():
 
     def plain(values):
         """Without the unit that MetPy adds."""
-        return np.asarray([getattr(v, "magnitude", v) for v in np.ravel(values)], float) if not hasattr(values, "magnitude") else np.ravel(values.magnitude)
+        return (
+            np.asarray([getattr(v, "magnitude", v) for v in np.ravel(values)], float)
+            if not hasattr(values, "magnitude")
+            else np.ravel(values.magnitude)
+        )
 
     parcels = []
     for warmer in range(-6, 7):
         air = drawn["temperature"].copy()
         air[0] += warmer
-        one, cape, cin, base = climate.sounding(plt.figure(layout="none"), drawn["pressure"], air, drawn["dew_point"], drawn["east"], drawn["north"])
+        one, cape, cin, base = climate.sounding(
+            plt.figure(layout="none"),
+            drawn["pressure"],
+            air,
+            drawn["dew_point"],
+            drawn["east"],
+            drawn["north"],
+        )
         rising = one.lines[2]
-        parcels.append({"ground": round(ground + warmer, 2), "cape": round(float(cape)), "cin": round(float(cin)), "base": round(float(base), 1), "base_t": round(float(plain(one.lines[3].get_xdata())[0]), 2), "parcel": short(plain(rising.get_xdata()), 5)})
+        parcels.append(
+            {
+                "ground": round(ground + warmer, 2),
+                "cape": round(float(cape)),
+                "cin": round(float(cin)),
+                "base": round(float(base), 1),
+                "base_t": round(float(plain(one.lines[3].get_xdata())[0]), 2),
+                "parcel": short(plain(rising.get_xdata()), 5),
+            }
+        )
         plt.close(one.figure)
     assert np.allclose(parcels[6]["parcel"], plain(ax.lines[2].get_xdata()), atol=0.01)
     lines = [c for c in ax.collections if hasattr(c, "get_segments")]
     speed = np.hypot(drawn["east"], drawn["north"])
-    pick = [int(np.argmin(np.abs(drawn["pressure"] - v))) for v in np.geomspace(drawn["pressure"][0], 105, 18)]
-    yield "sounding", {
-        "title": ax.get_title("left") or ax.get_title(),
-        "xlim": short(ax.get_xlim()),
-        "ylim": short(ax.get_ylim()),
-        "pressure": short(drawn["pressure"]),
-        "temperature": short(drawn["temperature"], 4),
-        "dew_point": short(drawn["dew_point"], 4),
-        "speed": short(speed, 3),
-        "from": short(np.rad2deg(np.arctan2(-drawn["east"], -drawn["north"])) % 360, 4),
-        "barbs": sorted(set(pick)),
-        "usual": 6,
-        "parcels": parcels,
-        # lines of the diagram: dry air rising, moist air rising, equal moisture
-        "guides": [[short(np.asarray(s)[:: max(1, len(s) // 24)], 4) for s in c.get_segments()] for c in lines[:3]],
-    }
+    pick = [
+        int(np.argmin(np.abs(drawn["pressure"] - v)))
+        for v in np.geomspace(drawn["pressure"][0], 105, 18)
+    ]
+    yield (
+        "sounding",
+        {
+            "title": ax.get_title("left") or ax.get_title(),
+            "xlim": short(ax.get_xlim()),
+            "ylim": short(ax.get_ylim()),
+            "pressure": short(drawn["pressure"]),
+            "temperature": short(drawn["temperature"], 4),
+            "dew_point": short(drawn["dew_point"], 4),
+            "speed": short(speed, 3),
+            "from": short(
+                np.rad2deg(np.arctan2(-drawn["east"], -drawn["north"])) % 360, 4
+            ),
+            "barbs": sorted(set(pick)),
+            "usual": 6,
+            "parcels": parcels,
+            # lines of the diagram: dry air rising, moist air rising, equal moisture
+            "guides": [
+                [
+                    short(np.asarray(s)[:: max(1, len(s) // 24)], 4)
+                    for s in c.get_segments()
+                ]
+                for c in lines[:3]
+            ],
+        },
+    )
 
 
 # --- ridges ---
@@ -1029,7 +1380,10 @@ def ridge_rows(call, ax):
     each = 3 if call["behind"] else 2
     colours = call["colours"]
     grid = ax.lines[1].get_xdata()[::2]
-    tops = [np.asarray(ax.lines[each * i + 1].get_ydata())[::2] + i for i in range(len(names))]
+    tops = [
+        np.asarray(ax.lines[each * i + 1].get_ydata())[::2] + i
+        for i in range(len(names))
+    ]
     result = {
         "label": call["label"].split(";")[0],
         "names": names,
@@ -1037,34 +1391,59 @@ def ridge_rows(call, ax):
         "grid": axis_grid(grid),
         "xlim": short(ax.get_xlim()),
         "curves": pack(tops, 0.002, (0, 1)),
-        "quarters": [short(np.percentile(v[np.isfinite(v)], [25, 50, 75]), 4) for v in map(np.asarray, call["groups"].values())],
-        "colours": [to_hex(c) for c in ([colours] * len(names) if isinstance(colours, str) else colours)],
+        "quarters": [
+            short(np.percentile(v[np.isfinite(v)], [25, 50, 75]), 4)
+            for v in map(np.asarray, call["groups"].values())
+        ],
+        "colours": [
+            to_hex(c)
+            for c in ([colours] * len(names) if isinstance(colours, str) else colours)
+        ],
         "notes": call["notes"] and list(call["notes"].values()),
     }
     if each == 3:
-        behind = [np.asarray(ax.lines[each * i + 2].get_ydata())[::2] + i for i in range(len(names))]
+        behind = [
+            np.asarray(ax.lines[each * i + 2].get_ydata())[::2] + i
+            for i in range(len(names))
+        ]
         result["behind"] = pack(behind, 0.002, (0, 1))
     return result
 
 
 def share_above(groups, marks):
     """The share of each group above each mark   [%]."""
-    return {"marks": short(marks), "above": [short([100 * np.mean(v > m) for m in marks], 4) for v in groups.values()]}
+    return {
+        "marks": short(marks),
+        "above": [
+            short([100 * np.mean(v > m) for m in marks], 4) for v in groups.values()
+        ],
+    }
 
 
 @plot("ridge-decades")
 def ridge_decades():
     calls, figure = handed_over("ridge-decades", (ridges, "ridges"))
     call = calls["ridges"][0]
-    yield "ridge-decades", ridge_rows(call, figure.axes[0]) | {"mark": figures.HOT, "days": [len(v) for v in call["groups"].values()]} | share_above(call["groups"], np.arange(26, 40.1, 0.5))
+    yield (
+        "ridge-decades",
+        ridge_rows(call, figure.axes[0])
+        | {"mark": figures.HOT, "days": [len(v) for v in call["groups"].values()]}
+        | share_above(call["groups"], np.arange(26, 40.1, 0.5)),
+    )
 
 
 @plot("ridge-seasons")
 def ridge_seasons():
     calls, figure = handed_over("ridge-seasons", (ridges, "ridges"))
-    yield "ridge-seasons", {
-        "seasons": [{"name": ax.get_title("left") or ax.get_title()} | ridge_rows(call, ax) for call, ax in zip(calls["ridges"], figure.axes)]
-    }
+    yield (
+        "ridge-seasons",
+        {
+            "seasons": [
+                {"name": ax.get_title("left") or ax.get_title()} | ridge_rows(call, ax)
+                for call, ax in zip(calls["ridges"], figure.axes)
+            ]
+        },
+    )
 
 
 @plot("ridge-months")
@@ -1079,7 +1458,12 @@ def ridge_months():
 def ridge_ocean():
     calls, figure = handed_over("ridge-ocean", (ridges, "ridges"))
     call = calls["ridges"][0]
-    yield "ridge-ocean", ridge_rows(call, figure.axes[0]) | {"mark": 1} | share_above(call["groups"], np.arange(-1, 3.01, 0.1))
+    yield (
+        "ridge-ocean",
+        ridge_rows(call, figure.axes[0])
+        | {"mark": 1}
+        | share_above(call["groups"], np.arange(-1, 3.01, 0.1)),
+    )
 
 
 @plot("ridge-errors")
@@ -1089,13 +1473,30 @@ def ridge_errors():
     marks = np.arange(0.5, 8.1, 0.5)
 
     def within(groups):
-        return [short([100 * np.mean(np.abs(v) <= m) for m in marks], 4) for v in groups.values()]
+        return [
+            short([100 * np.mean(np.abs(v) <= m) for m in marks], 4)
+            for v in groups.values()
+        ]
 
-    yield "ridge-errors", ridge_rows(call, figure.axes[0]) | {
-        "marks": short(marks),
-        "within": {"measured": within(call["groups"]), "stated": within(call["behind"])},
-        "rmse": {"measured": short([np.sqrt(np.mean(v**2)) for v in call["groups"].values()], 4), "stated": short([np.sqrt(np.mean(v**2)) for v in call["behind"].values()], 4)},
-    }
+    yield (
+        "ridge-errors",
+        ridge_rows(call, figure.axes[0])
+        | {
+            "marks": short(marks),
+            "within": {
+                "measured": within(call["groups"]),
+                "stated": within(call["behind"]),
+            },
+            "rmse": {
+                "measured": short(
+                    [np.sqrt(np.mean(v**2)) for v in call["groups"].values()], 4
+                ),
+                "stated": short(
+                    [np.sqrt(np.mean(v**2)) for v in call["behind"].values()], 4
+                ),
+            },
+        },
+    )
 
 
 @plot("ridge-spectra")
@@ -1132,14 +1533,23 @@ def ridge_lines():
 def by_period(times, periods, values, step):
     """What both wavelet plots share: dates, periods and a field over them."""
     ratio = periods[1:] / periods[:-1]
-    assert np.allclose(ratio, ratio[0])  # the page counts on even steps of the logarithm
-    return {"months": days(times), "period": short(periods[[0, -1]], 8), "field": pack(values, step, (1, 1))}
+    assert np.allclose(
+        ratio, ratio[0]
+    )  # the page counts on even steps of the logarithm
+    return {
+        "months": days(times),
+        "period": short(periods[[0, -1]], 8),
+        "field": pack(values, step, (1, 1)),
+    }
 
 
 @plot("frequency-spectrum")
 def frequency_spectrum():
     calls, figure = handed_over(
-        "frequency-spectrum", (spectra, "scale_axis"), (spectra, "add_slope"), (spectra, "add_interval")
+        "frequency-spectrum",
+        (spectra, "scale_axis"),
+        (spectra, "add_slope"),
+        (spectra, "add_interval"),
     )
     ax, slope, bar = figure.axes[0], calls["add_slope"][0], calls["add_interval"][0]
     frequency, power = ax.lines[0].get_data()
@@ -1154,7 +1564,9 @@ def frequency_spectrum():
 
 @plot("effective-resolution")
 def effective_resolution():
-    calls, figure = handed_over("effective-resolution", (spectra, "resolution_plot"), (spectra, "scale_axis"))
+    calls, figure = handed_over(
+        "effective-resolution", (spectra, "resolution_plot"), (spectra, "scale_axis")
+    )
     drawn, ax = calls["resolution_plot"][0], figure.axes[0]
     k, levels = drawn["frequency"], np.arange(5, 100, 5)
     yield "effective-resolution", {
@@ -1169,7 +1581,9 @@ def effective_resolution():
 
 @plot("space-time-spectrum")
 def space_time_spectrum():
-    calls, figure = handed_over("space-time-spectrum", (spacetime, "space_time_spectrum"))
+    calls, figure = handed_over(
+        "space-time-spectrum", (spacetime, "space_time_spectrum")
+    )
     drawn, ax = calls["space_time_spectrum"][0], figure.axes[0]
     k, f, power = drawn["k"], drawn["f"], drawn["power"]
     shown_k = slice(0, int(np.sum(1 / k >= ax.get_xlim()[1])) + 1)
@@ -1188,7 +1602,9 @@ def space_time_spectrum():
 
 @plot("wavenumber-frequency")
 def wavenumber_frequency():
-    calls, figure = handed_over("wavenumber-frequency", (spectra, "wavenumber_frequency_plot"))
+    calls, figure = handed_over(
+        "wavenumber-frequency", (spectra, "wavenumber_frequency_plot")
+    )
     drawn, ax = calls["wavenumber_frequency_plot"][0], figure.axes[0]
     k, f, power = drawn["k"], drawn["f"], drawn["power"]
     near = np.abs(k) <= ax.get_xlim()[1] + (k[1] - k[0])
@@ -1206,7 +1622,7 @@ def wavenumber_frequency():
 
 
 def split_unit(label):
-    """"Power [m²]" as its name and its unit."""
+    """ "Power [m²]" as its name and its unit."""
     name, _, unit = label.partition(" [")
     return name, unit.rstrip("]")
 
@@ -1216,34 +1632,68 @@ def wavelet():
     calls, figure = handed_over("wavelet", (spectra, "wavelet_plot"))
     drawn, ax = calls["wavelet_plot"][0], figure.axes[0]
     index = data.nino34()
-    yield "wavelet", by_period(drawn["time"], drawn["periods"], np.log10(np.maximum(drawn["power"], 1e-3)), 0.01) | {
-        "scale": log_scale(ax.collections[0], "Power / variance", "", "both"),
-        "red": short(np.log10(drawn["red_noise"])),
-        "trusted": pack(drawn["trusted"], 0.01, (1,)),
-        "series": [{"name": "Niño 3.4 [°C]", "values": pack(index.values, 0.01, (1,))}],
-    }
+    yield (
+        "wavelet",
+        by_period(
+            drawn["time"],
+            drawn["periods"],
+            np.log10(np.maximum(drawn["power"], 1e-3)),
+            0.01,
+        )
+        | {
+            "scale": log_scale(ax.collections[0], "Power / variance", "", "both"),
+            "red": short(np.log10(drawn["red_noise"])),
+            "trusted": pack(drawn["trusted"], 0.01, (1,)),
+            "series": [
+                {"name": "Niño 3.4 [°C]", "values": pack(index.values, 0.01, (1,))}
+            ],
+        },
+    )
 
 
 @plot("wavelet-coherence")
 def wavelet_coherence():
-    calls, figure = handed_over("wavelet-coherence", (scales, "wavelet_coherence_plot"), (scales, "wavelet_coherence"))
-    drawn, both, ax = calls["wavelet_coherence_plot"][0], calls["wavelet_coherence"][0], figure.axes[0]
-    yield "wavelet-coherence", by_period(drawn["time"], drawn["periods"], drawn["r2"], 0.005) | {
-        "scale": colours_of(ax.collections[0]) | {"title": "Coherence²", "unit": "", "extend": "neither"},
-        "level": short(drawn["level"]),
-        "phase": pack(drawn["phase"], 0.02, (0, 1)),
-        "every": drawn["every"],
-        "trusted": pack(drawn["trusted"], 0.01, (1,)),
-        "series": [
-            {"name": name, "values": pack((both[key] - both[key].mean()) / both[key].std(), 0.01, (1,))}
-            for name, key in (("El Niño", "x"), ("Pacific Decadal Oscillation", "y"))
-        ],
-    }
+    calls, figure = handed_over(
+        "wavelet-coherence",
+        (scales, "wavelet_coherence_plot"),
+        (scales, "wavelet_coherence"),
+    )
+    drawn, both, ax = (
+        calls["wavelet_coherence_plot"][0],
+        calls["wavelet_coherence"][0],
+        figure.axes[0],
+    )
+    yield (
+        "wavelet-coherence",
+        by_period(drawn["time"], drawn["periods"], drawn["r2"], 0.005)
+        | {
+            "scale": colours_of(ax.collections[0])
+            | {"title": "Coherence²", "unit": "", "extend": "neither"},
+            "level": short(drawn["level"]),
+            "phase": pack(drawn["phase"], 0.02, (0, 1)),
+            "every": drawn["every"],
+            "trusted": pack(drawn["trusted"], 0.01, (1,)),
+            "series": [
+                {
+                    "name": name,
+                    "values": pack(
+                        (both[key] - both[key].mean()) / both[key].std(), 0.01, (1,)
+                    ),
+                }
+                for name, key in (
+                    ("El Niño", "x"),
+                    ("Pacific Decadal Oscillation", "y"),
+                )
+            ],
+        },
+    )
 
 
 @plot("coherence")
 def coherence():
-    calls, figure = handed_over("coherence", (scales, "coherence_plot"), (spectra, "scale_axis"))
+    calls, figure = handed_over(
+        "coherence", (scales, "coherence_plot"), (spectra, "scale_axis")
+    )
     drawn, ax = calls["coherence_plot"][0], figure.axes
     yield "coherence", {
         "xlim": short(ax[0].get_xlim()), "ylim": [short(one.get_ylim()) for one in ax[:2]],
@@ -1255,13 +1705,17 @@ def coherence():
 
 def inertial_period(latitude):
     """Days for one turn of the inertial circle: half a day over the sine of latitude, nearly."""
-    turns = 2 * figures.OMEGA * np.sin(np.deg2rad(np.abs(latitude))) * 86400 / (2 * np.pi)
+    turns = (
+        2 * figures.OMEGA * np.sin(np.deg2rad(np.abs(latitude))) * 86400 / (2 * np.pi)
+    )
     return 1 / np.maximum(turns, 1e-9)
 
 
 @plot("rotary-spectrum")
 def rotary_spectrum():
-    calls, figure = handed_over("rotary-spectrum", (scales, "rotary_plot"), (spectra, "scale_axis"))
+    calls, figure = handed_over(
+        "rotary-spectrum", (scales, "rotary_plot"), (spectra, "scale_axis")
+    )
     drawn, ax = calls["rotary_plot"][0], figure.axes[0]
     latitudes = np.arange(10, 66)
     assert np.allclose(1 / inertial_period(np.array([33, 43])), drawn["inertial"])
@@ -1294,12 +1748,17 @@ def rotary_latitude():
 
 @plot("signal-to-noise")
 def signal_to_noise():
-    calls, figure = handed_over("signal-to-noise", (swath, "signal_to_noise"), (spectra, "scale_axis"))
+    calls, figure = handed_over(
+        "signal-to-noise", (swath, "signal_to_noise"), (spectra, "scale_axis")
+    )
     drawn, ax = calls["signal_to_noise"][0], figure.axes
     k, ocean = drawn["k"], drawn["signal"]
     levels = [1, 2, 3, 5, 10, 20, 30, 50, 100]
     lines = {"No filter": (drawn["noise"], METHODS["DUACS"])}
-    lines |= {swath.NAMES[name]: (error, swath.FILTERS[name]) for name, error in drawn["left"].items()}
+    lines |= {
+        swath.NAMES[name]: (error, swath.FILTERS[name])
+        for name, error in drawn["left"].items()
+    }
     yield "signal-to-noise", {
         "labels": [one.get_ylabel() for one in ax[:2]],
         "xlim": short(ax[0].get_xlim()), "ylim": [short(one.get_ylim()) for one in ax[:2]],
@@ -1316,7 +1775,9 @@ def signal_to_noise():
 
 @plot("energy-flux")
 def energy_flux():
-    calls, figure = handed_over("energy-flux", (scales, "flux_plot"), (spectra, "scale_axis"))
+    calls, figure = handed_over(
+        "energy-flux", (scales, "flux_plot"), (spectra, "scale_axis")
+    )
     ax, drawn = figure.axes[0], calls["flux_plot"][0]["fluxes"]
     yield "energy-flux", {
         "label": ax.get_ylabel(), "xlim": short(ax.get_xlim()), "ylim": short(ax.get_ylim()),
@@ -1367,7 +1828,9 @@ def posterior_pair():
     calls, figure = handed_over("posterior-pair", (predictions, "posterior_pair"))
     drawn, ax = calls["posterior_pair"][0], figure.axes
     shares = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95]
-    x, y, density, heights = predictions.density_levels(drawn["x"], drawn["y"], drawn["box"], [s / 100 for s in shares])
+    x, y, density, heights = predictions.density_levels(
+        drawn["x"], drawn["y"], drawn["box"], [s / 100 for s in shares]
+    )
     top = density.max()
     lines = [ax[0].lines[1], ax[1].lines[0], ax[2].lines[0]]
     yield "posterior-pair", {
@@ -1389,27 +1852,42 @@ def taylor_diagram():
     calls, _ = handed_over("taylor-diagram", (scores, "taylor_diagram"))
     drawn = calls["taylor_diagram"][0]
     observed = drawn["observed"]
-    yield "taylor-diagram", {
-        "top": drawn["top"], "least": drawn["least"], "spread": round(100 * float(observed.std()), 2),
-        "maps": {
-            name: {
-                "r": round(float(np.corrcoef(observed, values)[0, 1]), 5),
-                "ratio": round(float(values.std() / observed.std()), 5),
-                "error": round(float((values - observed).std() / observed.std()), 5),
-            }
-            for name, values in drawn["predictions"].items()
+    yield (
+        "taylor-diagram",
+        {
+            "top": drawn["top"],
+            "least": drawn["least"],
+            "spread": round(100 * float(observed.std()), 2),
+            "maps": {
+                name: {
+                    "r": round(float(np.corrcoef(observed, values)[0, 1]), 5),
+                    "ratio": round(float(values.std() / observed.std()), 5),
+                    "error": round(
+                        float((values - observed).std() / observed.std()), 5
+                    ),
+                }
+                for name, values in drawn["predictions"].items()
+            },
         },
-    }
+    )
 
 
 @plot("score-through-time")
 def score_through_time():
     calls, figure = handed_over("score-through-time", (scores, "score_through_time"))
     drawn = calls["score_through_time"][0]
-    yield "score-through-time", {
-        "label": drawn["label"], "days": days(drawn["time"]), "ylim": short(figure.axes[0].get_ylim()),
-        "maps": {name: short(np.asarray(values)) for name, values in drawn["scores"].items()},
-    }
+    yield (
+        "score-through-time",
+        {
+            "label": drawn["label"],
+            "days": days(drawn["time"]),
+            "ylim": short(figure.axes[0].get_ylim()),
+            "maps": {
+                name: short(np.asarray(values))
+                for name, values in drawn["scores"].items()
+            },
+        },
+    )
 
 
 def world_grid(call, field, step):
@@ -1417,7 +1895,11 @@ def world_grid(call, field, step):
     lon, lat = np.asarray(call["lon"]) % 360, np.asarray(call["lat"])
     order = np.argsort(lon)
     assert np.allclose(np.diff(lon[order]), lon[order][1] - lon[order][0])
-    return {"lon": axis_grid(lon[order]), "lat": axis_grid(lat), "field": pack(np.asarray(field)[:, order], step, (0, 1))}
+    return {
+        "lon": axis_grid(lon[order]),
+        "lat": axis_grid(lat),
+        "field": pack(np.asarray(field)[:, order], step, (0, 1)),
+    }
 
 
 @plot("resolution-map")
@@ -1427,16 +1909,25 @@ def resolution_map():
     size = np.asarray(call["field"], float)
     area = np.where(np.isfinite(size), np.cos(np.deg2rad(call["lat"]))[:, None], 0)
     sizes = np.arange(80, 621, 20)
-    yield "resolution-map", world_grid(call, size, 1) | {
-        "scale": colours_of(figure.axes[0].collections[0], "resolution") | {"extend": "both"},
-        "sizes": sizes.tolist(),
-        "share": short([100 * area[size <= one].sum() / area.sum() for one in sizes], 4),
-    }
+    yield (
+        "resolution-map",
+        world_grid(call, size, 1)
+        | {
+            "scale": colours_of(figure.axes[0].collections[0], "resolution")
+            | {"extend": "both"},
+            "sizes": sizes.tolist(),
+            "share": short(
+                [100 * area[size <= one].sum() / area.sum() for one in sizes], 4
+            ),
+        },
+    )
 
 
 @plot("gain-map")
 def gain_map():
-    calls, figure = handed_over("gain-map", (maps, "global_map"), (figures, "blocks_agree"))
+    calls, figure = handed_over(
+        "gain-map", (maps, "global_map"), (figures, "blocks_agree")
+    )
     call = calls["global_map"][0]
     levels = [0.001, 0.01, 0.05, 0.1, 0.2]
     change, field = calls["blocks_agree"][0]["change"], np.asarray(call["field"])
@@ -1457,7 +1948,9 @@ def gain_map():
 
 @plot("scores-by-region")
 def scores_by_region():
-    calls, figure = handed_over("scores-by-region", (maps, "region_map"), (scores, "scores_by_group"))
+    calls, figure = handed_over(
+        "scores-by-region", (maps, "region_map"), (scores, "scores_by_group")
+    )
     call, drawn = calls["region_map"][0], calls["scores_by_group"][0]
     ax = figure.axes[1]
     kind = np.asarray(call["kind"], float)
@@ -1506,7 +1999,10 @@ def value_distribution():
         middle = ax.lines[0].get_xdata()
         marks = np.linspace(0, middle[-1], 41)[1:]
         last = list(call["groups"].values())[-1][0]
-        beyond = {name: [100 * np.mean(np.abs(v) > m) for m in marks] for name, (v, _) in call["groups"].items()}
+        beyond = {
+            name: [100 * np.mean(np.abs(v) > m) for m in marks]
+            for name, (v, _) in call["groups"].items()
+        }
         law = stats.norm(last.mean(), last.std())
         beyond["Normal law"] = 100 * (law.sf(marks) + law.cdf(-marks))
         panels.append({
@@ -1521,13 +2017,22 @@ def value_distribution():
 
 @plot("rank-histogram")
 def rank_histogram():
-    calls, figure = handed_over("rank-histogram", (predictions, "pit"), (predictions, "rank_histogram"))
+    calls, figure = handed_over(
+        "rank-histogram", (predictions, "pit"), (predictions, "rank_histogram")
+    )
     seen, bins, ax = calls["pit"][0], calls["rank_histogram"][0]["bins"], figure.axes[0]
     count = len(calls["rank_histogram"][0]["ranks"])
     factors = np.arange(50, 151, 5)
-    ranks = [predictions.pit(seen["observed"], seen["mean"], seen["sd"] * factor / 100) for factor in factors]
-    heights = np.array([np.histogram(one, bins, (0, 1))[0] * bins / count for one in ranks])
-    assert np.allclose(heights[factors == 100][0], [bar.get_height() for bar in ax.patches])
+    ranks = [
+        predictions.pit(seen["observed"], seen["mean"], seen["sd"] * factor / 100)
+        for factor in factors
+    ]
+    heights = np.array(
+        [np.histogram(one, bins, (0, 1))[0] * bins / count for one in ranks]
+    )
+    assert np.allclose(
+        heights[factors == 100][0], [bar.get_height() for bar in ax.patches]
+    )
     yield "rank-histogram", {
         "count": count, "chance": short([line.get_ydata()[0] for line in ax.lines[:2]]),
         "ylim": short(ax.get_ylim()), "xlabel": ax.get_xlabel(), "ylabel": ax.get_ylabel(),
@@ -1544,7 +2049,11 @@ def return_levels():
     n = len(years)
     band = ax.collections[0].get_paths()[0].vertices
     low, high = band[1 : n + 1, 1], band[n + 2 : 2 * n + 2, 1][::-1]
-    assert np.allclose(band[1 : n + 1, 0], years) and (low <= level).all() and (level <= high).all()
+    assert (
+        np.allclose(band[1 : n + 1, 0], years)
+        and (low <= level).all()
+        and (level <= high).all()
+    )
     record = pd.read_csv(data.DATA / "hottest.csv").dropna()
     order = np.argsort(record.y.values)[::-1]
     period, reached = ax.lines[1].get_data()
@@ -1582,8 +2091,12 @@ def peaks_over_threshold():
     drawn, ax = calls["peaks"][0], figure.axes[0]
     high = drawn["values"]
     thresholds, gaps = np.arange(33, 40.1, 0.5), [1, 2, 3, 5, 7, 10]
-    chosen = [[extremes.decluster(high, t, gap=g).tolist() for t in thresholds] for g in gaps]
-    at = chosen[gaps.index(drawn["gap"])][int(np.flatnonzero(thresholds == drawn["threshold"])[0])]
+    chosen = [
+        [extremes.decluster(high, t, gap=g).tolist() for t in thresholds] for g in gaps
+    ]
+    at = chosen[gaps.index(drawn["gap"])][
+        int(np.flatnonzero(thresholds == drawn["threshold"])[0])
+    ]
     assert np.allclose(ax.lines[-1].get_ydata(), high[at])
     yield "peaks-over-threshold", {
         "label": drawn["label"], "days": days(drawn["days"]), "high": short(high), "ylim": short(ax.get_ylim()),
@@ -1654,7 +2167,15 @@ def shape_of_tail():
             "below": short(100 * np.searchsorted(shapes, np.linspace(-0.45, 0.45, 181), side="right") / len(shapes)),
             "middle": round(float(np.median(shapes)), 3), "range": short(extremes.range_of(shapes), 3),
         })  # fmt: skip
-    yield "shape-of-tail", {"label": figure.axes[1].get_xlabel(), "xlim": short(figure.axes[1].get_xlim()), "shapes": [-0.45, 0.45], "panels": panels}
+    yield (
+        "shape-of-tail",
+        {
+            "label": figure.axes[1].get_xlabel(),
+            "xlim": short(figure.axes[1].get_xlim()),
+            "shapes": [-0.45, 0.45],
+            "panels": panels,
+        },
+    )
 
 
 @plot("warming-maxima")
@@ -1665,9 +2186,14 @@ def warming_maxima():
     grid = ax.lines[0].get_xdata()
     where = fit[0] + fit[1] * grid
     # the edges as the kit draws them, and the slope with its interval
-    edges = [short(stats.genextreme.ppf(q, -fit[3], where, fit[2])) for q in (0.05, 0.25, 0.75, 0.95)]
+    edges = [
+        short(stats.genextreme.ppf(q, -fit[3], where, fit[2]))
+        for q in (0.05, 0.25, 0.75, 0.95)
+    ]
     band = ax.collections[0].get_paths()[0].vertices
-    assert np.allclose(band[1 : len(grid) + 1, 1], stats.genextreme.ppf(0.05, -fit[3], where, fit[2]))
+    assert np.allclose(
+        band[1 : len(grid) + 1, 1], stats.genextreme.ppf(0.05, -fit[3], where, fit[2])
+    )
     yield "warming-maxima", {
         "labels": [ax.get_xlabel(), ax.get_ylabel()], "xlim": short(ax.get_xlim()), "ylim": short(ax.get_ylim()),
         "grid": short(grid), "edges": edges, "median": short(ax.lines[0].get_ydata()),
@@ -1682,8 +2208,20 @@ def two_climates():
     drawn, ax = calls["two_climates"][0], figure.axes[0]
     years, warming, fit, draws = (drawn[n] for n in ("years", "driver", "fit", "draws"))
     periods = np.geomspace(1.03, 500, 60)
-    laws = np.array([[extremes.level(fit, periods, at), *extremes.range_of(extremes.level(draws, periods, at))] for at in warming])
-    assert np.allclose(np.interp(np.log(100), np.log(periods), laws[-1, 0]), np.interp(100, *ax.lines[1].get_data()), atol=0.02)
+    laws = np.array(
+        [
+            [
+                extremes.level(fit, periods, at),
+                *extremes.range_of(extremes.level(draws, periods, at)),
+            ]
+            for at in warming
+        ]
+    )
+    assert np.allclose(
+        np.interp(np.log(100), np.log(periods), laws[-1, 0]),
+        np.interp(100, *ax.lines[1].get_data()),
+        atol=0.02,
+    )
     points = ax.collections[-1]
     yield "two-climates", {
         "label": ax.get_ylabel(), "xlim": short(ax.get_xlim()), "ylim": short(ax.get_ylim()), "periods": short(periods),
@@ -1701,13 +2239,40 @@ def moving_level():
     still = extremes.fit_gev(maxima)
     again = extremes.redraw_gev(still, len(maxima))
     levels = {}
-    for once in (10, 50, 100, 500):  # the recipe's own steps, for other return periods too
-        moving = np.array([[extremes.level(fit, once, at)[0], *extremes.range_of(extremes.level(draws, once, at)[:, 0])] for at in warming]).T
-        fixed = [extremes.level(still, once)[0], *extremes.range_of(extremes.level(again, once)[:, 0])]
+    for once in (
+        10,
+        50,
+        100,
+        500,
+    ):  # the recipe's own steps, for other return periods too
+        moving = np.array(
+            [
+                [
+                    extremes.level(fit, once, at)[0],
+                    *extremes.range_of(extremes.level(draws, once, at)[:, 0]),
+                ]
+                for at in warming
+            ]
+        ).T
+        fixed = [
+            extremes.level(still, once)[0],
+            *extremes.range_of(extremes.level(again, once)[:, 0]),
+        ]
         if once == drawn["once_in"]:
-            assert np.allclose(moving, drawn["moving"]) and np.allclose(fixed, drawn["fixed"])
+            assert np.allclose(moving, drawn["moving"]) and np.allclose(
+                fixed, drawn["fixed"]
+            )
         levels[once] = {"moving": pack(moving, 0.01, (0, 1)), "fixed": short(fixed)}
-    yield "moving-level", {"label": drawn["label"], "xlim": short(ax.get_xlim()), "years": np.asarray(years).astype(int).tolist(), "maxima": short(maxima), "levels": levels}
+    yield (
+        "moving-level",
+        {
+            "label": drawn["label"],
+            "xlim": short(ax.get_xlim()),
+            "years": np.asarray(years).astype(int).tolist(),
+            "maxima": short(maxima),
+            "levels": levels,
+        },
+    )
 
 
 @plot("changed-period")
@@ -1729,7 +2294,10 @@ def changed_period():
             low, high = np.percentile(shown, [5, 95])
             rows.append({"bars": short(100 * np.histogram(shown, edges)[0] / len(shown), 4), "words": [extremes._round(v) for v in (np.median(periods), low, high)], "middle": short([min(np.median(periods), never)])[0]})  # fmt: skip
         climates[name] = rows
-    yield "changed-period", {"edges": short(edges), "heats": short(heats), "climates": climates}
+    yield (
+        "changed-period",
+        {"edges": short(edges), "heats": short(heats), "climates": climates},
+    )
 
 
 @plot("events-since")
@@ -1749,7 +2317,10 @@ def events_since():
         band = ax.collections[0].get_paths()[0].vertices
         n = len(when)
         limits[f"{hot:g}"] = {"count": len(times), "path": short(path, 4), "low": short(band[1 : n + 1, 1], 3), "high": short(band[n + 2 : 2 * n + 2, 1][::-1], 3)}  # fmt: skip
-    yield "events-since", {"start": drawn["start"], "end": drawn["end"], "limits": limits}
+    yield (
+        "events-since",
+        {"start": drawn["start"], "end": drawn["end"], "limits": limits},
+    )
 
 
 @plot("station-levels")
@@ -1760,11 +2331,19 @@ def station_levels():
     chosen = {}
     for once in (10, 50, 100):
         best = np.array([extremes.level(fit, once)[0] for fit in fits])
-        ranges = np.array([extremes.range_of(extremes.level(d, once)[:, 0]) for d in draws]).T
+        ranges = np.array(
+            [extremes.range_of(extremes.level(d, once)[:, 0]) for d in draws]
+        ).T
         if once == 50:
-            assert np.allclose(best, drawn["values"]) and np.allclose(ranges[1] - ranges[0], drawn["widths"])
+            assert np.allclose(best, drawn["values"]) and np.allclose(
+                ranges[1] - ranges[0], drawn["widths"]
+            )
         tops = [float(np.percentile(v, 97)) for v in (best, ranges[1] - ranges[0])]
-        chosen[once] = {"level": short(best, 4), "range": [short(r, 4) for r in ranges], "tops": short(tops, 4)}
+        chosen[once] = {
+            "level": short(best, 4),
+            "range": [short(r, 4) for r in ranges],
+            "tops": short(tops, 4),
+        }
     west, east, south, north = drawn["box"]
     land = next(ax for ax in figure.axes if ax.patches)
     yield "station-levels", {
@@ -1779,15 +2358,29 @@ def land_near(ax, box):
     from shapely import Polygon, box as rectangle
 
     frame = rectangle(box[0] - 0.5, box[2] - 0.5, box[1] + 0.5, box[3] + 0.5)
-    pieces = [Polygon(patch.get_xy()).buffer(0).intersection(frame) for patch in ax.patches]
-    parts = [part for piece in pieces for part in getattr(piece, "geoms", [piece]) if not part.is_empty]
-    return [np.round(thin(np.array(part.exterior.coords), 0.02), 2).ravel().tolist() for part in parts]
+    pieces = [
+        Polygon(patch.get_xy()).buffer(0).intersection(frame) for patch in ax.patches
+    ]
+    parts = [
+        part
+        for piece in pieces
+        for part in getattr(piece, "geoms", [piece])
+        if not part.is_empty
+    ]
+    return [
+        np.round(thin(np.array(part.exterior.coords), 0.02), 2).ravel().tolist()
+        for part in parts
+    ]
 
 
 def station_names():
     """The stations of `figures.wettest_days`, in its order."""
     table = data.spain_maxima().query("lat > 35.5").dropna(subset=["rain"])
-    names = [g.name.iloc[0] if isinstance(g.name, pd.Series) else g["name"].iloc[0] for _, g in table.groupby("station_id") if len(g) >= 40]
+    names = [
+        g.name.iloc[0] if isinstance(g.name, pd.Series) else g["name"].iloc[0]
+        for _, g in table.groupby("station_id")
+        if len(g) >= 40
+    ]
     return [str(n).title() for n in names]
 
 
@@ -1796,7 +2389,9 @@ def sorted_stations():
     calls, figure = handed_over("sorted-stations", (extremes, "sorted_stations"))
     drawn = calls["sorted_stations"][0]
     panels = []
-    for ax, best, again, name in zip(figure.axes, drawn["estimates"], drawn["draws"], drawn["names"]):
+    for ax, best, again, name in zip(
+        figure.axes, drawn["estimates"], drawn["draws"], drawn["names"]
+    ):
         low, high = extremes.range_of(again, axis=1)
         middle, noise = np.median(best), 1.645 * np.median(again.std(1))
         panels.append({"label": name, "best": short(best, 4), "low": short(low, 4), "high": short(high, 4), "noise": short([middle - noise, middle + noise]), "ylim": short(ax.get_ylim())})  # fmt: skip
@@ -1815,28 +2410,56 @@ def recalibration():
     calls, figure = handed_over("recalibration", (uncertainty, "calibration_curve"))
     drawn = calls["calibration_curve"][0]["curves"]
     _, doubt = data.natl60_doubt()
-    parts = np.arange(0, 1.51, 0.1)  # how much of the correction to apply: 0 is none, 1 is all of it
+    parts = np.arange(
+        0, 1.51, 0.1
+    )  # how much of the correction to apply: 0 is none, 1 is all of it
     found = {}
     for name in ("1 altimeter", "1 wide swath (SWOT)"):
         error, sd = figures.set_errors(doubt, name)
         z = error / sd
         factor = np.sqrt(np.mean(z[:21] ** 2))
-        curves = np.array([uncertainty.share_inside(z[21:] / factor**part, uncertainty.SHARES) for part in parts])
+        curves = np.array(
+            [
+                uncertainty.share_inside(z[21:] / factor**part, uncertainty.SHARES)
+                for part in parts
+            ]
+        )
         assert np.array_equal(curves[0], drawn[f"{name}, as stated"][0])
-        assert np.allclose(curves[10], drawn[f"{name}, spread × {factor:.2f}"][0], atol=1e-3)
-        found[name] = {"factor": round(float(factor), 4), "factors": short(factor**parts, 3), "inside": pack(100 * curves, 0.05, (0, 1))}
-    yield "recalibration", {"stated": short(uncertainty.SHARES), "parts": short(100 * parts), "ylim": short(figure.axes[0].get_ylim()), "maps": found, "colours": in_colour(found)}
+        assert np.allclose(
+            curves[10], drawn[f"{name}, spread × {factor:.2f}"][0], atol=1e-3
+        )
+        found[name] = {
+            "factor": round(float(factor), 4),
+            "factors": short(factor**parts, 3),
+            "inside": pack(100 * curves, 0.05, (0, 1)),
+        }
+    yield (
+        "recalibration",
+        {
+            "stated": short(uncertainty.SHARES),
+            "parts": short(100 * parts),
+            "ylim": short(figure.axes[0].get_ylim()),
+            "maps": found,
+            "colours": in_colour(found),
+        },
+    )
 
 
 @plot("spread-error")
 def spread_error():
     calls, figure = handed_over("spread-error", (uncertainty, "spread_error"))
     groups = calls["spread_error"][0]["groups"]
-    yield "spread-error", {
-        "top": short([figure.axes[0].get_xlim()[1]])[0],
-        "maps": {name: {"stated": short(pair[0]), "true": short(pair[1])} for name, (pair, _) in groups.items()},
-        "colours": in_colour(groups),
-    }
+    yield (
+        "spread-error",
+        {
+            "top": short([figure.axes[0].get_xlim()[1]])[0],
+            "maps": {
+                name: {"stated": short(pair[0]), "true": short(pair[1])}
+                for name, (pair, _) in groups.items()
+            },
+            "colours": in_colour(groups),
+        },
+    )
 
 
 @plot("sharpness")
@@ -1858,9 +2481,20 @@ def sharpness():
             rows["bars"].append(short(np.histogram(width, edges, density=True)[0], 3))
             rows["narrower"].append(short([100 * np.mean(width < e) for e in edges], 4))
             rows["mean"].append(round(float(width.mean()), 1))
-            rows["inside"].append(round(float(100 * np.mean(np.abs(error) < width / 2)), 1))
+            rows["inside"].append(
+                round(float(100 * np.mean(np.abs(error) < width / 2)), 1)
+            )
         maps_[name] = rows
-    yield "sharpness", {"label": drawn["label"], "shares": shares, "edges": short(edges), "maps": maps_, "colours": in_colour(maps_)}
+    yield (
+        "sharpness",
+        {
+            "label": drawn["label"],
+            "shares": shares,
+            "edges": short(edges),
+            "maps": maps_,
+            "colours": in_colour(maps_),
+        },
+    )
 
 
 @plot("ordered-intervals")
@@ -1868,9 +2502,15 @@ def ordered_intervals():
     calls, figure = handed_over("ordered-intervals", (uncertainty, "ordered_intervals"))
     drawn, ax = calls["ordered_intervals"][0], figure.axes[0]
     order = np.argsort(drawn["observed"])
-    mean, sd, truth = drawn["mean"][order], (drawn["half"] / uncertainty.half_width(0.9))[order], drawn["observed"][order]
+    mean, sd, truth = (
+        drawn["mean"][order],
+        (drawn["half"] / uncertainty.half_width(0.9))[order],
+        drawn["observed"][order],
+    )
     _, doubt = data.natl60_doubt()
-    lat, lon = np.meshgrid(doubt.lat.values[2::6], doubt.lon.values[2::6], indexing="ij")
+    lat, lon = np.meshgrid(
+        doubt.lat.values[2::6], doubt.lon.values[2::6], indexing="ij"
+    )
     shares = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
     z = uncertainty.half_width(shares)
     yield "ordered-intervals", {
@@ -1888,19 +2528,43 @@ def worst_block():
     error, sd = figures.set_errors(doubt, figures.FOUR)
     made_up = np.abs(figures.drawn_errors(doubt))
     rows = []
-    for share in (0.5, 0.6, 0.7, 0.8, 0.9, 0.95):  # the recipe's own steps, for other intervals too
+    for share in (
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+    ):  # the recipe's own steps, for other intervals too
         half = uncertainty.half_width(share) * sd
         real = [uncertainty.blocks(np.abs(error) < half, c) for c in (1, 2, 3, 5)]
         fake = [uncertainty.blocks(made_up < half, c) for c in (1, 2, 3, 5)]
         row = {
             "stated": share,
             "truth": [[b.min() for b in real], [b.max() for b in real]],
-            "chance": [[np.percentile(b.min(-1), 5) for b in fake], [np.percentile(b.max(-1), 95) for b in fake]],
+            "chance": [
+                [np.percentile(b.min(-1), 5) for b in fake],
+                [np.percentile(b.max(-1), 95) for b in fake],
+            ],
         }
         if share == 0.9:
-            assert np.allclose(row["truth"], drawn["truth"]) and np.allclose(row["chance"], drawn["draws"])
-        rows.append({k: v if k == "stated" else [short(100 * np.array(r), 4) for r in v] for k, v in row.items()})
-    yield "worst-block", {"sizes": [s.split("\n") for s in drawn["sizes"]], "blocks": [1, 8, 27, 125], "intervals": rows}
+            assert np.allclose(row["truth"], drawn["truth"]) and np.allclose(
+                row["chance"], drawn["draws"]
+            )
+        rows.append(
+            {
+                k: v if k == "stated" else [short(100 * np.array(r), 4) for r in v]
+                for k, v in row.items()
+            }
+        )
+    yield (
+        "worst-block",
+        {
+            "sizes": [s.split("\n") for s in drawn["sizes"]],
+            "blocks": [1, 8, 27, 125],
+            "intervals": rows,
+        },
+    )
 
 
 @plot("error-of-averages")
@@ -2005,8 +2669,16 @@ def spread_error_maps():
     calls, figure = handed_over("spread-error-maps", (uncertainty, "field_map"))
     drawn = calls["field_map"]
     titles = ("Stated error", "True error", "True / stated")
-    images = [next(ax for ax in figure.axes if ax.get_title("left") == t or ax.get_title() == t).images[0] for t in ("Stated", "True", "True / stated")]
-    scales = [colours_of(image) | {"title": title, "unit": unit} for image, title, unit in zip(images, titles, ("cm", "cm", ""))]
+    images = [
+        next(
+            ax for ax in figure.axes if ax.get_title("left") == t or ax.get_title() == t
+        ).images[0]
+        for t in ("Stated", "True", "True / stated")
+    ]
+    scales = [
+        colours_of(image) | {"title": title, "unit": unit}
+        for image, title, unit in zip(images, titles, ("cm", "cm", ""))
+    ]
     yield "spread-error-maps", {
         "lon": axis_grid(drawn[0]["lon"]), "lat": axis_grid(drawn[0]["lat"]), "scales": scales,
         "fields": [pack(d["field"], step, (1, 1)) for d, step in zip(drawn, (0.05, 0.05, 0.01))],
@@ -2043,7 +2715,9 @@ def map_with_doubt():
     for level, edge in enumerate((-1, *steps)):
         count = 2 ** (3 - level)
         middle = limits[0] + (np.arange(count) + 0.5) / count * (limits[1] - limits[0])
-        colours = uncertainty.doubtful_colours(middle, np.full(count, edge + 1e-6), limits, steps, drawn["cmap"])
+        colours = uncertainty.doubtful_colours(
+            middle, np.full(count, edge + 1e-6), limits, steps, drawn["cmap"]
+        )
         fan.append([to_hex(c)[1:] for c in colours])
     yield "map-with-doubt", {
         "lon": axis_grid(doubt.lon.values), "lat": axis_grid(doubt.lat.values), "limits": limits, "steps": steps, "fan": fan,
@@ -2083,10 +2757,24 @@ def skill_map():
     drawn = calls["field_map"][0]
     truth, doubt = data.natl60_doubt()
     names = (figures.FOUR, "1 wide swath (SWOT)")
-    crps = [uncertainty.crps_normal(*(doubt[n].sel(map=m).values for n in ("map_", "sd")), truth.values).mean(0) for m in names]
+    crps = [
+        uncertainty.crps_normal(
+            *(doubt[n].sel(map=m).values for n in ("map_", "sd")), truth.values
+        ).mean(0)
+        for m in names
+    ]
     rmse = [np.sqrt(np.mean(doubt.error.sel(map=m).values ** 2, axis=0)) for m in names]
     whole = [
-        [float(uncertainty.crps_normal(doubt.map_.sel(map=m).values, doubt.sd.sel(map=m).values, truth.values).mean()) for m in names],
+        [
+            float(
+                uncertainty.crps_normal(
+                    doubt.map_.sel(map=m).values,
+                    doubt.sd.sel(map=m).values,
+                    truth.values,
+                ).mean()
+            )
+            for m in names
+        ],
         [float(np.sqrt(np.mean(doubt.error.sel(map=m).values ** 2))) for m in names],
     ]
     skill = [100 * (1 - s[1] / s[0]) for s in (crps, rmse)]
@@ -2114,8 +2802,17 @@ def coverage_section():
         within = np.abs(error) < half
         chance = figures.chance_range((made_up < half).mean(2), axis=None)
         if share == 0.9:
-            assert np.array_equal(within.mean(1), drawn["inside"]) and np.allclose(chance, drawn["chance"])
-        intervals.append({"stated": share, "count": pack(within.sum(1), 1, (1, 1)), "chance": short(chance), "overall": round(float(within.mean()), 4)})
+            assert np.array_equal(within.mean(1), drawn["inside"]) and np.allclose(
+                chance, drawn["chance"]
+            )
+        intervals.append(
+            {
+                "stated": share,
+                "count": pack(within.sum(1), 1, (1, 1)),
+                "chance": short(chance),
+                "overall": round(float(within.mean()), 4),
+            }
+        )
     yield "coverage-section", {
         "lon": axis_grid(drawn["lon"]), "days": [days(drawn["time"])[0], days(drawn["time"])[-1]], "latitudes": int(error.shape[1]),
         "scale": scale_with_centre(figure.axes[0].collections[0], "Latitudes inside the interval", "%"), "intervals": intervals,
@@ -2143,19 +2840,37 @@ def doubt_sections():
 def error_by_distance():
     calls, figure = handed_over("error-by-distance", (uncertainty, "error_by_distance"))
     drawn, ax = calls["error_by_distance"][0], figure.axes[0]
-    steps = sorted({round(float(d), 1) for distance, *_ in drawn["groups"].values() for d in distance})
+    steps = sorted(
+        {
+            round(float(d), 1)
+            for distance, *_ in drawn["groups"].values()
+            for d in distance
+        }
+    )
     found = {}
     for name, (distance, true, stated, _) in drawn["groups"].items():
         place = [steps.index(round(float(d), 1)) for d in distance]
         row = np.full((2, len(steps)), np.nan)
         row[:, place] = true, stated
         found[name] = {"true": short(row[0]), "stated": short(row[1])}
-    yield "error-by-distance", {"label": ax.get_xlabel(), "xlim": short(ax.get_xlim()), "ylim": short(ax.get_ylim()), "distance": steps, "maps": found, "colours": in_colour(found)}
+    yield (
+        "error-by-distance",
+        {
+            "label": ax.get_xlabel(),
+            "xlim": short(ax.get_xlim()),
+            "ylim": short(ax.get_ylim()),
+            "distance": steps,
+            "maps": found,
+            "colours": in_colour(found),
+        },
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--kit", type=Path, required=True, help="the kit folder of the plot standards")
+    parser.add_argument(
+        "--kit", type=Path, required=True, help="the kit folder of the plot standards"
+    )
     parser.add_argument("plots", nargs="*", help=f"which ones: {', '.join(PLOTS)}")
     chosen = parser.parse_args()
     load_kit(chosen.kit)
@@ -2163,13 +2878,30 @@ def main():
     for name in chosen.plots or PLOTS:
         for file, content in PLOTS[name]():
             path = SITE / f"{file}.json"
-            path.write_text(json.dumps(content, separators=(",", ":"), allow_nan=False, default=float))
+            path.write_text(
+                json.dumps(
+                    content, separators=(",", ":"), allow_nan=False, default=float
+                )
+            )
             print(f"{path.name:28s} {path.stat().st_size / 1000:7.1f} KB")
 
 
 def load_kit(folder):
     """Import the kit from its folder, and draw in its style."""
-    global METHODS, VARIABLES, climate, data, extremes, figures, maps, predictions, ridges, scales, scores, series, spacetime
+    global \
+        METHODS, \
+        VARIABLES, \
+        climate, \
+        data, \
+        extremes, \
+        figures, \
+        maps, \
+        predictions, \
+        ridges, \
+        scales, \
+        scores, \
+        series, \
+        spacetime
     global spectra, swath, uncertainty
     sys.path.insert(0, str(folder.resolve()))
     import data

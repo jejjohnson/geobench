@@ -50,7 +50,9 @@ def numeric(node):
 
 def last_digit(values):
     """The smallest step the numbers on a page were rounded to, such as 0.01."""
-    return 10.0 ** -max(len(repr(float(v)).partition(".")[2]) if v % 1 else 0 for v in np.ravel(values))
+    return 10.0 ** -max(
+        len(repr(float(v)).partition(".")[2]) if v % 1 else 0 for v in np.ravel(values)
+    )
 
 
 def differences(ours, theirs, where="", rounded=False):
@@ -59,7 +61,9 @@ def differences(ours, theirs, where="", rounded=False):
         keys = (ours.keys() | theirs.keys()) - WORDS
         for key in sorted(keys):
             if ours.get(key) is not None or theirs.get(key) is not None:
-                yield from differences(ours.get(key), theirs.get(key), f"{where}.{key}", rounded)
+                yield from differences(
+                    ours.get(key), theirs.get(key), f"{where}.{key}", rounded
+                )
         return
     a, b = numeric(ours), numeric(theirs)
     if a is not None and b is not None and a.dtype == b.dtype == float:
@@ -94,8 +98,19 @@ def check(path):
         elif name in figures:
             found = list(differences(read_figure(drawn[name]), figures[name]))
         else:
-            data = drawn[name].read_text(encoding="utf-8").split('id="data">')[1].split("</script>")[0]
-            found = list(differences(json.loads(data), {k: v for k, v in numbers.items() if v}, rounded=True))
+            data = (
+                drawn[name]
+                .read_text(encoding="utf-8")
+                .split('id="data">')[1]
+                .split("</script>")[0]
+            )
+            found = list(
+                differences(
+                    json.loads(data),
+                    {k: v for k, v in numbers.items() if v},
+                    rounded=True,
+                )
+            )
         bad += bool(found)
         print(f"{path.stem:12} {name:10} {'; '.join(found) or 'same'}")
     return bad

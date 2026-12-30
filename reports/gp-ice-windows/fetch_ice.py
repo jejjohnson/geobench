@@ -21,7 +21,10 @@ CONFIG = read_settings(__file__)
 
 
 RECORD = "https://zenodo.org/api/records/13218449/files"
-MEANS, RAW = f"{RECORD}/GPOD_5km_binned_freeboard_2018-2019.csv/content", f"{RECORD}/GPOD_elevation_2018-2019.csv/content"
+MEANS, RAW = (
+    f"{RECORD}/GPOD_5km_binned_freeboard_2018-2019.csv/content",
+    f"{RECORD}/GPOD_elevation_2018-2019.csv/content",
+)
 COLUMNS = "x y t lon lat date elevation interpSLA class SAT track".split()
 PERIODS = CONFIG["periods"]  # days since 1970: 15 Dec, 15 Jan, 8 Feb, 1 Mar, 1 Apr
 DAYS, CELL = CONFIG["days"], CONFIG["cell"]  # days on both sides, and km
@@ -34,7 +37,11 @@ def part(first, last):
     """These bytes of the raw file, going on where a transfer was cut."""
     got = b""
     while len(got) < last - first + 1:
-        more = subprocess.run(["curl", "-sSfL", "--retry", "4", "-r", f"{first + len(got)}-{last}", RAW], capture_output=True, check=True).stdout
+        more = subprocess.run(
+            ["curl", "-sSfL", "--retry", "4", "-r", f"{first + len(got)}-{last}", RAW],
+            capture_output=True,
+            check=True,
+        ).stdout
         if not more:
             break
         got += more
@@ -49,9 +56,13 @@ def nine_days(job):
     for margin in (0.022, 0.05, 0.08, 0.11):  # GB
         first = int(max(start - margin, 0) * 1e9)
         raw = part(first, int((end + margin) * 1e9))
-        rows = pd.read_csv(io.BytesIO(raw[raw.index(b"\n") + 1 : raw.rindex(b"\n") + 1]), names=COLUMNS)
+        rows = pd.read_csv(
+            io.BytesIO(raw[raw.index(b"\n") + 1 : raw.rindex(b"\n") + 1]), names=COLUMNS
+        )
         rows = rows[rows.SAT == satellite]
-        if (first == 0 or rows.t.min() < middle - DAYS) and rows.t.max() > middle + DAYS:
+        if (
+            first == 0 or rows.t.min() < middle - DAYS
+        ) and rows.t.max() > middle + DAYS:
             break
     else:
         raise RuntimeError(f"{job}: the days are not where the marks say")
@@ -63,8 +74,15 @@ def satellites():
     with ThreadPoolExecutor(5) as pool:
         rows = pd.concat(pool.map(nine_days, [(s, p) for p in PERIODS for s in MARKS]))
     rows = rows[(rows.height >= LOWEST) & (rows.height <= HIGHEST)]
-    rows = rows.assign(i=np.floor(rows.x / 1000 / CELL).astype(int), j=np.floor(rows.y / 1000 / CELL).astype(int))
-    cells = rows.groupby(["period", "SAT", "t", "i", "j"]).height.agg(["mean", "size"]).reset_index()
+    rows = rows.assign(
+        i=np.floor(rows.x / 1000 / CELL).astype(int),
+        j=np.floor(rows.y / 1000 / CELL).astype(int),
+    )
+    cells = (
+        rows.groupby(["period", "SAT", "t", "i", "j"])
+        .height.agg(["mean", "size"])
+        .reset_index()
+    )
     return dict(
         period=cells.period.to_numpy("i4"), satellite=cells.SAT.map({s: k for k, s in enumerate(MARKS)}).to_numpy("i1"),
         x=((cells.i + 0.5) * CELL).to_numpy("f4"), y=((cells.j + 0.5) * CELL).to_numpy("f4"), day=(cells.t - cells.period).to_numpy("i1"),
@@ -73,10 +91,17 @@ def satellites():
 
 
 def published():
-    raw = subprocess.run(["curl", "-sSfL", "--retry", "4", MEANS], capture_output=True, check=True).stdout
+    raw = subprocess.run(
+        ["curl", "-sSfL", "--retry", "4", MEANS], capture_output=True, check=True
+    ).stdout
     rows = pd.read_csv(io.BytesIO(raw))
     rows = rows[np.abs(rows.t - PERIODS[3]) <= DAYS]
-    return dict(x=(rows.x / 1000).to_numpy("f4"), y=(rows.y / 1000).to_numpy("f4"), day=(rows.t - PERIODS[3]).to_numpy("i1"), cm=(100 * rows.freeboard).to_numpy("f4"))
+    return dict(
+        x=(rows.x / 1000).to_numpy("f4"),
+        y=(rows.y / 1000).to_numpy("f4"),
+        day=(rows.t - PERIODS[3]).to_numpy("i1"),
+        cm=(100 * rows.freeboard).to_numpy("f4"),
+    )
 
 
 if __name__ == "__main__":

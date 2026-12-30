@@ -36,12 +36,21 @@ FITS = HERE / "fits"
 
 # log p(y | f): `scale` and `shape` are the extra settings, `a` the sea area of a cell
 def gaussian(y, f, s, a):
-    return -0.5 * ((y - f) / s["scale"]) ** 2 - jnp.log(s["scale"]) - 0.5 * jnp.log(2 * jnp.pi)
+    return (
+        -0.5 * ((y - f) / s["scale"]) ** 2
+        - jnp.log(s["scale"])
+        - 0.5 * jnp.log(2 * jnp.pi)
+    )
 
 
 def student(y, f, s, a):
     nu, z = s["shape"], (y - f) / s["scale"]
-    front = gammaln((nu + 1) / 2) - gammaln(nu / 2) - 0.5 * jnp.log(nu * jnp.pi) - jnp.log(s["scale"])
+    front = (
+        gammaln((nu + 1) / 2)
+        - gammaln(nu / 2)
+        - 0.5 * jnp.log(nu * jnp.pi)
+        - jnp.log(s["scale"])
+    )
     return front - (nu + 1) / 2 * jnp.log1p(z**2 / nu)
 
 
@@ -55,7 +64,13 @@ def poisson(y, f, s, a):
 
 def negbin(y, f, s, a):
     k, m = s["scale"], a * jnp.exp(f)
-    return gammaln(y + k) - gammaln(k) - gammaln(y + 1) + k * jnp.log(k / (k + m)) + y * jnp.log(m / (k + m))
+    return (
+        gammaln(y + k)
+        - gammaln(k)
+        - gammaln(y + 1)
+        + k * jnp.log(k / (k + m))
+        + y * jnp.log(m / (k + m))
+    )
 
 
 def gev(y, f, s, a):
@@ -76,7 +91,11 @@ STORMS = ("storms.csv", (24, 16), (5.6, 2.8), (1.0, 0.5))
 SEA = ("hottest_sea.csv", (16, 12), (2.0, 1.4), (0.8, 0.5))
 CASES = {
     "sla_gaussian": (*TRACKS, "sla_cm", gaussian),
-    "sla_ten_days": (*TRACKS, "sla_cm", gaussian),  # the poor choice: one cycle, too rough
+    "sla_ten_days": (
+        *TRACKS,
+        "sla_cm",
+        gaussian,
+    ),  # the poor choice: one cycle, too rough
     "raw_gaussian": (*TRACKS, "raw_cm", gaussian),
     "raw_student": (*TRACKS, "raw_cm", student),
     "rain_bernoulli": (*TRACKS, "rain", bernoulli),
@@ -88,9 +107,14 @@ CASES = {
 }
 case = sys.argv[1]
 name, sizes, half_widths, first_lengths, column, log_lik = CASES[case]
-if "--sizes" in sys.argv:  # another number of sines: python fit_targets.py sla_gaussian --sizes 32 14
+if (
+    "--sizes" in sys.argv
+):  # another number of sines: python fit_targets.py sla_gaussian --sizes 32 14
     at = sys.argv.index("--sizes")
-    sizes, sys.argv = (int(sys.argv[at + 1]), int(sys.argv[at + 2])), sys.argv[:at] + sys.argv[at + 3 :]
+    sizes, sys.argv = (
+        (int(sys.argv[at + 1]), int(sys.argv[at + 2])),
+        sys.argv[:at] + sys.argv[at + 3 :],
+    )
     FITS = HERE / "fits_by_size" / f"{sizes[0]}x{sizes[1]}"
 table = pd.read_csv(HERE / name)
 if case == "sla_ten_days":
@@ -102,26 +126,47 @@ YEARS = np.unique(table["year"]) if "year" in table else np.array([])
 GAUSS, COUNT, LABEL = log_lik is gaussian, column == "births", column == "rain"
 robust_sd = 1.4826 * np.median(np.abs(y - np.median(y)))
 SPREAD = 1.0 if COUNT or LABEL else robust_sd
-CENTRE = {True: np.log(max(y.mean(), 1e-9) / (1 - y.mean() * LABEL) / area.mean())}.get(COUNT or LABEL, np.median(y))
+CENTRE = {True: np.log(max(y.mean(), 1e-9) / (1 - y.mean() * LABEL) / area.mean())}.get(
+    COUNT or LABEL, np.median(y)
+)
 # search vector: log variance, log ℓ east, log ℓ north, log scale, shape before squashing
-START = np.array([2 * np.log(SPREAD), *np.log(first_lengths), np.log(SPREAD / 2), 0.7 * (log_lik is gev)])
+START = np.array(
+    [
+        2 * np.log(SPREAD),
+        *np.log(first_lengths),
+        np.log(SPREAD / 2),
+        0.7 * (log_lik is gev),
+    ]
+)
 CONSTANT_SD, YEAR_SD = 3.0 * SPREAD, SPREAD
 
 
 def settings(p):
     if log_lik is gev:
-        return {"scale": jnp.exp(p[3]), "shape": -0.25 + 0.24 * jnp.tanh(p[4])}  # in (-0.49, -0.01)
-    return {"scale": jnp.exp(p[3]), "shape": 1.0 + jnp.exp(p[4] + 1.0)}  # degrees of freedom
+        return {
+            "scale": jnp.exp(p[3]),
+            "shape": -0.25 + 0.24 * jnp.tanh(p[4]),
+        }  # in (-0.49, -0.01)
+    return {
+        "scale": jnp.exp(p[3]),
+        "shape": 1.0 + jnp.exp(p[4] + 1.0),
+    }  # degrees of freedom
 
 
 BOX = kl.LaplaceEigenfunctionFeatures(sizes, L=half_widths)
-UNIT = BOX.fit(kl.Matern(variance=1.0, lengthscale=jnp.ones(2), nu=2.5), jnp.zeros((1, 2)))
+UNIT = BOX.fit(
+    kl.Matern(variance=1.0, lengthscale=jnp.ones(2), nu=2.5), jnp.zeros((1, 2))
+)
 
 
 def bare_basis(X, year):
     """The columns without the kernel: they are computed once and never change with θ."""
     ones = np.ones((len(X), 1))
-    years = (year[:, None] == YEARS[None]).astype(float) if len(YEARS) else np.zeros((len(X), 0))
+    years = (
+        (year[:, None] == YEARS[None]).astype(float)
+        if len(YEARS)
+        else np.zeros((len(X), 0))
+    )
     root = np.sqrt(np.asarray(kl_density(jnp.zeros(3))))
     return np.hstack([np.asarray(UNIT(jnp.asarray(X))) / root, ones, years])
 
@@ -135,7 +180,9 @@ def kl_density(p):
 
 
 def root_s(p):
-    return jnp.concatenate([jnp.sqrt(kl_density(p)), jnp.array([CONSTANT_SD] + [YEAR_SD] * len(YEARS))])
+    return jnp.concatenate(
+        [jnp.sqrt(kl_density(p)), jnp.array([CONSTANT_SD] + [YEAR_SD] * len(YEARS))]
+    )
 
 
 def log_prior(p):
@@ -151,7 +198,11 @@ def gaussian_loss(p, BtB, Bty, yty, n):
     L = jnp.linalg.cholesky(H)
     b = r * Bty / s2
     half = jax.scipy.linalg.solve_triangular(L, b, lower=True)
-    evidence = -0.5 * (yty / s2 - half @ half) - jnp.log(jnp.diag(L)).sum() - 0.5 * n * jnp.log(2 * jnp.pi * s2)
+    evidence = (
+        -0.5 * (yty / s2 - half @ half)
+        - jnp.log(jnp.diag(L)).sum()
+        - 0.5 * n * jnp.log(2 * jnp.pi * s2)
+    )
     return -evidence - log_prior(p)
 
 
@@ -188,15 +239,26 @@ def newton(p, w, B, y, m, a):
         w, value, _, count = state
         f = m + B @ (r * w)
         slope = r * (B.T @ slopes(f, y, s, a)[0]) - w
-        move = cho_solve((jnp.linalg.cholesky(precision(B, r, curvature(f, y, s, a))), True), slope)
+        move = cho_solve(
+            (jnp.linalg.cholesky(precision(B, r, curvature(f, y, s, a))), True), slope
+        )
         sizes = 0.5 ** jnp.arange(8.0)
-        values = jnp.nan_to_num(jax.lax.map(lambda t: goal(w + t * move), sizes), nan=-jnp.inf)
+        values = jnp.nan_to_num(
+            jax.lax.map(lambda t: goal(w + t * move), sizes), nan=-jnp.inf
+        )
         best = jnp.argmax(values)
         better = values[best] > value
-        return jnp.where(better, w + sizes[best] * move, w), jnp.maximum(values[best], value), values[best] - value, count + 1
+        return (
+            jnp.where(better, w + sizes[best] * move, w),
+            jnp.maximum(values[best], value),
+            values[best] - value,
+            count + 1,
+        )
 
     start = (w, goal(w), jnp.inf, 0)
-    return jax.lax.while_loop(lambda s: (s[2] > 1e-7 * (1 + jnp.abs(s[1]))) & (s[3] < 60), step, start)
+    return jax.lax.while_loop(
+        lambda s: (s[2] > 1e-7 * (1 + jnp.abs(s[1]))) & (s[3] < 60), step, start
+    )
 
 
 @jax.jit
@@ -210,7 +272,9 @@ def laplace_loss(p, w, B, y, m, a):
     w = w + jnp.linalg.solve(H, slope)
     f = m + B @ (r * w)
     L = jnp.linalg.cholesky(precision(B, r, fisher_or_curvature(f, y, s, a)))
-    return -(log_lik(y, f, s, a).sum() - 0.5 * w @ w - jnp.log(jnp.diag(L)).sum()) - log_prior(p)
+    return -(
+        log_lik(y, f, s, a).sum() - 0.5 * w @ w - jnp.log(jnp.diag(L)).sum()
+    ) - log_prior(p)
 
 
 def fit(B, y, a, start):
@@ -226,7 +290,10 @@ def fit(B, y, a, start):
         if log_lik not in (gev, gumbel, student):
             return jnp.zeros(M)
         r = root_s(p)
-        return jnp.linalg.solve(precision(B, r, jnp.full(len(y), jnp.exp(-2 * p[3]))), r * (B.T @ (y - CENTRE)) * jnp.exp(-2 * p[3]))
+        return jnp.linalg.solve(
+            precision(B, r, jnp.full(len(y), jnp.exp(-2 * p[3]))),
+            r * (B.T @ (y - CENTRE)) * jnp.exp(-2 * p[3]),
+        )
 
     state = {"w": first_weights(jnp.asarray(start))}
 
@@ -236,7 +303,10 @@ def fit(B, y, a, start):
         if GAUSS:
             value, slope = gaussian_loss(p, *moments)
         else:
-            for w in (state["w"], first_weights(p)):  # the last mode may be impossible under new settings
+            for w in (
+                state["w"],
+                first_weights(p),
+            ):  # the last mode may be impossible under new settings
                 w, value, _, _ = newton(p, w, B, y, CENTRE, a)
                 if np.isfinite(value):
                     break
@@ -248,22 +318,34 @@ def fit(B, y, a, start):
             return 1e8, np.zeros(5)
         return float(value), np.asarray(slope)
 
-    found = minimize(objective, start, jac=True, method="L-BFGS-B", options={"maxiter": 60, "ftol": 1e-7})
+    found = minimize(
+        objective,
+        start,
+        jac=True,
+        method="L-BFGS-B",
+        options={"maxiter": 60, "ftol": 1e-7},
+    )
     p = jnp.asarray(found.x)
     r, s = root_s(p), settings(p)
     if GAUSS:
-        L = jnp.linalg.cholesky(jnp.eye(M) + r[:, None] * moments[0] * r / s["scale"] ** 2)
+        L = jnp.linalg.cholesky(
+            jnp.eye(M) + r[:, None] * moments[0] * r / s["scale"] ** 2
+        )
         w = cho_solve((L, True), r * moments[1] / s["scale"] ** 2)
     else:
         w, _, _, _ = newton(p, state["w"], B, y, CENTRE, a)
-        L = jnp.linalg.cholesky(precision(B, r, fisher_or_curvature(CENTRE + B @ (r * w), y, s, a)))
+        L = jnp.linalg.cholesky(
+            precision(B, r, fisher_or_curvature(CENTRE + B @ (r * w), y, s, a))
+        )
     evidence = -(found.fun + float(log_prior(p)))
     return found, np.asarray(w), np.asarray(L), evidence, calls[0]
 
 
 def saved_fit(split, fold, train, start):
     path = FITS / f"{case}.{split}.{fold}.npz"
-    if path.exists() and split == "all":  # a fold is asked for only when its predictions are missing
+    if (
+        path.exists() and split == "all"
+    ):  # a fold is asked for only when its predictions are missing
         return load(path)
     began = time.time()
     year = table["year"].to_numpy()[train] if len(YEARS) else None
@@ -290,7 +372,9 @@ def predict(saved, rows):
     B = bare_basis(X[rows], table["year"].to_numpy()[rows] if len(YEARS) else None)
     phi = B * np.asarray(root_s(jnp.asarray(saved["search_vector"])))
     mean = float(saved["centre"]) + phi @ saved["weights"]
-    half = jax.scipy.linalg.solve_triangular(jnp.asarray(saved["precision_cholesky"], float), phi.T, lower=True)
+    half = jax.scipy.linalg.solve_triangular(
+        jnp.asarray(saved["precision_cholesky"], float), phi.T, lower=True
+    )
     return mean, np.asarray((half**2).sum(0))
 
 
@@ -303,10 +387,17 @@ def judge(saved, rows):
     mean, variance = predict(saved, rows)
     s = {k: float(saved[k]) for k in ("scale", "shape")}
     f = mean[:, None] + np.sqrt(variance)[:, None] * NODES
-    score = logsumexp(np.asarray(log_lik(y[rows][:, None], f, s, area[rows][:, None])) + LOG_WEIGHTS, axis=1)
+    score = logsumexp(
+        np.asarray(log_lik(y[rows][:, None], f, s, area[rows][:, None])) + LOG_WEIGHTS,
+        axis=1,
+    )
     if GAUSS:  # exact: quadrature misses noise much smaller than the spread of f
         spread = variance + s["scale"] ** 2
-        return mean, -0.5 * (np.log(2 * np.pi * spread) + (y[rows] - mean) ** 2 / spread), variance
+        return (
+            mean,
+            -0.5 * (np.log(2 * np.pi * spread) + (y[rows] - mean) ** 2 / spread),
+            variance,
+        )
     if LABEL:
         return 1 / (1 + np.exp(-f)) @ np.exp(LOG_WEIGHTS), score, variance
     if COUNT:
@@ -314,7 +405,11 @@ def judge(saved, rows):
     if log_lik is gev:
         from scipy.special import gamma
 
-        return mean + s["scale"] * (gamma(1 - s["shape"]) - 1) / s["shape"], score, variance
+        return (
+            mean + s["scale"] * (gamma(1 - s["shape"]) - 1) / s["shape"],
+            score,
+            variance,
+        )
     return mean + 0.5772 * s["scale"] * (log_lik is gumbel), score, variance
 
 
@@ -332,7 +427,9 @@ def nearest(train, test, k):
         places, values = np.array(means.index.tolist()), means.to_numpy()
         now = (by_year - by_year.mean()).loc[table["year"].to_numpy()[test]].to_numpy()
     far, near = cKDTree(places).query(X[test], k=k)
-    weight = (np.ones(len(places)) if len(YEARS) else area[train])[near] / np.maximum(far, 0.01) ** 2
+    weight = (np.ones(len(places)) if len(YEARS) else area[train])[near] / np.maximum(
+        far, 0.01
+    ) ** 2
     return ((weight * values[near]).sum(1) / weight.sum(1) + now) * area[test]
 
 
@@ -346,7 +443,9 @@ def folds():
         cells = np.floor(table[["longitude", "latitude"]].to_numpy() / side).astype(int)
         piece = np.unique(cells, axis=0, return_inverse=True)[1].ravel()
     ids = np.unique(piece, return_inverse=True)[1].ravel()
-    if len(YEARS):  # a cell is hidden in all of its years, or its other years give it away
+    if len(
+        YEARS
+    ):  # a cell is hidden in all of its years, or its other years give it away
         cell = np.unique(X, axis=0, return_inverse=True)[1].ravel()
         random = (rng.permutation(cell.max() + 1) % 5)[cell]
     else:
@@ -366,20 +465,61 @@ def main():
         if split not in wanted:
             continue
         if not path.exists():
-            out = {k: np.zeros(len(y)) for k in ("gp", "log_score", "latent_variance", "near12", "near50", "training_mean")}
+            out = {
+                k: np.zeros(len(y))
+                for k in (
+                    "gp",
+                    "log_score",
+                    "latent_variance",
+                    "near12",
+                    "near50",
+                    "training_mean",
+                )
+            }
             for part in range(5):
                 train, test = np.flatnonzero(fold != part), np.flatnonzero(fold == part)
                 # the search starts at the settings of the fit to every row, to save time
                 saved = saved_fit(split, part, train, everything["search_vector"])
-                out["gp"][test], out["log_score"][test], out["latent_variance"][test] = judge(saved, test)
-                out["near12"][test], out["near50"][test] = nearest(train, test, 12), nearest(train, test, 50)
-                out["training_mean"][test] = y[train].sum() / area[train].sum() * area[test]
-            keep = [c for c in ("cycle", "satellite_pass", "year", "longitude", "latitude", "raw_passes_checks") if c in table]
-            pd.concat([table[keep], pd.DataFrame({"fold": fold, "observed": y, **out})], axis=1).round(5).to_csv(path, index=False)
+                (
+                    out["gp"][test],
+                    out["log_score"][test],
+                    out["latent_variance"][test],
+                ) = judge(saved, test)
+                out["near12"][test], out["near50"][test] = (
+                    nearest(train, test, 12),
+                    nearest(train, test, 50),
+                )
+                out["training_mean"][test] = (
+                    y[train].sum() / area[train].sum() * area[test]
+                )
+            keep = [
+                c
+                for c in (
+                    "cycle",
+                    "satellite_pass",
+                    "year",
+                    "longitude",
+                    "latitude",
+                    "raw_passes_checks",
+                )
+                if c in table
+            ]
+            pd.concat(
+                [table[keep], pd.DataFrame({"fold": fold, "observed": y, **out})],
+                axis=1,
+            ).round(5).to_csv(path, index=False)
         t = pd.read_csv(path)
         ok = t.raw_passes_checks == 1 if column == "raw_cm" else np.ones(len(t), bool)
-        error = {k: np.sqrt(np.mean((t[k] - t.observed)[ok] ** 2)) for k in ("gp", "near12", "near50", "training_mean")}
-        print(f"  {split:7s} RMSE " + " ".join(f"{k} {v:.4f}" for k, v in error.items()) + f" | log score {t.log_score[ok].mean():.4f}", flush=True)
+        error = {
+            k: np.sqrt(np.mean((t[k] - t.observed)[ok] ** 2))
+            for k in ("gp", "near12", "near50", "training_mean")
+        }
+        print(
+            f"  {split:7s} RMSE "
+            + " ".join(f"{k} {v:.4f}" for k, v in error.items())
+            + f" | log score {t.log_score[ok].mean():.4f}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

@@ -33,7 +33,13 @@ def readings(day):
     """The readings of one day: (N, 4) with hour, latitude, longitude, height, and the number of the satellite, (N,)."""
     with np.load(HERE / "data/waves.npz") as data:
         mine = data["day"] == list(data["days"]).index(day)
-        rows = np.stack([data[name][mine].astype(float) for name in ("hour", "lat", "lon", "height")], axis=1)
+        rows = np.stack(
+            [
+                data[name][mine].astype(float)
+                for name in ("hour", "lat", "lon", "height")
+            ],
+            axis=1,
+        )
         return rows, data["satellite"][mine]
 
 
@@ -50,7 +56,9 @@ def settings():
 def scaled(theta, where):
     """(hour, latitude, longitude) as (t / τ, x / ℓ), x the place on the globe in km."""
     hour, place = where[:, 0], on_globe(where[:, 1], where[:, 2])
-    return np.concatenate([hour[:, None] / theta["memory"], EARTH / theta["reach"] * place], axis=1)
+    return np.concatenate(
+        [hour[:, None] / theta["memory"], EARTH / theta["reach"] * place], axis=1
+    )
 
 
 def kernel(theta, a, b):
@@ -83,7 +91,10 @@ def covariance(theta, a):
 def score(theta, where, y):
     """The log marginal likelihood, and its slopes in the logarithms of size, reach, memory and noise."""
     X = scaled(theta, where)
-    in_time, in_space = squared_distances(X[:, :1], X[:, :1]), squared_distances(X[:, 1:], X[:, 1:])
+    in_time, in_space = (
+        squared_distances(X[:, :1], X[:, :1]),
+        squared_distances(X[:, 1:], X[:, 1:]),
+    )
     r = np.sqrt(3 * (in_time + in_space))
     fall = np.exp(-r)
     K = theta["size"] ** 2 * (1 + r) * fall
@@ -91,11 +102,18 @@ def score(theta, where, y):
     A[np.diag_indices_from(A)] += theta["noise"] ** 2
     factor = cho_factor(A, lower=True, overwrite_a=True)
     alpha = cho_solve(factor, y)
-    value = -0.5 * (y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * np.pi))
+    value = -0.5 * (
+        y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * np.pi)
+    )
     # ½ (α αᵀ − A⁻¹), against the slope of A in each setting
     push = 0.5 * (np.outer(alpha, alpha) - cho_solve(factor, np.eye(len(y))))
     steep = 3 * theta["size"] ** 2 * fall
-    slopes = [2 * (push * K).sum(), (push * steep * in_space).sum(), (push * steep * in_time).sum(), 2 * theta["noise"] ** 2 * np.trace(push)]
+    slopes = [
+        2 * (push * K).sum(),
+        (push * steep * in_space).sum(),
+        (push * steep * in_time).sum(),
+        2 * theta["noise"] ** 2 * np.trace(push),
+    ]
     return value, np.array(slopes)
 
 
@@ -156,4 +174,6 @@ class Stopped:
         """Mean and total variance after 1, 2, … directions, (places, count) each; `cross` is K_*X."""
         seen = cross @ self.S[:, : self.count]
         gain = self.S[:, : self.count].T @ self.y
-        return np.cumsum(seen * gain, axis=1), self.theta["size"] ** 2 - np.cumsum(seen**2, axis=1)
+        return np.cumsum(seen * gain, axis=1), self.theta["size"] ** 2 - np.cumsum(
+            seen**2, axis=1
+        )

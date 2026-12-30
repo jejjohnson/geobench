@@ -23,8 +23,13 @@ CONFIG = read_settings(__file__)
 
 INTRO, KUROSHIO = HERE.parent / "gp-four-forms", HERE.parent / "gp-many-functions"
 COASTS = HERE.parent / "gp-two-coasts"
-BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "spot"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
-CROSSING = CONFIG["crossing"]  # 99 readings from 35° N, 54° W to 49° N, 14° W in August 2016
+BORROWED = {
+    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb", "spot"),
+    COASTS / "graph.js": ("mix", "onTheme", "scale"),
+}
+CROSSING = CONFIG[
+    "crossing"
+]  # 99 readings from 35° N, 54° W to 49° N, 14° W in August 2016
 SEASONS = CONFIG["seasons"]
 FIGURES = {
     "data": "The CO₂ in the North Atlantic, winter and summer",
@@ -41,9 +46,20 @@ FIGURES = {
 def cells(sea, y, months):
     """The mean per cell of one degree, whole µatm; −128 where there is no reading."""
     rows = np.isin(sea.month, months)
-    where = (np.floor(sea.lat[rows] - 35).astype(int).clip(0, 29) * 70 + np.floor(sea.lon[rows] + 70).astype(int).clip(0, 69)).astype(int)
-    count, total = np.bincount(where, minlength=2100), np.bincount(where, y[rows], minlength=2100)
-    return pack(np.where(count > 0, np.trunc(np.clip(total / np.maximum(count, 1), -120, 120)), -128), np.int8)
+    where = (
+        np.floor(sea.lat[rows] - 35).astype(int).clip(0, 29) * 70
+        + np.floor(sea.lon[rows] + 70).astype(int).clip(0, 69)
+    ).astype(int)
+    count, total = (
+        np.bincount(where, minlength=2100),
+        np.bincount(where, y[rows], minlength=2100),
+    )
+    return pack(
+        np.where(
+            count > 0, np.trunc(np.clip(total / np.maximum(count, 1), -120, 120)), -128
+        ),
+        np.int8,
+    )
 
 
 def crossing(sea, y):
@@ -51,7 +67,13 @@ def crossing(sea, y):
         rows = sea.cruise == list(file["names"]).index(CROSSING)
     x = sea.where[rows]
     way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(x[:, :3], axis=0), axis=1))]
-    parts = dict(x=way.round(1), t=(x[:, 3] - x[0, 3]).round(3), y=y[rows].round(2), lon=sea.lon[rows].round(1), lat=sea.lat[rows].round(1))
+    parts = dict(
+        x=way.round(1),
+        t=(x[:, 3] - x[0, 3]).round(3),
+        y=y[rows].round(2),
+        lon=sea.lon[rows].round(1),
+        lat=sea.lat[rows].round(1),
+    )
     return {name: part.tolist() for name, part in parts.items()}
 
 
@@ -59,8 +81,15 @@ def cruises():
     """The typical error on each hidden cruise, for every way."""
     table = pd.read_csv(HERE / "fits/hidden.csv")
     off = table[["trend", "box_2", "alone", "all"]].sub(table["truth"], axis=0) ** 2
-    each = np.sqrt(off.groupby(table["cruise"]).mean()).round(2).rename(columns={"box_2": "box"})
-    return dict(n=table.groupby("cruise").size().tolist(), **{way: each[way].tolist() for way in each})
+    each = (
+        np.sqrt(off.groupby(table["cruise"]).mean())
+        .round(2)
+        .rename(columns={"box_2": "box"})
+    )
+    return dict(
+        n=table.groupby("cruise").size().tolist(),
+        **{way: each[way].tolist() for way in each},
+    )
 
 
 def figure_data():
@@ -81,5 +110,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_cg.md", [HERE / "cg.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_cg.md", [HERE / "cg.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "cg", module, FIGURES, INTRO / "start.css"))

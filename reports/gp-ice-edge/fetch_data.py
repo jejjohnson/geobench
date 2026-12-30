@@ -22,15 +22,33 @@ ARCHIVE = "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interp
 if __name__ == "__main__":
     kept = []
     for day in CONFIG["days"]:
-        raw = urllib.request.urlopen(f"{ARCHIVE}/{day // 100}/oisst-avhrr-v02r01.{day}.nc", timeout=120).read()
+        raw = urllib.request.urlopen(
+            f"{ARCHIVE}/{day // 100}/oisst-avhrr-v02r01.{day}.nc", timeout=120
+        ).read()
         with netCDF4.Dataset("day", memory=raw) as file:
             lat, lon = (np.asarray(file[name][:], float) for name in ("lat", "lon"))
             sea = ~np.ma.getmaskarray(file["sst"][0, 0])
             ice = np.ma.filled(file["ice"][0, 0], 0.0)  # no value where there is no ice
         lon, lat = np.meshgrid((lon + 180) % 360 - 180, lat)
-        inside = sea & (lat > CONFIG["lat"][0]) & (lat < CONFIG["lat"][1]) & (lon > CONFIG["lon"][0]) & (lon < CONFIG["lon"][1])
-        kept.append((lat[inside], lon[inside], np.round(100 * ice[inside]).astype(np.uint8)))
-        print(day, inside.sum(), "cells of sea, ice covers", f"{ice[inside].mean():.0%}")
+        inside = (
+            sea
+            & (lat > CONFIG["lat"][0])
+            & (lat < CONFIG["lat"][1])
+            & (lon > CONFIG["lon"][0])
+            & (lon < CONFIG["lon"][1])
+        )
+        kept.append(
+            (lat[inside], lon[inside], np.round(100 * ice[inside]).astype(np.uint8))
+        )
+        print(
+            day, inside.sum(), "cells of sea, ice covers", f"{ice[inside].mean():.0%}"
+        )
     assert all(np.array_equal(kept[0][k], other[k]) for other in kept for k in (0, 1))
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "data/ice.npz", days=np.array(CONFIG["days"]), lat=kept[0][0].astype(np.float32), lon=kept[0][1].astype(np.float32), ice=np.stack([k[2] for k in kept]))
+    np.savez_compressed(
+        HERE / "data/ice.npz",
+        days=np.array(CONFIG["days"]),
+        lat=kept[0][0].astype(np.float32),
+        lon=kept[0][1].astype(np.float32),
+        ice=np.stack([k[2] for k in kept]),
+    )

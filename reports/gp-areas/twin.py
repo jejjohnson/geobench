@@ -27,13 +27,38 @@ WORLDS = CONFIG["worlds"]
 def one(job):
     where, world = job
     rng, share, days = np.random.default_rng([SEED, world]), truth(), counts(APART)[0]
-    n = {"there": days, "anywhere": (dealt := rng.permutation(days)), "plenty": np.where(dealt > 0, days.max(), 0)}[where]
+    n = {
+        "there": days,
+        "anywhere": (dealt := rng.permutation(days)),
+        "plenty": np.where(dealt > 0, days.max(), 0),
+    }[where]
     y = rng.binomial(n, share).astype(float)
-    return [dict(where=where, world=world, model=name, group=group, **score(guess(name, n, y), share, here)) for name in ("none", "map", "both") for group, here in (("no day", n == 0), ("some days", n > 0))]
+    return [
+        dict(
+            where=where,
+            world=world,
+            model=name,
+            group=group,
+            **score(guess(name, n, y), share, here),
+        )
+        for name in ("none", "map", "both")
+        for group, here in (("no day", n == 0), ("some days", n > 0))
+    ]
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
-        rows = [row for found in pool.map(one, [(where, k) for where in ("there", "anywhere", "plenty") for k in range(WORLDS)]) for row in found]
+        rows = [
+            row
+            for found in pool.map(
+                one,
+                [
+                    (where, k)
+                    for where in ("there", "anywhere", "plenty")
+                    for k in range(WORLDS)
+                ],
+            )
+            for row in found
+        ]
     (HERE / "fits").mkdir(exist_ok=True)
     pd.DataFrame(rows).round(4).to_csv(HERE / "fits/twin.csv", index=False)

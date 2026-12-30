@@ -19,9 +19,22 @@ FILE = "https://www.ncei.noaa.gov/pub/data/paleo/icecore/greenland/summit/ngrip/
 
 if __name__ == "__main__":
     text = download(FILE).decode("latin-1")
-    table = np.array([row.split() for row in text[text.index("Column 4") :].splitlines()[1:] if row.strip()], float)
+    table = np.array(
+        [
+            row.split()
+            for row in text[text.index("Column 4") :].splitlines()[1:]
+            if row.strip()
+        ],
+        float,
+    )
     age, depth, isotopes, error = table.T
     assert np.all(np.diff(age) == 20) and age[-1] == 60_000
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "data/ngrip.npz", age=age, depth=depth, isotopes=isotopes, counting_error=error)
+    np.savez_compressed(
+        HERE / "data/ngrip.npz",
+        age=age,
+        depth=depth,
+        isotopes=isotopes,
+        counting_error=error,
+    )
     print(len(age), "readings, each an average over 20 years")

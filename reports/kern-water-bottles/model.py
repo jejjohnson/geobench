@@ -11,7 +11,11 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-ELL, RIDGE, SEED = CONFIG["ell"], CONFIG["ridge"], CONFIG["seed"]  # in standard deviations of each input; λ of the ridge regression; which stations are hidden
+ELL, RIDGE, SEED = (
+    CONFIG["ell"],
+    CONFIG["ridge"],
+    CONFIG["seed"],
+)  # in standard deviations of each input; λ of the ridge regression; which stations are hidden
 
 
 def bottles():
@@ -35,12 +39,17 @@ def kernel(A, B, ell=ELL):
 
 
 def solve(X, y, ell=ELL, ridge=RIDGE):
-    return np.linalg.solve(kernel(X, X, ell) + ridge * len(y) * np.eye(len(y)), y - y.mean())
+    return np.linalg.solve(
+        kernel(X, X, ell) + ridge * len(y) * np.eye(len(y)), y - y.mean()
+    )
 
 
 def slopes(new, X, alpha, ell=ELL):
     """The gradient of the solved curve at `new`, per standard deviation of each input."""
-    return np.einsum("mn,mnd,n->md", kernel(new, X, ell), X[None] - new[:, None], alpha) / ell**2
+    return (
+        np.einsum("mn,mnd,n->md", kernel(new, X, ell), X[None] - new[:, None], alpha)
+        / ell**2
+    )
 
 
 def components(X, ell=ELL):

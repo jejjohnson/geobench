@@ -17,14 +17,20 @@ DRAWS, READINGS = CONFIG["draws"], CONFIG["readings"]
 
 def one(draw):
     week = read_week()
-    rows = np.random.default_rng([SEED, draw]).choice(len(week.vapour), READINGS, replace=False)
+    rows = np.random.default_rng([SEED, draw]).choice(
+        len(week.vapour), READINGS, replace=False
+    )
     return fit_exact(week.where[rows], week.vapour[rows] - week.vapour.mean())[0]
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
         found = np.array(list(pool.map(one, range(DRAWS))))
-    out = dict(settings=Settings(*found.mean(0).tolist())._asdict(), spread=Settings(*found.std(0, ddof=1).tolist())._asdict(), draws=found.tolist())
+    out = dict(
+        settings=Settings(*found.mean(0).tolist())._asdict(),
+        spread=Settings(*found.std(0, ddof=1).tolist())._asdict(),
+        draws=found.tolist(),
+    )
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/settings.json").write_text(json.dumps(out, indent=1))
     print(out)

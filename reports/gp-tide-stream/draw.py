@@ -7,7 +7,6 @@ pyrox's page loads (`docs/gp/figures/stream.mjs`). The small tools that draw a s
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-
 import numpy as np
 import pandas as pd
 from fetch_data import STATIONS
@@ -52,7 +51,9 @@ def recorders(figure):
     rings = pd.read_csv(HERE / "fits/rings.csv", dtype={"station": str})
     out = {}
     for day, start in (("11 March", BIG), ("9 March", SHOCK)):
-        table = rings[rings["cause"] == f"tsunami of {day}"].pivot(index="station", columns="method", values="hour")
+        table = rings[rings["cause"] == f"tsunami of {day}"].pivot(
+            index="station", columns="method", values="hour"
+        )
         km = rings.drop_duplicates("station").set_index("station")["distance_km"]
         out[day] = {}
         for station in STATIONS:
@@ -66,7 +67,9 @@ def recorders(figure):
                 top=round(float(np.abs(trace[140:260]).max()), 2),
             )
             if day == "11 March":
-                one["cubic"] = round((table.loc[station, "cubic"] - table.loc[station, "filter"]) * 60, 2)
+                one["cubic"] = round(
+                    (table.loc[station, "cubic"] - table.loc[station, "filter"]) * 60, 2
+                )
             out[day][station] = one
     return out
 
@@ -75,7 +78,13 @@ def alarms():
     """Three alarms, from ten minutes before to 30 minutes after: the height without the tide, and the four chances."""
     named, out = np.load(HERE / "fits/named.npz"), {}
     for name in ("wave", "jump", "small"):
-        out[name] = dict(height=pack(named[f"{name}_height"], scale=100, missing=MISSING), chance=[pack(one, scale=1000, missing=MISSING) for one in named[f"{name}_chance"].T])
+        out[name] = dict(
+            height=pack(named[f"{name}_height"], scale=100, missing=MISSING),
+            chance=[
+                pack(one, scale=1000, missing=MISSING)
+                for one in named[f"{name}_chance"].T
+            ],
+        )
     return out
 
 
@@ -87,8 +96,16 @@ def figure_data():
     every = whole["tenth_mm"][row].astype(float)
     every[every < 0] = np.nan
     settle = pd.read_csv(HERE / "fits/settle.csv")
-    crests = pd.read_csv(HERE / "fits/crests.csv", dtype={"station": str}).query("station == @STATION").set_index("method")
-    late = pd.read_csv(HERE / "fits/hours.csv", dtype={"station": str}).query("station == @STATION and hours_after == 12").set_index("method")
+    crests = (
+        pd.read_csv(HERE / "fits/crests.csv", dtype={"station": str})
+        .query("station == @STATION")
+        .set_index("method")
+    )
+    late = (
+        pd.read_csv(HERE / "fits/hours.csv", dtype={"station": str})
+        .query("station == @STATION and hours_after == 12")
+        .set_index("method")
+    )
     start, minute = int(figure["page_start"]), slice(None, None, 4)
     left = height[start : start + len(figure["page_noaa"])]
     return dict(
@@ -109,5 +126,10 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_stream.md", [HERE / "stream.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_stream.md", [HERE / "stream.js"], BORROWED
+        ),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "stream", module, FIGURES, INTRO / "start.css"))

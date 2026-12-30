@@ -20,9 +20,13 @@ WHAT = "?sst%5B(2010-07-20):(2010-11-16)%5D%5B(0.0)%5D%5B(2.125)%5D%5B(-150.125)
 
 if __name__ == "__main__":
     text = urllib.request.urlopen(SITE + WHAT, timeout=300).read().decode()
-    longitude, sea = np.genfromtxt(io.StringIO(text), delimiter=",", skip_header=1, usecols=(3, 4)).T
+    longitude, sea = np.genfromtxt(
+        io.StringIO(text), delimiter=",", skip_header=1, usecols=(3, 4)
+    ).T
     longitude = np.unique(longitude)
     sea = sea.reshape(-1, len(longitude))
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(HERE / "data/line.npz", longitude=longitude, sea=sea.astype("float32"))
+    np.savez_compressed(
+        HERE / "data/line.npz", longitude=longitude, sea=sea.astype("float32")
+    )
     print(sea.shape, sea.min(), sea.max(), np.isfinite(sea).all())

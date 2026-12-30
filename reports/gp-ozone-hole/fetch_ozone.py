@@ -33,8 +33,21 @@ EARTH = 6371.0
 
 def pixels(key):
     """Latitude, longitude and ozone (DU) of the good pixels of one orbit."""
-    with fsspec.filesystem("http").open(BUCKET + key, block_size=2**20, cache_type="readahead") as f, h5py.File(f) as h:
-        lat, lon, good, ozone = (h["PRODUCT"][name][0, ROWS] for name in ("latitude", "longitude", "qa_value", "ozone_total_vertical_column"))
+    with (
+        fsspec.filesystem("http").open(
+            BUCKET + key, block_size=2**20, cache_type="readahead"
+        ) as f,
+        h5py.File(f) as h,
+    ):
+        lat, lon, good, ozone = (
+            h["PRODUCT"][name][0, ROWS]
+            for name in (
+                "latitude",
+                "longitude",
+                "qa_value",
+                "ozone_total_vertical_column",
+            )
+        )
     # the provider's rule, and no fill values
     keep = (lat < -45) & (good > 50) & (ozone > 0) & (ozone < 1)
     return lat[keep], lon[keep], (ozone[keep] * DOBSON).round(1)
@@ -45,14 +58,24 @@ def coasts():
     out = []
     for feature in requests.get(LAND, timeout=60).json()["features"]:
         shape = feature["geometry"]
-        for part in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
+        for part in (
+            [shape["coordinates"]]
+            if shape["type"] == "Polygon"
+            else shape["coordinates"]
+        ):
             lon, lat = np.radians(np.array(part[0]).T)
             if np.degrees(lat.min()) > -45:
                 continue
             # Antarctica's outline goes down to the pole and back along 180°
             on_map = np.degrees(lat) > -89.5
             r = 2 * EARTH * np.sin((np.pi / 2 + lat) / 2)
-            out.append(np.stack([r * np.sin(lon), r * np.cos(lon)], 1)[on_map].round().astype(int).ravel().tolist())
+            out.append(
+                np.stack([r * np.sin(lon), r * np.cos(lon)], 1)[on_map]
+                .round()
+                .astype(int)
+                .ravel()
+                .tolist()
+            )
     return out
 
 
@@ -63,8 +86,14 @@ if __name__ == "__main__":
     keys = sorted(re.findall(r"<Key>([^<]*\.nc)<", listing))
     with ProcessPoolExecutor(8) as pool:
         orbits = list(pool.map(pixels, keys))
-    lat, lon, ozone = (np.concatenate(part).astype("f4") for part in zip(*orbits, strict=True))
-    orbit = np.repeat(np.arange(len(keys)), [len(part[0]) for part in orbits]).astype("u1")
-    np.savez_compressed(folder / "ozone.npz", lat=lat, lon=lon, ozone=ozone, orbit=orbit)
+    lat, lon, ozone = (
+        np.concatenate(part).astype("f4") for part in zip(*orbits, strict=True)
+    )
+    orbit = np.repeat(np.arange(len(keys)), [len(part[0]) for part in orbits]).astype(
+        "u1"
+    )
+    np.savez_compressed(
+        folder / "ozone.npz", lat=lat, lon=lon, ozone=ozone, orbit=orbit
+    )
     (folder / "land.json").write_text(json.dumps(coasts(), separators=(",", ":")))
     print(len(ozone), "readings in", len(keys), "orbits")

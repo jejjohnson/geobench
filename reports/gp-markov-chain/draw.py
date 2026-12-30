@@ -7,7 +7,6 @@ pyrox's page loads (`docs/gp/figures/chain.mjs`). The small tools that draw a sl
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
-
 import numpy as np
 import pandas as pd
 from fit import two_years
@@ -55,5 +54,8 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_chain.md", [HERE / "chain.js"], BORROWED), figure_data())
+    module = with_data(
+        figure_module(INTRO / "start.js", "gp_chain.md", [HERE / "chain.js"], BORROWED),
+        figure_data(),
+    )
     print(write_figures(HERE / "html", "chain", module, FIGURES, INTRO / "start.css"))

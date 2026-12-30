@@ -34,7 +34,7 @@ function rate(box, alt) {
 }
 
 // ---- the chance of at least one storm in a window
-function window_(box, alt) {
+function chance(box, alt) {
   const tools = make("div", box, "tools"), start = slider(tools, "From", 0, 364, 1, DATA.start[0], dayName), long = slider(tools, "Days", 1, 90, 1, DATA.start[1], (v) => String(v));
   const p = plot(box, alt, (W) => {
     const H = 250, f = frame(W, H, [0, 1], [0, 9], { yticks: [0, 2, 4, 6, 8], left: 22, xticks: monthTicks(W), x: "time of the year", y: "rate, storms a year" }), a = start.value / 365, b = a + long.value / 365; let s = f.s;
@@ -60,4 +60,4 @@ function clock(box, alt) {
   hover(p.svg, (x) => { at = clamp(f.back(x), 0, 0.999); go(); }, () => {}); arrows(p.svg, (d) => { at = clamp(at + d / 73, 0, 0.999); go(); }); go();
 }
 
-const FIGURES = { calendar, rate, window: window_, clock };
+const FIGURES = { calendar, rate, chance, clock };

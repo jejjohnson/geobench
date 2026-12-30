@@ -12,7 +12,25 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from jax.scipy.linalg import solve_triangular
-from model import FISH, HERE, LIKELIHOODS, LIMIT, SEED, answers, as_read, chance, elsewhere, flat, kernel, mode, negbin_below, newton, prior, read, slopes
+from model import (
+    FISH,
+    HERE,
+    LIKELIHOODS,
+    LIMIT,
+    SEED,
+    answers,
+    as_read,
+    chance,
+    elsewhere,
+    flat,
+    kernel,
+    mode,
+    negbin_below,
+    newton,
+    prior,
+    read,
+    slopes,
+)
 from scipy.optimize import brentq
 
 from geobench.tutorials.runs import effective_draws
@@ -29,12 +47,23 @@ STEP = CONFIG["step"]  # km between two places on the beach
 
 
 def settings(name):
-    return jnp.asarray(next(row["p"] for row in json.loads((HERE / "fits/settings.json").read_text()) if row["name"] == name))
+    return jnp.asarray(
+        next(
+            row["p"]
+            for row in json.loads((HERE / "fits/settings.json").read_text())
+            if row["name"] == name
+        )
+    )
 
 
 def gauss(name, b):
     """The mode and all that a prediction needs."""
-    x, y, p, log_p = jnp.asarray(b.where), jnp.asarray(as_read(name, b)), settings(name), LIKELIHOODS[name]
+    x, y, p, log_p = (
+        jnp.asarray(b.where),
+        jnp.asarray(as_read(name, b)),
+        settings(name),
+        LIKELIHOODS[name],
+    )
     f, steps = mode(log_p, p, x, y)
     return x, y, p, log_p, f, int(steps)
 
@@ -50,13 +79,17 @@ def even(name, p):
 
 
 def at(where, day):
-    return jnp.asarray(np.column_stack([flat(where[:, 0], where[:, 1]), np.full(len(where), day)]))
+    return jnp.asarray(
+        np.column_stack([flat(where[:, 0], where[:, 1]), np.full(len(where), day)])
+    )
 
 
 def far_from(places, b, day):
     """Distance to the nearest bottle, in km, of those within ten days."""
     near = b.where[abs(b.where[:, 2] - day) <= 10]
-    return np.sqrt(((flat(places[:, 0], places[:, 1])[:, None] - near[None, :, :2]) ** 2).sum(2)).min(1)
+    return np.sqrt(
+        ((flat(places[:, 0], places[:, 1])[:, None] - near[None, :, :2]) ** 2).sum(2)
+    ).min(1)
 
 
 def exact(x, y, p, log_p, f, new, key):
@@ -70,12 +103,18 @@ def exact(x, y, p, log_p, f, new, key):
     g, w = slopes(log_p, y, f, p[5])
     target = f + g / w  # the site of each reading: made-up value and precision
     # log p(y | f) minus the logarithm of its site: what Laplace got wrong
-    wrong = lambda v: (jax.vmap(log_p, (0, 0, None))(y, v, p[5]) + 0.5 * w * (v - target) ** 2).sum()
+    wrong = lambda v: (
+        jax.vmap(log_p, (0, 0, None))(y, v, p[5]) + 0.5 * w * (v - target) ** 2
+    ).sum()
 
     def move(state, key):
         d, now = state
         a, b, c = jax.random.split(key, 3)
-        other, height, turn = spread @ jax.random.normal(a, (n,)), now + jnp.log(jax.random.uniform(b)), 2 * jnp.pi * jax.random.uniform(c)
+        other, height, turn = (
+            spread @ jax.random.normal(a, (n,)),
+            now + jnp.log(jax.random.uniform(b)),
+            2 * jnp.pi * jax.random.uniform(c),
+        )
 
         def shrink(s):
             low, high, turn, key, _, _ = s
@@ -86,7 +125,11 @@ def exact(x, y, p, log_p, f, new, key):
             return low, high, turn, key, v, wrong(centre + v)
 
         first = d * jnp.cos(turn) + other * jnp.sin(turn)
-        *_, v, now = jax.lax.while_loop(lambda s: ~(s[5] > height), shrink, (turn - 2 * jnp.pi, turn, turn, c, first, wrong(centre + first)))
+        *_, v, now = jax.lax.while_loop(
+            lambda s: ~(s[5] > height),
+            shrink,
+            (turn - 2 * jnp.pi, turn, turn, c, first, wrong(centre + first)),
+        )
         return (v, now), None
 
     def several(state, key):
@@ -100,9 +143,17 @@ def exact(x, y, p, log_p, f, new, key):
     # from the bottles to the new places: p(f_* | f)
     L = jnp.linalg.cholesky(K)
     half = solve_triangular(L, kernel(p, x, new), lower=True)
-    rest = jnp.linalg.cholesky(kernel(p, new, new) - half.T @ half + 1e-7 * jnp.exp(2 * p[1]) * jnp.eye(len(new)))
+    rest = jnp.linalg.cholesky(
+        kernel(p, new, new)
+        - half.T @ half
+        + 1e-7 * jnp.exp(2 * p[1]) * jnp.eye(len(new))
+    )
     a, b = jax.random.split(last)
-    there = lambda v, key: p[0] + jax.vmap(lambda one: half.T @ solve_triangular(L, one, lower=True))(v) + jax.random.normal(key, (len(v), len(new))) @ rest.T
+    there = lambda v, key: (
+        p[0]
+        + jax.vmap(lambda one: half.T @ solve_triangular(L, one, lower=True))(v)
+        + jax.random.normal(key, (len(v), len(new))) @ rest.T
+    )
     plain = jax.random.normal(b, draws.shape) @ spread.T
     return there(centre - p[0] + draws, a), there(centre - p[0] + plain, b)
 
@@ -117,14 +168,28 @@ if __name__ == "__main__":
     out["sea"] = sea[keep]
     for name in NAMES:
         x, y, p, log_p, f, steps = gauss(name, b)
-        look = jax.jit(lambda new: (lambda m, t: (m, jnp.exp(2 * p[1]) - (t**2).sum(0)))(*elsewhere(log_p, prior(p, x), p[0], y, f, p[5], kernel(p, x, new))))
+        look = jax.jit(
+            lambda new: (lambda m, t: (m, jnp.exp(2 * p[1]) - (t**2).sum(0)))(
+                *elsewhere(log_p, prior(p, x), p[0], y, f, p[5], kernel(p, x, new))
+            )
+        )
         frames = [look(at(out["sea"], day)) for day in days[::3]]
-        out[f"{name}_mean"], out[f"{name}_var"] = (np.array([np.asarray(fr[k]) for fr in frames], "f4") for k in (0, 1))
+        out[f"{name}_mean"], out[f"{name}_var"] = (
+            np.array([np.asarray(fr[k]) for fr in frames], "f4") for k in (0, 1)
+        )
         strip = [look(at(beach, day)) for day in days]
-        out[f"{name}_beach_mean"], out[f"{name}_beach_var"] = (np.array([np.asarray(fr[k]) for fr in strip], "f4") for k in (0, 1))
+        out[f"{name}_beach_mean"], out[f"{name}_beach_var"] = (
+            np.array([np.asarray(fr[k]) for fr in strip], "f4") for k in (0, 1)
+        )
         # the chance that a bottle there has at least 100,000 cells per litre (`seen`: at least one cell in 3 mL)
-        yes = chance if name in ("seen", "fish") else (lambda m, v: answers(name, p, m, v)[:, 3:].sum(1))
-        out[f"{name}_chance"] = np.array([yes(*(np.asarray(v) for v in fr)) for fr in frames], "f4")
+        yes = (
+            chance
+            if name in ("seen", "fish")
+            else (lambda m, v: answers(name, p, m, v)[:, 3:].sum(1))
+        )
+        out[f"{name}_chance"] = np.array(
+            [yes(*(np.asarray(v) for v in fr)) for fr in frames], "f4"
+        )
         if name == "poisson":  # only for the picture of its error bars
             continue
         line = even(name, p)
@@ -137,6 +202,18 @@ if __name__ == "__main__":
             mean_km=[float(k.mean()) for k in km], off=float(abs(chances[0] - chances[1]).max()), typical=float(abs(chances[0] - chances[1]).mean()), chance_exact=chances[0].round(4).tolist(), chance_laplace=chances[1].round(4).tolist(),
             mean_exact=judge.mean(0).round(3).tolist(), sd_exact=judge.std(0).round(3).tolist(), mean_laplace=out[f"{name}_beach_mean"][int(DAY) - 1].round(3).tolist(), sd_laplace=np.sqrt(out[f"{name}_beach_var"][int(DAY) - 1]).round(3).tolist(),
         )  # fmt: skip
-        print(name, {k: v for k, v in said[name].items() if not isinstance(v, list) or len(v) < 5}, flush=True)
-    (HERE / "fits/maps.json").write_text(json.dumps(dict(day=DAY, limit=LIMIT, beach_km=STEP * len(beach), names=said), indent=1))
+        print(
+            name,
+            {
+                k: v
+                for k, v in said[name].items()
+                if not isinstance(v, list) or len(v) < 5
+            },
+            flush=True,
+        )
+    (HERE / "fits/maps.json").write_text(
+        json.dumps(
+            dict(day=DAY, limit=LIMIT, beach_km=STEP * len(beach), names=said), indent=1
+        )
+    )
     np.savez_compressed(HERE / "fits/maps.npz", **out)

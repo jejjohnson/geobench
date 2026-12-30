@@ -30,7 +30,9 @@ LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/ge
 WEST, SOUTH, EAST, NORTH = CONFIG["frame"]
 LEVELS = np.array(CONFIG["levels"], float)
 EPOCH = np.datetime64("1950-01-01")
-FIRST, LAST = ((np.datetime64(d) - EPOCH).astype(int) for d in (CONFIG["first"], CONFIG["last"]))
+FIRST, LAST = (
+    (np.datetime64(d) - EPOCH).astype(int) for d in (CONFIG["first"], CONFIG["last"])
+)
 
 
 def get(url):
@@ -57,24 +59,53 @@ def one_float(path):
             return []
         text = lambda n: np.ma.filled(f[n][:], b" ").astype("S1").astype(str)
         numbers = lambda n: np.ma.filled(f[n][:].astype(float), np.nan)
-        cycle, day, lat, lon = (numbers(n) for n in ("CYCLE_NUMBER", "JULD", "LATITUDE", "LONGITUDE"))
-        way, where, when, mode = (text(n) for n in ("DIRECTION", "POSITION_QC", "JULD_QC", "DATA_MODE"))
+        cycle, day, lat, lon = (
+            numbers(n) for n in ("CYCLE_NUMBER", "JULD", "LATITUDE", "LONGITUDE")
+        )
+        way, where, when, mode = (
+            text(n) for n in ("DIRECTION", "POSITION_QC", "JULD_QC", "DATA_MODE")
+        )
         names = [n + "_ADJUSTED" for n in ("PRES", "TEMP", "PSAL")]
         values, flags = [numbers(n) for n in names], [text(n + "_QC") for n in names]
     for i in np.flatnonzero(np.r_[True, np.diff(cycle) != 0]):
-        if way[i] != "A" or mode[i] != "D" or where[i] not in "12" or when[i] not in "12":
+        if (
+            way[i] != "A"
+            or mode[i] != "D"
+            or where[i] not in "12"
+            or when[i] not in "12"
+        ):
             continue
-        if not (WEST < lon[i] < EAST and SOUTH < lat[i] < NORTH and FIRST <= day[i] < LAST):
+        if not (
+            WEST < lon[i] < EAST and SOUTH < lat[i] < NORTH and FIRST <= day[i] < LAST
+        ):
             continue
         p, t, s = (v[i] for v in values)
-        good = np.isfinite(p + t + s) & np.all([np.isin(q[i], ["1", "2"]) for q in flags], 0)
+        good = np.isfinite(p + t + s) & np.all(
+            [np.isin(q[i], ["1", "2"]) for q in flags], 0
+        )
         p, t, s = p[good], t[good], s[good]
-        if len(p) < 40 or p.min() > LEVELS[0] or p.max() < LEVELS[-1] or np.any(np.diff(p) <= 0) or np.diff(p).max() > CONFIG["gap"]:
+        if (
+            len(p) < 40
+            or p.min() > LEVELS[0]
+            or p.max() < LEVELS[-1]
+            or np.any(np.diff(p) <= 0)
+            or np.diff(p).max() > CONFIG["gap"]
+        ):
             continue
         salt = gsw.SA_from_SP(s, p, lon[i], lat[i])
         fine = np.arange(10.0, 1501.0, 10.0)
-        height = gsw.geo_strf_dyn_height(np.interp(fine, p, salt), np.interp(fine, p, gsw.CT_from_t(salt, t, p)), fine, 1500)[0] / 9.81
-        rows.append((int(number), day[i], lon[i], lat[i], height, *np.interp(LEVELS, p, t)))
+        height = (
+            gsw.geo_strf_dyn_height(
+                np.interp(fine, p, salt),
+                np.interp(fine, p, gsw.CT_from_t(salt, t, p)),
+                fine,
+                1500,
+            )[0]
+            / 9.81
+        )
+        rows.append(
+            (int(number), day[i], lon[i], lat[i], height, *np.interp(LEVELS, p, t))
+        )
     return rows
 
 
@@ -82,19 +113,46 @@ def coast():
     rings = []
     for shape in json.loads(get(LAND))["features"]:
         parts = shape["geometry"]["coordinates"]
-        for polygon in parts if shape["geometry"]["type"] == "MultiPolygon" else [parts]:
+        for polygon in (
+            parts if shape["geometry"]["type"] == "MultiPolygon" else [parts]
+        ):
             ring = np.array(polygon[0])
-            if ((ring[:, 0] > WEST - 3) & (ring[:, 0] < EAST + 3) & (ring[:, 1] > SOUTH - 6) & (ring[:, 1] < NORTH + 4)).any():
-                rings.append(np.clip(ring, [WEST - 4, SOUTH - 6], [EAST + 4, NORTH + 6]).round(2).ravel().tolist())
+            if (
+                (ring[:, 0] > WEST - 3)
+                & (ring[:, 0] < EAST + 3)
+                & (ring[:, 1] > SOUTH - 6)
+                & (ring[:, 1] < NORTH + 4)
+            ).any():
+                rings.append(
+                    np.clip(ring, [WEST - 4, SOUTH - 6], [EAST + 4, NORTH + 6])
+                    .round(2)
+                    .ravel()
+                    .tolist()
+                )
     return rings
 
 
 if __name__ == "__main__":
-    index = pd.read_csv(io.BytesIO(gzip.decompress(get(f"{ARGO}/idx/ar_index_global_prof.txt.gz"))), comment="#", usecols=["file", "date", "latitude", "longitude"]).dropna()
-    when = pd.to_datetime(index["date"].astype("int64").astype(str), format="%Y%m%d%H%M%S", errors="coerce")
-    inside = (when >= CONFIG["first"]) & (when < CONFIG["last"]) & index["latitude"].between(SOUTH, NORTH) & index["longitude"].between(WEST, EAST)
+    index = pd.read_csv(
+        io.BytesIO(gzip.decompress(get(f"{ARGO}/idx/ar_index_global_prof.txt.gz"))),
+        comment="#",
+        usecols=["file", "date", "latitude", "longitude"],
+    ).dropna()
+    when = pd.to_datetime(
+        index["date"].astype("int64").astype(str),
+        format="%Y%m%d%H%M%S",
+        errors="coerce",
+    )
+    inside = (
+        (when >= CONFIG["first"])
+        & (when < CONFIG["last"])
+        & index["latitude"].between(SOUTH, NORTH)
+        & index["longitude"].between(WEST, EAST)
+    )
     folders = sorted({f.split("/profiles/")[0] for f in index["file"][inside]})
-    print(len(folders), "floats,", int(inside.sum()), "profiles in the index", flush=True)
+    print(
+        len(folders), "floats,", int(inside.sum()), "profiles in the index", flush=True
+    )
     with ProcessPoolExecutor(8) as pool:  # netCDF4 can't read in several threads
         rows = np.array([row for part in pool.map(one_float, folders) for row in part])
     rows = rows[np.lexsort((rows[:, 1], rows[:, 0]))]

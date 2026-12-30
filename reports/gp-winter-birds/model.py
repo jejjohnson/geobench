@@ -29,10 +29,21 @@ SEED = CONFIG["seed"]
 DEGREE = 111.2  # km
 CENTRE = CONFIG["centre"]  # of the flat map
 JITTER = CONFIG["jitter"]  # on the diagonal of the prior, a constant
-FLOOR = CONFIG["floor"]  # the smallest precision of a site where only positive ones are allowed
+FLOOR = CONFIG[
+    "floor"
+]  # the smallest precision of a site where only positive ones are allowed
 NU = CONFIG["nu"]  # degrees of freedom of the thermometers' noise
 CRUISE, BIRD = CONFIG["cruise"], "fulmar"
-KINDS = ("fulmar", "kittiwake", "gannet", "shearwater", "storm_petrel", "herring_gull", "black_backed_gull", "dovekie")
+KINDS = (
+    "fulmar",
+    "kittiwake",
+    "gannet",
+    "shearwater",
+    "storm_petrel",
+    "herring_gull",
+    "black_backed_gull",
+    "dovekie",
+)
 NODES, WEIGHTS = np.polynomial.hermite_e.hermegauss(40)
 WEIGHTS = WEIGHTS / WEIGHTS.sum()
 
@@ -52,7 +63,12 @@ def birds(cruise=CRUISE, kind=BIRD):
     """The transects of one cruise in their order. Day 0 is its first day."""
     with np.load(HERE / "data/transects.npz") as file:
         mine = file["cruise"] == cruise
-        where = np.column_stack([flat(file["lat"][mine], file["lon"][mine]), file["day"][mine] - file["day"][mine].min()])
+        where = np.column_stack(
+            [
+                flat(file["lat"][mine], file["lon"][mine]),
+                file["day"][mine] - file["day"][mine].min(),
+            ]
+        )
         return Data(where, file[kind][mine].astype(float), file["area"][mine])
 
 
@@ -60,14 +76,24 @@ def water():
     """(ships, casts, buoys), January 1984. Day 0 is 1 January, 0 UTC."""
     with np.load(HERE / "data/water.npz") as file:
         where = np.column_stack([flat(file["lat"], file["lon"]), file["day"] - 1])
-        return tuple(Data(where[file["who"] == k], file["temperature"][file["who"] == k], np.zeros((file["who"] == k).sum())) for k in range(3))
+        return tuple(
+            Data(
+                where[file["who"] == k],
+                file["temperature"][file["who"] == k],
+                np.zeros((file["who"] == k).sum()),
+            )
+            for k in range(3)
+        )
 
 
 # ---- the prior: a constant and a Matérn-3/2. p = (mean, log size, log reach in km, log reach in days, extra)
 def kernel(p, a, b):
     reach = jnp.exp(jnp.array([p[2], p[2], p[3]]))
     a, b = a / reach, b / reach
-    r = jnp.sqrt(3 * jnp.maximum((a**2).sum(1)[:, None] + (b**2).sum(1)[None] - 2 * a @ b.T, 1e-14))
+    r = jnp.sqrt(
+        3
+        * jnp.maximum((a**2).sum(1)[:, None] + (b**2).sum(1)[None] - 2 * a @ b.T, 1e-14)
+    )
     return jnp.exp(2 * p[1]) * (1 + r) * jnp.exp(-r)
 
 
@@ -80,20 +106,34 @@ def bird_log(y, f, known, extra):
     """Negative binomial: a Poisson count whose rate differs from transect to transect, variance μ + μ²/α."""
     alpha, rate = jnp.exp(extra), f + jnp.log(known)
     both = jnp.logaddexp(extra, rate)
-    return gammaln(y + alpha) - gammaln(alpha) - gammaln(y + 1) + alpha * (extra - both) + y * (rate - both)
+    return (
+        gammaln(y + alpha)
+        - gammaln(alpha)
+        - gammaln(y + 1)
+        + alpha * (extra - both)
+        + y * (rate - both)
+    )
 
 
 def bird_slopes(y, f, known, extra, how="true"):
     alpha, mu = jnp.exp(extra), known * jnp.exp(f)
     share = alpha / (alpha + mu)
     # true: −d²log p / df². fisher: its mean over all readings that this f could give
-    return share * (y - mu), share * mu if how == "fisher" else (y + alpha) * share * mu / (alpha + mu)
+    return share * (y - mu), share * mu if how == "fisher" else (
+        y + alpha
+    ) * share * mu / (alpha + mu)
 
 
 def water_log(y, f, known, extra):
     """Student-t noise with the scale exp(extra)."""
     z = (y - f) / jnp.exp(extra)
-    return gammaln((NU + 1) / 2) - gammaln(NU / 2) - 0.5 * jnp.log(NU * jnp.pi) - extra - (NU + 1) / 2 * jnp.log1p(z**2 / NU)
+    return (
+        gammaln((NU + 1) / 2)
+        - gammaln(NU / 2)
+        - 0.5 * jnp.log(NU * jnp.pi)
+        - extra
+        - (NU + 1) / 2 * jnp.log1p(z**2 / NU)
+    )
 
 
 def water_slopes(y, f, known, extra, how="true"):
@@ -144,14 +184,18 @@ def one_step(lik, K, mean, a, f, data, extra, rate, how):
     return a, mean + K @ a
 
 
-def walk(lik, K, mean, data, extra, rate=1.0, how="true", most=100, tol=1e-6, start=None):
+def walk(
+    lik, K, mean, data, extra, rate=1.0, how="true", most=100, tol=1e-6, start=None
+):
     """Steps of one fixed length. The height and the largest move after each, and where it ended."""
     a = jnp.zeros(len(data.y)) if start is None else start
     f = mean + K @ a
     path = [(float(height(lik, a, f, mean, data, extra)), 0.0)]
     for _ in range(most):
         a, new = one_step(lik, K, mean, a, f, data, extra, rate, how)
-        path.append((float(height(lik, a, new, mean, data, extra)), float(abs(new - f).max())))
+        path.append(
+            (float(height(lik, a, new, mean, data, extra)), float(abs(new - f).max()))
+        )
         f = new
         if not np.isfinite(path[-1]).all() or path[-1][1] < tol:
             break
@@ -167,15 +211,28 @@ def top(lik, K, mean, data, extra, how="true", start=None):
         a, f, now, _, k, trials = state
         d = target(lik, K, mean, f, data, extra, how) - a
         Kd = K @ d
-        tried = jax.vmap(lambda s: height(lik, a + s * d, f + s * Kd, mean, data, extra))(halves)
+        tried = jax.vmap(
+            lambda s: height(lik, a + s * d, f + s * Kd, mean, data, extra)
+        )(halves)
         up = tried > now
         first = jnp.argmax(up)
         s = jnp.where(up.any(), halves[first], 0.0)
-        return a + s * d, f + s * Kd, jnp.where(up.any(), tried[first], now), abs(s * Kd).max(), k + 1, trials + first
+        return (
+            a + s * d,
+            f + s * Kd,
+            jnp.where(up.any(), tried[first], now),
+            abs(s * Kd).max(),
+            k + 1,
+            trials + first,
+        )
 
     a = jnp.zeros(len(data.y)) if start is None else start
     f = mean + K @ a
-    a, f, _, _, k, trials = jax.lax.while_loop(lambda s: (s[3] > 1e-8) & (s[4] < 500), go, (a, f, height(lik, a, f, mean, data, extra), jnp.inf, 0, 0))
+    a, f, _, _, k, trials = jax.lax.while_loop(
+        lambda s: (s[3] > 1e-8) & (s[4] < 500),
+        go,
+        (a, f, height(lik, a, f, mean, data, extra), jnp.inf, 0, 0),
+    )
     return a, f, k, trials
 
 
@@ -187,7 +244,10 @@ def score(lik, K, mean, f, data, extra):
     a = jnp.linalg.solve(jnp.eye(len(f)) + lam[:, None] * K, g + lam * (f - mean))
     f = mean + K @ a
     lam = lik.slopes(data.y, f, data.known, extra)[1]
-    return height(lik, a, f, mean, data, extra) - 0.5 * jnp.linalg.slogdet(jnp.eye(len(f)) + K * lam)[1]
+    return (
+        height(lik, a, f, mean, data, extra)
+        - 0.5 * jnp.linalg.slogdet(jnp.eye(len(f)) + K * lam)[1]
+    )
 
 
 @partial(jax.jit, static_argnames="lik")
@@ -198,13 +258,43 @@ def spread(lik, K, f, data, extra):
     return (S + S.T) / 2
 
 
-mode = jax.jit(lambda lik, p, x, data: top(lik, prior(p, x), p[0], data, p[4], "true" if lik is BIRDS else "gauss"), static_argnums=0)
-evidence = jax.jit(lambda lik, p, x, data, f: score(lik, prior(p, x), p[0], f, data, p[4]), static_argnums=0)
-grad_evidence = jax.jit(jax.value_and_grad(lambda p, lik, x, data, f: score(lik, prior(p, x), p[0], f, data, p[4])), static_argnums=1)
+mode = jax.jit(
+    lambda lik, p, x, data: top(
+        lik, prior(p, x), p[0], data, p[4], "true" if lik is BIRDS else "gauss"
+    ),
+    static_argnums=0,
+)
+evidence = jax.jit(
+    lambda lik, p, x, data, f: score(lik, prior(p, x), p[0], f, data, p[4]),
+    static_argnums=0,
+)
+grad_evidence = jax.jit(
+    jax.value_and_grad(
+        lambda p, lik, x, data, f: score(lik, prior(p, x), p[0], f, data, p[4])
+    ),
+    static_argnums=1,
+)
 
 
-START = {BIRDS: np.array([CONFIG["start_birds"][0], *np.log(CONFIG["start_birds"][1:4]), CONFIG["start_birds"][4]]), WATER: np.array([*CONFIG["start_water"][:2], *np.log(CONFIG["start_water"][2:4]), CONFIG["start_water"][4]])}
-BOX = [tuple(np.log(ends)) if i in (2, 3) else ends for i, ends in enumerate(CONFIG["box"])]
+START = {
+    BIRDS: np.array(
+        [
+            CONFIG["start_birds"][0],
+            *np.log(CONFIG["start_birds"][1:4]),
+            CONFIG["start_birds"][4],
+        ]
+    ),
+    WATER: np.array(
+        [
+            *CONFIG["start_water"][:2],
+            *np.log(CONFIG["start_water"][2:4]),
+            CONFIG["start_water"][4],
+        ]
+    ),
+}
+BOX = [
+    tuple(np.log(ends)) if i in (2, 3) else ends for i, ends in enumerate(CONFIG["box"])
+]
 
 
 def climb(lik, data, start=None, steps=80):
@@ -218,7 +308,14 @@ def climb(lik, data, start=None, steps=80):
         ok = np.isfinite(value) and np.isfinite(slope).all()
         return (-float(value), -np.asarray(slope)) if ok else (1e8, np.zeros(5))
 
-    best = so.minimize(down, START[lik] if start is None else start, jac=True, method="L-BFGS-B", bounds=BOX, options=dict(maxiter=steps, ftol=1e-11))
+    best = so.minimize(
+        down,
+        START[lik] if start is None else start,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=BOX,
+        options=dict(maxiter=steps, ftol=1e-11),
+    )
     p = jnp.asarray(best.x)
     return p, -float(best.fun), mode(lik, p, x, data)[1]
 
@@ -243,7 +340,9 @@ def smooth(lik, K, mean, data, extra, ep=False, rate=0.5, most=500, tol=1e-8):
         middle = without * (m / v - nat)
         f = middle[:, None] + jnp.sqrt(without)[:, None] * NODES
         if ep:
-            share = jax.nn.softmax(every(lik.log)(data.y, f, data.known) + jnp.log(WEIGHTS), 1)
+            share = jax.nn.softmax(
+                every(lik.log)(data.y, f, data.known) + jnp.log(WEIGHTS), 1
+            )
             mt = (share * f).sum(1)
             vt = (share * (f - mt[:, None]) ** 2).sum(1)
             lam_new, nat_new = 1 / vt - 1 / without, mt / vt - middle / without
@@ -256,7 +355,11 @@ def smooth(lik, K, mean, data, extra, ep=False, rate=0.5, most=500, tol=1e-8):
         a, b = nat + rate * (nat_new - nat), lam + rate * (lam_new - lam)
         return a, b, jnp.maximum(abs(a - nat).max(), abs(b - lam).max()), k + 1
 
-    nat, lam, _, k = jax.lax.while_loop(lambda s: (s[2] > tol) & (s[3] < most), go, (jnp.zeros(n), jnp.full(n, FLOOR), jnp.inf, 0))
+    nat, lam, _, k = jax.lax.while_loop(
+        lambda s: (s[2] > tol) & (s[3] < most),
+        go,
+        (jnp.zeros(n), jnp.full(n, FLOOR), jnp.inf, 0),
+    )
     m, S = solved(nat, lam)
     return nat, lam, m, S, k
 
@@ -269,12 +372,18 @@ def exact(lik, key, f, S, data, extra, keep=4000, thin=20, warm=4000):
     root = jnp.linalg.cholesky(S + 1e-9 * jnp.eye(n))
     g, lam = lik.slopes(data.y, f, data.known, extra)
     # log p(y | f) minus the logarithm of its site: what Laplace got wrong
-    wrong = lambda v: (lik.log(data.y, v, data.known, extra) - g * (v - f) + 0.5 * lam * (v - f) ** 2).sum()
+    wrong = lambda v: (
+        lik.log(data.y, v, data.known, extra) - g * (v - f) + 0.5 * lam * (v - f) ** 2
+    ).sum()
 
     def move(state, key):
         d, now = state
         a, b, c = jax.random.split(key, 3)
-        other, line, turn = root @ jax.random.normal(a, (n,)), now + jnp.log(jax.random.uniform(b)), 2 * jnp.pi * jax.random.uniform(c)
+        other, line, turn = (
+            root @ jax.random.normal(a, (n,)),
+            now + jnp.log(jax.random.uniform(b)),
+            2 * jnp.pi * jax.random.uniform(c),
+        )
 
         def shrink(s):
             low, high, turn, key, _, _ = s
@@ -285,7 +394,11 @@ def exact(lik, key, f, S, data, extra, keep=4000, thin=20, warm=4000):
             return low, high, turn, key, v, wrong(f + v)
 
         first = d * jnp.cos(turn) + other * jnp.sin(turn)
-        *_, v, now = jax.lax.while_loop(lambda s: ~(s[5] > line), shrink, (turn - 2 * jnp.pi, turn, turn, c, first, wrong(f + first)))
+        *_, v, now = jax.lax.while_loop(
+            lambda s: ~(s[5] > line),
+            shrink,
+            (turn - 2 * jnp.pi, turn, turn, c, first, wrong(f + first)),
+        )
         return (v, now), None
 
     def several(state, key):
@@ -293,9 +406,17 @@ def exact(lik, key, f, S, data, extra, keep=4000, thin=20, warm=4000):
         return state, f + state[0]
 
     begin, onward = jax.random.split(key)
-    state, _ = jax.lax.scan(move, (jnp.zeros(n), wrong(f)), jax.random.split(begin, warm))
+    state, _ = jax.lax.scan(
+        move, (jnp.zeros(n), wrong(f)), jax.random.split(begin, warm)
+    )
     return jax.lax.scan(several, state, jax.random.split(onward, keep))[1]
 
 
 def named(p):
-    return dict(zip(("mean", "size", "km", "days", "extra"), [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(4).tolist()], strict=True))
+    return dict(
+        zip(
+            ("mean", "size", "km", "days", "extra"),
+            [round(float(p[0]), 3), *np.exp(np.asarray(p)[1:]).round(4).tolist()],
+            strict=True,
+        )
+    )

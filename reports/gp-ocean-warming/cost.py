@@ -1,6 +1,6 @@
 """Seconds for a map, for its trend, and for a depth on a grid, on one core and on compiled code.
 
-    pixi run dvc repro reports/gp-ocean-warming/dvc.yaml:cost
+pixi run dvc repro reports/gp-ocean-warming/dvc.yaml:cost
 """
 
 import json
@@ -31,9 +31,20 @@ half = lambda L, b: jax.scipy.linalg.solve_triangular(L, b, lower=True)
 if __name__ == "__main__":
     rows, rng = [], np.random.default_rng(CONFIG["seed"])
     for n in (92, 500, 1000, 2000, 4000):
-        t, y, B, G = jnp.arange(n, dtype=float), jnp.asarray(rng.normal(size=n)), jnp.asarray(rng.normal(size=(n, 3))), jnp.asarray(rng.normal(size=(n, len(DEPTHS))))
+        t, y, B, G = (
+            jnp.arange(n, dtype=float),
+            jnp.asarray(rng.normal(size=n)),
+            jnp.asarray(rng.normal(size=(n, 3))),
+            jnp.asarray(rng.normal(size=(n, len(DEPTHS)))),
+        )
         L = factor(t)
-        row = dict(n=n, factor=seconds(factor, t), readings=seconds(half, L, y), trend=seconds(half, L, B), grid=seconds(half, L, G))
+        row = dict(
+            n=n,
+            factor=seconds(factor, t),
+            readings=seconds(half, L, y),
+            trend=seconds(half, L, B),
+            grid=seconds(half, L, G),
+        )
         rows.append(row)
         print(row, flush=True)
     (HERE / "fits/cost.json").write_text(json.dumps(rows, indent=1) + "\n")

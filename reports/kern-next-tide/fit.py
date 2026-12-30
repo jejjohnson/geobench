@@ -146,7 +146,9 @@ def known(t, y, new):
         [np.cos(t[:, None] * turns), np.sin(t[:, None] * turns)], 1
     )
     W = waves(t)
-    return waves(new) @ np.linalg.solve(W.T @ W + CONFIG["known_ridge"] * np.eye(W.shape[1]), W.T @ y)
+    return waves(new) @ np.linalg.solve(
+        W.T @ W + CONFIG["known_ridge"] * np.eye(W.shape[1]), W.T @ y
+    )
 
 
 def fortnights(errors):
@@ -216,7 +218,11 @@ if __name__ == "__main__":
     ]
     said = dict(jobs=run_jobs(job, tasks))
     for way in ways:
-        got = [g for g in said["jobs"] if g["way"] == way and (way == "bell" or g["bumps"] == main)]
+        got = [
+            g
+            for g in said["jobs"]
+            if g["way"] == way and (way == "bell" or g["bumps"] == main)
+        ]
         print(way, np.round(np.mean([[g["error"], *g["parts"]] for g in got], 0), 3), [round(g["error"], 3) for g in got])  # fmt: skip
     # the error along the frequency of the strongest bump, with everything else as learned
     t, y, *_ = window(windows[0])
@@ -228,7 +234,16 @@ if __name__ == "__main__":
     said["needle"] = dict(
         frequency=middles.tolist(),
         error=[
-            float(held_out(jnp.asarray(dials).at[strongest].set(m), "mixture", main, CONFIG["block"], t, y))  # fmt: skip
+            float(
+                held_out(
+                    jnp.asarray(dials).at[strongest].set(m),
+                    "mixture",
+                    main,
+                    CONFIG["block"],
+                    t,
+                    y,
+                )
+            )  # fmt: skip
             for m in middles
         ],
         learned=float(dials[strongest]),

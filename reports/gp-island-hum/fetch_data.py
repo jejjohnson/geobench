@@ -66,7 +66,9 @@ def power(motion):
     """Mean power in the band, a number for each minute."""
     pieces, time = motion.reshape(-1, MINUTE), np.arange(MINUTE) - (MINUTE - 1) / 2
     pieces = pieces - pieces.mean(1, keepdims=True)
-    pieces = pieces - np.outer(pieces @ time, time) / (time @ time)  # without its straight line
+    pieces = pieces - np.outer(pieces @ time, time) / (
+        time @ time
+    )  # without its straight line
     waves = np.abs(np.fft.rfft(pieces * np.hanning(MINUTE + 1)[:-1], axis=1)) ** 2
     frequency = np.fft.rfftfreq(MINUTE)
     inside = (frequency > BAND[0] - 1e-9) & (frequency < BAND[1] + 1e-9)
@@ -75,15 +77,21 @@ def power(motion):
 
 
 def heights():
-    every = pd.date_range(f"{YEAR}-01-01", f"{YEAR + 1}-01-01", freq="h", inclusive="left")
+    every = pd.date_range(
+        f"{YEAR}-01-01", f"{YEAR + 1}-01-01", freq="h", inclusive="left"
+    )
     table = pd.DataFrame(index=every.rename("time"))
     for buoy in BUOYS:
         wanted = f'time,WVHT&station="{buoy}"&time>={YEAR}-01-01&time<{YEAR + 1}-01-01'
-        with urllib.request.urlopen(f"{SERVER}?{urllib.parse.quote(wanted, safe='=&,')}", timeout=120) as answer:
+        with urllib.request.urlopen(
+            f"{SERVER}?{urllib.parse.quote(wanted, safe='=&,')}", timeout=120
+        ) as answer:
             rows = pd.read_csv(answer)
         rows.columns = ["time", "height"]
         rows["time"] = pd.to_datetime(rows["time"]).dt.tz_localize(None).dt.round("h")
-        table[buoy] = rows.dropna().groupby("time")["height"].mean().round(2).reindex(every)
+        table[buoy] = (
+            rows.dropna().groupby("time")["height"].mean().round(2).reindex(every)
+        )
     return table
 
 

@@ -30,7 +30,10 @@ def load():
     sea = model.sea(night.land, night.x, night.y)
     side, _ = model.side_and_distance(*sea.xy.T)
     fields = [model.on_nodes(sea, field, night.x, night.y) for field in night.sst]
-    readings = [(np.flatnonzero(np.isfinite(field)), field[np.isfinite(field)]) for field in fields]
+    readings = [
+        (np.flatnonzero(np.isfinite(field)), field[np.isfinite(field)])
+        for field in fields
+    ]
     return night, sea, side, readings
 
 
@@ -39,7 +42,10 @@ def fitted(job):
     name, sea, side, eigen, chosen = job
 
     def scores(logs):
-        return [model.predict(name, sea, side, eigen, *one, np.exp(logs)).score for one in chosen]
+        return [
+            model.predict(name, sea, side, eigen, *one, np.exp(logs)).score
+            for one in chosen
+        ]
 
     found = minimize(
         lambda logs: -sum(scores(logs)), np.log(FIRST_GUESS), method="Nelder-Mead",
@@ -47,7 +53,9 @@ def fitted(job):
     )  # fmt: skip
     assert found.success, (name, found.message)
     reach, size, noise = np.exp(found.x)
-    return dict(reach=reach, size=size, noise=noise, score=-found.fun, nights=scores(found.x))
+    return dict(
+        reach=reach, size=size, noise=noise, score=-found.fun, nights=scores(found.x)
+    )
 
 
 if __name__ == "__main__":
@@ -55,11 +63,26 @@ if __name__ == "__main__":
     chosen = [readings[k] for k in np.flatnonzero(night.use == "fit")]
     lam, U = np.linalg.eigh(sea.L.toarray())
     with ProcessPoolExecutor(4) as pool:
-        rest = {name: pool.submit(fitted, (name, sea, side, None, chosen)) for name in ("water", "straight", "two", "cut")}
+        rest = {
+            name: pool.submit(fitted, (name, sea, side, None, chosen))
+            for name in ("water", "straight", "two", "cut")
+        }
         out = {name: one.result() for name, one in rest.items()}
-        kept = {f"patterns_{share:g}": model.enough(lam, sea.h, out["water"]["reach"], share / 100) for share in SHARES}
-        some = {name: pool.submit(fitted, ("patterns", sea, side, (lam[:m], U[:, :m]), chosen)) for name, m in kept.items()}
-        out |= {name: dict(count=kept[name], **one.result()) for name, one in some.items()}
+        kept = {
+            f"patterns_{share:g}": model.enough(
+                lam, sea.h, out["water"]["reach"], share / 100
+            )
+            for share in SHARES
+        }
+        some = {
+            name: pool.submit(
+                fitted, ("patterns", sea, side, (lam[:m], U[:, :m]), chosen)
+            )
+            for name, m in kept.items()
+        }
+        out |= {
+            name: dict(count=kept[name], **one.result()) for name, one in some.items()
+        }
     (model.HERE / "fits").mkdir(exist_ok=True)
     (model.HERE / "fits/settings.json").write_text(json.dumps(out, indent=1))
     for name, one in out.items():

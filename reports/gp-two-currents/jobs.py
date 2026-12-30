@@ -18,6 +18,16 @@ def spread(work, tasks, cores=4):
     with context.Pool(cores, _one_core, (queue,)) as pool:
         out = []
         for task, row in zip(tasks, pool.imap(work, tasks), strict=True):
-            print(task, {k: round(v, 2) if isinstance(v, float) else v for k, v in row.items() if not isinstance(v, (list, dict))} if isinstance(row, dict) else "", flush=True)
+            print(
+                task,
+                {
+                    k: round(v, 2) if isinstance(v, float) else v
+                    for k, v in row.items()
+                    if not isinstance(v, (list, dict))
+                }
+                if isinstance(row, dict)
+                else "",
+                flush=True,
+            )
             out.append(row)
     return out

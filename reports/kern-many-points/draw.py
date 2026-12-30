@@ -35,13 +35,24 @@ def around(places, X, satellite, time, test):
     """Three places of the hidden satellite and the readings near by: km east and north, satellite, pass."""
     names = np.flatnonzero(satellite == test)
     train = np.flatnonzero(satellite != test)
-    passes = np.cumsum(np.r_[0, (np.diff(satellite) != 0) | (np.diff(time) * 86400 >= 1.5)])
+    passes = np.cumsum(
+        np.r_[0, (np.diff(satellite) != 0) | (np.diff(time) * 86400 >= 1.5)]
+    )
     out = []
     for n in names[[len(names) // 5, len(names) // 2, 4 * len(names) // 5]]:
         i = train[neighbours(X[train], X[n : n + 1], max(KS))[1][0]]
-        east = np.deg2rad(places[i, 0] - places[n, 0]) * EARTH * np.cos(np.deg2rad(places[n, 1]))
+        east = (
+            np.deg2rad(places[i, 0] - places[n, 0])
+            * EARTH
+            * np.cos(np.deg2rad(places[n, 1]))
+        )
         north = np.deg2rad(places[i, 1] - places[n, 1]) * EARTH
-        out.append([[round(float(e), 1), round(float(m), 1), int(s), int(p)] for e, m, s, p in zip(east, north, satellite[i], passes[i], strict=True)])
+        out.append(
+            [
+                [round(float(e), 1), round(float(m), 1), int(s), int(p)]
+                for e, m, s, p in zip(east, north, satellite[i], passes[i], strict=True)
+            ]
+        )
     return out
 
 
@@ -50,10 +61,18 @@ if __name__ == "__main__":
     places, X, y, satellite, time = readings()
     some = slice(None, None, SHOWN)
     data = dict(
-        track=dict(lon=pack(100 * places[some, 0]), lat=pack(100 * places[some, 1]), level=pack(np.clip(y[some], -300, 300)), satellite=pack(satellite[some])),
+        track=dict(
+            lon=pack(100 * places[some, 0]),
+            lat=pack(100 * places[some, 1]),
+            level=pack(np.clip(y[some], -300, 300)),
+            satellite=pack(satellite[some]),
+        ),
         counts=said["counts"],
         apart=said["apart"],
-        rounding={f: {w: [float(f"{worst:.2e}") for _, worst in v] for w, v in ways.items()} for f, ways in said["rounding"].items()},
+        rounding={
+            f: {w: [float(f"{worst:.2e}") for _, worst in v] for w, v in ways.items()}
+            for f, ways in said["rounding"].items()
+        },
         ks=KS,
         errors=[round(said["errors"][str(k)], 3) for k in KS],
         guessed=said["guessed"],

@@ -24,8 +24,14 @@ def process(A, z, B, kernel, c, size=None):
     alpha = cho_solve(L, z)
     size = z @ alpha / n if size is None else size
     k = kernel(B, A)
-    unknown = size * (np.array([kernel(b[None], b[None])[0, 0] for b in B]) - (k * cho_solve(L, k.T).T).sum(1))
-    evidence = -0.5 * (z @ alpha / size + n * np.log(2 * np.pi * size)) - np.log(np.diag(L[0])).sum()
+    unknown = size * (
+        np.array([kernel(b[None], b[None])[0, 0] for b in B])
+        - (k * cho_solve(L, k.T).T).sum(1)
+    )
+    evidence = (
+        -0.5 * (z @ alpha / size + n * np.log(2 * np.pi * size))
+        - np.log(np.diag(L[0])).sum()
+    )
     return k @ alpha, np.maximum(unknown, 0), size, evidence
 
 
@@ -53,5 +59,13 @@ def evidences(K, z, ridges):
     out = []
     for c in ridges:
         size = np.mean(q**2 / (values + c))
-        out.append((-0.5 * n * np.log(2 * np.pi * size) - 0.5 * n - 0.5 * np.log(values + c).sum(), size, 0.5 * np.log1p(values / c).sum()))
+        out.append(
+            (
+                -0.5 * n * np.log(2 * np.pi * size)
+                - 0.5 * n
+                - 0.5 * np.log(values + c).sum(),
+                size,
+                0.5 * np.log1p(values / c).sum(),
+            )
+        )
     return np.array(out)

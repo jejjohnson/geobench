@@ -32,9 +32,19 @@ if __name__ == "__main__":
     columns, rows = np.rint((places - [west, south]) / 0.25).astype(int).T
     links = graph.tocoo()
     data = dict(
-        grid=dict(nx=int(columns.max()) + 1, ny=int(rows.max()) + 1, west=west, south=south, cells=pack(rows * (columns.max() + 1) + columns), warm=pack(100 * sea[YEAR])),
+        grid=dict(
+            nx=int(columns.max()) + 1,
+            ny=int(rows.max()) + 1,
+            west=west,
+            south=south,
+            cells=pack(rows * (columns.max() + 1) + columns),
+            warm=pack(100 * sea[YEAR]),
+        ),
         links=[pack(links.row), pack(links.col)],
         first=said["first"],
-        guesses={k: dict(error=round(v["error"], 3), guess=pack(100 * np.array(v["guess"]))) for k, v in said["guesses"].items()},
+        guesses={
+            k: dict(error=round(v["error"], 3), guess=pack(100 * np.array(v["guess"])))
+            for k, v in said["guesses"].items()
+        },
     )
     write(HERE, "panama", FIGURES, data, [HERE / "sheet.js"])

@@ -26,7 +26,10 @@ def great_circle(a, b):
     """Kilometres along the surface between every (longitude, latitude) of `a` and of `b`: the haversine formula."""
     a, b = np.deg2rad(a), np.deg2rad(b)
     lon, lat = a[:, None, 0] - b[None, :, 0], a[:, None, 1] - b[None, :, 1]
-    h = np.sin(lat / 2) ** 2 + np.cos(a[:, None, 1]) * np.cos(b[None, :, 1]) * np.sin(lon / 2) ** 2
+    h = (
+        np.sin(lat / 2) ** 2
+        + np.cos(a[:, None, 1]) * np.cos(b[None, :, 1]) * np.sin(lon / 2) ** 2
+    )
     return 2 * EARTH * np.arcsin(np.sqrt(np.clip(h, 0, 1)))
 
 
@@ -47,9 +50,15 @@ def network(wet, latitude, longitude, round_the_globe=False):
         fine = j + up < rows
         fine &= round_the_globe | ((i + right >= 0) & (i + right < columns))
         a, b = j[fine], i[fine]
-        for t in along:  # a line through the corner of two cells must find both of them wet
+        for (
+            t
+        ) in along:  # a line through the corner of two cells must find both of them wet
             for nudge in (-1e-6, 1e-6):
-                p, q = np.rint(a + t * up + nudge).astype(int), np.rint(b + t * right - nudge * np.sign(right)).astype(int) % columns
+                p, q = (
+                    np.rint(a + t * up + nudge).astype(int),
+                    np.rint(b + t * right - nudge * np.sign(right)).astype(int)
+                    % columns,
+                )
                 keep = wet[p, q]
                 a, b = a[keep], b[keep]
         keep = wet[a + up, (b + right) % columns]
@@ -59,7 +68,12 @@ def network(wet, latitude, longitude, round_the_globe=False):
     froms, tos = np.concatenate(froms), np.concatenate(tos)
     places = np.c_[longitude[i], latitude[j]]
     one = np.deg2rad(places[froms] - places[tos])
-    h = np.sin(one[:, 1] / 2) ** 2 + np.cos(np.deg2rad(places[froms][:, 1])) * np.cos(np.deg2rad(places[tos][:, 1])) * np.sin(one[:, 0] / 2) ** 2
+    h = (
+        np.sin(one[:, 1] / 2) ** 2
+        + np.cos(np.deg2rad(places[froms][:, 1]))
+        * np.cos(np.deg2rad(places[tos][:, 1]))
+        * np.sin(one[:, 0] / 2) ** 2
+    )
     km = 2 * EARTH * np.arcsin(np.sqrt(h))
     return coo_matrix((km, (froms, tos)), shape=(len(places),) * 2).tocsr()
 
@@ -88,7 +102,11 @@ def distances(readings):
     """Three distances from every place to the readings, in km."""
     places, _, ocean, _ = maps()
     round_ = great_circle(places, places[readings])
-    return dict(round=round_, apart=np.where(ocean[:, None] == ocean[readings][None], round_, FAR), sea=by_sea(readings))
+    return dict(
+        round=round_,
+        apart=np.where(ocean[:, None] == ocean[readings][None], round_, FAR),
+        sea=by_sea(readings),
+    )
 
 
 def fit(d, readings, sea):

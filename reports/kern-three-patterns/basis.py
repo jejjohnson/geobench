@@ -75,10 +75,14 @@ class Patterns:
     def kernel(self, R):
         """The matrix of the kernel at the ten depths, and the noise."""
         noise2 = self.variance[R:].mean()
-        return self.shape[:R].T * (self.variance[:R] - noise2) @ self.shape[:R], np.sqrt(noise2)
+        return self.shape[:R].T * (self.variance[:R] - noise2) @ self.shape[
+            :R
+        ], np.sqrt(noise2)
 
 
 def fill(K, noise, mean, seen, value):
     """Whole profiles from the depths `seen` of each."""
-    G = np.linalg.solve(K[np.ix_(seen, seen)] + noise**2 * np.eye(len(seen)), (value - mean)[:, seen].T)
+    G = np.linalg.solve(
+        K[np.ix_(seen, seen)] + noise**2 * np.eye(len(seen)), (value - mean)[:, seen].T
+    )
     return mean + (K[:, seen] @ G).T

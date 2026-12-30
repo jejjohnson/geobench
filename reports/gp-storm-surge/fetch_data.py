@@ -17,8 +17,12 @@ HERE = Path(__file__).parent
 SERVER = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc"
 
 if __name__ == "__main__":
-    ask = "altitude" + "".join(f"[({low}):1:({high})]" for low, high in (CONFIG["lat"], CONFIG["lon"]))
+    ask = "altitude" + "".join(
+        f"[({low}):1:({high})]" for low, high in (CONFIG["lat"], CONFIG["lon"])
+    )
     (HERE / "data").mkdir(exist_ok=True)
-    raw = urllib.request.urlopen(f"{SERVER}?{urllib.parse.quote(ask, safe='():')}", timeout=120).read()
+    raw = urllib.request.urlopen(
+        f"{SERVER}?{urllib.parse.quote(ask, safe='():')}", timeout=120
+    ).read()
     (HERE / "data/etopo.nc").write_bytes(raw)
     print(len(raw), "bytes")

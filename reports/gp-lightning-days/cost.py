@@ -1,6 +1,6 @@
 """Seconds for one round (regression, middles and error bars) in the three forms, on one core and on compiled code.
 
-    pixi run dvc repro reports/gp-lightning-days/dvc.yaml:cost
+pixi run dvc repro reports/gp-lightning-days/dvc.yaml:cost
 """
 
 import json
@@ -23,7 +23,9 @@ CONFIG = read_settings(__file__)
 
 
 y, _ = at_the_pads(record())
-SITE = CONFIG["site"]  # the precision of every site; the cost of a round doesn't depend on it
+SITE = CONFIG[
+    "site"
+]  # the precision of every site; the cost of a round doesn't depend on it
 
 
 def seconds(go, *a):
@@ -36,14 +38,22 @@ def dense(n):
 
     def one_round(info):
         cov = matern_kernel(times[:, None], times[:, None], 1.0, 2.0, 1.5)
-        seat = gi.site_posterior(jnp.zeros(n), lx.MatrixLinearOperator(cov, lx.positive_semidefinite_tag), info, jnp.full(n, SITE))
+        seat = gi.site_posterior(
+            jnp.zeros(n),
+            lx.MatrixLinearOperator(cov, lx.positive_semidefinite_tag),
+            info,
+            jnp.full(n, SITE),
+        )
         return seat.mean, seat.variance()
 
     return seconds(one_round, info)
 
 
 def chain(n):
-    prior, z = ps.MarkovGPPrior(ps.MaternSDE(1.0, 2.0, order=1), jnp.arange(n, dtype=float)), jnp.asarray((y[:n] - 0.5) / SITE)
+    prior, z = (
+        ps.MarkovGPPrior(ps.MaternSDE(1.0, 2.0, order=1), jnp.arange(n, dtype=float)),
+        jnp.asarray((y[:n] - 0.5) / SITE),
+    )
 
     def one_round(z):
         r = prior.condition(z, jnp.asarray(1 / SITE))
@@ -53,14 +63,32 @@ def chain(n):
 
 
 def sparse_chain(n):
-    prior = lgm.LGMPrior((lgm.MarkovGP(ps.MaternSDE(1.0, 1.0, order=1), jnp.arange(n, dtype=float), name="t"),))
-    return sparse(prior, {"t.range_sigma": jnp.array([4.0, 1.0])}, dict(t=np.arange(n)), n)
+    prior = lgm.LGMPrior(
+        (
+            lgm.MarkovGP(
+                ps.MaternSDE(1.0, 1.0, order=1), jnp.arange(n, dtype=float), name="t"
+            ),
+        )
+    )
+    return sparse(
+        prior, {"t.range_sigma": jnp.array([4.0, 1.0])}, dict(t=np.arange(n)), n
+    )
 
 
 def sparse_map(side):
     prior = lgm.LGMPrior((lgm.SPDE(grid=(side, side), spacing=SPACING, name="t"),))
-    where = np.stack(np.meshgrid(np.arange(side), np.arange(side), indexing="ij"), -1).reshape(-1, 2) * SPACING
-    return sparse(prior, {"t.range_sigma": jnp.array([400.0, 1.0])}, dict(t=where.astype(float)), side * side)
+    where = (
+        np.stack(
+            np.meshgrid(np.arange(side), np.arange(side), indexing="ij"), -1
+        ).reshape(-1, 2)
+        * SPACING
+    )
+    return sparse(
+        prior,
+        {"t.range_sigma": jnp.array([400.0, 1.0])},
+        dict(t=where.astype(float)),
+        side * side,
+    )
 
 
 def sparse(prior, theta, table, n):
@@ -75,7 +103,12 @@ def sparse(prior, theta, table, n):
 
 if __name__ == "__main__":
     rows = []
-    for name, go, sizes in (("dense", dense, (250, 500, 1000, 2000, 4000)), ("chain", chain, (250, 1000, 4000, 14245)), ("sparse chain", sparse_chain, (250, 1000, 4000, 14245)), ("sparse map", sparse_map, (16, 24, 32, 46, 64, 90))):
+    for name, go, sizes in (
+        ("dense", dense, (250, 500, 1000, 2000, 4000)),
+        ("chain", chain, (250, 1000, 4000, 14245)),
+        ("sparse chain", sparse_chain, (250, 1000, 4000, 14245)),
+        ("sparse map", sparse_map, (16, 24, 32, 46, 64, 90)),
+    ):
         for n in sizes:
             rows.append(dict(form=name, n=n * n if "map" in name else n, seconds=go(n)))
             print(rows[-1], flush=True)

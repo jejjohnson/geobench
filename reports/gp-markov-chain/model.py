@@ -22,10 +22,14 @@ CONFIG = read_settings(__file__)
 
 HERE = Path(__file__).resolve().parent
 GOOD = CONFIG["good"]  # the satellite's quality level, from 0 to 5
-NOISE_FLOOR_C = CONFIG["noise_floor_c"]  # the accuracy PMEL gives for the buoy's better thermometers: https://pmel.noaa.gov/gtmba/node/18
+NOISE_FLOOR_C = CONFIG[
+    "noise_floor_c"
+]  # the accuracy PMEL gives for the buoy's better thermometers: https://pmel.noaa.gov/gtmba/node/18
 FIRST_GUESS = np.log(CONFIG["first_guess"])
 NAMES = ["size_c", "memory_days", "noise_buoy_c", "noise_satellite_c"]
-PAGE = slice("2012-01-01", "2013-12-31")  # the two years of the page, with the long silence
+PAGE = slice(
+    "2012-01-01", "2013-12-31"
+)  # the two years of the page, with the long silence
 HALVES = {name: slice(*ends) for name, ends in CONFIG["halves"].items()}
 
 
@@ -56,9 +60,7 @@ def usual(buoy):
 
 def anomalies(table, season, offset):
     """(2, days): what is left of the buoy and of the satellite, whose offset is taken off."""
-    return np.stack(
-        [table["buoy"] - season, table["satellite"] - season - offset]
-    )
+    return np.stack([table["buoy"] - season, table["satellite"] - season - offset])
 
 
 def sweep(diagonal, beside, info):
@@ -87,7 +89,9 @@ def posterior(y, theta):
     for one, here, sd in zip(y, seen, noise):
         diagonal[here] += 1 / sd**2
         info[here] += one[here] / sd**2
-        misfit += np.sum(one[here] ** 2) / sd**2 + here.sum() * np.log(2 * np.pi * sd**2)
+        misfit += np.sum(one[here] ** 2) / sd**2 + here.sum() * np.log(
+            2 * np.pi * sd**2
+        )
     mean, variance, both, after = sweep(diagonal, np.full(days - 1, -rho / kick), info)
     before = -np.log(size**2) - (days - 1) * np.log(kick)
     score = 0.5 * (before - after + info @ mean - misfit)
@@ -115,7 +119,12 @@ def fit(y, start=FIRST_GUESS):
         _, _, score, slope = posterior(y, theta)
         return -score, -slope
 
-    limits = [(None, None), (None, np.log(1000)), (np.log(NOISE_FLOOR_C), None), (np.log(NOISE_FLOOR_C), None)]
+    limits = [
+        (None, None),
+        (None, np.log(1000)),
+        (np.log(NOISE_FLOOR_C), None),
+        (np.log(NOISE_FLOOR_C), None),
+    ]
     found = minimize(cost, start, jac=True, method="L-BFGS-B", bounds=limits)
     assert found.success, found.message
     return found.x, -found.fun

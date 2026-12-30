@@ -5,7 +5,19 @@ over the cap, the variance is aᵀ B⁻¹ a plus what the waves cannot see, wᵀ
 """
 
 import numpy as np
-from model import DAYS, HERE, NORTH, cap_summary, day_of, grid, kernel, readings, save, settings, summary
+from model import (
+    DAYS,
+    HERE,
+    NORTH,
+    cap_summary,
+    day_of,
+    grid,
+    kernel,
+    readings,
+    save,
+    settings,
+    summary,
+)
 from scipy.linalg import solve_triangular
 
 from geobench.tutorials.settings import read_settings
@@ -20,12 +32,17 @@ CAP = CONFIG["cap"]
 def cap_mean(solved, times):
     z, w = np.polynomial.legendre.leggauss(8)
     low = np.sin(np.radians(CAP))
-    lat, lon = np.degrees(np.arcsin(low + (z + 1) / 2 * (1 - low))), np.arange(0, 360, 15.0)
+    lat, lon = (
+        np.degrees(np.arcsin(low + (z + 1) / 2 * (1 - low))),
+        np.arange(0, 360, 15.0),
+    )
     spots, weights = grid(lat, lon), np.repeat(w / 2 / len(lon), len(lon))
     zero, out = np.zeros(len(spots)), []
     whole = weights @ kernel(solved.theta, spots, zero, spots, zero) @ weights
     for t in times:
-        a = weights @ solved.summary.whiten(solved.theta, solved.summary.bare(spots, zero + t))
+        a = weights @ solved.summary.whiten(
+            solved.theta, solved.summary.bare(spots, zero + t)
+        )
         half = solve_triangular(solved.factor[0], a, lower=True)
         out.append((a @ solved.mean, np.sqrt(half @ half + whole - a @ a)))
     return np.array(out).T
@@ -37,12 +54,23 @@ if __name__ == "__main__":
     saved, told = dict(noon=noon, times=times), {}
     for way, size, chosen, lat, lon in (
         ("north", "north", "north", np.arange(90, 39, -2.5), np.arange(0, 360, 5.0)),
-        ("globe", "large", "thin", np.arange(-87.5, 88, 5.0), np.arange(-177.5, 180, 5.0)),
+        (
+            "globe",
+            "large",
+            "thin",
+            np.arange(-87.5, 88, 5.0),
+            np.arange(-177.5, 180, 5.0),
+        ),
     ):
         theta = settings(chosen)
         mine = places[:, 2] > NORTH if way == "north" else np.ones(len(kelvin), bool)
-        waves, middle = cap_summary(theta) if way == "north" else summary(size), kelvin[mine].mean()
-        solved = waves.solve(theta, waves.pass_over(places[mine], days[mine], kelvin[mine] - middle))
+        waves, middle = (
+            cap_summary(theta) if way == "north" else summary(size),
+            kelvin[mine].mean(),
+        )
+        solved = waves.solve(
+            theta, waves.pass_over(places[mine], days[mine], kelvin[mine] - middle)
+        )
         spots = grid(lat, lon)
         maps = [solved.map(spots, np.full(len(spots), t)) for t in noon]
         saved |= {
@@ -68,7 +96,10 @@ if __name__ == "__main__":
     # the plain mean of the readings in the cap, day by day
     inside = places[:, 2] > np.sin(np.radians(CAP))
     day = day_of(days[inside])
-    saved["counted"] = np.bincount(day, minlength=DAYS), np.bincount(day, kelvin[inside], DAYS) / np.bincount(day, minlength=DAYS)
+    saved["counted"] = (
+        np.bincount(day, minlength=DAYS),
+        np.bincount(day, kelvin[inside], DAYS) / np.bincount(day, minlength=DAYS),
+    )
     np.savez_compressed(HERE / "fits/pole.npz", **saved)
     save("pole", told)
     print(np.round(saved["counted"][1], 1))

@@ -29,13 +29,19 @@ CONFIG = read_settings(__file__)
 
 
 FEWEST = CONFIG["fewest"]
-STRIP, CLOUD, SQUARE = CONFIG["strip"], CONFIG["cloud"], CONFIG["square"]  # km along and km out, km
+STRIP, CLOUD, SQUARE = (
+    CONFIG["strip"],
+    CONFIG["cloud"],
+    CONFIG["square"],
+)  # km along and km out, km
 
 
 def holes(sea, side, away, down):
     """Every hole, as its kind, its number, the nodes that are hidden and those that are scored."""
     for kind, (length, out) in (("strip", STRIP), ("cloud", CLOUD)):
-        for k in range(int(down.max() // length)):  # whole lengths only: the mouth of the Gulf is no coast
+        for k in range(
+            int(down.max() // length)
+        ):  # whole lengths only: the mouth of the Gulf is no coast
             for gulf in (0, 1):
                 hidden = (side == gulf) & (away < out) & (down // length == k)
                 yield kind, 2 * k + gulf, hidden, hidden & (away < model.NEAR)
@@ -58,8 +64,14 @@ def one_night(job):
         for name, one in settings.items():
             theta = one["reach"], one["size"], one["noise"]
             way = name.split("_")[0]
-            keep = None if way != "patterns" else (eigen[0][: one["count"]], eigen[1][:, : one["count"]])
-            said = model.predict(way, sea, side, keep, seen[rest], readings[rest], theta, seen[test])
+            keep = (
+                None
+                if way != "patterns"
+                else (eigen[0][: one["count"]], eigen[1][:, : one["count"]])
+            )
+            said = model.predict(
+                way, sea, side, keep, seen[rest], readings[rest], theta, seen[test]
+            )
             miss, bar = readings[test] - said.mean, np.hypot(said.sd, one["noise"])
             rows.append(dict(
                 night=date, kind=kind, hole=number, side=int(np.median(side[seen[test]])), model=name, readings=int(test.sum()),
@@ -75,14 +87,28 @@ def summary(table):
     groups = {"open": table[table.kind == "open"]}
     for kind in ("strip", "cloud"):
         near = table[table.kind == kind]
-        groups |= {kind: near, f"{kind}_pacific": near[near.side == 0], f"{kind}_gulf": near[near.side == 1]}
+        groups |= {
+            kind: near,
+            f"{kind}_pacific": near[near.side == 0],
+            f"{kind}_gulf": near[near.side == 1],
+        }
     for name, group in groups.items():
-        whole = group.groupby("model")[["readings", "squares", "bias", "inside", "nats"]].sum()
-        nights = group.pivot_table(index="night", columns="model", values="squares", aggfunc="sum")
+        whole = group.groupby("model")[
+            ["readings", "squares", "bias", "inside", "nats"]
+        ].sum()
+        nights = group.pivot_table(
+            index="night", columns="model", values="squares", aggfunc="sum"
+        )
         each = group[group.model == "water"].groupby("night")["readings"].sum()
-        out[name] = {"holes": int((group.model == "water").sum()), "readings": int(each.sum()), "nights": len(each)}
+        out[name] = {
+            "holes": int((group.model == "water").sum()),
+            "readings": int(each.sum()),
+            "nights": len(each),
+        }
         for one, row in whole.iterrows():
-            gain = nights[one] / each - nights["water"] / each  # °C², above zero if the neighbours are better
+            gain = (
+                nights[one] / each - nights["water"] / each
+            )  # °C², above zero if the neighbours are better
             out[name][one] = dict(
                 rmse=np.sqrt(row.squares / row.readings), bias=row.bias / row.readings, inside=row.inside / row.readings,
                 nats=row.nats / row.readings, worse=gain.mean(), worse_error=gain.std(ddof=1) / np.sqrt(len(gain)),
@@ -93,16 +119,28 @@ def summary(table):
 
 if __name__ == "__main__":
     night, sea, side, readings = fit.load()
-    away, down = model.from_peninsula(sea, night.land, night.x, night.y), model.along(*sea.xy.T)
+    away, down = (
+        model.from_peninsula(sea, night.land, night.x, night.y),
+        model.along(*sea.xy.T),
+    )
     settings = json.loads((model.HERE / "fits/settings.json").read_text())
     eigen = np.linalg.eigh(sea.L.toarray())
     every = list(holes(sea, side, away, down))
-    jobs = [(night.dates[k], sea, side, eigen, settings, *readings[k], every) for k in np.flatnonzero(night.use == "test")]
+    jobs = [
+        (night.dates[k], sea, side, eigen, settings, *readings[k], every)
+        for k in np.flatnonzero(night.use == "test")
+    ]
     with ProcessPoolExecutor(4) as pool:
-        table = pd.DataFrame([row for rows in pool.map(one_night, jobs) for row in rows])
+        table = pd.DataFrame(
+            [row for rows in pool.map(one_night, jobs) for row in rows]
+        )
     table.round(4).to_csv(model.HERE / "fits/hidden.csv", index=False)
     out = summary(table)
     (model.HERE / "fits/hidden.json").write_text(json.dumps(out, indent=1))
     for name, group in out.items():
         print(name, {k: v for k, v in group.items() if not isinstance(v, dict)})
-        print(pd.DataFrame({k: v for k, v in group.items() if isinstance(v, dict)}).T.round(3))
+        print(
+            pd.DataFrame(
+                {k: v for k, v in group.items() if isinstance(v, dict)}
+            ).T.round(3)
+        )

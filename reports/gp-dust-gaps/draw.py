@@ -34,22 +34,40 @@ FIGURES = {
 
 def packed(values, low, high, land):
     """A byte a cell: 0 to 254 from `low` to `high`, 255 land."""
-    byte = np.clip(np.rint((values - low) / (high - low) * 254), 0, 254).astype(np.uint8)
+    byte = np.clip(np.rint((values - low) / (high - low) * 254), 0, 254).astype(
+        np.uint8
+    )
     byte[land] = 255
     return base64.b64encode(byte.tobytes()).decode()
 
 
 def figure_data():
     with np.load(HERE / "data/dust.npz") as file:
-        depth, lon, lat, land = file["depth"][list(file["days"]).index(22)].astype(float), file["lon"], file["lat"], file["land"]
+        depth, lon, lat, land = (
+            file["depth"][list(file["days"]).index(22)].astype(float),
+            file["lon"],
+            file["lat"],
+            file["land"],
+        )
     # a byte a cell: 0 not seen, 1 to 254 from -2.4 to 1.8 in log(0.3 + depth), 255 land
     seen, z = np.isfinite(depth), np.log(0.3 + np.nan_to_num(depth))
-    day = np.where(seen, np.clip(np.rint((z + 2.4) / 4.2 * 253) + 1, 1, 254), 0).astype(np.uint8)
+    day = np.where(seen, np.clip(np.rint((z + 2.4) / 4.2 * 253) + 1, 1, 254), 0).astype(
+        np.uint8
+    )
     day[land & ~seen] = 255
-    patch, hidden, times = (json.loads((HERE / "fits" / f"{name}.json").read_text()) for name in ("patch", "hidden", "times"))
+    patch, hidden, times = (
+        json.loads((HERE / "fits" / f"{name}.json").read_text())
+        for name in ("patch", "hidden", "times")
+    )
     with np.load(HERE / "fits/patch.npz") as file:
-        maps = {name: packed(file[name], -2.1, 2.1, file["land"]) for name in ("exact", "near", "low", "both")}
-        maps |= {name + "sd": packed(file[name + "_bar"], 0, 0.7, file["land"]) for name in ("exact", "near", "low", "both")}
+        maps = {
+            name: packed(file[name], -2.1, 2.1, file["land"])
+            for name in ("exact", "near", "low", "both")
+        }
+        maps |= {
+            name + "sd": packed(file[name + "_bar"], 0, 0.7, file["land"])
+            for name in ("exact", "near", "low", "both")
+        }
     columns = ("inducing", "neighbours", "kl", "close", "gaps")
     return dict(
         day=base64.b64encode(day.tobytes()).decode(), west=round(float(lon[0]), 3), south=round(float(lat[0]), 3), mean=round(patch["mean"], 4), **maps,
@@ -61,5 +79,12 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(figure_module(INTRO / "start.js", "gp_fullscale.md", [HERE / "dust.js"], BORROWED), figure_data())
-    print(write_figures(HERE / "html", "fullscale", module, FIGURES, INTRO / "start.css"))
+    module = with_data(
+        figure_module(
+            INTRO / "start.js", "gp_fullscale.md", [HERE / "dust.js"], BORROWED
+        ),
+        figure_data(),
+    )
+    print(
+        write_figures(HERE / "html", "fullscale", module, FIGURES, INTRO / "start.css")
+    )
