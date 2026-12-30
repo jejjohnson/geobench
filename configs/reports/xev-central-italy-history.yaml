@@ -1,0 +1,35 @@
+# The settings of reports/xev-central-italy-history, a section for each script (geobench.tutorials.settings reads them). The quakes, the seen days and the power law's sums are in xev-central-italy.yaml.
+
+readers:
+  short: 1.0e-4  # days, nine seconds: times are read on a log axis from here on
+  scale: 7.0  # of that axis: 0 days is -1, and four months are about 1
+  decay: 0.01  # days: the rate of the network is its number over (τ + this)
+  power:  # normal priors: the logarithms of the background, the children, c and θ, and the slope in the magnitude
+    # typical numbers too: already without a fit this power law is a good one
+    middle: [-1.0, -0.2, -4.6, -1.6, 0.5]
+    width: [1.5, 1.0, 1.5, 1.0, 1.0]
+  net: {state: 16, width: 16, spread: 1.0}  # and the width of the normal prior of its weights
+  nodes: 16  # of the integral over a gap
+  adam: {rate: 0.01, clip: 100.0}
+  # typical numbers, chosen after chapter 16 and not fitted here
+  made: {base: 0.5, n: 0.45, c: 0.005, theta: 0.3, slope: 1.0, size: 0.434}
+
+fit_history:
+  updates: 800
+  seeds: 5  # networks that start from other weights, on Italy
+  stop: 50.0  # days: early stopping looks at the seen quakes after this
+  made_days: [80, 400, 2000, 8000]  # the lengths of the made catalogues to learn from
+  test_days: 800  # and of the one to score
+  share: 0.8  # of the days of a made catalogue that a network is fitted to, before early stopping looks at the rest
+  made_seeds: 3  # networks for each made catalogue
+  more: {updates: 200, rate: 0.001}  # on the quakes of Italy, for a network that has read the longest made catalogue
+  fine_nodes: 128  # of the integral over a gap, to see that 16 are enough for a fitted reader
+  quiet: 3  # days without a quake before the single one
+  since: [-4.5, 1.5, 61]  # powers of ten of the days after a quake: from, to, how many
+  magnitudes: [3, 4, 5, 6]
+  days: [70, 82, 0.02]  # of the rate that is drawn: from, to, step
+  cores: 4
+  seed: 0
+
+draw_history:
+  thin: 2  # of the days of the rate, one in so many is drawn
