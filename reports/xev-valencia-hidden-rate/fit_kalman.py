@@ -116,7 +116,8 @@ def curves(draws, data):
         fast.append(two[:, 0])
         slow.append(two[:, 1])
         rate.append(np.exp(still + two.sum(1)))
-        calm.append(np.exp(numbers_of("both", q)[0] + data[1] @ q[1:7] + data[2]))
+        level, beta, *_ = numbers_of("both", q)
+        calm.append(np.exp(level + data[1] @ beta + data[2]))
     out = {}
     for name, values in dict(fast=fast, slow=slow, rate=rate).items():
         out[name] = np.quantile(values, (0.5, 0.05, 0.95), axis=0).tolist()
@@ -189,10 +190,13 @@ if __name__ == "__main__":
     # the numbers from the whole record
     draws = done["both", False]["draws"]
     words = ("spread fast", "spread slow", "memory fast", "memory slow")
-    numbers = {k: triple(np.exp(draws[:, 7 + i])) for i, k in enumerate(words)}
+    # the spreads and memories come last, after the level and the waves
+    curved = np.exp(draws[:, -len(words) :]).T
+    numbers = {k: triple(v) for k, v in zip(words, curved, strict=True)}
     one = done["fast", False]["draws"]
     alone = {
-        k: triple(np.exp(one[:, 7 + i])) for i, k in enumerate(("spread", "memory"))
+        k: triple(v)
+        for k, v in zip(("spread", "memory"), np.exp(one[:, -2:]).T, strict=True)
     }
     print(numbers, alone, flush=True)
 
@@ -262,8 +266,8 @@ if __name__ == "__main__":
     )
     print(inside, flush=True)
     rng = np.random.default_rng(CONFIG["seed"])
-    whole = np.median(done["fast", False]["draws"], 0)
-    expected = np.exp(np.asarray(waves @ whole[1:7] + part))
+    _, beta, *_ = numbers_of("fast", np.median(done["fast", False]["draws"], 0))
+    expected = np.exp(np.asarray(waves @ beta + part))
     expected = expected * count.sum() / expected.sum()
     looks = dict(record=spread(count, expected))
     for name in ("season", "fast", "both"):

@@ -548,8 +548,8 @@ stages:
       size: 483952
     - path: fit_kalman.py
       hash: md5
-      md5: b87905d80573a3a8de2ba6c682aa9aca
-      size: 11646
+      md5: 2d76c17d6c5e7ed0af36323cfe92f4c1
+      size: 11823
     - path: fits/cox.json
       hash: md5
       md5: 991c833ae6b7b74240d00ad59f845ed2
