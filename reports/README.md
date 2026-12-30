@@ -125,6 +125,7 @@ pixi run data-pull --recursive reports                 # every report
 | `xev-ebro-minima/` | Tutorial 2.3 of the extremes series: minima. The coldest night of 75 winters in Zaragoza and the lowest flow of the Ebro in 28 years, the GEV of the flipped numbers, where to cut the year, and a law that knows a river can't run below zero |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 | `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
+| `new-methods-small-records/` | Four new methods of the knowledge base and of systemax on small public records, each against a simple rival: the carbon and the plankton off Bermuda, four stock markets and the planet's warming. Its plots are in the browser of the docs |
 
 ```python
 from geobench.tutorials.settings import read_settings
