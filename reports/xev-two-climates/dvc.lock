@@ -734,3 +734,403 @@ stages:
       md5: ae99b4106d903378c5f0d479461c1a31.dir
       size: 341714
       nfiles: 6
+  fit_records:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      fit_records.py
+    deps:
+    - path: ../../src/geobench/tutorials/years.py
+      hash: md5
+      md5: 03ef3a491d7e961d3c3294a683e38f98
+      size: 2894
+    - path: ../xev-iberia-drivers/data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: climates.py
+      hash: md5
+      md5: d868851399d96b7fdf4e0848641f077c
+      size: 1131
+    - path: fit_records.py
+      hash: md5
+      md5: 012c31200bb84114995e7f25c348dedb
+      size: 12822
+    - path: pyproject.toml
+      hash: md5
+      md5: 5471d2f3e1a39ec95f69c37f52896806
+      size: 559
+    - path: uv.lock
+      hash: md5
+      md5: dbd3ea28aa0cc67d26bc927bcecca944
+      size: 53133
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_warming:
+          place: madrid
+          others:
+          - seville
+          - granada
+          - bilbao
+          - lisbon
+          - zaragoza
+          - valencia
+          - barcelona
+          prior:
+            centre: 37.0
+            reach: 8.0
+            effect: 5.0
+            stretch: 0.5
+            spread: 5.0
+            shape: 0.2
+          calendar:
+          - 1987.5
+          - 50
+          period: 100
+          often: 10
+          folds: 8
+          split: 2001
+          bend: 1987
+          warmer:
+          - 0.0
+          - 2.5
+          - 51
+          kept: 500
+          map_draws: 1000
+          least: 200
+          made:
+            records: 400
+            draws: 1000
+            effects:
+            - 0.0
+            - 1.0
+            - 3.5
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+      ../../configs/reports/xev-two-climates.yaml:
+        climates:
+          never: 1e-06
+        fit_records:
+          years:
+          - 1951
+          - 2025
+          place: seville
+          leap: 59
+          split: 2001
+          window: 15
+          shuffled: 2000
+          made: 20000
+          level: 0.05
+          ahead: 10
+          pieces:
+          - - 1961
+            - 1980
+          - - 1981
+            - 2000
+          - - 2001
+            - 2010
+          - - 2011
+            - 2020
+          - - 2021
+            - 2025
+          long: 400
+          last: 100
+          around: 5
+          steady: 1975
+          late:
+          - 2016
+          - 2021
+          least: 200
+          seed: 0
+    outs:
+    - path: fits/records.json
+      hash: md5
+      md5: b92f4b2f5a6f3e5666688dc614bffd92
+      size: 111367
+  draw_records:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      draw_records.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/years.py
+      hash: md5
+      md5: 03ef3a491d7e961d3c3294a683e38f98
+      size: 2894
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-drivers/data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-drivers/figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: climates.js
+      hash: md5
+      md5: 2fa0c5c2c2cb0ed5f1598d0ebdc21748
+      size: 2415
+    - path: climates.py
+      hash: md5
+      md5: d868851399d96b7fdf4e0848641f077c
+      size: 1131
+    - path: draw_records.py
+      hash: md5
+      md5: 96204184a16667fd23be8ba66338ce90
+      size: 2248
+    - path: fit_records.py
+      hash: md5
+      md5: 012c31200bb84114995e7f25c348dedb
+      size: 12822
+    - path: fits/records.json
+      hash: md5
+      md5: b92f4b2f5a6f3e5666688dc614bffd92
+      size: 111367
+    - path: pages.py
+      hash: md5
+      md5: 0d610868e30971f72f5f2bf462512f6e
+      size: 883
+    - path: pyproject.toml
+      hash: md5
+      md5: 5471d2f3e1a39ec95f69c37f52896806
+      size: 559
+    - path: records.js
+      hash: md5
+      md5: 7197ae0c7308045d4b2ec2643e05885d
+      size: 8323
+    - path: uv.lock
+      hash: md5
+      md5: dbd3ea28aa0cc67d26bc927bcecca944
+      size: 53133
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_warming:
+          place: madrid
+          others:
+          - seville
+          - granada
+          - bilbao
+          - lisbon
+          - zaragoza
+          - valencia
+          - barcelona
+          prior:
+            centre: 37.0
+            reach: 8.0
+            effect: 5.0
+            stretch: 0.5
+            spread: 5.0
+            shape: 0.2
+          calendar:
+          - 1987.5
+          - 50
+          period: 100
+          often: 10
+          folds: 8
+          split: 2001
+          bend: 1987
+          warmer:
+          - 0.0
+          - 2.5
+          - 51
+          kept: 500
+          map_draws: 1000
+          least: 200
+          made:
+            records: 400
+            draws: 1000
+            effects:
+            - 0.0
+            - 1.0
+            - 3.5
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+      ../../configs/reports/xev-two-climates.yaml:
+        climates:
+          never: 1e-06
+        fit_records:
+          years:
+          - 1951
+          - 2025
+          place: seville
+          leap: 59
+          split: 2001
+          window: 15
+          shuffled: 2000
+          made: 20000
+          level: 0.05
+          ahead: 10
+          pieces:
+          - - 1961
+            - 1980
+          - - 1981
+            - 2000
+          - - 2001
+            - 2010
+          - - 2011
+            - 2020
+          - - 2021
+            - 2025
+          long: 400
+          last: 100
+          around: 5
+          steady: 1975
+          late:
+          - 2016
+          - 2021
+          least: 200
+          seed: 0
+    outs:
+    - path: ../../docs/apps/browser/data/seville-records
+      hash: md5
+      md5: 517421babd59976d421457a4fb8b3acc.dir
+      size: 814363
+      nfiles: 7
+    - path: html/records
+      hash: md5
+      md5: 517421babd59976d421457a4fb8b3acc.dir
+      size: 814363
+      nfiles: 7

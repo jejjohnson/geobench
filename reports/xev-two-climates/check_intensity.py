@@ -11,7 +11,7 @@ import pandas as pd
 from climates import HERE
 from fit_intensity import BEFORE, CONFIG, factor, fits_of, moved, record
 from laws import both, chance, level, shift, three
-from maps import YEARS, warming
+from maps import warming
 from numpyro.infer import MCMC, NUTS, init_to_value
 from pyrox_xtreme.distributions import GeneralizedExtremeValueDistribution
 from scipy.stats import theilslopes
