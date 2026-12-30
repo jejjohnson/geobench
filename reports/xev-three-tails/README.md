@@ -7,6 +7,7 @@ The fits and figures of chapter 4 of the extremes series in pyrox (`docs/xtreme/
 | 4.1 The GEV: location, scale, shape, three types (`xev_three_types.md`) | `fit_types.py`, `draw_types.py`, `three_types.js`, `check_types.py` | `seville-three-types` |
 | 4.2 Gumbel: the light tail (`xev_gumbel.md`) | `fit_gumbel.py`, `draw_gumbel.py`, `gumbel.js`, `check_gumbel.py` | `seville-straight-line` |
 | 4.3 Fréchet: heavy tails, missing moments (`xev_frechet.md`) | `fit_frechet.py`, `draw_frechet.py`, `frechet.js`, `check_frechet.py` | `valencia-power-tail` |
+| 4.4 Weibull: a tail with an end point (`xev_weibull.md`) | `fit_weibull.py`, `draw_weibull.py`, `weibull.js`, `check_weibull.py` | `seville-ceiling` |
 
 The data is the hottest day of each year at Seville airport from 1951 to 2022, from the days of `../xev-seville-hottest-day` (NOAA, GHCN-Daily). 4.3 has the rain of València from 1938 to 2025, from `../xev-valencia-wettest-day` (AEMET, NOAA). The priors are those of that report. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
@@ -29,6 +30,13 @@ What came out of 4.3:
 - **Averages of damage come from storms nobody has seen.** If damage goes with the cube of the rain, 39 % of its average comes from storms rarer than once in 88 years.
 - **Hill's estimator is about twice too large for rain,** since rain starts at zero and not where the power does.
 - **A prior from 15,137 stations gets closest to the 100-year level** (12 % off after 88 years, 16 % with any shape), and its 90 % range holds the truth in 83 %.
+
+What came out of 4.4:
+
+- **There's a ceiling, and the record doesn't know where:** 49.5 °C, from 47.3 to 62.1.
+- **In 1994 the most likely ceiling was 45.8 °C, and 1995 had 46.6 °C.** The posterior's range held it.
+- **The 100-year level hardly cares.** It moves by 1.6 °C when the assumed ceiling goes from 48 to 60 °C.
+- **With 30 years of data the most likely ceiling is passed within 50 years in 22 % of made-up records.**
 
 | File | What it is |
 |---|---|
