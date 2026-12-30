@@ -1,0 +1,31 @@
+# The settings of reports/xev-valencia-clumps, a section for each script (geobench.tutorials.settings reads them).
+
+clumps:
+  years: [1938, 2025]  # the first and the last full year
+  share: 0.99  # of the days that stay below the line
+  quiet: [1, 2, 3, 10]  # days: r of the runs estimator
+  inside: 0.9  # the share of an interval
+
+fit:
+  quiet: {rain: 2, nights: 1}  # days: the r of tutorial 3.2
+  shares: [0.95, 0.96, 0.97, 0.98, 0.985, 0.99, 0.9925, 0.995, 0.9965, 0.998]
+  grid: [0.97, 200]  # the yearly figure: the lowest percentile, and how many steps up to the record
+  together: 11  # years in a row that share a line, and that swap their days
+  shuffles: 200
+  again: 1000  # records made of whole years, drawn again
+  seed: 0
+
+judge:
+  known: [1.0, 0.6, 0.3]  # θ of the simulated records
+  records: 400
+  years: 88
+  date_steps: 365  # days in a year
+  season: 4.0  # half of the drop from summer to winter, in logarithms
+  again: 200
+  jobs: 8  # the records are split in so many parts
+  cores: 4
+  seed: 1
+
+draw:
+  chain: {days: 730, seed: 155, start: 0.3}  # of the first figure
+  start: {rain: 0.85, nights: 0.17}  # θ where the slider of the yearly figure begins
