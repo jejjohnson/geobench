@@ -7,7 +7,7 @@ import json
 
 import pandas as pd
 from network import CONFIG as NETWORK, HERE, stations
-from sheets import draw, network
+from sheets import draw, exact, network
 
 from geobench.tutorials.figures import pack, rounded
 from geobench.tutorials.settings import read_settings
@@ -48,10 +48,10 @@ if __name__ == "__main__":
             periods=NETWORK["periods"],
             months=every_month(where, years),
             ranges={
-                k: rounded(v, 1 if k in ("location", "level") else 3)
+                k: rounded(v, 2 if k in ("location", "level") else 3)
                 for k, v in fit["ranges"].items()
             },
-            curves=fit["curves"],
+            curves=exact(fit["curves"], fit["ranges"]["level"]),
             halves={k: rounded(v, 3) for k, v in fit["halves"].items()},
             alike=fit["alike"],
             worlds=dict(

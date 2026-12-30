@@ -19,7 +19,11 @@ The stations are those of mainland Spain and the Balearic Islands with at least 
 
 **12.2 Pooling: a hierarchical GEV**
 
-@@README@@
+- **The stations differ a lot in the location, by 33 %, and hardly in the shape**: 0.11, give or take 0.06 (0.02 to 0.09). So pooling leaves the locations alone and pulls the shapes together. The upper end of the range of a typical 100-year level is 1.45 times the lower one, against 1.75 alone.
+- **On hidden years** one group leads the stations alone by 2.6 nats in 100 years when each has 10 years, and by 1.2 with 30. One shape for all does as well. If the scale over the location is shared too (the index flood), it is worse than no pooling near the Mediterranean.
+- **One group is too few.** Near the Mediterranean 13.7 % of the hidden years pass their 1-in-10 height (15 years of record). With two groups, the 29 stations within 60 km of one of 16 places on that coast and the 81 others, it is 10.9 %, and the lead on hidden years is larger at every length.
+- **On made-up networks** from the group itself, the typical error of the 100-year level falls from 26 to 17 % with 15 years at each station, and from 18 to 12 % with the real lengths. Its 90 % ranges hold the truth in 90 to 94 % of the cases. With one shape for all they hold it in 77 to 86 %.
+- **The densest point is in the wrong place.** The density of everything at once has no upper end as the spread of the shapes goes to zero. Sample, or integrate the stations out first.
 
 | File | What it is |
 |---|---|

@@ -3,7 +3,7 @@
 import numpy as np
 from figures import BROWSER, REPORTS
 from maps import BORROWED, DRIVERS, grid_of_cells
-from network import HERE, stations
+from network import CONFIG as NETWORK, HERE, stations
 
 from geobench.tutorials.figures import rounded
 from geobench.tutorials.pages import write_page
@@ -50,6 +50,15 @@ def network():
         span=len(years),
         map=grid_of_cells(Cells()),
     )
+
+
+def exact(curves, levels):
+    """Curves of return levels, saved in tenths of a mm, with the level that the page quotes in hundredths, so that figure and text round alike."""
+    at = NETWORK["periods"].index(NETWORK["period"])
+    return [
+        [*c[:at], [round(v, 2) for v in q], *c[at + 1 :]]
+        for c, q in zip(curves, levels, strict=True)
+    ]
 
 
 def draw(name, page, bench, figures, data):

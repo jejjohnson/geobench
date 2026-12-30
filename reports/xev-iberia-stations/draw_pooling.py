@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 from network import CONFIG as NETWORK, HERE, stations
-from sheets import draw, network
+from sheets import draw, exact, network
 
 from geobench.tutorials.figures import pack, rounded
 from geobench.tutorials.settings import read_settings
@@ -58,9 +58,11 @@ if __name__ == "__main__":
                 for k, rows in fit["dial"].items()
             },
             curves=dict(
-                alone=fit["alone"]["curves"],
-                pooled=fit["groups"]["pooled"]["curves"],
-                two=fit["groups"]["two"]["curves"],
+                alone=exact(fit["alone"]["curves"], fit["alone"]["level"]),
+                **{
+                    k: exact(fit["groups"][k]["curves"], fit["groups"][k]["level"])
+                    for k in ("pooled", "two")
+                },
             ),
             rare=tests["rare"],
             tests=tests["rows"],

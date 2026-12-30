@@ -1,0 +1,1209 @@
+schema: '2.0'
+stages:
+  fit_one_by_one:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python fit_one_by_one.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: fit_one_by_one.py
+      hash: md5
+      md5: f71640a98440de5e1752e893aa2b78a5
+      size: 7968
+    - path: group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        fit_one_by_one:
+          plain:
+          - 50.0
+          - 50.0
+          sure: 0.001
+          splits: 20
+          same: 0.1
+          networks: 400
+          heavy: 0.25
+          shown: 3
+          seed: 0
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+    outs:
+    - path: fits/one_by_one.json
+      hash: md5
+      md5: 3dff44c0ef9dde7c6d7abec6efc3133e
+      size: 82731
+  draw_one_by_one:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python draw_one_by_one.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: draw_one_by_one.py
+      hash: md5
+      md5: 8914bb9814517a36718a58504e1e0bc3
+      size: 2055
+    - path: fits/one_by_one.json
+      hash: md5
+      md5: 3dff44c0ef9dde7c6d7abec6efc3133e
+      size: 82731
+    - path: network.js
+      hash: md5
+      md5: 69e896eacda1273444b61bb9c592f270
+      size: 3318
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: one_by_one.js
+      hash: md5
+      md5: f53e4c2bcf9dc229fc90971c1bd01aad
+      size: 9919
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: sheets.py
+      hash: md5
+      md5: 46987627578a4f4fa378c18186368323
+      size: 2740
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        draw_one_by_one:
+          start: Valencia
+          pair:
+          - Burgos
+          - Valladolid
+          place: 2
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+        sheets:
+          dropped:
+          - ', AEROPUERTO'
+          - ' AEROPUERTO'
+          - ', AERÓDROMO'
+          - ' AERÓDROMO'
+          - ', BASE AÉREA'
+          - ' BASE AÉREA'
+          - ', INSTITUTO'
+          - ', OBSERVATORIO'
+          names:
+            BARCELONA, FABRA: Barcelona
+            BARCELONA AEROPUERTO: Barcelona airport
+            LA BISBAL (D'EMPORDA 3): La Bisbal d'Empordà
+            TONA (ESCOLA): Tona
+            MANRESA (LA CULLA): Manresa
+            CAMPDEVANOL: Campdevànol
+            ESPOLLA 'LES ALBERES': Espolla
+            HONDARRIBIA, MALKARROA: Hondarribia
+            DONOSTIA / SAN SEBASTIÁN, IGELDO: San Sebastián
+            CILLORIGO DE LIÉBANA, TAMA: Cillorigo de Liébana
+            GIJÓN. LA MERCED: Gijón
+            ROIS, CASAS DO PORTO: Rois
+            ASTURIAS AEROPUERTO: Asturias airport
+            LA SEU D'URGELL: La Seu d'Urgell
+            LUGO AEROPUERTO: Lugo airport
+            SANTILLANA DEL MAR, ALTAMIRA: Santillana del Mar
+            PUERTO DE NAVACERRADA: Navacerrada
+            LEÓN, VIRGEN DEL CAMINO: León
+            SALAMANCA AEROPUERTO: Salamanca airport
+            PANTANO EL VADO: El Vado
+            MADRID AEROPUERTO: Madrid airport
+            MADRID, CUATRO VIENTOS: Madrid
+            ALMAGRO / FAMET: Almagro
+            HUELVA, RONDA ESTE: Huelva
+            SEVILLA AEROPUERTO: Seville
+            GRANADA AEROPUERTO: Granada airport
+            ROTA, BASE NAVAL: Rota
+            ALICANTE-ELCHE AEROPUERTO: Alicante airport
+            ALACANT/ALICANTE: Alicante
+            VALÈNCIA: Valencia
+            CASTELLÓ - ALMASSORA: Castelló
+            FORONDA-TXOKIZA: Vitoria
+            VALLE DE HECHO, HECHO: Hecho
+            SANT MAURICI (LLAC): Sant Maurici
+            ESTACIÓN DE TORTOSA (ROQUETES): Tortosa
+            PALMA DE MALLORCA, AEROPUERTO: Palma
+            LA PUEBLA (SA CANOVA): Sa Pobla
+            VILAGARCIA DE AROUSA: Vilagarcía de Arousa
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-one-by-one
+      hash: md5
+      md5: b3b7b721e9e7a53cf324320210d7edf9.dir
+      size: 2016909
+      nfiles: 6
+    - path: html/one_by_one
+      hash: md5
+      md5: b3b7b721e9e7a53cf324320210d7edf9.dir
+      size: 2016909
+      nfiles: 6
+  fit_pooling:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python fit_pooling.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: fit_pooling.py
+      hash: md5
+      md5: e869f419496673aa7376f489fd6aefb4
+      size: 6750
+    - path: group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: laplace.py
+      hash: md5
+      md5: 2311f16dfd128e75432c2d9bdc8714e1
+      size: 2849
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        fit_pooling:
+          dial:
+            location:
+            - 0.02
+            - 2.0
+            - 21
+            relative:
+            - 0.01
+            - 1.0
+            - 21
+            shape:
+            - 0.003
+            - 0.5
+            - 21
+          tried: 21
+          around:
+            location: 0.4
+            relative: 0.3
+            shape: 0.15
+          redrawn: 200
+          common: 20
+          distances:
+          - 0
+          - 30
+          - 60
+          - 120
+          - 250
+          - 1000
+          seed: 0
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        laplace:
+          nothing: 0.001
+          steps_near: 4
+          first:
+          - 0.6
+          - 0.02
+          draws: 1000
+          least: 150
+          proposed:
+          - 600
+          - 1200
+          fine: 0.001
+          slope: 0.05
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+    outs:
+    - path: fits/pooling.json
+      hash: md5
+      md5: c5bdc75e852db72d7661a76730776b19
+      size: 379161
+  fit_pooling_tests:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python fit_pooling_tests.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: fit_pooling_tests.py
+      hash: md5
+      md5: beeed77cb77b07562fd289e0c047a3f4
+      size: 2891
+    - path: group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        fit_pooling_tests:
+          seen:
+          - 10
+          - 15
+          - 20
+          - 30
+          splits: 3
+          rare:
+          - 0.01
+          - 0.1
+          warm: 300
+          draws: 250
+          seed: 0
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+    outs:
+    - path: fits/pooling_tests.json
+      hash: md5
+      md5: 1958e89bd6c8d667d79525f45f373e6f
+      size: 9636
+  fit_made_up:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python fit_made_up.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: fit_made_up.py
+      hash: md5
+      md5: 15b0139d0c52366face9610135affaeb
+      size: 2038
+    - path: fits/pooling.json
+      hash: md5
+      md5: c5bdc75e852db72d7661a76730776b19
+      size: 379161
+    - path: group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        fit_made_up:
+          networks: 8
+          short: 15
+          warm: 300
+          draws: 250
+          seed: 0
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+    outs:
+    - path: fits/made_up.json
+      hash: md5
+      md5: 3a3831de27b8a1ca1ef4296eccc7a82d
+      size: 2198
+  draw_pooling:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked
+      python draw_pooling.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: draw_pooling.py
+      hash: md5
+      md5: 5246767435917b74a7fdde71c369c5b5
+      size: 2268
+    - path: fits/pooling.json
+      hash: md5
+      md5: c5bdc75e852db72d7661a76730776b19
+      size: 379161
+    - path: fits/pooling_tests.json
+      hash: md5
+      md5: 1958e89bd6c8d667d79525f45f373e6f
+      size: 9636
+    - path: network.js
+      hash: md5
+      md5: 69e896eacda1273444b61bb9c592f270
+      size: 3318
+    - path: network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: pooling.js
+      hash: md5
+      md5: 2192b67a1467c429b053513b3fed022c
+      size: 9718
+    - path: pyproject.toml
+      hash: md5
+      md5: b1be502788c097af58df3ae120d819b2
+      size: 562
+    - path: sheets.py
+      hash: md5
+      md5: 46987627578a4f4fa378c18186368323
+      size: 2740
+    - path: uv.lock
+      hash: md5
+      md5: 1be8990c182e960b6437c782e4cd20b1
+      size: 53136
+    params:
+      ../../configs/reports/xev-iberia-stations.yaml:
+        draw_pooling:
+          start: Gijón
+          shown: 15
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+        sheets:
+          dropped:
+          - ', AEROPUERTO'
+          - ' AEROPUERTO'
+          - ', AERÓDROMO'
+          - ' AERÓDROMO'
+          - ', BASE AÉREA'
+          - ' BASE AÉREA'
+          - ', INSTITUTO'
+          - ', OBSERVATORIO'
+          names:
+            BARCELONA, FABRA: Barcelona
+            BARCELONA AEROPUERTO: Barcelona airport
+            LA BISBAL (D'EMPORDA 3): La Bisbal d'Empordà
+            TONA (ESCOLA): Tona
+            MANRESA (LA CULLA): Manresa
+            CAMPDEVANOL: Campdevànol
+            ESPOLLA 'LES ALBERES': Espolla
+            HONDARRIBIA, MALKARROA: Hondarribia
+            DONOSTIA / SAN SEBASTIÁN, IGELDO: San Sebastián
+            CILLORIGO DE LIÉBANA, TAMA: Cillorigo de Liébana
+            GIJÓN. LA MERCED: Gijón
+            ROIS, CASAS DO PORTO: Rois
+            ASTURIAS AEROPUERTO: Asturias airport
+            LA SEU D'URGELL: La Seu d'Urgell
+            LUGO AEROPUERTO: Lugo airport
+            SANTILLANA DEL MAR, ALTAMIRA: Santillana del Mar
+            PUERTO DE NAVACERRADA: Navacerrada
+            LEÓN, VIRGEN DEL CAMINO: León
+            SALAMANCA AEROPUERTO: Salamanca airport
+            PANTANO EL VADO: El Vado
+            MADRID AEROPUERTO: Madrid airport
+            MADRID, CUATRO VIENTOS: Madrid
+            ALMAGRO / FAMET: Almagro
+            HUELVA, RONDA ESTE: Huelva
+            SEVILLA AEROPUERTO: Seville
+            GRANADA AEROPUERTO: Granada airport
+            ROTA, BASE NAVAL: Rota
+            ALICANTE-ELCHE AEROPUERTO: Alicante airport
+            ALACANT/ALICANTE: Alicante
+            VALÈNCIA: Valencia
+            CASTELLÓ - ALMASSORA: Castelló
+            FORONDA-TXOKIZA: Vitoria
+            VALLE DE HECHO, HECHO: Hecho
+            SANT MAURICI (LLAC): Sant Maurici
+            ESTACIÓN DE TORTOSA (ROQUETES): Tortosa
+            PALMA DE MALLORCA, AEROPUERTO: Palma
+            LA PUEBLA (SA CANOVA): Sa Pobla
+            VILAGARCIA DE AROUSA: Vilagarcía de Arousa
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-pooling
+      hash: md5
+      md5: ca50abbd723ce800cb4ed313358bfc17.dir
+      size: 946543
+      nfiles: 6
+    - path: html/pooling
+      hash: md5
+      md5: ca50abbd723ce800cb4ed313358bfc17.dir
+      size: 946543
+      nfiles: 6
