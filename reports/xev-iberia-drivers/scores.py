@@ -3,6 +3,7 @@
 import jax
 import numpy as np
 from laws import each, foreseen, posteriors, shift
+from scipy.stats import rankdata
 
 
 def hidden_years(
@@ -49,3 +50,9 @@ def hidden_years(
             for fits, x in zip(v, columns, strict=True)
         ]
     )
+
+
+def standard_ranks(values):
+    """Ranks along the years, with mean 0 and spread 1."""
+    r = rankdata(values, axis=0)
+    return (r - r.mean(0)) / r.std(0)

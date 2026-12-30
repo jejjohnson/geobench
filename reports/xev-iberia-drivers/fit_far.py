@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 from laws import ENDS, HERE, foreseen, posterior, posteriors, three
 from maps import by_month, cell_of, heat, hottest, warming
-from rain import daily, wettest
-from scores import hidden_years
-from scipy.stats import rankdata, t as student
+from rain import daily, lagged, wettest
+from scores import hidden_years, standard_ranks
+from scipy.stats import t as student
 
 from geobench.tutorials.settings import read_settings
 
@@ -32,21 +32,6 @@ def pacific():
     return water - usual.loc[water.index.month].to_numpy()
 
 
-def lagged(index, end, lags=LAGS):
-    """The mean of an index over the months up to `end` of each year, and up to so many months before: (year, lag). NaN before the record begins."""
-    smooth = index.rolling(CONFIG["mean"]).mean()
-    months = [pd.Period(year=int(y), month=end, freq="M") for y in YEARS]
-    return np.array(
-        [[smooth.get(m - int(lag), np.nan) for lag in lags] for m in months]
-    )
-
-
-def standard_ranks(values):
-    """Ranks along the years, with mean 0 and spread 1."""
-    r = rankdata(values, axis=0)
-    return (r - r.mean(0)) / r.std(0)
-
-
 def without(tops, driver):
     """What is left of each column after a straight line in the driver."""
     line = np.c_[np.ones(len(driver)), driver]
@@ -58,7 +43,10 @@ def search(tops, index):
 
     The number for a season and a lag is the mean over the cells of the squared rank correlation.
     """
-    drivers = {k: lagged(index, m[-1]) for k, m in CONFIG["seasons"].items()}
+    drivers = {
+        k: lagged(index, m[-1], LAGS, YEARS, CONFIG["mean"])
+        for k, m in CONFIG["seasons"].items()
+    }
     whole = np.isfinite(np.concatenate([*drivers.values()], 1)).all(1)
     n, rng = int(whole.sum()), np.random.default_rng(CONFIG["seed"])
     x = {k: standard_ranks(d[whole]) for k, d in drivers.items()}
@@ -103,7 +91,7 @@ def made_up(like, rng):
 def rain_of_autumn(y, index):
     """Seville: the effect of the Pacific at each lag, what hidden autumns say, and the halves of the record."""
     prior, end = CONFIG["rain"], CONFIG["seasons"]["autumn"][-1]
-    x = lagged(index, end)
+    x = lagged(index, end, LAGS, YEARS, CONFIG["mean"])
     still = hidden_years(KEY, y, np.zeros((1, MANY, 0)), FOLDS, prior=prior)[0]
     gain = hidden_years(KEY, y, x.T[:, :, None], FOLDS, prior=prior) - still
     effect = [three(posterior(KEY, y, x[:, [j]], prior=prior)[0][:, 1]) for j in LAGS]
