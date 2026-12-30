@@ -5,16 +5,16 @@ import json
 import jax
 import jax.numpy as jnp
 import numpy as np
-from laws import HERE, NAMES, ceiling, level, log_density, on_grid, seville, three
+from laws import HERE, NAMES, best, ceiling, level, log_density, on_grid, seville, three
+from laws import CONFIG as SHARED
 from pyrox_xtreme.primitives import gev_cdf, gev_icdf
-from scipy.optimize import minimize
 from scipy.stats import expon, norm, pareto, uniform
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-T = CONFIG["period"]
+T = SHARED["period"]
 PARENTS = {
     "uniform": (uniform(), -1.0),
     "normal": (norm(), 0.0),
@@ -30,22 +30,6 @@ def distance(parent, shape, n):
     z = np.linspace(*CONFIG["compared_over"])
     exact = np.exp(n * parent.logcdf(b + a * z))
     return float(np.abs(exact - np.asarray(gev_cdf(z, 0.0, 1.0, shape))).max())
-
-
-def best(y, sign=None):
-    """The most likely GEV, or the most likely one of a type: `sign` is −1, 0 or 1."""
-
-    def loss(v):
-        shape = 0.0 if sign == 0 else sign * np.exp(v[2]) if sign else v[2]
-        total = -float(log_density(y, v[0], np.exp(v[1]), shape).sum())
-        return total if np.isfinite(total) else 1e10
-
-    start = [y.mean() - 0.5 * y.std(), np.log(0.8 * y.std()), np.log(0.1) if sign else -0.1]
-    found = minimize(loss, start, method="Nelder-Mead", options=dict(maxiter=4000, xatol=1e-7, fatol=1e-9))
-    place, width, bend = found.x
-    shape = 0.0 if sign == 0 else sign * np.exp(bend) if sign else bend
-    fit = (float(place), float(np.exp(width)), float(shape))
-    return dict(best=fit, score=-float(found.fun), level=float(level(T, *fit)))
 
 
 def longer(k, location, scale, shape):
@@ -115,7 +99,7 @@ if __name__ == "__main__":
     out["types"] = {name: best(y, sign) for name, sign in (("weibull", -1), ("gumbel", 0), ("frechet", 1))}
 
     # what the three numbers do to the mean, the spread and the most common value, for the median law
-    law = np.asarray(gev_icdf(jnp.asarray((np.arange(200000) + 0.5) / 200000), *middle))
+    law = np.asarray(gev_icdf(jnp.asarray((np.arange(CONFIG["quantiles"]) + 0.5) / CONFIG["quantiles"]), *middle))
     out["middle"] = dict(law=middle, mean=float(law.mean()), sd=float(law.std()), median=float(np.median(law)), under=float(gev_cdf(middle[0], *middle)), seen_over=int((y > middle[0]).sum()))
 
     # blocks of several years: what the yearly law says about them, and a fit of their own

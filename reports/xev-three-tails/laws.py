@@ -9,6 +9,7 @@ import pandas as pd
 import xarray as xr
 from pyrox_xtreme.extraction import temporal_block_maxima
 from pyrox_xtreme.primitives import gev_log_prob, gev_return_level
+from scipy.optimize import minimize
 
 from geobench.tutorials.grids import GridPosterior, weighted_quantiles
 from geobench.tutorials.settings import read_settings
@@ -69,3 +70,19 @@ def ceiling(location, scale, shape):
     """The upper end point μ − σ/ξ, infinite when there is none."""
     ends = shape < 0
     return np.where(ends, location - scale / np.where(ends, shape, -1.0), np.inf)
+
+
+def best(y, sign=None):
+    """The most likely GEV, or the most likely one of a type: `sign` is −1, 0 or 1."""
+
+    def loss(v):
+        shape = 0.0 if sign == 0 else sign * np.exp(v[2]) if sign else v[2]
+        total = -float(log_density(y, v[0], np.exp(v[1]), shape).sum())
+        return total if np.isfinite(total) else 1e10
+
+    start = [y.mean() - 0.5 * y.std(), np.log(0.8 * y.std()), np.log(0.1) if sign else -0.1]
+    found = minimize(loss, start, method="Nelder-Mead", options=CONFIG["search"])
+    place, width, bend = found.x
+    shape = 0.0 if sign == 0 else sign * np.exp(bend) if sign else bend
+    fit = (float(place), float(np.exp(width)), float(shape))
+    return dict(best=fit, score=-float(found.fun), level=float(level(CONFIG["period"], *fit)))

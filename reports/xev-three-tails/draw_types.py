@@ -6,7 +6,7 @@
 import json
 
 from figures import days_since_first, draw, packed_days
-from laws import HERE, seville
+from laws import CONFIG, HERE, seville
 
 from geobench.tutorials.figures import rounded
 from geobench.tutorials.settings import read_settings
@@ -35,7 +35,7 @@ if __name__ == "__main__":
             maxima=rounded(fit["maxima"], 1),
             at=days_since_first(days),
             highs=packed_days(),
-            period=asked["period"],
+            period=CONFIG["period"],
             pareto=asked["pareto"],
             middle=rounded(fit["middle"]["law"], 3),
             paper=rounded(fit["paper"], 3),

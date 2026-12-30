@@ -13,12 +13,12 @@ stages:
       size: 441627
     - path: fit_types.py
       hash: md5
-      md5: ceab97f7cee00cff7cf70b6470873be0
-      size: 6398
+      md5: 5c33215005705ff9da99e5e3af0e6489
+      size: 5646
     - path: laws.py
       hash: md5
-      md5: 54ab4e4a5aa11bbf7e273d5da6457dfc
-      size: 2499
+      md5: 50fe2420c742abc75d04268dd9e110de
+      size: 3306
     - path: pyproject.toml
       hash: md5
       md5: 94bcaada3a024fa3c34abe028c546b89
@@ -30,7 +30,7 @@ stages:
     params:
       ../../configs/reports/xev-three-tails.yaml:
         fit_types:
-          period: 100
+          quantiles: 200000
           sizes:
           - 1
           - 10
@@ -95,6 +95,11 @@ stages:
           seed: 0
         laws:
           last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
           inside: 0.9
           prior:
             centre: 40.0
@@ -147,8 +152,8 @@ stages:
       size: 15234
     - path: draw_types.py
       hash: md5
-      md5: 4983b949d489ad58c4e22f7c64a9c717
-      size: 1878
+      md5: 7a002ce6f3345c2914154be4123db491
+      size: 1887
     - path: figures.py
       hash: md5
       md5: 8781ae5b9b76a08fc4ba53118ff11187
@@ -163,8 +168,8 @@ stages:
       size: 1299
     - path: laws.py
       hash: md5
-      md5: 54ab4e4a5aa11bbf7e273d5da6457dfc
-      size: 2499
+      md5: 50fe2420c742abc75d04268dd9e110de
+      size: 3306
     - path: three_types.js
       hash: md5
       md5: 7d09ee2245d6a85891f5f2218b271a2f
@@ -176,7 +181,7 @@ stages:
     params:
       ../../configs/reports/xev-three-tails.yaml:
         fit_types:
-          period: 100
+          quantiles: 200000
           sizes:
           - 1
           - 10
@@ -241,6 +246,11 @@ stages:
           seed: 0
         laws:
           last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
           inside: 0.9
           prior:
             centre: 40.0
