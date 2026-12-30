@@ -18,6 +18,8 @@ quakes:
     constant: [1.0]
     yesterday: [0.4, 0.8]
     exponential: [0.4, 0.8, 0.1]
+    two: [0.3, 0.8, 0.02, 1.0, 1.0]
+    power: [0.2, 1.0, 0.01, 0.2]
 
 fit_hawkes:
   copies: 1000  # made years of each model
@@ -42,3 +44,28 @@ draw_hawkes:
     rate: [["24 August", "2016-08-23 18:00", "2016-08-26 00:00"], ["October", "2016-10-26 00:00", "2016-11-02 00:00"], ["18 January", "2017-01-17 18:00", "2017-01-20 00:00"]]
     family: [["24 August", "2016-08-24 01:00", "2016-08-24 06:00"], ["26 October", "2016-10-26 17:00", "2016-10-27 01:00"], ["18 January", "2017-01-18 09:00", "2017-01-18 16:00"]]
   seed: 4
+
+fit_kernels:
+  pieces: 12  # of the free kernel, evenly spaced on a log scale
+  first: 20  # seconds, the end of its first piece
+  weight: 1.0  # children that the prior adds to each piece, spread like a power law with exponent 1
+  rounds: 400  # of the EM algorithm
+  shocks: [["Amatrice", "2016-08-24 01:36", "2016-10-26 17:00"], ["Norcia", "2016-10-30 06:40", "2017-01-18 09:00"], ["Campotosto", "2017-01-18 09:25", "2017-08-15 23:59"]]  # a large quake, and the time until which the ones after it are counted
+  bins: [0.01, 3]  # days, the end of the first bin after a shock, and bins for each factor of ten
+  start: {exponential: [100.0, 1.0, 0.3], omori: [50.0, 0.05, 1.0]}  # where the search for the decay after a shock starts
+  copies: 500  # made continuations of each day
+  ahead: [1, 7]  # days
+  spans: [0.041666666666666664, 1, 10, 100, 366]  # days: the share of the children that came until then
+  seed: 0
+
+judge_kernels:
+  truth: {power: [0.5, 0.8, 0.005, 0.3], exponential: [0.5, 0.8, 0.1]}  # background, children, delay
+  days: [20, 80, 160]  # length of the made records
+  records: 100
+  room: [300, 500, 800]  # places for events
+  clear: 2.0  # nats: a kernel wins clearly if it is better by this much
+  seed: 0
+
+draw_kernels:
+  first: 0.001  # days, the start of the time axes
+  toy: {first: 0.01, exponent: 1.15, delay: 1.0}  # c in days, p and w in days, where the sliders of the second figure start

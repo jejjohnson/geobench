@@ -13,16 +13,16 @@ stages:
       size: 260589
     - path: judge_hawkes.py
       hash: md5
-      md5: a8663447b4cf2aaa123026ef0481a490
-      size: 3089
+      md5: ed430a2cc6d6e94d077bcb47ff5469c9
+      size: 2312
     - path: pyproject.toml
       hash: md5
       md5: a4cfffebb534e9aec967530744ffe988
       size: 483
     - path: quakes.py
       hash: md5
-      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
-      size: 6039
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -65,6 +65,17 @@ stages:
             - 0.4
             - 0.8
             - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
     outs:
     - path: fits/hawkes_judged.json
       hash: md5
@@ -87,8 +98,8 @@ stages:
       size: 483
     - path: quakes.py
       hash: md5
-      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
-      size: 6039
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -134,6 +145,17 @@ stages:
             - 0.4
             - 0.8
             - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
     outs:
     - path: fits/hawkes.json
       hash: md5
@@ -188,8 +210,8 @@ stages:
       size: 1492
     - path: quakes.py
       hash: md5
-      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
-      size: 6039
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -247,6 +269,17 @@ stages:
             - 0.4
             - 0.8
             - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
     outs:
     - path: ../../docs/apps/browser/data/central-italy-hawkes
       hash: md5
@@ -257,4 +290,284 @@ stages:
       hash: md5
       md5: 0622e0f6ef578f3100bb6593011367a6.dir
       size: 236303
+      nfiles: 6
+  judge_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_kernels.py
+    deps:
+    - path: judge_kernels.py
+      hash: md5
+      md5: b9aecdc0963b91cb2eb8d5a49dd76335
+      size: 2522
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        judge_kernels:
+          truth:
+            power:
+            - 0.5
+            - 0.8
+            - 0.005
+            - 0.3
+            exponential:
+            - 0.5
+            - 0.8
+            - 0.1
+          days:
+          - 20
+          - 80
+          - 160
+          records: 100
+          room:
+          - 300
+          - 500
+          - 800
+          clear: 2.0
+          seed: 0
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: fits/kernels_judged.json
+      hash: md5
+      md5: 12c595a24eb30a3ab97df7eec21b42d1
+      size: 1775
+  fit_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_kernels.py
+    deps:
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: fit_kernels.py
+      hash: md5
+      md5: 549b26f3d0f2af0c6943f8e9fdbf0107
+      size: 8572
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        fit_kernels:
+          pieces: 12
+          first: 20
+          weight: 1.0
+          rounds: 400
+          shocks:
+          - - Amatrice
+            - 2016-08-24 01:36
+            - 2016-10-26 17:00
+          - - Norcia
+            - 2016-10-30 06:40
+            - 2017-01-18 09:00
+          - - Campotosto
+            - 2017-01-18 09:25
+            - 2017-08-15 23:59
+          bins:
+          - 0.01
+          - 3
+          start:
+            exponential:
+            - 100.0
+            - 1.0
+            - 0.3
+            omori:
+            - 50.0
+            - 0.05
+            - 1.0
+          copies: 500
+          ahead:
+          - 1
+          - 7
+          spans:
+          - 0.041666666666666664
+          - 1
+          - 10
+          - 100
+          - 366
+          seed: 0
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: fits/kernels.json
+      hash: md5
+      md5: 04bd00f2f7b81aa44c053f065aaa9da9
+      size: 146837
+  draw_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_kernels.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: draw_kernels.py
+      hash: md5
+      md5: ba926c45bc1442d1f7dca28d705f5d6a
+      size: 2410
+    - path: figures.py
+      hash: md5
+      md5: 752c19f1492012b67f45a371cd75e1c0
+      size: 1446
+    - path: fits/kernels.json
+      hash: md5
+      md5: 04bd00f2f7b81aa44c053f065aaa9da9
+      size: 146837
+    - path: kernels.js
+      hash: md5
+      md5: dd15d64617be970a669f64594c182d1f
+      size: 9852
+    - path: quakes.js
+      hash: md5
+      md5: d1a24da21498bc97d855b5b6f16a3de1
+      size: 1492
+    - path: quakes.py
+      hash: md5
+      md5: c3d61c6c947f90fdf0e295521725b39d
+      size: 7971
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        draw_kernels:
+          first: 0.001
+          toy:
+            first: 0.01
+            exponent: 1.15
+            delay: 1.0
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-kernels
+      hash: md5
+      md5: 860b0449c74101e1f241ef1fd4acc062.dir
+      size: 289282
+      nfiles: 6
+    - path: html/kernels
+      hash: md5
+      md5: 860b0449c74101e1f241ef1fd4acc062.dir
+      size: 289282
       nfiles: 6

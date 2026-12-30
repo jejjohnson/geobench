@@ -6,7 +6,17 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from pyrox_xtreme.point_processes.primitives import exp_hawkes_log_prob
-from quakes import CONFIG as KEPT, DAYS, HERE, best, make, quakes, triple
+from quakes import (
+    CONFIG as KEPT,
+    DAYS,
+    HERE,
+    best,
+    make,
+    newton,
+    padded,
+    quakes,
+    triple,
+)
 
 from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
@@ -27,18 +37,7 @@ def refit(times, mask, window):
         )
         return 0.5 * (((q - start) / KEPT["reach"]) ** 2).sum() - logs
 
-    def step(q, _):
-        slope, bend = jax.grad(loss)(q), jax.hessian(loss)(q)
-        size, turn = jnp.linalg.eigh(bend)
-        # downhill also where the loss bends the wrong way, and no step longer than 1
-        move = turn @ ((turn.T @ slope) / jnp.maximum(jnp.abs(size), CONFIG["flat"]))
-        move = move / jnp.maximum(1.0, jnp.abs(move).max())
-        tries = q - move * 0.5 ** jnp.arange(CONFIG["halvings"])[:, None]
-        values = jax.vmap(loss)(tries)
-        return tries[jnp.nanargmin(values)], None
-
-    q, _ = jax.lax.scan(step, start, None, length=CONFIG["steps"])
-    return q, jnp.abs(jax.grad(loss)(q)).max()
+    return newton(loss, start, CONFIG["steps"], CONFIG["halvings"], CONFIG["flat"])
 
 
 def judged(truth, rng):
@@ -47,13 +46,7 @@ def judged(truth, rng):
     for events, records, room in CONFIG["lengths"]:
         window = events * (1 - truth[1]) / truth[0]
         copy, time = make("exponential", truth, 0.0, window, records, rng)
-        times = np.full((records, room), window)
-        n = np.bincount(copy, minlength=records)
-        if n.max() > room:
-            raise ValueError("a made record has more events than places")
-        place = np.arange(len(copy)) - np.repeat(np.cumsum(n) - n, n)
-        times[copy, place] = time
-        mask = np.arange(room) < n[:, None]
+        times, mask = padded(copy, time, records, room, window)
         q, slope = jax.lax.map(
             lambda a, w=window: refit(*a, w),
             (jnp.asarray(times), jnp.asarray(mask)),
