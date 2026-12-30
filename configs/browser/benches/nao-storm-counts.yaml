@@ -1,0 +1,21 @@
+# A tutorial report on covariates in the rate of events. The winters it hides compare covariates of one
+# model, and are no bench of methods. So it has no parts and no results, and its page shows the report's figures.
+id: nao-storm-counts
+problem: extreme-values
+dataset: atlantic-lows
+name: "The NAO and the lows of a month"
+report: xev-nao-storm-counts
+hidden: "Nine or ten winters at a time, eight times. The ranges are tested on simulated records whose effect is known."
+seen: "the lows within 400 km of a place in 296 winter months"
+rival: rate-of-the-month
+verdict: >-
+  One more unit of the NAO means 27 % more lows near Iceland and 35 % fewer near Portugal, and no change
+  over the whole ocean. For Ireland it says nothing, and the counts there stay too uneven for a Poisson law.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  winters: The lows of two winters
+  counts: "Lows in a month, and the NAO of that month"
+  effect: "What one more unit of the NAO does, place by place"
+  month: "The lows of a month, once its NAO is known"
+next: >-
+  A rate with a hidden cause, for the places whose counts stay too uneven.
