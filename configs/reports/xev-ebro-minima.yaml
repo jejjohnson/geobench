@@ -1,0 +1,41 @@
+# The settings of reports/xev-ebro-minima, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  station: "9434"  # Zaragoza Aeropuerto, at AEMET
+  noaa: SP000009434  # the same station, in GHCN-Daily
+  nights: ["1951-07-01", "2026-06-30"]  # whole winters
+  days_at_least: 20  # that NOAA needs in a month; AEMET's coldest night stands in for one with fewer
+  river: "https://zenodo.org/api/records/15040948/files/CAMELS-ES_v110.zip/content"
+  river_md5: 7c61bcd8d33a34b094997e651b8d4c85  # as Zenodo gives it
+  gauge: camelses_9011  # the Ebro at Zaragoza
+  days: ["1992-01-01", "2019-12-31"]  # whole years
+
+minima:
+  inside: 0.9  # the share of an interval
+  period: 100  # years
+  starts: {nights: 7, river: 1}  # the month in which a block starts
+  days: 7  # the mean over so many days, for the river
+  prior:
+    nights: {centre: 5.0, reach: 5.0, spread: 5.0, shape: 0.2}  # of -x: degC, degC, degC, none
+    river: {centre: -40.0, reach: 40.0, spread: 40.0, shape: 0.2}  # of -x: m3/s, m3/s, m3/s, none
+    log: {centre: -3.7, reach: 1.0, spread: 1.0, shape: 0.2}  # of -log x, none
+  grid:
+    nights: {location: [2.4, 6.4, 61], scale: [0.9, 3.9, 61], shape: [-0.7, 0.6, 66]}
+    river: {location: [-60.0, -16.0, 67], scale: [3.0, 40.0, 75], shape: [-0.95, 0.6, 63]}
+    log: {location: [-4.3, -2.9, 61], scale: [0.1, 1.1, 61], shape: [-0.95, 0.6, 63]}
+
+fit:
+  periods: [2, 10, 50, 100]
+  near: 30  # days between two minima of neighbouring blocks, at most, to call them one event
+  halves: 1989  # the first winter of the second half
+  later: 10  # years: how often the later winters pass this level of the first half
+  means: [1, 7, 30]  # days
+  curve: [1.5, 500]  # years, the ends of a curve of return levels
+  kept: 40  # its points, besides the periods
+
+judge:
+  records: 300  # made from a law that is known, for each of two laws
+  years: 28
+  cells: 35  # of the posterior's grid, along each unknown
+  seed: 1
