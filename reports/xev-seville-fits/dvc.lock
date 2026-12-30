@@ -720,3 +720,637 @@ stages:
       md5: b5a052773eda138810bfd613a8cb9934.dir
       size: 221862
       nfiles: 5
+  fit_diagnostic_plots:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python 
+      fit_diagnostic_plots.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: fit_diagnostic_plots.py
+      hash: md5
+      md5: 54c284a5ac8beded5692760a3668d399
+      size: 9693
+    - path: pyproject.toml
+      hash: md5
+      md5: 24a9ac86657353403c01f2e9e2733e26
+      size: 556
+    - path: shared.py
+      hash: md5
+      md5: 7e6f18efda4b7c40489efe5647271a95
+      size: 1958
+    - path: uv.lock
+      hash: md5
+      md5: cb1820da7c39f69e224acf9eeda711e3
+      size: 53133
+    params:
+      ../../configs/reports/xev-seville-fits.yaml:
+        fit_diagnostic_plots:
+          law:
+          - 41.8
+          - 1.7
+          - -0.22
+          records: 2000
+          lengths:
+          - 30
+          - 72
+          alarm: 0.05
+          kolmogorov: 1.358
+          gumbel_steps: 60
+          gumbel_scales:
+          - 0.05
+          - 5.0
+          trend: 3.0
+          typo: 10.0
+          other:
+            share: 0.15
+            warmer: 4.0
+          swapped: 64.6
+          inside: 0.9
+          stuck: 44.0
+          halves:
+          - 5
+          - 10
+          lineup: 8
+          curve:
+          - 1.05
+          - 500.0
+          - 60
+          seed: 0
+        shared:
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          lowest_shape: -1.0
+          flat: 0.0001
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/diagnostic_plots.json
+      hash: md5
+      md5: 7db018f81f29dae2aa6b80da3e9c6f3d
+      size: 206268
+  draw_diagnostic_plots:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python 
+      draw_diagnostic_plots.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: diagnostic_plots.js
+      hash: md5
+      md5: 32bf90946e881655befa3ef80444173c
+      size: 9377
+    - path: draw_diagnostic_plots.py
+      hash: md5
+      md5: dc859da8b0f1a6a562732b28c5245ac9
+      size: 2168
+    - path: fit_diagnostic_plots.py
+      hash: md5
+      md5: 54c284a5ac8beded5692760a3668d399
+      size: 9693
+    - path: fits.js
+      hash: md5
+      md5: 9c04d5dfc615b049447713d8a57dba7b
+      size: 2271
+    - path: fits/diagnostic_plots.json
+      hash: md5
+      md5: 7db018f81f29dae2aa6b80da3e9c6f3d
+      size: 206268
+    - path: pages.py
+      hash: md5
+      md5: 714ab7dc93ef789807cd079f1a94eda5
+      size: 1434
+    - path: pyproject.toml
+      hash: md5
+      md5: 24a9ac86657353403c01f2e9e2733e26
+      size: 556
+    - path: shared.py
+      hash: md5
+      md5: 7e6f18efda4b7c40489efe5647271a95
+      size: 1958
+    - path: uv.lock
+      hash: md5
+      md5: cb1820da7c39f69e224acf9eeda711e3
+      size: 53133
+    params:
+      ../../configs/reports/xev-seville-fits.yaml:
+        draw_diagnostic_plots:
+          spot: 5
+          dense: 120
+        fit_diagnostic_plots:
+          law:
+          - 41.8
+          - 1.7
+          - -0.22
+          records: 2000
+          lengths:
+          - 30
+          - 72
+          alarm: 0.05
+          kolmogorov: 1.358
+          gumbel_steps: 60
+          gumbel_scales:
+          - 0.05
+          - 5.0
+          trend: 3.0
+          typo: 10.0
+          other:
+            share: 0.15
+            warmer: 4.0
+          swapped: 64.6
+          inside: 0.9
+          stuck: 44.0
+          halves:
+          - 5
+          - 10
+          lineup: 8
+          curve:
+          - 1.05
+          - 500.0
+          - 60
+          seed: 0
+        shared:
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          lowest_shape: -1.0
+          flat: 0.0001
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-fit-checks
+      hash: md5
+      md5: bb9eededbbd7faaffe925808c0103001.dir
+      size: 405988
+      nfiles: 5
+    - path: html/diagnostic_plots
+      hash: md5
+      md5: bb9eededbbd7faaffe925808c0103001.dir
+      size: 405988
+      nfiles: 5
+  fit_l_moments:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python 
+      fit_l_moments.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/fits/frechet.json
+      hash: md5
+      md5: 85a19fb4fadde5070e7e445dcf78f56d
+      size: 75808
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: fit_l_moments.py
+      hash: md5
+      md5: 58d7a3993214641c45f6c80015fdf12a
+      size: 8094
+    - path: fit_shape_prior.py
+      hash: md5
+      md5: 2c14b102a60e20c23e5dc038e15bd9f5
+      size: 14076
+    - path: pyproject.toml
+      hash: md5
+      md5: 24a9ac86657353403c01f2e9e2733e26
+      size: 556
+    - path: shared.py
+      hash: md5
+      md5: 7e6f18efda4b7c40489efe5647271a95
+      size: 1958
+    - path: uv.lock
+      hash: md5
+      md5: cb1820da7c39f69e224acf9eeda711e3
+      size: 53133
+    params:
+      ../../configs/reports/xev-seville-fits.yaml:
+        fit_l_moments:
+          laws:
+            heat: -0.22
+            light: 0.0
+            rain: 0.18
+          typical:
+          - 41.8
+          - 1.7
+          years:
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 72
+          records: 2000
+          slow: 400
+          again: 200
+          drag:
+          - 44.0
+          - 60.0
+          - 33
+          line:
+          - -0.6
+          - 0.6
+          - 49
+          nodes: 400
+          cloud:
+            records: 300
+            years:
+            - 15
+            - 72
+          seed: 0
+        fit_shape_prior:
+          priors:
+            flat:
+              low: -1.0
+              high: 1.0
+            wide:
+              centre: 0.0
+              sd: 0.5
+            series:
+              centre: 0.0
+              sd: 0.2
+            rivers:
+              high: 9.0
+              low: 6.0
+          away: 200.0
+          resamples: 60
+          airport:
+          - 37.418
+          - -5.879
+          grid:
+            location:
+            - -1.3
+            - 1.3
+            - 23
+            log_scale:
+            - -0.9
+            - 1.1
+            - 21
+            shape:
+            - -1.0
+            - 1.0
+            - 81
+          levels:
+          - 0.5
+          - 200.0
+          - 400
+          years:
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 72
+          typical:
+          - 41.8
+          - 1.7
+          fine:
+          - -1.0
+          - 1.0
+          - 4001
+          hot:
+          - 50
+          - 60
+          - 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          - 500
+          - 1000
+          judge:
+            shapes:
+              heat: -0.22
+              light: 0.0
+              rain: 0.18
+            lengths:
+            - 15
+            - 30
+            - 72
+            records: 400
+          iberia:
+            years: 20
+            splits: 3
+          chains:
+            draws: 500
+            warmup: 500
+            chains: 12
+            target:
+            - 0.8
+            - 0.95
+            years:
+            - 15
+            - 72
+            priors:
+            - flat
+            - series
+            - heat
+          batch: 25
+          seed: 0
+        shared:
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          lowest_shape: -1.0
+          flat: 0.0001
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/l_moments.json
+      hash: md5
+      md5: 1c5104de29b6af754233619a8483f89c
+      size: 86998
+  draw_l_moments:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python 
+      draw_l_moments.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: draw_l_moments.py
+      hash: md5
+      md5: 83b11496dc2e36ef0bb3adb153a27a32
+      size: 2542
+    - path: fits.js
+      hash: md5
+      md5: 9c04d5dfc615b049447713d8a57dba7b
+      size: 2271
+    - path: fits/l_moments.json
+      hash: md5
+      md5: 1c5104de29b6af754233619a8483f89c
+      size: 86998
+    - path: l_moments.js
+      hash: md5
+      md5: 37842ca787ce77a7cd09fcfa34130f46
+      size: 8494
+    - path: pages.py
+      hash: md5
+      md5: 714ab7dc93ef789807cd079f1a94eda5
+      size: 1434
+    - path: pyproject.toml
+      hash: md5
+      md5: 24a9ac86657353403c01f2e9e2733e26
+      size: 556
+    - path: shared.py
+      hash: md5
+      md5: 7e6f18efda4b7c40489efe5647271a95
+      size: 1958
+    - path: uv.lock
+      hash: md5
+      md5: cb1820da7c39f69e224acf9eeda711e3
+      size: 53133
+    params:
+      ../../configs/reports/xev-seville-fits.yaml:
+        draw_l_moments:
+          frame:
+            across:
+            - -0.35
+            - 0.55
+            up:
+            - -0.15
+            - 0.45
+        fit_l_moments:
+          laws:
+            heat: -0.22
+            light: 0.0
+            rain: 0.18
+          typical:
+          - 41.8
+          - 1.7
+          years:
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 72
+          records: 2000
+          slow: 400
+          again: 200
+          drag:
+          - 44.0
+          - 60.0
+          - 33
+          line:
+          - -0.6
+          - 0.6
+          - 49
+          nodes: 400
+          cloud:
+            records: 300
+            years:
+            - 15
+            - 72
+          seed: 0
+        shared:
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          lowest_shape: -1.0
+          flat: 0.0001
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-l-moments
+      hash: md5
+      md5: 1673a9dc6ac41a6d514a83fce8afdc81.dir
+      size: 243920
+      nfiles: 5
+    - path: html/l_moments
+      hash: md5
+      md5: 1673a9dc6ac41a6d514a83fce8afdc81.dir
+      size: 243920
+      nfiles: 5

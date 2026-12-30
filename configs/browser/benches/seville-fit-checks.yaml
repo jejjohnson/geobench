@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it spoils made-up records on purpose and counts
+# how often a test finds the problem. So it has no parts and no results, and its page shows the report's
+# figures.
+id: seville-fit-checks
+problem: extreme-values
+dataset: seville-hottest-days
+name: Is it a GEV at all?
+report: xev-seville-fits
+drawn_by: draw_diagnostic_plots
+hidden: Nothing of the record. 2,000 made-up records with a known problem say which test finds it.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  Seville's most likely GEV passes, with all 72 years inside a band that 90 % of right records don't
+  leave. So do a Gumbel, 2.8 °C higher at the 100-year level, and a normal law. On made-up records of
+  72 years the Anderson-Darling test finds a Gumbel in 45 % of them and a trend of 3 °C in 4 %, no
+  more than false alarms. A test that knows the order of the years finds the trend in 98 %.
+# The report's figures, by the name of their file: its stage `draw_diagnostic_plots` writes them for this page.
+figures:
+  views: Four pictures of one comparison
+  lineup: Which one is Seville?
+  gallery: What a bad fit looks like
+  alarms: What a test can find
+next: >-
+  Laws that move with the climate, and the same checks for them.
