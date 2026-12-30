@@ -329,8 +329,8 @@ stages:
       size: 602
     - path: rain.py
       hash: md5
-      md5: daf350b3f98d119d4f91cd6d6b2b6638
-      size: 1902
+      md5: a2f270212b8e21d435c3f8ee565cc96d
+      size: 2332
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -520,8 +520,8 @@ stages:
       size: 602
     - path: rain.py
       hash: md5
-      md5: daf350b3f98d119d4f91cd6d6b2b6638
-      size: 1902
+      md5: a2f270212b8e21d435c3f8ee565cc96d
+      size: 2332
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -657,8 +657,8 @@ stages:
       size: 13082323
     - path: fit_far.py
       hash: md5
-      md5: ba80855908ff7b2e8b188592e6926725
-      size: 10037
+      md5: 0f1df236c009c21b1209b1e91bb9d096
+      size: 9557
     - path: laws.py
       hash: md5
       md5: 1a1e57975b4f9a749251d981b38401ff
@@ -673,12 +673,12 @@ stages:
       size: 602
     - path: rain.py
       hash: md5
-      md5: daf350b3f98d119d4f91cd6d6b2b6638
-      size: 1902
+      md5: a2f270212b8e21d435c3f8ee565cc96d
+      size: 2332
     - path: scores.py
       hash: md5
-      md5: 2e6a4902b430526be0b36313070cc71c
-      size: 1903
+      md5: 15bf7a4f550bc9284d58b7984e811de8
+      size: 2096
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -866,8 +866,8 @@ stages:
       size: 602
     - path: rain.py
       hash: md5
-      md5: daf350b3f98d119d4f91cd6d6b2b6638
-      size: 1902
+      md5: a2f270212b8e21d435c3f8ee565cc96d
+      size: 2332
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -1005,8 +1005,8 @@ stages:
       size: 602
     - path: scores.py
       hash: md5
-      md5: 2e6a4902b430526be0b36313070cc71c
-      size: 1903
+      md5: 15bf7a4f550bc9284d58b7984e811de8
+      size: 2096
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -1181,8 +1181,8 @@ stages:
       size: 602
     - path: scores.py
       hash: md5
-      md5: 2e6a4902b430526be0b36313070cc71c
-      size: 1903
+      md5: 15bf7a4f550bc9284d58b7984e811de8
+      size: 2096
     - path: uv.lock
       hash: md5
       md5: a8b03149b48c1678cca965f512a9b228
@@ -1289,4 +1289,330 @@ stages:
       hash: md5
       md5: bfe6b9ac73819ff78e740e6758b266fb.dir
       size: 520512
+      nfiles: 7
+  fit_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_which.py
+    deps:
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: data/indices.csv
+      hash: md5
+      md5: 2db3cef50051f39a17e78e8ad9612830
+      size: 117964
+    - path: data/rain.npz
+      hash: md5
+      md5: 21a47308ece366c3d1baf0f9d9ef0f38
+      size: 13082323
+    - path: fit_which.py
+      hash: md5
+      md5: c5264b7055f1dffb595c9fdefa1f52af
+      size: 9067
+    - path: laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: rain.py
+      hash: md5
+      md5: a2f270212b8e21d435c3f8ee565cc96d
+      size: 2332
+    - path: scores.py
+      hash: md5
+      md5: 15bf7a4f550bc9284d58b7984e811de8
+      size: 2096
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_which:
+          winter:
+          - 12
+          - 1
+          - 2
+          years:
+          - 1951
+          - 2026
+          place: seville
+          left_out:
+          - amo
+          prior:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.3
+            spread: 1.0
+            shape: 0.2
+          draws: 40000
+          exact: 40000
+          ladder:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          narrow:
+          - 0.3
+          - 0.1
+          - 0.05
+          - 0.03
+          poor: 0.7
+          loud: 0.4
+          mean: 3
+          lags: 12
+          picks:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          shuffles: 60
+          fishing: 1000
+          folds: 8
+          space:
+            step: 20
+            columns:
+            - 1
+            - 3
+            - 10
+            sets: 20
+            draws: 500
+          least: 50
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+        rain:
+          run: 5
+    outs:
+    - path: fits/which.json
+      hash: md5
+      md5: b74693fb2d54311e2bf55e2efcb1a4c7
+      size: 148530
+  draw_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_which.py
+      hash: md5
+      md5: bd3d910423d86aaa522d2a7c9b0f47dc
+      size: 2207
+    - path: drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: fits/which.json
+      hash: md5
+      md5: b74693fb2d54311e2bf55e2efcb1a4c7
+      size: 148530
+    - path: laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    - path: which.js
+      hash: md5
+      md5: d465e2cbc1bf488037fc826e9f419160
+      size: 11078
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_which:
+          winter:
+          - 12
+          - 1
+          - 2
+          years:
+          - 1951
+          - 2026
+          place: seville
+          left_out:
+          - amo
+          prior:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.3
+            spread: 1.0
+            shape: 0.2
+          draws: 40000
+          exact: 40000
+          ladder:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 5
+          - 8
+          - 12
+          - 20
+          narrow:
+          - 0.3
+          - 0.1
+          - 0.05
+          - 0.03
+          poor: 0.7
+          loud: 0.4
+          mean: 3
+          lags: 12
+          picks:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          shuffles: 60
+          fishing: 1000
+          folds: 8
+          space:
+            step: 20
+            columns:
+            - 1
+            - 3
+            - 10
+            sets: 20
+            draws: 500
+          least: 50
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+    outs:
+    - path: ../../docs/apps/browser/data/seville-which-index
+      hash: md5
+      md5: d8ddb538c7b7326ab42a8aea6809170b.dir
+      size: 337867
+      nfiles: 7
+    - path: html/which
+      hash: md5
+      md5: d8ddb538c7b7326ab42a8aea6809170b.dir
+      size: 337867
       nfiles: 7
