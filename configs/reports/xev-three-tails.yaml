@@ -85,3 +85,21 @@ fit_weibull:
     shown: 60
     grid: {location: [39.6, 43.8, 43], scale: [0.7, 3.9, 49], shape: [-0.9, 0.5, 141]}
   seed: 0
+
+fit_levels:
+  periods: [10, 50, 100, 1000]  # years
+  shown: [10, 100, 1000]  # years: the levels with a picture of their own
+  smooth: 1.5  # points: a light blur of the posterior in that picture
+  curve: [-1.0, 9.2, 52]  # -log(-log F): from about 1 to 10,000 years
+  profile: {scale: [0.9, 3.2, 93], shape: [-0.6, 0.35, 153], from: 43.8, to: 50.8, points: 141}  # degC, none, degC
+  region: {location: [40.8, 42.7, 77], scale: [1.1, 2.5, 71], shape: [-0.55, 0.12, 135]}  # around the best law, for a likelihood region
+  bootstrap: 1000  # records made from the best law
+  design: {lives: [1, 10, 30, 50, 100], chances: [0.5, 0.2, 0.1, 0.05, 0.01], levels: [42.0, 60.0, 721]}  # years, none, degC
+  storm: 46.6  # degC, 1995
+  judge:  # made-up records with a known level: which range holds it, and which level keeps its promise?
+    seville: {location: 41.7, scale: 1.7, shape: -0.22, unit: 1.0}  # degC
+    valencia: {location: 55.0, scale: 29.0, shape: 0.18, unit: 17.0}  # mm; the priors of Seville, moved and stretched
+    lengths: [30, 72]  # years
+    records: 400
+    grid: {location: [-2.4, 2.4, 41], scale: [0.35, 2.6, 46], shape: [-0.95, 0.95, 77]}  # around the average and the spread of each record, in its own spread
+  seed: 0
