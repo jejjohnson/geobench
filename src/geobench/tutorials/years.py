@@ -39,6 +39,25 @@ def by_date(
     return table
 
 
+def day_after_day(
+    table: Shaped[np.ndarray, "year 366"], first: int
+) -> Shaped[np.ndarray, " day"]:
+    """The table as one record again, without the 29 February of short years.
+
+    Args:
+        table: A row for each year and a column for each date, as `by_date` makes it.
+        first: The first year of the table.
+
+    Examples:
+        >>> day_after_day(np.zeros((2, 366)), 2023).size
+        731
+    """
+    leap = pd.to_datetime([f"{first + i}-01-01" for i in range(len(table))])
+    real = np.ones(table.shape, bool)
+    real[~leap.is_leap_year, 59] = False
+    return table[real]
+
+
 def shuffle_years(
     table: Shaped[np.ndarray, "year date"], together: int, rng: np.random.Generator
 ) -> Shaped[np.ndarray, "year date"]:

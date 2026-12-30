@@ -1,0 +1,288 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: fit.py
+      hash: md5
+      md5: cdcd6cef422ec89daa8033491da4314f
+      size: 7302
+    - path: line.py
+      hash: md5
+      md5: de54185558f30c977a62928175335d25
+      size: 4394
+    - path: pyproject.toml
+      hash: md5
+      md5: 61e1d71821441be827454ad50ec1a510
+      size: 574
+    - path: uv.lock
+      hash: md5
+      md5: 235e968e130c49a244b53068b33508f4
+      size: 59919
+    params:
+      ../../configs/reports/xev-iberia-moving-line.yaml:
+        fit:
+          waves: 2
+          again: 1000
+          every: 10
+          maps: 200
+          cores: 4
+          seed: 0
+          prior:
+            spread: 5.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.4
+            - 4.0
+            - 91
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+        line:
+          share: 0.95
+          middle: 0.5
+          months:
+          - 6
+          - 7
+          - 8
+          place:
+          - 37.4
+          - -5.9
+          smooth: 15
+          enough: 8
+          quiet: 3
+          period: 100
+          inside: 0.9
+          rates: 9
+          steepest: 3.0
+          close: 0.001
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 8efe0a3e5be8a8a53d89f55969e9ad7f
+      size: 11457
+    - path: fits/slopes.npz
+      hash: md5
+      md5: 35cc485acdc6e6f52cb8535d9f2a7419
+      size: 34528
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/climate.py
+      hash: md5
+      md5: df6e791e1989171c507c86bb8f6418e7
+      size: 4026
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: judge.py
+      hash: md5
+      md5: 1675ea638c656f4e52b1cb1710749758
+      size: 2272
+    - path: line.py
+      hash: md5
+      md5: de54185558f30c977a62928175335d25
+      size: 4394
+    - path: made.py
+      hash: md5
+      md5: 0b967f2d7138bb90d0c1ee7719b29a87
+      size: 3290
+    - path: pyproject.toml
+      hash: md5
+      md5: 61e1d71821441be827454ad50ec1a510
+      size: 574
+    - path: uv.lock
+      hash: md5
+      md5: 235e968e130c49a244b53068b33508f4
+      size: 59919
+    params:
+      ../../configs/reports/xev-iberia-moving-line.yaml:
+        fit:
+          waves: 2
+          again: 1000
+          every: 10
+          maps: 200
+          cores: 4
+          seed: 0
+          prior:
+            spread: 5.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.4
+            - 4.0
+            - 91
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+        judge:
+          records: 400
+          again: 100
+          warming: 0.3
+          bend: 1975
+          climate:
+            waves: 4
+            tail: 0.95
+            memory: 0.8
+            settle: 40
+          truth_years: 400000
+          jobs: 8
+          cores: 4
+          seed: 1
+        line:
+          share: 0.95
+          middle: 0.5
+          months:
+          - 6
+          - 7
+          - 8
+          place:
+          - 37.4
+          - -5.9
+          smooth: 15
+          enough: 8
+          quiet: 3
+          period: 100
+          inside: 0.9
+          rates: 9
+          steepest: 3.0
+          close: 0.001
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 176ce3a93a262e79ae6338f489c0b2b2
+      size: 4639
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw.py
+      hash: md5
+      md5: e806b1962ce80e41d62f448d43f2883c
+      size: 3550
+    - path: fits/fit.json
+      hash: md5
+      md5: 8efe0a3e5be8a8a53d89f55969e9ad7f
+      size: 11457
+    - path: fits/judged.json
+      hash: md5
+      md5: 176ce3a93a262e79ae6338f489c0b2b2
+      size: 4639
+    - path: fits/slopes.npz
+      hash: md5
+      md5: 35cc485acdc6e6f52cb8535d9f2a7419
+      size: 34528
+    - path: moving.js
+      hash: md5
+      md5: 1cb869eeb8f8e3fa719905dbf44ff0d4
+      size: 11733
+    - path: uv.lock
+      hash: md5
+      md5: 235e968e130c49a244b53068b33508f4
+      size: 59919
+    params:
+      ../../configs/reports/xev-iberia-moving-line.yaml:
+        draw:
+          start: 0.95
+        judge:
+          records: 400
+          again: 100
+          warming: 0.3
+          bend: 1975
+          climate:
+            waves: 4
+            tail: 0.95
+            memory: 0.8
+            settle: 40
+          truth_years: 400000
+          jobs: 8
+          cores: 4
+          seed: 1
+        line:
+          share: 0.95
+          middle: 0.5
+          months:
+          - 6
+          - 7
+          - 8
+          place:
+          - 37.4
+          - -5.9
+          smooth: 15
+          enough: 8
+          quiet: 3
+          period: 100
+          inside: 0.9
+          rates: 9
+          steepest: 3.0
+          close: 0.001
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-moving-line
+      hash: md5
+      md5: 2507942606511b6b4e7fb862596197da.dir
+      size: 307718
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: 2507942606511b6b4e7fb862596197da.dir
+      size: 307718
+      nfiles: 6

@@ -59,6 +59,7 @@ def figure_data():
                 line=fit[k]["line"],
                 runs=fit[k]["runs"],
                 peaks=fit[k]["peaks"],
+                tops=fit[k]["tops"],
                 values=pack(read(k).values, scale=10, missing=-999),
             )
             for k in ("rain", "nights")

@@ -7,6 +7,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/years.py
       - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
       - ../xev-valencia-wettest-day/data/noaa.csv
       - data/nights.csv
       - fit.py
@@ -24,6 +25,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/climate.py
       - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
       - ../../src/geobench/tutorials/runs.py
       - data/nights.csv
       - judge.py
@@ -42,6 +44,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js

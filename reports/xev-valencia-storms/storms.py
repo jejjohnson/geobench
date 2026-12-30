@@ -8,9 +8,8 @@ import pandas as pd
 import xarray as xr
 from pyrox_xtreme.extraction import quantile_threshold
 from pyrox_xtreme.primitives import gpd_log_prob, gpd_return_level
-from scipy.stats import gamma
 
-from geobench.tutorials.grids import GridPosterior, weighted_quantiles
+from geobench.tutorials.peaks import peak_grid, peak_level
 from geobench.tutorials.settings import read_settings
 
 
@@ -42,30 +41,18 @@ def line_of(days):
 
 def posterior(settings):
     """The grid of σ and ξ for the excess of an event over the line."""
-    prior = settings["prior"]
-    return GridPosterior(
-        settings["grid"],
-        lambda scale, shape: (
-            -0.5 * ((scale / prior["spread"]) ** 2 + (shape / prior["shape"]) ** 2)
-        ),
-        lambda y, scale, shape: _log_density(y, scale, shape),
-    )
+    return peak_grid(settings["grid"], settings["prior"], _log_density)
 
 
 def level(excess, u, years, grid):
     """What one event passes once in 100 years: the median and the two ends, with ξ in the middle. Every number in `excess` counts as an event of its own."""
-    many = len(excess)
-    padded = np.zeros(64 * (many // 64 + 1))  # few sizes to compile for
-    padded[:many] = excess
-    w = grid.weights(grid.each(padded[:, None])[:many].sum(0))
-    scale, shape = grid.cells["scale"], grid.cells["shape"]
-    # how many events a year is unknown too: a Gamma law, in equally likely steps
-    k = (np.arange(CONFIG["rates"]) + 0.5) / CONFIG["rates"]
-    rates = gamma.ppf(k, len(excess) + 0.5)[:, None] / years
-    z = u + np.asarray(_level(CONFIG["period"] * rates, scale, shape))
-    ws = np.tile(w / len(k), len(k))
-    return dict(
-        level=weighted_quantiles(z.ravel(), ws, ENDS).tolist(),
-        shape=float(weighted_quantiles(shape, w, ENDS)[0]),
-        many=len(excess),
+    found = peak_level(
+        excess,
+        years,
+        grid,
+        _level,
+        period=CONFIG["period"],
+        rates=CONFIG["rates"],
+        ends=ENDS,
     )
+    return found | dict(level=[u + v for v in found["level"]])
