@@ -55,3 +55,42 @@ fit_shape_prior:
 draw_shape_prior:
   hottest: 48.8  # degC: Floridia, Sicily, 11 August 2021, the record of continental Europe (WMO)
   bins: [-0.65, 0.25, 36]  # of the shapes of the cells
+
+fit_diagnostic_plots:
+  law: [41.8, 1.7, -0.22]  # degC, degC, none: the made-up records, a law like Seville's
+  records: 2000
+  lengths: [30, 72]  # years
+  alarm: 0.05  # a test may cry wolf this often
+  kolmogorov: 1.358  # over the square root of the years: the 5 % limit for a law that wasn't fitted
+  gumbel_steps: 60  # halvings of the interval for the scale
+  gumbel_scales: [0.05, 5.0]  # in standard deviations
+  trend: 3.0  # degC from the first year to the last
+  typo: 10.0  # degC on one year
+  other: {share: 0.15, warmer: 4.0}  # degC: a second kind of hot day, in some of the years
+  swapped: 64.6  # degC: the 46.6 of 1995 with two digits swapped, in the gallery
+  inside: 0.9  # of the right records stay inside a band
+  stuck: 44.0  # degC: a thermometer that can't show more
+  halves: [5, 10]  # months of the warm half of a year, the first and the last
+  lineup: 8  # made-up records beside the real one
+  curve: [1.05, 500.0, 60]  # years
+  seed: 0
+
+draw_diagnostic_plots:
+  spot: 5  # where the real record sits in the line-up, counted from 0
+  dense: 120  # points of a density curve
+
+fit_l_moments:
+  laws: {heat: -0.22, light: 0.0, rain: 0.18}
+  typical: [41.8, 1.7]  # degC: location and scale of the made-up records
+  years: [10, 15, 20, 30, 50, 72]
+  records: 2000
+  slow: 400  # of them for the posterior and for the ranges
+  again: 200  # resamples for a range
+  drag: [44.0, 60.0, 33]  # degC: the hottest year, moved
+  line: [-0.6, 0.6, 49]  # shapes on the diagram
+  nodes: 400  # of the integral for the L-moments of a law
+  cloud: {records: 300, years: [15, 72]}
+  seed: 0
+
+draw_l_moments:
+  frame: {across: [-0.35, 0.55], up: [-0.15, 0.45]}  # L-skewness and L-kurtosis that the diagram shows
