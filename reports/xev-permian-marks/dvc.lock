@@ -291,8 +291,8 @@ stages:
       size: 4111
     - path: fit_moving_marks.py
       hash: md5
-      md5: ddd73140ca6cd9d5f26054fb19a6a3cd
-      size: 12969
+      md5: 599d61ce095ce6371368431b34768cbc
+      size: 13175
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -346,6 +346,24 @@ stages:
             chains: 4
             seed: 0
             accept: 0.95
+          newton:
+            seen:
+              steps: 60
+              flattest: 0.001
+              halvings: 12
+            often:
+              steps: 50
+              ridge: 1e-09
+              longest: 1.0
+          grids:
+            median:
+            - 0.0
+            - 11.0
+            - 551
+            sum:
+            - 0.0
+            - 13.0
+            - 651
           winds:
           - 2.0
           - 4.0
@@ -395,8 +413,8 @@ stages:
       size: 4111
     - path: fit_marks.py
       hash: md5
-      md5: 8ea123ab4235c385075a5d3554dee73a
-      size: 9858
+      md5: 39317505778c3067e9b38eb4deefd8c0
+      size: 9910
     - path: fit_season.py
       hash: md5
       md5: 73f2935d81c8eb34380e5749f464f015
@@ -429,6 +447,14 @@ stages:
             draws: 1000
             chains: 4
             seed: 0
+          starts:
+            paces:
+            - 0.5
+            - 3.0
+            levels:
+            - 6.0
+            - -0.2
+            - -0.7
           shortest: 1.0
           above:
           - 3000
@@ -576,6 +602,24 @@ stages:
             chains: 4
             seed: 0
             accept: 0.95
+          newton:
+            seen:
+              steps: 60
+              flattest: 0.001
+              halvings: 12
+            often:
+              steps: 50
+              ridge: 1e-09
+              longest: 1.0
+          grids:
+            median:
+            - 0.0
+            - 11.0
+            - 551
+            sum:
+            - 0.0
+            - 13.0
+            - 651
           winds:
           - 2.0
           - 4.0
@@ -627,8 +671,8 @@ stages:
       size: 4111
     - path: fit_marks.py
       hash: md5
-      md5: 8ea123ab4235c385075a5d3554dee73a
-      size: 9858
+      md5: 39317505778c3067e9b38eb4deefd8c0
+      size: 9910
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -657,6 +701,14 @@ stages:
             draws: 1000
             chains: 4
             seed: 0
+          starts:
+            paces:
+            - 0.5
+            - 3.0
+            levels:
+            - 6.0
+            - -0.2
+            - -0.7
           shortest: 1.0
           above:
           - 3000
@@ -731,8 +783,8 @@ stages:
       size: 2799
     - path: fit_marks.py
       hash: md5
-      md5: 8ea123ab4235c385075a5d3554dee73a
-      size: 9858
+      md5: 39317505778c3067e9b38eb4deefd8c0
+      size: 9910
     - path: fits/marks.json
       hash: md5
       md5: 703b7ae2f8c3ac8b47000bcb1677c26b
@@ -769,6 +821,14 @@ stages:
             draws: 1000
             chains: 4
             seed: 0
+          starts:
+            paces:
+            - 0.5
+            - 3.0
+            levels:
+            - 6.0
+            - -0.2
+            - -0.7
           shortest: 1.0
           above:
           - 3000

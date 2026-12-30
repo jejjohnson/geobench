@@ -79,7 +79,9 @@ def alike_paces(counts, hours):
             + counts * np.log(m / (shape + m))
         )
 
-    return np.exp(optimize.minimize(loss, [0.5, 3.0], method="Nelder-Mead").x)
+    return np.exp(
+        optimize.minimize(loss, CONFIG["starts"]["paces"], method="Nelder-Mead").x
+    )
 
 
 def alike_levels(logs, flight):
@@ -98,7 +100,9 @@ def alike_levels(logs, flight):
             + (n - 1).sum() * np.log(sd)
         )
 
-    mu, *logs_ = optimize.minimize(loss, [6.0, -0.2, -0.7], method="Nelder-Mead").x
+    mu, *logs_ = optimize.minimize(
+        loss, CONFIG["starts"]["levels"], method="Nelder-Mead"
+    ).x
     return mu, *np.exp(logs_)
 
 

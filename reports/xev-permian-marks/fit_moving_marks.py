@@ -76,7 +76,7 @@ def seen_at(draws, winds):
     sd, blur = np.exp(draws["log_sd"]), np.exp(draws["log_blur"])
     half = draws["log_half"] + np.log(np.asarray(winds))[:, None]
     share = stats.norm.cdf((draws["mu"] - half) / np.hypot(sd, blur))
-    grid = np.linspace(0.0, 11.0, 551)  # of log m
+    grid = np.linspace(*CONFIG["grids"]["median"])  # of log m
     median = np.empty_like(share)
     for i, at in enumerate(half):
         law = stats.norm.logpdf(grid[:, None], draws["mu"], sd)
@@ -88,7 +88,7 @@ def seen_at(draws, winds):
 def seen_pace(draws, winds, least):
     """What one law of leaks expects an hour in each wind: plumes above `least`, and the sum."""
     sd, blur = np.exp(draws["log_sd"]), np.exp(draws["log_blur"])
-    grid = np.linspace(0.0, 13.0, 651)[:, None]  # of log m
+    grid = np.linspace(*CONFIG["grids"]["sum"])[:, None]  # of log m
     step = grid[1, 0] - grid[0, 0]
     leaks = np.exp(draws["log_all"]) * stats.norm.pdf(grid, draws["mu"], sd) * step
     large, total = [], []
@@ -153,6 +153,7 @@ def seen_hidden(logs, wind, flight):
     """The same from one law of leaks seen through the wind, by its sizes alone."""
     prior = {k: v for k, v in CONFIG["seen"].items() if "a" != k[4:5]}
     names = ("mu", "log_sd", "log_half", "log_blur")
+    newton = CONFIG["newton"]["seen"]
     middle, width = (np.array([prior[k][i] for k in names]) for i in (0, 1))
 
     def logp(q):
@@ -172,13 +173,13 @@ def seen_hidden(logs, wind, flight):
         def step(q, _):  # Newton, held back where the surface is flat
             g, H = jax.grad(loss)(q), jax.hessian(loss)(q)
             v, U = jnp.linalg.eigh(H)
-            full = -U @ ((U.T @ g) / jnp.maximum(jnp.abs(v), 1e-3))
-            sizes = 0.5 ** jnp.arange(12.0)
+            full = -U @ ((U.T @ g) / jnp.maximum(jnp.abs(v), newton["flattest"]))
+            sizes = 0.5 ** jnp.arange(float(newton["halvings"]))
             tried = jax.vmap(lambda a: loss(q + a * full))(sizes)
             best = jnp.nanargmin(tried)
             return jnp.where(tried[best] < loss(q), q + sizes[best] * full, q), None
 
-        return jax.lax.scan(step, jnp.asarray(middle), None, length=60)[0]
+        return jax.lax.scan(step, jnp.asarray(middle), None, length=newton["steps"])[0]
 
     out = np.zeros(len(logs))
     for j in np.unique(flight):
@@ -256,13 +257,14 @@ def main():
 
     def often(number, H, X):
         """The slope of a Poisson regression, by Newton steps."""
+        newton = CONFIG["newton"]["often"]
         b = np.array([np.log(number.sum() / H.sum()), 0.0])
-        for _ in range(50):
+        for _ in range(newton["steps"]):
             m = H * np.exp(X @ b)
             step = np.linalg.solve(
-                X.T @ (X * m[:, None]) + 1e-9 * np.eye(2), X.T @ (number - m)
+                X.T @ (X * m[:, None]) + newton["ridge"] * np.eye(2), X.T @ (number - m)
             )
-            b = b + np.clip(step, -1, 1)
+            b = b + np.clip(step, -newton["longest"], newton["longest"])
         return b[1]
 
     pace = {}

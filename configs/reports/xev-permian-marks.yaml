@@ -8,6 +8,9 @@ plumes:
 fit_marks:
   priors: {pace: [20.0, 1.0], level: [6.0, 1.0], spread: 1.0}  # plumes an hour: a gamma law with a mean and a shape. The mean of the logarithms: a normal. Their spread: a half-normal
   nuts: {warmup: 500, draws: 1000, chains: 4, seed: 0}
+  starts:  # of the searches for the best fit, all but the level as logarithms
+    paces: [0.5, 3.0]  # the shape and the mean of the gamma law of the flights' paces
+    levels: [6.0, -0.2, -0.7]  # the level, the spread inside a flight, the spread between flights
   shortest: 1.0  # hours in the air: a shorter flight isn't forecast
   above: [3000, 5000, 10000]  # kg/h
   shares: [0.01, 0.05, 0.1, 0.5]  # the largest plumes
@@ -28,6 +31,10 @@ fit_moving_marks:
     log_all: [4.0, 1.5]  # leaks an hour, seen or not
     log_alike: [1.0, 1.0]  # how alike the paces of the flights are: the shape of a gamma law
   nuts: {warmup: 1000, draws: 1500, chains: 4, seed: 0, accept: 0.95}
+  newton:
+    seen: {steps: 60, flattest: 0.001, halvings: 12}  # a curvature below `flattest` counts as that, and a step is halved up to so many times
+    often: {steps: 50, ridge: 1.0e-9, longest: 1.0}
+  grids: {median: [0.0, 11.0, 551], sum: [0.0, 13.0, 651]}  # of the logarithm of the rate: first, last, points
   winds: [2.0, 4.0, 8.0]  # m/s, for the shares that are seen
   halves: [2.5, 5.0]  # m/s: a calm flight is below the first, a windy one above the second
   above: [150, 500, 1000]  # kg/h, for how often plumes come
