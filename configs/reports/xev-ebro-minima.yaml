@@ -33,6 +33,7 @@ fit:
   halves: 1989  # the first winter of the second half
   later: 10  # years: how often the later winters pass this level of the first half
   old: [1913, 1930]  # the years when the gauge stands at its zero mark
+  at_zero: 0.01  # m³/s: how near a lowest flow has to be to the flow of the zero mark, to count as that
   curve: [1.5, 500]  # years, the ends of a curve of return levels
   kept: 40  # its points, besides the periods
 

@@ -17,8 +17,8 @@ stages:
       size: 753002
     - path: fit.py
       hash: md5
-      md5: 677c904b620c3a19e446091aff743f27
-      size: 8088
+      md5: 097165b036de4718cc20b13c133d12d6
+      size: 8101
     - path: minima.py
       hash: md5
       md5: d6d90c503848f8d6f82387eb08f422b6
@@ -45,6 +45,7 @@ stages:
           old:
           - 1913
           - 1930
+          at_zero: 0.01
           curve:
           - 1.5
           - 500
@@ -324,6 +325,7 @@ stages:
           old:
           - 1913
           - 1930
+          at_zero: 0.01
           curve:
           - 1.5
           - 500

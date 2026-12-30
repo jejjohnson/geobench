@@ -171,7 +171,7 @@ def zero_mark():
         zero=zero,
         days=int((table.height == 0).sum()),
         years=len(lowest),
-        at_zero=int((lowest - zero).abs().lt(0.01).sum()),
+        at_zero=int((lowest - zero).abs().lt(CONFIG["at_zero"]).sum()),
         lowest={day.year: round(float(v), 2) for day, v in lowest.items()},
         still=[str(still.index[0].date()), len(still), float(still.iloc[0])],
     )
