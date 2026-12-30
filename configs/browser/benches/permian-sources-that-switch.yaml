@@ -9,7 +9,7 @@ hidden: "How often a source is seen again, by the time between two looks"
 seen: "3,048 looks at 497 sources"
 rival: count-as-seen
 verdict: >-
-  A source that's on now and then was on for 42 % of the time, in spells of 9.6 days. Forget that sources are on the list only because they were seen, and you'd say 66 %. But after more than five days 58 % of the looks see the source again, and one switch says 34 %. So one switch for all isn't the whole story.
+  Counting gets the share of the time right only because two errors cancel: misses count as off, and sources that nobody saw are forgotten. A single switch for all sources sees too few of them again after more than five days, so it isn't the whole story.
 # The report's figures, by the name of their file: its stage `draw_on_off` writes them for this page.
 figures:
   looks: "Three sources, and what the looks saw"

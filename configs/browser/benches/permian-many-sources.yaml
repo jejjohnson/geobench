@@ -9,7 +9,7 @@ hidden: "Each of four parts of the basin, from the other three"
 seen: "3,048 looks at 497 sources"
 rival: one-switch
 verdict: >-
-  Two kinds win clearly over one: a quarter of the sources are on for 83 % of the time and carry two thirds of the methane, and the others flicker for hours. A grid of 35 kinds wins once more. After five days all of them still expect too few sources to be seen again.
+  Two kinds win clearly over one: a minority of steady sources carries most of the methane, and the others flicker for hours. A whole grid of kinds wins once more. After five days all of them still expect too few sources to be seen again.
 # The report's figures, by the name of their file: its stage `draw_panel_filter` writes them for this page.
 figures:
   table: "The table that the filter runs over"

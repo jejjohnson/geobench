@@ -9,7 +9,7 @@ hidden: "The other look of a pair, minutes away"
 seen: "372 pairs of looks in which one saw a plume, and 1,222 plumes"
 rival: line-from-sizes
 verdict: >-
-  When one look saw a plume, the other one saw it in 76 % of the cases. In a wind of 3 m/s the chance is half of its best at 49 kg/h, where the sizes alone had said 193. So small leaks hide less than we thought, and hiding explains only a part of why plumes are larger in strong wind.
+  Two looks at one leak, minutes apart, tell how likely it is to be seen. Small leaks hide far less than the sizes of the plumes alone had said. Hiding explains why fewer plumes come in strong wind, and only a part of why they're larger.
 # The report's figures, by the name of their file: its stage `draw_detection` writes them for this page.
 figures:
   pairs: "Does the other look see it too?"

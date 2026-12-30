@@ -9,7 +9,7 @@ hidden: "Each look after a source's first sighting, from the looks before it"
 seen: "3,048 looks at 497 sources"
 rival: last-look
 verdict: >-
-  The switch with many kinds is 7 % better than "as in the last look", and a regression made for this one question is just as good. An hour after the third empty look a source is on with a chance of 11 % in calm air and 54 % in strong wind. For the order of visits the simple rules are good enough.
+  The switch with many kinds is better than "as in the last look", and a regression made for this one question is just as good. An empty look says much in calm air and little in strong wind. For the order of visits the simple rules are good enough.
 # The report's figures, by the name of their file: its stage `draw_is_it_on` writes them for this page.
 figures:
   now: "Four sources, followed from look to look"
