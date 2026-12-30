@@ -7,10 +7,14 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../../src/geobench/tutorials/years.py
       hash: md5
-      md5: d7eb07debad0407f910831d9a23f3f2a
-      size: 2296
+      md5: 03ef3a491d7e961d3c3294a683e38f98
+      size: 2894
     - path: ../xev-valencia-wettest-day/data/noaa.csv
       hash: md5
       md5: fb19e06a92f862005e8564a44b0b05fb
@@ -21,16 +25,16 @@ stages:
       size: 521017
     - path: fit.py
       hash: md5
-      md5: 67d973ec2b5e69b4c5419f8532955ec4
-      size: 4843
+      md5: f00e19532ec9e45a67f41296c54bdc12
+      size: 5127
     - path: pyproject.toml
       hash: md5
       md5: 2aa7e261491f95e9d95327b4fdadf224
       size: 533
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -84,8 +88,8 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: e0fd152a0e6a623679e0d5c17df0704b
-      size: 10672
+      md5: e099f695b5cba37e6caaa50fc16defc1
+      size: 15447
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
@@ -97,6 +101,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -119,8 +127,8 @@ stages:
       size: 533
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -178,8 +186,8 @@ stages:
     outs:
     - path: fits/judged.json
       hash: md5
-      md5: 66455e96d132f95b49ec294d7a066480
-      size: 4179
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
@@ -191,6 +199,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -225,24 +237,24 @@ stages:
       size: 521017
     - path: draw.py
       hash: md5
-      md5: 6c5332d6bea093f5cb5ec2f83fb689a0
-      size: 3474
+      md5: 5ff439a94e63200ca20af7ca49de7253
+      size: 3511
     - path: fits/fit.json
       hash: md5
-      md5: e0fd152a0e6a623679e0d5c17df0704b
-      size: 10672
+      md5: e099f695b5cba37e6caaa50fc16defc1
+      size: 15447
     - path: fits/judged.json
       hash: md5
-      md5: 66455e96d132f95b49ec294d7a066480
-      size: 4179
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
     - path: storms.js
       hash: md5
-      md5: 41ea7c74a1b79506e29255e59d6f2a0e
-      size: 12107
+      md5: cb59eb6cb1e1a946123c2e2ede315352
+      size: 11865
     - path: storms.py
       hash: md5
-      md5: 946da5b564ac135077bd53befd398354
-      size: 2720
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -367,11 +379,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-storms
       hash: md5
-      md5: 7c0c5d158aca1f6ab14b5f8325a16bc4.dir
-      size: 1180096
+      md5: a3100fc2a0e49c91cb19d843aca7b26d.dir
+      size: 1195564
       nfiles: 6
     - path: html
       hash: md5
-      md5: 7c0c5d158aca1f6ab14b5f8325a16bc4.dir
-      size: 1180096
+      md5: a3100fc2a0e49c91cb19d843aca7b26d.dir
+      size: 1195564
       nfiles: 6

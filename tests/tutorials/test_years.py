@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from geobench.tutorials.years import by_date, shuffle_years
+from geobench.tutorials.years import by_date, day_after_day, shuffle_years
 
 
 def test_a_date_is_in_the_same_column_in_every_year():
@@ -26,3 +26,10 @@ def test_shuffled_years_keep_the_season_and_the_blocks_but_not_the_weather():
         np.testing.assert_array_equal(block, table[first : first + 30])
     # inside a block, two dates next to each other no longer share their year
     assert (made[:, 1:] == made[:, :-1]).mean() < 0.1
+
+
+def test_the_record_comes_back_day_after_day():
+    when = pd.date_range("2023-01-01", "2025-12-31")
+    record = np.arange(1, len(when) + 1)
+    table = by_date(record, when, 2023, 3)
+    np.testing.assert_array_equal(day_after_day(table, 2023), record)
