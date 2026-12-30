@@ -242,3 +242,65 @@ stages:
     outs:
       - ../../docs/apps/browser/data/iberia-three-trends
       - html/all_moving
+  fit_moving_levels:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_moving_levels.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-three-tails/laws.py
+      - fit_moving_levels.py
+      - iberia.py
+      - moving.py
+      - pyproject.toml
+      - trends.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+          - iberia
+          - fit_moving_levels
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/moving_levels.json
+      - fits/moving_levels.npz
+  draw_moving_levels:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_moving_levels.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.py
+      - draw_moving_levels.py
+      - fits/moving_levels.json
+      - fits/moving_levels.npz
+      - iberia.py
+      - maps.py
+      - moving.py
+      - moving_levels.js
+      - pyproject.toml
+      - trends.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+          - iberia
+          - maps
+          - fit_moving_levels
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/iberia-moving-levels
+      - html/moving_levels
