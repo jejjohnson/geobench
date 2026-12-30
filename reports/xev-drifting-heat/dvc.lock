@@ -1,0 +1,465 @@
+schema: '2.0'
+stages:
+  fit_random_walk:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python fit_random_walk.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-moving-heat/curves.py
+      hash: md5
+      md5: 8703d1ce4be9b51a559c6c5d1b7247a3
+      size: 3591
+    - path: ../xev-moving-heat/fit_gp_trend.py
+      hash: md5
+      md5: 595ab97e592a10f3c828b2d2e45435f7
+      size: 10056
+    - path: ../xev-moving-heat/fits/gp_trend.json
+      hash: md5
+      md5: 0d0ff780268cd8abba3947c27b6d4208
+      size: 202212
+    - path: ../xev-moving-heat/fits/linear_trend.json
+      hash: md5
+      md5: 6cd372a17b97650c282c42db60ad02db
+      size: 86499
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-moving-heat/trends.py
+      hash: md5
+      md5: 8e0347e20e55936c2a0eaec571fc3ea8
+      size: 2391
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: fit_random_walk.py
+      hash: md5
+      md5: bb329ae4bf02cc6d01510f8356916604
+      size: 9450
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        fit_random_walk:
+          dial:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.4
+          - 0.8
+          shown: 5
+          until: 2072
+          asked:
+          - 1951
+          - 1986
+          - 2022
+          - 2032
+          - 2072
+          waves: 40
+          first_end: 1980
+          last: 2026
+          judge:
+            law:
+            - 41.8
+            - 1.65
+            - -0.22
+            small: 0.1
+            large: 0.25
+            slope: 0.2
+            jump: 1.5
+            records: 200
+            shown: 8
+            curves: 100
+            after:
+            - -20
+            - -10
+            - -1
+            - 0
+            - 10
+            - 20
+            - 35
+            thin: 2
+          draws: 4000
+          draws_many: 2000
+          seed: 0
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-moving-heat.yaml:
+        fit_gp_trend:
+          lengths:
+          - 5.0
+          - 125.0
+          - 9
+          length_prior:
+          - 25.0
+          - 0.7
+          sizes:
+          - 0.1
+          - 4.0
+          - 8
+          size_reach: 1.0
+          smooth:
+            rough: 1.5
+            page: 2.5
+          waves: 40
+          waves_many: 20
+          until: 2072
+          dial:
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          - 80.0
+          size: 0.8
+          shown: 5
+          block: 10
+          hidden:
+          - 1980
+          - 1994
+          judge:
+            law:
+            - 41.8
+            - 1.65
+            - -0.22
+            slope: 0.2
+            records: 100
+            after:
+            - 0
+            - 10
+            - 20
+            - 30
+            - 50
+          draws: 1500
+          draws_many: 300
+          every: 2
+          seed: 0
+        fit_linear_trend:
+          slope_sd: 0.5
+          priors:
+            stubborn: 0.05
+            tight: 0.2
+            page: 0.5
+            wide: 2.0
+          flat: 100.0
+          slopes:
+          - -0.3
+          - 0.7
+          - 201
+          blur: 0.015
+          asked:
+          - 1951
+          - 1986
+          - 2022
+          - 2050
+          - 2072
+          periods:
+          - 2
+          - 10
+          - 100
+          hot: 45.0
+          starts:
+          - 1951
+          - 1961
+          - 1971
+          - 1981
+          - 1991
+          origins:
+            birth: 0.0
+            first: 1951.0
+          wide: 50.0
+          chains:
+            warmup: 500
+            draws: 500
+            chains: 4
+            accept: 0.9
+          first_end: 1980
+          until: 2026
+          judge:
+            law:
+            - 41.8
+            - 1.65
+            - -0.22
+            lengths:
+            - 20
+            - 30
+            - 40
+            - 50
+            - 72
+            - 100
+            slopes:
+            - 0.0
+            - 0.1
+            - 0.2
+            - 0.4
+            records: 400
+            sure: 0.95
+          draws: 20000
+          draws_many: 500
+          batch: 50
+          seed: 0
+        fit_splines:
+          spacing: 8.0
+          spacings:
+          - 18.0
+          - 12.0
+          - 8.0
+          - 4.0
+          taus:
+          - 0.01
+          - 3.0
+          - 24
+          every: 2
+          reach:
+            1: 0.5
+            2: 0.3
+          dial:
+          - 0.01
+          - 0.03
+          - 0.1
+          - 0.3
+          - 1.0
+          - 3.0
+          - 10.0
+          until: 2072
+          compared:
+          - 1951
+          - 1975
+          - 2022
+          judge:
+            law:
+            - 41.8
+            - 1.65
+            - -0.22
+            rise: 1.5
+            bend: 0.4
+            step: 0.5
+            records: 200
+            shown: 3
+          draws: 1500
+          draws_many: 300
+          seed: 0
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/random_walk.json
+      hash: md5
+      md5: f2637f903e8f12d72969d978242725cf
+      size: 99536
+  draw_random_walk:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python draw_random_walk.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-moving-heat/fits/gp_trend.json
+      hash: md5
+      md5: 0d0ff780268cd8abba3947c27b6d4208
+      size: 202212
+    - path: ../xev-moving-heat/fits/linear_trend.json
+      hash: md5
+      md5: 6cd372a17b97650c282c42db60ad02db
+      size: 86499
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-fits/fits.js
+      hash: md5
+      md5: 9c04d5dfc615b049447713d8a57dba7b
+      size: 2271
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: draw_random_walk.py
+      hash: md5
+      md5: ee395a3c56c1a62f1deb3349839b77c1
+      size: 2500
+    - path: fits/random_walk.json
+      hash: md5
+      md5: f2637f903e8f12d72969d978242725cf
+      size: 99536
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: random_walk.js
+      hash: md5
+      md5: 2604b49bbfbc7b10e85a906edabcf4d4
+      size: 5992
+    - path: sheets.py
+      hash: md5
+      md5: c22826ec0c4688e95ea538e2e0ccff29
+      size: 1208
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.js
+      hash: md5
+      md5: 6e9565fc8d7f0ede28236b4e81383447
+      size: 518
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-random-walk
+      hash: md5
+      md5: 3e54f94fe3c459a4fc0fd03e458f954f.dir
+      size: 337008
+      nfiles: 6
+    - path: html/random_walk
+      hash: md5
+      md5: 3e54f94fe3c459a4fc0fd03e458f954f.dir
+      size: 337008
+      nfiles: 6

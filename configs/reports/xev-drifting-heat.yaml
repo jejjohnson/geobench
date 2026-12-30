@@ -1,0 +1,32 @@
+# The settings of reports/xev-drifting-heat, a section for each script (geobench.tutorials.settings reads them).
+
+walk:
+  places: [33.0, 53.0, 0.08]  # degC: the grid of the location, from, to, step
+  scales: [1.0, 2.8, 14]  # degC: from, to, how many, evenly in the logarithm
+  shapes: [-0.6, 0.3, 19]  # from, to, how many
+  steps: [0.05, 1.2, 14]  # degC a year: from, to, how many, evenly in the logarithm; a step of zero is added
+  large: [0.5, 0.01]  # degC a year, none: a step above the first has a chance of the second
+  levels: 25.0  # degC: how far a return level may lie above the location
+
+fit_random_walk:
+  dial: [0.05, 0.1, 0.2, 0.4, 0.8]  # degC a year: one step size at a time
+  shown: 5  # draws from the prior
+  until: 2072
+  asked: [1951, 1986, 2022, 2032, 2072]
+  waves: 40  # directions of the walk around a line that are kept, of the 122 years
+  first_end: 1980  # the first year to stand in, for the score of the next one
+  last: 2026  # the last year after the record
+  judge:  # made-up records of 72 years
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    small: 0.1  # degC a year: the steps of a walk
+    large: 0.25
+    slope: 0.2  # degC per decade
+    jump: 1.5  # degC, in the middle of the record
+    records: 200
+    shown: 8  # which record with a jump is drawn
+    curves: 100  # of the records with a jump, for the whole curve
+    after: [-20, -10, -1, 0, 10, 20, 35]  # years since the jump
+    thin: 2  # every second value of the axes of the grid
+  draws: 4000  # for each step size
+  draws_many: 2000
+  seed: 0
