@@ -1,0 +1,49 @@
+# The settings of reports/xev-valencia-rain-season, a section for each script (geobench.tutorials.settings reads them).
+
+season:
+  years: [1938, 2025]  # the first and the last full year
+  heavy: 30.0  # mm in a day
+  apart: 1  # days between two heavy days of the same storm, at most
+  waves: 3  # of the smooth rate
+  inside: 0.9  # the share of an interval
+  prior: {level: 1.0, reach: 1.0, wave: 1.0, months: {shape: 1.0, years: 0.5}}  # log storms a year; log storms a year; none; storms and years, spread over the months
+  steps: 30  # of Newton's method, more than enough
+  grid: 365  # points of a year, for the integral
+
+fit:
+  tried: [0, 1, 2, 3, 4, 5]  # waves
+  folds: 8  # each of 11 years
+  windows:  # first day and length in days, for the table
+    october: ["10-01", 31]
+    may: ["05-01", 31]
+    july: ["07-01", 31]
+    year: ["01-01", 365]
+  halves: 1982  # the first year of the second half
+  warmup: 1000
+  draws: 1000  # of each chain
+  chains: 4
+  simulated: 1000  # records, for the usual size of a distance
+  seed: 0
+
+judge:
+  records: 1000  # made from the smooth rate, for each length
+  years: [22, 88]
+  windows: {october: ["10-01", 31], may: ["05-01", 31]}
+  cells: 4000  # draws of each posterior
+  seed: 1
+
+check:
+  warmup: 500
+  draws: 1000  # of each chain
+  chains: 4
+  per_year: 24  # points for the package's integral
+  near: 0.03  # how far a mean of the coefficients may be from that of the fit
+  records: 2000  # drawn with the package's own sampler
+  points: [100, 177, 2113]  # for the integral over the whole record
+  most: 500  # candidates that fit in one of them
+  close: 0.03  # how far the share of them with a storm in a window may be from the chance
+  seed: 0
+
+draw:
+  kept: 300  # draws of the posterior, for the bands
+  start: ["10-01", 14]  # the window that the third figure starts on
