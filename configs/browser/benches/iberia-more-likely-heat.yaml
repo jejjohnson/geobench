@@ -1,0 +1,26 @@
+# A tutorial report that asks how much more likely the warming made the hottest day of a record, and tests such a ratio on
+# the years that came after a fit. It ranks nothing on one hidden part, so it has no parts and no results.
+id: iberia-more-likely-heat
+problem: extreme-values
+dataset: iberia-hottest-days
+name: How much more likely the warming made a hot day
+report: xev-two-climates
+drawn_by: draw_probability_ratio
+hidden: The 25 years after 2000, from fits that end there. The fits are asked how often a level that came once in 10 years until then is passed later.
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells, and the warming of the globe"
+rival: normal-maxima
+verdict: >-
+  The warming made the 42.2 °C of 14 August 2021 in Madrid more than 100 times as likely if only the location of the law
+  moves, and at least 2 times if its scale moves too. In 76 % of the draws the climate without the warming practically
+  never gets there. Fits that end in 2000 foresaw that later years pass an old 10-year level 3.5 times as often, and 4.2
+  times came.
+# The report's figures, by the name of their file: its stage `draw_probability_ratio` writes them for this page.
+figures:
+  event: The hottest day of Madrid's record
+  worlds: The same day in two climates
+  height: The hotter the event, the larger the ratio
+  draws: Most draws have no ratio at all
+  ahead: Said in 2000, and what came
+  map: Once in 100 years today, and without the warming
+next: >-
+  How many degrees hotter the warming made the same day.

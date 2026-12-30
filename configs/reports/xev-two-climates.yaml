@@ -1,0 +1,28 @@
+# The settings of reports/xev-two-climates, a section for each script (geobench.tutorials.settings reads them).
+
+climates:
+  never: 1.0e-6  # a chance in one year below this one counts as "practically never", and a ratio above its inverse as "no limit"
+
+fit_probability_ratio:
+  place: madrid
+  before: 0.0  # degC of warming: the climate without it
+  heights: [38.0, 43.0, 51]  # degC: the axis of the ratio
+  asked: [40.0, 41.0]  # degC: easier events, for the table; the event itself comes on top
+  worlds: [0.0, 2.0, 41]  # degC of warming: the climates of the figure
+  bins: [0.0, 6.0, 24]  # of the logarithm of the ratio, base 10
+  draws: 20000
+  kept: 500  # draws, for the figures
+  split: 2001  # the first year that the early fit doesn't see
+  pieces: [[2001, 2012], [2013, 2025]]  # the years after the split, in two halves
+  period: 10  # years: the event whose ratio is tested on the years after the split
+  often: 100  # years: the event of the map, in the climate of the last year
+  map_draws: 1000  # in each cell
+  points: 24  # of the integral for the chance that the last year is the highest
+  power: 5  # its variable is u^5, so that its points lie where u is near 1
+  least: 200  # independent draws that a fit must be worth
+  made:  # records that end with an event that made the news
+    effects: [1.5, 3.5]  # degC per degC of warming
+    records: 400
+    tried: 40000  # records to pick those from
+    draws: 1000
+  seed: 0
