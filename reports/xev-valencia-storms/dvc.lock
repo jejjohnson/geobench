@@ -25,8 +25,8 @@ stages:
       size: 533
     - path: storms.py
       hash: md5
-      md5: 02f3005b047e35e3e14eb7daed36f0c5
-      size: 2769
+      md5: 946da5b564ac135077bd53befd398354
+      size: 2720
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -80,8 +80,8 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: 17030b323b8cfb4f863034b5b135d690
-      size: 10696
+      md5: bbce8b2f79e747c4fa8b200773c71753
+      size: 10695
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
@@ -115,8 +115,8 @@ stages:
       size: 533
     - path: storms.py
       hash: md5
-      md5: 5dcf00ec9bebb63c8d52af4802d9cc50
-      size: 2759
+      md5: 946da5b564ac135077bd53befd398354
+      size: 2720
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -174,8 +174,8 @@ stages:
     outs:
     - path: fits/judged.json
       hash: md5
-      md5: 0f589d474ae66aef5126c37f3081e21e
-      size: 4169
+      md5: 66455e96d132f95b49ec294d7a066480
+      size: 4179
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
@@ -221,24 +221,24 @@ stages:
       size: 521017
     - path: draw.py
       hash: md5
-      md5: 39c0261433b68979cf63a56f139af74a
-      size: 3438
+      md5: 6c5332d6bea093f5cb5ec2f83fb689a0
+      size: 3474
     - path: fits/fit.json
       hash: md5
-      md5: ab33465f6dbe0fa96b713b221dc118f3
-      size: 10688
+      md5: bbce8b2f79e747c4fa8b200773c71753
+      size: 10695
     - path: fits/judged.json
       hash: md5
-      md5: 0f589d474ae66aef5126c37f3081e21e
-      size: 4169
+      md5: 66455e96d132f95b49ec294d7a066480
+      size: 4179
     - path: storms.js
       hash: md5
       md5: 41ea7c74a1b79506e29255e59d6f2a0e
       size: 12107
     - path: storms.py
       hash: md5
-      md5: 5dcf00ec9bebb63c8d52af4802d9cc50
-      size: 2759
+      md5: 946da5b564ac135077bd53befd398354
+      size: 2720
     - path: uv.lock
       hash: md5
       md5: 362462176cc876c74015980d52ea5480
@@ -299,7 +299,7 @@ stages:
           together: 11
           seed: 0
           halves: 2000
-          one: 1
+          below: 0.95
           prior:
             spread: 50.0
             shape: 0.2
@@ -363,11 +363,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-storms
       hash: md5
-      md5: 05a095e155ec49f44018ba317ccc50ae.dir
+      md5: 6a171a5c0190ce87f165b03b8f6627cc.dir
       size: 1180078
       nfiles: 6
     - path: html
       hash: md5
-      md5: 05a095e155ec49f44018ba317ccc50ae.dir
+      md5: 6a171a5c0190ce87f165b03b8f6627cc.dir
       size: 1180078
       nfiles: 6

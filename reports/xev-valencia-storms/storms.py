@@ -15,7 +15,7 @@ from geobench.tutorials.settings import read_settings
 
 
 jax.config.update("jax_enable_x64", True)
-_log_density = jax.jit(gpd_log_prob)
+_log_density, _level = jax.jit(gpd_log_prob), jax.jit(gpd_return_level)
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
 ENDS = (0.5, (1 - CONFIG["inside"]) / 2, (1 + CONFIG["inside"]) / 2)
@@ -58,15 +58,14 @@ def level(excess, u, years, grid):
     padded = np.zeros(64 * (many // 64 + 1))  # few sizes to compile for
     padded[:many] = excess
     w = grid.weights(grid.each(padded[:, None])[:many].sum(0))
-    keep = w > 1e-9 * w.max()
-    scale, shape, w = grid.cells["scale"][keep], grid.cells["shape"][keep], w[keep]
+    scale, shape = grid.cells["scale"], grid.cells["shape"]
     # how many events a year is unknown too: a Gamma law, in equally likely steps
     k = (np.arange(CONFIG["rates"]) + 0.5) / CONFIG["rates"]
     rates = gamma.ppf(k, len(excess) + 0.5)[:, None] / years
-    z = u + np.asarray(gpd_return_level(CONFIG["period"] * rates, scale, shape))
-    ws = np.tile(w / w.sum() / len(k), len(k))
+    z = u + np.asarray(_level(CONFIG["period"] * rates, scale, shape))
+    ws = np.tile(w / len(k), len(k))
     return dict(
         level=weighted_quantiles(z.ravel(), ws, ENDS).tolist(),
-        shape=float(weighted_quantiles(shape, w / w.sum(), ENDS)[0]),
+        shape=float(weighted_quantiles(shape, w, ENDS)[0]),
         many=len(excess),
     )
