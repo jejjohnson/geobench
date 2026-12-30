@@ -29,8 +29,8 @@ stages:
       size: 8122
     - path: flows.py
       hash: md5
-      md5: 1e367cb23165b55679327a76ab125f21
-      size: 5231
+      md5: a1fe58860c0cedcaed1719202d927051
+      size: 5243
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -75,6 +75,7 @@ stages:
           rate: 0.01
           steps: 600
           em_steps: 300
+          fewest: 1e-06
           floor: 0.0001
         plumes:
           longest: 30
@@ -104,12 +105,12 @@ stages:
       size: 4111
     - path: fit_flow_study.py
       hash: md5
-      md5: ba6c65f858b1b692fa3bc6d045fbd9a8
-      size: 2289
+      md5: 121e6462d73f6a3f7fe50263407601e7
+      size: 2473
     - path: flows.py
       hash: md5
-      md5: 1e367cb23165b55679327a76ab125f21
-      size: 5231
+      md5: a1fe58860c0cedcaed1719202d927051
+      size: 5243
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -147,6 +148,7 @@ stages:
           rate: 0.01
           steps: 600
           em_steps: 300
+          fewest: 1e-06
           floor: 0.0001
         plumes:
           longest: 30
@@ -157,8 +159,8 @@ stages:
     outs:
     - path: fits/flow_study.json
       hash: md5
-      md5: ebbae755931a26ae66549210317a82a4
-      size: 4291
+      md5: b5867d2b19dd707acb15c30a1d833b25
+      size: 4290
   draw_flow_marks:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_flow_marks.py
     deps:
@@ -212,8 +214,8 @@ stages:
       size: 436281
     - path: fits/flow_study.json
       hash: md5
-      md5: ebbae755931a26ae66549210317a82a4
-      size: 4291
+      md5: b5867d2b19dd707acb15c30a1d833b25
+      size: 4290
     - path: flow_marks.js
       hash: md5
       md5: eeb60d235be6409c4fed53eef1f9b069
@@ -270,13 +272,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/permian-plume-shapes
       hash: md5
-      md5: 5246e2291b2a65ffb1a3bd1c3b45905d.dir
-      size: 772549
+      md5: ae5ceb6ab674fb246765dc550d790b04.dir
+      size: 772544
       nfiles: 5
     - path: html/flow_marks
       hash: md5
-      md5: 5246e2291b2a65ffb1a3bd1c3b45905d.dir
-      size: 772549
+      md5: ae5ceb6ab674fb246765dc550d790b04.dir
+      size: 772544
       nfiles: 5
   fit_moving_marks:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_moving_marks.py

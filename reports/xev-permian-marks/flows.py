@@ -67,7 +67,7 @@ def mixture_logp(x, w, key, parts):
     def step(state, _):
         logp = each(state)
         belongs = jnp.exp(logp - logsumexp(logp, 0)) * w
-        n = belongs.sum(1) + 1e-6
+        n = belongs.sum(1) + CONFIG["fewest"]
         mean = belongs @ x / n[:, None]
         off = x[None] - mean[:, None]
         cover = jnp.einsum("kn,kni,knj->kij", belongs, off, off) / n[:, None, None]

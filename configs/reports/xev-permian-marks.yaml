@@ -57,6 +57,7 @@ flows:
   rate: 0.01  # of Adam
   steps: 600
   em_steps: 300
+  fewest: 0.000001  # added to the marks of each part of a mixture, so that an empty part divides by something
   floor: 0.0001  # added to the variances of a mixture, so that no part shrinks to a point
 
 fit_flow_marks:

@@ -42,7 +42,10 @@ def main():
                 use[rng.choice(CONFIG["pool"], size, replace=False)] = 1
                 rows.append(use)
         use = np.array(rows)
-        check = use * (rng.random(use.shape) < CONFIG["check"])
+        # at least one mark is in the check, or nothing says when to stop
+        lot = np.where(use == 1, rng.random(use.shape), 1.0)
+        check = (lot < CONFIG["check"]) | (lot == lot.min(1, keepdims=True))
+        check = check.astype(float)
         data = (
             x,
             jnp.asarray(use - check, jnp.float32),
