@@ -75,3 +75,28 @@ fit_gp_trend:
   draws_many: 300
   every: 2
   seed: 0
+
+iberia:
+  prior: {centre: 37.0, reach: 8.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none: those of tutorial 7.1
+  trends: {place: 1.0, width: 0.1, bend: 0.05}  # degC, none, none per decade: the priors, normal laws around zero
+
+maps:
+  places: {madrid: [40.4, -3.7], seville: [37.4, -6.0], valencia: [39.5, -0.4], barcelona: [41.4, 2.1], bilbao: [43.3, -2.9], lisbon: [38.7, -9.1], granada: [37.2, -3.6], zaragoza: [41.7, -0.9]}  # latitude and longitude
+
+fit_all_moving:
+  place: [40.4, -3.7]  # latitude and longitude of the cell of the page, Madrid
+  period: 100  # years
+  asked: [1950, 2025, 2075]
+  folds: 8  # every eighth year is hidden, then the next
+  split: 2000  # the last year of the fit that is asked about the later ones
+  luck: {shuffles: 100, every: 5}  # orders of the years, and one cell in so many
+  sure: 0.95  # of the posterior on one side of zero: a trend shows
+  judge:  # made-up records like Madrid's
+    law: [38.8, 0.55, 1.2, -0.25]  # degC, degC per decade, degC, none
+    truths: {nothing: [0.0, 0.0], wider: [0.05, 0.0], narrower: [-0.05, 0.0], heavier: [0.0, 0.04]}  # per decade: log scale, shape
+    records: 300
+  draws: 20000
+  draws_map: 2000
+  draws_many: 400
+  batch: 64
+  seed: 0
