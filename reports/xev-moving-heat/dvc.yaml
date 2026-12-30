@@ -58,3 +58,65 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-straight-trend
       - html/linear_trend
+  fit_splines:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_splines.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - curves.py
+      - fit_splines.py
+      - fits/linear_trend.json
+      - moving.py
+      - pyproject.toml
+      - trends.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+          - fit_linear_trend
+          - fit_splines
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/splines.json
+  draw_splines:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_splines.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-fits/fits.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - curves.py
+      - draw_splines.py
+      - fits/linear_trend.json
+      - fits/splines.json
+      - moving.js
+      - moving.py
+      - pages.py
+      - pyproject.toml
+      - splines.js
+      - trends.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+          - fit_splines
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-smooth-trend
+      - html/splines
