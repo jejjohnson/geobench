@@ -118,7 +118,7 @@ def main():
 
     # the tail: what a flow says about sizes that it has hardly seen
     flow, middle, wide = final(rate, rng)
-    grid = np.linspace(0.0, 13.0, 1301)
+    grid = np.linspace(*CONFIG["tail_grid"])
     dens = np.exp(
         np.asarray(flow.log_prob(jnp.asarray((grid[:, None] - middle) / wide)))
     )

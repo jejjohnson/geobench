@@ -123,7 +123,7 @@ def main():
         def loss(q, read=read):
             return -strip_after_strip(read, q[0], *np.exp(q[1:]))[0].sum()
 
-        q = optimize.minimize(loss, [6.0, -0.25, -0.7, -1.2], method="Nelder-Mead").x
+        q = optimize.minimize(loss, CONFIG["start"], method="Nelder-Mead").x
         settings.append([q[0], *np.exp(q[1:])])
         each, ahead, early, of = strip_after_strip(
             strips_of(logs[b], flight[b], strip[b]), q[0], *np.exp(q[1:])

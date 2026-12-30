@@ -46,6 +46,7 @@ fit_moving_marks:
 
 fit_season:
   redrawn: 4000  # sets of flights drawn again
+  start: [6.0, -0.25, -0.7, -1.2]  # of the search for the settings of the strips: the level, then the logarithms of the spreads
   first_strips: 1  # strips of a flight that are read before its level counts
   made: {campaigns: 2000}  # without a trend, with the flights of 2019
   seed: 0
@@ -66,6 +67,7 @@ fit_flow_marks:
   step: 5  # m, in which the lengths come. They're spread over it at random
   longest: 285  # m, where the measurement of a length stops
   above: [3000, 5000, 10000, 30000]  # kg/h
+  tail_grid: [0.0, 13.0, 1301]  # of the logarithm of the rate: first, last, points
   grid: 48  # points a side, for the maps of the density
   redrawn: 4000  # sets of flights drawn again
   seed: 0

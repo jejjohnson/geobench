@@ -25,8 +25,8 @@ stages:
       size: 4111
     - path: fit_flow_marks.py
       hash: md5
-      md5: 0124bf3f9746081c5253b7f04e4e03e1
-      size: 8117
+      md5: 28303bb75e9a08b98c315239ca28680e
+      size: 8122
     - path: flows.py
       hash: md5
       md5: 1e367cb23165b55679327a76ab125f21
@@ -62,6 +62,10 @@ stages:
           - 5000
           - 10000
           - 30000
+          tail_grid:
+          - 0.0
+          - 13.0
+          - 1301
           grid: 48
           redrawn: 4000
           seed: 0
@@ -245,6 +249,10 @@ stages:
           - 5000
           - 10000
           - 30000
+          tail_grid:
+          - 0.0
+          - 13.0
+          - 1301
           grid: 48
           redrawn: 4000
           seed: 0
@@ -417,8 +425,8 @@ stages:
       size: 9910
     - path: fit_season.py
       hash: md5
-      md5: 73f2935d81c8eb34380e5749f464f015
-      size: 6118
+      md5: bec6f0b6047c8346c0a02cb8908a73a7
+      size: 6109
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -479,6 +487,11 @@ stages:
           seed: 0
         fit_season:
           redrawn: 4000
+          start:
+          - 6.0
+          - -0.25
+          - -0.7
+          - -1.2
           first_strips: 1
           made:
             campaigns: 2000
