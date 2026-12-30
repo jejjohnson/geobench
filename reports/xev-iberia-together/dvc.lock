@@ -240,8 +240,8 @@ stages:
       nfiles: 2
     - path: fit_gaussian_copula.py
       hash: md5
-      md5: 725f7e2d3ded562d37c969e5451b7829
-      size: 7374
+      md5: 9758cf22dab7dc196aad1ffbc8ae6e83
+      size: 7412
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -288,6 +288,7 @@ stages:
           - 30
           present: 45
           days: 400000
+          batch: 20000
           smallest: 0.0001
           start:
           - 0.3
@@ -535,8 +536,8 @@ stages:
       size: 1430
     - path: fit_gaussian_copula.py
       hash: md5
-      md5: 725f7e2d3ded562d37c969e5451b7829
-      size: 7374
+      md5: 9758cf22dab7dc196aad1ffbc8ae6e83
+      size: 7412
     - path: fits/gaussian_copula.json
       hash: md5
       md5: 5ed044b4dcd1f5aabfba6ba7631091c9
@@ -597,6 +598,7 @@ stages:
           - 30
           present: 45
           days: 400000
+          batch: 20000
           smallest: 0.0001
           start:
           - 0.3
@@ -1290,8 +1292,8 @@ stages:
       nfiles: 2
     - path: fit_hot_and_dry.py
       hash: md5
-      md5: 8664e0f6f3b56db6b12046061ff5b015
-      size: 9553
+      md5: 3c45de87011ada2c9d681f0b76c9db65
+      size: 9531
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -1350,6 +1352,7 @@ stages:
             - 3.0
             - 5.0
           chain:
+            num_chains: 4
             num_warmup: 1000
             num_samples: 2000
           kept: 1000
@@ -1578,8 +1581,8 @@ stages:
       size: 1126
     - path: fit_hot_and_dry.py
       hash: md5
-      md5: 8664e0f6f3b56db6b12046061ff5b015
-      size: 9553
+      md5: 3c45de87011ada2c9d681f0b76c9db65
+      size: 9531
     - path: fits/hot_and_dry.json
       hash: md5
       md5: 03d3bcd4b7cfe4c20d448fe9ebb74924
@@ -1655,6 +1658,7 @@ stages:
             - 3.0
             - 5.0
           chain:
+            num_chains: 4
             num_warmup: 1000
             num_samples: 2000
           kept: 1000

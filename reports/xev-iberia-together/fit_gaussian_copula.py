@@ -70,12 +70,13 @@ def made(corr, rng):
     near = turn * np.maximum(size, CONFIG["smallest"]) @ turn.T
     scale = np.sqrt(np.diag(near))
     root = np.linalg.cholesky(near / scale / scale[:, None])
-    out, step = 0, 20000
-    for _ in range(CONFIG["days"] // step):
+    out, days = 0, CONFIG["days"]
+    for first in range(0, days, CONFIG["batch"]):
+        step = min(CONFIG["batch"], days - first)
         z = rng.standard_normal((step, len(corr))) @ root.T
         over = z[:, :, None] > norm.ppf(LEVELS)
         out = out + crowds(over, np.full(step, len(corr))).sum(0)
-    return out / (CONFIG["days"] // step * step), moved
+    return out / days, moved
 
 
 def tell(rng):

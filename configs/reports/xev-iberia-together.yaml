@@ -99,6 +99,7 @@ fit_gaussian_copula:
   many: [1, 2, 5, 10, 20, 30]  # stations at once
   present: 45  # stations that a day must have to be counted
   days: 400000  # made-up days
+  batch: 20000  # made at a time
   smallest: 1.0e-4  # eigenvalue of a correlation matrix
   start: [0.3, 60.0, 600.0]  # the share and the two ranges, km, where the search for the curve starts
   toy: {correlation: 0.7, levels: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999, 0.9995, 0.9999]}
@@ -128,7 +129,7 @@ fit_hot_and_dry:
   periods: [3, 5, 10]  # years: a summer among the hottest, and the driest, 1 in so many
   station: SP000003195  # Madrid, El Retiro
   prior: {at: [30.0, 9.0], at_spread: [5.0, 4.0], drift: [0.5, 0.5], size: [3.0, 5.0]}  # °C and √mm; a decade
-  chain: {num_warmup: 1000, num_samples: 2000}
+  chain: {num_chains: 4, num_warmup: 1000, num_samples: 2000}
   kept: 1000  # draws for the return periods
   asked: 10  # years
   events: [2003, 2022, 2025]

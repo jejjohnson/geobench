@@ -123,7 +123,6 @@ if __name__ == "__main__":
     SEEN = np.isfinite(heat[:, s]) & np.isfinite(rain[:, s])
     chain = MCMC(
         NUTS(model),
-        num_chains=4,
         chain_method="vectorized",
         progress_bar=False,
         **CONFIG["chain"],
