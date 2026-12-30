@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: df6e791e1989171c507c86bb8f6418e7
       size: 4026
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
     - path: ../../src/geobench/tutorials/grids.py
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
@@ -21,8 +25,8 @@ stages:
       size: 4344
     - path: maxima.py
       hash: md5
-      md5: c301bcde7b55a1ea2f7aa46a9f8e0f01
-      size: 2854
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
     - path: pyproject.toml
       hash: md5
       md5: 0e9dda41252ed5d4f5c287c0775833fb
@@ -83,6 +87,10 @@ stages:
   fit:
     cmd: env PYTHONPATH=../../src uv run --locked python fit.py
     deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
     - path: ../../src/geobench/tutorials/grids.py
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
@@ -97,8 +105,8 @@ stages:
       size: 8298
     - path: maxima.py
       hash: md5
-      md5: c301bcde7b55a1ea2f7aa46a9f8e0f01
-      size: 2854
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
     - path: pyproject.toml
       hash: md5
       md5: 0e9dda41252ed5d4f5c287c0775833fb
@@ -261,6 +269,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
     - path: ../../src/geobench/tutorials/grids.py
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
@@ -307,8 +319,8 @@ stages:
       size: 159893
     - path: maxima.py
       hash: md5
-      md5: c301bcde7b55a1ea2f7aa46a9f8e0f01
-      size: 2854
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
     - path: uv.lock
       hash: md5
       md5: d1c3b9181f8e4935e4a593604e070e78
