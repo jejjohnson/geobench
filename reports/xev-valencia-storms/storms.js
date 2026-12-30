@@ -6,10 +6,8 @@ const named = (i) => `${WHEN[i].getUTCDate()} ${MONTHS[WHEN[i].getUTCMonth()]} $
 const ABOVE = Object.fromEntries(Object.keys(KINDS).map((k) => [k, [...X_[k].keys()].filter((i) => X_[k][i] > lineOf(k))]));
 const byRuns = (k, r) => ABOVE[k].reduce((all, i) => { const last = all.at(-1); last && i - last.at(-1) - 1 < r ? last.push(i) : all.push([i]); return all; }, []);   // an event ends after r days below the line
 const peakOf = (k, list) => list.reduce((b, i) => (X_[k][i] > X_[k][b] ? i : b), list[0]);
-function byPeaks(k, d) {   // the highest day first, and none within d days of one that is kept; a row of equal days is one peak, at its first
-  const x = X_[k], v = (i) => (i < 0 || i >= many || isNaN(x[i]) ? 0 : x[i]), tops = ABOVE[k].filter((i) => { let e = i; while (v(e + 1) === v(i)) e++; return v(i - 1) < v(i) && v(e + 1) < v(i); }), kept = [];
-  for (const i of tops.sort((a, b) => x[b] - x[a] || b - a)) if (kept.every((j) => Math.abs(i - j) >= d)) kept.push(i); return kept.sort((a, b) => a - b);
-}
+// the highest day first, and none within d days of one that is kept; equal days come in the library's order
+const byPeaks = (k, d) => DATA.records[k].tops.reduce((kept, i) => (kept.every((j) => Math.abs(i - j) >= d) ? [...kept, i] : kept), []).sort((a, b) => a - b);
 const kinds = (box, start, act) => choose(box, Object.entries(KINDS).map(([k, w]) => [k, w[0]]), start, act);
 
 // ---- every day, and what counts of it: after the standard plot of yearly maxima (docs/apps/plots, `block-maxima`)

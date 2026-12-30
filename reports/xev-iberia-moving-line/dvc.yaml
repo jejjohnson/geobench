@@ -1,0 +1,66 @@
+# The fits and figures of the page on quantile-regression thresholds: `pixi run dvc repro reports/xev-iberia-moving-line/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes a minute and `judge` half of one on four cores.
+# The maps are those of `../xev-iberia-space-maxima`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - fit.py
+      - line.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-moving-line.yaml:
+          - fit
+          - line
+    outs:
+      - fits/fit.json
+      - fits/slopes.npz
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/climate.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - judge.py
+      - line.py
+      - made.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-moving-line.yaml:
+          - fit
+          - judge
+          - line
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw.py
+      - fits/fit.json
+      - fits/judged.json
+      - fits/slopes.npz
+      - moving.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-moving-line.yaml:
+          - draw
+          - judge
+          - line
+    outs:
+      - ../../docs/apps/browser/data/iberia-moving-line
+      - html

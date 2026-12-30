@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it draws a line that moves with the climate,
+# and tests the slopes and levels on simulated summers. So it has no parts and no results, and its
+# page shows the report's figures.
+id: iberia-moving-line
+problem: extreme-values
+dataset: iberia-hottest-days
+name: "A threshold that moves with the climate"
+report: xev-iberia-moving-line
+hidden: Nothing of the maps. The slopes and levels are tested on 400 simulated records whose warming is known.
+seen: "the highest temperature of every day from 1950 to 2025, in 997 cells"
+rival: normal-maxima
+verdict: >-
+  In the cell of Seville the line that 95 % of the summer days stay below rises by 0.31 °C in ten
+  years, and over Iberia by 0.46 °C, a bit faster than the middle of the days. With one value for all
+  years, today's 100-year level is 0.6 °C too low on simulated records that warm. A line that knows
+  the year is 0.2 °C too high.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: A line that moves, and the days above it
+  tilt: Find the line by hand
+  season: Which months have the days above the line
+  map: The rise of the hot days in Iberia
+  known: "Is today's level right?"
+next: >-
+  A tail that changes too: a scale and a shape that move with the climate.
