@@ -1,0 +1,19 @@
+# The environment of every stage: `PYTHONPATH=../../src:../xev-central-italy uv run python fit_history.py` in this folder.
+[project]
+name = "xev-central-italy-history"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@137d1d9afd9c865e43f43b9ff83a9f5ffec36d8a#subdirectory=packages/pyrox-xtreme",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optax==0.2.8",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
