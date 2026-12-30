@@ -1,0 +1,28 @@
+# The settings of reports/xev-seville-fits, a section for each script (geobench.tutorials.settings reads them).
+
+shared:  # the most likely GEV of many records at once
+  steps: 40
+  halvings: 12  # of a step that goes too far
+  least_curvature: 1.0e-3
+  lowest_shape: -1.0  # below it the likelihood has no top
+  flat: 1.0e-4  # nats per unit: the slope at a top
+
+fit_likelihood:
+  close: 0.001  # nats below the top: arrived
+  steps: 30  # at most, of Newton and BFGS
+  descent: {steps: 3000, rate: 0.002}  # down the slope
+  starts:  # location degC, scale degC, shape
+    gumbel: [41.6, 1.4, 0.0]
+    wide: [45.0, 6.0, 0.3]
+    tight: [44.0, 3.0, -0.4]
+  random: {starts: 2000, tried: 200, steps: 200, box: {location: [35.0, 50.0], scale: [0.3, 8.0], shape: [-0.8, 0.8]}}  # degC, degC, none
+  surface: {location: [39.0, 46.0, 351], scale: [0.8, 7.0, 63], shape: [-0.7, 0.75, 73]}
+  judge:  # made-up records with a known shape
+    shapes: {heat: -0.22, light: 0.0, rain: 0.18, contents: 0.1}  # the last is the example of the contents page
+    location: 41.7  # degC
+    scale: 1.7  # degC
+    lengths: [15, 20, 30, 50, 72, 150]  # years
+    records: 4000
+    bins: [-1.0, 1.0, 40]
+    believable: [-0.2, 0.4]  # shapes outside are called absurd on the contents page, for the last law
+  seed: 0

@@ -1,0 +1,59 @@
+# The fits and figures of the pages of chapter 6 of the extremes series: `pixi run dvc repro reports/xev-seville-fits/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than two minutes on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`,
+# and the law, its priors and the axis those of chapter 4 (`../xev-three-tails`).
+stages:
+  fit_likelihood:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_likelihood.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_likelihood.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_likelihood
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/likelihood.json
+  draw_likelihood:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_likelihood.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_likelihood.py
+      - fits.js
+      - fits/likelihood.json
+      - likelihood.js
+      - pages.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_likelihood
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-way-up
+      - html/likelihood
