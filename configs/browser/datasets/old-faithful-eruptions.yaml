@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: old-faithful-eruptions
+name: Eruptions of Old Faithful
+what: "Every eruption of the geyser in two weeks: the minutes since the one before, and how long it lasted"
+# No file in configs/records/: the report's own script fetches it.
+records: []
+unit: minutes
+carrier: Table
+place: Yellowstone, 44.5° N, 110.8° W
+years: "1 to 15 August 1985"
+size: "299 eruptions"
+source: "Observers at the geyser, published by Azzalini and Bowman (1990)"
+reference: {text: "Azzalini and Bowman 1990, Applied Statistics 39", url: "https://doi.org/10.2307/2347385"}
+get: {text: "The data set geyser of the R package MASS, as a CSV file", url: "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/MASS/geyser.csv"}
+used: []
+trap: >-
+  The gap of a row is the one before its eruption, not the one after it. Some lengths at night were only noted as
+  short, medium or long, and stand in the table as 2, 3 and 4 minutes.

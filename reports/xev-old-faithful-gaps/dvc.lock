@@ -1,0 +1,245 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: data/eruptions.csv
+      hash: md5
+      md5: 169ca630613d7eba6630aff9d47a79ba
+      size: 2447
+    - path: fit.py
+      hash: md5
+      md5: 17ee52f5f2acc6d8e7eb0057bb7265f6
+      size: 7976
+    - path: gaps.py
+      hash: md5
+      md5: 2a9aba16571c91d6c8f7f79427c5296a
+      size: 3725
+    - path: pyproject.toml
+      hash: md5
+      md5: 95fe21bc8da1cad807c87e58a035e035
+      size: 487
+    - path: uv.lock
+      hash: md5
+      md5: 4255f0211f16890eb01592ad0aca9703
+      size: 48165
+    params:
+      ../../configs/reports/xev-old-faithful-gaps.yaml:
+        fit:
+          days: 3
+          warmup: 500
+          draws: 500
+          chains: 4
+          kept: 400
+          soon: 10
+          quiet:
+          - 0
+          - 30
+          - 60
+          - 90
+          until: 110
+          window: 6
+          simulated: 2000
+          seed: 0
+        gaps:
+          long: 3.0
+          inside: 0.9
+          minutes: 1000
+          prior:
+            gap:
+              median: 60.0
+              spread: 0.5
+            shape:
+              median: 3.0
+              spread: 1.5
+            short:
+              median: 50.0
+              spread: 0.15
+            longer:
+              median: 80.0
+              spread: 0.15
+            width: 0.5
+            share:
+            - 2.0
+            - 2.0
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 647d7c7bf23824c5d860111423041bf9
+      size: 187822
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/eruptions.csv
+      hash: md5
+      md5: 169ca630613d7eba6630aff9d47a79ba
+      size: 2447
+    - path: draw.py
+      hash: md5
+      md5: 49f4903127cbe7a165670176aa227027
+      size: 4870
+    - path: fits/fit.json
+      hash: md5
+      md5: 647d7c7bf23824c5d860111423041bf9
+      size: 187822
+    - path: gaps.py
+      hash: md5
+      md5: 2a9aba16571c91d6c8f7f79427c5296a
+      size: 3725
+    - path: geyser.js
+      hash: md5
+      md5: c51408609952b8a20fca9b633dc9bb79
+      size: 8676
+    - path: uv.lock
+      hash: md5
+      md5: 4255f0211f16890eb01592ad0aca9703
+      size: 48165
+    params:
+      ../../configs/reports/xev-old-faithful-gaps.yaml:
+        draw:
+          bin: 4
+          first: 40
+          last: 112
+          shapes:
+          - 0.3
+          - 0.5
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          until: 3.0
+          events: 36
+          least: 0.005
+          seed: 3
+        fit.soon: 10
+        gaps:
+          long: 3.0
+          inside: 0.9
+          minutes: 1000
+          prior:
+            gap:
+              median: 60.0
+              spread: 0.5
+            shape:
+              median: 3.0
+              spread: 1.5
+            short:
+              median: 50.0
+              spread: 0.15
+            longer:
+              median: 80.0
+              spread: 0.15
+            width: 0.5
+            share:
+            - 2.0
+            - 2.0
+    outs:
+    - path: ../../docs/apps/browser/data/old-faithful-gaps
+      hash: md5
+      md5: 3c6b03928faf5c70ab4e5c4ad0bb4cf9.dir
+      size: 255405
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: 3c6b03928faf5c70ab4e5c4ad0bb4cf9.dir
+      size: 255405
+      nfiles: 6
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: gaps.py
+      hash: md5
+      md5: 2a9aba16571c91d6c8f7f79427c5296a
+      size: 3725
+    - path: judge.py
+      hash: md5
+      md5: 5c4a3fbf408188f56d11d5e30bd05d41
+      size: 3791
+    - path: pyproject.toml
+      hash: md5
+      md5: 95fe21bc8da1cad807c87e58a035e035
+      size: 487
+    - path: uv.lock
+      hash: md5
+      md5: 4255f0211f16890eb01592ad0aca9703
+      size: 48165
+    params:
+      ../../configs/reports/xev-old-faithful-gaps.yaml:
+        gaps:
+          long: 3.0
+          inside: 0.9
+          minutes: 1000
+          prior:
+            gap:
+              median: 60.0
+              spread: 0.5
+            shape:
+              median: 3.0
+              spread: 1.5
+            short:
+              median: 50.0
+              spread: 0.15
+            longer:
+              median: 80.0
+              spread: 0.15
+            width: 0.5
+            share:
+            - 2.0
+            - 2.0
+        judge:
+          shape: 2.0
+          gaps:
+          - 5
+          - 20
+          - 100
+          records: 500
+          cells:
+            mean:
+            - 0.1
+            - 10.0
+            - 101
+            shape:
+            - 0.2
+            - 40.0
+            - 101
+          prior:
+            mean:
+              median: 1.0
+              spread: 1.0
+            shape:
+              median: 1.0
+              spread: 1.0
+          room: 400
+          batch: 50
+          seed: 1
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 0ce4cf01ca330a84cc964cf0c19ad3a1
+      size: 1656
