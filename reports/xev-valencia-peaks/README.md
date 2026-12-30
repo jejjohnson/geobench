@@ -6,6 +6,7 @@ The fits and figures of chapter 5 of the extremes series in pyrox (`docs/xtreme/
 |---|---|---|
 | 5.1 The GPD on peaks over a threshold (`xev_gpd.md`) | `fit_gpd.py`, `draw_gpd.py`, `gpd.js`, `check_gpd.py` | `valencia-excess` |
 | 5.2 Picking the threshold: mean residual life (`xev_picking_threshold.md`) | `choice.py`, `fit_choice.py`, `fit_rules.py`, `draw_picking.py`, `picking_threshold.js`, `check_choice.py` | `valencia-threshold` |
+| 5.3 Return levels from a rate and a tail (`xev_rate_and_tail.md`) | `fit_rate.py`, `draw_rate.py`, `rate_and_tail.js`, `check_rate.py` | `valencia-return-levels` |
 
 The data is the rain of every day in València from 1938 to 2025, from `../xev-valencia-wettest-day` (NOAA, GHCN-Daily). The line, the 99th percentile of all days, and the rule for what's one storm are those of `../xev-valencia-storms`, and so are the priors. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
@@ -22,6 +23,14 @@ What came out of 5.2:
 - **The bend in the mean excess can be chance.** 28 % of the records from the law fitted at 5 mm get as low in their band somewhere.
 - **No rule that picks one line works on all three made-up climates.** A line that's too low is wrong in 99 of 100 records when the law bends. Rules that look at the data hold the truth no more often than a fixed 26.5 mm.
 - **A vote of all lines does**, weighted by what they say of the storms above 60 mm (Northrop et al., 2017): its 90 % range holds the truth in 90, 93 and 90 % of the records. For València it says 258 mm (199 to 386).
+
+What came out of 5.3:
+
+- **The tail makes the range, not the rate.** At 100 years, 294 mm (221 to 434), the rate alone gives a range of 19 mm and the tail alone one of 212 mm. At one year they share it.
+- **The storms come as a Poisson process.** The variance of the yearly count is 1.02 times its mean, and 4 years have no storm, where 4.1 are expected.
+- **The storm of 1956 comes once in 70 years**, or in 31 to 212.
+- **Each half of the record predicts the other one**: all 14 counts are inside their 90 % range. Their storms of 100 years are still 52 mm apart.
+- **You may take the rate as known from ten years on.** On made-up records the range then holds the truth in 87 to 90 %, and at one year in 77 %.
 
 | File | What it is |
 |---|---|
