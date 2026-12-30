@@ -1,0 +1,5 @@
+id: map-of-past-events
+name: A smoothed map of past events
+kind: Average
+gives: a rate for each place
+what: "Puts a round bump on the place of every past event and adds them up. The width of the bump is the only number to choose."

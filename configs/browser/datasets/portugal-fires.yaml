@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: portugal-fires
+name: Forest fires of Portugal, 2001 to 2015
+what: "Where and when each forest fire of a hectare or more began and how much it burned, with the people, trees, terrain and crops of every 2 km square of the country"
+records: []
+unit: ha
+carrier: Table
+place: Mainland Portugal
+years: "June to September, 2001 to 2015"
+size: "45,382 fires, and 22,595 squares of land"
+source: "The fire record of the Portuguese forest service (ICNF), in the public-domain copy of Central de Dados"
+reference: {text: "ICNF, Incêndios rurais, in the copy of Central de Dados", url: "https://github.com/centraldedados/incendios"}
+get: {text: "A CSV file for each year", url: "https://github.com/centraldedados/incendios/tree/master/data"}
+used: []
+trap: >-
+  The place is often the name of a village and not the fire's own: up to half of the fires of a summer share their point with another one of that summer. So counts at very short distances mean little. One fire in four has exactly 1.0 ha.
+  The maps of people (about 2020) and crops (2021) are from after the fires.

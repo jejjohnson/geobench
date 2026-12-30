@@ -1,0 +1,373 @@
+schema: '2.0'
+stages:
+  fit_randomness:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_randomness.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: data/cells.csv
+      hash: md5
+      md5: 6ca6422b484efef5afae99441752a226
+      size: 976392
+    - path: data/fires.csv
+      hash: md5
+      md5: 3b2570e34e90c2ec2f3d03de7296ac85
+      size: 3859562
+    - path: fires.py
+      hash: md5
+      md5: c0ca71fda4b860c7f56b72c732df4b16
+      size: 6324
+    - path: fit_randomness.py
+      hash: md5
+      md5: 38eed7c4ac1423693802586ab9290311
+      size: 11138
+    - path: pyproject.toml
+      hash: md5
+      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      size: 2320
+    - path: uv.lock
+      hash: md5
+      md5: 11720cce3737dcf49aedd48d01138018
+      size: 54455
+    params:
+      ../../configs/reports/xev-portugal-fires.yaml:
+        fires:
+          cell: 2.0
+          months:
+          - 6
+          - 9
+          anywhere: 0.01
+          truncate: 5.0
+          features:
+          - people
+          - trees
+          - steep
+          - height
+          - crops
+          prior:
+            middle: -4.0
+            level: 5.0
+            slope: 2.0
+          newton:
+            steps: 50
+            enough: 1e-08
+          drawn: 4.0
+          towns:
+            Lisbon:
+            - 112.5
+            - 195.4
+            Porto:
+            - 159.9
+            - 464.6
+            Braga:
+            - 175.5
+            - 508.5
+            Viseu:
+            - 218.5
+            - 409.8
+            Coimbra:
+            - 174.8
+            - 360.3
+            Guarda:
+            - 273.4
+            - 396.8
+            Faro:
+            - 218.1
+            - 5.9
+            Évora:
+            - 219.5
+            - 178.2
+            Beja:
+            - 223.7
+            - 116.5
+            Bragança:
+            - 314.4
+            - 538.3
+            Leiria:
+            - 142.2
+            - 308.6
+            Castelo Branco:
+            - 255.0
+            - 317.3
+            Vila Real:
+            - 232.6
+            - 481.4
+        fit_randomness:
+          year: 2015
+          distances:
+          - 0.0
+          - 50.0
+          - 101
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          quoted:
+          - 1.0
+          - 5.0
+          - 10.0
+          - 20.0
+          inside: 0.5
+          widths:
+          - 0.7
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 20.0
+          own_widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          patterns: 499
+          own_patterns: 99
+          few_patterns: 5
+          tests: 100
+          clumps:
+            children: 3.0
+            spread: 1.5
+          alarm: 0.05
+          near:
+          - 0.0
+          - 1.0
+          - 5.0
+          - 20.0
+          - 50.0
+          soon: 24
+          shuffles: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/randomness.json
+      hash: md5
+      md5: 3d6ff21cc7316aa2cc636019efad71e2
+      size: 138324
+  fit_covariates:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_covariates.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: data/cells.csv
+      hash: md5
+      md5: 6ca6422b484efef5afae99441752a226
+      size: 976392
+    - path: data/fires.csv
+      hash: md5
+      md5: 3b2570e34e90c2ec2f3d03de7296ac85
+      size: 3859562
+    - path: fires.py
+      hash: md5
+      md5: c0ca71fda4b860c7f56b72c732df4b16
+      size: 6324
+    - path: fit_covariates.py
+      hash: md5
+      md5: d38333e91b5858dc272bee66ef8465e7
+      size: 11576
+    - path: fit_randomness.py
+      hash: md5
+      md5: 38eed7c4ac1423693802586ab9290311
+      size: 11138
+    - path: pyproject.toml
+      hash: md5
+      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      size: 2320
+    - path: uv.lock
+      hash: md5
+      md5: 11720cce3737dcf49aedd48d01138018
+      size: 54455
+    params:
+      ../../configs/reports/xev-portugal-fires.yaml:
+        fires:
+          cell: 2.0
+          months:
+          - 6
+          - 9
+          anywhere: 0.01
+          truncate: 5.0
+          features:
+          - people
+          - trees
+          - steep
+          - height
+          - crops
+          prior:
+            middle: -4.0
+            level: 5.0
+            slope: 2.0
+          newton:
+            steps: 50
+            enough: 1e-08
+          drawn: 4.0
+          towns:
+            Lisbon:
+            - 112.5
+            - 195.4
+            Porto:
+            - 159.9
+            - 464.6
+            Braga:
+            - 175.5
+            - 508.5
+            Viseu:
+            - 218.5
+            - 409.8
+            Coimbra:
+            - 174.8
+            - 360.3
+            Guarda:
+            - 273.4
+            - 396.8
+            Faro:
+            - 218.1
+            - 5.9
+            Évora:
+            - 219.5
+            - 178.2
+            Beja:
+            - 223.7
+            - 116.5
+            Bragança:
+            - 314.4
+            - 538.3
+            Leiria:
+            - 142.2
+            - 308.6
+            Castelo Branco:
+            - 255.0
+            - 317.3
+            Vila Real:
+            - 232.6
+            - 481.4
+        fit_covariates:
+          train:
+          - 2001
+          - 2010
+          test:
+          - 2011
+          - 2015
+          widths:
+          - 0.7
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          - 20.0
+          - 40.0
+          - 80.0
+          block: 50.0
+          hidden:
+          - 50.0
+          - 100.0
+          - 150.0
+          folds: 10
+          redraws: 400
+          coarse:
+          - 4.0
+          - 10.0
+          - 20.0
+          boxes: 20.0
+          least: 5.0
+          ends:
+          - 0.1
+          - 0.9
+          bins: 12
+          chain:
+            warmup: 500
+            samples: 1000
+            chains: 2
+            target: 0.8
+          year: 2015
+          patterns: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 1
+        fit_randomness:
+          year: 2015
+          distances:
+          - 0.0
+          - 50.0
+          - 101
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          quoted:
+          - 1.0
+          - 5.0
+          - 10.0
+          - 20.0
+          inside: 0.5
+          widths:
+          - 0.7
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 20.0
+          own_widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          patterns: 499
+          own_patterns: 99
+          few_patterns: 5
+          tests: 100
+          clumps:
+            children: 3.0
+            spread: 1.5
+          alarm: 0.05
+          near:
+          - 0.0
+          - 1.0
+          - 5.0
+          - 20.0
+          - 50.0
+          soon: 24
+          shuffles: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/covariates.json
+      hash: md5
+      md5: 4f44797cf6340ccb9a0c7b64ed4c4b20
+      size: 16899
+    - path: fits/covariates.npy
+      hash: md5
+      md5: 56286f1238d5c709ae51948c54c370f3
+      size: 180888
