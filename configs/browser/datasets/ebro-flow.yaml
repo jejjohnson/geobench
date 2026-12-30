@@ -2,18 +2,19 @@
 # it, and the papers that used it (`used`, empty when none is noted).
 id: ebro-flow
 name: Flow of the Ebro at Zaragoza
-what: "The mean flow of every day at gauge 9011, where the river drains 40,877 km²"
-# No file in configs/records/: the report's own script cuts it out of CAMELS-ES.
+what: "The mean flow of every day at gauge 9011, where the river drains 40,434 km²"
+# No file in configs/records/: the report's own script cuts it out of the yearbook.
 records: []
 unit: m³/s
 carrier: GeoTimeSeries
 place: Zaragoza, on the Ebro
-years: "January 1992 to December 2019"
-size: "10,227 days, none missing"
-source: "CAMELS-ES 1.1.0, from the yearbook of gauges of CEDEX"
-reference: {text: "Casado Rodríguez 2025, CAMELS-ES", url: "https://doi.org/10.5281/zenodo.15040948"}
-get: {text: "CAMELS-ES on Zenodo, 269 catchments of Spain (400 MB), CC BY 4.0", url: "https://zenodo.org/records/15040948"}
+years: "January 1913 to December 2021"
+size: "35,428 days, none missing from 1944 on"
+source: "Anuario de Aforos 2021-22, MITECO"
+reference: {text: "MITECO, Sistema de Información del Anuario de Aforos", url: "https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html"}
+get: {text: "the yearbook of gauges, all of Spain (136 MB), to be cited when it is reused", url: "https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html"}
 used: []
 trap: >-
-  The flow is given in mm a day over the catchment with two decimals, so at Zaragoza it goes in steps
-  of 4.7 m³/s. That is nothing in a flood and a sixth of the lowest flow of a typical year.
+  Before 1931 the height stands at the zero mark for weeks at low water, and in seven of those years
+  the lowest flow is only the flow of the mark. And since Yesa's reservoir first filled, in 1959, the summers carry
+  about twice the water.

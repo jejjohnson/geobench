@@ -2,23 +2,22 @@
 
 import json
 
-import jax.numpy as jnp
 import numpy as np
 from minima import CONFIG as KEPT
 from minima import (
     HERE,
-    NAMES,
+    as_array,
     ceiling_of,
+    gauge,
     level,
     nights,
-    on_grid,
     posterior,
     river,
     river_laws,
     smallest,
     three,
+    within,
 )
-from pyrox_xtreme.primitives import gev_cdf
 from scipy.stats import genextreme
 
 from geobench.tutorials.settings import read_settings
@@ -146,47 +145,68 @@ def of_nights():
     return out, cuts(lowest, lowest.time.values[0])
 
 
+def told_laws(x):
+    """What each of the three laws says about the river's minima, and how much of it lies below zero."""
+    says = {}
+    for name, (cells, w, back) in river_laws(x).items():
+        says[name] = told(cells, w, back)
+        if name != "log":
+            floor = -ceiling_of(*cells)
+            says[name]["floor"] = three(np.maximum(floor, -1e9), w)
+            says[name]["below"] = float(w[floor < 0].sum())
+    return says
+
+
+def zero_mark():
+    """The first years of the gauge: how often the lowest 7-day flow is that of a height of zero, and the longest time without a change."""
+    first, last = map(str, CONFIG["old"])
+    table = gauge()[first:last]
+    zero = float(table.flow[table.height == 0].mode()[0])
+    week = as_array(table.flow.rolling(KEPT["days"]).mean().dropna())
+    lowest = smallest(week, KEPT["starts"]["river"]).to_series()
+    same = table.flow.groupby((table.flow.diff() != 0).cumsum())
+    longest = same.size().idxmax()
+    still = same.get_group(longest)
+    return dict(
+        zero=zero,
+        days=int((table.height == 0).sum()),
+        years=len(lowest),
+        at_zero=int((lowest - zero).abs().lt(CONFIG["at_zero"]).sum()),
+        lowest={day.year: round(float(v), 2) for day, v in lowest.items()},
+        still=[str(still.index[0].date()), len(still), float(still.iloc[0])],
+    )
+
+
 def of_river():
     start, flow = KEPT["starts"]["river"], river(1)
-    out = dict(
+    week = smallest(river(), start)
+    out = told_minima(week) | dict(
         size=flow.size,
         median=float(np.median(flow)),
-        step=float(np.diff(np.unique(flow.values)).min()),
         months=[float(np.median(flow[flow.time.dt.month == m])) for m in range(1, 13)],
-        means={},
+        old=zero_mark(),
+        spans={},
     )
-    for days in CONFIG["means"]:
-        found = smallest(river(days), start)
+    for name, span in (KEPT["spans"] | {"all": KEPT["river"]}).items():
+        found = within(week, span)
         x = found.values
-        says = {}
-        for name, (cells, w, back) in river_laws(x).items():
-            says[name] = told(cells, w, back)
-            if name != "log":
-                floor = -ceiling_of(*cells)
-                says[name]["floor"] = three(np.maximum(floor, -1e9), w)
-                says[name]["below"] = float(w[floor < 0].sum())
-        out["means"][str(days)] = told_minima(found) | dict(
-            laws=says, best=best(x), forgot=unflipped(x)
+        out["spans"][name] = told_minima(found) | dict(
+            laws=told_laws(x), mean=float(x.mean())
         )
-    x = np.array(out["means"][str(KEPT["days"])]["values"])
+    # the years since the dam against the law of those before
+    x = within(week, KEPT["spans"]["since"]).values
+    law = out["spans"]["before"]["laws"]["floored"]["levels"]
+    line = law[str(CONFIG["later"])][0]
+    out["later"] = dict(
+        line=line,
+        expected=len(x) / CONFIG["later"],
+        passed=int((x < line).sum()),
+    )
     half = len(x) // 2
     out["halves"] = [
-        dict(
-            mean=float(p.mean()),
-            levels=told(*posterior("river", p, floor=True))["levels"],
-        )
+        dict(mean=float(p.mean()), levels=told(*posterior("river", p, floor=True))["levels"])
         for p in (x[:half], x[half:])
     ]
-
-    # single days are rounded: give each one the probability of its step, and not a density
-    grid, h = on_grid("river", floor=True), out["step"] / 2
-    cells = [grid.cells[k] for k in NAMES]
-    c, total = [jnp.asarray(v) for v in cells], 0.0
-    for v in out["means"]["1"]["values"]:
-        share = np.asarray(gev_cdf(-v + h, *c) - gev_cdf(-v - h, *c))
-        total = total + np.log(np.maximum(share, 1e-300))
-    w = grid.weights(total)
-    out["rounded"] = {str(t): three(level(t, cells), w) for t in CONFIG["periods"]}
     return out, cuts(river(), flow.time.values[0])
 
 

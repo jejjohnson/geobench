@@ -1,5 +1,5 @@
 # The fits and figures of the page on minima: `pixi run dvc repro reports/xev-ebro-minima/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes half a minute and `judge` one minute on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes one minute and `judge` four on four cores.
 stages:
   fit:
     cmd: env PYTHONPATH=../../src uv run --locked python fit.py

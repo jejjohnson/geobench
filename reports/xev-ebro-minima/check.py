@@ -39,8 +39,8 @@ def model(y, prior, floor):
     numpyro.factor("y", gev_log_prob(y, location, scale, shape).sum())
 
 
-x = np.array(fit["river"]["means"][str(CONFIG["days"])]["values"])
-laws = fit["river"]["means"][str(CONFIG["days"])]["laws"]
+x = np.array(fit["river"]["spans"]["since"]["values"])
+laws = fit["river"]["spans"]["since"]["laws"]
 for name, y, prior, floor, says in (
     ("nights", -np.array(fit["nights"]["values"]), "nights", False, fit["nights"]),
     ("river, plain", -x, "river", False, laws["plain"]),

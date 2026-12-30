@@ -42,7 +42,7 @@ BORROWED = {
     ),
 }
 FIGURES = {
-    "record": "75 winters of nights and 28 years of river in Zaragoza",
+    "record": "75 winters of nights and a century of river in Zaragoza",
     "mirror": "The coldest nights, and the same numbers with their sign flipped",
     "cut": "Where to cut the year",
     "levels": "The coldest night of the winter, and its return levels",
@@ -55,6 +55,7 @@ def series(name, scale):
     table = pd.read_csv(
         HERE / f"data/{name}.csv", index_col="day", parse_dates=True
     ).iloc[:, 0]
+    table = table[table != 0] if name == "river" else table  # a slip of 1931
     table = table.reindex(pd.date_range(table.index[0], table.index[-1]))
     return dict(
         first=str(table.index[0].date()), series=pack(table, scale=scale, missing=-999)
@@ -64,7 +65,6 @@ def series(name, scale):
 def figure_data():
     fit = json.loads((HERE / "fits/fit.json").read_text())
     nights, flow = fit["nights"], fit["river"]
-    shown = flow["means"][str(SHARED["days"])]
     return dict(
         periods=rounded(fit["periods"], 3),
         cuts=fit["cuts"],
@@ -86,17 +86,19 @@ def figure_data():
             halves=[dict(curve=rounded(h["curve"], 2)) for h in nights["halves"]],
         ),
         river=dict(
-            series("river", 1),
-            years=shown["years"],
-            values=rounded(shown["values"], 1),
-            days=shown["days"],
-            means={
+            series("river", 5),
+            years=flow["years"],
+            values=rounded(flow["values"], 1),
+            days=flow["days"],
+            spans={
                 k: dict(
+                    years=SHARED["spans"][k],
                     values=rounded(m["values"], 1),
                     below=round(m["laws"]["plain"]["below"], 3),
                     laws={q: rounded(v["curve"], 2) for q, v in m["laws"].items()},
                 )
-                for k, m in flow["means"].items()
+                for k, m in flow["spans"].items()
+                if k in SHARED["spans"]
             },
         ),
     )
