@@ -9,7 +9,7 @@ hidden: "The ten months after 16 October 2016, with 836 quakes. How much a netwo
 seen: "202 quakes in two months"
 rival: constant-rate
 verdict: >-
-  Two months of quakes are too few for a network that knows no seismology: the power law is far better on hidden days.
+  Two months of quakes are too few for a network that only knows that rates fall like one over the time: the power law is far better on hidden days.
   A network that has read many simulated quakes first does nearly as well as the power law.
 # The report's figures, by the name of their file: its stage `draw_history` writes them for this page.
 figures:
