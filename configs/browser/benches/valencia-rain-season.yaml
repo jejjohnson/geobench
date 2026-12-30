@@ -1,0 +1,21 @@
+# A tutorial report on the season of an event's rate. The years it hides choose the number of waves of one
+# model, and are no bench of methods. So it has no parts and no results, and its page shows the report's figures.
+id: valencia-rain-season
+problem: extreme-values
+dataset: valencia-days
+name: "The season of València's storms"
+report: xev-valencia-rain-season
+hidden: "Eleven years at a time, eight times. The ranges are tested on simulated records whose rate is known."
+seen: "226 storms in 88 years"
+rival: constant-rate
+verdict: >-
+  Three waves around the year beat a constant rate by 41 nats on hidden years, and one rate a month by 6.
+  The chance of a storm in October is 41 %, where a constant rate says 20 %.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  calendar: "88 years of storms in València, by the day of the year"
+  rate: "Three rates for the storms of the year"
+  window: The chance of at least one storm in a window
+  clock: The clock of the season
+next: >-
+  A rate that also follows the year, such as the NAO or the temperature of the Mediterranean.

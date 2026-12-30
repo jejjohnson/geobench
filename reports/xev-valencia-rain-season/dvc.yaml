@@ -1,0 +1,58 @@
+# The fits and figures of the page on the inhomogeneous Poisson process: `pixi run dvc repro reports/xev-valencia-rain-season/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and takes less than a minute.
+# The rain is that of xev-valencia-wettest-day, which stores it.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit.py
+      - pyproject.toml
+      - season.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - fit
+          - season
+    outs:
+      - fits/draws.npz
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - fits/fit.json
+      - judge.py
+      - pyproject.toml
+      - season.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - judge
+          - season
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw.py
+      - fits/draws.npz
+      - fits/fit.json
+      - season.py
+      - storms.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - draw
+          - season
+    outs:
+      - ../../docs/apps/browser/data/valencia-rain-season
+      - html

@@ -1,0 +1,237 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit.py
+      hash: md5
+      md5: cb801ae6e6d5333ad4783a7ca67bf160
+      size: 8545
+    - path: pyproject.toml
+      hash: md5
+      md5: eda12df543990f34780ef2e149d40681
+      size: 490
+    - path: season.py
+      hash: md5
+      md5: e2bb2699c5126b3b5491d2884e0207b4
+      size: 4681
+    - path: uv.lock
+      hash: md5
+      md5: a0c0311793df3fcf77b1e02c58e901e3
+      size: 48168
+    params:
+      ../../configs/reports/xev-valencia-rain-season.yaml:
+        fit:
+          tried:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          folds: 8
+          windows:
+            october:
+            - 10-01
+            - 31
+            may:
+            - 05-01
+            - 31
+            july:
+            - 07-01
+            - 31
+            year:
+            - 01-01
+            - 365
+          halves: 1982
+          warmup: 1000
+          draws: 1000
+          chains: 4
+          simulated: 1000
+          seed: 0
+        season:
+          years:
+          - 1938
+          - 2025
+          heavy: 30.0
+          apart: 1
+          waves: 3
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            wave: 1.0
+            months:
+              shape: 1.0
+              years: 0.5
+          grid: 365
+    outs:
+    - path: fits/draws.npz
+      hash: md5
+      md5: bd08661a867e188f40aa59c4f9ce5611
+      size: 640873
+    - path: fits/fit.json
+      hash: md5
+      md5: 0686e06adc8e239f7eed8ea2473ca3b1
+      size: 20452
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: fits/fit.json
+      hash: md5
+      md5: 0686e06adc8e239f7eed8ea2473ca3b1
+      size: 20452
+    - path: judge.py
+      hash: md5
+      md5: 5d3258173b489710a79d699f0d1b8912
+      size: 3276
+    - path: pyproject.toml
+      hash: md5
+      md5: eda12df543990f34780ef2e149d40681
+      size: 490
+    - path: season.py
+      hash: md5
+      md5: e2bb2699c5126b3b5491d2884e0207b4
+      size: 4681
+    - path: uv.lock
+      hash: md5
+      md5: a0c0311793df3fcf77b1e02c58e901e3
+      size: 48168
+    params:
+      ../../configs/reports/xev-valencia-rain-season.yaml:
+        judge:
+          records: 1000
+          years:
+          - 22
+          - 88
+          windows:
+            october:
+            - 10-01
+            - 31
+            may:
+            - 05-01
+            - 31
+          cells: 4000
+          seed: 1
+        season:
+          years:
+          - 1938
+          - 2025
+          heavy: 30.0
+          apart: 1
+          waves: 3
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            wave: 1.0
+            months:
+              shape: 1.0
+              years: 0.5
+          grid: 365
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: d677a3ecd773353f5e87b2f2407cf932
+      size: 1474
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw.py
+      hash: md5
+      md5: 19651594bfbd9e82313461a1bd0229d6
+      size: 3028
+    - path: fits/draws.npz
+      hash: md5
+      md5: bd08661a867e188f40aa59c4f9ce5611
+      size: 640873
+    - path: fits/fit.json
+      hash: md5
+      md5: 0686e06adc8e239f7eed8ea2473ca3b1
+      size: 20452
+    - path: season.py
+      hash: md5
+      md5: e2bb2699c5126b3b5491d2884e0207b4
+      size: 4681
+    - path: storms.js
+      hash: md5
+      md5: acd45b2b829a0f362124ec2b860baceb
+      size: 8761
+    - path: uv.lock
+      hash: md5
+      md5: a0c0311793df3fcf77b1e02c58e901e3
+      size: 48168
+    params:
+      ../../configs/reports/xev-valencia-rain-season.yaml:
+        draw:
+          kept: 300
+          start:
+          - 10-01
+          - 14
+        season:
+          years:
+          - 1938
+          - 2025
+          heavy: 30.0
+          apart: 1
+          waves: 3
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            wave: 1.0
+            months:
+              shape: 1.0
+              years: 0.5
+          grid: 365
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-rain-season
+      hash: md5
+      md5: 4c08c65c68cc15836b71065cedcaba5d.dir
+      size: 192645
+      nfiles: 5
+    - path: html
+      hash: md5
+      md5: 4c08c65c68cc15836b71065cedcaba5d.dir
+      size: 192645
+      nfiles: 5
