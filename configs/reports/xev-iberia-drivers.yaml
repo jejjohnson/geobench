@@ -87,3 +87,24 @@ fit_far:
   map_draws: 1000  # in each cell
   least: 200  # independent draws that a cell must be worth
   seed: 0
+
+fit_harmonics:
+  years: [1938, 2025]  # of Valencia's record
+  least_days: 15  # that a month must have
+  low: 5.0  # mm: a month with less says just that it was less
+  lows: [1.0, 5.0, 10.0, 20.0]  # mm: what the choice of `low` does
+  waves: 3  # in a year
+  most_waves: 5
+  prior: {centre: 15.0, reach: 15.0, effect: 15.0, stretch: 1.0, spread: 20.0, shape: 0.2}  # of the months, mm; `stretch` is for the logarithm of the scale
+  yearly: {centre: 60.0, reach: 40.0, effect: 1.0, spread: 50.0, shape: 0.2}  # of the wettest day of the year, as in tutorial 1.1, mm
+  period: 100  # years
+  periods: [2, 200, 40]  # the axis of the return levels: from, to, how many
+  search: [5.0, 20000.0, 50]  # mm, mm and steps: halving for the level of a year
+  levels: [20, 300, 57]  # mm: the axis of the month that brings a storm
+  storm: 45.0  # mm: a wet day that chapter 5 counted
+  autumn: [9, 10, 11]
+  folds: 8  # every eighth year is hidden at the same time
+  least: 200  # independent draws that each fit must be worth
+  rainy: 1.0  # mm: a day that the first figure shows
+  kept: 300  # draws, for the figures
+  seed: 0

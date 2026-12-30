@@ -158,3 +158,50 @@ stages:
     outs:
       - ../../docs/apps/browser/data/iberia-far-drivers
       - html/far
+  fit_harmonics:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_harmonics.py
+    deps:
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_harmonics.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - laws
+          - maps
+    outs:
+      - fits/harmonics.json
+  draw_harmonics:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_harmonics.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_harmonics.py
+      - drivers.js
+      - figures.py
+      - fit_harmonics.py
+      - fits/harmonics.json
+      - harmonics.js
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/valencia-monthly-waves
+      - html/harmonics
