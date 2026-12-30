@@ -1,0 +1,5 @@
+id: rate-of-the-month
+name: Rate of the month
+kind: Average
+gives: a range for each time
+what: "One rate for each month of the year, the same in every year: it knows the season, and nothing of what makes a year special."
