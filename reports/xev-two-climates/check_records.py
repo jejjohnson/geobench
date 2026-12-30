@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 from climates import HERE
-from fit_records import CONFIG, FIRST, RANK, SPAN, drifting, fell, seville
+from fit_records import CONFIG, FIRST, RANK, SPAN, drifting, fell, seville, to_come
 from maps import YEARS, warming
 from scipy.stats import genextreme, norm
 
@@ -31,6 +31,12 @@ for drift in (0.013, 0.2):
         found[-10:].mean(),
         drifting(drift, np.arange(n - 9, n + 1)).mean(),
     )
+
+# the chance of records to come, against every path of three years with three kinds of weather
+weather, now, best = np.array([0.1, 0.3, 0.7]), np.array([40.2, 40.4, 40.2]), 40.5
+paths = np.array(np.meshgrid(*[weather + m for m in now], indexing="ij")).reshape(3, -1)
+beaten = fell(np.vstack([np.full(paths.shape[1], best), paths]))[1:].mean(1)
+assert np.allclose(to_come(best, weather, now), beaten)
 
 # the forecast of 2000 for the dates, with a normal law in place of the weather that was seen, drawn at random
 table = np.delete(seville(), CONFIG["leap"], axis=1)

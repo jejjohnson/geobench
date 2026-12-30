@@ -91,6 +91,11 @@ def of_years(y, x):
     bar = float(np.quantile(line(standing), 1 - over[enough]))
     top = y.max()
     p = chance(top, v, x[-1:])
+    # the same record in a law without a trend: every year has the same globe
+    flat, few = posterior(
+        jax.random.PRNGKey(CONFIG["seed"]), y, 0 * x[:, None], prior=PRIOR
+    )
+    q = chance(top, np.asarray(flat), [0.0])
     drift = float((slope * (x[-1] - x[0]) / (n - 1)) / scale)
     # the same drift in every year, for the law with its own shape: Gumbel's formula has none
     long = np.arange(CONFIG["long"])
@@ -123,12 +128,12 @@ def of_years(y, x):
         seen_by_records=float((count(moving) >= enough).mean()),
         seen_by_line=float((line(moving) > bar).mean()),
         slope=three(v[:, 1]),
-        worth=float(worth),
+        worth=float(min(worth, few)),
         drift=drift,
         next=three(p),
-        next_still=float(1 / (n + 1)),
+        next_still=three(q),
         soon=three(1 - (1 - p) ** CONFIG["ahead"]),
-        soon_still=float(CONFIG["ahead"] / (n + CONFIG["ahead"])),
+        soon_still=three(1 - (1 - q) ** CONFIG["ahead"]),
     )
 
 
@@ -169,6 +174,23 @@ def calendar(table):
     return out
 
 
+def to_come(best, weather, now):
+    """The chance of a record in each year to come: the value of a year is its mean `now` plus one of the `weather`, drawn at random. The record grows as it falls, so follow the law of the best so far on the grid of all that can come."""
+    weather = np.sort(weather)
+    grid = np.unique(np.concatenate([weather + m for m in now]))
+    grid = np.r_[best, grid[grid > best]]
+    law = np.zeros(len(grid))
+    law[0] = 1.0
+    out = np.zeros(len(now))
+    for t, m in enumerate(now):
+        # add the mean to the weather, as in the grid, so that equal values stay equal
+        under = np.searchsorted(weather + m, grid, side="right") / len(weather)
+        out[t] = (law * (1 - under)).sum()
+        # the best after this year is at most g if both it and the new value are
+        law = np.diff(np.r_[0.0, np.cumsum(law) * under])
+    return out
+
+
 def foreseen(table, x):
     """In the years before the split: a line of each date's temperature on the globe, and its weather. Then how many records it says will fall later."""
     dates = np.delete(table, CONFIG["leap"], axis=1)
@@ -195,25 +217,9 @@ def foreseen(table, x):
             best = np.nanmax(sign * first, 0)
             total = np.zeros((~early).sum())
             for d in range(n):
-                weather = np.sort((sign * away[:, around[d]]).ravel())
-                weather = weather[np.isfinite(weather)]
-                now = sign * (middle[d] + slope[d] * (x[~early] - x[early].mean()))
-                alive = 1.0
-                # the record grows as it falls, so follow the law of the best so far on the grid of what can come
-                grid = np.r_[
-                    best[d], np.unique(np.concatenate([weather + m for m in now]))
-                ]
-                grid = np.unique(grid[grid >= best[d]])
-                law = np.zeros(len(grid))
-                law[0] = alive
-                for t, m in enumerate(now):
-                    under = np.searchsorted(weather, grid - m, side="right") / len(
-                        weather
-                    )
-                    beaten = (law * (1 - under)).sum()
-                    total[t] += beaten
-                    # the best after this year is at most g if both it and the new value are
-                    law = np.diff(np.r_[0.0, np.cumsum(law) * under])
+                weather = (sign * away[:, around[d]]).ravel()
+                now = middle[d] + slope[d] * (x[~early] - x[early].mean())
+                total += to_come(best[d], weather[np.isfinite(weather)], sign * now)
             out[f"{side}_{name}"] = total.tolist()
     out["came"] = {
         side: float(fell(sign * dates)[~early].sum())

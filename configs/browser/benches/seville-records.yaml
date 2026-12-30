@@ -12,7 +12,7 @@ rival: normal-maxima
 verdict: >-
   Seville's yearly maxima have 4 records in 75 years, and 4.9 are due in a climate that stands still: such a count sees a
   trend like Seville's in 9 of 100 cases, a line in 83. The dates of the calendar show it: from 2021 to 2025 they brought 71
-  hot records and 13 cold ones, with 25 of each due. Fits that end in 2000 foresaw 327 hot records later, 255 came, and 138
+  hot records and 13 cold ones, with 25 of each due. Fits that end in 2000 foresaw 328 hot records later, 255 came, and 138
   were due without a trend. In 60 % of Iberia's cells the hottest day fell in the last five years.
 # The report's figures, by the name of their file: its stage `draw_records` writes them for this page.
 figures:

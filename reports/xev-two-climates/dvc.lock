@@ -768,8 +768,8 @@ stages:
       size: 1131
     - path: fit_records.py
       hash: md5
-      md5: b0b034bdc8ca2daaf0f3bff93e7ca822
-      size: 12547
+      md5: 012c31200bb84114995e7f25c348dedb
+      size: 12822
     - path: pyproject.toml
       hash: md5
       md5: 5471d2f3e1a39ec95f69c37f52896806
@@ -899,8 +899,8 @@ stages:
     outs:
     - path: fits/records.json
       hash: md5
-      md5: 836af59bcea9eb49ca5f99d501a9ded3
-      size: 111262
+      md5: b92f4b2f5a6f3e5666688dc614bffd92
+      size: 111367
   draw_records:
     cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
       draw_records.py
@@ -983,12 +983,12 @@ stages:
       size: 2248
     - path: fit_records.py
       hash: md5
-      md5: b0b034bdc8ca2daaf0f3bff93e7ca822
-      size: 12547
+      md5: 012c31200bb84114995e7f25c348dedb
+      size: 12822
     - path: fits/records.json
       hash: md5
-      md5: 836af59bcea9eb49ca5f99d501a9ded3
-      size: 111262
+      md5: b92f4b2f5a6f3e5666688dc614bffd92
+      size: 111367
     - path: pages.py
       hash: md5
       md5: 0d610868e30971f72f5f2bf462512f6e

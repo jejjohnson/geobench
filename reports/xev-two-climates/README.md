@@ -32,7 +32,7 @@ The fits and figures of chapter 9 of the extremes series in pyrox (`docs/xtreme/
 - **Seville's hottest day of the year has set 4 records in 75 years, and 4.9 are due** in a climate that stands still. A count sees a warming like Seville's in 9 % of made-up records, and a line that is just as strict in 83 %.
 - **The dates of the calendar show the warming:** 71 hot records and 13 cold ones from 2021 to 2025, with 25 of each due, and 10 to 43 with the years in a random order.
 - **With a drift the chance of a record is a softmax of the locations**, and it levels off at 1 − exp(−β/σ): 22 % a year for the mean of the globe, which had 15 records in 51 years. That holds for a Gumbel. Seville's law has a ceiling, and there the drift counts for more: 3.7 % in year 75, where the formula says 2.3.
-- **Foreseen in 2000:** 327 hot records of the dates later, and 255 came. 84 cold ones, and 91 came. Without a trend it would be 138 and 151, and with the line of all 75 years 277 and 80.
+- **Foreseen in 2000:** 328 hot records of the dates later, and 255 came. 84 cold ones, and 91 came. Without a trend it would be 138 and 151, and with the line of all 75 years 277 and 80.
 - **In 60 % of Iberia's cells the hottest day since 1950 came in the last five years.** With the years in a random order it is up to 25 %.
 
 | File | What it is |
