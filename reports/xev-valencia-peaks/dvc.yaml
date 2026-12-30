@@ -1,0 +1,46 @@
+# The fits and figures of the pages of chapter 5 of the extremes series: `pixi run dvc repro reports/xev-valencia-peaks/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than a minute on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The rain is that of `../xev-valencia-wettest-day`.
+stages:
+  fit_gpd:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_gpd.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_gpd.py
+      - peaks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-peaks.yaml:
+          - fit_gpd
+          - peaks
+    outs:
+      - fits/gpd.json
+  draw_gpd:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_gpd.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/peaks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_gpd.py
+      - figures.py
+      - fits/gpd.json
+      - gpd.js
+      - peaks.js
+      - peaks.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-peaks.yaml:
+          - peaks
+    outs:
+      - ../../docs/apps/browser/data/valencia-excess
+      - html/gpd
