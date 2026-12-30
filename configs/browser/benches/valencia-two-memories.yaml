@@ -1,0 +1,20 @@
+# A page of a tutorial report: two Markov GPs behind the days with rain of each month. Its page shows the report's figures.
+id: valencia-two-memories
+problem: extreme-values
+dataset: valencia-days
+name: "A fast memory and a slow one"
+report: xev-valencia-hidden-rate
+drawn_by: draw_kalman
+hidden: "The 420 months from 1990 to 2024"
+seen: "480 months of days with 1 mm or more"
+rival: constant-rate
+verdict: >-
+  On hidden months the season with a fast curve beats the season alone, but noise without any memory does as well, and a second curve with a memory of years adds nothing.
+  A Kalman filter for counts agrees with a sum over a grid of both curves, and unlike the grid it hardly costs more with a third one.
+# The report's figures, by the name of their file: its stage `draw_kalman` writes them for this page.
+figures:
+  curves: "A fast curve and a slow one"
+  update: "One count, and a Gaussian in its place"
+  walk: "The filter, month after month"
+next: >-
+  A rate that jumps between a few values, where a Gaussian state can't be right.

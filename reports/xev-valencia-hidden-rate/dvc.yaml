@@ -1,5 +1,5 @@
 # The fits and figures of the pages of chapter 17 of the extremes series on the wet days of València: `pixi run dvc repro reports/xev-valencia-hidden-rate/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than six minutes on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than eight minutes on four cores.
 # The wet days, the season, the lows and the Hawkes process are those of tutorial 16.4 (`../xev-valencia-rain-drivers`).
 stages:
   fit_cox:
@@ -82,3 +82,60 @@ stages:
     outs:
       - ../../docs/apps/browser/data/valencia-hidden-rate
       - html/cox
+  fit_kalman:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python fit_kalman.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_kalman.py
+      - fits/cox.json
+      - hidden.py
+      - months.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - fit_kalman
+          - hidden
+          - months
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - fits/kalman.json
+  draw_kalman:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python draw_kalman.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-valencia-rain-drivers/drivers.js
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_kalman.py
+      - fits/kalman.json
+      - hidden.js
+      - hidden.py
+      - kalman.js
+      - pages.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - draw_kalman
+          - hidden
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/valencia-two-memories
+      - html/kalman
