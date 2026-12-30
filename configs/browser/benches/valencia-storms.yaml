@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it compares two ways to count the events
+# of a record, and tests their ranges on simulated ones. So it has no parts and no results, and its
+# page shows the report's figures.
+id: valencia-storms
+problem: extreme-values
+dataset: valencia-nights
+name: "From days to events"
+report: xev-valencia-storms
+hidden: Nothing of the records. The ranges are tested on 408 simulated records for each of three memories, whose 100-year level is known.
+seen: "every day of rain and every night from 1938 to 2025 that NOAA has"
+rival: normal-maxima
+verdict: >-
+  319 days of heavy rain are 270 storms, and the storm of 100 years stays within its range. 312 hot
+  nights are 174 events. On simulated summers with a memory of weeks, the 90 % range from single
+  nights holds the truth in 61 % of the records and the one from events in 90 %. An event that
+  needs 30 quiet nights to end is too much: 76 % when the nights forget.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: Days above a line, and the events among them
+  scene: "Which days are one event?"
+  counts: How many events there are, for every choice
+  gaps: "How far apart are two days above the line?"
+  truth: "Does a range hold the truth, when days or events are counted?"
+next: >-
+  One number for how much a record clumps, and a line that moves with the climate of the nights.
