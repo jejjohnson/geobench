@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it compares what four kinds of threshold
+# keep of one record, and tests their ranges on simulated ones. So it has no parts and no results,
+# and its page shows the report's figures.
+id: valencia-thresholds
+problem: extreme-values
+dataset: valencia-days
+name: "What counts as a lot of rain"
+report: xev-valencia-thresholds
+hidden: Nothing of the record. The ranges are tested on 300 simulated records whose 100-year level is known.
+seen: "every day from 1938 to 2025 that NOAA has"
+rival: normal-maxima
+verdict: >-
+  For the storm that comes once in 100 years, the kind of line matters less than its height: 254 to
+  280 mm for five kinds, and 319 to 231 mm for one line between 10 and 60 mm. For a single month
+  the kind decides. On simulated records a rolling line of one year has the largest error, 93 mm
+  against 64 for one constant line.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: "88 years of rain in València, and what to keep of them"
+  heaps: The same percentile of all days and of the wet days
+  season: A line that knows the date
+  rolling: A line that follows the weather
+  months: "Does each month pass its own level as often as it should?"
+next: >-
+  One event for each storm and not one for each day, and many gauges with their later years hidden.
