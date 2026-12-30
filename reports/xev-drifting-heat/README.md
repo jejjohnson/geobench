@@ -6,6 +6,7 @@ The fits and figures of chapter 10 of the extremes series in pyrox (`docs/xtreme
 |---|---|---|
 | 10.1 A random walk in the GEV location (`xev_random_walk.md`) | `fit_random_walk.py`, `draw_random_walk.py`, `random_walk.js`, `check_random_walk.py` | `seville-random-walk` |
 | 10.2 A Markov GP with a GEV likelihood (`xev_markov_gp.md`) | `fit_markov_gp.py`, `draw_markov_gp.py`, `markov_gp.js` | `seville-markov-gp` |
+| 10.3 Filtering return levels as years arrive (`xev_filtering.md`) | `fit_filtering.py`, `draw_filtering.py`, `filtering.js` | `seville-filtering` |
 
 ## What it says
 
@@ -22,6 +23,12 @@ The fits and figures of chapter 10 of the extremes series in pyrox (`docs/xtreme
 - **Every month speaks.** Over the record, the 90 % range of the location is 0.8 °C wide with all months and 1.2 °C with one value a year. For the 100-year level it's 1.1 and 2.5 °C.
 - **Expectation propagation is good enough**: its evidence is within 0.02 nats of the exact one. Laplace and posterior linearisation return minus infinity on the same record, because a GEV with a negative shape rules out some states.
 - **Both states are needed**: together they explain the record 30 nats better than the season alone. On the next month, from 1981 to 2026, the slow state leads by 60 ± 9 nats, and the fast one adds 2.4 ± 2.4.
+
+**10.3 Filtering return levels as years arrive**
+
+- **The 100-year level has a date.** At the end of 1960 it was 47.0 °C (44.6 to 52.9), at the end of 1994 45.9 °C (45.0 to 48.0), and in 2026 47.1 °C (46.1 to 48.9). The summer of 1995 alone lifted it by 1.1 °C.
+- **Two numbers are enough.** A bank of filters that keep a mean and a variance stays within 0.11 °C of the filter on a grid, for the middle of the level from 1960 on. The fit makes this comparison itself (`check` in its file).
+- **The forecasts** of 1960 to 2026 are right at the hot end: 8 of 67 years pass their 1-in-10 height. Their middle runs low, 42 of 67 years are above it.
 
 | File | What it is |
 |---|---|

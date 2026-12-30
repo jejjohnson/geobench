@@ -59,3 +59,23 @@ fit_markov_gp:
   july_axis: [28.0, 52.05, 0.05]
   july_nodes: [5.0, 201]
   seed: 1
+
+fit_filtering:
+  last: 2026  # the last year that arrives
+  first: 1960  # the first year whose forecast is judged
+  asked: [1970, 1995, 2022]  # the years whose maximum we turn
+  turned: [37.0, 49.0, 0.5]  # degC: from, to, step
+  axis: [34.0, 56.0, 0.25]  # degC: the axis of the forecast of a year
+  places: [36.0, 48.05, 0.2]  # degC: the axis of the belief in the location
+  line: 45.0  # degC: the chance of a year above it
+  nodes: [5.0, 41]  # standard deviations, points: the sum over the state, in the bank of filters
+  levels: [30.0, 70.0, 0.05]  # degC: the axis of the return level
+  passed: [0.9, 0.99]  # none: the heights that one year in 10, and one in 100, should pass
+  judge:  # made-up records of 72 years
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    slope: 0.3  # degC per decade, from the year `begins` on
+    begins: 36
+    records: 100
+    after: [10, 20, 36, 50, 72]  # years of record
+    thin: 2
+  seed: 0

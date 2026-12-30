@@ -134,3 +134,70 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-markov-gp
       - html/markov_gp
+  fit_filtering:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_filtering.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-moving-heat/curves.py
+      - ../xev-moving-heat/fit_gp_trend.py
+      - ../xev-moving-heat/moving.py
+      - ../xev-moving-heat/trends.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_filtering.py
+      - fit_random_walk.py
+      - pyproject.toml
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - fit_filtering
+          - fit_random_walk
+          - walk
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - fit_gp_trend
+          - fit_linear_trend
+          - fit_splines
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/filtering.json
+  draw_filtering:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_filtering.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-fits/fits.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_filtering.py
+      - filtering.js
+      - fits/filtering.json
+      - fits/random_walk.json
+      - pyproject.toml
+      - sheets.py
+      - uv.lock
+      - walk.js
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - walk
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-filtering
+      - html/filtering
