@@ -13,16 +13,16 @@ stages:
       size: 555051
     - path: data/river.csv
       hash: md5
-      md5: 586a088e707b35378f105f4a27356c88
-      size: 178005
+      md5: a64db8981762773b5404646010d76323
+      size: 753002
     - path: fit.py
       hash: md5
-      md5: f6927c59526330c20240ceb3f9ab8c23
-      size: 7378
+      md5: 677c904b620c3a19e446091aff743f27
+      size: 8088
     - path: minima.py
       hash: md5
-      md5: 2f4a497535c74ecbc6fffdc0315da5e5
-      size: 3904
+      md5: d6d90c503848f8d6f82387eb08f422b6
+      size: 4255
     - path: pyproject.toml
       hash: md5
       md5: b43eb28182264e6b09e2f51ed31afa32
@@ -42,10 +42,9 @@ stages:
           near: 30
           halves: 1989
           later: 10
-          means:
-          - 1
-          - 7
-          - 30
+          old:
+          - 1913
+          - 1930
           curve:
           - 1.5
           - 500
@@ -57,6 +56,19 @@ stages:
             nights: 7
             river: 1
           days: 7
+          river:
+          - 1944
+          - 2021
+          spans:
+            since:
+            - 1960
+            - 2021
+            short:
+            - 1992
+            - 2019
+            before:
+            - 1944
+            - 1959
           prior:
             nights:
               centre: 5.0
@@ -90,8 +102,8 @@ stages:
             river:
               location:
               - -60.0
-              - -16.0
-              - 67
+              - -12.0
+              - 73
               scale:
               - 3.0
               - 40.0
@@ -103,8 +115,8 @@ stages:
             log:
               location:
               - -4.3
-              - -2.9
-              - 61
+              - -2.4
+              - 77
               scale:
               - 0.1
               - 1.1
@@ -116,8 +128,8 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: 5870a1c51573f141ca833ec53e2f5c31
-      size: 77870
+      md5: 676c871ce666288b2559f0c8093c8559
+      size: 99396
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
@@ -131,16 +143,16 @@ stages:
       size: 3668
     - path: fits/fit.json
       hash: md5
-      md5: 5870a1c51573f141ca833ec53e2f5c31
-      size: 77870
+      md5: 676c871ce666288b2559f0c8093c8559
+      size: 99396
     - path: judge.py
       hash: md5
-      md5: 231c7d47d51b081aa0b811567c085033
-      size: 2839
+      md5: 45f64009e3207926ea35452b983ce404
+      size: 3038
     - path: minima.py
       hash: md5
-      md5: 2f4a497535c74ecbc6fffdc0315da5e5
-      size: 3904
+      md5: d6d90c503848f8d6f82387eb08f422b6
+      size: 4255
     - path: pyproject.toml
       hash: md5
       md5: b43eb28182264e6b09e2f51ed31afa32
@@ -153,7 +165,9 @@ stages:
       ../../configs/reports/xev-ebro-minima.yaml:
         judge:
           records: 300
-          years: 28
+          years:
+          - 28
+          - 62
           cells: 35
           seed: 1
         minima:
@@ -163,6 +177,19 @@ stages:
             nights: 7
             river: 1
           days: 7
+          river:
+          - 1944
+          - 2021
+          spans:
+            since:
+            - 1960
+            - 2021
+            short:
+            - 1992
+            - 2019
+            before:
+            - 1944
+            - 1959
           prior:
             nights:
               centre: 5.0
@@ -196,8 +223,8 @@ stages:
             river:
               location:
               - -60.0
-              - -16.0
-              - 67
+              - -12.0
+              - 73
               scale:
               - 3.0
               - 40.0
@@ -209,8 +236,8 @@ stages:
             log:
               location:
               - -4.3
-              - -2.9
-              - 61
+              - -2.4
+              - 77
               scale:
               - 0.1
               - 1.1
@@ -222,8 +249,8 @@ stages:
     outs:
     - path: fits/judged.json
       hash: md5
-      md5: a1b79e9cb83194b4a4cfb6aaee19be5d
-      size: 1034
+      md5: feeaf969788d0aa870212451933904e5
+      size: 2094
   draw:
     cmd: env PYTHONPATH=../../src uv run --locked python draw.py
     deps:
@@ -265,20 +292,20 @@ stages:
       size: 555051
     - path: data/river.csv
       hash: md5
-      md5: 586a088e707b35378f105f4a27356c88
-      size: 178005
+      md5: a64db8981762773b5404646010d76323
+      size: 753002
     - path: draw.py
       hash: md5
-      md5: 50521021b52a4082e4408b0cec27960d
-      size: 4024
+      md5: 0a5cbe698c88183858bd511def8443a0
+      size: 4139
     - path: ebro.js
       hash: md5
-      md5: 8550f5ddc332eef2236110e75d4c351b
-      size: 12163
+      md5: 0f36ce3b8ade924417bfd4b4abfb1399
+      size: 12140
     - path: fits/fit.json
       hash: md5
-      md5: 5870a1c51573f141ca833ec53e2f5c31
-      size: 77870
+      md5: 676c871ce666288b2559f0c8093c8559
+      size: 99396
     - path: uv.lock
       hash: md5
       md5: 39f0d7fb8f1e3b6f1fb1396df9360ac9
@@ -294,10 +321,9 @@ stages:
           near: 30
           halves: 1989
           later: 10
-          means:
-          - 1
-          - 7
-          - 30
+          old:
+          - 1913
+          - 1930
           curve:
           - 1.5
           - 500
@@ -309,6 +335,19 @@ stages:
             nights: 7
             river: 1
           days: 7
+          river:
+          - 1944
+          - 2021
+          spans:
+            since:
+            - 1960
+            - 2021
+            short:
+            - 1992
+            - 2019
+            before:
+            - 1944
+            - 1959
           prior:
             nights:
               centre: 5.0
@@ -342,8 +381,8 @@ stages:
             river:
               location:
               - -60.0
-              - -16.0
-              - 67
+              - -12.0
+              - 73
               scale:
               - 3.0
               - 40.0
@@ -355,8 +394,8 @@ stages:
             log:
               location:
               - -4.3
-              - -2.9
-              - 61
+              - -2.4
+              - 77
               scale:
               - 0.1
               - 1.1
@@ -368,11 +407,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/ebro-minima
       hash: md5
-      md5: b156d04fe8d51325d3763480d3e50da4.dir
-      size: 836986
+      md5: 8122be7748057db8640fcea1f02c4458.dir
+      size: 1317409
       nfiles: 6
     - path: html
       hash: md5
-      md5: b156d04fe8d51325d3763480d3e50da4.dir
-      size: 836986
+      md5: 8122be7748057db8640fcea1f02c4458.dir
+      size: 1317409
       nfiles: 6

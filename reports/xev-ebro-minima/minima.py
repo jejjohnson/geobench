@@ -30,9 +30,19 @@ def nights():
 
 
 def river(days=CONFIG["days"]):
-    """The flow of the Ebro, m³/s, as a mean over so many days that ends on the day itself."""
-    table = pd.read_csv(HERE / "data/river.csv", index_col="day", parse_dates=True)
-    return as_array(table.flow.rolling(days).mean().dropna())
+    """The flow of the Ebro in the years we use, m³/s, as a mean over so many days that ends on the day itself."""
+    first, last = map(str, CONFIG["river"])
+    return as_array(gauge().flow[first:last].rolling(days).mean().dropna())
+
+
+def gauge():
+    """Every day of the gauge at Zaragoza: the flow, m³/s, and the height on the staff, m."""
+    return pd.read_csv(HERE / "data/river.csv", index_col="day", parse_dates=True)
+
+
+def within(found, span):
+    """The minima of the years from the first to the last of a span, both included."""
+    return found.sel(time=slice(*map(str, span)))
 
 
 def as_array(series):
