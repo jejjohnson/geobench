@@ -10,6 +10,7 @@ import xarray as xr
 from pyrox_xtreme.extraction import decluster_separation, r_largest_block_maxima
 from pyrox_xtreme.primitives import gev_return_level
 
+from geobench.tutorials.gev import gev_log_prior
 from geobench.tutorials.grids import GridPosterior
 from geobench.tutorials.settings import read_settings
 
@@ -60,14 +61,7 @@ def log_density(top, location, scale, shape):
 def on_grid(axes, prior=CONFIG["prior"]):
     """The posterior of the three parameters on a grid."""
 
-    def log_prior(location, scale, shape):
-        return -0.5 * (
-            ((location - prior["centre"]) / prior["reach"]) ** 2
-            + (scale / prior["spread"]) ** 2
-            + (shape / prior["shape"]) ** 2
-        )
-
-    return GridPosterior(axes, log_prior, log_density)
+    return GridPosterior(axes, gev_log_prior(prior), log_density)
 
 
 def level(period, location, scale, shape):

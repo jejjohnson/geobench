@@ -1,0 +1,47 @@
+# The fits and figures of the pages of chapter 4 of the extremes series: `pixi run dvc repro reports/xev-three-tails/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than a minute on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`.
+stages:
+  fit_types:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_types.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_types.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_types
+          - laws
+    outs:
+      - fits/types.json
+  draw_types:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_types.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - draw_types.py
+      - figures.py
+      - fits/types.json
+      - laws.js
+      - laws.py
+      - three_types.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_types
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-three-types
+      - html/three_types
