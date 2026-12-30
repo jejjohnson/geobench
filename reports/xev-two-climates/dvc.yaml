@@ -60,3 +60,67 @@ stages:
     outs:
       - ../../docs/apps/browser/data/iberia-more-likely-heat
       - html/probability_ratio
+  fit_intensity:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python fit_intensity.py
+    deps:
+      - ../xev-iberia-drivers/data/globe.csv
+      - ../xev-iberia-drivers/data/rain.npz
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-drivers/rain.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - climates.py
+      - data/stations.csv
+      - data/tops.csv
+      - fit_intensity.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_warming
+          - laws
+          - maps
+          - rain
+      - ../../configs/reports/xev-two-climates.yaml:
+          - climates
+          - fit_intensity
+    outs:
+      - fits/intensity.json
+      - fits/intensity.npz
+  draw_intensity:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_intensity.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-drivers/figures.py
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-drivers/rain.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-seville-hottest-day/seville.js
+      - climates.js
+      - climates.py
+      - draw_intensity.py
+      - fits/intensity.json
+      - fits/intensity.npz
+      - intensity.js
+      - pages.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+          - rain
+      - ../../configs/reports/xev-two-climates.yaml:
+          - climates
+          - fit_intensity
+    outs:
+      - ../../docs/apps/browser/data/iberia-hotter-and-wetter
+      - html/intensity
