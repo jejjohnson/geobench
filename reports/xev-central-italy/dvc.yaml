@@ -53,3 +53,53 @@ stages:
     outs:
       - ../../docs/apps/browser/data/central-italy-hawkes
       - html/hawkes
+  fit_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_kernels.py
+    deps:
+      - data/quakes.csv
+      - fit_kernels.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - fit_kernels
+          - quakes
+    outs:
+      - fits/kernels.json
+  judge_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_kernels.py
+    deps:
+      - judge_kernels.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - judge_kernels
+          - quakes
+    outs:
+      - fits/kernels_judged.json
+  draw_kernels:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_kernels.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - data/quakes.csv
+      - draw_kernels.py
+      - figures.py
+      - fits/kernels.json
+      - kernels.js
+      - quakes.js
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - draw_kernels
+          - quakes
+    outs:
+      - ../../docs/apps/browser/data/central-italy-kernels
+      - html/kernels
