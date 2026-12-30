@@ -1,0 +1,42 @@
+# The settings of reports/xev-atlantic-landfalls, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  seasons: [1900, 2025]  # the first and the last; 2026 is still provisional in IBTrACS
+  retrieved: "2026-12-29"  # the version of IBTrACS that data/ was made with
+  sha256: 9a859f31c619fe5a089c947754f998a6f4e6d7ba59c4949de7495f93e4f45fb9
+  hurricane: 64  # knots, one-minute wind
+  unmarked: [1976, 1982]  # seasons without any landfall mark in IBTrACS: here the track itself says where it reached land
+  coast:  # the contiguous United States as a box, degrees
+    south: 24.4
+    west: -97.6
+    east: -66.9
+    bahamas: {east_of: -79.95, south_of: 29.0}  # left out
+    mexico: {west_of: -97.1, south_of: 25.9}  # left out: beyond the mouth of the Rio Grande
+
+storms:
+  inside: 0.9  # the share of an interval
+  major: 96  # knots: category 3 and above
+  prior: {shape: 1.0, years: 0.5}  # of the rate, a gamma law: as if one hurricane had come in half a year
+
+fit:
+  ahead: 10  # seasons, for the count to come
+  most: 8  # hurricanes in a season, the last bar
+  chances: [0.5, 0.9, 0.99]  # of at least one: how long until then
+  halves: 1963  # the first season of the second half
+  basin_from: 1966  # the first season in which satellites watched the whole ocean
+  curve: [0.0, 14.0, 57]  # years, the grid of a wait
+  many: 12  # hurricanes of the basin in a season, to call it a busy one
+  simulated: 20000  # records of the same length
+  seed: 15
+
+judge:
+  records: 4000
+  seasons: [10, 30, 126]
+  ahead: 10  # seasons, for the count to come
+  rate: 1.6  # hurricanes in a season
+  dispersions: [1.0, 1.25, 1.5, 2.0, 3.0]  # variance over mean of the counts
+  seed: 1
+
+draw:
+  shown: 1985  # the season that the first figure starts on
+  seed: 4  # of the records that the last figure draws

@@ -1,0 +1,5 @@
+id: constant-rate
+name: Constant rate
+kind: Average
+gives: a range for each time
+what: "Counts the events and divides by the years: a Poisson process whose rate never changes."

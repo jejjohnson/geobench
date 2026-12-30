@@ -1,0 +1,186 @@
+schema: '2.0'
+stages:
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: judge.py
+      hash: md5
+      md5: ec113c12295da41300ff6d5718165b3c
+      size: 1722
+    - path: pyproject.toml
+      hash: md5
+      md5: 8bedd53bbdec8ab0a75842960372a0aa
+      size: 488
+    - path: storms.py
+      hash: md5
+      md5: 719c166221a3ab674dcc7bce6bf18542
+      size: 2017
+    - path: uv.lock
+      hash: md5
+      md5: e28f912156d15c15eafd5a8912d7898d
+      size: 48166
+    params:
+      ../../configs/reports/xev-atlantic-landfalls.yaml:
+        fetch_data.seasons:
+        - 1900
+        - 2025
+        judge:
+          records: 4000
+          seasons:
+          - 10
+          - 30
+          - 126
+          ahead: 10
+          rate: 1.6
+          dispersions:
+          - 1.0
+          - 1.25
+          - 1.5
+          - 2.0
+          - 3.0
+          seed: 1
+        storms:
+          inside: 0.9
+          major: 96
+          prior:
+            shape: 1.0
+            years: 0.5
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 43596da6ea1e8b7ea4f13f44de502885
+      size: 1363
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: data/basin.csv
+      hash: md5
+      md5: 7a1ab608e3dcd8f322ef4eaeb0e6af22
+      size: 912
+    - path: data/landfalls.csv
+      hash: md5
+      md5: 3b2e3eb64c4deb931bb9eb5e3381324c
+      size: 9956
+    - path: fit.py
+      hash: md5
+      md5: 200509edffc844619b657b2bd3bef8a2
+      size: 5718
+    - path: pyproject.toml
+      hash: md5
+      md5: 8bedd53bbdec8ab0a75842960372a0aa
+      size: 488
+    - path: storms.py
+      hash: md5
+      md5: 719c166221a3ab674dcc7bce6bf18542
+      size: 2017
+    - path: uv.lock
+      hash: md5
+      md5: e28f912156d15c15eafd5a8912d7898d
+      size: 48166
+    params:
+      ../../configs/reports/xev-atlantic-landfalls.yaml:
+        fetch_data.seasons:
+        - 1900
+        - 2025
+        fit:
+          ahead: 10
+          most: 8
+          chances:
+          - 0.5
+          - 0.9
+          - 0.99
+          halves: 1963
+          basin_from: 1966
+          curve:
+          - 0.0
+          - 14.0
+          - 57
+          many: 12
+          simulated: 20000
+          seed: 15
+        storms:
+          inside: 0.9
+          major: 96
+          prior:
+            shape: 1.0
+            years: 0.5
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 9222be5bb55a87e4f94a18ba9ad48e5c
+      size: 23308
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-dust-gaps/dust.js
+      hash: md5
+      md5: c792cc0dc8fa3d767654e8bfa4e252f4
+      size: 27834
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-block-maxima/blocks.js
+      hash: md5
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/landfalls.csv
+      hash: md5
+      md5: 3b2e3eb64c4deb931bb9eb5e3381324c
+      size: 9956
+    - path: draw.py
+      hash: md5
+      md5: 8689366c6871e05ac1ce9decabdd6100
+      size: 2909
+    - path: fits/fit.json
+      hash: md5
+      md5: 9222be5bb55a87e4f94a18ba9ad48e5c
+      size: 23308
+    - path: hurricanes.js
+      hash: md5
+      md5: 7f766116927248f74c9ebd5db9677e2b
+      size: 9009
+    - path: uv.lock
+      hash: md5
+      md5: e28f912156d15c15eafd5a8912d7898d
+      size: 48166
+    params:
+      ../../configs/reports/xev-atlantic-landfalls.yaml:
+        draw:
+          shown: 1985
+          seed: 4
+        fetch_data.seasons:
+        - 1900
+        - 2025
+        storms.major: 96
+    outs:
+    - path: ../../docs/apps/browser/data/atlantic-landfalls
+      hash: md5
+      md5: efed8cbeed6d8a36d9c761282b985ba7.dir
+      size: 178228
+      nfiles: 5
+    - path: html
+      hash: md5
+      md5: efed8cbeed6d8a36d9c761282b985ba7.dir
+      size: 178228
+      nfiles: 5

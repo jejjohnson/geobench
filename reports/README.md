@@ -123,6 +123,7 @@ pixi run data-pull --recursive reports                 # every report
 | `xev-seville-block-maxima/` | Tutorial 2.1 of the extremes series: what to keep of 72 years in Seville. Blocks of a week to a year, a law for each season, one to ten days or heatwaves a year, and missing days, with the ranges tested on simulated records |
 | `xev-iberia-space-maxima/` | Tutorial 2.2 of the extremes series: maxima in space. 76 years of daily maps of Iberia, blocks of cells and their borders, how many places a block is worth, and windows that slide, with the ranges tested on simulated records |
 | `xev-ebro-minima/` | Tutorial 2.3 of the extremes series: minima. The coldest night of 75 winters in Zaragoza and the lowest flow of the Ebro in 28 years, the GEV of the flipped numbers, where to cut the year, and a law that knows a river can't run below zero |
+| `xev-atlantic-landfalls/` | Tutorial 15.1 of the extremes series: the homogeneous Poisson process. 205 hurricanes that reached the United States in 126 seasons, their counts, the gaps between them, and 11.8 years without a major one, with the ranges tested on simulated records |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 | `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
 
