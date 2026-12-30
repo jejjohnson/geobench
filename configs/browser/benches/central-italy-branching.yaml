@@ -1,0 +1,22 @@
+# A tutorial report on Hawkes processes, page 16.3. Its page shows the report's figures.
+id: central-italy-branching
+problem: extreme-values
+dataset: central-italy-quakes
+name: "How many quakes does a quake set off?"
+report: xev-central-italy
+drawn_by: draw_branching
+hidden: "The next seven days, on each day from 25 August 2016 on: 350 days. The ranges of the branching ratio are tested on simulated records."
+seen: "Every quake until that day, from 100 to about 1,000"
+rival: constant-rate
+verdict: >-
+  After 12 days the 90 % range of the branching ratio is 0.80 to 0.99, and after a year 0.71 to 0.80. With a power law it's 0.86 to 0.92 within a year, so the kernel matters more than the noise.
+  Fitted again each morning, the power law has the count of the next seven days in its 90 % range on 90 % of the days, and the exponential on 47 %.
+# The report's figures, by the name of their file: its stage `draw_branching` writes them for this page.
+figures:
+  prior: "What we think before, and after"
+  family: "From children to families"
+  growing: "The branching ratio, day after day"
+  week: "The next seven days, fitted again each morning"
+  smallest: "The answer depends on the smallest quake that counts"
+next: >-
+  Children that depend on the size of the quake, as in ETAS.

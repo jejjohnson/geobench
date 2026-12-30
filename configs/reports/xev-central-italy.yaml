@@ -69,3 +69,45 @@ judge_kernels:
 draw_kernels:
   first: 0.001  # days, the start of the time axes
   toy: {first: 0.01, exponent: 1.15, delay: 1.0}  # c in days, p and w in days, where the sliders of the second figure start
+
+posterior:
+  background: [0.5, 1.5]  # quakes a day: the middle of its log-normal prior, and the width of the logarithm
+  exponential: [[0.1, 1.5]]  # days, the same for the mean delay
+  power: [[0.01, 1.5], [0.2, 1.0]]  # days and no unit, the same for c and θ
+  children:  # the priors of the branching ratio
+    flat: {beta: [1, 1]}
+    few: {beta: [2, 6]}
+    open: {half_normal: 1.0}  # may go above 1
+  places: 1040  # records are filled up to a multiple of this, so that one compiled function does for many
+  tails: 5  # degrees of freedom of the t distribution that the draws are proposed from
+  widen: 1.1  # it's this much wider than the spread they are made from
+  rounds: 3  # the first from the curvature at the peak, the others from the draws of the round before
+  proposals: 4000
+  kept: 2000  # draws that are taken from them, by their weights
+  at_once: 100  # proposals
+  rates: {first: -20, last: 13, step: 0.5}  # logarithms of the rates, a day, of the exponentials that add up to a power law
+  search_from: [0.7, 0.5, 0.05]  # for the most likely numbers without a prior: quakes a day, children, days
+  search_width: 5.0  # of the logarithms, so that the search can't go to infinity
+  errors: 1.645  # standard errors to each side, for a 90 % range
+  least: 200  # effective draws: with fewer the fit stops
+
+fit_branching:
+  priors_at: [12, 62, 366]  # days: each prior is tried on the record until then
+  first: 10  # the day after the first shock: from here on there's a fit and a forecast every day
+  ahead: 7  # days
+  magnitudes: [2.5, 3.0, 3.5, 4.0]
+  span: 366  # days: the children that come within a year
+  cores: 4
+  seed: 0
+
+judge_branching:
+  cases: [[0.75, 50], [0.75, 200], [0.75, 1000], [0.95, 200]]  # children, and events expected in the record
+  background: 0.7  # quakes a day
+  delay: 0.0625  # days
+  records: 200
+  cores: 4
+  seed: 0
+
+draw_branching:
+  most: 1.6  # children, the end of the axis of the first figure
+  bars: 80  # on it

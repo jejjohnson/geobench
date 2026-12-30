@@ -103,3 +103,59 @@ stages:
     outs:
       - ../../docs/apps/browser/data/central-italy-kernels
       - html/kernels
+  fit_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_branching.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/quakes.csv
+      - fit_branching.py
+      - posterior.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - fit_branching
+          - posterior
+          - quakes
+    outs:
+      - fits/branching.json
+  judge_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_branching.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - judge_branching.py
+      - posterior.py
+      - pyproject.toml
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - judge_branching
+          - posterior
+          - quakes
+    outs:
+      - fits/branching_judged.json
+  draw_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_branching.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - branching.js
+      - data/quakes.csv
+      - draw_branching.py
+      - figures.py
+      - fits/branching.json
+      - quakes.js
+      - quakes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - draw_branching
+          - quakes
+    outs:
+      - ../../docs/apps/browser/data/central-italy-branching
+      - html/branching
