@@ -8,6 +8,7 @@ The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/
 | 8.2 P-splines (`xev_splines.md`) | `fit_splines.py`, `draw_splines.py`, `splines.js`, `check_splines.py` | `seville-smooth-trend` |
 | 8.3 A GP in time on the location (`xev_gp_trend.md`) | `fit_gp_trend.py`, `draw_gp_trend.py`, `gp_trend.js`, `check_gp_trend.py` | `seville-gp-trend` |
 | 8.4 Location, scale and shape all moving (`xev_all_moving.md`) | `fit_all_moving.py`, `draw_all_moving.py`, `all_moving.js`, `check_all_moving.py` | `iberia-three-trends` |
+| 8.5 Return levels that change year by year (`xev_moving_levels.md`) | `fit_moving_levels.py`, `draw_moving_levels.py`, `moving_levels.js`, `check_moving_levels.py` | `iberia-moving-levels` |
 
 ## What it says
 
@@ -39,6 +40,12 @@ The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/
 - **Hidden years** don't like the larger laws better: −0.6 nats in the middle cell with a moving scale, and −0.8 with a moving shape too.
 - **The price** is the range of the 100-year level of 2025: 2.2 °C wide in the middle cell with a moving location, 2.8 with a moving scale, 4.6 with all three.
 - **A trend that doesn't show can still matter.** On made-up records whose scale shrinks by 5 % in ten years, the trend shows in 35 %, and a law without it holds the true level in 52 % of its ranges in place of 90 %.
+
+**8.5 Return levels that change year by year**
+
+- **In Madrid** the 100-year level goes from 39.2 °C in the climate of 1950 to 43.2 °C in that of 2025. For the years from 2026 to 2075 the level that is passed with a chance of 10 % is 46.2 °C, and 43.2 °C with a law that stands still.
+- **The future slope matters most.** If the warming stops after 2025 the level should be 44.1 °C, and 48.9 °C if it goes twice as fast.
+- **Levels from the past**, built to be passed once in the next 25 years: after 2000 the cells passed them 5.5 times with a law that stands still and 2.5 times with one that moves; after 1990, 2.5 and 1.1 times; after 1980, 3.9 and 4.1 times, since there was hardly a slope to see until then.
 
 | File | What it is |
 |---|---|

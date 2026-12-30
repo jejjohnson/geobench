@@ -1,0 +1,25 @@
+# A tutorial report that asks what a return level means when the law moves, and tests levels from the past on the
+# years that came. It ranks nothing on one hidden part, so it has no parts and no results.
+id: iberia-moving-levels
+problem: extreme-values
+dataset: iberia-hottest-days
+name: Return levels for a climate that moves
+report: xev-moving-heat
+drawn_by: draw_moving_levels
+hidden: The 25 years after 1980, 1990 and 2000, from fits that end there. The fits are asked for a level that is passed once in those years, and for one that holds in all of them with a chance of 90 %.
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells"
+rival: normal-maxima
+verdict: >-
+  For 2026 to 2075 Madrid's level with a chance of 10 % is 46.2 °C if the warming goes on, and 43.2 °C if the
+  law stands still. Levels built after 2000 to be passed once in 25 years were passed 5.5 times with a law that
+  stands still and 2.5 times with one that moves. After 1980 the moving law was no better, since the cells had
+  hardly warmed until then.
+# The report's figures, by the name of their file: its stage `draw_moving_levels` writes them for this page.
+figures:
+  meanings: One level for a life of many years
+  fate: What became of the 100-year level of 1950
+  slopes: If the warming slows down, or speeds up
+  test: Built in the past, and what came after
+  map: The level for 2026 to 2075 in every cell
+next: >-
+  Parameters that move on their own, from one year to the next.

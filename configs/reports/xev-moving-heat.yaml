@@ -100,3 +100,21 @@ fit_all_moving:
   draws_many: 400
   batch: 64
   seed: 0
+
+fit_moving_levels:
+  place: [40.4, -3.7]  # latitude and longitude of the cell of the page, Madrid
+  period: 100  # years
+  window: [2026, 2075]  # the life of what is built
+  lives: [5, 80, 5]  # years from the first one of the window: from, to (not in it), step
+  chance: 0.1  # that it is passed at least once in that life
+  bends: [0.0, 2.0, 21]  # the slope after the last year, as a share of the one before it: from, to, how many
+  splits: [1980, 1990, 2000]  # the last year of a fit that is asked about the next ones
+  next: 25  # years
+  halvings: 40  # of the interval that holds a level, 60 degC wide
+  bracket: [20.0, 80.0]  # degC
+  draws: 20000
+  draws_window: 4000  # equal draws, for the levels of a window in the cell of the page
+  draws_map: 2000
+  draws_level: 500  # the same in every cell
+  batch: 16
+  seed: 0
