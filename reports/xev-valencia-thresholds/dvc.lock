@@ -257,8 +257,8 @@ stages:
       size: 30594
     - path: lines.js
       hash: md5
-      md5: 3bf6a01c660f14fb13c674161dc472ff
-      size: 13041
+      md5: 9f27a4af2cb3c8cda8ebb7255129e496
+      size: 13155
     - path: thresholds.py
       hash: md5
       md5: cc093b967e173f91651bf023e909cb01
@@ -341,11 +341,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-thresholds
       hash: md5
-      md5: c114f48eef6da211dde89af0ca7b9237.dir
-      size: 687555
+      md5: 3964a16625d28e0c0b430aa40d90f910.dir
+      size: 688239
       nfiles: 6
     - path: html
       hash: md5
-      md5: c114f48eef6da211dde89af0ca7b9237.dir
-      size: 687555
+      md5: 3964a16625d28e0c0b430aa40d90f910.dir
+      size: 688239
       nfiles: 6
