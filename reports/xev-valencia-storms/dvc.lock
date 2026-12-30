@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
       size: 2542
+    - path: ../../src/geobench/tutorials/years.py
+      hash: md5
+      md5: d7eb07debad0407f910831d9a23f3f2a
+      size: 2296
     - path: ../xev-valencia-wettest-day/data/noaa.csv
       hash: md5
       md5: fb19e06a92f862005e8564a44b0b05fb
@@ -17,8 +21,8 @@ stages:
       size: 521017
     - path: fit.py
       hash: md5
-      md5: 7931821ad26eed1f8399bbd77809a1a2
-      size: 5183
+      md5: 67d973ec2b5e69b4c5419f8532955ec4
+      size: 4843
     - path: pyproject.toml
       hash: md5
       md5: 2aa7e261491f95e9d95327b4fdadf224
@@ -80,8 +84,8 @@ stages:
     outs:
     - path: fits/fit.json
       hash: md5
-      md5: bbce8b2f79e747c4fa8b200773c71753
-      size: 10695
+      md5: e0fd152a0e6a623679e0d5c17df0704b
+      size: 10672
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
@@ -225,8 +229,8 @@ stages:
       size: 3474
     - path: fits/fit.json
       hash: md5
-      md5: bbce8b2f79e747c4fa8b200773c71753
-      size: 10695
+      md5: e0fd152a0e6a623679e0d5c17df0704b
+      size: 10672
     - path: fits/judged.json
       hash: md5
       md5: 66455e96d132f95b49ec294d7a066480
@@ -363,11 +367,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-storms
       hash: md5
-      md5: 6a171a5c0190ce87f165b03b8f6627cc.dir
-      size: 1180078
+      md5: 7c0c5d158aca1f6ab14b5f8325a16bc4.dir
+      size: 1180096
       nfiles: 6
     - path: html
       hash: md5
-      md5: 6a171a5c0190ce87f165b03b8f6627cc.dir
-      size: 1180078
+      md5: 7c0c5d158aca1f6ab14b5f8325a16bc4.dir
+      size: 1180096
       nfiles: 6

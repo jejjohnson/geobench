@@ -1,0 +1,58 @@
+# The fits and figures of the page on the extremal index: `pixi run dvc repro reports/xev-valencia-clumps/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes ten seconds and `judge` a minute on four cores.
+# The rain is that of `../xev-valencia-wettest-day` and the nights are those of `../xev-valencia-storms`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/years.py
+      - ../xev-valencia-storms/data/nights.csv
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit.py
+      - pyproject.toml
+      - clumps.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-clumps.yaml:
+          - fit
+          - clumps
+    outs:
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - judge.py
+      - made.py
+      - pyproject.toml
+      - clumps.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-clumps.yaml:
+          - judge
+          - clumps
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-block-maxima/blocks.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw.py
+      - fits/fit.json
+      - fits/judged.json
+      - clumps.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-clumps.yaml:
+          - draw
+          - fit
+          - clumps
+    outs:
+      - ../../docs/apps/browser/data/valencia-clumps
+      - html
