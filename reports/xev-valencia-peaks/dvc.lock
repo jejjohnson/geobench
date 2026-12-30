@@ -25,8 +25,8 @@ stages:
       size: 7896
     - path: peaks.py
       hash: md5
-      md5: b54cf34fb9551f6250a6086890ada5a9
-      size: 3133
+      md5: f1855bb087411344adadf26f4c346f14
+      size: 3460
     - path: pyproject.toml
       hash: md5
       md5: 3d8e11efea2f332287f45c34f85a0d4e
@@ -75,6 +75,7 @@ stages:
           share: 0.99
           quiet: 2
           inside: 0.9
+          period: 100
           prior:
             spread: 50.0
             shape: 0.2
@@ -169,8 +170,8 @@ stages:
       size: 1570
     - path: peaks.py
       hash: md5
-      md5: b54cf34fb9551f6250a6086890ada5a9
-      size: 3133
+      md5: f1855bb087411344adadf26f4c346f14
+      size: 3460
     - path: uv.lock
       hash: md5
       md5: 0a89e63b783e8558ca7e0649782adf17
@@ -184,6 +185,7 @@ stages:
           share: 0.99
           quiet: 2
           inside: 0.9
+          period: 100
           prior:
             spread: 50.0
             shape: 0.2
@@ -210,4 +212,408 @@ stages:
       hash: md5
       md5: 0b0fbafd431f8c5da9305e4cf9d239dd.dir
       size: 867176
+      nfiles: 6
+  fit_choice:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_choice.py
+    deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: choice.py
+      hash: md5
+      md5: 90f849570d21bd30c339c906f01f8ddc
+      size: 6993
+    - path: fit_choice.py
+      hash: md5
+      md5: ea0e81d9fde4252953641dda36961e4f
+      size: 4849
+    - path: peaks.py
+      hash: md5
+      md5: f1855bb087411344adadf26f4c346f14
+      size: 3460
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      size: 532
+    - path: uv.lock
+      hash: md5
+      md5: 0a89e63b783e8558ca7e0649782adf17
+      size: 53135
+    params:
+      ../../configs/reports/xev-valencia-peaks.yaml:
+        choice:
+          lines:
+          - 5
+          - 7.5
+          - 10
+          - 15
+          - 20
+          - 26.489
+          - 30
+          - 35
+          - 40
+          - 45
+          - 50
+          - 60
+          grid:
+            scale:
+            - 0.35
+            - 1.7
+            - 41
+            shape:
+            - -0.4
+            - 0.7
+            - 37
+          rates: 5
+          search: 120
+          edge: 1e-06
+          flat: 0.0001
+          steepest: 20.0
+          lowest_shape: -0.95
+          misfit:
+            storms: 300
+            records: 1500
+            below: 0.9
+            shapes:
+            - -0.4
+            - -0.2
+            - -0.1
+            - 0.05
+            - 0.2
+            - 0.4
+            - 0.6
+          seed: 2
+        fit_choice:
+          sweep:
+          - 5.0
+          - 100.5
+          - 1.0
+          errors: 1.645
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 86
+            shape:
+            - -0.6
+            - 0.9
+            - 76
+          from:
+          - 5
+          - 26.489
+          records: 2000
+          shown: 5
+          cores: 4
+          seed: 3
+        peaks:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet: 2
+          inside: 0.9
+          period: 100
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 171
+            shape:
+            - -0.6
+            - 0.9
+            - 151
+          search:
+            maxiter: 2000
+            xatol: 1e-07
+            fatol: 1e-09
+    outs:
+    - path: fits/choice.json
+      hash: md5
+      md5: 826e28486ca741c2945384d57b122b0e
+      size: 73330
+  fit_rules:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_rules.py
+    deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: choice.py
+      hash: md5
+      md5: 90f849570d21bd30c339c906f01f8ddc
+      size: 6993
+    - path: fit_rules.py
+      hash: md5
+      md5: 18526a97650dcfa0c2a3b180061a9640
+      size: 3745
+    - path: fits/choice.json
+      hash: md5
+      md5: 826e28486ca741c2945384d57b122b0e
+      size: 73330
+    - path: peaks.py
+      hash: md5
+      md5: f1855bb087411344adadf26f4c346f14
+      size: 3460
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      size: 532
+    - path: uv.lock
+      hash: md5
+      md5: 0a89e63b783e8558ca7e0649782adf17
+      size: 53135
+    params:
+      ../../configs/reports/xev-valencia-peaks.yaml:
+        choice:
+          lines:
+          - 5
+          - 7.5
+          - 10
+          - 15
+          - 20
+          - 26.489
+          - 30
+          - 35
+          - 40
+          - 45
+          - 50
+          - 60
+          grid:
+            scale:
+            - 0.35
+            - 1.7
+            - 41
+            shape:
+            - -0.4
+            - 0.7
+            - 37
+          rates: 5
+          search: 120
+          edge: 1e-06
+          flat: 0.0001
+          steepest: 20.0
+          lowest_shape: -0.95
+          misfit:
+            storms: 300
+            records: 1500
+            below: 0.9
+            shapes:
+            - -0.4
+            - -0.2
+            - -0.1
+            - 0.05
+            - 0.2
+            - 0.4
+            - 0.6
+          seed: 2
+        fit_rules:
+          records: 240
+          batch: 20
+          cores: 4
+          fixed:
+          - 5
+          - 26.489
+          - 60
+          climates:
+            one law:
+              pieces:
+              - - 5.0
+                - 11.0
+                - 0.32
+            a bend:
+              pieces:
+              - - 5.0
+                - 11.0
+                - 0.32
+              - - 30.0
+                - 27.0
+                - 0.0
+            never exact:
+              power: 0.62
+              scale: 9.9
+          storms: 1216
+          seed: 4
+        peaks:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet: 2
+          inside: 0.9
+          period: 100
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 171
+            shape:
+            - -0.6
+            - 0.9
+            - 151
+          search:
+            maxiter: 2000
+            xatol: 1e-07
+            fatol: 1e-09
+    outs:
+    - path: fits/rules.json
+      hash: md5
+      md5: 105b35975ec7d8650625ba7691aefab3
+      size: 129545
+  draw_picking:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_picking.py
+    deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw_picking.py
+      hash: md5
+      md5: 84254a0af56c76901a3a3ef4710399ed
+      size: 2645
+    - path: figures.py
+      hash: md5
+      md5: 72186f76384fa69d164f82fe93dd47fe
+      size: 1758
+    - path: fits/choice.json
+      hash: md5
+      md5: 826e28486ca741c2945384d57b122b0e
+      size: 73330
+    - path: fits/rules.json
+      hash: md5
+      md5: 105b35975ec7d8650625ba7691aefab3
+      size: 129545
+    - path: peaks.js
+      hash: md5
+      md5: 4247caaf07b4565285ac834912f5cc8f
+      size: 1570
+    - path: peaks.py
+      hash: md5
+      md5: f1855bb087411344adadf26f4c346f14
+      size: 3460
+    - path: picking_threshold.js
+      hash: md5
+      md5: b2ad39156dd2491bd169e3daf7281d72
+      size: 10213
+    - path: uv.lock
+      hash: md5
+      md5: 0a89e63b783e8558ca7e0649782adf17
+      size: 53135
+    params:
+      ../../configs/reports/xev-valencia-peaks.yaml:
+        peaks:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet: 2
+          inside: 0.9
+          period: 100
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 171
+            shape:
+            - -0.6
+            - 0.9
+            - 151
+          search:
+            maxiter: 2000
+            xatol: 1e-07
+            fatol: 1e-09
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-threshold
+      hash: md5
+      md5: 0170fb67c88135e0c13befcd7e9b8990.dir
+      size: 434361
+      nfiles: 6
+    - path: html/picking_threshold
+      hash: md5
+      md5: 0170fb67c88135e0c13befcd7e9b8990.dir
+      size: 434361
       nfiles: 6
