@@ -463,3 +463,322 @@ stages:
       md5: 3e54f94fe3c459a4fc0fd03e458f954f.dir
       size: 337008
       nfiles: 6
+  fit_markov_gp:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python fit_markov_gp.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: fit_markov_gp.py
+      hash: md5
+      md5: ad820092ef426aff04efd2d54211540a
+      size: 11239
+    - path: months.py
+      hash: md5
+      md5: 1c738172107743589880d112b278af39
+      size: 7377
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        fit_markov_gp:
+          begin:
+          - 1.0
+          - 0.4
+          - 25.0
+          - 0.8
+          - 2.0
+          draws: 300
+          proposed:
+          - 4000
+          - 8000
+          - 14000
+          copies: 20
+          far:
+          - 0.0
+          - 0.3
+          - 0.6
+          paths: 20000
+          axis:
+          - 36.0
+          - 56.05
+          - 0.05
+          chains: 2000
+          ahead: 2072
+          first_end: 1980
+          last: 2026
+          july:
+          - 2022
+          - 44.0
+          june:
+          - 33.0
+          - 45.0
+          - 0.5
+          july_axis:
+          - 28.0
+          - 52.05
+          - 0.05
+          july_nodes:
+          - 5.0
+          - 201
+          seed: 1
+        months:
+          until: 2022
+          season:
+          - 30.0
+          - 10.0
+          waves: 10.0
+          spread:
+          - 0.7
+          - 1.0
+          spread_waves: 0.5
+          slow:
+          - 1.0
+          - 25.0
+          - 0.7
+          fast:
+          - 1.0
+          - 2.0
+          - 1.0
+          nodes:
+          - 6.0
+          - 61
+          passes: 80
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/markov_gp.json
+      hash: md5
+      md5: 75c596624a7992ec3ad27d56c4a7403a
+      size: 264258
+  draw_markov_gp:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python draw_markov_gp.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-moving-heat/trends.py
+      hash: md5
+      md5: 8e0347e20e55936c2a0eaec571fc3ea8
+      size: 2391
+    - path: ../xev-seville-fits/fits.js
+      hash: md5
+      md5: 9c04d5dfc615b049447713d8a57dba7b
+      size: 2271
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: draw_markov_gp.py
+      hash: md5
+      md5: 3bbda14e60cdc8a5977d697f04374609
+      size: 2109
+    - path: fits/markov_gp.json
+      hash: md5
+      md5: 75c596624a7992ec3ad27d56c4a7403a
+      size: 264258
+    - path: fits/random_walk.json
+      hash: md5
+      md5: 064aa762104277c45b0f74b432cd3b44
+      size: 99535
+    - path: markov_gp.js
+      hash: md5
+      md5: a35c575673d31513220e1fc525efcd34
+      size: 10705
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: sheets.py
+      hash: md5
+      md5: c22826ec0c4688e95ea538e2e0ccff29
+      size: 1208
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.js
+      hash: md5
+      md5: 6e9565fc8d7f0ede28236b4e81383447
+      size: 518
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-moving-heat.yaml:
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-markov-gp
+      hash: md5
+      md5: 5d32013a23a5be635f1a98ffd93b5534.dir
+      size: 557324
+      nfiles: 7
+    - path: html/markov_gp
+      hash: md5
+      md5: 5d32013a23a5be635f1a98ffd93b5534.dir
+      size: 557324
+      nfiles: 7
