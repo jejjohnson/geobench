@@ -1,0 +1,260 @@
+schema: '2.0'
+stages:
+  judge_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_hawkes.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: judge_hawkes.py
+      hash: md5
+      md5: a8663447b4cf2aaa123026ef0481a490
+      size: 3089
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
+      size: 6039
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        judge_hawkes:
+          lengths:
+          - - 50
+            - 200
+            - 400
+          - - 200
+            - 200
+            - 600
+          - - 1000
+            - 100
+            - 2200
+          steps: 25
+          halvings: 5
+          flat: 0.001
+          slope: 0.1
+          batch: 50
+          seed: 0
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+    outs:
+    - path: fits/hawkes_judged.json
+      hash: md5
+      md5: 40b34e0b821f7501892269f74ec6a169
+      size: 790
+  fit_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_hawkes.py
+    deps:
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: fit_hawkes.py
+      hash: md5
+      md5: 29834c8a9d475695e92854298023b316
+      size: 5569
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
+      size: 6039
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        fit_hawkes:
+          copies: 1000
+          ahead: 1
+          groups:
+          - 0
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.4
+          - 0.7
+          - 1
+          weeks:
+            children: 0.6
+            mean: 1.75
+            delay: 0.05
+            many: 5
+            weeks: 200000
+          large: 5.0
+          seed: 0
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+    outs:
+    - path: fits/hawkes.json
+      hash: md5
+      md5: b2da33571cfe3b1412fc080658cd7216
+      size: 6131
+  draw_hawkes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_hawkes.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: draw_hawkes.py
+      hash: md5
+      md5: a5df8f6e01cc0534958d1e6fe98a92be
+      size: 2012
+    - path: figures.py
+      hash: md5
+      md5: 752c19f1492012b67f45a371cd75e1c0
+      size: 1446
+    - path: fits/hawkes.json
+      hash: md5
+      md5: b2da33571cfe3b1412fc080658cd7216
+      size: 6131
+    - path: hawkes.js
+      hash: md5
+      md5: bb37b7c852ec11713150d88f1cd5b30c
+      size: 9931
+    - path: quakes.js
+      hash: md5
+      md5: d1a24da21498bc97d855b5b6f16a3de1
+      size: 1492
+    - path: quakes.py
+      hash: md5
+      md5: 4d09e3264ac4cfbd277a7aede3dd62f0
+      size: 6039
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        draw_hawkes:
+          toy:
+            base: 0.5
+            days: 10
+            start:
+            - 1.5
+            - 2.2
+            - 5.0
+            children: 0.7
+            delay: 1.0
+          windows:
+            rate:
+            - - 24 August
+              - 2016-08-23 18:00
+              - 2016-08-26 00:00
+            - - October
+              - 2016-10-26 00:00
+              - 2016-11-02 00:00
+            - - 18 January
+              - 2017-01-17 18:00
+              - 2017-01-20 00:00
+            family:
+            - - 24 August
+              - 2016-08-24 01:00
+              - 2016-08-24 06:00
+            - - 26 October
+              - 2016-10-26 17:00
+              - 2016-10-27 01:00
+            - - 18 January
+              - 2017-01-18 09:00
+              - 2017-01-18 16:00
+          seed: 4
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-hawkes
+      hash: md5
+      md5: 0622e0f6ef578f3100bb6593011367a6.dir
+      size: 236303
+      nfiles: 6
+    - path: html/hawkes
+      hash: md5
+      md5: 0622e0f6ef578f3100bb6593011367a6.dir
+      size: 236303
+      nfiles: 6

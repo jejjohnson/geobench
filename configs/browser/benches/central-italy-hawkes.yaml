@@ -1,0 +1,22 @@
+# A tutorial report on Hawkes processes, page 16.1. Its page shows the report's figures.
+id: central-italy-hawkes
+problem: extreme-values
+dataset: central-italy-quakes
+name: "Quakes that bring quakes"
+report: xev-central-italy
+drawn_by: draw_hawkes
+hidden: "The ten months after 16 October 2016, with 836 quakes. The effect of the length of a record is tested on simulated ones."
+seen: "202 quakes in two months"
+rival: constant-rate
+verdict: >-
+  A Hawkes process with an exponential kernel beats a constant rate by 2.29 nats for each hidden quake, and a rate that
+  repeats the last day by 0.47. In the hours it was surest of, it said 91 %, and a quake came in 90 %.
+# The report's figures, by the name of their file: its stage `draw_hawkes` writes them for this page.
+figures:
+  year: "A year of quakes, one step for each"
+  jumps: "Every quake lifts the rate for a while"
+  rate: "The rate of quakes, before each one"
+  family: "Who set off whom: one guess"
+  hours: "What each model said, and what came"
+next: >-
+  A kernel with a longer memory than the exponential one, and a rate that depends on the size of each quake.

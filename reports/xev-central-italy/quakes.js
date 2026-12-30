@@ -1,0 +1,7 @@
+// ---- the quakes of Central Italy: times in days since the start; the record in ink, a Hawkes process f4, a constant rate f1
+const timesOf = (s) => Array.from(unpack(s, Int32Array), (v) => v / 1e5), TIMES = timesOf(DATA.times), dayZero = Date.parse(DATA.start + "T00:00Z");
+const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], when = (t) => new Date(dayZero + t * 864e5), two = (v) => String(v).padStart(2, "0");
+const dayWords = (t) => { const d = when(t); return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`; }, hourWords = (t) => { const d = when(t); return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`; };
+const everyMonths = (step) => { const out = [], first = when(0); for (let k = 1; k < 13; k += step) { const d = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + k, 1)); out.push([(d - dayZero) / 864e5, MONTH[d.getUTCMonth()]]); } return out; };
+const sticks = (xs, y0, y1, colour, w = 1, o = 0.6) => { let d = ""; for (const x of new Set(xs.map((x) => x.toFixed(1)))) d += `M${x} ${y0}V${y1}`; return `<path d="${d}" stroke="var(--${colour})" stroke-width="${w}" opacity="${o}"/>`; };
+const upright = (f, [a, b], logs) => { let s = ""; for (const v of logs) s += `<line x1="${f.L}" x2="${f.X(b).toFixed(1)}" y1="${f.Y(Math.log10(v)).toFixed(1)}" y2="${f.Y(Math.log10(v)).toFixed(1)}" stroke="var(--rule)"/>` + text(f.L - 6, f.Y(Math.log10(v)) + 4, count(v) === "0" ? String(v) : count(v), "end"); return s; };
