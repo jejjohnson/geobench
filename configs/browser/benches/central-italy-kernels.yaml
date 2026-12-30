@@ -10,7 +10,7 @@ seen: "202 quakes in two months"
 rival: constant-rate
 verdict: >-
   A power law is 0.19 nats a quake better than an exponential on hidden days, and as good as a kernel without a formula.
-  For the count of the next seven days its middle is typically off by a factor of 3.5, and the exponential's by 5.0.
+  For the count of the next seven days its middle is typically off by a factor of 3.5, and the exponential's by 4.1.
 # The report's figures, by the name of their file: its stage `draw_kernels` writes them for this page.
 figures:
   decay: "How the quakes get fewer after a large one"

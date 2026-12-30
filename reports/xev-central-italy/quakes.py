@@ -164,21 +164,23 @@ def padded(copy, time, copies, room, filler):
 def make(kernel, p, start, end, copies, rng, past=()):
     """Events between start and end for many copies at once, family by family: `(copy, time)`.
 
-    First the background, and the children that the quakes of the past still have to come. Then the children of those, and so on.
+    First the background, and the children that the quakes of the past still have to come. Then the children of those, and so on. `p` is one set of numbers, or a column of them for each copy.
     """
-    law, p, past = KERNELS[kernel], np.asarray(p), np.asarray(past, float)
-    many = rng.poisson(p[0] * (end - start), copies)
+    law, past = KERNELS[kernel], np.asarray(past, float)
+    p = np.asarray(p, float).reshape(len(p), -1) * np.ones(copies)
+    many = rng.poisson(p[0] * (end - start))
     copy = np.repeat(np.arange(copies), many)
     time = rng.uniform(start, end, len(copy))
     all_of = [(copy, time)]
 
     def children(of, born):
         """How many each event still has until the end, and when."""
-        done = law.before(np.maximum(start - born, 0), p[2:], np)
-        until = law.before(end - born, p[2:], np)
-        n = rng.poisson(p[1] * (until - done))
+        own = p[:, of]
+        done = law.before(np.maximum(start - born, 0), own[2:], np)
+        until = law.before(end - born, own[2:], np)
+        n = rng.poisson(own[1] * (until - done))
         u = np.repeat(done, n) + np.repeat(until - done, n) * rng.random(n.sum())
-        when = np.repeat(born, n) + law.delay(u, p[2:])
+        when = np.repeat(born, n) + law.delay(u, np.repeat(own[2:], n, axis=1))
         return np.repeat(of, n), when
 
     if law is not None:

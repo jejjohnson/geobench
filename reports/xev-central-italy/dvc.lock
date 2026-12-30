@@ -21,8 +21,8 @@ stages:
       size: 483
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -98,8 +98,8 @@ stages:
       size: 483
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -210,8 +210,8 @@ stages:
       size: 1492
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -304,8 +304,8 @@ stages:
       size: 483
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -386,8 +386,8 @@ stages:
       size: 483
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -516,8 +516,8 @@ stages:
       size: 1492
     - path: quakes.py
       hash: md5
-      md5: c3d61c6c947f90fdf0e295521725b39d
-      size: 7971
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
     - path: uv.lock
       hash: md5
       md5: 5ee8494e05bec4211bdef241cd9e339c
@@ -570,4 +570,398 @@ stages:
       hash: md5
       md5: 860b0449c74101e1f241ef1fd4acc062.dir
       size: 289282
+      nfiles: 6
+  judge_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_branching.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: judge_branching.py
+      hash: md5
+      md5: 359dce717c1a99063bb61bfcbe827c51
+      size: 2018
+    - path: posterior.py
+      hash: md5
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        judge_branching:
+          cases:
+          - - 0.75
+            - 50
+          - - 0.75
+            - 200
+          - - 0.75
+            - 1000
+          - - 0.95
+            - 200
+          background: 0.7
+          delay: 0.0625
+          records: 200
+          cores: 4
+          seed: 0
+        posterior:
+          background:
+          - 0.5
+          - 1.5
+          exponential:
+          - - 0.1
+            - 1.5
+          power:
+          - - 0.01
+            - 1.5
+          - - 0.2
+            - 1.0
+          children:
+            flat:
+              beta:
+              - 1
+              - 1
+            few:
+              beta:
+              - 2
+              - 6
+            open:
+              half_normal: 1.0
+          start: 0.5
+          places: 1040
+          tails: 5
+          widen: 1.1
+          rounds: 3
+          proposals: 4000
+          kept: 2000
+          at_once: 100
+          rates:
+            first: -20
+            last: 13
+            step: 0.5
+          search_from:
+          - 0.7
+          - 0.5
+          - 0.05
+          search_width: 5.0
+          errors: 1.645
+          least: 200
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: fits/branching_judged.json
+      hash: md5
+      md5: 15b4575ec7957411e2634e88bff17b8f
+      size: 1447
+  fit_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_branching.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: fit_branching.py
+      hash: md5
+      md5: 47ec432131e2d46e922c6cdab21aff9b
+      size: 4345
+    - path: posterior.py
+      hash: md5
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
+    - path: pyproject.toml
+      hash: md5
+      md5: a4cfffebb534e9aec967530744ffe988
+      size: 483
+    - path: quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        fit_branching:
+          priors_at:
+          - 12
+          - 62
+          - 366
+          first: 10
+          ahead: 7
+          later: 62
+          magnitudes:
+          - 2.5
+          - 3.0
+          - 3.5
+          - 4.0
+          span: 366
+          cores: 4
+          seed: 0
+        posterior:
+          background:
+          - 0.5
+          - 1.5
+          exponential:
+          - - 0.1
+            - 1.5
+          power:
+          - - 0.01
+            - 1.5
+          - - 0.2
+            - 1.0
+          children:
+            flat:
+              beta:
+              - 1
+              - 1
+            few:
+              beta:
+              - 2
+              - 6
+            open:
+              half_normal: 1.0
+          start: 0.5
+          places: 1040
+          tails: 5
+          widen: 1.1
+          rounds: 3
+          proposals: 4000
+          kept: 2000
+          at_once: 100
+          rates:
+            first: -20
+            last: 13
+            step: 0.5
+          search_from:
+          - 0.7
+          - 0.5
+          - 0.05
+          search_width: 5.0
+          errors: 1.645
+          least: 200
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: fits/branching.json
+      hash: md5
+      md5: 8e5b62ad52a59e1dac66ba6a9160f68d
+      size: 2995132
+  draw_branching:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_branching.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: branching.js
+      hash: md5
+      md5: 9ab2b7adfd0aa398aa2dbbef117acc4e
+      size: 9027
+    - path: data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: draw_branching.py
+      hash: md5
+      md5: a6ab1804eb89d42786c94d9665e568c5
+      size: 2894
+    - path: figures.py
+      hash: md5
+      md5: 752c19f1492012b67f45a371cd75e1c0
+      size: 1446
+    - path: fits/branching.json
+      hash: md5
+      md5: 8e5b62ad52a59e1dac66ba6a9160f68d
+      size: 2995132
+    - path: posterior.py
+      hash: md5
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
+    - path: quakes.js
+      hash: md5
+      md5: d1a24da21498bc97d855b5b6f16a3de1
+      size: 1492
+    - path: quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: uv.lock
+      hash: md5
+      md5: 5ee8494e05bec4211bdef241cd9e339c
+      size: 48161
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        draw_branching:
+          most: 1.6
+          bars: 80
+        posterior:
+          background:
+          - 0.5
+          - 1.5
+          exponential:
+          - - 0.1
+            - 1.5
+          power:
+          - - 0.01
+            - 1.5
+          - - 0.2
+            - 1.0
+          children:
+            flat:
+              beta:
+              - 1
+              - 1
+            few:
+              beta:
+              - 2
+              - 6
+            open:
+              half_normal: 1.0
+          start: 0.5
+          places: 1040
+          tails: 5
+          widen: 1.1
+          rounds: 3
+          proposals: 4000
+          kept: 2000
+          at_once: 100
+          rates:
+            first: -20
+            last: 13
+            step: 0.5
+          search_from:
+          - 0.7
+          - 0.5
+          - 0.05
+          search_width: 5.0
+          errors: 1.645
+          least: 200
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-branching
+      hash: md5
+      md5: daf95e2d08cdcbcfedb2e6ff9afbe97b.dir
+      size: 381329
+      nfiles: 6
+    - path: html/branching
+      hash: md5
+      md5: daf95e2d08cdcbcfedb2e6ff9afbe97b.dir
+      size: 381329
       nfiles: 6
