@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: a law for the wettest day of each month.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-monthly-waves
+problem: extreme-values
+dataset: valencia-days
+name: "The wettest day of each month in Valencia"
+report: xev-iberia-drivers
+drawn_by: draw_harmonics
+hidden: "Every eighth year in turn, with all of its months."
+seen: "the wettest day of each month from 1938 to 2025, 1,056 of them, and the month"
+rival: normal-maxima
+verdict: >-
+  Three waves in the location and the scale gain 64 nats on hidden years over one law for all months, and 9
+  over twelve separate laws. An October passes 214 mm once in 100 years and a July 57 mm. The twelve months
+  together put the wettest day of the year at 301 mm once in 100 years (240 to 384), and the yearly maxima at 261.
+# The figures of the page, by the name of their file: the stage `draw_harmonics` writes them for this page.
+figures:
+  record: "88 years of rain, folded on one"
+  waves: "A few waves, and their sum"
+  choice: "How many waves?"
+  levels: "The rare day of each month"
+  year: "Twelve months make a year"
+  who: "Which month brings the storm?"
+next: >-
+  A shape that goes round with the year as well, and a season that moves in a warmer climate.
