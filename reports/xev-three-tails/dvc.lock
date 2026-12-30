@@ -276,3 +276,353 @@ stages:
       md5: b6e06ca43a8d0c2fcf1d7da2f491ab7c.dir
       size: 888813
       nfiles: 7
+  fit_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_gumbel.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: fit_gumbel.py
+      hash: md5
+      md5: 83fb9f619c9f35c8da4e89dcb2c3a443
+      size: 7449
+    - path: laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: pyproject.toml
+      hash: md5
+      md5: 94bcaada3a024fa3c34abe028c546b89
+      size: 529
+    - path: uv.lock
+      hash: md5
+      md5: ee682fb7e097cc63053f03cfde4d283f
+      size: 53132
+    params:
+      ../../configs/reports/xev-three-tails.yaml:
+        fit_gumbel:
+          steps:
+          - 10
+          - 100
+          - 1000
+          warmer:
+          - 1.0
+          - 2.0
+          grid:
+            location:
+            - 40.0
+            - 46.0
+            - 61
+            scale:
+            - 0.4
+            - 3.4
+            - 61
+            shape:
+            - -0.9
+            - 0.7
+            - 81
+          line:
+            location:
+            - 39.0
+            - 46.0
+            - 141
+            scale:
+            - 0.4
+            - 4.4
+            - 201
+            shape:
+            - 0.0
+            - 0.0
+            - 1
+          from: 10
+          months:
+            width: 6.0
+            scale:
+            - 0.4
+            - 5.0
+            - 47
+            shape:
+            - -0.9
+            - 0.7
+            - 65
+            reach: 5.0
+            places: 61
+          paper:
+          - -1.7
+          - 5.0
+          - 68
+          trade:
+            shapes:
+            - -0.22
+            - -0.1
+            - 0.0
+            - 0.1
+            - 0.18
+            location: 41.7
+            scale: 1.7
+            lengths:
+            - 10
+            - 20
+            - 30
+            - 50
+            - 72
+            - 150
+            records: 400
+            grid:
+              location:
+              - 38.0
+              - 45.4
+              - 38
+              scale:
+              - 0.6
+              - 4.6
+              - 41
+              shape:
+              - -0.9
+              - 0.8
+              - 52
+            line:
+              location:
+              - 38.0
+              - 45.4
+              - 75
+              scale:
+              - 0.4
+              - 5.0
+              - 93
+              shape:
+              - 0.0
+              - 0.0
+              - 1
+          normal:
+            sizes:
+            - 10
+            - 30
+            - 100
+            - 365
+            - 10000
+            quantiles: 100000
+          seed: 0
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/gumbel.json
+      hash: md5
+      md5: f8b74e841bebdaacb912a846aaa55fe6
+      size: 57435
+  draw_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_gumbel.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_gumbel.py
+      hash: md5
+      md5: e514d169f3e0479dd7487c3a03eb673e
+      size: 2360
+    - path: figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: fits/gumbel.json
+      hash: md5
+      md5: f8b74e841bebdaacb912a846aaa55fe6
+      size: 57435
+    - path: gumbel.js
+      hash: md5
+      md5: b0fb12d81fea7628002ecdf7a953125d
+      size: 10776
+    - path: laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: uv.lock
+      hash: md5
+      md5: ee682fb7e097cc63053f03cfde4d283f
+      size: 53132
+    params:
+      ../../configs/reports/xev-three-tails.yaml:
+        fit_gumbel:
+          steps:
+          - 10
+          - 100
+          - 1000
+          warmer:
+          - 1.0
+          - 2.0
+          grid:
+            location:
+            - 40.0
+            - 46.0
+            - 61
+            scale:
+            - 0.4
+            - 3.4
+            - 61
+            shape:
+            - -0.9
+            - 0.7
+            - 81
+          line:
+            location:
+            - 39.0
+            - 46.0
+            - 141
+            scale:
+            - 0.4
+            - 4.4
+            - 201
+            shape:
+            - 0.0
+            - 0.0
+            - 1
+          from: 10
+          months:
+            width: 6.0
+            scale:
+            - 0.4
+            - 5.0
+            - 47
+            shape:
+            - -0.9
+            - 0.7
+            - 65
+            reach: 5.0
+            places: 61
+          paper:
+          - -1.7
+          - 5.0
+          - 68
+          trade:
+            shapes:
+            - -0.22
+            - -0.1
+            - 0.0
+            - 0.1
+            - 0.18
+            location: 41.7
+            scale: 1.7
+            lengths:
+            - 10
+            - 20
+            - 30
+            - 50
+            - 72
+            - 150
+            records: 400
+            grid:
+              location:
+              - 38.0
+              - 45.4
+              - 38
+              scale:
+              - 0.6
+              - 4.6
+              - 41
+              shape:
+              - -0.9
+              - 0.8
+              - 52
+            line:
+              location:
+              - 38.0
+              - 45.4
+              - 75
+              scale:
+              - 0.4
+              - 5.0
+              - 93
+              shape:
+              - 0.0
+              - 0.0
+              - 1
+          normal:
+            sizes:
+            - 10
+            - 30
+            - 100
+            - 365
+            - 10000
+            quantiles: 100000
+          seed: 0
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-straight-line
+      hash: md5
+      md5: cd86b10a531a7138d873a9cbc57bceaf.dir
+      size: 277500
+      nfiles: 7
+    - path: html/gumbel
+      hash: md5
+      md5: cd86b10a531a7138d873a9cbc57bceaf.dir
+      size: 277500
+      nfiles: 7
