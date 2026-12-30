@@ -1,0 +1,424 @@
+schema: '2.0'
+stages:
+  fit_neural_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      fit_neural_ode.py
+    deps:
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: fit_neural_ode.py
+      hash: md5
+      md5: 25b61fb5d218a40eb8adc7f9ad756bfb
+      size: 9818
+    - path: node.py
+      hash: md5
+      md5: 83e1736a566c266d5b0c1b724b7310db
+      size: 2684
+    - path: pyproject.toml
+      hash: md5
+      md5: 5ed41c88d9dbb440a00969d9964592f2
+      size: 623
+    - path: rivals.py
+      hash: md5
+      md5: 6bc17968d62fdc5fd35025f40c2bd78c
+      size: 2235
+    - path: uv.lock
+      hash: md5
+      md5: d8ff3c828f3b6a7d62fb2a92f9eb09c2
+      size: 54848
+    - path: weigh.py
+      hash: md5
+      md5: 8d7ea2276097990186f50ab65c018834
+      size: 4393
+    params:
+      ../../configs/reports/xev-forced-heat.yaml:
+        fit_neural_ode:
+          period: 100
+          compared:
+          - - 1950
+            - 1985
+          - - 1990
+            - 2025
+          splits:
+          - 1980
+          - 1990
+          - 2000
+          next: 25
+          log_curves: 20
+          kept: 12
+          dials:
+            push:
+            - 0.3
+            - 3.0
+            hidden:
+            - 2
+            - 32
+          trained:
+            rate: 0.005
+            steps:
+            - 100
+            - 300
+            - 1000
+            - 3000
+            - 10000
+            starts: 4
+            split: 2000
+            law:
+            - 1.5
+            - -0.05
+          made:
+            law:
+            - 36.5
+            - 1.2
+            - -0.25
+            rise: 3.75
+            bend: 35
+            wave: 1.5
+            turn: 50
+            after: 25
+            records: 100
+            push: 3.0
+            log_curves:
+              both: 19
+              line: 17
+              still: 16
+            draws: 10000
+          seed: 0
+        node:
+          years:
+          - 1950
+          - 2025
+          until: 2075
+          level: 37.5
+          unit: 2.0
+          hidden: 8
+          push: 1.0
+          start: 4.0
+        rivals:
+          place: madrid
+          reach: 4.0
+          slope: 0.5
+          process:
+            length:
+            - 25.0
+            - 0.7
+            size: 1.0
+            lengths: 512
+        weigh:
+          prior:
+            spread: 5.0
+            shape: 0.2
+          temper: 0.6
+          lift: 0.5
+          propose:
+            share: 0.95
+            scale: 0.25
+            shape:
+            - -0.18
+            - 0.14
+          draws: 40000
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+    outs:
+    - path: fits/neural_ode.json
+      hash: md5
+      md5: 8521edaaa7c71c926d92eca6c993947a
+      size: 90460
+  draw_neural_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      draw_neural_ode.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-drivers/figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-two-climates/climates.js
+      hash: md5
+      md5: 2fa0c5c2c2cb0ed5f1598d0ebdc21748
+      size: 2415
+    - path: draw_neural_ode.py
+      hash: md5
+      md5: 8ff410c01aeec02a3329aea778f10a46
+      size: 1830
+    - path: fits/neural_ode.json
+      hash: md5
+      md5: 8521edaaa7c71c926d92eca6c993947a
+      size: 90460
+    - path: forced.js
+      hash: md5
+      md5: 8eea9dc534d465e3d05b7aca300d6fbf
+      size: 408
+    - path: neural_ode.js
+      hash: md5
+      md5: 8c193964452290df327167e569e851ba
+      size: 9157
+    - path: node.py
+      hash: md5
+      md5: 83e1736a566c266d5b0c1b724b7310db
+      size: 2684
+    - path: pyproject.toml
+      hash: md5
+      md5: 5ed41c88d9dbb440a00969d9964592f2
+      size: 623
+    - path: rivals.py
+      hash: md5
+      md5: 6bc17968d62fdc5fd35025f40c2bd78c
+      size: 2235
+    - path: sheets.py
+      hash: md5
+      md5: 0a7a3c786f4b8c476d522d28fa8a4b9c
+      size: 1426
+    - path: uv.lock
+      hash: md5
+      md5: d8ff3c828f3b6a7d62fb2a92f9eb09c2
+      size: 54848
+    - path: weigh.py
+      hash: md5
+      md5: 8d7ea2276097990186f50ab65c018834
+      size: 4393
+    params:
+      ../../configs/reports/xev-forced-heat.yaml:
+        fit_neural_ode:
+          period: 100
+          compared:
+          - - 1950
+            - 1985
+          - - 1990
+            - 2025
+          splits:
+          - 1980
+          - 1990
+          - 2000
+          next: 25
+          log_curves: 20
+          kept: 12
+          dials:
+            push:
+            - 0.3
+            - 3.0
+            hidden:
+            - 2
+            - 32
+          trained:
+            rate: 0.005
+            steps:
+            - 100
+            - 300
+            - 1000
+            - 3000
+            - 10000
+            starts: 4
+            split: 2000
+            law:
+            - 1.5
+            - -0.05
+          made:
+            law:
+            - 36.5
+            - 1.2
+            - -0.25
+            rise: 3.75
+            bend: 35
+            wave: 1.5
+            turn: 50
+            after: 25
+            records: 100
+            push: 3.0
+            log_curves:
+              both: 19
+              line: 17
+              still: 16
+            draws: 10000
+          seed: 0
+        node:
+          years:
+          - 1950
+          - 2025
+          until: 2075
+          level: 37.5
+          unit: 2.0
+          hidden: 8
+          push: 1.0
+          start: 4.0
+        rivals:
+          place: madrid
+          reach: 4.0
+          slope: 0.5
+          process:
+            length:
+            - 25.0
+            - 0.7
+            size: 1.0
+            lengths: 512
+        weigh:
+          prior:
+            spread: 5.0
+            shape: 0.2
+          temper: 0.6
+          lift: 0.5
+          propose:
+            share: 0.95
+            scale: 0.25
+            shape:
+            - -0.18
+            - 0.14
+          draws: 40000
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+    outs:
+    - path: ../../docs/apps/browser/data/madrid-neural-ode
+      hash: md5
+      md5: a696fbba5625b56d8a596c9bea075da4.dir
+      size: 857128
+      nfiles: 6
+    - path: html/neural_ode
+      hash: md5
+      md5: a696fbba5625b56d8a596c9bea075da4.dir
+      size: 857128
+      nfiles: 6

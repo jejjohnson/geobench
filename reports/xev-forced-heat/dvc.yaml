@@ -1,0 +1,68 @@
+# The fits and figures of the pages of chapter 11 of the extremes series: `pixi run dvc repro reports/xev-forced-heat/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit_neural_ode` takes about ten minutes on four cores, the others two or less.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The hottest days are those of tutorial 2.2 (`../xev-iberia-space-maxima`).
+stages:
+  fit_neural_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python fit_neural_ode.py
+    deps:
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - fit_neural_ode.py
+      - node.py
+      - pyproject.toml
+      - rivals.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - fit_neural_ode
+          - node
+          - rivals
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - fits/neural_ode.json
+  draw_neural_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_neural_ode.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-drivers/figures.py
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-two-climates/climates.js
+      - draw_neural_ode.py
+      - fits/neural_ode.json
+      - forced.js
+      - neural_ode.js
+      - node.py
+      - pyproject.toml
+      - rivals.py
+      - sheets.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - fit_neural_ode
+          - node
+          - rivals
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/madrid-neural-ode
+      - html/neural_ode
