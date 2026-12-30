@@ -1,0 +1,1071 @@
+schema: '2.0'
+stages:
+  fit_coming:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_coming.py
+    deps:
+    - path: coming.py
+      hash: md5
+      md5: 1d29e4a635dfc2b0681d92117e1e4e99
+      size: 4163
+    - path: data/hurricanes.csv
+      hash: md5
+      md5: 795ef5a0102d91a9a4661e38b5d20053
+      size: 13846
+    - path: fit_coming.py
+      hash: md5
+      md5: a7ab049e22ad8dba05070e72798460e2
+      size: 10850
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        coming:
+          seasons:
+          - 1966
+          - 2025
+          inside: 0.9
+          spread: 8.0
+          level:
+          - 2.0
+          - 20.0
+          - 120
+          alike:
+          - 1.0
+          - 3000.0
+          - 40
+          differ: 0.5
+          most: 40
+        fit_coming:
+          from: 1991
+          recent: 10
+          dates:
+          - 06-01
+          - 08-01
+          - 09-01
+          - 10-01
+          asked:
+          - 06-01
+          - 07-01
+          - 08-01
+          - 09-01
+          - 10-01
+          - 11-01
+          ahead:
+          - 7
+          - 14
+          - 30
+          groups:
+          - 0
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1
+          decade: 10
+          draws: 20000
+          seed: 0
+    outs:
+    - path: fits/coming.json
+      hash: md5
+      md5: fb6329e33c2077147f1bdf0da68369af
+      size: 151297
+  draw_coming:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_coming.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: coming.js
+      hash: md5
+      md5: d2c693f63c0d4cc9eb3494c9f480ab0e
+      size: 9147
+    - path: coming.py
+      hash: md5
+      md5: 1d29e4a635dfc2b0681d92117e1e4e99
+      size: 4163
+    - path: data/hurricanes.csv
+      hash: md5
+      md5: 795ef5a0102d91a9a4661e38b5d20053
+      size: 13846
+    - path: draw_coming.py
+      hash: md5
+      md5: 640a9057e80688ca2a7bd7a4b0fec38c
+      size: 3026
+    - path: fits/coming.json
+      hash: md5
+      md5: fb6329e33c2077147f1bdf0da68369af
+      size: 151297
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        coming:
+          seasons:
+          - 1966
+          - 2025
+          inside: 0.9
+          spread: 8.0
+          level:
+          - 2.0
+          - 20.0
+          - 120
+          alike:
+          - 1.0
+          - 3000.0
+          - 40
+          differ: 0.5
+          most: 40
+        draw_coming:
+          draws: 150
+          seed: 0
+        fit_coming.decade: 10
+    outs:
+    - path: ../../docs/apps/browser/data/atlantic-hurricanes-to-come
+      hash: md5
+      md5: f74259d14b41b7edc2635da327fc9a3f.dir
+      size: 390665
+      nfiles: 6
+    - path: html/coming
+      hash: md5
+      md5: f74259d14b41b7edc2635da327fc9a3f.dir
+      size: 390665
+      nfiles: 6
+  fit_skill:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
+      python fit_skill.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../xev-valencia-rain-drivers/data/lows.csv
+      hash: md5
+      md5: f8610868014c21523db5f617c81b6946
+      size: 1162616
+    - path: ../xev-valencia-rain-drivers/fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+    - path: ../xev-valencia-rain-drivers/rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit_skill.py
+      hash: md5
+      md5: 29920d86cc3433fc2e2bc5937d84993f
+      size: 8627
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: skill.py
+      hash: md5
+      md5: 93ac763f0cb4f98573e74c2ab9e6e985
+      size: 4255
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        fit_skill:
+          warned:
+          - 10
+          - 20
+          - 40
+          usual: 20
+          late:
+          - 0
+          - 1
+          - 2
+          - 3
+          others:
+          - 1
+          - 30
+          heavier:
+          - 10
+          - 20
+          - 30
+          - 50
+          windows:
+          - 1
+          - 3
+          - 7
+          - 14
+          - 30
+          - 60
+          ratios:
+          - 0.01
+          - 0.8
+          - 60
+          curve: 60
+          copies: 2000
+          seed: 0
+        skill:
+          learn_until: 1990
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: fits/skill.json
+      hash: md5
+      md5: 2f32de54640979ad08974fcf64b1e01a
+      size: 120028
+  fit_waiting:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-season uv run --locked 
+      python fit_waiting.py
+    deps:
+    - path: ../xev-valencia-rain-season/fits/draws.npz
+      hash: md5
+      md5: b520bc756b0cbebde661f87d4a9d1210
+      size: 641104
+    - path: ../xev-valencia-rain-season/fits/fit.json
+      hash: md5
+      md5: 74476f56ad6e0c37135c9a0c6a77d2ef
+      size: 20440
+    - path: ../xev-valencia-rain-season/season.py
+      hash: md5
+      md5: 0fa4156f18d157d10bf7e9d786313cfc
+      size: 4789
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit_waiting.py
+      hash: md5
+      md5: 0f08b39584f7f43bdcca6289c6672cbc
+      size: 7348
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    - path: waiting.py
+      hash: md5
+      md5: 56af0f42b4caaf6e637bd89c64f7f2be
+      size: 2973
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        fit_waiting:
+          thin: 4
+          every: 20
+          copies: 400
+          split: 1982
+          years_ahead: 6
+          heavier:
+          - 30
+          - 50
+          - 75
+          - 100
+          seed: 0
+        waiting:
+          grid: 1460
+      ../../configs/reports/xev-valencia-rain-season.yaml:
+        season:
+          years:
+          - 1938
+          - 2025
+          heavy: 30.0
+          apart: 1
+          waves: 3
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            wave: 1.0
+            months:
+              shape: 1.0
+              years: 0.5
+          steps: 30
+          grid: 365
+    outs:
+    - path: fits/waiting.json
+      hash: md5
+      md5: 8d30edc230b151a661d3af0f153064c9
+      size: 18559
+  draw_skill:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
+      python draw_skill.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-valencia-rain-drivers/data/lows.csv
+      hash: md5
+      md5: f8610868014c21523db5f617c81b6946
+      size: 1162616
+    - path: ../xev-valencia-rain-drivers/fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+    - path: ../xev-valencia-rain-drivers/rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw_skill.py
+      hash: md5
+      md5: b4c1d24ebd5a5d2f516b15f481c8371b
+      size: 2971
+    - path: fits/skill.json
+      hash: md5
+      md5: 2f32de54640979ad08974fcf64b1e01a
+      size: 120028
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: skill.js
+      hash: md5
+      md5: 3be7e167e739f2aff04571c338bd4c8c
+      size: 9561
+    - path: skill.py
+      hash: md5
+      md5: 93ac763f0cb4f98573e74c2ab9e6e985
+      size: 4255
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        draw_skill:
+          late: 1
+          windows:
+          - - Autumn 2018
+            - '2018-09-01'
+            - '2018-12-31'
+          - - Autumn 1991
+            - '1991-09-01'
+            - '1991-12-31'
+          - - Autumn 2019
+            - '2019-09-01'
+            - '2019-12-31'
+          toy:
+            days: 21
+            wet:
+            - 4
+            - 5
+            - 6
+            - 12
+            - 17
+            - 18
+        fit_skill.usual: 20
+        skill:
+          learn_until: 1990
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-wet-warnings
+      hash: md5
+      md5: 817db50d97441b4522f5c2df92c0e98a.dir
+      size: 131684
+      nfiles: 5
+    - path: html/skill
+      hash: md5
+      md5: 817db50d97441b4522f5c2df92c0e98a.dir
+      size: 131684
+      nfiles: 5
+  fit_rescaling:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_rescaling.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: fit_rescaling.py
+      hash: md5
+      md5: ba2ecd82cfcd70e726beee59ea8321ce
+      size: 6358
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: rescaling.py
+      hash: md5
+      md5: 875365004ebe75390752a06ee740f102
+      size: 9491
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-checked-events.yaml:
+        fit_rescaling:
+          copies: 200
+          alarm: 0.05
+          short: 0.05
+          long: 3.0
+          records: 500
+          jobs:
+            cores: 4
+            tasks_per_process: 400
+        rescaling:
+          sizes:
+            middle:
+            - -1.0
+            - -0.2
+            - -4.6
+            - -1.6
+            - 0.5
+            width:
+            - 1.5
+            - 1.0
+            - 1.5
+            - 1.0
+            - 1.0
+          places: 256
+          fewest: 20
+          most: 3000
+          size: 0.434
+          lengths:
+          - 100
+          - 300
+          - 1000
+          mistakes:
+            nothing:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.6
+              - 0.1
+              fitted: exponential
+            season:
+              made: swing
+              truth:
+              - 1.0
+              - 0.5
+              fitted: constant
+            triggering:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.3
+              - 0.1
+              fitted: constant
+            memory:
+              made: power
+              truth:
+              - 0.5
+              - 0.8
+              - 0.005
+              - 0.3
+              fitted: exponential
+            sizes:
+              made: sizes
+              truth:
+              - 0.5
+              - 0.45
+              - 0.005
+              - 0.3
+              - 1.0
+              fitted: power
+    outs:
+    - path: fits/rescaling.json
+      hash: md5
+      md5: 0a4c721242d37003eb9176869d68f0a5
+      size: 12070
+  fit_corrected:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_corrected.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: fit_corrected.py
+      hash: md5
+      md5: 6f78674a32ec9462e041b2125ec436e5
+      size: 2748
+    - path: fit_rescaling.py
+      hash: md5
+      md5: ba2ecd82cfcd70e726beee59ea8321ce
+      size: 6358
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: rescaling.py
+      hash: md5
+      md5: 875365004ebe75390752a06ee740f102
+      size: 9491
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-checked-events.yaml:
+        fit_corrected:
+          when: '2016-10-30 06:40:18'
+          within: 5
+          magnitude: 6.5
+          copies: 200
+          jobs:
+            cores: 4
+        fit_rescaling:
+          copies: 200
+          alarm: 0.05
+          short: 0.05
+          long: 3.0
+          records: 500
+          jobs:
+            cores: 4
+            tasks_per_process: 400
+        rescaling:
+          sizes:
+            middle:
+            - -1.0
+            - -0.2
+            - -4.6
+            - -1.6
+            - 0.5
+            width:
+            - 1.5
+            - 1.0
+            - 1.5
+            - 1.0
+            - 1.0
+          places: 256
+          fewest: 20
+          most: 3000
+          size: 0.434
+          lengths:
+          - 100
+          - 300
+          - 1000
+          mistakes:
+            nothing:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.6
+              - 0.1
+              fitted: exponential
+            season:
+              made: swing
+              truth:
+              - 1.0
+              - 0.5
+              fitted: constant
+            triggering:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.3
+              - 0.1
+              fitted: constant
+            memory:
+              made: power
+              truth:
+              - 0.5
+              - 0.8
+              - 0.005
+              - 0.3
+              fitted: exponential
+            sizes:
+              made: sizes
+              truth:
+              - 0.5
+              - 0.45
+              - 0.005
+              - 0.3
+              - 1.0
+              fitted: power
+    outs:
+    - path: fits/corrected.json
+      hash: md5
+      md5: 72b5a609c052dc1c9e3263372c4120bb
+      size: 1273
+  draw_rescaling:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      draw_rescaling.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/figures.py
+      hash: md5
+      md5: 752c19f1492012b67f45a371cd75e1c0
+      size: 1446
+    - path: ../xev-central-italy/quakes.js
+      hash: md5
+      md5: d1a24da21498bc97d855b5b6f16a3de1
+      size: 1492
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: draw_rescaling.py
+      hash: md5
+      md5: f9638107dd39097cc5276f7be02dc311
+      size: 3808
+    - path: fit_corrected.py
+      hash: md5
+      md5: 6f78674a32ec9462e041b2125ec436e5
+      size: 2748
+    - path: fit_rescaling.py
+      hash: md5
+      md5: ba2ecd82cfcd70e726beee59ea8321ce
+      size: 6358
+    - path: fits/corrected.json
+      hash: md5
+      md5: 72b5a609c052dc1c9e3263372c4120bb
+      size: 1273
+    - path: fits/rescaling.json
+      hash: md5
+      md5: 0a4c721242d37003eb9176869d68f0a5
+      size: 12070
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: rescaling.js
+      hash: md5
+      md5: 09ce59a8db2687805e81147245fe5142
+      size: 10133
+    - path: rescaling.py
+      hash: md5
+      md5: 875365004ebe75390752a06ee740f102
+      size: 9491
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-checked-events.yaml:
+        draw_rescaling:
+          points: 120
+          largest: 40
+          windows:
+          - - 24 August
+            - 2016-08-23 12:00
+            - 2016-08-25 12:00
+          - - October
+            - 2016-10-26 00:00
+            - 2016-11-02 00:00
+          - - Spring
+            - 2017-03-01 00:00
+            - 2017-06-01 00:00
+        fit_corrected:
+          when: '2016-10-30 06:40:18'
+          within: 5
+          magnitude: 6.5
+          copies: 200
+          jobs:
+            cores: 4
+        fit_rescaling:
+          copies: 200
+          alarm: 0.05
+          short: 0.05
+          long: 3.0
+          records: 500
+          jobs:
+            cores: 4
+            tasks_per_process: 400
+        rescaling:
+          sizes:
+            middle:
+            - -1.0
+            - -0.2
+            - -4.6
+            - -1.6
+            - 0.5
+            width:
+            - 1.5
+            - 1.0
+            - 1.5
+            - 1.0
+            - 1.0
+          places: 256
+          fewest: 20
+          most: 3000
+          size: 0.434
+          lengths:
+          - 100
+          - 300
+          - 1000
+          mistakes:
+            nothing:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.6
+              - 0.1
+              fitted: exponential
+            season:
+              made: swing
+              truth:
+              - 1.0
+              - 0.5
+              fitted: constant
+            triggering:
+              made: exponential
+              truth:
+              - 0.5
+              - 0.3
+              - 0.1
+              fitted: constant
+            memory:
+              made: power
+              truth:
+              - 0.5
+              - 0.8
+              - 0.005
+              - 0.3
+              fitted: exponential
+            sizes:
+              made: sizes
+              truth:
+              - 0.5
+              - 0.45
+              - 0.005
+              - 0.3
+              - 1.0
+              fitted: power
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-clocks
+      hash: md5
+      md5: f10454a3fc192a8cca63c346e98af9e8.dir
+      size: 607228
+      nfiles: 6
+    - path: html/rescaling
+      hash: md5
+      md5: f10454a3fc192a8cca63c346e98af9e8.dir
+      size: 607228
+      nfiles: 6
+  draw_waiting:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-season uv run --locked 
+      python draw_waiting.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-valencia-rain-season/season.py
+      hash: md5
+      md5: 0fa4156f18d157d10bf7e9d786313cfc
+      size: 4789
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw_waiting.py
+      hash: md5
+      md5: 4695b9dafa5c6653c488ddc149c2cdde
+      size: 2095
+    - path: fits/waiting.json
+      hash: md5
+      md5: 8d30edc230b151a661d3af0f153064c9
+      size: 18559
+    - path: pyproject.toml
+      hash: md5
+      md5: 7ea64b76c0d67e02b220a8c3ea61cb18
+      size: 788
+    - path: uv.lock
+      hash: md5
+      md5: e1ca0e776317d0c6f16849cad5f3d541
+      size: 50603
+    - path: waiting.js
+      hash: md5
+      md5: 01e6393bad00d69661c78d0955112cb5
+      size: 7215
+    - path: waiting.py
+      hash: md5
+      md5: 56af0f42b4caaf6e637bd89c64f7f2be
+      size: 2973
+    params:
+      ../../configs/reports/xev-checked-events.yaml:
+        fit_waiting.every: 20
+        waiting:
+          grid: 1460
+      ../../configs/reports/xev-valencia-rain-season.yaml:
+        season:
+          years:
+          - 1938
+          - 2025
+          heavy: 30.0
+          apart: 1
+          waves: 3
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            wave: 1.0
+            months:
+              shape: 1.0
+              years: 0.5
+          steps: 30
+          grid: 365
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-next-storm
+      hash: md5
+      md5: 57b08a38a5815d2b522040562bb4d3dd.dir
+      size: 112514
+      nfiles: 5
+    - path: html/waiting
+      hash: md5
+      md5: 57b08a38a5815d2b522040562bb4d3dd.dir
+      size: 112514
+      nfiles: 5

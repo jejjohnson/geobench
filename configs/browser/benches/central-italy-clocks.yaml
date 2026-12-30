@@ -1,0 +1,21 @@
+# A tutorial report on checking models of events. Its page shows the report's figures.
+id: central-italy-clocks
+problem: extreme-values
+dataset: central-italy-quakes
+name: "Four clocks for the quakes"
+report: xev-checked-events
+drawn_by: draw_rescaling
+hidden: "Which check finds which mistake is tested on simulated records. The ten months after 16 October 2016 are hidden from a second fit."
+seen: "1,038 quakes in a year"
+rival: constant-rate
+verdict: >-
+  None of the four models passes every check. The order of the quakes on the clock of the best one points to a shock whose magnitude is too small in the catalogue; with the magnitude of other catalogues that model passes.
+# The report's figures, by the name of their file: its stage `draw_rescaling` writes them for this page.
+figures:
+  clocks: "The same quakes on two clocks"
+  sorted: "The gaps on the clock, against the ones that they should be"
+  ahead: "How far the count runs ahead of the clock"
+  neighbours: "What kind of gap follows what kind of gap"
+  study: "Which check finds which mistake"
+next: >-
+  The same checks in space, for a model that says where the next quake comes.

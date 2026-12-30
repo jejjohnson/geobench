@@ -1,0 +1,20 @@
+# A tutorial report on checking models of events. Its page shows the report's figures.
+id: valencia-wet-warnings
+problem: extreme-values
+dataset: valencia-days
+name: "Warnings of wet days"
+report: xev-checked-events
+drawn_by: draw_skill
+hidden: "440 wet days in 345 spells, 1990 to 2024"
+seen: "The years 1950 to 1989"
+rival: rate-of-the-month
+verdict: >-
+  A forecaster that only looks at yesterday's rain hits 94 % of the spells if a warning may be a day off, and 5 % of their first days.
+# The report's figures, by the name of their file: its stage `draw_skill` writes them for this page.
+figures:
+  days: "One autumn of warnings"
+  play: "Be the forecaster"
+  rules: "Three ways to count"
+  worth: "What a warning is worth"
+next: >-
+  Warnings from a real weather forecast, matched in space too.
