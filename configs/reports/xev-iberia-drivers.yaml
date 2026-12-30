@@ -108,3 +108,25 @@ fit_harmonics:
   rainy: 1.0  # mm: a day that the first figure shows
   kept: 300  # draws, for the figures
   seed: 0
+
+fit_which:
+  winter: [12, 1, 2]  # months
+  years: [1951, 2026]  # of the January of each winter
+  place: seville
+  left_out: [amo]  # of the indices: it rises with the globe, as 7.3 shows
+  prior: {centre: 1.0, reach: 1.0, effect: 0.3, spread: 1.0, shape: 0.2}  # in units of the mean of the maxima; the effects for one spread of the index
+  draws: 40000  # of the fits that LOO and WAIC look at
+  exact: 40000  # draws of each fit that leaves out one winter
+  ladder: [0, 1, 2, 3, 5, 8, 12, 20]  # columns, the strongest first
+  narrow: [0.3, 0.1, 0.05, 0.03]  # the prior of the effects, with all the indices in
+  poor: 0.7  # a Pareto k above this one is a warning
+  loud: 0.4  # a variance of a winter's log-likelihood above this one is a warning of WAIC
+  mean: 3  # months of the index
+  lags: 12  # how many lags there are to fish in, from 0
+  picks: [1, 2, 3, 4, 5]  # columns that are taken
+  shuffles: 60  # of the winters
+  fishing: 1000  # draws of each fit
+  folds: 8  # every eighth winter is hidden at the same time
+  space: {step: 20, columns: [1, 3, 10], sets: 20, draws: 500}  # every so many cells, made-up indices, how often
+  least: 50  # independent draws that each fit must be worth
+  seed: 0

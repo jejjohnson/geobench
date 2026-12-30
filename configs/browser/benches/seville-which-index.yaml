@@ -1,0 +1,26 @@
+# A page of a tutorial report that compares ways to score, not methods on one hidden part. So it has no
+# parts and no results, and its page shows the figures of the page.
+id: seville-which-index
+problem: extreme-values
+dataset: iberia-rain
+name: "Twenty indices for the winter rain of Seville"
+report: xev-iberia-drivers
+drawn_by: draw_which
+hidden: "Each winter in turn, or every eighth winter; and single values against whole winters in 50 cells."
+seen: "the wettest five days of 76 winters, and 20 indices of the circulation and the ocean, up to 11 months before"
+rival: normal-maxima
+verdict: >-
+  LOO from one fit agrees with every winter really left out: 12.6 nats for the NAO, 5.6 against 5.3 for all
+  twenty. The best of 240 columns in random order gains 2.1 nats on hidden winters if it was picked with all of
+  them, and loses 3.0 if it wasn't. Ten columns of random numbers gain 82 nats if single values of 50 cells are
+  hidden, and lose 183 if whole winters are.
+# The figures of the page, by the name of their file: the stage `draw_which` writes them for this page.
+figures:
+  candidates: "Twenty candidates for one record"
+  ladder: "More and more columns"
+  winters: "Winter by winter"
+  each_one: "One index at a time"
+  fishing: "Pick first, score later"
+  neighbours: "Which part do you hide?"
+next: >-
+  A prior that keeps every index and pulls most of them to zero by itself.
