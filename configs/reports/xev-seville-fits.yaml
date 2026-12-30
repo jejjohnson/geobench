@@ -26,3 +26,32 @@ fit_likelihood:
     bins: [-1.0, 1.0, 40]
     believable: [-0.2, 0.4]  # shapes outside are called absurd on the contents page, for the last law
   seed: 0
+
+fit_shape_prior:
+  priors:  # what the shape may be before the record speaks; `heat` is learned from Iberia
+    flat: {low: -1.0, high: 1.0}
+    wide: {centre: 0.0, sd: 0.5}
+    series: {centre: 0.0, sd: 0.2}  # tutorial 1.1
+    rivers: {high: 9.0, low: 6.0}  # Martins and Stedinger (2000): a Beta on -0.5 to 0.5, with the sign of this series
+  away: 200.0  # km from Seville: nearer cells don't take part in the prior for heat
+  resamples: 60  # of whole years, for the errors that all cells share
+  airport: [37.418, -5.879]  # latitude, longitude
+  grid: {location: [-1.3, 1.3, 23], log_scale: [-0.9, 1.1, 21], shape: [-1.0, 1.0, 81]}  # around the Gumbel of the record, in its scale
+  levels: [0.5, 200.0, 400]  # bins of the 100-year level, in scales above the location
+  years: [10, 15, 20, 30, 50, 72]  # the last ones of Seville's record
+  typical: [41.8, 1.7]  # degC: the location and scale of the curves that only a prior speaks for
+  fine: [-1.0, 1.0, 4001]  # shapes, for a prior without a record
+  hot: [50, 60, 100]  # degC: how likely is a 100-year level above it?
+  periods: [2, 5, 10, 20, 50, 100, 200, 500, 1000]  # years
+  judge:
+    shapes: {heat: -0.22, light: 0.0, rain: 0.18}
+    lengths: [15, 30, 72]  # years
+    records: 400
+  iberia: {years: 20, splits: 3}  # of 76 to fit, the rest to score
+  chains: {draws: 500, warmup: 500, chains: 12, target: [0.8, 0.95], years: [15, 72], priors: [flat, series, heat]}
+  batch: 25
+  seed: 0
+
+draw_shape_prior:
+  hottest: 48.8  # degC: Floridia, Sicily, 11 August 2021, the record of continental Europe (WMO)
+  bins: [-0.65, 0.25, 36]  # of the shapes of the cells
