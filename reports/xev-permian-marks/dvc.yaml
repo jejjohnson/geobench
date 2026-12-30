@@ -1,0 +1,170 @@
+# The fits and figures of the pages of chapter 19 of the extremes series, on the sizes of events: `pixi run dvc repro reports/xev-permian-marks/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The two flow stages take some minutes on four cores, the others about one.
+stages:
+  fit_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_marks.py
+    deps:
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../src/geobench/worlds/observers/looks.py
+      - fit_marks.py
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
+          - plumes
+    outs:
+      - fits/marks.json
+  draw_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_marks.py
+    deps:
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_marks.py
+      - fit_marks.py
+      - fits/marks.json
+      - marks.js
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
+          - plumes
+    outs:
+      - ../../docs/apps/browser/data/permian-plume-sizes
+      - html/marks
+  fit_moving_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_moving_marks.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/kb/backends/numpy/costs.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - fit_moving_marks.py
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_moving_marks
+          - plumes
+    outs:
+      - fits/moving_marks.json
+  fit_season:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_season.py
+    deps:
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../src/geobench/kb/backends/numpy/costs.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - fit_marks.py
+      - fit_season.py
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
+          - fit_season
+          - plumes
+    outs:
+      - fits/season.json
+  draw_moving_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_moving_marks.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_moving_marks.py
+      - fits/moving_marks.json
+      - fits/season.json
+      - moving_marks.js
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_moving_marks
+          - plumes
+    outs:
+      - ../../docs/apps/browser/data/permian-plumes-and-wind
+      - html/moving_marks
+  fit_flow_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_flow_marks.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../data/raw/permian_plumes/flights_2020_2021.csv
+      - ../../src/geobench/worlds/observers/looks.py
+      - fit_flow_marks.py
+      - flows.py
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_flow_marks
+          - flows
+          - plumes
+    outs:
+      - fits/flow_marks.json
+  fit_flow_study:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_flow_study.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/worlds/observers/looks.py
+      - fit_flow_study.py
+      - flows.py
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_flow_study
+          - flows
+          - plumes
+    outs:
+      - fits/flow_study.json
+  draw_flow_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_flow_marks.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - draw_flow_marks.py
+      - fits/flow_marks.json
+      - fits/flow_study.json
+      - flow_marks.js
+      - plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_flow_marks
+          - fit_flow_study.sizes
+          - plumes
+    outs:
+      - ../../docs/apps/browser/data/permian-plume-shapes
+      - html/flow_marks

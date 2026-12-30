@@ -1,0 +1,85 @@
+# The settings of reports/xev-permian-marks, a section for each script (geobench.tutorials.settings reads them).
+
+plumes:
+  longest: 30  # minutes: a longer time between two strips isn't one strip, and gets the usual length
+  kept: [publish_ready, valid]  # the marks of the plumes that the authors of the 2024 table kept
+  range: [0.05, 0.5, 0.95]  # the quantiles of every range on the pages. A trend is found when its range leaves out zero
+  seed: 0  # of the places of the plumes in their strips
+
+fit_marks:
+  priors: {pace: [20.0, 1.0], level: [6.0, 1.0], spread: 1.0}  # plumes an hour: a gamma law with a mean and a shape. The mean of the logarithms: a normal. Their spread: a half-normal
+  nuts: {warmup: 500, draws: 1000, chains: 4, seed: 0}
+  starts:  # of the searches for the best fit, all but the level as logarithms
+    paces: [0.5, 3.0]  # the shape and the mean of the gamma law of the flights' paces
+    levels: [6.0, -0.2, -0.7]  # the level, the spread inside a flight, the spread between flights
+  shortest: 1.0  # hours in the air: a shorter flight isn't forecast
+  above: [3000, 5000, 10000]  # kg/h
+  shares: [0.01, 0.05, 0.1, 0.5]  # the largest plumes
+  shuffles: 2000  # of the sizes among the flights
+  fewest: 20  # plumes, for the mean size of a flight
+  draws: 4000  # of a flight's sum
+  redrawn: 4000  # sets of flights drawn again, for the range of a mean
+  samples: {sizes: [10, 30, 100, 300], copies: 20000}  # plumes drawn from the record, for how sure their mean is
+  seed: 0
+
+fit_moving_marks:
+  priors: {level: [5.0, 2.0], log_spread: [0.0, 1.0], slope: [0.0, 1.0], log_between: [-1.0, 1.5]}  # normal priors: a mean and a width
+  seen:  # normal priors of the law of all leaks, seen or not: a mean and a width
+    mu: [5.0, 1.5]  # the mean of the logarithm of the rate
+    log_sd: [0.0, 0.5]
+    log_half: [4.0, 1.5]  # the logarithm of the rate that is seen half of the time, in a wind of 1 m/s
+    log_blur: [-0.7, 0.7]
+    log_all: [4.0, 1.5]  # leaks an hour, seen or not
+    log_alike: [1.0, 1.0]  # how alike the paces of the flights are: the shape of a gamma law
+  nuts: {warmup: 1000, draws: 1500, chains: 4, seed: 0, accept: 0.95}
+  newton:
+    seen: {steps: 60, flattest: 0.001, halvings: 12}  # a curvature below `flattest` counts as that, and a step is halved up to so many times
+    often: {steps: 50, ridge: 1.0e-9, longest: 1.0}
+  grids: {median: [0.0, 11.0, 551], sum: [0.0, 13.0, 651]}  # of the logarithm of the rate: first, last, points
+  winds: [2.0, 4.0, 8.0]  # m/s, for the shares that are seen
+  halves: [2.5, 5.0]  # m/s: a calm flight is below the first, a windy one above the second
+  above: [150, 500, 1000]  # kg/h, for how often plumes come
+  quantiles: [0.1, 0.25, 0.5, 0.75, 0.9]
+  redrawn: 4000
+  redrawn_paces: 1000
+  windy_error: 0.3  # a flight's wind may be this wrong, as a share
+  seed: 0
+
+fit_season:
+  redrawn: 4000  # sets of flights drawn again
+  start: [6.0, -0.25, -0.7, -1.2]  # of the search for the settings of the strips: the level, then the logarithms of the spreads
+  first_strips: 1  # strips of a flight that are read before its level counts
+  made: {campaigns: 2000}  # without a trend, with the flights of 2019
+  seed: 0
+
+flows:
+  layers: 4  # of a flow for two numbers
+  parts: 8  # normals in the marginal step of a layer
+  rate: 0.01  # of Adam
+  steps: 600
+  em_steps: 300
+  fewest: 0.000001  # added to the marks of each part of a mixture, so that an empty part divides by something
+  floor: 0.0001  # added to the variances of a mixture, so that no part shrinks to a point
+
+fit_flow_marks:
+  folds: 5  # parts of the flights, each hidden once
+  check: 0.15  # the share of the marks that decides when a flow has learned enough
+  parts: [1, 2, 4, 6, 8]  # normals in a mixture: the check chooses
+  runs: 3  # of every flow, from other random weights
+  step: 5  # m, in which the lengths come. They're spread over it at random
+  longest: 285  # m, where the measurement of a length stops
+  above: [3000, 5000, 10000, 30000]  # kg/h
+  tail_grid: [0.0, 13.0, 1301]  # of the logarithm of the rate: first, last, points
+  grid: 48  # points a side, for the maps of the density
+  margin: 0.3  # round the marks on these maps, in standard deviations
+  redrawn: 4000  # sets of flights drawn again
+  seed: 0
+
+fit_flow_study:
+  sizes: [30, 100, 300, 1000]  # marks to learn from
+  copies: 8
+  pool: 4000  # made marks to draw from
+  test: 4000  # and others for the score
+  check: 0.15
+  parts: [1, 2, 4, 6, 8]
+  seed: 0

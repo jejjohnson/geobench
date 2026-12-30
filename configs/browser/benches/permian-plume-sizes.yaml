@@ -1,0 +1,21 @@
+# A tutorial report on the sizes of events. Its page shows the report's figures.
+id: permian-plume-sizes
+problem: extreme-values
+dataset: permian-plumes
+name: "The sizes of methane plumes"
+report: xev-permian-marks
+drawn_by: draw_marks
+hidden: "Each flight of 2019, forecast from the others"
+seen: "3,067 plumes in 43 flights"
+rival: one-law
+verdict: >-
+  A lognormal law fits the sizes best, and the largest tenth of the plumes carries 40 % of the sum. But flights differ far more than one law allows, so a flight's sum is only covered when both the pace and the sizes may differ between flights.
+# The report's figures, by the name of their file: its stage `draw_marks` writes them for this page.
+figures:
+  record: "Every plume, and the few that carry the sum"
+  few: "The mean of a few plumes"
+  laws: "Four laws for the sizes"
+  sums: "The sum of a flight"
+  flights: "The mean size of each flight"
+next: >-
+  Leaks that are on one day and off the next, and the ones that were not seen.

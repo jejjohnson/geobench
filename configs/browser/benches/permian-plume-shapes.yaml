@@ -1,0 +1,20 @@
+# A tutorial report on the sizes of events. Its page shows the report's figures.
+id: permian-plume-shapes
+problem: extreme-values
+dataset: permian-looks
+name: "The mass and the length of methane plumes"
+report: xev-permian-marks
+drawn_by: draw_flow_marks
+hidden: "A fifth of the flights at a time"
+seen: "1,222 plumes with a mass and a length, and the rates of 2019"
+rival: one-law
+verdict: >-
+  For the rates a normalising flow gains nothing over a lognormal. For the mass and the length together it gains 0.46 nats a plume, most of it from the plumes with the longest length that is measured, and a mixture of normals gains the same in a fraction of the time.
+# The report's figures, by the name of their file: its stage `draw_flow_marks` writes them for this page.
+figures:
+  layers: "What the layers of a flow do"
+  maps: "Three laws for the mass and the length"
+  tail: "The tail of the rates"
+  study: "How many marks a flow needs"
+next: >-
+  A law that depends on the wind, and one that knows where the measurement of a length stops.
