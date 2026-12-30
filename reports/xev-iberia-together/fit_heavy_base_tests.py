@@ -24,7 +24,7 @@ def long_record():
     law = genpareto(CONFIG["shape"], scale=1.0)
     y = law.rvs(CONFIG["values"], random_state=np.random.default_rng(CONFIG["seed"]))
     spline = parts(CONFIG["knots"])
-    chance = np.geomspace(1, CONFIG["rarest"], 90)
+    chance = np.geomspace(1, CONFIG["rarest"], CONFIG["chances"])
     out = dict(
         chance=chance.tolist(), truth=law.isf(chance).tolist(), largest=float(y.max())
     )
@@ -39,12 +39,16 @@ def long_record():
         slope = jax.jit(jax.value_and_grad(loss))
         v = minimize(
             lambda v: tuple(np.asarray(o) for o in slope(v)),
-            np.r_[np.log(1.5), 0.1, np.zeros(len(spline[0]) - 1)],
+            np.r_[
+                np.log(CONFIG["start"]["scale"]),
+                CONFIG["start"]["shape"],
+                np.zeros(len(spline[0]) - 1),
+            ],
             jac=True,
             method="L-BFGS-B",
         )
         p = dict(bend=v.x[None, 2:], scale=np.exp(v.x[:1]), shape=v.x[1:2])
-        x = np.geomspace(1e-3, 1e5, 4000)
+        x = np.geomspace(*CONFIG["grid"])
         tail = np.asarray(
             beyond(
                 name, {k: jnp.asarray(q) for k, q in p.items()}, jnp.asarray(x), spline

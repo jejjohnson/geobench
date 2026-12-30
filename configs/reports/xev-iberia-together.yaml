@@ -188,6 +188,9 @@ fit_heavy_base_tests:  # a made-up record from the generalised Pareto law of cha
   values: 20000
   shape: 0.28
   knots: 8  # of the spline: a long record can feed more than a short one
+  start: {scale: 1.5, shape: 0.1}  # where each search starts, with a straight spline
+  grid: [1.0e-3, 1.0e+5, 4000]  # values at which the tails are worked out: first, last, how many
+  chances: 90  # from 1 to the rarest
   rarest: 1.0e-9
   seed: 0
 

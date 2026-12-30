@@ -40,8 +40,8 @@ stages:
       size: 7232
     - path: fit_heavy_base_tests.py
       hash: md5
-      md5: 3d54fd8f0fadf5eb01821ef541d972fe
-      size: 2353
+      md5: 094d93dbfe187e8d7fb6e52e34f38bff
+      size: 2473
     - path: pyproject.toml
       hash: md5
       md5: a3105515213b4a5ab41664133e865115
@@ -95,6 +95,14 @@ stages:
           values: 20000
           shape: 0.28
           knots: 8
+          start:
+            scale: 1.5
+            shape: 0.1
+          grid:
+          - 0.001
+          - 100000.0
+          - 4000
+          chances: 90
           rarest: 1e-09
           seed: 0
         together:
@@ -3014,8 +3022,8 @@ stages:
       size: 7232
     - path: fit_heavy_base_tests.py
       hash: md5
-      md5: 3d54fd8f0fadf5eb01821ef541d972fe
-      size: 2353
+      md5: 094d93dbfe187e8d7fb6e52e34f38bff
+      size: 2473
     - path: fits/heavy_base.json
       hash: md5
       md5: 5d52efcef7885649a3825686e171a88c
@@ -3091,6 +3099,14 @@ stages:
           values: 20000
           shape: 0.28
           knots: 8
+          start:
+            scale: 1.5
+            shape: 0.1
+          grid:
+          - 0.001
+          - 100000.0
+          - 4000
+          chances: 90
           rarest: 1e-09
           seed: 0
         together:
