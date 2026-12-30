@@ -626,3 +626,357 @@ stages:
       md5: cd86b10a531a7138d873a9cbc57bceaf.dir
       size: 277500
       nfiles: 7
+  fit_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_frechet.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: ../xev-valencia-wettest-day/data/station.csv
+      hash: md5
+      md5: dd3e657c943e591dfb0fd5331d045099
+      size: 71361
+    - path: fit_frechet.py
+      hash: md5
+      md5: dc618ce9208646ff5c0a841161e1a83e
+      size: 8920
+    - path: laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: pyproject.toml
+      hash: md5
+      md5: 94bcaada3a024fa3c34abe028c546b89
+      size: 529
+    - path: uv.lock
+      hash: md5
+      md5: ee682fb7e097cc63053f03cfde4d283f
+      size: 53132
+    params:
+      ../../configs/reports/xev-three-tails.yaml:
+        fit_frechet:
+          first: 1938
+          last: 2025
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          world:
+            centre: 0.114
+            reach: 0.045
+          grid:
+            location:
+            - 25.0
+            - 95.0
+            - 71
+            scale:
+            - 10.0
+            - 70.0
+            - 73
+            shape:
+            - -0.4
+            - 0.96
+            - 137
+          line:
+            location:
+            - 25.0
+            - 95.0
+            - 141
+            scale:
+            - 10.0
+            - 70.0
+            - 121
+            shape:
+            - 0.0
+            - 0.0
+            - 1
+          seville:
+            location:
+            - 40.0
+            - 46.0
+            - 61
+            scale:
+            - 0.4
+            - 3.4
+            - 61
+            shape:
+            - 0.0
+            - 0.7
+            - 71
+          moments:
+          - 2
+          - 3
+          - 4
+          - 5
+          shares:
+          - 50
+          - 88
+          - 1000
+          - 10000
+          broken:
+          - 0.5
+          - 0.95
+          running:
+            shapes:
+            - 0.18
+            - 0.4
+            - 0.7
+            years: 100000
+            records: 4
+            points: 80
+          hill:
+            wet: 1.0
+            from: 10
+            to: 1000
+            points: 60
+          judge:
+            location: 55.0
+            scale: 29.0
+            shapes:
+              world:
+              valencia: 0.18
+            lengths:
+            - 20
+            - 40
+            - 88
+            records: 300
+            grid:
+              location:
+              - 15.0
+              - 105.0
+              - 41
+              scale:
+              - 8.0
+              - 80.0
+              - 43
+              shape:
+              - -0.6
+              - 0.96
+              - 79
+          seed: 0
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/frechet.json
+      hash: md5
+      md5: 85a19fb4fadde5070e7e445dcf78f56d
+      size: 75808
+  draw_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_frechet.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_frechet.py
+      hash: md5
+      md5: 08f770f9ee88bd4bb752394c4da2d106
+      size: 1771
+    - path: figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: fits/frechet.json
+      hash: md5
+      md5: 85a19fb4fadde5070e7e445dcf78f56d
+      size: 75808
+    - path: frechet.js
+      hash: md5
+      md5: 8a5fa182296347ff8651bbd083de8114
+      size: 9908
+    - path: laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: uv.lock
+      hash: md5
+      md5: ee682fb7e097cc63053f03cfde4d283f
+      size: 53132
+    params:
+      ../../configs/reports/xev-three-tails.yaml:
+        fit_frechet:
+          first: 1938
+          last: 2025
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          world:
+            centre: 0.114
+            reach: 0.045
+          grid:
+            location:
+            - 25.0
+            - 95.0
+            - 71
+            scale:
+            - 10.0
+            - 70.0
+            - 73
+            shape:
+            - -0.4
+            - 0.96
+            - 137
+          line:
+            location:
+            - 25.0
+            - 95.0
+            - 141
+            scale:
+            - 10.0
+            - 70.0
+            - 121
+            shape:
+            - 0.0
+            - 0.0
+            - 1
+          seville:
+            location:
+            - 40.0
+            - 46.0
+            - 61
+            scale:
+            - 0.4
+            - 3.4
+            - 61
+            shape:
+            - 0.0
+            - 0.7
+            - 71
+          moments:
+          - 2
+          - 3
+          - 4
+          - 5
+          shares:
+          - 50
+          - 88
+          - 1000
+          - 10000
+          broken:
+          - 0.5
+          - 0.95
+          running:
+            shapes:
+            - 0.18
+            - 0.4
+            - 0.7
+            years: 100000
+            records: 4
+            points: 80
+          hill:
+            wet: 1.0
+            from: 10
+            to: 1000
+            points: 60
+          judge:
+            location: 55.0
+            scale: 29.0
+            shapes:
+              world:
+              valencia: 0.18
+            lengths:
+            - 20
+            - 40
+            - 88
+            records: 300
+            grid:
+              location:
+              - 15.0
+              - 105.0
+              - 41
+              scale:
+              - 8.0
+              - 80.0
+              - 43
+              shape:
+              - -0.6
+              - 0.96
+              - 79
+          seed: 0
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-power-tail
+      hash: md5
+      md5: 4dcad0792ed429b6f3c02f31e6db55fc.dir
+      size: 240917
+      nfiles: 6
+    - path: html/frechet
+      hash: md5
+      md5: 4dcad0792ed429b6f3c02f31e6db55fc.dir
+      size: 240917
+      nfiles: 6
