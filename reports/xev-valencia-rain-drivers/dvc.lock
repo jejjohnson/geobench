@@ -1,0 +1,287 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/lows.csv
+      hash: md5
+      md5: f8610868014c21523db5f617c81b6946
+      size: 1162616
+    - path: fit.py
+      hash: md5
+      md5: 9dc9d57bdd6c55b2f47e00361f2b6350
+      size: 6900
+    - path: pyproject.toml
+      hash: md5
+      md5: 779bc1279e234b89e1e46e49078ff53c
+      size: 353
+    - path: rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: uv.lock
+      hash: md5
+      md5: d35ec91c3fa87efaf2e04c105e66e82d
+      size: 33898
+    params:
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        fit:
+          places:
+            lat:
+            - 33
+            - 42
+            - 1.5
+            lon:
+            - -12
+            - 3
+            - 1.5
+            width:
+            - 250
+            - 400
+            - 600
+          near: 0.5
+          closer:
+          - 0.3
+          - 0.5
+          - 0.7
+          - 0.9
+          - 1.0
+          delays:
+          - 1.5
+          - 3
+          - 7
+          - 14
+          - 30
+          - 60
+          - 90
+          copies: 500
+          week: 7
+          boxes:
+            lat: 3
+            lon: 4
+            least: 60
+          draws: 4000
+          seed: 0
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/lows.csv
+      hash: md5
+      md5: f8610868014c21523db5f617c81b6946
+      size: 1162616
+    - path: fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+    - path: judge.py
+      hash: md5
+      md5: 049e3277f41d4b1980a988edf367d326
+      size: 2155
+    - path: pyproject.toml
+      hash: md5
+      md5: 779bc1279e234b89e1e46e49078ff53c
+      size: 353
+    - path: rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: uv.lock
+      hash: md5
+      md5: d35ec91c3fa87efaf2e04c105e66e82d
+      size: 33898
+    params:
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        judge:
+          records: 100
+          draws: 2000
+          cores: 4
+          seed: 0
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 6540413b74f1e449e47c62cffffda036
+      size: 26734
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-polar-warming/data/land.json
+      hash: md5
+      md5: 5c8aabee0a608fc5f60654caf60eedc8
+      size: 53603
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw.py
+      hash: md5
+      md5: 17019023172fdb4741ac75fe052b90ce
+      size: 3849
+    - path: drivers.js
+      hash: md5
+      md5: 1b770c3b38ddab69af12a681f55e8c30
+      size: 10354
+    - path: fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+    - path: fits/judged.json
+      hash: md5
+      md5: 6540413b74f1e449e47c62cffffda036
+      size: 26734
+    - path: pyproject.toml
+      hash: md5
+      md5: 779bc1279e234b89e1e46e49078ff53c
+      size: 353
+    - path: rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: uv.lock
+      hash: md5
+      md5: d35ec91c3fa87efaf2e04c105e66e82d
+      size: 33898
+    params:
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        draw:
+          windows:
+          - - Autumn 1957
+            - '1957-09-15'
+            - '1957-12-01'
+          - - Autumn 1989
+            - '1989-09-01'
+            - '1989-12-15'
+          - - Autumn 2024
+            - '2024-09-15'
+            - '2024-12-01'
+          sea:
+            south: 30
+            north: 48
+            west: -20
+            east: 12
+        fit.boxes:
+          lat: 3
+          lon: 4
+          least: 60
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-rain-drivers
+      hash: md5
+      md5: e864b4a104fe46ced151333557676aad.dir
+      size: 263028
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: e864b4a104fe46ced151333557676aad.dir
+      size: 263028
+      nfiles: 6

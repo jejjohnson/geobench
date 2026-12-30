@@ -6,6 +6,8 @@ The fits and figures of chapter 6 of the extremes series in pyrox (`docs/xtreme/
 |---|---|---|
 | 6.1 Maximum likelihood with JAX (`xev_likelihood.md`) | `fit_likelihood.py`, `draw_likelihood.py`, `likelihood.js`, `check_likelihood.py` | `seville-way-up` |
 | 6.2 A Bayesian GEV in NumPyro, priors on ξ (`xev_shape_prior.md`) | `fit_shape_prior.py`, `draw_shape_prior.py`, `shape_prior.js`, `check_shape_prior.py` | `seville-shape-priors` |
+| 6.3 QQ, PP and return-level plots (`xev_diagnostic_plots.md`) | `fit_diagnostic_plots.py`, `draw_diagnostic_plots.py`, `diagnostic_plots.js`, `check_diagnostic_plots.py` | `seville-fit-checks` |
+| 6.4 L-moments for short records (`xev_l_moments.md`) | `fit_l_moments.py`, `draw_l_moments.py`, `l_moments.js`, `check_l_moments.py` | `seville-l-moments` |
 
 ## What it says
 
@@ -22,6 +24,20 @@ The fits and figures of chapter 6 of the extremes series in pyrox (`docs/xtreme/
 - **The rest of Iberia knows the shape of heat.** The most likely shapes of 842 cells far from Seville scatter by 0.08 around −0.24, hardly more than the noise of 76 years. The prior takes all of the scatter, N(−0.24, 0.08²).
 - **On 15 made-up years of heat** that prior is off by 0.7 °C in a typical record, and a flat one by 1.2 °C. For rain the same prior misses the true level in 63 % of the records.
 - **On hidden years of the 842 cells**, with a prior learned from 20 years, it scores best of five.
+
+**6.3 QQ, PP and return-level plots**
+
+- **A band for each rank by itself is too strict.** 92 % of the records from the right law leave it somewhere. The band here holds 90 % of them with all their years, and knows that the law was fitted.
+- **The textbook limit of the KS test is too kind.** For a fitted law it raised the alarm in none of 2,000 good records, instead of in 5 %.
+- **What the plots see, and what they don't.** A typo, two seasons and a stuck thermometer show. A Gumbel stays inside the band although its 100-year level is 2.8 °C higher. Comparing the two likelihoods does tell them apart (a gain of 8.4, 0.4 % by luck). A trend of 3 °C is invisible until the years are drawn in their order.
+
+**6.4 L-moments for short records**
+
+- **One odd year moves them little.** With 60 °C as the hottest year, the skewness of Seville goes from 0.07 to 3.95 and the L-skewness from 0.02 to 0.18.
+- **They always answer.** With 10 years the likelihood has no top in 16 % of the records of heat, and L-moments give a law for all of them.
+- **On short records they're as good or better.** With 15 years of heavy tails the typical error of the 100-year level is 4.3 against 5.7. With 72 years the two are equal.
+- **A prior that fits the variable beats both**, and L-moments have no place for one.
+- **They don't look at the record.** In about 2 % of the records of heat, the law forbids its own hottest year.
 
 | File | What it is |
 |---|---|

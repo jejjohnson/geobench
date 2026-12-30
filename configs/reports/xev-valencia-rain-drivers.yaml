@@ -1,0 +1,39 @@
+# The settings of reports/xev-valencia-rain-drivers, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  sha256: 5e50bf5e7f5897a6f5a663feec2a3ab4d71a2e16e27ce7828b437b2f5cf08808  # of the archive, as its author gives it
+  box: {south: 28, north: 50, west: -20, east: 15}  # degrees
+  years: [1950, 2024]
+
+rain:
+  years: [1950, 2024]  # the first and the last full year
+  wet: 10.0  # mm in a day: an event
+  hidden_from: 1990  # the years from here on are hidden from the fits that are scored
+  waves: 3  # of the season
+  inside: 0.9  # the share of an interval
+  prior:
+    level: [0.035, 1.5]  # wet days a day: the middle of its log-normal prior, and the width of the logarithm
+    wave: 1.0  # width of the normal prior of each wave's coefficient
+    low: 3.0  # and of the coefficient of the low
+  start: [0.25, 0.25]  # children, and how much of a lift is left a day later: where the search starts
+
+fit:
+  places: {lat: [33, 42, 1.5], lon: [-12, 3, 1.5], width: [250, 400, 600]}  # tried for the place where a low brings rain: first, last, step in degrees; km
+  near: 0.5  # a low counts as near from this closeness on, for the table of the four kinds of days
+  closer: [0.3, 0.5, 0.7, 0.9, 1.0]  # the edges of the bins of closeness, for what the rate says against what came
+  delays: [1.5, 3, 7, 14, 30, 60, 90]  # days: mean delays that are held fixed
+  copies: 500  # made records of each model
+  week: 7  # days, the window of the busiest week
+  boxes: {lat: 3, lon: 4, least: 60}  # degrees, of the map of chances; a box needs this many days with a low
+  draws: 4000
+  seed: 0
+
+judge:
+  records: 100  # of each truth
+  draws: 2000  # of each posterior
+  cores: 4
+  seed: 0
+
+draw:
+  windows: [["Autumn 1957", "1957-09-15", "1957-12-01"], ["Autumn 1989", "1989-09-01", "1989-12-15"], ["Autumn 2024", "2024-09-15", "2024-12-01"]]
+  sea: {south: 30, north: 48, west: -20, east: 12}  # degrees, the map
