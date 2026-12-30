@@ -26,8 +26,8 @@ stages:
       size: 1131
     - path: fit_probability_ratio.py
       hash: md5
-      md5: 48480d39dd2897dc7822196cb80776ed
-      size: 10810
+      md5: 83f343bb9129369a217991fab7238e82
+      size: 11321
     - path: pyproject.toml
       hash: md5
       md5: 5471d2f3e1a39ec95f69c37f52896806
@@ -151,6 +151,8 @@ stages:
           period: 10
           often: 100
           map_draws: 1000
+          points: 24
+          power: 5
           least: 200
           made:
             effects:
@@ -163,8 +165,8 @@ stages:
     outs:
     - path: fits/probability_ratio.json
       hash: md5
-      md5: 88d24bb562beb83a6e9845f736bcf01a
-      size: 80550
+      md5: cbd5160ddbb65cada5210ac530bcec9b
+      size: 80546
     - path: fits/probability_ratio.npz
       hash: md5
       md5: 3695d94fc6347f836607f244e3ed3aca
@@ -177,6 +179,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -235,16 +241,16 @@ stages:
       size: 2462
     - path: fits/probability_ratio.json
       hash: md5
-      md5: 88d24bb562beb83a6e9845f736bcf01a
-      size: 80550
+      md5: cbd5160ddbb65cada5210ac530bcec9b
+      size: 80546
     - path: fits/probability_ratio.npz
       hash: md5
       md5: 3695d94fc6347f836607f244e3ed3aca
       size: 69975
     - path: pages.py
       hash: md5
-      md5: 318afb9f209c8733278e48bc3215e65c
-      size: 1109
+      md5: 0d610868e30971f72f5f2bf462512f6e
+      size: 883
     - path: probability_ratio.js
       hash: md5
       md5: c78751223b33d5f890aaad77202a7942
@@ -332,6 +338,8 @@ stages:
           period: 10
           often: 100
           map_draws: 1000
+          points: 24
+          power: 5
           least: 200
           made:
             effects:

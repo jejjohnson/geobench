@@ -19,7 +19,7 @@ from laws import (
     three,
 )
 from maps import YEARS, cell_of, heat, hottest, warming
-from pyrox_xtreme.primitives import gev_survival
+from pyrox_xtreme.primitives import gev_cdf, gev_icdf
 from scipy.stats import genextreme
 
 from geobench.tutorials.settings import read_settings
@@ -31,11 +31,24 @@ KEY = jax.random.PRNGKey(CONFIG["seed"])
 MANY, BEFORE = len(YEARS), CONFIG["before"]
 
 
+# points between 0 and 1, for the integral below
+AT, SHARE = np.polynomial.legendre.leggauss(CONFIG["points"])
+AT, SHARE = (AT + 1) / 2, SHARE / 2
+
+
+def last_is_highest(loc, scale, shape):
+    """The chance that the last year of a record beats all others: ∫ ∏ₜ Fₜ(Fₙ⁻¹(u)) du over the years t < n, with u = s¹ᐟᵏ."""
+    k = CONFIG["power"]
+    u = AT ** (1 / k)
+    top = gev_icdf(u, loc[-1], scale[-1], shape)
+    below = gev_cdf(top[:, None], loc[:-1], scale[:-1], shape).prod(1)
+    return (SHARE * below * u ** (1 - k)).sum() / k
+
+
 def stopped(v, y, x, law):
-    """log p of each year for a study that starts because the last year beat all others: the last one is known to lie above them."""
+    """log p of each year for a study that starts because the last year beat all others: the whole likelihood, divided by the chance of that."""
     fit = each(v, y, x, law)
-    loc, scale, shape = law(v, x[-1:])
-    return fit.at[-1].add(-jnp.log(gev_survival(y[:-1].max(), loc, scale, shape)[0]))
+    return fit.at[-1].add(-jnp.log(last_is_highest(*law(v, x))))
 
 
 def compared(v, height, now, law=shift):

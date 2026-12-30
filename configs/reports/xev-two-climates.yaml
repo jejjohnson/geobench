@@ -17,6 +17,8 @@ fit_probability_ratio:
   period: 10  # years: the event whose ratio is tested on the years after the split
   often: 100  # years: the event of the map, in the climate of the last year
   map_draws: 1000  # in each cell
+  points: 24  # of the integral for the chance that the last year is the highest
+  power: 5  # its variable is u^5, so that its points lie where u is near 1
   least: 200  # independent draws that a fit must be worth
   made:  # records that end with an event that made the news
     effects: [1.5, 3.5]  # degC per degC of warming

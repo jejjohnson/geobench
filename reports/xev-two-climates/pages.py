@@ -4,11 +4,11 @@ from climates import HERE
 from figures import BORROWED, BROWSER, REPORTS
 from laws import CONFIG as LAWS
 
-from geobench.tutorials.figures import figure_module, with_data, write_figures
+from geobench.tutorials.pages import write_page
 
 
 def draw(name, page, bench, figures, data):
-    """Write `html/<name>/<name>.mjs`, which pyrox's page loads, and a file for each figure; and the same for the page of the bench in the browser of the docs."""
+    """`write_page` with the tools of chapters 7 and 9."""
     if LAWS["inside"] != 0.9:
         raise ValueError("the figures, and the pages, are written for a 90 % range")
     drawing = [
@@ -16,8 +16,15 @@ def draw(name, page, bench, figures, data):
         HERE / "climates.js",
         HERE / f"{name}.js",
     ]
-    module = figure_module(REPORTS / "gp-four-forms/start.js", page, drawing, BORROWED)
-    style = REPORTS / "gp-four-forms/start.css"
-    (HERE / "html").mkdir(exist_ok=True)
-    for folder in (HERE / "html" / name, BROWSER / bench):
-        print(write_figures(folder, name, with_data(module, data), figures, style))
+    print(
+        write_page(
+            HERE,
+            name,
+            page,
+            BROWSER / bench,
+            figures,
+            data,
+            drawing=drawing,
+            borrowed=BORROWED,
+        )
+    )

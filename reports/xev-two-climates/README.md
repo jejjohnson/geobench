@@ -13,7 +13,7 @@ The fits and figures of chapter 9 of the extremes series in pyrox (`docs/xtreme/
 - **Madrid's hottest day, 42.2 °C on 14 August 2021, comes once in 9 years (5 to 23) in the climate of 2021.** In 76 % of the draws the climate without the warming practically never gets there, so the ratio of the two chances has no upper limit. Its low end is about 150.
 - **The ratio belongs to a height:** at least 28 for 40 °C and 65 for 41 °C.
 - **The choice of the law matters most.** With a scale that moves too, the low end for the event is 2, and 9 for 40 °C.
-- **What to do with the event itself matters less.** On made-up records that end with their hottest year, a fit with that year finds it 1.3 times too common if the trend is weak, and one without it 0.9 times as common as it is. With a trend like Madrid's all is within 0.8 to 1.0.
+- **What to do with the event itself matters less.** On made-up records that end with their hottest year, a fit with that year finds it 1.3 times too common if the trend is weak, and one without it 0.9 times as common as it is. With a trend like Madrid's all is within 0.8 to 1.0. The likelihood divided by the chance that the last year is the highest changes little: 1.2 and 1.0.
 - **Fits that end in 2000 foresaw a ratio of 3.5** for a level that came once in 10 years until then, and 4.2 came.
 - **In 95 % of the cells the warming made a hot day more likely**, and in 74 % at least ten times. In the middle cell it is at least 31 times.
 

@@ -29,6 +29,7 @@ stages:
     cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_probability_ratio.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
