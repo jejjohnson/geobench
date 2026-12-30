@@ -1,0 +1,24 @@
+# A tutorial report that ranks three fits on made-up records with a known 100-year level, not on
+# held-out data. So it has no parts and no results, and its page shows the report's figures.
+id: seville-l-moments
+problem: extreme-values
+dataset: seville-hottest-days
+name: A GEV from weighted sums
+report: xev-seville-fits
+drawn_by: draw_l_moments
+hidden: Nothing of the record. 2,000 made-up records of each length have a known 100-year level.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  With 15 years of heat like Seville's, L-moments miss the 100-year level by 1.0 °C in a typical record and
+  the likelihood by 1.1 °C. With heavy tails it's 4.3 against 5.7. With 72 years they're equal. A posterior
+  with a mild prior is better than both for the heavy tail and worse for the heat, which its prior
+  doesn't expect.
+# The report's figures, by the name of their file: its stage `draw_l_moments` writes them for this page.
+figures:
+  weights: What an L-moment adds up
+  drag: Move the hottest year
+  diagram: Which law, from two ratios
+  short: Three fits on short records
+next: >-
+  Pooling many short records of one region, which is where hydrology uses L-moments most.
