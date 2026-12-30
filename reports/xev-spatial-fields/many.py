@@ -66,14 +66,25 @@ def solve(t, sheet, basis, X, F, votes):
     return fits + 0.5 * b @ w - jnp.log(jnp.diag(L)).sum(), L, w
 
 
-@partial(jax.jit, static_argnames="bits")
-def tell(t, sheet, basis, X, F, votes, Z, G, bits=False):
-    """Middle and spread of each number at Z: (place, number). With `bits`, those of the place itself."""
+@jax.jit
+def tell(t, sheet, basis, X, F, votes, Z, G):
+    """Middle and spread of the smooth part of each number at Z: (place, number)."""
     _, L, w = solve(t, sheet, basis, X, F, votes)
     H, extra, own = table(t, sheet, basis, Z, G)
     half = solve_triangular(L, H.reshape(-1, H.shape[2]).T, lower=True)
-    var = (half**2).sum(0).reshape(H.shape[:2]) + (extra if bits else extra - own**2)
+    var = (half**2).sum(0).reshape(H.shape[:2]) + extra - own**2
     return sheet.centre + H @ w, jnp.sqrt(var)
+
+
+@partial(jax.jit, static_argnames="each")
+def together(t, sheet, basis, X, F, votes, Z, G, key, each):
+    """`each` draws of the numbers at Z, with the bits of the place itself: (draw, place, number). The numbers of a place hang together, since a vote ties them; places are drawn one by one."""
+    _, L, w = solve(t, sheet, basis, X, F, votes)
+    H, extra, _ = table(t, sheet, basis, Z, G)
+    half = solve_triangular(L, H.reshape(-1, H.shape[2]).T, lower=True).reshape(-1, *H.shape[:2])
+    cov = jnp.einsum("pjk,pjl->jkl", half, half) + extra[:, None] * jnp.eye(H.shape[1])
+    z = jax.random.normal(key, (each, *H.shape[:2]))
+    return sheet.centre + H @ w + jnp.einsum("jkl,rjl->rjk", jnp.linalg.cholesky(cov), z)
 
 
 def thin_heights(basis):

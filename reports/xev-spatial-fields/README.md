@@ -52,7 +52,7 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 - **The short records help**: the score at hidden gauges rises by 8 nats in 100 years when all others teach and not the long records alone (the dials are the same in both cases, learned from all). A part of it is storms that neighbours share. The lengthscale of the location is 53 km (43 to 66) with all 706 gauges, and about 200 km with 110.
 - **400 inducing points** reach the exact evidence to 8 nats and the map to 0.2 of its own spread. 400 random features miss 141 nats.
 - **They fail on different sides**: with too few random features the map is wrong and sure, with too few inducing points rough and unsure.
-- **The cost**: 12 s per evidence for 4,000 stations with the full kernel, 0.8 s for 16,000 with 200 shapes.
+- **The cost**: 10 s per evidence for 4,000 stations with the full kernel, 0.7 s for 16,000 with 200 shapes.
 
 | File | What it is |
 |---|---|

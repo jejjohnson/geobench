@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 import pandas as pd
 from fields import HERE, Votes, ball, constant, dials, learn, sheet, solve as exact
-from many import bumps, solve, tell, thin_heights, waves
+from many import bumps, solve, tell, thin_heights, together, waves
 from network import alone
 from rain import gauges, judged, stations, votes_of
 
@@ -32,7 +32,7 @@ def clock(ask, *asked):
 
 def scored(fit, basis, y, folds, teach):
     """Every record scored by a map that its votes are left out of: a fold at a time. The dials are those of `fit`, which has seen all records. `teach`: the stations that may teach."""
-    rng = np.random.default_rng(CONFIG["seed"])
+    key = jax.random.PRNGKey(CONFIG["seed"])
     c = np.cumsum(fit.weight)
     points = (np.arange(CONFIG["dials"]) + 0.5) / CONFIG["dials"]
     T = fit.t[np.minimum(np.searchsorted(c / c[-1], points), len(c) - 1)]
@@ -43,8 +43,8 @@ def scored(fit, basis, y, folds, teach):
         votes = Votes(*(jnp.asarray(v) for v in votes))
         draws = []
         for t in T:
-            m, s = tell(jnp.asarray(t), fit.sheet, basis, fit.X, fit.F, votes, fit.X[left], fit.F[left], True)
-            draws.append(m + s * rng.standard_normal((CONFIG["each"], *m.shape)))
+            key, now = jax.random.split(key)
+            draws.append(together(jnp.asarray(t), fit.sheet, basis, fit.X, fit.F, votes, fit.X[left], fit.F[left], now, CONFIG["each"]))
         nats[left], chance[left] = judged(np.concatenate(draws), y[left])
     return nats, chance
 

@@ -3874,12 +3874,12 @@ stages:
       size: 13371
     - path: fit_many.py
       hash: md5
-      md5: 44869e02e6fab3edaeced11fd945154e
-      size: 7473
+      md5: 62fcb321a188ec9a668962395e833213
+      size: 7469
     - path: many.py
       hash: md5
-      md5: 4b11ec1958a27ad1feeeab8a5dd6b17f
-      size: 3912
+      md5: bb7662ac09ae08aad851a933e71b6def
+      size: 4549
     - path: pyproject.toml
       hash: md5
       md5: b46129cabd5cb71cc2239b890351d060
@@ -4063,8 +4063,8 @@ stages:
     outs:
     - path: fits/many.json
       hash: md5
-      md5: e29f7a0d6e42c177fb0d116ab1d4a866
-      size: 31364
+      md5: 4c556b7c89e4d44ef4b48456672db610
+      size: 31352
     - path: fits/many.npz
       hash: md5
       md5: 03797e844ed8f5a41c7320b323ae531a
@@ -4190,8 +4190,8 @@ stages:
       size: 13371
     - path: fits/many.json
       hash: md5
-      md5: e29f7a0d6e42c177fb0d116ab1d4a866
-      size: 31364
+      md5: 4c556b7c89e4d44ef4b48456672db610
+      size: 31352
     - path: fits/many.npz
       hash: md5
       md5: 03797e844ed8f5a41c7320b323ae531a
@@ -4449,13 +4449,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/iberia-many-places
       hash: md5
-      md5: 4666ef6138f2e23c6082678779c8ba11.dir
-      size: 526142
+      md5: bf56bc3ae2353c442b1af5dbab1fadfb.dir
+      size: 526100
       nfiles: 6
     - path: html/many_places
       hash: md5
-      md5: 4666ef6138f2e23c6082678779c8ba11.dir
-      size: 526142
+      md5: bf56bc3ae2353c442b1af5dbab1fadfb.dir
+      size: 526100
       nfiles: 6
   fit_trend_tests:
     cmd: env OPENBLAS_NUM_THREADS=1 
