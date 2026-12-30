@@ -1,0 +1,24 @@
+# A tutorial report that lets the law of one record follow a smooth curve. Its test on hidden years is one
+# station long, so it has no parts and no results, and its page shows the report's figures.
+id: seville-smooth-trend
+problem: extreme-values
+dataset: seville-hottest-days
+name: A smooth curve under Seville's hottest days
+report: xev-moving-heat
+drawn_by: draw_splines
+hidden: Each year from 1981 to 2026 in turn, predicted from the years before it. Made-up records whose location moves in a known way say how far off the curve is.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  The slope of the location is 0.13 °C in ten years until 1975 (-0.29 to 0.40) and 0.25 after it (0.06 to
+  0.48). The number of bumps doesn't change the curve, and the record hardly says how rough it is. On the
+  next year the curve and the line are equal, and on made-up records they miss the truth by the same amount,
+  also when it bends. After 2022 the rule of the prior decides how the curve goes on: 44.0 °C in 2072, from 40.5 to 49.2.
+# The report's figures, by the name of their file: its stage `draw_splines` writes them for this page.
+figures:
+  bumps: A curve made of bumps
+  rough: How rough may the curve be?
+  future: What comes after the last year
+  judge: Records whose location moves in a known way
+next: >-
+  A Gaussian process in place of the bumps, which says directly how alike two years are.

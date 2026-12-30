@@ -31,3 +31,23 @@ fit_linear_trend:
   draws_many: 500
   batch: 50
   seed: 0
+
+fit_splines:
+  spacing: 8.0  # years between two knots
+  spacings: [18.0, 12.0, 8.0, 4.0]  # years: does the number of bumps matter?
+  taus: [0.01, 3.0, 24]  # how rough: from, to, how many, evenly in the logarithm
+  every: 2  # of them, for the many fits
+  reach: {1: 0.5, 2: 0.3}  # of the half-normal prior of the roughness, for a walk of the first and of the second order: degC and degC per ten years, over ten years
+  dial: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+  until: 2072
+  compared: [1951, 1975, 2022]  # years: is the second part steeper than the first?
+  judge:  # made-up records whose location moves in a known way
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    rise: 1.5  # degC
+    bend: 0.4  # the share of the record before the rise begins
+    step: 0.5  # the share of the record before the jump
+    records: 200
+    shown: 3  # which one is drawn
+  draws: 1500  # for each roughness
+  draws_many: 300
+  seed: 0
