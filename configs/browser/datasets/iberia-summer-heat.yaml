@@ -1,0 +1,20 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: iberia-summer-heat
+name: Hottest days of the summer at many stations in Iberia
+what: "The hottest day of June to September at the weather stations of mainland Spain and the Balearic Islands with at least 30 whole summers, no two closer than 25 km"
+# No file in configs/records/: the report's own script cuts AEMET's table, which is in the project's storage.
+records: []
+unit: °C
+carrier: GeoMultiTimeSeries
+place: "Mainland Spain and the Balearic Islands, 74 stations"
+years: "1961 to 2025"
+size: "4,006 summers, 31 to 65 at a station"
+source: "AEMET, the monthly extremes of its weather stations"
+reference: {text: "AEMET OpenData", url: "https://opendata.aemet.es"}
+get: {text: "AEMET OpenData, monthly climate values of a station, with a free key", url: "https://opendata.aemet.es"}
+used: []
+trap: >-
+  A summer is hot at many stations at once, over some 330 km, so 74 stations are far fewer than 74 independent records.
+  Some stations moved or were surrounded by a city, and nothing here corrects for it: Cádiz has no trend, Jerez, 33 km
+  away, has a strong one.

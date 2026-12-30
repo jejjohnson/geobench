@@ -8,8 +8,10 @@ The fits and figures of chapter 13 of the extremes series in pyrox (`docs/xtreme
 | 13.2 GPs on location, scale and shape (`xev_three_fields.md`) | `fit_three.py`, `fit_three_nuts.py`, `draw_three_fields.py`, `three_fields.js` | `iberia-three-fields` |
 | 13.3 Covariates in space (`xev_space_covariates.md`) | `fit_covariates.py`, `draw_space_covariates.py`, `space_covariates.js` | `alps-space-covariates` |
 | 13.4 Return-level maps with uncertainty (`xev_level_maps.md`) | `fit_levels.py`, `draw_level_maps.py`, `level_maps.js` | `iberia-level-maps` |
+| 13.5 Space and time (`xev_space_time.md`) | `fit_trend.py`, `fit_trend_tests.py`, `draw_space_time.py`, `space_time.js` | `iberia-space-time` |
+| 13.6 Many stations (`xev_many_places.md`) | `fit_many.py`, `draw_many_places.py`, `many_places.js` | `iberia-many-places` |
 
-The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that chapter 12 left out, 7,081 gauge-years. No fit sees them.
+The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that chapter 12 left out, 7,081 gauge-years. No fit of 13.1 to 13.4 sees them.
 
 ## What it says
 
@@ -39,6 +41,19 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 - **Far out**, 86 of 7,081 unseen years pass their 1-in-100 height (71 should) and 9 their 1-in-1,000 height (7 should). Without the land it is 113 and 21.
 - **Turís, 710.8 mm in a day**: once in 17,000 years at that gauge. If all 12,551 gauge-years of the table were at places like it, 0.7 such days would be due.
 
+**13.5 Space and time**
+
+- **The hottest day of the summer warms by 2.7 °C for each °C of the globe** (2.2 to 3.1) over mainland Spain and the Balearic Islands. The map of it is hardly known: from 2.4 to 3.2, with ranges as wide as that.
+- **A summer is a push of whole regions**: 1.2 °C strong, with a lengthscale of 325 km. Without it the 90 % range of the mean slope over the stations is 3 times as narrow.
+- **Told in 2005**: the mean over the stations in 2006 to 2025 falls inside its 90 % range in 19 of 20 summers with the push and in 8 without. Asked about one station at a time the two are alike. A law that stands still sees 33 % of the years above its 1-in-10 height.
+
+**13.6 Many stations**
+
+- **The short records help**: the score at hidden gauges rises by 8 nats in 100 years when all others teach and not the long records alone (the dials are the same in both cases, learned from all). A part of it is storms that neighbours share. The lengthscale of the location is 53 km (43 to 66) with all 706 gauges, and about 200 km with 110.
+- **400 inducing points** reach the exact evidence to 8 nats and the map to 0.2 of its own spread. 400 random features miss 141 nats.
+- **They fail on different sides**: with too few random features the map is wrong and sure, with too few inducing points rough and unsure.
+- **The cost**: 12 s per evidence for 4,000 stations with the full kernel, 0.8 s for 16,000 with 200 shapes.
+
 | File | What it is |
 |---|---|
 | `fetch_gauges.py`, `fetch_heat.py` | Cut AEMET's table to the unseen gauges, and to the hottest day of each summer (both need the storage variables of `.env.example`) |
@@ -46,6 +61,8 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 | `fetch_land.py` | Height, hills, distance to the sea, forest and towns at the stations and in the cells of the maps |
 | `fields.py` | The shared model: numbers of a GEV as fields, records as Gaussian votes, weighted draws of the hyperparameters, joint draws at new places |
 | `rain.py`, `heat.py` | The two examples: records, votes and scores |
+| `trend.py` | The model of 13.5: a level and a slope as fields, and a map for each summer, by NUTS |
+| `many.py` | The fields of 13.6 from a few shapes: random Fourier features and inducing points |
 | `show.py`, `spatial.js` | What the figures of the pages share |
 | `fits/<name>.json` | Every number of a page |
 | `html/<page>/<page>.mjs` | Every figure of a page in one module: what the page loads. Beside it, one HTML file a figure |
