@@ -1,0 +1,62 @@
+# The fits and figures of the pages of chapter 9 of the extremes series: `pixi run dvc repro reports/xev-two-climates/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than two minutes on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The law, its fit, the heat, the rain and the globe are those of chapter 7
+# (`../xev-iberia-drivers`).
+stages:
+  fit_probability_ratio:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python fit_probability_ratio.py
+    deps:
+      - ../xev-iberia-drivers/data/globe.csv
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - climates.py
+      - fit_probability_ratio.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_warming
+          - laws
+          - maps
+      - ../../configs/reports/xev-two-climates.yaml:
+          - climates
+          - fit_probability_ratio
+    outs:
+      - fits/probability_ratio.json
+      - fits/probability_ratio.npz
+  draw_probability_ratio:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_probability_ratio.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-drivers/figures.py
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-seville-hottest-day/seville.js
+      - climates.js
+      - climates.py
+      - draw_probability_ratio.py
+      - fits/probability_ratio.json
+      - fits/probability_ratio.npz
+      - pages.py
+      - probability_ratio.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+      - ../../configs/reports/xev-two-climates.yaml:
+          - climates
+          - fit_probability_ratio
+    outs:
+      - ../../docs/apps/browser/data/iberia-more-likely-heat
+      - html/probability_ratio
