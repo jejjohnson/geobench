@@ -1,0 +1,58 @@
+# The settings of reports/xev-old-faithful-gaps, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  source: https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/MASS/geyser.csv
+  sha256: 691381248e0418ccbfc23cc5093e71220313ddb7ffb70e817e27a6dfb900fbcc  # of the file
+
+gaps:
+  long: 3.0  # minutes: an eruption of at least this length is a long one
+  inside: 0.9  # the share of an interval
+  minutes: 1000  # length of the grid of a survival curve, in steps of a minute
+  prior:  # medians in minutes, spreads of logarithms
+    gap: {median: 60.0, spread: 0.5}  # of the mean gap, or of its median
+    shape: {median: 3.0, spread: 1.5}  # of the gamma and the Weibull law
+    short: {median: 50.0, spread: 0.15}  # the first of two groups
+    longer: {median: 80.0, spread: 0.15}  # and the second
+    width: 0.5  # half-normal, of the logarithm of a gap
+    share: [2.0, 2.0]  # beta, of the short group
+
+fit:
+  days: 3  # hidden at a time
+  warmup: 500
+  draws: 500  # of each chain
+  chains: 4
+  kept: 400  # draws for a survival curve
+  soon: 10  # minutes: the question of the second figure
+  quiet: [0, 30, 60, 90]  # minutes since the last eruption, for the table
+  until: 110  # minutes, the end of the curves in the figures
+  window: 6  # hours, for the counts
+  simulated: 2000  # records of the same length
+  seed: 0
+
+judge:
+  shape: 2.0  # of the gamma law that the records are made from, with a mean gap of 1
+  gaps: [5, 20, 100]  # length of the records, in mean gaps
+  records: 500
+  cells: {mean: [0.1, 10.0, 101], shape: [0.2, 40.0, 101]}  # lowest, highest, how many
+  prior: {mean: {median: 1.0, spread: 1.0}, shape: {median: 1.0, spread: 1.0}}
+  room: 400  # events that fit in a record
+  batch: 50  # records at a time
+  seed: 1
+
+check:
+  after: 1.0  # minutes from the last eruption to the end of the window
+  near: 0.001  # nats, how far two likelihoods may be apart
+  warmup: 500
+  draws: 1000
+  close: 0.3  # minutes, how far two means of the gap may be apart
+  seed: 0
+
+draw:
+  bin: 4  # minutes, of the histogram
+  first: 40  # minutes, where it starts
+  last: 112
+  shapes: [0.3, 0.5, 1, 2, 4, 8, 16, 32]  # of the gamma laws in the second figure, with a mean gap of 1
+  until: 3.0  # mean gaps, the end of its curves
+  events: 36  # on its line
+  least: 0.005  # the share of gaps that must still be open for the waiting curve to go on
+  seed: 3

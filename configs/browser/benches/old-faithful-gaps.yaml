@@ -1,0 +1,22 @@
+# A tutorial report on renewal processes. Its laws are shapes of one distribution, and are no bench of methods,
+# so it has no parts and no results, and its page shows the report's figures.
+id: old-faithful-gaps
+problem: extreme-values
+dataset: old-faithful-eruptions
+name: "The gaps of Old Faithful"
+report: xev-old-faithful-gaps
+hidden: "Three days at a time, five times. The effect of the length of a record is tested on simulated ones whose law is known."
+seen: "298 gaps in 15 days"
+rival: constant-rate
+verdict: >-
+  On hidden days two groups of gaps beat the exponential law by 1.40 nats a gap. Gaps that depend on the length of
+  the last eruption beat it by 1.99, with a 90 % range of 22 minutes in place of 213.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  days: "Fifteen days of eruptions, and the same number without a memory"
+  shape: "One number from bursts to a clock"
+  gaps: "The gaps between eruptions, and six laws"
+  wait: "How long you still have to wait"
+  pairs: "Each gap and the next one"
+next: >-
+  A gap that follows the minutes of the last eruption, and not only whether it was short or long.
