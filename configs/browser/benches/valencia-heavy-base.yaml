@@ -1,0 +1,23 @@
+# A tutorial report on normalising flows for the excesses of València. It scores them on hidden storms, which say
+# little about the tail, so it has no parts and no results, and its page shows the report's figures.
+id: valencia-heavy-base
+problem: extreme-values
+dataset: valencia-days
+name: A flow is its base
+report: xev-iberia-together
+drawn_by: draw_heavy_base
+hidden: "The storms of each stretch of eleven years, and everything beyond the largest storm."
+seen: "270 storms above 26.5 mm at València, 1938 to 2025"
+rival: exponential-excess
+verdict: >-
+  Four flows with the same spline say between 269 and 567 mm for the rain of 1,000 years, by the base that they
+  start from. On hidden storms the lognormal base does best, 8.5 nats ahead of a generalised Pareto law without a flow
+  (0.2 to 17.3), and the Pareto base ties with that law. But only 9 of the 270 storms lie beyond its spline, so it finds
+  a shape of 0.05 where the law without a flow finds 0.28.
+# The report's figures, by the name of their file: its stage `draw_heavy_base` writes them for this page.
+figures:
+  bases: Four places to start from
+  beyondData: Where the data end, the base speaks
+  valencia: The storms of València
+next: >-
+  A flow whose spline ends lower, so that more storms are left to say how heavy the tail is.
