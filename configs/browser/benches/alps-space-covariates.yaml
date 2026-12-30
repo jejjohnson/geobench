@@ -1,0 +1,24 @@
+# A tutorial report on what a map of extremes has to know about the land. Its test is stations that are left out, so it has
+# no parts and no results, and its page shows the report's figures.
+id: alps-space-covariates
+problem: extreme-values
+dataset: alps-hottest-days
+name: A map that knows the mountains
+report: xev-spatial-fields
+drawn_by: draw_space_covariates
+hidden: "A tenth of the stations at a time, ten times. In the harder test, all 13 stations above 1,000 m."
+seen: "the hottest day of each summer at the other stations, and height, coast, hills and land cover everywhere"
+rival: normal-maxima
+verdict: >-
+  With the height of a place in the mean of the field, the typical error at a hidden station falls from 4.4 to 1.1 °C,
+  and with the coast and the depth of the valley to 0.9.
+  A plain line in the height without a field is as good at 1.0 °C. Learned below 1,000 m only, the map is off by 2.1 °C above, and
+  by 13.1 without the height.
+# The report's figures, by the name of their file: its stage `draw_space_covariates` writes them for this page.
+figures:
+  height: The hottest day and the height
+  alps: A map without and with mountains
+  section: A cut through the Alps
+  guessed: Stations that the map hasn't seen
+next: >-
+  Return levels on the map with their uncertainty, and a trend that is a map too.
