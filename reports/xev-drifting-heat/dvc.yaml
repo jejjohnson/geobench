@@ -1,0 +1,73 @@
+# The fits and figures of the pages of chapter 10 of the extremes series: `pixi run dvc repro reports/xev-drifting-heat/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than five minutes on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`, the law and
+# its priors those of chapter 4 (`../xev-three-tails`), and the curves to compare with those of chapter 8 (`../xev-moving-heat`).
+stages:
+  fit_random_walk:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_random_walk.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-moving-heat/curves.py
+      - ../xev-moving-heat/fit_gp_trend.py
+      - ../xev-moving-heat/fits/gp_trend.json
+      - ../xev-moving-heat/fits/linear_trend.json
+      - ../xev-moving-heat/moving.py
+      - ../xev-moving-heat/trends.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_random_walk.py
+      - pyproject.toml
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - fit_random_walk
+          - walk
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - fit_gp_trend
+          - fit_linear_trend
+          - fit_splines
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/random_walk.json
+  draw_random_walk:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_random_walk.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-moving-heat/fits/gp_trend.json
+      - ../xev-moving-heat/fits/linear_trend.json
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-fits/fits.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_random_walk.py
+      - fits/random_walk.json
+      - pyproject.toml
+      - random_walk.js
+      - sheets.py
+      - uv.lock
+      - walk.js
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - walk
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-random-walk
+      - html/random_walk
