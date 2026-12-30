@@ -97,3 +97,40 @@ fit_regimes:
 draw_regimes:
   toy: {days_on: 3, days_off: 15, rate: 0.8}  # days, days, events a day: where the sliders start
   weeks: [["Autumn 1957", "1957-09-15", "1957-12-01"], ["Autumn 1989", "1989-09-01", "1989-12-15"], ["Autumn 2024", "2024-09-15", "2024-12-01"]]
+
+starts:  # of tutorial 17.4
+  width: 16  # of the network f, whose weights have standard normal priors, as the waves and the weights of z in the log-rate
+  depth: 2
+  first_out: 0.3  # how large the weights of z are where the search starts
+  steps: 24  # of the solver in a year
+  nodes: 21  # of the grid of starts for a fit, for each of the two numbers
+  reach: 3  # of that grid, standard deviations
+  parts: 8  # that a fine grid is solved in
+  rate: 0.01  # of Adam
+  updates: 1500
+  made:  # years whose wet season comes early or late
+    middle: 290  # its middle in a usual year, day of the year
+    shift: 25  # days, one standard deviation
+    width: 35  # days
+    high: 3.0  # the logarithm of how much higher the rate is in the middle
+    swing: 0.4  # one standard deviation of the log-rate of a whole year
+  reader: {state: 12, width: 24, years: 64, rate: 0.01, updates: 3000, clip: 1.0}  # the encoder: made years for each update of its weights
+
+fit_starts:
+  grid: [81, 4]  # the finer grid that scores: nodes, reach
+  tries: 3  # searches from other weights, on Valencia
+  made_tries: 2
+  events: [12, 25, 50]  # a usual made year
+  years: [40, 35]  # made, to learn from and to score
+  known: 243  # days until the end of August: then the rest of the year is a forecast
+  figure_events: 50
+  shown: 3  # hidden made years in the figure
+  read: [0, 60, 120, 180, 210, 240, 255, 270, 285, 300, 315, 330, 365]  # days of them that the forecasts know
+  side: [-1.5, 1.5]  # the starts of the figure
+  fan: 9  # of them for each of the two numbers
+  cores: 4
+  seed: 0
+
+draw_starts:
+  each: 3  # days between the points of a curve
+  sums: 7  # days in a bar of events

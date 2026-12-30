@@ -200,3 +200,60 @@ stages:
     outs:
       - ../../docs/apps/browser/data/valencia-off-or-on
       - html/regimes
+  fit_starts:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python fit_starts.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_starts.py
+      - hidden.py
+      - pyproject.toml
+      - starts.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - fit_starts
+          - hidden
+          - starts
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - fits/starts.json
+  draw_starts:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python draw_starts.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-valencia-rain-drivers/drivers.js
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_starts.py
+      - fits/starts.json
+      - hidden.js
+      - hidden.py
+      - latent_ode.js
+      - pages.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - draw_starts
+          - hidden
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/valencia-same-equation
+      - html/latent_ode
