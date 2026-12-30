@@ -1,0 +1,25 @@
+# A tutorial report that ranks nothing on held-out data: it puts four kinds of error bar on the return
+# levels of one record, and counts on simulated records how often each holds the truth. So it has no
+# parts and no results, and its page shows the report's figures.
+id: seville-error-bars
+problem: extreme-values
+dataset: seville-hottest-days
+name: Error bars on a return level
+report: xev-three-tails
+drawn_by: draw_levels
+hidden: Nothing of the record. Made-up records of heat and of rain with a known 100-year level say which range holds it.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  The delta method's range for the 100-year level, 45.5 to 47.0 °C, is as long down as up. On 1,600
+  made-up records such a range was never too high, and too low in 16 to 23 % of them. The profile
+  likelihood (45.7 to 47.5 °C) and the posterior (45.9 to 48.1 °C) are longer upwards, and hold the
+  truth more often.
+# The report's figures, by the name of their file: its stage `draw_levels` writes them for this page.
+figures:
+  ways: Four error bars for the same curve
+  pictures: Why a symmetric range is wrong
+  misses: Where the ranges miss
+  design: A level for a building
+next: >-
+  Levels for a building in a climate that warms.
