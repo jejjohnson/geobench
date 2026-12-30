@@ -73,3 +73,26 @@ fit_energy_balance:
     log_curves: 17
     draws: 4000
   seed: 0
+
+stations:
+  level: [37.5, 5.0]  # degC: of the stations
+  apart: 0.5  # the spread of the loadings round one
+  width: [0.4, 0.5]  # the logarithm of a scale in degC: middle of the stations, and how sure
+  wide: 0.3  # the spread of its logarithm between the stations
+  size: 2.0  # degC: of what a hot year does to all stations
+  close: 30  # km: of two stations closer than this, one is left out in a fit that asks if the close ones matter
+  networks: 20000  # of the prior, to find the few shapes that make up their curves
+  share: 0.999  # of their variance that those shapes hold
+  nuts: {warmup: 500, draws: 4000, chains: 3, accept: 0.9, depth: 8}
+
+fit_shared_ode:
+  split: 2000  # the last year of the fits that are asked about the next 25
+  reach: 5.0  # the push of a year goes over a grid, in units of its size
+  grid: 201
+  low: 100  # metres: stations below are the coast and the plains near it
+  bars: 20  # of the delay
+  some: 200  # draws behind the leftovers
+  log_curves: 19  # 2 to this, for the stations on their own
+  cores: 4
+  made: {records: 20, delay: 12.0, rise: 3.0, apart: 0.3, size: 1.0, nuts: {warmup: 300, draws: 400, chains: 1}}  # years, degC, none, degC
+  seed: 0
