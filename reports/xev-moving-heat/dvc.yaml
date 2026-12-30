@@ -1,0 +1,60 @@
+# The fits and figures of the pages of chapter 8 of the extremes series: `pixi run dvc repro reports/xev-moving-heat/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than four minutes on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`,
+# the maps of Iberia those of `../xev-iberia-space-maxima`, and the law and its priors those of chapter 4 (`../xev-three-tails`).
+stages:
+  fit_linear_trend:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_linear_trend.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_linear_trend.py
+      - moving.py
+      - pyproject.toml
+      - trends.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+          - fit_linear_trend
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/linear_trend.json
+  draw_linear_trend:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_linear_trend.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-fits/fits.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_linear_trend.py
+      - fits/linear_trend.json
+      - linear_trend.js
+      - moving.js
+      - moving.py
+      - pages.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-straight-trend
+      - html/linear_trend

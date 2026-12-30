@@ -1,0 +1,33 @@
+# The settings of reports/xev-moving-heat, a section for each script (geobench.tutorials.settings reads them).
+
+moving:
+  steps: 15  # of Newton's method
+  halvings: 10  # of a step that goes too far
+  least_curvature: 1.0e-6
+  tails: 6.0  # degrees of freedom of the Student t that proposes the draws
+
+fit_linear_trend:
+  slope_sd: 0.5  # degC per decade: the prior of the page, a normal law around zero
+  priors: {stubborn: 0.05, tight: 0.2, page: 0.5, wide: 2.0}  # degC per decade
+  flat: 100.0  # degC per decade: a prior that says nothing, for the record's own opinion
+  slopes: [-0.3, 0.7, 201]  # degC per decade, where that opinion is drawn
+  blur: 0.015  # degC per decade, of each draw in that figure
+  asked: [1951, 1986, 2022, 2050, 2072]
+  periods: [2, 10, 100]  # years
+  hot: 45.0  # degC: how likely is a year above it?
+  starts: [1951, 1961, 1971, 1981, 1991]  # the first year of a shorter record
+  origins: {birth: 0.0, first: 1951.0}  # years; the third one is the middle of the record
+  wide: 50.0  # degC: the prior of the location where the origin is far away
+  chains: {warmup: 500, draws: 500, chains: 4, accept: 0.9}
+  first_end: 1980  # the first year to stand in, for the score of the next one
+  until: 2026  # the last year after the record
+  judge:  # made-up records with a known slope
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    lengths: [20, 30, 40, 50, 72, 100]  # years
+    slopes: [0.0, 0.1, 0.2, 0.4]  # degC per decade
+    records: 400
+    sure: 0.95  # of the posterior on one side of zero: the slope shows
+  draws: 20000
+  draws_many: 500
+  batch: 50
+  seed: 0

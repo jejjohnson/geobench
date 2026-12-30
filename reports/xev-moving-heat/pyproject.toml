@@ -1,0 +1,19 @@
+# The environment of every stage: `PYTHONPATH=../../src:../xev-three-tails uv run python fit_<page>.py` in this folder.
+[project]
+name = "xev-moving-heat"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@9d2305ce9a5bf290c6d3f9d3b849d0a96c677a36#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyarrow==22.0.0",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false
