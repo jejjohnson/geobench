@@ -1,0 +1,34 @@
+# The environment of every stage: `PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run python fit_cox.py` in this folder.
+[project]
+name = "xev-valencia-hidden-rate"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox @ git+https://github.com/jejjohnson/pyrox@588ed0ae6bed2afb9b6909822e70f76bd2db41e6#subdirectory=packages/pyrox",
+    "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@588ed0ae6bed2afb9b6909822e70f76bd2db41e6#subdirectory=packages/pyrox-gauss",
+    "pyrox-ssm @ git+https://github.com/jejjohnson/pyrox@588ed0ae6bed2afb9b6909822e70f76bd2db41e6#subdirectory=packages/pyrox-ssm",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@588ed0ae6bed2afb9b6909822e70f76bd2db41e6#subdirectory=packages/pyrox-xtreme",
+    "diffrax==0.7.2",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optax==0.2.8",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx.git@gaussx-infer-v0.11.7#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx.git@gaussx-infer-v0.11.7#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx.git@gaussx-infer-v0.11.7#subdirectory=packages/gaussx-infer",
+    "geonnax @ git+https://github.com/jejjohnson/geonnax.git@v0.2.0",
+    "functax[jax] @ git+https://github.com/jejjohnson/functax.git@v0.0.17",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib.git@v0.0.30",
+    "integrix @ git+https://github.com/jejjohnson/integrix.git@v0.0.18",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix.git@v0.0.12",
+    "gauss-flows-maps @ git+https://github.com/jejjohnson/gauss_flows.git@gauss-flows-models-v0.3.3#subdirectory=packages/gauss-flows-maps",
+]
