@@ -936,8 +936,8 @@ stages:
       size: 483952
     - path: fit_regimes.py
       hash: md5
-      md5: dce0fed6150625a28bc4be3f8159ac33
-      size: 6749
+      md5: 7e22d531314ec56e6554048154e7380f
+      size: 6945
     - path: fits/cox.json
       hash: md5
       md5: 991c833ae6b7b74240d00ad59f845ed2
@@ -1095,8 +1095,8 @@ stages:
     outs:
     - path: fits/regimes.json
       hash: md5
-      md5: 42c9b7647c10dbddf04546f23f85d212
-      size: 581434
+      md5: 4b09e653cc78a0c917abe5d671b3ebf3
+      size: 581433
   draw_regimes:
     cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
       python draw_regimes.py
@@ -1163,8 +1163,8 @@ stages:
       size: 3036640
     - path: fits/regimes.json
       hash: md5
-      md5: 42c9b7647c10dbddf04546f23f85d212
-      size: 581434
+      md5: 4b09e653cc78a0c917abe5d671b3ebf3
+      size: 581433
     - path: hidden.js
       hash: md5
       md5: 0b65fdf85a51c35946049711500006d1

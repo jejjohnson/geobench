@@ -38,12 +38,15 @@ def plain(states, q, waves):
     rates, beta, moves = numbers_of(states, q)
     lift = np.exp(waves @ beta)
     rise, fall = float(moves[0, 1]), float(moves[1, 0])
+    # the switch is much faster than the season, so each day has the shares of its own rates
     share = rise * lift / (rise * lift + fall)
+    still = 1 - share
     return dict(
         off=float(rates[0]),
         on=float(rates[1]),
         stay_on=1 / fall,
-        stay_off=float(1 / (rise * lift).mean()),
+        # the time off over the number of times that it goes on
+        stay_off=float(still.sum() / (still * rise * lift).sum()),
         share=float(share.mean()),
         # spells that are over before anything happens
         empty=fall / (fall + float(rates[1])),
