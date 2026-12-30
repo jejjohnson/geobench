@@ -5,6 +5,7 @@ The fits and figures of chapter 4 of the extremes series in pyrox (`docs/xtreme/
 | Page | Scripts | Bench in the browser |
 |---|---|---|
 | 4.1 The GEV: location, scale, shape, three types (`xev_three_types.md`) | `fit_types.py`, `draw_types.py`, `three_types.js`, `check_types.py` | `seville-three-types` |
+| 4.2 Gumbel: the light tail (`xev_gumbel.md`) | `fit_gumbel.py`, `draw_gumbel.py`, `gumbel.js`, `check_gumbel.py` | `seville-straight-line` |
 
 The data is the hottest day of each year at Seville airport from 1951 to 2022, from the days of `../xev-seville-hottest-day` (NOAA, GHCN-Daily). The priors are those of that report. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
@@ -13,6 +14,13 @@ What came out of 4.1:
 - **The law of one year also describes longer blocks.** For blocks of four years it predicts a location of 43.8 °C and a scale of 1.2 °C, and a fit to the 18 blocks alone gives 43.5 and 1.3 °C.
 - **Seville has a ceiling.** 99.2 % of the posterior has a negative shape. The best Weibull is 4.2 nats better than the best Gumbel, and its 100-year level is 46.2 °C and not 49.0 °C.
 - **Most records can't tell.** In made-up records of 30 years with Seville's shape, the posterior is sure of the ceiling in 18 % of them, and with 72 years in 67 %.
+
+What came out of 4.2:
+
+- **The straight line is too hot, and sure of itself.** A Gumbel gives 49.1 °C (48.0 to 50.5) once in 100 years, and the GEV 46.6 °C (45.9 to 48.1).
+- **No month of Seville has a straight line.** The shapes go from −0.16 in December to −0.40 in October.
+- **The largest of 365 normal values isn't a Gumbel yet.** The closest GEV has a shape of −0.08.
+- **Two numbers beat three when the shape is zero, or 0.1 and the record has up to 72 years.** Below zero they never do.
 
 | File | What it is |
 |---|---|

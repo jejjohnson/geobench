@@ -1,0 +1,35 @@
+# The settings of reports/xev-valencia-made-storms, a section for each script (geobench.tutorials.settings reads them).
+# The rate is that of xev-valencia-rain-season, with the settings of its section `season`.
+
+made:
+  grid: 365  # points of a year, for the clock of the inversion
+  spare: 1.05  # the ceiling of the thinning, over the highest rate on the grid
+  room: 40  # storms that fit in a year
+  candidates: 80  # of the thinning that fit in a year
+  batch: 10000  # years at a time
+
+fit:
+  years: 200000  # made in each way
+  low: 5.0  # storms a year: a ceiling that is too low
+  high: 20.0  # and one that is far too high
+  pieces: 12  # equal ones, each with its own ceiling
+  fine: 1000  # points of a piece, to find its highest rate
+  coarse: 4  # points of a year: a clock that is too coarse
+  close: [3, 7, 14, 30]  # days between two storms of the same year
+  most: 60  # days, the end of that curve
+  busy: 3  # storms in October
+  question: 7  # days: the question that the error is measured on
+  sizes: [100, 1000, 10000]  # years made, to see how fast the error falls
+  repeats: 2000  # of each size
+  clouds: {months: [9, 10, 11], seen: 0.5}  # an instrument that sees half of the storms in autumn
+  seed: 0
+
+check:
+  years: 200000  # made day by day, without either sampler
+  close: 0.005  # how far a share may be from that of the samplers
+  seed: 1
+
+draw:
+  records: 3  # made ones beside the real one
+  place: 2  # of the real one, counted from 0
+  seed: 5
