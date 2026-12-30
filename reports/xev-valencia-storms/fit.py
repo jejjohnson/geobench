@@ -13,7 +13,7 @@ from storms import CONFIG as SHARED
 from storms import HERE, level, line_of, posterior, read
 
 from geobench.tutorials.settings import read_settings
-from geobench.tutorials.years import by_date, shuffle_years
+from geobench.tutorials.years import by_date, day_after_day, shuffle_years
 
 
 CONFIG = read_settings(__file__)
@@ -38,7 +38,7 @@ def chance_of_gaps(days, u, rng):
     longest = CONFIG["longest_gap"]
 
     def count(t):
-        apart = np.diff(np.flatnonzero(t.ravel()))
+        apart = np.diff(np.flatnonzero(day_after_day(t, SHARED["years"][0])))
         return np.bincount(np.minimum(apart, longest + 1), minlength=longest + 2)[1:-1]
 
     many = []
@@ -58,9 +58,12 @@ def told(name):
     above = days.values > u
     late = days.time.dt.year.values >= CONFIG["halves"]
     every = range(1, max(CONFIG["quiet"]) + 1)
+    # with one day between two events every peak stays, and the library takes the highest first
+    tops = np.flatnonzero(days.time.isin(decluster_separation(days, u, 1).time))
     out = dict(
         line=u,
         days=int(above.sum()),
+        tops=tops[np.argsort(days.values[tops])[::-1]].tolist(),
         late=int((above & late).sum()),
         missing=int(raw.isnull().sum()),
         # for 1, 2, … days between two events

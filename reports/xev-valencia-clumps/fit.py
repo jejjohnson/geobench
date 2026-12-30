@@ -7,7 +7,7 @@ from clumps import CONFIG as SHARED
 from clumps import HERE, by_runs, every_way, ranges, read
 
 from geobench.tutorials.settings import read_settings
-from geobench.tutorials.years import by_date, shuffle_years
+from geobench.tutorials.years import by_date, day_after_day, shuffle_years
 
 
 CONFIG = read_settings(__file__)
@@ -19,10 +19,17 @@ def forgetful(above, rng):
     """θ of the same record without its weather, on average."""
     table = by_date(above.to_numpy(), above.index, FIRST, YEARS)
     made = [
-        every_way(shuffle_years(table, CONFIG["together"], rng).ravel())
+        every_way(day_after_day(shuffle_years(table, CONFIG["together"], rng), FIRST))
         for _ in range(CONFIG["shuffles"])
     ]
     return {k: float(np.mean([m[k] for m in made])) for k in made[0]}
+
+
+def whole_years(above):
+    """A row for each year, its days in a row, so that the empty place of a year of 365 days is at its end."""
+    table = np.zeros((YEARS, 366), bool)
+    table[above.index.year - FIRST, above.index.dayofyear - 1] = above
+    return table
 
 
 def lines(days):
@@ -64,9 +71,7 @@ def told(name):
             highest=float(line.max()),
             seen=every_way(over),
             # with one line the climate clumps too, which years in a new order do not keep
-            range=ranges(
-                by_date(over.to_numpy(), over.index, FIRST, YEARS), rng, CONFIG["again"]
-            ),
+            range=ranges(whole_years(over), rng, CONFIG["again"]),
             forget=forgetful(over, rng),
         )
     for share in CONFIG["shares"]:
