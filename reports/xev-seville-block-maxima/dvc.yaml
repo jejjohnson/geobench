@@ -20,6 +20,7 @@ stages:
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
+      - ../../src/geobench/tutorials/climate.py
       - ../../src/geobench/tutorials/grids.py
       - ../xev-seville-hottest-day/data/noaa.csv
       - judge.py

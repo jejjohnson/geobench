@@ -3,6 +3,10 @@ stages:
   judge:
     cmd: env PYTHONPATH=../../src uv run --locked python judge.py
     deps:
+    - path: ../../src/geobench/tutorials/climate.py
+      hash: md5
+      md5: df6e791e1989171c507c86bb8f6418e7
+      size: 4026
     - path: ../../src/geobench/tutorials/grids.py
       hash: md5
       md5: 83c338e8e76471f9dbe2ddd7771fc360
@@ -13,8 +17,8 @@ stages:
       size: 441627
     - path: judge.py
       hash: md5
-      md5: 2a7d9dbfb3c938c18818cc7cc6b87d7d
-      size: 5804
+      md5: 94421447126bd65616656dad8c49bd9a
+      size: 4344
     - path: maxima.py
       hash: md5
       md5: c301bcde7b55a1ea2f7aa46a9f8e0f01

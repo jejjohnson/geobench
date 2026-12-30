@@ -1,0 +1,49 @@
+# The settings of reports/xev-iberia-space-maxima, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  version: "34.0e"  # of E-OBS
+  first: 1950
+  last: 2025  # the last full year
+  box: {longitude: [-9.6, 3.4], latitude: [36.0, 43.9]}  # degrees
+  pyrenees: [[-1.8, 43.35], [3.2, 42.4]]  # degrees east and north: cells north of this line are left out
+  islands: {east: 1.0, south: 40.4}  # the Balearics are east of the first and south of the second
+  africa: {east: -2.0, south: 36.5}  # and so is Algeria
+
+iberia:
+  prior: {centre: 37.0, reach: 8.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none: a wider place than in tutorial 1.1, for the mountains
+  cells: 41  # of the posterior's grid, along each unknown
+  reach: 5  # the grid ends so many posterior spreads from the mean
+  place: seville
+  side: 5  # cells along a side of the block in most examples
+  inside: 0.9  # the share of an interval
+  period: 100  # years
+
+fit:
+  places: {seville: [37.375, -5.875], granada: [37.125, -3.625], madrid: [40.375, -3.625], bilbao: [43.125, -2.875]}
+  sides: [1, 3, 5, 7, 9, 13]  # cells
+  land: 0.99  # the share of a block that has to be land, for the average over blocks
+  periods: [5, 10, 20, 50]  # years
+  window: 365  # days
+  again: 2000  # times the years are drawn again
+  seed: 0
+
+judge:
+  records: 400
+  cells: 17  # along each unknown: the level moves by 0.02 degC at most
+  room: 320  # different maxima that a record can have, at most
+  time:
+    years: 72
+    part: 2000  # simulated years at a time, and how often: together they say what the true level is
+    parts: 100
+    season: [121, 290]  # the days of the year that are simulated: May to mid-October
+    waves: 4
+    tail: 0.95
+    memory: 0.8
+    settle: 40
+  space:
+    years: 76
+    digits: 1  # of the simulated maxima, degC
+  seed: 1
+
+draw:
+  shown: [2012, 2018]  # the years of the figure with the sliding window: from the first, up to the second
