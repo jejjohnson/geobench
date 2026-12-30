@@ -1,0 +1,24 @@
+# A tutorial report that ranks nothing on held-out data: it fits the smallest values of two records,
+# and tests the ranges on simulated ones. So it has no parts and no results, and its page shows the
+# report's figures.
+id: ebro-minima
+problem: extreme-values
+dataset: ebro-flow
+name: "Cold nights and low flows"
+report: xev-ebro-minima
+hidden: Nothing of the records. The river's ranges are tested on 600 simulated records whose 100-year level is known.
+seen: "the coldest night of 75 winters, and the lowest 7-day flow of 28 years"
+rival: normal-maxima
+verdict: >-
+  Flip the sign, and a minimum is a maximum. But the law doesn't know that a river can't run below
+  zero: on simulated records it says so in 8 of 10 ranges. A floor at zero cuts the error of the
+  100-year flow from 5.5 to 2.2 m³/s.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: 75 winters of nights and 28 years of river in Zaragoza
+  mirror: "The coldest nights, and the same numbers with their sign flipped"
+  cut: Where to cut the year
+  levels: "The coldest night of the winter, and its return levels"
+  floor: Three laws for the lowest flow of the year
+next: >-
+  Many gauges of the basin, each with its later years hidden, and rivers that run dry.

@@ -1,0 +1,378 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: data/nights.csv
+      hash: md5
+      md5: 1989b4b9c0511b12270a7fec3b2c2adc
+      size: 555051
+    - path: data/river.csv
+      hash: md5
+      md5: 586a088e707b35378f105f4a27356c88
+      size: 178005
+    - path: fit.py
+      hash: md5
+      md5: f6927c59526330c20240ceb3f9ab8c23
+      size: 7378
+    - path: minima.py
+      hash: md5
+      md5: 2f4a497535c74ecbc6fffdc0315da5e5
+      size: 3904
+    - path: pyproject.toml
+      hash: md5
+      md5: b43eb28182264e6b09e2f51ed31afa32
+      size: 529
+    - path: uv.lock
+      hash: md5
+      md5: 39f0d7fb8f1e3b6f1fb1396df9360ac9
+      size: 53132
+    params:
+      ../../configs/reports/xev-ebro-minima.yaml:
+        fit:
+          periods:
+          - 2
+          - 10
+          - 50
+          - 100
+          near: 30
+          halves: 1989
+          later: 10
+          means:
+          - 1
+          - 7
+          - 30
+          curve:
+          - 1.5
+          - 500
+          kept: 40
+        minima:
+          inside: 0.9
+          period: 100
+          starts:
+            nights: 7
+            river: 1
+          days: 7
+          prior:
+            nights:
+              centre: 5.0
+              reach: 5.0
+              spread: 5.0
+              shape: 0.2
+            river:
+              centre: -40.0
+              reach: 40.0
+              spread: 40.0
+              shape: 0.2
+            log:
+              centre: -3.7
+              reach: 1.0
+              spread: 1.0
+              shape: 0.2
+          grid:
+            nights:
+              location:
+              - 2.4
+              - 6.4
+              - 61
+              scale:
+              - 0.9
+              - 3.9
+              - 61
+              shape:
+              - -0.7
+              - 0.6
+              - 66
+            river:
+              location:
+              - -60.0
+              - -16.0
+              - 67
+              scale:
+              - 3.0
+              - 40.0
+              - 75
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+            log:
+              location:
+              - -4.3
+              - -2.9
+              - 61
+              scale:
+              - 0.1
+              - 1.1
+              - 61
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 5870a1c51573f141ca833ec53e2f5c31
+      size: 77870
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: fits/fit.json
+      hash: md5
+      md5: 5870a1c51573f141ca833ec53e2f5c31
+      size: 77870
+    - path: judge.py
+      hash: md5
+      md5: 231c7d47d51b081aa0b811567c085033
+      size: 2839
+    - path: minima.py
+      hash: md5
+      md5: 2f4a497535c74ecbc6fffdc0315da5e5
+      size: 3904
+    - path: pyproject.toml
+      hash: md5
+      md5: b43eb28182264e6b09e2f51ed31afa32
+      size: 529
+    - path: uv.lock
+      hash: md5
+      md5: 39f0d7fb8f1e3b6f1fb1396df9360ac9
+      size: 53132
+    params:
+      ../../configs/reports/xev-ebro-minima.yaml:
+        judge:
+          records: 300
+          years: 28
+          cells: 35
+          seed: 1
+        minima:
+          inside: 0.9
+          period: 100
+          starts:
+            nights: 7
+            river: 1
+          days: 7
+          prior:
+            nights:
+              centre: 5.0
+              reach: 5.0
+              spread: 5.0
+              shape: 0.2
+            river:
+              centre: -40.0
+              reach: 40.0
+              spread: 40.0
+              shape: 0.2
+            log:
+              centre: -3.7
+              reach: 1.0
+              spread: 1.0
+              shape: 0.2
+          grid:
+            nights:
+              location:
+              - 2.4
+              - 6.4
+              - 61
+              scale:
+              - 0.9
+              - 3.9
+              - 61
+              shape:
+              - -0.7
+              - 0.6
+              - 66
+            river:
+              location:
+              - -60.0
+              - -16.0
+              - 67
+              scale:
+              - 3.0
+              - 40.0
+              - 75
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+            log:
+              location:
+              - -4.3
+              - -2.9
+              - 61
+              scale:
+              - 0.1
+              - 1.1
+              - 61
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: a1b79e9cb83194b4a4cfb6aaee19be5d
+      size: 1034
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-block-maxima/blocks.js
+      hash: md5
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/nights.csv
+      hash: md5
+      md5: 1989b4b9c0511b12270a7fec3b2c2adc
+      size: 555051
+    - path: data/river.csv
+      hash: md5
+      md5: 586a088e707b35378f105f4a27356c88
+      size: 178005
+    - path: draw.py
+      hash: md5
+      md5: 50521021b52a4082e4408b0cec27960d
+      size: 4024
+    - path: ebro.js
+      hash: md5
+      md5: 8550f5ddc332eef2236110e75d4c351b
+      size: 12163
+    - path: fits/fit.json
+      hash: md5
+      md5: 5870a1c51573f141ca833ec53e2f5c31
+      size: 77870
+    - path: uv.lock
+      hash: md5
+      md5: 39f0d7fb8f1e3b6f1fb1396df9360ac9
+      size: 53132
+    params:
+      ../../configs/reports/xev-ebro-minima.yaml:
+        fit:
+          periods:
+          - 2
+          - 10
+          - 50
+          - 100
+          near: 30
+          halves: 1989
+          later: 10
+          means:
+          - 1
+          - 7
+          - 30
+          curve:
+          - 1.5
+          - 500
+          kept: 40
+        minima:
+          inside: 0.9
+          period: 100
+          starts:
+            nights: 7
+            river: 1
+          days: 7
+          prior:
+            nights:
+              centre: 5.0
+              reach: 5.0
+              spread: 5.0
+              shape: 0.2
+            river:
+              centre: -40.0
+              reach: 40.0
+              spread: 40.0
+              shape: 0.2
+            log:
+              centre: -3.7
+              reach: 1.0
+              spread: 1.0
+              shape: 0.2
+          grid:
+            nights:
+              location:
+              - 2.4
+              - 6.4
+              - 61
+              scale:
+              - 0.9
+              - 3.9
+              - 61
+              shape:
+              - -0.7
+              - 0.6
+              - 66
+            river:
+              location:
+              - -60.0
+              - -16.0
+              - 67
+              scale:
+              - 3.0
+              - 40.0
+              - 75
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+            log:
+              location:
+              - -4.3
+              - -2.9
+              - 61
+              scale:
+              - 0.1
+              - 1.1
+              - 61
+              shape:
+              - -0.95
+              - 0.6
+              - 63
+    outs:
+    - path: ../../docs/apps/browser/data/ebro-minima
+      hash: md5
+      md5: b156d04fe8d51325d3763480d3e50da4.dir
+      size: 836986
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: b156d04fe8d51325d3763480d3e50da4.dir
+      size: 836986
+      nfiles: 6
