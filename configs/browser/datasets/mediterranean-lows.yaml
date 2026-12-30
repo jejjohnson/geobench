@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: mediterranean-lows
+name: Lows round the western Mediterranean
+what: "The centre of every cyclone, every six hours in all months"
+# No file in configs/records/: the report's own script cuts it out of the archive.
+records: []
+unit: degrees
+carrier: GeoTimeSeries
+place: Iberia and the western Mediterranean, 28° to 50° N, 20° W to 15° E
+years: "January 1950 to December 2024"
+size: "36,559 centres on 10,938 days"
+source: "Cyclone tracks found in ERA5 by Li (2026)"
+reference: {text: "Li 2026, cyclone tracks from ERA5", url: "https://doi.org/10.5281/zenodo.24207510"}
+get: {text: "Zenodo, the northern hemisphere from 1940 to 2024 (195 MB)", url: "https://zenodo.org/records/24207510"}
+used: []
+trap: >-
+  A low that lives through the end of a month is in the files of both months. Its centres have to
+  count once.

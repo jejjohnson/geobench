@@ -1,0 +1,21 @@
+# A tutorial report on a Hawkes process with covariates in its background. Its page shows the report's figures.
+id: valencia-rain-drivers
+problem: extreme-values
+dataset: valencia-days
+name: "Does rain bring rain?"
+report: xev-valencia-rain-drivers
+hidden: "The 35 years from 1990 to 2024, with 440 wet days. Whether a missing driver looks like triggering is tested on simulated records."
+seen: "507 wet days in 40 years"
+rival: constant-rate
+verdict: >-
+  Against a constant rate the season gains 42 nats, the season with the rain of the days before 148, the season with the lows 172, and all three 253.
+  In records made without any triggering, a constant background still finds 0.19 children for each wet day, and one that knows the season and the lows 0.02.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  map: "Where a low brings rain to València"
+  parts: "Where the rate of a day comes from"
+  kinds: "Four kinds of days"
+  memory: "A long memory looks like a season"
+  found: "Children that aren't there"
+next: >-
+  The moisture of the air and the temperature of the sea, which decide how much rain a low brings.
