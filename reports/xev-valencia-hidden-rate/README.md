@@ -50,11 +50,11 @@ What came out, in nats over a constant rate on 35 hidden years:
 | how the years are made | | 254 | 648 | 1,297 |
 | the truth | | 313 | 723 | 1,393 |
 
-"How the years are made" knows the recipe but not how late and how wet each year is, so it is the best a model can hope for. The truth knows that too.
+"How the years are made" knows the recipe but not how late and how wet each year is, so on average no model can do better. The truth knows that too.
 
 - **On València the equation finds nothing** that a season doesn't.
 - **On made years it finds 79, 80 and 94 %** of what can be found beyond a season.
-- **Rare starts are wild:** before the first event it expects 67 events in a year, and 54 would be right.
+- **Before the first event it expects too much:** 67 events in a year, and 54 would be right. The 40 seen years had 60.
 - **An encoder in place of the grid** loses 2.5 nats a year (0.8 in the median year, 42 in the worst), and a Gaussian with the grid's mean and spread 0.6 (0.1, 10).
 
 | File | What it is |
