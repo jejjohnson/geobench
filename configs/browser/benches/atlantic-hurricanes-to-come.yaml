@@ -1,0 +1,21 @@
+# A tutorial report on checking models of events. Its page shows the report's figures.
+id: atlantic-hurricanes-to-come
+problem: extreme-values
+dataset: atlantic-hurricanes
+name: "The hurricanes still to come"
+report: xev-checked-events
+drawn_by: draw_coming
+hidden: "Each season from 1991 to 2025, forecast from the ones before it"
+seen: "The seasons since 1966"
+rival: constant-rate
+verdict: >-
+  The shape of the season makes the forecast of the next weeks. The count so far adds little before October, and a forecast of ten seasons with one rate is far too sure.
+# The report's figures, by the name of their file: its stage `draw_coming` writes them for this page.
+figures:
+  calendar: "Sixty seasons of hurricanes"
+  rest: "How many are still to come"
+  next: "The wait for the next one"
+  soon: "What was said, and what came"
+  decades: "Ten seasons ahead"
+next: >-
+  The state of El Niño and the warmth of the sea in the rate of a season.

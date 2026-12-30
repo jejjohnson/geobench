@@ -1,0 +1,20 @@
+# A tutorial report on checking models of events. Its page shows the report's figures.
+id: valencia-next-storm
+problem: extreme-values
+dataset: valencia-days
+name: "The wait for the next storm"
+report: xev-checked-events
+drawn_by: draw_waiting
+hidden: "The waits of 1982 to 2025, from a rate that was fitted to the years before"
+seen: "226 storms with 30 mm or more in a day, 1938 to 2025"
+rival: constant-rate
+verdict: >-
+  The mean wait is shortest a month before the storms are most frequent. For rare storms the season hardly matters.
+# The report's figures, by the name of their file: its stage `draw_waiting` writes them for this page.
+figures:
+  wait: "The mean wait from every date"
+  law: "The whole law of the wait"
+  record: "The waits of 88 years"
+  rarer: "Storms that are rarer or more common"
+next: >-
+  A rate that also knows the weather of the last days.

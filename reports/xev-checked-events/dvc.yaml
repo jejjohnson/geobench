@@ -1,0 +1,211 @@
+# The fits and figures of the pages of chapter 18 of the extremes series, on checking models of events: `pixi run dvc repro reports/xev-checked-events/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The checks of 18.1 take about twelve minutes on four cores, the others less than one.
+stages:
+  fit_rescaling:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_rescaling.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - fit_rescaling.py
+      - pyproject.toml
+      - rescaling.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-checked-events.yaml:
+          - fit_rescaling
+          - rescaling
+    outs:
+      - fits/rescaling.json
+  fit_corrected:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_corrected.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - fit_corrected.py
+      - fit_rescaling.py
+      - pyproject.toml
+      - rescaling.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-checked-events.yaml:
+          - fit_corrected
+          - fit_rescaling
+          - rescaling
+    outs:
+      - fits/corrected.json
+  draw_rescaling:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_rescaling.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/figures.py
+      - ../xev-central-italy/quakes.js
+      - ../xev-central-italy/quakes.py
+      - draw_rescaling.py
+      - fit_corrected.py
+      - fit_rescaling.py
+      - fits/corrected.json
+      - fits/rescaling.json
+      - pyproject.toml
+      - rescaling.js
+      - rescaling.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-checked-events.yaml:
+          - draw_rescaling
+          - fit_corrected
+          - fit_rescaling
+          - rescaling
+    outs:
+      - ../../docs/apps/browser/data/central-italy-clocks
+      - html/rescaling
+  fit_coming:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_coming.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - coming.py
+      - data/hurricanes.csv
+      - fit_coming.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - coming
+          - fit_coming
+    outs:
+      - fits/coming.json
+  draw_coming:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_coming.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - coming.js
+      - coming.py
+      - data/hurricanes.csv
+      - draw_coming.py
+      - fits/coming.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - coming
+          - draw_coming
+          - fit_coming.decade
+    outs:
+      - ../../docs/apps/browser/data/atlantic-hurricanes-to-come
+      - html/coming
+  fit_waiting:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-season uv run --locked python fit_waiting.py
+    deps:
+      - ../xev-valencia-rain-season/fits/draws.npz
+      - ../xev-valencia-rain-season/fits/fit.json
+      - ../xev-valencia-rain-season/season.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_waiting.py
+      - pyproject.toml
+      - uv.lock
+      - waiting.py
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - fit_waiting
+          - waiting
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - season
+    outs:
+      - fits/waiting.json
+  draw_waiting:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-season uv run --locked python draw_waiting.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-valencia-rain-season/season.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_waiting.py
+      - fits/waiting.json
+      - pyproject.toml
+      - uv.lock
+      - waiting.js
+      - waiting.py
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - fit_waiting.every
+          - waiting
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - season
+    outs:
+      - ../../docs/apps/browser/data/valencia-next-storm
+      - html/waiting
+  fit_skill:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python fit_skill.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../xev-valencia-rain-drivers/data/lows.csv
+      - ../xev-valencia-rain-drivers/fits/fit.json
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_skill.py
+      - pyproject.toml
+      - skill.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - fit_skill
+          - skill
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - fits/skill.json
+  draw_skill:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python draw_skill.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-valencia-rain-drivers/data/lows.csv
+      - ../xev-valencia-rain-drivers/fits/fit.json
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_skill.py
+      - fits/skill.json
+      - pyproject.toml
+      - skill.js
+      - skill.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-checked-events.yaml:
+          - draw_skill
+          - fit_skill.usual
+          - skill
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/valencia-wet-warnings
+      - html/skill
