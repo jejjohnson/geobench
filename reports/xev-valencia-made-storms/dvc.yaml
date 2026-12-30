@@ -1,0 +1,55 @@
+# The fits and figures of the page on making events: `pixi run dvc repro reports/xev-valencia-made-storms/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and takes less than a minute.
+# The rate is that of xev-valencia-rain-season, and the rain that of xev-valencia-wettest-day.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-valencia-rain-season/fits/draws.npz
+      - ../xev-valencia-rain-season/fits/fit.json
+      - ../xev-valencia-rain-season/season.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit.py
+      - made.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-made-storms.yaml:
+          - fit
+          - made
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - season
+    outs:
+      - fits/fit.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-rain-season/fits/fit.json
+      - ../xev-valencia-rain-season/season.py
+      - ../xev-valencia-rain-season/storms.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw.py
+      - fits/fit.json
+      - made.py
+      - storms.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-made-storms.yaml:
+          - draw
+          - fit.coarse
+          - fit.low
+          - made
+      - ../../configs/reports/xev-valencia-rain-season.yaml:
+          - season
+    outs:
+      - ../../docs/apps/browser/data/valencia-made-storms
+      - html
