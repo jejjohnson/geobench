@@ -34,7 +34,7 @@ What came out:
 | `draw_cox.py`, `cox.js` → `html/cox/` | The figures. `cox.mjs` is what the page loads |
 | `months.py` | The model of 17.2: the monthly counts, the filter, and the sum over a grid |
 | `fit_kalman.py` → `fits/kalman.json` | The posteriors, the scores, the filter against the grid, what made records look like |
-| `draw_kalman.py`, `kalman.js` → `html/kalman/` | The figures of 17.2 |
+| `draw_kalman.py`, `markov_intensity.js` → `html/markov_intensity/` | The figures of 17.2 |
 | `check_kalman.py` | The filter and the grid against a finer grid and against made paths |
 | `check_cox.py` | The sum against a finer grid and against a million made paths, and the posterior against a Metropolis chain |
 

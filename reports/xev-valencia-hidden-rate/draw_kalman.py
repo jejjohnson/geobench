@@ -28,7 +28,7 @@ if __name__ == "__main__":
     last = slice(-len(walk["m"]), None)
     totals, usual = (v.reshape(-1, 12).sum(1) for v in (count, season))
     draw(
-        "kalman",
+        "markov_intensity",
         "xev_markov_intensity.md",
         "valencia-two-memories",
         FIGURES,

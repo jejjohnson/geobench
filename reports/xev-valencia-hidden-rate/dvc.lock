@@ -774,8 +774,8 @@ stages:
       size: 483952
     - path: draw_kalman.py
       hash: md5
-      md5: d7dddbe3937e2ea6dd21ecacccdb2989
-      size: 1878
+      md5: 5729a790340ec382be00f461668f986c
+      size: 1888
     - path: fits/kalman.json
       hash: md5
       md5: 5574962c395a96ce586a99c1509593b1
@@ -788,7 +788,7 @@ stages:
       hash: md5
       md5: 3791e9e5522b2e35cc48fc130576e8b6
       size: 6837
-    - path: kalman.js
+    - path: markov_intensity.js
       hash: md5
       md5: 7109ca0276c7eb586f5530392a4c9b56
       size: 9008
@@ -890,11 +890,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-two-memories
       hash: md5
-      md5: 1b1680890b934266950ccb33d4b3d270.dir
+      md5: 21433e148d70c7b68ca5f5f3ff2719ad.dir
       size: 213875
       nfiles: 4
-    - path: html/kalman
+    - path: html/markov_intensity
       hash: md5
-      md5: 1b1680890b934266950ccb33d4b3d270.dir
+      md5: 21433e148d70c7b68ca5f5f3ff2719ad.dir
       size: 213875
       nfiles: 4

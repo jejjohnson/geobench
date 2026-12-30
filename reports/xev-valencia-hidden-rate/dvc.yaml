@@ -126,7 +126,7 @@ stages:
       - fits/kalman.json
       - hidden.js
       - hidden.py
-      - kalman.js
+      - markov_intensity.js
       - pages.py
       - pyproject.toml
       - uv.lock
@@ -138,4 +138,4 @@ stages:
           - rain
     outs:
       - ../../docs/apps/browser/data/valencia-two-memories
-      - html/kalman
+      - html/markov_intensity
