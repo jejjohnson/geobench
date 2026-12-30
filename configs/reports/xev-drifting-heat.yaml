@@ -79,3 +79,32 @@ fit_filtering:
     after: [10, 20, 36, 50, 72]  # years of record
     thin: 2
   seed: 0
+
+region:
+  apart: 30  # km between two stations: the longer record stays
+  scale: [0.4, 0.5]  # the logarithm of the common scale in degC: middle and standard deviation
+  differ: 0.5  # half-normal: how much the stations differ from it
+  summer: 1.0  # degC, half-normal: how much the weather of a summer moves all stations
+  nodes: [6.0, 61]  # standard deviations, points: the sum over a location, or a summer
+  begin: [0.5, -1.5, -0.15, -2.3, 0.0, -3.0]  # where the search starts, on its own axis (region.unpack)
+  nothing: 1.0e-4  # degC: the size of what a model doesn't have
+  rounds: 14  # of expectation propagation
+  curve: [0.05, 0.2]  # the step for the curvature at the best settings, and the least curvature that we believe
+  draws: 200  # of the settings
+  copies: 5  # paths of the state for each of them
+  axis: [-5.0, 25.0, 0.02]  # degC above the location: from, to, step
+
+fit_region:
+  since: 1975  # the rise is counted from this year
+  hotter: 3.0  # degC above what we expected, in the year after the record
+  seed: 0
+
+fit_region_tests:
+  folds: 3  # every third station loses its later years, in turn
+  hidden_from: 1996
+  copies: 8  # made-up networks
+  judged: [1975, 2000, 2025]  # the years where the made-up truth is compared
+  seed: 1
+
+draw_region:
+  names: {DONOSTIA: San Sebastián, ALACANT: Alicante, ESTACIÓN: Tortosa, VALÈNCIA: Valencia, SEVILLA: Seville, "PUERTO DE": Navacerrada, "MADRID": Madrid}  # by how a name begins; the others lose what follows a comma, and their airport

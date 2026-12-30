@@ -1,0 +1,51 @@
+# The fits and figures of page 17.5 of the extremes series, networks that read the quakes of Central Italy: `pixi run dvc repro reports/xev-central-italy-history/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The fit takes about twenty minutes on four cores.
+# The quakes and the power law's kernel are those of chapter 16 (`../xev-central-italy`).
+stages:
+  fit_history:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_history.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/posterior.py
+      - ../xev-central-italy/quakes.py
+      - fit_history.py
+      - pyproject.toml
+      - readers.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy-history.yaml:
+          - fit_history
+          - readers
+      - ../../configs/reports/xev-central-italy.yaml:
+          - posterior
+          - quakes
+    outs:
+      - fits/history.json
+  draw_history:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_history.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/figures.py
+      - ../xev-central-italy/kernels.js
+      - ../xev-central-italy/quakes.js
+      - ../xev-central-italy/quakes.py
+      - draw_history.py
+      - fits/history.json
+      - history.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy-history.yaml:
+          - draw_history
+          - fit_history
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+    outs:
+      - ../../docs/apps/browser/data/central-italy-network
+      - html/history

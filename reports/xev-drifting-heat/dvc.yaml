@@ -1,7 +1,9 @@
 # The fits and figures of the pages of chapter 10 of the extremes series: `pixi run dvc repro reports/xev-drifting-heat/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than five minutes on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than five minutes on four cores,
+# apart from the tests of 10.4, which take about ten.
 # A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`, the law and
-# its priors those of chapter 4 (`../xev-three-tails`), and the curves to compare with those of chapter 8 (`../xev-moving-heat`).
+# its priors those of chapter 4 (`../xev-three-tails`), the curves to compare with those of chapter 8 (`../xev-moving-heat`),
+# and the stations of 10.4 those of 9.2 (`../xev-two-climates`).
 stages:
   fit_random_walk:
     cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_random_walk.py
@@ -201,3 +203,89 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-filtering
       - html/filtering
+  fit_region:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_region.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - ../xev-two-climates/data
+      - fit_region.py
+      - pyproject.toml
+      - region.py
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - fit_region
+          - region
+          - walk
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/region.json
+  fit_region_tests:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_region_tests.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - ../xev-two-climates/data
+      - fit_region_tests.py
+      - pyproject.toml
+      - region.py
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - fit_region_tests
+          - region
+          - walk
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/region_tests.json
+  draw_region:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_region.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-moving-heat/maps.py
+      - ../xev-moving-heat/moving.js
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.py
+      - draw_region.py
+      - fits/region.json
+      - fits/region_tests.json
+      - pyproject.toml
+      - region.js
+      - sheets.py
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - draw_region
+          - walk
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - maps
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/iberia-shared-climate
+      - html/region
