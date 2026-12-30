@@ -1,0 +1,116 @@
+# The settings of reports/new-methods-small-records, a section for each script
+# (geobench.tutorials.settings reads them). `verdicts` holds what was expected of each
+# comparison before the first score was seen: a method passes when its squared error is
+# lower than its rival's, by more than `margin_spreads` standard deviations of the gain
+# between the held-out parts.
+
+fetch_data:
+  # Bermuda Atlantic Time-series Study (BATS), as the Simons CMAP gives it out, CC BY 4.0
+  bottles: {url: "https://zenodo.org/api/records/10019903/files/BATS_Bottle.xlsx/content", sha256: 71ccfddda92bc113b8fc8135acbc9c084b7d185129109df996a303b609fb691c}
+  production: {url: "https://zenodo.org/api/records/10019979/files/BATS_Primary_Production.xlsx/content", sha256: 286a3525a7adee62744238b41dead13ef57f3d69edfc73283bab615fefca250d}
+  pigments: {url: "https://zenodo.org/api/records/10020053/files/BATS_Pigments.xlsx/content", sha256: 67be4ccebedb33753e904c521fbe969419032a5e1dfadcae9bf8e313c0940aea}
+  surface: 12.0  # m: a bottle above this is of the surface
+  # the pressure of carbon dioxide that instruments measured near the station, at NOAA's NCEI:
+  # a mooring, and the pump of the ship that takes the bottles (R/V Atlantic Explorer)
+  ocads: "https://www.ncei.noaa.gov/data/oceans/ncei/ocads/data/"
+  mooring:
+    0100065/BTM_64W_32N_Oct05_Jul06.csv: 43257664420321adb76fcbe79917ac084246f4ba2c2edf29fe5fbe33d538d552
+    0100065/BTM_64W_32N_Jul06_Mar07.csv: 18ce287f6415f65a515701a3a7c7797c180ed9e68f38ed92ed3be82413c60e48
+    0100065/BTM_64W_32N_Mar07_Oct07.csv: fdfa9378329f9ad519a20510becc3d00460dbe141f789d7f9112d8f79e922b35
+  ship:
+    0225195/33H420200121.csv: de30aa29386204cd08559b2f07061454f5782a435f4d34accae1c8ad7e680446
+    0225195/33H420200817.csv: cdec16765ce30fe0e158f418b6935e666b7d4a5e925984beb5f0abe81a74a167
+    0225195/33H420200916.csv: 9969a9f97a48c782541ff1f3416618c75c340a6b7b6202fbfc847308aebc677a
+    0225195/33H420200923.csv: a1ec16af820536c9652eba33328edbfbd1f0ada9686412e7a5804db960ea9695
+    0225195/33H420201114.csv: 49089d77af34c4c8913be32b49e9558d7d3b01b292d44fcb4c264b5f759cfd58
+    0225195/33H420201209.csv: 111e9aea85f928466bc34f5a7ccc7de84b864b0ffcf5108f8ef9098bda1a85a2
+    0245560/33H420210211.csv: 6baf3e6a9db8e492931a73e8e8339687f02e603ca25159f851c74c1c0d6aa054
+    0245560/33H420210314.csv: 1a6a2228d028902684bd908239628318da5fedba1a25da022aa57da80b7ee32b
+    0245560/33H420210428.csv: cf9f8d502194578c9ca2990f24e3025421e80d50231ce717a2b31dabe67f55b6
+    0245560/33H420210511.csv: 0086b5ec4926ef1d4ea34679df0cc4cdfe7db89a3282bd7909b5e40bd9e27eab
+    0245560/33H420210614.csv: db33ecec7265cc9787c16561357735e2d3924ae8581ae062a7e720806a1178fb
+    0245560/33H420210708.csv: 56c22e6ea865f6fb9d96953b7cd940452fc53d34bd6520a9598ed099334db64f
+    0245560/33H420210815.csv: 4ef2071e8ffb5c543a653a2338d20a25d90a1aeca83c145f62c2d0d2b14409e8
+    0245560/33H420210911.csv: a20a39623d3c1901bd144db91c5c8a1891cdad7c4e8631402579cd3c133055ee
+    0245560/33H420211208.csv: eafb92040cfe5100ad1bfcfdf78f1e0fba1f1edb31f36e5e955ae1a87620b35b
+    0276353/33H420220329.csv: 688f10d05223689f4d8645c7f44a8560c24287be6e7edf32441b7cff86db615a
+    0276353/33H420220406.csv: b77cc109fa523eb902bc5f26c5ec5cd2c8721f0406c10c1478e770541e319b8c
+    0276353/33H420220430.csv: 2cc3ca2e68a621ac8d75735048fc255d158110c4d27cf3b88ca153edc15ae6b7
+    0276353/33H420220713.csv: 83ce5abfe6be23dca771d6bfab11a7494a629593ed1731caeb51e873c897b890
+    0276353/33H420220812.csv: d9c2c5c3fc4d31abea5c4116569627aa297924348bc2351e72f284f30fb788ea
+    0276353/33H420220915.csv: a72256501ea393c1cb24fa51911cc86fd000183165ec15e73c7de58c46efd9d9
+    0276353/33H420221123.csv: 32883808f9cb38d1fee9fa5bf8b11f3d7ae2298ff6aa6b86b2ce8ee175b7c4ae
+    0276353/33H420221212.csv: 07f8f80199cb50c6114d195d76e489a8e4e0b56f1211a37d1304cb7e4a9c9578
+  station: [31.67, -64.17]  # degrees north and east
+  near: 30.0  # km from the station: readings of the ship farther away are left out
+  # the day's closing prices of four stock markets, 1991 to 1998 (EuStockMarkets of R)
+  markets: {url: "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/EuStockMarkets.csv", sha256: aa5513f3ca55daf51294accae9a3f946e957ba53f405dc4fafb4e125e5c03818}
+  # Indicators of Global Climate Change 2025, CC BY 4.0 (doi:10.5281/zenodo.21494229)
+  temperature: {url: "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765d/data/base/global_mean_temperatures/annual_averages.csv", sha256: 21e5f15fedd8c24e2fc39c9c486132b8246ef4666a62e7a1a41410273131d971}
+  forcing: {url: "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765d/data/base/effective_radiative_forcing/ERF_best_aggregates.csv", sha256: 68e66370d5dd13134a275e21998c4ec517ca96d37fd3ee2865dc1a307c2200d9}
+
+# Does the carbonate chemistry give the pressure of carbon dioxide that an instrument reads?
+carbon:
+  bench: bermuda-carbon-pressure
+  apart: 0.5  # days between the bottle and the instrument, at most
+  near: 30.0  # km between the bottle and the station, at most
+  # held out one after the other, first and last year; no reading was found in between
+  periods: [[2005, 2006], [2007, 2007], [2020, 2020], [2021, 2021], [2022, 2022]]
+  margin_spreads: 1.0
+  verdicts:
+    - {id: main, method: chemistry, rival: warmth, part: all, expect: pass}
+    # the entry says that the whole alkalinity cannot be read as the carbonate's
+    - {id: no_borate, method: no_borate, rival: warmth, part: all, expect: fail}
+
+# Does surface chlorophyll give the carbon that plankton fixes in the whole lit water?
+plankton:
+  bench: bermuda-plankton-growth
+  bottles_at_least: 7  # of the eight depths of a profile
+  deepest: 130.0  # m: the lowest bottle has to be below this
+  floor: 140.0  # m: the growth is added up down to here
+  apart: 2.0  # days between the profile and the chlorophyll or the temperature, at most
+  clear: 0.75  # of the sunlight above the air, what reaches the sea under a clear sky
+  visible: 2.06  # mol of light that plants can use in a MJ of sunlight: 0.45 of it, 4.57 mol/MJ
+  shift: 182  # days: the broken variant reads the chlorophyll of half a year later
+  periods: [[1989, 1993], [1994, 1998], [1999, 2003], [2004, 2008], [2009, 2013], [2014, 2018], [2019, 2022]]
+  margin_spreads: 1.0
+  verdicts:
+    - {id: main, method: model, rival: usual, part: all, expect: fail}
+    - {id: scaled, method: scaled, rival: usual, part: all, expect: fail}
+    # the entry says that growth is fastest near 20 degrees and slower above it
+    - {id: warm_side, method: scaled, rival: no_warmth, part: all, expect: fail}
+    - {id: wrong_season, method: wrong_season, rival: usual, part: all, expect: fail}
+
+# Does a rough day on the stock market make the next one rough (systemax's Roughness)?
+savings:
+  bench: markets-next-day
+  fit_days: 1000  # the first four years or so; the rest is held out
+  block: 107  # days, about five months: the held-out days in eight parts
+  recent: 21  # days, about a month
+  start: {usual: 0.01, reaction: 0.08, memory: 50.0}  # systemax's own example, where the fit begins
+  forgets_in: 1.0e6  # days: the broken variant believes every day whole and never calms down
+  margin_spreads: 1.0
+  verdicts:
+    - {id: main, method: roughness, rival: usual, part: all, expect: pass}
+    - {id: last_month, method: roughness, rival: month, part: all, expect: fail}
+    - {id: only_yesterday, method: only_yesterday, rival: usual, part: all, expect: fail}
+
+# Does one store of heat give the warming of the next ten years, when the forcing is known?
+warming:
+  bench: planet-ten-years-ahead
+  begins: 1850
+  last_seen: [1955, 1965, 1975, 1985, 1995, 2005, 2015]
+  ahead: 10  # years
+  line: 30  # years that the straight line is fitted to
+  noise: 0.1  # degC: how far a year is from the smooth path
+  # before the record is seen, as a mean and a factor for its spread
+  wide:
+    feedback: [1.16, 1.5]  # W m-2 degC-1 (IPCC AR6, chapter 7)
+    capacity: [10.0, 2.0]  # W yr m-2 degC-1, about 75 m of water
+  start: [0.0, 0.1]  # degC: the warming in 1850, mean and spread
+  margin_spreads: 1.0
+  # not a verdict, but expected too: the box understates the warming after 1995, as its entry says
+  verdicts:
+    - {id: main, method: box, rival: stays, part: all, expect: pass}
+    - {id: line, method: box, rival: line, part: all, expect: fail}
+    - {id: never_cools, method: never_cools, rival: line, part: all, expect: fail}
