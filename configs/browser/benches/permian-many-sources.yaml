@@ -1,0 +1,20 @@
+# A tutorial report on sources that are looked at now and then. Its page shows the report's figures.
+id: permian-many-sources
+problem: extreme-values
+dataset: permian-looks
+name: "Many methane sources at once"
+report: xev-permian-looks
+drawn_by: draw_panel_filter
+hidden: "Each of four parts of the basin, from the other three"
+seen: "3,048 looks at 497 sources"
+rival: one-switch
+verdict: >-
+  Two kinds win clearly over one: a minority of steady sources carries most of the methane, and the others flicker for hours. A whole grid of kinds wins once more. After five days all of them still expect too few sources to be seen again.
+# The report's figures, by the name of their file: its stage `draw_panel_filter` writes them for this page.
+figures:
+  table: "The table that the filter runs over"
+  kinds: "Which kind is each source?"
+  how_many: "How many kinds are there?"
+  gaps: "How often a source is seen again, with more kinds"
+next: >-
+  Why so many sources are seen again after more than five days.

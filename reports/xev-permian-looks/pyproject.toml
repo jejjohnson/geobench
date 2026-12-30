@@ -1,0 +1,17 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_pairs.py` in this folder.
+[project]
+name = "xev-permian-looks"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@be21f64e8a56c769988cf25e0bf4154a021e3b89#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,5 @@
+id: one-switch
+name: One switch for every source
+kind: Average
+gives: a chance
+what: "Says that every source goes on and off at the same two rates, whichever source it is."

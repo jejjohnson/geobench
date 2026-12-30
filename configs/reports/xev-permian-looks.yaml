@@ -1,0 +1,121 @@
+# The settings of reports/xev-permian-looks, a section for each script (geobench.tutorials.settings reads them).
+
+looks:
+  kept: [publish_ready, valid]  # the marks of the plumes that the authors of the table kept
+  grouped_within_m: 250  # how near one another the plumes of a source lie
+  reference_wind: 3.0  # m/s: every law of the wind is written for the wind over this one
+  minutes_apart: 36  # two looks at a source this close are a pair. The longest gap below an hour is 32 minutes
+  parts: 4  # of the basin, from west to east, each hidden once
+  range: [0.05, 0.5, 0.95]  # the quantiles of every range on the pages
+
+drawing_lots:
+  proposed: [4000, 4000, 4000, 8000]  # points in each round, of geobench.tutorials.weighted
+  draws: 2000  # drawn from the last round, by their weights
+  tails: 8.0  # degrees of freedom of the Student law that proposes them
+  widen: 1.1  # and how much wider it is than the draws before
+  least: 300.0  # effective draws: with fewer the stage fails
+  batch: 100
+  steps: 500  # of the search for the best fit
+  ftol: 1.0e-12
+  gtol: 1.0e-6
+
+fit_pairs:
+  priors:  # normal: a mean and a width
+    mu: [5.0, 1.5]  # the mean of the logarithm of the rate, in kg/h
+    spread: [0.0, 0.5]  # the logarithm of its spread
+    alike: [0.7, 0.7]  # the inverse tanh of the correlation of two looks
+    half: [4.0, 1.5]  # the logarithm of the rate that is seen half of the time at the reference wind, but for the ceiling
+    power: [1.0, 1.0]  # how this rate goes up with the wind
+    blur: [-0.7, 0.7]  # the logarithm of how soft the line is
+    ceiling: [2.0, 1.0]  # the logit of the chance to see the largest leaks
+  law: {mu: [5.0, 2.0], spread: [0.0, 1.0], shift: [0.0, 1.0]}  # of all leaks, seen or not: the same, and how the mean goes with the wind
+  nodes: 40  # of the integral over the size of a leak
+  newton: {steps: 25, ridge: 1.0e-6, halvings: 8}
+  batch: 200
+  grid: [-3.0, 14.0, 851]  # of the logarithm of the rate: first, last, points
+  winds: [2.0, 4.0, 8.0]  # m/s
+  rates: [30, 100, 300, 1000]  # kg/h
+  sizes: [150, 500]  # kg/h: small leaks are up to the first, large ones above the second
+  groups: [100, 200, 500]  # kg/h
+  wind_groups: [2.0, 3.0, 5.0]  # m/s
+  shown: 60  # lines in the figure
+  made: 100  # records from a line that is known
+  seed: 0
+
+chain:
+  kinds: 2  # of source, on the pages
+  levels: [50.0, 125.0, 300.0, 750.0, 2000.0]  # kg/h, the rates that a spell can hold
+  priors:  # normal: a mean and a width
+    pace: [0.0, 2.0]  # the logarithm of a + b, in 1/day: how fast a source forgets its state
+    duty: [0.0, 1.5]  # the logit of the share of the time on
+    levels: [0.0, 1.5]  # of each level, against the last one
+    kinds: [0.0, 1.5]  # of the share of each kind, against the last one
+    read: [-0.7, 0.5]  # the logarithm of the spread of a reading round the rate
+    half: [4.0, 1.5]  # these four as in 20.1
+    power: [1.0, 1.0]
+    blur: [-0.7, 0.7]
+    ceiling: [2.0, 1.0]
+  starts: {pace: [-2.0, 3.0], duty: [1.0, -1.0], jitter: 1.0}  # of the kinds, from the first to the last
+  grid:  # a chain for each pair of these, whose shares are fitted
+    duty: [0.03, 0.1, 0.3, 0.5, 0.7, 0.9, 0.98]  # the share of the time on
+    memory: [0.1, 1.0, 8.0, 48.0, 300.0]  # hours
+    turns: 2000
+    extra: 0.1  # sources added to every cell
+
+fit_on_off:
+  gaps: [1.0, 12.0, 36.0, 60.0, 120.0]  # hours between two looks: the edges of the groups
+  copies: 200  # made records, for the range of a share
+  shown: [0.9, 0.5, 0.1]  # sources whose looks saw about this share
+  looks_shown: 11
+  after: 3.0  # days after the last look
+  points: 8  # of the curve between two looks
+  seed: 0
+
+fit_on_off_study:
+  made: 40  # made records that are fitted again
+  seed: 1
+
+fit_kinds:
+  kinds: [1, 2, 3]  # how many are tried
+  starts: [1, 1, 5]  # of the search with so many kinds. Three have more than one place to end
+  copies: 200  # made records, for the range of a share
+  redrawn: 4000  # sets of sources drawn again, for the range of a gain
+  seed: 0
+
+fit_now:
+  weights: [0.5, 1.0, 2.0, 4.0, 8.0, 16.0]  # looks that the usual share counts for, chosen on the other parts
+  logistic: {steps: 50, ridge: 0.001}  # of the rival that knows the last look, its age and the share so far
+  bins: 8  # of the forecasts, with as many looks each
+  redrawn: 4000
+  last_day: "2024-05-17"  # the flight that is forecast from all before it
+  visits: [25, 50, 100]
+  empties: 8  # looks in a row that see nothing
+  hours_between: 1.0  # these looks
+  winds: [2.0, 8.0]  # m/s
+  looked_at: 0.9  # only sources with more looks than this share of all are shown
+  examples: [0.95, 0.67, 0.38, 0.1]  # sources shown: those whose looks saw about this share
+  after: 3.0  # days after the last look
+  points: 8  # of the curve between two looks
+  seed: 0
+
+fetch_overpasses:
+  catalogue: https://earth-search.aws.element84.com/v1/search
+  collections: {sentinel2: sentinel-2-l2a, landsat: landsat-c2-l2}
+  place: [-103.69, 32.1]  # degrees east and north, amid the sources
+  wide: 0.001  # degrees round it
+  between: ["2024-01-01", "2024-12-31"]
+  most: 500  # scenes in one answer
+
+fit_schedule:
+  since: "2024-01-01"
+  until: "2025-01-01"
+  clear: 0.3  # a sky with less cloud than this is mostly clear
+  lengths: [0.04, 60.0, 80]  # days an event lasts: first, last, points
+  quantiles: 60  # of the law of the lengths
+  satellite: [[244.0, 0.02], [1060.0, 0.9]]  # kg/h, and the chance that EMIT sees it in a wind of 3 m/s (Ayasse et al. 2024)
+  made: {years: 200, rate: 0.5, length: 1.0}  # events a day, and the days that each lasts
+  every: [0.0, 0.5, 4.0]  # days between two looks, at least
+  redrawn: 40  # sets of sources drawn again, for the ranges with fewer looks
+  guesses: [3.0, 24.0, 192.0]  # hours: other first guesses of how long a source remembers its state (24 is that of `chain`)
+  starts: 3  # of the search, for each of these guesses
+  seed: 0
