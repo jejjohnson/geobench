@@ -43,3 +43,56 @@ fit_neural_ode:
     log_curves: {both: 19, line: 17, still: 16}  # 2 to this, for each prior
     draws: 10000
   seed: 0
+
+fetch_forcing:
+  # Indicators of Global Climate Change 2025, CC BY 4.0 (doi:10.5281/zenodo.21494229)
+  url: https://raw.githubusercontent.com/ClimateIndicator/data/0f2765d/data/base/effective_radiative_forcing/ERF_best_aggregates.csv
+  sha256: 68e66370d5dd13134a275e21998c4ec517ca96d37fd3ee2865dc1a307c2200d9
+
+box:
+  delays: [1.0, 100.0, 81]  # years: from, to, how many, evenly in the logarithm; before the data each one is as likely as the others
+  recent: 10  # years: the forcing goes on as in these, and the sun and the volcanoes stay at their mean
+  futures: {rises: null, stays: 1.0, halves: 0.5}  # what the forcing by people does until 2075: null if it goes on as in the recent years, or the share of today that it ends at
+  memory: [0.0, 0.9, 19]  # of the globe's noise, from one year to the next
+  noise: [0.06, 0.2, 29]  # degC: the size of a year's push
+
+fit_energy_balance:
+  place: zaragoza
+  period: 100  # years
+  splits: [1980, 1990, 2000]  # the last year of a fit that is asked about the next ones
+  next: 25  # years
+  log_curves: 20  # 2 to this: curves from the prior
+  dial: [1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0, 30.0, 60.0, 100.0]  # years: one delay at a time
+  map: {log_curves: {box: 18, line: 17, still: 15}, draws: 3000}
+  made:  # records with a known delay
+    law: [38.0, 1.3, -0.25]  # degC, degC, none
+    rise: 3.75  # degC from 1950 to 2025, and the spread of its prior
+    delays: [2.0, 8.0, 30.0]  # years
+    lengths: [76, 176]  # years, all until 2025
+    records: 100
+    log_curves: 17
+    draws: 4000
+  seed: 0
+
+stations:
+  level: [37.5, 5.0]  # degC: of the stations
+  apart: 0.5  # the spread of the loadings round one
+  width: [0.4, 0.5]  # the logarithm of a scale in degC: middle of the stations, and how sure
+  wide: 0.3  # the spread of its logarithm between the stations
+  size: 2.0  # degC: of what a hot year does to all stations
+  close: 30  # km: of two stations closer than this, one is left out in a fit that asks if the close ones matter
+  networks: 20000  # of the prior, to find the few shapes that make up their curves
+  share: 0.999  # of their variance that those shapes hold
+  nuts: {warmup: 500, draws: 4000, chains: 3, accept: 0.9, depth: 8}
+
+fit_shared_ode:
+  split: 2000  # the last year of the fits that are asked about the next 25
+  reach: 5.0  # the push of a year goes over a grid, in units of its size
+  grid: 201
+  low: 100  # metres: stations below are the coast and the plains near it
+  bars: 20  # of the delay
+  some: 200  # draws behind the leftovers
+  log_curves: 19  # 2 to this, for the stations on their own
+  cores: 4
+  made: {records: 20, delay: 12.0, rise: 3.0, apart: 0.3, size: 1.0, nuts: {warmup: 300, draws: 400, chains: 1}}  # years, degC, none, degC
+  seed: 0

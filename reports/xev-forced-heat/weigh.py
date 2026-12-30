@@ -100,3 +100,13 @@ def foreseen(said, curves, y):
     """log p(yₜ | the years that were seen) of each year."""
     where = np.asarray(curves[said.curve][:, : len(y)], float)
     return np.asarray(_foreseen(jnp.asarray(y), where, said.scale, said.shape))
+
+
+def later(key, y, curves, years, splits, ahead):
+    """The log-score of the years that came next, for fits that end early, nats."""
+    out = {}
+    for split in splits:
+        said = posterior(key, y, curves, split >= years)
+        ask = (split < years) & (split + ahead >= years)
+        out[str(split)] = float(foreseen(said, curves, y)[ask].sum())
+    return out

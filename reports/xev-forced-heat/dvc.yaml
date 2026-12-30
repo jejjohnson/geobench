@@ -1,5 +1,5 @@
 # The fits and figures of the pages of chapter 11 of the extremes series: `pixi run dvc repro reports/xev-forced-heat/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`). `fit_neural_ode` takes about ten minutes on four cores, the others two or less.
+# Every stage runs in the environment of this folder (`uv.lock`). `fit_neural_ode` and `fit_shared_ode` take about ten minutes on four cores, the others two or less.
 # A page has two stages, `fit_<page>` and `draw_<page>`. The hottest days are those of tutorial 2.2 (`../xev-iberia-space-maxima`).
 stages:
   fit_neural_ode:
@@ -7,6 +7,7 @@ stages:
     deps:
       - ../xev-iberia-drivers/laws.py
       - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
       - ../xev-iberia-space-maxima/fits/maxima.npz
       - fit_neural_ode.py
       - node.py
@@ -66,3 +67,150 @@ stages:
     outs:
       - ../../docs/apps/browser/data/madrid-neural-ode
       - html/neural_ode
+  fit_energy_balance:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python fit_energy_balance.py
+    deps:
+      - ../xev-iberia-drivers/data/globe.csv
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - box.py
+      - data/forcing.csv
+      - fit_energy_balance.py
+      - node.py
+      - pyproject.toml
+      - rivals.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - box
+          - fit_energy_balance
+          - node
+          - rivals
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - fits/energy_balance.json
+      - fits/energy_balance.npz
+  draw_energy_balance:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_energy_balance.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-drivers/figures.py
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-two-climates/climates.js
+      - draw_energy_balance.py
+      - energy_balance.js
+      - fits/energy_balance.json
+      - fits/energy_balance.npz
+      - forced.js
+      - pyproject.toml
+      - sheets.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - fit_energy_balance
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/iberia-heat-box
+      - html/energy_balance
+  fit_shared_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python fit_shared_ode.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-iberia-drivers/data/globe.csv
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-two-climates/data/stations.csv
+      - ../xev-two-climates/data/tops.csv
+      - box.py
+      - data/forcing.csv
+      - fit_shared_ode.py
+      - node.py
+      - pyproject.toml
+      - rivals.py
+      - stations.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - box
+          - fit_shared_ode
+          - node
+          - rivals
+          - stations
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - fits/shared_ode.json
+  draw_shared_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python draw_shared_ode.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-drivers/data/globe.csv
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-drivers/figures.py
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-two-climates/climates.js
+      - ../xev-two-climates/data/stations.csv
+      - ../xev-two-climates/data/tops.csv
+      - box.py
+      - data/forcing.csv
+      - draw_shared_ode.py
+      - fits/shared_ode.json
+      - forced.js
+      - node.py
+      - pyproject.toml
+      - rivals.py
+      - shared_ode.js
+      - sheets.py
+      - stations.py
+      - uv.lock
+      - weigh.py
+    params:
+      - ../../configs/reports/xev-forced-heat.yaml:
+          - box
+          - node
+          - rivals
+          - stations
+          - weigh
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/aemet-shared-ode
+      - html/shared_ode

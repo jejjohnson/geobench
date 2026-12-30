@@ -12,7 +12,7 @@ from node import KINDS, SPAN, believed, curves, follow, network
 from pyrox_xtreme.primitives import gev_log_prob, gev_return_level
 from rivals import line, record, smooth, still
 from scipy.stats import genextreme
-from weigh import HERE, foreseen, posterior
+from weigh import HERE, foreseen, later, posterior
 
 from geobench.tutorials.settings import read_settings
 
@@ -47,16 +47,6 @@ def told(said, curves):
         faster=float((rise(*late) > rise(*early)).mean()),
         rise=three(rise(YEARS[0], YEARS[-1])),
     )
-
-
-def later(y, curves, key):
-    """Fits that end early, asked about the years that came next: log-score of those years, nats."""
-    out = {}
-    for split in CONFIG["splits"]:
-        said = posterior(key, y, curves, split >= YEARS)
-        next_ones = (split < YEARS) & (split + CONFIG["next"] >= YEARS)
-        out[str(split)] = float(foreseen(said, curves, y)[next_ones].sum())
-    return out
 
 
 def trained(y, seen, key):
@@ -165,7 +155,9 @@ if __name__ == "__main__":
         pool = curves(key, many, name) if name in KINDS else RIVALS[name](key, many)
         said = posterior(KEY, y, pool)
         out["fits"][name] = told(said, pool)
-        out["later"][name] = later(y, pool, KEY)
+        out["later"][name] = later(
+            KEY, y, pool, YEARS, CONFIG["splits"], CONFIG["next"]
+        )
         if name == "both":
             kept = said.curve[:: len(said.curve) // CONFIG["kept"]][: CONFIG["kept"]]
             nets = [network(key, many, n) for n in kept]
