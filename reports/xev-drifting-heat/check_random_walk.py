@@ -47,15 +47,14 @@ walk = RW1(
 
 def places():
     """The walk through its places, as pyrox-lgm samples it."""
-    middle = numpyro.sample("middle", dist.Normal(PRIOR["centre"], PRIOR["reach"]))
-    place = middle + walk.sample()
-    law(place)
+    first = numpyro.sample("first", dist.Normal(PRIOR["centre"], PRIOR["reach"]))
+    place = walk.sample()
+    law(first + place - place[0])
 
 
 begin = dict(first=y.mean(), step=jnp.array(0.1), z=jnp.zeros(ahead - 1), scale=y.std())
 begin.update(
     shape=jnp.array(0.01),
-    middle=y.mean(),
     walk=jnp.zeros(ahead),
     walk_tau=jnp.array(50.0),
 )
