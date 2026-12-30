@@ -35,7 +35,7 @@ After the first score, two samples taken shortly before hour 12 moved to the par
 |---|---|
 | `epidemic.py` | The stage `epidemic`: 64 waves (16 states, four winters), each stopped after 3 to 11 weeks |
 | `drug.py` | The stage `drug`: twelve people, each seen for the first two and a half hours |
-| `shared.py` | How a guess is scored, and which gain counts as a win |
+| `geobench.tutorials.benches` | How a guess is scored, and which gain counts as a win |
 | `../../results/metrics/browser/{flu-weeks-ahead,drug-hours-ahead}.json` | Every score |
 
 Both together take about a minute on one core and read less than 1 MB: `configs/records/german_influenza.yaml` (Robert Koch-Institut, CC BY 4.0) and `configs/records/theophylline.yaml` (MIT), which say where the files come from.

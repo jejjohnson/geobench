@@ -1,0 +1,5 @@
+id: carbonate-chemistry
+name: Carbonate chemistry
+kind: Balance
+gives: one number for each water sample
+what: "Finds the acidity at which the charges in sea water balance, and from it the pressure of carbon dioxide."

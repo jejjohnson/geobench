@@ -126,6 +126,7 @@ pixi run data-pull --recursive reports                 # every report
 | `xev-valencia-thresholds/` | Tutorial 3.1 of the extremes series: thresholds. 88 years of rain in València against one line for all days, a percentile, a line for each season, month or date, and a rolling line: what each keeps, what it leaves out, and what that does to the storm that comes once in 100 years |
 | `plot-standards/` | Not a report: the source of the two apps with the 103 standard plots, `docs/apps/plots/` and `docs/apps/plots-static/`, and how to add a plot |
 | `two-small-systems/` | An epidemic and a drug from the same code: a flu wave four weeks ahead and a drug in the blood over a day, each against a simple rival. Its plots are in the browser of the docs |
+| `new-methods-small-records/` | Four new methods of the knowledge base and of systemax on small public records, each against a simple rival: the carbon and the plankton off Bermuda, four stock markets and the planet's warming. Its plots are in the browser of the docs |
 
 ```python
 from geobench.tutorials.settings import read_settings

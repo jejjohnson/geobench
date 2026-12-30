@@ -1,0 +1,5 @@
+id: one-store-of-heat
+name: One store of heat
+kind: Balance
+gives: one curve
+what: "Treats the planet as one tank: the forcing heats it, and it loses more heat to space the warmer it is."
