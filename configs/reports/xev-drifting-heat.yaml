@@ -30,3 +30,25 @@ fit_random_walk:
   draws: 4000  # for each step size
   draws_many: 2000
   seed: 0
+
+months:
+  until: 2022  # the last year of the record, as on the other pages
+  season: [30.0, 10.0]  # degC: the mean of the locations over the year, and its standard deviation
+  waves: 10.0  # degC: standard deviation of each wave in the location
+  spread: [0.7, 1.0]  # the logarithm of a month's scale in degC: middle and standard deviation
+  spread_waves: 0.5  # of its waves
+  slow: [1.0, 25.0, 0.7]  # degC: half-normal size; years: the middle of the lengthscale, and its spread in the logarithm
+  fast: [1.0, 2.0, 1.0]  # the same for the weather, its memory in months
+  passes: 80  # of expectation propagation, at most
+
+fit_markov_gp:
+  begin: [1.0, 0.4, 25.0, 0.8, 2.0]  # log degC, degC, years, degC, months: where the search starts
+  draws: 300  # of the settings
+  proposed: [4000, 8000, 14000]  # settings that are tried, in rounds, whole thousands
+  chains: 2000  # made-up years of weather for the hottest day of a year
+  ahead: 2072
+  first_end: 1980  # the last year that the forecasters' settings see
+  last: 2026
+  july: [2022, 44.0]  # the year whose June we turn, and the degC that its July may pass
+  june: [33.0, 45.0, 0.5]  # degC: from, to, step
+  seed: 1

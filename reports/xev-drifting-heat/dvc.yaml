@@ -71,3 +71,66 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-random-walk
       - html/random_walk
+  fit_markov_gp:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_markov_gp.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_markov_gp.py
+      - months.py
+      - pyproject.toml
+      - uv.lock
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - fit_markov_gp
+          - months
+          - walk
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/markov_gp.json
+  draw_markov_gp:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_markov_gp.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-moving-heat/moving.py
+      - ../xev-moving-heat/trends.py
+      - ../xev-seville-fits/fits.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_markov_gp.py
+      - fits/markov_gp.json
+      - fits/random_walk.json
+      - markov_gp.js
+      - pyproject.toml
+      - sheets.py
+      - uv.lock
+      - walk.js
+      - walk.py
+    params:
+      - ../../configs/reports/xev-drifting-heat.yaml:
+          - walk
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-markov-gp
+      - html/markov_gp
