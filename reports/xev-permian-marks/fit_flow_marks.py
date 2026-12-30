@@ -10,7 +10,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from flows import average, flow_laws, simple_laws
-from plumes import HERE, flights_of, windy_flights
+from plumes import ENDS, HERE, flights_of, windy_flights
 from scipy import stats
 
 from geobench.tutorials.settings import read_settings
@@ -67,15 +67,13 @@ def hidden(y, flight, rng, runs, some=None):
         out[name] = dict(
             runs=gain.mean(1).tolist(),
             gain=float(gain.mean()),
-            range=np.quantile(
-                by[again].sum(1) / counts[again].sum(1), [0.05, 0.95]
-            ).tolist(),
+            range=np.quantile(by[again].sum(1) / counts[again].sum(1), ENDS).tolist(),
         )
         if some is not None:
             out[name]["some"] = float(gain[:, some].mean())
     by = np.bincount(flight, (logp["flow"].astype(float) - logp["mixture"]).mean(0))
     out["flow_over_mixture"] = np.quantile(
-        by[again].sum(1) / counts[again].sum(1), [0.05, 0.95]
+        by[again].sum(1) / counts[again].sum(1), ENDS
     ).tolist()
     print(out)
     return out
@@ -147,8 +145,10 @@ def main():
     whole = jax.vmap(flow2.bijection.inverse)(jnp.asarray(x, jnp.float32))
     if np.abs(np.asarray(whole) - path[-1]).max() > 1e-3:
         raise ValueError("the layers one by one aren't the flow")
-    G = CONFIG["grid"]
-    axes = [np.linspace(x[:, d].min() - 0.3, x[:, d].max() + 0.3, G) for d in (0, 1)]
+    G, margin = CONFIG["grid"], CONFIG["margin"]
+    axes = [
+        np.linspace(x[:, d].min() - margin, x[:, d].max() + margin, G) for d in (0, 1)
+    ]
     square = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 2)
     points = jnp.asarray(np.r_[x, square], jnp.float32)
     use = np.r_[np.ones(n), np.zeros(len(square))]

@@ -13,7 +13,7 @@ import numpyro.distributions as dist
 import pandas as pd
 from jax.scipy.special import log_ndtr, ndtr
 from numpyro.infer import MCMC, NUTS, init_to_median
-from plumes import CONFIG as PLUMES, HERE, RAW, windy_flights
+from plumes import CONFIG as PLUMES, ENDS, HERE, RANGE, RAW, windy_flights
 from scipy import stats
 
 from geobench.kb.backends.numpy.costs import ordinary_least_squares
@@ -22,7 +22,6 @@ from geobench.tutorials.settings import read_settings
 
 CONFIG = read_settings(__file__)
 KEPT = PLUMES["kept"]
-RANGE = [0.05, 0.5, 0.95]
 
 
 def moving(logs, columns, flight, hidden=None):
@@ -250,7 +249,7 @@ def main():
     def gain(name, over):
         by = np.bincount(flight, logp[name] - logp[over])
         drawn = by[again].sum(1) / counts[again].sum(1)
-        return [float(by.sum() / len(logs)), *np.quantile(drawn, [0.05, 0.95])]
+        return [float(by.sum() / len(logs)), *np.quantile(drawn, ENDS)]
 
     # how often plumes above a size come, against the wind
     X = np.c_[np.ones(F), of_flight]
@@ -275,7 +274,7 @@ def main():
         ]
         pace[least] = dict(
             slope=float(often(number, hours, X)),
-            range=np.quantile(drawn, [0.05, 0.95]).tolist(),
+            range=np.quantile(drawn, ENDS).tolist(),
             pace=(number / hours).tolist(),
         )
     small = np.bincount(flight, rate <= CONFIG["above"][0], minlength=F)
@@ -328,7 +327,7 @@ def main():
         pace=pace,
         small=(small / hours).tolist(),
         sums=sums.tolist(),
-        sum_slope=[float(line.slope), *np.quantile(drawn, [0.05, 0.95])],
+        sum_slope=[float(line.slope), *np.quantile(drawn, ENDS)],
         # the slope that errors of the wind make by themselves
         from_errors=float(off**2 / of_flight.var()),
     )

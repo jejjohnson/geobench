@@ -3,6 +3,7 @@
 plumes:
   longest: 30  # minutes: a longer time between two strips isn't one strip, and gets the usual length
   kept: [publish_ready, valid]  # the marks of the plumes that the authors of the 2024 table kept
+  range: [0.05, 0.5, 0.95]  # the quantiles of every range on the pages. A trend is found when its range leaves out zero
   seed: 0  # of the places of the plumes in their strips
 
 fit_marks:
@@ -70,6 +71,7 @@ fit_flow_marks:
   above: [3000, 5000, 10000, 30000]  # kg/h
   tail_grid: [0.0, 13.0, 1301]  # of the logarithm of the rate: first, last, points
   grid: 48  # points a side, for the maps of the density
+  margin: 0.3  # round the marks on these maps, in standard deviations
   redrawn: 4000  # sets of flights drawn again
   seed: 0
 

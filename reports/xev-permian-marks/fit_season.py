@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 from fit_marks import alike_levels
-from plumes import HERE, flights_of
+from plumes import ENDS, HERE, flights_of
 from scipy import optimize, stats
 
 from geobench.kb.backends.numpy.costs import ordinary_least_squares
@@ -15,6 +15,7 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
+WIDE = stats.norm.ppf(ENDS[1])  # standard errors to an end of a range
 
 
 def strips_of(logs, flight, strip):
@@ -89,9 +90,9 @@ def main():
         out[name] = dict(
             change=float(np.exp(beta[1]) - 1),
             plumes=(
-                np.exp(beta[1] + 1.645 * np.sqrt(cover[1, 1]) * np.array([-1, 1])) - 1
+                np.exp(beta[1] + WIDE * np.sqrt(cover[1, 1]) * np.array([-1, 1])) - 1
             ).tolist(),
-            flights=(np.exp(np.quantile(with_flights, [0.05, 0.95])) - 1).tolist(),
+            flights=(np.exp(np.quantile(with_flights, ENDS)) - 1).tolist(),
         )
     # campaigns without a trend: how often do plumes that count one by one find one?
     m = CONFIG["made"]
@@ -105,7 +106,7 @@ def main():
         beta = made @ X @ back
         miss = made - beta @ X.T
         error = np.sqrt(miss.var(1, ddof=2) * back[1, 1])
-        found[name] = float((np.abs(beta[:, 1]) > 1.645 * error).mean())
+        found[name] = float((np.abs(beta[:, 1]) > WIDE * error).mean())
     # and the next strip, from the strips before it. The settings come from one half of the
     # flights, and the score from the other half
     half = flight % 2
@@ -139,7 +140,7 @@ def main():
         drawn = by[again].sum(1) / n[again].sum(1)
         return dict(
             gain=float(gain[~first].mean()),
-            range=np.quantile(drawn, [0.05, 0.95]).tolist(),
+            range=np.quantile(drawn, ENDS).tolist(),
         )
 
     out |= dict(

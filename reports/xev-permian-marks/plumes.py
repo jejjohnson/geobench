@@ -17,6 +17,8 @@ from geobench.worlds.observers.looks import scene_time
 HERE = Path(__file__).resolve().parent
 CONFIG = read_settings(__file__)
 RAW = HERE.parents[1] / "data/raw"
+RANGE = CONFIG["range"]
+ENDS = [RANGE[0], RANGE[-1]]
 
 
 def clocked(plumes: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:

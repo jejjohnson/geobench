@@ -25,16 +25,16 @@ stages:
       size: 4111
     - path: fit_flow_marks.py
       hash: md5
-      md5: 28303bb75e9a08b98c315239ca28680e
-      size: 8122
+      md5: 3bff4dee07d260d7398ec8baf28e1589
+      size: 8128
     - path: flows.py
       hash: md5
       md5: a1fe58860c0cedcaed1719202d927051
       size: 5243
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -67,6 +67,7 @@ stages:
           - 13.0
           - 1301
           grid: 48
+          margin: 0.3
           redrawn: 4000
           seed: 0
         flows:
@@ -82,6 +83,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: fits/flow_marks.json
@@ -113,8 +118,8 @@ stages:
       size: 5243
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -155,6 +160,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: fits/flow_study.json
@@ -222,8 +231,8 @@ stages:
       size: 6748
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -256,6 +265,7 @@ stages:
           - 13.0
           - 1301
           grid: 48
+          margin: 0.3
           redrawn: 4000
           seed: 0
         fit_flow_study.sizes:
@@ -268,6 +278,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: ../../docs/apps/browser/data/permian-plume-shapes
@@ -301,12 +315,12 @@ stages:
       size: 4111
     - path: fit_moving_marks.py
       hash: md5
-      md5: 599d61ce095ce6371368431b34768cbc
-      size: 13175
+      md5: 535f37fd0d9cbdbae904a13ad73d1751
+      size: 13138
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -400,6 +414,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: fits/moving_marks.json
@@ -423,16 +441,16 @@ stages:
       size: 4111
     - path: fit_marks.py
       hash: md5
-      md5: 39317505778c3067e9b38eb4deefd8c0
-      size: 9910
+      md5: 09cc31fd01e36699a1e2faee8cd141a7
+      size: 9821
     - path: fit_season.py
       hash: md5
-      md5: bec6f0b6047c8346c0a02cb8908a73a7
-      size: 6109
+      md5: dedc230386f9a97ea63a5bc697ac0174
+      size: 6168
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -503,12 +521,16 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: fits/season.json
       hash: md5
-      md5: 2539973f749f94a394a2407ca62426e6
-      size: 2932
+      md5: 744e98cc48ed83da3b0af5ebe8369be8
+      size: 2934
   draw_moving_marks:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_moving_marks.py
     deps:
@@ -558,16 +580,16 @@ stages:
       size: 5158
     - path: fits/season.json
       hash: md5
-      md5: 2539973f749f94a394a2407ca62426e6
-      size: 2932
+      md5: 744e98cc48ed83da3b0af5ebe8369be8
+      size: 2934
     - path: moving_marks.js
       hash: md5
       md5: 12f185963ef69b00dcbd63bc26228699
       size: 7229
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -661,17 +683,21 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: ../../docs/apps/browser/data/permian-plumes-and-wind
       hash: md5
-      md5: 788df1d44ca7df23cbce3daeb2e35f72.dir
-      size: 171250
+      md5: 1f4f6e1d11008e68a59f9ca2972fa4ae.dir
+      size: 171260
       nfiles: 5
     - path: html/moving_marks
       hash: md5
-      md5: 788df1d44ca7df23cbce3daeb2e35f72.dir
-      size: 171250
+      md5: 1f4f6e1d11008e68a59f9ca2972fa4ae.dir
+      size: 171260
       nfiles: 5
   fit_marks:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_marks.py
@@ -686,12 +712,12 @@ stages:
       size: 4111
     - path: fit_marks.py
       hash: md5
-      md5: 39317505778c3067e9b38eb4deefd8c0
-      size: 9910
+      md5: 09cc31fd01e36699a1e2faee8cd141a7
+      size: 9821
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -751,6 +777,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: fits/marks.json
@@ -798,8 +828,8 @@ stages:
       size: 2799
     - path: fit_marks.py
       hash: md5
-      md5: 39317505778c3067e9b38eb4deefd8c0
-      size: 9910
+      md5: 09cc31fd01e36699a1e2faee8cd141a7
+      size: 9821
     - path: fits/marks.json
       hash: md5
       md5: 703b7ae2f8c3ac8b47000bcb1677c26b
@@ -810,8 +840,8 @@ stages:
       size: 7875
     - path: plumes.py
       hash: md5
-      md5: 5b8e23634645e9cece283e5014d25163
-      size: 3795
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
     - path: pyproject.toml
       hash: md5
       md5: 4e4f22fe3d18c78475e81490087171eb
@@ -871,6 +901,10 @@ stages:
           kept:
           - publish_ready
           - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
           seed: 0
     outs:
     - path: ../../docs/apps/browser/data/permian-plume-sizes

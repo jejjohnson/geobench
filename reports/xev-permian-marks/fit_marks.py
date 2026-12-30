@@ -11,7 +11,7 @@ import numpy as np
 import numpyro
 import numpyro.distributions as dist
 from numpyro.infer import MCMC, NUTS
-from plumes import HERE, flights_of
+from plumes import ENDS, HERE, RANGE, flights_of
 from pyrox_xtreme.point_processes import constant_mark_distribution
 from pyrox_xtreme.point_processes.operators import (
     HomogeneousPoissonProcess,
@@ -63,7 +63,7 @@ def sampled(pieces, data):
     )
     chain.run(jax.random.key(o["seed"]), *data)
     draws = chain.get_samples()
-    return {k: np.quantile(draws[k], [0.05, 0.5, 0.95]).tolist() for k in draws}
+    return {k: np.quantile(draws[k], RANGE).tolist() for k in draws}
 
 
 def alike_paces(counts, hours):
@@ -128,7 +128,7 @@ def flight_sums(plumes, counts, hours, rng):
             which = np.repeat(np.arange(B), many)
             sizes = np.exp(rng.normal(level[which], spread))
             sums = np.bincount(which, sizes, minlength=B) / hours[j]
-            out[name].append(np.quantile(sums, [0.05, 0.5, 0.95]).tolist())
+            out[name].append(np.quantile(sums, RANGE).tolist())
     return asked, out
 
 
@@ -170,9 +170,7 @@ def main():
             fit=[float(v) for v in fit],
             all=float(law.logpdf(rate, *fit).sum()),
             gain=float(gain.sum() / n),
-            range=np.quantile(
-                gain[again].sum(1) / counts[again].sum(1), [0.05, 0.95]
-            ).tolist(),
+            range=np.quantile(gain[again].sum(1) / counts[again].sum(1), ENDS).tolist(),
             above=[float(n * law.sf(v, *fit)) for v in CONFIG["above"]],
             mean=float(law.mean(*fit)),
         )
@@ -206,7 +204,7 @@ def main():
         drawn = rng.choice(rate, (CONFIG["samples"]["copies"], size))
         mean = drawn.mean(1)
         few[size] = dict(
-            range=np.quantile(mean, [0.05, 0.5, 0.95]).tolist(),
+            range=np.quantile(mean, RANGE).tolist(),
             low=float((mean < rate.mean()).mean()),
         )
     square = float((rate**2).mean())
@@ -231,14 +229,14 @@ def main():
         total=float(total),
         total_poisson=float(np.sqrt(n * square) / hours.sum()),
         total_flights=np.quantile(
-            sums[again].sum(1) / hours[again].sum(1), [0.05, 0.95]
+            sums[again].sum(1) / hours[again].sum(1), ENDS
         ).tolist(),
         from_sizes=1 - rate.mean() ** 2 / square,
         apart=float(spread_of(rate)),
-        chance=np.quantile(chance, [0.05, 0.5, 0.95]).tolist(),
+        chance=np.quantile(chance, RANGE).tolist(),
         beyond=float(np.mean(np.array(chance) >= spread_of(rate))),
         flight_mean=(sums / counts).tolist(),
-        flight_chance=np.quantile(means, [0.05, 0.95], axis=0).tolist(),
+        flight_chance=np.quantile(means, ENDS, axis=0).tolist(),
         neighbours=float(
             np.corrcoef(*[logs[1:][same := np.diff(flight) == 0], logs[:-1][same]])[
                 0, 1
