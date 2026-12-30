@@ -1,0 +1,26 @@
+# A tutorial report that ranks nothing on held-out data: it asks what a heavy tail does to records and
+# averages, and tests opinions about its shape on simulated records with a known truth. So it has no
+# parts and no results, and its page shows the report's figures.
+id: valencia-power-tail
+problem: extreme-values
+dataset: valencia-wettest-days
+name: Living with a heavy tail
+report: xev-three-tails
+drawn_by: draw_frechet
+hidden: Nothing of the record. Made-up records of rain with a known 100-year level say what an opinion about the shape is worth.
+seen: "the wettest day of each year from 1938 to 2025, and every wet day"
+rival: normal-maxima
+verdict: >-
+  When the record of València falls, the new one is as likely above 320 mm as below, and 39 % of an
+  average that goes with the cube of the rain comes from storms rarer than the record is long. On
+  made-up records a prior from 15,137 other stations gets closest to the 100-year level, and is a bit
+  too sure of itself.
+# The report's figures, by the name of their file: its stage `draw_frechet` writes them for this page.
+figures:
+  broken: "When a record falls, by how much?"
+  running: Averages of longer and longer records
+  share: "Which storms make the average damage?"
+  hill: The shape from the largest days
+  opinions: Three opinions about the shape
+next: >-
+  A prior for the shape from the stations around, instead of from the whole world.
