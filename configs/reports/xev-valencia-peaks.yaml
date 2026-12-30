@@ -58,3 +58,17 @@ fit_rules:
     never exact: {power: 0.62, scale: 9.9}  # a stretched exponential, 1 − exp(−(e/scale)^power)
   storms: 1216  # the number expected in a record
   seed: 4
+
+fit_rate:
+  prior: {spread: 50.0, shape: 0.2}  # mm, none: those of the other pages
+  grid: {scale: [6.0, 60.0, 109], shape: [-0.4, 0.9, 131]}  # mm, none: lowest, highest, how many
+  half: 1982  # the first year of the second half
+  periods: [0.4, 1000, 60]  # years: the shortest and the longest, and how many on a log scale
+  asked: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]  # years: the periods in the tables
+  above: [26.489, 50, 75, 100, 125, 150, 200]  # mm: how many storms the second half has above each
+  rare: 262.6  # mm: the storm of 17 November 1956
+  draws: 40000  # from the posterior
+  kept: 400  # draws for the figures
+  made: {records: 600, batch: 150, draws: 4000, rate: 3.07, scale: 19.2, shape: 0.27, periods: [1, 10, 100, 1000], grid: {scale: [8.0, 40.0, 45], shape: [-0.3, 0.9, 41]}}  # storms a year, mm, none, years, mm and none: made-up records of 88 years
+  cores: 4
+  seed: 5
