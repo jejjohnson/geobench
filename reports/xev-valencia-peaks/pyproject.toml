@@ -4,7 +4,7 @@ name = "xev-valencia-peaks"
 version = "0"
 requires-python = "==3.13.*"
 dependencies = [
-    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@f697b7b2f3b005ce5c5cee970123680c020d09fd#subdirectory=packages/pyrox-xtreme",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@d66d13da0f2f1c099ca4583214187866340a442e#subdirectory=packages/pyrox-xtreme",
     "jax==0.10.2",
     "numpy==2.4.6",
     "numpyro==0.21.0",

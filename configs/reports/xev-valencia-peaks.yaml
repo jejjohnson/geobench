@@ -72,3 +72,20 @@ fit_rate:
   made: {records: 600, batch: 150, draws: 4000, rate: 3.07, scale: 19.2, shape: 0.27, periods: [1, 10, 100, 1000], grid: {scale: [8.0, 40.0, 45], shape: [-0.3, 0.9, 41]}}  # storms a year, mm, none, years, mm and none: made-up records of 88 years
   cores: 4
   seed: 5
+
+fit_poisson_gev:
+  prior: {centre: 60.0, reach: 40.0, spread: 50.0, shape: 0.2}  # mm, mm, mm, none: those of xev-valencia-wettest-day
+  grid: {location: [30.0, 85.0, 56], scale: [12.0, 62.0, 61], shape: [-0.35, 0.75, 56]}  # mm, mm, none: lowest, highest, how many
+  day: 365.25  # days in a year
+  lines: [15, 20, 26.489, 30, 40, 50, 60]  # mm
+  season: {months: [9, 10, 11], high: 45, low: 20}  # mm: a line that moves with the season, to see if one law for the whole year can follow it
+  periods: [1.2, 1000, 50]  # years: the shortest and the longest, and how many on a log scale
+  half: 1982  # the first year of the second half
+  draws: 40000
+  kept: 300  # draws for the figures
+  blocks: [10, 30, 88, 270, 1000]  # in how many blocks the record is cut, for the correlation of location and scale
+  chains: {blocks: [88, 270], warmup: 1000, samples: 1000, chains: 4, accept: 0.9, start: {location: 60.0, scale: 30.0, shape: 0.1}}
+  made: {records: 240, batch: 20, from: 0.0, line: 26.489, shape: 0.2, location: 55.0, scale: 28.0, missing: 0.3}  # made-up years: storms above `from`, mm, and the share of the days that are missing in a year
+  made_grid: {location: [30.0, 85.0, 30], scale: [12.0, 62.0, 30], shape: [-0.35, 0.8, 28]}
+  cores: 4
+  seed: 6

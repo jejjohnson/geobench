@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 from choice import LINES, ask
-from peaks import CONFIG as SHARED, HERE, YEARS
+from peaks import CONFIG as SHARED, HERE, YEARS, held
 from pyrox_xtreme.primitives import gpd_icdf, gpd_survival
 
 from geobench.tutorials.runs import run_jobs
@@ -58,11 +58,7 @@ def score(climate, records):
     z, out = truth(climate), {}
     for rule in records[0]["told"]:
         t = np.array([r["told"][rule] for r in records])
-        out[rule] = dict(
-            holds=float(((t[:, 1] <= z) & (z <= t[:, 2])).mean()),
-            low=float((t[:, 2] < z).mean()),
-            high=float((t[:, 1] > z).mean()),
-            wide=float(np.median(t[:, 2] - t[:, 1])),
+        out[rule] = held(t, z) | dict(
             bias=float(np.median(t[:, 0]) - z),
             error=float(np.sqrt(np.mean((t[:, 0] - z) ** 2))),
             middles=np.sort(t[:, 0]).tolist(),
