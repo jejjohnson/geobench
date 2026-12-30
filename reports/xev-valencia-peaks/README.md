@@ -7,6 +7,7 @@ The fits and figures of chapter 5 of the extremes series in pyrox (`docs/xtreme/
 | 5.1 The GPD on peaks over a threshold (`xev_gpd.md`) | `fit_gpd.py`, `draw_gpd.py`, `gpd.js`, `check_gpd.py` | `valencia-excess` |
 | 5.2 Picking the threshold: mean residual life (`xev_picking_threshold.md`) | `choice.py`, `fit_choice.py`, `fit_rules.py`, `draw_picking.py`, `picking_threshold.js`, `check_choice.py` | `valencia-threshold` |
 | 5.3 Return levels from a rate and a tail (`xev_rate_and_tail.md`) | `fit_rate.py`, `draw_rate.py`, `rate_and_tail.js`, `check_rate.py` | `valencia-return-levels` |
+| 5.4 One model for both: the Poisson–GEV (`xev_poisson_gev.md`) | `fit_poisson_gev.py`, `draw_poisson_gev.py`, `poisson_gev.js`, `check_poisson_gev.py` | `valencia-poisson-gev` |
 
 The data is the rain of every day in València from 1938 to 2025, from `../xev-valencia-wettest-day` (NOAA, GHCN-Daily). The line, the 99th percentile of all days, and the rule for what's one storm are those of `../xev-valencia-storms`, and so are the priors. The first figure is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`).
 
@@ -31,6 +32,14 @@ What came out of 5.3:
 - **The storm of 1956 comes once in 70 years**, or in 31 to 212.
 - **Each half of the record predicts the other one**: all 14 counts are inside their 90 % range. Their storms of 100 years are still 52 mm apart.
 - **You may take the rate as known from ten years on.** On made-up records the range then holds the truth in 87 to 90 %, and at one year in 77 %.
+
+What came out of 5.4:
+
+- **It's the model of 5.3 in other numbers.** Its likelihood is that of a Poisson count and a GPD, up to a constant, and the storm of 100 years is 295 mm (221 to 435).
+- **Old yearly maxima go in without any weight.** The days since 1982 say 250 mm (185 to 394), and with the maxima of the 44 years before 274 mm (211 to 394).
+- **Gaps make yearly maxima too low.** With 30 % of the days missing, the middle falls from 254 to 228 mm. With a mask the storms fall from 254 to 250.
+- **As many blocks as storms makes NUTS twice as fast**: 67 independent draws from 1,000 gradients in place of 34, and a correlation of 0.13 in place of 0.79.
+- **A line that moves with the season needs a law that does too.** From September to November there were 60 storms above 45 mm, where one law for the whole year expects 29 (19 to 39).
 
 | File | What it is |
 |---|---|
