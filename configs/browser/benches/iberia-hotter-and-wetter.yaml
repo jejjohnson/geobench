@@ -1,0 +1,25 @@
+# A tutorial report that asks how much hotter, or wetter, the warming made a rare day, in maps and at weather stations, and
+# tests the change on the years that came after a fit. It ranks nothing on one hidden part, so it has no parts and no results.
+id: iberia-hotter-and-wetter
+problem: extreme-values
+dataset: iberia-station-maxima
+name: How much hotter and wetter the warming made a rare day
+report: xev-two-climates
+drawn_by: draw_intensity
+hidden: The years after 2000, from fits that end there. The fits say how much the mean of the yearly maxima changes.
+seen: "the hottest and the wettest day of each year from 1950 to 2025, in the 997 cells of the maps and at 41 stations, and the warming of the globe"
+rival: normal-maxima
+verdict: >-
+  The day that is just as rare as Madrid's 42.2 °C of 2021 has 38.3 °C without the warming, so the change is 4.0 °C (3.1 to
+  4.8), or 2.5 (0.6 to 3.9) if the scale moves too. For the wettest day the cells of the maps say +17 % for each degree of the globe (9 to
+  24) and the stations next to the same cells −4 % (−10 to 2), so the maps drift. Foreseen in 2000, the change of the heat was
+  better than "no change", and that of the rain worse.
+# The report's figures, by the name of their file: its stage `draw_intensity` writes them for this page.
+figures:
+  gap: One event, two gaps between the climates
+  rarity: How much hotter, for common and for rare days
+  ahead: The change foreseen in 2000, and the one that came
+  network: The same places, seen by stations and by the maps
+  map: How much hotter and wetter, in the maps and at the stations
+next: >-
+  One model in which the stations share what they know about the trend.
