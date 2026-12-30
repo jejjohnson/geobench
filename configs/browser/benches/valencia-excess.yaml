@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it fits a law to every storm and
+# asks what it is worth. So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-excess
+problem: extreme-values
+dataset: valencia-days
+name: "By how much a storm passes the line"
+report: xev-valencia-peaks
+drawn_by: draw_gpd
+hidden: "Eleven years at a time, for the comparison of five laws. The fits of the figures see every storm."
+seen: "270 storms above 26.5 mm, from 1938 to 2025"
+rival: exponential-excess
+verdict: >-
+  The excess of a storm follows a generalised Pareto law with shape 0.27 (0.16 to 0.41). On hidden years
+  it beats an exponential by 9.4 ± 4.2 nats, and a gamma and a Weibull law do as well as it does.
+  They differ on the storm of 1956: 1.7 like it in 88 years for the best generalised Pareto law, 0.2 for
+  the gamma and 0.03 for the exponential.
+# The figures of the page, by the name of their file: the stage `draw_gpd` writes them for this page.
+figures:
+  record: "By how much does each storm pass the line?"
+  hand: "Two numbers, by hand"
+  raise: "Raise the line, and the law moves with it"
+  parents: "Cut any law high enough"
+  straight: "Every storm where the law puts it"
+next: >-
+  How high the line has to be, and what a storm of 100 years is under this law.
