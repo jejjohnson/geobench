@@ -5,6 +5,7 @@ stages:
   fit:
     cmd: env PYTHONPATH=../../src uv run --locked python fit.py
     deps:
+      - ../../src/geobench/tutorials/years.py
       - ../../src/geobench/tutorials/grids.py
       - ../xev-valencia-wettest-day/data/noaa.csv
       - data/nights.csv
