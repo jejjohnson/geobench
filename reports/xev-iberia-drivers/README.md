@@ -5,6 +5,7 @@ The fits and figures of chapter 7 of the extremes series in pyrox (`docs/xtreme/
 | Page | Scripts | Bench in the browser |
 |---|---|---|
 | 7.1 Global warming as a covariate (`xev_warming.md`) | `fit_warming.py`, `draw_warming.py`, `warming.js`, `check_warming.py` | `iberia-warming-heat` |
+| 7.2 The NAO and winter rain (`xev_nao_rain.md`) | `fit_nao.py`, `draw_nao.py`, `nao.js`, `check_nao.py` | `iberia-nao-rain` |
 
 The heat is that of `../xev-iberia-space-maxima` (E-OBS 34.0e, 997 cells of 0.25°). The first figure of a page is drawn like GeoBench's standard plot of yearly maxima (`geobench.figures.standard.extremes.yearly_maxima`), and the maxima against their driver like its plot of maxima against the warming.
 
@@ -17,10 +18,19 @@ What came out of 7.1:
 - **On made-up records with Madrid's trend** the range of today's level holds the truth in 90 % if the law follows the globe, and in 72 % if it stands still, which is 1.2 °C too low on average.
 - **In 95 % of the cells the effect is clear**, 3.0 °C per degree in the middle one. The cells are worth about 20 independent places.
 
+What came out of 7.2:
+
+- **In the cell of Seville one unit of the NAO takes 22 mm (15 to 28) off the wettest five days of the winter**, a third of their mean. Hidden winters gain 11.5 nats. The effect is the same in both halves of the record.
+- **The globe matters only next to the NAO:** −9 mm per °C by itself (−27 to 9), +17 mm (1 to 32) with the NAO in the model. The two have a correlation of 0.46. The gain is 1.6 nats, so this is a hint.
+- **The 100-year level of any winter is 162 mm**, between those of a known index (194 at −2, 127 at +1) and near that of a law that stands still (174). The 13 winters with an index below −1 bring 55 % of the chance to pass it.
+- **A forecast with a correlation of 0.6 keeps a third of the gain**, one with 0.4 next to nothing.
+- **The longer the rain is added up, the more it follows the index:** −21 % for the wettest day, −32 % for five days, −47 % for the whole winter.
+
 | File | What it is |
 |---|---|
 | `fetch_data.py` | Gets the rain of E-OBS, the temperature of the globe and 21 monthly indices, by hand |
 | `maps.py` | The data: cells, years, warming |
+| `rain.py` | The rain of a season, and the indices over the same months |
 | `laws.py` | A GEV that follows covariates, and its posterior: Newton's method to the top, and importance sampling round it, for a thousand records at once |
 | `figures.py`, `drivers.js` | What the figures of all pages share |
 | `fits/<page>.json`, `fits/<page>.npz` | Every number of a page, and its maps |

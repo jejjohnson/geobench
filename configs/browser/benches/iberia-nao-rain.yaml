@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it puts the North Atlantic Oscillation
+# into a law for the wettest five days. So it has no parts and no results, and its page shows the figures of the page.
+id: iberia-nao-rain
+problem: extreme-values
+dataset: iberia-rain
+name: "Winter rain and the winds over the Atlantic"
+report: xev-iberia-drivers
+drawn_by: draw_nao
+hidden: "Every eighth winter in turn."
+seen: "the wettest five days of each winter from 1951 to 2026, in 997 cells, and the North Atlantic Oscillation"
+rival: normal-maxima
+verdict: >-
+  In the cell of Seville one unit more of the index takes 22 mm (15 to 28) off the wettest five days of the
+  winter, a third of their mean, and hidden winters like the index better by 11.5 nats. The 100-year level is
+  194 mm for an index of -2, 127 mm for +1, and 162 mm for a winter that nothing is known about.
+# The figures of the page, by the name of their file: the stage `draw_nao` writes them for this page.
+figures:
+  record: "76 winters, and the winds over the Atlantic"
+  against: "The wettest five days against the NAO"
+  columns: "The columns of the design matrix"
+  levels: "A winter you know something about, and any winter"
+  forecast: "What a forecast of the NAO is worth"
+  map: "What the NAO does in each cell"
+next: >-
+  Drivers that are further away, and a search over lags.

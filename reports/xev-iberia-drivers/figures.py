@@ -1,6 +1,5 @@
 """The figures of a page of chapter 7: one module for the page, and one HTML file a figure."""
 
-import numpy as np
 from laws import CONFIG, HERE
 from maps import CONFIG as DATA, cells
 
