@@ -1,0 +1,24 @@
+# A tutorial report that ranks nothing on held-out data: it estimates how much the extremes of a
+# record clump, and tests the estimates on simulated ones. So it has no parts and no results, and
+# its page shows the report's figures.
+id: valencia-clumps
+problem: extreme-values
+dataset: valencia-nights
+name: "How much extremes clump"
+report: xev-valencia-clumps
+hidden: Nothing of the records. The estimates are tested on 400 simulated records for each of three known values.
+seen: "every day of rain and every night from 1938 to 2025 that NOAA has"
+rival: normal-maxima
+verdict: >-
+  The extremal index of the hot nights is 0.07 from the gaps, and the same record without its
+  weather gives 0.07 too: it is all season and climate. With a line for each month of 11 years it is
+  0.70. On simulated records without clumps, a season alone brings the estimate from 0.98 to 0.68.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  chain: The same days, with more or less memory
+  year: "How often does a year stay below?"
+  layers: Weather, season and climate all make clumps
+  heights: The extremal index against the height of the line
+  known: "Can a known extremal index be found?"
+next: >-
+  A line that moves smoothly with the date and the climate, from a regression.

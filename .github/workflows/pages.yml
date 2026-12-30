@@ -41,13 +41,13 @@ jobs:
             docs/apps/browser/data
             docs/apps/plots/data
             docs/apps/plots-static/pictures
-          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock', 'reports/new-methods-small-records/dvc.lock', 'reports/two-small-systems/dvc.lock', 'reports/xev-atlantic-landfalls/dvc.lock', 'reports/xev-ebro-minima/dvc.lock', 'reports/xev-iberia-space-maxima/dvc.lock', 'reports/xev-seville-block-maxima/dvc.lock', 'reports/xev-seville-hottest-day/dvc.lock', 'reports/xev-valencia-rain-season/dvc.lock', 'reports/xev-valencia-storms/dvc.lock', 'reports/xev-valencia-thresholds/dvc.lock', 'reports/xev-valencia-wettest-day/dvc.lock') }}
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock', 'reports/new-methods-small-records/dvc.lock', 'reports/two-small-systems/dvc.lock', 'reports/xev-atlantic-landfalls/dvc.lock', 'reports/xev-ebro-minima/dvc.lock', 'reports/xev-iberia-space-maxima/dvc.lock', 'reports/xev-seville-block-maxima/dvc.lock', 'reports/xev-seville-hottest-day/dvc.lock', 'reports/xev-valencia-clumps/dvc.lock', 'reports/xev-valencia-rain-season/dvc.lock', 'reports/xev-valencia-storms/dvc.lock', 'reports/xev-valencia-thresholds/dvc.lock', 'reports/xev-valencia-wettest-day/dvc.lock') }}
       - name: Pull the apps' data from Azure
         id: pull
         if: steps.kept.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 5
-        run: pixi run data-pull docs/apps/plots/data.dvc docs/apps/plots-static/pictures.dvc browser_bench reports/new-methods-small-records/dvc.yaml:carbon reports/new-methods-small-records/dvc.yaml:plankton reports/new-methods-small-records/dvc.yaml:savings reports/new-methods-small-records/dvc.yaml:warming reports/two-small-systems/dvc.yaml:epidemic reports/two-small-systems/dvc.yaml:drug reports/xev-atlantic-landfalls/dvc.yaml:draw reports/xev-ebro-minima/dvc.yaml:draw reports/xev-iberia-space-maxima/dvc.yaml:draw reports/xev-seville-block-maxima/dvc.yaml:draw reports/xev-seville-hottest-day/dvc.yaml:draw reports/xev-valencia-rain-season/dvc.yaml:draw reports/xev-valencia-storms/dvc.yaml:draw reports/xev-valencia-thresholds/dvc.yaml:draw reports/xev-valencia-wettest-day/dvc.yaml:draw
+        run: pixi run data-pull docs/apps/plots/data.dvc docs/apps/plots-static/pictures.dvc browser_bench reports/new-methods-small-records/dvc.yaml:carbon reports/new-methods-small-records/dvc.yaml:plankton reports/new-methods-small-records/dvc.yaml:savings reports/new-methods-small-records/dvc.yaml:warming reports/two-small-systems/dvc.yaml:epidemic reports/two-small-systems/dvc.yaml:drug reports/xev-atlantic-landfalls/dvc.yaml:draw reports/xev-ebro-minima/dvc.yaml:draw reports/xev-iberia-space-maxima/dvc.yaml:draw reports/xev-seville-block-maxima/dvc.yaml:draw reports/xev-seville-hottest-day/dvc.yaml:draw reports/xev-valencia-clumps/dvc.yaml:draw reports/xev-valencia-rain-season/dvc.yaml:draw reports/xev-valencia-storms/dvc.yaml:draw reports/xev-valencia-thresholds/dvc.yaml:draw reports/xev-valencia-wettest-day/dvc.yaml:draw
         env:
           AZURE_STORAGE_ACCOUNT: ${{ secrets.AZURE_STORAGE_ACCOUNT }}
           AZURE_STORAGE_CONTAINER: ${{ secrets.AZURE_STORAGE_CONTAINER }}
@@ -61,7 +61,7 @@ jobs:
             docs/apps/browser/data
             docs/apps/plots/data
             docs/apps/plots-static/pictures
-          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock', 'reports/new-methods-small-records/dvc.lock', 'reports/two-small-systems/dvc.lock', 'reports/xev-atlantic-landfalls/dvc.lock', 'reports/xev-ebro-minima/dvc.lock', 'reports/xev-iberia-space-maxima/dvc.lock', 'reports/xev-seville-block-maxima/dvc.lock', 'reports/xev-seville-hottest-day/dvc.lock', 'reports/xev-valencia-rain-season/dvc.lock', 'reports/xev-valencia-storms/dvc.lock', 'reports/xev-valencia-thresholds/dvc.lock', 'reports/xev-valencia-wettest-day/dvc.lock') }}
+          key: apps-${{ hashFiles('docs/apps/**/*.dvc', 'dvc.lock', 'reports/new-methods-small-records/dvc.lock', 'reports/two-small-systems/dvc.lock', 'reports/xev-atlantic-landfalls/dvc.lock', 'reports/xev-ebro-minima/dvc.lock', 'reports/xev-iberia-space-maxima/dvc.lock', 'reports/xev-seville-block-maxima/dvc.lock', 'reports/xev-seville-hottest-day/dvc.lock', 'reports/xev-valencia-clumps/dvc.lock', 'reports/xev-valencia-rain-season/dvc.lock', 'reports/xev-valencia-storms/dvc.lock', 'reports/xev-valencia-thresholds/dvc.lock', 'reports/xev-valencia-wettest-day/dvc.lock') }}
       - name: Say that the data could not be pulled
         if: steps.pull.outcome == 'failure'
         run: echo "::warning title=The apps' data was not pulled::Set the four AZURE_STORAGE_* secrets, or replace AZURE_STORAGE_SAS_TOKEN if it has expired, then run this workflow again. The site is deployed with the last data in the cache, if there is any."

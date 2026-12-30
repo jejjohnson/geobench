@@ -13,6 +13,7 @@ from storms import CONFIG as SHARED
 from storms import HERE, level, line_of, posterior, read
 
 from geobench.tutorials.settings import read_settings
+from geobench.tutorials.years import by_date, shuffle_years
 
 
 CONFIG = read_settings(__file__)
@@ -33,12 +34,8 @@ def clusters(days, u, r):
 def chance_of_gaps(days, u, rng):
     """How many times two days above the line are 1, 2, … days apart, and how often chance alone would do it: the years near each other swap their 1st of January, then their 2nd, and so on, so that the season and the slow changes stay and the weather goes."""
     when = pd.DatetimeIndex(days.time.values)
-    year = when.year.to_numpy() - SHARED["years"][0]
-    # 366 places a year: 29 February has its own
-    date = (pd.to_datetime("2024-" + when.strftime("%m-%d")).dayofyear - 1).to_numpy()
-    table = np.zeros((YEARS, 366), bool)
-    table[year, date] = days.values > u
-    longest, group = CONFIG["longest_gap"], CONFIG["together"]
+    table = by_date(days.values > u, when, SHARED["years"][0], YEARS)
+    longest = CONFIG["longest_gap"]
 
     def count(t):
         apart = np.diff(np.flatnonzero(t.ravel()))
@@ -46,10 +43,7 @@ def chance_of_gaps(days, u, rng):
 
     many = []
     for _ in range(CONFIG["shuffles"]):
-        order = rng.random((YEARS, 366)).argsort(0, kind="stable")
-        for g in range(0, YEARS, group):
-            order[g : g + group] = g + rng.random((group, 366)).argsort(0)
-        many.append(count(np.take_along_axis(table, order, 0)))
+        many.append(count(shuffle_years(table, CONFIG["together"], rng)))
     return dict(
         seen=count(table).tolist(),
         chance=np.mean(many, 0).tolist(),

@@ -1,0 +1,236 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/years.py
+      hash: md5
+      md5: d7eb07debad0407f910831d9a23f3f2a
+      size: 2296
+    - path: ../xev-valencia-storms/data/nights.csv
+      hash: md5
+      md5: 33dbf2918ec8a021323f4bdb376caea2
+      size: 521017
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: clumps.py
+      hash: md5
+      md5: 114ffbced2ab1cedb93f06e4cdc8bb07
+      size: 2296
+    - path: fit.py
+      hash: md5
+      md5: 42c728d575dde039b529dcb9e2e89534
+      size: 3737
+    - path: pyproject.toml
+      hash: md5
+      md5: bcc97a6bf74094a99c42e26247cdc3d1
+      size: 533
+    - path: uv.lock
+      hash: md5
+      md5: f913cee52245653fba2d6393ed4b3a0a
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-clumps.yaml:
+        clumps:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet:
+          - 1
+          - 2
+          - 3
+          - 10
+          inside: 0.9
+        fit:
+          quiet:
+            rain: 2
+            nights: 1
+          shares:
+          - 0.95
+          - 0.96
+          - 0.97
+          - 0.98
+          - 0.985
+          - 0.99
+          - 0.9925
+          - 0.995
+          - 0.9965
+          - 0.998
+          grid:
+          - 0.97
+          - 200
+          together: 11
+          shuffles: 200
+          again: 1000
+          seed: 0
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: a959088eae3f7052e1ff58fe165f9683
+      size: 23440
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: clumps.py
+      hash: md5
+      md5: 114ffbced2ab1cedb93f06e4cdc8bb07
+      size: 2296
+    - path: judge.py
+      hash: md5
+      md5: cf82362e5278a1b32b14fdc40c74747d
+      size: 1321
+    - path: made.py
+      hash: md5
+      md5: fe75c8e52a248c1ba22a2aa96724bd7e
+      size: 1961
+    - path: pyproject.toml
+      hash: md5
+      md5: bcc97a6bf74094a99c42e26247cdc3d1
+      size: 533
+    - path: uv.lock
+      hash: md5
+      md5: f913cee52245653fba2d6393ed4b3a0a
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-clumps.yaml:
+        clumps:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet:
+          - 1
+          - 2
+          - 3
+          - 10
+          inside: 0.9
+        judge:
+          known:
+          - 1.0
+          - 0.6
+          - 0.3
+          records: 400
+          years: 88
+          date_steps: 365
+          season: 4.0
+          again: 200
+          jobs: 8
+          cores: 4
+          seed: 1
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 68d89293d39b2a1c48dbb546e79c6417
+      size: 8010
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-block-maxima/blocks.js
+      hash: md5
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: clumps.js
+      hash: md5
+      md5: 50989af44cd773dc2ce4006dafac0459
+      size: 9993
+    - path: draw.py
+      hash: md5
+      md5: e1d6334fb83ce9626df155354f8b7d1f
+      size: 3330
+    - path: fits/fit.json
+      hash: md5
+      md5: a959088eae3f7052e1ff58fe165f9683
+      size: 23440
+    - path: fits/judged.json
+      hash: md5
+      md5: 68d89293d39b2a1c48dbb546e79c6417
+      size: 8010
+    - path: uv.lock
+      hash: md5
+      md5: f913cee52245653fba2d6393ed4b3a0a
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-clumps.yaml:
+        clumps:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet:
+          - 1
+          - 2
+          - 3
+          - 10
+          inside: 0.9
+        draw:
+          chain:
+            days: 730
+            seed: 155
+            start: 0.3
+          start:
+            rain: 0.85
+            nights: 0.17
+        fit:
+          quiet:
+            rain: 2
+            nights: 1
+          shares:
+          - 0.95
+          - 0.96
+          - 0.97
+          - 0.98
+          - 0.985
+          - 0.99
+          - 0.9925
+          - 0.995
+          - 0.9965
+          - 0.998
+          grid:
+          - 0.97
+          - 200
+          together: 11
+          shuffles: 200
+          again: 1000
+          seed: 0
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-clumps
+      hash: md5
+      md5: 01d3ff111f432740c61c165217c3597c.dir
+      size: 186278
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: 01d3ff111f432740c61c165217c3597c.dir
+      size: 186278
+      nfiles: 6
