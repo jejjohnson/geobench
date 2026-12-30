@@ -131,3 +131,45 @@ stages:
     outs:
       - ../../docs/apps/browser/data/valencia-power-tail
       - html/frechet
+  fit_weibull:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_weibull.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_weibull.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_weibull
+          - laws
+    outs:
+      - fits/weibull.json
+  draw_weibull:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_weibull.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_weibull.py
+      - figures.py
+      - fits/weibull.json
+      - laws.js
+      - laws.py
+      - weibull.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_weibull
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-ceiling
+      - html/weibull
