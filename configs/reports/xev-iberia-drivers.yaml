@@ -46,3 +46,24 @@ fit_warming:
   least: 200  # independent draws that a cell must be worth
   made: {records: 400, draws: 1000, effects: [0.0, 1.0, 3.5]}  # degC per degC of warming
   seed: 0
+
+rain:
+  run: 5  # days in a row: the rain that fills a river
+
+fit_nao:
+  winter: [12, 1, 2]  # months
+  years: [1951, 2026]  # of the January of each winter
+  place: seville
+  others: [lisbon, madrid, granada, zaragoza, barcelona, valencia, bilbao]
+  prior: {centre: 1.0, reach: 1.0, effect: 0.5, stretch: 0.5, spread: 1.0, shape: 0.2}  # in units of the mean of the maxima of a cell; the effects for a step of 1 in the covariate
+  period: 100  # winters
+  periods: [2, 200, 40]  # the axis of the return levels: from, to, how many
+  folds: 8  # every eighth winter is hidden at the same time
+  known: [-2.0, -1.0, 0.0, 1.0]  # the index of a winter that is known
+  low: -1.0  # a winter with an index below this one is a wet one
+  halves: 1989  # the first winter of the second half
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  forecast: {skills: [0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], copies: 40, draws: 500}  # correlation with the index that comes
+  seed: 0
