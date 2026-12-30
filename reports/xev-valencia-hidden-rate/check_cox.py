@@ -18,9 +18,10 @@ beta = np.array(saved["waves"])
 
 # the sum over the grid: a finer grid, and ten days against a million made paths
 args = middle["level"], beta, middle["spread"], middle["memory"], waves, wet, there
-total = [float(day_by_day(*args, cells=c)[0].sum()) for c in (121, 241)]
-print("whole record", total)
-assert abs(total[0] - total[1]) < 0.01
+grids = CONFIG["fit_cells"], CONFIG["cells"], 3 * CONFIG["cells"]
+total = [float(day_by_day(*args, cells=c)[0].sum()) for c in grids]
+print("whole record", dict(zip(grids, total, strict=True)))
+assert max(abs(v - total[-1]) for v in total) < 0.01
 some = slice(25499, 25509)
 many, keep = 1_000_000, np.exp(-1 / middle["memory"])
 g, log_p = rng.normal(size=many), 0.0
