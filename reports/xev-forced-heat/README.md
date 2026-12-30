@@ -5,6 +5,7 @@ The fits and figures of chapter 11 of the extremes series in pyrox (`docs/xtreme
 | Page | Scripts | Bench in the browser |
 |---|---|---|
 | 11.1 A trend from a neural ODE (`xev_neural_ode.md`) | `fit_neural_ode.py`, `draw_neural_ode.py`, `neural_ode.js`, `check_neural_ode.py` | `madrid-neural-ode` |
+| 11.2 An energy-balance ODE drives the location (`xev_energy_balance.md`) | `fetch_forcing.py` (by hand), `fit_energy_balance.py`, `draw_energy_balance.py`, `energy_balance.js`, `check_energy_balance.py` | `iberia-heat-box` |
 
 ## What it says
 
@@ -16,13 +17,23 @@ The fits and figures of chapter 11 of the extremes series in pyrox (`docs/xtreme
 - **On the 25 years after 1980, 1990 and 2000 the line is ahead** by 0.3, 0.8 and 1.0 nats.
 - **On made-up records** the network loses little where nothing moves or a line does, wins where the warming begins half-way (0.6 °C against 1.6 for the level 25 years later), and fails where a swing of 50 years sits on the trend (1.6 °C, and its 90 % range holds the truth once in 100).
 
+**11.2 An energy-balance ODE drives the location**
+
+- **One box, heated by the measured forcing, explains Zaragoza's record a bit better than a line:** −152.3 nats with the delay that the globe suggests, and −153.4 for the line. Three numbers can be learned, the level, the size of the answer and its delay, and not the feedback or the heat capacity.
+- **The delay is hardly known.** Zaragoza says 4 years or more, the globe since 1850 5 to 82 years, and both 6 years or more, with one hump near 10 years and one at the end of the prior.
+- **The delay decides the future.** If the forcing stays where it is, the location still rises until 2075 by 0.2 °C with a delay of 3 years, 1.2 with 12, and 4.2 with 60.
+- **In all of Iberia the box is ahead of the line in 64 % of the cells**, by 0.8 nats in the middle one. On the years after 2000 it is ahead in 43 %.
+- **Made-up records of 76 years** give ranges like 2 to 75 years for a delay of 8. With 176 years it would be 3 to 20.
+
 | File | What it is |
 |---|---|
 | `weigh.py` | A posterior without a chain: a million curves from the prior, each weighed by a record |
 | `node.py` | The network, the ODE and its prior |
 | `rivals.py` | A law that stands still, a line, and a Gaussian process round a line |
+| `box.py` | The box, its forcing with three futures, and what the globe says about the delay |
+| `data/` | The radiative forcing of each year since 1750 (`data.dvc`) |
 | `sheets.py`, `forced.js` | What the figures of the pages share |
-| `fits/<page>.json` | Every number of a page |
+| `fits/<page>.json`, `fits/<page>.npz` | Every number of a page, and its maps |
 | `html/<page>/<page>.mjs` | Every figure of a page in one module: what the page loads. Beside it, one HTML file a figure |
 
 ```bash
@@ -31,4 +42,4 @@ pixi run dvc repro reports/xev-forced-heat/dvc.yaml
 cp reports/xev-forced-heat/html/*/*.mjs ../pyrox/docs/xtreme/figures/   # pyrox holds a copy of each module
 ```
 
-We acknowledge the E-OBS dataset and the data providers in the ECA&D project (https://www.ecad.eu). E-OBS is for research and education that isn't commercial.
+We acknowledge the E-OBS dataset and the data providers in the ECA&D project (https://www.ecad.eu). E-OBS is for research and education that isn't commercial. The forcing is from the Indicators of Global Climate Change 2025 (doi:10.5281/zenodo.21494229, CC BY 4.0), and the temperature of the globe is NOAAGlobalTemp 6.1 (Vose et al., 2021).
