@@ -95,7 +95,7 @@ def constant(count, part, late):
 
 
 def curves(draws, data):
-    """The fast and the slow curve of each month given all counts, and the whole rate, in ranges over the draws of the numbers."""
+    """The fast and the slow curve of each month given all counts, and the whole rate over the measured days, in ranges over the draws of the numbers."""
     rng, count = np.random.default_rng(CONFIG["seed"]), data[0]
     every = np.ones(len(count), bool)
 
@@ -115,8 +115,8 @@ def curves(draws, data):
         two = means + np.einsum("tij,tj->ti", roots, rng.normal(size=means.shape))
         fast.append(two[:, 0])
         slow.append(two[:, 1])
-        rate.append(np.exp(still + two.sum(1) - data[2]))
-        calm.append(np.exp(numbers_of("both", q)[0] + data[1] @ q[1:7]))
+        rate.append(np.exp(still + two.sum(1)))
+        calm.append(np.exp(numbers_of("both", q)[0] + data[1] @ q[1:7] + data[2]))
     out = {}
     for name, values in dict(fast=fast, slow=slow, rate=rate).items():
         out[name] = np.quantile(values, (0.5, 0.05, 0.95), axis=0).tolist()

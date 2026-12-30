@@ -548,8 +548,8 @@ stages:
       size: 483952
     - path: fit_kalman.py
       hash: md5
-      md5: 764753fc1b56a6834bd2d76b694c31b3
-      size: 11623
+      md5: b87905d80573a3a8de2ba6c682aa9aca
+      size: 11646
     - path: fits/cox.json
       hash: md5
       md5: 991c833ae6b7b74240d00ad59f845ed2
@@ -714,8 +714,8 @@ stages:
     outs:
     - path: fits/kalman.json
       hash: md5
-      md5: 5574962c395a96ce586a99c1509593b1
-      size: 202891
+      md5: 2452414cf3d75d4f486d4519e126ce10
+      size: 202735
   draw_kalman:
     cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
       python draw_kalman.py
@@ -778,8 +778,8 @@ stages:
       size: 1888
     - path: fits/kalman.json
       hash: md5
-      md5: 5574962c395a96ce586a99c1509593b1
-      size: 202891
+      md5: 2452414cf3d75d4f486d4519e126ce10
+      size: 202735
     - path: hidden.js
       hash: md5
       md5: 0b65fdf85a51c35946049711500006d1
@@ -890,11 +890,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/valencia-two-memories
       hash: md5
-      md5: 21433e148d70c7b68ca5f5f3ff2719ad.dir
-      size: 213875
+      md5: 4d075a8aee7cd3c6e08765618b015129.dir
+      size: 213855
       nfiles: 4
     - path: html/markov_intensity
       hash: md5
-      md5: 21433e148d70c7b68ca5f5f3ff2719ad.dir
-      size: 213875
+      md5: 4d075a8aee7cd3c6e08765618b015129.dir
+      size: 213855
       nfiles: 4
