@@ -1,0 +1,25 @@
+# A tutorial report on many stations, each fitted by itself. Its test is the two halves of each record, so it has no parts
+# and no results, and its page shows the report's figures.
+id: iberia-one-by-one
+problem: extreme-values
+dataset: iberia-wettest-days
+name: A law at every station, and how much of its map is luck
+report: xev-iberia-stations
+drawn_by: draw_one_by_one
+hidden: "One half of the years of each station, to see whether the other half gives the same map. Made-up networks, whose stations all have one shape, say what a map of pure luck looks like."
+seen: "the wettest day of each year from 1950 on at 110 stations, each one by itself"
+rival: normal-maxima
+verdict: >-
+  The map of the location comes back from the other half of the years with a correlation of 0.94, the map of the shape
+  with 0.13. The shapes scatter by 0.102, and by 0.091 (0.081 to 0.102) in made-up networks where all
+  stations have the same one. The
+  90 % range of a typical 100-year level has an upper end 1.75 times the lower one.
+# The report's figures, by the name of their file: its stage `draw_one_by_one` writes them for this page.
+figures:
+  record: 110 stations, and one record
+  maps: The map of each number
+  which: Which map is real?
+  halves: The same station, twice
+  pair: Two stations
+next: >-
+  Let the stations learn from each other, so that luck is averaged and the real differences stay.

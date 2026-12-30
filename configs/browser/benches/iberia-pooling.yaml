@@ -1,0 +1,22 @@
+# A tutorial report on many stations that learn from each other. Its tests are years hidden at every station and networks
+# that are made up, so it has no parts and no results, and its page shows the report's figures.
+id: iberia-pooling
+problem: extreme-values
+dataset: iberia-wettest-days
+name: Stations that learn from each other
+report: xev-iberia-stations
+drawn_by: draw_pooling
+hidden: "All but 10, 15, 20 or 30 years of every station, picked at random, three times. Made-up networks say how far off the 100-year levels are."
+seen: "the wettest day of each year from 1950 on at 110 stations, all of them together"
+rival: normal-maxima
+verdict: >-
+  @@VERDICT@@
+# The report's figures, by the name of their file: its stage `draw_pooling` writes them for this page.
+figures:
+  dial: How much to share
+  spike: The top is in the wrong place
+  moved: Alone, and in the group
+  hidden: Years that nobody saw
+  passed: One group is too few
+next: >-
+  A Gaussian process on the map in place of two groups, so that a neighbour counts more than a stranger.

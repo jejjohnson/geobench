@@ -1,0 +1,166 @@
+# The fits and figures of the pages of chapter 12 of the extremes series: `pixi run dvc repro reports/xev-iberia-stations/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than ten minutes on four cores.
+# The law and its priors are in `network.py`, the group in `group.py`. The map is that of chapter 8 (`../xev-moving-heat`).
+stages:
+  fit_one_by_one:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_one_by_one.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data
+      - fit_one_by_one.py
+      - group.py
+      - network.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - fit_one_by_one
+          - group
+          - network
+    outs:
+      - fits/one_by_one.json
+  draw_one_by_one:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_one_by_one.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-moving-heat/maps.py
+      - ../xev-moving-heat/moving.js
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - data
+      - draw_one_by_one.py
+      - fits/one_by_one.json
+      - network.js
+      - network.py
+      - one_by_one.js
+      - pyproject.toml
+      - sheets.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - draw_one_by_one
+          - network
+          - sheets
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - maps
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/iberia-one-by-one
+      - html/one_by_one
+  fit_pooling:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_pooling.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - data
+      - fit_pooling.py
+      - group.py
+      - laplace.py
+      - network.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - fit_pooling
+          - group
+          - laplace
+          - network
+    outs:
+      - fits/pooling.json
+  fit_pooling_tests:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_pooling_tests.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data
+      - fit_pooling_tests.py
+      - group.py
+      - network.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - fit_pooling_tests
+          - group
+          - network
+    outs:
+      - fits/pooling_tests.json
+  fit_made_up:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python fit_made_up.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - data
+      - fit_made_up.py
+      - fits/pooling.json
+      - group.py
+      - network.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - fit_made_up
+          - group
+          - network
+    outs:
+      - fits/made_up.json
+  draw_pooling:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run --locked python draw_pooling.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-moving-heat/maps.py
+      - ../xev-moving-heat/moving.js
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - data
+      - draw_pooling.py
+      - fits/pooling.json
+      - fits/pooling_tests.json
+      - network.js
+      - network.py
+      - pooling.js
+      - pyproject.toml
+      - sheets.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - draw_pooling
+          - network
+          - sheets
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - maps
+          - moving
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/iberia-pooling
+      - html/pooling
