@@ -45,3 +45,45 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-three-types
       - html/three_types
+  fit_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_gumbel.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_gumbel.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_gumbel
+          - laws
+    outs:
+      - fits/gumbel.json
+  draw_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_gumbel.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_gumbel.py
+      - figures.py
+      - fits/gumbel.json
+      - laws.js
+      - laws.py
+      - gumbel.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_gumbel
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-straight-line
+      - html/gumbel

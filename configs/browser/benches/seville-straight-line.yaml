@@ -1,0 +1,26 @@
+# A tutorial report that ranks nothing on held-out data: it fits a straight line and a curve to one
+# record, and tests both on simulated records with a known truth. So it has no parts and no results,
+# and its page shows the report's figures.
+id: seville-straight-line
+problem: extreme-values
+dataset: seville-hottest-days
+name: A straight line for the hottest day
+report: xev-three-tails
+drawn_by: draw_gumbel
+hidden: Nothing of the record. Made-up records from five laws, with a known 100-year level, say which law gets closer.
+seen: "the hottest day of each year, and of each calendar month, from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  In Seville a Gumbel is 2.5 °C too hot at a hundred years, and its range is narrower than that of
+  the right law. No month of the year has a straight line. On made-up records the line is the better
+  choice when the true shape is zero, or a little above it and the record is short.
+# The report's figures, by the name of their file: its stage `draw_gumbel` writes them for this page.
+figures:
+  steps: What ten times rarer costs
+  warmer: "One degree more, and how often each level is passed"
+  growing: The level after each year of the record
+  months: The shape of each month
+  normal: The largest of n normal values
+  trade: "Two numbers or three?"
+next: >-
+  The same question for other quantities, such as the lowest pressure of a year.
