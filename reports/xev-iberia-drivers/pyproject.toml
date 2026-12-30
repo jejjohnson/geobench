@@ -1,0 +1,22 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_<page>.py` in this folder.
+[project]
+name = "xev-iberia-drivers"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "arviz==1.4.0",
+    "h5netcdf==1.7.3",
+    "h5py==3.15.1",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@32f61392ca00f6529dfd28cfee8a02e0825b3e63#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyarrow==22.0.0",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false
