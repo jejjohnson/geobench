@@ -1,0 +1,24 @@
+# The settings of reports/xev-valencia-peaks, a section for each script (geobench.tutorials.settings reads them).
+
+peaks:
+  years: [1938, 2025]  # the first and the last full year
+  share: 0.99  # of the days that stay below the line, as in xev-valencia-storms
+  quiet: 2  # days below the line that end a storm, as in xev-valencia-storms
+  inside: 0.9  # the share of an interval
+  prior: {spread: 50.0, shape: 0.2}  # mm, none: those of xev-valencia-storms
+  grid: {scale: [5.0, 90.0, 171], shape: [-0.6, 0.9, 151]}  # mm, none: lowest, highest, how many
+  search: {maxiter: 2000, xatol: 1.0e-7, fatol: 1.0e-9}  # of the most likely law: steps, and the smallest change in a number and in the log-likelihood
+
+fit_gpd:
+  lines: [26.489, 30, 40, 50, 60, 70, 80, 100]  # mm: the first is the line of the page
+  high: [100, 150, 200, 262]  # mm: how many storms go beyond
+  parent_shares: [0.2, 0.1, 0.05, 0.01, 0.001, 0.0001]  # of a parent's values above the line
+  student: 4  # degrees of freedom
+  lognormal: 1.0  # the spread of the logarithm
+  quantiles: 20000  # of an excess, for the closest law
+  reach: 8  # mean excesses: the end of the axis for the parents
+  points: 81
+  together: 11  # years in a row that are hidden at the same time
+  records: 2000  # made-up records behind the range of the straight line
+  drawn: 400  # laws of the posterior that the figures use
+  seed: 0

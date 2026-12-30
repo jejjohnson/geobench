@@ -1,0 +1,5 @@
+id: exponential-excess
+name: Exponential excess
+kind: Average
+gives: a range for each time
+what: "Takes the mean of what passes a line, and says that a large event goes no further than a small one."
