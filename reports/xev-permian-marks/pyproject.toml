@@ -1,0 +1,18 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_marks.py` in this folder.
+[project]
+name = "xev-permian-marks"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-flows @ git+https://github.com/jejjohnson/pyrox@fd109ca47d35c68896924c98ab73adb75e4bd67f#subdirectory=packages/pyrox-flows",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@fd109ca47d35c68896924c98ab73adb75e4bd67f#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

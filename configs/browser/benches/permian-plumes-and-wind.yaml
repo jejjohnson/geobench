@@ -1,0 +1,20 @@
+# A tutorial report on the sizes of events. Its page shows the report's figures.
+id: permian-plumes-and-wind
+problem: extreme-values
+dataset: permian-looks
+name: "Methane plumes and the wind"
+report: xev-permian-marks
+drawn_by: draw_moving_marks
+hidden: "Each flight of spring 2024, forecast from the others"
+seen: "1,222 plumes in 13 flights"
+rival: one-law
+verdict: >-
+  With twice the wind the plumes are 1.6 times as large, partly because the small ones aren't seen. Hiding alone would make the sum fall in strong wind, and it doesn't. A line through the dates has no skill on a hidden flight, and the wind has.
+# The report's figures, by the name of their file: its stage `draw_moving_marks` writes them for this page.
+figures:
+  wind: "The median of each flight, by date or by wind"
+  paces: "How often plumes of a size come"
+  through: "One law of leaks, seen through the wind"
+  season: "A trend through 2019"
+next: >-
+  How many leaks were missed, from the looks that saw nothing.

@@ -1,0 +1,5 @@
+id: one-law
+name: One lognormal law
+kind: Average
+gives: a range for each time
+what: "Takes the mean and the spread of the logarithms of all sizes, and says that every event draws its size from this one law, whatever the time."
