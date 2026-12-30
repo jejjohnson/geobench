@@ -1,0 +1,84 @@
+# The fits and figures of the pages of chapter 17 of the extremes series on the wet days of València: `pixi run dvc repro reports/xev-valencia-hidden-rate/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than six minutes on four cores.
+# The wet days, the season, the lows and the Hawkes process are those of tutorial 16.4 (`../xev-valencia-rain-drivers`).
+stages:
+  fit_cox:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python fit_cox.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-valencia-rain-drivers/data/lows.csv
+      - ../xev-valencia-rain-drivers/fits/fit.json
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_cox.py
+      - hidden.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - fit_cox
+          - hidden
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - fit.near
+          - rain
+    outs:
+      - fits/cox.json
+  judge_cox:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python judge_cox.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fits/cox.json
+      - hidden.py
+      - judge_cox.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - hidden
+          - judge_cox
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - fits/cox_judged.json
+  draw_cox:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked python draw_cox.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-valencia-rain-drivers/drivers.js
+      - ../xev-valencia-rain-drivers/rain.py
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - cox.js
+      - draw_cox.py
+      - fits/cox.json
+      - hidden.js
+      - hidden.py
+      - pages.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-valencia-hidden-rate.yaml:
+          - draw_cox
+          - fit_cox
+          - hidden
+      - ../../configs/reports/xev-valencia-rain-drivers.yaml:
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/valencia-hidden-rate
+      - html/cox
