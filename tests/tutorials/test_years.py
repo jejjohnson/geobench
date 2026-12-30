@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from geobench.tutorials.years import by_date, day_after_day, shuffle_years
+from geobench.tutorials.years import by_date, day_after_day, shuffle_years, warming
 
 
 def test_a_date_is_in_the_same_column_in_every_year():
@@ -14,6 +14,18 @@ def test_a_date_is_in_the_same_column_in_every_year():
     assert table[:, 59].tolist() == [0, 229]
     rest = np.delete(table, 59, 1)
     np.testing.assert_array_equal(rest[0], rest[1])
+
+
+def test_warming_counts_from_the_early_years_and_smooths_over_the_last_ones():
+    # twelve months a year, 0.1 degC warmer each year, with a season that cancels out
+    year = np.repeat(np.arange(1850, 1951), 12)
+    season = np.tile(np.sin(2 * np.pi * np.arange(12) / 12), 101)
+    made = warming(
+        pd.Series(year), pd.Series(0.1 * (year - 1850) + season), (1850, 1900), 4
+    )
+    # the mean of 1850 to 1900 is that of 1875, and four years up to 1950 are 1948.5
+    np.testing.assert_allclose(made.loc[1950], 0.1 * (1948.5 - 1875))
+    assert made.loc[:1852].isna().all() and made.loc[1853:].notna().all()
 
 
 def test_shuffled_years_keep_the_season_and_the_blocks_but_not_the_weather():
