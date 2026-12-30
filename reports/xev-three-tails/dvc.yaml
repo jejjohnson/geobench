@@ -173,3 +173,46 @@ stages:
     outs:
       - ../../docs/apps/browser/data/seville-ceiling
       - html/weibull
+  fit_levels:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_levels.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_levels.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_levels
+          - fit_weibull
+          - laws
+    outs:
+      - fits/levels.json
+  draw_levels:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_levels.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_levels.py
+      - figures.py
+      - fits/levels.json
+      - laws.js
+      - laws.py
+      - levels.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_levels
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-error-bars
+      - html/levels
