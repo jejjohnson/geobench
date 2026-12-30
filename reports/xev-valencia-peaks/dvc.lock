@@ -25,15 +25,15 @@ stages:
       size: 7896
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: pyproject.toml
       hash: md5
-      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      md5: c9e4af682b885300dcda8640d0a88d58
       size: 532
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -170,11 +170,11 @@ stages:
       size: 1570
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -246,15 +246,15 @@ stages:
       size: 4849
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: pyproject.toml
       hash: md5
-      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      md5: c9e4af682b885300dcda8640d0a88d58
       size: 532
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -379,23 +379,23 @@ stages:
       size: 6993
     - path: fit_rules.py
       hash: md5
-      md5: 18526a97650dcfa0c2a3b180061a9640
-      size: 3745
+      md5: 4a0fb7fa1d28cb10fe41f3f869272337
+      size: 3552
     - path: fits/choice.json
       hash: md5
       md5: 826e28486ca741c2945384d57b122b0e
       size: 73330
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: pyproject.toml
       hash: md5
-      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      md5: c9e4af682b885300dcda8640d0a88d58
       size: 532
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -570,15 +570,15 @@ stages:
       size: 1570
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: picking_threshold.js
       hash: md5
       md5: b2ad39156dd2491bd169e3daf7281d72
       size: 10213
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -646,15 +646,15 @@ stages:
       size: 6459
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: pyproject.toml
       hash: md5
-      md5: 3d8e11efea2f332287f45c34f85a0d4e
+      md5: c9e4af682b885300dcda8640d0a88d58
       size: 532
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -819,15 +819,15 @@ stages:
       size: 1570
     - path: peaks.py
       hash: md5
-      md5: f1855bb087411344adadf26f4c346f14
-      size: 3460
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
     - path: rate_and_tail.js
       hash: md5
       md5: b5d8d744ed7e956f8edb0390e49fc059
       size: 8871
     - path: uv.lock
       hash: md5
-      md5: 0a89e63b783e8558ca7e0649782adf17
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
       size: 53135
     params:
       ../../configs/reports/xev-valencia-peaks.yaml:
@@ -866,3 +866,277 @@ stages:
       md5: 0792168c87d1e0270e79048d616284c4.dir
       size: 724319
       nfiles: 6
+  fit_poisson_gev:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_poisson_gev.py
+    deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit_poisson_gev.py
+      hash: md5
+      md5: 8e2f54efc100cd05918f004d66159c2c
+      size: 11645
+    - path: peaks.py
+      hash: md5
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
+    - path: pyproject.toml
+      hash: md5
+      md5: c9e4af682b885300dcda8640d0a88d58
+      size: 532
+    - path: uv.lock
+      hash: md5
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
+      size: 53135
+    params:
+      ../../configs/reports/xev-valencia-peaks.yaml:
+        fit_poisson_gev:
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          grid:
+            location:
+            - 30.0
+            - 85.0
+            - 56
+            scale:
+            - 12.0
+            - 62.0
+            - 61
+            shape:
+            - -0.35
+            - 0.75
+            - 56
+          day: 365.25
+          lines:
+          - 15
+          - 20
+          - 26.489
+          - 30
+          - 40
+          - 50
+          - 60
+          season:
+            months:
+            - 9
+            - 10
+            - 11
+            high: 45
+            low: 20
+          periods:
+          - 1.2
+          - 1000
+          - 50
+          half: 1982
+          draws: 40000
+          kept: 300
+          blocks:
+          - 10
+          - 30
+          - 88
+          - 270
+          - 1000
+          chains:
+            blocks:
+            - 88
+            - 270
+            warmup: 1000
+            samples: 1000
+            chains: 4
+            accept: 0.9
+            start:
+              location: 60.0
+              scale: 30.0
+              shape: 0.1
+          made:
+            records: 240
+            batch: 20
+            from: 0.0
+            line: 26.489
+            shape: 0.2
+            location: 55.0
+            scale: 28.0
+            missing: 0.3
+          made_grid:
+            location:
+            - 30.0
+            - 85.0
+            - 30
+            scale:
+            - 12.0
+            - 62.0
+            - 30
+            shape:
+            - -0.35
+            - 0.8
+            - 28
+          cores: 4
+          seed: 6
+        peaks:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet: 2
+          inside: 0.9
+          period: 100
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 171
+            shape:
+            - -0.6
+            - 0.9
+            - 151
+          search:
+            maxiter: 2000
+            xatol: 1e-07
+            fatol: 1e-09
+    outs:
+    - path: fits/poisson_gev.json
+      hash: md5
+      md5: 789339dea6efe2470e5e3be36e00459c
+      size: 48822
+  draw_poisson_gev:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_poisson_gev.py
+    deps:
+    - path: ../../src/geobench/tutorials/events.py
+      hash: md5
+      md5: 9310c3714e49e133e9f09c31b06eeadb
+      size: 1113
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/laws.js
+      hash: md5
+      md5: 07a49343107bdec33e0d4c9ea207d4e6
+      size: 1299
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw_poisson_gev.py
+      hash: md5
+      md5: 40e2e5c18207b5875085b14ba862771b
+      size: 1739
+    - path: figures.py
+      hash: md5
+      md5: 72186f76384fa69d164f82fe93dd47fe
+      size: 1758
+    - path: fits/poisson_gev.json
+      hash: md5
+      md5: 789339dea6efe2470e5e3be36e00459c
+      size: 48822
+    - path: peaks.js
+      hash: md5
+      md5: 4247caaf07b4565285ac834912f5cc8f
+      size: 1570
+    - path: peaks.py
+      hash: md5
+      md5: 290cd0bb506ef4728b5df3093149e09a
+      size: 3861
+    - path: poisson_gev.js
+      hash: md5
+      md5: c9e12b475d6b45a9023bf722f7badb59
+      size: 7991
+    - path: uv.lock
+      hash: md5
+      md5: 3b116f973423c8db8a1942b6eb9bed7c
+      size: 53135
+    params:
+      ../../configs/reports/xev-valencia-peaks.yaml:
+        peaks:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          quiet: 2
+          inside: 0.9
+          period: 100
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 171
+            shape:
+            - -0.6
+            - 0.9
+            - 151
+          search:
+            maxiter: 2000
+            xatol: 1e-07
+            fatol: 1e-09
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-poisson-gev
+      hash: md5
+      md5: 278ab55b4688541d76a773a14071b964.dir
+      size: 603153
+      nfiles: 5
+    - path: html/poisson_gev
+      hash: md5
+      md5: 278ab55b4688541d76a773a14071b964.dir
+      size: 603153
+      nfiles: 5

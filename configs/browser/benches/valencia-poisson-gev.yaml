@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it puts the storms and the yearly
+# maxima in one model. So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-poisson-gev
+problem: extreme-values
+dataset: valencia-days
+name: "Storms and yearly maxima in one model"
+report: xev-valencia-peaks
+drawn_by: draw_poisson_gev
+hidden: "The days before 1982, of which one fit only gets the maximum of each year"
+seen: "270 storms above 26.5 mm and 88 yearly maxima, from 1938 to 2025"
+rival: exponential-excess
+verdict: >-
+  All 270 storms give a storm of 100 years of 295 mm (221 to 435). The storms since 1982 alone give
+  250 mm (185 to 394), and with the maxima of the 44 years before 274 mm (211 to 394). On made-up
+  records with 30 % of the days missing, the yearly maxima put the level 39 mm too low, and the storms
+  with a mask 17 mm, 4 mm lower than on the whole records.
+# The figures of the page, by the name of their file: the stage `draw_poisson_gev` writes them for this page.
+figures:
+  plane: "Every storm is a point"
+  moves: "Which numbers move with the line?"
+  ways: "What each kind of record says"
+  blocks: "The same law, in blocks of another length"
+next: >-
+  A location that follows the season or a trend, in the same model.
