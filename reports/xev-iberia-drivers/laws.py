@@ -1,12 +1,17 @@
 """What the pages of chapter 7 share: a GEV whose numbers follow covariates, and its posterior by importance sampling round the top, for one record or for a thousand."""
 
-from functools import partial
+from functools import cache, partial
 from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 import numpy as np
-from pyrox_xtreme.primitives import gev_log_prob, gev_return_level, gev_survival
+from pyrox_xtreme.primitives import (
+    gev_cdf,
+    gev_log_prob,
+    gev_return_level,
+    gev_survival,
+)
 
 from geobench.tutorials.settings import read_settings
 
@@ -56,6 +61,19 @@ def each(v, y, x, law):
     return gev_log_prob(y, *law(v, x))
 
 
+@cache
+def at_least(low):
+    """`each` for maxima of which only those above `low` are known: a smaller one says just that it is smaller."""
+
+    def terms(v, y, x, law):
+        loc, scale, shape = law(v, x)
+        above = jnp.maximum(y, low)
+        below = jnp.log(gev_cdf(low, loc, scale, shape))
+        return jnp.where(y > low, gev_log_prob(above, loc, scale, shape), below)
+
+    return terms
+
+
 def start(y, w, x, law):
     """The Gumbel with the mean and the standard deviation of the record, and no effect: it allows every value."""
     mean = (w * y).sum() / w.sum()
@@ -70,7 +88,7 @@ def start(y, w, x, law):
     return jnp.concatenate([first[None], zero, *tail])
 
 
-def draw(key, y, x, w, prior, law, many):
+def draw(key, y, x, w, prior, law, many, terms=each):
     """Draws of θ, by importance sampling from a Student law round the top of the posterior.
 
     Args:
@@ -81,13 +99,14 @@ def draw(key, y, x, w, prior, law, many):
         prior: The settings of the priors.
         law: How the covariates move the GEV.
         many: How many draws.
+        terms: The log-likelihood of each value, `each` or `at_least(low)`.
 
     Returns:
         The draws (draw, unknown), and how many independent ones they are worth.
     """
 
     def loss(v):
-        fit = each(v, y, x, law)
+        fit = terms(v, y, x, law)
         return -(jnp.where(w > 0, w * fit, 0.0).sum() + log_prior(v, law, prior))
 
     def step(_, v):
@@ -127,15 +146,17 @@ def draw(key, y, x, w, prior, law, many):
     return v[jnp.minimum(place, many - 1)], 1 / (share**2).sum()
 
 
-@partial(jax.jit, static_argnames=("law", "many"))
-def posterior(key, y, x, w=None, *, prior, law=shift, many=CONFIG["draws"]):
-    return draw(key, y, x, jnp.ones_like(y) if w is None else w, prior, law, many)
+@partial(jax.jit, static_argnames=("law", "many", "terms"))
+def posterior(key, y, x, w=None, *, prior, law=shift, many=CONFIG["draws"], terms=each):
+    return draw(
+        key, y, x, jnp.ones_like(y) if w is None else w, prior, law, many, terms
+    )
 
 
-@partial(jax.jit, static_argnames=("law", "many"))
-def posteriors(keys, y, x, w, *, prior, law=shift, many=CONFIG["draws"]):
+@partial(jax.jit, static_argnames=("law", "many", "terms"))
+def posteriors(keys, y, x, w, *, prior, law=shift, many=CONFIG["draws"], terms=each):
     """`posterior` for many records at once; y, x and w have a first axis for the record."""
-    one = lambda a: draw(a[0], a[1], a[2], a[3], prior, law, many)
+    one = lambda a: draw(a[0], a[1], a[2], a[3], prior, law, many, terms)
     return jax.lax.map(one, (keys, y, x, w), batch_size=16)
 
 
@@ -164,12 +185,12 @@ def three(values, axis=0):
     return np.quantile(np.asarray(values), ENDS, axis=axis).T.tolist()
 
 
-@partial(jax.jit, static_argnames="law")
-def _foreseen(v, y, x, law):
-    fit = jax.vmap(lambda u: each(u, y, x, law))(v)
+@partial(jax.jit, static_argnames=("law", "terms"))
+def _foreseen(v, y, x, law, terms):
+    fit = jax.vmap(lambda u: terms(u, y, x, law))(v)
     return jax.nn.logsumexp(fit, axis=0) - jnp.log(len(v))
 
 
-def foreseen(v, y, x, law=shift):
+def foreseen(v, y, x, law=shift, terms=each):
     """log p(yₜ | the years that were seen) of each year, a mean over the draws."""
-    return np.asarray(_foreseen(v, y, x, law))
+    return np.asarray(_foreseen(v, y, x, law, terms))
