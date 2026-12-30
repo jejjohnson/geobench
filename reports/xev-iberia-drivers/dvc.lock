@@ -168,8 +168,8 @@ stages:
       size: 3277
     - path: figures.py
       hash: md5
-      md5: aff590a14e1fe72b261f7e2a5a91e069
-      size: 1826
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
     - path: fits/warming.json
       hash: md5
       md5: a8a08397125e330d93cf1930d7fa3631
@@ -291,4 +291,348 @@ stages:
       hash: md5
       md5: 9592b8d8f1fd44ae7db43a72bbac5eed.dir
       size: 1559628
+      nfiles: 7
+  fit_nao:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_nao.py
+    deps:
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: data/indices.csv
+      hash: md5
+      md5: 2db3cef50051f39a17e78e8ad9612830
+      size: 117964
+    - path: data/rain.npz
+      hash: md5
+      md5: 21a47308ece366c3d1baf0f9d9ef0f38
+      size: 13082323
+    - path: fit_nao.py
+      hash: md5
+      md5: c8b16425af2a14abbf4fc9056224138c
+      size: 9378
+    - path: laws.py
+      hash: md5
+      md5: a25bd42ad4a16e4135618c30dba20022
+      size: 6626
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: rain.py
+      hash: md5
+      md5: daf350b3f98d119d4f91cd6d6b2b6638
+      size: 1902
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_nao:
+          winter:
+          - 12
+          - 1
+          - 2
+          years:
+          - 1951
+          - 2026
+          place: seville
+          others:
+          - lisbon
+          - madrid
+          - granada
+          - zaragoza
+          - barcelona
+          - valencia
+          - bilbao
+          prior:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.5
+            stretch: 0.5
+            spread: 1.0
+            shape: 0.2
+          period: 100
+          periods:
+          - 2
+          - 200
+          - 40
+          folds: 8
+          known:
+          - -2.0
+          - -1.0
+          - 0.0
+          - 1.0
+          low: -1.0
+          halves: 1989
+          kept: 500
+          map_draws: 1000
+          least: 200
+          forecast:
+            skills:
+            - 0.0
+            - 0.2
+            - 0.4
+            - 0.5
+            - 0.6
+            - 0.7
+            - 0.8
+            - 0.9
+            - 1.0
+            copies: 40
+            draws: 500
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+        rain:
+          run: 5
+    outs:
+    - path: fits/nao.json
+      hash: md5
+      md5: 20c39fe48c9ecea5f489c3ddbaa41cfe
+      size: 513970
+    - path: fits/nao.npz
+      hash: md5
+      md5: 23f76e945bd494627f9c982430a04f94
+      size: 51240
+  draw_nao:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_nao.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/rain.npz
+      hash: md5
+      md5: 21a47308ece366c3d1baf0f9d9ef0f38
+      size: 13082323
+    - path: draw_nao.py
+      hash: md5
+      md5: fd6e894d135839b6d136dceb3fd350f3
+      size: 2799
+    - path: drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: fits/nao.json
+      hash: md5
+      md5: 20c39fe48c9ecea5f489c3ddbaa41cfe
+      size: 513970
+    - path: fits/nao.npz
+      hash: md5
+      md5: 23f76e945bd494627f9c982430a04f94
+      size: 51240
+    - path: laws.py
+      hash: md5
+      md5: a25bd42ad4a16e4135618c30dba20022
+      size: 6626
+    - path: maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: nao.js
+      hash: md5
+      md5: da05d8bfb44b62981c7e251b82c57bfa
+      size: 11130
+    - path: pyproject.toml
+      hash: md5
+      md5: 408a0bc7f2d7ec78080cfc0df4874705
+      size: 602
+    - path: rain.py
+      hash: md5
+      md5: daf350b3f98d119d4f91cd6d6b2b6638
+      size: 1902
+    - path: uv.lock
+      hash: md5
+      md5: a8b03149b48c1678cca965f512a9b228
+      size: 61985
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_nao:
+          winter:
+          - 12
+          - 1
+          - 2
+          years:
+          - 1951
+          - 2026
+          place: seville
+          others:
+          - lisbon
+          - madrid
+          - granada
+          - zaragoza
+          - barcelona
+          - valencia
+          - bilbao
+          prior:
+            centre: 1.0
+            reach: 1.0
+            effect: 0.5
+            stretch: 0.5
+            spread: 1.0
+            shape: 0.2
+          period: 100
+          periods:
+          - 2
+          - 200
+          - 40
+          folds: 8
+          known:
+          - -2.0
+          - -1.0
+          - 0.0
+          - 1.0
+          low: -1.0
+          halves: 1989
+          kept: 500
+          map_draws: 1000
+          least: 200
+          forecast:
+            skills:
+            - 0.0
+            - 0.2
+            - 0.4
+            - 0.5
+            - 0.6
+            - 0.7
+            - 0.8
+            - 0.9
+            - 1.0
+            copies: 40
+            draws: 500
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+        rain:
+          run: 5
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-nao-rain
+      hash: md5
+      md5: 20e0d0059434c105598d76b445d362e4.dir
+      size: 603810
+      nfiles: 7
+    - path: html/nao
+      hash: md5
+      md5: 20e0d0059434c105598d76b445d362e4.dir
+      size: 603810
       nfiles: 7
