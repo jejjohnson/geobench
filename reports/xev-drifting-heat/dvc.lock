@@ -1283,3 +1283,447 @@ stages:
       md5: a501da28b9d59c68887718d09ae090f1.dir
       size: 485384
       nfiles: 6
+  fit_region:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python fit_region.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: ../xev-two-climates/data
+      hash: md5
+      md5: 5d4752b5271458e8a13faac8d4466f66.dir
+      size: 122086
+      nfiles: 2
+    - path: fit_region.py
+      hash: md5
+      md5: a65550141c097b4dc9be067dfda471c6
+      size: 5356
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: region.py
+      hash: md5
+      md5: 03e1c636c81fba5cad807ffd8e82f015
+      size: 13962
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        fit_region:
+          since: 1975
+          hotter: 3.0
+          seed: 0
+        region:
+          apart: 30
+          scale:
+          - 0.4
+          - 0.5
+          differ: 0.5
+          summer: 1.0
+          nodes:
+          - 6.0
+          - 61
+          begin:
+          - 0.5
+          - -1.5
+          - -0.15
+          - -2.3
+          - 0.0
+          - -3.0
+          nothing: 0.0001
+          rounds: 14
+          curve:
+          - 0.05
+          - 0.2
+          draws: 200
+          copies: 5
+          axis:
+          - -5.0
+          - 25.0
+          - 0.02
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/region.json
+      hash: md5
+      md5: c416092b4ac23d0292cfa60b76eebe95
+      size: 872370
+  fit_region_tests:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python fit_region_tests.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: ../xev-two-climates/data
+      hash: md5
+      md5: 5d4752b5271458e8a13faac8d4466f66.dir
+      size: 122086
+      nfiles: 2
+    - path: fit_region_tests.py
+      hash: md5
+      md5: 583c52fc61a2807fb2985c4776c04ced
+      size: 5372
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: region.py
+      hash: md5
+      md5: 03e1c636c81fba5cad807ffd8e82f015
+      size: 13962
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        fit_region_tests:
+          folds: 3
+          hidden_from: 1996
+          copies: 8
+          judged:
+          - 1975
+          - 2000
+          - 2025
+          seed: 1
+        region:
+          apart: 30
+          scale:
+          - 0.4
+          - 0.5
+          differ: 0.5
+          summer: 1.0
+          nodes:
+          - 6.0
+          - 61
+          begin:
+          - 0.5
+          - -1.5
+          - -0.15
+          - -2.3
+          - 0.0
+          - -3.0
+          nothing: 0.0001
+          rounds: 14
+          curve:
+          - 0.05
+          - 0.2
+          draws: 200
+          copies: 5
+          axis:
+          - -5.0
+          - 25.0
+          - 0.02
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/region_tests.json
+      hash: md5
+      md5: dc97c4399bc95d6149d14ac1e987f979
+      size: 536537
+  draw_region:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails:../xev-moving-heat uv run 
+      --locked python draw_region.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: draw_region.py
+      hash: md5
+      md5: d40aad71234d2eee6ae0000202cdcde1
+      size: 2873
+    - path: fits/region.json
+      hash: md5
+      md5: c416092b4ac23d0292cfa60b76eebe95
+      size: 872370
+    - path: fits/region_tests.json
+      hash: md5
+      md5: dc97c4399bc95d6149d14ac1e987f979
+      size: 536537
+    - path: pyproject.toml
+      hash: md5
+      md5: 76341d9d462e2b6020efd01b8620f941
+      size: 2635
+    - path: region.js
+      hash: md5
+      md5: 9fddb0595e31ca4be5c8ebe13becf0b5
+      size: 10815
+    - path: sheets.py
+      hash: md5
+      md5: c22826ec0c4688e95ea538e2e0ccff29
+      size: 1208
+    - path: uv.lock
+      hash: md5
+      md5: 463fcff0fa70efd08333262908b5e410
+      size: 60273
+    - path: walk.py
+      hash: md5
+      md5: 6f478a8ae728101bc05485d89e97898c
+      size: 8919
+    params:
+      ../../configs/reports/xev-drifting-heat.yaml:
+        draw_region:
+          names:
+            DONOSTIA: San Sebastián
+            ALACANT: Alicante
+            ESTACIÓN: Tortosa
+            VALÈNCIA: Valencia
+            SEVILLA: Seville
+            PUERTO DE: Navacerrada
+            MADRID: Madrid
+        walk:
+          places:
+          - 33.0
+          - 53.0
+          - 0.08
+          scales:
+          - 1.0
+          - 2.8
+          - 14
+          shapes:
+          - -0.6
+          - 0.3
+          - 19
+          steps:
+          - 0.05
+          - 1.2
+          - 14
+          large:
+          - 0.5
+          - 0.01
+          levels: 25.0
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-shared-climate
+      hash: md5
+      md5: 269435f766fe2469f4ec1582f005b4a6.dir
+      size: 2154597
+      nfiles: 6
+    - path: html/region
+      hash: md5
+      md5: 269435f766fe2469f4ec1582f005b4a6.dir
+      size: 2154597
+      nfiles: 6
