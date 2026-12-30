@@ -10,14 +10,11 @@ from fit_marks import alike_levels
 from plumes import HERE, flights_of
 from scipy import optimize, stats
 
+from geobench.kb.backends.numpy.costs import ordinary_least_squares
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-
-
-def least_squares(columns, y):
-    return np.linalg.lstsq(columns, y, rcond=None)[0]
 
 
 def strips_of(logs, flight, strip):
@@ -79,7 +76,7 @@ def main():
         ("alone", np.c_[one, months]),
         ("aircraft", np.c_[one, months, gao]),
     ):
-        beta = least_squares(X, logs)
+        beta = ordinary_least_squares(X, logs)
         out["lines"][name] = beta.tolist()
         miss = logs - X @ beta
         cover = miss.var(ddof=X.shape[1]) * np.linalg.inv(X.T @ X)

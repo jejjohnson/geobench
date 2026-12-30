@@ -281,14 +281,18 @@ stages:
       hash: md5
       md5: 7a33699e3d1e738887c26adfc8751692
       size: 723167
+    - path: ../../src/geobench/kb/backends/numpy/costs.py
+      hash: md5
+      md5: 0cffb4d7509295a1cc65f634a0e80900
+      size: 43497
     - path: ../../src/geobench/worlds/observers/looks.py
       hash: md5
       md5: e59d3bce84d44138357007e64c98d2b1
       size: 4111
     - path: fit_moving_marks.py
       hash: md5
-      md5: b4e2606c72ba1d757da7a5ef0e73c522
-      size: 12996
+      md5: ddd73140ca6cd9d5f26054fb19a6a3cd
+      size: 12969
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -305,10 +309,18 @@ stages:
       ../../configs/reports/xev-permian-marks.yaml:
         fit_moving_marks:
           priors:
-            level: 5.0
-            log_spread: 1.0
-            slope: 1.0
-            log_between: 1.5
+            level:
+            - 5.0
+            - 2.0
+            log_spread:
+            - 0.0
+            - 1.0
+            slope:
+            - 0.0
+            - 1.0
+            log_between:
+            - -1.0
+            - 1.5
           seen:
             mu:
             - 5.0
@@ -373,6 +385,10 @@ stages:
       hash: md5
       md5: 1dd2cb0c643ed7b3a6183c3c1f900167
       size: 263741
+    - path: ../../src/geobench/kb/backends/numpy/costs.py
+      hash: md5
+      md5: 0cffb4d7509295a1cc65f634a0e80900
+      size: 43497
     - path: ../../src/geobench/worlds/observers/looks.py
       hash: md5
       md5: e59d3bce84d44138357007e64c98d2b1
@@ -383,8 +399,8 @@ stages:
       size: 9858
     - path: fit_season.py
       hash: md5
-      md5: 046409e20454a3aca0f56b26a6d4e5b8
-      size: 6128
+      md5: 73f2935d81c8eb34380e5749f464f015
+      size: 6118
     - path: plumes.py
       hash: md5
       md5: 5b8e23634645e9cece283e5014d25163
@@ -523,10 +539,18 @@ stages:
       ../../configs/reports/xev-permian-marks.yaml:
         fit_moving_marks:
           priors:
-            level: 5.0
-            log_spread: 1.0
-            slope: 1.0
-            log_between: 1.5
+            level:
+            - 5.0
+            - 2.0
+            log_spread:
+            - 0.0
+            - 1.0
+            slope:
+            - 0.0
+            - 1.0
+            log_between:
+            - -1.0
+            - 1.5
           seen:
             mu:
             - 5.0

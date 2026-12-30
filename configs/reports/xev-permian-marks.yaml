@@ -19,7 +19,7 @@ fit_marks:
   seed: 0
 
 fit_moving_marks:
-  priors: {level: 5.0, log_spread: 1.0, slope: 1.0, log_between: 1.5}  # widths of normal priors round 0, the level's round 5
+  priors: {level: [5.0, 2.0], log_spread: [0.0, 1.0], slope: [0.0, 1.0], log_between: [-1.0, 1.5]}  # normal priors: a mean and a width
   seen:  # normal priors of the law of all leaks, seen or not: a mean and a width
     mu: [5.0, 1.5]  # the mean of the logarithm of the rate
     log_sd: [0.0, 0.5]

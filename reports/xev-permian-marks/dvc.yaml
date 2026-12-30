@@ -46,6 +46,7 @@ stages:
     deps:
       - ../../data/raw/permian_looks/plume_download_1.csv
       - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/kb/backends/numpy/costs.py
       - ../../src/geobench/worlds/observers/looks.py
       - fit_moving_marks.py
       - plumes.py
@@ -61,6 +62,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_season.py
     deps:
       - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../src/geobench/kb/backends/numpy/costs.py
       - ../../src/geobench/worlds/observers/looks.py
       - fit_marks.py
       - fit_season.py

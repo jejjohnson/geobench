@@ -16,6 +16,7 @@ from numpyro.infer import MCMC, NUTS, init_to_median
 from plumes import CONFIG as PLUMES, HERE, RAW, windy_flights
 from scipy import stats
 
+from geobench.kb.backends.numpy.costs import ordinary_least_squares
 from geobench.tutorials.settings import read_settings
 
 
@@ -30,11 +31,11 @@ def moving(logs, columns, flight, hidden=None):
     `hidden` marks plumes that aren't fitted. The flights' own levels are integrated out.
     """
     p = CONFIG["priors"]
-    level = numpyro.sample("level", dist.Normal(p["level"], 2.0))
+    level = numpyro.sample("level", dist.Normal(*p["level"]))
     with numpyro.plate("columns", columns.shape[1]):
-        slope = numpyro.sample("slope", dist.Normal(0.0, p["slope"]))
-    sd = jnp.exp(numpyro.sample("log_spread", dist.Normal(0.0, p["log_spread"])))
-    tau = jnp.exp(numpyro.sample("log_between", dist.Normal(-1.0, p["log_between"])))
+        slope = numpyro.sample("slope", dist.Normal(*p["slope"]))
+    sd = jnp.exp(numpyro.sample("log_spread", dist.Normal(*p["log_spread"])))
+    tau = jnp.exp(numpyro.sample("log_between", dist.Normal(*p["log_between"])))
     use = jnp.ones(len(logs)) if hidden is None else 1.0 - hidden
     miss = logs - level - columns @ slope
     F = int(flight.max()) + 1
@@ -136,17 +137,13 @@ def ends(values):
     return np.quantile(values, RANGE, axis=0).round(5).T.tolist()
 
 
-def least_squares(columns, y):
-    return np.linalg.lstsq(columns, y, rcond=None)[0]
-
-
 def hidden_flights(logs, flight, designs):
     """The log-density of every plume, from a line fitted to the other flights."""
     out = {name: np.zeros(len(logs)) for name in designs}
     for j in np.unique(flight):
         b = flight == j
         for name, X in designs.items():
-            beta = least_squares(X[~b], logs[~b])
+            beta = ordinary_least_squares(X[~b], logs[~b])
             spread = (logs[~b] - X[~b] @ beta).std()
             out[name][b] = stats.norm.logpdf(logs[b], X[b] @ beta, spread)
     return out
