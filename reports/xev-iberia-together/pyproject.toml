@@ -1,0 +1,23 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_<page>.py` in this folder.
+[project]
+name = "xev-iberia-together"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-flows @ git+https://github.com/jejjohnson/pyrox@fd9a2dbd1c559f3e43c4938d6f5b5aa04e7dcb0a#subdirectory=packages/pyrox-flows",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@fd9a2dbd1c559f3e43c4938d6f5b5aa04e7dcb0a#subdirectory=packages/pyrox-xtreme",
+    "equinox==0.13.8",
+    "flowjax==19.2.1",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optax==0.2.9",
+    "pandas==2.3.3",
+    "paramax==0.0.5",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false
