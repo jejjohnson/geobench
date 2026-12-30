@@ -1,0 +1,324 @@
+schema: '2.0'
+stages:
+  fit_history:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_history.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/posterior.py
+      hash: md5
+      md5: d203e09f830ee63fa53499aff234be60
+      size: 7370
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: fit_history.py
+      hash: md5
+      md5: 0256d211b26f7478bf201990bc3dbe47
+      size: 7245
+    - path: pyproject.toml
+      hash: md5
+      md5: b1e47442dd9ac0907bf507e193c4df49
+      size: 563
+    - path: readers.py
+      hash: md5
+      md5: 54ab747844253efd9a2cb032e693cc45
+      size: 7949
+    - path: uv.lock
+      hash: md5
+      md5: f38dfc90c82f41fb33fb3f7ccecf6d62
+      size: 49810
+    params:
+      ../../configs/reports/xev-central-italy-history.yaml:
+        fit_history:
+          updates: 800
+          seeds: 5
+          stop: 50.0
+          made_days:
+          - 80
+          - 400
+          - 2000
+          - 8000
+          test_days: 800
+          share: 0.8
+          made_seeds: 3
+          more:
+            updates: 200
+            rate: 0.001
+          fine_nodes: 128
+          quiet: 3
+          since:
+          - -4.5
+          - 1.5
+          - 61
+          magnitudes:
+          - 3
+          - 4
+          - 5
+          - 6
+          days:
+          - 70
+          - 82
+          - 0.02
+          cores: 4
+          seed: 0
+        readers:
+          short: 0.0001
+          scale: 7.0
+          decay: 0.01
+          power:
+            middle:
+            - -1.0
+            - -0.2
+            - -4.6
+            - -1.6
+            - 0.5
+            width:
+            - 1.5
+            - 1.0
+            - 1.5
+            - 1.0
+            - 1.0
+          net:
+            state: 16
+            width: 16
+            spread: 1.0
+          nodes: 16
+          adam:
+            rate: 0.01
+            clip: 100.0
+          made:
+            base: 0.5
+            n: 0.45
+            c: 0.005
+            theta: 0.3
+            slope: 1.0
+            size: 0.434
+      ../../configs/reports/xev-central-italy.yaml:
+        posterior:
+          background:
+          - 0.5
+          - 1.5
+          exponential:
+          - - 0.1
+            - 1.5
+          power:
+          - - 0.01
+            - 1.5
+          - - 0.2
+            - 1.0
+          children:
+            flat:
+              beta:
+              - 1
+              - 1
+            few:
+              beta:
+              - 2
+              - 6
+            open:
+              half_normal: 1.0
+          start: 0.5
+          places: 1040
+          tails: 5
+          widen: 1.1
+          rounds: 3
+          proposals: 4000
+          kept: 2000
+          at_once: 100
+          rates:
+            first: -20
+            last: 13
+            step: 0.5
+          search_from:
+          - 0.7
+          - 0.5
+          - 0.05
+          search_width: 5.0
+          errors: 1.645
+          least: 200
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: fits/history.json
+      hash: md5
+      md5: 93b94cfcd14bff9975371a99cde1c3b6
+      size: 86325
+  draw_history:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      draw_history.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-central-italy/figures.py
+      hash: md5
+      md5: 752c19f1492012b67f45a371cd75e1c0
+      size: 1446
+    - path: ../xev-central-italy/kernels.js
+      hash: md5
+      md5: dd15d64617be970a669f64594c182d1f
+      size: 9852
+    - path: ../xev-central-italy/quakes.js
+      hash: md5
+      md5: d1a24da21498bc97d855b5b6f16a3de1
+      size: 1492
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: draw_history.py
+      hash: md5
+      md5: 4fda6b908e776e07918b2e3b5e2c973f
+      size: 1964
+    - path: fits/history.json
+      hash: md5
+      md5: 93b94cfcd14bff9975371a99cde1c3b6
+      size: 86325
+    - path: history.js
+      hash: md5
+      md5: 23e6dc31cb26ae54ad17a5d544367f04
+      size: 6209
+    - path: pyproject.toml
+      hash: md5
+      md5: b1e47442dd9ac0907bf507e193c4df49
+      size: 563
+    - path: uv.lock
+      hash: md5
+      md5: f38dfc90c82f41fb33fb3f7ccecf6d62
+      size: 49810
+    params:
+      ../../configs/reports/xev-central-italy-history.yaml:
+        draw_history:
+          thin: 2
+        fit_history:
+          updates: 800
+          seeds: 5
+          stop: 50.0
+          made_days:
+          - 80
+          - 400
+          - 2000
+          - 8000
+          test_days: 800
+          share: 0.8
+          made_seeds: 3
+          more:
+            updates: 200
+            rate: 0.001
+          fine_nodes: 128
+          quiet: 3
+          since:
+          - -4.5
+          - 1.5
+          - 61
+          magnitudes:
+          - 3
+          - 4
+          - 5
+          - 6
+          days:
+          - 70
+          - 82
+          - 0.02
+          cores: 4
+          seed: 0
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-network
+      hash: md5
+      md5: 6880a4b9e00c923bffcd59cafec895b2.dir
+      size: 154154
+      nfiles: 4
+    - path: html/history
+      hash: md5
+      md5: 6880a4b9e00c923bffcd59cafec895b2.dir
+      size: 154154
+      nfiles: 4
