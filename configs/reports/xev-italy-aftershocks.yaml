@@ -1,0 +1,47 @@
+# The settings of reports/xev-italy-aftershocks, a section for each script (geobench.tutorials.settings reads them).
+# The quakes, their first day, the smallest magnitude and the hidden days are those of xev-central-italy.yaml.
+
+etas:
+  centre: [42.75, 13.2]  # degrees north and east: the place that has x = y = 0
+  km_per_degree: 111.2
+  window: {x: [-40.0, 35.0], y: [-50.0, 60.0]}  # km east and north of the centre. Quakes outside are left out
+  other_magnitude: {when: "2016-10-30 06:40:18", within: 10.0, magnitude: 6.5}  # Norcia, from Chiaraluce and others (2017); the catalogue has 6.06. The time is met to so many seconds
+  directions: 180  # of the integral of a cloud over the window
+  places: 256  # records are filled up to a multiple of this
+  priors:  # normal: a mean and a width
+    background: [-1.2, 2.0]  # the logarithm of the quakes a day in the whole window
+    children: [-0.7, 2.0]  # the logarithm of the children of a quake of magnitude 3
+    soon: [-4.6, 3.0]  # the logarithm of c, in days
+    fade: [-1.6, 1.0]  # the logarithm of theta
+    by_size: [1.0, 1.0]  # alpha, for each magnitude
+    near: [0.7, 1.5]  # the logarithm of d, in km
+    far: [0.0, 1.0]  # the logarithm of rho
+    grow: [0.5, 0.7]  # gamma, for each magnitude
+    stretch: [0.5, 1.0]  # the logarithm of s
+    turn: [-0.4, 1.0]  # the angle of the long axis, in radians from north to east
+  past_map: {near: [0.0, 2.0], far: [0.0, 2.0], floor: [0.0, 2.0]}  # the same for a map of the past quakes: d, rho, and the logarithm of how many quakes the even floor counts for
+  largest: 7.0  # magnitude: made quakes are never larger
+  most: 20000  # made quakes: a record with more has run away
+  range: [0.05, 0.5, 0.95]  # the quantiles of every range on the pages
+
+fit_etas:
+  strong: [5.0, 4.0]  # magnitudes: the family of the ones above the first is shown
+  parents: 3  # shown for each strong quake
+  posterior: {proposed: [1000, 3000], least: 200.0, kept: 1000, batch: 8, step: 0.001}  # draws of geobench.tutorials.weighted
+  sums: {delays: [0.0007, 3000.0, 60], kilometres: [0.05, 60.0, 60]}  # first, last, points: of the curves in the figures
+  sizes: [3.0, 4.0, 5.0, 6.0, 6.5]  # magnitudes in the figures and the table
+  year: 365.0  # days: children are counted until then
+  bootstrap: {draws: 2000, days: 7.0}  # weeks of the hidden months are drawn again for the range of a gain
+  seed: 0
+
+fit_forecast:
+  days: 7.0  # ahead
+  futures: 200  # made for each forecast
+  cell: 5.0  # km
+  best: 10  # cells: how many of the quakes fall into the likeliest ones
+  moments: ["2016-08-24 12:00", "2016-10-26 12:00", "2016-10-29 12:00", "2016-10-30 12:00", "2017-01-18 00:00", "2017-01-18 18:00", "2017-06-01 00:00"]
+  strong: [4.0, 5.0]  # magnitudes
+  towns: {Amatrice: [42.6295, 13.2905], Norcia: [42.7927, 13.0940], Visso: [42.9305, 13.0880], Camerino: [43.1355, 13.0686]}  # degrees north and east
+  near: 10.0  # km from a town
+  cores: 4
+  seed: 1
