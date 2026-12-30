@@ -75,3 +75,46 @@ fit_gp_trend:
   draws_many: 300
   every: 2
   seed: 0
+
+iberia:
+  prior: {centre: 37.0, reach: 8.0, spread: 5.0, shape: 0.2}  # degC, degC, degC, none: those of tutorial 7.1
+  trends: {place: 1.0, width: 0.1, bend: 0.05}  # degC, none, none per decade: the priors, normal laws around zero
+
+maps:
+  places: {madrid: [40.4, -3.7], seville: [37.4, -6.0], valencia: [39.5, -0.4], barcelona: [41.4, 2.1], bilbao: [43.3, -2.9], lisbon: [38.7, -9.1], granada: [37.2, -3.6], zaragoza: [41.7, -0.9]}  # latitude and longitude
+
+fit_all_moving:
+  place: [40.4, -3.7]  # latitude and longitude of the cell of the page, Madrid
+  period: 100  # years
+  asked: [1950, 2025, 2075]
+  folds: 8  # every eighth year is hidden, then the next
+  split: 2000  # the last year of the fit that is asked about the later ones
+  luck: {shuffles: 100, every: 5}  # orders of the years, and one cell in so many
+  sure: 0.95  # of the posterior on one side of zero: a trend shows
+  judge:  # made-up records like Madrid's
+    law: [38.8, 0.55, 1.2, -0.25]  # degC, degC per decade, degC, none
+    truths: {nothing: [0.0, 0.0], wider: [0.05, 0.0], narrower: [-0.05, 0.0], heavier: [0.0, 0.04]}  # per decade: log scale, shape
+    records: 300
+  draws: 20000
+  draws_map: 2000
+  draws_many: 400
+  batch: 64
+  seed: 0
+
+fit_moving_levels:
+  place: [40.4, -3.7]  # latitude and longitude of the cell of the page, Madrid
+  period: 100  # years
+  window: [2026, 2075]  # the life of what is built
+  lives: [5, 80, 5]  # years from the first one of the window: from, to (not in it), step
+  chance: 0.1  # that it is passed at least once in that life
+  bends: [0.0, 2.0, 21]  # the slope after the last year, as a share of the one before it: from, to, how many
+  splits: [1980, 1990, 2000]  # the last year of a fit that is asked about the next ones
+  next: 25  # years
+  halvings: 40  # of the interval that holds a level, 60 degC wide
+  bracket: [20.0, 80.0]  # degC
+  draws: 20000
+  draws_window: 4000  # equal draws, for the levels of a window in the cell of the page
+  draws_map: 2000
+  draws_level: 500  # the same in every cell
+  batch: 16
+  seed: 0
