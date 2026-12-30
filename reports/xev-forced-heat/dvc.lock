@@ -842,3 +842,471 @@ stages:
       md5: 7b0b4153fd23ddacfdfb1f5aee381c19.dir
       size: 1191575
       nfiles: 7
+  fit_shared_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      fit_shared_ode.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-iberia-drivers/data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-two-climates/data/stations.csv
+      hash: md5
+      md5: d20be0e953c9318a43d950ac9d79e093
+      size: 2928
+    - path: ../xev-two-climates/data/tops.csv
+      hash: md5
+      md5: dfcd2f63f4e438698c648f57bea15d89
+      size: 119158
+    - path: box.py
+      hash: md5
+      md5: a52b5ded374e0e9f24169d78089e56eb
+      size: 4698
+    - path: data/forcing.csv
+      hash: md5
+      md5: bc8bfa5ddc9dc0e2ee787414b791071b
+      size: 13351
+    - path: fit_shared_ode.py
+      hash: md5
+      md5: 679ae4ecf33af4bebc59aa035363d054
+      size: 9927
+    - path: node.py
+      hash: md5
+      md5: 83e1736a566c266d5b0c1b724b7310db
+      size: 2684
+    - path: pyproject.toml
+      hash: md5
+      md5: 5ed41c88d9dbb440a00969d9964592f2
+      size: 623
+    - path: rivals.py
+      hash: md5
+      md5: 6bc17968d62fdc5fd35025f40c2bd78c
+      size: 2235
+    - path: stations.py
+      hash: md5
+      md5: 298c79d2a94b2628de7938a00a5208f1
+      size: 6805
+    - path: uv.lock
+      hash: md5
+      md5: d8ff3c828f3b6a7d62fb2a92f9eb09c2
+      size: 54848
+    - path: weigh.py
+      hash: md5
+      md5: 8b296deec0f7a357ab4bc8cf9faa5034
+      size: 4765
+    params:
+      ../../configs/reports/xev-forced-heat.yaml:
+        box:
+          delays:
+          - 1.0
+          - 100.0
+          - 81
+          recent: 10
+          futures:
+            rises:
+            stays: 1.0
+            halves: 0.5
+          memory:
+          - 0.0
+          - 0.9
+          - 19
+          noise:
+          - 0.06
+          - 0.2
+          - 29
+        fit_shared_ode:
+          split: 2000
+          reach: 5.0
+          grid: 201
+          low: 100
+          bars: 20
+          some: 200
+          log_curves: 19
+          cores: 4
+          made:
+            records: 20
+            delay: 12.0
+            rise: 3.0
+            apart: 0.3
+            size: 1.0
+            nuts:
+              warmup: 300
+              draws: 400
+              chains: 1
+          seed: 0
+        node:
+          years:
+          - 1950
+          - 2025
+          until: 2075
+          level: 37.5
+          unit: 2.0
+          hidden: 8
+          push: 1.0
+          start: 4.0
+        rivals:
+          place: madrid
+          reach: 4.0
+          slope: 0.5
+          process:
+            length:
+            - 25.0
+            - 0.7
+            size: 1.0
+            lengths: 512
+        stations:
+          level:
+          - 37.5
+          - 5.0
+          apart: 0.5
+          width:
+          - 0.4
+          - 0.5
+          wide: 0.3
+          size: 2.0
+          close: 30
+          networks: 20000
+          share: 0.999
+          nuts:
+            warmup: 500
+            draws: 4000
+            chains: 3
+            accept: 0.9
+            depth: 8
+        weigh:
+          prior:
+            spread: 5.0
+            shape: 0.2
+          temper: 0.6
+          lift: 0.5
+          propose:
+            share: 0.95
+            scale: 0.25
+            shape:
+            - -0.18
+            - 0.14
+          draws: 40000
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+    outs:
+    - path: fits/shared_ode.json
+      hash: md5
+      md5: 3887179aa3fbcef15f388873234fa913
+      size: 108789
+  draw_shared_ode:
+    cmd: env PYTHONPATH=../../src:../xev-iberia-drivers uv run --locked python 
+      draw_shared_ode.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-drivers/data/globe.csv
+      hash: md5
+      md5: 75e1a268b9881e6c5bea904da5c32086
+      size: 37739
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-drivers/figures.py
+      hash: md5
+      md5: aae9be248cc2f4c1ef53ad95871f4eb0
+      size: 1807
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data/days.npz
+      hash: md5
+      md5: 9d7331562460aba4b21e3b3c728186cb
+      size: 45710255
+    - path: ../xev-iberia-space-maxima/fits/maxima.npz
+      hash: md5
+      md5: d0fe3d0a84c8b21d36568c90bdf2a35d
+      size: 442694
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-two-climates/climates.js
+      hash: md5
+      md5: 2fa0c5c2c2cb0ed5f1598d0ebdc21748
+      size: 2415
+    - path: ../xev-two-climates/data/stations.csv
+      hash: md5
+      md5: d20be0e953c9318a43d950ac9d79e093
+      size: 2928
+    - path: ../xev-two-climates/data/tops.csv
+      hash: md5
+      md5: dfcd2f63f4e438698c648f57bea15d89
+      size: 119158
+    - path: box.py
+      hash: md5
+      md5: a52b5ded374e0e9f24169d78089e56eb
+      size: 4698
+    - path: data/forcing.csv
+      hash: md5
+      md5: bc8bfa5ddc9dc0e2ee787414b791071b
+      size: 13351
+    - path: draw_shared_ode.py
+      hash: md5
+      md5: 0953580beb5d0cd3ffabb4a4e74df79a
+      size: 2246
+    - path: fits/shared_ode.json
+      hash: md5
+      md5: 3887179aa3fbcef15f388873234fa913
+      size: 108789
+    - path: forced.js
+      hash: md5
+      md5: 8eea9dc534d465e3d05b7aca300d6fbf
+      size: 408
+    - path: node.py
+      hash: md5
+      md5: 83e1736a566c266d5b0c1b724b7310db
+      size: 2684
+    - path: pyproject.toml
+      hash: md5
+      md5: 5ed41c88d9dbb440a00969d9964592f2
+      size: 623
+    - path: rivals.py
+      hash: md5
+      md5: 6bc17968d62fdc5fd35025f40c2bd78c
+      size: 2235
+    - path: shared_ode.js
+      hash: md5
+      md5: 6973a9c9ff42ed42f0659be9f3959230
+      size: 8533
+    - path: sheets.py
+      hash: md5
+      md5: 0a7a3c786f4b8c476d522d28fa8a4b9c
+      size: 1426
+    - path: stations.py
+      hash: md5
+      md5: 298c79d2a94b2628de7938a00a5208f1
+      size: 6805
+    - path: uv.lock
+      hash: md5
+      md5: d8ff3c828f3b6a7d62fb2a92f9eb09c2
+      size: 54848
+    - path: weigh.py
+      hash: md5
+      md5: 8b296deec0f7a357ab4bc8cf9faa5034
+      size: 4765
+    params:
+      ../../configs/reports/xev-forced-heat.yaml:
+        box:
+          delays:
+          - 1.0
+          - 100.0
+          - 81
+          recent: 10
+          futures:
+            rises:
+            stays: 1.0
+            halves: 0.5
+          memory:
+          - 0.0
+          - 0.9
+          - 19
+          noise:
+          - 0.06
+          - 0.2
+          - 29
+        node:
+          years:
+          - 1950
+          - 2025
+          until: 2075
+          level: 37.5
+          unit: 2.0
+          hidden: 8
+          push: 1.0
+          start: 4.0
+        rivals:
+          place: madrid
+          reach: 4.0
+          slope: 0.5
+          process:
+            length:
+            - 25.0
+            - 0.7
+            size: 1.0
+            lengths: 512
+        stations:
+          level:
+          - 37.5
+          - 5.0
+          apart: 0.5
+          width:
+          - 0.4
+          - 0.5
+          wide: 0.3
+          size: 2.0
+          close: 30
+          networks: 20000
+          share: 0.999
+          nuts:
+            warmup: 500
+            draws: 4000
+            chains: 3
+            accept: 0.9
+            depth: 8
+        weigh:
+          prior:
+            spread: 5.0
+            shape: 0.2
+          temper: 0.6
+          lift: 0.5
+          propose:
+            share: 0.95
+            scale: 0.25
+            shape:
+            - -0.18
+            - 0.14
+          draws: 40000
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+    outs:
+    - path: ../../docs/apps/browser/data/aemet-shared-ode
+      hash: md5
+      md5: 76821c21fdad8ffb276f24e124531e43.dir
+      size: 477205
+      nfiles: 7
+    - path: html/shared_ode
+      hash: md5
+      md5: 76821c21fdad8ffb276f24e124531e43.dir
+      size: 477205
+      nfiles: 7
