@@ -1,9 +1,9 @@
-"""The nights of Zaragoza airport, from NOAA and AEMET, and the Ebro at Zaragoza, from CAMELS-ES. Run by hand: the result is `data/`, kept by DVC.
+"""The nights of Zaragoza airport, from NOAA and AEMET, and the Ebro at Zaragoza, from the yearbook of Spain's gauges. Run by hand: the result is `data/`, kept by DVC.
 
     cd reports/xev-ebro-minima && env PYTHONPATH=../../src uv run python fetch_data.py
 
 AEMET's table is in the project's storage, so the AZURE_STORAGE_* variables have to be set (`.env.example`). NOAA's
-GHCN-Daily and CAMELS-ES (400 MB, all of Spain) need no login.
+GHCN-Daily and the ministry's yearbook (MITECO, 136 MB, all of Spain) need no login.
 """
 
 import hashlib
@@ -53,31 +53,25 @@ def nights():
 
 
 def river(archive):
-    """The mean flow of each day, m³/s. CAMELS-ES has it as mm a day over the catchment, with two decimals."""
-    inside = "v110/{}/camelses/{}.csv"
+    """The mean flow of each day, m³/s, and the height of the water on the staff, m, as the yearbook of gauges has them."""
     with zipfile.ZipFile(archive) as z:
-        places = pd.read_csv(
-            z.open(inside.format("attributes", "attributes_other_camelses")),
-            index_col="gauge_id",
-        )
-        table = pd.read_csv(
-            z.open(inside.format("timeseries/csv", CONFIG["gauge"])),
-            index_col="date",
-            parse_dates=True,
-        )
-    step = places.area[CONFIG["gauge"]] / 86.4  # km² · mm/day in m³/s
-    flow = (table.streamflow * step).loc[slice(*CONFIG["days"])]
-    return pd.DataFrame(dict(flow=flow.round(2)))
+        table = pd.read_csv(z.open("EBRO/afliq.csv"), sep=";")
+    table = table[table.indroea == CONFIG["gauge"]]
+    table.index = pd.to_datetime(table.fecha, format="%d/%m/%Y")
+    table = table.sort_index().loc[slice(*CONFIG["days"])]
+    return pd.DataFrame(dict(flow=table.caudal, height=table.altura)).dropna(
+        subset="flow"
+    )
 
 
 if __name__ == "__main__":
-    # a copy of CAMELS-ES that is already here can be given by its path
+    # a copy of the yearbook that is already here can be given by its path
     archive = (
         Path(sys.argv[1]).read_bytes() if sys.argv[1:] else download(CONFIG["river"])
     )
     if hashlib.md5(archive).hexdigest() != CONFIG["river_md5"]:
         raise ValueError(
-            "this is not the version of CAMELS-ES that the report was made with"
+            "this is not the edition of the yearbook that the report was made with"
         )
     (HERE / "data").mkdir(exist_ok=True)
     for name, table in {

@@ -1,7 +1,7 @@
 // ---- the coldest nights and the lowest flows of Zaragoza: °C are always f4, m³/s f1
 const DAY = 86400000, NONE = -999, KIND = {
   nights: { colour: "f4", button: "Nights", unit: "°C", block: "winter", word: "coldest night", digits: 1, series: unpack(DATA.nights.series, Int16Array), scale: 10, axis: "lowest temperature of the night, °C" },
-  river: { colour: "f1", button: "The river", unit: "m³/s", block: "year", word: "lowest flow", digits: 0, series: unpack(DATA.river.series, Int16Array), scale: 1, axis: "flow of the day, m³/s, in steps that multiply" },
+  river: { colour: "f1", button: "The river", unit: "m³/s", block: "year", word: "lowest flow", digits: 0, series: unpack(DATA.river.series, Int16Array), scale: 5, axis: "flow of the day, m³/s, in steps that multiply" },
 };
 const valued = (kind, v, d = KIND[kind].digits) => `${num(v, d)} ${KIND[kind].unit}`, both = (kind, b) => `${num(b[1], KIND[kind].digits)} to ${num(b[2], KIND[kind].digits)}`;
 const when = (ms) => { const y = new Date(ms).getUTCFullYear(); return y + (ms - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)); };
@@ -14,7 +14,7 @@ function record(box, alt) {
   const Y = (v) => f.Y(kind === "river" ? Math.log10(v) : v), marked = () => { const at = when(Date.parse(DATA[kind].days[i])), v = DATA[kind].values[i]; return dot(f.X(at), Y(v), "ink", 6.5) + dot(f.X(at), Y(v), KIND[kind].colour, 5); };
   const p = plot(box, alt, (W) => {
     const H = W < 480 ? 330 : 400, D = DATA[kind], { series, scale, axis, colour } = KIND[kind], zero = Date.parse(D.first), a = when(zero) - 0.5, b = when(zero + series.length * DAY) + 0.5, river = kind === "river";
-    f = frame(W, H, [a, b], river ? [1, 3.5] : [-13, 29], { yticks: [], xticks: river ? range(1995, 2015, 5).map((v) => [v, String(v)]) : decades(a, b, W), x: "year", y: axis }); let s = f.s, d = "";
+    f = frame(W, H, [a, b], river ? [0.8, 3.75] : [-13, 29], { yticks: [], xticks: decades(a, b, W), x: "year", y: axis }); let s = f.s, d = "";
     for (const v of river ? [10, 30, 100, 300, 1000, 3000] : [-10, 0, 10, 20]) s += `<line x1="${f.L}" x2="${W - f.R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>` + text(f.L - 6, Y(v) + 4, num(v, 0), "end");
     series.forEach((v, n) => { if (v !== NONE) d += `M${f.X(when(zero + n * DAY)).toFixed(1)} ${Y(v / scale).toFixed(1)}h0`; });
     s += `<path d="${d}" stroke="var(--muted)" stroke-width="${W < 480 ? 1.3 : 1.5}" stroke-linecap="round" opacity="0.5"/>`;
@@ -73,14 +73,14 @@ function levels(box, alt) {
 
 // ---- a river has a floor
 function floor(box, alt) {
-  const LAWS = { plain: "The plain law", floored: "With a floor at zero", log: "On the logarithm" }; let law = "plain", days = "1", i = nearestTo(DATA.periods, 100), f;
-  const show = choose(box, Object.entries(LAWS), law, (k) => { law = k; go(); }), pick = choose(box, Object.keys(DATA.river.means).map((k) => [k, k === "1" ? "Single days" : `Means over ${k} days`]), days, (k) => { days = k; go(); });
+  const LAWS = { plain: "The plain law", floored: "With a floor at zero", log: "On the logarithm" }; let law = "plain", span = "before", i = nearestTo(DATA.periods, 100), f;
+  const show = choose(box, Object.entries(LAWS), law, (k) => { law = k; go(); }), pick = choose(box, ["before", "short", "since"].map((k) => { const S = DATA.river.spans[k]; return [k, `${S.years[0]} to ${S.years[1]}`]; }), span, (k) => { span = k; go(); });
   const p = plot(box, alt, (W) => {
-    const H = 340, M = DATA.river.means[days]; f = frame(W, H, [LOGS[0], LAST_T], [-25, 55], { yticks: [-20, 0, 20, 40], xticks: periodTicks(W), x: "return period, years", y: "lowest flow of the year, m³/s" }); let s = `<rect x="${f.L}" y="${f.Y(0).toFixed(1)}" width="${W - f.L - f.R}" height="${(f.Y(-25) - f.Y(0)).toFixed(1)}" fill="var(--panel)"/>` + f.s;
+    const H = 340, M = DATA.river.spans[span]; f = frame(W, H, [LOGS[0], LAST_T], [-25, 55], { yticks: [-20, 0, 20, 40], xticks: periodTicks(W), x: "return period, years", y: "lowest flow of the year, m³/s" }); let s = `<rect x="${f.L}" y="${f.Y(0).toFixed(1)}" width="${W - f.L - f.R}" height="${(f.Y(-25) - f.Y(0)).toFixed(1)}" fill="var(--panel)"/>` + f.s;
     s += inBox("fl", f, W, H, banded(f, M.laws[law], "f1") + ranked(f, M.values, "ink")) + `<line x1="${f.L}" x2="${W - f.R}" y1="${f.Y(0)}" y2="${f.Y(0)}" stroke="var(--ink)" stroke-width="1.6"/>` + text(f.L + 8, f.Y(-20), "here the river would run backwards", "start", "ink"); return [H, s + upright(f, H, f.X(LOGS[i]))];
   });
-  const out = quiet(box); key(box, [["ink", `the ${DATA.river.values.length} years`, "dot"], ["f1", "median of the law"], ["f1", "90 % of the posterior", "band"]]);
-  const go = () => { if (!f && !p) return; p.redraw(); const M = DATA.river.means[days], b = M.laws[law][i]; say(out, `Once in ${count(DATA.periods[i])} years: `, [valued("river", b[0])], ` (${both("river", b)}). `, law === "plain" ? `${num(100 * M.below, 0)} % of the posterior lets the flow fall below zero.` : "Nothing falls below zero."); };
+  const out = quiet(box); key(box, [["ink", "the years", "dot"], ["f1", "median of the law"], ["f1", "90 % of the posterior", "band"]]);
+  const go = () => { if (!f && !p) return; p.redraw(); const M = DATA.river.spans[span], b = M.laws[law][i]; say(out, `From ${M.values.length} years. Once in ${count(DATA.periods[i])} years: `, [valued("river", b[0])], ` (${both("river", b)}). `, law === "plain" ? `${num(100 * M.below, 0)} % of the posterior lets the flow fall below zero.` : "Nothing falls below zero."); };
   hover(p.svg, (x) => { i = nearestTo(LOGS, f.back(x)); go(); }, () => {}); arrows(p.svg, (d) => { i = clamp(i + d, 0, LOGS.length - 1); go(); }); show(); pick();
 }
 
