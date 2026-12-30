@@ -1,0 +1,20 @@
+# A page of a tutorial report: a Markov-modulated Poisson process on daily rain. Its page shows the report's figures.
+id: valencia-off-or-on
+problem: extreme-values
+dataset: valencia-days
+name: "A rate that is off or on"
+report: xev-valencia-hidden-rate
+drawn_by: draw_regimes
+hidden: "The 35 years from 1990 to 2024, with 440 wet days"
+seen: "507 wet days in 40 years"
+rival: constant-rate
+verdict: >-
+  On hidden years a switch with two states does as well as a hidden curve and as rain that brings rain, and a third state adds hardly anything.
+  Three to four days after a wet one, rain comes more often than any of them says.
+# The report's figures, by the name of their file: its stage `draw_regimes` writes them for this page.
+figures:
+  toy: "Off, on, and its events"
+  states: "When it was on"
+  dry: "Rain after dry days"
+next: >-
+  A switch that remembers how long it has been off, for lows that come in trains.

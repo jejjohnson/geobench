@@ -898,3 +898,395 @@ stages:
       md5: 4d075a8aee7cd3c6e08765618b015129.dir
       size: 213855
       nfiles: 4
+  fit_regimes:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
+      python fit_regimes.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../xev-valencia-rain-drivers/data/lows.csv
+      hash: md5
+      md5: f8610868014c21523db5f617c81b6946
+      size: 1162616
+    - path: ../xev-valencia-rain-drivers/fits/fit.json
+      hash: md5
+      md5: 85365319ed7d90828db4910220ab6274
+      size: 1734036
+    - path: ../xev-valencia-rain-drivers/rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: fit_regimes.py
+      hash: md5
+      md5: dce0fed6150625a28bc4be3f8159ac33
+      size: 6749
+    - path: fits/cox.json
+      hash: md5
+      md5: 991c833ae6b7b74240d00ad59f845ed2
+      size: 3036640
+    - path: hidden.py
+      hash: md5
+      md5: 3791e9e5522b2e35cc48fc130576e8b6
+      size: 6837
+    - path: pyproject.toml
+      hash: md5
+      md5: 75686d50935a364d1b9bff0b8fbc5d46
+      size: 1891
+    - path: regimes.py
+      hash: md5
+      md5: afde191c8fb61fecae19cebe3fd7b5d6
+      size: 7004
+    - path: uv.lock
+      hash: md5
+      md5: 9c16c9f3e7c865b1441842d469d727f7
+      size: 53408
+    params:
+      ../../configs/reports/xev-valencia-hidden-rate.yaml:
+        fit_regimes:
+          kinds:
+          - - 2
+            - up
+          - - 2
+            - rates
+          - - 3
+            - up
+          - - 3
+            - rates
+          scored: 200
+          paths: 100
+          dry:
+          - - 1
+            - 1
+          - - 2
+            - 2
+          - - 3
+            - 4
+          - - 5
+            - 7
+          - - 8
+            - 14
+          - - 15
+            - 30
+          - - 31
+            - 400
+          groups:
+          - 0.5
+          - 0.8
+          - 0.95
+          records: 40
+          cores: 4
+          seed: 0
+        hidden:
+          prior:
+            high:
+            - -1.0
+            - 1.5
+            at: 1.88
+            wave: 1.0
+            spread: 2.0
+            memory:
+            - 3.0
+            - 1.0
+          cells: 121
+          fit_cells: 61
+          reach: 5.0
+          top: 5.0
+          search:
+            start:
+            - -1.0
+            - 0.4
+            - -0.3
+            - -0.7
+            - -0.5
+            - 0.1
+            - 0.3
+            - 1.0
+            - 0.6
+            bounds:
+            - - -6
+              - 2
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 2.5
+            - - -1.2
+              - 4
+            steps: 60
+          draws:
+            tails: 5
+            widen: 1.1
+            proposed:
+            - 2000
+            - 3000
+            kept: 1000
+            least: 300
+            seed: 0
+        regimes:
+          prior:
+            low:
+            - -5.0
+            - 2.0
+            step:
+            - -0.5
+            - 1.5
+            wave: 1.0
+            move:
+            - -1.5
+            - 1.5
+          starts: 4
+          jitter: 0.7
+          draws:
+            tails: 5
+            widen: 1.1
+            proposed:
+            - 2000
+            - 3000
+            - 4000
+            kept: 1000
+            least: 300
+          seed: 0
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        fit.near: 0.5
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: fits/regimes.json
+      hash: md5
+      md5: 42c9b7647c10dbddf04546f23f85d212
+      size: 581434
+  draw_regimes:
+    cmd: env PYTHONPATH=../../src:../xev-valencia-rain-drivers uv run --locked 
+      python draw_regimes.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../gp-dust-gaps/dust.js
+      hash: md5
+      md5: c792cc0dc8fa3d767654e8bfa4e252f4
+      size: 27834
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-valencia-rain-drivers/drivers.js
+      hash: md5
+      md5: 1b770c3b38ddab69af12a681f55e8c30
+      size: 10354
+    - path: ../xev-valencia-rain-drivers/rain.py
+      hash: md5
+      md5: 0af7269c79c2ce0c44eba6ba4b381928
+      size: 6969
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: draw_regimes.py
+      hash: md5
+      md5: 6485668a1e78a08d18d3ee1dc5b08e53
+      size: 989
+    - path: fits/cox.json
+      hash: md5
+      md5: 991c833ae6b7b74240d00ad59f845ed2
+      size: 3036640
+    - path: fits/regimes.json
+      hash: md5
+      md5: 42c9b7647c10dbddf04546f23f85d212
+      size: 581434
+    - path: hidden.js
+      hash: md5
+      md5: 0b65fdf85a51c35946049711500006d1
+      size: 1152
+    - path: hidden.py
+      hash: md5
+      md5: 3791e9e5522b2e35cc48fc130576e8b6
+      size: 6837
+    - path: pages.py
+      hash: md5
+      md5: 62a0d7a7afa1156d2e742490cce73cf0
+      size: 2003
+    - path: pyproject.toml
+      hash: md5
+      md5: 75686d50935a364d1b9bff0b8fbc5d46
+      size: 1891
+    - path: regimes.js
+      hash: md5
+      md5: 5652a3fa95d873af036ddd2bc5691fd0
+      size: 5804
+    - path: uv.lock
+      hash: md5
+      md5: 9c16c9f3e7c865b1441842d469d727f7
+      size: 53408
+    params:
+      ../../configs/reports/xev-valencia-hidden-rate.yaml:
+        draw_regimes:
+          toy:
+            days_on: 3
+            days_off: 15
+            rate: 0.8
+          weeks:
+          - - Autumn 1957
+            - '1957-09-15'
+            - '1957-12-01'
+          - - Autumn 1989
+            - '1989-09-01'
+            - '1989-12-15'
+          - - Autumn 2024
+            - '2024-09-15'
+            - '2024-12-01'
+        hidden:
+          prior:
+            high:
+            - -1.0
+            - 1.5
+            at: 1.88
+            wave: 1.0
+            spread: 2.0
+            memory:
+            - 3.0
+            - 1.0
+          cells: 121
+          fit_cells: 61
+          reach: 5.0
+          top: 5.0
+          search:
+            start:
+            - -1.0
+            - 0.4
+            - -0.3
+            - -0.7
+            - -0.5
+            - 0.1
+            - 0.3
+            - 1.0
+            - 0.6
+            bounds:
+            - - -6
+              - 2
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 3
+            - - -3
+              - 2.5
+            - - -1.2
+              - 4
+            steps: 60
+          draws:
+            tails: 5
+            widen: 1.1
+            proposed:
+            - 2000
+            - 3000
+            kept: 1000
+            least: 300
+            seed: 0
+      ../../configs/reports/xev-valencia-rain-drivers.yaml:
+        rain:
+          years:
+          - 1950
+          - 2024
+          wet: 10.0
+          hidden_from: 1990
+          waves: 3
+          inside: 0.9
+          prior:
+            level:
+            - 0.035
+            - 1.5
+            wave: 1.0
+            low: 3.0
+          start:
+          - 0.25
+          - 0.25
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-off-or-on
+      hash: md5
+      md5: ab7f89d591498d07a4997e351805cdf0.dir
+      size: 89093
+      nfiles: 4
+    - path: html/regimes
+      hash: md5
+      md5: ab7f89d591498d07a4997e351805cdf0.dir
+      size: 89093
+      nfiles: 4
