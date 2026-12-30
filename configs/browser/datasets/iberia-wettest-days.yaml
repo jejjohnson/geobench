@@ -9,7 +9,7 @@ unit: mm
 carrier: GeoMultiTimeSeries
 place: "Mainland Spain and the Balearic Islands, 110 stations"
 years: "1950 to 2025"
-size: "5,470 yearly maxima, 20 to 76 at a station"
+size: "5,470 yearly maxima, 20 to 76 at a station. For tests, 7,081 more at 596 other gauges with at least 5 whole years"
 source: "AEMET, the monthly extremes of its weather stations"
 reference: {text: "AEMET OpenData", url: "https://opendata.aemet.es"}
 get: {text: "AEMET OpenData, monthly climate values of a station, with a free key", url: "https://opendata.aemet.es"}
@@ -17,4 +17,4 @@ used: []
 trap: >-
   Close stations are wet in the same storms: below 30 km the ranks of their years agree with a correlation of 0.44, so
   110 stations are fewer than 110 independent records. Many records are short, and the shape of a law fitted to one of
-  them is mostly luck.
+  them is mostly luck. Of the 596 test gauges 18 stand within 2 km of a station, and a few of those share readings with it.

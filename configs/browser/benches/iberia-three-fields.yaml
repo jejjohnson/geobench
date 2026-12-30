@@ -1,0 +1,23 @@
+# A tutorial report on maps of all three numbers of a GEV. Its test is gauges that no fit sees, so it has no parts and no
+# results, and its page shows the report's figures.
+id: iberia-three-fields
+problem: extreme-values
+dataset: iberia-wettest-days
+name: A map for each number of the law
+report: xev-spatial-fields
+drawn_by: draw_three_fields
+hidden: "Every year of 596 gauges with shorter records or a longer neighbour, 7,081 wettest days, 1,828 of them near the Mediterranean."
+seen: "the wettest day of each year from 1950 on at 110 stations, and where they stand"
+rival: normal-maxima
+verdict: >-
+  A map of the scale over the location is worth 136 nats of evidence, and near the Mediterranean the unseen years above
+  their 1-in-10 height fall from 18 to 13 %. A map of the shape is worth 3 nats and changes nothing at the unseen gauges:
+  the records are too short to say what it looks like.
+# The report's figures, by the name of their file: its stage `draw_three_fields` writes them for this page.
+figures:
+  maps: Three maps
+  opinions: A station and its neighbours
+  exam: Who finds the coast
+  pins: More years, or more stations?
+next: >-
+  Height, coast and land cover in the mean of the fields, for the gauges in the mountains.
