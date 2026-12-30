@@ -76,10 +76,9 @@ if __name__ == "__main__":
 
     # `fit` is now the model that knows the land: its maps, all places in one draw
     G = design(everywhere, SETS["land"])
-    v = draw(fit, C, G, own=False, many=CONFIG["draws"], seed=CONFIG["seed"])
-    rng = np.random.default_rng(CONFIG["seed"])
-    bits = np.asarray([fit.told()["own"][i][0] for i in range(3)])
-    spots = v + bits * rng.standard_normal(v.shape)
+    how = dict(many=CONFIG["draws"], seed=CONFIG["seed"])
+    # the same maps twice: without the bits of the spots, and with them
+    v, spots = draw(fit, C, G, own=False, **how), draw(fit, C, G, own=True, **how)
     at = level(v, CONFIG["period"])  # (draw, cell)
     maps = dict(
         # one spot in each cell, with the bit that it shares with nobody

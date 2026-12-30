@@ -5,6 +5,7 @@ stages:
   fit_location:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_location.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
       - ../xev-iberia-stations/group.py
@@ -29,6 +30,7 @@ stages:
   fit_storms:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_storms.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
       - ../xev-iberia-stations/group.py
@@ -57,6 +59,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
@@ -112,6 +115,7 @@ stages:
   fit_three:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_three.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
       - ../xev-iberia-stations/group.py
@@ -138,6 +142,7 @@ stages:
   fit_three_nuts:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_three_nuts.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
       - ../xev-iberia-stations/group.py
@@ -165,6 +170,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
@@ -217,6 +223,7 @@ stages:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_covariates.py
     deps:
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
@@ -255,6 +262,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
@@ -307,6 +315,7 @@ stages:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_levels.py
     deps:
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-stations/data
@@ -347,6 +356,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/grids.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py

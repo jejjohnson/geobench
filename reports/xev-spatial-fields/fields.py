@@ -22,6 +22,7 @@ from jax.scipy.linalg import cho_solve, solve_triangular
 from jax.scipy.special import ndtr, ndtri
 from scipy.stats import multivariate_t, norm
 
+from geobench.tutorials.globe import on_globe
 from geobench.tutorials.settings import read_settings
 
 
@@ -34,10 +35,7 @@ TINY = 1e-8
 
 def ball(lat, lon):
     """Places as points in space, km: up to 1000 km, the straight line between two of them is within 0.1 % of the way along the ground."""
-    a, b = np.radians(np.asarray(lat, float)), np.radians(np.asarray(lon, float))
-    return RADIUS * np.stack(
-        [np.cos(a) * np.cos(b), np.cos(a) * np.sin(b), np.sin(a)], -1
-    )
+    return on_globe(np.asarray(lat, float), np.asarray(lon, float), RADIUS)
 
 
 class Votes(NamedTuple):
