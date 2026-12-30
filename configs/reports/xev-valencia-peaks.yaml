@@ -5,6 +5,7 @@ peaks:
   share: 0.99  # of the days that stay below the line, as in xev-valencia-storms
   quiet: 2  # days below the line that end a storm, as in xev-valencia-storms
   inside: 0.9  # the share of an interval
+  period: 100  # years
   prior: {spread: 50.0, shape: 0.2}  # mm, none: those of xev-valencia-storms
   grid: {scale: [5.0, 90.0, 171], shape: [-0.6, 0.9, 151]}  # mm, none: lowest, highest, how many
   search: {maxiter: 2000, xatol: 1.0e-7, fatol: 1.0e-9}  # of the most likely law: steps, and the smallest change in a number and in the log-likelihood
@@ -22,3 +23,38 @@ fit_gpd:
   records: 2000  # made-up records behind the range of the straight line
   drawn: 400  # laws of the posterior that the figures use
   seed: 0
+
+choice:
+  lines: [5, 7.5, 10, 15, 20, 26.489, 30, 35, 40, 45, 50, 60]  # mm: those that the rules choose from; the storms above the last one are what each law is scored on
+  grid: {scale: [0.35, 1.7, 41], shape: [-0.4, 0.7, 37]}  # multiples of the mean excess, none
+  rates: 5  # values of the yearly number of storms, equally likely
+  search: 120  # values of ξ/σ on each side of zero, for the most likely law
+  edge: 1.0e-6  # how close to an end at the largest storm the search goes, as a share
+  flat: 1.0e-4  # the smallest |ξ/σ|, over the largest storm or the mean excess
+  steepest: 20.0  # the largest ξ/σ, over the mean excess
+  lowest_shape: -0.95
+  misfit: {storms: 300, records: 1500, below: 0.9, shapes: [-0.4, -0.2, -0.1, 0.05, 0.2, 0.4, 0.6]}  # A² by chance: the storms of a made-up record, how many records, the share below the end, and the shapes of the table
+  seed: 2
+
+fit_choice:
+  sweep: [5.0, 100.5, 1.0]  # mm: the first line, where to stop, the step
+  errors: 1.645  # standard errors on each side of a mean: 90 %
+  prior: {spread: 50.0, shape: 0.2}  # mm, none: those of the other pages
+  grid: {scale: [5.0, 90.0, 86], shape: [-0.6, 0.9, 76]}  # mm, none: lowest, highest, how many
+  from: [5, 26.489]  # mm: the lines whose laws make the records
+  records: 2000
+  shown: 5
+  cores: 4
+  seed: 3
+
+fit_rules:
+  records: 240  # of each climate
+  batch: 20  # records in one job
+  cores: 4
+  fixed: [5, 26.489, 60]  # mm: the rules that take a line and stay there
+  climates:  # a rain above 5 mm, by the law of its storms; a share of the days has one
+    one law: {pieces: [[5.0, 11.0, 0.32]]}  # generalised Pareto pieces: where each starts and its scale, mm, and its shape
+    a bend: {pieces: [[5.0, 11.0, 0.32], [30.0, 27.0, 0.0]]}
+    never exact: {power: 0.62, scale: 9.9}  # a stretched exponential, 1 − exp(−(e/scale)^power)
+  storms: 1216  # the number expected in a record
+  seed: 4

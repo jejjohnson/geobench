@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it asks what the choice of the line
+# does to the answer. So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-threshold
+problem: extreme-values
+dataset: valencia-days
+name: "Where to draw the line"
+report: xev-valencia-peaks
+drawn_by: draw_picking
+hidden: "Each storm above 60 mm, for the vote of the lines. The rules are judged on made-up climates."
+seen: "Storms above twelve lines from 5 to 60 mm, from 1938 to 2025"
+rival: exponential-excess
+verdict: >-
+  The storm of 100 years goes from 323 mm with the line at 5 mm to 231 mm with the line at 60 mm. The
+  plot of the mean excess bends at 30 mm, but 28 % of the records from one exact law look as bad. A vote
+  of all lines gives 258 mm (199 to 386). On three made-up climates its 90 % range holds the truth in
+  90 to 93 % of the records, and no rule that picks one line does as well on all three.
+# The figures of the page, by the name of their file: the stage `draw_picking` writes them for this page.
+figures:
+  further: "How much further does it go?"
+  stable: "Does the law stay the same?"
+  lineup: "Which one is València?"
+  levels: "One answer for each line"
+  rules: "Who picks the best line?"
+next: >-
+  What the rate of the storms and their tail each add to a return level.
