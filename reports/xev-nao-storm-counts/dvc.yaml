@@ -1,0 +1,67 @@
+# The fits and figures of the page on a rate with covariates: `pixi run dvc repro reports/xev-nao-storm-counts/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and takes less than a minute.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/indices.csv
+      - data/lows.csv
+      - fit.py
+      - lows.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-nao-storm-counts.yaml:
+          - fit
+          - lows
+    outs:
+      - fits/draws.npz
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/indices.csv
+      - data/lows.csv
+      - fits/fit.json
+      - judge.py
+      - lows.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-nao-storm-counts.yaml:
+          - judge
+          - lows
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../gp-dust-gaps/dust.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-polar-warming/data/land.json
+      - ../gp-red-tide/zoo.js
+      - ../xev-atlantic-landfalls/hurricanes.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/indices.csv
+      - data/lows.csv
+      - draw.py
+      - fits/draws.npz
+      - fits/fit.json
+      - lows.js
+      - lows.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-nao-storm-counts.yaml:
+          - draw
+          - fit.many
+          - lows
+    outs:
+      - ../../docs/apps/browser/data/nao-storm-counts
+      - html

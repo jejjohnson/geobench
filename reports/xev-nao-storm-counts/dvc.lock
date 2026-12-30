@@ -1,0 +1,306 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/indices.csv
+      hash: md5
+      md5: 5665a137a587b8d988960c7f0c2332c3
+      size: 16953
+    - path: data/lows.csv
+      hash: md5
+      md5: f07f7f6d772fa3832f299b7b16a1b4e3
+      size: 10929825
+    - path: fit.py
+      hash: md5
+      md5: 002a05219c58f6ea8980ce70b74d986b
+      size: 6844
+    - path: lows.py
+      hash: md5
+      md5: f918db843bae2b6e4aa819c46c08288e
+      size: 3911
+    - path: pyproject.toml
+      hash: md5
+      md5: 6515a0d6ec74afd65ae7c19e8ebac9f1
+      size: 486
+    - path: uv.lock
+      hash: md5
+      md5: e70fbf51e44663999f6e5702b505096a
+      size: 48164
+    params:
+      ../../configs/reports/xev-nao-storm-counts.yaml:
+        fit:
+          folds: 8
+          warmup: 1000
+          draws: 1000
+          chains: 4
+          simulated: 2000
+          at:
+          - -2.0
+          - 0.0
+          - 2.0
+          many: 5
+          nears:
+          - 300.0
+          - 400.0
+          - 500.0
+          thirds:
+          - -0.5
+          - 0.5
+          map:
+            south: 32.5
+            north: 72.5
+            west: -65.0
+            east: 30.0
+            step: 5.0
+            fewest: 150
+          seed: 0
+        lows:
+          winters:
+          - 1951
+          - 2024
+          months:
+          - 12
+          - 1
+          - 2
+          - 3
+          near: 400.0
+          places:
+            iceland:
+            - 65.0
+            - -19.0
+            ireland:
+            - 53.0
+            - -8.0
+            portugal:
+            - 41.0
+            - -9.0
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            effect: 0.5
+          steps: 30
+    outs:
+    - path: fits/draws.npz
+      hash: md5
+      md5: a68f61fddf231e3141bf097ccd8bb5d8
+      size: 174848
+    - path: fits/fit.json
+      hash: md5
+      md5: b5c48109f5b58379849c8503cf56e063
+      size: 42354
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../gp-dust-gaps/dust.js
+      hash: md5
+      md5: c792cc0dc8fa3d767654e8bfa4e252f4
+      size: 27834
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-polar-warming/data/land.json
+      hash: md5
+      md5: 5c8aabee0a608fc5f60654caf60eedc8
+      size: 53603
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-atlantic-landfalls/hurricanes.js
+      hash: md5
+      md5: 7f766116927248f74c9ebd5db9677e2b
+      size: 9009
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/indices.csv
+      hash: md5
+      md5: 5665a137a587b8d988960c7f0c2332c3
+      size: 16953
+    - path: data/lows.csv
+      hash: md5
+      md5: f07f7f6d772fa3832f299b7b16a1b4e3
+      size: 10929825
+    - path: draw.py
+      hash: md5
+      md5: 52e1d084a2a86a30488602557ca64302
+      size: 5250
+    - path: fits/draws.npz
+      hash: md5
+      md5: a68f61fddf231e3141bf097ccd8bb5d8
+      size: 174848
+    - path: fits/fit.json
+      hash: md5
+      md5: b5c48109f5b58379849c8503cf56e063
+      size: 42354
+    - path: lows.js
+      hash: md5
+      md5: 435d90576d3bc1de626c70abe50c7d48
+      size: 7871
+    - path: lows.py
+      hash: md5
+      md5: f918db843bae2b6e4aa819c46c08288e
+      size: 3911
+    - path: uv.lock
+      hash: md5
+      md5: e70fbf51e44663999f6e5702b505096a
+      size: 48164
+    params:
+      ../../configs/reports/xev-nao-storm-counts.yaml:
+        draw:
+          winters:
+          - 2010
+          - 2015
+          box:
+            south: 30.0
+            north: 76.0
+            west: -70.0
+            east: 32.0
+          most: 20
+          kept: 300
+        fit.many: 5
+        lows:
+          winters:
+          - 1951
+          - 2024
+          months:
+          - 12
+          - 1
+          - 2
+          - 3
+          near: 400.0
+          places:
+            iceland:
+            - 65.0
+            - -19.0
+            ireland:
+            - 53.0
+            - -8.0
+            portugal:
+            - 41.0
+            - -9.0
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            effect: 0.5
+          steps: 30
+    outs:
+    - path: ../../docs/apps/browser/data/nao-storm-counts
+      hash: md5
+      md5: 58837ef7eb0b5d1a6bc4959df71c923c.dir
+      size: 740633
+      nfiles: 5
+    - path: html
+      hash: md5
+      md5: 58837ef7eb0b5d1a6bc4959df71c923c.dir
+      size: 740633
+      nfiles: 5
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/indices.csv
+      hash: md5
+      md5: 5665a137a587b8d988960c7f0c2332c3
+      size: 16953
+    - path: data/lows.csv
+      hash: md5
+      md5: f07f7f6d772fa3832f299b7b16a1b4e3
+      size: 10929825
+    - path: fits/fit.json
+      hash: md5
+      md5: b5c48109f5b58379849c8503cf56e063
+      size: 42354
+    - path: judge.py
+      hash: md5
+      md5: 46d5221521f109f22daa4f9243ee858e
+      size: 2361
+    - path: lows.py
+      hash: md5
+      md5: f918db843bae2b6e4aa819c46c08288e
+      size: 3911
+    - path: pyproject.toml
+      hash: md5
+      md5: 6515a0d6ec74afd65ae7c19e8ebac9f1
+      size: 486
+    - path: uv.lock
+      hash: md5
+      md5: e70fbf51e44663999f6e5702b505096a
+      size: 48164
+    params:
+      ../../configs/reports/xev-nao-storm-counts.yaml:
+        judge:
+          records: 1000
+          winters:
+          - 10
+          - 20
+          - 40
+          - 74
+          place: portugal
+          hidden:
+          - 0.0
+          - 0.5
+          seed: 1
+        lows:
+          winters:
+          - 1951
+          - 2024
+          months:
+          - 12
+          - 1
+          - 2
+          - 3
+          near: 400.0
+          places:
+            iceland:
+            - 65.0
+            - -19.0
+            ireland:
+            - 53.0
+            - -8.0
+            portugal:
+            - 41.0
+            - -9.0
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            effect: 0.5
+          steps: 30
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 6dba01fac14a1ef00e7fae4a1f9733fd
+      size: 1459
