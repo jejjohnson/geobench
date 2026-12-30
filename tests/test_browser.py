@@ -77,7 +77,7 @@ def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
 @pytest.mark.parametrize("bench", OF_REPORTS, ids=lambda bench: bench["id"])
 def test_a_bench_agrees_with_its_report(bench):
     settings = _yaml(ROOT / "configs" / "reports" / f"{bench['report']}.yaml")
-    (own,) = [part for part in settings.values() if part["bench"] == bench["id"]]
+    (own,) = [part for part in settings.values() if part.get("bench") == bench["id"]]
     results = {result["id"] for result in bench["results"]}
     scored = json.loads((METRICS / f"{bench['id']}.json").read_text())
     # every method that was scored is shown, and every split

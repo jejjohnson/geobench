@@ -3,14 +3,17 @@
     pixi run dvc repro reports/two-small-systems/dvc.yaml:drug
 """
 
-import numpy as np
-from shared import RAW, as_belief, judge, score, write
+from pathlib import Path
 
-from geobench.tutorials.balances import Belief, Flow, belief_from, first_order, fit, run
+import numpy as np
+from geobench.tutorials.balances import Flow, belief_from, first_order, fit, run
+from geobench.tutorials.benches import as_belief, judge, score, write_bench
 from geobench.tutorials.settings import read_settings
 from geobench.worlds.observers.theophylline import read_blood_levels
 
 
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw"
 CONFIG = read_settings(__file__)
 
 # what was swallowed and is still in the gut, and what is in the blood; mg per kg of the person
@@ -36,7 +39,7 @@ def fitted(person, seen, belief, at_once=False):
 
 def main():
     people = read_blood_levels(RAW / CONFIG["record"])
-    wide = Belief(*as_belief(CONFIG["wide"]))
+    wide = as_belief(CONFIG["wide"])
     ways = dict(balance=False, no_gut=True)
     everything = lambda person: np.ones(len(person.hours), bool)
     whole = {way: [fitted(p, everything(p), wide, at_once) for p in people] for way, at_once in ways.items()}
@@ -84,7 +87,7 @@ def main():
     fits = np.exp(whole["balance"])
     metrics |= {f"fit.{name}": float(value) for name, value in zip(CONFIG["wide"], np.median(fits, axis=0), strict=True)}
     metrics |= dict(people=float(len(people)))
-    write(CONFIG["bench"], metrics, curves)
+    write_bench(ROOT, CONFIG["bench"], metrics, curves)
 
 
 if __name__ == "__main__":

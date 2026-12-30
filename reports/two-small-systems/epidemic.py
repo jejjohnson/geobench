@@ -3,14 +3,17 @@
     pixi run dvc repro reports/two-small-systems/dvc.yaml:epidemic
 """
 
-import numpy as np
-from shared import RAW, as_belief, judge, score, write
+from pathlib import Path
 
-from geobench.tutorials.balances import Belief, Flow, belief_from, first_order, fit, mass_action, run
+import numpy as np
+from geobench.tutorials.balances import Flow, belief_from, first_order, fit, mass_action, run
+from geobench.tutorials.benches import as_belief, judge, score, write_bench
 from geobench.tutorials.settings import read_settings
 from geobench.worlds.observers.influenza import read_weekly_cases
 
 
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw"
 CONFIG = read_settings(__file__)
 
 # people who can fall ill, people who are ill, and people who have been; shares of the pool
@@ -55,7 +58,7 @@ def main():
             waves[year, name] = (cases[begun:], state.people, begun)
             assert len(cases) - begun >= longest, (year, name)
 
-    wide = Belief(*as_belief(CONFIG["wide"]))
+    wide = as_belief(CONFIG["wide"])
     models = dict(balance=WAVE, exponential=EXPONENTIAL)
     whole = {}
     for method, flows in models.items():
@@ -100,7 +103,7 @@ def main():
     fits = np.exp([whole["balance", key] for key in waves])
     metrics |= {f"fit.{name}": float(value) for name, value in zip(CONFIG["wide"], np.median(fits, axis=0), strict=True)}
     metrics |= dict(waves=float(len(waves)), forecasts=float(len(split) // ahead))
-    write(CONFIG["bench"], metrics, curves)
+    write_bench(ROOT, CONFIG["bench"], metrics, curves)
 
 
 if __name__ == "__main__":

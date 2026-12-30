@@ -463,7 +463,7 @@
   PLOTS["next-readings"] = async (at) => {
     const { bench } = at;
     const cases = await read(`${bench.id}/curves`);
-    const { along, axis: quantity, unit, every } = bench.shown;
+    const { along, axis: quantity, unit, every, digits = 1 } = bench.shown;
     const { colours, dashed } = looks(bench);
     const shown = new Set(["readings", ...bench.results.map((r) => r.id)]);
     const now = { on: true, one: cases[bench.shown.case], look: bench.shown.look, cursor: 0 };
@@ -492,11 +492,13 @@
         const left = plot.narrow ? 46 : 60;
         const drawn = bench.results.filter((r) => shown.has(r.id));
         const top = Math.max(...ys, ...drawn.flatMap((r) => lines[r.id].says).map((v) => Math.min(v, 2.5 * Math.max(...ys))));
-        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 14, height: plot.height - 54 }, axis({ from: xs[0] - 0.02 * xs.at(-1), to: 1.02 * xs.at(-1), label: along }), axis({ from: 0, to: 1.06 * top, label: quantity }));
+        const low = 1.06 * Math.min(0, ...ys, ...drawn.flatMap((r) => lines[r.id].says));
+        const margin = 0.02 * (xs.at(-1) - xs[0]);
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 14, height: plot.height - 54 }, axis({ from: xs[0] - margin, to: xs.at(-1) + margin, label: along }), axis({ from: low, to: 1.06 * top, label: quantity }));
         panel.grid();
         panel.clip(() => {
           const border = (xs[seen - 1] + xs[seen]) / 2;
-          panel.line([border, border], [0, 1.06 * top], { colour: plot.colour("soft"), width: 1.4, dash: [3, 4] });
+          panel.line([border, border], [low, 1.06 * top], { colour: plot.colour("soft"), width: 1.4, dash: [3, 4] });
           for (const r of [...drawn].reverse()) {
             panel.line(lines[r.id].at, lines[r.id].says, { colour: onGround(colours[r.short], at.stage), width: 2.5, dash: dashed.includes(r.short) ? [7, 5] : [] });
           }
@@ -512,14 +514,14 @@
         const [i, x, truth] = [now.cursor, xs[now.cursor], ys[now.cursor]];
         plot.panels.main.cross(x);
         const said = Object.fromEntries(bench.results.map((r) => [r.short, i < seen ? NaN : says(lines[r.id], x)]));
-        for (const [method, v] of Object.entries(said)) fill(method, v === v ? [v.toFixed(1), signed(v - truth, 1)] : ["", ""]);
-        fill("What was read", [truth.toFixed(1), ""]);
+        for (const [method, v] of Object.entries(said)) fill(method, v === v ? [v.toFixed(digits), signed(v - truth, digits)] : ["", ""]);
+        fill("What was read", [truth.toFixed(digits), ""]);
         const where = `${name}, ${along.toLowerCase()}: ${+x.toFixed(1)}.`;
-        if (i < seen) return show(`${truth.toFixed(1)} ${unit}, given`, `${where} Every method saw this reading.`);
+        if (i < seen) return show(`${truth.toFixed(digits)} ${unit}, given`, `${where} Every method saw this reading.`);
         const known = Object.keys(said).filter((method) => said[method] === said[method]);
-        if (!known.length) return show(`${truth.toFixed(1)} ${unit}`, `${where} Later than what was asked.`);
+        if (!known.length) return show(`${truth.toFixed(digits)} ${unit}`, `${where} Later than what was asked.`);
         const close = known.sort((a, b) => Math.abs(said[a] - truth) - Math.abs(said[b] - truth))[0];
-        show(`${truth.toFixed(1)} ${unit}, hidden`, `${where} The closest is ${close}, with ${said[close].toFixed(1)} ${unit}.`);
+        show(`${truth.toFixed(digits)} ${unit}, hidden`, `${where} The closest is ${close}, with ${said[close].toFixed(digits)} ${unit}.`);
       },
       point: (_, x) => { now.cursor = nearestIn(now.one.at, x); },
       step(dx) {
@@ -534,6 +536,62 @@
       change: (k) => ((now.one = cases[k]), start(), plot.redraw()),
     });
     if (now.one.looks.length > 1) choice(at.controls, `How many ${every}`, now.one.looks.map(({ seen }, k) => [k, `${seen} ${every}`]), now.look, (k) => ((now.look = k), start(), plot.redraw()));
+  };
+
+  /** One dot for each reading and method: what was said against what was read. curves.json
+      lists the readings: their `name`, `read`, and what each method `says`. A method that is
+      `like` another one has open dots. For records of some hundred readings; `predicted-against-read` counts the answers of large ones. */
+  PLOTS["answers-one-by-one"] = async (at) => {
+    const { bench } = at;
+    const readings = await read(`${bench.id}/curves`);
+    const { axis: quantity, unit, digits = 0 } = bench.shown;
+    const { colours, dashed } = looks(bench);
+    const byName = Object.fromEntries(bench.results.map((r) => [r.short, r.id]));
+    const shown = new Set(bench.results.map((r) => r.id));
+    const show = readout(at.read);
+    const by = readings.map((_, i) => i).sort((a, b) => readings[a].read - readings[b].read);
+    let k = by.length >> 1;
+    const fill = seriesTable(at.controls, {
+      caption: "At the reading under the cursor. Select a method to hide or show it.", columns: [`Said [${unit}]`, "Minus the reading"],
+      rows: Object.assign(bench.results.map((r) => ({ name: r.short, colour: colours[r.short], mark: dashed.includes(r.short) ? "ring" : "dot" })), { heading: "Method" }),
+      toggle: (name, on) => (shown[on ? "add" : "delete"](byName[name]), plot.redraw()),
+    });
+    const side = (width) => Math.min(width - (width < 520 ? 52 : 70) - 14, clamp(innerHeight * 0.66, 380, 580));
+    const plot = new Plot(at.stage, {
+      label: "What each method said against what was read, a dot for each reading",
+      height: (width) => side(width) + 60,
+      draw(plot) {
+        const box = side(plot.width);
+        const drawn = bench.results.filter((r) => shown.has(r.id));
+        const all = [...readings.map((one) => one.read), ...drawn.flatMap((r) => readings.map((one) => one.says[r.id]))];
+        const [least, most] = [Math.min(...all), Math.max(...all)];
+        const room = 0.04 * (most - least);
+        const line = (label) => axis({ from: least - room, to: most + room, label });
+        const panel = plot.panel("main", { left: plot.narrow ? 52 : 70, top: 10, width: box, height: box }, line(`Read: ${quantity}`), line("Said by the method"));
+        panel.grid();
+        panel.line([least - room, most + room], [least - room, most + room], { colour: plot.colour("ink"), width: 1.6 });
+        for (const r of [...drawn].reverse()) panel.points(readings.map((one) => one.read), readings.map((one) => one.says[r.id]), dashed.includes(r.short) ? { fill: plot.colour("ground"), edge: onGround(colours[r.short], at.stage), size: 3.2, width: 1.4 } : { fill: onGround(colours[r.short], at.stage), edge: plot.colour("ground"), size: 3.6, width: 0.8 });
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { name, read: truth, says } = readings[by[k]];
+        const { main } = plot.panels;
+        main.cross(truth);
+        for (const r of bench.results) {
+          fill(r.short, [says[r.id].toFixed(digits), signed(says[r.id] - truth, digits)]);
+          if (shown.has(r.id)) main.points([truth], [says[r.id]], { fill: onGround(colours[r.short], at.stage), edge: plot.colour("ink"), size: 5.6, width: 1.6 });
+        }
+        const close = bench.results.reduce((a, r) => (Math.abs(says[r.id] - truth) < Math.abs(says[a.id] - truth) ? r : a));
+        show(`${truth.toFixed(digits)} ${unit}`, `read on ${name}. The closest is ${close.short}, with ${says[close.id].toFixed(digits)} ${unit}.`);
+      },
+      point: (_, x) => { k = nearestIn(by.map((i) => readings[i].read), x); },
+      step(dx) {
+        if (!dx) return false;
+        k = clamp(k + dx, 0, by.length - 1);
+      },
+    });
+    // the methods to leave out at first are switched off, as a reader would
+    if (bench.shown.lines) [...at.controls.querySelectorAll("tbody button")].forEach((button, i) => !bench.shown.lines.includes(bench.results[i].id) && button.click());
   };
 
   /** The error by how far ahead the reading lies; `leads` of the bench names the part of each. */

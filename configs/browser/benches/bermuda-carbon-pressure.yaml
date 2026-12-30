@@ -1,0 +1,55 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The report runs the methods and scores them (the stage
+# `carbon` of reports/new-methods-small-records/dvc.yaml), so no number is typed here.
+# .claude/rules/browser.md says what each key is.
+id: bermuda-carbon-pressure
+problem: one-quantity-from-another
+dataset: bermuda-station
+name: The carbon dioxide pressure off Bermuda, from a bottle of water
+report: new-methods-small-records
+hidden: "The pressure that an instrument read in the surface water, on the days of {cruises:.0f} cruises. It is hidden one period after the other"
+seen: "the temperature, salinity, dissolved carbon and alkalinity of the water in the bottles, and the pressures of the other periods"
+rival: straight-line
+# How the splits, numbered from 1, are called on the page.
+split_name: period
+split_axis: First year of the period
+splits: [2005, 2007, 2020, 2021, 2022]
+score: {name: RMSE, unit: µatm, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  The chemistry of the bottle gives the pressure to {chemistry.all.rmse:.0f} µatm, against
+  {warmth.all.rmse:.0f} µatm for a line through temperature and time. It is better in every period,
+  and no number in it is fitted to a pressure.
+why: >-
+  Carbon and alkalinity fix the pressure once the acidity balances, so the chemistry needs no
+  pressures to learn from. The balance needs its small terms: without borate and the water’s own ions
+  the pressure is {no_borate.all.rmse:.0f} µatm off, about two fifths of the reading.
+next: >-
+  The errors are about twice as large against the mooring ({chemistry.mooring.rmse:.0f} µatm) as
+  against the ship ({chemistry.ship.rmse:.0f} µatm). The ship pumps the water that it bottles, and the
+  mooring floats some way off. The years between 2007 and 2020 have no reading in this record.
+
+# One score for each part. The first is the one that lists show.
+parts:
+  - {id: all, label: All cruises}
+  - {id: mooring, label: Beside the mooring (2005 to 2007)}
+  - {id: ship, label: On the ship itself (2020 to 2022)}
+
+# Who answered. `short` is the name in a plot.
+results:
+  - {id: warmth, short: Line, model: straight-line, setup: "the logarithm of the pressure against temperature and time, fitted to the other periods"}
+  - {id: chemistry, short: Chemistry, model: carbonate-chemistry, setup: "from carbon, alkalinity, temperature and salinity"}
+  - {id: no_borate, short: No borate, model: carbonate-chemistry, setup: "the whole alkalinity read as the carbonate’s"}
+
+# The axes of the page’s first plot.
+shown: {axis: "Pressure of carbon dioxide [µatm]", unit: µatm}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {none: "This problem asks for a section over depth. The instruments read the surface only, so every answer is a dot in the next plot."}
+  curves: {plot: answers-one-by-one}
+  where: {none: "The bottles are all from the upper twelve metres, so there is no error by depth."}
+  range: {none: "No method here states a range, only one number."}
+  blind: {none: "The answer is a pressure at the surface, not a profile that a temperature-salinity diagram could check."}
+  # and the margin: does the gain hold in every period?
+  steady: {plot: error-by-split}

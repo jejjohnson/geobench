@@ -10,11 +10,11 @@ stages:
       - ../../src/geobench/kb/backends/numpy/stepping.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
+      - ../../src/geobench/tutorials/benches.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/influenza.py
       - ../../src/geobench/worlds/referees/dynamical_systems.py
       - epidemic.py
-      - shared.py
     params:
       - ../../configs/reports/two-small-systems.yaml:
           - epidemic
@@ -31,11 +31,11 @@ stages:
       - ../../src/geobench/kb/backends/numpy/stepping.py
       - ../../src/geobench/scores/rules.py
       - ../../src/geobench/tutorials/balances.py
+      - ../../src/geobench/tutorials/benches.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/worlds/observers/theophylline.py
       - ../../src/geobench/worlds/referees/dynamical_systems.py
       - drug.py
-      - shared.py
     params:
       - ../../configs/reports/two-small-systems.yaml:
           - drug

@@ -6,36 +6,39 @@ fetch_data:
   noaa: SP000009434  # the same station, in GHCN-Daily
   nights: ["1951-07-01", "2026-06-30"]  # whole winters
   days_at_least: 20  # that NOAA needs in a month; AEMET's coldest night stands in for one with fewer
-  river: "https://zenodo.org/api/records/15040948/files/CAMELS-ES_v110.zip/content"
-  river_md5: 7c61bcd8d33a34b094997e651b8d4c85  # as Zenodo gives it
-  gauge: camelses_9011  # the Ebro at Zaragoza
-  days: ["1992-01-01", "2019-12-31"]  # whole years
+  river: "https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos/Anuario-21-22-csv.zip"
+  river_md5: ff8c8712cd26dbff63bfe4ddaf929388  # of the edition of 2021-22, downloaded on 2026-12-30
+  gauge: 9011  # the Ebro at Zaragoza
+  days: ["1913-01-01", "2021-12-31"]  # whole years; the war and the years around it, 1932 to September 1943, have no days, and 1929 lacks its summer
 
 minima:
   inside: 0.9  # the share of an interval
   period: 100  # years
   starts: {nights: 7, river: 1}  # the month in which a block starts
   days: 7  # the mean over so many days, for the river
+  river: [1944, 2021]  # the years we use: before, the gauge stands at its zero mark for whole summers
+  spans: {since: [1960, 2021], short: [1992, 2019], before: [1944, 1959]}  # Yesa's reservoir filled for the first time in 1959
   prior:
     nights: {centre: 5.0, reach: 5.0, spread: 5.0, shape: 0.2}  # of -x: degC, degC, degC, none
     river: {centre: -40.0, reach: 40.0, spread: 40.0, shape: 0.2}  # of -x: m3/s, m3/s, m3/s, none
     log: {centre: -3.7, reach: 1.0, spread: 1.0, shape: 0.2}  # of -log x, none
   grid:
     nights: {location: [2.4, 6.4, 61], scale: [0.9, 3.9, 61], shape: [-0.7, 0.6, 66]}
-    river: {location: [-60.0, -16.0, 67], scale: [3.0, 40.0, 75], shape: [-0.95, 0.6, 63]}
-    log: {location: [-4.3, -2.9, 61], scale: [0.1, 1.1, 61], shape: [-0.95, 0.6, 63]}
+    river: {location: [-60.0, -12.0, 73], scale: [3.0, 40.0, 75], shape: [-0.95, 0.6, 63]}
+    log: {location: [-4.3, -2.4, 77], scale: [0.1, 1.1, 61], shape: [-0.95, 0.6, 63]}
 
 fit:
   periods: [2, 10, 50, 100]
   near: 30  # days between two minima of neighbouring blocks, at most, to call them one event
   halves: 1989  # the first winter of the second half
   later: 10  # years: how often the later winters pass this level of the first half
-  means: [1, 7, 30]  # days
+  old: [1913, 1930]  # the years when the gauge stands at its zero mark
+  at_zero: 0.01  # m³/s: how near a lowest flow has to be to the flow of the zero mark, to count as that
   curve: [1.5, 500]  # years, the ends of a curve of return levels
   kept: 40  # its points, besides the periods
 
 judge:
   records: 300  # made from a law that is known, for each of two laws
-  years: 28
+  years: [28, 62]  # in a record: a short one, and all since the dam
   cells: 35  # of the posterior's grid, along each unknown
   seed: 1
