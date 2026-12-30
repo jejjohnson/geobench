@@ -1,0 +1,39 @@
+# The settings of reports/xev-valencia-hidden-rate, a section for each script (geobench.tutorials.settings reads them). What a wet day is and which years are hidden is in xev-valencia-rain-drivers.yaml.
+
+hidden:
+  prior:
+    high: [-1.0, 1.5]  # the log-rate that 3 % of the days are above: middle and width of its normal prior
+    at: 1.88  # that is so many spreads above the level
+    wave: 1.0  # width of the normal prior of each wave's coefficient
+    spread: 2.0  # of the half-normal prior of s
+    memory: [3.0, 1.0]  # days: the middle of the log-normal prior of ℓ, and the width of the logarithm
+  cells: 121  # of the grid of hidden values
+  fit_cells: 61  # of the grid while the numbers are searched: the log-probability of the record moves by less than 0.001
+  reach: 5.0  # spreads to each side, its ends
+  top: 5.0  # no log-rate is above it: such a day is wet with certainty, and larger ones overflow
+  search:  # of the peak: the high log-rate, the waves, log s, log ℓ
+    start: [-1.0, 0.4, -0.3, -0.7, -0.5, 0.1, 0.3, 1.0, 0.6]
+    bounds: [[-6, 2], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 2.5], [-1.2, 4]]
+    steps: 60
+  draws: {tails: 5, widen: 1.1, proposed: [2000, 3000], kept: 1000, least: 300, seed: 0}
+
+fit_cox:
+  paths: 400  # draws of the hidden rate of every day
+  scored: 100  # draws of the numbers that the hidden years are scored with
+  windows: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 61, 91, 182, 365]  # days, for the spread of the counts
+  lags: 14  # days, for the chance of another wet day
+  copies: 1000  # made records
+  month: 30  # days
+  busy: [5, 6, 7, 8]  # wet days in a month
+  groups: [0.5, 0.8, 0.95]  # shares of the dry days, by their hidden rate
+  cores: 3
+  seed: 0
+
+judge_cox:
+  records: 40  # of each truth
+  cores: 4
+  seed: 0
+
+draw_cox:
+  toy: {rate: 0.12, spread: 1.2, memory: 12}  # events a day, and where the sliders start
+  weeks: [["Autumn 1957", "1957-09-15", "1957-12-01"], ["Autumn 1989", "1989-09-01", "1989-12-15"], ["Autumn 2024", "2024-09-15", "2024-12-01"]]

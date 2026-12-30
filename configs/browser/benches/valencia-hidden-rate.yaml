@@ -1,0 +1,21 @@
+# A page of a tutorial report: a Cox process on daily rain. Its page shows the report's figures.
+id: valencia-hidden-rate
+problem: extreme-values
+dataset: valencia-days
+name: "A rate that nobody sees"
+report: xev-valencia-hidden-rate
+drawn_by: draw_cox
+hidden: "The 35 years from 1990 to 2024, with 440 wet days"
+seen: "507 wet days in 40 years"
+rival: constant-rate
+verdict: >-
+  On hidden years the season with a hidden rate beats the season alone by a wide margin, and rain that brings rain does as well as the hidden rate.
+  In made records of the same length the better of the two models is often the wrong one.
+# The report's figures, by the name of their file: its stage `draw_cox` writes them for this page.
+figures:
+  toy: "A hidden rate and its events"
+  spread: "Counts that vary too much"
+  again: "After a wet day"
+  hidden: "The rate behind the rain"
+next: >-
+  A rate with two or three states, since the hidden rate behaves nearly like a switch.
