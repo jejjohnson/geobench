@@ -1,0 +1,33 @@
+# A law that moves
+
+The fits and figures of chapter 8 of the extremes series in pyrox (`docs/xtreme/`): priors on the trend. Each page has its own script to fit, script to draw, drawing code and checks. The hottest day of each year in Seville comes from [`xev-seville-hottest-day`](../xev-seville-hottest-day/README.md), and the law, its priors and the axis from [`xev-three-tails`](../xev-three-tails/README.md).
+
+| Page | Scripts | Bench in the browser |
+|---|---|---|
+| 8.1 A linear trend in the location (`xev_linear_trend.md`) | `fit_linear_trend.py`, `draw_linear_trend.py`, `linear_trend.js`, `check_linear_trend.py` | `seville-straight-trend` |
+
+## What it says
+
+**8.1 A linear trend in the location**
+
+- **The slope** is 0.21 °C in ten years (0.05 to 0.37), above zero with a chance of 98 %. The 100-year level goes from 45.7 °C in the climate of 1951 to 47.2 °C in that of 2022. A law that stands still says 46.6 °C.
+- **A prior that's tight around zero is a strong claim.** With ±0.05 °C in ten years most of the slope is gone. Between ±0.5 and ±2 nothing changes.
+- **Count the years from the middle.** With the calendar year as it is, NUTS takes 372 steps for a draw instead of 10.
+- **Short records hide a slope.** On made-up records, 0.2 °C in ten years shows in 10 % of those with 30 years, 65 % with 72 and 95 % with 100. At that slope and with 50 years or less, a law that stands still gives the better 100-year level of the last year.
+- **On the next year**, from 1981 to 2026, the moving law leads by 1.9 nats, give or take 1.6.
+
+| File | What it is |
+|---|---|
+| `moving.py` | A GEV whose location, log scale and shape are linear in some coefficients, and its posterior without a chain: a Student t at the top of the posterior for each hyperparameter, and exact weights |
+| `trends.py` | Straight lines in time, and Seville's record |
+| `pages.py`, `moving.js` | What the figures of all pages share |
+| `fits/<page>.json` | Every number of a page |
+| `html/<page>/<page>.mjs` | Every figure of a page in one module: what the page loads. Beside it, one HTML file a figure |
+
+```bash
+pixi run data-pull --recursive reports/xev-seville-hottest-day reports/xev-moving-heat
+pixi run dvc repro reports/xev-moving-heat/dvc.yaml
+cp reports/xev-moving-heat/html/*/*.mjs ../pyrox/docs/xtreme/figures/   # pyrox holds a copy of each module
+```
+
+Source of the days: Menne et al. (2012), https://doi.org/10.7289/V5D21VHZ.
