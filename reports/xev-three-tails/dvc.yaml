@@ -5,6 +5,7 @@ stages:
   fit_types:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_types.py
     deps:
+      - ../../src/geobench/tutorials/gev.py
       - ../../src/geobench/tutorials/grids.py
       - ../xev-seville-hottest-day/data/noaa.csv
       - fit_types.py
@@ -21,6 +22,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_types.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
       - ../../src/geobench/tutorials/grids.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js

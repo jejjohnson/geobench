@@ -11,6 +11,7 @@ from pyrox_xtreme.extraction import temporal_block_maxima
 from pyrox_xtreme.primitives import gev_log_prob, gev_return_level
 from scipy.optimize import minimize
 
+from geobench.tutorials.gev import gev_log_prior
 from geobench.tutorials.grids import GridPosterior, weighted_quantiles
 from geobench.tutorials.settings import read_settings
 
@@ -40,17 +41,10 @@ log_density = jax.jit(gev_log_prob)
 def on_grid(axes, prior=CONFIG["prior"]):
     """The posterior of the three parameters on a grid, with the priors of tutorial 1.1."""
 
-    def log_prior(location, scale, shape):
-        return -0.5 * (
-            ((location - prior["centre"]) / prior["reach"]) ** 2
-            + (scale / prior["spread"]) ** 2
-            + (shape / prior["shape"]) ** 2
-        )
-
     def of(y, location, scale, shape):
         return log_density(y, location, scale, shape)
 
-    return GridPosterior(axes, log_prior, of)
+    return GridPosterior(axes, gev_log_prior(prior), of)
 
 
 def level(period, location, scale, shape):
