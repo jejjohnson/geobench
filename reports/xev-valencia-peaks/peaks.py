@@ -53,9 +53,17 @@ def posterior(settings=CONFIG):
     return peak_grid(settings["grid"], settings["prior"], log_density)
 
 
+def padded(excess, steps=256):
+    """The excesses in one of a few sizes, so that a new record compiles nothing, and which of them are real."""
+    out = np.zeros(steps * (len(excess) // steps + 1))
+    out[: len(excess)] = excess
+    return out, np.arange(len(out)) < len(excess)
+
+
 def weigh(grid, excess):
     """The posterior weight of every cell, given the excesses."""
-    return grid.weights(grid.each(np.asarray(excess)[:, None]).sum(0))
+    e, there = padded(np.asarray(excess))
+    return grid.weights((grid.each(e[:, None]) * there[:, None]).sum(0))
 
 
 def three(values, weights):

@@ -1,0 +1,22 @@
+# A tutorial report on Hawkes processes, page 16.2. Its page shows the report's figures.
+id: central-italy-kernels
+problem: extreme-values
+dataset: central-italy-quakes
+name: "How long a quake is remembered"
+report: xev-central-italy
+drawn_by: draw_kernels
+hidden: "The ten months after 16 October 2016, with 836 quakes. Whether a record can tell two kernels apart is tested on simulated ones."
+seen: "202 quakes in two months"
+rival: constant-rate
+verdict: >-
+  A power law is 0.19 nats a quake better than an exponential on hidden days, and as good as a kernel without a formula.
+  For the count of the next seven days its middle is typically off by a factor of 3.5, and the exponential's by 5.0.
+# The report's figures, by the name of their file: its stage `draw_kernels` writes them for this page.
+figures:
+  decay: "How the quakes get fewer after a large one"
+  spread: "When do the children come?"
+  kernels: "Four memories, and one without a formula"
+  growing: "The lead over the exponential, day by day"
+  week: "What each model expects for the next seven days"
+next: >-
+  Children that depend on the size of the quake, as in ETAS.

@@ -72,6 +72,22 @@ KERNELS = {
         lambda s, p, lib: -lib.expm1(-s / p[0]),
         lambda u, p: -p[0] * np.log1p(-u),
     ),
+    # two mean delays, and how many children have the first one for each child that has the second
+    "two": Kernel(
+        lambda s, p: (
+            (p[2] * jnp.exp(-s / p[0]) / p[0] + jnp.exp(-s / p[1]) / p[1]) / (1 + p[2])
+        ),
+        lambda s, p, lib: (
+            1 - (p[2] * lib.exp(-s / p[0]) + lib.exp(-s / p[1])) / (1 + p[2])
+        ),
+        None,  # no page makes events with it
+    ),
+    # Omori and Utsu: φ(s) = K / (c + s)^(1 + θ), with n = K / (θ c^θ). Its numbers are c and θ
+    "power": Kernel(
+        lambda s, p: p[1] / p[0] * (1 + s / p[0]) ** (-1 - p[1]),
+        lambda s, p, lib: -lib.expm1(-p[1] * lib.log1p(s / p[0])),
+        lambda u, p: p[0] * np.expm1(-np.log1p(-u) / p[1]),
+    ),
 }
 
 
@@ -117,6 +133,32 @@ def best(kernel, times, end):
 
     found = minimize(lambda q: [np.asarray(v) for v in loss(q)], start, jac=True)
     return np.exp(found.x)
+
+
+def newton(loss, start, steps, halvings, flat):
+    """The minimum of a loss of a few numbers, which can run for many records at once, and the steepest slope that is left there."""
+
+    def step(q, _):
+        slope, bend = jax.grad(loss)(q), jax.hessian(loss)(q)
+        size, turn = jnp.linalg.eigh(bend)
+        # downhill also where the loss bends the wrong way, and no step longer than 1
+        move = turn @ ((turn.T @ slope) / jnp.maximum(jnp.abs(size), flat))
+        move = move / jnp.maximum(1.0, jnp.abs(move).max())
+        tries = q - move * 0.5 ** jnp.arange(halvings)[:, None]
+        return tries[jnp.nanargmin(jax.vmap(loss)(tries))], None
+
+    q, _ = jax.lax.scan(step, start, None, length=steps)
+    return q, jnp.abs(jax.grad(loss)(q)).max()
+
+
+def padded(copy, time, copies, room, filler):
+    """Made records as rows of one length: the times, then the filler."""
+    n = np.bincount(copy, minlength=copies)
+    if n.max() > room:
+        raise ValueError("a made record has more events than places")
+    times = np.full((copies, room), float(filler))
+    times[copy, np.arange(len(copy)) - np.repeat(np.cumsum(n) - n, n)] = time
+    return times, np.arange(room) < n[:, None]
 
 
 def make(kernel, p, start, end, copies, rng, past=()):
