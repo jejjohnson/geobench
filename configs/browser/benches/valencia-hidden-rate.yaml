@@ -9,8 +9,8 @@ hidden: "The 35 years from 1990 to 2024, with 440 wet days"
 seen: "507 wet days in 40 years"
 rival: constant-rate
 verdict: >-
-  Against a constant rate the season gains 42 nats and the season with a hidden rate 151, as much as rain that brings rain (148).
-  In 80 made records of the same length the better of the two models is often the wrong one: the hidden rate wins 18 of the 40 records that were made with it.
+  On hidden years the season with a hidden rate beats the season alone by a wide margin, and rain that brings rain does as well as the hidden rate.
+  In made records of the same length the better of the two models is often the wrong one.
 # The report's figures, by the name of their file: its stage `draw_cox` writes them for this page.
 figures:
   toy: "A hidden rate and its events"
