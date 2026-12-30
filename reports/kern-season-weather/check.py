@@ -24,10 +24,6 @@ if __name__ == "__main__":
         assert np.linalg.eigvalsh(kernel(x, x)).min() > -1e-9
         fit = GaussianProcess(kernel, x, y, 0.5)
         for n in (0, 20, 42):
-            guess, spread = GaussianProcess(
-                kernel, np.delete(x, n), np.delete(y, n), 0.5
-            )(x[[n]])
-            assert np.isclose(y[n] - guess[0], fit.left_out[0][n]) and np.isclose(
-                spread[0], fit.left_out[1][n]
-            )
+            guess, spread = GaussianProcess(kernel, np.delete(x, n), np.delete(y, n), 0.5)(x[[n]])
+            assert np.isclose(y[n] - guess[0], fit.left_out[0][n]) and np.isclose(spread[0], fit.left_out[1][n])
     print("fine")

@@ -35,34 +35,18 @@ if __name__ == "__main__":
     b = np.concatenate([b, np.bincount(whose, y)])
 
     def weights_of(theta):
-        return np.concatenate(
-            [np.sqrt(density(theta, waves.w)), np.full(S, theta["offset"])]
-        )
+        return np.concatenate([np.sqrt(density(theta, waves.w)), np.full(S, theta["offset"])])
 
     def cost(logs):
         theta = dict(zip((*NAMES, "offset"), np.exp(logs).tolist(), strict=True))
         root = weights_of(theta)
         solved = Weights(G * root[:, None] * root, b * root, yy, N, theta["noise"])
         push = 0.5 * (solved.mean**2 - 1 + np.diag(solved.inverse()))
-        slopes = [
-            *(push[:J] @ slope for slope in waves.by_log(theta)),
-            solved.noise_slope(),
-            2 * push[J:].sum(),
-        ]
-        print(
-            {k: round(v, 3) for k, v in theta.items()},
-            round(solved.score, 1),
-            flush=True,
-        )
+        slopes = [*(push[:J] @ slope for slope in waves.by_log(theta)), solved.noise_slope(), 2 * push[J:].sum()]
+        print({k: round(v, 3) for k, v in theta.items()}, round(solved.score, 1), flush=True)
         return -solved.score, -np.array(slopes)
 
-    best = minimize(
-        cost,
-        np.log([*GUESS.values(), 1.0]),
-        jac=True,
-        method="L-BFGS-B",
-        options={"ftol": 1e-7},
-    )
+    best = minimize(cost, np.log([*GUESS.values(), 1.0]), jac=True, method="L-BFGS-B", options={"ftol": 1e-7})
     theta = dict(zip((*NAMES, "offset"), np.exp(best.x).tolist(), strict=True))
     root = weights_of(theta)
     G *= root[:, None] * root
@@ -73,14 +57,8 @@ if __name__ == "__main__":
         U = np.zeros((h.sum(), J + S))
         U[:, :J] = waves(theta, where[h])
         U[np.arange(h.sum()), J + whose[h]] = theta["offset"]
-        left = Weights(
-            G - U.T @ U, b - U.T @ y[h], y[~h] @ y[~h], (~h).sum(), theta["noise"]
-        )
+        left = Weights(G - U.T @ U, b - U.T @ y[h], y[~h] @ y[~h], (~h).sum(), theta["noise"])
         mean[h], variance[h] = left.map(U)
-    out = dict(
-        settings=theta,
-        score=-best.fun,
-        hidden=judged(y - mean, variance, theta["noise"]),
-    )
+    out = dict(settings=theta, score=-best.fun, hidden=judged(y - mean, variance, theta["noise"]))
     (HERE / "fits/offsets.json").write_text(json.dumps(out, indent=1) + "\n")
     print(out)

@@ -38,23 +38,8 @@ if __name__ == "__main__":
             for k in order:
                 V, there = U[orbit == k], y[orbit == k]
                 m, L = q.best(G - V.T @ V, b - V.T @ there)
-                rows.append(
-                    score(
-                        there - V @ m,
-                        s.size**2
-                        - (V**2).sum(1)
-                        + (solve_triangular(L, V.T, lower=True) ** 2).sum(0)
-                        + s.noise**2,
-                    )
-                )
+                rows.append(score(there - V @ m, s.size**2 - (V**2).sum(1) + (solve_triangular(L, V.T, lower=True) ** 2).sum(0) + s.noise**2))
             out[f"{kind}_{len(look)}"] = total(rows)
     out["nearest"] = total([nearest(x, y, orbit == k) for k in order])
     (HERE / "fits/passes.json").write_text(json.dumps(out, indent=1))
-    print(
-        out["passes"],
-        {
-            k: (round(v["rmse"], 3), round(v["inside"], 3))
-            for k, v in out.items()
-            if k != "passes"
-        },
-    )
+    print(out["passes"], {k: (round(v["rmse"], 3), round(v["inside"], 3)) for k, v in out.items() if k != "passes"})

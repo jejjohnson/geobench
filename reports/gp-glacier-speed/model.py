@@ -124,10 +124,7 @@ def one_in_ten(t, pair):
     """Hides a tenth of the pairs, anywhere in time."""
     pairs = np.unique(pair)
     return np.isin(
-        pair,
-        np.random.default_rng(CONFIG["seed_one_in_ten"]).choice(
-            pairs, len(pairs) // 10, replace=False
-        ),
+        pair, np.random.default_rng(CONFIG["seed_one_in_ten"]).choice(pairs, len(pairs) // 10, replace=False)
     )
 
 

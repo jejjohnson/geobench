@@ -1,6 +1,6 @@
 """Seconds for the ways to the sites, with 250 to 2,000 looks of Sentinel-2.
 
-pixi run dvc repro reports/gp-clear-sky/dvc.yaml:cost
+    pixi run dvc repro reports/gp-clear-sky/dvc.yaml:cost
 """
 
 import json
@@ -9,17 +9,7 @@ import time
 import jax
 import jax.numpy as jnp
 import numpy as np
-from model import (
-    HERE,
-    as_report,
-    climb_sites,
-    looks,
-    places,
-    prior,
-    regression,
-    sky,
-    smoke,
-)
+from model import HERE, as_report, climb_sites, looks, places, prior, regression, sky, smoke
 from month import plain
 
 from geobench.tutorials.runs import median_seconds
@@ -33,9 +23,7 @@ SIZES = CONFIG["sizes"]
 
 
 def clock(job, times=5):
-    return median_seconds(
-        lambda: jax.block_until_ready(job()), fewest=times, at_least=0
-    )
+    return median_seconds(lambda: jax.block_until_ready(job()), fewest=times, at_least=0)
 
 
 if __name__ == "__main__":
@@ -45,11 +33,7 @@ if __name__ == "__main__":
     print(len(d.y), "looks")
     rows = []
     for n in SIZES:
-        some = np.sort(
-            np.random.default_rng(CONFIG["seed"]).choice(
-                len(d.y), min(n, len(d.y)), replace=False
-            )
-        )
+        some = np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(d.y), min(n, len(d.y)), replace=False))
         x, day, y = (jnp.asarray(c[some]) for c in d[:3])
         L, zero = jnp.linalg.cholesky(prior(p, x, day)), jnp.zeros(len(y))
         q, data = as_report(p, y)
@@ -57,23 +41,9 @@ if __name__ == "__main__":
         once = jax.jit(lambda L, a, b: regression(L, p[0], a, b)[0])
         row = dict(n=len(y), regression=clock(lambda: once(L, zero, zero + 1), few))
         for rate in (1.0, 0.7):
-            row[f"vi_{rate}"], row[f"rounds_{rate}"] = (
-                clock(
-                    lambda rate=rate: climb_sites(L, p[0], y, rate, tol=1e-6)[2], few
-                ),
-                int(climb_sites(L, p[0], y, rate, tol=1e-6)[5]),
-            )
-        row |= dict(
-            ep=clock(
-                lambda: smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[2], few
-            ),
-            ep_rounds=int(smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[5]),
-            laplace=clock(lambda: smoke.top(L, q, data)[0], few),
-            laplace_steps=int(smoke.top(L, q, data)[3]),
-        )
-        if (
-            n <= 1000
-        ):  # 100 steps of Adam on a mean and a factor: long minus short, since each call compiles again
+            row[f"vi_{rate}"], row[f"rounds_{rate}"] = clock(lambda rate=rate: climb_sites(L, p[0], y, rate, tol=1e-6)[2], few), int(climb_sites(L, p[0], y, rate, tol=1e-6)[5])
+        row |= dict(ep=clock(lambda: smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[2], few), ep_rounds=int(smoke.moments(L, q, data, 0.7, tol=1e-6, careful=False)[5]), laplace=clock(lambda: smoke.top(L, q, data)[0], few), laplace_steps=int(smoke.top(L, q, data)[3]))
+        if n <= 1000:  # 100 steps of Adam on a mean and a factor: long minus short, since each call compiles again
             taken = {k: [] for k in (1, 501)}
             for _ in range(3):
                 for k, times in taken.items():

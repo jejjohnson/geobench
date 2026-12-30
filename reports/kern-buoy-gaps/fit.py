@@ -8,24 +8,11 @@ from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
-os.environ.setdefault(
-    "OMP_NUM_THREADS", "1"
-)  # four models at the same time, one core each
+os.environ.setdefault("OMP_NUM_THREADS", "1")  # four models at the same time, one core each
 import numpy as np  # noqa: E402
 from scipy.linalg import solve_triangular  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
-from spectrum import (
-    GAP,
-    HERE,
-    INERTIAL,
-    LEARN,
-    LONG,
-    MODELS,
-    TEST,
-    beat,
-    rough,
-    windows,
-)  # noqa: E402
+from spectrum import GAP, HERE, INERTIAL, LEARN, LONG, MODELS, TEST, beat, rough, windows  # noqa: E402
 
 
 CONFIG = read_settings(__file__)
@@ -41,15 +28,9 @@ def evidence(k, noise, data):
     whole, total = np.linalg.cholesky(k(T, T) + noise**2 * np.eye(LONG)), 0.0
     for _, y in data:
         g = np.isfinite(y)
-        L = (
-            whole
-            if g.all()
-            else np.linalg.cholesky(k(T[g], T[g]) + noise**2 * np.eye(g.sum()))
-        )
+        L = whole if g.all() else np.linalg.cholesky(k(T[g], T[g]) + noise**2 * np.eye(g.sum()))
         u = solve_triangular(L, y[g] - y[g].mean(), lower=True)
-        total -= (
-            0.5 * u @ u + np.log(np.diag(L)).sum() + 0.5 * len(u) * np.log(2 * np.pi)
-        )
+        total -= 0.5 * u @ u + np.log(np.diag(L)).sum() + 0.5 * len(u) * np.log(2 * np.pi)
     return total
 
 
@@ -57,21 +38,11 @@ def model(name):
     """Learn the settings from the first five summers, then fill 36 hours in each window of the next three."""
     k, *starts = MODELS[name]
     learn, test = windows(LEARN), windows(TEST)
-    loss = lambda t: (
-        -evidence(lambda a, b: k(a, b, *np.exp(t[:-1])), np.exp(t[-1]), learn)
-    )
+    loss = lambda t: -evidence(lambda a, b: k(a, b, *np.exp(t[:-1])), np.exp(t[-1]), learn)
     tries = []
     for start in starts:
         middle = np.log([*start, 0.05])
-        tries.append(
-            minimize(
-                loss,
-                middle,
-                method="L-BFGS-B",
-                bounds=[(m - 2.5, m + 2.5) for m in middle],
-                options=dict(maxiter=60),
-            )
-        )
+        tries.append(minimize(loss, middle, method="L-BFGS-B", bounds=[(m - 2.5, m + 2.5) for m in middle], options=dict(maxiter=60)))
     found = min(tries, key=lambda t: t.fun)
     *q, noise = (float(f"{v:.3g}") for v in np.exp(found.x))
     error, inside, nats = [], [], []
@@ -86,15 +57,7 @@ def model(name):
         error.append(e)
         inside.append(abs(e) < 1.645 * np.sqrt(v))
         nats.append(-0.5 * (e**2 / v + np.log(2 * np.pi * v)))
-    return name, dict(
-        settings=q,
-        noise=noise,
-        evidence=float(evidence(lambda a, b: k(a, b, *q), noise, learn)),
-        error=rms(np.concatenate(error)),
-        held=float(np.concatenate(inside).mean()),
-        nats=float(np.concatenate(nats).mean()),
-        windows=[rms(e) for e in error],
-    )
+    return name, dict(settings=q, noise=noise, evidence=float(evidence(lambda a, b: k(a, b, *q), noise, learn)), error=rms(np.concatenate(error)), held=float(np.concatenate(inside).mean()), nats=float(np.concatenate(nats).mean()), windows=[rms(e) for e in error])
 
 
 def line():
@@ -103,38 +66,14 @@ def line():
     for _, y in windows(TEST):
         a, b = np.isfinite(y) & ~HIDDEN, np.isfinite(y) & HIDDEN
         across = np.interp(T, T[a], y[a])
-        left, right = (
-            across[GAP.start - 3 : GAP.start].mean(),
-            across[GAP.stop : GAP.stop + 3].mean(),
-        )
+        left, right = across[GAP.start - 3 : GAP.start].mean(), across[GAP.stop : GAP.stop + 3].mean()
         straight = np.interp(T, [T[GAP.start - 2], T[GAP.stop + 1]], [left, right])
-        slow = np.convolve(
-            np.pad(across, 12, mode="edge"),
-            np.r_[0.5, np.ones(23), 0.5] / 24,
-            mode="valid",
-        )
-        day = np.array(
-            [(y - slow)[a & (np.arange(LONG) % 24 == h)].mean() for h in range(24)]
-        )[np.arange(LONG) % 24]
-        ends = (
-            day[GAP.start - 3 : GAP.start].mean(),
-            day[GAP.stop : GAP.stop + 3].mean(),
-        )
+        slow = np.convolve(np.pad(across, 12, mode="edge"), np.r_[0.5, np.ones(23), 0.5] / 24, mode="valid")
+        day = np.array([(y - slow)[a & (np.arange(LONG) % 24 == h)].mean() for h in range(24)])[np.arange(LONG) % 24]
+        ends = (day[GAP.start - 3 : GAP.start].mean(), day[GAP.stop : GAP.stop + 3].mean())
         alone.append((straight - y)[b])
-        with_day.append(
-            (
-                straight
-                + day
-                - np.interp(T, [T[GAP.start - 2], T[GAP.stop + 1]], ends)
-                - y
-            )[b]
-        )
-    return dict(
-        line=rms(np.concatenate(alone)),
-        line_day=rms(np.concatenate(with_day)),
-        line_windows=[rms(e) for e in alone],
-        line_day_windows=[rms(e) for e in with_day],
-    )
+        with_day.append((straight + day - np.interp(T, [T[GAP.start - 2], T[GAP.stop + 1]], ends) - y)[b])
+    return dict(line=rms(np.concatenate(alone)), line_day=rms(np.concatenate(with_day)), line_windows=[rms(e) for e in alone], line_day_windows=[rms(e) for e in with_day])
 
 
 def through_window(K):
@@ -155,9 +94,7 @@ def measured(part, n=480):
         y = (y - np.polyval(np.polyfit(t, y, 1), t)) * soft
         all_.append(abs(np.fft.rfft(y)) ** 2 / (soft**2).sum() / 24)
     f, power = np.fft.rfftfreq(n) * 24, np.mean(all_, 0)
-    calm = ((f > 0.3) & (f < 0.8)) | (
-        (f > 2.2) & (f < 6)
-    )  # without the day and what is next to it
+    calm = ((f > 0.3) & (f < 0.8)) | ((f > 2.2) & (f < 6))  # without the day and what is next to it
     return dict(
         frequency=f[1:].tolist(),
         power=power[1:].tolist(),
@@ -174,26 +111,14 @@ def expected(settings, noise, n=480):
     t = np.arange(n) / 24
     s, m, s1, m1 = settings
     tail, day = rough(t, t, s, m), beat(t, t, s1, m1)
-    return {
-        k: through_window(K)[1:].tolist()
-        for k, K in dict(
-            tail=tail, day=day, all=tail + day + noise**2 * np.eye(n)
-        ).items()
-    }
+    return {k: through_window(K)[1:].tolist() for k, K in dict(tail=tail, day=day, all=tail + day + noise**2 * np.eye(n)).items()}
 
 
 def mean_day():
     """The mean summer day of the first five summers, around the daily mean, for each hour UTC."""
-    days = np.concatenate(
-        [(y - np.nanmean(y)).reshape(-1, 24) for _, y in windows(LEARN)]
-    )
+    days = np.concatenate([(y - np.nanmean(y)).reshape(-1, 24) for _, y in windows(LEARN)])
     days = days - np.nanmean(days, 1, keepdims=True)
-    return dict(
-        mean=np.nanmean(days, 0).tolist(),
-        low=np.nanquantile(days, 0.1, 0).tolist(),
-        high=np.nanquantile(days, 0.9, 0).tolist(),
-        days=len(days),
-    )
+    return dict(mean=np.nanmean(days, 0).tolist(), low=np.nanquantile(days, 0.1, 0).tolist(), high=np.nanquantile(days, 0.9, 0).tolist(), days=len(days))
 
 
 def random_waves():
@@ -201,47 +126,17 @@ def random_waves():
     rng, lag, out = np.random.default_rng(CONFIG["seed"]), T[:, None], {}
     exact = rough(T, T[:1], 1.0, 4.0)[:, 0]
     for R in (10, 100, 1000, 10000):
-        f = rng.standard_cauchy((200, R)) / (
-            2 * np.pi * 4.0
-        )  # the spectrum of a Matérn 1/2 is a Cauchy law
-        out[R] = float(
-            np.mean([abs(np.cos(2 * np.pi * lag * w).mean(1) - exact).max() for w in f])
-        )
+        f = rng.standard_cauchy((200, R)) / (2 * np.pi * 4.0)  # the spectrum of a Matérn 1/2 is a Cauchy law
+        out[R] = float(np.mean([abs(np.cos(2 * np.pi * lag * w).mean(1) - exact).max() for w in f]))
     return out
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
         said = dict(models=dict(pool.map(model, MODELS)))
-    said |= dict(
-        learn=len(windows(LEARN)),
-        test=len(windows(TEST)),
-        inertial=float(INERTIAL),
-        **line(),
-        summer=measured((0.42, 0.72)),
-        expected=expected(
-            said["models"]["day"]["settings"], said["models"]["day"]["noise"]
-        ),
-        winter=measured((0.0, 0.25)),
-        day=mean_day(),
-        random=random_waves(),
-    )
+    said |= dict(learn=len(windows(LEARN)), test=len(windows(TEST)), inertial=float(INERTIAL), **line(), summer=measured((0.42, 0.72)), expected=expected(said["models"]["day"]["settings"], said["models"]["day"]["noise"]), winter=measured((0.0, 0.25)), day=mean_day(), random=random_waves())
     (HERE / "fits/spectrum.json").write_text(json.dumps(said, indent=1) + "\n")
     for k, v in said["models"].items():
-        print(
-            k,
-            {
-                a: b if a == "settings" else round(b, 3)
-                for a, b in v.items()
-                if a != "windows"
-            },
-        )
-    print(
-        {k: v for k, v in said.items() if isinstance(v, (int, float))},
-        said["random"],
-        *(
-            {k: v for k, v in said[s].items() if k not in ("frequency", "power")}
-            for s in ("summer", "winter")
-        ),
-    )
+        print(k, {a: b if a == "settings" else round(b, 3) for a, b in v.items() if a != "windows"})
+    print({k: v for k, v in said.items() if isinstance(v, (int, float))}, said["random"], *({k: v for k, v in said[s].items() if k not in ("frequency", "power")} for s in ("summer", "winter")))
     print(np.round(said["day"]["mean"], 2))

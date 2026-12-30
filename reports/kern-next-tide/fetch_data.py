@@ -31,7 +31,9 @@ def piece(first):
     )
     answer = download(SERVER + quote(asked, safe="=&,")).decode()
     rows = [r.split(",") for r in answer.split()[2:]]
-    return [(dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ"), float(v)) for t, v in rows]
+    return [
+        (dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ"), float(v)) for t, v in rows
+    ]
 
 
 if __name__ == "__main__":

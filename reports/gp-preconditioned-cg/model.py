@@ -29,9 +29,7 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).resolve().parent
 EARTH, YEAR, BLOCK = 6371.0, 365.25, CONFIG["block"]
 SEED = CONFIG["seed"]
-TINY = CONFIG[
-    "tiny"
-]  # exp(−80) is zero for us, and smaller numbers make a processor slow
+TINY = CONFIG["tiny"]  # exp(−80) is zero for us, and smaller numbers make a processor slow
 
 
 class Settings(NamedTuple):
@@ -50,11 +48,7 @@ class Settings(NamedTuple):
     @property
     def passing(self):
         """Size, reach and memory of the weather and of the detail."""
-        return (self.size_w, self.far_w, self.long_w), (
-            self.size_d,
-            self.far_d,
-            self.long_d,
-        )
+        return (self.size_w, self.far_w, self.long_w), (self.size_d, self.far_d, self.long_d)
 
     @property
     def variance(self):
@@ -67,15 +61,7 @@ FIRST_GUESS = Settings(*CONFIG["first_guess"])
 def places(lon, lat, day):
     """(N,) three times → (N, 4): km from the centre of the Earth, and days from 1 January 2015."""
     east, north = np.radians(lon), np.radians(lat)
-    return np.stack(
-        [
-            EARTH * np.cos(north) * np.cos(east),
-            EARTH * np.cos(north) * np.sin(east),
-            EARTH * np.sin(north),
-            day,
-        ],
-        1,
-    )
+    return np.stack([EARTH * np.cos(north) * np.cos(east), EARTH * np.cos(north) * np.sin(east), EARTH * np.sin(north), day], 1)
 
 
 class Ships(NamedTuple):
@@ -112,27 +98,15 @@ def around(sea, line):
 def hidden_cruises(sea):
     """Every tenth cruise, in the order in which they left: true for its readings."""
     ids = np.unique(sea.cruise)
-    leaves = np.minimum.reduceat(
-        sea.day[np.argsort(sea.cruise, kind="stable")],
-        np.r_[0, np.cumsum(np.bincount(sea.cruise))[:-1]],
-    )
+    leaves = np.minimum.reduceat(sea.day[np.argsort(sea.cruise, kind="stable")], np.r_[0, np.cumsum(np.bincount(sea.cruise))[:-1]])
     return np.isin(sea.cruise, ids[np.argsort(leaves, kind="stable")][4::10])
 
 
 def kernel(one, two, s):
     """(N, 4), (M, 4) → (N, M). Uses exp(−2 sin²(π Δt / T)) = exp(cos(2π Δt / T) − 1)."""
-    square = (
-        (one[:, :3] ** 2).sum(1)[:, None]
-        + (two[:, :3] ** 2).sum(1)
-        - 2 * one[:, :3] @ two[:, :3].T
-    )
+    square = (one[:, :3] ** 2).sum(1)[:, None] + (two[:, :3] ** 2).sum(1) - 2 * one[:, :3] @ two[:, :3].T
     far = np.sqrt(3 * np.maximum(square, 0))
-    turn = [
-        np.stack(
-            [np.cos(2 * np.pi * x[:, 3] / YEAR), np.sin(2 * np.pi * x[:, 3] / YEAR)], 1
-        )
-        for x in (one, two)
-    ]
+    turn = [np.stack([np.cos(2 * np.pi * x[:, 3] / YEAR), np.sin(2 * np.pi * x[:, 3] / YEAR)], 1) for x in (one, two)]
     late = np.sqrt(3) * np.abs(one[:, 3, None] - two[:, 3])
     a = far / s.far_s
     out = s.size_s**2 * (1 + a) * np.exp(turn[0] @ turn[1].T - 1 - a)
@@ -210,27 +184,17 @@ def times_readings(where, s, vectors):
                 out[j : j + BLOCK] += block.T @ v[i : i + BLOCK]
         return out
 
-    return (
-        sum(POOL.map(part, range(os.cpu_count()))).astype(float) + s.noise**2 * vectors
-    )
+    return sum(POOL.map(part, range(os.cpu_count()))).astype(float) + s.noise**2 * vectors
 
 
 def by_rows(matrix, vector):
     """`matrix @ vector` on all cores. `matrix` has its rows next to each other in memory."""
-    return np.concatenate(
-        list(
-            POOL.map(lambda rows: rows @ vector, np.array_split(matrix, os.cpu_count()))
-        )
-    )
+    return np.concatenate(list(POOL.map(lambda rows: rows @ vector, np.array_split(matrix, os.cpu_count()))))
 
 
 def by_columns(matrix, vectors):
     """`matrixᵀ @ vectors` on all cores."""
-    pairs = zip(
-        np.array_split(matrix, os.cpu_count()),
-        np.array_split(vectors, os.cpu_count()),
-        strict=True,
-    )
+    pairs = zip(np.array_split(matrix, os.cpu_count()), np.array_split(vectors, os.cpu_count()), strict=True)
     return sum(POOL.map(lambda pair: pair[0].T @ pair[1], pairs))
 
 
@@ -245,30 +209,19 @@ class Ready(NamedTuple):
     def solve(self, r):
         if not self.factor.shape[1]:
             return r / self.noise**2
-        return (
-            r - by_rows(self.factor, cho_solve(self.small, by_columns(self.factor, r)))
-        ) / self.noise**2
+        return (r - by_rows(self.factor, cho_solve(self.small, by_columns(self.factor, r)))) / self.noise**2
 
     def logdet(self):
         N, rank = self.factor.shape
-        return 2 * (N - rank) * np.log(self.noise) + (
-            2 * np.log(np.diag(self.small[0])).sum() if rank else 0
-        )
+        return 2 * (N - rank) * np.log(self.noise) + (2 * np.log(np.diag(self.small[0])).sum() if rank else 0)
 
 
 def prepare(where, s, rank):
     """The pivoted Cholesky factor of the kernel, stopped after `rank` columns."""
-    factor, left, pivots = (
-        np.zeros((len(where), rank)),
-        np.full(len(where), s.variance),
-        [],
-    )
+    factor, left, pivots = np.zeros((len(where), rank)), np.full(len(where), s.variance), []
     for k in range(rank):
         p = int(left.argmax())
-        factor[:, k] = (
-            kernel(where, where[p : p + 1], s)[:, 0]
-            - by_rows(factor[:, :k], factor[p, :k])
-        ) / np.sqrt(left[p])
+        factor[:, k] = (kernel(where, where[p : p + 1], s)[:, 0] - by_rows(factor[:, :k], factor[p, :k])) / np.sqrt(left[p])
         left = np.maximum(left - factor[:, k] ** 2, 0)
         pivots.append(p)
     return ready_with(factor, np.array(pivots, int), s, rank)
@@ -277,11 +230,7 @@ def prepare(where, s, rank):
 def ready_with(factor, pivots, s, rank):
     """The preconditioner from the first `rank` columns."""
     factor = np.ascontiguousarray(factor[:, :rank])
-    small = (
-        cho_factor(s.noise**2 * np.eye(rank) + by_columns(factor, factor), lower=True)
-        if rank
-        else None
-    )
+    small = cho_factor(s.noise**2 * np.eye(rank) + by_columns(factor, factor), lower=True) if rank else None
     return Ready(factor, pivots[:rank], small, s.noise)
 
 
@@ -294,10 +243,7 @@ def solve_all(where, y, s, rank, tolerance, watch=None):
     def tell(v, left):
         if watch:
             watch(v, left)
-        print(
-            f"{time.perf_counter() - start:.0f} s, residual {left[0]:.1e}, largest {left.max():.1e}",
-            flush=True,
-        )
+        print(f"{time.perf_counter() - start:.0f} s, residual {left[0]:.1e}, largest {left.max():.1e}", flush=True)
 
     return solve(lambda q: times_readings(where, s, q), ready, y, tolerance, watch=tell)
 

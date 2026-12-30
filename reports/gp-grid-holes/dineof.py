@@ -21,13 +21,8 @@ CONFIG = read_settings(__file__)
 
 
 ROUNDS, EACH = CONFIG["rounds"], CONFIG["each"]
-CLOUDED = CONFIG[
-    "clouded"
-]  # the share of the day's readings that borrowed clouds may hide
-RANKS, FILTERS = (
-    range(*CONFIG["ranks"]),
-    CONFIG["filters"],
-)  # patterns, and the reach of the filter in days
+CLOUDED = CONFIG["clouded"]  # the share of the day's readings that borrowed clouds may hide
+RANKS, FILTERS = range(*CONFIG["ranks"]), CONFIG["filters"]  # patterns, and the reach of the filter in days
 
 
 def rounds(table):
@@ -40,10 +35,7 @@ def rounds(table):
         while True:
             other = rng.integers(len(seen))
             under = seen[day] & ~seen[other]
-            if (
-                other != day
-                and CLOUDED[0] <= under.sum() / seen[day].sum() <= CLOUDED[1]
-            ):
+            if other != day and CLOUDED[0] <= under.sum() / seen[day].sum() <= CLOUDED[1]:
                 break
         hidden[i // EACH, day] = under
     return hidden
@@ -75,9 +67,7 @@ def patterns(sheet, seen, filled, rank, blur, most=300, still=1e-3):
 def dineof(sheet, seen, seed):
     """DINEOF (Beckers and Rixen, 2003): the number of patterns and the filter are those that predict held-out clouds best."""
     rng = np.random.default_rng(seed)
-    days = np.flatnonzero(
-        seen.mean(1) > 0.05
-    )  # DINEOF leaves out days with nearly nothing on them
+    days = np.flatnonzero(seen.mean(1) > 0.05)  # DINEOF leaves out days with nearly nothing on them
     sheet, seen = np.where(seen, sheet, 0.0)[days], seen[days]
     check = np.zeros_like(seen)
     while check.sum() < 0.03 * seen.sum():
@@ -96,11 +86,7 @@ def dineof(sheet, seen, seed):
     blur, filled = smooth(len(days), reach), np.where(seen, sheet, 0.0)
     for r in range(1, rank + 1):
         filled = patterns(sheet, seen, filled, r, blur)
-    return (
-        days,
-        filled,
-        {"patterns": rank, "filter": reach, "held_out": errors[rank, reach]},
-    )
+    return days, filled, {"patterns": rank, "filter": reach, "held_out": errors[rank, reach]}
 
 
 def one_round(job):
@@ -115,18 +101,8 @@ def one_round(job):
 if __name__ == "__main__":
     table, _, _ = bay()
     with Pool(ROUNDS) as pool:
-        found = pool.map(
-            one_round,
-            [
-                (r, np.where(under, np.nan, table))
-                for r, under in enumerate(rounds(table))
-            ],
-        )
+        found = pool.map(one_round, [(r, np.where(under, np.nan, table)) for r, under in enumerate(rounds(table))])
     (HERE / "fits").mkdir(exist_ok=True)
     chosen = [one for _, one in found]
-    np.savez_compressed(
-        HERE / "fits" / "dineof.npz",
-        filled=np.array([one for one, _ in found], np.float32),
-        chosen=json.dumps(chosen),
-    )
+    np.savez_compressed(HERE / "fits" / "dineof.npz", filled=np.array([one for one, _ in found], np.float32), chosen=json.dumps(chosen))
     print(chosen)

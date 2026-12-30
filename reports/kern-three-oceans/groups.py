@@ -11,10 +11,7 @@ from geobench.tutorials.settings import read_settings
 
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
-NORTH, SOUTH = (
-    CONFIG["north"],
-    CONFIG["south"],
-)  # ocean, latitudes and longitudes of each sea
+NORTH, SOUTH = CONFIG["north"], CONFIG["south"]  # ocean, latitudes and longitudes of each sea
 
 
 def seas(where=NORTH):
@@ -24,63 +21,28 @@ def seas(where=NORTH):
     d["longitude"] = (d["longitude"] + 180) % 360 - 180
     sea = np.full(len(d["float"]), -1)
     for c, (ocean, (south, north), (west, east)) in enumerate(where.values()):
-        sea[
-            (d["ocean"] == ocean)
-            & (d["latitude"] > south)
-            & (d["latitude"] < north)
-            & (d["longitude"] >= west)
-            & (d["longitude"] < east)
-        ] = c
+        sea[(d["ocean"] == ocean) & (d["latitude"] > south) & (d["latitude"] < north) & (d["longitude"] >= west) & (d["longitude"] < east)] = c
     q = sea >= 0
-    return dict(
-        T=d["temperature"][q].astype(float),
-        S=d["salinity"][q].astype(float),
-        float=d["float"][q],
-        sea=sea[q],
-        pressure=d["pressure"],
-    )
+    return dict(T=d["temperature"][q].astype(float), S=d["salinity"][q].astype(float), float=d["float"][q], sea=sea[q], pressure=d["pressure"])
 
 
 def draw(d, profiles, many, rng, equal=True):
     """`many` samples (salinity, temperature) from the chosen profiles: as many from each sea, or as they come."""
     levels = d["T"].shape[1]
-    each = (
-        [np.flatnonzero(profiles & (d["sea"] == c)) for c in range(d["sea"].max() + 1)]
-        if equal
-        else [np.flatnonzero(profiles)]
-    )
-    at = np.concatenate(
-        [
-            rng.choice(
-                (p[:, None] * levels + np.arange(levels)).ravel(),
-                many // len(each),
-                replace=False,
-            )
-            for p in each
-        ]
-    )
+    each = [np.flatnonzero(profiles & (d["sea"] == c)) for c in range(d["sea"].max() + 1)] if equal else [np.flatnonzero(profiles)]
+    at = np.concatenate([rng.choice((p[:, None] * levels + np.arange(levels)).ravel(), many // len(each), replace=False) for p in each])
     return np.c_[d["S"].ravel()[at], d["T"].ravel()[at]], d["sea"][at // levels]
 
 
 def right(found, truth):
     """The share of samples in the right group, with the names of the groups given in the best way."""
-    C = np.array(
-        [
-            [((found == i) & (truth == j)).sum() for j in range(truth.max() + 1)]
-            for i in range(found.max() + 1)
-        ]
-    )
+    C = np.array([[((found == i) & (truth == j)).sum() for j in range(truth.max() + 1)] for i in range(found.max() + 1)])
     return float(C[linear_sum_assignment(-C)].sum() / len(truth))
 
 
 def named(found, truth):
     """The same groups, with the number of the sea that each one covers best."""
-    C = np.array(
-        [
-            [((found == i) & (truth == j)).sum() for j in range(truth.max() + 1)]
-            for i in range(found.max() + 1)
-        ]
-    )
+    C = np.array([[((found == i) & (truth == j)).sum() for j in range(truth.max() + 1)] for i in range(found.max() + 1)])
     name = np.empty(len(C), int)
     i, j = linear_sum_assignment(-C)
     name[i] = j
@@ -129,11 +91,7 @@ def kernel_kmeans(K, k, rng, starts=20):
 def one_by_one(K, a, k, rng, sweeps=200):
     """Kernel k-means that moves one sample at a time, as long as this makes the sum smaller. The diagonal of K makes no difference to it."""
     a, S = a.copy(), K @ np.eye(k)[a]
-    size, own, diagonal = (
-        np.bincount(a, minlength=k).astype(float),
-        np.array([S[a == c, c].sum() for c in range(k)]),
-        np.diag(K),
-    )
+    size, own, diagonal = np.bincount(a, minlength=k).astype(float), np.array([S[a == c, c].sum() for c in range(k)]), np.diag(K)
     for _ in range(sweeps):
         moved = 0
         for i in rng.permutation(len(K)):
@@ -141,9 +99,7 @@ def one_by_one(K, a, k, rng, sweeps=200):
             if size[c] == 1:
                 continue
             gain = (own + 2 * S[i] + diagonal[i]) / (size + 1) - own / size
-            gain[c] = own[c] / size[c] - (own[c] - 2 * S[i, c] + diagonal[i]) / (
-                size[c] - 1
-            )  # what its own group would lose
+            gain[c] = own[c] / size[c] - (own[c] - 2 * S[i, c] + diagonal[i]) / (size[c] - 1)  # what its own group would lose
             g = gain.argmax()
             if gain[g] > gain[c] + 1e-12:
                 own[c] -= 2 * S[i, c] - diagonal[i]
@@ -187,14 +143,8 @@ def mixture(Z, k, rng, starts=5, most=200):
             m, logs = P.T @ Z / n[:, None], []
             for c in range(k):
                 e = Z - m[c]
-                L = np.linalg.cholesky(
-                    (e.T * P[:, c]) @ e / n[c] + 1e-4 * np.eye(Z.shape[1])
-                )
-                logs.append(
-                    np.log(n[c] / len(Z))
-                    - np.log(np.diag(L)).sum()
-                    - 0.5 * (np.linalg.solve(L, e.T) ** 2).sum(0)
-                )
+                L = np.linalg.cholesky((e.T * P[:, c]) @ e / n[c] + 1e-4 * np.eye(Z.shape[1]))
+                logs.append(np.log(n[c] / len(Z)) - np.log(np.diag(L)).sum() - 0.5 * (np.linalg.solve(L, e.T) ** 2).sum(0))
             total = np.logaddexp.reduce(logs, 0)
             P = np.exp(np.array(logs) - total).T
             if total.sum() - old < 1e-4:
@@ -210,10 +160,7 @@ def halves(D, k, n, rng, times):
     same = []
     for _ in range(times):
         a, b = np.split(rng.permutation(len(D)), 2)
-        ga, gb = (
-            spectral(leading(normal(graph(D[np.ix_(q, q)], n)))[1], k, rng)
-            for q in (a, b)
-        )
+        ga, gb = (spectral(leading(normal(graph(D[np.ix_(q, q)], n)))[1], k, rng) for q in (a, b))
         near = np.argsort(D[np.ix_(b, a)], 1)[:, :n]
         said = np.stack([(ga[near] == c).sum(1) for c in range(k)], 1).argmax(1)
         same.append(right(said, gb))
@@ -223,6 +170,4 @@ def halves(D, k, n, rng, times):
 def vote(A, groups, new, n):
     """The group that most of the n nearest old samples are in."""
     near = np.argpartition(distances(new, A), n, 1)[:, :n]
-    return np.stack(
-        [(groups[near] == c).sum(1) for c in range(groups.max() + 1)], 1
-    ).argmax(1)
+    return np.stack([(groups[near] == c).sum(1) for c in range(groups.max() + 1)], 1).argmax(1)

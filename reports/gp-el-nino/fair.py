@@ -20,39 +20,20 @@ if __name__ == "__main__":
     record, fits = Record(), json.loads((HERE / "fits/forecast.json").read_text())
     starts, rng = record.starts(LEADS), np.random.default_rng(CONFIG["seed"])
     first = starts[0] + 1 - PAST
-    size, month = (
-        starts[-1] + LEADS + 1 - first,
-        record.month[starts[:, None] + np.arange(1, LEADS + 1)],
-    )
+    size, month = starts[-1] + LEADS + 1 - first, record.month[starts[:, None] + np.arange(1, LEADS + 1)]
     out, edge = {}, (1 - SETUP["level"]) / 2
     for kind, real in fits["settings"].items():
         s = np.array(real["logs"])
         L = np.linalg.cholesky(np.asarray(covariance(kind, s, record, first, size)))
         counts, wide, inside = [], [], []
         for done in range(0, CONFIG["records"], CONFIG["at_once"]):
-            y = np.zeros(
-                (min(CONFIG["at_once"], CONFIG["records"] - done), len(record.y))
-            )
+            y = np.zeros((min(CONFIG["at_once"], CONFIG["records"] - done), len(record.y)))
             y[:, first : first + size] = rng.standard_normal((len(y), size)) @ L.T
             mean, C = forecast(kind, s, record, starts, PAST, LEADS, y)
-            pits = np.asarray(
-                pit_gaussian(
-                    mean,
-                    np.sqrt(np.diagonal(C, axis1=1, axis2=2)),
-                    y[:, starts[:, None] + np.arange(1, LEADS + 1)],
-                )
-            )
+            pits = np.asarray(pit_gaussian(mean, np.sqrt(np.diagonal(C, axis1=1, axis2=2)), y[:, starts[:, None] + np.arange(1, LEADS + 1)]))
             hits = np.abs(pits - 0.5) < 0.5 - edge
-            by_month = np.array(
-                [
-                    [hits[:, month[:, h] == m, h].mean(1) for m in range(12)]
-                    for h in range(LEADS)
-                ]
-            )  # lead, month, record
-            counts += [
-                [np.histogram(pit[:, h], BINS, (0, 1))[0] for h in range(LEADS)]
-                for pit in pits
-            ]
+            by_month = np.array([[hits[:, month[:, h] == m, h].mean(1) for m in range(12)] for h in range(LEADS)])  # lead, month, record
+            counts += [[np.histogram(pit[:, h], BINS, (0, 1))[0] for h in range(LEADS)] for pit in pits]
             wide += list((by_month.max(1) - by_month.min(1)).T)
             inside += list(hits.mean(1))
         counts, wide, inside = np.array(counts), np.array(wide), np.array(inside)
@@ -68,15 +49,7 @@ if __name__ == "__main__":
             as_uneven=(bad >= mine).mean(0).tolist(), as_seasonal=(wide >= months.max(1) - months.min(1) - 1e-9).mean(0).tolist(),
         )  # fmt: skip
         for h in (0, 2, 5, 11):
-            print(
-                kind,
-                h + 1,
-                {k: np.round(v[h], 3).tolist() for k, v in out[kind].items()},
-                "spread here",
-                (months[h].max() - months[h].min()).round(2),
-            )
+            print(kind, h + 1, {k: np.round(v[h], 3).tolist() for k, v in out[kind].items()}, "spread here", (months[h].max() - months[h].min()).round(2))
     # a perfect forecast of one calendar month: one case a year, so nearly independent
-    out["one_month"] = (
-        binom.ppf([0.05, 0.95], len(starts) // 12, SETUP["level"]) / (len(starts) // 12)
-    ).tolist()
+    out["one_month"] = (binom.ppf([0.05, 0.95], len(starts) // 12, SETUP["level"]) / (len(starts) // 12)).tolist()
     (HERE / "fits/fair.json").write_text(json.dumps(out))

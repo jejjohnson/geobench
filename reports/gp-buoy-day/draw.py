@@ -44,17 +44,12 @@ def figure_data():
     water, days = table["water"], table["wind"].resample("D").mean()
     june = (table.index >= JUNE[0]) & (table.index < JUNE[1])
     year, hidden = np.load(HERE / "fits/year.npz"), np.load(HERE / "fits/hidden.npz")
-    nats = json.loads((HERE / "fits/nats.json").read_text(encoding="utf-8"))[
-        "two_weeks"
-    ]
+    nats = json.loads((HERE / "fits/nats.json").read_text(encoding="utf-8"))["two_weeks"]
     errors = pd.read_csv(HERE / "fits/hidden.csv", index_col="way")["to_1630_c"]
     shown = np.flatnonzero((table.index >= SHOWN[0]) & (table.index < SHOWN[1]))
     seen = shown[looks(shown) & water.iloc[shown].notna().to_numpy()]
     half = int((table.index < HALF).sum())
-    curves = {
-        name: rounded(hidden[name][shown[::3] - half], 2)
-        for name in ("page", "alone", "line")
-    }
+    curves = {name: rounded(hidden[name][shown[::3] - half], 2) for name in ("page", "alone", "line")}
     around = [water.iloc[shown].min(), water.iloc[shown].max()]
     return dict(
         year=rounded(water[::12], 1),
@@ -66,44 +61,20 @@ def figure_data():
         day=rounded(year["day"], 3),
         day_bar=rounded(year["day_bar"], 3),
         rest=rounded(year["rest"], 3),
-        k=[
-            rounded(
-                gi.sde_autocovariance(
-                    gi.RBFSDE(jnp.ones(()), jnp.ones(()), order=p),
-                    jnp.linspace(0, 3, 61),
-                ),
-                4,
-            )
-            for p in range(1, 9)
-        ],
-        nats={
-            name: [float(f"{one['nats']:.3g}") for one in nats[name]]
-            for name in ("J", "P", "matern")
-        },
+        k=[rounded(gi.sde_autocovariance(gi.RBFSDE(jnp.ones(()), jnp.ones(()), order=p), jnp.linspace(0, 3, 61)), 4) for p in range(1, 9)],
+        nats={name: [float(f"{one['nats']:.3g}") for one in nats[name]] for name in ("J", "P", "matern")},
         hidden=dict(
             curves,
             water=rounded(water.iloc[shown[::3]], 1),
             bar=rounded(hidden["page_bar"][shown[::3] - half], 3),
-            looks=[
-                [round(float((k - shown[0]) / DAY), 3), float(water.iloc[k])]
-                for k in seen
-            ],
+            looks=[[round(float((k - shown[0]) / DAY), 3), float(water.iloc[k])] for k in seen],
             first=SHOWN[0].day,
             range=[round(float(around[0]) - 0.4, 1), round(float(around[1]) + 0.2, 1)],
         ),
-        errors={
-            name: round(float(errors[name]), 3) for name in ("page", "alone", "line")
-        },
+        errors={name: round(float(errors[name]), 3) for name in ("page", "alone", "line")},
     )
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js", "gp_harmonics.md", [HERE / "buoy.js"], BORROWED
-        ),
-        figure_data(),
-    )
-    print(
-        write_figures(HERE / "html", "harmonics", module, FIGURES, INTRO / "start.css")
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_harmonics.md", [HERE / "buoy.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "harmonics", module, FIGURES, INTRO / "start.css"))

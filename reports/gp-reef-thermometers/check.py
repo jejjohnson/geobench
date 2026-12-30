@@ -5,18 +5,7 @@ import kernellib as kl
 import numpy as np
 from judge import judge, settings
 from pyrox_gp import GPPrior
-from reef import (
-    NOISE,
-    covariance,
-    doubt,
-    for_cells,
-    greedy,
-    information,
-    load,
-    rest,
-    variance,
-    weights,
-)
+from reef import NOISE, covariance, doubt, for_cells, greedy, information, load, rest, variance, weights
 
 
 sea, s, rng = load(), settings(), np.random.default_rng(0)
@@ -26,26 +15,14 @@ C, target = np.asarray(covariance(s, x)), np.arange(60) < 20
 
 # mean and variance, against pyrox
 chosen = greedy(C, 6, for_cells(target))
-prior = GPPrior(
-    kl.Matern(nu=0.5, lengthscale=s["length"], variance=s["size"] ** 2),
-    jnp.asarray(x[chosen]),
-    jitter=0.0,
-)
+prior = GPPrior(kl.Matern(nu=0.5, lengthscale=s["length"], variance=s["size"] ** 2), jnp.asarray(x[chosen]), jitter=0.0)
 theirs = prior.condition(jnp.asarray(maps[0, chosen]), jnp.asarray(NOISE**2))
-assert (
-    abs(
-        theirs.predict_mean(jnp.asarray(x)) - weights(C, chosen) @ maps[0, chosen]
-    ).max()
-    < 1e-4
-)
+assert abs(theirs.predict_mean(jnp.asarray(x)) - weights(C, chosen) @ maps[0, chosen]).max() < 1e-4
 assert abs(theirs.predict_var(jnp.asarray(x)) - variance(C, chosen)).max() < 1e-4
 print("the GP is pyrox's")
 
 # each greedy step, against trying every cell
-for rule, value in (
-    (doubt, lambda S: information(C, S)),
-    (for_cells(target), lambda S: -variance(C, S)[target].sum()),
-):
+for rule, value in ((doubt, lambda S: information(C, S)), (for_cells(target), lambda S: -variance(C, S)[target].sum())):
     S = []
     for i in greedy(C, 5, rule):
         assert i == max(set(range(60)) - set(S), key=lambda c: value([*S, c]))
@@ -70,12 +47,6 @@ print("mutual information is what it says")
 drawn = maps + NOISE * rng.normal(size=(4000, *maps.shape))
 off = drawn[..., chosen] @ weights(C, chosen).T - maps
 told = judge(C, chosen, maps, target)
-inside = (
-    np.abs(off[..., target]) < 1.6449 * np.sqrt(variance(C, chosen)[target])
-).mean()
-assert (
-    abs(np.sqrt((off[..., target] ** 2).mean()) - told["reef"]) < 1e-3
-    and abs(np.sqrt((off[..., target].mean(-1) ** 2).mean()) - told["mean"]) < 1e-3
-    and abs(inside - told["inside"]) < 2e-3
-)
+inside = (np.abs(off[..., target]) < 1.6449 * np.sqrt(variance(C, chosen)[target])).mean()
+assert abs(np.sqrt((off[..., target] ** 2).mean()) - told["reef"]) < 1e-3 and abs(np.sqrt((off[..., target].mean(-1) ** 2).mean()) - told["mean"]) < 1e-3 and abs(inside - told["inside"]) < 2e-3
 print("all good")

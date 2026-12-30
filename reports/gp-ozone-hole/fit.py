@@ -25,23 +25,11 @@ DRAWS, SIZE = CONFIG["draws"], CONFIG["size"]
 
 def fit(seed):
     day = read_day()
-    rows = np.random.default_rng([SEED, seed]).choice(
-        len(day.ozone), SIZE, replace=False
-    )
+    rows = np.random.default_rng([SEED, seed]).choice(len(day.ozone), SIZE, replace=False)
     x, y = day.where[rows], day.ozone[rows] - day.ozone.mean()
-    best = minimize(
-        lambda p: -exact(x, y, Settings(*np.exp(p))),
-        np.log(GUESS),
-        method="Nelder-Mead",
-        options=dict(xatol=2e-3, fatol=0.05, maxiter=150),
-    )
+    best = minimize(lambda p: -exact(x, y, Settings(*np.exp(p))), np.log(GUESS), method="Nelder-Mead", options=dict(xatol=2e-3, fatol=0.05, maxiter=150))
     found = Settings(*np.exp(best.x))
-    return dict(
-        **found._asdict(),
-        score=-best.fun,
-        score_of_guess=exact(x, y, GUESS),
-        converged=bool(best.success),
-    )
+    return dict(**found._asdict(), score=-best.fun, score_of_guess=exact(x, y, GUESS), converged=bool(best.success))
 
 
 if __name__ == "__main__":
@@ -49,10 +37,6 @@ if __name__ == "__main__":
         draws = list(pool.map(fit, range(DRAWS)))
     logs = np.log([[draw[name] for name in Settings._fields] for draw in draws])
     settings = Settings(*np.exp(logs.mean(0)))
-    said = dict(
-        settings=settings._asdict(),
-        spread=dict(zip(Settings._fields, np.exp(logs).std(0, ddof=1), strict=True)),
-        draws=draws,
-    )
+    said = dict(settings=settings._asdict(), spread=dict(zip(Settings._fields, np.exp(logs).std(0, ddof=1), strict=True)), draws=draws)
     (HERE / "fits/settings.json").write_text(json.dumps(said, indent=1) + "\n")
     print(json.dumps(said, indent=1))

@@ -26,23 +26,9 @@ if __name__ == "__main__":
         likelihood=lgm.Binomial(),
     )
     seen = n > 0
-    data = {
-        "y": y[seen],
-        "n_trials": n[seen],
-        "part": part[seen],
-        "sea": np.arange(len(part))[seen],
-    }
-    mean, var = lgm.inla(model, data).predict_moments(
-        {"part": part, "sea": np.arange(len(part))}
-    )
+    data = {"y": y[seen], "n_trials": n[seen], "part": part[seen], "sea": np.arange(len(part))[seen]}
+    mean, var = lgm.inla(model, data).predict_moments({"part": part, "sea": np.arange(len(part))})
     ours = pd.read_csv(HERE / "fits/seas.csv")
-    share, ours_share = (
-        1 / (1 + np.exp(-np.asarray(eta))) for eta in (mean, ours.tenth_both_eta)
-    )
+    share, ours_share = (1 / (1 + np.exp(-np.asarray(eta))) for eta in (mean, ours.tenth_both_eta))
     print("largest gap of a share:", np.abs(share - ours_share).max())
-    print(
-        "ratio of the error bars:",
-        (np.sqrt(np.asarray(var)) / ours.tenth_both_eta_sd)
-        .agg(["min", "max"])
-        .tolist(),
-    )
+    print("ratio of the error bars:", (np.sqrt(np.asarray(var)) / ours.tenth_both_eta_sd).agg(["min", "max"]).tolist())

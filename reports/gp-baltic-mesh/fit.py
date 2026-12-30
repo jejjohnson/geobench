@@ -45,29 +45,18 @@ def fitted(one, keep):
     noise = model.restless(grid, salt, keep) if one.region else np.ones(len(salt))
     x, y, factor = places[keep], salt[keep], noise[keep]
     if one.month:
-        x, y, factor = model.by_month(
-            model.Cells(grid.of[keep], None, None), x, y, day[keep], factor
-        )
+        x, y, factor = model.by_month(model.Cells(grid.of[keep], None, None), x, y, day[keep], factor)
     middle = y.mean()
     sea = model.mesh(one.mesh)
     said = model.listen(model.reads(sea, x), y - middle, factor)
     settings, score = model.fit(sea, said, one.even)
-    lu, mean = model.posterior(
-        model.prior(sea, settings.range, settings.size, one.even), said, settings.noise
-    )
+    lu, mean = model.posterior(model.prior(sea, settings.range, settings.size, one.even), said, settings.noise)
     return settings, score, sea, lu, mean + middle, noise * settings.noise
 
 
 def whole(name):
-    settings, score, sea, lu, mean, noise = fitted(
-        MODELS[name], np.ones(len(model.casts()[1]), bool)
-    )
-    row = dict(
-        settings._asdict(),
-        score=score,
-        nodes=len(sea.nodes),
-        edges_per_range=settings.range / sea.edge,
-    )
+    settings, score, sea, lu, mean, noise = fitted(MODELS[name], np.ones(len(model.casts()[1]), bool))
+    row = dict(settings._asdict(), score=score, nodes=len(sea.nodes), edges_per_range=settings.range / sea.edge)
     row |= dict(noise_low_mid_high=np.percentile(noise, (5, 50, 95)).tolist())
     print(name, row, flush=True)
     return row, (mean, model.spread(lu)) if name == MAP else None

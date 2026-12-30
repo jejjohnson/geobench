@@ -36,15 +36,9 @@ FIGURES = {
 
 
 def figure_data():
-    clock, chain, planted, hide = (
-        json.loads((HERE / f"fits/{name}.json").read_text())
-        for name in ("clock", "chain", "planted", "hide")
-    )
+    clock, chain, planted, hide = (json.loads((HERE / f"fits/{name}.json").read_text()) for name in ("clock", "chain", "planted", "hide"))
     t, y = readings()
-    span, shown = (
-        clock["span"],
-        np.r_[np.arange(1, 100), np.arange(100, len(t) + 1, 10)],
-    )
+    span, shown = clock["span"], np.r_[np.arange(1, 100), np.arange(100, len(t) + 1, 10)]
     return dict(
         age=rounded(t, 2), isotopes=rounded(y, 2), mean=float(y.mean()), claimed=CLOCK["claimed"], live=CONFIG["live"],
         scan=dict(settings=span["settings"], periods=rounded(span["periods"], 4), products=rounded(span["products"], 3), widths=span["widths"], width=CLOCK["width"], one=rounded(np.array(span["gains"])[..., 1], 3)),
@@ -55,18 +49,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(
-        REPORTS / "gp-four-forms/start.js",
-        "gp_evidence.md",
-        [HERE / "ice.js"],
-        BORROWED,
-    )
-    print(
-        write_figures(
-            HERE / "html",
-            "evidence",
-            with_data(module, figure_data()),
-            FIGURES,
-            REPORTS / "gp-four-forms/start.css",
-        )
-    )
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_evidence.md", [HERE / "ice.js"], BORROWED)
+    print(write_figures(HERE / "html", "evidence", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))

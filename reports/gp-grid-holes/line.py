@@ -42,16 +42,9 @@ class FullGrid(Sheet):
 def slopes_from_p(sheet, names, probes, seed):
     """The traces of the slopes with probes from the preconditioner, z ~ N(0, P): the mean of (A^-1 z)' dA (P^-1 z)."""
     rng = np.random.default_rng(seed)
-    z = sheet.root @ rng.standard_normal((sheet.rank, probes)) + np.sqrt(
-        sheet.noise
-    ) * rng.standard_normal((len(sheet.y), probes))
+    z = sheet.root @ rng.standard_normal((sheet.rank, probes)) + np.sqrt(sheet.noise) * rng.standard_normal((len(sheet.y), probes))
     w, ready = sheet.solve(z).x, sheet.unprepare(z)
-    moved = [
-        2 * sheet.noise * ready
-        if n == "noise"
-        else sheet.through(*sheet.slopes_of(n), ready)
-        for n in names
-    ]
+    moved = [2 * sheet.noise * ready if n == "noise" else sheet.through(*sheet.slopes_of(n), ready) for n in names]
     return np.array([-0.5 * (w * m).sum(0).mean() for m in moved])
 
 
@@ -81,49 +74,23 @@ if __name__ == "__main__":
     for day in range(days):
         block = (grid.k_t[day, d] * grid.k_s[:, s]).T
         variance[day] = np.diag(grid.k_s) - (block * cho_solve(root, block)).sum(0)
-    out = {
-        "readings": len(d),
-        "holes": int((~grid.seen).sum()),
-        "places": places,
-        "score_dense": float(score),
-    }
+    out = {"readings": len(d), "holes": int((~grid.seen).sum()), "places": places, "score_dense": float(score)}
     for tol in (1e-2, 1e-4, 1e-6):
         found = grid.solve(grid.y, tol=tol)
         guess = grid.everywhere(found.x)[:, :, 0]
-        out[f"tol_{tol:g}"] = {
-            "steps": found.steps,
-            "largest_difference": float(np.abs(guess - dense).max()),
-        }
+        out[f"tol_{tol:g}"] = {"steps": found.steps, "largest_difference": float(np.abs(guess - dense).max())}
     for probes in (10, 100):
         value, error, _ = grid.score(probes, seed=CONFIG["seed"])
         out[f"score_{probes}"] = {"score": float(value), "error": float(error)}
     spread = grid.draws(64).std(axis=2, ddof=1)
     ratio = spread / np.sqrt(variance)
-    out["draws_64"] = {
-        "mean_ratio": float(ratio.mean()),
-        "sd_ratio": float(ratio.std()),
-    }
-    out["steps"] = {
-        "plain": Sheet(table, distances(km), settings).solve(grid.y).steps,
-        "full_grid": FullGrid(table, distances(km), settings)
-        .prepare()
-        .solve(grid.y)
-        .steps,
-    }
+    out["draws_64"] = {"mean_ratio": float(ratio.mean()), "sd_ratio": float(ratio.std())}
+    out["steps"] = {"plain": Sheet(table, distances(km), settings).solve(grid.y).steps, "full_grid": FullGrid(table, distances(km), settings).prepare().solve(grid.y).steps}
     for rank in (100, 300):
-        out["steps"][f"rank_{rank}"] = (
-            Sheet(table, distances(km), settings, rank).prepare().solve(grid.y).steps
-        )
+        out["steps"][f"rank_{rank}"] = Sheet(table, distances(km), settings, rank).prepare().solve(grid.y).steps
     # the error of the slopes with eight probes, from 20 repeats: draws from the prior against draws from P
-    from_prior = np.std(
-        [grid.slopes(NAMES, 8, seed)[0] for seed in range(20)], axis=0, ddof=1
-    )
-    from_p = np.std(
-        [slopes_from_p(grid, NAMES, 8, seed) for seed in range(20)], axis=0, ddof=1
-    )
-    out["slope_errors_8"] = {
-        "prior": dict(zip(NAMES, from_prior.tolist(), strict=True)),
-        "preconditioner": dict(zip(NAMES, from_p.tolist(), strict=True)),
-    }
+    from_prior = np.std([grid.slopes(NAMES, 8, seed)[0] for seed in range(20)], axis=0, ddof=1)
+    from_p = np.std([slopes_from_p(grid, NAMES, 8, seed) for seed in range(20)], axis=0, ddof=1)
+    out["slope_errors_8"] = {"prior": dict(zip(NAMES, from_prior.tolist(), strict=True)), "preconditioner": dict(zip(NAMES, from_p.tolist(), strict=True))}
     save("line.json", out)
     print(json.dumps(out, indent=1))

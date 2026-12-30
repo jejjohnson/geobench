@@ -18,15 +18,8 @@ BANDS = [0, 30, 60, 120, 240]  # km from the cut
 
 
 def saved_settings():
-    table = (
-        pd.read_csv(HERE / "fits/settings.csv")
-        .query("score_of == 'ring' and kernel == @SHAPE")
-        .set_index("fitted_to")
-    )
-    return {"first": FIRST_GUESS} | {
-        name: np.log(table.loc[name, NAMES].to_numpy(float))
-        for name in ("page", "summer")
-    }
+    table = pd.read_csv(HERE / "fits/settings.csv").query("score_of == 'ring' and kernel == @SHAPE").set_index("fitted_to")
+    return {"first": FIRST_GUESS} | {name: np.log(table.loc[name, NAMES].to_numpy(float)) for name in ("page", "summer")}
 
 
 def at_crossings(runs, settings):
@@ -48,43 +41,13 @@ def at_crossings(runs, settings):
     rows = []
     for hours in HOURS:
         for where, runs_kept in (("summer", len(runs)), ("page", 1)):
-            keep = (
-                (table["hours"].abs() < hours) & (table["run"] < runs_kept)
-            ).to_numpy()
+            keep = ((table["hours"].abs() < hours) & (table["run"] < runs_kept)).to_numpy()
             for name, miss in away.items():
-                gain = (
-                    pd.Series(miss[keep] ** 2 - away["archive"][keep] ** 2)
-                    .groupby(table["run"][keep].to_numpy())
-                    .sum()
-                )
-                bar = (
-                    np.sqrt((gain**2).sum())
-                    / keep.sum()
-                    / (2 * rms(away["archive"][keep]))
-                )  # whole passes vary together
+                gain = pd.Series(miss[keep] ** 2 - away["archive"][keep] ** 2).groupby(table["run"][keep].to_numpy()).sum()
+                bar = np.sqrt((gain**2).sum()) / keep.sum() / (2 * rms(away["archive"][keep]))  # whole passes vary together
                 typical = np.median(np.abs(miss[keep])) / 0.6745
-                rows.append(
-                    [
-                        where,
-                        hours,
-                        int(keep.sum()),
-                        name,
-                        rms(miss[keep]),
-                        typical,
-                        expected[name],
-                        bar,
-                    ]
-                )
-    columns = [
-        "passes",
-        "within_hours",
-        "crossings",
-        "height",
-        "rms_cm",
-        "typical_cm",
-        "expected_cm",
-        "bar_against_archive_cm",
-    ]
+                rows.append([where, hours, int(keep.sum()), name, rms(miss[keep]), typical, expected[name], bar])
+    columns = ["passes", "within_hours", "crossings", "height", "rms_cm", "typical_cm", "expected_cm", "bar_against_archive_cm"]
     return pd.DataFrame(rows, columns=columns)
 
 
@@ -95,30 +58,14 @@ def near_a_cut(runs, theta):
         y, step = run["y"], run["step"]
         whole = line_guess(theta, y, step)[0]
         middle = len(y) // 2
-        for half, truth in (
-            (y[:middle][::-1], whole[:middle][::-1]),
-            (y[middle:], whole[middle:]),
-        ):  # the cut comes first
+        for half, truth in ((y[:middle][::-1], whole[:middle][::-1]), (y[middle:], whole[middle:])):  # the cut comes first
             line, count = line_guess(theta, half, step)
             miss = np.stack([ring_guess(theta, half, step)[0] - truth, line - truth])
             km = step * np.arange(len(half))
             for low, high in zip(BANDS[:-1], BANDS[1:]):
-                rows.append(
-                    [
-                        i == 0,
-                        low,
-                        high,
-                        *np.mean(miss[:, (km >= low) & (km < high)] ** 2, axis=1),
-                        count,
-                    ]
-                )
-    table = pd.DataFrame(
-        rows, columns=["page", "from_km", "to_km", "ring_cm", "line_cm", "rounds"]
-    )
-    out = {
-        name: np.sqrt(part.groupby(["from_km", "to_km"])[["ring_cm", "line_cm"]].mean())
-        for name, part in (("summer", table), ("page", table[table["page"]]))
-    }
+                rows.append([i == 0, low, high, *np.mean(miss[:, (km >= low) & (km < high)] ** 2, axis=1), count])
+    table = pd.DataFrame(rows, columns=["page", "from_km", "to_km", "ring_cm", "line_cm", "rounds"])
+    out = {name: np.sqrt(part.groupby(["from_km", "to_km"])[["ring_cm", "line_cm"]].mean()) for name, part in (("summer", table), ("page", table[table["page"]]))}
     out = pd.concat(out, names=["passes"]).reset_index()
     return out.assign(most_rounds=table["rounds"].max())
 

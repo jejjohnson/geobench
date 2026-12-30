@@ -48,14 +48,7 @@ def load(name):
 
 
 def flat(lat, lon, hour):
-    return np.stack(
-        [
-            (np.asarray(lon) - 185.0) * DEGREE,
-            np.asarray(lat) * DEGREE,
-            np.asarray(hour),
-        ],
-        -1,
-    )
+    return np.stack([(np.asarray(lon) - 185.0) * DEGREE, np.asarray(lat) * DEGREE, np.asarray(hour)], -1)
 
 
 def altimeters(start, end):
@@ -65,19 +58,14 @@ def altimeters(start, end):
     s = {k: v[keep] for k, v in s.items() if k != "names"}
     order = np.lexsort((s["hour"], s["satellite"]))
     s = {k: v[order] for k, v in s.items()}
-    new = (np.diff(s["satellite"], prepend=-1) != 0) | (
-        np.diff(s["hour"], prepend=-1e9) > 0.2
-    )
+    new = (np.diff(s["satellite"], prepend=-1) != 0) | (np.diff(s["hour"], prepend=-1e9) > 0.2)
     crossing = np.cumsum(new) - 1
     begin = s["hour"][np.flatnonzero(new)][crossing]
     # 7 km of track in a second
     piece = np.floor((s["hour"] - begin) * 3600 / 7.4).astype(int)
     name = crossing * 1000 + piece
     ids, back, many = np.unique(name, return_inverse=True, return_counts=True)
-    mean = {
-        k: np.bincount(back, s[k]) / many
-        for k in ("lat", "lon", "hour", "speed", "satellite")
-    }
+    mean = {k: np.bincount(back, s[k]) / many for k in ("lat", "lon", "hour", "speed", "satellite")}
     at = {i: j for j, i in enumerate(ids) if many[j] >= 5}
     rows = []
     for group in np.unique(ids // PIECES):
@@ -86,44 +74,27 @@ def altimeters(start, end):
             rows.append(found)
     rows = np.array(rows)
     where = flat(mean["lat"], mean["lon"], mean["hour"])[rows]
-    return Readings(
-        where,
-        mean["speed"][rows].mean(1),
-        mean["satellite"][rows[:, 0]].astype(int),
-        ids[rows[:, 0]] // 1000,
-    )
+    return Readings(where, mean["speed"][rows].mean(1), mean["satellite"][rows[:, 0]].astype(int), ids[rows[:, 0]] // 1000)
 
 
 def buoys(start, end):
     """(B, 3) places and (B, 2) daily means of the wind at 10 m, and the station."""
     b = load("buoys")
     keep = (b["hour"] >= start) & (b["hour"] < end)
-    return (
-        flat(b["lat"], b["lon"], b["hour"])[keep],
-        RISE * np.stack([b["east"], b["north"]], 1)[keep],
-        b["station"][keep].astype(int),
-    )
+    return flat(b["lat"], b["lon"], b["hour"])[keep], RISE * np.stack([b["east"], b["north"]], 1)[keep], b["station"][keep].astype(int)
 
 
 def scatterometer(start, end):
     a = load("scatterometer")
     keep = (a["hour"] >= start) & (a["hour"] < end)
-    return (
-        flat(a["lat"], a["lon"], a["hour"])[keep],
-        np.stack([a["east"], a["north"]], 1)[keep],
-        a["instrument"][keep].astype(int),
-    )
+    return flat(a["lat"], a["lon"], a["hour"])[keep], np.stack([a["east"], a["north"]], 1)[keep], a["instrument"][keep].astype(int)
 
 
 # ---- the prior. For each component: size, reach to the east, to the north, in time, mean; squalls: size, reach, time
 def matern(p, a, b):
     """(..., n, 3), (..., m, 3) to (..., n, m)."""
     a, b = a / p[1:4], b / p[1:4]
-    square = (
-        (a**2).sum(-1)[..., :, None]
-        + (b**2).sum(-1)[..., None, :]
-        - 2 * a @ jnp.swapaxes(b, -1, -2)
-    )
+    square = (a**2).sum(-1)[..., :, None] + (b**2).sum(-1)[..., None, :] - 2 * a @ jnp.swapaxes(b, -1, -2)
     r = jnp.sqrt(3 * jnp.maximum(square, 1e-14))
     return p[0] ** 2 * (1 + r) * jnp.exp(-r)
 
@@ -137,24 +108,13 @@ class Field(NamedTuple):
     weight: jnp.ndarray  # (2, B)
 
     def mean(self, x):
-        return jnp.stack(
-            [
-                self.p[c, 4] + matern(self.p[c], x, self.where) @ self.weight[c]
-                for c in range(2)
-            ],
-            -1,
-        )
+        return jnp.stack([self.p[c, 4] + matern(self.p[c], x, self.where) @ self.weight[c] for c in range(2)], -1)
 
     def cov(self, a, b):
         """(2, n, m), without the squalls."""
         out = []
         for c in range(2):
-            left, right = (
-                solve_triangular(
-                    self.root[c], matern(self.p[c], self.where, x), lower=True
-                )
-                for x in (a, b)
-            )
+            left, right = (solve_triangular(self.root[c], matern(self.p[c], self.where, x), lower=True) for x in (a, b))
             out.append(matern(self.p[c], a, b) - left.T @ right)
         return jnp.stack(out)
 
@@ -162,17 +122,8 @@ class Field(NamedTuple):
 def ask_buoys(p, where, wind, noise):
     """Two exact regressions. `noise`: the error of a buoy, (2,), m/s."""
     p, where, wind = jnp.asarray(p), jnp.asarray(where), jnp.asarray(wind)
-    root = jnp.stack(
-        [
-            jnp.linalg.cholesky(
-                matern(p[c], where, where) + noise[c] ** 2 * jnp.eye(len(where))
-            )
-            for c in range(2)
-        ]
-    )
-    weight = jnp.stack(
-        [cho_solve((root[c], True), wind[:, c] - p[c, 4]) for c in range(2)]
-    )
+    root = jnp.stack([jnp.linalg.cholesky(matern(p[c], where, where) + noise[c] ** 2 * jnp.eye(len(where))) for c in range(2)])
+    weight = jnp.stack([cho_solve((root[c], True), wind[:, c] - p[c, 4]) for c in range(2)])
     return Field(p, where, root, weight)
 
 
@@ -180,9 +131,7 @@ def ask_buoys(p, where, wind, noise):
 def hermite(D, order):
     x, w = np.polynomial.hermite_e.hermegauss(order)
     w = w / w.sum()
-    return np.array(list(product(x, repeat=D))), np.array(
-        [np.prod(c) for c in product(w, repeat=D)]
-    )
+    return np.array(list(product(x, repeat=D))), np.array([np.prod(c) for c in product(w, repeat=D)])
 
 
 def cubature(D):
@@ -197,22 +146,12 @@ def unscented(D):
 
 def fifth(D):
     """McNamee and Stenger: exact up to degree 5, on 2 D² + 1 points."""
-    pairs = [
-        (i, j, a, b)
-        for i in range(D)
-        for j in range(i)
-        for a in (1, -1)
-        for b in (1, -1)
-    ]
+    pairs = [(i, j, a, b) for i in range(D) for j in range(i) for a in (1, -1) for b in (1, -1)]
     two = np.zeros((len(pairs), D))
     for k, (i, j, a, b) in enumerate(pairs):
         two[k, i], two[k, j] = a, b
     points = np.sqrt(3) * np.concatenate([np.zeros((1, D)), np.eye(D), -np.eye(D), two])
-    return points, np.r_[
-        1 + (D * D - 7 * D) / 18,
-        np.full(2 * D, (4 - D) / 18),
-        np.full(len(pairs), 1 / 36),
-    ]
+    return points, np.r_[1 + (D * D - 7 * D) / 18, np.full(2 * D, (4 - D) / 18), np.full(len(pairs), 1 / 36)]
 
 
 # ---- the instrument
@@ -255,9 +194,7 @@ class Sites(NamedTuple):
 
     A: jnp.ndarray  # (N, PIECES, 2)
     b: jnp.ndarray  # (N,)
-    var: (
-        jnp.ndarray
-    )  # (N,), the made-up variance ṽ: that of the instrument and the extra one
+    var: jnp.ndarray  # (N,), the made-up variance ṽ: that of the instrument and the extra one
 
 
 class Belief(NamedTuple):
@@ -276,11 +213,7 @@ def prior_of(field, where):
     """`field` at the pieces, plus the squalls."""
     x = jnp.asarray(where).reshape(-1, 3)
     cov = field.cov(x, x)
-    return Prior(
-        x,
-        field.mean(x).reshape(*where.shape[:2], 2),
-        tuple(cov[c] + squalls(field.p[c], x, x) for c in range(2)),
-    )
+    return Prior(x, field.mean(x).reshape(*where.shape[:2], 2), tuple(cov[c] + squalls(field.p[c], x, x) for c in range(2)))
 
 
 def blocks(prior):
@@ -303,23 +236,15 @@ def through(A, table):
 def regress(prior, sites, y):
     """GP regression on the sites. Also what each reading's own 2 · PIECES numbers look like afterwards."""
     N, K = prior.mean.shape[:2]
-    half = [
-        through(sites.A[..., c], prior.cov[c]) for c in range(2)
-    ]  # Cov(reading, piece)
+    half = [through(sites.A[..., c], prior.cov[c]) for c in range(2)]  # Cov(reading, piece)
     whole = sum(through(sites.A[..., c], half[c].T).T for c in range(2))
     root = jnp.linalg.cholesky(whole + jnp.diag(sites.var))
     left = y - (sites.A * prior.mean).sum((1, 2)) - sites.b
     weight = cho_solve((root, True), left)
     mean = prior.mean + jnp.stack([h.T @ weight for h in half], -1).reshape(N, K, 2)
-    V = jnp.stack([solve_triangular(root, h, lower=True) for h in half], -1).reshape(
-        N, N, 2 * K
-    )
+    V = jnp.stack([solve_triangular(root, h, lower=True) for h in half], -1).reshape(N, N, 2 * K)
     cov = blocks(prior) - jnp.einsum("inj,ink->njk", V, V)
-    log_p = (
-        -0.5 * left @ weight
-        - jnp.log(jnp.diag(root)).sum()
-        - 0.5 * N * jnp.log(2 * jnp.pi)
-    )
+    log_p = -0.5 * left @ weight - jnp.log(jnp.diag(root)).sum() - 0.5 * N * jnp.log(2 * jnp.pi)
     return Belief(prior.where, sites, root, weight), mean, cov, log_p
 
 
@@ -344,9 +269,7 @@ def recipe(prior, y, noise, how, rounds):
             fresh = one(mean, cov)
             old, now = 0.5 / sites.var, 0.5 / fresh.var
             blend = lambda a, b: ((a.T * old + b.T * now) / (old + now)).T
-            sites = Sites(
-                blend(sites.A, fresh.A), blend(sites.b, fresh.b), 1 / (old + now)
-            )
+            sites = Sites(blend(sites.A, fresh.A), blend(sites.b, fresh.b), 1 / (old + now))
         before = mean
         belief, mean, cov, _ = regress(prior, sites, y)
         moved.append(float(jnp.sqrt(((mean - before) ** 2).mean())))

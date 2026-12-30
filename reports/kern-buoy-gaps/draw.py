@@ -32,31 +32,12 @@ def readings(y):
 
 def figure_data():
     said = json.loads((HERE / "fits/spectrum.json").read_text())
-    curve = lambda s: dict(
-        f=np.round(s["frequency"], 4).tolist(),
-        p=[float(f"{v:.3g}") for v in s["power"]],
-    )
-    models = {
-        k: dict(settings=v["settings"], noise=v["noise"], error=v["error"])
-        for k, v in said["models"].items()
-    }
+    curve = lambda s: dict(f=np.round(s["frequency"], 4).tolist(), p=[float(f"{v:.3g}") for v in s["power"]])
+    models = {k: dict(settings=v["settings"], noise=v["noise"], error=v["error"]) for k, v in said["models"].items()}
     # the window to show first is the one whose error with the daily part is in the middle of all
     errors = said["models"]["day"]["windows"]
     first = int(np.argsort(errors)[len(errors) // 2]) + 1
-    return dict(
-        models=models,
-        summer=curve(said["summer"]),
-        winter=curve(said["winter"]),
-        expected={
-            k: [float(f"{v:.3g}") for v in p] for k, p in said["expected"].items()
-        },
-        inertial=said["inertial"],
-        gap=[GAP.start, GAP.stop],
-        windows=[dict(hour=h, y=readings(y)) for h, y in windows(TEST)],
-        first=first,
-        random=said["random"],
-        day=said["day"],
-    )
+    return dict(models=models, summer=curve(said["summer"]), winter=curve(said["winter"]), expected={k: [float(f"{v:.3g}") for v in p] for k, p in said["expected"].items()}, inertial=said["inertial"], gap=[GAP.start, GAP.stop], windows=[dict(hour=h, y=readings(y)) for h, y in windows(TEST)], first=first, random=said["random"], day=said["day"])
 
 
 if __name__ == "__main__":

@@ -37,14 +37,9 @@ def one_year(year):
     for wait in (1, 2, 4, 8, None):
         try:
             with tempfile.NamedTemporaryFile(suffix=".nc") as file:
-                urllib.request.urlretrieve(
-                    f"{STORE}/OLR-Daily_v02r00_s{year}0101_e{year}1231.nc", file.name
-                )
+                urllib.request.urlretrieve(f"{STORE}/OLR-Daily_v02r00_s{year}0101_e{year}1231.nc", file.name)
                 with netCDF4.Dataset(file.name) as data:
-                    days, olr = (
-                        np.asarray(data["time"][:]),
-                        np.ma.filled(data["olr"][:, BAND].astype(np.float32), np.nan),
-                    )
+                    days, olr = np.asarray(data["time"][:]), np.ma.filled(data["olr"][:, BAND].astype(np.float32), np.nan)
             break
         except (OSError, http.client.HTTPException):
             if wait is None:

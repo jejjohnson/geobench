@@ -24,38 +24,17 @@ SOURCE = "https://www.ncei.noaa.gov/data/global-summary-of-the-day/access"
 
 def one_year(year):
     rows = []
-    for r in csv.DictReader(
-        io.StringIO(
-            urllib.request.urlopen(
-                f"{SOURCE}/{year}/{CONFIG['station']}.csv", timeout=120
-            )
-            .read()
-            .decode()
-        )
-    ):
+    for r in csv.DictReader(io.StringIO(urllib.request.urlopen(f"{SOURCE}/{year}/{CONFIG['station']}.csv", timeout=120).read().decode())):
         fahrenheit = float(r["TEMP"])
         if fahrenheit < 900 and int(r["TEMP_ATTRIBUTES"]) >= CONFIG["reports"]:
-            rows.append(
-                (
-                    year,
-                    dt.date.fromisoformat(r["DATE"]).timetuple().tm_yday,
-                    (fahrenheit - 32) / 1.8,
-                )
-            )
+            rows.append((year, dt.date.fromisoformat(r["DATE"]).timetuple().tm_yday, (fahrenheit - 32) / 1.8))
     return rows
 
 
 if __name__ == "__main__":
     first, last = CONFIG["years"]
     with ThreadPoolExecutor(8) as pool:
-        rows = np.array(
-            [r for year in pool.map(one_year, range(first, last + 1)) for r in year]
-        )
+        rows = np.array([r for year in pool.map(one_year, range(first, last + 1)) for r in year])
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(
-        HERE / "data/days.npz",
-        year=rows[:, 0].astype(int),
-        day=rows[:, 1],
-        celsius=rows[:, 2].astype(np.float32),
-    )
+    np.savez_compressed(HERE / "data/days.npz", year=rows[:, 0].astype(int), day=rows[:, 1], celsius=rows[:, 2].astype(np.float32))
     print(len(rows), "days")

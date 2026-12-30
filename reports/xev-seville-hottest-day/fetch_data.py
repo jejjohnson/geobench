@@ -23,25 +23,11 @@ NOAA = "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/{}.csv"
 
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
-    months = pd.read_parquet(
-        io.BytesIO(read_stored(CONFIG["aemet"])),
-        columns=["station_id", "time", "temperature_max", "temperature_max_date"],
-    )
+    months = pd.read_parquet(io.BytesIO(read_stored(CONFIG["aemet"])), columns=["station_id", "time", "temperature_max", "temperature_max_date"])
     months = months[months.station_id == CONFIG["station"]].sort_values("time")
-    months = pd.DataFrame(
-        dict(
-            month=months.time.dt.strftime("%Y-%m"),
-            highest=months.temperature_max,
-            day=months.temperature_max_date.dt.strftime("%Y-%m-%d"),
-        )
-    )
+    months = pd.DataFrame(dict(month=months.time.dt.strftime("%Y-%m"), highest=months.temperature_max, day=months.temperature_max_date.dt.strftime("%Y-%m-%d")))
     months.to_csv(HERE / "data/aemet.csv", index=False)
     days = pd.read_csv(io.BytesIO(download(NOAA.format(CONFIG["noaa"]))), dtype=str)
     days = days[(days.ELEMENT == "TMAX") & days.Q_FLAG.isna()]
-    pd.DataFrame(
-        dict(
-            day=pd.to_datetime(days.DATE).dt.strftime("%Y-%m-%d"),
-            highest=days.DATA_VALUE.astype(float) / 10,
-        )
-    ).to_csv(HERE / "data/noaa.csv", index=False)
+    pd.DataFrame(dict(day=pd.to_datetime(days.DATE).dt.strftime("%Y-%m-%d"), highest=days.DATA_VALUE.astype(float) / 10)).to_csv(HERE / "data/noaa.csv", index=False)
     print(f"{len(months)} months from AEMET, {len(days)} days from NOAA")

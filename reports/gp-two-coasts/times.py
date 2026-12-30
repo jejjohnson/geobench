@@ -32,30 +32,12 @@ def one(h, night, settings, counts):
     field = model.on_nodes(sea, night.sst[k], night.x, night.y)
     seen = np.flatnonzero(np.isfinite(field))
     y = field[seen] - field[seen].mean()
-    theta = (
-        settings["water"]["reach"],
-        settings["water"]["size"],
-        settings["water"]["noise"],
-    )
+    theta = settings["water"]["reach"], settings["water"]["size"], settings["water"]["noise"]
     lu, _ = model._factor(model.precision(sea, *theta[:2])[0])
     column = np.diff(lu.L.tocsc().indptr).astype(float)
-    row = dict(
-        h=h,
-        nodes=len(sea.cell),
-        readings=len(seen),
-        entries=int(lu.L.nnz),
-        multiplications=float((column**2).sum() / 2),
-    )
-    row["neighbours"] = best_seconds(
-        lambda: model.neighbours(sea, seen, y, theta), REPEATS
-    )
-    row["dense"] = (
-        best_seconds(
-            lambda: model.straight(sea.xy, seen, y, theta), 3 if len(seen) < 2000 else 1
-        )
-        if len(seen) < DENSE
-        else np.nan
-    )
+    row = dict(h=h, nodes=len(sea.cell), readings=len(seen), entries=int(lu.L.nnz), multiplications=float((column**2).sum() / 2))
+    row["neighbours"] = best_seconds(lambda: model.neighbours(sea, seen, y, theta), REPEATS)
+    row["dense"] = best_seconds(lambda: model.straight(sea.xy, seen, y, theta), 3 if len(seen) < 2000 else 1) if len(seen) < DENSE else np.nan
 
     def by_patterns(share, find):
         """The three bills of the patterns: finding them, the matrix of the night, and a score."""
@@ -69,16 +51,11 @@ def one(h, night, settings, counts):
 
     start = np.random.default_rng(CONFIG["seed"]).normal(size=len(sea.cell))
     for share, m in counts.items():
-        by_patterns(
-            share, lambda m=m: eigsh(sea.L, m, sigma=-1e-3 * (h / 25) ** 2, v0=start)
-        )
+        by_patterns(share, lambda m=m: eigsh(sea.L, m, sigma=-1e-3 * (h / 25) ** 2, v0=start))
     # so many patterns that only all of them at once are worth computing; the score does not know the nodes, one size is enough
     m = settings["patterns_99.9"]["count"]
     if m < len(sea.cell) < 2 * m:
-        by_patterns(
-            "99.9",
-            lambda: tuple(part[..., :m] for part in np.linalg.eigh(sea.L.toarray())),
-        )
+        by_patterns("99.9", lambda: tuple(part[..., :m] for part in np.linalg.eigh(sea.L.toarray())))
     print(row, flush=True)
     return row
 

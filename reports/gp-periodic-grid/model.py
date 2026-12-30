@@ -27,10 +27,7 @@ def load_runs():
     """Every complete stretch of Sentinel-6, longest first. The first one is the pass of the page."""
     file = np.load(HERE / "data/runs.npz")
     edges = np.cumsum(file["length"])[:-1]
-    split = {
-        k: np.split(file[k].astype(float), edges)
-        for k in ("latitude", "longitude", "raw", "archive")
-    }
+    split = {k: np.split(file[k].astype(float), edges) for k in ("latitude", "longitude", "raw", "archive")}
     runs = []
     for i, length in enumerate(file["length"]):
         run = {k: split[k][i] for k in split}
@@ -40,11 +37,7 @@ def load_runs():
         run["step"] = float(np.mean(2 * 6371.0 * np.arcsin(np.sqrt(chord))))
         run["mean"] = run["raw"].mean()
         run["y"] = run["raw"] - run["mean"]
-        run |= {
-            "track": int(file["track"][i]),
-            "cycle": int(file["cycle"][i]),
-            "length": int(length),
-        }
+        run |= {"track": int(file["track"][i]), "cycle": int(file["cycle"][i]), "length": int(length)}
         runs.append(run)
     return runs
 
@@ -135,12 +128,7 @@ def line_score(theta, y, step, shape="matern32"):
     solved, ones = cho_solve(factor, np.stack([y, np.ones(len(y))], axis=1)).T
     certain = ones.sum()  # of the mean, 1ᵀ A⁻¹ 1
     volume += np.log(certain / len(y))  # and we pay for not knowing it
-    return -0.5 * (
-        y @ solved
-        - solved.sum() ** 2 / certain
-        + volume
-        + (len(y) - 1) * np.log(2 * np.pi)
-    )
+    return -0.5 * (y @ solved - solved.sum() ** 2 / certain + volume + (len(y) - 1) * np.log(2 * np.pi))
 
 
 def climb(score, start=FIRST_GUESS):
@@ -152,12 +140,7 @@ def climb(score, start=FIRST_GUESS):
     unit = h * np.eye(3)
 
     def bend(a, b):
-        return (
-            score(best + a + b)
-            - score(best + a - b)
-            - score(best - a + b)
-            + score(best - a - b)
-        )
+        return score(best + a + b) - score(best + a - b) - score(best - a + b) + score(best - a - b)
 
     bends = np.array([[-bend(a, b) / (4 * h * h) for b in unit] for a in unit])
     return best, -found.fun, np.sqrt(np.diag(np.linalg.inv(bends)))
@@ -165,9 +148,7 @@ def climb(score, start=FIRST_GUESS):
 
 def half_wave(theta, step, n, shape="matern32"):
     """The wavelength (km) of which the best guess keeps a half."""
-    s = np.maximum(
-        wave_variances(theta, n, step, shape)[1 : n // 2], 1e-12
-    )  # a Gauss kernel rounds to 0
+    s = np.maximum(wave_variances(theta, n, step, shape)[1 : n // 2], 1e-12)  # a Gauss kernel rounds to 0
     noise = np.exp(2 * theta[2])
     wave = n * step / np.arange(1, n // 2)
     return float(np.exp(np.interp(0.0, np.log(noise / s), np.log(wave))))

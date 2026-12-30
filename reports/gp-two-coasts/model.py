@@ -31,9 +31,7 @@ HERE = Path(__file__).resolve().parent
 SPACING = CONFIG["spacing"]  # km
 SOUTH, WEST = CONFIG["south"], CONFIG["west"]  # degrees
 KM = 111.32  # per degree of latitude
-EAST_KM = KM * np.cos(
-    np.radians(26.6)
-)  # per degree of longitude, in the middle of the box
+EAST_KM = KM * np.cos(np.radians(26.6))  # per degree of longitude, in the middle of the box
 # Down the middle of the peninsula, by land, to Cabo San Lucas, and on to Cabo Corrientes: the mouth of the Gulf
 PENINSULA = np.array(CONFIG["peninsula"])  # fmt: skip
 CORRIENTES = np.array(CONFIG["corrientes"])
@@ -45,9 +43,7 @@ class Sea(NamedTuple):
 
     h: float
     shape: tuple  # rows and columns of the box
-    cell: (
-        np.ndarray
-    )  # (N_x,), the number of each node's cell, row by row from the south-west
+    cell: np.ndarray  # (N_x,), the number of each node's cell, row by row from the south-west
     links: np.ndarray  # (links, 2)
     L: sp.csc_matrix  # (N_x, N_x)
     xy: np.ndarray  # (N_x, 2), the middle of each cell, km
@@ -116,10 +112,7 @@ def cells(x, y, h):
     """The cell of each pixel, and the rows and columns of the box; −1 outside the whole cells."""
     rows, cols = int(y.max() // h), int(x.max() // h)
     i, j = np.floor(x / h).astype(int), np.floor(y / h).astype(int)
-    return np.where((i >= 0) & (j >= 0) & (i < cols) & (j < rows), j * cols + i, -1), (
-        rows,
-        cols,
-    )
+    return np.where((i >= 0) & (j >= 0) & (i < cols) & (j < rows), j * cols + i, -1), (rows, cols)
 
 
 def sea(land, x, y, h=SPACING):
@@ -139,14 +132,7 @@ def sea(land, x, y, h=SPACING):
     new[kept] = np.arange(len(kept))
     links = new[links]
     links = links[(links >= 0).all(1)]
-    return Sea(
-        h,
-        (rows, cols),
-        kept,
-        links,
-        _laplacian(links, len(kept)),
-        np.stack([kept % cols + 0.5, kept // cols + 0.5], 1) * h,
-    )
+    return Sea(h, (rows, cols), kept, links, _laplacian(links, len(kept)), np.stack([kept % cols + 0.5, kept // cols + 0.5], 1) * h)
 
 
 def _joined(links, count):
@@ -179,14 +165,10 @@ def from_peninsula(sea, land, x, y):
     from scipy.ndimage import label
     from scipy.spatial import cKDTree
 
-    south = land & (
-        y < (31.6 - SOUTH) * KM
-    )  # below the delta of the Colorado the peninsula is a piece of its own
+    south = land & (y < (31.6 - SOUTH) * KM)  # below the delta of the Colorado the peninsula is a piece of its own
     parts, _ = label(south, np.ones((3, 3)))
     middle = to_km(-113.25, 28.0)
-    ours = parts[
-        np.unravel_index(np.hypot(x - middle[0], y - middle[1]).argmin(), x.shape)
-    ]
+    ours = parts[np.unravel_index(np.hypot(x - middle[0], y - middle[1]).argmin(), x.shape)]
     assert ours > 0
     # north of it, the land on the western side of the line and next to it
     _, away = side_and_distance(x, y)
@@ -199,12 +181,7 @@ def from_peninsula(sea, land, x, y):
 
 def _factor(Q):
     """A sparse factor of a positive definite matrix, and its log determinant."""
-    lu = splu(
-        Q,
-        permc_spec="MMD_AT_PLUS_A",
-        diag_pivot_thresh=0,
-        options=dict(SymmetricMode=True),
-    )
+    lu = splu(Q, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0, options=dict(SymmetricMode=True))
     return lu, np.log(lu.U.diagonal()).sum()
 
 
@@ -213,9 +190,7 @@ def precision(sea, reach, size):
     kh2 = 8 * (sea.h / reach) ** 2  # κ² h²
     root = (sea.L + kh2 * sp.identity(len(sea.cell))).tocsc()
     weight = 1 / (4 * np.pi * kh2 * size**2)
-    return (weight * (root @ root)).tocsc(), 2 * _factor(root)[1] + len(
-        sea.cell
-    ) * np.log(weight)
+    return (weight * (root @ root)).tocsc(), 2 * _factor(root)[1] + len(sea.cell) * np.log(weight)
 
 
 def spectrum(lam, h, reach, size):
@@ -235,9 +210,7 @@ def neighbours(sea, seen, y, settings, at=()):
     pull[seen] = y / noise**2
     mean = lu.solve(pull)
     fit = y @ y / noise**2 - pull @ mean
-    score = 0.5 * (
-        log_det - log_det_after - fit - len(y) * np.log(2 * np.pi * noise**2)
-    )
+    score = 0.5 * (log_det - log_det_after - fit - len(y) * np.log(2 * np.pi * noise**2))
     at = np.asarray(at, int)
     unit = np.zeros((len(sea.cell), len(at)))
     unit[at, np.arange(len(at))] = 1
@@ -261,9 +234,7 @@ def weigh(lam, h, gram, pull, squares, count, settings):
     half = sl.solve_triangular(chol, pull / noise**2, lower=True)
     fit = squares / noise**2 - half @ half
     log_dets = np.log(phi).sum() + 2 * np.log(np.diag(chol)).sum()
-    return Weights(
-        -0.5 * (fit + log_dets + count * np.log(2 * np.pi * noise**2)), chol, half
-    )
+    return Weights(-0.5 * (fit + log_dets + count * np.log(2 * np.pi * noise**2)), chol, half)
 
 
 def patterns(lam, U, h, seen, y, settings, at=()):
@@ -290,16 +261,10 @@ def straight(xy, seen, y, settings, at=()):
     K = kernel(distances(xy[seen], xy[seen]), reach, size) + noise**2 * np.eye(len(y))
     chol = np.linalg.cholesky(K)
     pull = sl.solve_triangular(chol, y, lower=True)
-    score = (
-        -0.5 * (pull @ pull + len(y) * np.log(2 * np.pi)) - np.log(np.diag(chol)).sum()
-    )
+    score = -0.5 * (pull @ pull + len(y) * np.log(2 * np.pi)) - np.log(np.diag(chol)).sum()
     at = np.asarray(at, int)
-    half = sl.solve_triangular(
-        chol, kernel(distances(xy[seen], xy[at]), reach, size), lower=True
-    )
-    return Seen(
-        score, half.T @ pull, np.sqrt(np.maximum(size**2 - (half**2).sum(0), 0))
-    )
+    half = sl.solve_triangular(chol, kernel(distances(xy[seen], xy[at]), reach, size), lower=True)
+    return Seen(score, half.T @ pull, np.sqrt(np.maximum(size**2 - (half**2).sum(0), 0)))
 
 
 def enough(lam, h, reach, share):
@@ -316,20 +281,10 @@ def predict(model, sea, side, eigen, seen, readings, settings, at=()):
     if model == "two":
         mean, sd, score = np.full(len(at), np.nan), np.full(len(at), np.nan), 0.0
         for k in (0, 1):
-            nodes, values, mine = (
-                seen[side[seen] == k],
-                readings[side[seen] == k],
-                np.flatnonzero(side[at] == k),
-            )
+            nodes, values, mine = seen[side[seen] == k], readings[side[seen] == k], np.flatnonzero(side[at] == k)
             if len(nodes):
-                part = straight(
-                    sea.xy, nodes, values - values.mean(), settings, at[mine]
-                )
-                mean[mine], sd[mine], score = (
-                    part.mean + values.mean(),
-                    part.sd,
-                    score + part.score,
-                )
+                part = straight(sea.xy, nodes, values - values.mean(), settings, at[mine])
+                mean[mine], sd[mine], score = part.mean + values.mean(), part.sd, score + part.score
         return Seen(score, mean, sd)
     centre = np.full(len(sea.cell), readings.mean())
     if model == "cut":

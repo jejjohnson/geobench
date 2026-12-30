@@ -40,12 +40,8 @@ if __name__ == "__main__":
         exact = K @ cho_solve(cho_factor(A, lower=True), seen.y)
         off = {"descent": [], "prepared": [], "plain": []}
         for passes in PASSES:
-            solver = gl.StochasticDualDescentSolver(
-                jr.key(solve.SEED_ROWS), passes=passes, batch_size=ROWS, throw=False
-            )
-            v = np.asarray(
-                gl.solve_rows(model.system(here, x), y[None], solver=solver), float
-            )[0]
+            solver = gl.StochasticDualDescentSolver(jr.key(solve.SEED_ROWS), passes=passes, batch_size=ROWS, throw=False)
+            v = np.asarray(gl.solve_rows(model.system(here, x), y[None], solver=solver), float)[0]
             off["descent"].append(K @ v - exact)
 
         def report(names, step, v, missing, took, off=off, K=K, exact=exact):
@@ -56,12 +52,6 @@ if __name__ == "__main__":
         ready = {"prepared": solve.prepare(here, x, noise), "plain": lambda r: r}
         solve.gradients(lambda V, A=A: A @ V, seen.y, ready, report, steps=max(PASSES))
         row = dict(reach=reach, size=float(np.sqrt(np.mean(exact**2))), passes=PASSES)
-        out.append(
-            row
-            | {
-                name: [float(np.sqrt(np.mean(e**2))) for e in errors]
-                for name, errors in off.items()
-            }
-        )
+        out.append(row | {name: [float(np.sqrt(np.mean(e**2))) for e in errors] for name, errors in off.items()})
         print({k: np.round(v, 3).tolist() for k, v in out[-1].items()}, flush=True)
     (solve.FITS / "reach.json").write_text(json.dumps(out, indent=1) + "\n")

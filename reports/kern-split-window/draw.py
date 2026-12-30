@@ -43,16 +43,11 @@ if __name__ == "__main__":
         disk, row, column = p["picture"], p["row"], p["column"]
     with np.load(HERE / "data/pairs.npz") as q:
         times, used = q["time"], d["used"]
-    hour = datetime(
-        2021, 3, 15, 15, tzinfo=UTC
-    ).timestamp()  # `PICTURE` in fetch_data.py
+    hour = datetime(2021, 3, 15, 15, tzinfo=UTC).timestamp()  # `PICTURE` in fetch_data.py
     shown = used[times == hour]  # the pixels of the picture that count
     now = d["time"] == hour
     with np.load(HERE / "fits/guesses.npz") as g:
-        over = {
-            k: pack(np.clip(1000 * (g[k] - y), -32000, 32000))
-            for k in ("p1", "p2", "p3", "rbf", "path")
-        }
+        over = {k: pack(np.clip(1000 * (g[k] - y), -32000, 32000)) for k in ("p1", "p2", "p3", "rbf", "path")}
     pick = np.random.default_rng(CONFIG["seed"]).permutation(len(y))[:EXAMPLES]
     data = dict(
         disk=dict(size=disk.shape[0], warm=pack(np.where(np.isfinite(disk), 100 * np.nan_to_num(disk), -32000)), row=row[shown].round(2).tolist(), column=column[shown].round(2).tolist(), sea=y[now].round(1).tolist(), seen=X[now, 0].round(1).tolist()),

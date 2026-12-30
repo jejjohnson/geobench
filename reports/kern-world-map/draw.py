@@ -32,11 +32,7 @@ def sea(year=YEAR):
     """The map of one December for the browser: which cells are sea, how much warmer, and the places that we see."""
     places, warmer = december(year)
     cell = (places[:, 0] + 88) / 2 * 180 + places[:, 1] / 2
-    return dict(
-        cells=pack(cell),
-        warmer=pack(100 * warmer),
-        seen=pack(np.sort(draw_places(places, year))),
-    )
+    return dict(cells=pack(cell), warmer=pack(100 * warmer), seen=pack(np.sort(draw_places(places, year))))
 
 
 if __name__ == "__main__":

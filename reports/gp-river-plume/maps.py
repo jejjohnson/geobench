@@ -19,12 +19,7 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-STEP, COUNT, MERIDIAN, WIDTH = (
-    CONFIG["step"],
-    CONFIG["count"],
-    CONFIG["meridian"],
-    CONFIG["width"],
-)  # km, places, degrees
+STEP, COUNT, MERIDIAN, WIDTH = CONFIG["step"], CONFIG["count"], CONFIG["meridian"], CONFIG["width"]  # km, places, degrees
 
 
 def theta_of(row):
@@ -39,12 +34,7 @@ def line(day):
     # the pass that sees the most of the line
     here = near[half_day == np.bincount(half_day).argmax()]
     here = here[np.argsort(day.where[here, 1])]
-    return dict(
-        km=day.where[here, 1].round(1).tolist(),
-        y=day.salinity[here].round(2).tolist(),
-        day=float(day.where[here, 2].mean()),
-        claimed=float(day.claimed[here].mean()),
-    )
+    return dict(km=day.where[here, 1].round(1).tolist(), y=day.salinity[here].round(2).tolist(), day=float(day.where[here, 2].mean()), claimed=float(day.claimed[here].mean()))
 
 
 if __name__ == "__main__":
@@ -52,37 +42,14 @@ if __name__ == "__main__":
     x, y, theta, new = day.where, day.y, start(), middle(STEP)
     z = x[spread(x, COUNT, np.exp(theta[1:4]))]
     places = json.loads((HERE / "fits/places.json").read_text())["rows"]
-    moved = next(
-        row
-        for row in json.loads((HERE / "fits/move.json").read_text())["rows"]
-        if row["way"] == "fitc"
-    )
+    moved = next(row for row in json.loads((HERE / "fits/move.json").read_text())["rows"] if row["way"] == "fitc")
     maps = dict(exact=exact_map(theta, x, y, new))
     for way in ("vfe", "fitc"):
-        fitted = next(
-            row["fitted"] for row in places if row["way"] == way and row["M"] == COUNT
-        )
+        fitted = next(row["fitted"] for row in places if row["way"] == way and row["M"] == COUNT)
         maps[way] = sparse_map(theta_of(fitted), z, x, y, way, new)
-    maps["moved"] = sparse_map(
-        theta_of(moved), np.array(moved["after"]), x, y, "fitc", new
-    )
+    maps["moved"] = sparse_map(theta_of(moved), np.array(moved["after"]), x, y, "fitc", new)
     level = float(day.salinity.mean())
-    np.savez_compressed(
-        HERE / "fits/maps.npz",
-        new=new,
-        **{
-            f"{name}_mean": np.asarray(mean) + level for name, (mean, _) in maps.items()
-        },
-        **{f"{name}_sd": np.sqrt(np.asarray(var)) for name, (_, var) in maps.items()},
-    )
-    said = {
-        name: dict(
-            off=float(np.sqrt(((mean - maps["exact"][0]) ** 2).mean())),
-            bar=float(np.sqrt(var.mean())),
-        )
-        for name, (mean, var) in maps.items()
-    }
+    np.savez_compressed(HERE / "fits/maps.npz", new=new, **{f"{name}_mean": np.asarray(mean) + level for name, (mean, _) in maps.items()}, **{f"{name}_sd": np.sqrt(np.asarray(var)) for name, (_, var) in maps.items()})
+    said = {name: dict(off=float(np.sqrt(((mean - maps["exact"][0]) ** 2).mean())), bar=float(np.sqrt(var.mean()))) for name, (mean, var) in maps.items()}
     print(said, level)
-    (HERE / "fits/maps.json").write_text(
-        json.dumps(dict(level=level, maps=said, line=line(day)), indent=1)
-    )
+    (HERE / "fits/maps.json").write_text(json.dumps(dict(level=level, maps=said, line=line(day)), indent=1))

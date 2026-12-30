@@ -22,21 +22,13 @@ def maps():
         Z, lat, lon = d["level"].astype(float), d["latitude"], d["longitude"]
     gone = Z < -30000
     sea = ~gone.all(0)
-    for t in range(
-        1, len(Z)
-    ):  # four maps have small holes, which keep the value of the week before
+    for t in range(1, len(Z)):  # four maps have small holes, which keep the value of the week before
         Z[t] = np.where(gone[t], Z[t - 1], Z[t])
     assert (Z[:, sea] > -30000).all()
     north, east = np.meshgrid(lat - 22.0, lon + 152.0, indexing="ij")
     Z = Z[:, sea] / 10
     Z -= Z.mean(1, keepdims=True)
-    return dict(
-        at=np.c_[east[sea], north[sea]],
-        Z=Z - Z[:LEARN].mean(0),
-        sea=sea,
-        lat=lat,
-        lon=lon,
-    )
+    return dict(at=np.c_[east[sea], north[sea]], Z=Z - Z[:LEARN].mean(0), sea=sea, lat=lat, lon=lon)
 
 
 def pairs(Z):
@@ -80,13 +72,7 @@ def flat(heads, mix):
 
 def unflat(v):
     H = len(v) // 27
-    return [
-        (
-            v[26 * h : 26 * h + 22].reshape(11, 2),
-            v[26 * h + 22 : 26 * h + 26].reshape(2, 2),
-        )
-        for h in range(H)
-    ], v[26 * H :]
+    return [(v[26 * h : 26 * h + 22].reshape(11, 2), v[26 * h + 22 : 26 * h + 26].reshape(2, 2)) for h in range(H)], v[26 * H :]
 
 
 def loss(v, new, old, seen, wanted, bend=True):
@@ -100,31 +86,18 @@ def loss(v, new, old, seen, wanted, bend=True):
     for (Wq, Wk), m, p, f in zip(heads, mix, P, F, strict=True):
         g = 2 * m / n * p * (off.T @ seen - (off * f).sum(0)[:, None])  # of the scores
         k = old @ Wk
-        out += [
-            (Z.T @ (g @ k)).ravel(),
-            (old.T @ (g.T @ (Z @ Wq) - g.sum(0)[:, None] * k)).ravel(),
-        ]
+        out += [(Z.T @ (g @ k)).ravel(), (old.T @ (g.T @ (Z @ Wq) - g.sum(0)[:, None] * k)).ravel()]
     return (off**2).mean(), np.concatenate([*out, [2 / n * (off * f).sum() for f in F]])
 
 
 def learn(widths, new, old, seen, wanted, bend=True, steps=150):
-    got = minimize(
-        loss,
-        flat(*start(widths)),
-        (new, old, seen, wanted, bend),
-        jac=True,
-        method="L-BFGS-B",
-        options=dict(maxiter=steps),
-    )
+    got = minimize(loss, flat(*start(widths)), (new, old, seen, wanted, bend), jac=True, method="L-BFGS-B", options=dict(maxiter=steps))
     return unflat(got.x), got.nit
 
 
 def guess(model, new, old, seen, bend=True):
     heads, mix = model
-    return sum(
-        m * seen @ attend(Wq, Wk, new, old, bend).T
-        for m, (Wq, Wk) in zip(mix, heads, strict=True)
-    )
+    return sum(m * seen @ attend(Wq, Wk, new, old, bend).T for m, (Wq, Wk) in zip(mix, heads, strict=True))
 
 
 def patches(D, Z, row):
@@ -133,9 +106,7 @@ def patches(D, Z, row):
     grid[:, D["sea"]] = Z
     grid = np.pad(grid, ((0, 0), (3, 3), (4, 24)))
     cols = np.flatnonzero(D["sea"][row])
-    return np.stack(
-        [grid[:, row : row + 7, c : c + 29].reshape(len(Z), -1) for c in cols], 1
-    )
+    return np.stack([grid[:, row : row + 7, c : c + 29].reshape(len(Z), -1) for c in cols], 1)
 
 
 def regress(D, seen, wanted, later, ridges=(1e2, 1e3, 1e4, 1e5, 1e6), hold=52):
@@ -144,17 +115,8 @@ def regress(D, seen, wanted, later, ridges=(1e2, 1e3, 1e4, 1e5, 1e6), hold=52):
     for row in np.unique(row_of):
         q = row_of == row
         A, B = patches(D, seen, row), wanted[:, q]
-        fit = lambda X, y, c: np.linalg.solve(
-            np.einsum("tia,tib->ab", X, X, optimize=True) + c * np.eye(X.shape[2]),
-            np.einsum("tia,ti->a", X, y),
-        )
-        off = [
-            (
-                (A[-hold:] @ fit(A[: -hold - WEEKS], B[: -hold - WEEKS], c) - B[-hold:])
-                ** 2
-            ).mean()
-            for c in ridges
-        ]
+        fit = lambda X, y, c: np.linalg.solve(np.einsum("tia,tib->ab", X, X, optimize=True) + c * np.eye(X.shape[2]), np.einsum("tia,ti->a", X, y))
+        off = [((A[-hold:] @ fit(A[: -hold - WEEKS], B[: -hold - WEEKS], c) - B[-hold:]) ** 2).mean() for c in ridges]
         out[:, q] = patches(D, later, row) @ fit(A, B, ridges[int(np.argmin(off))])
     return out
 
@@ -164,12 +126,8 @@ def lagged(D, seen, wanted, most=40):
     grid, later = (np.zeros((len(seen), *D["sea"].shape)) for _ in range(2))
     grid[:, D["sea"]], later[:, D["sea"]] = seen, wanted
     n = grid.shape[2]
-    of = lambda i, s: np.corrcoef(grid[:, i, s:].ravel(), later[:, i, : n - s].ravel())[
-        0, 1
-    ]
-    return np.array(
-        [0.5 * np.argmax([of(i, s) for s in range(most)]) for i in range(grid.shape[1])]
-    )
+    of = lambda i, s: np.corrcoef(grid[:, i, s:].ravel(), later[:, i, : n - s].ravel())[0, 1]
+    return np.array([0.5 * np.argmax([of(i, s) for s in range(most)]) for i in range(grid.shape[1])])
 
 
 def nearest_only(P, many):
@@ -181,9 +139,7 @@ def nearest_only(P, many):
 
 def low_rank(P, ranks, rng):
     """The best matrices of each rank, by a random sketch."""
-    Q = np.linalg.qr(P @ (P.T @ (P @ rng.normal(size=(P.shape[1], max(ranks) + 100)))))[
-        0
-    ]
+    Q = np.linalg.qr(P @ (P.T @ (P @ rng.normal(size=(P.shape[1], max(ranks) + 100)))))[0]
     U, s, V = np.linalg.svd(Q.T @ P, full_matrices=False)
     return {r: (Q @ U[:, :r] * s[:r], V[:r]) for r in ranks}
 

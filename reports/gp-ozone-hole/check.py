@@ -4,18 +4,7 @@ pixi run python reports/gp-ozone-hole/check.py
 """
 
 import numpy as np
-from model import (
-    GUESS,
-    Kiss,
-    Nystrom,
-    Waves,
-    add_orbits,
-    crowd,
-    map_places,
-    read_day,
-    solve,
-    total,
-)
+from model import GUESS, Kiss, Nystrom, Waves, add_orbits, crowd, map_places, read_day, solve, total
 from scipy.stats import multivariate_normal
 
 
@@ -33,21 +22,13 @@ if __name__ == "__main__":
         mean, var, lost = after.predict(new)
         assert np.isclose(after.score, multivariate_normal(cov=A).logpdf(y), rtol=1e-9)
         assert np.allclose(mean, u @ U.T @ np.linalg.solve(A, y), atol=1e-6)
-        assert np.allclose(
-            var,
-            (u**2).sum(1) - np.einsum("ij,ji->i", u @ U.T, np.linalg.solve(A, U @ u.T)),
-            atol=1e-5,
-        )
+        assert np.allclose(var, (u**2).sum(1) - np.einsum("ij,ji->i", u @ U.T, np.linalg.solve(A, U @ u.T)), atol=1e-5)
         assert np.allclose(lost, GUESS.size**2 - (u**2).sum(1))
         # an orbit less is its sums less
         others = day.orbit != 5
-        without = solve(
-            patterns, total([part for k, part in enumerate(parts) if k != 5])
-        ).score
+        without = solve(patterns, total([part for k, part in enumerate(parts) if k != 5])).score
         B = U[others] @ U[others].T + np.diag(errors[others])
-        assert np.isclose(
-            without, multivariate_normal(cov=B).logpdf(y[others]), rtol=1e-9
-        )
+        assert np.isclose(without, multivariate_normal(cov=B).logpdf(y[others]), rtol=1e-9)
         # the samples have the covariance u B⁻¹ uᵀ
         drawn = after.draw(new, 20_000, np.random.default_rng(1))
         assert np.allclose(drawn.std(1), np.sqrt(var), rtol=0.05, atol=1e-3)

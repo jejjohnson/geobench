@@ -36,20 +36,14 @@ FIGURES = {
 def figure_data():
     record = Record()
     cut = int(np.flatnonzero(record.year == CONFIG["first"])[0])
-    fits, fair, paths = (
-        json.loads((HERE / f"fits/{name}.json").read_text())
-        for name in ("forecast", "fair", "paths")
-    )
+    fits, fair, paths = (json.loads((HERE / f"fits/{name}.json").read_text()) for name in ("forecast", "fair", "paths"))
     starts, models = np.array(fits["starts"]), fits["models"]
     shown = int(np.flatnonzero(starts == paths["example"]["start"])[0])
     both = {}
     for name, m in models.items():
         # the forecast from the newest month, which nobody can check yet, comes last
         now = fits["settings"].get(name) or fits["now"][name]
-        both[name] = dict(
-            mean=rounded(np.r_[m["mean_all"], [now["now"]]], 2),
-            std=rounded(np.r_[m["std_all"], [now["now_std"]]], 2),
-        )
+        both[name] = dict(mean=rounded(np.r_[m["mean_all"], [now["now"]]], 2), std=rounded(np.r_[m["std_all"], [now["now_std"]]], 2))
     return dict(
         first=CONFIG["first"], y=rounded(record.y[cut:], 2), starts=[*(starts - cut).tolist(), len(record.y) - 1 - cut], scored=len(starts), shown=shown, models=both,
         fair=dict(low=fair["calm"]["low"], high=fair["calm"]["high"], month=fair["one_month"]),
@@ -59,18 +53,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(
-        REPORTS / "gp-four-forms/start.js",
-        "gp_scores.md",
-        [HERE / "scores.js"],
-        BORROWED,
-    )
-    print(
-        write_figures(
-            HERE / "html",
-            "scores",
-            with_data(module, figure_data()),
-            FIGURES,
-            REPORTS / "gp-four-forms/start.css",
-        )
-    )
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_scores.md", [HERE / "scores.js"], BORROWED)
+    print(write_figures(HERE / "html", "scores", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))

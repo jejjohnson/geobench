@@ -11,19 +11,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from model import (
-    HERE,
-    SEED,
-    YEAR,
-    Settings,
-    around,
-    hidden_cruises,
-    kernel,
-    ships,
-    solve_all,
-    times_kernel,
-    trend,
-)
+from model import HERE, SEED, YEAR, Settings, around, hidden_cruises, kernel, ships, solve_all, times_kernel, trend
 from scipy.linalg import cho_factor, cho_solve
 
 from geobench.tutorials.settings import read_settings
@@ -32,33 +20,18 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-RANK, TOLERANCE, BARS, DRAWS = (
-    CONFIG["rank"],
-    CONFIG["tolerance"],
-    CONFIG["bars"],
-    CONFIG["draws"],
-)
+RANK, TOLERANCE, BARS, DRAWS = CONFIG["rank"], CONFIG["tolerance"], CONFIG["bars"], CONFIG["draws"]
 
 
 def box_cycles(seen, y, new, harmonics):
     """A mean and `harmonics` yearly waves per box of 5 degrees, held a little by a prior of 20 µatm."""
     names = lambda sea: np.floor(sea.lon / 5) * 100 + np.floor(sea.lat / 5)
-    waves = lambda day: np.stack(
-        [np.ones_like(day)]
-        + [
-            f(2 * np.pi * k * day / YEAR)
-            for k in range(1, harmonics + 1)
-            for f in (np.cos, np.sin)
-        ],
-        1,
-    )
+    waves = lambda day: np.stack([np.ones_like(day)] + [f(2 * np.pi * k * day / YEAR) for k in range(1, harmonics + 1) for f in (np.cos, np.sin)], 1)
     out = np.zeros(len(new.day))
     for box in np.unique(names(new)):
         a, b = names(seen) == box, names(new) == box
         F = waves(seen.day[a])
-        out[b] = waves(new.day[b]) @ np.linalg.solve(
-            F.T @ F + (15 / 20) ** 2 * np.eye(F.shape[1]), F.T @ y[a]
-        )
+        out[b] = waves(new.day[b]) @ np.linalg.solve(F.T @ F + (15 / 20) ** 2 * np.eye(F.shape[1]), F.T @ y[a])
     return out
 
 
@@ -68,42 +41,27 @@ def year_alone(seen, y, new, s):
     for year in np.unique(new.year):
         a, b = seen.year == year, new.year == year
         where = seen.where[a]
-        root = cho_factor(
-            kernel(where, where, s) + s.noise**2 * np.eye(a.sum()), lower=True
-        )
+        root = cho_factor(kernel(where, where, s) + s.noise**2 * np.eye(a.sum()), lower=True)
         cross = kernel(where, new.where[b], s)
-        mean[b], var[b] = (
-            cross.T @ cho_solve(root, y[a]),
-            s.variance - (cross * cho_solve(root, cross)).sum(0),
-        )
+        mean[b], var[b] = cross.T @ cho_solve(root, y[a]), s.variance - (cross * cho_solve(root, cross)).sum(0)
     return mean, var
 
 
 def compare(table, ways, rng):
     """The typical error of each way, and by how much the last one is better, with whole cruises drawn again."""
     square = table[ways].sub(table["truth"], axis=0) ** 2
-    sums, counts = (
-        square.groupby(table["cruise"]).sum().to_numpy(),
-        table.groupby("cruise").size().to_numpy(),
-    )
+    sums, counts = square.groupby(table["cruise"]).sum().to_numpy(), table.groupby("cruise").size().to_numpy()
     draw = rng.integers(len(counts), size=(DRAWS, len(counts)))
     again = np.sqrt(sums[draw].sum(1) / counts[draw].sum(1)[:, None])
     rows = {}
     for k, way in enumerate(ways):
         gain = np.percentile(again[:, k] - again[:, -1], (2.5, 97.5))
-        rows[way] = dict(
-            rmse=np.sqrt(square[way].mean()),
-            bar=again[:, k].std(),
-            gain_of_last=[*gain],
-            cruises_won_by_last=int((sums[:, -1] < sums[:, k]).sum()),
-        )
+        rows[way] = dict(rmse=np.sqrt(square[way].mean()), bar=again[:, k].std(), gain_of_last=[*gain], cruises_won_by_last=int((sums[:, -1] < sums[:, k]).sum()))
     return rows
 
 
 if __name__ == "__main__":
-    s = Settings(
-        **json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"]
-    )
+    s = Settings(**json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"])
     sea = ships()
     rng = np.random.default_rng(SEED)
     away = hidden_cruises(sea)
@@ -126,25 +84,14 @@ if __name__ == "__main__":
     off = kernel(new.where[b], seen.where[a], s) @ w[:, 0] - table["alone"][b]
     table.to_csv(HERE / "fits/hidden.csv", index=False, float_format="%.4f")
 
-    said = dict(
-        cruises=len(set(new.cruise)),
-        readings=len(truth),
-        readings_2016=int(b.sum()),
-        rows=compare(table, ["trend", "box_1", "box_2", "alone", "all"], rng),
-    )
+    said = dict(cruises=len(set(new.cruise)), readings=len(truth), readings_2016=int(b.sum()), rows=compare(table, ["trend", "box_1", "box_2", "alone", "all"], rng))
     square = (table[["alone", "all"]].sub(table["truth"], axis=0)) ** 2
     for way in square:
         inside = square[way] <= 4 * (table[f"{way}_var"] + s.noise**2)
         said["rows"][way]["inside"] = inside[table["all_var"].notna()].mean()
         said["rows"][way]["rmse_2016"] = np.sqrt(square[way][b].mean())
-    said["inside_of_alone_everywhere"] = (
-        square["alone"] <= 4 * (table["alone_var"] + s.noise**2)
-    ).mean()
-    said["products_against_dense_2016"] = dict(
-        largest=np.abs(off).max(), typical=np.sqrt((off**2).mean())
-    )
+    said["inside_of_alone_everywhere"] = (square["alone"] <= 4 * (table["alone_var"] + s.noise**2)).mean()
+    said["products_against_dense_2016"] = dict(largest=np.abs(off).max(), typical=np.sqrt((off**2).mean()))
     said["steps"] = len(left) - 1
-    (HERE / "fits/hidden.json").write_text(
-        json.dumps(said, indent=1, default=float) + "\n"
-    )
+    (HERE / "fits/hidden.json").write_text(json.dumps(said, indent=1, default=float) + "\n")
     print(json.dumps(said, indent=1, default=float))

@@ -50,23 +50,13 @@ if __name__ == "__main__":
     data = dict(
         row=pack(row),
         col=pack(col),
-        maps=[
-            pack(np.clip(4 * Z[SHOWN + w], -120, 120), np.int8)
-            for w in range(WEEKS + 1)
-        ],
+        maps=[pack(np.clip(4 * Z[SHOWN + w], -120, 120), np.int8) for w in range(WEEKS + 1)],
         days=[str(np.datetime64(int(day[SHOWN + w]), "D")) for w in range(WEEKS + 1)],
         strips=strips,
-        head=dict(
-            Wq=np.round(one["Wq"][0], 6).tolist(),
-            Wk=np.round(one["Wk"][0], 6).tolist(),
-            knots=KNOTS.tolist(),
-        ),
+        head=dict(Wq=np.round(one["Wq"][0], 6).tolist(), Wk=np.round(one["Wk"][0], 6).tolist(), knots=KNOTS.tolist()),
         look=look,
         bands=[{k: round(v, 2) for k, v in b.items()} for b in said["bands"]],
-        cheap={
-            k: v if isinstance(v, float) else {n: round(q, 3) for n, q in v.items()}
-            for k, v in said["cheap"].items()
-        },
+        cheap={k: v if isinstance(v, float) else {n: round(q, 3) for n, q in v.items()} for k, v in said["cheap"].items()},
         width=said["width"],
     )
     write(HERE, "attention", FIGURES, data)

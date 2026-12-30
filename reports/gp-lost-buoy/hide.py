@@ -13,22 +13,9 @@ if __name__ == "__main__":
     P = hidden[["east", "north", "day"]].to_numpy()
     K, solve = matern(squares(P, X, theta), theta["size"]), by_factor(factor(X, theta))
     miss = (hidden["height_cm"] - mean).to_numpy() - K @ solve(y)
-    bar = np.sqrt(
-        np.maximum(theta["size"] ** 2 - (K * solve(K.T).T).sum(axis=1), 0)
-        + theta["noise"] ** 2
-    )
+    bar = np.sqrt(np.maximum(theta["size"] ** 2 - (K * solve(K.T).T).sum(axis=1), 0) + theta["noise"] ** 2)
     rms = lambda v: float(np.sqrt(np.mean(v**2)))
-    about = lambda k: dict(
-        readings=int(k.sum()),
-        miss=rms(miss[k]),
-        bar=rms(bar[k]),
-        inside=float((np.abs(miss[k]) < 2 * bar[k]).mean()),
-        spread=float(hidden["height_cm"][k].std()),
-    )
-    out = dict(
-        all=about(np.ones(len(miss), bool)),
-        coast=about((hidden["lon"] < 153).to_numpy()),
-        open=about((hidden["lon"] >= 153).to_numpy()),
-    )
+    about = lambda k: dict(readings=int(k.sum()), miss=rms(miss[k]), bar=rms(bar[k]), inside=float((np.abs(miss[k]) < 2 * bar[k]).mean()), spread=float(hidden["height_cm"][k].std()))
+    out = dict(all=about(np.ones(len(miss), bool)), coast=about((hidden["lon"] < 153).to_numpy()), open=about((hidden["lon"] >= 153).to_numpy()))
     (HERE / "fits/hidden.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

@@ -37,17 +37,7 @@ if __name__ == "__main__":
         land=json.loads((BOTTLES.parent / "land.json").read_text()),
         shown=said["shown"],
         settings=dict(mean=said["mean"], spread=said["spread"], **said["joint"]),
-        bottles=dict(
-            temperature=pack(100 * Y[:, 0]),
-            salinity=pack(100 * Y[:, 1]),
-            nitrate=pack(100 * Y[:, 2]),
-            depth=pack(10 * (2 ** (X[:, 2] / 20) - 1)),
-            station=pack(S),
-            east=pack(10 * X[:, 0]),
-            north=pack(10 * X[:, 1]),
-        ),
-        errors={
-            k: {m: round(e, 2) for m, e in v.items()} for k, v in said["errors"].items()
-        },
+        bottles=dict(temperature=pack(100 * Y[:, 0]), salinity=pack(100 * Y[:, 1]), nitrate=pack(100 * Y[:, 2]), depth=pack(10 * (2 ** (X[:, 2] / 20) - 1)), station=pack(S), east=pack(10 * X[:, 0]), north=pack(10 * X[:, 1])),
+        errors={k: {m: round(e, 2) for m, e in v.items()} for k, v in said["errors"].items()},
     )
     write(HERE, "share", FIGURES, data)

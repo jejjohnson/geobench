@@ -19,17 +19,9 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-INTRO, KUROSHIO, COASTS = (
-    HERE.parent / name
-    for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts")
-)
-BORROWED = {
-    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
-    COASTS / "graph.js": ("mix", "onTheme", "scale"),
-}
-SHOWN = CONFIG[
-    "shown"
-]  # the first visit of the figure is close to the pole on this day
+INTRO, KUROSHIO, COASTS = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts"))
+BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale")}
+SHOWN = CONFIG["shown"]  # the first visit of the figure is close to the pole on this day
 AREAS = CONFIG["areas"]  # million km², and the number of bars
 PAGE = dict(M=2000, S=100, F=1024)  # the page's own code
 FIGURES = {
@@ -48,32 +40,17 @@ def steps(values, size):
 
 
 def basin():
-    said, saved = (
-        json.loads((HERE / "fits/region.json").read_text()),
-        np.load(HERE / "fits/region.npz"),
-    )
+    said, saved = json.loads((HERE / "fits/region.json").read_text()), np.load(HERE / "fits/region.npz")
     low, high, bars = AREAS
-    areas = {
-        name: np.array(said["numbers"][name]["warm"])
-        for name in ("places", "places only")
-    }
+    areas = {name: np.array(said["numbers"][name]["warm"]) for name in ("places", "places only")}
     x, y = saved["squares"].T
-    maps = {
-        what: dict(
-            map=steps(saved[f"places {what} map"], size),
-            draws=[steps(one, size) for one in saved[f"places {what}"]],
-        )
-        for what, size in (("celsius", 0.01), ("metres", 10))
-    }
+    maps = {what: dict(map=steps(saved[f"places {what} map"], size), draws=[steps(one, size) for one in saved[f"places {what}"]]) for what, size in (("celsius", 0.01), ("metres", 10))}
     return maps | dict(
         x=pack(x, np.int16),
         y=pack(y, np.int16),
         chance=steps(saved["warm"], 1 / 200),
         range=[low, high],
-        hist={
-            name: np.histogram(one, bars, (low, high))[0].tolist()
-            for name, one in areas.items()
-        },
+        hist={name: np.histogram(one, bars, (low, high))[0].tolist() for name, one in areas.items()},
         areas=areas["places"][: len(maps["celsius"]["draws"])].round(3).tolist(),
         best=said["numbers"]["map, places"]["warm"][0],
         area=said["area"],
@@ -84,30 +61,11 @@ def figure_data():
     visits = Visits()
     x, y, day = visits.place.T
     explain = json.loads((HERE / "fits/explain.json").read_text())
-    rows = [
-        {k: round(v * (100 if k.endswith("spread") else 1), 4) for k, v in row.items()}
-        for row in explain["rows"]
-    ]
+    rows = [{k: round(v * (100 if k.endswith("spread") else 1), 4) for k, v in row.items()} for row in explain["rows"]]
     hidden = json.loads((HERE / "fits/hidden.json").read_text())
     ways = ("nearest visit", "waves", "map, places", "places")
-    bins = [
-        dict(name=name.replace("200 to 1000", "over 200"))
-        | {
-            way: {
-                k: round(v * (100 if k == "inside" else 1), 3)
-                for k, v in row[way]["celsius"].items()
-                if k in ("miss", "inside")
-            }
-            for way in ways
-        }
-        for name, row in hidden.items()
-        if name != "all"
-    ]
-    land = [
-        ring
-        for ring in json.loads((HERE / "data/land.json").read_text())
-        if len(ring) > 16
-    ]
+    bins = [dict(name=name.replace("200 to 1000", "over 200")) | {way: {k: round(v * (100 if k == "inside" else 1), 3) for k, v in row[way]["celsius"].items() if k in ("miss", "inside")} for way in ways} for name, row in hidden.items() if name != "all"]
+    land = [ring for ring in json.loads((HERE / "data/land.json").read_text()) if len(ring) > 16]
     region = basin()
     return dict(
         land=land,
@@ -124,18 +82,10 @@ def figure_data():
         byChance=round(explain["core by chance"], 4),
         region=region,
         hidden=bins,
-        cost=PAGE
-        | dict(P=len(np.load(HERE / "fits/region.npz")["squares"]) * len(visits.z)),
+        cost=PAGE | dict(P=len(np.load(HERE / "fits/region.npz")["squares"]) * len(visits.z)),
     )
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js", "gp_decoupled.md", [HERE / "warm.js"], BORROWED
-        ),
-        figure_data(),
-    )
-    print(
-        write_figures(HERE / "html", "decoupled", module, FIGURES, INTRO / "start.css")
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_decoupled.md", [HERE / "warm.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "decoupled", module, FIGURES, INTRO / "start.css"))

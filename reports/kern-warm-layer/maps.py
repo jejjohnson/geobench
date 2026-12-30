@@ -16,10 +16,7 @@ from combine import CENTRE, YEAR, cruises  # noqa: E402, F401
 CONFIG = read_settings(__file__)
 
 
-FITTED, HIDDEN = (
-    list(CONFIG["fitted"]),
-    list(CONFIG["hidden"]),
-)  # m: the depths that the fits see, and those that they don't
+FITTED, HIDDEN = list(CONFIG["fitted"]), list(CONFIG["hidden"])  # m: the depths that the fits see, and those that they don't
 TOP = CONFIG["top"]  # m: from here we count how often the depth doubles
 
 
@@ -36,17 +33,8 @@ MAPS = {
     "one": (lambda t, z, ell: (t * YEAR / ell, z / ell), CONFIG["maps_starts"]["one"]),
     "columns": (lambda t, z, a, b: (t / a, z / b), CONFIG["maps_starts"]["columns"]),
     "log": (lambda t, z, a, b: (t / a, doublings(z) / b), CONFIG["maps_starts"]["log"]),
-    "circle": (
-        lambda t, z, a, b: (*circle(t, a), doublings(z) / b),
-        CONFIG["maps_starts"]["circle"],
-    ),
-    "tilt": (
-        lambda t, z, a, b, late: (
-            *circle(t - late * doublings(z), a),
-            doublings(z) / b,
-        ),
-        CONFIG["maps_starts"]["tilt"],
-    ),
+    "circle": (lambda t, z, a, b: (*circle(t, a), doublings(z) / b), CONFIG["maps_starts"]["circle"]),
+    "tilt": (lambda t, z, a, b, late: (*circle(t - late * doublings(z), a), doublings(z) / b), CONFIG["maps_starts"]["tilt"]),
 }
 
 
@@ -58,21 +46,12 @@ def kernel(name, size, *settings):
 
 def fading(size, a, b, late, fade, weather):
     """The tilted kernel plus weather that no other reading knows. Both get smaller by the factor exp(-fade) with every doubling of the depth."""
-    k, amplitude = (
-        kernel("tilt", size, a, b, late),
-        lambda x: np.exp(-fade * doublings(x[:, 1])),
-    )
+    k, amplitude = kernel("tilt", size, a, b, late), lambda x: np.exp(-fade * doublings(x[:, 1]))
     same = lambda p, q: (p[:, None] == q).all(-1)
-    return lambda p, q: (
-        np.outer(amplitude(p), amplitude(q)) * (k(p, q) + weather**2 * same(p, q))
-    )
+    return lambda p, q: np.outer(amplitude(p), amplitude(q)) * (k(p, q) + weather**2 * same(p, q))
 
 
 def readings(depths):
     """Year and depth, temperature, and which readings are from the fitted cruises."""
-    parts = [
-        (np.column_stack([year - CENTRE, np.full(len(year), float(z))]), value, mine)
-        for z in depths
-        for year, value, mine in [cruises(z)]
-    ]
+    parts = [(np.column_stack([year - CENTRE, np.full(len(year), float(z))]), value, mine) for z in depths for year, value, mine in [cruises(z)]]
     return tuple(np.concatenate(p) for p in zip(*parts, strict=True))

@@ -31,23 +31,11 @@ def seconds(run):
 
 if __name__ == "__main__":
     _, X, _, _, _ = readings()
-    X, out = (
-        X[np.random.default_rng(CONFIG["seed"]).permutation(len(X))],
-        dict(n=NS, k=K, batches=[], tree=[]),
-    )
+    X, out = X[np.random.default_rng(CONFIG["seed"]).permutation(len(X))], dict(n=NS, k=K, batches=[], tree=[])
     neighbours(X, X, K)  # wake up the threads
     for n in NS:
         some = X[:n]
-        assert np.allclose(
-            np.take_along_axis(
-                ((some[:50, None] - some[None]) ** 2).sum(-1),
-                in_batches(some, some[:50], K),
-                1,
-            )
-            ** 0.5,
-            neighbours(some, some[:50], K)[0],
-            atol=1e-3,
-        )
+        assert np.allclose(np.take_along_axis(((some[:50, None] - some[None]) ** 2).sum(-1), in_batches(some, some[:50], K), 1) ** 0.5, neighbours(some, some[:50], K)[0], atol=1e-3)
         out["batches"].append(seconds(lambda some=some: in_batches(some, some, K)))
         out["tree"].append(seconds(lambda some=some: neighbours(some, some, K)))
         print(n, out["batches"][-1], out["tree"][-1])

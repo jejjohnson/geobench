@@ -38,21 +38,14 @@ def guess(d, old, new, kernel, ridge):
 
 def left_days(d, kernel, ridge, known=None):
     """Each day from the other days. Only the rows in `known` are learned from, but all rows are guessed."""
-    out, known = (
-        np.empty(len(d["y"])),
-        np.ones(len(d["y"]), bool) if known is None else known,
-    )
+    out, known = np.empty(len(d["y"])), np.ones(len(d["y"]), bool) if known is None else known
     for t in np.unique(d["day"]):
-        out[d["day"] == t] = guess(
-            d, known & (d["day"] != t), d["day"] == t, kernel, ridge
-        )
+        out[d["day"] == t] = guess(d, known & (d["day"] != t), d["day"] == t, kernel, ridge)
     return out
 
 
 def line(A, B):
-    return 100 * (
-        1 + A @ B.T
-    )  # weights with a standard deviation of 10 °C: nearly free
+    return 100 * (1 + A @ B.T)  # weights with a standard deviation of 10 °C: nearly free
 
 
 def bell(length):
@@ -73,13 +66,8 @@ def on_itself(K, y, ridges):
     values, others = np.maximum(values, 0), (y.sum() - y) / (n - 1)
     out = []
     for c in ridges:
-        solved = U @ (
-            (U.T @ np.c_[y, np.ones(n)]) / (values + c)[:, None]
-        )  # of the targets, and of a column of ones
+        solved = U @ ((U.T @ np.c_[y, np.ones(n)]) / (values + c)[:, None])  # of the targets, and of a column of ones
         inverse = (U**2 / (values + c)).sum(1)  # the diagonal
-        seen, one_out = (
-            c * (solved[:, 0] - y.mean() * solved[:, 1]),
-            (solved[:, 0] - others * solved[:, 1]) / inverse,
-        )
+        seen, one_out = c * (solved[:, 0] - y.mean() * solved[:, 1]), (solved[:, 0] - others * solved[:, 1]) / inverse
         out.append((rms(seen), rms(one_out), float((values / (values + c)).sum())))
     return np.array(out), values[::-1]

@@ -35,52 +35,26 @@ if __name__ == "__main__":
         beside = np.asarray(model.month(theta, places, x), float)
         exact = beside @ cho_solve(factor, np.asarray(right, float).T)
         # the exact error bar of the map
-        bar = np.sqrt(
-            theta["size"] ** 2
-            - np.einsum("pn,np->p", beside, cho_solve(factor, beside.T))
-        )
+        bar = np.sqrt(theta["size"] ** 2 - np.einsum("pn,np->p", beside, cho_solve(factor, beside.T)))
         spread = (exact[:, 1:] + np.asarray(f0).T).std(1, ddof=1)
-        ends = (
-            [float(eigvalsh(A, subset_by_index=[i, i])[0]) for i in (0, len(y) - 1)]
-            if which == "month"
-            else None
-        )
+        ends = [float(eigvalsh(A, subset_by_index=[i, i])[0]) for i in (0, len(y) - 1)] if which == "month" else None
 
         def off(rows, passes, right, theta=theta, x=x, beside=beside):
-            solver = gl.StochasticDualDescentSolver(
-                jr.key(solve.SEED_ROWS), passes=passes, batch_size=rows, throw=False
-            )
+            solver = gl.StochasticDualDescentSolver(jr.key(solve.SEED_ROWS), passes=passes, batch_size=rows, throw=False)
             begin = time.perf_counter()
-            v = np.asarray(
-                gl.solve_rows(model.system(theta, x), right, solver=solver), float
-            )
+            v = np.asarray(gl.solve_rows(model.system(theta, x), right, solver=solver), float)
             return beside @ v.T, time.perf_counter() - begin
 
-        one = dict(
-            bar=rms(bar), sampled_bar=rms(spread), eigenvalues=ends, passes={}, rows={}
-        )
+        one = dict(bar=rms(bar), sampled_bar=rms(spread), eigenvalues=ends, passes={}, rows={})
         for passes in (1, 5, 30):
             said, _ = off(solve.ROWS, passes, right)
             near = (said[:, 1:] + np.asarray(f0).T).std(1, ddof=1)
-            one["passes"][passes] = dict(
-                map=rms(said[:, 0] - exact[:, 0]), spread=rms(near - spread)
-            )
-            print(
-                which,
-                passes,
-                one["passes"][passes],
-                "bar",
-                one["bar"],
-                one["sampled_bar"],
-                ends,
-                flush=True,
-            )
+            one["passes"][passes] = dict(map=rms(said[:, 0] - exact[:, 0]), spread=rms(near - spread))
+            print(which, passes, one["passes"][passes], "bar", one["bar"], one["sampled_bar"], ends, flush=True)
         if which == "month":
             for rows in (32, 128, 512, 2048):
                 said, took = off(rows, 5, y[None])
-                one["rows"][rows] = dict(
-                    map=rms(said[:, 0] - exact[:, 0]), seconds=took
-                )
+                one["rows"][rows] = dict(map=rms(said[:, 0] - exact[:, 0]), seconds=took)
                 print(rows, one["rows"][rows], flush=True)
         out[which] = one
     (solve.FITS / "small.json").write_text(json.dumps(out, indent=1) + "\n")

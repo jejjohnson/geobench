@@ -12,21 +12,13 @@ from pathlib import Path
 import numpy as np
 from scipy.io import netcdf_file
 
-from geobench.tutorials.figures import (
-    figure_module,
-    pack,
-    rounded,
-    with_data,
-    write_figures,
-)
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
 from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).parent
 CONFIG = read_settings(__file__)
-USE, FAULT, SEARCH, MISFIT = (
-    read_settings(HERE / f"{name}.py") for name in ("use", "fault", "search", "misfit")
-)
+USE, FAULT, SEARCH, MISFIT = (read_settings(HERE / f"{name}.py") for name in ("use", "fault", "search", "misfit"))
 EVERY = read_settings(HERE / "ocean.py")["every"]  # s, between two levels of a run
 REPORTS = HERE.parent
 BORROWED = {
@@ -51,16 +43,8 @@ FIGURES = {
 def is_sea(lat, lon):
     """Whether the sea floor is below the sea level at the points of a grid."""
     with netcdf_file(HERE / "data/etopo.nc", mmap=False) as file:
-        height, rows, columns = (
-            np.array(file.variables[k][:], float)
-            for k in ("altitude", "latitude", "longitude")
-        )
-    return (
-        height[np.abs(rows[:, None] - lat).argmin(0)][
-            :, np.abs(columns[:, None] - lon).argmin(0)
-        ]
-        < 0
-    )
+        height, rows, columns = (np.array(file.variables[k][:], float) for k in ("altitude", "latitude", "longitude"))
+    return height[np.abs(rows[:, None] - lat).argmin(0)][:, np.abs(columns[:, None] - lon).argmin(0)] < 0
 
 
 def loaded(name):
@@ -73,23 +57,10 @@ def recorders(film):
     raw, out = np.load(HERE / "data/recorders.npz"), []
     for r, (name, (start, end)) in enumerate(MISFIT["windows"].items()):
         hours = np.arange(np.ceil(start * 60), end * 60) / 60
-        level = lambda h, v: rounded(
-            (lambda y: y - y.mean())(np.interp(hours, h, v)), 2
-        )
-        runs = [
-            level(np.arange(len(w)) * EVERY / 3600 * (1 + slower), 100 * slip * w[:, r])
-            for w, (_, slip, slower) in zip(film["waves"], film["said"], strict=True)
-        ]
+        level = lambda h, v: rounded((lambda y: y - y.mean())(np.interp(hours, h, v)), 2)
+        runs = [level(np.arange(len(w)) * EVERY / 3600 * (1 + slower), 100 * slip * w[:, r]) for w, (_, slip, slower) in zip(film["waves"], film["said"], strict=True)]
         place = raw["place"][list(raw["station"]).index(str(name))]
-        out.append(
-            dict(
-                name=str(name),
-                place=[float(place[0]), float(place[1] % 360)],
-                start=float(hours[0]),
-                measured=level(raw[f"hours_{name}"], raw[f"height_{name}"]),
-                runs=runs,
-            )
-        )
+        out.append(dict(name=str(name), place=[float(place[0]), float(place[1] % 360)], start=float(hours[0]), measured=level(raw[f"hours_{name}"], raw[f"height_{name}"]), runs=runs))
     return dict(recorders=out, said=rounded(film["said"], 4))
 
 
@@ -101,16 +72,7 @@ def figure_data():
     (ny, nx), (south, _), (west, _) = film["up"].shape, close["lat"], close["lon"]
     along, across = tables["along"], tables["across"]
     best = np.minimum.accumulate(race["said"][..., 0], 2)[:, :, SEARCH["first"] - 1 :]
-    curves = {
-        str(rule): dict(
-            zip(
-                ("low", "middle", "high"),
-                rounded(np.quantile(best[:, k], CONFIG["quantiles"], 0), 4),
-                strict=True,
-            )
-        )
-        for k, rule in enumerate(race["rule"])
-    }
+    curves = {str(rule): dict(zip(("low", "middle", "high"), rounded(np.quantile(best[:, k], CONFIG["quantiles"], 0), 4), strict=True)) for k, rule in enumerate(race["rule"])}
     cell = float(film["lat"][1] - film["lat"][0])
     everything = use["again"]
     return dict(
@@ -131,18 +93,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(
-        REPORTS / "gp-four-forms/start.js",
-        "gp_bayes_opt.md",
-        [HERE / "floor.js"],
-        BORROWED,
-    )
-    print(
-        write_figures(
-            HERE / "html",
-            "bayes_opt",
-            with_data(module, figure_data()),
-            FIGURES,
-            REPORTS / "gp-four-forms/start.css",
-        )
-    )
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_bayes_opt.md", [HERE / "floor.js"], BORROWED)
+    print(write_figures(HERE / "html", "bayes_opt", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))

@@ -16,7 +16,6 @@ The report is https://claude.ai/artifact/BWVjAxo9scurHg4tPDvpEz . Do not refit: 
 
 ```python
 from saved_fits import load, predict_latent
-
 fit = load("fits/hottest.all.0.npz")
 mean, variance = predict_latent(fit, times)  # sorted times, in the unit of fit["times"]
 ```

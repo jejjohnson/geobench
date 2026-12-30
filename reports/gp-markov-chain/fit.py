@@ -11,19 +11,7 @@ buoy, the satellite and both). Those use the size and the memory of the long rec
 
 import numpy as np
 import pandas as pd
-from model import (
-    FIRST_GUESS,
-    HALVES,
-    HERE,
-    NAMES,
-    NOISE_FLOOR_C,
-    PAGE,
-    anomalies,
-    fit,
-    posterior,
-    readings,
-    usual,
-)
+from model import FIRST_GUESS, HALVES, HERE, NAMES, NOISE_FLOOR_C, PAGE, anomalies, fit, posterior, readings, usual
 from scipy.optimize import minimize
 
 from geobench.tutorials.settings import read_settings
@@ -62,9 +50,7 @@ def shared_errors(days, record):
     lag = apart.index.to_numpy()[second] - apart.index.to_numpy()[first]
     product = apart.to_numpy()[first] * apart.to_numpy()[second] / apart.var()
     pairs = pd.DataFrame({"days_between": pd.cut(lag, LAGS), "correlation": product})
-    return pairs.groupby("days_between", observed=True)["correlation"].agg(
-        ["mean", "size"]
-    )
+    return pairs.groupby("days_between", observed=True)["correlation"].agg(["mean", "size"])
 
 
 def spread(y, theta):
@@ -106,44 +92,22 @@ if __name__ == "__main__":
     rows = []
     for name, part in parts.items():
         theta, score = fit(part)
-        bars = (
-            np.full(4, np.nan) if name in ("buoy", "satellite") else spread(part, theta)
-        )
+        bars = np.full(4, np.nan) if name in ("buoy", "satellite") else spread(part, theta)
         for setting, value, bar in zip(NAMES, theta, bars):
-            unused = (
-                name in ("buoy", "satellite")
-                and setting.startswith("noise")
-                and name not in setting
-            )
-            rows.append(
-                [
-                    name,
-                    setting,
-                    np.nan if unused else np.exp(value),
-                    np.exp(value - 2 * bar),
-                    np.exp(value + 2 * bar),
-                    score,
-                ]
-            )
+            unused = name in ("buoy", "satellite") and setting.startswith("noise") and name not in setting
+            rows.append([name, setting, np.nan if unused else np.exp(value), np.exp(value - 2 * bar), np.exp(value + 2 * bar), score])
         if name == "both":
             instruments = theta[2:]
         if name == "record":
             sea = theta[:2]
-    settings = pd.DataFrame(
-        rows, columns=["fitted_to", "setting", "value", "low", "high", "score"]
-    )
+    settings = pd.DataFrame(rows, columns=["fitted_to", "setting", "value", "low", "high", "score"])
     settings.to_csv(HERE / "fits/settings.csv", index=False, float_format="%.6g")
 
     shared = shared_errors(days, record)
     shared.to_csv(HERE / "fits/shared.csv", float_format="%.4f")
 
-    curve = {
-        name: [with_memory(parts[name], memory) for memory in MEMORIES]
-        for name in ("both", "record")
-    }
-    pd.DataFrame({"memory_days": MEMORIES} | curve).to_csv(
-        HERE / "fits/memory.csv", index=False, float_format="%.6f"
-    )
+    curve = {name: [with_memory(parts[name], memory) for memory in MEMORIES] for name in ("both", "record")}
+    pd.DataFrame({"memory_days": MEMORIES} | curve).to_csv(HERE / "fits/memory.csv", index=False, float_format="%.6f")
 
     out = pd.DataFrame({"season": season, "buoy": y[0], "satellite": y[1]})
     best = np.concatenate([sea, instruments])
@@ -152,10 +116,7 @@ if __name__ == "__main__":
         out[f"mean_{name}"], out[f"sd_{name}"] = mean, np.sqrt(variance)
     out.round(5).to_csv(HERE / "fits/years.csv", index_label="date")
 
-    print(
-        settings.to_string(),
-        f"\noffset {offset:.3f}, first guess {posterior(y, FIRST_GUESS)[2]:.2f}",
-    )
+    print(settings.to_string(), f"\noffset {offset:.3f}, first guess {posterior(y, FIRST_GUESS)[2]:.2f}")
     print(shared)
     silent = out["2012-12-24":"2013-06-13"]
     print(silent.filter(like="sd_").agg(["mean", "max", "median"]))

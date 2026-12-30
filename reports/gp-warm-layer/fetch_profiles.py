@@ -49,45 +49,19 @@ def profiles(year):
     with tempfile.NamedTemporaryFile(suffix=".nc") as file:
         urllib.request.urlretrieve(BUCKET.format(year=year), file.name)
         with netCDF4.Dataset(file.name) as nc:
-            lon, lat, day = (
-                nc[name][:].filled(np.nan) for name in ("lon", "lat", "time")
-            )
-            depths, values = (
-                nc[name][:].filled(0).astype(int)
-                for name in ("z_row_size", "Temperature_row_size")
-            )
+            lon, lat, day = (nc[name][:].filled(np.nan) for name in ("lon", "lat", "time"))
+            depths, values = (nc[name][:].filled(0).astype(int) for name in ("z_row_size", "Temperature_row_size"))
             names = netCDF4.chartostring(nc["WOD_cruise_identifier"][:])
-            z, kelvin, flag = (
-                nc[name][:].filled(fill)
-                for name, fill in (
-                    ("z", np.nan),
-                    ("Temperature", np.nan),
-                    ("Temperature_WODflag", 9),
-                )
-            )
+            z, kelvin, flag = (nc[name][:].filled(fill) for name, fill in (("z", np.nan), ("Temperature", np.nan), ("Temperature_WODflag", 9)))
     first_z, first = (np.r_[0, np.cumsum(sizes)] for sizes in (depths, values))
     offset = (np.datetime64("1770-01-01") - SINCE).astype(float)
     for i in np.flatnonzero((lat > SOUTH) & (values == depths) & (values > 100)):
         deep, warm = z[first_z[i] : first_z[i + 1]], kelvin[first[i] : first[i + 1]]
-        good = (
-            (flag[first[i] : first[i + 1]] == 0)
-            & (warm > -2.5)
-            & (warm < 10)
-            & (deep >= EDGES[0])
-            & (deep < EDGES[-1])
-        )
+        good = (flag[first[i] : first[i + 1]] == 0) & (warm > -2.5) & (warm < 10) & (deep >= EDGES[0]) & (deep < EDGES[-1])
         box = np.digitize(deep[good], EDGES) - 1
         count = np.bincount(box, minlength=len(EDGES) - 1)
         if count.min() > 0:
-            out.append(
-                (
-                    lon[i],
-                    lat[i],
-                    day[i] + offset,
-                    names[i],
-                    np.bincount(box, warm[good]) / count,
-                )
-            )
+            out.append((lon[i], lat[i], day[i] + offset, names[i], np.bincount(box, warm[good]) / count))
     return out
 
 
@@ -96,28 +70,16 @@ def coasts():
     out = []
     for feature in requests.get(LAND, timeout=60).json()["features"]:
         shape = feature["geometry"]
-        for part in (
-            [shape["coordinates"]]
-            if shape["type"] == "Polygon"
-            else shape["coordinates"]
-        ):
+        for part in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
             lon, lat = np.array(part[0]).T
             if lat.max() > 65:
-                out.append(
-                    np.stack(flat(lon, np.maximum(lat, 55)), 1)
-                    .round()
-                    .astype(int)
-                    .ravel()
-                    .tolist()
-                )
+                out.append(np.stack(flat(lon, np.maximum(lat, 55)), 1).round().astype(int).ravel().tolist())
     return out
 
 
 def basin():
     """The centres of the squares of the deep basin on the flat map, (C, 2) in km."""
-    lat, lon, height = np.genfromtxt(
-        requests.get(FLOOR, timeout=120).text.splitlines()[2:], delimiter=","
-    ).T
+    lat, lon, height = np.genfromtxt(requests.get(FLOOR, timeout=120).text.splitlines()[2:], delimiter=",").T
     edges = np.arange(-2500, 2501, CELL)
     x, y = flat(lon, lat)
     total, _, _ = np.histogram2d(x, y, bins=(edges, edges), weights=height)
@@ -133,10 +95,7 @@ if __name__ == "__main__":
     folder = Path(__file__).parent / "data"
     folder.mkdir(exist_ok=True)
     with ProcessPoolExecutor(2) as pool:
-        rows = sorted(
-            (row for year in pool.map(profiles, YEARS) for row in year),
-            key=lambda row: row[2],
-        )
+        rows = sorted((row for year in pool.map(profiles, YEARS) for row in year), key=lambda row: row[2])
     lon, lat, day, names, celsius = (np.array(part) for part in zip(*rows, strict=True))
     found, instrument = np.unique(names, return_inverse=True)
     x, y = flat(lon, lat)
@@ -145,13 +104,6 @@ if __name__ == "__main__":
         x=x.astype("f4"), y=y.astype("f4"), day=day.astype("f4"), instrument=instrument.astype("u1"), name=found,
         depth=(EDGES[:-1] + 5).astype("f4"), celsius=celsius.astype("f4"),
     )  # fmt: skip
-    np.savetxt(
-        folder / "basin.csv",
-        basin(),
-        fmt="%.0f",
-        delimiter=",",
-        header="x_km,y_km",
-        comments="",
-    )
+    np.savetxt(folder / "basin.csv", basin(), fmt="%.0f", delimiter=",", header="x_km,y_km", comments="")
     (folder / "land.json").write_text(json.dumps(coasts(), separators=(",", ":")))
     print(len(rows), "profiles of", len(found), "instruments")

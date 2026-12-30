@@ -32,43 +32,16 @@ YEAR = CONFIG["year"]
 
 
 def small(one):
-    curves = {
-        k: np.round(one[k], 4).tolist()
-        for k in ("error", "align", "centred", "left_out")
-    }
-    return curves | dict(
-        ways={
-            k: dict(ell=round(v["ell"], 3), error=round(v["error"], 4))
-            for k, v in one["ways"].items()
-        }
-    )
+    curves = {k: np.round(one[k], 4).tolist() for k in ("error", "align", "centred", "left_out")}
+    return curves | dict(ways={k: dict(ell=round(v["ell"], 3), error=round(v["error"], 4)) for k, v in one["ways"].items()})
 
 
 if __name__ == "__main__":
     said = json.loads((HERE / "fits/reach.json").read_text())
-    runs = {
-        n: {k: small(v) for k, v in one.items()}
-        for n, one in (said["even"] | {"crowded": said["crowded"]}).items()
-    }
-    stretched = [
-        dict(stretch=s, error=round(v["left_out"]["error"], 4))
-        for s, v in zip(said["stretches"], said["stretched"])
-    ]
+    runs = {n: {k: small(v) for k, v in one.items()} for n, one in (said["even"] | {"crowded": said["crowded"]}).items()}
+    stretched = [dict(stretch=s, error=round(v["left_out"]["error"], 4)) for s, v in zip(said["stretches"], said["stretched"])]
     places, warmer = december(YEAR)
-    sea = dict(
-        cells=pack((places[:, 0] + 88) / 2 * 180 + places[:, 1] / 2),
-        warmer=pack(100 * warmer),
-    )
+    sea = dict(cells=pack((places[:, 0] + 88) / 2 * 180 + places[:, 1] / 2), warmer=pack(100 * warmer))
     _, _, seen, y = readings(YEAR, 300)
-    data = dict(
-        sea=sea,
-        noise=NOISE,
-        lengths=said["lengths"],
-        runs=runs,
-        stretched=stretched,
-        seen=seen.tolist(),
-        read=np.round(y, 3).tolist(),
-        even=readings(YEAR, 1000)[2].tolist(),
-        crowd=crowded(YEAR)[2].tolist(),
-    )
+    data = dict(sea=sea, noise=NOISE, lengths=said["lengths"], runs=runs, stretched=stretched, seen=seen.tolist(), read=np.round(y, 3).tolist(), even=readings(YEAR, 1000)[2].tolist(), crowd=crowded(YEAR)[2].tolist())
     write(HERE, "reach", FIGURES, data, [HERE.parent / "kern-world-map/world.js"])

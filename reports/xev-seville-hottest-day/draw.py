@@ -14,13 +14,7 @@ import numpy as np
 import pandas as pd
 from seville import PRIOR, load
 
-from geobench.tutorials.figures import (
-    figure_module,
-    pack,
-    rounded,
-    with_data,
-    write_figures,
-)
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
 from geobench.tutorials.settings import read_settings
 
 
@@ -45,12 +39,8 @@ FIGURES = {
 
 def figure_data():
     months, top, _ = load()
-    days = pd.read_csv(
-        HERE / "data/noaa.csv", index_col="day", parse_dates=True
-    ).highest
-    days = days.reindex(
-        pd.date_range(f"{top.index[0]}-01-01", f"{top.index[-1]}-12-31")
-    )
+    days = pd.read_csv(HERE / "data/noaa.csv", index_col="day", parse_dates=True).highest
+    days = days.reindex(pd.date_range(f"{top.index[0]}-01-01", f"{top.index[-1]}-12-31"))
     alone = months[~months.filled].loc["1965"]
     fit = json.loads((HERE / "fits/fit.json").read_text())
     with np.load(HERE / "fits/draws.npz") as file:
@@ -76,23 +66,8 @@ def figure_data():
 if __name__ == "__main__":
     asked = read_settings(HERE / "fit.py")
     if (asked["period"], asked["inside"]) != (100, 0.9):
-        raise ValueError(
-            "the figures, and the page around them, are written for the 100-year level and its 90 % range"
-        )
-    module = figure_module(
-        REPORTS / "gp-four-forms/start.js",
-        "xev_hottest_day.md",
-        [HERE / "seville.js"],
-        BORROWED,
-    )
+        raise ValueError("the figures, and the page around them, are written for the 100-year level and its 90 % range")
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "xev_hottest_day.md", [HERE / "seville.js"], BORROWED)
     module = with_data(module, figure_data())
     for folder in (HERE / "html", BROWSER):
-        print(
-            write_figures(
-                folder,
-                "hottest_day",
-                module,
-                FIGURES,
-                REPORTS / "gp-four-forms/start.css",
-            )
-        )
+        print(write_figures(folder, "hottest_day", module, FIGURES, REPORTS / "gp-four-forms/start.css"))

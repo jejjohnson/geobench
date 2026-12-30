@@ -9,9 +9,7 @@ import os
 from geobench.tutorials.settings import read_settings
 
 
-os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = os.environ[
-    "MKL_NUM_THREADS"
-] = "1"
+os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = os.environ["MKL_NUM_THREADS"] = "1"
 
 import numpy as np
 import pandas as pd
@@ -35,9 +33,7 @@ def dense_score(y, theta):
     covariance[np.diag_indices(len(day))] += np.square(noise)[which]
     factor = cho_factor(covariance, lower=True)
     logdet = 2 * np.log(np.diag(factor[0])).sum()
-    return -0.5 * (
-        readings @ cho_solve(factor, readings) + logdet + len(day) * np.log(2 * np.pi)
-    )
+    return -0.5 * (readings @ cho_solve(factor, readings) + logdet + len(day) * np.log(2 * np.pi))
 
 
 if __name__ == "__main__":
@@ -46,21 +42,9 @@ if __name__ == "__main__":
     dense = dense_score(y, FIRST_GUESS)
     assert abs(chain - dense) < 1e-6 * abs(dense)
     rows = [
-        [
-            "chain, with slopes and error bars",
-            y.shape[1],
-            best_seconds(lambda: posterior(y, FIRST_GUESS), REPEATS),
-        ],
-        [
-            "dense, score only",
-            y.shape[1],
-            best_seconds(lambda: dense_score(y, FIRST_GUESS), REPEATS),
-        ],
-        [
-            "chain, with slopes and error bars",
-            record.shape[1],
-            best_seconds(lambda: posterior(record, FIRST_GUESS), REPEATS),
-        ],
+        ["chain, with slopes and error bars", y.shape[1], best_seconds(lambda: posterior(y, FIRST_GUESS), REPEATS)],
+        ["dense, score only", y.shape[1], best_seconds(lambda: dense_score(y, FIRST_GUESS), REPEATS)],
+        ["chain, with slopes and error bars", record.shape[1], best_seconds(lambda: posterior(record, FIRST_GUESS), REPEATS)],
     ]
     table = pd.DataFrame(rows, columns=["method", "days", "seconds"])
     (HERE / "fits").mkdir(exist_ok=True)

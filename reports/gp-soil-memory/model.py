@@ -38,7 +38,10 @@ def soil():
     z = np.load(HERE / "data/soil.npz")
     days = np.datetime64(str(z["first"])) + np.arange(len(z["rain"]))
     years = np.array(
-        [np.flatnonzero(days == np.datetime64(f"{y}-01-01"))[0] for y in YEARS]
+        [
+            np.flatnonzero(days == np.datetime64(f"{y}-01-01"))[0]
+            for y in YEARS
+        ]
     )
     cut = lambda v: np.stack([v[y:][SEASON] for y in years])
     return {
@@ -143,14 +146,7 @@ def model(way, y, seen, known=None):
         numpyro.sample("y", dist.Normal(f, theta["noise"]), obs=y)
 
 
-def sample(
-    way,
-    record,
-    known=None,
-    warmup=CONFIG["warmup"],
-    draws=CONFIG["draws"],
-    seed=CONFIG["seed"],
-):
+def sample(way, record, known=None, warmup=CONFIG["warmup"], draws=CONFIG["draws"], seed=CONFIG["seed"]):
     """Four chains side by side in one program: the solvers of the chain don't share cores well. Returns the draws of the settings (chain, draw) and what they cost."""
     seen = ~np.isnan(record)
     y = jnp.asarray(np.where(seen, record, 0.0))

@@ -3,22 +3,7 @@
 import json
 
 import numpy as np
-from model import (
-    ELL,
-    EVERY,
-    HERE,
-    NOISE,
-    SIZE,
-    bumps,
-    features,
-    kernel,
-    penalty,
-    readings,
-    record,
-    similarity,
-    simulated,
-    spread,
-)
+from model import ELL, EVERY, HERE, NOISE, SIZE, bumps, features, kernel, penalty, readings, record, similarity, simulated, spread
 
 from geobench.tutorials.runs import rms
 
@@ -34,27 +19,10 @@ def four(X, y):
     first, alpha = similarity(X, y, new)
     gap = lambda f: float(abs(f - first).max())
     few = slice(None, None, 25)
-    out = dict(
-        alpha=alpha.tolist(),
-        price=float(alpha @ kernel(X, X) @ alpha),
-        misfit=float((NOISE**4 * alpha**2).mean()),
-    )
-    out["features"] = {
-        str(h): dict(
-            n=int(bumps(X, h, X[-1]).shape[1]), gap=gap(features(X, y, new, h))
-        )
-        for h in (60, 40, 30, 25, 20, 10)
-    }
-    out["penalty"] = {
-        str(j): gap(penalty(X, y, new, waves=j)[0]) for j in (10, 15, 20, 25, 30, 40)
-    }
-    out["covariance"] = {
-        str(n): [
-            float(abs(simulated(X, y, new[few], n, s) - first[few]).max())
-            for s in range(5)
-        ]
-        for n in (100, 1000, 10000, 100000)
-    }
+    out = dict(alpha=alpha.tolist(), price=float(alpha @ kernel(X, X) @ alpha), misfit=float((NOISE**4 * alpha**2).mean()))
+    out["features"] = {str(h): dict(n=int(bumps(X, h, X[-1]).shape[1]), gap=gap(features(X, y, new, h))) for h in (60, 40, 30, 25, 20, 10)}
+    out["penalty"] = {str(j): gap(penalty(X, y, new, waves=j)[0]) for j in (10, 15, 20, 25, 30, 40)}
+    out["covariance"] = {str(n): [float(abs(simulated(X, y, new[few], n, s) - first[few]).max()) for s in range(5)] for n in (100, 1000, 10000, 100000)}
     out["crossing"] = crossing_of(new, y.mean() + first)
     return out
 
@@ -83,49 +51,16 @@ def lengths(X, y, x, t):
     out, every = [], np.arange(len(X))
     inside = x <= X[-1]
     for ell in (10, 15, 20, 25, 30, 40, 50, 60, 80, 120):
-        left = np.array(
-            [
-                y[n] - y[rest].mean() - similarity(X[rest], y[rest], X[[n]], ell)[0][0]
-                for n in every
-                for rest in [every != n]
-            ]
-        )
-        out.append(
-            dict(
-                ell=ell,
-                left_out=rms(left),
-                minutes=rms(y.mean() + similarity(X, y, x[inside], ell)[0] - t[inside]),
-            )
-        )
+        left = np.array([y[n] - y[rest].mean() - similarity(X[rest], y[rest], X[[n]], ell)[0][0] for n in every for rest in [every != n]])
+        out.append(dict(ell=ell, left_out=rms(left), minutes=rms(y.mean() + similarity(X, y, x[inside], ell)[0] - t[inside])))
     return out
 
 
 if __name__ == "__main__":
     x, t = record()
     X, y = readings(x, t)
-    said = dict(
-        ell=ELL,
-        size=SIZE,
-        noise=NOISE,
-        every=EVERY,
-        minutes=len(x),
-        length=float(x[-1]),
-        mean=float(y.mean()),
-        true_crossing=crossing_of(x, t),
-        four=four(X, y),
-        test=test(x, t),
-        lengths=lengths(X, y, x, t),
-    )
+    said = dict(ell=ELL, size=SIZE, noise=NOISE, every=EVERY, minutes=len(x), length=float(x[-1]), mean=float(y.mean()), true_crossing=crossing_of(x, t), four=four(X, y), test=test(x, t), lengths=lengths(X, y, x, t))
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/four.json").write_text(json.dumps(said, indent=1) + "\n")
-    mean = {
-        k: round(float(np.mean([r[k] for r in said["test"]])), 3)
-        for k in said["test"][0]
-    }
-    print(
-        mean,
-        {k: v for k, v in said["four"].items() if k != "alpha"},
-        said["lengths"],
-        said["true_crossing"],
-        sep="\n",
-    )
+    mean = {k: round(float(np.mean([r[k] for r in said["test"]])), 3) for k in said["test"][0]}
+    print(mean, {k: v for k, v in said["four"].items() if k != "alpha"}, said["lengths"], said["true_crossing"], sep="\n")

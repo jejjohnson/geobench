@@ -1,6 +1,6 @@
 """The pressure of carbon dioxide in the sea off Bermuda, from what a bottle of water holds.
 
-pixi run dvc repro reports/new-methods-small-records/dvc.yaml:carbon
+    pixi run dvc repro reports/new-methods-small-records/dvc.yaml:carbon
 """
 
 import dataclasses
@@ -25,12 +25,7 @@ DAY = pd.Timedelta("1D")
 def matched():
     """One row for each cruise whose surface water an instrument read on the same day."""
     bottles = pd.read_csv(HERE / "data/bottles.csv", parse_dates=["time"]).dropna()
-    away = np.linalg.norm(
-        local_map(
-            bottles.lat, bottles.lon, read_settings(HERE / "fetch_data.py")["station"]
-        ),
-        axis=-1,
-    )
+    away = np.linalg.norm(local_map(bottles.lat, bottles.lon, read_settings(HERE / "fetch_data.py")["station"]), axis=-1)
     near = bottles[away < CONFIG["near"]]
     pressures = pd.read_csv(HERE / "data/pressures.csv", parse_dates=["time"])
     rows = []
@@ -38,15 +33,7 @@ def matched():
         time = water.time.mean()
         beside = pressures[(pressures.time - time).abs() < CONFIG["apart"] * DAY]
         if len(beside):
-            rows.append(
-                dict(
-                    time=time,
-                    source=beside.source.iloc[0],
-                    read=beside.pressure.mean(),
-                    warmer=beside.temperature.mean() - water.temperature.mean(),
-                    **water[["temperature", "salinity", "carbon", "alkalinity"]].mean(),
-                )
-            )
+            rows.append(dict(time=time, source=beside.source.iloc[0], read=beside.pressure.mean(), warmer=beside.temperature.mean() - water.temperature.mean(), **water[["temperature", "salinity", "carbon", "alkalinity"]].mean()))
     return pd.DataFrame(rows)
 
 
@@ -57,15 +44,10 @@ def main():
     read = cruises.read.to_numpy()
 
     # no number here is fitted to a pressure
-    water = carbon_constants(
-        cruises.temperature.to_numpy(), cruises.salinity.to_numpy()
-    )
+    water = carbon_constants(cruises.temperature.to_numpy(), cruises.salinity.to_numpy())
     alone = dataclasses.replace(water, borate=0 * water.borate, water=0 * water.water)
     held = [1e-6 * cruises[name].to_numpy() for name in ("carbon", "alkalinity")]
-    says = {
-        name: 1e6 * carbonate_system(*held, constants)[1]
-        for name, constants in dict(chemistry=water, no_borate=alone).items()
-    }
+    says = {name: 1e6 * carbonate_system(*held, constants)[1] for name, constants in dict(chemistry=water, no_borate=alone).items()}
 
     # the rival: ln p = a + b T + c t, fitted to the other periods
     years = (cruises.time - cruises.time.min()) / DAY / 365.25
@@ -82,26 +64,13 @@ def main():
     for part in ("mooring", "ship"):
         inside = source == part
         metrics[f"{part}.cells"] = float(inside.sum())
-        metrics |= {
-            f"{name}.{part}.rmse": rms(miss[inside]) for name, miss in misses.items()
-        }
+        metrics |= {f"{name}.{part}.rmse": rms(miss[inside]) for name, miss in misses.items()}
     metrics |= {f"{name}.all.bias": float(miss.mean()) for name, miss in misses.items()}
     metrics |= judge(metrics, CONFIG, len(CONFIG["periods"]))
-    metrics |= dict(
-        cruises=float(len(read)),
-        read_least=float(read.min()),
-        read_most=float(read.max()),
-        instrument_warmer=float(cruises.warmer.mean()),
-    )
+    metrics |= dict(cruises=float(len(read)), read_least=float(read.min()), read_most=float(read.max()), instrument_warmer=float(cruises.warmer.mean()))
     curves = [
-        dict(
-            name=f"{time:%d %B %Y}, {place}",
-            read=round(value, 2),
-            says={name: round(float(said[k]), 2) for name, said in says.items()},
-        )
-        for k, (time, place, value) in enumerate(
-            zip(cruises.time, source, read.tolist(), strict=True)
-        )
+        dict(name=f"{time:%d %B %Y}, {place}", read=round(value, 2), says={name: round(float(said[k]), 2) for name, said in says.items()})
+        for k, (time, place, value) in enumerate(zip(cruises.time, source, read.tolist(), strict=True))
     ]
     write_bench(ROOT, CONFIG["bench"], metrics, curves)
 

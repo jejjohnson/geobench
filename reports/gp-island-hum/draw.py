@@ -48,15 +48,11 @@ def numbers(values, digits=2):
 def lost(order, spacing, points=41):
     """Share of the variance that is still open between two inducing times: states, and values on a long row."""
     theta, inside = np.zeros(4), np.linspace(0, spacing, points)
-    prior = InducingStatesPrior(
-        MaternSDE(jnp.ones(()), jnp.ones(()), order=order), jnp.array([0.0, spacing])
-    )
+    prior = InducingStatesPrior(MaternSDE(jnp.ones(()), jnp.ones(()), order=order), jnp.array([0.0, spacing]))
     row = spacing * np.arange(-12, 14)
     K = matern(row[:, None] - row, theta, order) + 1e-10 * np.eye(len(row))
     k = matern(row[:, None] - inside, theta, order)
-    return numbers(prior.project(jnp.asarray(inside)).lost, 4), numbers(
-        1 - np.sum(k * np.linalg.solve(K, k), 0), 4
-    )
+    return numbers(prior.project(jnp.asarray(inside)).lost, 4), numbers(1 - np.sum(k * np.linalg.solve(K, k), 0), 4)
 
 
 def links(times=8, spacing=0.5, noise=0.5, readings=40):
@@ -66,9 +62,7 @@ def links(times=8, spacing=0.5, noise=0.5, readings=40):
     K, k = matern(Z[:, None] - Z, theta, 1), matern(Z[:, None] - t, theta, 1)
     W = np.linalg.solve(K, k)
     values = np.linalg.inv(K) + W @ W.T / noise**2
-    prior = InducingStatesPrior(
-        MaternSDE(jnp.ones(()), jnp.ones(()), order=1), jnp.asarray(Z)
-    )
+    prior = InducingStatesPrior(MaternSDE(jnp.ones(()), jnp.ones(()), order=1), jnp.asarray(Z))
     index, weights, _ = map(np.asarray, prior.project(jnp.asarray(t)))
     states = np.array(prior._precision()[0].as_matrix())
     for m, w in zip(index, weights, strict=True):
@@ -84,28 +78,15 @@ def links(times=8, spacing=0.5, noise=0.5, readings=40):
 def figure_data():
     times, y, seen = read_hum()
     waves = read_waves()
-    year, silent = (
-        np.load(HERE / "fits/year.npz"),
-        pd.read_csv(HERE / "fits/silent.csv", index_col=0, parse_dates=True),
-    )
+    year, silent = np.load(HERE / "fits/year.npz"), pd.read_csv(HERE / "fits/silent.csv", index_col=0, parse_dates=True)
     fit = json.loads((HERE / "fits/year.json").read_text(encoding="utf-8"))
     exact = json.loads((HERE / "fits/exact.json").read_text(encoding="utf-8"))
-    spacing, refit, cost, tested = (
-        pd.read_csv(HERE / f"fits/{name}.csv")
-        for name in ("spacing", "refit", "cost", "waves")
-    )
+    spacing, refit, cost, tested = (pd.read_csv(HERE / f"fits/{name}.csv") for name in ("spacing", "refit", "cost", "waves"))
     start = (DAY - 1) * MINUTES
     day = slice(start, start + MINUTES)
     curves = {}
     for (kernel, kind), rows in spacing.groupby(["kernel", "kind"], sort=False):
-        curves.setdefault(kernel, {})[kind] = [
-            [
-                int(r.a_day),
-                float(f"{max(r.nats, 1e-3):.3g}"),
-                float(f"{r.mean_error:.3g}"),
-            ]
-            for r in rows.itertuples()
-        ]
+        curves.setdefault(kernel, {})[kind] = [[int(r.a_day), float(f"{max(r.nats, 1e-3):.3g}"), float(f"{r.mean_error:.3g}")] for r in rows.itertuples()]
     return dict(
         year=numbers(year["mean"][::3], 2),
         height=numbers(waves["46025"][::3], 1),
@@ -132,15 +113,5 @@ def figure_data():
 
 if __name__ == "__main__":
     one_core()
-    module = with_data(
-        figure_module(
-            INTRO / "start.js", "gp_inducing_states.md", [HERE / "hum.js"], BORROWED
-        ),
-        figure_data(),
-        ascii_only=False,
-    )
-    print(
-        write_figures(
-            HERE / "html", "inducing_states", module, FIGURES, INTRO / "start.css"
-        )
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_inducing_states.md", [HERE / "hum.js"], BORROWED), figure_data(), ascii_only=False)
+    print(write_figures(HERE / "html", "inducing_states", module, FIGURES, INTRO / "start.css"))

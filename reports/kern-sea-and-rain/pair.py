@@ -13,50 +13,31 @@ HERE = Path(__file__).parent
 
 
 CONFIG = read_settings(__file__)
-LEARN, CHOOSE = (
-    CONFIG["learn"],
-    CONFIG["choose"],
-)  # we learn from the years before the first, choose the settings on those between, and test on the rest
+LEARN, CHOOSE = CONFIG["learn"], CONFIG["choose"]  # we learn from the years before the first, choose the settings on those between, and test on the rest
 
 
 def months():
     """The two sets of maps, one row a month, as differences from the mean January, February, ... of the years to learn from.
     Each cell has the weight of its area."""
     with np.load(HERE / "data/months.npz") as d:
-        out = dict(
-            year=d["first"] + np.arange(len(d["sea"])) // 12,
-            month=np.arange(len(d["sea"])) % 12,
-        )
+        out = dict(year=d["first"] + np.arange(len(d["sea"])) // 12, month=np.arange(len(d["sea"])) % 12)
         learn = out["year"] < LEARN
         for name, unit in (("sea", 0.01), ("rain", 0.1)):
             X = d[name].reshape(len(learn), -1).astype(float)
-            lat, lon = (
-                v.ravel()
-                for v in np.meshgrid(d[name + "_lat"], d[name + "_lon"], indexing="ij")
-            )
+            lat, lon = (v.ravel() for v in np.meshgrid(d[name + "_lat"], d[name + "_lon"], indexing="ij"))
             good = (X > -9999).all(0)
             X, lat, lon = unit * X[:, good], lat[good], lon[good]
             X = monthly_departures(X, out["month"], learn)
-            out[name] = dict(
-                X=X, lat=lat, lon=lon, area=np.sqrt(np.cos(np.deg2rad(lat))), good=good
-            )
+            out[name] = dict(X=X, lat=lat, lon=lon, area=np.sqrt(np.cos(np.deg2rad(lat))), good=good)
     return out
 
 
 def near(X, length):
     """All components of a kernel on the rows of X, without those that are only rounding. No length: the dot product."""
-    with np.errstate(
-        invalid="ignore"
-    ):  # the square root of an eigenvalue that is zero, up to rounding
-        c = KernelComponents(
-            X, len(X), None if length is None else length * typical_distance(X)
-        )
+    with np.errstate(invalid="ignore"):  # the square root of an eigenvalue that is zero, up to rounding
+        c = KernelComponents(X, len(X), None if length is None else length * typical_distance(X))
     keep = c.values > 1e-9 * c.values[0]
-    c.values, c.vectors, c.scores = (
-        c.values[keep],
-        c.vectors[:, keep],
-        c.scores[:, keep],
-    )
+    c.values, c.vectors, c.scores = c.values[keep], c.vectors[:, keep], c.scores[:, keep]
     return c
 
 
@@ -67,15 +48,8 @@ def scaled(c, penalty):
 
 def shared(a, b, penalty, many=5):
     """The pairs that two sets of components share: weights for the components of each, and the correlations with the penalty."""
-    U, values, V = np.linalg.svd(
-        (a.scores / scaled(a, penalty)).T @ (b.scores / scaled(b, penalty)),
-        full_matrices=False,
-    )
-    return (
-        U[:, :many] / scaled(a, penalty)[:, None],
-        V[:many].T / scaled(b, penalty)[:, None],
-        values[:many],
-    )
+    U, values, V = np.linalg.svd((a.scores / scaled(a, penalty)).T @ (b.scores / scaled(b, penalty)), full_matrices=False)
+    return U[:, :many] / scaled(a, penalty)[:, None], V[:many].T / scaled(b, penalty)[:, None], values[:many]
 
 
 def correlation(P, Q):

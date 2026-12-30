@@ -28,16 +28,10 @@ CONFIG = read_settings(__file__)
 FOLDER = "https://www.ncei.noaa.gov/data/hydrological-properties/access/2010/12/"
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
 SATELLITES = CONFIG["satellites"]
-DAYS = range(
-    *CONFIG["days"]
-)  # the day of the year in a file's name is the one in which its orbit starts
+DAYS = range(*CONFIG["days"])  # the day of the year in a file's name is the one in which its orbit starts
 START = (datetime(2010, 12, 17) - datetime(1998, 1, 1)).total_seconds()
 HALF_A_SCAN = CONFIG["half_a_scan"]  # hours
-HOURS, SOUTH_NORTH, WEST_EAST = (
-    CONFIG["hours"],
-    CONFIG["south_north"],
-    CONFIG["west_east"],
-)
+HOURS, SOUTH_NORTH, WEST_EAST = CONFIG["hours"], CONFIG["south_north"], CONFIG["west_east"]
 
 
 def fetch(url):
@@ -56,33 +50,13 @@ def orbit(name, content):
         file.set_auto_mask(False)
         place, said = file["Geolocation_Time_Fields"], file["Data_Fields"]
         lat, lon = place["latitude"][:], place["longitude"][:] % 360
-        hours = np.broadcast_to(
-            (place["scan_time_since98"][:][:, None] - START) / 3600, lat.shape
-        )
-        good = np.broadcast_to(
-            ((said["flag_brightness_temperature"][:] & 128) == 0).all(1)[:, None],
-            lat.shape,
-        )
+        hours = np.broadcast_to((place["scan_time_since98"][:][:, None] - START) / 3600, lat.shape)
+        good = np.broadcast_to(((said["flag_brightness_temperature"][:] & 128) == 0).all(1)[:, None], lat.shape)
         (a, b), (c, d) = SOUTH_NORTH, WEST_EAST
-        keep = (
-            good
-            & (said["surface_type"][:] == 0)
-            & (lat > a)
-            & (lat < b)
-            & (lon > c)
-            & (lon < d)
-            & (hours >= 0)
-            & (hours < HOURS)
-        )
+        keep = good & (said["surface_type"][:] == 0) & (lat > a) & (lat < b) & (lon > c) & (lon < d) & (hours >= 0) & (hours < HOURS)
         # negative values are flags: nearly all of them say that it rained too hard to tell
         vapour = np.where(said["TPW"][:] < 0, np.nan, said["TPW"][:])
-        return (
-            lat[keep],
-            lon[keep],
-            hours[keep],
-            vapour[keep],
-            np.full(keep.sum(), SATELLITES.index(name.split("_")[4])),
-        )
+        return lat[keep], lon[keep], hours[keep], vapour[keep], np.full(keep.sum(), SATELLITES.index(name.split("_")[4]))
 
 
 def passes(files):
@@ -93,18 +67,14 @@ def passes(files):
     parts = []
     for one in range(len(SATELLITES)):
         until = -np.inf
-        for file in sorted(
-            (f for f in files if len(f[0]) and f[4][0] == one), key=lambda f: f[2].min()
-        ):
+        for file in sorted((f for f in files if len(f[0]) and f[4][0] == one), key=lambda f: f[2].min()):
             new = file[2] > until + HALF_A_SCAN
             parts.append([column[new] for column in file])
             until = max(until, file[2].max())
     columns = [np.concatenate(column) for column in zip(*parts, strict=True)]
     order = np.lexsort((columns[2], columns[4]))
     lat, lon, hours, vapour, satellite = (column[order] for column in columns)
-    starts = (np.diff(satellite, prepend=satellite[0]) != 0) | (
-        np.diff(hours, prepend=hours[0]) > 0.5
-    )
+    starts = (np.diff(satellite, prepend=satellite[0]) != 0) | (np.diff(hours, prepend=hours[0]) > 0.5)
     return lat, lon, hours, vapour, satellite, np.cumsum(starts)
 
 
@@ -113,15 +83,9 @@ def coasts():
     out = []
     for feature in json.loads(fetch(LAND))["features"]:
         shape = feature["geometry"]
-        for part in (
-            [shape["coordinates"]]
-            if shape["type"] == "Polygon"
-            else shape["coordinates"]
-        ):
+        for part in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
             lon, lat = np.array(part[0]).T
-            if (
-                (lon % 360 > 180) & (lon % 360 < 260) & (lat > 10) & (lat < 60)
-            ).any() and lon.max() - lon.min() < 180:
+            if ((lon % 360 > 180) & (lon % 360 < 260) & (lat > 10) & (lat < 60)).any() and lon.max() - lon.min() < 180:
                 out.append(np.stack([lon % 360, lat], 1).round(2).ravel().tolist())
     return out
 
@@ -129,30 +93,15 @@ def coasts():
 if __name__ == "__main__":
     folder = Path(__file__).parent / "data"
     folder.mkdir(exist_ok=True)
-    names = sorted(
-        set(re.findall(r'href="([^"]*AMSUA_TCDR_[^"]*\.nc)"', fetch(FOLDER).decode()))
-    )
-    names = [
-        name
-        for name in names
-        if name.split("_")[4] in SATELLITES and int(name.split("_D10")[1][:3]) in DAYS
-    ]
+    names = sorted(set(re.findall(r'href="([^"]*AMSUA_TCDR_[^"]*\.nc)"', fetch(FOLDER).decode())))
+    names = [name for name in names if name.split("_")[4] in SATELLITES and int(name.split("_D10")[1][:3]) in DAYS]
     with ThreadPoolExecutor(6) as pool:
         # netCDF4 isn't safe with threads, so they only wait for the network
         contents = list(pool.map(lambda name: fetch(FOLDER + name), names))
-    lat, lon, hours, vapour, satellite, number = passes(
-        list(map(orbit, names, contents))
-    )
+    lat, lon, hours, vapour, satellite, number = passes(list(map(orbit, names, contents)))
     np.savez_compressed(
         folder / "vapour.npz", lat=lat.astype("f4"), lon=lon.astype("f4"), hours=hours.astype("f4"), vapour=vapour.astype("f4"),
         satellite=satellite.astype("u1"), orbit=number.astype("u1"),
     )  # fmt: skip
     (folder / "land.json").write_text(json.dumps(coasts(), separators=(",", ":")))
-    print(
-        np.isfinite(vapour).sum(),
-        "readings and",
-        np.isnan(vapour).sum(),
-        "flags in",
-        number.max() + 1,
-        "passes",
-    )
+    print(np.isfinite(vapour).sum(), "readings and", np.isnan(vapour).sum(), "flags in", number.max() + 1, "passes")

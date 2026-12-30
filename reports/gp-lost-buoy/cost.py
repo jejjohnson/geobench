@@ -7,17 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import get_context
 
 import numpy as np
-from model import (
-    HERE,
-    by_factor,
-    data,
-    factor,
-    height,
-    matern,
-    readings,
-    squares,
-    waves,
-)
+from model import HERE, by_factor, data, factor, height, matern, readings, squares, waves
 from scipy.linalg import solve_triangular
 
 from geobench.tutorials.settings import read_settings
@@ -36,9 +26,7 @@ def times(X, V, theta):
     out = theta["noise"] ** 2 * V
 
     def rows(a):
-        out[a : a + BLOCK] += (
-            matern(squares(X[a : a + BLOCK], X, theta), theta["size"]) @ V
-        )
+        out[a : a + BLOCK] += matern(squares(X[a : a + BLOCK], X, theta), theta["size"]) @ V
 
     with ThreadPoolExecutor() as pool:  # one block a core
         list(pool.map(rows, range(0, len(X), BLOCK)))
@@ -50,10 +38,7 @@ def preconditioner(X, theta, rank):
     left, L = np.full(len(X), theta["size"] ** 2), np.zeros((len(X), rank))
     for r in range(rank):
         i = int(np.argmax(left))
-        column = (
-            matern(squares(X[i : i + 1], X, theta), theta["size"])[0]
-            - L[:, :r] @ L[i, :r]
-        )
+        column = matern(squares(X[i : i + 1], X, theta), theta["size"])[0] - L[:, :r] @ L[i, :r]
         L[:, r] = column / np.sqrt(column[i])
         left = np.maximum(left - L[:, r] ** 2, 0)
     s2 = theta["noise"] ** 2
@@ -77,16 +62,7 @@ def gradients(X, B, theta, solve):
         new = (R * Z).sum(axis=0)
         S, rz, steps = Z + new / rz * S, new, steps + 1
         if (np.linalg.norm(R, axis=0) <= TOLERANCES[len(found)] * size).all():
-            found.append(
-                (
-                    dict(
-                        tolerance=TOLERANCES[len(found)],
-                        products=steps,
-                        seconds=time.perf_counter() - start,
-                    ),
-                    V.copy(),
-                )
-            )
+            found.append((dict(tolerance=TOLERANCES[len(found)], products=steps, seconds=time.perf_counter() - start), V.copy()))
             print(found[-1][0], flush=True)
     return found
 
@@ -98,9 +74,7 @@ def solver(X, B, theta, single):
     solve = preconditioner(X, theta, RANK)
     out = dict(preconditioner=clock() - start)
     found = gradients(X, B, theta, solve)
-    start = (
-        clock()
-    )  # every single reading: one product only, since a factor needs 16 GB
+    start = clock()  # every single reading: one product only, since a factor needs 16 GB
     times(single, np.ones((len(single), B.shape[1])), theta)
     return dict(out, single=dict(readings=len(single), product=clock() - start)), found
 
@@ -110,23 +84,8 @@ if __name__ == "__main__":
     X, y, _ = data(readings())
     rng, clock = np.random.default_rng(SEED), time.perf_counter
     start = clock()
-    B = np.stack(
-        [y]
-        + [
-            y
-            - height(waves(theta, F, rng), X)
-            - theta["noise"] * rng.normal(size=len(y))
-            for _ in range(DRAWS)
-        ],
-        axis=1,
-    )
-    out = dict(
-        readings=len(y),
-        draws=DRAWS,
-        cores=os.cpu_count(),
-        rank=RANK,
-        waves=clock() - start,
-    )
+    B = np.stack([y] + [y - height(waves(theta, F, rng), X) - theta["noise"] * rng.normal(size=len(y)) for _ in range(DRAWS)], axis=1)
+    out = dict(readings=len(y), draws=DRAWS, cores=os.cpu_count(), rank=RANK, waves=clock() - start)
     start = clock()
     L = factor(X, theta)
     out["factor"] = clock() - start
@@ -138,17 +97,8 @@ if __name__ == "__main__":
     with get_context("spawn").Pool(1) as pool:
         more, found = pool.apply(solver, (X, B, theta, data(readings(in_a_row=1))[0]))
     out.update(more)
-    P = np.random.default_rng(CONFIG["seed_main"]).uniform(
-        [-650, -600, 0], [650, 600, 20], size=(500, 3)
-    )
+    P = np.random.default_rng(CONFIG["seed_main"]).uniform([-650, -600, 0], [650, 600, 20], size=(500, 3))
     K = matern(squares(P, X, theta), theta["size"])
-    out["gradients"] = [
-        dict(
-            about,
-            error_cm=float(np.abs(K @ (V - exact)).max()),
-            typical_cm=float(np.sqrt(np.mean((K @ (V - exact)) ** 2))),
-        )
-        for about, V in found
-    ]
+    out["gradients"] = [dict(about, error_cm=float(np.abs(K @ (V - exact)).max()), typical_cm=float(np.sqrt(np.mean((K @ (V - exact)) ** 2)))) for about, V in found]
     (HERE / "fits/cost.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

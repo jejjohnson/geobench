@@ -32,15 +32,8 @@ FIGURES = {
     "ahead": "Thirty days ahead",
 }
 JANUARY = (dt.date(*CONFIG["january"]) - FIRST).days
-LONG, LON = (
-    CONFIG["long"],
-    CONFIG["lon"],
-)  # days and boxes of the grid on which the figures of the model are drawn
-SIDE, ROWS, CELL = (
-    CONFIG["side"],
-    CONFIG["rows"],
-    CONFIG["cell"],
-)  # the plane of waves: -15 to 15 around the Earth, 41 rows of 0.005 cycles a day
+LONG, LON = CONFIG["long"], CONFIG["lon"]  # days and boxes of the grid on which the figures of the model are drawn
+SIDE, ROWS, CELL = CONFIG["side"], CONFIG["rows"], CONFIG["cell"]  # the plane of waves: -15 to 15 around the Earth, 41 rows of 0.005 cycles a day
 
 
 def small(values, step):
@@ -61,22 +54,12 @@ def cells(table):
 
 def figure_data():
     s = json.loads((HERE / "fits/settings.json").read_text())["settings"]
-    with (
-        np.load(HERE / "fits/parts.npz") as fit,
-        np.load(HERE / "fits/hidden.npz") as hidden,
-    ):
+    with np.load(HERE / "fits/parts.npz") as fit, np.load(HERE / "fits/hidden.npz") as hidden:
         days = slice(JANUARY - WINDOW.start, JANUARY - WINDOW.start + 180)
-        maps = {"y": small(fit["y"][days], 1)} | {
-            k: small(fit[k][days], 0.5) for k in (*ALL, *(f"box_{k}" for k in WAVES))
-        }
-        ahead = dict(
-            came=small(hidden["came"][20:], 1), said=small(hidden["said"], 0.5)
-        )
+        maps = {"y": small(fit["y"][days], 1)} | {k: small(fit[k][days], 0.5) for k in (*ALL, *(f"box_{k}" for k in WAVES))}
+        ahead = dict(came=small(hidden["came"][20:], 1), said=small(hidden["said"], 0.5))
     case = pd.read_csv(HERE / "fits/case.csv").iloc[0]
-    pick = [
-        int(case["lon"] // 3),
-        (dt.date.fromisoformat(case["day"]) - FIRST).days - JANUARY,
-    ]
+    pick = [int(case["lon"] // 3), (dt.date.fromisoformat(case["day"]) - FIRST).days - JANUARY]
     m, w = grid(LONG, LON)
     half, tables = LONG // 2 + 1, spectra(s, m, w)
     kernels = {k: np.fft.ifft2(v).real for k, v in tables.items()}
@@ -95,8 +78,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_waves.md", [HERE / "waves.js"]),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_waves.md", [HERE / "waves.js"]), figure_data())
     print(write_figures(HERE / "html", "waves", module, FIGURES, INTRO / "start.css"))

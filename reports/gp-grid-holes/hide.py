@@ -31,16 +31,9 @@ def since(seen):
     """Days since each cell was last seen, and until it is seen again (inf if never), on earlier and later days only."""
     days = np.arange(len(seen))[:, None]
     marks = np.where(seen, days, -np.inf)
-    before = np.vstack(
-        [np.full((1, seen.shape[1]), -np.inf), np.maximum.accumulate(marks)[:-1]]
-    )
+    before = np.vstack([np.full((1, seen.shape[1]), -np.inf), np.maximum.accumulate(marks)[:-1]])
     marks = np.where(seen, days, np.inf)
-    after = np.vstack(
-        [
-            np.minimum.accumulate(marks[::-1])[::-1][1:],
-            np.full((1, seen.shape[1]), np.inf),
-        ]
-    )
+    after = np.vstack([np.minimum.accumulate(marks[::-1])[::-1][1:], np.full((1, seen.shape[1]), np.inf)])
     return days - before, after - days
 
 
@@ -51,12 +44,8 @@ def in_time(sheet, seen):
     full = np.where(seen, sheet, 0.0)
     has, will = np.isfinite(ago), np.isfinite(ahead)
     last = np.where(has, full[(day - np.where(has, ago, 0)).astype(int), place], 0.0)
-    following = np.where(
-        will, full[(day + np.where(will, ahead, 0)).astype(int), place], 0.0
-    )
-    part = np.where(
-        has & will, ago / np.where(has & will, ago + ahead, 1), np.where(has, 0.0, 1.0)
-    )
+    following = np.where(will, full[(day + np.where(will, ahead, 0)).astype(int), place], 0.0)
+    part = np.where(has & will, ago / np.where(has & will, ago + ahead, 1), np.where(has, 0.0, 1.0))
     return last, np.where(has | will, (1 - part) * last + part * following, 0.0)
 
 
@@ -74,29 +63,15 @@ def fit_one_day(table, apart, start):
             part, near, y = k[np.ix_(seen, seen)], apart[np.ix_(seen, seen)], row[seen]
             root = cho_factor(part + noise**2 * np.eye(len(y)), lower=True)
             inverse, v = cho_solve(root, np.eye(len(y))), cho_solve(root, y)
-            value -= 0.5 * (
-                y @ v + 2 * np.log(np.diag(root[0])).sum() + len(y) * np.log(2 * np.pi)
-            )
+            value -= 0.5 * (y @ v + 2 * np.log(np.diag(root[0])).sum() + len(y) * np.log(2 * np.pi))
             both = np.outer(v, v) - inverse
-            slopes += [
-                0.5 * (both * part * near).sum() / reach,
-                (both * part).sum(),
-                noise**2 * np.trace(both),
-            ]
+            slopes += [0.5 * (both * part * near).sum() / reach, (both * part).sum(), noise**2 * np.trace(both)]
         return -value / table.size, -slopes / table.size
 
     first = np.log([start["reach"], start["size"], start["noise"]])
-    found = minimize(
-        down,
-        first,
-        jac=True,
-        method="L-BFGS-B",
-        bounds=[(None, None), (None, None), (np.log(FLOOR), None)],
-    )
+    found = minimize(down, first, jac=True, method="L-BFGS-B", bounds=[(None, None), (None, None), (np.log(FLOOR), None)])
     reach, size, noise = np.exp(found.x).tolist()
-    return {"reach": reach, "size": size, "noise": noise}, {
-        "score": -found.fun * table.size
-    }
+    return {"reach": reach, "size": size, "noise": noise}, {"score": -found.fun * table.size}
 
 
 def one_day(row, apart, settings):
@@ -105,13 +80,9 @@ def one_day(row, apart, settings):
     seen = np.isfinite(row)
     if not seen.any():
         return np.zeros(len(row)), np.diag(k).copy()
-    root = cho_factor(
-        k[np.ix_(seen, seen)] + settings["noise"] ** 2 * np.eye(seen.sum()), lower=True
-    )
+    root = cho_factor(k[np.ix_(seen, seen)] + settings["noise"] ** 2 * np.eye(seen.sum()), lower=True)
     cross = k[:, seen]
-    return cross @ cho_solve(root, row[seen]), np.diag(k) - (
-        cross * cho_solve(root, cross.T).T
-    ).sum(1)
+    return cross @ cho_solve(root, row[seen]), np.diag(k) - (cross * cho_solve(root, cross.T).T).sum(1)
 
 
 def main():
@@ -150,54 +121,29 @@ def main():
         )  # fmt: skip
         print(r, flush=True)
     cells = {name: np.concatenate([row[name] for row in rows]) for name in rows[0]}
-    np.savez_compressed(
-        HERE / "fits" / "hidden.npz",
-        **{
-            k: v.astype(np.float32) if v.dtype == float else v.astype(np.int16)
-            for k, v in cells.items()
-        },
-    )
-    save(
-        "hidden.json",
-        {
-            "cells": len(cells["day"]),
-            "grid": {"settings": settings, **about},
-            "day": {"settings": alone, **about_alone},
-            "dineof": used,
-            **sums(cells),
-        },
-    )
+    np.savez_compressed(HERE / "fits" / "hidden.npz", **{k: v.astype(np.float32) if v.dtype == float else v.astype(np.int16) for k, v in cells.items()})
+    save("hidden.json", {"cells": len(cells["day"]), "grid": {"settings": settings, **about}, "day": {"settings": alone, **about_alone}, "dineof": used, **sums(cells)})
 
 
 def sums(cells):
     """Typical errors, by round, by how long a place had been hidden, and what two error bars hold."""
-    columns = {
-        way: cells["day_only" if way == "day" else way] - cells["truth"] for way in WAYS
-    }
+    columns = {way: cells["day_only" if way == "day" else way] - cells["truth"] for way in WAYS}
 
     def rms(keep):
-        return {
-            way: float(np.sqrt(np.mean(e[keep] ** 2))) for way, e in columns.items()
-        }
+        return {way: float(np.sqrt(np.mean(e[keep] ** 2))) for way, e in columns.items()}
 
     edges = [1, 2, 3, 5, 8, 12, np.inf]
     return {
         "all": rms(slice(None)),
         "by_round": [rms(cells["round"] == r) for r in range(ROUNDS)],
         "by_age": [
-            {
-                "from": a,
-                "to": None if np.isinf(b) else b - 1,
-                "cells": int(keep.sum()),
-                **rms(keep),
-            }
+            {"from": a, "to": None if np.isinf(b) else b - 1, "cells": int(keep.sum()), **rms(keep)}
             for a, b in zip(edges[:-1], edges[1:], strict=True)
             if (keep := (cells["ago"] >= a) & (cells["ago"] < b)).any()
         ],
         "days_better_than_dineof": int(
             sum(
-                np.mean(columns["grid"][keep] ** 2)
-                < np.mean(columns["dineof"][keep] ** 2)
+                np.mean(columns["grid"][keep] ** 2) < np.mean(columns["dineof"][keep] ** 2)
                 for d in np.unique(cells["day"])
                 if (keep := cells["day"] == d).any()
             )

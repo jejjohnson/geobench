@@ -47,12 +47,7 @@ def readings():
 
 def gp(theta, days):
     kernel = Matern(variance=theta["size"] ** 2, lengthscale=theta["width"], nu=1.5)
-    return px.GPPrior(
-        kernel,
-        days[:, None],
-        mean_fn=lambda X: theta["mean"] * jnp.ones(len(X)),
-        jitter=JITTER,
-    )
+    return px.GPPrior(kernel, days[:, None], mean_fn=lambda X: theta["mean"] * jnp.ones(len(X)), jitter=JITTER)
 
 
 def model(way, days, y=None, tails=None):
@@ -65,11 +60,7 @@ def model(way, days, y=None, tails=None):
     if way == "marginal":
         return px.gp_factor("y", prior, y, theta["noise"] ** 2)
     f = px.gp_sample("f", prior, whitened=way == "noncentred")
-    noise = (
-        dist.Normal(f, theta["noise"])
-        if tails is None
-        else dist.StudentT(tails, f, theta["noise"])
-    )
+    noise = dist.Normal(f, theta["noise"]) if tails is None else dist.StudentT(tails, f, theta["noise"])
     return numpyro.sample("y", noise, obs=y)
 
 
@@ -77,9 +68,7 @@ def sample(way, d, tails=None, warmup=400, draws=400, depth=10, seed=CONFIG["see
     """Four chains. Returns the draws (chain, draw, ...) and what they cost."""
     days, y = jnp.asarray(d.T)
     nuts = NUTS(model, max_tree_depth=depth)
-    mcmc = MCMC(
-        nuts, num_warmup=warmup, num_samples=draws, num_chains=4, progress_bar=False
-    )
+    mcmc = MCMC(nuts, num_warmup=warmup, num_samples=draws, num_chains=4, progress_bar=False)
     start = time.perf_counter()
     mcmc.run(jr.key(seed), way, days, y, tails, extra_fields=("num_steps", "diverging"))
     draws = {k: np.asarray(v) for k, v in mcmc.get_samples(group_by_chain=True).items()}
@@ -87,25 +76,10 @@ def sample(way, d, tails=None, warmup=400, draws=400, depth=10, seed=CONFIG["see
     said, extra = summary({k: draws[k] for k in SETTINGS}), mcmc.get_extra_fields()
     ess = {k: float(said[k]["n_eff"]) for k in SETTINGS}
     steps = float(extra["num_steps"].mean())
-    cost = dict(
-        seconds=seconds,
-        steps=steps,
-        diverging=int(extra["diverging"].sum()),
-        ess=ess,
-        r_hat={k: float(said[k]["r_hat"]) for k in SETTINGS},
-    )
-    cost["per_thousand"] = (
-        1000 * min(ess.values()) / (steps * draws["size"].size)
-    )  # independent draws for 1,000 gradients
+    cost = dict(seconds=seconds, steps=steps, diverging=int(extra["diverging"].sum()), ess=ess, r_hat={k: float(said[k]["r_hat"]) for k in SETTINGS})
+    cost["per_thousand"] = 1000 * min(ess.values()) / (steps * draws["size"].size)  # independent draws for 1,000 gradients
     middle = {k: np.quantile(draws[k], (0.05, 0.5, 0.95)).tolist() for k in SETTINGS}
-    print(
-        way,
-        tails,
-        f"{seconds:.0f} s",
-        {k: v for k, v in cost.items() if k != "seconds"},
-        middle,
-        flush=True,
-    )
+    print(way, tails, f"{seconds:.0f} s", {k: v for k, v in cost.items() if k != "seconds"}, middle, flush=True)
     return draws, cost | dict(middle=middle)
 
 

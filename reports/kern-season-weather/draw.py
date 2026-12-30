@@ -37,10 +37,4 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    write(
-        HERE,
-        "combine",
-        FIGURES,
-        figure_data(),
-        shared=[HERE.parent / "kern-ligurian-sea/recipe.js"],
-    )
+    write(HERE, "combine", FIGURES, figure_data(), shared=[HERE.parent / "kern-ligurian-sea/recipe.js"])

@@ -13,13 +13,7 @@ import numpy as np
 import pandas as pd
 from model import HERE, NODES, load, project, readings
 
-from geobench.tutorials.figures import (
-    figure_module,
-    pack,
-    rounded,
-    with_data,
-    write_figures,
-)
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
 from geobench.tutorials.settings import read_settings
 
 
@@ -47,29 +41,16 @@ def land():
     at = project(floor["lon"].to_numpy(), floor["lat"].to_numpy())
     east, north = np.meshgrid(np.arange(-1840, 1761, 20.0), np.arange(-960, 841, 20.0))
     grid = np.stack([east.ravel(), north.ravel()], -1)
-    nearest = np.concatenate(
-        [
-            ((part[:, None] - at[None]) ** 2).sum(-1).argmin(1)
-            for part in np.array_split(grid, 40)
-        ]
-    )
+    nearest = np.concatenate([((part[:, None] - at[None]) ** 2).sum(-1).argmin(1) for part in np.array_split(grid, 40)])
     return floor["height_m"].to_numpy()[nearest] > 0
 
 
 def tracks(table):
     """Every position of the mapped floats around the winter."""
     floats, _ = load()
-    rows = floats[
-        floats["float"].isin(table["float"]) & floats["day"].between(-300, 210)
-    ].copy()
+    rows = floats[floats["float"].isin(table["float"]) & floats["day"].between(-300, 210)].copy()
     rows["who"] = rows["float"].astype("category").cat.codes
-    return dict(
-        east=pack(rows["east"]),
-        north=pack(rows["north"]),
-        day=pack(rows["day"]),
-        who=pack(rows["who"], kind=np.uint8),
-        fix=pack(rows["fixed"], kind=np.uint8),
-    )
+    return dict(east=pack(rows["east"]), north=pack(rows["north"]), day=pack(rows["day"]), who=pack(rows["who"], kind=np.uint8), fix=pack(rows["fixed"], kind=np.uint8))
 
 
 def lost_floats(table, mean, factor, places):
@@ -79,20 +60,13 @@ def lost_floats(table, mean, factor, places):
         i = rows.index.to_numpy()
         if len(i) < 4:
             continue
-        before = mean[i] + factor[np.ix_(i, i)] @ rng.standard_normal(
-            (SHOWN, len(i), 2)
-        )
+        before = mean[i] + factor[np.ix_(i, i)] @ rng.standard_normal((SHOWN, len(i), 2))
         after = places[-SHOWN:, i]
-        spread = [
-            np.sqrt(np.sum(factor[i] ** 2, 1).mean()),
-            np.sqrt(places[:, i].var(0).mean()),
-        ]
+        spread = [np.sqrt(np.sum(factor[i] ** 2, 1).mean()), np.sqrt(places[:, i].var(0).mean())]
         found.append((spread[1], dict(name=int(name), gap=round(float(rows["gap"].mean())), temp=rounded(rows["t300"], 3), file=rounded(rows[["east", "north"]], 0),
             before=pack(before, scale=10), after=pack(after, scale=10), sdBefore=round(spread[0]), sdAfter=round(spread[1]))))  # fmt: skip
     found.sort(key=lambda pair: pair[0])
-    return [
-        found[k][1] for k in (2, len(found) // 2, 8, len(found) - 3, 5, len(found) // 3)
-    ]
+    return [found[k][1] for k in (2, len(found) // 2, 8, len(found) - 3, 5, len(found) // 3)]
 
 
 def figure_data():
@@ -101,10 +75,7 @@ def figure_data():
         fit = {key: saved[key] for key in saved.files}
     with np.load(HERE / "fits/ridge.npz") as saved:
         ridge = {key: saved[key] for key in saved.files}
-    gaps, when = (
-        pd.read_csv(HERE / "fits/gaps.csv"),
-        pd.read_csv(HERE / "fits/when.csv").median(),
-    )
+    gaps, when = pd.read_csv(HERE / "fits/gaps.csv"), pd.read_csv(HERE / "fits/when.csv").median()
     names = [key[5:] for key in fit if key.startswith("mean_")]
     maps = {name: dict(mean=pack(fit[f"mean_{name}"], scale=1000), sd=pack(fit[f"sd_{name}"], scale=1000), slope=rounded(fit[f"slope_{name}"], 4),
         settings=[[float(f"{v:.4g}") for v in row] for row in np.percentile(fit[f"settings_{name}"][:, :3], [5, 50, 95], axis=0)]) for name in names}  # fmt: skip
@@ -114,11 +85,7 @@ def figure_data():
     along = np.arange(-900, 801, 50)
 
     def band(name):
-        low, middle, high = np.percentile(
-            [np.exp(np.interp(along, NODES, np.log(r))) for r in fit[f"rough_{name}"]],
-            [5, 50, 95],
-            axis=0,
-        )
+        low, middle, high = np.percentile([np.exp(np.interp(along, NODES, np.log(r))) for r in fit[f"rough_{name}"]], [5, 50, 95], axis=0)
         return dict(low=rounded(low, 4), mid=rounded(middle, 4), high=rounded(high, 4))
 
     on_ridge = np.exp(np.percentile(np.log(draws), [4, 96], axis=0))
@@ -134,10 +101,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_unknowns*.md", [HERE / "unknowns.js"]),
-        figure_data(),
-    )
-    print(
-        write_figures(HERE / "html", "unknowns", module, FIGURES, INTRO / "start.css")
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_unknowns*.md", [HERE / "unknowns.js"]), figure_data())
+    print(write_figures(HERE / "html", "unknowns", module, FIGURES, INTRO / "start.css"))

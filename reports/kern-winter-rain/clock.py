@@ -34,9 +34,7 @@ def both(X, y):
     X, y = X - X.mean(0), y - y.mean()
     a, b = primal(X, y, 1.0), X.T @ dual(X @ X.T, y, 1.0)  # also wakes up the threads
     assert np.allclose(a, b, atol=1e-8 * abs(b).max())
-    return seconds(lambda: primal(X, y, 1.0)), seconds(
-        lambda: X.T @ dual(X @ X.T, y, 1.0)
-    )
+    return seconds(lambda: primal(X, y, 1.0)), seconds(lambda: X.T @ dual(X @ X.T, y, 1.0))
 
 
 if __name__ == "__main__":

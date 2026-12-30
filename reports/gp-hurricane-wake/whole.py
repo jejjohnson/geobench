@@ -34,30 +34,15 @@ if __name__ == "__main__":
     level = json.loads((HERE / "fits/fit.json").read_text())["level"]
     theta, places, small = load("grouped")
     noise = jnp.exp(theta[3]) ** 2
-    each = np.repeat(
-        1 / sea.count, sea.count
-    )  # the weight of a reading in its group, in the order of `sea.order`
+    each = np.repeat(1 / sea.count, sea.count)  # the weight of a reading in its group, in the order of `sea.order`
     rows = np.arange(len(sea.order))
     state, start = Summary.empty(len(places)), None
     for i in range(0, len(rows), BLOCK):
         part = rows[i : i + BLOCK]
         x, y = sea.at(sea.order[part])
         pad = BLOCK - len(part)  # one shape for every block
-        x, y, w = (
-            np.pad(x, ((0, pad), (0, 0))),
-            np.pad(y - level, (0, pad)),
-            np.pad(each[part], (0, pad)),
-        )
-        state = jax.block_until_ready(
-            add(
-                state,
-                theta,
-                places,
-                jnp.asarray(x),
-                jnp.asarray(y),
-                jnp.asarray(w) / noise,
-            )
-        )
+        x, y, w = np.pad(x, ((0, pad), (0, 0))), np.pad(y - level, (0, pad)), np.pad(each[part], (0, pad))
+        state = jax.block_until_ready(add(state, theta, places, jnp.asarray(x), jnp.asarray(y), jnp.asarray(w) / noise))
         if start is None:
             start = time.perf_counter()  # without the compilation
         if i % (100 * BLOCK) == 0:
@@ -69,28 +54,10 @@ if __name__ == "__main__":
     rng = np.random.default_rng(CONFIG["seed"])
     draws = [sea.batch(rng, 20_000, True) for _ in range(100)]
     for name, summary in (("batches", small), ("whole", state)):
-        said[name] = float(
-            np.mean(
-                [
-                    bound(
-                        theta,
-                        places,
-                        summary.guide(),
-                        jnp.asarray(x),
-                        jnp.asarray(y - level),
-                        sea.groups,
-                    )
-                    for x, y in draws
-                ]
-            )
-        )
+        said[name] = float(np.mean([bound(theta, places, summary.guide(), jnp.asarray(x), jnp.asarray(y - level), sea.groups) for x, y in draws]))
     new = jnp.asarray(draws[0][0])
     (a, va), (b, vb) = (predict(theta, places, s, new) for s in (small, state))
-    said["map"] = dict(
-        apart=float(jnp.sqrt(((a - b) ** 2).mean())),
-        bar=float(jnp.sqrt(vb).mean()),
-        bar_batches=float(jnp.sqrt(va).mean()),
-    )
+    said["map"] = dict(apart=float(jnp.sqrt(((a - b) ** 2).mean())), bar=float(jnp.sqrt(vb).mean()), bar_batches=float(jnp.sqrt(va).mean()))
     np.savez_compressed(HERE / "fits/whole.npz", b=state.b, B=np.asarray(state.B))
     write_json("whole", said)
     print(said)

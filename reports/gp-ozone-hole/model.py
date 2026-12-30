@@ -29,15 +29,10 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).parent
 SEED = CONFIG["seed"]
 EARTH = 6371.0
-RIM = (
-    2 * EARTH * np.sin(np.radians(45.0) / 2)
-)  # 45° S on the flat map, km from the pole
+RIM = 2 * EARTH * np.sin(np.radians(45.0) / 2)  # 45° S on the flat map, km from the pole
 HOLE = CONFIG["hole"]  # DU: below this it is the ozone hole
 ORBITS = CONFIG["orbits"]
-CELL, SIDE = (
-    CONFIG["cell"],
-    CONFIG["side"],
-)  # the squares of the figures' maps: 4,900 km to each side of the pole
+CELL, SIDE = (CONFIG["cell"], CONFIG["side"])  # the squares of the figures' maps: 4,900 km to each side of the pole
 BLOCK = CONFIG["block"]
 
 
@@ -64,11 +59,7 @@ def flat(lat, lon):
 
 def read_day():
     with np.load(HERE / "data/ozone.npz") as file:
-        return Day(
-            flat(file["lat"].astype(float), file["lon"].astype(float)),
-            file["ozone"].astype(float),
-            file["orbit"].astype(int),
-        )
+        return Day(flat(file["lat"].astype(float), file["lon"].astype(float)), file["ozone"].astype(float), file["orbit"].astype(int))
 
 
 def shape(d, reach):
@@ -89,10 +80,7 @@ def exact(x, y, s, new=None):
     """The score, and at new places the mean and the variance of the field."""
     root = cholesky(kernel(x, x, s) + s.noise**2 * np.eye(len(y)), lower=True)
     white = solve_triangular(root, y, lower=True)
-    score = (
-        -0.5 * (white @ white + len(y) * np.log(2 * np.pi))
-        - np.log(np.diag(root)).sum()
-    )
+    score = -0.5 * (white @ white + len(y) * np.log(2 * np.pi)) - np.log(np.diag(root)).sum()
     if new is None:
         return score
     cross = solve_triangular(root, kernel(x, new, s), lower=True)
@@ -137,11 +125,7 @@ class Waves(Table):
         ring = np.maximum(1 - np.abs(r[:, None] - centres) / centres[1], 0)
         # a wave has to vanish at the pole
         wavy = ring[:, 1:] * np.minimum(r / centres[1], 1)[:, None]
-        turns = [
-            f(w * east)[:, None]
-            for w in range(1, self.waves + 1)
-            for f in (np.cos, np.sin)
-        ]
+        turns = [f(w * east)[:, None] for w in range(1, self.waves + 1) for f in (np.cos, np.sin)]
         return self.s.size * np.concatenate([ring] + [wavy * turn for turn in turns], 1)
 
 
@@ -151,11 +135,7 @@ class Nystrom(Table):
     def __init__(self, count, s):
         self.s = s
         self.places, self.step = spread(count)
-        self.root = cholesky(
-            kernel(self.places, self.places, s)
-            + 1e-7 * s.size**2 * np.eye(len(self.places)),
-            lower=True,
-        )
+        self.root = cholesky(kernel(self.places, self.places, s) + 1e-7 * s.size**2 * np.eye(len(self.places)), lower=True)
 
     def at(self, x):
         return solve_triangular(self.root, kernel(self.places, x, self.s), lower=True).T
@@ -180,28 +160,13 @@ class Kiss:
         # the 4 × 4 neighbours of a reading inside the rim are at most two steps away along each axis
         self.used = np.hypot(*np.maximum(np.abs(grid) - 2 * step, 0).T) < RIM
         self.places = grid[self.used]
-        self.root = cholesky(
-            kernel(self.places, self.places, s)
-            + 1e-7 * s.size**2 * np.eye(len(self.places)),
-            lower=True,
-        )
+        self.root = cholesky(kernel(self.places, self.places, s) + 1e-7 * s.size**2 * np.eye(len(self.places)), lower=True)
 
     def weights(self, x):
         cell = np.floor((x - self.low) / self.step).astype(int)
         wx, wy = np.moveaxis(cubic((x - self.low) / self.step - cell), 1, 0)
-        columns = (
-            (cell[:, 1, None, None] + np.arange(-1, 3)[:, None]) * self.n
-            + cell[:, 0, None, None]
-            + np.arange(-1, 3)
-        )
-        W = sp.csr_matrix(
-            (
-                (wy[:, :, None] * wx[:, None, :]).ravel(),
-                columns.ravel(),
-                16 * np.arange(len(x) + 1),
-            ),
-            (len(x), self.n**2),
-        )
+        columns = (cell[:, 1, None, None] + np.arange(-1, 3)[:, None]) * self.n + cell[:, 0, None, None] + np.arange(-1, 3)
+        W = sp.csr_matrix(((wy[:, :, None] * wx[:, None, :]).ravel(), columns.ravel(), 16 * np.arange(len(x) + 1)), (len(x), self.n**2))
         return W[:, self.used]
 
     def at(self, x):
@@ -230,12 +195,7 @@ class Sums(NamedTuple):
 
 
 def add_up(patterns, x, y, weight):
-    return Sums(
-        *patterns.add(x, y, weight),
-        len(y),
-        -np.log(weight).sum(),
-        (y**2 * weight).sum(),
-    )
+    return Sums(*patterns.add(x, y, weight), len(y), -np.log(weight).sum(), (y**2 * weight).sum())
 
 
 def add_orbits(patterns, day, y, weight):
@@ -270,9 +230,7 @@ class Posterior(NamedTuple):
     def draw(self, new, count, rng):
         """`count` samples of the field: `U w` with `w = L_B⁻ᵀ (c + z)`, one a column."""
         z = rng.standard_normal((len(self.c), count))
-        return self.patterns.at(new) @ solve_triangular(
-            self.root, self.c[:, None] + z, lower=True, trans="T"
-        )
+        return self.patterns.at(new) @ solve_triangular(self.root, self.c[:, None] + z, lower=True, trans="T")
 
 
 def solve(patterns, sums):
@@ -281,10 +239,7 @@ def solve(patterns, sums):
         S, b = patterns.root.T @ (S @ patterns.root), patterns.root.T @ b
     root = cholesky(np.eye(len(b)) + S, lower=True)
     c = solve_triangular(root, b, lower=True)
-    score = (
-        -0.5 * (sums.square - c @ c + sums.logdet + sums.count * np.log(2 * np.pi))
-        - np.log(np.diag(root)).sum()
-    )
+    score = -0.5 * (sums.square - c @ c + sums.logdet + sums.count * np.log(2 * np.pi)) - np.log(np.diag(root)).sum()
     return Posterior(patterns, root, c, score)
 
 
@@ -309,9 +264,7 @@ def raster(where, values):
     """The number of values and their mean in each square of the figures' maps, south row first."""
     column, row = np.floor(where / CELL).astype(int).T + SIDE // 2
     count = np.bincount(row * SIDE + column, minlength=SIDE**2)
-    return count, np.bincount(
-        row * SIDE + column, values, minlength=SIDE**2
-    ) / np.maximum(count, 1)
+    return count, np.bincount(row * SIDE + column, values, minlength=SIDE**2) / np.maximum(count, 1)
 
 
 def centres():

@@ -28,10 +28,7 @@ HERE = Path(__file__).resolve().parent
 EAST, NORTH = CONFIG["east"], CONFIG["north"]  # km in a degree, at 6° N
 HIDDEN = CONFIG["hidden"]  # February
 FIT = CONFIG["fit"]  # readings for the settings and for the check against the factor
-SETTINGS = {
-    "month": ("size", "reach", "noise"),
-    "days": ("size", "reach", "noise", "day_size", "day_reach"),
-}
+SETTINGS = {"month": ("size", "reach", "noise"), "days": ("size", "reach", "noise", "day_size", "day_reach")}
 
 
 class Pixels(NamedTuple):
@@ -50,9 +47,7 @@ def load():
 
 
 def some(pixels, count=FIT):
-    chosen = np.random.default_rng(CONFIG["seed"]).choice(
-        len(pixels.y), count, replace=False
-    )
+    chosen = np.random.default_rng(CONFIG["seed"]).choice(len(pixels.y), count, replace=False)
     return Pixels(pixels.x[chosen], pixels.y[chosen])
 
 
@@ -76,9 +71,7 @@ def kernel(theta, a, b):
     r = apart(a, b)
     k = theta["size"] ** 2 * matern(r, theta["reach"])
     if "day_size" in theta:
-        k = k + theta["day_size"] ** 2 * matern(r, theta["day_reach"]) * (
-            a[:, 2:3] == b[:, 2]
-        )
+        k = k + theta["day_size"] ** 2 * matern(r, theta["day_reach"]) * (a[:, 2:3] == b[:, 2])
     return k
 
 
@@ -90,11 +83,7 @@ class Rows(lx.AbstractLinearOperator):
 
     def mv(self, v):
         blocks = jnp.arange(len(self.x))
-        return jax.lax.map(
-            lambda i: kernel(self.theta, self.x[i][None], self.x)[0] @ v,
-            blocks,
-            batch_size=512,
-        )
+        return jax.lax.map(lambda i: kernel(self.theta, self.x[i][None], self.x)[0] @ v, blocks, batch_size=512)
 
     def as_matrix(self):
         return kernel(self.theta, self.x, self.x)
@@ -129,6 +118,4 @@ def system(theta, x):
 def to_map(theta, places, x, v, block=256):
     """K_*X v for the month's field only: (P, 2), (N, 3), (N, S) → (P, S)."""
     part = jax.jit(lambda at: month(theta, at, x) @ v)
-    return np.concatenate(
-        [np.asarray(part(places[i : i + block])) for i in range(0, len(places), block)]
-    )
+    return np.concatenate([np.asarray(part(places[i : i + block])) for i in range(0, len(places), block)])

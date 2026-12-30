@@ -15,11 +15,8 @@ The report is https://claude.ai/artifact/Xcxse1weNtafXnu4pxPzka . Do not refit: 
 
 ```python
 from saved_fits import load, predict_latent
-
 fit = load("fits/gev.all.0.npz")
-mean, variance = predict_latent(
-    fit, inputs
-)  # (M, 3): east_km / 100, north_km / 100, height_m / 1000
+mean, variance = predict_latent(fit, inputs)  # (M, 3): east_km / 100, north_km / 100, height_m / 1000
 ```
 
 Cases: gaussian, bernoulli, heavy_poisson, heavy_negbin, gev, gumbel, max_gaussian, poisson and

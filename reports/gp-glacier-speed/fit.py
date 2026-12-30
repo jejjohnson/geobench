@@ -65,11 +65,7 @@ if __name__ == "__main__":
         )
         print(rows[-1], flush=True)
     few = data.take(
-        np.sort(
-            np.random.default_rng(CONFIG["seed"]).choice(
-                len(data.y), FEW, replace=False
-            )
-        )
+        np.sort(np.random.default_rng(CONFIG["seed"]).choice(len(data.y), FEW, replace=False))
     )
     by_exact, score = best(
         few, lambda v: exact(v, few, few.x[:1], few.t[:1])[0], settings

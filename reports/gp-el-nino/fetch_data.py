@@ -20,15 +20,10 @@ FILE = "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.el_nino.d
 
 
 if __name__ == "__main__":
-    table = np.array(
-        [row.split() for row in download(FILE).decode().splitlines()], float
-    )
+    table = np.array([row.split() for row in download(FILE).decode().splitlines()], float)
     year, month, index = table[:, 0].astype(int), table[:, 1].astype(int), table[:, 4]
     assert np.all(np.diff(12 * year + month) == 1) and np.isfinite(index).all()
-    assert (
-        index[(year == 1997) & (month == 12)] > 2
-        and index[(year == 2015) & (month == 12)] > 2
-    )
+    assert index[(year == 1997) & (month == 12)] > 2 and index[(year == 2015) & (month == 12)] > 2
     (HERE / "data").mkdir(exist_ok=True)
     np.savez_compressed(HERE / "data/nino34.npz", year=year, month=month, index=index)
     print(len(index), "months, the last one", year[-1], month[-1], index[-1])

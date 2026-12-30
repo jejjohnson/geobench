@@ -19,12 +19,8 @@ CONFIG = read_settings(__file__)
 
 
 BUOY = json.loads((HERE.parent / "kern-ligurian-sea/fits/base.json").read_text())
-FORGET = (
-    BUOY["roughness"]["matern"]["days"] / YEAR
-)  # years: how fast the buoy says that the weather is forgotten
-PEAK = CONFIG[
-    "peak"
-]  # the part of the year at which the amplitude is largest, early August
+FORGET = BUOY["roughness"]["matern"]["days"] / YEAR  # years: how fast the buoy says that the weather is forgotten
+PEAK = CONFIG["peak"]  # the part of the year at which the amplitude is largest, early August
 
 
 def season(a, b, size, ell):
@@ -46,30 +42,9 @@ def swing(t, c):
 
 # name: kernel, where the search for its settings starts. The noise is always the last setting.
 MODELS = {
-    "season": (
-        lambda a, b, s, l: season(a, b, s, l),
-        CONFIG["models_starts"]["season"],
-    ),
-    "sum": (
-        lambda a, b, s, l, w: season(a, b, s, l) + weather(a, b, w),
-        CONFIG["models_starts"]["sum"],
-    ),
-    "trend": (
-        lambda a, b, s, l, w, v, m: (
-            season(a, b, s, l) + weather(a, b, w) + slow(a, b, v, m)
-        ),
-        CONFIG["models_starts"]["trend"],
-    ),
-    "product": (
-        lambda a, b, s, l, w, m: (
-            season(a, b, s, l) * slow(a, b, 1, m) + weather(a, b, w)
-        ),
-        CONFIG["models_starts"]["product"],
-    ),
-    "amplitude": (
-        lambda a, b, s, l, w, c: (
-            season(a, b, s, l) + np.outer(swing(a, c), swing(b, c)) * weather(a, b, w)
-        ),
-        CONFIG["models_starts"]["amplitude"],
-    ),
+    "season": (lambda a, b, s, l: season(a, b, s, l), CONFIG["models_starts"]["season"]),
+    "sum": (lambda a, b, s, l, w: season(a, b, s, l) + weather(a, b, w), CONFIG["models_starts"]["sum"]),
+    "trend": (lambda a, b, s, l, w, v, m: season(a, b, s, l) + weather(a, b, w) + slow(a, b, v, m), CONFIG["models_starts"]["trend"]),
+    "product": (lambda a, b, s, l, w, m: season(a, b, s, l) * slow(a, b, 1, m) + weather(a, b, w), CONFIG["models_starts"]["product"]),
+    "amplitude": (lambda a, b, s, l, w, c: season(a, b, s, l) + np.outer(swing(a, c), swing(b, c)) * weather(a, b, w), CONFIG["models_starts"]["amplitude"]),
 }

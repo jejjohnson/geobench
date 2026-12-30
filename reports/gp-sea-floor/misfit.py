@@ -17,14 +17,7 @@ STEP = OCEAN["every"] / 3600  # hours
 def recorders():
     """Place, hours and height [cm] of every recorder."""
     with np.load(HERE / "data/recorders.npz") as file:
-        return {
-            str(s): dict(
-                place=(float(p[0]), float(p[1]) % 360),
-                hours=file[f"hours_{s}"],
-                height=file[f"height_{s}"].astype(float),
-            )
-            for s, p in zip(file["station"], file["place"], strict=True)
-        }
+        return {str(s): dict(place=(float(p[0]), float(p[1]) % 360), hours=file[f"hours_{s}"], height=file[f"height_{s}"].astype(float)) for s, p in zip(file["station"], file["place"], strict=True)}
 
 
 RECORDS = recorders()
@@ -34,23 +27,17 @@ SPOTS = tuple(RECORDS[s]["place"] for s in WINDOWS)
 def seen(station, window):
     """A recorder's hours and heights, once a minute, in a window."""
     hours = np.arange(np.ceil(window[0] / STEP), window[1] / STEP) * STEP
-    return hours, np.interp(
-        hours, RECORDS[station]["hours"], RECORDS[station]["height"]
-    )
+    return hours, np.interp(hours, RECORDS[station]["hours"], RECORDS[station]["height"])
 
 
 TIMES, HEIGHTS = zip(*(seen(s, w) for s, w in WINDOWS.items()), strict=True)
-WEIGHTS = np.concatenate(
-    [np.full(len(h), 1 / np.sqrt(((h - h.mean()) ** 2).sum())) for h in HEIGHTS]
-)
+WEIGHTS = np.concatenate([np.full(len(h), 1 / np.sqrt(((h - h.mean()) ** 2).sum())) for h in HEIGHTS])
 SLOWER = jnp.linspace(*CONFIG["slower"])
 
 
 def one_row(parts):
     """The windows of all recorders in a row, without their means, so that the recorders' own row has the length 1."""
-    return (
-        jnp.concatenate([p - p.mean() for p in parts]) * WEIGHTS / np.sqrt(len(TIMES))
-    )
+    return jnp.concatenate([p - p.mean() for p in parts]) * WEIGHTS / np.sqrt(len(TIMES))
 
 
 OWN = np.asarray(one_row(HEIGHTS))
@@ -60,12 +47,7 @@ OWN = np.asarray(one_row(HEIGHTS))
 def as_row(waves, slower):
     """A run, (minutes, recorders) [m], read in the windows, for waves that are slower than ours."""
     clock = jnp.arange(len(waves)) * STEP
-    return one_row(
-        [
-            100 * jnp.interp(t / (1 + slower), clock, waves[:, r])
-            for r, t in enumerate(TIMES)
-        ]
-    )
+    return one_row([100 * jnp.interp(t / (1 + slower), clock, waves[:, r]) for r, t in enumerate(TIMES)])
 
 
 def mismatch(waves):

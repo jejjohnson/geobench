@@ -22,24 +22,11 @@ def one(count, same):
     seconds = time.perf_counter() - start
     mean, var = predict_latents(W, s, X, Y - middle, new)
     kept = float(((Y - middle) @ W).var(0).sum() / (Y - middle).var(0).sum())
-    return dict(
-        count=count,
-        same=same,
-        evidence=evidence,
-        kept=kept,
-        seconds=seconds,
-        **scores(r["test_level"], middle + mean, var),
-        lengths=np.exp(np.asarray(s["length"])).tolist(),
-        sizes=np.exp(np.asarray(s["size"])).tolist(),
-        noise=float(np.exp(s["noise"])),
-        mixing=W.tolist(),
-    )
+    return dict(count=count, same=same, evidence=evidence, kept=kept, seconds=seconds, **scores(r["test_level"], middle + mean, var), lengths=np.exp(np.asarray(s["length"])).tolist(), sizes=np.exp(np.asarray(s["size"])).tolist(), noise=float(np.exp(s["noise"])), mixing=W.tolist())
 
 
 if __name__ == "__main__":
     from latent import one as job
 
-    rows = run_jobs(
-        job, [(count, same) for count in CONFIG["counts"] for same in (False, True)]
-    )
+    rows = run_jobs(job, [(count, same) for count in CONFIG["counts"] for same in (False, True)])
     (HERE / "fits/latent.json").write_text(json.dumps(rows))

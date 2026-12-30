@@ -31,12 +31,7 @@ def maps(first, last):
         file.write(download(SERVER + where, tries=5, wait=20))
         file.flush()
         with netCDF4.Dataset(file.name) as d:
-            return (
-                d["time"][:].filled() / 86400,
-                d["latitude"][:].filled(),
-                d["longitude"][:].filled(),
-                d["sla"][:].filled(np.nan),
-            )
+            return d["time"][:].filled() / 86400, d["latitude"][:].filled(), d["longitude"][:].filled(), d["sla"][:].filled(np.nan)
 
 
 if __name__ == "__main__":
@@ -49,10 +44,4 @@ if __name__ == "__main__":
     days, sla = np.concatenate(days), np.concatenate(sla)
     assert abs(np.floor(days) - wanted.astype(int)).max() <= 3, "a week without a map"
     (HERE / "data").mkdir(exist_ok=True)
-    np.savez_compressed(
-        HERE / "data/level.npz",
-        day=days,
-        latitude=lat,
-        longitude=lon,
-        level=np.where(np.isfinite(sla), np.round(1000 * sla), -32768).astype(np.int16),
-    )
+    np.savez_compressed(HERE / "data/level.npz", day=days, latitude=lat, longitude=lon, level=np.where(np.isfinite(sla), np.round(1000 * sla), -32768).astype(np.int16))

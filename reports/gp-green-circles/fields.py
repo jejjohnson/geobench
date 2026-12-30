@@ -36,15 +36,7 @@ if __name__ == "__main__":
     at = np.arange(CONFIG["days"][0], CONFIG["days"][1] + 1, CONFIG["days"][2], float)
     start = time.perf_counter()
     batch = jax.jit(jax.vmap(average, (0, 0, 0, 0, 0, None)))
-    parts = [
-        batch(
-            kept[i : i + size],
-            GRID[top[i : i + size]],
-            *(a[i : i + size] for a in seen),
-            at,
-        )
-        for i in range(0, len(table), size)
-    ]
+    parts = [batch(kept[i : i + size], GRID[top[i : i + size]], *(a[i : i + size] for a in seen), at) for i in range(0, len(table), size)]
     mean, sd = (np.concatenate([np.asarray(p[k]) for p in parts]) for k in (0, 1))
     seconds["predict"] = time.perf_counter() - start
     # a harvest: the curve falls by `drop` within `within` days, and falls that follow each other are one
@@ -62,13 +54,6 @@ if __name__ == "__main__":
         spread=float(sd.mean()), left_out=float(left_out.mean()),
     )  # fmt: skip
     (HERE / "fits").mkdir(exist_ok=True)
-    np.savez_compressed(
-        HERE / "fits/fields.npz",
-        at=at,
-        mean=mean.astype(np.float32),
-        sd=sd.astype(np.float32),
-        settings=settings.astype(np.float32),
-        harvests=harvests,
-    )
+    np.savez_compressed(HERE / "fits/fields.npz", at=at, mean=mean.astype(np.float32), sd=sd.astype(np.float32), settings=settings.astype(np.float32), harvests=harvests)
     (HERE / "fits/fields.json").write_text(json.dumps(said))
     print({k: v for k, v in said.items() if k != "share"})

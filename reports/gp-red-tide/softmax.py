@@ -60,20 +60,10 @@ def mode(p, x, onehot):
         Kd = K @ d
         tried = jax.vmap(lambda s: height(onehot, a + s * d, f + s * Kd))(STEPS)
         best = jnp.argmax(tried)
-        return (
-            a + STEPS[best] * d,
-            f + STEPS[best] * Kd,
-            tried[best],
-            tried[best] - now,
-            k + 1,
-        )
+        return a + STEPS[best] * d, f + STEPS[best] * Kd, tried[best], tried[best] - now, k + 1
 
     a = f = jnp.zeros_like(onehot)
-    return jax.lax.while_loop(
-        lambda s: (s[3] > 1e-8) & (s[4] < 60),
-        go,
-        (a, f, height(onehot, a, f), jnp.inf, 0),
-    )[1]
+    return jax.lax.while_loop(lambda s: (s[3] > 1e-8) & (s[4] < 60), go, (a, f, height(onehot, a, f), jnp.inf, 0))[1]
 
 
 @jax.jit
@@ -109,14 +99,7 @@ def climb(x, kind, start=None, steps=30):
 
     start = np.r_[np.log(2.0), START[2:5]] if start is None else np.asarray(start)
     unit = 0.5 / np.abs(down(start)[1]).max()
-    best = so.minimize(
-        lambda q: [unit * v for v in down(q)],
-        start,
-        jac=True,
-        method="L-BFGS-B",
-        bounds=[(-3, 4), (0, 7), (0, 7), (-1, 6)],
-        options=dict(maxiter=steps),
-    )
+    best = so.minimize(lambda q: [unit * v for v in down(q)], start, jac=True, method="L-BFGS-B", bounds=[(-3, 4), (0, 7), (0, 7), (-1, 6)], options=dict(maxiter=steps))
     p = np.r_[0.0, best.x, 0.0]
     return p, -float(best.fun) / unit, mode(jnp.asarray(p), x, onehot), onehot
 

@@ -30,15 +30,9 @@ DAYS = range(*CONFIG["days"])
 
 def box(day):
     with tempfile.TemporaryDirectory() as folder:
-        path, _ = urllib.request.urlretrieve(
-            URL.format(day=day), Path(folder) / "day.nc"
-        )
+        path, _ = urllib.request.urlretrieve(URL.format(day=day), Path(folder) / "day.nc")
         whole = xr.open_dataset(path)["aot1"][0].load()
-    whole = (
-        whole.assign_coords(longitude=(whole.longitude + 180) % 360 - 180)
-        .sortby("longitude")
-        .sortby("latitude")
-    )
+    whole = whole.assign_coords(longitude=(whole.longitude + 180) % 360 - 180).sortby("longitude").sortby("latitude")
     return whole.sel(longitude=slice(-62, -14), latitude=slice(5, 32))
 
 
@@ -48,11 +42,7 @@ def on_land(lon, lat):
     middles = np.stack(np.meshgrid(lon, lat), -1).reshape(-1, 2)
     land = np.zeros(len(middles), bool)
     for shape in shapes:
-        for outside, *lakes in (
-            shape["coordinates"]
-            if shape["type"] == "MultiPolygon"
-            else [shape["coordinates"]]
-        ):
+        for outside, *lakes in shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]:
             west, south = np.min(outside, 0)[:2]
             east, north = np.max(outside, 0)[:2]
             if west > lon[-1] or east < lon[0] or south > lat[-1] or north < lat[0]:
@@ -70,9 +60,5 @@ if __name__ == "__main__":
     out.parent.mkdir(exist_ok=True)
     depth = np.stack([one.values for one in boxes]).astype(np.float32)
     lon, lat = boxes[0].longitude.values, boxes[0].latitude.values
-    np.savez_compressed(
-        out, days=np.array(DAYS), lon=lon, lat=lat, depth=depth, land=on_land(lon, lat)
-    )
-    print(
-        {day: int(np.isfinite(one).sum()) for day, one in zip(DAYS, depth, strict=True)}
-    )
+    np.savez_compressed(out, days=np.array(DAYS), lon=lon, lat=lat, depth=depth, land=on_land(lon, lat))
+    print({day: int(np.isfinite(one).sum()) for day, one in zip(DAYS, depth, strict=True)})

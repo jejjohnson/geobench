@@ -8,18 +8,7 @@ more with the exact score of a line) and `fits/spectrum.csv` (the power of the w
 
 import numpy as np
 import pandas as pd
-from model import (
-    HERE,
-    NAMES,
-    SHAPES,
-    climb,
-    half_wave,
-    line_score,
-    load_runs,
-    periodogram,
-    ring_score,
-    wave_variances,
-)
+from model import HERE, NAMES, SHAPES, climb, half_wave, line_score, load_runs, periodogram, ring_score, wave_variances
 
 from geobench.tutorials.settings import read_settings
 
@@ -38,27 +27,11 @@ def spectrum(runs, summer):
         n, half = run["length"], run["length"] // 2
         wave = n * run["step"] / np.arange(1, half + 1)
         noisy = wave_variances(summer, n, run["step"]) + np.exp(2 * summer[2])
-        part = [
-            np.full(half, i),
-            np.digitize(wave, EDGES),
-            wave,
-            periodogram(run["y"])[1 : half + 1],
-            noisy[1 : half + 1],
-        ]
+        part = [np.full(half, i), np.digitize(wave, EDGES), wave, periodogram(run["y"])[1 : half + 1], noisy[1 : half + 1]]
         rows.append(np.stack(part))
-    table = pd.DataFrame(
-        np.concatenate(rows, axis=1).T,
-        columns=["run", "bin", "wavelength_km", "power", "model"],
-    )
+    table = pd.DataFrame(np.concatenate(rows, axis=1).T, columns=["run", "bin", "wavelength_km", "power", "model"])
     every = table.groupby("bin")
-    out = pd.DataFrame(
-        {
-            "wavelength_km": every["wavelength_km"].agg(
-                lambda w: np.exp(np.log(w).mean())
-            ),
-            "waves": every.size(),
-        }
-    )
+    out = pd.DataFrame({"wavelength_km": every["wavelength_km"].agg(lambda w: np.exp(np.log(w).mean())), "waves": every.size()})
     out["page"] = table[table["run"] == 0].groupby("bin")["power"].mean()
     return out.join(every[["power", "model"]].mean())
 
@@ -72,17 +45,7 @@ if __name__ == "__main__":
     def keep(name, score_of, shape, found):
         theta, score, bars = found
         half = half_wave(theta, page["step"], page["length"], shape)
-        rows.append(
-            [
-                name,
-                score_of,
-                shape,
-                *np.exp(theta),
-                *(np.exp(theta) * bars),
-                score,
-                half,
-            ]
-        )
+        rows.append([name, score_of, shape, *np.exp(theta), *(np.exp(theta) * bars), score, half])
         best[name, score_of, shape] = theta
 
     for name, part in parts.items():
@@ -90,26 +53,13 @@ if __name__ == "__main__":
         for shape in SHAPES:
 
             def score(theta, powers=powers, shape=shape):
-                return sum(
-                    ring_score(theta, power, step, shape) for power, step in powers
-                )
+                return sum(ring_score(theta, power, step, shape) for power, step in powers)
 
             keep(name, "ring", shape, climb(score))
-    exact = climb(
-        lambda t: line_score(t, page["y"], page["step"]),
-        start=best["page", "ring", SHAPE],
-    )
+    exact = climb(lambda t: line_score(t, page["y"], page["step"]), start=best["page", "ring", SHAPE])
     keep("page", "line", SHAPE, exact)
 
-    columns = [
-        "fitted_to",
-        "score_of",
-        "kernel",
-        *NAMES,
-        *(f"bar_{n}" for n in NAMES),
-        "score",
-        "half_wave_km",
-    ]
+    columns = ["fitted_to", "score_of", "kernel", *NAMES, *(f"bar_{n}" for n in NAMES), "score", "half_wave_km"]
     settings = pd.DataFrame(rows, columns=columns)
     (HERE / "fits").mkdir(exist_ok=True)
     settings.to_csv(HERE / "fits/settings.csv", index=False, float_format="%.6g")

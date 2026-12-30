@@ -44,14 +44,7 @@ if __name__ == "__main__":
 
     means = solved.means()
     left = Y - sum(means.values())
-    sd = {
-        name: np.sqrt(solved.variance(K, np.diag(K), name != "weather"))
-        for name, K in (
-            ("trend", solved.K_trend),
-            ("season", solved.K_season),
-            ("weather", solved.K_fast),
-        )
-    }
+    sd = {name: np.sqrt(solved.variance(K, np.diag(K), name != "weather")) for name, K in (("trend", solved.K_trend), ("season", solved.K_season), ("weather", solved.K_fast))}
     where = np.vstack([np.eye(len(boxes)), whole_sea(boxes)])
     warm, warm_sd = solved.warming(ends(len(t))[None], where)
     _, _, slope, slope_sd = usual(t, Y @ where.T, t)
@@ -59,42 +52,14 @@ if __name__ == "__main__":
 
     folder = HERE / "fits"
     folder.mkdir(exist_ok=True)
-    table = pd.concat(
-        [boxes[["lon", "lat"]], pd.DataFrame(dict(lon=["whole sea"], lat=[""]))],
-        ignore_index=True,
-    )
-    table.assign(
-        gp=warm[0], gp_sd=warm_sd[0], line=slope * years, line_sd=slope_sd * years
-    ).to_csv(folder / "warming.csv", index=False, float_format="%.4f")
-    np.savez_compressed(
-        folder / "parts.npz",
-        **{k: v.astype(np.float32) for k, v in means.items()},
-        **{f"{k}_sd": v.astype(np.float32) for k, v in sd.items()},
-    )
-    index = [
-        int(np.flatnonzero((boxes["lon"] == lon) & (boxes["lat"] == lat))[0])
-        for lon, lat in PLACES.values()
-    ]
+    table = pd.concat([boxes[["lon", "lat"]], pd.DataFrame(dict(lon=["whole sea"], lat=[""]))], ignore_index=True)
+    table.assign(gp=warm[0], gp_sd=warm_sd[0], line=slope * years, line_sd=slope_sd * years).to_csv(folder / "warming.csv", index=False, float_format="%.4f")
+    np.savez_compressed(folder / "parts.npz", **{k: v.astype(np.float32) for k, v in means.items()}, **{f"{k}_sd": v.astype(np.float32) for k, v in sd.items()})
+    index = [int(np.flatnonzero((boxes["lon"] == lon) & (boxes["lat"] == lat))[0]) for lon, lat in PLACES.values()]
     versions = solved.draws(np.random.default_rng(SEED), 5, index)
-    np.savez_compressed(
-        folder / "draws.npz",
-        places=np.array(index),
-        **{k: v.astype(np.float32) for k, v in versions.items()},
-    )
-    report = dict(
-        settings=settings, score=solved.score, left_rms=float(np.sqrt(np.mean(left**2)))
-    )
+    np.savez_compressed(folder / "draws.npz", places=np.array(index), **{k: v.astype(np.float32) for k, v in versions.items()})
+    report = dict(settings=settings, score=solved.score, left_rms=float(np.sqrt(np.mean(left**2))))
     # in a file of its own, or the other stages would run again whenever the clock differs
-    (folder / "cost.json").write_text(
-        json.dumps(
-            dict(seconds_fit=took, scores=found.nfev, seconds_score=once), indent=1
-        )
-        + "\n"
-    )
+    (folder / "cost.json").write_text(json.dumps(dict(seconds_fit=took, scores=found.nfev, seconds_score=once), indent=1) + "\n")
     (folder / "settings.json").write_text(json.dumps(report, indent=1) + "\n")
-    print(
-        json.dumps(report, indent=1),
-        table.tail(1),
-        warm[0, :-1].min(),
-        warm[0, :-1].max(),
-    )
+    print(json.dumps(report, indent=1), table.tail(1), warm[0, :-1].min(), warm[0, :-1].max())

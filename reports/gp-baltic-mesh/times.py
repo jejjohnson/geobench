@@ -38,7 +38,5 @@ def one(name, places, salt):
 
 if __name__ == "__main__":
     places, salt, _ = model.casts()
-    table = pd.DataFrame(
-        [one(name, places, np.asarray(salt)) for name in ("40", "20", "12", "6")]
-    )
+    table = pd.DataFrame([one(name, places, np.asarray(salt)) for name in ("40", "20", "12", "6")])
     table.to_csv(model.HERE / "fits/times.csv", index=False, float_format="%.4g")

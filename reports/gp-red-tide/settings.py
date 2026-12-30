@@ -1,6 +1,6 @@
 """One posterior per likelihood, from all bottles: the settings with the highest evidence.
 
-pixi run dvc repro reports/gp-red-tide/dvc.yaml:settings
+    pixi run dvc repro reports/gp-red-tide/dvc.yaml:settings
 """
 
 import json

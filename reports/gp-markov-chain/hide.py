@@ -13,16 +13,7 @@ Writes `fits/hidden.csv` (one row per stretch and method) and `fits/scores.csv` 
 
 import numpy as np
 import pandas as pd
-from model import (
-    HALVES,
-    HERE,
-    NOISE_FLOOR_C,
-    PAGE,
-    anomalies,
-    posterior,
-    readings,
-    usual,
-)
+from model import HALVES, HERE, NOISE_FLOOR_C, PAGE, anomalies, posterior, readings, usual
 
 from geobench.tutorials.settings import read_settings
 
@@ -31,14 +22,9 @@ CONFIG = read_settings(__file__)
 
 
 LENGTHS = list(CONFIG["lengths"])
-AROUND = CONFIG[
-    "around"
-]  # days on each side that the chain sees; its memory is some weeks
+AROUND = CONFIG["around"]  # days on each side that the chain sees; its memory is some weeks
 SPLIT = pd.Timestamp(HALVES["late"].start)
-DRAWS, SEED = (
-    CONFIG["draws"],
-    CONFIG["seed"],
-)  # of the stretches, for the error bars of the scores
+DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]  # of the stretches, for the error bars of the scores
 
 
 def stretches(buoy, length):
@@ -47,9 +33,7 @@ def stretches(buoy, length):
     full[buoy.index.get_indexer(buoy[PAGE].index)] = False
     first, t = [], 1
     while t + length < len(full):
-        within_one_half = (buoy.index[t] < SPLIT) == (
-            buoy.index[t + length - 1] < SPLIT
-        )
+        within_one_half = (buoy.index[t] < SPLIT) == (buoy.index[t + length - 1] < SPLIT)
         if within_one_half and full[t - 1 : t + length + 1].all():
             first.append(t)
             t += length
@@ -86,53 +70,25 @@ def predict(table, first, length, seas):
             if drop is not None:
                 part[drop] = np.nan
             mean, variance, _, _ = posterior(part, theta)
-            said[f"{name}, {sea}"] = (
-                mean[here],
-                np.sqrt(variance[here] + NOISE_FLOOR_C**2),
-            )
-    return (
-        said,
-        truth,
-        dict(
-            offset=offset,
-            noise=noise,
-            shared=len(apart),
-            nights=int(np.isfinite(y[1, here]).sum()),
-        ),
-    )
+            said[f"{name}, {sea}"] = mean[here], np.sqrt(variance[here] + NOISE_FLOOR_C**2)
+    return said, truth, dict(offset=offset, noise=noise, shared=len(apart), nights=int(np.isfinite(y[1, here]).sum()))
 
 
 if __name__ == "__main__":
     table = readings()
-    settings = pd.read_csv(HERE / "fits/settings.csv").pivot(
-        index="fitted_to", columns="setting", values="value"
-    )
+    settings = pd.read_csv(HERE / "fits/settings.csv").pivot(index="fitted_to", columns="setting", values="value")
     sea = settings[["size_c", "memory_days"]]
     rows = []
     for length in LENGTHS:
         for first in stretches(table["buoy"], length):
             early = table.index[first] < SPLIT
-            seas = {
-                "two years": sea.loc["both"],
-                "long record": sea.loc["late" if early else "early"],
-            }
+            seas = {"two years": sea.loc["both"], "long record": sea.loc["late" if early else "early"]}
             said, truth, about = predict(table, first, length, seas)
             for name, (guess, sd) in said.items():
                 off = guess - truth
                 inside = np.nan if sd is None else np.sum(np.abs(off) <= 2 * sd)
-                rows.append(
-                    [
-                        length,
-                        table.index[first].date(),
-                        name,
-                        np.sum(off**2),
-                        inside,
-                        *about.values(),
-                    ]
-                )
-    hidden = pd.DataFrame(
-        rows, columns=["days", "first", "method", "squares", "inside", *about]
-    )
+                rows.append([length, table.index[first].date(), name, np.sum(off**2), inside, *about.values()])
+    hidden = pd.DataFrame(rows, columns=["days", "first", "method", "squares", "inside", *about])
     hidden.round(5).to_csv(HERE / "fits/hidden.csv", index=False)
 
     rng, scores = np.random.default_rng(SEED), []
@@ -142,42 +98,10 @@ if __name__ == "__main__":
         picks = rng.integers(len(squares), size=(DRAWS, len(squares)))
         for name in squares:
             draws = np.sqrt(squares[name].to_numpy()[picks].mean(1) / length)
-            against = [
-                draws - np.sqrt(squares[other].to_numpy()[picks].mean(1) / length)
-                for other in ("line", "buoy, long record")
-            ]
-            scores.append(
-                [
-                    length,
-                    name,
-                    len(squares),
-                    np.sqrt(squares[name].mean() / length),
-                    *np.quantile(draws, [0.025, 0.975]),
-                    *np.quantile(against, [0.025, 0.975], axis=1).T.ravel(),
-                    inside[name].sum(min_count=1) / length / len(squares),
-                ]
-            )
-    scores = pd.DataFrame(
-        scores,
-        columns=[
-            "days",
-            "method",
-            "stretches",
-            "error_c",
-            "low",
-            "high",
-            "line_low",
-            "line_high",
-            "buoy_low",
-            "buoy_high",
-            "inside",
-        ],
-    )
+            against = [draws - np.sqrt(squares[other].to_numpy()[picks].mean(1) / length) for other in ("line", "buoy, long record")]
+            scores.append([length, name, len(squares), np.sqrt(squares[name].mean() / length), *np.quantile(draws, [0.025, 0.975]), *np.quantile(against, [0.025, 0.975], axis=1).T.ravel(), inside[name].sum(min_count=1) / length / len(squares)])
+    scores = pd.DataFrame(scores, columns=["days", "method", "stretches", "error_c", "low", "high", "line_low", "line_high", "buoy_low", "buoy_high", "inside"])
     scores.to_csv(HERE / "fits/scores.csv", index=False, float_format="%.6f")
     print(scores[scores["method"].str.contains("long|line|season")].to_string())
-    nights = (
-        hidden[hidden["method"] == "both, long record"]
-        .groupby("days")[["nights", "offset", "noise", "shared"]]
-        .agg(["mean", "min", "max"])
-    )
+    nights = hidden[hidden["method"] == "both, long record"].groupby("days")[["nights", "offset", "noise", "shared"]].agg(["mean", "min", "max"])
     print(nights)

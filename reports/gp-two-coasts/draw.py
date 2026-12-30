@@ -49,9 +49,7 @@ def pixels(night, k):
     """A byte a pixel, north at the top: 0 not seen, 1 to 250 a temperature, 255 land."""
     sst = night.sst[k]
     warm = np.clip(np.round((np.nan_to_num(sst, nan=14) - 14) * 15), 1, 250)
-    byte = np.where(night.land, 255, np.where(np.isfinite(sst), warm, 0)).astype(
-        np.uint8
-    )
+    byte = np.where(night.land, 255, np.where(np.isfinite(sst), warm, 0)).astype(np.uint8)
     return byte if night.y[0, 0] > night.y[-1, 0] else byte[::-1]
 
 
@@ -64,22 +62,11 @@ def figure_data():
     page = {}
     for name in ("water", "straight", "two"):
         one = settings[name]
-        said = model.predict(
-            name,
-            sea,
-            side,
-            None,
-            seen,
-            y,
-            (one["reach"], one["size"], one["noise"]),
-            every,
-        )
+        said = model.predict(name, sea, side, None, seen, y, (one["reach"], one["size"], one["noise"]), every)
         page |= {name: hundredths(said.mean), f"{name}_sd": hundredths(said.sd)}
     lam, U = np.linalg.eigh(sea.L.toarray())
     U = U[:, :SHOWN]
-    U = U * np.where(
-        U[np.argmax(sea.xy[:, 1] * (sea.xy[:, 0] > 400))] < 0, -1, 1
-    )  # above zero at the head of the Gulf
+    U = U * np.where(U[np.argmax(sea.xy[:, 1] * (sea.xy[:, 0] > 400))] < 0, -1, 1)  # above zero at the head of the Gulf
     field = np.full(len(every), np.nan)
     field[seen] = y
     row = int((LINE - model.SOUTH) * model.KM // sea.h)
@@ -98,8 +85,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_graph.md", [HERE / "graph.js"], BORROWED),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_graph.md", [HERE / "graph.js"], BORROWED), figure_data())
     print(write_figures(HERE / "html", "graph", module, FIGURES, INTRO / "start.css"))

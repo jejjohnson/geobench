@@ -36,25 +36,14 @@ def correlation(gaps):
     wide = (2 * SIDE, 2 * SIDE)
     products, pairs = np.zeros(wide), np.zeros(wide)
     for gap in gaps:
-        products += np.fft.ifft2(
-            np.abs(np.fft.fft2(np.nan_to_num(gap), s=wide)) ** 2
-        ).real
-        pairs += np.fft.ifft2(
-            np.abs(np.fft.fft2(np.isfinite(gap).astype(float), s=wide)) ** 2
-        ).real
+        products += np.fft.ifft2(np.abs(np.fft.fft2(np.nan_to_num(gap), s=wide)) ** 2).real
+        pairs += np.fft.ifft2(np.abs(np.fft.fft2(np.isfinite(gap).astype(float), s=wide)) ** 2).real
     steps = np.fft.fftfreq(2 * SIDE, 1 / (2 * SIDE))
     far = CELL * np.hypot(*np.meshgrid(steps, steps))
     edges = np.arange(CELL / 2, FURTHEST, CELL)
     bins = np.digitize(far, edges)
-    each = [
-        (products[bins == k].sum() / pairs[bins == k].sum())
-        / (products[0, 0] / pairs[0, 0])
-        for k in range(1, len(edges))
-    ]
-    middle = [
-        (far[bins == k] * pairs[bins == k]).sum() / pairs[bins == k].sum()
-        for k in range(1, len(edges))
-    ]
+    each = [(products[bins == k].sum() / pairs[bins == k].sum()) / (products[0, 0] / pairs[0, 0]) for k in range(1, len(edges))]
+    middle = [(far[bins == k] * pairs[bins == k]).sum() / pairs[bins == k].sum() for k in range(1, len(edges))]
     return np.r_[0, middle], np.r_[1, each]
 
 

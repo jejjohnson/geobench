@@ -27,39 +27,15 @@ if __name__ == "__main__":
     t, y = readings()
     y = y - y.mean()
     settings = {k: fit("evidence", k, t, y)[0] for k in ("rough", "smooth")}
-    rough, smooth = (
-        np.asarray(covariance(k, s, jnp.asarray(t))) for k, s in settings.items()
-    )
+    rough, smooth = (np.asarray(covariance(k, s, jnp.asarray(t))) for k, s in settings.items())
     H = wave(t, CLAIMED)
-    models = {"smooth": smooth} | {
-        f"clock {w:g}": rough + w**2 * H @ H.T for w in CONFIG["widths"]
-    }
-    rng, gains = (
-        np.random.default_rng(CONFIG["seed"]),
-        {k: np.zeros(len(t)) for k in models},
-    )
+    models = {"smooth": smooth} | {f"clock {w:g}": rough + w**2 * H @ H.T for w in CONFIG["widths"]}
+    rng, gains = np.random.default_rng(CONFIG["seed"]), {k: np.zeros(len(t)) for k in models}
     for _ in range(CONFIG["orders"]):
         o = rng.permutation(len(t))
         base = steps(rough[np.ix_(o, o)], y[o])
         for k, A in models.items():
             gains[k] += (steps(A[np.ix_(o, o)], y[o]) - base) / CONFIG["orders"]
     out = {k: np.cumsum(g).round(4).tolist() for k, g in gains.items()}
-    print(
-        {
-            k: [round(v[n - 1], 2) for n in (10, 30, 100, 300, 1000)]
-            for k, v in out.items()
-        }
-    )
-    (HERE / "fits/chain.json").write_text(
-        json.dumps(
-            dict(
-                gains=out,
-                settings={
-                    k: dict(
-                        zip(("size", "reach", "noise"), np.exp(s).tolist(), strict=True)
-                    )
-                    for k, s in settings.items()
-                },
-            )
-        )
-    )
+    print({k: [round(v[n - 1], 2) for n in (10, 30, 100, 300, 1000)] for k, v in out.items()})
+    (HERE / "fits/chain.json").write_text(json.dumps(dict(gains=out, settings={k: dict(zip(("size", "reach", "noise"), np.exp(s).tolist(), strict=True)) for k, s in settings.items()})))

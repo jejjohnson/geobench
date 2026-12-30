@@ -29,18 +29,14 @@ def moving(p, x, y, way, count, unit):
 def one(window, way):
     day = read(WINDOWS[window])
     x, y = day.where, day.y
-    start = np.array(
-        json.loads((HERE / "fits/settings.json").read_text())[window]["theta"]
-    )
+    start = np.array(json.loads((HERE / "fits/settings.json").read_text())[window]["theta"])
     out = dict(window=window, way=way)
     if way == "subset":
         rng = np.random.default_rng(SEED)
         noises = []
         for _ in range(5):
             rows = rng.choice(len(y), STAY, replace=False)
-            noises.append(
-                named(climb(exact_score, start, x[rows], y[rows])[0])["noise"]
-            )
+            noises.append(named(climb(exact_score, start, x[rows], y[rows])[0])["noise"])
         return out | dict(noise=float(np.mean(noises)), noises=noises)
     unit = np.exp(start[1:4])
     z = x[spread(x, STAY, unit)]
@@ -48,24 +44,11 @@ def one(window, way):
     out |= dict(**named(theta), score=best)
     if way in ("vfe", "fitc"):
         z = x[spread(x, MOVE, unit)]
-        p, best, steps = climb(
-            lambda p, x, y: moving(p, x, y, way, MOVE, unit),
-            np.r_[start, (z / unit).ravel()],
-            x,
-            y,
-            steps=200,
-        )
+        p, best, steps = climb(lambda p, x, y: moving(p, x, y, way, MOVE, unit), np.r_[start, (z / unit).ravel()], x, y, steps=200)
         out |= dict(moved=named(p), moved_score=best, moved_steps=steps)
     return out
 
 
 if __name__ == "__main__":
-    rows = run_jobs(
-        one,
-        [
-            (w, way)
-            for w in range(len(WINDOWS))
-            for way in ("vfe", "fitc", "tight", "subset")
-        ],
-    )
+    rows = run_jobs(one, [(w, way) for w in range(len(WINDOWS)) for way in ("vfe", "fitc", "tight", "subset")])
     (HERE / "fits/windows.json").write_text(json.dumps(rows, indent=1))

@@ -30,13 +30,7 @@ TITLES = {
     "choose": "Which form fits your data",
 }
 # what a figure needs beyond the readings, so that no file carries the rest
-NEEDS = {
-    "ring": ["land"],
-    "ring-map": ["land"],
-    "others": ["others", "after", "afterSd"],
-    "clock": ["times"],
-    "choose": ["times"],
-}
+NEEDS = {"ring": ["land"], "ring-map": ["land"], "others": ["others", "after", "afterSd"], "clock": ["times"], "choose": ["times"]}
 
 
 def numbers(values, digits):
@@ -48,9 +42,7 @@ def land():
     shapes = []
     for ring in json.loads((HERE / "data/land.json").read_text(encoding="utf-8")):
         lon, lat = np.array(ring, float)[:, :2].T
-        keep = (lat > -89.9) & (
-            (np.abs(np.abs(lon) - 180) > 1e-6) | (lat > -60)
-        )  # the seam at the pole
+        keep = (lat > -89.9) & ((np.abs(np.abs(lon) - 180) > 1e-6) | (lat > -60))  # the seam at the pole
         away, turn = 90 + np.minimum(lat[keep], -12), np.radians(lon[keep])
         points = np.stack([away * np.sin(turn), -away * np.cos(turn)], 1)
         thin = [points[0]]
@@ -87,15 +79,7 @@ if __name__ == "__main__":
 
     (folder / "start.mjs").write_text(with_data(source, data), encoding="utf-8")
     for name, title in TITLES.items():
-        shown = {
-            key: value
-            for key, value in data.items()
-            if key not in extras or key in NEEDS.get(name, [])
-        }
-        model = {
-            "figure": name.removesuffix("-map"),
-            "alt": title,
-            "solved": name == "ring-map",
-        }
+        shown = {key: value for key, value in data.items() if key not in extras or key in NEEDS.get(name, [])}
+        model = {"figure": name.removesuffix("-map"), "alt": title, "solved": name == "ring-map"}
         page = figure_page(title, with_data(source, shown), HERE / "start.css", model)
         (folder / f"{name}.html").write_text(page, encoding="utf-8")

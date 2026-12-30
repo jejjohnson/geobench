@@ -58,9 +58,7 @@ if __name__ == "__main__":
         "the buoy nearby": [near],
         "the buoy nearby and the hum": [near, hum],
     }
-    ready = (
-        np.isfinite(height) & np.isfinite(raw) & np.isfinite(near)
-    )  # the same hours for every way
+    ready = np.isfinite(height) & np.isfinite(raw) & np.isfinite(near)  # the same hours for every way
     piece = np.arange(len(hum)) // PIECE
     pieces, everything = [], {}
     for way, columns in ways.items():
@@ -77,17 +75,7 @@ if __name__ == "__main__":
             use = (piece == k) & ready
             if use.sum() >= ENOUGH:
                 miss = guess[use] - height[use]
-                pieces.append(
-                    dict(
-                        way=way,
-                        piece=k,
-                        hours=use.sum(),
-                        log_error=np.sqrt(np.mean(miss**2)),
-                        inside=np.mean(np.abs(miss) < 2 * spread[use])
-                        if columns is not None
-                        else np.nan,
-                    )
-                )
+                pieces.append(dict(way=way, piece=k, hours=use.sum(), log_error=np.sqrt(np.mean(miss**2)), inside=np.mean(np.abs(miss) < 2 * spread[use]) if columns is not None else np.nan))
     pieces = pd.DataFrame(pieces)
     rows = []
     for way, (guess, spread) in everything.items():
@@ -95,49 +83,23 @@ if __name__ == "__main__":
         use = ready & np.isin(piece, mine.piece)
         miss = guess[use] - height[use]
         metres = np.exp(guess[use]) - np.exp(height[use])
-        better = (
-            mine.log_error.to_numpy()
-            < pieces[pieces.way == "straight line across"].log_error.to_numpy()
-        ).sum()
-        rows.append(
-            dict(
-                way=way,
-                pieces=len(mine),
-                hours=use.sum(),
-                log_error=np.sqrt(np.mean(miss**2)),
-                metres=np.sqrt(np.mean(metres**2)),
-                inside=np.nan
-                if way == "straight line across"
-                else np.mean(np.abs(miss) < 2 * spread[use]),
-                better_than_line=better,
-            )
-        )
+        better = (mine.log_error.to_numpy() < pieces[pieces.way == "straight line across"].log_error.to_numpy()).sum()
+        rows.append(dict(way=way, pieces=len(mine), hours=use.sum(), log_error=np.sqrt(np.mean(miss**2)), metres=np.sqrt(np.mean(metres**2)), inside=np.nan if way == "straight line across" else np.mean(np.abs(miss) < 2 * spread[use]), better_than_line=better))
     rows = pd.DataFrame(rows)
     rows.to_csv(HERE / "fits/waves.csv", index=False, float_format="%.4g")
     pieces.to_csv(HERE / "fits/pieces.csv", index=False, float_format="%.4g")
 
     guess, spread, weights = line([hum], height, ready)
-    around = (waves.index >= SILENT[0] - pd.Timedelta("4D")) & (
-        waves.index <= SILENT[1] + pd.Timedelta("4D")
-    )
+    around = (waves.index >= SILENT[0] - pd.Timedelta("4D")) & (waves.index <= SILENT[1] + pd.Timedelta("4D"))
     show = waves[around].copy()
-    show["hum"], show["spread"], show["map_bar"] = (
-        np.exp(guess[around]),
-        spread,
-        weights[1] * bar[around],
-    )
+    show["hum"], show["spread"], show["map_bar"] = np.exp(guess[around]), spread, weights[1] * bar[around]
     show["line"] = np.exp(across(height, np.isnan(height)))[around]
     show["near"] = np.exp(line([near], height, ready)[0])[around]
     show.to_csv(HERE / "fits/silent.csv", float_format="%.4g")
     inside = (show.index >= SILENT[0]) & (show.index <= SILENT[1])
     found = dict(slope=weights[1], spread=spread, map_bar=np.median(bar) * weights[1])
     for way in ("hum", "line"):
-        found[f"{way}_in_the_silence"] = np.sqrt(
-            np.nanmean(np.log(show[way] / show["near"])[inside] ** 2)
-        )
-    (HERE / "fits/line.json").write_text(
-        json.dumps({name: float(value) for name, value in found.items()}, indent=1),
-        encoding="utf-8",
-    )
+        found[f"{way}_in_the_silence"] = np.sqrt(np.nanmean(np.log(show[way] / show["near"])[inside] ** 2))
+    (HERE / "fits/line.json").write_text(json.dumps({name: float(value) for name, value in found.items()}, indent=1), encoding="utf-8")
     print(rows.to_string(), found, sep="\n")
     print(show[inside][["hum", "near", "line"]].groupby(show[inside].index.day).max())

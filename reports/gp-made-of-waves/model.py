@@ -41,10 +41,7 @@ def readings():
     """The readings that passed the buddy check: `where` (N, 3) in km, km and hours, `hpa` (N,), `station` (N,)."""
     with np.load(HERE / "data/pressure.npz") as data:
         good = ~data["strange"]
-        where = np.stack(
-            [*flat(data["lat"][good], data["lon"][good]), data["hour"][good] - CENTRE],
-            axis=1,
-        )
+        where = np.stack([*flat(data["lat"][good], data["lon"][good]), data["hour"][good] - CENTRE], axis=1)
         return where, data["hpa"][good], data["station"][good]
 
 
@@ -78,16 +75,9 @@ def exact_score(theta, where, y):
     A[np.diag_indices_from(A)] += theta["noise"] ** 2
     factor = cho_factor(A, lower=True, overwrite_a=True)
     alpha = cho_solve(factor, y)
-    value = -0.5 * (
-        y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * pi)
-    )
+    value = -0.5 * (y @ alpha + 2 * np.log(np.diag(factor[0])).sum() + len(y) * np.log(2 * pi))
     push = 0.5 * (np.outer(alpha, alpha) - cho_solve(factor, np.eye(len(y))))
-    slopes = [
-        2 * (push * K).sum(),
-        (push * steep * in_space).sum(),
-        (push * steep * in_time).sum(),
-        2 * theta["noise"] ** 2 * np.trace(push),
-    ]
+    slopes = [2 * (push * K).sum(), (push * steep * in_space).sum(), (push * steep * in_time).sum(), 2 * theta["noise"] ** 2 * np.trace(push)]
     return value, np.array(slopes)
 
 
@@ -109,12 +99,7 @@ def density(theta, w):
     scale = lengths(theta, w.shape[1])
     D, nu = w.shape[1], 2.5
     front = 2**D * pi ** (D / 2) * gamma(nu + D / 2) * (2 * nu) ** nu / gamma(nu)
-    return (
-        theta["size"] ** 2
-        * np.prod(scale)
-        * front
-        * (2 * nu + ((w * scale) ** 2).sum(axis=1)) ** (-nu - D / 2)
-    )
+    return theta["size"] ** 2 * np.prod(scale) * front * (2 * nu + ((w * scale) ** 2).sum(axis=1)) ** (-nu - D / 2)
 
 
 def blocks(N):
@@ -133,13 +118,8 @@ class Fixed:
 
     def __init__(self, half_widths, modes):
         self.L, self.J = np.asarray(half_widths, float), prod(modes)
-        steps = [
-            np.arange(1, m + 1) * pi / (2 * L)
-            for m, L in zip(modes, self.L, strict=True)
-        ]
-        self.w = np.stack(np.meshgrid(*steps, indexing="ij"), axis=-1).reshape(
-            self.J, -1
-        )
+        steps = [np.arange(1, m + 1) * pi / (2 * L) for m, L in zip(modes, self.L, strict=True)]
+        self.w = np.stack(np.meshgrid(*steps, indexing="ij"), axis=-1).reshape(self.J, -1)
         self.steps = steps
 
     def bare(self, where):
@@ -173,19 +153,13 @@ class Fixed:
         solved = Weights(*self.with_settings(theta, sums), theta["noise"])
         # the slope in log S_j is ½ (b_j² − 1 + (B⁻¹)_jj)
         push = 0.5 * (solved.mean**2 - 1 + np.diag(solved.inverse()))
-        return solved.score, np.array(
-            [*(push @ slope for slope in self.by_log(theta)), solved.noise_slope()]
-        )
+        return solved.score, np.array([*(push @ slope for slope in self.by_log(theta)), solved.noise_slope()])
 
     def by_log(self, theta):
         """The slopes of log S at every wave in the logarithms of the size, the reach and the memory."""
         parts = (self.w * lengths(theta)) ** 2
         bend = (5 + 3) / (5 + parts.sum(axis=1))  # 2 (ν + D/2) / (2ν + |w|²)
-        return (
-            np.full(self.J, 2.0),
-            2 - bend * parts[:, :2].sum(axis=1),
-            1 - bend * parts[:, 2],
-        )
+        return np.full(self.J, 2.0), 2 - bend * parts[:, :2].sum(axis=1), 1 - bend * parts[:, 2]
 
 
 class Random:
@@ -195,17 +169,11 @@ class Random:
         rng = np.random.default_rng(seed)
         self.J = F
         # Student-t with 5 degrees of freedom, for lengthscales of one
-        self.w = rng.normal(size=(F // 2, D)) / np.sqrt(
-            rng.chisquare(5, size=(F // 2, 1)) / 5
-        )
+        self.w = rng.normal(size=(F // 2, D)) / np.sqrt(rng.chisquare(5, size=(F // 2, 1)) / 5)
 
     def __call__(self, theta, where):
         turns = where @ (self.w / lengths(theta, self.w.shape[1])).T
-        return (
-            theta["size"]
-            * np.sqrt(2 / self.J)
-            * np.concatenate([np.cos(turns), np.sin(turns)], axis=1)
-        )
+        return theta["size"] * np.sqrt(2 / self.J) * np.concatenate([np.cos(turns), np.sin(turns)], axis=1)
 
     def pass_over(self, theta, where, y):
         """Uᵀ U, Uᵀ y, yᵀ y and N for these lengthscales."""
@@ -227,9 +195,7 @@ class Random:
         for s in blocks(len(y)):
             U = self(theta, where[s])
             # ∂ score / ∂U = α bᵀ − A⁻¹ U, with α = (y − U b) / σ² and A⁻¹ U = U B⁻¹ / σ²
-            push = (
-                np.outer(y[s] - U @ solved.mean, solved.mean) - U @ inverse
-            ) / theta["noise"] ** 2
+            push = (np.outer(y[s] - U @ solved.mean, solved.mean) - U @ inverse) / theta["noise"] ** 2
             # a longer lengthscale turns each wave back: d cos a = a_d sin a, d sin a = −a_d cos a
             turn = push[:, :half] * U[:, half:] - push[:, half:] * U[:, :half]
             reach += (turn * (where[s, :2] @ scaled[:, :2].T)).sum()
@@ -246,9 +212,7 @@ class Weights:
         self.factor = cho_factor(B, lower=True, overwrite_a=True)
         self.mean = cho_solve(self.factor, b) / noise**2
         logdet = 2 * np.log(np.diag(self.factor[0])).sum() + 2 * N * np.log(noise)
-        self.score = -0.5 * (
-            (yy - b @ self.mean) / noise**2 + logdet + N * np.log(2 * pi)
-        )
+        self.score = -0.5 * ((yy - b @ self.mean) / noise**2 + logdet + N * np.log(2 * pi))
         # Uᵀ U b = Uᵀ y − σ² b, so |y − U b|² = yᵀ y − bᵀ Uᵀ y − σ² |b|²
         self.misfit = yy - b @ self.mean - noise**2 * self.mean @ self.mean
         self.N, self.noise, self._inverse = N, noise, None
@@ -261,9 +225,7 @@ class Weights:
 
     def noise_slope(self):
         """d score / d log σ_ε."""
-        return self.misfit / self.noise**2 - (
-            self.N - len(self.mean) + np.trace(self.inverse())
-        )
+        return self.misfit / self.noise**2 - (self.N - len(self.mean) + np.trace(self.inverse()))
 
     def map(self, U):
         """Mean and variance of the field where the waves are U."""

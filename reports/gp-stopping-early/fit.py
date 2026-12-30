@@ -37,26 +37,12 @@ if __name__ == "__main__":
 
         def cost(logs):
             theta = dict(zip(NAMES, np.exp(logs).tolist(), strict=True))
-            values, slopes = zip(
-                *pool.map(one, [(theta, day) for day in fitting], chunksize=1),
-                strict=True,
-            )
-            print(
-                {k: round(v, 3) for k, v in theta.items()},
-                round(sum(values), 1),
-                flush=True,
-            )
+            values, slopes = zip(*pool.map(one, [(theta, day) for day in fitting], chunksize=1), strict=True)
+            print({k: round(v, 3) for k, v in theta.items()}, round(sum(values), 1), flush=True)
             return -sum(values), -np.sum(slopes, axis=0)
 
-        best = minimize(
-            cost, np.log(START), jac=True, method="L-BFGS-B", options={"ftol": 1e-9}
-        )
+        best = minimize(cost, np.log(START), jac=True, method="L-BFGS-B", options={"ftol": 1e-9})
     (HERE / "fits").mkdir(exist_ok=True)
-    out = dict(
-        settings=dict(zip(NAMES, np.exp(best.x).tolist(), strict=True)),
-        score=-best.fun,
-        days=fitting,
-        every=EVERY,
-    )
+    out = dict(settings=dict(zip(NAMES, np.exp(best.x).tolist(), strict=True)), score=-best.fun, days=fitting, every=EVERY)
     (HERE / "fits/settings.json").write_text(json.dumps(out, indent=1) + "\n")
     print(best.message, out)

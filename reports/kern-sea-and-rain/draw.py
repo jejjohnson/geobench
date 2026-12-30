@@ -33,20 +33,12 @@ if __name__ == "__main__":
     said = json.loads((HERE / "fits/pair.json").read_text())
     d = months()
     learn, choose, _ = said["months"]
-    rows = [
-        np.flatnonzero((d["year"] == y) & (d["month"] == m - 1))[0] for y, m in SHOWN
-    ]
+    rows = [np.flatnonzero((d["year"] == y) & (d["month"] == m - 1))[0] for y, m in SHOWN]
     shrunk = {}
     for name in ("sea", "rain"):
         X = d[name]["X"] * d[name]["area"]
         _, s, V = np.linalg.svd(X[:learn], full_matrices=False)
-        print(
-            name,
-            KEPT,
-            "patterns hold",
-            (s[:KEPT] ** 2).sum() / (s**2).sum(),
-            "of the variance",
-        )
+        print(name, KEPT, "patterns hold", (s[:KEPT] ** 2).sum() / (s**2).sum(), "of the variance")
         shrunk[name] = pack((20 * X @ V[:KEPT].T).ravel())
     data = dict(
         first=int(d["year"][0]), learn=learn, choose=choose, nino=said["nino"],

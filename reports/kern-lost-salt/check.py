@@ -15,9 +15,7 @@ if __name__ == "__main__":
         top, g = 1 / (share * 300), K @ a
         # the constraints, and the conditions of the optimum: outside at the limit, inside at zero
         assert np.isclose(a.sum(), 1) and a.min() >= 0 and a.max() <= top * (1 + 1e-9)
-        assert (a[g < threshold - 1e-5] > top * (1 - 1e-9)).all() and (
-            a[g > threshold + 1e-5] == 0
-        ).all()
+        assert (a[g < threshold - 1e-5] > top * (1 - 1e-9)).all() and (a[g > threshold + 1e-5] == 0).all()
         # the planned share lies between the share outside and the share that holds the boundary
         assert (g < threshold - 1e-5).mean() <= share <= (a > 0).mean() + 1e-12
         # no other weights that keep the constraints do better
@@ -35,14 +33,9 @@ if __name__ == "__main__":
     # the density integrates to one
     s = np.linspace(-8, 8, 161)
     grid = np.stack(np.meshgrid(s, s), -1).reshape(-1, 2)
-    assert np.isclose(
-        (rbf(grid, Z, 0.7).mean(1) / (2 * np.pi * 0.49)).sum() * 0.01, 1, atol=1e-3
-    )
+    assert np.isclose((rbf(grid, Z, 0.7).mean(1) / (2 * np.pi * 0.49)).sum() * 0.01, 1, atol=1e-3)
     assert np.isclose(loglikelihood(Z[:1], Z[:1], 1.0), -np.log(2 * np.pi))
-    assert (
-        found(np.array([1.0, 2, 3, 4, 10, 0]), np.array([0, 0, 0, 0, 1, 1], bool), 0.25)
-        == 0.5
-    )
+    assert found(np.array([1.0, 2, 3, 4, 10, 0]), np.array([0, 0, 0, 0, 1, 1], bool), 0.25) == 0.5
     # no float is in two parts, and we learn from good samples only
     d = readings("pacific_ocean")
     parts = split(d, rng)

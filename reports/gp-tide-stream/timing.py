@@ -14,23 +14,13 @@ from geobench.core.timing import best_seconds
 if __name__ == "__main__":
     stations, y, _ = readings()
     y = y[stations.index(STATION)]
-    settings = pd.read_csv(HERE / "fits/settings.csv").set_index(["model", "setting"])[
-        "best"
-    ]
+    settings = pd.read_csv(HERE / "fits/settings.csv").set_index(["model", "setting"])["best"]
     model = sea(**settings["with ripples"].to_dict())
     use = np.isfinite(y)
     plan = sweep(model, use)
     note = best_seconds(lambda: sweep(model, use), 3)
     mean = best_seconds(lambda: listen(model, plan, y), 3)
-    late = {
-        name: value[-HOUR:] for name, value in plan.items() if name in ("gains", "S")
-    }
+    late = {name: value[-HOUR:] for name, value in plan.items() if name in ("gains", "S")}
     fixed = best_seconds(lambda: listen(model, late, y[-HOUR:]), 20) / HOUR
-    rows = [
-        ("one reading", (note + mean) / len(y)),
-        ("one reading, fixed gain", fixed),
-        ("19 days", note + mean),
-    ]
-    pd.DataFrame(rows, columns=["work", "seconds"]).to_csv(
-        HERE / "fits/timing.csv", index=False
-    )
+    rows = [("one reading", (note + mean) / len(y)), ("one reading, fixed gain", fixed), ("19 days", note + mean)]
+    pd.DataFrame(rows, columns=["work", "seconds"]).to_csv(HERE / "fits/timing.csv", index=False)

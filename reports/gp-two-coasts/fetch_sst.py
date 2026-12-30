@@ -45,10 +45,7 @@ def get(names, days, every):
         try:
             with urllib.request.urlopen(f"{SERVER}?{query}", timeout=180) as answer:
                 found = netcdf_file(io.BytesIO(answer.read()), mmap=False).variables
-                return {
-                    name: np.array(found[name][:])
-                    for name in (*names, "time", "latitude", "longitude")
-                }
+                return {name: np.array(found[name][:]) for name in (*names, "time", "latitude", "longitude")}
         except (urllib.error.URLError, TimeoutError):
             if wait is None:
                 raise
@@ -61,61 +58,30 @@ def good(quality):
 
 def look(year):
     """The share of the water near the peninsula that was seen on each side, for every June night of a year."""
-    found = get(
-        ["quality_level", "l2p_flags"],
-        f"({year}-06-01T00:00:00Z):1:({year}-06-30T23:59:59Z)",
-        6,
-    )
+    found = get(["quality_level", "l2p_flags"], f"({year}-06-01T00:00:00Z):1:({year}-06-30T23:59:59Z)", 6)
     lon, lat = np.meshgrid(found["longitude"], found["latitude"])
     side, away = model.side_and_distance(*model.to_km(lon, lat))
     water, seen = (found["l2p_flags"][0] & 2) == 0, good(found["quality_level"])
-    share = {
-        name: seen[:, water & (away < 200) & (side == k)].mean(axis=1)
-        for k, name in enumerate(("pacific", "gulf"))
-    }
-    return pd.DataFrame(
-        share, index=pd.to_datetime(found["time"], unit="s").strftime("%Y-%m-%d")
-    )
+    share = {name: seen[:, water & (away < 200) & (side == k)].mean(axis=1) for k, name in enumerate(("pacific", "gulf"))}
+    return pd.DataFrame(share, index=pd.to_datetime(found["time"], unit="s").strftime("%Y-%m-%d"))
 
 
 def pick(table, count):
     """The clearest nights, at least `APART` days from each other."""
     nights = []
-    for night in (
-        table[["pacific", "gulf"]]
-        .min(axis=1)
-        .sort_values(ascending=False, kind="stable")
-        .index
-    ):
-        if all(
-            abs((pd.Timestamp(night) - pd.Timestamp(other)).days) >= APART
-            for other in nights
-        ):
+    for night in table[["pacific", "gulf"]].min(axis=1).sort_values(ascending=False, kind="stable").index:
+        if all(abs((pd.Timestamp(night) - pd.Timestamp(other)).days) >= APART for other in nights):
             nights.append(night)
         if len(nights) == count:
             return sorted(nights)
 
 
 def whole(night):
-    found = get(
-        ["sea_surface_temperature", "quality_level", "l2p_flags"],
-        f"({night}T12:00:00Z)",
-        1,
-    )
-    assert abs(
-        pd.to_datetime(found["time"][0], unit="s") - pd.Timestamp(night)
-    ) < pd.Timedelta("1D"), night
+    found = get(["sea_surface_temperature", "quality_level", "l2p_flags"], f"({night}T12:00:00Z)", 1)
+    assert abs(pd.to_datetime(found["time"][0], unit="s") - pd.Timestamp(night)) < pd.Timedelta("1D"), night
     land = (found["l2p_flags"][0] & 2) > 0
-    keep = (
-        good(found["quality_level"][0])
-        & ~land
-        & np.isfinite(found["sea_surface_temperature"][0])
-    )
-    sst = np.where(
-        keep,
-        np.round(100 * np.where(keep, found["sea_surface_temperature"][0], 0)),
-        MISSING,
-    ).astype(np.int16)
+    keep = good(found["quality_level"][0]) & ~land & np.isfinite(found["sea_surface_temperature"][0])
+    sst = np.where(keep, np.round(100 * np.where(keep, found["sea_surface_temperature"][0], 0)), MISSING).astype(np.int16)
     return sst, land, found["latitude"], found["longitude"]
 
 
@@ -126,11 +92,7 @@ if __name__ == "__main__":
         table = pd.concat(pool.map(look, YEARS))
         odd = pd.to_datetime(table.index).year % 2 == 1
         far = np.abs((pd.to_datetime(table.index) - pd.Timestamp(PAGE)).days) >= APART
-        dates = {
-            "fit": pick(table[odd & far], FIT),
-            "test": pick(table[~odd], TEST),
-            "page": [PAGE],
-        }
+        dates = {"fit": pick(table[odd & far], FIT), "test": pick(table[~odd], TEST), "page": [PAGE]}
         table["use"] = ""
         for use, nights in dates.items():
             table.loc[nights, "use"] = use

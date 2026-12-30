@@ -37,9 +37,7 @@ def figure_data():
         maps, lat, lon = file["log_chl"], file["lat"], file["lon"]
     # a byte a cell: 0 not seen, 1 to 254 from -1.5 to 1.5 in log10, 255 land
     seen = np.isfinite(maps)
-    byte = np.where(
-        seen, np.clip(np.rint((np.nan_to_num(maps) + 1.5) / 3 * 253) + 1, 1, 254), 0
-    ).astype(np.uint8)
+    byte = np.where(seen, np.clip(np.rint((np.nan_to_num(maps) + 1.5) / 3 * 253) + 1, 1, 254), 0).astype(np.uint8)
     byte[:, seen.sum(0) < FEWEST] = 255
     hidden = json.loads((HERE / "fits" / "hidden.json").read_text())
     rows = pd.read_csv(HERE / "fits" / "times.csv")
@@ -54,8 +52,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_holes.md", [HERE / "holes.js"], BORROWED),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_holes.md", [HERE / "holes.js"], BORROWED), figure_data())
     print(write_figures(HERE / "html", "holes", module, FIGURES, INTRO / "start.css"))

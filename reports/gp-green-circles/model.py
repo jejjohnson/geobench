@@ -23,20 +23,14 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).parent
 LEVEL, SPREAD = CONFIG["level"]["mean"], CONFIG["level"]["spread"]
 NOISE = CONFIG["noise"]
-SIZES, LENGTHS = (
-    np.geomspace(*CONFIG[k][:2], CONFIG[k][2]) for k in ("sizes", "lengths")
-)
-GRID = np.log(
-    np.stack(np.meshgrid(SIZES, LENGTHS, indexing="ij"), -1).reshape(-1, 2)
-)  # (G, 2)
+SIZES, LENGTHS = (np.geomspace(*CONFIG[k][:2], CONFIG[k][2]) for k in ("sizes", "lengths"))
+GRID = np.log(np.stack(np.meshgrid(SIZES, LENGTHS, indexing="ij"), -1).reshape(-1, 2))  # (G, 2)
 
 
 def looks():
     """The days of the scenes, (T,), and the index of each pixel, (P, T), nan under a cloud."""
     with np.load(HERE / "data/fields.npz") as file:
-        return file["day"].astype(float), file["index"].astype(float).reshape(
-            len(file["day"]), -1
-        ).T
+        return file["day"].astype(float), file["index"].astype(float).reshape(len(file["day"]), -1).T
 
 
 def pack(day, index):
@@ -44,36 +38,23 @@ def pack(day, index):
     clear = np.isfinite(index)
     order = np.argsort(~clear, 1, kind="stable")[:, : clear.sum(1).max()]
     there = np.take_along_axis(clear, order, 1)
-    return (
-        day[order],
-        np.where(there, np.take_along_axis(index, order, 1), LEVEL),
-        there.astype(float),
-    )
+    return day[order], np.where(there, np.take_along_axis(index, order, 1), LEVEL), there.astype(float)
 
 
 def kernel(s, t, theta):
     size, length = jnp.exp(theta[0]), jnp.exp(theta[1])
-    return SPREAD**2 + matern_kernel(
-        s[:, None], t[:, None], size**2, length, CONFIG["smoothness"]
-    )
+    return SPREAD**2 + matern_kernel(s[:, None], t[:, None], size**2, length, CONFIG["smoothness"])
 
 
 def covariance(day, there, theta):
     """Of the looks. An empty slot has the variance one and no link to the others."""
-    return kernel(day, day, theta) * there * there[:, None] + jnp.diag(
-        jnp.where(there > 0, NOISE**2, 1.0)
-    )
+    return kernel(day, day, theta) * there * there[:, None] + jnp.diag(jnp.where(there > 0, NOISE**2, 1.0))
 
 
 def evidence(theta, day, y, there):
     """log p(y) of one pixel. An empty slot holds the mean, and its constant is taken off."""
-    K = lx.MatrixLinearOperator(
-        covariance(day, there, theta), lx.positive_semidefinite_tag
-    )
-    return (
-        gi.gaussian_log_prob(jnp.zeros(len(y)), K, y - LEVEL)
-        + 0.5 * jnp.log(2 * jnp.pi) * (1 - there).sum()
-    )
+    K = lx.MatrixLinearOperator(covariance(day, there, theta), lx.positive_semidefinite_tag)
+    return gi.gaussian_log_prob(jnp.zeros(len(y)), K, y - LEVEL) + 0.5 * jnp.log(2 * jnp.pi) * (1 - there).sum()
 
 
 def predict(theta, day, y, there, at):
@@ -85,19 +66,12 @@ def predict(theta, day, y, there, at):
     return LEVEL + half.T @ white, SPREAD**2 + jnp.exp(2 * theta[0]) - (half**2).sum(0)
 
 
-_evidence_table = jax.jit(
-    jax.vmap(jax.vmap(evidence, (0, None, None, None)), (None, 0, 0, 0))
-)
+_evidence_table = jax.jit(jax.vmap(jax.vmap(evidence, (0, None, None, None)), (None, 0, 0, 0)))
 
 
 def evidence_table(looks, batch):
     """log p(y) of each pixel under each pair of settings, (P, G)."""
-    return np.concatenate(
-        [
-            np.asarray(_evidence_table(GRID, *(a[i : i + batch] for a in looks)))
-            for i in range(0, len(looks[0]), batch)
-        ]
-    )
+    return np.concatenate([np.asarray(_evidence_table(GRID, *(a[i : i + batch] for a in looks))) for i in range(0, len(looks[0]), batch)])
 
 
 def group(table):

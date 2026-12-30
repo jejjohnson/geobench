@@ -36,9 +36,7 @@ BUCKET = "https://gnss-ro-data.s3.amazonaws.com/"
 COAST = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_land.geojson"
 MISSIONS = list(CONFIG["missions"])
 START, DAYS = datetime.datetime(*CONFIG["start"]), CONFIG["days"]
-GPS = datetime.datetime(
-    1980, 1, 6
-)  # the clock of the files starts here, and `seconds since` means UTC in them
+GPS = datetime.datetime(1980, 1, 6)  # the clock of the files starts here, and `seconds since` means UTC in them
 LEVEL = CONFIG["level"]  # Pa
 
 
@@ -57,9 +55,7 @@ def listed(job):
     mission, day = job
     names, more = [], ""
     while True:
-        page = get(
-            f"{BUCKET}?list-type=2&prefix=contributed/v2.0/gnssro_{mission}_ucar_l2b/{day:%Y/%m/%d}/{more}"
-        ).decode()
+        page = get(f"{BUCKET}?list-type=2&prefix=contributed/v2.0/gnssro_{mission}_ucar_l2b/{day:%Y/%m/%d}/{more}").decode()
         names += re.findall(r"<Key>([^<]*)</Key>", page)
         token = re.search(r"<NextContinuationToken>([^<]*)", page)
         if not token:
@@ -70,10 +66,7 @@ def listed(job):
 def profile(name):
     """Mission, hour, latitude, longitude and temperature at 10 hPa, or None if the profile does not reach it."""
     with h5py.File(io.BytesIO(get(BUCKET + name)), "r") as file:
-        pressure, kelvin = (
-            file["pressure"][()].astype(float),
-            file["temperature"][()].astype(float),
-        )
+        pressure, kelvin = file["pressure"][()].astype(float), file["temperature"][()].astype(float)
         good = (pressure > 0) & (kelvin > 0)
         pressure, kelvin = pressure[good], kelvin[good]
         if good.sum() < 10 or not pressure.min() < LEVEL < pressure.max():
@@ -82,10 +75,7 @@ def profile(name):
         level = np.interp(np.log(LEVEL), np.log(pressure[order]), kelvin[order])
         when = GPS + datetime.timedelta(seconds=float(file["time"][()]))
         mission = MISSIONS.index(name.split("gnssro_")[1].split("_")[0])
-        place = (
-            float(file["reference_latitude"][()]),
-            float(file["reference_longitude"][()]),
-        )
+        place = float(file["reference_latitude"][()]), float(file["reference_longitude"][()])
         return mission, (when - START).total_seconds() / 3600, *place, level
 
 
@@ -97,9 +87,7 @@ def many(names):
 def strange(lat, lon, hour, kelvin):
     """More than six typical deviations (at least 6 × 1.5 K) from the median of the 20 closest, 1,000 km being a day."""
     p, q = np.radians(lat), np.radians(lon)
-    where = 6.371 * np.stack(
-        [np.cos(p) * np.cos(q), np.cos(p) * np.sin(q), np.sin(p)], axis=1
-    )
+    where = 6.371 * np.stack([np.cos(p) * np.cos(q), np.cos(p) * np.sin(q), np.sin(p)], axis=1)
     where = np.concatenate([where, hour[:, None] / 24], axis=1)
     near = kelvin[cKDTree(where).query(where, 21, workers=-1)[1][:, 1:]]
     middle = np.median(near, axis=1)
@@ -108,18 +96,12 @@ def strange(lat, lon, hour, kelvin):
 
 
 def coast():
-    rings = [
-        f["geometry"]["coordinates"][0] for f in json.loads(get(COAST))["features"]
-    ]
+    rings = [f["geometry"]["coordinates"][0] for f in json.loads(get(COAST))["features"]]
     return [np.round(ring, 1).ravel().tolist() for ring in rings if len(ring) > 8]
 
 
 if __name__ == "__main__":
-    jobs = [
-        (mission, START + datetime.timedelta(days=d))
-        for d in range(DAYS)
-        for mission in MISSIONS
-    ]
+    jobs = [(mission, START + datetime.timedelta(days=d)) for d in range(DAYS) for mission in MISSIONS]
     with ThreadPoolExecutor(32) as pool:
         names = sorted(name for part in pool.map(listed, jobs) for name in part)
     print(len(names), "files", flush=True)
@@ -130,9 +112,7 @@ if __name__ == "__main__":
             print(done, "of", len(parts), len(rows), flush=True)
     mission, hour, lat, lon, kelvin = np.array(rows).T
     order = np.argsort(hour, kind="stable")
-    mission, hour, lat, lon, kelvin = (
-        part[order] for part in (mission, hour, lat, lon, kelvin)
-    )
+    mission, hour, lat, lon, kelvin = (part[order] for part in (mission, hour, lat, lon, kelvin))
     folder = Path(__file__).resolve().parent / "data"
     folder.mkdir(exist_ok=True)
     np.savez_compressed(

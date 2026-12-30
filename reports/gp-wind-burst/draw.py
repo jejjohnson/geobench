@@ -22,25 +22,10 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE = (
-    HERE.parent / name
-    for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole")
-)
-BORROWED = {
-    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
-    COASTS / "graph.js": ("mix", "onTheme", "scale"),
-    OZONE / "ozone.js": ("halves",),
-}
-START, DAYS, PLACES, DOTS = (
-    CONFIG["start"],
-    CONFIG["days"],
-    CONFIG["places"],
-    CONFIG["dots"],
-)  # hours since 25 September; days on the map; places and draws in the figure of the judge
-DEGREE, RISE = (
-    111.2,
-    np.log(10 / 1.5e-4) / np.log(4 / 1.5e-4),
-)  # as in model.py, which needs jax
+INTRO, KUROSHIO, COASTS, OZONE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole"))
+BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",)}
+START, DAYS, PLACES, DOTS = CONFIG["start"], CONFIG["days"], CONFIG["places"], CONFIG["dots"]  # hours since 25 September; days on the map; places and draws in the figure of the judge
+DEGREE, RISE = 111.2, np.log(10 / 1.5e-4) / np.log(4 / 1.5e-4)  # as in model.py, which needs jax
 FIGURES = {
     "data": "Speeds, buoys, and what ASCAT saw",
     "ring": "One speed and what we believe",
@@ -72,15 +57,8 @@ def readings():
     one = np.ptp(row("hour"), axis=1) * 3600 < 20
     speeds = {k: row(k)[one].mean(1) for k in ("hour", "lat", "lon", "speed")}
     late = b["hour"] >= START
-    hour, lat, lon, east, north = (
-        a[k][a["hour"] >= START].astype(float)
-        for k in ("hour", "lat", "lon", "east", "north")
-    )
-    square = (
-        ((hour - START) // 24).astype(int) * 10000
-        + np.floor((lon - 160) / 2.5).astype(int) * 100
-        + np.floor((lat + 12.5) / 2.5).astype(int)
-    )
+    hour, lat, lon, east, north = (a[k][a["hour"] >= START].astype(float) for k in ("hour", "lat", "lon", "east", "north"))
+    square = ((hour - START) // 24).astype(int) * 10000 + np.floor((lon - 160) / 2.5).astype(int) * 100 + np.floor((lat + 12.5) / 2.5).astype(int)
     ids, back, many = np.unique(square, return_inverse=True, return_counts=True)
     mean = lambda v: np.bincount(back, v) / many
     enough = many >= 12
@@ -96,43 +74,18 @@ def places():
     """Nine pieces of track from the second piece of two days: from no idea of the direction to a good one."""
     j = file("fits/judge.npz")
     known = np.hypot(*j["buoys_mean"].T) / np.sqrt((j["buoys_sd"] ** 2).mean(1))
-    own = lambda name: np.stack(
-        [j[f"{name}_cov"].reshape(-1, 4, 2, 4, 2)[:, k, :, k] for k in range(4)], 1
-    ).reshape(-1, 2, 2)
+    own = lambda name: np.stack([j[f"{name}_cov"].reshape(-1, 4, 2, 4, 2)[:, k, :, k] for k in range(4)], 1).reshape(-1, 2, 2)
     covs = {n: own(n) for n in ("round_1", "round_10", "slope_10")}
     # one piece in the middle of each reading, sorted
     middle = np.arange(1, len(known), 4)
     middle = middle[np.argsort(known[middle])]
     out = []
     for n in middle[(np.linspace(0.02, 0.9, PLACES) * len(middle)).astype(int)]:
-        x, d = j["where"][n], j["draws"][n, :: max(1, j["draws"].shape[1] // DOTS)]
-        ways = {
-            w: np.round(
-                [*j[f"{w}_mean"][n], *covs[w][n][[0, 0, 1], [0, 1, 1]]], 2
-            ).tolist()
-            for w in covs
-        }
-        ways["buoys"] = np.round(
-            [
-                *j["buoys_mean"][n],
-                j["buoys_sd"][n, 0] ** 2,
-                0,
-                j["buoys_sd"][n, 1] ** 2,
-            ],
-            2,
-        ).tolist()
+        x, d = j["where"][n], j["draws"][n, ::max(1, j["draws"].shape[1] // DOTS)]
+        ways = {w: np.round([*j[f"{w}_mean"][n], *covs[w][n][[0, 0, 1], [0, 1, 1]]], 2).tolist() for w in covs}
+        ways["buoys"] = np.round([*j["buoys_mean"][n], j["buoys_sd"][n, 0] ** 2, 0, j["buoys_sd"][n, 1] ** 2], 2).tolist()
         ways["exact"] = np.round([*j["mean"][n], *j["sd"][n]], 2).tolist()
-        out.append(
-            dict(
-                lat=round(float(x[1] / DEGREE), 1),
-                lon=round(float(185 + x[0] / DEGREE), 1),
-                hour=round(float(x[2] - START), 1),
-                known=round(float(known[n]), 1),
-                speed=round(float(j["speed"][n // 4]), 1),
-                draws=np.round(d, 1).tolist(),
-                ways=ways,
-            )
-        )
+        out.append(dict(lat=round(float(x[1] / DEGREE), 1), lon=round(float(185 + x[0] / DEGREE), 1), hour=round(float(x[2] - START), 1), known=round(float(known[n]), 1), speed=round(float(j["speed"][n // 4]), 1), draws=np.round(d, 1).tolist(), ways=ways))
     return out
 
 
@@ -140,38 +93,19 @@ def belts():
     """The mean wind of each day in two belts, in the same squares of 2°: ASCAT, only the buoys, and buoys with speeds."""
     m, a = file("fits/maps.npz"), file("data/scatterometer.npz")
     keep = a["hour"] >= START
-    hour, lat, lon, east, north = (
-        a[k][keep].astype(float) for k in ("hour", "lat", "lon", "east", "north")
-    )
-    day, square = (
-        ((hour - START) // 24).astype(int),
-        ((lat + 13) // 2).astype(int) * 25 + ((lon - 160) // 2).astype(int),
-    )
+    hour, lat, lon, east, north = (a[k][keep].astype(float) for k in ("hour", "lat", "lon", "east", "north"))
+    day, square = ((hour - START) // 24).astype(int), ((lat + 13) // 2).astype(int) * 25 + ((lon - 160) // 2).astype(int)
     out = {}
     for name, south, end in (("equator", -3, 3), ("south", -13, -7)):
         rows = []
         for d in range(DAYS):
             here = (day == d) & (lat > south) & (lat < end)
             many = np.bincount(square[here], minlength=325)
-            seen = [
-                np.bincount(square[here], v[here], minlength=325)[many > 3]
-                / many[many > 3]
-                for v in (east, north)
-            ]
-            said = [
-                m[f"{w}_mean"].reshape(DAYS, 2, 325, 2)[d].mean(0)[many > 3].mean(0)
-                for w in ("buoys", "round_1")
-            ]
-            rows.append(
-                [
-                    round(float(v), 1)
-                    for v in (*(k.mean() for k in seen), *said[0], *said[1])
-                ]
-            )
+            seen = [np.bincount(square[here], v[here], minlength=325)[many > 3] / many[many > 3] for v in (east, north)]
+            said = [m[f"{w}_mean"].reshape(DAYS, 2, 325, 2)[d].mean(0)[many > 3].mean(0) for w in ("buoys", "round_1")]
+            rows.append([round(float(v), 1) for v in (*(k.mean() for k in seen), *said[0], *said[1])])
         out[name] = rows
-        print(
-            name, "ASCAT, buoys, buoys and speeds:", np.mean(rows, 0).round(2).tolist()
-        )
+        print(name, "ASCAT, buoys, buoys and speeds:", np.mean(rows, 0).round(2).tolist())
     return out
 
 
@@ -180,55 +114,18 @@ def maps():
     shape = (len(m["hours"]), len(m["lat"]), len(m["lon"]))
     out = dict(lat=m["lat"].tolist(), lon=m["lon"].tolist(), hours=m["hours"].tolist())
     for way in ("buoys", "round_1"):
-        mean, cov = (
-            m[f"{way}_mean"].reshape(*shape, 2),
-            m[f"{way}_cov"].reshape(*shape, 2, 2),
-        )
-        out[way] = dict(
-            u=pack(10 * mean[..., 0], np.int16),
-            v=pack(10 * mean[..., 1], np.int16),
-            sd=pack(10 * np.sqrt(np.trace(cov, axis1=-2, axis2=-1) / 2), np.uint8),
-        )
+        mean, cov = m[f"{way}_mean"].reshape(*shape, 2), m[f"{way}_cov"].reshape(*shape, 2, 2)
+        out[way] = dict(u=pack(10 * mean[..., 0], np.int16), v=pack(10 * mean[..., 1], np.int16), sd=pack(10 * np.sqrt(np.trace(cov, axis1=-2, axis2=-1) / 2), np.uint8))
     return out
 
 
 def figure_data():
     said, rules = load("maps"), load("rules")
     names = ("slope_10", "round_1", "round_2", "round_10")
-    known = [
-        dict(
-            low=b["low"],
-            high=b["high"],
-            share=b["share"],
-            ways={
-                n: dict(
-                    gain=round(b["ways"][n]["log"] - b["ways"]["buoys"]["log"], 3),
-                    east=b["ways"][n]["rmse"][0],
-                    north=b["ways"][n]["rmse"][1],
-                )
-                for n in ("buoys", *names)
-            },
-        )
-        for b in said["known"]
-    ]
-    return dict(
-        data=readings(),
-        rules=rules["rows"],
-        line=dict(
-            mean=rules["line"]["mean"],
-            sd=rules["line"]["sd"],
-            exact={k: v["exact"] for k, v in rules["line"]["cases"].items()},
-        ),
-        judge=places(),
-        known=known,
-        belts=belts(),
-        maps=maps(),
-    )
+    known = [dict(low=b["low"], high=b["high"], share=b["share"], ways={n: dict(gain=round(b["ways"][n]["log"] - b["ways"]["buoys"]["log"], 3), east=b["ways"][n]["rmse"][0], north=b["ways"][n]["rmse"][1]) for n in ("buoys", *names)}) for b in said["known"]]
+    return dict(data=readings(), rules=rules["rows"], line=dict(mean=rules["line"]["mean"], sd=rules["line"]["sd"], exact={k: v["exact"] for k, v in rules["line"]["cases"].items()}), judge=places(), known=known, belts=belts(), maps=maps())
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_sites.md", [HERE / "sites.js"], BORROWED),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_sites.md", [HERE / "sites.js"], BORROWED), figure_data())
     print(write_figures(HERE / "html", "sites", module, FIGURES, INTRO / "start.css"))

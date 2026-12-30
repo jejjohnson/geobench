@@ -4,21 +4,7 @@ import json
 import time
 
 import numpy as np
-from model import (
-    HERE,
-    LOW,
-    NX,
-    NY,
-    SEEN,
-    SMOOTH,
-    Rule,
-    between,
-    fit,
-    floor,
-    readings,
-    sill,
-    steps,
-)
+from model import HERE, LOW, NX, NY, SEEN, SMOOTH, Rule, between, fit, floor, readings, sill, steps
 
 from geobench.tutorials.kernels import matern
 from geobench.tutorials.settings import read_settings
@@ -28,17 +14,13 @@ CONFIG = read_settings(__file__)
 
 
 DRAWS, SEED = CONFIG["draws"], CONFIG["seed"]
-SOME = np.arange(
-    0, NX * NY, CONFIG["every"]
-)  # 312 places, for the comparison with the dense posterior
+SOME = np.arange(0, NX * NY, CONFIG["every"])  # 312 places, for the comparison with the dense posterior
 SIZES = CONFIG["sizes"]
 
 
 def summary(sills):
     low, middle, high = np.percentile(sills, [2.5, 50, 97.5])
-    return dict(
-        low=low, middle=middle, high=high, mean=np.mean(sills), sd=np.std(sills, ddof=1)
-    )
+    return dict(low=low, middle=middle, high=high, mean=np.mean(sills), sd=np.std(sills, ddof=1))
 
 
 def rough(depth):
@@ -50,27 +32,15 @@ def against_dense(rule, y, rng):
     """The mean and the spread of the samples at some places, against K - K_*X A⁻¹ K_*Xᵀ."""
     theta = rule.theta
     C = rule.cross(SOME)
-    A = theta["size"] ** 2 * matern(
-        between(SEEN, SEEN, rule.step), theta["reach"], rule.nu
-    ) + theta["noise"] ** 2 * np.eye(len(y))
+    A = theta["size"] ** 2 * matern(between(SEEN, SEEN, rule.step), theta["reach"], rule.nu) + theta["noise"] ** 2 * np.eye(len(y))
     G = np.linalg.solve(A, C.T).T
-    mean, S = (
-        G @ y,
-        theta["size"] ** 2
-        * matern(between(SOME, SOME, rule.step), theta["reach"], rule.nu)
-        - G @ C.T,
-    )
+    mean, S = G @ y, theta["size"] ** 2 * matern(between(SOME, SOME, rule.step), theta["reach"], rule.nu) - G @ C.T
     sd = np.sqrt(np.diag(S))
     f = np.stack([rule.sample(y, rng).ravel()[SOME] for _ in range(max(SIZES))])
     alike = S / np.outer(sd, sd)
     rms = lambda v: float(np.sqrt(np.mean(v**2)))
     return [
-        dict(
-            samples=n,
-            mean=rms((f[:n].mean(axis=0) - mean) / sd),
-            spread=rms(f[:n].std(axis=0, ddof=1) / sd - 1),
-            correlation=rms(np.corrcoef(f[:n].T) - alike),
-        )
+        dict(samples=n, mean=rms((f[:n].mean(axis=0) - mean) / sd), spread=rms(f[:n].std(axis=0, ddof=1) / sd - 1), correlation=rms(np.corrcoef(f[:n].T) - alike))
         for n in SIZES
     ]
 
@@ -82,12 +52,8 @@ def dense_time(rule, rng):
     A = C[SEEN] + theta["noise"] ** 2 * np.eye(len(SEEN))
     half = np.linalg.solve(np.linalg.cholesky(A), C.T)
     S = np.empty((len(places), len(places)))
-    for part in np.array_split(
-        places, 24
-    ):  # in rows, so that only one large matrix is held
-        S[part] = theta["size"] ** 2 * matern(
-            between(part, places, rule.step), theta["reach"], rule.nu
-        )
+    for part in np.array_split(places, 24):  # in rows, so that only one large matrix is held
+        S[part] = theta["size"] ** 2 * matern(between(part, places, rule.step), theta["reach"], rule.nu)
     S -= half.T @ half
     S[np.diag_indices(len(S))] += 1e-6 * theta["size"] ** 2
     L = np.linalg.cholesky(S)
@@ -133,12 +99,5 @@ if __name__ == "__main__":
     )  # fmt: skip
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/passage.json").write_text(json.dumps(out, indent=1) + "\n")
-    np.savez_compressed(
-        HERE / "fits/passage.npz",
-        best=best.astype(np.float32),
-        bars=bars.astype(np.float32),
-        sills=np.array(sills),
-        alone=np.array(alone),
-        places=places,
-    )
+    np.savez_compressed(HERE / "fits/passage.npz", best=best.astype(np.float32), bars=bars.astype(np.float32), sills=np.array(sills), alone=np.array(alone), places=places)
     print(json.dumps(out, indent=1))

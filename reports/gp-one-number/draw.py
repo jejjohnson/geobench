@@ -39,39 +39,16 @@ def table(rows):
     out = []
     for key in sorted({(r["way"], r["many"], r["numbers"]) for r in rows}):
         mine = [r for r in rows if (r["way"], r["many"], r["numbers"]) == key]
-        over = {
-            k: [r[k] for r in mine]
-            for k in (
-                "error",
-                "inside",
-                "nats",
-                "wider",
-                "nats_wider",
-                "inside_wider",
-                "seconds",
-            )
-        }
-        out.append(
-            dict(zip(("way", "many", "numbers"), key, strict=True))
-            | {k: rounded([np.mean(v), min(v), max(v)], 4) for k, v in over.items()}
-        )
+        over = {k: [r[k] for r in mine] for k in ("error", "inside", "nats", "wider", "nats_wider", "inside_wider", "seconds")}
+        out.append(dict(zip(("way", "many", "numbers"), key, strict=True)) | {k: rounded([np.mean(v), min(v), max(v)], 4) for k, v in over.items()})
     return out
 
 
 def figure_data():
-    one, sweep = (
-        json.loads((HERE / f"fits/{n}.json").read_text()) for n in ("one", "sweep")
-    )
+    one, sweep = (json.loads((HERE / f"fits/{n}.json").read_text()) for n in ("one", "sweep"))
     z = np.load(HERE / "fits/one.npz")
     rows = sweep["rows"]
-    heavy = [
-        [
-            sorted(r["weight"], reverse=True)
-            for r in rows
-            if r["way"] == "bayes" and r["numbers"] == 5 and r["many"] == n
-        ]
-        for n in (30, 100, 300)
-    ]
+    heavy = [[sorted(r["weight"], reverse=True) for r in rows if r["way"] == "bayes" and r["numbers"] == 5 and r["many"] == n] for n in (30, 100, 300)]
     near = (z["grid"] > z["mu1"].min() - 0.1) & (z["grid"] < z["mu1"].max() + 0.1)
     return dict(
         levels=z["levels"].tolist(), total=one["total"], colour=int(np.flatnonzero(z["levels"] == 500)[0]), noise=rounded(one["1"]["noise"], 3), draws=max(r["draw"] for r in rows) + 1,
@@ -85,15 +62,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = figure_module(
-        REPORTS / "gp-four-forms/start.js", "gp_lvm.md", [HERE / "lvm.js"], BORROWED
-    )
-    print(
-        write_figures(
-            HERE / "html",
-            "lvm",
-            with_data(module, figure_data()),
-            FIGURES,
-            REPORTS / "gp-four-forms/start.css",
-        )
-    )
+    module = figure_module(REPORTS / "gp-four-forms/start.js", "gp_lvm.md", [HERE / "lvm.js"], BORROWED)
+    print(write_figures(HERE / "html", "lvm", with_data(module, figure_data()), FIGURES, REPORTS / "gp-four-forms/start.css"))

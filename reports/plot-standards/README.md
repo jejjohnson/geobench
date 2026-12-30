@@ -61,21 +61,13 @@ A plot has one id everywhere: its recipe in the kit's `figures.py`, its export, 
 ```python
 @plot("my-plot")
 def my_plot():
-    calls, figure = handed_over(
-        "my-plot", (maps, "height_map")
-    )  # run the recipe, and keep what it handed to maps.height_map
+    calls, figure = handed_over("my-plot", (maps, "height_map"))   # run the recipe, and keep what it handed to maps.height_map
     drawn = calls["height_map"][0]
-    yield (
-        "my-plot",
-        {
-            "lon": axis_grid(drawn["lon"]),
-            "lat": axis_grid(drawn["lat"]),
-            "height": pack(
-                drawn["height"], 0.005, (1, 1)
-            ),  # whole numbers of 0.005, as differences along both axes
-            "label": figure.axes[0].get_ylabel(),
-        },
-    )
+    yield "my-plot", {
+        "lon": axis_grid(drawn["lon"]), "lat": axis_grid(drawn["lat"]),
+        "height": pack(drawn["height"], 0.005, (1, 1)),            # whole numbers of 0.005, as differences along both axes
+        "label": figure.axes[0].get_ylabel(),
+    }
 ```
 
 Keep a file under 300 KB. If a plot needs more, yield several files and read the later ones when the reader asks for them.

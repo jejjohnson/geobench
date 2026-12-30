@@ -27,22 +27,14 @@ def at_speed(job):
     table = readings()
     table["x"] += west * table["day"]
     table["z"] += north * (DAYS - table["day"])
-    tracks = Tracks(
-        table,
-        nx=NX + int(np.ceil(max(WEST) * DAYS / H)),
-        ny=NY + int(np.ceil(max(NORTH) * DAYS / H)),
-    )
+    tracks = Tracks(table, nx=NX + int(np.ceil(max(WEST) * DAYS / H)), ny=NY + int(np.ceil(max(NORTH) * DAYS / H)))
     settings, found = fit(tracks, start=start)
-    return dict(
-        west=west, north=north, score=-found.fun, ended=found.message, **settings
-    )
+    return dict(west=west, north=north, score=-found.fun, ended=found.message, **settings)
 
 
 if __name__ == "__main__":
     start = json.loads((HERE / "fits/settings.json").read_text())["settings"]
     with ProcessPoolExecutor(4) as pool:
-        table = pd.DataFrame(
-            pool.map(at_speed, [(*speed, start) for speed in product(WEST, NORTH)])
-        )
+        table = pd.DataFrame(pool.map(at_speed, [(*speed, start) for speed in product(WEST, NORTH)]))
     table.to_csv(HERE / "fits/drift.csv", index=False, float_format="%.6g")
     print(table.round(2).to_string())

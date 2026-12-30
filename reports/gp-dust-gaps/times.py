@@ -25,9 +25,7 @@ CONFIG = read_settings(__file__)
 
 
 SIZES = CONFIG["sizes"]
-LARGEST_TABLE = CONFIG[
-    "largest_table"
-]  # one score with slopes keeps several tables of 0.5 GB
+LARGEST_TABLE = CONFIG["largest_table"]  # one score with slopes keeps several tables of 0.5 GB
 
 
 @jax.jit
@@ -46,16 +44,10 @@ def clock(work):
 if __name__ == "__main__":
     days = [read(number) for number in (22, 21, 20, 19)]
     whole = days[0]
-    x_all, y_all = (
-        np.concatenate([day.x for day in days]),
-        np.concatenate([day.y for day in days]),
-    )
+    x_all, y_all = np.concatenate([day.x for day in days]), np.concatenate([day.y for day in days])
     shuffle = np.random.default_rng(CONFIG["seed"]).permutation(len(y_all))
     s, rows = FIRST_GUESS, []
-    slopes, exact_slopes = (
-        jax.jit(jax.value_and_grad(lambda s, *rest: solve(s, *rest)[0])),
-        jax.jit(jax.value_and_grad(exact)),
-    )
+    slopes, exact_slopes = jax.jit(jax.value_and_grad(lambda s, *rest: solve(s, *rest)[0])), jax.jit(jax.value_and_grad(exact))
     for N in SIZES:
         if N <= len(whole.y):
             x, y = whole.x[:N], whole.y[:N]
@@ -64,26 +56,9 @@ if __name__ == "__main__":
         for way, (M, m) in WAYS.items():
             Z = inducing(M)
             near = choose(s, Z, x, m)
-            rows.append(
-                dict(
-                    way=way,
-                    readings=N,
-                    choose=clock(lambda: choose(s, Z, x, m)) if m else 0.0,
-                    score=clock(lambda: slopes(s, Z, x, y, near)),
-                )
-            )
+            rows.append(dict(way=way, readings=N, choose=clock(lambda: choose(s, Z, x, m)) if m else 0.0, score=clock(lambda: slopes(s, Z, x, y, near))))
             print(rows[-1], flush=True)
         if N <= LARGEST_TABLE:
-            rows.append(
-                dict(
-                    way="exact",
-                    readings=N,
-                    choose=0.0,
-                    score=clock(lambda: exact_slopes(s, x, y)),
-                )
-            )
+            rows.append(dict(way="exact", readings=N, choose=0.0, score=clock(lambda: exact_slopes(s, x, y))))
             print(rows[-1], flush=True)
-    (HERE / "fits/times.json").write_text(
-        json.dumps({"cores": len(os.sched_getaffinity(0)), "rows": rows}, indent=1)
-        + "\n"
-    )
+    (HERE / "fits/times.json").write_text(json.dumps({"cores": len(os.sched_getaffinity(0)), "rows": rows}, indent=1) + "\n")

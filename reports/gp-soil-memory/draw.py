@@ -34,17 +34,9 @@ BORROWED = {
 }
 WAYS = "walk", "centred", "white"
 # as in model.py, which needs JAX; size and memory on a scale of powers of ten
-PRIOR = {
-    k: (m, s) if k == "mean" else (np.log10(m), s / np.log(10))
-    for k, (m, s) in CONFIG["prior"].items()
-}
-RANGES = {
-    k: r if k == "mean" else tuple(np.log10(r)) for k, r in CONFIG["ranges"].items()
-}
-FIRST, DAYS = (
-    CONFIG["first"],
-    CONFIG["days"],
-)  # 1 April, and the days until 30 September
+PRIOR = {k: (m, s) if k == "mean" else (np.log10(m), s / np.log(10)) for k, (m, s) in CONFIG["prior"].items()}
+RANGES = {k: r if k == "mean" else tuple(np.log10(r)) for k, r in CONFIG["ranges"].items()}
+FIRST, DAYS = CONFIG["first"], CONFIG["days"]  # 1 April, and the days until 30 September
 FIGURES = {
     "data": "Water in the soil, and the rain",
     "noise": "The same noise, another memory",
@@ -115,14 +107,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js", "gp_fast_priors.md", [HERE / "memory.js"], BORROWED
-        ),
-        figure_data(),
-    )
-    print(
-        write_figures(
-            HERE / "html", "fast_priors", module, FIGURES, INTRO / "start.css"
-        )
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_fast_priors.md", [HERE / "memory.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "fast_priors", module, FIGURES, INTRO / "start.css"))

@@ -22,9 +22,7 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).resolve().parent
 INTRO = HERE.parent / "gp-four-forms"
 SATELLITES = CONFIG["satellites"]
-PASS = CONFIG[
-    "pass"
-]  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
+PASS = CONFIG["pass"]  # the pass of the one-dimensional figure: 42 readings, from the lowest to the highest sea
 FIGURES = {
     "tracks": ("tracks", "Ten days of seven satellites", None),
     "cuts": ("cuts", "Where each approximation cuts", None),
@@ -44,13 +42,7 @@ def errors(maps, exact):
     found = []
     for wrong in np.asarray(maps, float) - exact:
         step = max(np.abs(wrong).max() / 127, 1e-6)
-        found.append(
-            dict(
-                e=pack(wrong, scale=1 / step, kind=np.int8),
-                s=float(f"{step:.4g}"),
-                off=round(float(np.sqrt(np.mean(wrong**2))), 4),
-            )
-        )
+        found.append(dict(e=pack(wrong, scale=1 / step, kind=np.int8), s=float(f"{step:.4g}"), off=round(float(np.sqrt(np.mean(wrong**2))), 4)))
     return found
 
 
@@ -79,26 +71,14 @@ def figure_data():
 
 if __name__ == "__main__":
     solves = {INTRO / "start.js": ("cholesky", "forward")}
-    blank = figure_module(
-        INTRO / "start.js", "gp_approx*.md", [HERE / "approx.js"], solves
-    )
-    blank = blank.replace("\n\nfunction cholesky(", "\nfunction cholesky(").replace(
-        'model.get("solved")', 'model.get("way")'
-    )
+    blank = figure_module(INTRO / "start.js", "gp_approx*.md", [HERE / "approx.js"], solves)
+    blank = blank.replace("\n\nfunction cholesky(", "\nfunction cholesky(").replace('model.get("solved")', 'model.get("way")')
     data = figure_data()
     pages = {"approx.mjs": with_data(blank, data)}
     for name, (figure, title, way) in FIGURES.items():
         # no file carries the numbers of the other ways
-        module = with_data(
-            blank,
-            data | {"ways": {way: data["ways"][way]} if way in data["ways"] else {}},
-        )
-        pages[f"{name}.html"] = figure_page(
-            title,
-            module,
-            INTRO / "start.css",
-            {"figure": figure, "alt": title, "way": way},
-        )
+        module = with_data(blank, data | {"ways": {way: data["ways"][way]} if way in data["ways"] else {}})
+        pages[f"{name}.html"] = figure_page(title, module, INTRO / "start.css", {"figure": figure, "alt": title, "way": way})
     (HERE / "html").mkdir(exist_ok=True)
     for name, page in pages.items():
         (HERE / "html" / name).write_text(page, encoding="utf-8")

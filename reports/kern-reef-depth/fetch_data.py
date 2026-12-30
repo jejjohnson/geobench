@@ -31,9 +31,7 @@ def cells(address, **more):
     """A band on our cells."""
     grid = dict(
         crs="EPSG:32617",
-        transform=from_origin(
-            CONFIG["west"], CONFIG["north"], CONFIG["cell"], CONFIG["cell"]
-        ),  # fmt: skip
+        transform=from_origin(CONFIG["west"], CONFIG["north"], CONFIG["cell"], CONFIG["cell"]),  # fmt: skip
         width=CONFIG["wide"],
         height=CONFIG["high"],
         resampling=Resampling.average,

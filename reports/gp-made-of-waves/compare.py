@@ -33,14 +33,7 @@ def density(kind, w):
     D, nu, long = w.shape[1], NU[kind], (w**2).sum(axis=1)
     if nu is None:
         return (2 * pi) ** (D / 2) * np.exp(-long / 2)
-    return (
-        2**D
-        * pi ** (D / 2)
-        * gamma(nu + D / 2)
-        * (2 * nu) ** nu
-        / gamma(nu)
-        * (2 * nu + long) ** (-nu - D / 2)
-    )
+    return 2**D * pi ** (D / 2) * gamma(nu + D / 2) * (2 * nu) ** nu / gamma(nu) * (2 * nu + long) ** (-nu - D / 2)
 
 
 def fixed(kind, x, modes):
@@ -65,22 +58,13 @@ def random(kind, x, F, rng, how="pairs"):
         w = drawn(kind, F, x.shape[1], rng)
         return SIZE * np.sqrt(2 / F) * np.cos(x @ w.T + rng.uniform(0, 2 * pi, F))
     w = drawn(kind, F // 2, x.shape[1], rng, how == "orthogonal")
-    return (
-        SIZE
-        * np.sqrt(2 / F)
-        * np.concatenate([np.cos(x @ w.T), np.sin(x @ w.T)], axis=1)
-    )
+    return SIZE * np.sqrt(2 / F) * np.concatenate([np.cos(x @ w.T), np.sin(x @ w.T)], axis=1)
 
 
 def posterior(A, cross, prior, y):
     factor = cho_factor(A, lower=True)
     solved = cho_solve(factor, cross.T)
-    return (
-        factor,
-        2 * np.log(np.diag(factor[0])).sum(),
-        solved.T @ y,
-        np.sqrt(np.maximum(prior - (cross * solved.T).sum(axis=1), 0)),
-    )
+    return factor, 2 * np.log(np.diag(factor[0])).sum(), solved.T @ y, np.sqrt(np.maximum(prior - (cross * solved.T).sum(axis=1), 0))
 
 
 def study(kind, where, y, grid, modes, features, rolls, ways=()):
@@ -88,87 +72,33 @@ def study(kind, where, y, grid, modes, features, rolls, ways=()):
     x, new, N = where / scale, grid / scale, len(y)
     eye = NOISE**2 * np.eye(N)
     K = SIZE**2 * SHAPE[kind](np.sqrt(squared_distances(x, x)))
-    _, logdet, mean, sd = posterior(
-        K + eye, SIZE**2 * SHAPE[kind](np.sqrt(squared_distances(new, x))), SIZE**2, y
-    )
+    _, logdet, mean, sd = posterior(K + eye, SIZE**2 * SHAPE[kind](np.sqrt(squared_distances(new, x))), SIZE**2, y)
     counts = np.maximum(np.linalg.eigvalsh(K), 0)
 
     def lost(both):
         U, U_new = both[:N], both[N:]
-        factor, logdet_waves, m, s = posterior(
-            U @ U.T + eye, U_new @ U.T, (U_new**2).sum(axis=1), y
-        )
+        factor, logdet_waves, m, s = posterior(U @ U.T + eye, U_new @ U.T, (U_new**2).sum(axis=1), y)
         nats = 0.5 * (np.trace(cho_solve(factor, K + eye)) - N + logdet_waves - logdet)
-        return [
-            nats,
-            np.sqrt(np.mean((m - mean) ** 2)),
-            s.mean(),
-            (U**2).sum(axis=1).mean(),
-        ]
+        return [nats, np.sqrt(np.mean((m - mean) ** 2)), s.mean(), (U**2).sum(axis=1).mean()]
 
     both, rng = np.concatenate([x, new]), np.random.default_rng(CONFIG["seed"])
-    out = dict(
-        readings=N,
-        directions=float((counts / (counts + NOISE**2)).sum()),
-        bar=float(sd.mean()),
-    )
+    out = dict(readings=N, directions=float((counts / (counts + NOISE**2)).sum()), bar=float(sd.mean()))
     out["fixed"] = [[prod(m), *map(float, lost(fixed(kind, both, m)))] for m in modes]
-    out["random"] = [
-        [
-            F,
-            *np.mean(
-                [lost(random(kind, both, F, rng)) for _ in range(rolls)], axis=0
-            ).tolist(),
-        ]
-        for F in features
-    ]
+    out["random"] = [[F, *np.mean([lost(random(kind, both, F, rng)) for _ in range(rolls)], axis=0).tolist()] for F in features]
     for how in ways:
-        out[how] = [
-            [
-                F,
-                *np.mean(
-                    [lost(random(kind, both, F, rng, how)) for _ in range(rolls)],
-                    axis=0,
-                ).tolist(),
-            ]
-            for F in features
-        ]
+        out[how] = [[F, *np.mean([lost(random(kind, both, F, rng, how)) for _ in range(rolls)], axis=0).tolist()] for F in features]
     return out
 
 
 if __name__ == "__main__":
     where, hpa, _ = readings()
     y, hour = hpa - hpa.mean(), where[:, 2] + CENTRE
-    lat, lon = np.meshgrid(
-        np.arange(23, 60, 2.0), np.arange(-179, -120, 3.0), indexing="ij"
-    )
-    grid = np.stack(
-        [*flat(lat.ravel(), lon.ravel()), np.full(lat.size, 90 - CENTRE)], axis=1
-    )
+    lat, lon = np.meshgrid(np.arange(23, 60, 2.0), np.arange(-179, -120, 3.0), indexing="ij")
+    grid = np.stack([*flat(lat.ravel(), lon.ravel()), np.full(lat.size, 90 - CENTRE)], axis=1)
     one, half = hour == HOUR, (hour >= HALF_DAY[0]) & (hour < HALF_DAY[1])
-    out = {
-        kind: study(
-            kind,
-            where[one, :2],
-            y[one],
-            grid[:, :2],
-            IN_2D,
-            (8, 16, 36, 64, 120, 256, 484, 1024, 4096),
-            20,
-            ("phases", "orthogonal"),
-        )
-        for kind in NU
-    }
-    out["half_day"] = study(
-        "m52", where[half], y[half], grid, IN_3D, [prod(m) for m in IN_3D], 2
-    )
+    out = {kind: study(kind, where[one, :2], y[one], grid[:, :2], IN_2D, (8, 16, 36, 64, 120, 256, 484, 1024, 4096), 20, ("phases", "orthogonal")) for kind in NU}
+    out["half_day"] = study("m52", where[half], y[half], grid, IN_3D, [prod(m) for m in IN_3D], 2)
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/compare.json").write_text(json.dumps(out, indent=1) + "\n")
     for name, one in out.items():
-        print(
-            name,
-            {
-                k: v if np.isscalar(v) else [np.round(r, 3).tolist() for r in v]
-                for k, v in one.items()
-            },
-        )
+        print(name, {k: v if np.isscalar(v) else [np.round(r, 3).tolist() for r in v] for k, v in one.items()})

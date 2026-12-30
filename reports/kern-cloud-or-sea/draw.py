@@ -39,44 +39,20 @@ if __name__ == "__main__":
     few = np.sort(rng.permutation(len(d["y"]))[:FEW])
     with np.load(HERE / "fits/guesses.npz") as g:
         known = np.flatnonzero(g["known"])
-        maps = {
-            k: pack(g[k].ravel(), np.int8)
-            for k in ("line_squares", "bell_hinge", "mask")
-        }
+        maps = {k: pack(g[k].ravel(), np.int8) for k in ("line_squares", "bell_hinge", "mask")}
         maps["warm"] = pack(np.clip(g["warm"], -80, 40).ravel(), np.int8)
         wide = g["warm"].shape[1]
     # the pixels that the page's code learns from, and some more of each day to test it
     others = np.setdiff1d(np.arange(len(d["y"])), known)
-    test = np.sort(
-        np.concatenate(
-            [
-                rng.permutation(others[d["day"][others] == t])[:PER_DAY]
-                for t in range(12)
-            ]
-        )
-    )
+    test = np.sort(np.concatenate([rng.permutation(others[d["day"][others] == t])[:PER_DAY] for t in range(12)]))
     rows = np.r_[known, test]
     write(
         HERE,
         "sky",
         FIGURES,
         dict(
-            maps=maps,
-            wide=wide,
-            shown=said["shown"],
-            N=said["N"],
-            kinds=said["kinds"],
-            ways=said["ways"],
-            sure=said["sure"],
-            mask=said["mask"],
-            map=said["map"],
-            few=dict(
-                x=d["X"][few, 0].round(2).tolist(),
-                t=d["X"][few, 4].round(3).tolist(),
-                y=d["y"][few].tolist(),
-            ),
-            x=[pack(np.round(100 * c)) for c in d["X"][rows].T],
-            y=pack(d["y"][rows], np.int8),
-            day=pack(d["day"][rows], np.int8),
+            maps=maps, wide=wide, shown=said["shown"], N=said["N"], kinds=said["kinds"], ways=said["ways"], sure=said["sure"], mask=said["mask"], map=said["map"],
+            few=dict(x=d["X"][few, 0].round(2).tolist(), t=d["X"][few, 4].round(3).tolist(), y=d["y"][few].tolist()),
+            x=[pack(np.round(100 * c)) for c in d["X"][rows].T], y=pack(d["y"][rows], np.int8), day=pack(d["day"][rows], np.int8),
         ),
     )

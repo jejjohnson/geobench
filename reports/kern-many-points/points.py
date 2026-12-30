@@ -19,13 +19,7 @@ def readings():
     """Longitude and latitude, the same places in space (km from the centre of the Earth), sea level (cm), satellite, time (days)."""
     with np.load(HERE / "data/tracks.npz") as d:
         places = np.c_[d["longitude"], d["latitude"]]
-        return (
-            places,
-            in_space(places),
-            d["level"].astype(float),
-            d["satellite"],
-            d["time"],
-        )
+        return places, in_space(places), d["level"].astype(float), d["satellite"], d["time"]
 
 
 def in_space(places):
@@ -36,9 +30,7 @@ def in_space(places):
 # Distances between a[n] and b[n], in the number format of `a`. Each is exact on paper.
 def expanded(a, b):
     """‖a‖² + ‖b‖² − 2a·b, what a fast library does, since a·b is one matrix product."""
-    return np.sqrt(
-        np.maximum((a * a).sum(-1) + (b * b).sum(-1) - 2 * (a * b).sum(-1), 0)
-    )
+    return np.sqrt(np.maximum((a * a).sum(-1) + (b * b).sum(-1) - 2 * (a * b).sum(-1), 0))
 
 
 def subtracted(a, b):
@@ -64,9 +56,7 @@ def in_batches(X, new, k, rows=1024):
         some = new[a : a + rows]
         d2 = (some**2).sum(1)[:, None] + size - 2 * some @ X.T
         i = np.argpartition(d2, k, axis=1)[:, :k]
-        found.append(
-            np.take_along_axis(i, np.argsort(np.take_along_axis(d2, i, 1), 1), 1)
-        )
+        found.append(np.take_along_axis(i, np.argsort(np.take_along_axis(d2, i, 1), 1), 1))
     return np.concatenate(found)
 
 
@@ -76,13 +66,6 @@ def guess(X, y, new, k, length, noise, rows=500):
     out = []
     for a in range(0, len(new), rows):
         q = i[a : a + rows]
-        K = matern(
-            subtracted(X[q][:, :, None], X[q][:, None]), length
-        ) + noise * np.eye(k)
-        out.append(
-            (
-                np.linalg.solve(K, matern(d[a : a + rows], length)[..., None])[..., 0]
-                * y[q]
-            ).sum(1)
-        )
+        K = matern(subtracted(X[q][:, :, None], X[q][:, None]), length) + noise * np.eye(k)
+        out.append((np.linalg.solve(K, matern(d[a : a + rows], length)[..., None])[..., 0] * y[q]).sum(1))
     return np.concatenate(out)

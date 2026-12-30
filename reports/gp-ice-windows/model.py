@@ -16,9 +16,7 @@ from pathlib import Path
 from geobench.tutorials.settings import read_settings
 
 
-os.environ.setdefault(
-    "OPENBLAS_NUM_THREADS", "1"
-)  # four processes with one thread each
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # four processes with one thread each
 
 import numpy as np
 from scipy.linalg import LinAlgError, cho_solve, cholesky, solve_triangular
@@ -31,11 +29,7 @@ CONFIG = read_settings(__file__)
 HERE = Path(__file__).resolve().parent
 WIDTH = CONFIG["width"]  # side of a window, km
 BORROW = CONFIG["borrow"]  # how far a window reads outside, km
-FIT, SEATS, FEWEST = (
-    CONFIG["fit"],
-    CONFIG["seats"],
-    CONFIG["fewest"],
-)  # readings in a fit, at most in a solve, and at least in a window
+FIT, SEATS, FEWEST = CONFIG["fit"], CONFIG["seats"], CONFIG["fewest"]  # readings in a fit, at most in a solve, and at least in a window
 SPREAD = np.array(CONFIG["spread"])  # of the prior on the logarithm of each setting
 START = np.array(CONFIG["start"])  # cm, km, days, cm, cm, km
 
@@ -43,9 +37,7 @@ START = np.array(CONFIG["start"])  # cm, km, days, cm, cm, km
 def published():
     """The published 5 km means of the nine days around 1 March 2019, all satellites together."""
     with np.load(HERE / "data/nine_days.npz") as data:
-        X = np.stack(
-            [data["x"], data["y"], data["day"], 0 * data["day"]], axis=1
-        ).astype(float)
+        X = np.stack([data["x"], data["y"], data["day"], 0 * data["day"]], axis=1).astype(float)
         return X, data["cm"].astype(float)
 
 
@@ -68,9 +60,7 @@ def fade(X, centre, half, reach):
 
 def squares(a, b):
     """Squared distances in space and in time."""
-    return ((a[:, None, :2] - b[None, :, :2]) ** 2).sum(axis=-1), (
-        a[:, None, 2] - b[None, :, 2]
-    ) ** 2
+    return ((a[:, None, :2] - b[None, :, :2]) ** 2).sum(axis=-1), (a[:, None, 2] - b[None, :, 2]) ** 2
 
 
 def ice(theta, a, b):
@@ -85,9 +75,7 @@ def covariance(theta, X):
     A = ice(theta, X, X)
     if len(theta) == 6:
         same = X[:, None, 3] == X[None, :, 3]
-        A += np.where(
-            same, theta[4] ** 2 * np.exp(-np.sqrt(squares(X, X)[0]) / theta[5]), 0
-        )
+        A += np.where(same, theta[4] ** 2 * np.exp(-np.sqrt(squares(X, X)[0]) / theta[5]), 0)
     A[np.diag_indices_from(A)] += theta[3] ** 2
     return A
 
@@ -102,20 +90,14 @@ def score(log_theta, X, y):
     A = K.copy()
     if len(theta) == 6:
         far = np.sqrt(in_space) / theta[5]
-        shared = np.where(
-            X[:, None, 3] == X[None, :, 3], theta[4] ** 2 * np.exp(-far), 0
-        )
+        shared = np.where(X[:, None, 3] == X[None, :, 3], theta[4] ** 2 * np.exp(-far), 0)
         A += shared
     A[np.diag_indices_from(A)] += theta[3] ** 2
     L = cholesky(A, lower=True)
     inverse = cho_solve((L, True), np.eye(len(y)))
     alpha = inverse @ y
     push = -0.5 * (np.outer(alpha, alpha) - inverse)
-    slopes = [
-        2 * (push * K).sum(),
-        3 * (push * steep * in_space).sum() / theta[1] ** 2,
-        3 * (push * steep * in_time).sum() / theta[2] ** 2,
-    ]
+    slopes = [2 * (push * K).sum(), 3 * (push * steep * in_space).sum() / theta[1] ** 2, 3 * (push * steep * in_time).sum() / theta[2] ** 2]
     slopes.append(2 * theta[3] ** 2 * np.trace(push))
     if len(theta) == 6:
         slopes += [2 * (push * shared).sum(), (push * shared * far).sum()]
@@ -134,9 +116,7 @@ def fit(X, y, start):
         z = (log_theta - middle) / spread
         return value + 0.5 * z @ z, slopes + z / spread
 
-    return np.exp(
-        minimize(loss, middle, jac=True, method="L-BFGS-B", options=dict(maxiter=40)).x
-    )
+    return np.exp(minimize(loss, middle, jac=True, method="L-BFGS-B", options=dict(maxiter=40)).x)
 
 
 def posterior(theta, X, y, places):
@@ -155,12 +135,6 @@ def write(name, values):
             return {k: short(q) for k, q in v.items()}
         if isinstance(v, (list, tuple, np.ndarray)):
             return [short(q) for q in v]
-        return (
-            int(v)
-            if isinstance(v, (int, np.integer))
-            else float(f"{float(v):.4g}")
-            if isinstance(v, (float, np.floating))
-            else v
-        )
+        return int(v) if isinstance(v, (int, np.integer)) else float(f"{float(v):.4g}") if isinstance(v, (float, np.floating)) else v
 
     (HERE / "fits" / name).write_text(json.dumps(short(values), indent=1) + "\n")

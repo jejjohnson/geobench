@@ -28,11 +28,7 @@ FIGURES = {
     "sided": "Where all the neighbours are on one side",
 }
 HOUR = CONFIG["hour"]  # 15 September 2021, 15 UTC
-WEST, EAST, SOUTH = (
-    CONFIG["west"],
-    CONFIG["east"],
-    CONFIG["south"],
-)  # the strip of the first figure
+WEST, EAST, SOUTH = CONFIG["west"], CONFIG["east"], CONFIG["south"]  # the strip of the first figure
 
 
 def cells():
@@ -42,9 +38,7 @@ def cells():
         lat, lon = np.meshgrid(d["latitude"], d["longitude"], indexing="ij")
     lat, lon = lat[good].astype(float), (lon[good] + 180.0) % 360 - 180
     # within 72 degrees of the point below the satellite
-    q = np.cos(np.radians(lat)) * np.cos(np.radians(lon + 75.2)) > np.cos(
-        np.radians(72)
-    )
+    q = np.cos(np.radians(lat)) * np.cos(np.radians(lon + 75.2)) > np.cos(np.radians(72))
     return dict(lat=pack(lat[q]), lon=pack(lon[q]))
 
 
@@ -53,26 +47,11 @@ if __name__ == "__main__":
     h = hours()[HOUR]
     (lat, lon), y = h["places"].T, h["y"]
     q = (lon > WEST) & (lon < EAST) & (lat > SOUTH)
-    table = {
-        k: [
-            [v[0], *([v[1]] if k == "solve" else []), round(v[-1], 3)]
-            for v in said["table"][k]
-        ]
-        for k in ("average", "fair", "line", "solve")
-    }
-    side = dict(
-        cut=np.round(said["side"]["cut"], 2).tolist(),
-        alone=np.round(said["side"]["alone"]).tolist(),
-        errors={k: np.round(v, 3).tolist() for k, v in said["side"]["errors"].items()},
-    )
+    table = {k: [[v[0], *([v[1]] if k == "solve" else []), round(v[-1], 3)] for v in said["table"][k]] for k in ("average", "fair", "line", "solve")}
+    side = dict(cut=np.round(said["side"]["cut"], 2).tolist(), alone=np.round(said["side"]["alone"]).tolist(), errors={k: np.round(v, 3).tolist() for k, v in said["side"]["errors"].items()})
     data = dict(
         sea=cells(),
-        buoys=dict(
-            lat=pack(100 * lat),
-            lon=pack(100 * lon),
-            y=pack(100 * y),
-            fold=pack(folds(len(y)), np.int8),
-        ),
+        buoys=dict(lat=pack(100 * lat), lon=pack(100 * lon), y=pack(100 * y), fold=pack(folds(len(y)), np.int8)),
         strip=dict(x=lat[q].round(2).tolist(), y=y[q].round(2).tolist()),
         table=table,
         nearest=round(said["ways"]["nearest"]["error"], 3),

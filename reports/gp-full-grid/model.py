@@ -23,16 +23,10 @@ CONFIG = read_settings(__file__)
 
 HERE = Path(__file__).resolve().parent
 START = CONFIG["start"]
-HALF_WAY_M = CONFIG[
-    "half_way_m"
-]  # the depth at which the stretched axis has slowed down to half
+HALF_WAY_M = CONFIG["half_way_m"]  # the depth at which the stretched axis has slowed down to half
 SPARE = CONFIG["spare"]  # the thermometer that went silent
-NOISE_FLOOR_C = CONFIG[
-    "noise_floor_c"
-]  # the accuracy PMEL gives for its better thermometers: https://pmel.noaa.gov/gtmba/node/18
-ROUGH = CONFIG[
-    "rough"
-]  # the order of the Matérn kernel in time and in depth: 1/2 is exp(−distance / width)
+NOISE_FLOOR_C = CONFIG["noise_floor_c"]  # the accuracy PMEL gives for its better thermometers: https://pmel.noaa.gov/gtmba/node/18
+ROUGH = CONFIG["rough"]  # the order of the Matérn kernel in time and in depth: 1/2 is exp(−distance / width)
 
 
 def readings():

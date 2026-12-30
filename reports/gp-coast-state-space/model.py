@@ -31,9 +31,7 @@ KM = np.array([km for _, km in GAUGES.values()], float)
 WIDEST = CONFIG["widest"]  # km between two places of the state
 FIRST_GUESS = CONFIG["first_guess"]  # fmt: skip
 LAST_FIT_DAY = CONFIG["last_fit_day"]
-SETTLED = CONFIG[
-    "settled"
-]  # cm², the change from a day to the next at which the covariance counts as settled
+SETTLED = CONFIG["settled"]  # cm², the change from a day to the next at which the covariance counts as settled
 
 
 class Sea(NamedTuple):
@@ -66,10 +64,7 @@ def anomalies():
 
 def places(gauges=KM):
     """The gauges, and enough places between them."""
-    gaps = [
-        np.linspace(a, b, int(np.ceil((b - a) / WIDEST)), endpoint=False)
-        for a, b in zip(gauges, gauges[1:], strict=False)
-    ]
+    gaps = [np.linspace(a, b, int(np.ceil((b - a) / WIDEST)), endpoint=False) for a, b in zip(gauges, gauges[1:], strict=False)]
     return np.append(np.concatenate(gaps), gauges[-1]) if gaps else gauges
 
 
@@ -84,26 +79,14 @@ def coast(theta, gauges=KM):
         theta[f"{k}_size"] ** 2 * (alike(s, s, theta[f"{k}_range"]) + 1e-8 * np.eye(len(s)))
         for k in ("wave", "still")
     )  # fmt: skip
-    upstream = theta["wave_size"] ** 2 * alike(
-        s - theta["speed"], s, theta["wave_range"]
-    )
+    upstream = theta["wave_size"] ** 2 * alike(s - theta["speed"], s, theta["wave_range"])
     A = np.exp(-1 / theta["wave_memory"]) * np.linalg.solve(K_w, upstream.T).T
     if theta["speed"] == 0:
         A = np.exp(-1 / theta["wave_memory"]) * np.eye(len(s))
-    S, G, place, still = (
-        len(s),
-        len(gauges),
-        np.searchsorted(s, gauges),
-        np.exp(-1 / theta["still_memory"]),
-    )
+    S, G, place, still = len(s), len(gauges), np.searchsorted(s, gauges), np.exp(-1 / theta["still_memory"])
     # one number per gauge for its own water, and one more if the gauges may drift
     alone = [k for k in ("own", "drift") if f"{k}_size" in theta]
-    fades = np.concatenate(
-        [
-            np.full(S, still),
-            *(np.full(G, np.exp(-1 / theta[f"{k}_memory"])) for k in alone),
-        ]
-    )
+    fades = np.concatenate([np.full(S, still), *(np.full(G, np.exp(-1 / theta[f"{k}_memory"])) for k in alone)])
     K_rest = block_diag(K_b, *(theta[f"{k}_size"] ** 2 * np.eye(G) for k in alone))
     Q = block_diag(K_w - A @ K_w @ A.T, (1 - fades**2) * K_rest)
     return Sea(
@@ -111,13 +94,7 @@ def coast(theta, gauges=KM):
         fade=fades,
         Q=(Q + Q.T) / 2,
         K=block_diag(K_w, K_rest),
-        at=np.stack(
-            [
-                place,
-                S + place,
-                *(2 * S + G * i + np.arange(G) for i in range(len(alone))),
-            ]
-        ),
+        at=np.stack([place, S + place, *(2 * S + G * i + np.arange(G) for i in range(len(alone)))]),
         noise=theta["noise"],
     )
 
@@ -154,9 +131,7 @@ def filter(sea, y):
             V = PH[at].sum(axis=0) + sea.noise**2 * np.eye(at.shape[1])
             factor = cho_factor(V)
             inverse = cho_solve(factor, np.eye(at.shape[1]))
-            log_det = 2 * np.log(np.diag(factor[0])).sum() + at.shape[1] * np.log(
-                2 * np.pi
-            )
+            log_det = 2 * np.log(np.diag(factor[0])).sum() + at.shape[1] * np.log(2 * np.pi)
             gain = PH @ inverse
             after = P - gain @ PH.T
             Ps.append(P)
@@ -182,12 +157,7 @@ def slopes(sea, run, y):
     D, S, H = len(sea.K), len(sea.A), reading(sea)
     A = block_diag(sea.A, np.diag(sea.fade))
     r, N, before, settled = np.zeros(D), np.zeros((D, D)), None, False
-    rs, by_A, all_N, some_N = (
-        np.empty((len(y), D)),
-        np.zeros((D, D)),
-        np.zeros((D, D)),
-        np.zeros((D, D)),
-    )
+    rs, by_A, all_N, some_N = np.empty((len(y), D)), np.zeros((D, D)), np.zeros((D, D)), np.zeros((D, D))
     for t in range(len(y) - 1, -1, -1):
         k, seen = run.which[t], np.isfinite(y[t])
         if k != before:
@@ -196,10 +166,7 @@ def slopes(sea, run, y):
                 all_N += some_N
             some_N = np.zeros((D, D))
             weigh = run.V_inverse[k] @ H[seen]
-            more, L = (
-                H[seen].T @ weigh,
-                A - copy(sea, (run.P[k] @ H[seen].T @ weigh).T).T,
-            )
+            more, L = H[seen].T @ weigh, A - copy(sea, (run.P[k] @ H[seen].T @ weigh).T).T
             before, settled = k, False
         rs[t] = r
         some_N += N
@@ -241,11 +208,7 @@ def surprises(sea, run, y):
     for t, k in enumerate(run.which):
         seen = np.isfinite(y[t])
         v = y[t, seen] - run.means[t][sea.at[:, seen]].sum(axis=0)
-        out[t] = (
-            v @ run.V_inverse[k] @ v,
-            -np.linalg.slogdet(run.V_inverse[k])[1],
-            seen.sum(),
-        )
+        out[t] = v @ run.V_inverse[k] @ v, -np.linalg.slogdet(run.V_inverse[k])[1], seen.sum()
     return out
 
 
@@ -283,13 +246,7 @@ def walk_back(sea, run, y):
         N = more + L.T @ N @ L
         rs[t], ns[t] = r, np.diag(N)[D:]
         P = both @ run.P[k]
-        bars[t] = np.sqrt(
-            np.maximum(
-                np.einsum("sd,sd->s", P, both)
-                - np.einsum("sd,de,se->s", P, N[:D, :D], P),
-                0,
-            )
-        )
+        bars[t] = np.sqrt(np.maximum(np.einsum("sd,sd->s", P, both) - np.einsum("sd,de,se->s", P, N[:D, :D], P), 0))
     return rs, ns, bars
 
 
@@ -297,9 +254,7 @@ def smooth(sea, run, y):
     """The height of the two shared seas at every place and day, from all readings, and its error bar: twice (T, S)."""
     r, _, bars = walk_back(sea, run, y)
     S, D = len(sea.A), len(sea.K)
-    m = run.means + np.stack(
-        [run.P[k] @ v for k, v in zip(run.which, r[:, :D], strict=True)]
-    )
+    m = run.means + np.stack([run.P[k] @ v for k, v in zip(run.which, r[:, :D], strict=True)])
     return m[:, :S] + m[:, S : 2 * S], bars
 
 

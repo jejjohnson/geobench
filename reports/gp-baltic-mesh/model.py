@@ -32,10 +32,7 @@ FIRST_GUESS = CONFIG["first_guess"]  # range (km), size and noise
 RANGES = CONFIG["ranges"]  # km, where the fit may look
 COLUMNS = 512  # of an inverse at a time
 CELL = CONFIG["cell"]  # km, the cells in which casts are compared with each other
-ENOUGH, NEAR = (
-    CONFIG["enough"],
-    CONFIG["near"],
-)  # degrees of freedom for the scatter of a region, and the most cells it may take
+ENOUGH, NEAR = CONFIG["enough"], CONFIG["near"]  # degrees of freedom for the scatter of a region, and the most cells it may take
 MONTH = CONFIG["month"]  # days
 
 
@@ -75,15 +72,8 @@ class Said(NamedTuple):
 
 def casts():
     """Places (km), salinity and day of the casts that we use."""
-    with (
-        np.load(HERE / "data/casts.npz") as file,
-        np.load(HERE / "data/meshes.npz") as made,
-    ):
-        return (
-            np.stack([made["x"], made["y"]], 1),
-            file["salt"][made["rows"]],
-            file["day"][made["rows"]],
-        )
+    with np.load(HERE / "data/casts.npz") as file, np.load(HERE / "data/meshes.npz") as made:
+        return np.stack([made["x"], made["y"]], 1), file["salt"][made["rows"]], file["day"][made["rows"]]
 
 
 class Cells(NamedTuple):
@@ -95,16 +85,9 @@ class Cells(NamedTuple):
 
 
 def cells(places):
-    _, of, count = np.unique(
-        np.floor(places / CELL).astype(int),
-        axis=0,
-        return_inverse=True,
-        return_counts=True,
-    )
+    _, of, count = np.unique(np.floor(places / CELL).astype(int), axis=0, return_inverse=True, return_counts=True)
     of = of.ravel()
-    return Cells(
-        of, count, np.stack([np.bincount(of, places[:, k]) / count for k in (0, 1)], 1)
-    )
+    return Cells(of, count, np.stack([np.bincount(of, places[:, k]) / count for k in (0, 1)], 1))
 
 
 def restless(grid, salt, keep):
@@ -115,10 +98,7 @@ def restless(grid, salt, keep):
     mean = np.bincount(of, salt[keep], minlength=size) / np.maximum(count, 1)
     off = np.bincount(of, (salt[keep] - mean[of]) ** 2, minlength=size)
     near = cKDTree(grid.middle).query(grid.middle, NEAR)[1]
-    squares, freedom = (
-        np.cumsum(off[near], 1),
-        np.cumsum(np.maximum(count - 1, 0)[near], 1),
-    )
+    squares, freedom = np.cumsum(off[near], 1), np.cumsum(np.maximum(count - 1, 0)[near], 1)
     last = np.minimum((freedom < ENOUGH).sum(1), NEAR - 1)
     each = np.arange(size)
     return np.sqrt((squares[each, last] + 0.05) / (freedom[each, last] + 1))[grid.of]
@@ -126,18 +106,9 @@ def restless(grid, salt, keep):
 
 def by_month(grid, places, salt, day, noise):
     """One mean per cell and month, with the noise of a single cast."""
-    _, of, count = np.unique(
-        np.stack([grid.of, np.floor(day / MONTH)], 1),
-        axis=0,
-        return_inverse=True,
-        return_counts=True,
-    )
+    _, of, count = np.unique(np.stack([grid.of, np.floor(day / MONTH)], 1), axis=0, return_inverse=True, return_counts=True)
     mean = lambda values: np.bincount(of.ravel(), values) / count
-    return (
-        np.stack([mean(places[:, 0]), mean(places[:, 1])], 1),
-        mean(salt),
-        mean(noise),
-    )
+    return np.stack([mean(places[:, 0]), mean(places[:, 1])], 1), mean(salt), mean(noise)
 
 
 def mesh(name):
@@ -171,9 +142,7 @@ def reads(mesh, places):
         weights[outside] = 1.0, 0.0, 0.0
         three[outside, 0] = cKDTree(mesh.nodes).query(places[outside])[1]
     rows = np.repeat(np.arange(len(places)), 3)
-    return sp.csr_matrix(
-        (weights.ravel(), (rows, three.ravel())), (len(places), len(mesh.nodes))
-    )
+    return sp.csr_matrix((weights.ravel(), (rows, three.ravel())), (len(places), len(mesh.nodes)))
 
 
 def precision(mesh, reach, size):
@@ -183,12 +152,7 @@ def precision(mesh, reach, size):
 
 
 def factor(matrix):
-    return splu(
-        matrix,
-        permc_spec="MMD_AT_PLUS_A",
-        diag_pivot_thresh=0,
-        options=dict(SymmetricMode=True),
-    )
+    return splu(matrix, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0, options=dict(SymmetricMode=True))
 
 
 def logdet(lu):
@@ -217,13 +181,7 @@ def prior(mesh, reach, size=1.0, even=True):
 def listen(H, y, restless=None):
     weight = np.ones(len(y)) if restless is None else 1 / restless**2
     WH = sp.diags(weight) @ H
-    return Said(
-        (H.T @ WH).tocsc(),
-        WH.T @ y,
-        float(y @ (weight * y)),
-        len(y),
-        float(-np.log(weight).sum() / 2),
-    )
+    return Said((H.T @ WH).tocsc(), WH.T @ y, float(y @ (weight * y)), len(y), float(-np.log(weight).sum() / 2))
 
 
 def posterior(Q, said, noise):
@@ -236,11 +194,7 @@ def score(Q, Q_logdet, said, noise):
     """log p(y)."""
     lu, mean = posterior(Q, said, noise)
     misfit = (said.yWy - said.HWy @ mean) / noise**2
-    return (
-        -0.5
-        * (misfit + logdet(lu) - Q_logdet + said.count * np.log(2 * np.pi * noise**2))
-        - said.logs
-    )
+    return -0.5 * (misfit + logdet(lu) - Q_logdet + said.count * np.log(2 * np.pi * noise**2)) - said.logs
 
 
 def fit(mesh, said, even=True, start=FIRST_GUESS):
@@ -259,12 +213,8 @@ def fit(mesh, said, even=True, start=FIRST_GUESS):
             best.update(loss=inner.fun, at=inner.x)
         return inner.fun
 
-    found = minimize_scalar(
-        loss, bounds=np.log(RANGES), method="bounded", options=dict(xatol=5e-3)
-    )
-    return Settings(float(np.exp(found.x)), *np.exp(best["at"]).tolist()), -float(
-        found.fun
-    )
+    found = minimize_scalar(loss, bounds=np.log(RANGES), method="bounded", options=dict(xatol=5e-3))
+    return Settings(float(np.exp(found.x)), *np.exp(best["at"]).tolist()), -float(found.fun)
 
 
 def matern(distance, reach):
@@ -275,6 +225,4 @@ def matern(distance, reach):
 
 def save(name, table):
     (HERE / "fits").mkdir(exist_ok=True)
-    (HERE / "fits" / name).write_text(
-        json.dumps(table, indent=1) + "\n", encoding="utf-8"
-    )
+    (HERE / "fits" / name).write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8")

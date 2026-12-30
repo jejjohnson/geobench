@@ -1,6 +1,6 @@
 """Does the alarm find a jump? Jumps planted in years that the fit has not seen, and then the real record.
 
-pixi run python reports/gp-coast-state-space/jumps.py
+    pixi run python reports/gp-coast-state-space/jumps.py
 """
 
 import json
@@ -18,11 +18,7 @@ CONFIG = read_settings(__file__)
 
 SIZES = CONFIG["sizes"]  # cm
 TRIALS = CONFIG["trials"]  # for each gauge and size
-YEAR, EDGE, WEEK = (
-    365,
-    CONFIG["edge"],
-    7,
-)  # days: the record of a trial, how far a jump stays from its ends, and a hit
+YEAR, EDGE, WEEK = 365, CONFIG["edge"], 7  # days: the record of a trial, how far a jump stays from its ends, and a hit
 APART = CONFIG["apart"]  # days between two finds of the same gauge in the real record
 EXAMPLE = CONFIG["example"]
 
@@ -51,17 +47,7 @@ def trial(job):
     gain = gain[EDGE : YEAR - EDGE]
     at, who = np.unravel_index(gain.argmax(), gain.shape)
     at += EDGE
-    return dict(
-        way=way,
-        gauge=g,
-        size=size,
-        seed=seed,
-        found=who,
-        off=int(at) - day,
-        gain=float(gain.max()),
-        said=float(said[at, who]),
-        planted=float(sign * size),
-    )
+    return dict(way=way, gauge=g, size=size, seed=seed, found=who, off=int(at) - day, gain=float(gain.max()), said=float(said[at, who]), planted=float(sign * size))
 
 
 def largest(gain, size, table, n):
@@ -72,25 +58,8 @@ def largest(gain, size, table, n):
         # the shortest set of days that holds 95 % of the chance, if there was one jump at this gauge within a year of it
         around = slice(max(0, at - YEAR), at + YEAR)
         chance = np.exp(gain[around, g] - gain[at, g])
-        days = np.sort(
-            np.argsort(-chance)[
-                : int(
-                    np.searchsorted(
-                        np.cumsum(np.sort(chance)[::-1]) / chance.sum(), 0.95
-                    )
-                )
-                + 1
-            ]
-        )
-        rows.append(
-            dict(
-                date=str(table.index[at].date()),
-                gauge=table.columns[g],
-                gain=float(gain[at, g]),
-                cm=float(size[at, g]),
-                days=int(days[-1] - days[0] + 1),
-            )
-        )
+        days = np.sort(np.argsort(-chance)[: int(np.searchsorted(np.cumsum(np.sort(chance)[::-1]) / chance.sum(), 0.95)) + 1])
+        rows.append(dict(date=str(table.index[at].date()), gauge=table.columns[g], gain=float(gain[at, g]), cm=float(size[at, g]), days=int(days[-1] - days[0] + 1)))
         gain[max(0, at - APART) : at + APART + 1, g] = -np.inf
     return rows
 
@@ -115,13 +84,7 @@ def afterwards(find, table, theta):
 if __name__ == "__main__":
     settings = json.loads((model.HERE / "fits/settings.json").read_text())
     ways = ("drift", "north", "alone")
-    jobs = [
-        (way, g, size, seed, settings)
-        for way in ways
-        for size in SIZES
-        for g in range(len(model.KM))
-        for seed in range(TRIALS)
-    ]
+    jobs = [(way, g, size, seed, settings) for way in ways for size in SIZES for g in range(len(model.KM)) for seed in range(TRIALS)]
     with ProcessPoolExecutor(4) as pool:
         trials = pd.DataFrame(pool.map(trial, jobs, chunksize=20))
     trials["hit"] = (trials["found"] == trials["gauge"]) & (trials["off"].abs() <= WEEK)
@@ -133,30 +96,13 @@ if __name__ == "__main__":
         gain, size = gains(fit, y, settings)
         real[way] = largest(gain, size, table, 12)
         keep[way] = gain.astype(np.float32)
-    real["drift"] = [
-        find | afterwards(find, table, settings["north"]["settings"])
-        for find in real["drift"]
-    ]
+    real["drift"] = [find | afterwards(find, table, settings["north"]["settings"]) for find in real["drift"]]
     first = table.index.get_loc(EXAMPLE["first"])
     planted = y[first : first + YEAR].copy()
     g = list(table.columns).index(EXAMPLE["gauge"])
     planted[EXAMPLE["day"] :, g] += EXAMPLE["size"]
     example = {way: gains(way, planted, settings) for way in ("drift", "alone")}
-    np.savez_compressed(
-        model.HERE / "fits/jumps.npz",
-        planted=planted,
-        **{f"example_{k}": v[0] for k, v in example.items()},
-        **{f"example_size_{k}": v[1] for k, v in example.items()},
-        **{f"real_{k}": v for k, v in keep.items()},
-    )
-    (model.HERE / "fits/jumps.json").write_text(
-        json.dumps(dict(real=real, example=EXAMPLE), indent=1) + "\n"
-    )
-    print(
-        trials.groupby(["way", "size"]).agg(
-            hit=("hit", "mean"),
-            gauge=("found", lambda f: (f == trials.loc[f.index, "gauge"]).mean()),
-            gain=("gain", "median"),
-        )
-    )
+    np.savez_compressed(model.HERE / "fits/jumps.npz", planted=planted, **{f"example_{k}": v[0] for k, v in example.items()}, **{f"example_size_{k}": v[1] for k, v in example.items()}, **{f"real_{k}": v for k, v in keep.items()})
+    (model.HERE / "fits/jumps.json").write_text(json.dumps(dict(real=real, example=EXAMPLE), indent=1) + "\n")
+    print(trials.groupby(["way", "size"]).agg(hit=("hit", "mean"), gauge=("found", lambda f: (f == trials.loc[f.index, "gauge"]).mean()), gain=("gain", "median")))
     print(pd.DataFrame(real["drift"]), pd.DataFrame(real["north"]), sep="\n")

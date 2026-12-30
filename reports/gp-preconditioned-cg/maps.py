@@ -9,17 +9,7 @@ import json
 from datetime import date
 
 import numpy as np
-from model import (
-    HERE,
-    SEED,
-    Settings,
-    around,
-    places,
-    ships,
-    solve_all,
-    times_kernel,
-    trend,
-)
+from model import HERE, SEED, Settings, around, places, ships, solve_all, times_kernel, trend
 
 from geobench.tutorials.settings import read_settings
 
@@ -27,30 +17,18 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-RANK, TOLERANCE, TIGHT, PROBES = (
-    CONFIG["rank"],
-    CONFIG["tolerance"],
-    CONFIG["tight"],
-    CONFIG["probes"],
-)
-DAYS = {
-    name: (date(*day) - date(2015, 1, 1)).days + 0.5
-    for name, day in CONFIG["days"].items()
-}
+RANK, TOLERANCE, TIGHT, PROBES = CONFIG["rank"], CONFIG["tolerance"], CONFIG["tight"], CONFIG["probes"]
+DAYS = {name: (date(*day) - date(2015, 1, 1)).days + 0.5 for name, day in CONFIG["days"].items()}
 LON, LAT = np.arange(*CONFIG["lon"]), np.arange(*CONFIG["lat"])
 
 
 if __name__ == "__main__":
-    s = Settings(
-        **json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"]
-    )
+    s = Settings(**json.loads((HERE / "fits/settings.json").read_text())["both"]["settings"])
     sea = ships()
     line = trend(sea)
     y, where, N = around(sea, line), sea.where, len(sea.co2)
     lon, lat = (part.ravel() for part in np.meshgrid(LON, LAT))
-    spots = np.concatenate(
-        [places(lon, lat, np.full(len(lon), day)) for day in DAYS.values()]
-    )
+    spots = np.concatenate([places(lon, lat, np.full(len(lon), day)) for day in DAYS.values()])
     kept = []
 
     def watch(v, left):
@@ -66,16 +44,6 @@ if __name__ == "__main__":
         largest_change=np.abs(loose - tight).max(), typical_change=np.sqrt(((loose - tight) ** 2).mean()),
         effective_dimension=each.mean(), effective_dimension_bar=each.std() / np.sqrt(PROBES),
     )  # fmt: skip
-    np.savez_compressed(
-        HERE / "fits/maps.npz",
-        lon=LON,
-        lat=LAT,
-        **{
-            name: part.reshape(len(LAT), len(LON)).astype(np.float32)
-            for name, part in zip(DAYS, np.split(tight, len(DAYS)), strict=True)
-        },
-    )
-    (HERE / "fits/maps.json").write_text(
-        json.dumps(said, indent=1, default=float) + "\n"
-    )
+    np.savez_compressed(HERE / "fits/maps.npz", lon=LON, lat=LAT, **{name: part.reshape(len(LAT), len(LON)).astype(np.float32) for name, part in zip(DAYS, np.split(tight, len(DAYS)), strict=True)})
+    (HERE / "fits/maps.json").write_text(json.dumps(said, indent=1, default=float) + "\n")
     print(json.dumps(said, indent=1, default=float))

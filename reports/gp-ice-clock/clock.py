@@ -45,10 +45,7 @@ class Gains:
         small = np.eye(2) + width**2 * H.T @ PH
         M = width**2 * np.linalg.inv(small)
         with_evidence = 0.5 * (b * (M @ b)).sum(0) - 0.5 * np.linalg.slogdet(small)[1]
-        a, p = (
-            self.a - PH @ (M @ b),
-            self.p - np.einsum("ij,jk,ik->i", PH, M, PH)[:, None],
-        )
+        a, p = self.a - PH @ (M @ b), self.p - np.einsum("ij,jk,ik->i", PH, M, PH)[:, None]
         return with_evidence, self.left_out(a, p) - self.without
 
 
@@ -59,20 +56,10 @@ def scan(first, last):
     s, total = fit("evidence", "rough", t, y)
     A = covariance("rough", s, jnp.asarray(t))
     gains = Gains(np.asarray(A), y[:, None])
-    table = np.array(
-        [
-            [[g[0] for g in gains(wave(t, p), w)] for p in PERIODS]
-            for w in CONFIG["widths"]
-        ]
-    )  # width, period, score
+    table = np.array([[[g[0] for g in gains(wave(t, p), w)] for p in PERIODS] for w in CONFIG["widths"]])  # width, period, score
     # HᵀA⁻¹H (three numbers) and HᵀA⁻¹y (two): the evidence for any width follows from them
-    products = [
-        [*(H.T @ gains.P @ H)[[0, 0, 1], [0, 1, 1]], *(H.T @ gains.a)[:, 0]]
-        for H in (wave(t, p) for p in (*PERIODS, CONFIG["claimed"]))
-    ]
-    claimed = np.array(
-        [[g[0] for g in gains(wave(t, CONFIG["claimed"]), w)] for w in CONFIG["widths"]]
-    )
+    products = [[*(H.T @ gains.P @ H)[[0, 0, 1], [0, 1, 1]], *(H.T @ gains.a)[:, 0]] for H in (wave(t, p) for p in (*PERIODS, CONFIG["claimed"]))]
+    claimed = np.array([[g[0] for g in gains(wave(t, CONFIG["claimed"]), w)] for w in CONFIG["widths"]])
     off, var = left_out(A, jnp.asarray(y))
     return dict(
         settings=dict(zip(("size", "reach", "noise"), np.exp(s).tolist(), strict=True)), readings=len(t), evidence=total,
@@ -86,11 +73,7 @@ def refitted(period):
     t, y = readings()
     y, H = jnp.asarray(y - y.mean()), jnp.asarray(CONFIG["width"] * wave(t, period))
     s, total = fit("evidence", "rough", t, y)
-    loss = lambda s: (
-        -float(
-            evidence(covariance("rough", jnp.asarray(s), jnp.asarray(t)) + H @ H.T, y)
-        )
-    )
+    loss = lambda s: -float(evidence(covariance("rough", jnp.asarray(s), jnp.asarray(t)) + H @ H.T, y))
     return -minimize(loss, s, method="Nelder-Mead", options=CONFIG["again"]).fun - total
 
 
@@ -98,42 +81,11 @@ if __name__ == "__main__":
     main, whole = scan(*SPAN), scan(*CONFIG["whole"])
     k = CONFIG["widths"].index(CONFIG["width"])
     best = main["periods"][int(np.argmax(np.array(main["gains"])[k, :, 0]))]
-    again = {
-        "claimed": float(refitted(CONFIG["claimed"])),
-        "best": float(refitted(best)),
-    }
+    again = {"claimed": float(refitted(CONFIG["claimed"])), "best": float(refitted(best))}
     for name, r in (("the span", main), ("the whole ice age", whole)):
         G = np.array(r["gains"])[k]
-        print(
-            name,
-            r["readings"],
-            {n: round(v, 3) for n, v in r["settings"].items()},
-            "evidence",
-            round(r["evidence"], 1),
-            "leave-one-out",
-            round(r["one"], 1),
-        )
-        print(
-            "  claimed",
-            r["claimed"][k],
-            "| best evidence",
-            G[:, 0].max(),
-            "at",
-            PERIODS[G[:, 0].argmax()].round(3),
-            "| best leave-one-out",
-            G[:, 1].max(),
-            "at",
-            PERIODS[G[:, 1].argmax()].round(3),
-            "| any period",
-            r["any_period"][k],
-        )
-    print(
-        "claimed, by width",
-        dict(zip(CONFIG["widths"], main["claimed"], strict=True)),
-        "settings fitted again",
-        again,
-    )
+        print(name, r["readings"], {n: round(v, 3) for n, v in r["settings"].items()}, "evidence", round(r["evidence"], 1), "leave-one-out", round(r["one"], 1))
+        print("  claimed", r["claimed"][k], "| best evidence", G[:, 0].max(), "at", PERIODS[G[:, 0].argmax()].round(3), "| best leave-one-out", G[:, 1].max(), "at", PERIODS[G[:, 1].argmax()].round(3), "| any period", r["any_period"][k])
+    print("claimed, by width", dict(zip(CONFIG["widths"], main["claimed"], strict=True)), "settings fitted again", again)
     (HERE / "fits").mkdir(exist_ok=True)
-    (HERE / "fits/clock.json").write_text(
-        json.dumps(dict(span=main, whole=whole, best=best, refitted=again))
-    )
+    (HERE / "fits/clock.json").write_text(json.dumps(dict(span=main, whole=whole, best=best, refitted=again)))

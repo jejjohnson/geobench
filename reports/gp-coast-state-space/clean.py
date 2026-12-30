@@ -1,6 +1,6 @@
 """The daily anomalies in `fits/anomalies.csv` from the hourly readings: tides, air pressure, trend and season off.
 
-pixi run python reports/gp-coast-state-space/clean.py
+    pixi run python reports/gp-coast-state-space/clean.py
 """
 
 import numpy as np
@@ -14,9 +14,7 @@ CONFIG = read_settings(__file__)
 
 
 HOLE_H = CONFIG["hole_h"]  # the longest hole that a straight line may fill, hours
-CM_PER_HPA = (
-    100 * 100 / (1025 * 9.81)
-)  # one hPa more air pushes the sea down by this much
+CM_PER_HPA = 100 * 100 / (1025 * 9.81)  # one hPa more air pushes the sea down by this much
 
 
 def noon(hourly):
@@ -42,24 +40,10 @@ def patch(level):
 
 if __name__ == "__main__":
     with np.load(model.HERE / "data/sea.npz") as file:
-        hours = pd.date_range(
-            str(file["start"]), periods=len(file["level_mm"]), freq="h"
-        )
-        level = pd.DataFrame(
-            np.where(
-                file["level_mm"] == file["missing"], np.nan, file["level_mm"] / 10
-            ),
-            hours,
-            list(model.GAUGES),
-        )
-        six = pd.date_range(
-            str(file["start"]), periods=len(file["pressure_hpa"]), freq="6h"
-        )
-        air = (
-            pd.DataFrame(file["pressure_hpa"], six, level.columns)
-            .reindex(hours)
-            .interpolate()
-        )
+        hours = pd.date_range(str(file["start"]), periods=len(file["level_mm"]), freq="h")
+        level = pd.DataFrame(np.where(file["level_mm"] == file["missing"], np.nan, file["level_mm"] / 10), hours, list(model.GAUGES))
+        six = pd.date_range(str(file["start"]), periods=len(file["pressure_hpa"]), freq="6h")
+        air = pd.DataFrame(file["pressure_hpa"], six, level.columns).reindex(hours).interpolate()
     print("missing hours", int(level.isna().sum().sum()), "of", level.size)
     level = level.apply(patch)
     raw = noon(level)
@@ -72,19 +56,11 @@ if __name__ == "__main__":
         rest = {}
         for gauge in frame:
             there = early[gauge].notna().to_numpy()
-            amounts = np.linalg.lstsq(
-                usual(early.index)[there], early[gauge].to_numpy()[there], rcond=None
-            )[0]
+            amounts = np.linalg.lstsq(usual(early.index)[there], early[gauge].to_numpy()[there], rcond=None)[0]
             rest[gauge] = frame[gauge] - usual(frame.index) @ amounts
         table[name] = pd.DataFrame(rest)
     (model.HERE / "fits").mkdir(exist_ok=True)
     table["sea"].rename_axis("date").round(3).to_csv(model.HERE / "fits/anomalies.csv")
-    about = pd.DataFrame(
-        dict(
-            spread_cm=table["sea"].std(),
-            spread_with_air_cm=table["raw"].std(),
-            missing_days=table["sea"].isna().sum(),
-        )
-    )
+    about = pd.DataFrame(dict(spread_cm=table["sea"].std(), spread_with_air_cm=table["raw"].std(), missing_days=table["sea"].isna().sum()))
     about.rename_axis("gauge").round(3).to_csv(model.HERE / "fits/gauges.csv")
     print(about.round(2), int(about["missing_days"].sum()), "of", table["sea"].size)

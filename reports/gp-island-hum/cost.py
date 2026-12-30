@@ -37,12 +37,8 @@ def rounds_of_states(theta, Z, times, y, seen):
 
 @eqx.filter_jit
 def rounds_of_minutes(theta, times, y, seen):
-    chain = MarkovGPPrior(
-        MaternSDE(jnp.exp(theta[0]), jnp.exp(theta[1]), order=1), times
-    )
-    held = LaplaceMarkovInference(max_iter=50).fit(
-        chain, Hum(jnp.exp(theta[2]), jnp.exp(theta[3])), y, mask=seen
-    )
+    chain = MarkovGPPrior(MaternSDE(jnp.exp(theta[0]), jnp.exp(theta[1]), order=1), times)
+    held = LaplaceMarkovInference(max_iter=50).fit(chain, Hum(jnp.exp(theta[2]), jnp.exp(theta[3])), y, mask=seen)
     return held.log_marginal_approx, held.n_iter, held.converged
 
 
@@ -61,23 +57,11 @@ if __name__ == "__main__":
     times, y, seen = read_hum()
     every, seen = seen, calm(y, seen)
     year = json.loads((HERE / "fits/year.json").read_text(encoding="utf-8"))
-    hum = jnp.log(
-        jnp.array([year["size"] ** 2, year["memory_days"], year["nu"], year["quake"]])
-    )
-    theta, rows = (
-        jnp.asarray(
-            json.loads((HERE / "fits/exact.json").read_text(encoding="utf-8"))[
-                NAMES[1]
-            ]["theta"]
-        ),
-        [],
-    )
+    hum = jnp.log(jnp.array([year["size"] ** 2, year["memory_days"], year["nu"], year["quake"]]))
+    theta, rows = jnp.asarray(json.loads((HERE / "fits/exact.json").read_text(encoding="utf-8"))[NAMES[1]]["theta"]), []
     for days in DAYS:
         n = days * MINUTES
-        data, Z = (
-            tuple(jnp.asarray(a[:n]) for a in (times, y, seen)),
-            states(days, A_DAY),
-        )
+        data, Z = tuple(jnp.asarray(a[:n]) for a in (times, y, seen)), states(days, A_DAY)
         ways = {
             "filter over every minute": lambda: [exact_score(theta, *data, 1)],
             "filter and smoother over every minute": lambda: exact_map(theta, *data, 1),
@@ -91,16 +75,6 @@ if __name__ == "__main__":
         for way, work in ways.items():
             taken, found = seconds(work)
             several = way.startswith("real")
-            rows.append(
-                dict(
-                    way=way,
-                    days=days,
-                    minutes=n,
-                    inducing=len(Z),
-                    seconds=taken,
-                    rounds=int(found[1]) if several else 1,
-                    settled=bool(found[2]) if several else True,
-                )
-            )
+            rows.append(dict(way=way, days=days, minutes=n, inducing=len(Z), seconds=taken, rounds=int(found[1]) if several else 1, settled=bool(found[2]) if several else True))
             print(rows[-1], flush=True)
     pd.DataFrame(rows).to_csv(HERE / "fits/cost.csv", index=False, float_format="%.4g")

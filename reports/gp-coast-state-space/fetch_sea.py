@@ -50,9 +50,7 @@ def get(url):
             with urllib.request.urlopen(url, timeout=60) as answer:
                 return answer.read()
         except urllib.error.HTTPError as error:
-            if (
-                error.code == 404
-            ):  # the server's answer for four weeks without a reading
+            if error.code == 404:  # the server's answer for four weeks without a reading
                 return b"time (UTC),waterLevel (m)\n"
             if wait is None:
                 raise
@@ -66,53 +64,32 @@ def get(url):
 def piece(job):
     """Four weeks of one gauge, in metres."""
     station, start = job
-    file, stop = (
-        PIECES / f"{station}_{start:%Y%m%d}.csv",
-        min(start + pd.Timedelta("28D"), STOP),
-    )
+    file, stop = PIECES / f"{station}_{start:%Y%m%d}.csv", min(start + pd.Timedelta("28D"), STOP)
     if not file.exists():
         clock = "%Y-%m-%dT%H:%M:%SZ"
-        answer = get(
-            f"{LEVEL}?time,waterLevel&stationID=%22{station}%22&datum=%22MSL%22&time%3E={start.strftime(clock)}&time%3C{stop.strftime(clock)}"
-        )
+        answer = get(f"{LEVEL}?time,waterLevel&stationID=%22{station}%22&datum=%22MSL%22&time%3E={start.strftime(clock)}&time%3C{stop.strftime(clock)}")
         part = file.with_suffix(".part")
         part.write_bytes(answer)
         part.rename(file)
     table = pd.read_csv(file, index_col=0)
-    return pd.Series(
-        table.iloc[:, 0].to_numpy(float),
-        pd.to_datetime(table.index, utc=True),
-        name=station,
-    )
+    return pd.Series(table.iloc[:, 0].to_numpy(float), pd.to_datetime(table.index, utc=True), name=station)
 
 
 def levels():
     PIECES.mkdir(parents=True, exist_ok=True)
     stations = [station for station, _ in model.GAUGES.values()]
-    jobs = [
-        (station, start)
-        for start in pd.date_range(START, STOP, freq="28D", inclusive="left")
-        for station in stations
-    ]
+    jobs = [(station, start) for start in pd.date_range(START, STOP, freq="28D", inclusive="left") for station in stations]
     with ThreadPoolExecutor(4) as pool:
         parts = list(pool.map(piece, jobs))
     hours = pd.date_range(START, STOP, freq="h", inclusive="left", tz="UTC")
-    columns = [
-        pd.concat([p for p in parts if p.name == station]) for station in stations
-    ]
-    table = np.stack(
-        [c[~c.index.duplicated()].reindex(hours).to_numpy() for c in columns], axis=1
-    )
-    return np.where(np.isfinite(table), np.round(1000 * table), MISSING).astype(
-        np.int16
-    )
+    columns = [pd.concat([p for p in parts if p.name == station]) for station in stations]
+    table = np.stack([c[~c.index.duplicated()].reindex(hours).to_numpy() for c in columns], axis=1)
+    return np.where(np.isfinite(table), np.round(1000 * table), MISSING).astype(np.int16)
 
 
 def chunk(store, about, key):
     """One uncompressed chunk of the pressure, Pa."""
-    values = numcodecs.get_codec(about["compressor"]).decode(
-        get(f"{store}/mean_sea_level_pressure/{key}.0.0")
-    )
+    values = numcodecs.get_codec(about["compressor"]).decode(get(f"{store}/mean_sea_level_pressure/{key}.0.0"))
     return np.frombuffer(values, about["dtype"]).reshape(about["chunks"])
 
 
@@ -127,11 +104,7 @@ def at_gauges(maps):
 
 def to_coarse(fine):
     """The means of a (latitude from north, longitude) map of 0.25 degrees over boxes of 1.5 degrees, near the coast only."""
-    out, side, weight = (
-        np.full((240, 121), np.nan),
-        np.arange(-3, 4),
-        np.array([0.5, 1, 1, 1, 1, 1, 0.5]) / 6,
-    )
+    out, side, weight = np.full((240, 121), np.nan), np.arange(-3, 4), np.array([0.5, 1, 1, 1, 1, 1, 0.5]) / 6
     for i in range(int((LAT.min() + 90) / 1.5), int((LAT.max() + 90) / 1.5) + 2):
         for j in range(int(LON.min() / 1.5), int(LON.max() / 1.5) + 2):
             out[j, i] = weight @ fine[720 - 6 * i + side][:, 6 * j + side] @ weight
@@ -139,40 +112,21 @@ def to_coarse(fine):
 
 
 def pressures():
-    about = {
-        store: json.loads(get(f"{store}/mean_sea_level_pressure/.zarray"))
-        for store in (COARSE, FINE)
-    }
+    about = {store: json.loads(get(f"{store}/mean_sea_level_pressure/.zarray")) for store in (COARSE, FINE)}
     six = pd.date_range(START, STOP, freq="6h", inclusive="left")
     number = ((six - pd.Timestamp("1959-01-01")) // pd.Timedelta("6h")).to_numpy()
     size = about[COARSE]["chunks"][0]
     old = six < SWITCH
     groups = np.unique(number[old] // size)
     with ThreadPoolExecutor(12) as pool:
-        early = np.concatenate(
-            list(pool.map(lambda k: at_gauges(chunk(COARSE, about[COARSE], k)), groups))
-        )
+        early = np.concatenate(list(pool.map(lambda k: at_gauges(chunk(COARSE, about[COARSE], k)), groups)))
         hours = (six[~old] - pd.Timestamp("1900-01-01")) // pd.Timedelta("1h")
-        late = list(
-            pool.map(
-                lambda k: at_gauges(to_coarse(chunk(FINE, about[FINE], k)[0])), hours
-            )
-        )
-    return np.concatenate(
-        [early[number[old] - groups[0] * size], np.stack(late)]
-    ).astype(np.float32)
+        late = list(pool.map(lambda k: at_gauges(to_coarse(chunk(FINE, about[FINE], k)[0])), hours))
+    return np.concatenate([early[number[old] - groups[0] * size], np.stack(late)]).astype(np.float32)
 
 
 if __name__ == "__main__":
-    found = dict(
-        level_mm=levels(),
-        pressure_hpa=pressures(),
-        start=str(START.date()),
-        missing=MISSING,
-    )
+    found = dict(level_mm=levels(), pressure_hpa=pressures(), start=str(START.date()), missing=MISSING)
     np.savez_compressed(model.HERE / "data/sea.npz", **found)
     shutil.rmtree(PIECES)
-    print(
-        {k: np.shape(v) for k, v in found.items()},
-        (model.HERE / "data/sea.npz").stat().st_size,
-    )
+    print({k: np.shape(v) for k, v in found.items()}, (model.HERE / "data/sea.npz").stat().st_size)

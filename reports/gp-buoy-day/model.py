@@ -21,33 +21,15 @@ HERE = Path(__file__).resolve().parent
 DAY = 144  # steps of 10 minutes
 STEP = 1 / DAY  # days
 LONGITUDE = CONFIG["longitude"]  # degrees east
-SUNRISE, SATELLITE, NIGHT, WARMEST = (
-    CONFIG["sunrise"],
-    CONFIG["satellite"],
-    CONFIG["night"],
-    CONFIG["warmest"],
-)  # solar time, hours
+SUNRISE, SATELLITE, NIGHT, WARMEST = CONFIG["sunrise"], CONFIG["satellite"], CONFIG["night"], CONFIG["warmest"]  # solar time, hours
 HALF = pd.Timestamp(CONFIG["half"])
 JUNE = tuple(pd.Timestamp(day) for day in CONFIG["june"])
-NAMES = (
-    "slow",
-    "slow_memory",
-    "steady",
-    "day",
-    "shape",
-    "change",
-    "rough",
-    "rough_memory",
-    "noise",
-)
+NAMES = ("slow", "slow_memory", "steady", "day", "shape", "change", "rough", "rough_memory", "noise")
 # sizes in °C, memories in days, no unit for the shape
 STARTS = CONFIG["starts"]
 # harmonics, and the kernel of the slow part with the numbers it takes
 MODELS = CONFIG["models"]
-WITHOUT = {
-    "flat": ("steady", "day", "shape", "change"),
-    "loose": ("steady",),
-}  # settings that a model does not have
+WITHOUT = {"flat": ("steady", "day", "shape", "change"), "loose": ("steady",)}  # settings that a model does not have
 
 
 def read():
@@ -84,15 +66,11 @@ def sea(theta, model="page"):
     rough = gi.MaternSDE(s["rough"] ** 2, s["rough_memory"], order=0)
     if harmonics is None:
         return gi.SumSDE((slow, rough))
-    clock = gi.PeriodicSDE(
-        jnp.asarray(1.0), s["shape"], jnp.asarray(1.0), n_harmonics=harmonics
-    )
+    clock = gi.PeriodicSDE(jnp.asarray(1.0), s["shape"], jnp.asarray(1.0), n_harmonics=harmonics)
     day = gi.ProductSDE(gi.MaternSDE(s["day"] ** 2, s["change"], order=1), clock)
     if "steady" not in s:
         return gi.SumSDE((slow, day, rough))
-    steady = gi.PeriodicSDE(
-        s["steady"] ** 2, s["shape"], jnp.asarray(1.0), n_harmonics=harmonics
-    )
+    steady = gi.PeriodicSDE(s["steady"] ** 2, s["shape"], jnp.asarray(1.0), n_harmonics=harmonics)
     return gi.SumSDE((slow, day, steady, rough))
 
 

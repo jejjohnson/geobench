@@ -49,11 +49,7 @@ if __name__ == "__main__":
     block, maps = coarse(X, cells, share)
     with np.load(HERE / "fits/maps.npz") as m:
         warm, series = m["warm"], m["series"]
-        patterns = (
-            m["patterns"]
-            / np.sqrt(share)[:, None]
-            * np.sqrt(np.array(said["values"][:6]) / said["N"])
-        )
+        patterns = m["patterns"] / np.sqrt(share)[:, None] * np.sqrt(np.array(said["values"][:6]) / said["N"])
     data = dict(
         sea=dict(cells=pack((cells[:, 0] + 88) / 2 * 180 + cells[:, 1] / 2), warmer=pack(100 * X[-1] / np.sqrt(share))),
         block=pack(block), blocks=maps.shape[1], step=STEP, maps=pack(np.clip(maps / STEP, -127, 127), np.int8), K=pack(1e4 * X @ X.T),

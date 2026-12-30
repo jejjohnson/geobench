@@ -25,34 +25,15 @@ EDDIES = CONFIG["eddies"]
 def maps(dates):
     first, last = dates
     where = f"?sla%5B({first}):1:({last})%5D%5B(21.125):(28.375)%5D%5B(-97.875):(-87.125)%5D"
-    with netCDF4.Dataset(
-        "memory", memory=download(SERVER + where, tries=5, wait=20)
-    ) as d:
-        return (
-            np.floor(d["time"][:].filled() / 86400).astype(int),
-            d["latitude"][:].filled(),
-            d["longitude"][:].filled(),
-            d["sla"][:].filled(np.nan),
-        )
+    with netCDF4.Dataset("memory", memory=download(SERVER + where, tries=5, wait=20)) as d:
+        return np.floor(d["time"][:].filled() / 86400).astype(int), d["latitude"][:].filled(), d["longitude"][:].filled(), d["sla"][:].filled(np.nan)
 
 
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
     out = {}
     with ThreadPoolExecutor(2) as pool:  # the server does not like more at once
-        for name, (day, lat, lon, level) in zip(
-            EDDIES, pool.map(maps, EDDIES.values()), strict=True
-        ):
-            print(
-                name,
-                level.shape,
-                "days without a map:",
-                day[-1] - day[0] + 1 - len(day),
-            )
-            out |= {
-                f"day_{name}": day,
-                f"level_{name}": np.where(
-                    np.isfinite(level), np.round(1000 * level), -32768
-                ).astype(np.int16),
-            }  # mm
+        for name, (day, lat, lon, level) in zip(EDDIES, pool.map(maps, EDDIES.values()), strict=True):
+            print(name, level.shape, "days without a map:", day[-1] - day[0] + 1 - len(day))
+            out |= {f"day_{name}": day, f"level_{name}": np.where(np.isfinite(level), np.round(1000 * level), -32768).astype(np.int16)}  # mm
     np.savez_compressed(HERE / "data/gulf.npz", latitude=lat, longitude=lon, **out)

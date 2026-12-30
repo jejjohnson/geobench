@@ -24,22 +24,8 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).parent
-INTRO, KUROSHIO, COASTS, OZONE, TIDE = (
-    HERE.parent / name
-    for name in (
-        "gp-four-forms",
-        "gp-many-functions",
-        "gp-two-coasts",
-        "gp-ozone-hole",
-        "gp-red-tide",
-    )
-)
-BORROWED = {
-    KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"),
-    COASTS / "graph.js": ("mix", "onTheme", "scale"),
-    OZONE / "ozone.js": ("halves",),
-    TIDE / "zoo.js": ("quiet",),
-}
+INTRO, KUROSHIO, COASTS, OZONE, TIDE = (HERE.parent / name for name in ("gp-four-forms", "gp-many-functions", "gp-two-coasts", "gp-ozone-hole", "gp-red-tide"))
+BORROWED = {KUROSHIO / "many.js": ("unpack", "range", "spaced", "choose", "rgb"), COASTS / "graph.js": ("mix", "onTheme", "scale"), OZONE / "ozone.js": ("halves",), TIDE / "zoo.js": ("quiet",)}
 LEVELS = np.arange(*CONFIG["levels"])  # m, the rows of the picture of the water
 COLD, WARM = CONFIG["cold"], CONFIG["warm"]  # °C, the ends of its colours
 FIGURES = {
@@ -68,9 +54,7 @@ def picture(depth, water):
     for row, p in zip(out, water, strict=True):
         ok = np.isfinite(p)
         if ok.sum() > 7:
-            row[:] = np.round(
-                (np.interp(LEVELS, depth[ok], p[ok]) - COLD) / (WARM - COLD) * 254
-            )
+            row[:] = np.round((np.interp(LEVELS, depth[ok], p[ok]) - COLD) / (WARM - COLD) * 254)
     assert out.min() >= 0 and out.max() <= 255, "a temperature doesn't fit"
     return base64.b64encode(out.astype(np.uint8).tobytes()).decode()
 
@@ -86,33 +70,10 @@ def figure_data():
             depths={k: listed(v["depths"][s], 3) for k, v in said["models"].items() if v["depths"]}, piece={k: v if k == "misfit" else round(v, 4) for k, v in said["pieces"][s].items() if k != "last"},
             september={k: {w: listed(v[s][w], 2) for w in ("mean", "sd")} for k, v in hidden["curves"].items()},
         ))  # fmt: skip
-    drift = [
-        {
-            k: listed(v, 4) if k == "theta" else round(v, 2)
-            for k, v in r.items()
-            if k in ("size", "theta", "evidence")
-        }
-        for r in said["drift"]
-        if not r["wind"]
-    ]
-    return dict(
-        summers=rows,
-        days=SUMMER,
-        light=[DEEP_LIGHT, FADES],
-        levels=len(LEVELS),
-        colours=[COLD, WARM],
-        drift=drift,
-        changes=[
-            dict(days=r["days"], depth=round(r["depth"], 1), each=listed(r["each"], 1))
-            for r in said["changes"]
-        ],
-        settings=load("settings")["rows"],
-    )
+    drift = [{k: listed(v, 4) if k == "theta" else round(v, 2) for k, v in r.items() if k in ("size", "theta", "evidence")} for r in said["drift"] if not r["wind"]]
+    return dict(summers=rows, days=SUMMER, light=[DEEP_LIGHT, FADES], levels=len(LEVELS), colours=[COLD, WARM], drift=drift, changes=[dict(days=r["days"], depth=round(r["depth"], 1), each=listed(r["each"], 1)) for r in said["changes"]], settings=load("settings")["rows"])
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(INTRO / "start.js", "gp_mean.md", [HERE / "mean.js"], BORROWED),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_mean.md", [HERE / "mean.js"], BORROWED), figure_data())
     print(write_figures(HERE / "html", "mean", module, FIGURES, INTRO / "start.css"))

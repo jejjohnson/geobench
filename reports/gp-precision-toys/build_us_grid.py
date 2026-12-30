@@ -40,22 +40,13 @@ row = ((1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * SIDE).astype(int)
 
 
 def tile(at):
-    url = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png" % (
-        ZOOM,
-        *at,
-    )
-    content = subprocess.run(
-        ["curl", "-sS", "--retry", "3", "-m", "30", url],
-        capture_output=True,
-        check=True,
-    ).stdout
+    url = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png" % (ZOOM, *at)
+    content = subprocess.run(["curl", "-sS", "--retry", "3", "-m", "30", url], capture_output=True, check=True).stdout
     rgb = np.asarray(Image.open(io.BytesIO(content)).convert("RGB")).astype(float)
     return at, rgb @ [256, 1, 1 / 256] - 32768
 
 
-wanted = sorted(
-    {(int(c), int(r)) for c, r in zip(column.ravel() // 256, row.ravel() // 256)}
-)
+wanted = sorted({(int(c), int(r)) for c, r in zip(column.ravel() // 256, row.ravel() // 256)})
 with ThreadPoolExecutor(8) as pool:
     tiles = dict(pool.map(tile, wanted))
 height = np.zeros(E.shape)
@@ -70,34 +61,19 @@ def rings(path, wanted):
     for one in json.loads(Path(path).read_text())["features"]:
         if wanted(one["properties"]):
             shape = one["geometry"]
-            for polygon in (
-                shape["coordinates"]
-                if shape["type"] == "MultiPolygon"
-                else [shape["coordinates"]]
-            ):
+            for polygon in shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]:
                 ring = np.array(polygon[0])
                 yield np.column_stack(albers(ring[:, 1], ring[:, 0])), ring
 
 
-states = [
-    flat
-    for flat, ring in rings(
-        sys.argv[1],
-        lambda p: (
-            p["admin"] == "United States of America" and p["postal"] not in ("AK", "HI")
-        ),
-    )
-]
+states = [flat for flat, ring in rings(sys.argv[1], lambda p: p["admin"] == "United States of America" and p["postal"] not in ("AK", "HI"))]
 inside = np.zeros(E.size, bool)
 for flat in states:
     inside |= Outline(flat).contains_points(np.column_stack([E.ravel(), N.ravel()]))
 gap = [[np.nan, np.nan]]
 np.savez_compressed(
     Path(__file__).resolve().parent / "data/us_grid.npz",
-    east_km=east,
-    north_km=north,
-    height_m=np.maximum(height, -80).round(1),
-    is_land=inside.reshape(E.shape),
+    east_km=east, north_km=north, height_m=np.maximum(height, -80).round(1), is_land=inside.reshape(E.shape),
     states=np.concatenate([np.r_[flat, gap] for flat in states]),
 )
 print(E.shape, inside.sum(), height.max())

@@ -21,9 +21,7 @@ CONFIG = read_settings(__file__)
 
 ORDERS = {order: name for order, name in CONFIG["orders"]}
 WINDOW = CONFIG["window"]  # days, as long as the longer of the two silent spells
-STARTS = CONFIG[
-    "starts"
-]  # first days of the hidden windows, all of them days with readings
+STARTS = CONFIG["starts"]  # first days of the hidden windows, all of them days with readings
 MONTH = CONFIG["month"]  # days
 MAP_DEPTHS = np.arange(*CONFIG["map_depths"])
 

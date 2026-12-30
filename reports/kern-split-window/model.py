@@ -20,34 +20,18 @@ def pixels():
     and how slanted the satellite looks at the pixel, in degrees (0 is straight down).
     """
     with np.load(HERE / "data/pairs.npz") as d:
-        P, good = (
-            d["pixels"].astype(float),
-            (d["quality"] == 0) & (d["flag"] == 5) & (d["error"] < 0.3),
-        )
+        P, good = d["pixels"].astype(float), (d["quality"] == 0) & (d["flag"] == 5) & (d["error"] < 0.3)
         same = np.ptp(np.nan_to_num(P[:, :, 3], nan=-1e3), axis=1) < 1
         q = good & (P[:, :, 5] == 0).all(1) & same & np.isfinite(P[:, 4]).all(1)
         _, short, middle, eleven, twelve = P[q, 4, :5].T
         X = np.c_[eleven, eleven - twelve, eleven - short, d["slant"][q]]
         day = np.unique(d["time"][q] // 86400, return_inverse=True)[1]
-        return dict(
-            X=X,
-            y=d["sea"][q],
-            day=day,
-            slant=d["slant"][q],
-            agency=d["product"][q],
-            drifter=d["drifter"][q],
-            time=d["time"][q],
-            used=q,
-        )
+        return dict(X=X, y=d["sea"][q], day=day, slant=d["slant"][q], agency=d["product"][q], drifter=d["drifter"][q], time=d["time"][q], used=q)
 
 
 def powers(size, degree):
     """Every product of up to `degree` columns, as the list of the columns in it."""
-    return [
-        c
-        for p in range(degree + 1)
-        for c in combinations_with_replacement(range(size), p)
-    ]
+    return [c for p in range(degree + 1) for c in combinations_with_replacement(range(size), p)]
 
 
 def columns(Z, degree):
@@ -55,10 +39,7 @@ def columns(Z, degree):
     out = []
     for c in powers(Z.shape[1], degree):
         times = [c.count(j) for j in range(Z.shape[1])]
-        out.append(
-            np.sqrt(factorial(degree) / prod(map(factorial, [degree - len(c), *times])))
-            * Z[:, list(c)].prod(1)
-        )
+        out.append(np.sqrt(factorial(degree) / prod(map(factorial, [degree - len(c), *times]))) * Z[:, list(c)].prod(1))
     return np.stack(out, 1)
 
 
@@ -96,11 +77,7 @@ def tree(A, z, new, fewest=10):
                 order = rows[np.argsort(A[rows, j], kind="stable")]
                 v, left = A[order, j], np.cumsum(z[order])
                 k = np.arange(1, n)
-                gain = (
-                    left[:-1] ** 2 / k
-                    + (left[-1] - left[:-1]) ** 2 / (n - k)
-                    - left[-1] ** 2 / n
-                )
+                gain = left[:-1] ** 2 / k + (left[-1] - left[:-1]) ** 2 / (n - k) - left[-1] ** 2 / n
                 gain[(k < fewest) | (n - k < fewest) | (v[1:] == v[:-1])] = -np.inf
                 i = int(gain.argmax())
                 if gain[i] > best[0] + 1e-9:

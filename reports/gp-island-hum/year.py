@@ -29,32 +29,16 @@ BOUNDS = list(CONFIG["bounds"])
 
 def fit(data, Z):
     count = int(data[2].sum())
-    slope = eqx.filter_jit(
-        eqx.filter_value_and_grad(
-            lambda theta, data: -bound(theta, Z, *data, 1) / count
-        )
-    )
+    slope = eqx.filter_jit(eqx.filter_value_and_grad(lambda theta, data: -bound(theta, Z, *data, 1) / count))
 
     def step(theta):
         start = time.perf_counter()
         value, g = slope(jnp.asarray(theta), data)
         g = np.asarray(g)
-        print(
-            np.exp(theta).round(5),
-            round(-float(value) * count, 1),
-            round(time.perf_counter() - start, 1),
-            flush=True,
-        )
+        print(np.exp(theta).round(5), round(-float(value) * count, 1), round(time.perf_counter() - start, 1), flush=True)
         return float(value), g
 
-    best = scipy.optimize.minimize(
-        step,
-        START,
-        jac=True,
-        method="L-BFGS-B",
-        bounds=BOUNDS,
-        options=dict(maxiter=25, ftol=1e-7, gtol=1e-6),
-    )
+    best = scipy.optimize.minimize(step, START, jac=True, method="L-BFGS-B", bounds=BOUNDS, options=dict(maxiter=25, ftol=1e-7, gtol=1e-6))
     return best.x, -best.fun * count
 
 
@@ -69,18 +53,10 @@ if __name__ == "__main__":
     hours = np.arange(days * 24) / 24 + 0.5 / 24
     mean, var = held.predict(jnp.asarray(hours))
     at, _ = held.predict(data[0])
-    calm = jax.vmap(
-        lambda f, y: Hum(jnp.exp(theta[2]), jnp.asarray(0.0)).log_prob(f, y)
-    )(at, data[1])
+    calm = jax.vmap(lambda f, y: Hum(jnp.exp(theta[2]), jnp.asarray(0.0)).log_prob(f, y))(at, data[1])
     quake = 1 / (1 + jnp.exp(calm) * (1 - np.exp(theta[3])) * WIDE / np.exp(theta[3]))
     quake = np.where(seen, quake, 0.0)
-    np.savez_compressed(
-        HERE / "fits/year.npz",
-        hours=hours,
-        mean=np.float32(mean),
-        sd=np.float32(jnp.sqrt(var)),
-        quakes=np.flatnonzero(quake > 0.5),
-    )
+    np.savez_compressed(HERE / "fits/year.npz", hours=hours, mean=np.float32(mean), sd=np.float32(jnp.sqrt(var)), quakes=np.flatnonzero(quake > 0.5))
     found = dict(
         size=float(np.exp(theta[0] / 2)), memory_days=float(np.exp(theta[1])), nu=float(np.exp(theta[2])), quake=float(np.exp(theta[3])),
         bound=score, readings=int(seen.sum()), minutes=len(seen), states=len(Z), steps=int(held.n_iter), converged=bool(held.converged),

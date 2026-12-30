@@ -25,18 +25,8 @@ CONFIG = read_settings(__file__)
 
 
 HERE = Path(__file__).resolve().parent
-WEST, SOUTH, KM, MIDDLE = (
-    CONFIG["west"],
-    CONFIG["south"],
-    111.2,
-    CONFIG["middle"],
-)  # the corner of the box, km in a degree, the latitude for the km east
-H, NX, NY, MARGIN = (
-    CONFIG["h"],
-    CONFIG["nx"],
-    CONFIG["ny"],
-    CONFIG["margin"],
-)  # the lattice (km)
+WEST, SOUTH, KM, MIDDLE = CONFIG["west"], CONFIG["south"], 111.2, CONFIG["middle"]  # the corner of the box, km in a degree, the latitude for the km east
+H, NX, NY, MARGIN = CONFIG["h"], CONFIG["nx"], CONFIG["ny"], CONFIG["margin"]  # the lattice (km)
 STEP, NT = CONFIG["step"], CONFIG["nt"]  # the steps (days)
 START = CONFIG["start"]  # km, cm, days, cm, cm
 
@@ -50,9 +40,7 @@ def readings():
 
 
 def to_km(lon, lat):
-    return (lon - WEST) * KM * np.cos(np.deg2rad(MIDDLE)) + MARGIN, (
-        lat - SOUTH
-    ) * KM + MARGIN
+    return (lon - WEST) * KM * np.cos(np.deg2rad(MIDDLE)) + MARGIN, (lat - SOUTH) * KM + MARGIN
 
 
 def nodes(x, z, h=H, nx=NX, ny=NY):
@@ -63,17 +51,13 @@ def nodes(x, z, h=H, nx=NX, ny=NY):
     assert min(i.min(), j.min(), u.min(), v.min()) >= 0
     assert max(u.max(), v.max()) <= 1
     weights = np.concatenate([(1 - u) * (1 - v), (1 - u) * v, u * (1 - v), u * v])
-    columns = np.concatenate(
-        [i * ny + j, i * ny + j + 1, (i + 1) * ny + j, (i + 1) * ny + j + 1]
-    )
+    columns = np.concatenate([i * ny + j, i * ny + j + 1, (i + 1) * ny + j, (i + 1) * ny + j + 1])
     return csr_matrix((weights, (np.tile(row, 4), columns)), shape=(len(x), nx * ny))
 
 
 def laplacian(n):
     """The second difference on a line, with nothing beyond its ends."""
-    return (
-        np.diag(np.r_[1.0, np.full(n - 2, 2.0), 1.0]) - np.eye(n, k=1) - np.eye(n, k=-1)
-    )
+    return np.diag(np.r_[1.0, np.full(n - 2, 2.0), 1.0]) - np.eye(n, k=1) - np.eye(n, k=-1)
 
 
 class Tracks:
@@ -82,47 +66,18 @@ class Tracks:
     `still=True` ignores the days: one map for all readings.
     """
 
-    def __init__(
-        self, table, begin=0.0, step=STEP, nt=NT, still=False, h=H, nx=NX, ny=NY
-    ):
-        self.nt, self.shape, self.h, self.step, self.n = (
-            1 if still else nt,
-            (nx, ny),
-            h,
-            step,
-            len(table),
-        )
+    def __init__(self, table, begin=0.0, step=STEP, nt=NT, still=False, h=H, nx=NX, ny=NY):
+        self.nt, self.shape, self.h, self.step, self.n = 1 if still else nt, (nx, ny), h, step, len(table)
         self.begin, self.still, self.y = begin, still, table["y"].to_numpy()
-        place, before, late = (
-            nodes(table["x"], table["z"], h, nx, ny),
-            *self.when(table["day"]),
-        )
+        place, before, late = nodes(table["x"], table["z"], h, nx, ny), *self.when(table["day"])
         self.parts, ns = [], nx * ny
         for k in range(max(self.nt - 1, 1)):
             here = np.flatnonzero(before == k)
             a, w, y = place[here], late[here][:, None], self.y[here]
-            A = (
-                a
-                if still
-                else csr_matrix(
-                    np.hstack([(a.multiply(1 - w)).toarray(), a.multiply(w).toarray()])
-                )
-            )
+            A = a if still else csr_matrix(np.hstack([(a.multiply(1 - w)).toarray(), a.multiply(w).toarray()]))
             code, passes = pd.factorize(table["pass"].to_numpy()[here])
-            of = csr_matrix(
-                (np.ones(len(here)), (np.arange(len(here)), code)),
-                shape=(len(here), len(passes)),
-            )
-            self.parts.append(
-                dict(
-                    G=(A.T @ A).toarray(),
-                    S=(A.T @ of).toarray(),
-                    g=A.T @ y,
-                    s=of.T @ y,
-                    n=np.bincount(code, minlength=len(passes)).astype(float),
-                    passes=passes,
-                )
-            )
+            of = csr_matrix((np.ones(len(here)), (np.arange(len(here)), code)), shape=(len(here), len(passes)))
+            self.parts.append(dict(G=(A.T @ A).toarray(), S=(A.T @ of).toarray(), g=A.T @ y, s=of.T @ y, n=np.bincount(code, minlength=len(passes)).astype(float), passes=passes))
         i, j = laplacian(nx) / h**2, laplacian(ny) / h**2
         self.L = np.kron(i, np.eye(ny)) + np.kron(np.eye(nx), j)
         self.waves = np.add.outer(np.linalg.eigvalsh(i), np.linalg.eigvalsh(j)).ravel()
@@ -153,11 +108,7 @@ class Solved:
         inner[[0, -1]] = 1.0
         D = [Q * c / (1 - rho**2) for c in inner]
         E = [-rho / (1 - rho**2) * Q for _ in range(nt - 1)]  # step k + 1 with step k
-        g, energy, logdet_noise = (
-            np.zeros((nt, ns)),
-            tracks.yy / noise,
-            tracks.n * np.log(noise),
-        )
+        g, energy, logdet_noise = np.zeros((nt, ns)), tracks.yy / noise, tracks.n * np.log(noise)
         for k, part in enumerate(tracks.parts):
             # taking the offsets out: the noise of a pass is noise I + offset² 1 1ᵀ
             shrink = s["offset"] ** 2 / (noise * (noise + part["n"] * s["offset"] ** 2))
@@ -178,9 +129,7 @@ class Solved:
         self.C, self.B, half = [], [], np.zeros((nt, ns))
         for k in range(nt):
             if k:
-                B = solve_triangular(
-                    self.C[-1], E[k - 1].T, lower=True, check_finite=False
-                ).T
+                B = solve_triangular(self.C[-1], E[k - 1].T, lower=True, check_finite=False).T
                 self.B.append(B)
                 D[k] -= B @ B.T
                 g[k] -= B @ half[k - 1]
@@ -188,17 +137,8 @@ class Solved:
             half[k] = solve_triangular(self.C[k], g[k], lower=True, check_finite=False)
         self.half = half
         logdet_post = 2 * sum(np.log(np.diag(C)).sum() for C in self.C)
-        logdet_prior = nt * (
-            ns * np.log(front) + 2 * np.log(kappa**2 + tracks.waves).sum()
-        ) - ns * (nt - 1) * np.log(1 - rho**2)
-        self.score = -0.5 * (
-            energy
-            - (half**2).sum()
-            + logdet_post
-            - logdet_prior
-            + logdet_noise
-            + tracks.n * np.log(2 * np.pi)
-        )
+        logdet_prior = nt * (ns * np.log(front) + 2 * np.log(kappa**2 + tracks.waves).sum()) - ns * (nt - 1) * np.log(1 - rho**2)
+        self.score = -0.5 * (energy - (half**2).sum() + logdet_post - logdet_prior + logdet_noise + tracks.n * np.log(2 * np.pi))
 
     @cached_property
     def mean(self):
@@ -206,9 +146,7 @@ class Solved:
         out = np.zeros_like(self.half)
         for k in reversed(range(len(out))):
             v = self.half[k] - (self.B[k].T @ out[k + 1] if k + 1 < len(out) else 0)
-            out[k] = solve_triangular(
-                self.C[k], v, lower=True, trans="T", check_finite=False
-            )
+            out[k] = solve_triangular(self.C[k], v, lower=True, trans="T", check_finite=False)
         return out
 
     @cached_property
@@ -216,13 +154,9 @@ class Solved:
         """The covariance of every step, and of every step with the one before: the selected inverse, backwards."""
         nt, same, cross = len(self.C), [None] * len(self.C), []
         for k in reversed(range(nt)):
-            own = cho_solve(
-                (self.C[k], True), np.eye(self.tracks.ns), check_finite=False
-            )
+            own = cho_solve((self.C[k], True), np.eye(self.tracks.ns), check_finite=False)
             if k + 1 < nt:
-                back = solve_triangular(
-                    self.C[k], self.B[k].T, lower=True, trans="T", check_finite=False
-                )
+                back = solve_triangular(self.C[k], self.B[k].T, lower=True, trans="T", check_finite=False)
                 cross.append(-same[k + 1] @ back.T)
                 own += back @ same[k + 1] @ back.T
             same[k] = own
@@ -237,34 +171,19 @@ class Solved:
         for k in np.unique(before):
             here = np.flatnonzero(before == k)
             rows, w = a[here], late[here]
-            mean[here], var[here] = (
-                (1 - w) * (rows @ self.mean[k]),
-                (1 - w) ** 2 * quad(rows, self.cov[0][k]),
-            )
+            mean[here], var[here] = (1 - w) * (rows @ self.mean[k]), (1 - w) ** 2 * quad(rows, self.cov[0][k])
             if t.nt > 1:
                 mean[here] += w * (rows @ self.mean[k + 1])
-                var[here] += w**2 * quad(rows, self.cov[0][k + 1]) + 2 * w * (
-                    1 - w
-                ) * quad(rows, self.cov[1][k].T)
+                var[here] += w**2 * quad(rows, self.cov[0][k + 1]) + 2 * w * (1 - w) * quad(rows, self.cov[1][k].T)
         return mean, np.sqrt(var)
 
     def offsets(self):
         """The offset of every pass (cm), by its number."""
         out, noise = {}, self.s["noise"] ** 2
         for k, part in enumerate(self.tracks.parts):
-            sea = (
-                self.mean[k]
-                if self.tracks.nt == 1
-                else np.concatenate([self.mean[k], self.mean[k + 1]])
-            )
+            sea = self.mean[k] if self.tracks.nt == 1 else np.concatenate([self.mean[k], self.mean[k + 1]])
             left = part["s"] - part["S"].T @ sea
-            out |= dict(
-                zip(
-                    part["passes"].tolist(),
-                    left / (part["n"] + noise / max(self.s["offset"], 1e-9) ** 2),
-                    strict=True,
-                )
-            )
+            out |= dict(zip(part["passes"].tolist(), left / (part["n"] + noise / max(self.s["offset"], 1e-9) ** 2), strict=True))
         return pd.Series(out).sort_index()
 
 
@@ -277,22 +196,9 @@ def fit(tracks, fixed=None, start=START):
         s = {**start, **fixed, **dict(zip(free, np.exp(v).tolist(), strict=True))}
         return -sum(Solved(s, one).score for one in tracks)
 
-    low, high = (
-        dict(range=60, size=2, memory=0.3, offset=1e-2, noise=0.3),
-        dict(range=3000, size=200, memory=2000, offset=30, noise=30),
-    )
-    found = minimize(
-        loss,
-        [np.log(start[k]) for k in free],
-        method="L-BFGS-B",
-        bounds=[(np.log(low[k]), np.log(high[k])) for k in free],
-        options=dict(ftol=1e-9),
-    )
-    return {
-        **start,
-        **fixed,
-        **dict(zip(free, np.exp(found.x).tolist(), strict=True)),
-    }, found
+    low, high = dict(range=60, size=2, memory=0.3, offset=1e-2, noise=0.3), dict(range=3000, size=200, memory=2000, offset=30, noise=30)
+    found = minimize(loss, [np.log(start[k]) for k in free], method="L-BFGS-B", bounds=[(np.log(low[k]), np.log(high[k])) for k in free], options=dict(ftol=1e-9))
+    return {**start, **fixed, **dict(zip(free, np.exp(found.x).tolist(), strict=True))}, found
 
 
 def write(name, content):

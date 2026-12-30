@@ -27,13 +27,8 @@ CUBE = f"{ROOT}/datacubes/v2-updated-october2024/" + TILE.format("", "G0120")
 MEAN = f"{ROOT}/composites/annual/v2-updated-september2025/" + TILE.format(
     "ocity", "120m"
 )
-START = CONFIG[
-    "start"
-]  # x, and the range of y with the trunk of the glacier, m (EPSG:3413)
-FIRST, LAST = (
-    CONFIG["first"],
-    CONFIG["last"],
-)  # km along the line, from its start to near the front
+START = CONFIG["start"]  # x, and the range of y with the trunk of the glacier, m (EPSG:3413)
+FIRST, LAST = CONFIG["first"], CONFIG["last"]  # km along the line, from its start to near the front
 LONGEST, SINCE = (
     CONFIG["longest"],
     CONFIG["since"],

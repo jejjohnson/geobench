@@ -10,18 +10,7 @@ introduction's (`../gp-four-forms/`), and four more come from the Kuroshio's (`.
 import json
 
 import numpy as np
-from model import (
-    DAYS,
-    HERE,
-    Cap,
-    Waves,
-    day_of,
-    grid,
-    harmonics,
-    readings,
-    settings,
-    summary,
-)
+from model import DAYS, HERE, Cap, Waves, day_of, grid, harmonics, readings, settings, summary
 
 from geobench.tutorials.figures import figure_module, pack, with_data, write_figures
 from geobench.tutorials.settings import read_settings
@@ -66,11 +55,7 @@ def saved(name):
 
 def the_cap():
     """Some of the mixtures on a grid, and how much of each one is inside."""
-    cap, lat, lon = (
-        Cap(24, Waves(0, 1, 0), settings("north")),
-        np.arange(-90, 91, 6.0),
-        np.arange(0, 360, 8.0),
-    )
+    cap, lat, lon = Cap(24, Waves(0, 1, 0), settings("north")), np.arange(-90, 91, 6.0), np.arange(0, 360, 8.0)
     shown = [0, 1, 2, 5, 10, 20, 40, 60, 80, 100, 120, cap.S - 1, 160, 200]
     maps = harmonics(grid(lat, lon), 24) @ cap.all[:, shown]
     return dict(
@@ -86,52 +71,19 @@ def the_cap():
 
 def figure_data():
     places, days, kelvin, _ = readings()
-    lat, lon = (
-        np.degrees(np.arcsin(places[:, 2])),
-        np.degrees(np.arctan2(places[:, 1], places[:, 0])),
-    )
+    lat, lon = np.degrees(np.arcsin(places[:, 2])), np.degrees(np.arctan2(places[:, 1], places[:, 0]))
     rng, day = np.random.default_rng(CONFIG["seed"]), day_of(days)
-    some = np.concatenate(
-        [rng.permutation(np.flatnonzero(day == d))[:A_DAY] for d in range(DAYS)]
-    )
-    one, line, pole, hidden = (
-        saved("compare_day"),
-        saved("compare_line"),
-        saved("pole"),
-        saved("hidden"),
-    )
-    M = dict(
-        small=f"{summary('small').M:,}",
-        large=f"{summary('large').M:,}",
-        north=f"{pole['north']['numbers']:,}",
-    )
+    some = np.concatenate([rng.permutation(np.flatnonzero(day == d))[:A_DAY] for d in range(DAYS)])
+    one, line, pole, hidden = saved("compare_day"), saved("compare_line"), saved("pole"), saved("hidden")
+    M = dict(small=f"{summary('small').M:,}", large=f"{summary('large').M:,}", north=f"{pole['north']['numbers']:,}")
     rooms = [
-        [
-            {
-                **r,
-                "mean": (np.array(r["mean"]) + line["middle"]).round(1).tolist(),
-                "gap": round(r["gap"], 3),
-            }
-            for r in line["rows"]
-            if r["room"] == room
-        ]
+        [{**r, "mean": (np.array(r["mean"]) + line["middle"]).round(1).tolist(), "gap": round(r["gap"], 3)} for r in line["rows"] if r["room"] == room]
         for room in (0, 8)
     ]
-    with (
-        np.load(HERE / "fits/compare_day.npz") as maps,
-        np.load(HERE / "fits/pole.npz") as cap,
-    ):
+    with np.load(HERE / "fits/compare_day.npz") as maps, np.load(HERE / "fits/pole.npz") as cap:
         middle = kelvin.mean()
         day_maps = dict(
-            lat=maps["lat"].tolist(),
-            lon=maps["lon"].tolist(),
-            means=pack(
-                np.clip(maps["means"] + middle, 180, 265),
-                scale=3,
-                kind=np.uint8,
-                zero=180,
-            ),
-            rows=one["maps"],
+            lat=maps["lat"].tolist(), lon=maps["lon"].tolist(), means=pack(np.clip(maps["means"] + middle, 180, 265), scale=3, kind=np.uint8, zero=180), rows=one["maps"]
         )
         u, s = cap["north_cap"]
         warming = dict(
@@ -139,12 +91,7 @@ def figure_data():
             times=cap["times"].tolist(), cap=[u.round(2).astype(float).round(2).tolist(), s.astype(float).round(3).tolist()], counted=cap["counted"][1].round(2).tolist(),
             span=[int(np.floor((u - 2 * s).min() / 10) * 10), int(np.ceil((u + 2 * s).max() / 10) * 10)],
         )  # fmt: skip
-        counted = [
-            [int(n), round(float(v), 2)]
-            for n, v in zip(
-                np.bincount(day, minlength=DAYS), cap["counted"][1], strict=True
-            )
-        ]
+        counted = [[int(n), round(float(v), 2)] for n, v in zip(np.bincount(day, minlength=DAYS), cap["counted"][1], strict=True)]
     return dict(
         N=len(kelvin), readings=one["readings"], large=summary("large").M, land=json.loads((HERE / "data/land.json").read_text()),
         lat=pack(lat[some], scale=100, kind=np.int16), lon=pack(lon[some], scale=100, kind=np.int16), T=pack(kelvin[some], scale=100, kind=np.uint16), d=pack(day[some], kind=np.uint8), days=counted,
@@ -158,17 +105,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js",
-            "gp_harmonic_features.md",
-            [HERE / "sphere.js"],
-            BORROWED,
-        ),
-        figure_data(),
-    )
-    print(
-        write_figures(
-            HERE / "html", "harmonic_features", module, FIGURES, INTRO / "start.css"
-        )
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_harmonic_features.md", [HERE / "sphere.js"], BORROWED), figure_data())
+    print(write_figures(HERE / "html", "harmonic_features", module, FIGURES, INTRO / "start.css"))

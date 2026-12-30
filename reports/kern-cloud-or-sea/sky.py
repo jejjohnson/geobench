@@ -17,36 +17,16 @@ from ridge import line  # noqa: E402
 CONFIG = read_settings(__file__)
 
 
-NAMES = (
-    "at 11.2 µm",
-    "11.2 less 12.3 µm",
-    "11.2 less 8.4 µm",
-    "3.9 less 11.2 µm",
-    "log of the spread",
-    "slant",
-)
+NAMES = "at 11.2 µm", "11.2 less 12.3 µm", "11.2 less 8.4 µm", "3.9 less 11.2 µm", "log of the spread", "slant"
 KINDS = "sea", "low or thin cloud", "high cloud"
-LOW, HIGH = (
-    CONFIG["low"],
-    CONFIG["high"],
-)  # °C that the satellite is colder than the buoy
+LOW, HIGH = CONFIG["low"], CONFIG["high"]  # °C that the satellite is colder than the buoy
 FARTHEST = CONFIG["farthest"]  # degrees, how slanted the satellite may look
 
 
 def six(bands, spread, slant):
     """The six columns, from the temperatures at 3.9, 8.4, 10.3, 11.2 and 12.3 micrometres, and the standard deviation at 11.2 in 3 x 3 pixels."""
     warm = bands[..., 3]
-    return np.stack(
-        [
-            warm,
-            warm - bands[..., 4],
-            warm - bands[..., 1],
-            bands[..., 0] - warm,
-            np.log(spread + 0.05),
-            slant,
-        ],
-        -1,
-    )
+    return np.stack([warm, warm - bands[..., 4], warm - bands[..., 1], bands[..., 0] - warm, np.log(spread + 0.05), slant], -1)
 
 
 def pixels():
@@ -58,22 +38,9 @@ def pixels():
     with np.load(HERE.parent / "kern-split-window/data/pairs.npz") as d:
         P = d["pixels"].astype(float)
         X = six(P[:, 4, :5], P[:, :, 3].std(1), d["slant"])
-        q = (
-            np.isfinite(X).all(1)
-            & (d["flag"] == 5)
-            & (d["error"] < 0.3)
-            & (d["slant"] < FARTHEST)
-        )
+        q = np.isfinite(X).all(1) & (d["flag"] == 5) & (d["error"] < 0.3) & (d["slant"] < FARTHEST)
         day = np.unique(d["time"] // 86400, return_inverse=True)[1]
-        X, sea, day, mask, sure = (
-            X[q],
-            d["sea"][q],
-            day[q],
-            P[q, 4, 5].astype(int),
-            (P[q, :, 5] == 0).all(1)
-            & (d["quality"][q] == 0)
-            & (np.ptp(P[q, :, 3], axis=1) < 1),
-        )
+        X, sea, day, mask, sure = X[q], d["sea"][q], day[q], P[q, 4, 5].astype(int), (P[q, :, 5] == 0).all(1) & (d["quality"][q] == 0) & (np.ptp(P[q, :, 3], axis=1) < 1)
     far = 1 / np.cos(np.radians(X[:, 5]))
     A = np.c_[np.ones(len(X)), X[:, :3], far, X[:, 1] * far]
     cold = A @ np.linalg.lstsq(A[sure], sea[sure], rcond=None)[0] - sea
@@ -108,9 +75,7 @@ def hinge(K, Y, ridge, tries=50):
                 break
             step, by = 1.0, full - a
             Kby = K @ by
-            while (
-                loss(a + step * by, Ka + step * Kby, t) > loss(a, Ka, t) and step > 1e-6
-            ):
+            while loss(a + step * by, Ka + step * Kby, t) > loss(a, Ka, t) and step > 1e-6:
                 step /= 2
             a, Ka = a + step * by, Ka + step * Kby
             use = t * Ka < 1
@@ -125,9 +90,5 @@ def scores(X, y, new, kernel, ridge, loss):
     m, s = X.mean(0), X.std(0)
     A, B = (X - m) / s, (new - m) / s
     K = kernel(A, A)
-    a = (
-        solve_ridge(K, labels(y), ridge)
-        if loss == "squares"
-        else hinge(K, labels(y), ridge)[0]
-    )
+    a = solve_ridge(K, labels(y), ridge) if loss == "squares" else hinge(K, labels(y), ridge)[0]
     return kernel(B, A) @ a, a

@@ -17,38 +17,18 @@ import numpy as np
 
 HERE = Path(__file__).parent
 FILE = "https://www.ncei.noaa.gov/data/oceans/ndbc/oceansites/DATA_GRIDDED/PAPA/OS_PAPA_200706_M_TSVM_50N145W_dy.nc"
-COLUMNS = {
-    "TEMP": "water",
-    "SW": "sunlight",
-    "LW": "longwave",
-    "WSPD": "wind",
-    "AIRT": "air",
-    "RELH": "humidity",
-    "ATMS": "pressure",
-}
+COLUMNS = {"TEMP": "water", "SW": "sunlight", "LW": "longwave", "WSPD": "wind", "AIRT": "air", "RELH": "humidity", "ATMS": "pressure"}
 
 if __name__ == "__main__":
     raw = urllib.request.urlopen(FILE, timeout=600).read()
     with netCDF4.Dataset("memory", memory=raw) as nc:
-        out = {
-            "depth": np.array(nc["DEPTH"][:], np.float32),
-            "day": np.floor(nc["TIME"][:]).astype(np.int32),
-        }  # days since 1950
+        out = {"depth": np.array(nc["DEPTH"][:], np.float32), "day": np.floor(nc["TIME"][:]).astype(np.int32)}  # days since 1950
         for name, ours in COLUMNS.items():
-            values, flag = (
-                np.ma.filled(nc[name][:].astype(float), np.nan).squeeze(),
-                np.ma.filled(nc[name + "_QC"][:], 9).squeeze(),
-            )
-            assert set(np.unique(flag[np.isfinite(values)])) <= {1, 2}, (
-                name
-            )  # good, and probably good
+            values, flag = np.ma.filled(nc[name][:].astype(float), np.nan).squeeze(), np.ma.filled(nc[name + "_QC"][:], 9).squeeze()
+            assert set(np.unique(flag[np.isfinite(values)])) <= {1, 2}, name  # good, and probably good
             out[ours] = values.astype(np.float32)
     assert (np.diff(out["day"]) == 1).all()  # no day twice, and none left out
-    full = [
-        tuple(row[np.isfinite(row)])
-        for row in out["water"]
-        if np.isfinite(row).sum() > 8
-    ]
+    full = [tuple(row[np.isfinite(row)]) for row in out["water"] if np.isfinite(row).sum() > 8]
     assert len(set(full)) == len(full)  # no profile twice
     (HERE / "data").mkdir(exist_ok=True)
     np.savez_compressed(HERE / "data/papa.npz", **out)

@@ -21,33 +21,19 @@ PRIORS = {k: jnp.asarray(v, float) for k, v in CONFIG["priors"].items()}
 
 
 def kernel(s):
-    return kl.Matern(
-        nu=CONFIG["smoothness"],
-        lengthscale=jnp.exp(s["length"]),
-        variance=jnp.exp(2 * s["size"]),
-    )
+    return kl.Matern(nu=CONFIG["smoothness"], lengthscale=jnp.exp(s["length"]), variance=jnp.exp(2 * s["size"]))
 
 
 def factor(s, X, there):
     """Cholesky factor of the covariance of the runs that are there."""
-    return jnp.linalg.cholesky(
-        jnp.where(there[:, None] & there, kernel(s)(X, X), 0.0)
-        + jnp.diag(jnp.where(there, jnp.exp(2 * s["noise"]), 1.0))
-    )
+    return jnp.linalg.cholesky(jnp.where(there[:, None] & there, kernel(s)(X, X), 0.0) + jnp.diag(jnp.where(there, jnp.exp(2 * s["noise"]), 1.0)))
 
 
 def loss(s, X, y, there):
     """-log p(y) - log p(settings), up to a constant. The values y are standardised, and their mean has a prior of its own."""
-    z = solve_triangular(
-        factor(s, X, there), jnp.where(there, y - s["mean"], 0.0), lower=True
-    )
-    fit = (
-        0.5 * z @ z
-        + jnp.where(there, jnp.log(jnp.diag(factor(s, X, there))), 0.0).sum()
-    )
-    return fit + sum(
-        0.5 * jnp.sum(((s[k] - m) / w) ** 2) for k, (m, w) in PRIORS.items()
-    )
+    z = solve_triangular(factor(s, X, there), jnp.where(there, y - s["mean"], 0.0), lower=True)
+    fit = 0.5 * z @ z + jnp.where(there, jnp.log(jnp.diag(factor(s, X, there))), 0.0).sum()
+    return fit + sum(0.5 * jnp.sum(((s[k] - m) / w) ** 2) for k, (m, w) in PRIORS.items())
 
 
 START = {k: (jnp.full(4, v[0]) if k == "length" else v[0]) for k, v in PRIORS.items()}
@@ -58,15 +44,7 @@ _slope = jax.jit(jax.value_and_grad(lambda flat, *runs: loss(BACK(flat), *runs))
 def fit(X, y, there, start=FLAT):
     """The most likely settings, as one vector."""
     value = lambda v: [np.asarray(a, float) for a in _slope(v, X, y, there)]
-    return jnp.asarray(
-        minimize(
-            value,
-            np.asarray(start),
-            jac=True,
-            method="L-BFGS-B",
-            options=dict(maxiter=CONFIG["steps"]),
-        ).x
-    )
+    return jnp.asarray(minimize(value, np.asarray(start), jac=True, method="L-BFGS-B", options=dict(maxiter=CONFIG["steps"])).x)
 
 
 def predict(flat, X, y, there, new):
@@ -74,39 +52,18 @@ def predict(flat, X, y, there, new):
     s = BACK(flat)
     L, across = factor(s, X, there), jnp.where(there[:, None], kernel(s)(X, new), 0.0)
     half = solve_triangular(L, across, lower=True)
-    mean = s["mean"] + half.T @ solve_triangular(
-        L, jnp.where(there, y - s["mean"], 0.0), lower=True
-    )
+    mean = s["mean"] + half.T @ solve_triangular(L, jnp.where(there, y - s["mean"], 0.0), lower=True)
     return mean, jnp.sqrt(jnp.maximum(jnp.exp(2 * s["size"]) - (half**2).sum(0), 1e-12))
 
 
 def path(flat, X, y, there, new, key):
     """One draw of the function at new places, by Matheron's rule on random waves."""
     s, (one, two) = BACK(flat), jax.random.split(key)
-    basis = dict(
-        zip(
-            ("variance", "lengthscale", "omega", "phase", "weights"),
-            kl.draw_rff_cosine_basis(
-                kernel(s),
-                one,
-                n_paths=1,
-                n_features=CONFIG["waves"],
-                in_features=X.shape[1],
-            ),
-            strict=True,
-        )
-    )
+    basis = dict(zip(("variance", "lengthscale", "omega", "phase", "weights"), kl.draw_rff_cosine_basis(kernel(s), one, n_paths=1, n_features=CONFIG["waves"], in_features=X.shape[1]), strict=True))
     prior = lambda at: kl.evaluate_rff_cosine_paths(at, **basis)[0]
     noise = jnp.exp(s["noise"]) * jax.random.normal(two, y.shape)
-    weights = cho_solve(
-        (factor(s, X, there), True),
-        jnp.where(there, y - s["mean"] - prior(X) - noise, 0.0),
-    )
-    return (
-        s["mean"]
-        + prior(new)
-        + jnp.where(there[:, None], kernel(s)(X, new), 0.0).T @ weights
-    )
+    weights = cho_solve((factor(s, X, there), True), jnp.where(there, y - s["mean"] - prior(X) - noise, 0.0))
+    return s["mean"] + prior(new) + jnp.where(there[:, None], kernel(s)(X, new), 0.0).T @ weights
 
 
 # ---- the rules: the larger, the better, for a function that should be small

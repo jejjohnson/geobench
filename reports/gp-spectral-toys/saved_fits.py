@@ -22,19 +22,13 @@ def basis(inputs, sizes, half_widths):
     parts = []
     for d, (size, half) in enumerate(zip(sizes, half_widths)):
         j = np.arange(1, size + 1)
-        parts.append(
-            np.sin(j * np.pi * (inputs[:, d : d + 1] + half) / (2 * half))
-            / np.sqrt(half)
-        )
+        parts.append(np.sin(j * np.pi * (inputs[:, d : d + 1] + half) / (2 * half)) / np.sqrt(half))
     return (parts[0][:, :, None] * parts[1][:, None, :]).reshape(len(inputs), -1)
 
 
 def density(fit):
     """The spectral density of the Matérn-5/2 at the frequency of each sine, (M,)."""
-    grids = [
-        np.arange(1, m + 1) * np.pi / (2 * h)
-        for m, h in zip(fit["sizes"], fit["half_widths"])
-    ]
+    grids = [np.arange(1, m + 1) * np.pi / (2 * h) for m, h in zip(fit["sizes"], fit["half_widths"])]
     wx, wy = np.meshgrid(*grids, indexing="ij")
     lx, ly = fit["lengthscales"]
     q = (wx * lx) ** 2 + (wy * ly) ** 2
@@ -51,9 +45,7 @@ def predict_latent(fit, inputs, year=None):
     extra = np.zeros((len(inputs), len(fit["weights"]) - phi.shape[1]))
     extra[:, 0] = fit["constant_prior_sd"]
     if year is not None:
-        extra[np.arange(len(inputs)), 1 + np.asarray(year) - int(fit["first_year"])] = (
-            fit["year_prior_sd"]
-        )
+        extra[np.arange(len(inputs)), 1 + np.asarray(year) - int(fit["first_year"])] = fit["year_prior_sd"]
     elif extra.shape[1] > 1:
         extra[:, 1:] = fit["year_prior_sd"] / (extra.shape[1] - 1)
     phi = np.hstack([phi, extra])

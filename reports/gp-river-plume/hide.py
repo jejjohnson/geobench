@@ -13,19 +13,7 @@ import json
 
 import jax.numpy as jnp
 import numpy as np
-from model import (
-    HERE,
-    MAIN,
-    SEED,
-    WINDOWS,
-    climb,
-    exact_map,
-    exact_score,
-    read,
-    score,
-    sparse_map,
-    spread,
-)
+from model import HERE, MAIN, SEED, WINDOWS, climb, exact_map, exact_score, read, score, sparse_map, spread
 from places import start
 from windows import MOVE, STAY, moving
 
@@ -36,10 +24,7 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-GAP, FEWEST = (
-    CONFIG["gap"],
-    CONFIG["fewest"],
-)  # days between two passes, and readings that a pass needs
+GAP, FEWEST = CONFIG["gap"], CONFIG["fewest"]  # days between two passes, and readings that a pass needs
 METHODS = ("exact", "vfe", "fitc", "fitc_moved", "vfe_moved", "subset", "mean")
 
 
@@ -58,24 +43,12 @@ def predict(method, x, y, new):
     if method == "mean":
         return np.full(len(new), y.mean()), np.full(len(new), y.var())
     if method in ("exact", "subset"):
-        rows = (
-            np.arange(len(y))
-            if method == "exact"
-            else np.random.default_rng(SEED).choice(len(y), STAY, replace=False)
-        )
-        theta, _, _ = climb(
-            exact_score, theta, x[rows], y[rows], steps=6 if method == "exact" else 60
-        )
+        rows = np.arange(len(y)) if method == "exact" else np.random.default_rng(SEED).choice(len(y), STAY, replace=False)
+        theta, _, _ = climb(exact_score, theta, x[rows], y[rows], steps=6 if method == "exact" else 60)
         mean, var = exact_map(theta, x[rows], y[rows], new)
     elif method.endswith("_moved"):
         way = method.removesuffix("_moved")
-        p, _, _ = climb(
-            lambda p, x, y: moving(p, x, y, way, MOVE, unit),
-            np.r_[theta, (x[spread(x, MOVE, unit)] / unit).ravel()],
-            x,
-            y,
-            steps=200,
-        )
+        p, _, _ = climb(lambda p, x, y: moving(p, x, y, way, MOVE, unit), np.r_[theta, (x[spread(x, MOVE, unit)] / unit).ravel()], x, y, steps=200)
         theta = p[:5]
         mean, var = sparse_map(theta, p[5:].reshape(MOVE, 3) * unit, x, y, way, new)
     else:
@@ -88,12 +61,7 @@ def predict(method, x, y, new):
 def one(number):
     day = read(WINDOWS[MAIN])
     hidden = passes(day) == number
-    x, y, new, truth = (
-        jnp.asarray(day.where[~hidden]),
-        day.y[~hidden],
-        day.where[hidden],
-        day.y[hidden],
-    )
+    x, y, new, truth = jnp.asarray(day.where[~hidden]), day.y[~hidden], day.where[hidden], day.y[hidden]
     out = dict(hidden=int(hidden.sum()), day=float(new[:, 2].mean()))
     for method in METHODS:
         mean, var = predict(method, x, y, new)
@@ -112,10 +80,7 @@ if __name__ == "__main__":
     weight = np.array([row["hidden"] for row in rows])
     said = {}
     for method in METHODS:
-        part = {
-            name: np.array([row[method][name] for row in rows])
-            for name in ("rmse", "nats", "inside", "bar")
-        }
+        part = {name: np.array([row[method][name] for row in rows]) for name in ("rmse", "nats", "inside", "bar")}
         gap = part["nats"] - np.array([row["exact"]["nats"] for row in rows])
         said[method] = dict(
             rmse=float(np.sqrt((weight * part["rmse"] ** 2).sum() / weight.sum())), nats=float((weight * part["nats"]).sum() / weight.sum()),
@@ -123,9 +88,4 @@ if __name__ == "__main__":
             behind=float(gap.mean()), behind_error=float(gap.std(ddof=1) / np.sqrt(len(gap))), better=int((gap > 0).sum()),
         )  # fmt: skip
         print(method, {k: round(v, 3) for k, v in said[method].items()})
-    (HERE / "fits/hidden.json").write_text(
-        json.dumps(
-            dict(passes=len(rows), readings=int(weight.sum()), methods=said, rows=rows),
-            indent=1,
-        )
-    )
+    (HERE / "fits/hidden.json").write_text(json.dumps(dict(passes=len(rows), readings=int(weight.sum()), methods=said, rows=rows), indent=1))

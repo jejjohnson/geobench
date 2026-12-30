@@ -37,9 +37,7 @@ def found(name, count, seed):
     d, rng = looks(), np.random.default_rng([seed, count])
     rows = rng.choice(len(d["water"]), count, replace=False)
     x, s = (standard(v[rows]) for v in (variable(d, name, rng), standard(d["angle"])))
-    return {
-        str(r): float(chance(table(x, r), table(s, r), rng) <= ALARMS) for r in RULES
-    }
+    return {str(r): float(chance(table(x, r), table(s, r), rng) <= ALARMS) for r in RULES}
 
 
 def water_link(number, count, seed):

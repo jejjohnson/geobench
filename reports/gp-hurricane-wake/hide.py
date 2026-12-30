@@ -53,13 +53,7 @@ def between(night, clear, warm):
 def summary_of(rows, kind):
     miss, bar = (np.array([row[kind][k] for row in rows], float) for k in (0, 1))
     miss, bar = miss[np.isfinite(miss)], bar[np.isfinite(miss)]
-    return dict(
-        rmse=np.sqrt((miss**2).mean()),
-        mean=miss.mean(),
-        inside=(np.abs(miss) < 2 * bar).mean() if np.isfinite(bar).all() else None,
-        bar=bar.mean() if np.isfinite(bar).all() else None,
-        count=len(miss),
-    )
+    return dict(rmse=np.sqrt((miss**2).mean()), mean=miss.mean(), inside=(np.abs(miss) < 2 * bar).mean() if np.isfinite(bar).all() else None, bar=bar.mean() if np.isfinite(bar).all() else None, count=len(miss))
 
 
 def models(sea, level, rng, again=False):
@@ -70,15 +64,10 @@ def models(sea, level, rng, again=False):
     for name in ("grouped", "alone"):
         if again:
             start = first_places(sea, PLACES, rng, guess())
-            theta, places, state, _ = train(
-                sea, level, guess(), start, rng, grouped=name == "grouped"
-            )
+            theta, places, state, _ = train(sea, level, guess(), start, rng, grouped=name == "grouped")
         else:
             theta, places, state = load(name)
-        ways[name] = (
-            lambda z, a=(theta, places, state): predict(*a, z),
-            float(jnp.exp(theta[3])),
-        )
+        ways[name] = (lambda z, a=(theta, places, state): predict(*a, z), float(jnp.exp(theta[3])))
     x, y = sea.batch(rng, FEW, True)
     x, y = jnp.asarray(x), jnp.asarray(y - level)
     theta, _ = climb_settings(lambda t: exact_score(t, x, y), guess())
@@ -105,17 +94,9 @@ def code(sea, rows):
 def squares(sea, rows):
     """Mean place, time and temperature of the readings `rows` by night and square, with their number."""
     x, y = sea.at(rows)
-    kinds, at, count = np.unique(
-        code(sea, rows), return_inverse=True, return_counts=True
-    )
+    kinds, at, count = np.unique(code(sea, rows), return_inverse=True, return_counts=True)
     mean = lambda v: np.bincount(at, v) / count
-    return (
-        kinds // 10**7,
-        kinds % 10**7,
-        np.stack([mean(x[:, k]) for k in range(3)], 1),
-        mean(y),
-        count,
-    )
+    return kinds // 10**7, kinds % 10**7, np.stack([mean(x[:, k]) for k in range(3)], 1), mean(y), count
 
 
 def buoys(sea, level, rng):
@@ -132,64 +113,26 @@ def buoys(sea, level, rng):
         warm = [looks[night == n][:, near] for n in range(NIGHTS)]
         clear = [n for n in range(NIGHTS) if (warm[n] > 0).sum() > 50]
         seen = [celsius(warm[n][warm[n] > 0]).mean() for n in clear]
-        new = np.stack(
-            [
-                np.full(NIGHTS, here[0]),
-                np.full(NIGHTS, here[1]),
-                np.arange(NIGHTS) + MIDNIGHT,
-            ],
-            1,
-        )
+        new = np.stack([np.full(NIGHTS, here[0]), np.full(NIGHTS, here[1]), np.arange(NIGHTS) + MIDNIGHT], 1)
         said = {way: ask(function, new) for way, (function, _) in ways.items()}
         for n in np.flatnonzero(np.isfinite(water)):
-            row = dict(
-                buoy=name,
-                night=int(n),
-                water=water[n],
-                cloudy=bool((looks[night == n][:, wide] > 0).sum() == 0),
-                clear=int(n) in clear,
-            )
-            row |= {
-                way: [float(m[n] + level - water[n]), with_shared(s[n], way, ways)]
-                for way, (m, s) in said.items()
-            }
+            row = dict(buoy=name, night=int(n), water=water[n], cloudy=bool((looks[night == n][:, wide] > 0).sum() == 0), clear=int(n) in clear)
+            row |= {way: [float(m[n] + level - water[n]), with_shared(s[n], way, ways)] for way, (m, s) in said.items()}
             # the satellite's own mean on a clear night, and between the clear nights otherwise
             row["line"] = [between(n, clear, seen) - water[n], None]
             rows.append(row)
-    kinds = {
-        "all": rows,
-        "cloudy": [r for r in rows if r["cloudy"]],
-        "clear": [r for r in rows if r["clear"]],
-    }
-    return dict(
-        places=places,
-        rows=rows,
-        exact_settings=settings,
-        table={
-            k: {
-                way: summary_of(v, way) for way in ("grouped", "alone", "exact", "line")
-            }
-            for k, v in kinds.items()
-        },
-    )
+    kinds = {"all": rows, "cloudy": [r for r in rows if r["cloudy"]], "clear": [r for r in rows if r["clear"]]}
+    return dict(places=places, rows=rows, exact_settings=settings, table={k: {way: summary_of(v, way) for way in ("grouped", "alone", "exact", "line")} for k, v in kinds.items()})
 
 
 def holes(sea, rng):
     """Cut the holes where at least two thirds of the squares have readings."""
     found, hidden, spot = [], np.zeros(len(sea), bool), sea.pixel
     while len(found) < HOLES:
-        night, centre = (
-            int(rng.integers(1, NIGHTS - LONG - 1)),
-            rng.uniform([-750, -650], [950, 750]),
-        )
+        night, centre = int(rng.integers(1, NIGHTS - LONG - 1)), rng.uniform([-750, -650], [950, 750])
         inside = np.hypot(*(spot - centre).T) < RADIUS
-        rows = np.flatnonzero(
-            inside[sea.row] & (sea.night >= night) & (sea.night < night + LONG)
-        )
-        apart = all(
-            abs(night - n) >= LONG or np.hypot(*(centre - c)) > 2 * RADIUS
-            for n, c in found
-        )
+        rows = np.flatnonzero(inside[sea.row] & (sea.night >= night) & (sea.night < night + LONG))
+        apart = all(abs(night - n) >= LONG or np.hypot(*(centre - c)) > 2 * RADIUS for n, c in found)
         full = len(np.unique(code(sea, rows))) / (LONG * np.pi * RADIUS**2 / SIDE**2)
         if apart and full > 2 / 3:
             found.append((night, centre))
@@ -210,55 +153,20 @@ def holes(sea, rng):
     for i in range(len(warm)):
         if count[i] < 100:
             continue
-        hole = min(
-            range(HOLES),
-            key=lambda h: (
-                np.hypot(*(place[i, :2] - found[h][1]))
-                + 1e4 * (not 0 <= night[i] - found[h][0] < LONG)
-            ),
-        )
+        hole = min(range(HOLES), key=lambda h: np.hypot(*(place[i, :2] - found[h][1])) + 1e4 * (not 0 <= night[i] - found[h][0] < LONG))
         row = dict(hole=hole, night=int(night[i]))
         for way, (m, s) in said.items():
             row[way] = [float(m[i] + level - warm[i]), with_shared(s[i], way, ways)]
         pairs = by_square.get(int(square[i]), [])
-        row["line"] = [
-            between(night[i], [p[0] for p in pairs], [p[1] for p in pairs]) - warm[i],
-            None,
-        ]
+        row["line"] = [between(night[i], [p[0] for p in pairs], [p[1] for p in pairs]) - warm[i], None]
         rows.append(row)
     names = ("grouped", "alone", "exact", "line")
-    each = {
-        way: [
-            summary_of([r for r in rows if r["hole"] == h], way)["rmse"]
-            for h in range(HOLES)
-        ]
-        for way in names
-    }
+    each = {way: [summary_of([r for r in rows if r["hole"] == h], way)["rmse"] for h in range(HOLES)] for way in names}
     # how sure is the difference? draw the holes again
     draws = rng.integers(HOLES, size=(4000, HOLES))
-    more = {
-        way: np.array(each[way]) - np.array(each["grouped"])
-        for way in names
-        if way != "grouped"
-    }
-    gain = {
-        way: dict(
-            mean=m.mean(),
-            low=np.percentile(m[draws].mean(1), 2.5),
-            high=np.percentile(m[draws].mean(1), 97.5),
-        )
-        for way, m in more.items()
-    }
-    return dict(
-        squares=len(rows),
-        hidden=int(hidden.sum()),
-        holes=[dict(night=n, centre=c.tolist()) for n, c in found],
-        exact_settings=settings,
-        trained={way: noise for way, (_, noise) in ways.items()},
-        table={way: summary_of(rows, way) for way in names},
-        by_hole=each,
-        gain=gain,
-    )
+    more = {way: np.array(each[way]) - np.array(each["grouped"]) for way in names if way != "grouped"}
+    gain = {way: dict(mean=m.mean(), low=np.percentile(m[draws].mean(1), 2.5), high=np.percentile(m[draws].mean(1), 97.5)) for way, m in more.items()}
+    return dict(squares=len(rows), hidden=int(hidden.sum()), holes=[dict(night=n, centre=c.tolist()) for n, c in found], exact_settings=settings, trained={way: noise for way, (_, noise) in ways.items()}, table={way: summary_of(rows, way) for way in names}, by_hole=each, gain=gain)
 
 
 if __name__ == "__main__":
@@ -267,11 +175,5 @@ if __name__ == "__main__":
     said = dict(buoys=buoys(sea, level, rng))
     print(json.dumps(said["buoys"]["table"], indent=1, default=float), flush=True)
     said["holes"] = holes(sea, rng)
-    print(
-        json.dumps(
-            {k: v for k, v in said["holes"].items() if k != "holes"},
-            indent=1,
-            default=float,
-        )
-    )
+    print(json.dumps({k: v for k, v in said["holes"].items() if k != "holes"}, indent=1, default=float))
     write_json("hidden", said)

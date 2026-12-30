@@ -28,28 +28,8 @@ np.add.at(count, tuple(index.T), 1)
 i, j = np.indices(size).reshape(2, -1)
 centre = low + (np.column_stack([i, j]) + 0.5) * CELL
 inside = (Delaunay(place).find_simplex(centre) >= 0) | (count.ravel() > 0)
-table = pd.DataFrame(
-    {"east_km": centre[:, 0], "north_km": centre[:, 1], "sources": count.ravel()}
-)[inside]
+table = pd.DataFrame({"east_km": centre[:, 0], "north_km": centre[:, 1], "sources": count.ravel()})[inside]
 table.to_csv(sys.argv[1], index=False)
-print(
-    len(place),
-    "sources,",
-    len(table),
-    "cells,",
-    (table.sources == 0).mean().round(2),
-    "empty, most",
-    table.sources.max(),
-    "mean",
-    table.sources.mean().round(2),
-    "variance/mean",
-    (table.sources.var() / table.sources.mean()).round(2),
-)
-print(
-    "east and north of",
-    low,
-    "from longitude",
-    sources.longitudes.min(),
-    "latitude",
-    sources.latitudes.min(),
-)
+print(len(place), "sources,", len(table), "cells,", (table.sources == 0).mean().round(2), "empty, most", table.sources.max(),
+      "mean", table.sources.mean().round(2), "variance/mean", (table.sources.var() / table.sources.mean()).round(2))
+print("east and north of", low, "from longitude", sources.longitudes.min(), "latitude", sources.latitudes.min())

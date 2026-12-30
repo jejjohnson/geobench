@@ -29,18 +29,9 @@ if __name__ == "__main__":
     home = z["pads"][0] * len(z["lon"]) + z["pads"][1]
     for name, month in dict(august=8, january=1).items():
         days = slice(day(2021, month), day(2021, month + 1))
-        maps = (
-            z["struck"][days][z["seen"][days]].reshape(-1, len(z["km"])).astype(float)
-        )
+        maps = z["struck"][days][z["seen"][days]].reshape(-1, len(z["km"])).astype(float)
         model = on_the_map(z["km"])
-        prior, theta = (
-            lgm.LGMPrior(model.components),
-            {
-                "field.range_sigma": jnp.asarray(
-                    fitted[name]["inla"]["one_gaussian"]["mode"]
-                )
-            },
-        )
+        prior, theta = lgm.LGMPrior(model.components), {"field.range_sigma": jnp.asarray(fitted[name]["inla"]["one_gaussian"]["mode"])}
         table = counts(z["km"], maps.sum(0), len(maps))
         A = prior.projector(table)
 
@@ -48,14 +39,7 @@ if __name__ == "__main__":
 
         def middle(k, step, latent=latent, table=table, A=A, shift=shift, model=model):
             likelihood = model.likelihood.build(k, {}, table)
-            r = laplace_mode(
-                latent,
-                likelihood,
-                projector=A,
-                offset=shift,
-                damping=step,
-                max_iter=200,
-            )
+            r = laplace_mode(latent, likelihood, projector=A, offset=shift, damping=step, max_iter=200)
             return A.mv(r.mode), r.converged
 
         middle = jax.jit(middle, static_argnums=1)
@@ -72,19 +56,8 @@ if __name__ == "__main__":
             again.append(np.asarray(f))
         spread = np.stack(again).std(0)
         said = np.sqrt(np.asarray(var))
-        out[name] = dict(
-            pads_said=float(said[home]),
-            pads_days=float(spread[home]),
-            ratio=float(np.median(spread / said)),
-            high=float(np.quantile(spread / said, 0.9)),
-        )
+        out[name] = dict(pads_said=float(said[home]), pads_days=float(spread[home]), ratio=float(np.median(spread / said)), high=float(np.quantile(spread / said, 0.9)))
         # the day with the most cells, and how many days would explain the spread
-        out[name] |= dict(
-            most_cells=int(maps.sum(1).max()),
-            quiet_days=int((maps.sum(1) < 20).sum()),
-            full_steps=settled[1.0],
-            half_steps=settled[0.5],
-            draws=DRAWS,
-        )
+        out[name] |= dict(most_cells=int(maps.sum(1).max()), quiet_days=int((maps.sum(1) < 20).sum()), full_steps=settled[1.0], half_steps=settled[0.5], draws=DRAWS)
         print(name, out[name], flush=True)
     (HERE / "fits/breaks.json").write_text(json.dumps(out, indent=1) + "\n")

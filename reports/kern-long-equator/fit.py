@@ -276,7 +276,9 @@ if __name__ == "__main__":
     )
     said["maps"] = {
         name: np.round(
-            predict(said["sets"][name][0]["dials"], SETS[name], A, y, inputs(place)),
+            predict(
+                said["sets"][name][0]["dials"], SETS[name], A, y, inputs(place)
+            ),
             2,
         ).tolist()
         for name in ("one length", "two")

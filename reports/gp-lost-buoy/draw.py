@@ -32,36 +32,13 @@ FIGURES = {
 def figure_data():
     table, fit = readings(), json.loads((HERE / "fits/buoys.json").read_text())
     level = table["height_cm"].mean()
-    tracks = np.stack(
-        [
-            (table["lon"] - np.mean(EAST)) * 2000,
-            (table["lat"] - np.mean(NORTH)) * 2000,
-            (table["day"] + 5) * 1000,
-            (table["height_cm"] - level) * 50,
-        ],
-        axis=1,
-    )
+    tracks = np.stack([(table["lon"] - np.mean(EAST)) * 2000, (table["lat"] - np.mean(NORTH)) * 2000, (table["day"] + 5) * 1000, (table["height_cm"] - level) * 50], axis=1)
     buoys = pd.read_csv(HERE / "data/buoys.csv").query("day > -0.01")
     with np.load(HERE / "fits/clouds.npz") as file:
-        best, slope, rest = (
-            file[f"{LOST} {way}"] for way in ("best map", "slope", "slope and rest")
-        )
+        best, slope, rest = (file[f"{LOST} {way}"] for way in ("best map", "slope", "slope and rest"))
     rows = [row for buoy in fit["buoys"].values() for row in buoy["rows"]]
-    middle = lambda take: [
-        round(
-            float(
-                np.median(
-                    [v for r in rows if r["day"] == day and (v := take(r)) is not None]
-                )
-            ),
-            1,
-        )
-        for day in range(1, 21)
-    ]
-    share = lambda way: [
-        round(100 * float(np.mean([r[way]["share"] <= p for r in rows])), 1)
-        for p in np.linspace(0, 1, 21)
-    ]
+    middle = lambda take: [round(float(np.median([v for r in rows if r["day"] == day and (v := take(r)) is not None])), 1) for day in range(1, 21)]
+    share = lambda way: [round(100 * float(np.mean([r[way]["share"] <= p for r in rows])), 1) for p in np.linspace(0, 1, 21)]
     return dict(
         tracks=pack(tracks), land=json.loads((HERE / "data/land.json").read_text()),
         buoys={str(name): part[["day", "lon", "lat"]].round(2).to_numpy().tolist() for name, part in buoys.groupby("buoy")},
@@ -73,10 +50,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js", "gp_samples.md", [HERE / "lost.js"], BORROWED
-        ),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_samples.md", [HERE / "lost.js"], BORROWED), figure_data())
     print(write_figures(HERE / "html", "samples", module, FIGURES, INTRO / "start.css"))

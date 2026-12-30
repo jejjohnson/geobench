@@ -20,11 +20,8 @@ The report is https://claude.ai/artifact/WHWBBD558na3iSXxFrA4ti . Do not refit: 
 
 ```python
 from saved_fits import load, predict_latent
-
 fit = load("fits/sla_gaussian.all.0.npz")
-mean, variance = predict_latent(
-    fit, inputs
-)  # (P, 2): x_1000km, y_1000km as in the table
+mean, variance = predict_latent(fit, inputs)  # (P, 2): x_1000km, y_1000km as in the table
 ```
 
 Cases: sla_gaussian, sla_ten_days (one 10-day cycle, the poor choice), raw_gaussian, raw_student,

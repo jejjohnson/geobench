@@ -7,17 +7,12 @@ pyrox's pages load (`docs/gp/figures/many.mjs`). The small tools that draw a sli
 and the styles, are the introduction's (`../gp-four-forms/start.js` and `start.css`).
 """
 
+
 import numpy as np
 import pandas as pd
 from model import HERE, NAMES, readings, tuned
 
-from geobench.tutorials.figures import (
-    figure_module,
-    pack,
-    rounded,
-    with_data,
-    write_figures,
-)
+from geobench.tutorials.figures import figure_module, pack, rounded, with_data, write_figures
 from geobench.tutorials.runs import rms
 
 
@@ -33,16 +28,7 @@ FIGURES = {
     "walk": "A walk across the front",
     "together": "Switch the ties on and off",
 }
-SCALES = dict(
-    height=100,
-    warmth=1000,
-    stack=1000,
-    east=10000,
-    north=10000,
-    one=100,
-    ratio=1000,
-    noaa=1000,
-)
+SCALES = dict(height=100, warmth=1000, stack=1000, east=10000, north=10000, one=100, ratio=1000, noaa=1000)
 
 
 def open_npz(name):
@@ -53,57 +39,29 @@ def open_npz(name):
 def figure_data():
     heights, buoys = readings()
     grid = pd.read_csv(HERE / "data/temperature.csv")
-    noaa, level, level_c = (
-        grid["temp_c"].to_numpy(),
-        heights["height_cm"].mean(),
-        buoys["temp_c"].mean(),
-    )
-    fit, second, ratio, one = (
-        open_npz("maps.npz"),
-        open_npz("stack.npz"),
-        open_npz("ratio.npz"),
-        open_npz("one_satellite.npz"),
-    )
+    noaa, level, level_c = grid["temp_c"].to_numpy(), heights["height_cm"].mean(), buoys["temp_c"].mean()
+    fit, second, ratio, one = open_npz("maps.npz"), open_npz("stack.npz"), open_npz("ratio.npz"), open_npz("one_satellite.npz")
     scores = pd.read_csv(HERE / "fits/scores.csv").set_index("ties")
     settings = scores[list(NAMES)].astype(float)
 
-    maps = {
-        "noaa": noaa,
-        "stack": second["sigma"] + level_c,
-        "stack_sd": second["sigma_sd"],
-    }
+    maps = {"noaa": noaa, "stack": second["sigma"] + level_c, "stack_sd": second["sigma_sd"]}
     for key, values in fit.items():
         if key.startswith(("east_sd", "north_sd")):
             continue
-        maps[key] = values + (
-            0
-            if "_sd_" in key
-            else dict(height=level, warmth=level_c).get(key.split("_")[0], 0)
-        )
+        maps[key] = values + (0 if "_sd_" in key else dict(height=level, warmth=level_c).get(key.split("_")[0], 0))
     maps |= {f"ratio_{i}": row for i, row in enumerate(ratio["map"])}
-    maps |= {
-        "one_without": one["without"],
-        "one_with": one["with_buoys"],
-        "one_sd_without": one["without_sd"],
-        "one_sd_with": one["with_buoys_sd"],
-    }
+    maps |= {"one_without": one["without"], "one_with": one["with_buoys"], "one_sd_without": one["without_sd"], "one_sd_with": one["with_buoys_sd"]}
 
     left = pd.read_csv(HERE / "fits/left_out.csv", dtype=dict(ties=str))
     left = left[left["hidden"] == "group"]
     current = left[left["kind"] != "warmth"]
     # the rows of a hidden group come in the order of the buoys' table, first the east and then the north
-    guess = {
-        name: {key: np.empty(len(buoys)) for key in "uv"} for name in ("alone", "tied")
-    }
+    guess = {name: {key: np.empty(len(buoys)) for key in "uv"} for name in ("alone", "tied")}
     for name, ties in (("alone", "00"), ("tied", "01")):
         for g, rows_ in current[current["ties"] == ties].groupby("group"):
             for key, kind in (("u", "east"), ("v", "north")):
-                guess[name][key][buoys["group"].to_numpy() == g] = rows_.loc[
-                    rows_["kind"] == kind, "guess"
-                ]
-    table = (
-        pd.read_csv(HERE / "fits/one_satellite.csv").set_index("satellite").loc["c2n"]
-    )
+                guess[name][key][buoys["group"].to_numpy() == g] = rows_.loc[rows_["kind"] == kind, "guess"]
+    table = pd.read_csv(HERE / "fits/one_satellite.csv").set_index("satellite").loc["c2n"]
     some = np.arange(0, len(grid), 4)
     names = {name: k + 1 for k, name in enumerate(buoys["buoy"].unique())}
     pairs = ["00", "01", "10", "11"]
@@ -124,13 +82,5 @@ def figure_data():
 
 
 if __name__ == "__main__":
-    module = with_data(
-        figure_module(
-            INTRO / "start.js",
-            "gp_many*.md",
-            [HERE / "many.js"],
-            {INTRO / "start.js": ("normals",)},
-        ),
-        figure_data(),
-    )
+    module = with_data(figure_module(INTRO / "start.js", "gp_many*.md", [HERE / "many.js"], {INTRO / "start.js": ("normals",)}), figure_data())
     print(write_figures(HERE / "html", "many", module, FIGURES, INTRO / "start.css"))

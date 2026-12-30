@@ -204,10 +204,7 @@ def of_river():
     )
     half = len(x) // 2
     out["halves"] = [
-        dict(
-            mean=float(p.mean()),
-            levels=told(*posterior("river", p, floor=True))["levels"],
-        )
+        dict(mean=float(p.mean()), levels=told(*posterior("river", p, floor=True))["levels"])
         for p in (x[:half], x[half:])
     ]
     return out, cuts(river(), flow.time.values[0])

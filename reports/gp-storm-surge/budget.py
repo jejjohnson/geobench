@@ -31,55 +31,25 @@ def one(budget, repeat):
     Y = (np.concatenate([coarse, Y[:keep]]) - middle) / spread
     fine = np.r_[np.zeros(many), np.ones(keep)]
     s = fit_two(X, Y, fine)
-    for name, there in dict(
-        both=None, there=(r["coarse_at_test"] - middle) / spread
-    ).items():
+    for name, there in dict(both=None, there=(r["coarse_at_test"] - middle) / spread).items():
         mean, var = predict_two(s, X, Y, fine, new, there)
         said[name] = scores(truth, middle + spread * mean, spread**2 * var)
     settings = {k: np.asarray(v).tolist() for k, v in s.items()}
-    return dict(
-        budget=budget,
-        repeat=repeat,
-        rmse=[round(v["rmse"], 3) for v in said.values()].__str__(),
-        seconds=time.perf_counter() - start,
-        ways=said,
-        settings=settings,
-    )
+    return dict(budget=budget, repeat=repeat, rmse=[round(v["rmse"], 3) for v in said.values()].__str__(), seconds=time.perf_counter() - start, ways=said, settings=settings)
 
 
 if __name__ == "__main__":
     from budget import one as job
 
     r = runs()
-    tasks = [
-        (b, k)
-        for b in CONFIG["budgets"][::-1]
-        for k in range(min(CONFIG["repeats"], len(r["fine"]) // b))
-    ]
+    tasks = [(b, k) for b in CONFIG["budgets"][::-1] for k in range(min(CONFIG["repeats"], len(r["fine"]) // b))]
     rows = run_jobs(job, tasks)
     table = []
     for b in CONFIG["budgets"]:
         mine = [row["ways"] for row in rows if row["budget"] == b]
-        table.append(
-            dict(
-                budget=b,
-                ways={
-                    w: {
-                        k: float(
-                            np.sqrt(np.mean([m[w][k] ** 2 for m in mine]))
-                            if k == "rmse"
-                            else np.mean([m[w][k] for m in mine])
-                        )
-                        for k in mine[0][w]
-                    }
-                    for w in mine[0]
-                },
-            )
-        )
+        table.append(dict(budget=b, ways={w: {k: float(np.sqrt(np.mean([m[w][k] ** 2 for m in mine])) if k == "rmse" else np.mean([m[w][k] for m in mine])) for k in mine[0][w]} for w in mine[0]}))
         print(json.dumps(table[-1]))
     raw = float(np.sqrt(((r["coarse_at_test"] - r["test_level"]) ** 2).mean()))
     guess = float(np.sqrt(((r["fine_level"].mean(0) - r["test_level"]) ** 2).mean()))
     print("coarse run itself", raw, "the mean of the fine runs", guess)
-    (HERE / "fits/budget.json").write_text(
-        json.dumps(dict(rows=rows, table=table, raw=raw, guess=guess))
-    )
+    (HERE / "fits/budget.json").write_text(json.dumps(dict(rows=rows, table=table, raw=raw, guess=guess)))
