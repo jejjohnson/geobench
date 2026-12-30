@@ -167,7 +167,7 @@ def peak(draws, many):
     """The date of the highest rate, as a day of the year, and how much higher it is than the lowest."""
     rate = np.exp(draws @ np.asarray(waves(GRID, many)).T)
     return dict(
-        day=three(rate.argmax(1) + 1.0),
+        day=three(np.floor(GRID[rate.argmax(1)] * 365) + 1),
         ratio=three(rate.max(1) / rate.min(1)),
         highest=three(rate.max(1)),
         lowest=three(rate.min(1)),

@@ -9,8 +9,8 @@ stages:
       size: 483952
     - path: fit.py
       hash: md5
-      md5: d11db3b8e55a4afb4c56a1888bfa6a1a
-      size: 8732
+      md5: 61041f3bf41f4be6609baa96e2aecc2a
+      size: 8752
     - path: pyproject.toml
       hash: md5
       md5: eda12df543990f34780ef2e149d40681
