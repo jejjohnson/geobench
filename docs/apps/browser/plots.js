@@ -674,9 +674,12 @@
             fill(r.short, ["not run", "not run"]);
             continue;
           }
-          const late = ran[rise];
-          const said = late === null ? "missed" : late < 0.05 ? "caught at once" : `caught after ${late.toFixed(0)} h`;
-          fill(r.short, [moment.rise ? said : "none here", String(inside(r).filter(([, state]) => state < 0).length)]);
+          let said = "none here";
+          if (moment.rise) {
+            const late = ran[rise];
+            said = late === null ? "missed" : late < 0.05 ? "caught at once" : `caught after ${late.toFixed(0)} h`;
+          }
+          fill(r.short, [said, String(inside(r).filter(([, state]) => state < 0).length)]);
         }
         const above = levels[i] - usual[i];
         const raised = flagging.filter((r) => alarms[part][r.id]?.some(([j]) => j === i)).map((r) => r.short);
