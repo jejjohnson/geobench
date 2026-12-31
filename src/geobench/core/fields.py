@@ -125,6 +125,32 @@ class EstimatedReadings:
     rival_spread: Float[np.ndarray, " row"]
 
 
+@dataclasses.dataclass(frozen=True)
+class AlarmedSeries:
+    """A record read as it came in, when a method and its rival raised an alarm, and
+    the rises they were to catch.
+
+    Args:
+        seconds: When each reading was taken, since 1970 in UTC   [s].
+        splits: Which held-out part each belongs to, from 1.
+        levels: The reading.
+        usual: The usual level the method compared it with, NaN where it had none.
+        rising: The readings between the start and the crest of a rise that counts.
+        judged: The readings at which an alarm outside a rise is a false one.
+        alarms: Where the method raised one.
+        rival_alarms: Where the rival did.
+    """
+
+    seconds: Int[np.ndarray, " time"]
+    splits: Int[np.ndarray, " time"]
+    levels: Float[np.ndarray, " time"]
+    usual: Float[np.ndarray, " time"]
+    rising: Bool[np.ndarray, " time"]
+    judged: Bool[np.ndarray, " time"]
+    alarms: Bool[np.ndarray, " time"]
+    rival_alarms: Bool[np.ndarray, " time"]
+
+
 _MAPS = ("prediction", "rival", "reference")
 _DAYS = ("starts", "targets", "splits")
 _MASKS = ("seen", "judged")
@@ -192,7 +218,9 @@ def read_filled(path: str | Path) -> FilledMaps:
         )
 
 
-def write_columns(path: str | Path, table: FilledSeries | EstimatedReadings) -> None:
+def write_columns(
+    path: str | Path, table: FilledSeries | EstimatedReadings | AlarmedSeries
+) -> None:
     """Write arrays of one length, and draws of them, as one NetCDF file.
 
     They are kept in double precision.
@@ -208,7 +236,7 @@ def write_columns(path: str | Path, table: FilledSeries | EstimatedReadings) -> 
     xr.Dataset(columns).to_netcdf(path, encoding=encoding)
 
 
-def read_columns[Table: (FilledSeries, EstimatedReadings)](
+def read_columns[Table: (FilledSeries, EstimatedReadings, AlarmedSeries)](
     path: str | Path, kind: type[Table]
 ) -> Table:
     """Read the arrays that ``write_columns`` wrote, as the class they came from."""

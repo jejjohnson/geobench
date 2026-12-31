@@ -1,0 +1,11 @@
+# The level of two rivers of northern Tanzania, the Kikuletwa and the Kikavu, about once an
+# hour from April 2022 to April 2023, from ultrasonic sensors hung over the water (Mdegela
+# et al. 2023, Data in Brief, https://doi.org/10.1016/j.dib.2023.109395).
+# https://doi.org/10.5281/zenodo.7890758, "other (open)" on Zenodo, GPL v3 in the archive.
+# The archive is kept whole, and its two tables are read out of it. Zenodo answers "too many
+# requests" (429) now and then, which stops the stage: run it again a little later.
+id: kikuletwa_levels
+files:
+  - url: https://zenodo.org/api/records/7890758/files/LawrenceMdegela/KikuletwaData-v1.zip/content
+    name: KikuletwaData-v1.zip
+    sha256: ec5d6fb13b7e4eafdb1573a78dab3a09e5881a22c8d93231609d5a3f6fcea173

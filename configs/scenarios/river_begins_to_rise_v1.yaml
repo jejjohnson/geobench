@@ -1,0 +1,138 @@
+# The toy model path on a year of a Tanzanian river: when does it begin to rise? An alarm
+# that adds up how far the level runs above usual, against an alarm at a fixed level.
+#
+# The truth is told afterwards, from the crest that followed: each rise is traced back to
+# the last hour near its foot. The alarms see only the readings up to the hour they judge.
+#
+# Everything below, the predictions included, was written after looking at the two records
+# and at where the rises fall, and before any alarm was run or scored. In the second
+# gauge's record, most jumps of several metres last an hour or two and leave the level
+# where it was: false echoes, not floods. They are left in.
+id: river_begins_to_rise_v1
+layer: domain
+part: scenario
+runner: river_rise
+sentence: when_the_river_began_to_rise
+card: lnd.river.detect
+parse: rise
+realism: real_truth
+summary: Thirteen rises of the Kikuletwa in Tanzania in a year of hourly levels, the hours lost between the start of each and its alarm, false alarms counted, in four stretches of the year in turn.
+
+# The real record, from configs/records/kikuletwa_levels.yaml.
+record: kikuletwa_levels
+# The sensor of the Kikuletwa sees no lower than its lowest value, which it gives for two
+# readings of three. On the Kikavu the lowest value stands between readings a metre higher:
+# the sensor lost the water.
+gauges:
+  kikuletwa: {table: "kikuletwa .csv", lowest_is_missing: false}
+  kikavu: {table: kikavu.csv, lowest_is_missing: true}
+gauge: kikuletwa
+
+# What counts as a rise, on the running median of the readings.
+truth:
+  smoothed_over_readings: 7
+  least_rise_m: 0.3
+  # a rise is over once the water has fallen by this share of the least rise
+  least_fall_share: 0.5
+  # it starts at the last reading within this share of the way up
+  start_share: 0.1
+  # left out: a rise with a longer gap on its way up, or a slower one
+  longest_gap_h: 6.0
+  longest_rise_h: 48.0
+
+# The hours lost for each rise: from its start to its alarm, or `missed_h` when none came
+# before the crest, and `false_alarm_h` for each false alarm.
+score:
+  missed_h: 12.0
+  false_alarm_h: 12.0
+  # an alarm this long before the start counts for the rise
+  early_h: 6.0
+  # after a crest the flood is still passing, and an alarm is neither right nor false
+  flood_passes_h: 24.0
+  # the same while the usual level is learnt again, after a gap longer than longest_gap_h
+  after_gap_h: 12.0
+  # every rule keeps silent this long after an alarm
+  rest_h: 12.0
+
+# Four stretches of the year, with about as many rises each. The settings are chosen on
+# the three that are not held out.
+parts: 4
+
+# The usual level: the median of the readings of the last day.
+usual: {moves: true, window_h: 24.0, at_least: 6}
+
+# The settings tried. The method's limit counts usual spreads, the rivals are in metres.
+limits: {from: 1.0, to: 1000.0, count: 31, spaced: by_a_factor}
+rivals:
+  fixed_level: {from: 1.35, to: 4.0, count: 54}
+  set_rise: {from: 0.02, to: 1.0, count: 50}
+
+visible_to_solver: [gauge_level_record, gauge_usual_level, gauge_usual_variance]
+
+# A variant passes when it loses fewer hours than its rival.
+expected:
+  skill_above: 0.0
+  # The gain, averaged over the parts, above this many of its standard deviations
+  # between them, or it counts as luck.
+  margin_spreads: 1.0
+
+variants:
+  - id: baseline
+    label: "the sum of departures from the last day's level"
+    strategy: cusum_change_point
+    save_fields: true
+    expect: pass
+    tests: sentence/when_the_river_began_to_rise
+  - id: against_a_set_rise
+    label: "the sum, against a set height above the last day's level"
+    strategy: cusum_change_point
+    rival: set_rise
+    save_fields: true
+    # the rises are steep, so one high reading says as much as a sum: a tie
+    expect: fail
+    tests: strategy/cusum_change_point
+  - id: one_usual_level
+    label: "the sum, with one usual level for the whole year"
+    strategy: cusum_change_point
+    usual: {moves: false}
+    # what the method hides: a wet season is a run of high days with no start in it
+    expect: fail
+    tests: strategy/cusum_change_point
+  - id: textbook_limit
+    label: "the sum, with the textbook limit of 5 spreads"
+    strategy: cusum_change_point
+    limit: 5.0
+    # the limit holds for independent readings, and those of a river are not
+    expect: fail
+    tests: strategy/cusum_change_point
+  - id: other_gauge
+    label: "the Kikavu, whose sensor gives false echoes"
+    strategy: cusum_change_point
+    gauge: kikavu
+    # one echo of four metres passes any limit that a rise passes
+    expect: fail
+    tests: sentence/when_the_river_began_to_rise
+  - id: usual_of_two_days
+    label: "the usual level from the last two days"
+    strategy: cusum_change_point
+    usual: {window_h: 48.0}
+    expect: pass
+    tests: sentence/when_the_river_began_to_rise
+  - id: cheap_false_alarms
+    label: "a false alarm costs 4 hours instead of 12"
+    strategy: cusum_change_point
+    score: {false_alarm_h: 4.0}
+    expect: pass
+    tests: sentence/when_the_river_began_to_rise
+  - id: dear_false_alarms
+    label: "a false alarm costs 24 hours instead of 12"
+    strategy: cusum_change_point
+    score: {false_alarm_h: 24.0}
+    expect: pass
+    tests: sentence/when_the_river_began_to_rise
+  - id: rises_of_half_a_metre
+    label: "only rises of half a metre or more count"
+    strategy: cusum_change_point
+    truth: {least_rise_m: 0.5}
+    expect: pass
+    tests: sentence/when_the_river_began_to_rise
