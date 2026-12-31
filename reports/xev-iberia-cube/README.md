@@ -20,7 +20,7 @@ The fits and figures of chapter 23 of the extremes series in pyrox (`docs/xtreme
 
 **23.2 A GEV at every cell with vmap**
 
-- **27 of 995 cells never arrive** if Newton has no brake, and 17 of them give a finite number.
+- **27 of 995 cells never arrive** if Newton has no brake, and 16 of them give a finite number.
 - **One shape for all is 0.04 ± 0.013**, not ± 0.003: cells share their storms, and 995 of them are worth 45.
 - **Sharing the shape helps hidden years by half a nat in 100 years**, and between 50 km and all of Iberia the scores can't tell.
 
