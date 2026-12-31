@@ -1,0 +1,24 @@
+# A tutorial report on a feature whose effect turns from place to place. Its test is gauges and blocks of land that are left
+# out, so it has no parts and no results, and its page shows the report's figures.
+id: iberia-hillsides
+problem: extreme-values
+dataset: iberia-storm-winds
+name: Slope and facing, and the wind that brings the rain
+report: xev-spatial-fields
+drawn_by: draw_hillsides
+hidden: "A tenth of the 706 gauges at a time, and then a tenth of the blocks of about 110 by 110 km. The dials are weighted anew without them."
+seen: "the wettest day of each year at the other gauges, the height of the land after a blur, and in one of the models the wind of ERA5 on the wettest days"
+rival: normal-maxima
+verdict: >-
+  Where a block of 110 km has no gauge, a rain wind that is a field gains 2.6 nats in 100 years, and so does one number for
+  the lift of the wind of ERA5. At single hidden gauges the lift gains 0.6 and the rain wind nothing for sure. One wind for all
+  of Iberia, the steepness and shuffled hillsides gain nothing at hidden blocks. The two winds agree to 45 degrees at 88 % of the gauges.
+# The report's figures, by the name of their file: its stage `draw_hillsides` writes them for this page.
+figures:
+  section: How wide is a hillside?
+  leftovers: Turn the wind
+  winds: The wind that the rain gauges imply, and the real one
+  gains: Gauges that the map hasn't seen
+  widths: Which width of a hillside matters?
+next: >-
+  The lift on each day before the mean is taken, rain that drifts on with the wind, and storms that many gauges share.

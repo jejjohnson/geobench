@@ -10,6 +10,7 @@ The fits and figures of chapter 13 of the extremes series in pyrox (`docs/xtreme
 | 13.4 Return-level maps with uncertainty (`xev_level_maps.md`) | `fit_levels.py`, `draw_level_maps.py`, `level_maps.js` | `iberia-level-maps` |
 | 13.5 Space and time (`xev_space_time.md`) | `fit_trend.py`, `fit_trend_tests.py`, `draw_space_time.py`, `space_time.js` | `iberia-space-time` |
 | 13.6 Many stations (`xev_many_places.md`) | `fit_many.py`, `draw_many_places.py`, `many_places.js` | `iberia-many-places` |
+| 13.7 Slope and facing (`xev_hillsides.md`) | `fit_hillsides.py`, `fit_hillside_widths.py`, `draw_hillsides.py`, `hillsides.js` | `iberia-hillsides` |
 
 The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that chapter 12 left out, 7,081 gauge-years. No fit of 13.1 to 13.4 sees them.
 
@@ -54,6 +55,14 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 - **They fail on different sides**: with too few random features the map is wrong and sure, with too few inducing points rough and unsure.
 - **The cost**: 10 s per evidence for 4,000 stations with the full kernel, 0.7 s for 16,000 with 200 shapes.
 
+**13.7 Slope and facing**
+
+- **One effect of the facing for all of Iberia does nothing** (−1 nat of evidence), since the rain comes from another side in each region. The steepness gives 5 nats and no better score.
+- **A rain wind that is a field** gives 28 nats, and 2.6 nats in 100 years where a whole block of about 110 km is hidden. At single hidden gauges its gain can't be told from zero. Shuffled hillsides gain nothing.
+- **It is a wind**: it points within 45° of the mean wind of ERA5 on the wettest days at 88 % of the gauges, though the model has seen only rain and terrain.
+- **The lift of the real wind** does the same with one number: 6.8 % (5.7 to 7.9) on the wettest day for each cm/s, 43 nats of evidence, 2.6 nats in 100 years at hidden blocks and 0.6 at hidden gauges.
+- **The hillside is wide**: up to a blur of 5 km the facing is worth nothing, and most at 20 km. That width was picked with all gauges in view, so the tests are not fully blind to it.
+
 | File | What it is |
 |---|---|
 | `fetch_gauges.py`, `fetch_heat.py` | Cut AEMET's table to the unseen gauges, and to the hottest day of each summer (both need the storage variables of `.env.example`) |
@@ -63,6 +72,8 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 | `rain.py`, `heat.py` | The two examples: records, votes and scores |
 | `trend.py` | The model of 13.5: a level and a slope as fields, and a map for each summer, by NUTS |
 | `many.py` | The fields of 13.6 from a few shapes: random Fourier features and inducing points |
+| `fetch_hillsides.py` | The rise of the land after blurs of eight widths, and the wind of ERA5 on the wettest days (needs the storage variables, too) |
+| `hillside.py` | The model of 13.7: a rain wind that is a field, its posterior, and the lift |
 | `show.py`, `spatial.js` | What the figures of the pages share |
 | `fits/<name>.json` | Every number of a page |
 | `html/<page>/<page>.mjs` | Every figure of a page in one module: what the page loads. Beside it, one HTML file a figure |
@@ -73,4 +84,4 @@ pixi run dvc repro reports/xev-spatial-fields/dvc.yaml
 cp reports/xev-spatial-fields/html/*/*.mjs ../pyrox/docs/xtreme/figures/   # pyrox holds a copy of each module
 ```
 
-Sources: AEMET (rain and heat in Spain), GHCN-Daily of NOAA (the Alps, public domain), Terrain Tiles on AWS (heights; Mapzen and others), ESA WorldCover 2021 (land cover, CC BY 4.0), Natural Earth (the coast, public domain).
+Sources: AEMET (rain and heat in Spain), GHCN-Daily of NOAA (the Alps, public domain), Terrain Tiles on AWS (heights; Mapzen and others), ESA WorldCover 2021 (land cover, CC BY 4.0), Natural Earth (the coast, public domain), ERA5 (the wind, Copernicus Climate Change Service) in the open copy of Open-Meteo.
