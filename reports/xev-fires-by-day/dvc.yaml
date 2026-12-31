@@ -1,4 +1,4 @@
-# The fits and figures of pages 22.1, 22.2, 22.5 and 22.6 of the extremes series, the fires of Portugal by day: `pixi run dvc repro reports/xev-fires-by-day/dvc.yaml`
+# The fits and figures of pages 22.1, 22.2, 22.5, 22.6 and 24.7 of the extremes series, the fires of Portugal by day: `pixi run dvc repro reports/xev-fires-by-day/dvc.yaml`
 # Every stage runs in the environment of this folder (`uv.lock`). `data/` was written by `fetch_weather.py`, by hand. The fires and the land are those of chapter 21 (`../xev-portugal-fires`).
 stages:
   fit_rate:
@@ -141,6 +141,52 @@ stages:
     outs:
       - fits/field.json
       - fits/field.npz
+  fit_season:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python fit_season.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/fit_covariates.py
+      - ../xev-portugal-fires/fit_marks.py
+      - ../xev-portugal-fires/fit_randomness.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - dryness.py
+      - field.py
+      - fit_dryness.py
+      - fit_field.py
+      - fit_season.py
+      - fit_sizes.py
+      - fits/field.json
+      - pyproject.toml
+      - score_field.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - dryness
+          - field
+          - fit_dryness
+          - fit_field
+          - fit_season
+          - fit_sizes
+          - score_field
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - fits/season.json
+      - fits/season.npz
   draw_rate:
     cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_rate.py
     deps:
@@ -325,3 +371,69 @@ stages:
     outs:
       - ../../docs/apps/browser/data/portugal-fires-field
       - html/space_time_gp
+  draw_season:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_season.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - ../xev-portugal-fires/data/border.json
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/fit_covariates.py
+      - ../xev-portugal-fires/fit_marks.py
+      - ../xev-portugal-fires/fit_randomness.py
+      - ../xev-portugal-fires/land.js
+      - ../xev-portugal-fires/maps.py
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - days.js
+      - draw_season.py
+      - drawn.py
+      - dryness.py
+      - field.py
+      - fire_season.js
+      - fit_dryness.py
+      - fit_field.py
+      - fit_season.py
+      - fit_sizes.py
+      - fits/season.json
+      - fits/season.npz
+      - pyproject.toml
+      - score_field.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - draw_season
+          - dryness
+          - field
+          - fit_dryness
+          - fit_field
+          - fit_season
+          - fit_sizes
+          - score_field
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-fire-season
+      - html/fire_season

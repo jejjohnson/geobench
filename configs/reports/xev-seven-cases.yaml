@@ -138,6 +138,54 @@ fit_leak:
   fixed: {gone: [0.0, 0.01, 0.0333, 0.1], looks_before: 4, empties: 10, wind: 3.0, apart: {hour: 1.0, day: 24.0, week: 168.0}}  # chance a day that somebody repairs it, looks that saw it, then empty ones, hours between two looks
   seed: 0
 
+aftershocks:
+  smallest: 2.5  # magnitude: the quakes that the fits read
+  counted: 3.0  # magnitude: the quakes that a forecast counts
+  largest: 7.0  # made quakes are never larger
+  other_magnitude: {when: "2016-10-30 06:40:18", within: 10.0, magnitude: 6.5}  # Norcia, as in xev-italy-aftershocks.yaml
+  missed: {slope: 0.75, soft: 0.2, soonest: 1.0e-4, by: 4.0, from: 4.5, until: 3.0, points: 50}  # after a quake of size m the smallest that is seen is m - G - slope log10(days); how soft that edge is; it is constant before `soonest` days; quakes of at least `by` hide others; the integral has `points` in the first `until` days after each quake of at least `from`
+  rates: [1.0e-5, 1.0e+7, 56]  # 1/day: the exponentials whose sum is the power law
+  published: {a: [-1.66, 0.72], b: [0.96, 0.18], log10_c: [-1.53, 0.54], p: [0.93, 0.21], least_b: 0.4}  # Lolli and Gasperini (2003): mean and standard deviation over some forty Italian sequences
+  names: [background, children, by_size, soon, fade, sizes, seen]
+  wide: {background: [-1.0, 1.0], children: [0.5, 2.0], by_size: [2.0, 0.5], soon: [-4.6, 2.0], fade: [-1.6, 0.8], sizes: [0.79, 0.19], seen: [4.5, 0.4]}  # normal, before the published numbers weigh in: logs, but for by_size and seen, and children: the log-odds of n
+  vague: {background: [-1.0, 2.0], children: [0.0, 2.0], by_size: [1.5, 1.0], soon: [-4.6, 3.0], fade: [-1.6, 1.0], sizes: [0.83, 1.0], seen: [4.5, 0.4]}  # of the fit that borrows nothing
+  borrow: {draws: 20000, after: 6.0, days: [0.01, 0.1, 1.0, 10.0, 100.0], points: 140, own: 0.05}  # draws of the wide prior, weighed by the quakes they give after a shock of this magnitude between these days; own: a variance that keeps the weights even
+  posterior: {proposed: [4000, 2000, 2000, 2000, 2000], times: [1, 4, 16], batch: 100, least: 50.0, bend: 0.15}  # rounds of the importance sampling, with so many times the points if they're worth less than `least`; bend: no direction starts wider than this curvature says
+  most: 10000  # quakes in a made week: with more it isn't followed to its end
+  most_counted: 3000  # quakes that are counted in a week: with more it has run away
+  shocks: {Amatrice: "2016-08-24 01:36:33.5", Visso: "2016-10-26 19:18:07", Norcia: "2016-10-30 06:40:18.3", Montereale: "2017-01-18 10:14:11"}
+  hours: [1, 3, 10, 24, 72, 168]  # after each shock a forecast is made
+  ahead: 7.0  # days
+  strong: [4.0, 5.0, 6.0]
+  ways: {fitted: [free, neither, alone, blind, both], endless: [free], borrow: [blind, both], count_missed: [alone, both]}  # the fits, the one whose families may never end, those that borrow, and those that count the missed quakes
+  range: [0.05, 0.5, 0.95]
+
+fit_law:
+  proposed: [20000, 5000, 5000, 5000]  # points of each round of the importance sampling
+  futures: 20000
+  since: 1.0  # hours after the shock: the quakes before are left out, since many of them are missed
+  seed: 0
+
+fit_aftershocks:
+  futures: 2000
+  daily: ["2016-08-25", "2016-11-13"]  # a forecast every day at midnight
+  daily_futures: 10000  # of these, since a quake of 6 is rare
+  year: 366.0  # days: the record that hindsight reads
+  missing: [0.0, 0.1, 0.25, 0.5, 1.0, 3.0, 10.0]  # hours after Amatrice: expected, seen and missed between them
+  published: {shock: 6.1, days: [0.0417, 60.0, 40], above: [5.0, 5.5, 6.0, 6.5]}  # the older law by itself: the size of the shock, the time since (from, to, how many), and the sizes asked for
+  jobs: {cores: 4, tasks_per_process: 40}
+  seed: 0
+
+check_aftershocks:
+  records: 100  # made sequences
+  shock: 6.1  # magnitude
+  read: 0.4167  # days, ten hours
+  futures: 500
+  least: 20  # quakes that were seen in the first hours, with fewer nobody asks for a forecast
+  most: 1500  # that came in them
+  jobs: {cores: 4, tasks_per_process: 40}
+  seed: 0
+
 panels:
   places: {madrid: [40.42, -3.70], seville: [37.39, -5.99], lisbon: [38.72, -9.14], zaragoza: [41.65, -0.89], barcelona: [41.39, 2.17], porto: [41.15, -8.61]}  # degrees north and east: names of cells on the map of Iberia
   seas: {the gulf of lion: [42.6, 4.2], the ligurian sea: [43.6, 9.0], the adriatic: [43.5, 14.8], the balearic sea: [40.0, 2.0], the ionian sea: [37.5, 18.5], the aegean: [38.5, 25.0], cyprus: [34.5, 33.0], the gulf of gabes: [34.2, 11.0]}

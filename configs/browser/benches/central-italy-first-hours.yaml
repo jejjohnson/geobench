@@ -1,0 +1,26 @@
+# A tutorial report on forecasts in the first hours after a strong quake. Its page shows the report's figures.
+id: central-italy-first-hours
+problem: extreme-values
+dataset: central-italy-quakes
+name: "What to say in the first hours after a strong quake"
+report: xev-seven-cases
+drawn_by: draw_aftershocks
+hidden: "The seven days after each of 23 forecasts, made 1 hour to 7 days after four shocks"
+seen: "The quakes of magnitude 2.5 or more until each forecast, 56 to 3,782 of them"
+rival: constant-rate
+verdict: >-
+  In the first hours after a shock a fit to the list runs away, unless it's told that every family of quakes ends.
+  After that the quakes that the network missed matter most: with them counted, 18 of 18 forecasts after three shocks
+  hold what came, against 9. Numbers borrowed from older sequences change little there, and on a hundred made
+  sequences they raise the hits from 70 to 92. The five forecasts after Visso are all far too low, since Norcia
+  followed. The middle of a law with four numbers is about as good, but its range is too narrow.
+# The report's figures, by the name of their file: its stage `draw_aftershocks` writes them for this page.
+figures:
+  record: "The first ten days after each shock"
+  borrow: "What the published law says"
+  missed: "Quakes that nobody saw"
+  told: "Told and came"
+  daily: "The chance of a strong one, day by day"
+  made: "A hundred made sequences"
+next: >-
+  The list as it was on the day itself, and the numbers of older sequences fitted again one by one.

@@ -112,3 +112,21 @@ score_field:
 draw_dryness:
   months: [2, 3]  # the early season, in each hidden year
   day: "2012-02-25"
+
+fit_season:
+  months: [6, 9]  # of the fire season, from and to
+  years: [2006, 2015]  # the seasons that are forecast, each from the years before it
+  level: {drift: 0.5, span: 5.0, season: 0.3, own: 0.4, loose: 1.0}  # of the log of came over expected: a slow drift and its memory in years, what a season shares, what a month has for itself; loose: the spread of the logarithms of these numbers round these values
+  steps: 4000  # of the search for these numbers
+  few: 0.5  # a fire that is added to what came and to what was expected, so that the log exists
+  draws: 20000
+  teams: [5, 10, 20, 40]  # each of them watches one box for one day
+  at_once: [2, 3, 5, 0]  # teams on call that can be out on one day, as a multiple of the teams; 0: as many as there are boxes
+  shown: {teams: 10, year: 2013}  # in the figures of the days
+  worst: 2003  # the season whose size is left out once
+  above: [100000, 200000, 300000]  # ha in a season, and the worst season itself
+  seed: 0
+
+draw_season:
+  faint: 1.0e-2  # the palest colour is this share of the highest value of a box
+  whole: {year: 2017, area: 540000, october: 200000}  # ha that burned in 2017 and in its October, as Ramos and others (2023) tell it
