@@ -1,0 +1,143 @@
+# The settings of reports/xev-seven-cases, a section for each script (geobench.tutorials.settings reads them).
+
+cases:
+  range: [0.5, 0.05, 0.95]  # the quantiles of every range on the pages
+
+fetch_sea:
+  days: https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr  # OISST 2.1 of NOAA, a file a day
+  first: "1982-01-01"
+  last: "2025-12-31"
+  box: {latitude: [30.0, 46.0], longitude: [-5.6, 36.5]}  # degrees
+  not: [[42.0, 47.0, -6.0, 0.0], [40.1, 47.0, 26.2, 42.0]]  # the Bay of Biscay, and the Sea of Marmara with the Black Sea: south, north, west, east
+  tries: 5  # when an answer breaks off
+  processes: 4
+  threads: 12  # of each process
+
+fit_july:
+  event: ["2022-07-01", "2022-07-31"]  # the windows of the event lie inside this month
+  year: 2022
+  lengths: [1, 2, 3, 5, 7, 10, 14, 18, 24, 31]  # days
+  sides: {"one cell": 1, "125 km": 5, "275 km": 11, "525 km": 21, "all of Iberia": 0}  # cells along a square round the centre, 0 for every cell
+  centre: madrid
+  cell: 0.25  # degrees, of the maps
+  chosen: ["all of Iberia", 7]  # the definition of the page: a week, everywhere
+  draws: 20000  # of the posterior of the chosen definition
+  table_draws: 4000  # of every other one
+  map_draws: 2000  # of each cell
+  split: 2021  # the last year that a fit from before the event sees
+  globe: [1.1, 2.0, 46]  # degC above 1850 to 1900: from, to, how many, for the climates to come
+  steps: [1.5, 2.0]  # degC: the two climates of the table
+  period: 10  # years: how many the table looks ahead
+  rare: 100  # years: the return level in each climate
+  passed: 0.1  # the chance at which the definitions are counted: what fifty of them are worth
+  periods: [10, 20, 50]  # years: how many years look that rare with the best definition of each
+  range: [0.05, 0.95]
+  redrawn: 2000  # times that whole years are drawn again
+  days: ["2022-07-05", "2022-07-28"]  # shown on the map
+  normal: [1991, 2020]  # the years of the usual temperature on a date
+  window: 15  # days on either side of a date, for that usual temperature
+  seed: 0
+
+sea:
+  baseline: [1982, 2011]  # the years of the usual temperature and of the line
+  window: 5  # days on either side of a date
+  smooth: 31  # days: a running mean over the dates
+  share: 0.9  # of the baseline days that lie below the line
+  days: 5  # a heatwave has at least so many in a row
+  gap: 2  # days: two spells that are not further apart are one
+
+fit_sea:
+  half: 0.5  # days added to each length past the shortest, for the hours that a day doesn't tell
+  split: 2003  # the last year that the forecast sees
+  shifts: [0.0, 3.0, 61]  # degC: how far the sea is moved in the experiment
+  counts: [1982, 1987, 1992, 1997, 2002, 2007, 2012, 2017, 2022]  # the first year of each period of the table
+  globe: [1.28, 1.5, 2.0]  # degC above 1850 to 1900
+  famous: [2003, 2022]
+  recent: 2016  # the first of the ten last years, for the maps
+  redrawn: 2000  # times that whole years are drawn again
+  prior: {level: [-3.0, 2.0], slope: [0.0, 3.0], length: [3.0, 1.0], stretch: [0.0, 3.0]}  # normal: of the log of the starts in a free day, of its change with 1 degC of the globe, and the same for the log of the days that a heatwave lasts
+  guess: [1.0, 1.0]  # how far the first points of the importance sampling lie from the start
+  proposed: [4000, 4000, 8000]
+  draws: 4000
+  points: 60  # of the curves against the globe
+  seed: 0
+
+fetch_wind:
+  places: {north sea: [56.0, 4.0], ireland: [53.0, -12.0], portugal: [41.0, -10.0], iceland: [62.0, -20.0]}  # degrees north and east, all at sea
+  winters: [1951, 2024]  # the years of their Januaries
+  threads: 24
+
+fit_storms:
+  place: north sea
+  low_at: [56.0, 4.0]  # degrees: lows whose centre comes within the reach of tutorial 15.3 are counted too
+  gale: 17.2  # m/s: Beaufort 8
+  others: [15.0, 18.5, 20.0]  # m/s: other lines, to see if the answer follows the line
+  apart: 48  # hours between two storms, at least
+  event: ["1953-01-31", "1953-02-02"]
+  states: [-1.0, 0.0, 1.0]  # of the NAO in every month of a winter
+  period: 50  # winters
+  speeds: [17.5, 28.0, 43]  # m/s: from, to, how many
+  prior: {scale: [1.0, 1.0], effect: [0.0, 0.5], shape: [0.0, 0.2]}  # normal: of the log of the scale, of its change with the NAO, and of the shape
+  guess: [0.1, 0.1, 0.1]  # how far the first points of the importance sampling lie from the start
+  proposed: [4000, 4000, 8000]
+  highest: 60.0  # m/s: where the search for a return level begins
+  halvings: 50
+  draws: 4000
+  folds: 8  # every eighth winter is hidden at the same time
+  skill: [0.0, 1.0, 21]  # correlation of a forecast of the NAO with what comes: from, to, how many
+  forecast: 0.62  # the skill of a forecast in November (Scaife et al., 2014)
+  may: [-4.5, 4.5, 61]  # the values of the NAO that a forecast leaves open: from, to, how many
+  thin: 8  # every eighth draw is used for them
+  least: 1.0e-4  # of the variance that a forecast leaves
+  guesses: 400  # made forecasts for each skill
+  redrawn: 4000
+  seed: 0
+
+fetch_rain:
+  aemet: aemet/extremes/aemet_extremes.parquet  # in the project's storage
+  years: [1950, 2025]
+  centre: [39.47, -0.38]  # degrees: the city of València
+  reach: 100.0  # km
+  months: 96  # that a gauge must have at least
+
+fit_rain:
+  gauge: 8337X  # Turís
+  city: "8416"  # València
+  event: [2024, 10]
+  before: 2023  # the last year of the fit from before the event
+  autumn: [9, 10, 11]
+  share: 0.9  # of a gauge's months that stay below its line
+  others: [0.8, 0.85, 0.95, 0.98]  # other lines
+  prior: {scale: [-0.7, 1.0], autumn: [0.0, 0.5], shape: [0.1, 0.1]}  # normal: of the log of the scale over the line, of what autumn adds to it, and of the shape
+  wide: 0.2  # another width for the prior of the shape
+  news: [300.0, 500.0]  # mm: from here on somebody starts a study
+  fit: {steps: 40, halvings: 20, proposed: [3000, 6000], batch: 200}  # Newton's, of its line search, and points of the importance sampling
+  least: 1.0e-9  # the smallest chance in a year that is told apart from none
+  highest: 1.0e+5  # mm: where the search for a return level begins
+  halvings: 60
+  draws: 4000
+  heights: [50.0, 1000.0, 77]  # mm: from, to, how many
+  period: 100  # years
+  folds: 8  # every eighth year is hidden at the same time
+  passed: [10, 100]  # years
+  redrawn: 4000
+  near: [2009, 2025]  # years in which most gauges were there, for what the network is worth
+  made: {records: 400, storms: 110, scale: 1.0, shape: 0.1, once: 10.0, scales: [0.4, 2.2, 61], shapes: [-0.35, 0.65, 61]}  # made records: excesses in each, the true law, whose scale is the middle of the prior too, the event is one that one record in ten has, and the grid of the fits
+  seed: 0
+
+fit_leak:
+  draws: 200  # of the posterior, each with a history of every source
+  every: 2.0  # hours between two points of a history
+  shown: [0.9, 0.5, 0.2]  # sources whose looks saw about this share
+  looks_shown: 9  # that these have at least
+  made: 20  # made records of the whole basin
+  made_draws: 40
+  halves: 2  # every second day of flights is hidden, then the others
+  redrawn: 4000
+  most: 12.0  # the largest logarithm of a rate that a made look reads
+  fixed: {gone: [0.0, 0.01, 0.0333, 0.1], looks_before: 4, empties: 10, wind: 3.0, apart: {hour: 1.0, day: 24.0, week: 168.0}}  # chance a day that somebody repairs it, looks that saw it, then empty ones, hours between two looks
+  seed: 0
+
+panels:
+  places: {madrid: [40.42, -3.70], seville: [37.39, -5.99], lisbon: [38.72, -9.14], zaragoza: [41.65, -0.89], barcelona: [41.39, 2.17], porto: [41.15, -8.61]}  # degrees north and east: names of cells on the map of Iberia
+  seas: {the gulf of lion: [42.6, 4.2], the ligurian sea: [43.6, 9.0], the adriatic: [43.5, 14.8], the balearic sea: [40.0, 2.0], the ionian sea: [37.5, 18.5], the aegean: [38.5, 25.0], cyprus: [34.5, 33.0], the gulf of gabes: [34.2, 11.0]}

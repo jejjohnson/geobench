@@ -1,0 +1,23 @@
+# A tutorial report on how much a methane source gave off between a few looks. Its page shows the report's figures.
+id: permian-one-source
+problem: extreme-values
+dataset: permian-looks
+name: "How much did a methane source give off?"
+report: xev-seven-cases
+drawn_by: draw_leak
+hidden: "Every second day of flights, then the others"
+seen: "3,048 looks at 497 sources"
+rival: count-as-seen
+verdict: >-
+  Histories that agree with the looks give the total of made basins without a bias, where the mean rate times the
+  share of looks is too high by half. On real flights that were hidden they are still a bit too high. The sum of a
+  single source can have two humps, and an empty look means something else after an hour than after a week.
+# The report's figures, by the name of their file: its stage `draw_leak` writes them for this page.
+figures:
+  looks: "Ten looks at one source"
+  tonnes: "How much it gave off in 17 days"
+  basin: "497 sources, two sums"
+  checks: "Two tests of the sums"
+  empty: "What an empty look means"
+next: >-
+  A size that belongs to the source, and a clock for the hours of work.

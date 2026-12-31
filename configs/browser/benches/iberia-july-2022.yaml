@@ -1,0 +1,24 @@
+# A tutorial report on how rare the heat of July 2022 was. Its page shows the report's figures.
+id: iberia-july-2022
+problem: extreme-values
+dataset: iberia-hottest-days
+name: "How rare was the heat of July 2022?"
+report: xev-seven-cases
+drawn_by: draw_july
+hidden: "In one fit, the years from 2022 on"
+seen: "27,759 days in 997 cells"
+rival: normal-maxima
+verdict: >-
+  The return period of an event depends on how the event is defined, by a factor of ten here, and the best definition
+  of each year makes many years look rare. How many degrees the warming added depends much less on it, and it has two
+  ends, where the ratio of the chances has only a lower one.
+# The report's figures, by the name of their file: its stage `draw_july` writes them for this page.
+figures:
+  month: "July 2022, day by day"
+  record: "Every day, and the hottest week of each year"
+  climates: "The same week in other climates"
+  definitions: "Fifty ways to say how rare it was"
+  picked: "The rarest way, picked every year"
+  cells: "How rare the week was in each cell"
+next: >-
+  The same question for the coming decades, with climate models.

@@ -219,3 +219,63 @@ draw_space_time:
 
 draw_many_places:
   drawn: [20, 50, 200]  # shapes of the maps
+
+fetch_hillsides:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1950, 2025]
+  widths: [0.5, 1, 2, 5, 10, 15, 20, 30]  # km: the standard deviation of the blur, before the slope is taken
+  truncate: 2.5  # standard deviations at which the blur stops
+  rows: 40  # of the raster that share one length of a degree of longitude
+  cut: {longitude: -5.15, latitude: [39.4, 41.2]}  # degrees: a line from south to north over the Sierra de Gredos
+  era5: https://openmeteo.s3.amazonaws.com/data/copernicus_era5  # ERA5 with the hours of a place side by side
+  by_year: 2021  # the last year that has a file to itself; later hours are in files of `chunk` hours, counted from 1970
+  chunk: 504  # hours
+  morning: 7  # UTC: when a gauge of AEMET is read, so when its day starts and ends
+  drizzle: 0.01  # mm in an hour: what a dry hour counts for in the mean wind of a day
+  threads: 48
+
+hillside:
+  reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) for each unit of a feature
+  rise: 10.0  # m per km: the unit of the rise of the land
+  gust: 0.5  # the prior size of a rain wind, log μ for each unit of rise, and of the one slope of the steepness and of the lift
+  around: 75.0  # km: the bell curve over which the winds of the gauges are averaged
+  flat: 0.02  # nats for each unit of a dial: where the climb ends
+  climb: 100  # steps up to the top, at most
+  step: 0.05  # of a dial, for the second derivatives
+  widen: 1.15
+  search: 250  # draws of the dials in a round
+  rounds: 5  # of them, at most
+  good: 0.2  # the search ends when the draws of a round are worth this share of their number
+  enough: 6  # draws for each dial that must carry the weight, or it is softened
+  last: 400  # draws of the last round
+  least: 60  # what they must be worth
+  again: 5  # times that so many are added, at most, if they are worth less
+  seed: 0
+
+fit_hillsides:
+  width: 20  # km: the hillsides of all fits but those of `fit_hillside_widths`
+  folds: 10
+  block: [1.0, 1.3]  # degrees of latitude and longitude: about 110 km
+  dials: 100  # draws of the dials for the tests and the maps
+  draws: 1000  # of the numbers at hidden gauges
+  each: 20  # draws of the wind for each of the dials
+  redrawn: 2000  # times that the blocks are drawn again
+  long: 20  # years that a record needs to be compared with a guess of its location
+  high: 900  # m: gauges above it are called high
+  seed: 0
+
+fit_hillside_widths:
+  kinds: [land, steep, own, lift]
+  widths: [1, 2, 5, 10, 20, 30]  # km
+
+draw_hillsides:
+  ask: [40.25, -5.25]  # the place that the map asks about first: the Sierra de Gredos
+  least: 10  # years that a gauge needs to be in the figure of the leftovers
+  loose: 0.3  # of log μ: a gauge whose own record says less than that is not drawn
+  close: 0.3  # degrees of longitude: how far from the cut a gauge may lie
+  every: 3  # rows and columns of cells for one arrow
+  regions:  # degrees: south, north, west, east
+    South-west: [36.8, 40.5, -7.6, -4.4]
+    East coast: [37.5, 41.5, -1.7, 1.0]
+    North coast: [42.7, 43.8, -6.5, -1.5]
+    All of Iberia: [35.9, 43.8, -9.4, 4.4]
