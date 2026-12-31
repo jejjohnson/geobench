@@ -1,0 +1,65 @@
+# The settings of reports/ftm-beer-lambert, a section for each script (geobench.tutorials.settings reads them).
+
+gas:
+  slab: {temperature: 288.0, pressure: 1.0}  # K, atm: one slab near the ground
+  vmr: 1.9e-6  # methane in the air, a share of the molecules
+  surface_pressure: 101325.0  # Pa
+  band: {centre: 2317.0, width: 8.5}  # nm: like a band of EMIT, the width at half of its height
+  line: {centre: 2317.1, width: 0.25}  # nm: as narrow as a band of TROPOMI, on a strong line
+  between: {centre: 2314.25, width: 0.25}  # nm: the same width, between the strong lines
+  slant: {most: 4.0, count: 2001}  # kg m-2: the axis of the band's table, dense near zero
+
+fit_table:
+  range: [4230.0, 4370.0]  # cm-1; the lines are kept 35 cm-1 further on both sides, for their wings
+  step: 0.01  # cm-1
+  temperatures: [278.0, 288.0]  # K: radtrax reads between two, and the slab is at one of them
+  pressures: [0.9, 1.0]  # atm
+
+fit_slab:
+  window: [4316.0, 10.0]  # cm-1: the middle and the width of the piece of spectrum that is shown
+  sheets: [1, 2, 4, 8, 16, 100]
+  amounts: [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0]  # times the methane that is in the air
+  growth: {least: 0.01, most: 100.0, count: 121}  # times the methane that is in the air
+  noise: 0.005  # of the light in a band
+
+plume:
+  wind: 3.0  # m s-1
+  stability: C
+  pixel: 30.0  # m
+  fine: 10.0  # m: the cells that a pixel is the mean of
+  size: [120, 41]  # pixels, along and across the wind
+  upwind: 4  # pixels before the source
+  height: 5.0  # m: of the release
+  spread: 100.0  # m: the wake of the station has mixed the gas as if it had travelled so far
+  top: [2400.0, 160]  # m, and layers, thin near the ground
+
+fit_bend:
+  angles: [35.0, 0.0]  # degrees: the Sun and the satellite, from straight up
+  plumes: [1000.0, 3000.0, 10000.0, 30000.0, 100000.0]  # ppm m
+  axis: {least: 100.0, most: 316227.766, count: 141}  # ppm m
+  rates: [100.0, 1000.0, 10000.0, 100000.0]  # kg h-1
+  every_rate: {least: 100.0, most: 100000.0, count: 31}  # kg h-1, of the slider
+  tolerance: 0.05  # the share that a line may be wrong by
+  tables: [11, 51, 201, 1001, 4001]  # entries
+  most: 100.0  # mol m-2: the end of the look-up table
+  test: {least: 0.001, count: 4000}  # mol m-2, and plumes: where the tables are tested
+  colour: {within: 5.0, most: 4.0, count: 81}  # cm-1 from the middle of the band, times today's methane
+  noise: 0.005  # of the light in a band
+
+fit_path:
+  place: {latitude: 31.7, longitude: 6.1}  # degrees: Hassi Messaoud, in the Algerian desert
+  others: {equator: 0.0, permian: 31.8, london: 51.5, yamal: 70.0}  # degrees north
+  names: {here: Hassi Messaoud, equator: the equator, permian: the Permian, london: London, yamal: Yamal}
+  hour: 10.5  # local solar time
+  year: 2025
+  views: [0.0, 30.0, 60.0]  # degrees from straight up
+  there: [0.0, 30.0, 45.0, 60.0, 70.0]  # degrees: the Suns of the table with and without the air that is there
+  sun: 35.0  # degrees, for the table of altitudes
+  low_suns: [30.0, 60.0, 70.0, 75.0, 80.0, 85.0]  # degrees from straight up
+  altitudes: [0.0, 1000.0, 2000.0, 4000.0]  # m, of the ground
+  plume: 1000.0  # ppm m
+  rate: 1000.0  # kg h-1
+  suns: [0.0, 30.0, 60.0]
+  size: [64, 121]  # pixels, along and across the wind: wide enough for a shadow that falls far away
+  seen: 500.0  # ppm m: a pixel with more than this counts as plume
+  heights: [5.0, 200.0]  # m: of the release

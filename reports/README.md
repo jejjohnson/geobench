@@ -118,6 +118,7 @@ pixi run data-pull --recursive reports                 # every report
 | `<script>.py` | Reads its section with `read_settings(__file__)`, then fits, hides or draws |
 | `dvc.yaml` | A stage for each step, with the scripts and the package modules it uses as `deps` and the sections as `params` |
 | `src/geobench/tutorials/` | What two reports or more need: the pages of the figures, kernels, flat maps, jobs side by side |
+| `ftm-beer-lambert/` | Chapter 8 of the methane series, one slab of gas. 8.1: how much light the methane above the ground takes in a band near 2.3 µm, and back from the light to the gas. 8.2: a straight line, a line in the logarithm and the exact law, for plumes of 100 to 100,000 kg an hour. 8.3: the angles of the Sun and the satellite, the methane that is in the air anyway, and the two shadows of a plume |
 | `xev-seville-hottest-day/` | Tutorial 1.1 of the extremes series: the hottest day of each year at Seville airport since 1951, a GEV, and the temperature that comes once in a hundred years, with the ranges tested on made-up records and on the years that came later |
 | `xev-valencia-wettest-day/` | Tutorial 1.2 of the extremes series: the wettest day of each year in València since 1938, under a normal law and under a GEV, and how far apart the two are in the tail |
 | `xev-seville-block-maxima/` | Tutorial 2.1 of the extremes series: what to keep of 72 years in Seville. Blocks of a week to a year, a law for each season, one to ten days or heatwaves a year, and missing days, with the ranges tested on simulated records |

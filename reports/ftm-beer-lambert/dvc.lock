@@ -1,0 +1,799 @@
+schema: '2.0'
+stages:
+  fit_table:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      fit_table.py
+    deps:
+    - path: fit_table.py
+      hash: md5
+      md5: 2925e1902afaa7a105fd9dc116b45474
+      size: 990
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: lines
+      hash: md5
+      md5: 554b314512b6a7f19a86a4820de9f880.dir
+      size: 3492015
+      nfiles: 2
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_table:
+          range:
+          - 4230.0
+          - 4370.0
+          step: 0.01
+          temperatures:
+          - 278.0
+          - 288.0
+          pressures:
+          - 0.9
+          - 1.0
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+    outs:
+    - path: fits/table.nc
+      hash: md5
+      md5: 3a5cabfe323a50cdceb665b9f8078cfe
+      size: 693903
+  fit_path:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      fit_path.py
+    deps:
+    - path: fit_path.py
+      hash: md5
+      md5: 344d5faa011db8dd29381d943c26fcaa
+      size: 4647
+    - path: fits/table.nc
+      hash: md5
+      md5: 3a5cabfe323a50cdceb665b9f8078cfe
+      size: 693903
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: plume.py
+      hash: md5
+      md5: 2987f351b9ca0b7111b5940d7aac1879
+      size: 1923
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_path:
+          place:
+            latitude: 31.7
+            longitude: 6.1
+          others:
+            equator: 0.0
+            permian: 31.8
+            london: 51.5
+            yamal: 70.0
+          names:
+            here: Hassi Messaoud
+            equator: the equator
+            permian: the Permian
+            london: London
+            yamal: Yamal
+          hour: 10.5
+          year: 2025
+          views:
+          - 0.0
+          - 30.0
+          - 60.0
+          there:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          sun: 35.0
+          low_suns:
+          - 30.0
+          - 60.0
+          - 70.0
+          - 75.0
+          - 80.0
+          - 85.0
+          altitudes:
+          - 0.0
+          - 1000.0
+          - 2000.0
+          - 4000.0
+          plume: 1000.0
+          rate: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 60.0
+          size:
+          - 64
+          - 121
+          seen: 500.0
+          heights:
+          - 5.0
+          - 200.0
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+        plume:
+          wind: 3.0
+          stability: C
+          pixel: 30.0
+          fine: 10.0
+          size:
+          - 120
+          - 41
+          upwind: 4
+          height: 5.0
+          spread: 100.0
+          top:
+          - 2400.0
+          - 160
+    outs:
+    - path: fits/path.json
+      hash: md5
+      md5: e36c769c621da199d5a8320c3fe55c12
+      size: 119066
+    - path: fits/path.npz
+      hash: md5
+      md5: c87af8e8d0057806a26ee854bf36e98a
+      size: 234046
+  fit_slab:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      fit_slab.py
+    deps:
+    - path: fit_slab.py
+      hash: md5
+      md5: 9157f56c19bf0aee3753ff7db63a6314
+      size: 2871
+    - path: fits/table.nc
+      hash: md5
+      md5: 3a5cabfe323a50cdceb665b9f8078cfe
+      size: 693903
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_slab:
+          window:
+          - 4316.0
+          - 10.0
+          sheets:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 100
+          amounts:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          - 128.0
+          growth:
+            least: 0.01
+            most: 100.0
+            count: 121
+          noise: 0.005
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+    outs:
+    - path: fits/slab.json
+      hash: md5
+      md5: 9c6fc3e3a833cd61cc16ac5ce1f2dfd3
+      size: 138014
+  draw_one_slab:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      draw_one_slab.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_slab.py
+      hash: md5
+      md5: a1ddb4d5bdfb226b4f8ea821291e5966
+      size: 1257
+    - path: figures.py
+      hash: md5
+      md5: dbf80358e9bd9d287cc04a2e39e06df7
+      size: 893
+    - path: fits/slab.json
+      hash: md5
+      md5: 9c6fc3e3a833cd61cc16ac5ce1f2dfd3
+      size: 138014
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: one_slab.js
+      hash: md5
+      md5: e67e38b5296430faa5c8bf0601f83565
+      size: 6886
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_slab:
+          window:
+          - 4316.0
+          - 10.0
+          sheets:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 100
+          amounts:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          - 128.0
+          growth:
+            least: 0.01
+            most: 100.0
+            count: 121
+          noise: 0.005
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-slab
+      hash: md5
+      md5: 8610471c0f1936cec6366509dee6ccf4.dir
+      size: 235850
+      nfiles: 5
+    - path: html/one_slab
+      hash: md5
+      md5: 8610471c0f1936cec6366509dee6ccf4.dir
+      size: 235850
+      nfiles: 5
+  fit_bend:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      fit_bend.py
+    deps:
+    - path: fit_bend.py
+      hash: md5
+      md5: cfacc0e06a69c519d8501bb444a2cad9
+      size: 5940
+    - path: fits/table.nc
+      hash: md5
+      md5: 3a5cabfe323a50cdceb665b9f8078cfe
+      size: 693903
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: plume.py
+      hash: md5
+      md5: 2987f351b9ca0b7111b5940d7aac1879
+      size: 1923
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_bend:
+          angles:
+          - 35.0
+          - 0.0
+          plumes:
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          - 100000.0
+          axis:
+            least: 100.0
+            most: 316227.766
+            count: 141
+          rates:
+          - 100.0
+          - 1000.0
+          - 10000.0
+          - 100000.0
+          every_rate:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          tolerance: 0.05
+          tables:
+          - 11
+          - 51
+          - 201
+          - 1001
+          - 4001
+          most: 100.0
+          test:
+            least: 0.001
+            count: 4000
+          colour:
+            within: 5.0
+            most: 4.0
+            count: 81
+          noise: 0.005
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+        plume:
+          wind: 3.0
+          stability: C
+          pixel: 30.0
+          fine: 10.0
+          size:
+          - 120
+          - 41
+          upwind: 4
+          height: 5.0
+          spread: 100.0
+          top:
+          - 2400.0
+          - 160
+    outs:
+    - path: fits/bend.json
+      hash: md5
+      md5: b1b362609458923ea89036026769374e
+      size: 159258
+    - path: fits/bend.npz
+      hash: md5
+      md5: 7bcb4ad4409f93b979c12025ffac0582
+      size: 337592
+  draw_where_it_bends:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      draw_where_it_bends.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_where_it_bends.py
+      hash: md5
+      md5: 7aadf569f3e5e94faf9c3bf212bcfbe1
+      size: 2119
+    - path: figures.py
+      hash: md5
+      md5: dbf80358e9bd9d287cc04a2e39e06df7
+      size: 893
+    - path: fits/bend.json
+      hash: md5
+      md5: b1b362609458923ea89036026769374e
+      size: 159258
+    - path: fits/bend.npz
+      hash: md5
+      md5: 7bcb4ad4409f93b979c12025ffac0582
+      size: 337592
+    - path: fits/slab.json
+      hash: md5
+      md5: 9c6fc3e3a833cd61cc16ac5ce1f2dfd3
+      size: 138014
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    - path: where_it_bends.js
+      hash: md5
+      md5: cce1ba205178b09901704944d5e73811
+      size: 5770
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_bend:
+          angles:
+          - 35.0
+          - 0.0
+          plumes:
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          - 100000.0
+          axis:
+            least: 100.0
+            most: 316227.766
+            count: 141
+          rates:
+          - 100.0
+          - 1000.0
+          - 10000.0
+          - 100000.0
+          every_rate:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          tolerance: 0.05
+          tables:
+          - 11
+          - 51
+          - 201
+          - 1001
+          - 4001
+          most: 100.0
+          test:
+            least: 0.001
+            count: 4000
+          colour:
+            within: 5.0
+            most: 4.0
+            count: 81
+          noise: 0.005
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+    outs:
+    - path: ../../docs/apps/browser/data/methane-where-it-bends
+      hash: md5
+      md5: 04453db9f268a3575e751a4cc281d5b4.dir
+      size: 231165
+      nfiles: 4
+    - path: html/where_it_bends
+      hash: md5
+      md5: 04453db9f268a3575e751a4cc281d5b4.dir
+      size: 231165
+      nfiles: 4
+  draw_light_path:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 
+      draw_light_path.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_light_path.py
+      hash: md5
+      md5: 4b8484e335d457bd4b9e53f867310537
+      size: 2103
+    - path: figures.py
+      hash: md5
+      md5: dbf80358e9bd9d287cc04a2e39e06df7
+      size: 893
+    - path: fits/path.json
+      hash: md5
+      md5: e36c769c621da199d5a8320c3fe55c12
+      size: 119066
+    - path: fits/path.npz
+      hash: md5
+      md5: c87af8e8d0057806a26ee854bf36e98a
+      size: 234046
+    - path: gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: light_path.js
+      hash: md5
+      md5: 22928ad68b4fde6542f642b110da837f
+      size: 9505
+    - path: pyproject.toml
+      hash: md5
+      md5: 73f090b1a7a942126ff6545e1f956272
+      size: 2759
+    - path: uv.lock
+      hash: md5
+      md5: 8a51da5c7339e178ef9528e2481d2a16
+      size: 70515
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        fit_path:
+          place:
+            latitude: 31.7
+            longitude: 6.1
+          others:
+            equator: 0.0
+            permian: 31.8
+            london: 51.5
+            yamal: 70.0
+          names:
+            here: Hassi Messaoud
+            equator: the equator
+            permian: the Permian
+            london: London
+            yamal: Yamal
+          hour: 10.5
+          year: 2025
+          views:
+          - 0.0
+          - 30.0
+          - 60.0
+          there:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          sun: 35.0
+          low_suns:
+          - 30.0
+          - 60.0
+          - 70.0
+          - 75.0
+          - 80.0
+          - 85.0
+          altitudes:
+          - 0.0
+          - 1000.0
+          - 2000.0
+          - 4000.0
+          plume: 1000.0
+          rate: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 60.0
+          size:
+          - 64
+          - 121
+          seen: 500.0
+          heights:
+          - 5.0
+          - 200.0
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+        plume:
+          wind: 3.0
+          stability: C
+          pixel: 30.0
+          fine: 10.0
+          size:
+          - 120
+          - 41
+          upwind: 4
+          height: 5.0
+          spread: 100.0
+          top:
+          - 2400.0
+          - 160
+    outs:
+    - path: ../../docs/apps/browser/data/methane-light-path
+      hash: md5
+      md5: dad57086460ea7c3f1b0d87bd0bd1f3a.dir
+      size: 1250970
+      nfiles: 6
+    - path: html/light_path
+      hash: md5
+      md5: dad57086460ea7c3f1b0d87bd0bd1f3a.dir
+      size: 1250970
+      nfiles: 6

@@ -1,0 +1,144 @@
+# The fits and figures of chapter 8 of the methane series: `pixi run dvc repro reports/ftm-beer-lambert/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes more than two minutes on four cores.
+stages:
+  fit_table:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python fit_table.py
+    deps:
+      - fit_table.py
+      - gas.py
+      - lines
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_table
+          - gas
+    outs:
+      - fits/table.nc
+  fit_slab:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python fit_slab.py
+    deps:
+      - fit_slab.py
+      - fits/table.nc
+      - gas.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_slab
+          - gas
+    outs:
+      - fits/slab.json
+  fit_bend:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python fit_bend.py
+    deps:
+      - fit_bend.py
+      - fits/table.nc
+      - gas.py
+      - plume.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_bend
+          - gas
+          - plume
+    outs:
+      - fits/bend.json
+      - fits/bend.npz
+  fit_path:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python fit_path.py
+    deps:
+      - fit_path.py
+      - fits/table.nc
+      - gas.py
+      - plume.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_path
+          - gas
+          - plume
+    outs:
+      - fits/path.json
+      - fits/path.npz
+  draw_one_slab:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python draw_one_slab.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_slab.py
+      - figures.py
+      - fits/slab.json
+      - gas.py
+      - light.js
+      - one_slab.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_slab
+          - gas
+    outs:
+      - ../../docs/apps/browser/data/methane-one-slab
+      - html/one_slab
+  draw_where_it_bends:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python draw_where_it_bends.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_where_it_bends.py
+      - figures.py
+      - fits/bend.json
+      - fits/bend.npz
+      - fits/slab.json
+      - gas.py
+      - light.js
+      - pyproject.toml
+      - uv.lock
+      - where_it_bends.js
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_bend
+          - gas
+    outs:
+      - ../../docs/apps/browser/data/methane-where-it-bends
+      - html/where_it_bends
+  draw_light_path:
+    cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python draw_light_path.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_light_path.py
+      - figures.py
+      - fits/path.json
+      - fits/path.npz
+      - gas.py
+      - light.js
+      - light_path.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - fit_path
+          - gas
+          - plume
+    outs:
+      - ../../docs/apps/browser/data/methane-light-path
+      - html/light_path
