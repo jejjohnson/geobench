@@ -127,7 +127,7 @@ fit_lgcp_nuts:
 fit_marks:
   line: 10.0  # ha: below it the areas are rounded, so the law starts here
   train: [2001, 2010]
-  prior: {level: 10.0, slope: 2.0}  # normal, for the level and the other number of a law, and for each slope
+  prior: {level: 10.0, slope: 2.0}  # widths of normal priors round zero, for the level and the other number of a law, and for each slope
   start: {exponential: [5.0, 0.0], lognormal: [3.0, 0.5], pareto: [3.0, 0.0], tapered: [0.5, 9.0]}
   enough: 0.001  # the slope at which a search ends, nats
   near_enough: 0.1  # and at which it still counts, when the steps get too small

@@ -5,7 +5,7 @@ dataset: portugal-fires
 name: "Many fires, or big ones?"
 report: xev-portugal-fires
 drawn_by: draw_burned
-hidden: "The summers of 2011 to 2015, and each summer's sum from the other 14"
+hidden: "The summers of 2011 to 2015, and each summer's sum from the other 14 (the lognormal was chosen on 2001 to 2010)"
 seen: "The places and burned areas of the fires of 2001 to 2010"
 rival: one-law
 verdict: >-
