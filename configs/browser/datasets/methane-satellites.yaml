@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-satellites
+name: Eleven satellites that measure methane
+what: "For each satellite the size of a pixel, the width of its picture, the days until it returns, the width of its colours, the noise of a pixel, and the smallest leak that was published"
+records: []
+unit: kg/h
+carrier: Table
+place: World
+years: "as of December 2026"
+size: "11 satellites, 9 of them with a published smallest leak"
+source: "Papers on each satellite, and tests in which somebody let out a known amount of gas"
+reference: {text: "Jacob et al. 2022, Atmospheric Chemistry and Physics 22", url: "https://doi.org/10.5194/acp-22-9617-2022"}
+get: {text: "The table with the source of each number, in this repository", url: "https://github.com/jejjohnson/geobench/blob/main/configs/reports/ftm-instrument.yaml"}
+used: []
+trap: >-
+  The smallest leak means something else in each paper: the smallest that was found, the one that half of the looks
+  find, or the one at the low end of what a satellite reports.

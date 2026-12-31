@@ -1,0 +1,5 @@
+id: average-first
+name: Average the absorption first
+kind: Average
+gives: a value
+what: "Averages the absorption over the band, and sends the light through this one number afterwards."

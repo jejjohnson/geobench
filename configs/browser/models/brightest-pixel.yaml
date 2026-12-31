@@ -1,0 +1,5 @@
+id: brightest-pixel
+name: The brightest pixel
+kind: Average
+gives: a yes or no
+what: "Calls it a plume if one pixel of the picture lies above a line that empty pictures hardly ever reach."

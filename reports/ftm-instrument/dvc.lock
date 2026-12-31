@@ -1,0 +1,1743 @@
+schema: '2.0'
+stages:
+  fit_mappers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_mappers.py
+    deps:
+    - path: ../../data/raw/permian_looks
+      hash: md5
+      md5: 592f7412dfaf273c99dcb37b1db89814.dir
+      size: 3787875
+      nfiles: 3
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: fit_mappers.py
+      hash: md5
+      md5: 43359115b1f29727236fafccad172343
+      size: 5421
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        fit_mappers:
+          release:
+            z50: 2.89
+            q50: 94.6
+            q90: 152.7
+            wind: 3.0
+            noise: 7.0
+            width: 27.0
+          kept:
+          - publish_ready
+          - valid
+          wind: 3.0
+          calibrated: GHGSat
+          leaks:
+          - 100
+          - 1000
+          - 10000
+          - 100000
+          field:
+            emission: 4.0
+            size: 100.0
+          curve:
+          - 10.0
+          - 100000.0
+          - 81
+          days:
+          - 0.1
+          - 100.0
+          - 61
+          clear: 0.7
+          stubborn: 0.1
+          shown:
+          - TROPOMI
+          - MethaneSAT
+          - Sentinel-2
+          - EMIT
+          - GHGSat
+          - Tanager-1
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+    outs:
+    - path: fits/mappers.json
+      hash: md5
+      md5: a1d255eb47dba4cd742b0dcc221b9866
+      size: 21033
+  fit_picture:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_picture.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data
+      hash: md5
+      md5: 4bdd357c66ef207f90549e01731e718a.dir
+      size: 1962911
+      nfiles: 2
+    - path: fit_picture.py
+      hash: md5
+      md5: cfcdcb7894102364fcea161c6270029f
+      size: 5979
+    - path: picture.py
+      hash: md5
+      md5: 3388ea338f410d1edb70ac94fb0e92f2
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        fit_picture:
+          blurs:
+          - 0
+          - 10
+          - 20
+          - 30
+          - 40
+          - 60
+          - 80
+          - 120
+          pixels:
+          - 10
+          - 15
+          - 20
+          - 25
+          - 30
+          - 40
+          - 50
+          - 60
+          - 80
+          - 100
+          - 120
+          - 160
+          - 200
+          wide:
+          - 2400.0
+          - 4800.0
+          places: 12
+          read: 1.0
+          edge: 9
+          releases:
+            rates:
+            - 20.0
+            - 500.0
+            - 25
+            pictures: 400
+            empty: 2000
+            window:
+            - 1000.0
+            - 1000.0
+            false_alarm: 0.01
+        picture:
+          step: 5.0
+          leak: 1000.0
+          wind: 3.0
+          plume:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          source:
+          - 400.0
+          - 200.0
+          loss: 0.1
+          blur: 30.0
+          pixel: 25.0
+          noise: 7.0
+          seed: 10
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+    outs:
+    - path: fits/picture.json
+      hash: md5
+      md5: 2fea54357d419e6778a24c5d2a499cc4
+      size: 8834
+  draw_picture:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_picture.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: blur_pixels_noise.js
+      hash: md5
+      md5: c033af103a55262b44118a7767a2054b
+      size: 10552
+    - path: data
+      hash: md5
+      md5: 4bdd357c66ef207f90549e01731e718a.dir
+      size: 1962911
+      nfiles: 2
+    - path: draw_picture.py
+      hash: md5
+      md5: 7389d990bce33363ff1b6bdbb2b8682e
+      size: 1581
+    - path: fits/mappers.json
+      hash: md5
+      md5: a1d255eb47dba4cd742b0dcc221b9866
+      size: 21033
+    - path: fits/picture.json
+      hash: md5
+      md5: 2fea54357d419e6778a24c5d2a499cc4
+      size: 8834
+    - path: panels.py
+      hash: md5
+      md5: b3033e5230e46e635f7b9848bb592bca
+      size: 1566
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        fit_mappers:
+          release:
+            z50: 2.89
+            q50: 94.6
+            q90: 152.7
+            wind: 3.0
+            noise: 7.0
+            width: 27.0
+          kept:
+          - publish_ready
+          - valid
+          wind: 3.0
+          calibrated: GHGSat
+          leaks:
+          - 100
+          - 1000
+          - 10000
+          - 100000
+          field:
+            emission: 4.0
+            size: 100.0
+          curve:
+          - 10.0
+          - 100000.0
+          - 81
+          days:
+          - 0.1
+          - 100.0
+          - 61
+          clear: 0.7
+          stubborn: 0.1
+          shown:
+          - TROPOMI
+          - MethaneSAT
+          - Sentinel-2
+          - EMIT
+          - GHGSat
+          - Tanager-1
+        picture:
+          step: 5.0
+          leak: 1000.0
+          wind: 3.0
+          plume:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          source:
+          - 400.0
+          - 200.0
+          loss: 0.1
+          blur: 30.0
+          pixel: 25.0
+          noise: 7.0
+          seed: 10
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+    outs:
+    - path: ../../docs/apps/browser/data/methane-camera
+      hash: md5
+      md5: bbb27be0b39355ec65513f2466c19cd3.dir
+      size: 211690
+      nfiles: 6
+    - path: html/blur_pixels_noise
+      hash: md5
+      md5: bbb27be0b39355ec65513f2466c19cd3.dir
+      size: 211690
+      nfiles: 6
+  fit_bands:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_bands.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: bands.py
+      hash: md5
+      md5: 0200f81fd8c29a83393148fa1b3c3f0e
+      size: 3152
+    - path: data
+      hash: md5
+      md5: 4bdd357c66ef207f90549e01731e718a.dir
+      size: 1962911
+      nfiles: 2
+    - path: fit_bands.py
+      hash: md5
+      md5: dbdfa4f5ac00ccc45701ec13644dc29e
+      size: 6289
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        bands:
+          sun: 36.4
+          narrow:
+            EMIT:
+              fwhm: 8.8
+              where:
+              - 2150
+              - 2380
+            PRISMA:
+              fwhm: 10.0
+              where:
+              - 2150
+              - 2380
+            Tanager-1:
+              fwhm: 5.5
+              where:
+              - 2150
+              - 2380
+            TROPOMI:
+              fwhm: 0.25
+              where:
+              - 2305
+              - 2385
+            MethaneSAT:
+              fwhm: 0.24
+              where:
+              - 1600
+              - 1683
+            GHGSat:
+              fwhm: 0.3
+              where:
+              - 1630
+              - 1675
+        fetch_lines:
+          gases:
+            CH4: 6
+            H2O: 1
+            CO2: 2
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6520.0
+          step: 0.01
+          layers: 8
+          ch4: 1.9e-06
+          co2: 0.000425
+          near:
+            pressure: 1.0
+            temperature: 288.0
+        fit_bands:
+          plume: 0.1
+          plumes:
+          - 0.003
+          - 3.0
+          - 25
+          binned:
+            long:
+            - 2060.0
+            - 2388.0
+            - 0.1
+            short:
+            - 1610.0
+            - 1690.0
+            - 0.05
+          levels:
+          - 0.0
+          - 0.03
+          - 0.1
+          - 0.3
+          - 1.0
+          close: 1.6
+          widths:
+          - 0.2
+          - 100.0
+          - 28
+          windows:
+            long:
+            - 2200.0
+            - 2380.0
+            short:
+            - 1630.0
+            - 1680.0
+          shifts:
+          - 0.001
+          - 0.01
+          - 0.1
+          box:
+            of: Sentinel-2 B12
+            middle: 2190.0
+            width: 180.0
+          beside: 21
+          steps:
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+    outs:
+    - path: fits/bands.json
+      hash: md5
+      md5: 95403673af7292997ecf70ba46593e98
+      size: 19396
+    - path: fits/bands.npz
+      hash: md5
+      md5: 0e12fe99f95668f18dda7f7bed32325e
+      size: 319556
+  draw_bands:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_bands.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: bands.py
+      hash: md5
+      md5: 0200f81fd8c29a83393148fa1b3c3f0e
+      size: 3152
+    - path: data
+      hash: md5
+      md5: 4bdd357c66ef207f90549e01731e718a.dir
+      size: 1962911
+      nfiles: 2
+    - path: draw_bands.py
+      hash: md5
+      md5: 8155a88391c7e216b3cc2c42e04b340f
+      size: 2610
+    - path: fits/bands.json
+      hash: md5
+      md5: 95403673af7292997ecf70ba46593e98
+      size: 19396
+    - path: fits/bands.npz
+      hash: md5
+      md5: 0e12fe99f95668f18dda7f7bed32325e
+      size: 319556
+    - path: panels.py
+      hash: md5
+      md5: b3033e5230e46e635f7b9848bb592bca
+      size: 1566
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: spectral_response.js
+      hash: md5
+      md5: 784077b5fd6e3ce00c0d9abd1b36d39d
+      size: 10385
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        bands:
+          sun: 36.4
+          narrow:
+            EMIT:
+              fwhm: 8.8
+              where:
+              - 2150
+              - 2380
+            PRISMA:
+              fwhm: 10.0
+              where:
+              - 2150
+              - 2380
+            Tanager-1:
+              fwhm: 5.5
+              where:
+              - 2150
+              - 2380
+            TROPOMI:
+              fwhm: 0.25
+              where:
+              - 2305
+              - 2385
+            MethaneSAT:
+              fwhm: 0.24
+              where:
+              - 1600
+              - 1683
+            GHGSat:
+              fwhm: 0.3
+              where:
+              - 1630
+              - 1675
+        fetch_lines:
+          gases:
+            CH4: 6
+            H2O: 1
+            CO2: 2
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6520.0
+          step: 0.01
+          layers: 8
+          ch4: 1.9e-06
+          co2: 0.000425
+          near:
+            pressure: 1.0
+            temperature: 288.0
+        fit_bands:
+          plume: 0.1
+          plumes:
+          - 0.003
+          - 3.0
+          - 25
+          binned:
+            long:
+            - 2060.0
+            - 2388.0
+            - 0.1
+            short:
+            - 1610.0
+            - 1690.0
+            - 0.05
+          levels:
+          - 0.0
+          - 0.03
+          - 0.1
+          - 0.3
+          - 1.0
+          close: 1.6
+          widths:
+          - 0.2
+          - 100.0
+          - 28
+          windows:
+            long:
+            - 2200.0
+            - 2380.0
+            short:
+            - 1630.0
+            - 1680.0
+          shifts:
+          - 0.001
+          - 0.01
+          - 0.1
+          box:
+            of: Sentinel-2 B12
+            middle: 2190.0
+            width: 180.0
+          beside: 21
+          steps:
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.5
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+    outs:
+    - path: ../../docs/apps/browser/data/methane-bands
+      hash: md5
+      md5: c0c543c2e6be7cdbedf4bcca70e7c96f.dir
+      size: 737032
+      nfiles: 6
+    - path: html/spectral_response
+      hash: md5
+      md5: c0c543c2e6be7cdbedf4bcca70e7c96f.dir
+      size: 737032
+      nfiles: 6
+  draw_mappers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_mappers.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_mappers.py
+      hash: md5
+      md5: 9542428429f74aead532b919fba6bcef
+      size: 1325
+    - path: fits/mappers.json
+      hash: md5
+      md5: a1d255eb47dba4cd742b0dcc221b9866
+      size: 21033
+    - path: panels.py
+      hash: md5
+      md5: b3033e5230e46e635f7b9848bb592bca
+      size: 1566
+    - path: pyproject.toml
+      hash: md5
+      md5: faf8969df0beb4cfc3cceefa23a0d73c
+      size: 2729
+    - path: uv.lock
+      hash: md5
+      md5: d09daefebe99d7a504856811b90d0e92
+      size: 84525
+    - path: who_sees_what.js
+      hash: md5
+      md5: b92cf0baf96c57e64d22ef9bb79a6d58
+      size: 14443
+    params:
+      ../../configs/reports/ftm-instrument.yaml:
+        draw_mappers:
+          picture:
+          - 24
+          - 13
+          source: 3
+          grow:
+          - 0.08
+          - 0.0001
+          leak: 1000.0
+          who:
+            rate: 500.0
+            wind: 3.0
+            days: 10.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-satellites
+      hash: md5
+      md5: 8e64d713de2eb14eed5493ba3c20ead7.dir
+      size: 318196
+      nfiles: 8
+    - path: html/who_sees_what
+      hash: md5
+      md5: 8e64d713de2eb14eed5493ba3c20ead7.dir
+      size: 318196
+      nfiles: 8
