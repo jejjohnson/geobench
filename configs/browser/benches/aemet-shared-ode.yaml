@@ -1,0 +1,25 @@
+# A tutorial report that lets 41 stations follow one hidden curve, with and without a push that a hot year gives to all of them.
+# Its hidden years are the last ones of each record, so it has no parts and no results.
+id: aemet-shared-ode
+problem: extreme-values
+dataset: iberia-station-maxima
+name: One hidden curve under 41 stations
+report: xev-forced-heat
+drawn_by: draw_shared_ode
+hidden: The 25 years after 2000, from fits that end there, one station at a time and all at once. Twenty made-up sets with a known delay say if a range can be trusted.
+seen: "the hottest day of each year from 1950 to 2025 at 41 stations, with gaps, and the radiative forcing since 1750"
+rival: normal-maxima
+verdict: >-
+  A hot summer is hot at nearly all stations. A model that forgets it is too sure: on made-up stations its 90 % range holds
+  the delay of the box in 7 of 20 sets, against 20 with a push for each year. With the push the delay stays open,
+  9 years or more. After 2000 the push is worth 126 nats for all stations at once, and a line is ahead of the box by 35.
+# The report's figures, by the name of their file: its stage `draw_shared_ode` writes them for this page.
+figures:
+  gauges: 41 stations, one hidden curve
+  left: What two stations still have in common
+  push: What a hot year does to all of them
+  curve: The hidden curve
+  delay: What 41 stations know about the delay
+  moved: Each on its own, and all together
+next: >-
+  A push that is a map and not one number a year.

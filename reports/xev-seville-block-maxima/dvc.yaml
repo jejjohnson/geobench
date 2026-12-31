@@ -1,0 +1,64 @@
+# The fits and figures of the page on what to keep of Seville's record: `pixi run dvc repro reports/xev-seville-block-maxima/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes under a minute and `judge` a few minutes on four cores.
+# The days are those of `../xev-seville-hottest-day`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit.py
+      - maxima.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-block-maxima.yaml:
+          - fit
+          - maxima
+    outs:
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/climate.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - judge.py
+      - maxima.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-block-maxima.yaml:
+          - fit.inside
+          - fit.period
+          - judge
+          - maxima
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - blocks.js
+      - draw.py
+      - fits/fit.json
+      - maxima.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-block-maxima.yaml:
+          - fit
+          - maxima
+    outs:
+      - ../../docs/apps/browser/data/seville-block-maxima
+      - html

@@ -1,0 +1,41 @@
+# The settings of reports/gp-lost-buoy, a section for each script (geobench.tutorials.settings reads them).
+
+buoys:
+  draws: 500
+  f: 1024
+  seed: 1
+  days: 20
+  cell: 10.0  # km, for the area of a cloud
+  window: 0.5  # days between the two places that give one real speed
+  pairs: 100  # the seas that are used to find the rest
+
+cost:
+  draws: 100
+  f: 1024
+  rank: 400
+  seed: 3
+  tolerances: [0.1, 0.01, 0.001]  # of the residual, against the right side
+  block: 256
+  seed_main: 0
+
+exact:
+  draws: 4000
+  places: 200
+  seed: 2
+  cases: {"16": [16, true], "64": [64, true], "1024": [1024, true], "1024, the same for all": [1024, false]}
+
+fit:
+  start: {size: 25.0, reach: 150.0, memory: 20.0, noise: 3.0}
+  low: {size: 2.0, reach: 20.0, memory: 1.0, noise: 0.2}
+  high: {size: 200.0, reach: 2000.0, memory: 400.0, noise: 30.0}
+
+model:
+  day0: "2023-11-10"  # for pd.Timestamp
+  east: [150.0, 165.0]
+  north: [-40.0, -28.0]
+  satellites: [alg, c2n, h2b, s3a, s3b, s6a-lr, swon]  # satellites, test: Jason-3 is never used but to test
+  test: j3n
+  lost: 6801911
+  middle: 34  # for np.radians; degree, middle: km in a degree of latitude, and the latitude of the flat map
+  block: 512
+  step: 0.125  # days, one step of Runge-Kutta

@@ -1,0 +1,153 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/floats.npz
+      hash: md5
+      md5: 965f4be5348a6f5dd717e33126aba5de
+      size: 100424
+    - path: fit.py
+      hash: md5
+      md5: 4d997f139eb701e516e3bcbe2ba73053
+      size: 10716
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/kern-long-equator.yaml:
+        fit:
+          hidden: 200
+          learn: 1000
+          draws: 5
+          start: 1.0
+          ridge: 0.1
+          lengths:
+          - 0.02
+          - 400
+          ridges:
+          - 0.0001
+          - 20
+          starts: 5
+          spread: 1.0
+          race_seed: 1
+          guesses: 200
+          guessed:
+            lengths:
+            - 0.05
+            - 30
+            ridges:
+            - 0.001
+            - 10
+          shown:
+            east:
+            - 0.3
+            - 30
+            north:
+            - 0.05
+            - 5
+            cells: 21
+            from:
+            - - 1
+              - 1
+            - - 0.5
+              - 0.1
+            - - 20
+              - 0.1
+            - - 20
+              - 4
+          counts:
+          - 50
+          - 100
+          - 200
+          - 500
+          - 1000
+          many: 8
+          day: 30
+          carried_seed: 3
+          carried: 400
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 4562cfb8aceac8ce3fa4420d1d4aa4e1
+      size: 81830
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: data/floats.npz
+      hash: md5
+      md5: 965f4be5348a6f5dd717e33126aba5de
+      size: 100424
+    - path: draw.py
+      hash: md5
+      md5: a1c2b951b4dfb52b3cbfb3656d9dfc1d
+      size: 2359
+    - path: fits/fit.json
+      hash: md5
+      md5: 4562cfb8aceac8ce3fa4420d1d4aa4e1
+      size: 81830
+    - path: lengths.js
+      hash: md5
+      md5: 2e9559e578906febd731854453ac0198
+      size: 7357
+    params:
+      ../../configs/reports/kern-long-equator.yaml:
+        draw:
+          warmest: 30
+          coldest: 14
+    outs:
+    - path: html
+      hash: md5
+      md5: ef6db7d27f33dda8ecfe4c7438e89dec.dir
+      size: 308575
+      nfiles: 5

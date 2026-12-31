@@ -1,0 +1,40 @@
+# The settings of reports/xev-valencia-wettest-day, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  station: "8416"  # València, at AEMET
+  inland: "8337X"  # Turís, where the rain of October 2024 fell
+  noaa: SP000008416  # the station of València, in GHCN-Daily
+
+rain:
+  first: 1938  # the first full year of the record
+  last: 2025
+  wet: 1.0  # mm; a day with less is a dry day
+  prior: {centre: 60.0, reach: 40.0, spread: 50.0, shape: 0.2}  # mm, mm, mm, none
+  warmup: 1000
+  draws: 2000  # of each chain
+  chains: 4
+  accept: 0.95
+  seed: 0
+
+fit:
+  period: 100  # years
+  periods: [10, 50, 100, 500]
+  inside: 0.9  # the share of an interval
+  storm: 1956  # the year of the wettest day
+  october: "2024-10"  # the month of the flood
+  first_end: 1955  # the shortest record that the growing fits use ends here
+  grids:  # mm, mm, none: lowest, highest, how many
+    gev: {location: [20.0, 130.0, 111], scale: [8.0, 108.0, 101], shape: [-0.5, 0.9, 113]}
+    normal: {location: [10.0, 160.0, 251], scale: [10.0, 135.0, 251]}
+  seed: 0
+  kept: 2000  # draws, for the figures
+  chance: 1000  # records drawn from each fitted law, for the fit check
+
+judge:
+  records: 400  # made from each fitted law, each fitted again with both
+  years: [40, 88]
+  period: 100
+  inside: 0.9
+  coarser: 3  # one step of its grid is so many of the fit's, since it is used hundreds of times
+  seed: 1

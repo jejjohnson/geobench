@@ -1,0 +1,945 @@
+schema: '2.0'
+stages:
+  storms:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python storms.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/etopo.nc
+      hash: md5
+      md5: 956df950f943a1903aff176899813dd6
+      size: 380492
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/storms.npz
+      hash: md5
+      md5: f8ddb2025b47abe38c000a866e9a0ff3
+      size: 188484
+  line:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python line.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/etopo.nc
+      hash: md5
+      md5: 956df950f943a1903aff176899813dd6
+      size: 380492
+    - path: line.py
+      hash: md5
+      md5: 3796bb4de1a8ecd3bf075b3beed4a7a7
+      size: 1900
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        line:
+          storm:
+          - 65.0
+          - 40.0
+          - 5.5
+          places:
+            fine:
+            - 180.0
+            - 520.0
+            - 32
+            coarse:
+            - 180.0
+            - 520.0
+            - 52
+          film: 330.0
+          frames: 26
+          finer: 2
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/line.npz
+      hash: md5
+      md5: 739620cc796e615d464563509bf2e496
+      size: 2416652
+  budget:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python budget.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: budget.py
+      hash: md5
+      md5: fb1797b553f23cb7b0bc71919fc203c2
+      size: 2653
+    - path: fits/storms.npz
+      hash: md5
+      md5: f8ddb2025b47abe38c000a866e9a0ff3
+      size: 188484
+    - path: model.py
+      hash: md5
+      md5: f7ec3bd8be9724c55d4c5049e596b936
+      size: 9419
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        budget:
+          exchange: 54
+          given: 2
+          budgets:
+          - 6
+          - 12
+          - 24
+          - 48
+          repeats: 3
+        model:
+          smoothness: 2.5
+          priors:
+            log_length:
+            - 0.0
+            - 1.0
+            log_size:
+            - 0.0
+            - 1.0
+            log_rest:
+            - -1.5
+            - 1.0
+            ratio:
+            - 1.0
+            - 0.5
+            shift:
+            - 0.0
+            - 1.0
+            log_noise:
+            - -4.0
+            - 1.0
+          steps: 300
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/budget.json
+      hash: md5
+      md5: 65e2a598e127c5f3b360285c1026f20e
+      size: 41813
+  latent:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python latent.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: fits/storms.npz
+      hash: md5
+      md5: f8ddb2025b47abe38c000a866e9a0ff3
+      size: 188484
+    - path: latent.py
+      hash: md5
+      md5: c0501668f1a6d48075fc237c4eb4720e
+      size: 1241
+    - path: model.py
+      hash: md5
+      md5: f7ec3bd8be9724c55d4c5049e596b936
+      size: 9419
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        latent:
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 8
+          - 10
+          - 14
+        model:
+          smoothness: 2.5
+          priors:
+            log_length:
+            - 0.0
+            - 1.0
+            log_size:
+            - 0.0
+            - 1.0
+            log_rest:
+            - -1.5
+            - 1.0
+            ratio:
+            - 1.0
+            - 0.5
+            shift:
+            - 0.0
+            - 1.0
+            log_noise:
+            - -4.0
+            - 1.0
+          steps: 300
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/latent.json
+      hash: md5
+      md5: 044f21f679a18b7d5605ecc5690e961e
+      size: 151992
+  broken:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python broken.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: broken.py
+      hash: md5
+      md5: 5c63eeaf632b24ac5f8d2463020e06c0
+      size: 2163
+    - path: fits/storms.npz
+      hash: md5
+      md5: f8ddb2025b47abe38c000a866e9a0ff3
+      size: 188484
+    - path: model.py
+      hash: md5
+      md5: f7ec3bd8be9724c55d4c5049e596b936
+      size: 9419
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        broken:
+          read: 8
+          near: 3
+          points:
+          - 18
+          - 48
+          - 3
+        model:
+          smoothness: 2.5
+          priors:
+            log_length:
+            - 0.0
+            - 1.0
+            log_size:
+            - 0.0
+            - 1.0
+            log_rest:
+            - -1.5
+            - 1.0
+            ratio:
+            - 1.0
+            - 0.5
+            shift:
+            - 0.0
+            - 1.0
+            log_noise:
+            - -4.0
+            - 1.0
+          steps: 300
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/broken.json
+      hash: md5
+      md5: e42eb432ea581766230240dce7a7f2f2
+      size: 3636
+  slice:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python slice.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: fits/line.npz
+      hash: md5
+      md5: 739620cc796e615d464563509bf2e496
+      size: 2416652
+    - path: model.py
+      hash: md5
+      md5: f7ec3bd8be9724c55d4c5049e596b936
+      size: 9419
+    - path: slice.py
+      hash: md5
+      md5: 1d95b356a9b16108ff0b8e5a7aa9994b
+      size: 1730
+    - path: storms.py
+      hash: md5
+      md5: 56f37832577e201bd19190863a7c9cb4
+      size: 2509
+    - path: surge.py
+      hash: md5
+      md5: f7d8c58661b79b0f5817af3bfaac803b
+      size: 7133
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        model:
+          smoothness: 2.5
+          priors:
+            log_length:
+            - 0.0
+            - 1.0
+            log_size:
+            - 0.0
+            - 1.0
+            log_rest:
+            - -1.5
+            - 1.0
+            ratio:
+            - 1.0
+            - 0.5
+            shift:
+            - 0.0
+            - 1.0
+            log_noise:
+            - -4.0
+            - 1.0
+          steps: 300
+        slice:
+          point: 28
+          fine: 5
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: fits/slice.json
+      hash: md5
+      md5: 989e5d897c4b2743a88e0160920e0cb0
+      size: 400
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw.py
+      hash: md5
+      md5: d0b8b988376d071c6ab9fba49d8bf56d
+      size: 4251
+    - path: fits/budget.json
+      hash: md5
+      md5: 65e2a598e127c5f3b360285c1026f20e
+      size: 41813
+    - path: fits/latent.json
+      hash: md5
+      md5: 044f21f679a18b7d5605ecc5690e961e
+      size: 151992
+    - path: fits/line.npz
+      hash: md5
+      md5: 739620cc796e615d464563509bf2e496
+      size: 2416652
+    - path: fits/slice.json
+      hash: md5
+      md5: 989e5d897c4b2743a88e0160920e0cb0
+      size: 400
+    - path: fits/storms.npz
+      hash: md5
+      md5: f8ddb2025b47abe38c000a866e9a0ff3
+      size: 188484
+    - path: surge.js
+      hash: md5
+      md5: 2c090940b540072ada417ce74ae05222
+      size: 12384
+    params:
+      ../../configs/reports/gp-storm-surge.yaml:
+        budget:
+          exchange: 54
+          given: 2
+          budgets:
+          - 6
+          - 12
+          - 24
+          - 48
+          repeats: 3
+        draw:
+          latents: 8
+          thin: 2
+          mixing: 5
+        line:
+          storm:
+          - 65.0
+          - 40.0
+          - 5.5
+          places:
+            fine:
+            - 180.0
+            - 520.0
+            - 32
+            coarse:
+            - 180.0
+            - 520.0
+            - 52
+          film: 330.0
+          frames: 26
+          finer: 2
+        slice:
+          point: 28
+          fine: 5
+        storms:
+          place:
+          - 200.0
+          - 500.0
+          drop:
+          - 30.0
+          - 100.0
+          radius:
+          - 20.0
+          - 70.0
+          speed:
+          - 3.0
+          - 9.0
+          runs:
+            fine: 48
+            test: 56
+            coarse: 512
+          seeds:
+            fine: 1
+            test: 2
+            coarse: 3
+        surge:
+          corner:
+          - -98.0
+          - 26.0
+          middle: 28.5
+          size:
+          - 960
+          - 512
+          cells:
+            fine: 4
+            coarse: 16
+          courant: 0.6
+          least_depth: 2.0
+          least_water: 0.3
+          coast:
+          - - -97.3
+            - 27.2
+          - - -96.4
+            - 28.35
+          - - -95.2
+            - 28.95
+          - - -94.7
+            - 29.35
+          - - -93.8
+            - 29.7
+          - - -92.3
+            - 29.53
+          - - -91.3
+            - 29.2
+          - - -90.2
+            - 29.1
+          points: 60
+          heading: 325.0
+          hours:
+          - -30.0
+          - 9.0
+          shape: 1.4
+          surface: 0.85
+          inflow: 20.0
+          carried: 0.5
+          wind_drag:
+            still: 0.00075
+            slope: 6.7e-05
+            most: 0.003
+          bottom_drag: 0.0025
+    outs:
+    - path: html
+      hash: md5
+      md5: 5e0fbc1f20b83c576c46961bd02d0f5a.dir
+      size: 2234305
+      nfiles: 6

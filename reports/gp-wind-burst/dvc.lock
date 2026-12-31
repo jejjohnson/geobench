@@ -1,0 +1,327 @@
+schema: '2.0'
+stages:
+  settings:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python settings.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: model.py
+      hash: md5
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    - path: settings.py
+      hash: md5
+      md5: ae5c009fd4633a142c12e4585016e156
+      size: 4459
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+        settings:
+          first:
+          - 4.0
+          - 900.0
+          - 600.0
+          - 30.0
+          - 0.0
+          - 1.2
+          - 100.0
+          - 1.0
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          noise: 0.2
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+  maps:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python maps.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: maps.py
+      hash: md5
+      md5: 85d8402ac74eeeb917195e10fe2abaf7
+      size: 9676
+    - path: model.py
+      hash: md5
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        maps:
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          known:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 100.0
+          strong: 8.0
+          draws: 2000
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 1128836c561da5d60aa26856da0d85b0
+      size: 7047
+    - path: fits/maps.npz
+      hash: md5
+      md5: 35ccde7e76fb5e866ddf4f73bfd573fa
+      size: 345138
+  rules:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python rules.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: model.py
+      hash: md5
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    - path: rules.py
+      hash: md5
+      md5: ea7c924744c29a7b6f11239316ee36c9
+      size: 4687
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+        rules:
+          lengths:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          readings: 60
+          most: 300000
+    outs:
+    - path: fits/rules.json
+      hash: md5
+      md5: 9b8b4d0a5de38866935a037492874e10
+      size: 6456
+  judge:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python judge.py
+    deps:
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: fits/settings.json
+      hash: md5
+      md5: 3efcb34492b53e274d9fc92c556e7b19
+      size: 1533
+    - path: judge.py
+      hash: md5
+      md5: 5d49b8e4fa44bbeada37e1fbd9934cae
+      size: 8261
+    - path: maps.py
+      hash: md5
+      md5: 85d8402ac74eeeb917195e10fe2abaf7
+      size: 9676
+    - path: model.py
+      hash: md5
+      md5: cdf497b2265bf04c440edfa134e70d24
+      size: 12640
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        judge:
+          particles: 128
+          keep: 0.7
+          leaps: 32
+          moves: 6
+          runs: 4
+          pieces_of_time:
+          - - 0.0
+            - 48.0
+          - - 96.0
+            - 144.0
+          - - 192.0
+            - 240.0
+          half: 1200.0
+          seed: 0
+        maps:
+          scale:
+          - 1.0
+          - 1.0
+          - 25.0
+          known:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 100.0
+          strong: 8.0
+          draws: 2000
+        model:
+          seed: 0
+          pieces: 4
+          piece: 0.45
+          start: 240.0
+          length: 240.0
+    outs:
+    - path: fits/judge.json
+      hash: md5
+      md5: 8bc79f48938d532962bace6f8166d31d
+      size: 5498
+    - path: fits/judge.npz
+      hash: md5
+      md5: a0bab7cf208eeb9e8cf015d4528a2e91
+      size: 1764120
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/buoys.npz
+      hash: md5
+      md5: 6c1814bc4a89a8f395f3b9e48a35fdd1
+      size: 4546
+    - path: data/scatterometer.npz
+      hash: md5
+      md5: 6fd5f3f3605a512de7a091bb13b1e093
+      size: 2181025
+    - path: data/speeds.npz
+      hash: md5
+      md5: 6fbe4bd0827f325d642e637a002fa067
+      size: 1711079
+    - path: draw.py
+      hash: md5
+      md5: 21773ebb98a4333296008b94cb3cb611
+      size: 7752
+    - path: fits/judge.npz
+      hash: md5
+      md5: a0bab7cf208eeb9e8cf015d4528a2e91
+      size: 1764120
+    - path: fits/maps.json
+      hash: md5
+      md5: 1128836c561da5d60aa26856da0d85b0
+      size: 7047
+    - path: fits/maps.npz
+      hash: md5
+      md5: 35ccde7e76fb5e866ddf4f73bfd573fa
+      size: 345138
+    - path: fits/rules.json
+      hash: md5
+      md5: 9b8b4d0a5de38866935a037492874e10
+      size: 6456
+    - path: sites.js
+      hash: md5
+      md5: 299d7e0e9ed91af601ff4101536f3df6
+      size: 22892
+    params:
+      ../../configs/reports/gp-wind-burst.yaml:
+        draw:
+          start: 240.0
+          days: 10
+          places: 9
+          dots: 160
+    outs:
+    - path: html
+      hash: md5
+      md5: dee75796b3d5c96a636150935508f914.dir
+      size: 2421525
+      nfiles: 9

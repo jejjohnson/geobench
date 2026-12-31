@@ -1,0 +1,176 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../kern-split-window/data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: ../kern-split-window/model.py
+      hash: md5
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
+    - path: ../kern-two-dials/ridge.py
+      hash: md5
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
+    - path: data/scene.npz
+      hash: md5
+      md5: 8c4154d1b663be5b235a80f56ee27f8e
+      size: 3792908
+    - path: fit.py
+      hash: md5
+      md5: 412bc1738738a685c12ddda73971b934
+      size: 6602
+    - path: sky.py
+      hash: md5
+      md5: bd1181abc1ceb177edbf7bf1ed4ce44d
+      size: 3963
+    params:
+      ../../configs/reports/kern-cloud-or-sea.yaml:
+        fit:
+          shown: 1000
+          ridges:
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          lengths:
+          - 1.0
+          - 2.0
+          - 4.0
+          inner: 3
+          seed: 0
+        sky:
+          low: 2.0
+          high: 12.0
+          farthest: 68
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
+    outs:
+    - path: fits/guesses.npz
+      hash: md5
+      md5: 6971b3012433b12db3799094bd7e9b43
+      size: 54559
+    - path: fits/sky.json
+      hash: md5
+      md5: 7d41aa229bdfdbcd0b2d2935dc058a5f
+      size: 5693
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-split-window/data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: ../kern-split-window/model.py
+      hash: md5
+      md5: 450501258248d1e67006e1c0a9e221ec
+      size: 4410
+    - path: ../kern-two-dials/ridge.py
+      hash: md5
+      md5: 94b1e13bd8a740689653ed43fca2dedb
+      size: 2700
+    - path: draw.py
+      hash: md5
+      md5: 1c83280fde5e3430ceec2e28216c4e1d
+      size: 2105
+    - path: fits/guesses.npz
+      hash: md5
+      md5: 6971b3012433b12db3799094bd7e9b43
+      size: 54559
+    - path: fits/sky.json
+      hash: md5
+      md5: 7d41aa229bdfdbcd0b2d2935dc058a5f
+      size: 5693
+    - path: sky.js
+      hash: md5
+      md5: c27b05a64d51c220e2cb122a5e329a5e
+      size: 12291
+    - path: sky.py
+      hash: md5
+      md5: bd1181abc1ceb177edbf7bf1ed4ce44d
+      size: 3963
+    params:
+      ../../configs/reports/kern-cloud-or-sea.yaml:
+        draw:
+          few: 150
+          per_day: 250
+          seed: 1
+        sky:
+          low: 2.0
+          high: 12.0
+          farthest: 68
+      ../../configs/reports/kern-two-dials.yaml:
+        ridge:
+          seed: 0
+          seed_some: 0
+    outs:
+    - path: html
+      hash: md5
+      md5: e0ddfb7017584d1f46d0edf62f1d606a.dir
+      size: 1704390
+      nfiles: 7

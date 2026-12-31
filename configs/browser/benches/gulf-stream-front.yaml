@@ -1,0 +1,12 @@
+# A bench that nobody has run: no scenario, no parts and no results, and the browser says so.
+id: gulf-stream-front
+problem: hole-in-a-map
+dataset: gulf-stream-sst
+name: The front under the same clouds
+hidden: The same cells, on days when clouds cover the front.
+seen: before and after
+rival: straight-line
+verdict: >-
+  Is the front in the right place, and as steep as the real one? That is a question of its own, and
+  how to score it is not settled yet.
+next: Settle the score, and compute it from the maps that the bench above has saved.

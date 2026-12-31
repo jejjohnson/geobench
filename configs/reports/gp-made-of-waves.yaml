@@ -1,0 +1,44 @@
+# The settings of reports/gp-made-of-waves, a section for each script (geobench.tutorials.settings reads them).
+
+compare:
+  nu: {rbf: null, m52: 2.5, m12: 0.5}
+  hour: 54
+  half_day: [84, 96]
+  in_2d: [3, 4, 6, 8, 11, 16, 22, 32]
+  in_3d: [[5, 5, 8], [8, 8, 14], fixed_small, [14, 14, 26], fixed_large]
+  seed: 0
+
+draw:
+  hour: 54  # hour, every: the hour that is solved in the browser, and every so many hours of the slider
+  every: 4
+  shown: 8  # hidden barometers
+
+fetch_pressure:
+  west: -180
+  east: -120
+  south: 22
+  north: 60
+  start: [2021, 10, 20]  # for datetime
+  hours: 192
+  limit: 6.0  # error bars that a reading may be away from what the others say
+
+fit:
+  half_width: 4.1
+  half_width_hours: [1.2, 95.5]
+  modes: {fixed_small: [11, 11, 20], fixed_large: [16, 16, 34]}
+  features: 2420
+  seed: 0
+  thin: 4
+
+hide:
+  folds: 10
+
+model:
+  guess: {size: 12.0, reach: 1100.0, memory: 15.0, noise: 1.0}
+  centre: 95.5  # the middle of the week, h
+  block: 4096
+
+week:
+  lat: [59.5, 22, -1.0]  # for np.arange
+  lon: [-179.25, -120, 1.5]  # for np.arange
+  hour: [0, 192, 4.0]  # for np.arange

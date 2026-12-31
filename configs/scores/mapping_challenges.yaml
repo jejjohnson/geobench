@@ -1,0 +1,69 @@
+# The scores that two mapping challenges published for their maps, which ours have to
+# give on the same maps before any method of ours is compared with them. A score that
+# misses is reported and traced to the step that differs: the tolerance is not widened.
+#
+# Still to check against the files when they are downloaded, since neither challenge's page
+# states them: the names of the 2020a files, the variables under `ssh`, the daily mean of
+# the truth, and the box of 2021a, which is that of the mean topography in the handbook.
+#
+# Not a stage of dvc.yaml yet: the records are not downloaded, and the geostack
+# environment has no xrops with map_scores. scripts/score_published.py says how to run it.
+
+tolerances:
+  # the tables have two decimals
+  mu: {absolute: 0.01}
+  sigma: {absolute: 0.01}
+  # how close the contour of 0.5 already came to the challenge's own on its maps
+  wavelength: {relative: 0.02}
+  period: {relative: 0.02}
+
+# What each set of maps is scored on. mu differs between the two: one ratio over all days
+# and cells in 2020a, the mean of daily ratios in 2021a.
+benchmarks:
+  "2020a":
+    # against a simulated truth, https://doi.org/10.24400/527896/a01-2020.002
+    against: truth
+    record: mapping_challenge_2020a
+    box: {lon: [296.0, 304.0], lat: [34.0, 42.0]}
+    days: ["2012-10-22", "2012-12-02"]
+    # hourly fields, averaged over each day
+    reference: {files: "NATL60-CJM165_GULFSTREAM_*.nc", ssh: {sossheig: 1}, daily_mean: true}
+  "2021a":
+    # against CryoSat-2, which no map may use, https://doi.org/10.24400/527896/a01-2021.005
+    against: track
+    record: mapping_challenge_2021a
+    # the mapped box, 295 to 305° E and 33 to 43° N, less the 0.25° that the challenge
+    # leaves out at each edge so that every method is scored on the same points
+    box: {lon: [295.25, 304.75], lat: [33.25, 42.75]}
+    days: ["2017-01-01", "2017-12-31"]
+    # the sea level of a pass is a sum of the file's variables   [m]
+    reference: {files: dt_gulfstream_c2_phy_l3_20161201-20180131_285-315_23-53.nc, ssh: {sla_unfiltered: 1, mdt: 1, lwe: -1}}
+
+# The published rows. Wavelengths are in degrees in 2020a and in km in 2021a, periods in days.
+maps:
+  duacs_2020a:
+    benchmark: "2020a"
+    files: 2020a_SSH_mapping_NATL60_DUACS_en_j1_tpn_g2.nc
+    ssh: {gssh: 1}
+    published: {mu: 0.92, wavelength: 1.42, period: 12.1}
+  duacs_2021a:
+    benchmark: "2021a"
+    files: OSE_ssh_mapping_DUACS.nc
+    ssh: {ssh: 1}
+    published: {mu: 0.88, sigma: 0.07, wavelength: 152}
+  oi_2021a:
+    benchmark: "2021a"
+    files: OSE_ssh_mapping_BASELINE.nc
+    ssh: {ssh: 1}
+    published: {mu: 0.85, sigma: 0.09, wavelength: 140}
+  miost_2021a:
+    benchmark: "2021a"
+    files: OSE_ssh_mapping_MIOST.nc
+    ssh: {ssh: 1}
+    published: {mu: 0.89, sigma: 0.08, wavelength: 139}
+  # the maps of 2022: those of 2021 have 0.89, 0.06 and 122 km
+  fourdvarnet_2021a:
+    benchmark: "2021a"
+    files: OSE_ssh_mapping_4dvarNet_2022.nc
+    ssh: {ssh: 1}
+    published: {mu: 0.89, sigma: 0.09, wavelength: 109}

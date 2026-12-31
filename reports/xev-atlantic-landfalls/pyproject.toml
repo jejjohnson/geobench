@@ -1,0 +1,17 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit.py` in this folder.
+[project]
+name = "xev-atlantic-landfalls"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@77c0eb6c4c79f62c0aabd7c7da3d210489478d1f#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

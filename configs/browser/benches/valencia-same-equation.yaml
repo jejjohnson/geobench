@@ -1,0 +1,19 @@
+# A page of a tutorial report: a latent ODE on daily rain. Its page shows the report's figures.
+id: valencia-same-equation
+problem: extreme-values
+dataset: valencia-days
+name: "Years that share one equation"
+report: xev-valencia-hidden-rate
+drawn_by: draw_starts
+hidden: "The 35 years from 1990 to 2024, with 440 wet days, and 35 simulated years in each of three records, whose wet season comes early or late"
+seen: "507 wet days in 40 years, and 40 simulated years in each of three records"
+rival: constant-rate
+verdict: >-
+  On València a latent ODE says no more about hidden years than a season does.
+  On simulated years with an early or a late season it finds most of what can be found.
+# The report's figures, by the name of their file: its stage `draw_starts` writes them for this page.
+figures:
+  start: "One equation, many starts"
+  read: "Read a year, month after month"
+next: >-
+  A record where the years do share a plot, such as the onset of a bloom or of a monsoon.

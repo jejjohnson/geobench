@@ -1,0 +1,155 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: fit.py
+      hash: md5
+      md5: 551bd24869509b182c45b89a3367f200
+      size: 4569
+    - path: globe.py
+      hash: md5
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
+    params:
+      ../../configs/reports/kern-world-map.yaml:
+        fit:
+          lengths:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 8
+          noise:
+          - 1e-08
+          - 1e-07
+          - 1e-06
+          - 1e-05
+          - 0.0001
+          - 0.001
+          - 0.01
+          - 0.03
+          - 0.1
+          - 0.3
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
+    outs:
+    - path: fits/valid.json
+      hash: md5
+      md5: d57f9540f5e2e9c6957a32ec05456ca3
+      size: 43080
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: draw.py
+      hash: md5
+      md5: f062ea30ed336c0962d1c96398137325
+      size: 1238
+    - path: globe.py
+      hash: md5
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
+    - path: valid.js
+      hash: md5
+      md5: c29bccf0c0b31cb94a6aa511cd76dcfe
+      size: 7135
+    - path: world.js
+      hash: md5
+      md5: ca6f8b0682d7eb3a03baaa0067b264df
+      size: 2934
+    params:
+      ../../configs/reports/kern-world-map.yaml:
+        draw:
+          year: 2015
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
+    outs:
+    - path: html
+      hash: md5
+      md5: cc9fcf2a8397d72cc41bb432aae70205.dir
+      size: 330872
+      nfiles: 4

@@ -1,0 +1,56 @@
+# The settings of reports/gp-river-plume, a section for each script (geobench.tutorials.settings reads them).
+
+crossings:
+  apart: 1.0  # days between the two passes, at most
+
+draw:
+  main: 5  # the page's window, the 2nd of September
+  first: [2024, 9, 2]  # for dt.date
+  gap: 0.03  # days between two passes
+
+fetch_salinity:
+  west: -60.0
+  east: -36.0
+  south: 2.0
+  north: 17.0
+  start: [2024, 1, 1]  # for dt.date
+  season: [2024, 7, 1]
+  season_days: 92
+  windows: [[1, 20], [3, 5], [4, 20], [6, 5], [10, 15], [11, 30]]
+
+hide:
+  gap: 0.03  # gap, fewest: days between two passes, and readings that a pass needs
+  fewest: 20
+
+maps:
+  step: 50.0  # step, count, meridian, width: km, places, degrees
+  count: 400
+  meridian: -47.0
+  width: 1.0
+
+model:
+  seed: 0
+  # west, south, middle: degrees: the corner of the box, and the latitude where its width is right
+  west: -60.0
+  south: 2.0
+  middle: 9.5
+  days: 9  # length of a window
+  every: 3  # every third cell in both directions: 75 km, so that the readings hardly share an error
+  windows: [[1, 20], [3, 5], [4, 20], [6, 5], [7, 15], [9, 2], [10, 15], [11, 30]]
+  guess: [1.5, 200.0, 200.0, 4.0, 0.65]  # for np.log; psu, km east, km north, days, psu
+
+move:
+  count: 150
+  steps: 600
+
+places:
+  counts: [25, 50, 100, 200, 400, 800, 1600]
+
+season:
+  counts: [400, 1200]
+  few: 3000
+  draws: 3
+
+windows:
+  stay: 400
+  move: 150

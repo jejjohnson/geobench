@@ -1,0 +1,45 @@
+# The figures of the page on the two dials: `pixi run dvc repro reports/kern-two-dials/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - fit.py
+      - ridge.py
+    params:
+      - ../../configs/reports/kern-two-dials.yaml:
+          - fit
+          - ridge
+    outs:
+      - fits/dials.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-split-window/data/pairs.npz
+      - ../kern-split-window/model.py
+      - draw.py
+      - fits/dials.json
+      - ridge.py
+      - dials.js
+    params:
+      - ../../configs/reports/kern-two-dials.yaml:
+          - draw
+          - ridge
+    outs:
+      - html

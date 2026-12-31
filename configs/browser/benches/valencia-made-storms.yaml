@@ -1,0 +1,22 @@
+# A tutorial report on two samplers of a Poisson process. Both are exact, so there's no race between them:
+# it has no parts and no results, and its page shows the report's figures.
+id: valencia-made-storms
+problem: extreme-values
+dataset: valencia-days
+name: "Made storms for València"
+report: xev-valencia-made-storms
+hidden: "Nothing is hidden. The made storms are compared with what the seasonal rate expects in each month, and with the 88 years of the record."
+seen: "The seasonal rate, fitted to 226 storms"
+rival: constant-rate
+verdict: >-
+  Inversion and thinning both give the right number of storms in every month, within 1.3 %. With them, two storms
+  within a week come in 15 % of the years. The record has 19 %, and a constant rate says 11 %.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  inversion: "Points thrown on the clock, and read back on the calendar"
+  darts: "Darts under a ceiling, kept if they land under the rate"
+  months: "The storms of each month, made in four ways"
+  lineup: "Four records of storms: one of them is real"
+  close: "The chance of two storms close together"
+next: >-
+  Storms that bring other storms: there the rate depends on what was made before, and only thinning still works.

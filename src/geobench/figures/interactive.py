@@ -8,16 +8,21 @@ A figure is a list of panels: dicts with a `title`, a `line` below it and `layer
 
 **Maps** (`kind="maps"`) move all their panels together. The figure takes `box` (west,
 east, south, north), `aspect` (a unit north over a unit east, on screen), `columns`,
-`axes` ("lonlat" draws degrees), `outline` (rings split by NaN rows, `(N, 2)`), `cut`
+`axes` ("lonlat" draws degrees; "log" draws logarithmic axes with their two `names`, and
+then every position is a log₁₀), `outline` (rings split by NaN rows, `(N, 2)`), `cut`
 (True clips the fields to the outline, False paints the outline as land on top) and
 `albers` (True for the United States map of `reports/gp-precision-toys`, to read degrees
 off it). A panel has a `scale` from `colour_scale`. Its layers, by `kind`:
 
 - `field`: `values (H, W)`, `x` and `y` (the first and last centre), `name`;
-  `cells=True` draws the cells unsmoothed.
+  `cells=True` draws the cells unsmoothed. Cells of unequal width have all their centres
+  in `x (W,)` and `y (H,)`, increasing, and are never smoothed. `exact=True` keeps the
+  values as `float32`, for a field with a few values so far from the others that the
+  steps of `write_figure` are too few.
 - `dots`: `x`, `y`, `values`, `size` (radius in pixels at the first view), `name`,
   `labels`; `edge=True` draws a rim. A dot whose value is NaN is left out.
 - `rings`: `x`, `y`, `name`, `labels`: hollow circles that mark places.
+- `lines`: `x`, `y`, `name`: lines split by NaN, such as a contour; `dashed=True`.
 
 **Series** (`kind="series"`) take `dates` (True when x is in days since 1970), `linked`
 (True zooms the panels together) and `columns`. A panel has a `unit`, and may have
@@ -90,7 +95,8 @@ def write_figure(
     """Write one figure as an HTML file. The module's docstring lists what it can hold.
 
     A value is kept to 1 part in 4,096 of its array's range, a position to 1 in 65,534,
-    and whole numbers exactly. An outline loses the points too close together to see.
+    and whole numbers exactly. The values of a layer with `exact=True` are kept
+    as `float32`. An outline loses the points too close together to see.
 
     Args:
         path: Where the file goes; its folder is made if it is missing.
@@ -157,7 +163,9 @@ def _integers(array: np.ndarray, steps: int) -> tuple[np.ndarray, float, float]:
     return np.where(np.isnan(array), MISSING, q).astype("<u2"), low, step
 
 
-def _pack(node: Any, blob: bytearray, kept: dict, place: bool = False) -> Any:
+def _pack(
+    node: Any, blob: bytearray, kept: dict, place: bool = False, exact: bool = False
+) -> Any:
     """Replace every array of a figure by a pointer into `blob`.
 
     An array is stored as the differences between neighbours, low bytes first and then
@@ -165,14 +173,23 @@ def _pack(node: Any, blob: bytearray, kept: dict, place: bool = False) -> Any:
     """
     if isinstance(node, dict):
         # Positions are read more closely than values, since a map can be zoomed.
-        places = {"x", "outline"} | ({"y"} if "values" in node else set())
-        return {k: _pack(v, blob, kept, k in places) for k, v in node.items()}
+        placed = "values" in node or node.get("kind") == "lines"
+        places = {"x", "outline"} | ({"y"} if placed else set())
+        kept_as_is = {"values"} if node.get("exact") else set()
+        return {
+            k: _pack(v, blob, kept, k in places, k in kept_as_is)
+            for k, v in node.items()
+        }
     if isinstance(node, list | tuple):
         return [_pack(v, blob, kept) for v in node]
     if isinstance(node, np.generic):
         return node.item()
     if not isinstance(node, np.ndarray):
         return node
+    if exact:
+        pointer = {"$array": len(blob), "shape": list(node.shape), "exact": True}
+        blob += node.astype("<f4").tobytes()
+        return pointer
     if node.size < 3 and not np.isnan(node).any():
         return node.tolist()
     key = (node.shape, place, node.tobytes())
@@ -197,6 +214,8 @@ def _unpack(node: Any, blob: bytes) -> Any:
         return {k: _unpack(v, blob) for k, v in node.items()}
     shape, start = node["shape"], node["$array"]
     count = int(np.prod(shape))
+    if node.get("exact"):
+        return np.frombuffer(blob, "<f4", count, start).reshape(shape).copy()
     planes = np.frombuffer(blob, np.uint8, 2 * count, start).reshape(2, count)
     change = planes.T.copy().view("<u2").ravel()
     whole = np.cumsum(change, dtype=np.uint16)

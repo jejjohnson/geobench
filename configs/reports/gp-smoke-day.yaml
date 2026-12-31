@@ -1,0 +1,53 @@
+# The settings of reports/gp-smoke-day, a section for each script (geobench.tutorials.settings reads them).
+
+cost:
+  sizes: [250, 500, 1000, 2000]
+  apart: 5000.0  # km between the maps of two moments, so that they don't see each other
+  seed: 0
+
+draw:
+  gulls: [8202, herring_gull]
+
+fetch_data:
+  west: -84.0
+  east: -65.0
+  south: 36.5
+  north: 48.5
+  start: [2023, 6, 5]  # for datetime
+
+hide:
+  folds: 5
+  square: 150.0  # km
+  nearest: 10
+  few: 10  # stations below 3 miles
+  stop: 5.0  # miles
+
+hours:
+  rates: [1.0, 0.7, 0.5, 0.2]
+  most: 300
+  few: 10  # stations below 3 miles
+
+maps:
+  hour: 66.0  # 7 June, 18 UTC
+  line: 3.0  # for np.log
+  near: 100.0  # km from a station
+  chains: 4
+  rates: [1.0, 0.7, 0.5, 0.2]
+
+model:
+  seed: 0
+  centre: [42.0, -75.0]  # of the flat map
+  jitter: 0.0001  # on the diagonal of the prior, a constant
+  open: 1000.0  # stands for no limit
+  # for np.array
+  fine: [
+    0, 0.0625, 0.125, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20,
+    25, 30, 40, 50, 80
+  ]
+  summit: KMWN  # Mount Washington stands in the clouds, 1900 m above its neighbours
+  box: [[-6, 12], [-3, 3], [5, 3000], [0.02, 3]]
+  start: [2.3, 0.0, 150.0, 0.4]
+
+others:
+  floor: 1.0e-06
+  grid: [-1, 1, 3001]  # for jnp.linspace

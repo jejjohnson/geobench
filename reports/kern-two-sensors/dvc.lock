@@ -1,0 +1,122 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../kern-water-bottles/data/bottles.npz
+      hash: md5
+      md5: 6fd02ee44b0feeea93dd8dce1dd92611
+      size: 24985
+    - path: fit.py
+      hash: md5
+      md5: 119690ab6fed54e10a9d75a698190c50
+      size: 6018
+    - path: sensors.py
+      hash: md5
+      md5: b39e4ade418b112aa334b5830ae53d92
+      size: 3481
+    params:
+      ../../configs/reports/kern-two-sensors.yaml:
+        fit:
+          hidden: 15
+          splits: 10
+          stations:
+          - 3
+          - 6
+          - 12
+          - 24
+          - 60
+          noises:
+          - 0.0
+          - 4.0
+          - 8.0
+          shown: 6
+          seed: 0
+        sensors:
+          nitrate: 2
+    outs:
+    - path: fits/share.json
+      hash: md5
+      md5: 0c9a72902e7f5bda6dce9e333d9daa0c
+      size: 21687
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-water-bottles/data/bottles.npz
+      hash: md5
+      md5: 6fd02ee44b0feeea93dd8dce1dd92611
+      size: 24985
+    - path: ../kern-water-bottles/data/land.json
+      hash: md5
+      md5: 09186317d65eeb9e309242d7c7f0ea22
+      size: 2808
+    - path: draw.py
+      hash: md5
+      md5: 442f734516471b9ccef47cc88a1c034d
+      size: 1584
+    - path: fits/share.json
+      hash: md5
+      md5: 0c9a72902e7f5bda6dce9e333d9daa0c
+      size: 21687
+    - path: sensors.py
+      hash: md5
+      md5: b39e4ade418b112aa334b5830ae53d92
+      size: 3481
+    - path: share.js
+      hash: md5
+      md5: 7b7ca7875af7289085c95f8cf160bd3b
+      size: 6276
+    params:
+      ../../configs/reports/kern-two-sensors.yaml:
+        sensors:
+          nitrate: 2
+    outs:
+    - path: html
+      hash: md5
+      md5: b18eb4981b90330663342b641d518357.dir
+      size: 310927
+      nfiles: 5

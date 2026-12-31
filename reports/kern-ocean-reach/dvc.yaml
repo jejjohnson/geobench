@@ -1,0 +1,56 @@
+# The figures of the page on how to choose a length: `pixi run dvc repro reports/kern-ocean-reach/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../kern-world-map/data/december.npz
+      - fit.py
+      - reach.py
+      - ../kern-ocean-patterns/patterns.py
+      - ../kern-world-map/globe.py
+    params:
+      - ../../configs/reports/kern-ocean-patterns.yaml:
+          - patterns
+      - ../../configs/reports/kern-ocean-reach.yaml:
+          - fit
+          - reach
+      - ../../configs/reports/kern-world-map.yaml:
+          - globe
+    outs:
+      - fits/reach.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-world-map/data/december.npz
+      - ../kern-world-map/world.js
+      - reach.js
+      - draw.py
+      - fits/reach.json
+      - ../kern-gulf-stream/kern.js
+      - reach.py
+      - ../kern-ocean-patterns/patterns.py
+      - ../kern-world-map/globe.py
+      - ../kern-gulf-stream/module.py
+    params:
+      - ../../configs/reports/kern-ocean-patterns.yaml:
+          - patterns
+      - ../../configs/reports/kern-ocean-reach.yaml:
+          - draw
+          - reach
+      - ../../configs/reports/kern-world-map.yaml:
+          - globe
+    outs:
+      - html

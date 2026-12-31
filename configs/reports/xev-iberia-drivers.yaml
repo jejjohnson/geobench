@@ -1,0 +1,163 @@
+# The settings of reports/xev-iberia-drivers, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  version: "34.0e"  # of E-OBS
+  days: ["1950-01-01", "2026-05-31"]  # so that the last winter and the last spring are whole
+  globe: "v6.1.0.202611"  # of NOAAGlobalTemp: the file of November 2026
+  months: ["1950-01", "2026-05"]  # of the indices
+  indices: [nao, ao, ea, wp, pna, scand, nina1, nina3, nina34, nina4, tni, censo, noi, pdo, pacwarm, qbo, tna, tsa, amm, whwp]  # NOAA's names of the files
+
+maps:
+  years: [1950, 2025]
+  before: [1850, 1900]  # the years that global warming is counted from
+  smooth: 4  # years: the global temperature of a year is the mean of so many years up to it
+  places:  # degrees north and east, of the middle of a cell
+    seville: [37.375, -5.875]
+    granada: [37.125, -3.625]
+    madrid: [40.375, -3.625]
+    bilbao: [43.125, -2.875]
+    lisbon: [38.875, -9.125]
+    zaragoza: [41.625, -0.875]
+    valencia: [39.625, -0.625]
+    barcelona: [41.625, 2.125]
+
+laws:
+  inside: 0.9  # the share of an interval
+  draws: 4000  # of a posterior
+  steps: 40  # of Newton's method, to the top of a posterior
+  halvings: 12  # of a step that goes too far
+  least_curvature: 1.0e-3
+  degrees: 5  # of freedom of the Student law that the draws come from
+  wider: 1.15  # than the curvature at the top says
+
+fit_warming:
+  place: madrid
+  others: [seville, granada, bilbao, lisbon, zaragoza, valencia, barcelona]
+  prior: {centre: 37.0, reach: 8.0, effect: 5.0, stretch: 0.5, spread: 5.0, shape: 0.2}  # degC, degC, degC for a globe that is 1 degC warmer, none, degC, none
+  calendar: [1987.5, 50]  # years: the middle of the record, and the unit of time
+  period: 100  # years
+  often: 10  # years: a level that is passed often enough to count
+  folds: 8  # every eighth year is hidden at the same time
+  split: 2001  # the first year that the fit to the early years doesn't see
+  bend: 1987  # where the slope may change
+  warmer: [0.0, 2.5, 51]  # degC of warming: the axis of the curves
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  made: {records: 400, draws: 1000, effects: [0.0, 1.0, 3.5]}  # degC per degC of warming
+  seed: 0
+
+rain:
+  run: 5  # days in a row: the rain that fills a river
+
+fit_nao:
+  winter: [12, 1, 2]  # months
+  years: [1951, 2026]  # of the January of each winter
+  place: seville
+  others: [lisbon, madrid, granada, zaragoza, barcelona, valencia, bilbao]
+  prior: {centre: 1.0, reach: 1.0, effect: 0.5, stretch: 0.5, spread: 1.0, shape: 0.2}  # in units of the mean of the maxima of a cell; the effects for a step of 1 in the covariate
+  period: 100  # winters
+  periods: [2, 200, 40]  # the axis of the return levels: from, to, how many
+  folds: 8  # every eighth winter is hidden at the same time
+  known: [-2.0, -1.0, 0.0, 1.0]  # the index of a winter that is known
+  low: -1.0  # a winter with an index below this one is a wet one
+  halves: 1989  # the first winter of the second half
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  forecast: {skills: [0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], copies: 40, draws: 500}  # correlation with the index that comes
+  seed: 0
+
+fit_far:
+  years: [1951, 2025]
+  usual: [1951, 2025]  # the years that give the usual value of the Pacific in each month
+  seasons: {autumn: [9, 10, 11], winter: [12, 1, 2], spring: [3, 4, 5], heat: [6, 7, 8]}  # months; heat is the hottest day of the year, without what follows the globe
+  mean: 3  # months of the index
+  lags: 12  # months, the longest one that is tried
+  shuffles: 1000  # of the years
+  place: seville  # of the autumn rain
+  lag: 3  # months: the summer before the autumn
+  halves: 1988  # the first year of the second half
+  rain: {centre: 1.0, reach: 1.0, effect: 0.5, spread: 1.0, shape: 0.2}  # priors, in units of the mean of the maxima of a cell; the effect for 1 degC in the Pacific
+  hot: madrid  # the place of the hottest days
+  heat: {centre: 37.0, reach: 8.0, effect: 5.0, spread: 5.0, shape: 0.2}  # priors, degC; the effects for 1 degC of the Atlantic or the globe, or one spread of a made-up series
+  folds: 8  # every eighth year is hidden at the same time
+  made: {series: 200, draws: 500, clear: 2.0}  # made-up series, draws of each fit, and the gain in nats that would convince many
+  kept: 500  # draws, for the figures
+  map_draws: 1000  # in each cell
+  least: 200  # independent draws that a cell must be worth
+  seed: 0
+
+fit_harmonics:
+  years: [1938, 2025]  # of Valencia's record
+  least_days: 15  # that a month must have
+  low: 5.0  # mm: a month with less says just that it was less
+  lows: [1.0, 5.0, 10.0, 20.0]  # mm: what the choice of `low` does
+  waves: 3  # in a year
+  most_waves: 5
+  prior: {centre: 15.0, reach: 15.0, effect: 15.0, stretch: 1.0, spread: 20.0, shape: 0.2}  # of the months, mm; `stretch` is for the logarithm of the scale
+  yearly: {centre: 60.0, reach: 40.0, effect: 1.0, spread: 50.0, shape: 0.2}  # of the wettest day of the year, as in tutorial 1.1, mm
+  period: 100  # years
+  periods: [2, 200, 40]  # the axis of the return levels: from, to, how many
+  search: [5.0, 20000.0, 50]  # mm, mm and steps: halving for the level of a year
+  levels: [20, 300, 57]  # mm: the axis of the month that brings a storm
+  storm: 45.0  # mm: a wet day that chapter 5 counted
+  autumn: [9, 10, 11]
+  folds: 8  # every eighth year is hidden at the same time
+  least: 200  # independent draws that each fit must be worth
+  rainy: 1.0  # mm: a day that the first figure shows
+  kept: 300  # draws, for the figures
+  seed: 0
+
+fit_which:
+  winter: [12, 1, 2]  # months
+  years: [1951, 2026]  # of the January of each winter
+  place: seville
+  left_out: [amo]  # of the indices: it rises with the globe, as 7.3 shows
+  prior: {centre: 1.0, reach: 1.0, effect: 0.3, spread: 1.0, shape: 0.2}  # in units of the mean of the maxima; the effects for one spread of the index
+  draws: 40000  # of the fits that LOO and WAIC look at
+  exact: 40000  # draws of each fit that leaves out one winter
+  ladder: [0, 1, 2, 3, 5, 8, 12, 20]  # columns, the strongest first
+  narrow: [0.3, 0.1, 0.05, 0.03]  # the prior of the effects, with all the indices in
+  poor: 0.7  # a Pareto k above this one is a warning
+  loud: 0.4  # a variance of a winter's log-likelihood above this one is a warning of WAIC
+  mean: 3  # months of the index
+  lags: 12  # how many lags there are to fish in, from 0
+  picks: [1, 2, 3, 4, 5]  # columns that are taken
+  shuffles: 60  # of the winters
+  fishing: 1000  # draws of each fit
+  folds: 8  # every eighth winter is hidden at the same time
+  space: {step: 20, columns: [1, 3, 10], sets: 20, draws: 500}  # every so many cells, made-up indices, how often
+  least: 50  # independent draws that each fit must be worth
+  seed: 0
+
+fetch_local_sea:
+  months: ["1945-01", "2025-12"]
+  water: https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/ersst.v5.{}.nc  # ERSST v5 of NOAA, a file a month
+  threads: 8
+  box: {latitude: [38.0, 42.0], longitude: [0.0, 4.0]}  # degrees: the middles of the 2 degree cells off Valencia, land left out
+  aemet: aemet/extremes/aemet_extremes.parquet  # in the project's storage
+  years: [1950, 2025]
+  autumn: [9, 10, 11]
+  coast: {latitude: [36.5, 42.5], west: -2.6, height: 250.0, reach: 50.0, least: 35}  # degrees, m, km to the nearest sea cell of OISST, and years that a gauge must have
+
+fit_local_sea:
+  city: "8416"  # AEMET's number of the gauge in Valencia
+  autumn: [9, 10, 11]
+  years: [1950, 2025]
+  usual: [1951, 2025]  # the years that give the usual temperature of each month
+  daily: {box: [37.5, 41.5, -1.0, 4.0], usual: [1991, 2020], smooth: 31, before: 10, round: 20, level: [-12, -3], drawn: [238, 336, 7]}  # OISST: south, north, west, east; years; days of the smooth calendar; days before the storm; days shown on either side of it; the days that count as zero; the days of the year of the calendar that is drawn
+  low: 0.15  # of the mean of a month at a gauge: a month with less says just that it was less
+  prior: {centre: 0.5, reach: 0.5, effect: 0.3, spread: 1.0, shape: 0.2}  # in units of that mean; the effect is on the logarithm, for 1 degC
+  physics: 0.07  # per degC: how much more water warm air holds
+  lows: {centre: [38.0, -1.0], reach: 600.0, last: 2024}  # degrees, km, and the last year of the tracks
+  halves: 1988  # the first year of the second half, as in 7.3
+  folds: 8  # every eighth year is hidden at the same time
+  shuffles: 200  # of the years
+  shuffle_draws: 400
+  made: {years: [76, 150, 300, 600, 1200], effects: [0.0, 0.07, 0.14], records: 200, draws: 400}
+  period: 100  # years
+  sea: [-1.0, 2.0, 31]  # degC from the usual: the axis of the levels
+  kept: 400  # draws, for the figures
+  least: 100  # independent draws that each fit must be worth
+  seed: 0

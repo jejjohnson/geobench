@@ -1,0 +1,80 @@
+# The figures of the page on variational inference: `pixi run dvc repro reports/gp-clear-sky/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+stages:
+  days:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python days.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-smoke-day/model.py
+      - data/sky.npz
+      - days.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-clear-sky.yaml:
+          - days
+          - model
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - model
+    outs:
+      - fits/days.json
+  month:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python month.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-smoke-day/model.py
+      - data/sky.npz
+      - model.py
+      - month.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-clear-sky.yaml:
+          - model
+          - month
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - model
+    outs:
+      - fits/month.json
+      - fits/month.npz
+  cost:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-smoke-day/model.py
+      - cost.py
+      - data/sky.npz
+      - fits/month.json
+      - model.py
+      - month.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-clear-sky.yaml:
+          - cost
+          - model
+          - month
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - model
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/sky.npz
+      - draw.py
+      - fits/days.json
+      - fits/month.json
+      - fits/month.npz
+      - vi.js
+    outs:
+      - html

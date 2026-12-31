@@ -1,0 +1,5 @@
+id: even-map
+name: An even map
+kind: Average
+gives: a rate for each place
+what: "Spreads the events evenly over the land, so every square kilometre has the same rate."

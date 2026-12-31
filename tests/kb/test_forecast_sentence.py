@@ -29,6 +29,11 @@ def test_persistence_scores_zero_against_itself():
     assert forecast.mse_skill_score(starts, starts, verifying) == 0.0
 
 
+def test_the_scenario_names_the_lead_of_its_strategy(knowledge_base):
+    settings = knowledge_base["linear_inverse_model"]["settings"]
+    assert knowledge_base["sla_forecast_v1"]["lead_days"] == settings["lead_days"]
+
+
 @pytest.mark.slow
 def test_every_variant_behaves_as_the_scenario_expects(knowledge_base):
     scenario = knowledge_base["sla_forecast_v1"]

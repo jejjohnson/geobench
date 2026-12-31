@@ -1,0 +1,20 @@
+# A tutorial report on sources that are looked at now and then. Its page shows the report's figures.
+id: permian-sources-that-switch
+problem: extreme-values
+dataset: permian-looks
+name: "Methane sources that switch on and off"
+report: xev-permian-looks
+drawn_by: draw_on_off
+hidden: "How often a source is seen again, by the time between two looks"
+seen: "3,048 looks at 497 sources"
+rival: count-as-seen
+verdict: >-
+  Counting gets the share of the time right only because two errors cancel: misses count as off, and sources that nobody saw are forgotten. A single switch for all sources sees too few of them again after more than five days, so it isn't the whole story.
+# The report's figures, by the name of their file: its stage `draw_on_off` writes them for this page.
+figures:
+  looks: "Three sources, and what the looks saw"
+  switching: "A source that switches on and off"
+  counted: "How often is a source on? Three answers"
+  gaps: "How often a source is seen again"
+next: >-
+  Several kinds of source.

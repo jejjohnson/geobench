@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: iberia-days
+name: Days of heat and rain at the long stations of Spain
+what: "The maximum temperature and the rain of every day at the stations of mainland Spain and the Balearic Islands with at least 45 years' worth of days of both"
+# No file in configs/records/: the report's own script fetches the stations.
+records: []
+unit: °C and mm
+carrier: GeoMultiTimeSeries
+place: "Mainland Spain and the Balearic Islands, 67 stations"
+years: "1950 to 2025"
+size: "67 stations, 27,759 days, two variables, with gaps"
+source: "NOAA's GHCN-Daily, which holds the days of AEMET's stations"
+reference: {text: "Menne et al. 2012, GHCN-Daily", url: "https://doi.org/10.7289/V5D21VHZ"}
+get: {text: "NOAA on AWS, every day of a station in one file", url: "https://noaa-ghcn-pds.s3.amazonaws.com/index.html#csv/by_station/"}
+used: []
+trap: >-
+  The list of stations has lost the minus sign of longitudes between 1° W and 0°, so València lies in the sea until you
+  put it back. And two stations that share the season look as if they share their extremes.

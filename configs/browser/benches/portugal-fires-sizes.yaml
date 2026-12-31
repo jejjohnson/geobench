@@ -1,0 +1,22 @@
+# A tutorial report on events in space and time. Its page shows the report's figures.
+id: portugal-fires-sizes
+problem: extreme-values
+dataset: portugal-fires
+name: "Large fires, by the day"
+report: xev-fires-by-day
+drawn_by: draw_sizes
+hidden: "The fires of 2011 to 2015, and each year's sum from the other 14"
+seen: "The places, days and burned areas of the fires of 2001 to 2010, with the weather"
+rival: one-law
+verdict: >-
+  The place says little about the size of a fire, and the weather of the day says a lot, but only about the largest. A watch list by expected hectares sees more of the burned area than one by expected fires. Sums of a year still fall outside their range too often, and fires side by side stay alike.
+# The report's figures, by the name of their file: its stage `draw_sizes` writes them for this page.
+figures:
+  calendar: "Fires a day, and hectares a day"
+  chances: "How many fires grow, along the weather"
+  worth: "What is worth knowing when a fire begins"
+  watch: "Where and when to watch"
+  years: "The hectares of a year"
+  alike: "Are neighbours alike in size?"
+next: >-
+  A push that the fires of a region and a week share.

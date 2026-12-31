@@ -1,0 +1,35 @@
+# The settings of reports/kern-lost-salt, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  oceans: [pacific_ocean, atlantic_ocean]
+  years: [2012, 2022]  # for range
+  months: [1, 4, 7, 10]
+  days: [5, 20]
+  latitudes: [15, 50]
+  west: {atlantic_ocean: -10}  # only longitudes west of this one, which leaves the Mediterranean out
+  pressure: [100, 1501, 100]  # dbar, for arange
+  near: 30  # dbar that a reading may be away from these
+
+fit:
+  samples: 1000  # good ones to learn from
+  outside: 0.05  # the share of them that may be outside
+  draws: 10
+  lengths: [0.05, 0.1, 0.2, 0.4, 0.8, 1.6]  # of the RBF, on standardized salinity and temperature
+  alarms: [0.01, 0.02, 0.05, 0.1, 0.2]  # shares of good samples that we accept to flag
+  curve: [0, 0.3, 61]  # the same for the curve, for linspace
+  depths: [500, 1000]  # dbar, the borders of three layers
+  profile: 8  # a profile counts with this many readings
+  dirty_draws: 3
+  shares: [0.01, 0.02, 0.05, 0.1, 0.2]
+  room: 2  # the held-out good samples may be outside this many times more often than planned
+  ridge: 0.01  # of the part that the data don't explain
+  dirt: [0, 0.02, 0.05, 0.1]  # rejected samples among those that we learn from
+  sizes: [100, 300, 1000, 3000]  # for the times
+  shown: 500  # samples of the figures
+  tests: 1500  # samples of each kind in the figures, at most
+  grid: [90, 70]  # cells of the maps
+  view: [[32.2, 36.2], [0, 30]]  # salinity and temperature of the maps, °C
+
+salt:
+  learn: [2012, 2015]  # the years that we learn from, both included
+  test: [2017, 2021]

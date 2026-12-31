@@ -1,0 +1,193 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../kern-ocean-patterns/patterns.py
+      hash: md5
+      md5: 9b0d0f4c151e11cf68aa34d81b30e8f7
+      size: 1814
+    - path: ../kern-world-map/data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: ../kern-world-map/globe.py
+      hash: md5
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
+    - path: fit.py
+      hash: md5
+      md5: d830089c02d8b4a55a3afc90b6fd95ff
+      size: 3224
+    - path: reach.py
+      hash: md5
+      md5: e66f95abb873f1d87735e5bb2734440c
+      size: 2831
+    params:
+      ../../configs/reports/kern-ocean-patterns.yaml:
+        patterns:
+          noise: 0.5
+          seed_noise: 1000
+      ../../configs/reports/kern-ocean-reach.yaml:
+        fit:
+          lengths:
+          - 0.2
+          - 16
+          - 25
+          stretches:
+          - 0.5
+          - 0.75
+          - 1
+          - 1.25
+          - 1.5
+          - 1.75
+          - 2
+          - 2.5
+          - 3
+          - 4
+        reach:
+          atlantic:
+          - 20
+          - 60
+          - 280
+          - 350
+      ../../configs/reports/kern-world-map.yaml:
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
+    outs:
+    - path: fits/reach.json
+      hash: md5
+      md5: f57a53f96bc9d38f2d3938ee0d76adc2
+      size: 42192
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-ocean-patterns/patterns.py
+      hash: md5
+      md5: 9b0d0f4c151e11cf68aa34d81b30e8f7
+      size: 1814
+    - path: ../kern-world-map/data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: ../kern-world-map/globe.py
+      hash: md5
+      md5: 9817be2af57e9adc331ece7bb2104a6f
+      size: 2354
+    - path: ../kern-world-map/world.js
+      hash: md5
+      md5: ca6f8b0682d7eb3a03baaa0067b264df
+      size: 2934
+    - path: draw.py
+      hash: md5
+      md5: 1cfaaa27f6aff988543f9026c52b57af
+      size: 1870
+    - path: fits/reach.json
+      hash: md5
+      md5: f57a53f96bc9d38f2d3938ee0d76adc2
+      size: 42192
+    - path: reach.js
+      hash: md5
+      md5: 4cb339f31ef4f0f7b353281a057aa629
+      size: 5694
+    - path: reach.py
+      hash: md5
+      md5: e66f95abb873f1d87735e5bb2734440c
+      size: 2831
+    params:
+      ../../configs/reports/kern-ocean-patterns.yaml:
+        patterns:
+          noise: 0.5
+          seed_noise: 1000
+      ../../configs/reports/kern-ocean-reach.yaml:
+        draw:
+          year: 2015
+        reach:
+          atlantic:
+          - 20
+          - 60
+          - 280
+          - 350
+      ../../configs/reports/kern-world-map.yaml:
+        globe:
+          radius: 6.371
+          places: 300
+          learn:
+          - 2001
+          - 2011
+          test:
+          - 2011
+          - 2021
+    outs:
+    - path: html
+      hash: md5
+      md5: 2690bafd4a9cc3c1812157b1b0770689.dir
+      size: 649158
+      nfiles: 6

@@ -1,0 +1,230 @@
+# The fits and figures of the pages of chapter 6 of the extremes series: `pixi run dvc repro reports/xev-seville-fits/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than four minutes on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`,
+# and the law, its priors and the axis those of chapter 4 (`../xev-three-tails`).
+stages:
+  fit_likelihood:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_likelihood.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_likelihood.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_likelihood
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/likelihood.json
+  draw_likelihood:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_likelihood.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_likelihood.py
+      - fits.js
+      - fits/likelihood.json
+      - likelihood.js
+      - pages.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_likelihood
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-way-up
+      - html/likelihood
+  fit_shape_prior:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_shape_prior.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_shape_prior.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_shape_prior
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/shape_prior.json
+  draw_shape_prior:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_shape_prior.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_shape_prior.py
+      - fits.js
+      - fits/shape_prior.json
+      - pages.py
+      - pyproject.toml
+      - shape_prior.js
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_shape_prior
+          - shared
+          - draw_shape_prior
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-shape-priors
+      - html/shape_prior
+  fit_diagnostic_plots:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_diagnostic_plots.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - fit_diagnostic_plots.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_diagnostic_plots
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/diagnostic_plots.json
+  draw_diagnostic_plots:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_diagnostic_plots.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - diagnostic_plots.js
+      - draw_diagnostic_plots.py
+      - fit_diagnostic_plots.py
+      - fits.js
+      - fits/diagnostic_plots.json
+      - pages.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_diagnostic_plots
+          - shared
+          - draw_diagnostic_plots
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-fit-checks
+      - html/diagnostic_plots
+  fit_l_moments:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python fit_l_moments.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/fits/frechet.json
+      - ../xev-three-tails/laws.py
+      - fit_l_moments.py
+      - fit_shape_prior.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_l_moments
+          - fit_shape_prior
+          - shared
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/l_moments.json
+  draw_l_moments:
+    cmd: env PYTHONPATH=../../src:../xev-three-tails uv run --locked python draw_l_moments.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - draw_l_moments.py
+      - fits.js
+      - fits/l_moments.json
+      - l_moments.js
+      - pages.py
+      - pyproject.toml
+      - shared.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seville-fits.yaml:
+          - fit_l_moments
+          - shared
+          - draw_l_moments
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-l-moments
+      - html/l_moments

@@ -1,0 +1,702 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python fit.py
+    deps:
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fit.py
+      hash: md5
+      md5: 443ba8c59b049302f633e869a9c6408e
+      size: 2851
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        fit:
+          start:
+            size: 3.0
+            reach: 60.0
+            noise: 6.4
+            day_size: 2.0
+            day_reach: 60.0
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+  small:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python small.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: small.py
+      hash: md5
+      md5: e6ebd063dca279f47f76f56fc9e58b66
+      size: 2893
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/small.json
+      hash: md5
+      md5: 44e57cdba4e5085a24618bb0c9138670
+      size: 1157
+  reach:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python reach.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: reach.py
+      hash: md5
+      md5: 142b610025348a8574fafdbf27f68355
+      size: 2630
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        reach:
+          reaches:
+          - 88
+          - 30
+          - 10
+          passes:
+          - 1
+          - 3
+          - 5
+          - 10
+          rows: 32
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/reach.json
+      hash: md5
+      md5: b654a69a960453332110500a47611903
+      size: 1291
+  race@month:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python solve.py race month
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/maps_month.npz
+      hash: md5
+      md5: 7a7af04b1397ab7cb2591e574db6449b
+      size: 161655
+    - path: fits/race_month.json
+      hash: md5
+      md5: 05195edf6cbae5186b6637de6ca41b99
+      size: 16568
+  race@days:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python solve.py race days
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/race_days.json
+      hash: md5
+      md5: 1c4ed30241d0f5fa3337b048cf7dbd61
+      size: 16734
+  more:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python solve.py more days
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/more_days.json
+      hash: md5
+      md5: bd864bbf3d3f705e09d2f48606597b33
+      size: 841
+  lane@month:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python solve.py lane month
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/lane_month.npz
+      hash: md5
+      md5: 8f7f1f46b6cc36940465da31870ea406
+      size: 2046255
+  lane@days:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python solve.py lane days
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 
+      --with-requirements needs.txt python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+    - path: fits/lane_month.npz
+      hash: md5
+      md5: 8f7f1f46b6cc36940465da31870ea406
+      size: 2046255
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: judge.py
+      hash: md5
+      md5: 615ce8108f8be61be0ae02a12a546da9
+      size: 3611
+    - path: model.py
+      hash: md5
+      md5: c242f3ed546bc9f4f4adb4243513da37
+      size: 3961
+    - path: needs.txt
+      hash: md5
+      md5: db519fdb9de8123301a49be457f7c4bb
+      size: 358
+    - path: solve.py
+      hash: md5
+      md5: c3b79d25853e91978ccaa83f97cca83c
+      size: 12087
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        judge:
+          lon:
+          - 0.25
+          - 6
+          - 0.25
+          west: 84
+          north:
+          - 1
+          - 443
+          - 2.0
+          seed: 0
+        model:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          fit: 10000
+          seed: 0
+        solve:
+          rows: 512
+          passes: 30
+          momentum: 0.9
+          landmarks: 500
+          more: 2000
+          samples: 64
+          waves: 2048
+          square: 20.0
+          enough: 10
+          cells:
+          - 0.1
+          - 0.25
+          - 0.5
+          seed_prepare: 1
+          seed_race: 2
+          seed_more: 2
+          seed_lane: 2
+          seed_rows: 0
+          seed_draws: 3
+    outs:
+    - path: fits/answers.json
+      hash: md5
+      md5: a933d02765603578725fa92002530a3e
+      size: 11944
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/land.json
+      hash: md5
+      md5: 361a29696361a563becec16beba592b5
+      size: 4055
+    - path: data/no2.npy
+      hash: md5
+      md5: 2977d874fc91ff32485893d78fa6d2d9
+      size: 2595072
+    - path: draw.py
+      hash: md5
+      md5: b959ae60e5d6beebf12e715f3345a5fa
+      size: 4805
+    - path: fits/answers.json
+      hash: md5
+      md5: a933d02765603578725fa92002530a3e
+      size: 11944
+    - path: fits/lane_days.npz
+      hash: md5
+      md5: 2e64642389fc955cedc0f9a3ff572503
+      size: 2058491
+    - path: fits/maps_days.npz
+      hash: md5
+      md5: d47d8b8a1fbd7a33fec337f6a724facc
+      size: 162546
+    - path: fits/maps_month.npz
+      hash: md5
+      md5: 7a7af04b1397ab7cb2591e574db6449b
+      size: 161655
+    - path: fits/race_days.json
+      hash: md5
+      md5: 1c4ed30241d0f5fa3337b048cf7dbd61
+      size: 16734
+    - path: fits/race_month.json
+      hash: md5
+      md5: 05195edf6cbae5186b6637de6ca41b99
+      size: 16568
+    - path: fits/settings.json
+      hash: md5
+      md5: 6525a966b1d01c86f875e0c6ab197c8e
+      size: 406
+    - path: lane.js
+      hash: md5
+      md5: 873a0d93d0d382d72ec2b64a233bda15
+      size: 23844
+    params:
+      ../../configs/reports/gp-ship-lane.yaml:
+        draw:
+          east: 110.7
+          north: 110.6
+          hidden:
+          - 7
+          - 14
+          - 21
+          - 28
+          day: 13
+          strip: 87.0
+          groups: 150
+    outs:
+    - path: html
+      hash: md5
+      md5: 52eef482d33764e88a806307a62b814d.dir
+      size: 1043320
+      nfiles: 9

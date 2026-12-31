@@ -1,0 +1,60 @@
+# The figures of the page on winds and heights: `pixi run dvc repro reports/gp-balloon-winds/dvc.yaml`
+# The stages run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). The fits take a minute and a half on four cores.
+stages:
+  fits:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python fits.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - balloons.py
+      - data/balloons.npz
+      - fits.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-balloon-winds.yaml:
+          - balloons
+          - model
+    outs:
+      - fits/settings.json
+  scores:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python scores.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - balloons.py
+      - data/balloons.npz
+      - fits.py
+      - fits/settings.json
+      - model.py
+      - scores.py
+    params:
+      - ../../configs/reports/gp-balloon-winds.yaml:
+          - balloons
+          - model
+          - scores
+    outs:
+      - fits/scores.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-grid-holes/holes.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - balloons.py
+      - data/balloons.npz
+      - data/outlines.npz
+      - draw.py
+      - fits/scores.json
+      - fits/settings.json
+      - winds.js
+    params:
+      - ../../configs/reports/gp-balloon-winds.yaml:
+          - balloons
+          - draw
+          - model
+    outs:
+      - html

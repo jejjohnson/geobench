@@ -1,0 +1,40 @@
+# The settings of reports/gp-two-coasts, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: 60  # patterns in the figures
+  line: 28.5  # line, missing: ° N; a node without a reading
+
+fetch_sst:
+  years: [2003, 2023]  # for range
+  apart: 3
+  fit: 10
+  test: 20
+
+fit:
+  shares: [95, 99, 99.9]  # % of the variance
+  first_guess: [300.0, 2.0, 0.4]  # km, °C, °C
+
+hide:
+  fewest: 8
+  strip: [200.0, 100.0]  # strip, cloud, square: km along and km out, km
+  cloud: [400.0, 300.0]
+  square: 200.0
+
+model:
+  spacing: 25.0  # km
+  south: 20.5  # south, west: degrees
+  west: -118.5
+  # for np.array
+  peninsula: [
+    [32.7, -115.95], [31.0, -115.4], [30.0, -114.95], [29.0, -113.95], [28.0, -113.25],
+    [27.0, -112.4], [26.0, -111.65], [25.0, -111.1], [24.2, -110.85], [23.4, -110.0],
+    [22.9, -109.93]
+  ]
+  corrientes: [[20.4, -105.7]]  # for np.array
+  near: 100.0  # km from the coast of the peninsula
+
+times:
+  spacings: [50.0, 25.0, 12.5, 10.0, 5.0]  # km
+  dense: 5000
+  repeats: 5
+  seed: 0

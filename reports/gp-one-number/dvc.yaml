@@ -1,0 +1,54 @@
+# The figures of the page on the GP-LVM: `pixi run dvc repro reports/gp-one-number/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`). `sweep` uses three cores for about four minutes.
+stages:
+  sweep:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python sweep.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/profiles.npz
+      - model.py
+      - sweep.py
+    params:
+      - ../../configs/reports/gp-one-number.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/sweep.json
+  one:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python one.py
+    deps:
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/profiles.npz
+      - model.py
+      - one.py
+    params:
+      - ../../configs/reports/gp-one-number.yaml:
+          - model
+          - one
+    outs:
+      - fits/one.json
+      - fits/one.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - draw.py
+      - fits/one.json
+      - fits/one.npz
+      - fits/sweep.json
+      - lvm.js
+    params:
+      - ../../configs/reports/gp-one-number.yaml:
+          - draw
+    outs:
+      - html

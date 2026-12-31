@@ -1,0 +1,96 @@
+# The figures of the four pages on dependence: `pixi run dvc repro reports/kern-edge-of-track/dvc.yaml`
+stages:
+  link:
+    cmd: python link.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/track.npz
+      - link.py
+      - track.py
+    params:
+      - ../../configs/reports/kern-edge-of-track.yaml:
+          - link
+          - track
+    outs:
+      - fits/link.json
+  forget:
+    cmd: python forget.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/track.npz
+      - forget.py
+      - track.py
+    params:
+      - ../../configs/reports/kern-edge-of-track.yaml:
+          - forget
+          - track
+    outs:
+      - fits/forget.json
+  steer:
+    cmd: python steer.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/track.npz
+      - steer.py
+      - track.py
+    params:
+      - ../../configs/reports/kern-edge-of-track.yaml:
+          - steer
+          - track
+    outs:
+      - fits/steer.json
+  train:
+    cmd: env PYTHONPATH=../../src uv run --no-project --python 3.13 --with-requirements needs.txt python train.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/track.npz
+      - forget.py
+      - needs.txt
+      - steer.py
+      - track.py
+      - train.py
+    params:
+      - ../../configs/reports/kern-edge-of-track.yaml:
+          - forget
+          - steer
+          - track
+          - train
+    outs:
+      - fits/train.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - data/track.npz
+      - draw.py
+      - fits/forget.json
+      - fits/link.json
+      - fits/steer.json
+      - fits/train.json
+      - forget.js
+      - link.js
+      - steer.js
+      - track.js
+      - train.js
+      - track.py
+    params:
+      - ../../configs/reports/kern-edge-of-track.yaml:
+          - draw
+          - track
+    outs:
+      - html

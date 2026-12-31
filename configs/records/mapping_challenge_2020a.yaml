@@ -1,0 +1,12 @@
+# The sea level mapping challenge of 2020 in the Gulf Stream: a simulated truth (the
+# NATL60 run of NEMO) and the DUACS maps made from four altimeters that flew over it.
+# - the truth, hourly, one file a day, 11 GB. Only 296 to 304° E, 34 to 42° N, from
+#   22 October to 2 December 2012 is scored (configs/scores/mapping_challenges.yaml).
+#   https://doi.org/10.5281/zenodo.18748411, or AVISO+ with a free account,
+#   https://doi.org/10.24400/527896/a01-2020.002;
+# - the published DUACS maps, one file.
+# Described, not downloaded: `files` is empty until the owner says so, and then holds each
+# address and its sha256. The 11 GB need a `keep` of their own in scripts/fetch_record.py,
+# which today reads a whole file into memory. No stage of dvc.yaml reads this record.
+id: mapping_challenge_2020a
+files: []

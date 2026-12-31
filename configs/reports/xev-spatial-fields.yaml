@@ -1,0 +1,281 @@
+# The settings of reports/xev-spatial-fields, a section for each script (geobench.tutorials.settings reads them).
+
+fields:
+  kinds:  # what is known about the numbers of a place before any record
+    rain:  # log μ (mm), log(σ/μ), ξ: the priors of chapter 12, and the sizes of the fields those of the spreads of its group
+      centre: [3.8, -1.0, 0.0]
+      reach: [1.0, 0.5, 0.2]
+      size: [1.0, 0.5, 0.2]
+    heat:  # μ (degC), log σ, ξ
+      centre: [35.0, 0.6, -0.2]
+      reach: [10.0, 0.5, 0.2]
+      size: [5.0, 0.5, 0.2]
+  own: 0.5  # the size of the prior of what a place shares with nobody, as a share of that of its field
+  length: [5.0, 0.8]  # the logarithm of a lengthscale in km: 148 km, 40 to 550
+  least_vote: 1.0e-3
+  search: 600  # draws of the dials in a round of importance sampling, to find where the weight is
+  rounds: 12  # of them, at most
+  good: 0.15  # the search ends when the draws of a round are worth this share of their number
+  last: 3000  # draws of the last round
+  again: 400  # draws of the dials that are weighted anew for other votes
+  tails: 6.0  # degrees of freedom of the proposals
+  ends: [0.5, 0.05, 0.95]
+  enough: 20  # draws for each dial that must carry the weight, or it is softened
+  soften: 0.8
+  widen: 1.15
+  cores: 4
+  block: 50  # dials: all numbers of draws are a multiple of it
+  jitter: 1.0e-6  # of the variance of a field
+  draws: 1000  # of the numbers at new places
+  each: 10  # of them for each draw of the dials
+
+rain:
+  years: [1950, 2025]
+  draws: 4000  # of each station alone, behind its vote
+  rare: [0.01, 0.1]  # how often a year should pass its height
+
+heat:
+  draws: 4000  # of each station alone, behind its vote
+  least: 300  # what they must be worth
+  spread: 1000.0  # degC: of a half-normal prior of the scale that says nothing
+
+fetch_gauges:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1950, 2025]
+  south: 35.9  # degrees north: the Canary Islands, Ceuta and Melilla are left out
+  whole: 5  # years that a gauge must have, with all twelve months
+
+fetch_alps:
+  source: https://noaa-ghcn-pds.s3.amazonaws.com
+  box: [43.5, 48.5, 5.0, 16.6]  # degrees: south, north, west, east
+  years: [1991, 2025]
+  months: [6, 9]
+  days: 110  # of the 122 that a summer must have
+  whole: 15  # summers that a station must have
+  apart: 3.0  # km between two stations: the longer record stays
+  at_once: 12
+
+fetch_land:
+  terrain: https://s3.amazonaws.com/elevation-tiles-prod/terrarium
+  zoom: 9  # pixels of about 220 m at 45 degrees north
+  cover: "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
+  coast: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson
+  step: 0.0025  # degrees: 280 m from south to north
+  margin: 0.5  # degrees round the box
+  boxes: {iberia: [36.0, 43.75, -9.5, 4.25], alps: [43.5, 48.5, 5.0, 16.6]}  # south, north, west, east
+  cell: {iberia: 0.25, alps: 0.125}  # degrees
+  dry: 0.5  # the share of land that a cell of the map must have
+  around: {hills: 10.0, cover: 5.0}  # km
+
+fit_location:
+  first: {mean: 3.7, relative: -1.1, shape: 0.1, size: 0.3, own: 0.15, length: 150.0}  # where the chains start
+  below: 0.15  # log: the location under the mean of a record, for the start
+  warm: 500
+  draws: 500  # of each chain
+  least: 300  # what the draws of the dials must be worth
+  blocks: 4  # of cells of the map, drawn one after the other
+  far: [0, 15, 30, 45, 200]  # km from a gauge to the nearest station
+  high: [0, 300, 600, 900, 3000]  # metres
+  folds: 10
+  dial: [20.0, 2000.0, 13]  # km: from, to, how many lengthscales, evenly in the logarithm
+  dial_last: 600  # draws of the other dials
+  dial_draws: 500
+  common: 20  # years that two stations must share before we compare them
+  alike:  # the curves of the correlation that are tried: from, to, how many
+    strength: [0.0, 1.0, 41]
+    reach: [10.0, 400.0, 79]  # km
+  close: 30  # km
+  seed: 0
+
+draw_gp_location:
+  ask: [39.5, -1.1]  # the place that the figures ask about first: Utiel, inland of Valencia
+  heights: [0, 1501, 50]  # metres: where the running mean is drawn
+  bell: 150.0  # metres
+
+fit_storms:
+  networks: 20  # of each kind
+  every: 8  # cells of the map, of which one is asked about its field
+  last: 1000  # draws of the dials
+  seed: 0
+
+fit_three:
+  every: 4  # cells of the map, of which one counts for the mean of a region
+  two: [0.5, 0.5, 0.2]  # the prior of how far the coast may differ, for each number
+  close: 15  # km from a gauge to the nearest station
+  blocks: 4  # of cells of the map, drawn one after the other
+  years: [10, 25, 50, 100, 250, 1000]  # lengths of made-up records
+  folds: 10
+  dials: 100  # draws of the dials for the numbers at the stations
+  each: 10  # draws of the numbers for each of them
+  seed: 0
+
+fit_three_nuts:
+  first: {location_mean: 3.7, location_size: 0.3, location_own: 0.15, location_length: 200.0, relative_mean: -1.1, relative_size: 0.2, relative_own: 0.05, relative_length: 300.0, shape_mean: 0.1, shape_size: 0.05, shape_own: 0.02, shape_length: 200.0}  # where the chains start
+  below: 0.15  # log: the location under the mean of a record, for the start
+  warm: 400
+  draws: 400  # of each chain
+  seed: 0
+
+draw_three_fields:
+  ask: [39.5, -0.4]  # the place that the maps ask about first: Valencia
+  start: Gijón  # the station that is picked first
+
+fit_covariates:
+  fade: 50.0  # km: over which the sea stops to matter
+  reach: 10.0  # degC for each unit of a feature: the prior of its slope
+  high: 1.0  # km: stations above it are called high
+  blocks: 6  # of cells of the map, drawn one after the other
+  folds: 10
+  seed: 0
+
+draw_space_covariates:
+  ask: [46.5, 8.0]  # the place that the figures ask about first: the Bernese Alps
+  step: 0.125  # degrees: the cells of the map, as in `fetch_land`
+
+fit_levels:
+  reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) for each unit of a feature
+  high: 0.9  # km: gauges above it are called high
+  rare: [0.1, 0.01, 0.001]  # how often a year should pass its height
+  draws: 2000  # of the maps
+  periods: [2, 5, 10, 20, 50, 100, 200, 500]  # years
+  period: 100  # of the maps
+  steps: 41  # points of the distribution of the level at each cell
+  shown: 12  # possible maps that the page shows
+  ladder: [50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250, 300]  # mm
+  town: TUR[IÍ]S  # the gauge of Turís, which saw the storm of 29 October 2024
+  seed: 0
+
+draw_level_maps:
+  ask: [39.4, -0.6]  # the place that the figures ask about first: Turís
+  over: 100  # mm: the height that the figures of the whole land start with
+
+fetch_heat:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1961, 2025]
+  months: [6, 9]
+  south: 35.9  # degrees north: the Canary Islands, Ceuta and Melilla are left out
+  whole: 30  # summers that a station must have, with all four months
+  apart: 25.0  # km between two stations: the longer record stays
+
+trend:
+  years: [1961, 2025]
+  smooth: 4  # years of the globe in a running mean
+  before: [1850, 1900]  # the years that the warming is counted from
+  fade: 30.0  # km: how far inland the sea is felt
+  priors:
+    centre: [35.0, 10.0]  # degC: the level at sea level, far from the shore, in the mean climate of the years
+    beta: 10.0  # degC per km of height, and for the shore
+    pace: 3.0  # degC per degC of the globe
+    width: [0.6, 0.5]  # the logarithm of the scale in degC
+    shape: 0.2
+    push: 2.0  # degC
+    level: {size: 5.0, hidden: false}  # degC
+    slope: {size: 1.0, hidden: true}  # degC per degC of the globe
+    scale: {size: 0.5, hidden: true}
+  first: {centre: 38.0, pace: 2.0, width: 0.4, shape: -0.15, level_size: 1.0, level_own: 0.5, level_length: 150.0, slope_size: 0.4, slope_own: 0.2, slope_length: 150.0, scale_size: 0.15, scale_own: 0.08, scale_length: 150.0, push_size: 1.0, push_length: 400.0}
+  first_beta: [-6.0, -3.0]
+  accept: 0.95
+  warm: 1000
+  rhat: 1.1  # the chains must agree better than this
+  draws: 500  # of each chain
+  chains: 4
+
+fit_trend:
+  seed: 0
+  least: 0.05  # degC (or degC per degC): added to the sizes when a field is carried to the cells, so that a flat one can be solved
+  jitter: 1.0e-4
+  maps: 200  # of the draws that become maps
+
+fit_trend_tests:
+  cut: 2006  # the first summer that the fits don't see
+  rare: [0.1, 0.01]
+  seed: 0
+
+fit_many:
+  bumps: 400  # places whose kernels carry the fit
+  last: 2000  # draws of the dials
+  shapes: [10, 20, 50, 100, 200, 400, 800]
+  seeds: 5  # of the waves, and of the first place of the bumps
+  drawn: [20, 50, 200]  # shapes of the maps that the page shows
+  networks: [250, 500, 1000, 2000, 4000, 8000, 16000]  # made-up stations
+  largest: 4000  # of them for the exact field
+  near: 0.12  # degrees: how far a made-up station can be from the middle of its cell
+  shown: 200  # shapes of the timed fits
+  times: 3
+  folds: 10
+  dials: 40  # draws of the dials for the test
+  each: 50  # draws of the numbers for each of them
+  rare: [0.1, 0.01]
+  seed: 0
+  lengths: [5, 10, 20, 40, 76]  # years of the records whose bell curves the page shows
+  fine: 40000  # draws of each of them
+  bins: 60
+
+draw_space_time:
+  ask: [39.4, -0.4]  # the place that the maps ask about first: Valencia
+  start: SEVILLE  # the station that the page starts with
+  summer: 2003
+  over: 40  # degC
+
+draw_many_places:
+  drawn: [20, 50, 200]  # shapes of the maps
+
+fetch_hillsides:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1950, 2025]
+  widths: [0.5, 1, 2, 5, 10, 15, 20, 30]  # km: the standard deviation of the blur, before the slope is taken
+  truncate: 2.5  # standard deviations at which the blur stops
+  rows: 40  # of the raster that share one length of a degree of longitude
+  cut: {longitude: -5.15, latitude: [39.4, 41.2]}  # degrees: a line from south to north over the Sierra de Gredos
+  era5: https://openmeteo.s3.amazonaws.com/data/copernicus_era5  # ERA5 with the hours of a place side by side
+  by_year: 2021  # the last year that has a file to itself; later hours are in files of `chunk` hours, counted from 1970
+  chunk: 504  # hours
+  morning: 7  # UTC: when a gauge of AEMET is read, so when its day starts and ends
+  drizzle: 0.01  # mm in an hour: what a dry hour counts for in the mean wind of a day
+  threads: 48
+
+hillside:
+  reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) for each unit of a feature
+  rise: 10.0  # m per km: the unit of the rise of the land
+  gust: 0.5  # the prior size of a rain wind, log μ for each unit of rise, and of the one slope of the steepness and of the lift
+  around: 75.0  # km: the bell curve over which the winds of the gauges are averaged
+  flat: 0.02  # nats for each unit of a dial: where the climb ends
+  climb: 100  # steps up to the top, at most
+  step: 0.05  # of a dial, for the second derivatives
+  widen: 1.15
+  search: 250  # draws of the dials in a round
+  rounds: 5  # of them, at most
+  good: 0.2  # the search ends when the draws of a round are worth this share of their number
+  enough: 6  # draws for each dial that must carry the weight, or it is softened
+  last: 400  # draws of the last round
+  least: 60  # what they must be worth
+  again: 5  # times that so many are added, at most, if they are worth less
+  seed: 0
+
+fit_hillsides:
+  width: 20  # km: the hillsides of all fits but those of `fit_hillside_widths`
+  folds: 10
+  block: [1.0, 1.3]  # degrees of latitude and longitude: about 110 km
+  dials: 100  # draws of the dials for the tests and the maps
+  draws: 1000  # of the numbers at hidden gauges
+  each: 20  # draws of the wind for each of the dials
+  redrawn: 2000  # times that the blocks are drawn again
+  long: 20  # years that a record needs to be compared with a guess of its location
+  high: 900  # m: gauges above it are called high
+  seed: 0
+
+fit_hillside_widths:
+  kinds: [land, steep, own, lift]
+  widths: [1, 2, 5, 10, 20, 30]  # km
+
+draw_hillsides:
+  ask: [40.25, -5.25]  # the place that the map asks about first: the Sierra de Gredos
+  least: 10  # years that a gauge needs to be in the figure of the leftovers
+  loose: 0.3  # of log μ: a gauge whose own record says less than that is not drawn
+  close: 0.3  # degrees of longitude: how far from the cut a gauge may lie
+  every: 3  # rows and columns of cells for one arrow
+  regions:  # degrees: south, north, west, east
+    South-west: [36.8, 40.5, -7.6, -4.4]
+    East coast: [37.5, 41.5, -1.7, 1.0]
+    North coast: [42.7, 43.8, -6.5, -1.5]
+    All of Iberia: [35.9, 43.8, -9.4, 4.4]

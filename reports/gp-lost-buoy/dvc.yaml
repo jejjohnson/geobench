@@ -1,0 +1,93 @@
+# The figures of the page on pathwise samples: `pixi run dvc repro reports/gp-lost-buoy/dvc.yaml`
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - data/heights.csv
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - fit
+          - model
+    outs:
+      - fits/settings.json
+  exact:
+    cmd: python exact.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - data/heights.csv
+      - exact.py
+      - fits/settings.json
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - exact
+          - model
+    outs:
+      - fits/exact.json
+  hide:
+    cmd: python hide.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - data/heights.csv
+      - fits/settings.json
+      - hide.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - model
+    outs:
+      - fits/hidden.json
+  buoys:
+    cmd: env OPENBLAS_NUM_THREADS=1 python buoys.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - buoys.py
+      - data/buoys.csv
+      - data/heights.csv
+      - fits/settings.json
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - buoys
+          - model
+    outs:
+      - fits/buoys.json
+      - fits/clouds.npz
+  cost:
+    cmd: python cost.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - cost.py
+      - data/heights.csv
+      - fits/settings.json
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - cost
+          - model
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-matheron-rule/matheron.js
+      - data
+      - draw.py
+      - fits/buoys.json
+      - fits/clouds.npz
+      - fits/settings.json
+      - lost.js
+      - model.py
+    params:
+      - ../../configs/reports/gp-lost-buoy.yaml:
+          - model
+    outs:
+      - html

@@ -1,0 +1,96 @@
+# The settings of reports/xev-seville-fits, a section for each script (geobench.tutorials.settings reads them).
+
+shared:  # the most likely GEV of many records at once
+  steps: 40
+  halvings: 12  # of a step that goes too far
+  least_curvature: 1.0e-3
+  lowest_shape: -1.0  # below it the likelihood has no top
+  flat: 1.0e-4  # nats per unit: the slope at a top
+
+fit_likelihood:
+  close: 0.001  # nats below the top: arrived
+  steps: 30  # at most, of Newton and BFGS
+  descent: {steps: 3000, rate: 0.002}  # down the slope
+  starts:  # location degC, scale degC, shape
+    gumbel: [41.6, 1.4, 0.0]
+    wide: [45.0, 6.0, 0.3]
+    tight: [44.0, 3.0, -0.4]
+  random: {starts: 2000, tried: 200, steps: 200, box: {location: [35.0, 50.0], scale: [0.3, 8.0], shape: [-0.8, 0.8]}}  # degC, degC, none
+  surface: {location: [39.0, 46.0, 351], scale: [0.8, 7.0, 63], shape: [-0.7, 0.75, 73]}
+  judge:  # made-up records with a known shape
+    shapes: {heat: -0.22, light: 0.0, rain: 0.18, contents: 0.1}  # the last is the example of the contents page
+    location: 41.7  # degC
+    scale: 1.7  # degC
+    lengths: [15, 20, 30, 50, 72, 150]  # years
+    records: 4000
+    bins: [-1.0, 1.0, 40]
+    believable: [-0.2, 0.4]  # shapes outside are called absurd on the contents page, for the last law
+  seed: 0
+
+fit_shape_prior:
+  priors:  # what the shape may be before the record speaks; `heat` is learned from Iberia
+    flat: {low: -1.0, high: 1.0}
+    wide: {centre: 0.0, sd: 0.5}
+    series: {centre: 0.0, sd: 0.2}  # tutorial 1.1
+    rivers: {high: 9.0, low: 6.0}  # Martins and Stedinger (2000): a Beta on -0.5 to 0.5, with the sign of this series
+  away: 200.0  # km from Seville: nearer cells don't take part in the prior for heat
+  resamples: 60  # of whole years, for the errors that all cells share
+  airport: [37.418, -5.879]  # latitude, longitude
+  grid: {location: [-1.3, 1.3, 23], log_scale: [-0.9, 1.1, 21], shape: [-1.0, 1.0, 81]}  # around the Gumbel of the record, in its scale
+  levels: [0.5, 200.0, 400]  # bins of the 100-year level, in scales above the location
+  years: [10, 15, 20, 30, 50, 72]  # the last ones of Seville's record
+  typical: [41.8, 1.7]  # degC: the location and scale of the curves that only a prior speaks for
+  fine: [-1.0, 1.0, 4001]  # shapes, for a prior without a record
+  hot: [50, 60, 100]  # degC: how likely is a 100-year level above it?
+  periods: [2, 5, 10, 20, 50, 100, 200, 500, 1000]  # years
+  judge:
+    shapes: {heat: -0.22, light: 0.0, rain: 0.18}
+    lengths: [15, 30, 72]  # years
+    records: 400
+  iberia: {years: 20, splits: 3}  # of 76 to fit, the rest to score
+  chains: {draws: 500, warmup: 500, chains: 12, target: [0.8, 0.95], years: [15, 72], priors: [flat, series, heat]}
+  batch: 25
+  seed: 0
+
+draw_shape_prior:
+  hottest: 48.8  # degC: Floridia, Sicily, 11 August 2021, the record of continental Europe (WMO)
+  bins: [-0.65, 0.25, 36]  # of the shapes of the cells
+
+fit_diagnostic_plots:
+  law: [41.8, 1.7, -0.22]  # degC, degC, none: the made-up records, a law like Seville's
+  records: 2000
+  lengths: [30, 72]  # years
+  alarm: 0.05  # a test may cry wolf this often
+  kolmogorov: 1.358  # over the square root of the years: the 5 % limit for a law that wasn't fitted
+  gumbel_steps: 60  # halvings of the interval for the scale
+  gumbel_scales: [0.05, 5.0]  # in standard deviations
+  trend: 3.0  # degC from the first year to the last
+  typo: 10.0  # degC on one year
+  other: {share: 0.15, warmer: 4.0}  # degC: a second kind of hot day, in some of the years
+  swapped: 64.6  # degC: the 46.6 of 1995 with two digits swapped, in the gallery
+  inside: 0.9  # of the right records stay inside a band
+  stuck: 44.0  # degC: a thermometer that can't show more
+  halves: [5, 10]  # months of the warm half of a year, the first and the last
+  lineup: 8  # made-up records beside the real one
+  curve: [1.05, 500.0, 60]  # years
+  seed: 0
+
+draw_diagnostic_plots:
+  spot: 5  # where the real record sits in the line-up, counted from 0
+  dense: 120  # points of a density curve
+
+fit_l_moments:
+  laws: {heat: -0.22, light: 0.0, rain: 0.18}
+  typical: [41.8, 1.7]  # degC: location and scale of the made-up records
+  years: [10, 15, 20, 30, 50, 72]
+  records: 2000
+  slow: 400  # of them for the posterior and for the ranges
+  again: 200  # resamples for a range
+  drag: [44.0, 60.0, 33]  # degC: the hottest year, moved
+  line: [-0.6, 0.6, 49]  # shapes on the diagram
+  nodes: 400  # of the integral for the L-moments of a law
+  cloud: {records: 300, years: [15, 72]}
+  seed: 0
+
+draw_l_moments:
+  frame: {across: [-0.35, 0.55], up: [-0.15, 0.45]}  # L-skewness and L-kurtosis that the diagram shows

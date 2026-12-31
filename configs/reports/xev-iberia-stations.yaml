@@ -1,0 +1,134 @@
+# The settings of reports/xev-iberia-stations, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_stations:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1950, 2025]
+  south: 35.9  # degrees north: the Canary Islands, Ceuta and Melilla are left out
+  whole: 20  # years that a station must have, with all twelve months
+  apart: 12.0  # km between two stations: the longer record stays
+
+network:
+  centre: [3.8, -1.0, 0.0]  # log mm, none, none: the prior mean of log location, log(scale / location) and shape
+  reach: [1.0, 0.5, 0.2]  # their standard deviations, at one station; in the group, the size of the half-normal prior of the spread
+  steps: 12  # of Newton, for a station from a Gumbel
+  halvings: 14  # of a step
+  least_curvature: 1.0e-3
+  tails: 5.0  # degrees of freedom of the proposals
+  proposed: 6000  # for one station alone
+  draws: 1000  # of the numbers of a station
+  least: 300  # what these draws must be worth
+  period: 100
+  periods: [2, 5, 10, 20, 50, 100, 200]  # years, for the curves of a station
+  near: 60.0  # km from the coast of the Mediterranean, given by these places, degrees north and east
+  coast: [[42.3, 3.3], [41.4, 2.2], [41.1, 1.2], [40.4, 0.5], [39.5, -0.3], [38.8, 0.1], [38.3, -0.5], [37.6, -0.9], [37.4, -1.6], [36.75, -2.2], [36.7, -3.5], [36.7, -4.4], [36.2, -5.4], [39.6, 2.7], [39.9, 4.1], [39.0, 1.4]]
+  ends: [0.5, 0.05, 0.95]
+
+group:
+  models:  # which of location, relative scale and shape may differ between the stations
+    pooled: [1, 1, 1]
+    shape: [1, 1, 0]  # one shape for all
+    index: [1, 0, 0]  # one shape and one relative scale for all
+  first: {centre: [3.7, -1.1, 0.1], spread: [0.3, 0.2, 0.05]}  # where the chains start
+  accept: 0.9
+  chains: 4
+  warm: 500
+  draws: 500  # of each chain
+  rhat: 1.1  # the chains of the group must agree better than this
+
+fit_one_by_one:
+  plain: [50.0, 50.0]  # mm: the priors of the usual way to write the model, N(first, second²) and HN(second)
+  sure: 1.0e-3  # the spread of the prior of a number that we pretend to know
+  splits: 20  # of the years of each station into two halves
+  same: 0.1  # the shape of all stations in a made-up network
+  networks: 400
+  heavy: 0.25  # a shape above it is called heavy
+  shown: 3  # of them, on a map
+  seed: 0
+
+laplace:
+  nothing: 1.0e-3  # the spread of something that all stations share
+  steps_near: 4  # of Newton, when the start is near
+  first: [0.6, 0.02]  # the first spread: this share of what the stations alone have, and at least this much
+  draws: 1000  # of the numbers of the group
+  least: 150  # what they must be worth
+  proposed: [600, 1200]  # proposals for the numbers of the group, in rounds
+  fine: 1.0e-3  # the step of a slope by differences
+  slope: 0.05  # where the search for the best numbers stops
+
+fit_pooling:
+  dial:  # the spread that a figure turns by hand: from, to, how many, evenly in the logarithm
+    location: [0.02, 2.0, 21]
+    relative: [0.01, 1.0, 21]
+    shape: [0.003, 0.5, 21]
+  tried: 21  # centres for each of these spreads
+  around: {location: 0.4, relative: 0.3, shape: 0.15}  # how far they reach to both sides
+  redrawn: 200  # networks with whole years drawn again
+  common: 20  # years that two stations must share before we compare them
+  distances: [0, 30, 60, 120, 250, 1000]  # km: how alike the ranks of two stations are
+  seed: 0
+
+fit_pooling_tests:
+  seen: [10, 15, 20, 30]  # years of a record that the fits see, the same for all stations where they have them
+  splits: 3
+  rare: [0.01, 0.1]  # how often a year should pass its height
+  warm: 300
+  draws: 250  # of each chain
+  seed: 0
+
+fit_made_up:
+  networks: 8
+  short: 15  # years of every record in the first kind of network; the second has the real lengths
+  warm: 300
+  draws: 250  # of each chain
+  seed: 0
+
+sheets:
+  dropped: [", AEROPUERTO", " AEROPUERTO", ", AERÓDROMO", " AERÓDROMO", ", BASE AÉREA", " BASE AÉREA", ", INSTITUTO", ", OBSERVATORIO"]  # from the name of a station
+  names:  # the others
+    BARCELONA, FABRA: Barcelona
+    BARCELONA AEROPUERTO: Barcelona airport
+    LA BISBAL (D'EMPORDA 3): La Bisbal d'Empordà
+    TONA (ESCOLA): Tona
+    MANRESA (LA CULLA): Manresa
+    CAMPDEVANOL: Campdevànol
+    ESPOLLA 'LES ALBERES': Espolla
+    HONDARRIBIA, MALKARROA: Hondarribia
+    DONOSTIA / SAN SEBASTIÁN, IGELDO: San Sebastián
+    CILLORIGO DE LIÉBANA, TAMA: Cillorigo de Liébana
+    GIJÓN. LA MERCED: Gijón
+    ROIS, CASAS DO PORTO: Rois
+    ASTURIAS AEROPUERTO: Asturias airport
+    LA SEU D'URGELL: La Seu d'Urgell
+    LUGO AEROPUERTO: Lugo airport
+    SANTILLANA DEL MAR, ALTAMIRA: Santillana del Mar
+    PUERTO DE NAVACERRADA: Navacerrada
+    LEÓN, VIRGEN DEL CAMINO: León
+    SALAMANCA AEROPUERTO: Salamanca airport
+    PANTANO EL VADO: El Vado
+    MADRID AEROPUERTO: Madrid airport
+    MADRID, CUATRO VIENTOS: Madrid
+    ALMAGRO / FAMET: Almagro
+    HUELVA, RONDA ESTE: Huelva
+    SEVILLA AEROPUERTO: Seville
+    GRANADA AEROPUERTO: Granada airport
+    ROTA, BASE NAVAL: Rota
+    ALICANTE-ELCHE AEROPUERTO: Alicante airport
+    ALACANT/ALICANTE: Alicante
+    VALÈNCIA: Valencia
+    CASTELLÓ - ALMASSORA: Castelló
+    FORONDA-TXOKIZA: Vitoria
+    VALLE DE HECHO, HECHO: Hecho
+    SANT MAURICI (LLAC): Sant Maurici
+    ESTACIÓN DE TORTOSA (ROQUETES): Tortosa
+    PALMA DE MALLORCA, AEROPUERTO: Palma
+    LA PUEBLA (SA CANOVA): Sa Pobla
+    VILAGARCIA DE AROUSA: Vilagarcía de Arousa
+
+draw_one_by_one:
+  start: Valencia  # the station that is picked first
+  pair: [Burgos, Valladolid]
+  place: 2  # of the real map among the made-up ones, from 0
+
+draw_pooling:
+  start: Gijón
+  shown: 15  # years of record in the figure of the years that pass their height

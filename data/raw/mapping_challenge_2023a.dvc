@@ -1,0 +1,6 @@
+outs:
+- md5: 6d6ade55cdf10a3cf6d759e558aac8db.dir
+  size: 123612858
+  nfiles: 8
+  hash: md5
+  path: mapping_challenge_2023a

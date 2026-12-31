@@ -12,7 +12,7 @@ Stop and ask the person when the test cannot meet a limit, the data needs an acc
 ## 1. Fill in the card
 
 - Find the claim: `python -m geokb lookup <words>` in geoknowledge, then the strategy's `hides:` line. Check `docs/kb/results.md` for a result that already answers it.
-- Look first in `docs/toy/candidates.md`, which has eight small datasets and tests for each, with their claims and rivals. A larger problem with its rating is in `docs/toy/complexity.md`, and full chains of steps are in `docs/toy/walkthrough_spain.md`, `walkthrough_methane.md` and `walkthrough_ocean.md`.
+- Look first in `docs/toy/candidates.md`, which has nine small datasets and tests for each, with their claims and rivals. A larger problem with its rating is in `docs/toy/complexity.md`, and full chains of steps are in `docs/toy/walkthrough_spain.md`, `walkthrough_methane.md` and `walkthrough_ocean.md`.
 - Prefer a record that is already in `configs/records/`. A new one is real and under 50 MB: never a simulated system.
 - Fill in the ten lines of the card, with the rating (Data and Engineering at 2 or less). The rival is a strategy of the knowledge base where one exists.
 - Show the card to the person, then carry on. It is cheap to change until the scenario has run.
@@ -30,7 +30,7 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 - `realism: real_truth`, the `record`, the way of holding out with several splits, and `expected` with the card's pass limits: `skill_above`, and `margin_spreads: 1.0`, the margin a win needs between the held-out parts.
 - `variants`: the method as the baseline variant, and at least one with a broken assumption and `expect: fail`.
 - Commit the file locally before the first run, so that the history shows what was predicted.
-- Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro).
+- Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro), and `kb_scenario_fields_libraries` when it also saves its maps.
 
 `configs/scenarios/madrid_rain_tomorrow_v1.yaml` is the one to copy. `held_out_years.score_splits` turns the scores of each split into an outcome.
 
@@ -47,7 +47,7 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 
 ## 6. Test, write up, review
 
-Follow steps 5 to 7 of `add-scenario`: tests with a known answer, `pixi run dvc repro`, the tables and the prose on the results page. Run the two reviewers of `.claude/agents/` once, then open the pull request.
+Follow steps 5 to 8 of `add-scenario`: tests with a known answer, `pixi run dvc repro`, the tables and the prose on the results page, and the page in the browser. Run the two reviewers of `.claude/agents/` once, then open the pull request.
 
 ## 7. Report
 

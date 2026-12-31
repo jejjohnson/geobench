@@ -1,0 +1,132 @@
+# The settings of reports/xev-fires-by-day, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_weather:
+  years: [2001, 2015]  # as the fires of xev-portugal-fires
+  box: {latitude: [36.75, 42.25], longitude: [-9.75, -6.0]}  # degrees: the mainland of Portugal
+  afternoon: [12, 18]  # UTC: from and up to, for the wind
+  magnus: [6.112, 17.62, 243.12]  # hPa, 1, degC: the pressure of vapour over water
+  place: 20790  # EPSG: the grid of the fires, in metres
+  at_once: 4  # years
+
+by_day:
+  start: "2001-01-01"
+  known: 2010  # the last year that the models learn from; 2011 to 2015 are hidden
+  waves: 4  # of the season: a year, half a year, a third and a quarter
+  place_waves: 3  # of them that may differ from place to place
+  prior: 1.0  # the spread of each slope, round zero
+  newton: {steps: 40, enough: 1.0e-6, stride: 2.0}  # the last: no slope moves further in one step
+  span: 28  # days: hidden time is drawn again in pieces this long
+  redraws: 1000
+  quantiles: [0.05, 0.95]
+  widths: [0.7, 1.0, 2.0, 4.0, 7.0, 10.0]  # km, of the bumps in a map of past fires
+  width: 1.0  # km, of the bumps in the map: what 22.1 chose
+  tail: 1.0  # inside the logarithms of rain [mm] and thirst [hPa]
+  seed: 0
+
+fit_rate:
+  months: {summer: [6, 7, 8, 9], early: [2, 3], rest: [1, 4, 5, 10, 11, 12]}  # where in the year the level is off
+  story: {day: "2012-02-25", north: 41.0}  # degrees
+  choose: 2007  # the width of the map's bumps is fitted up to this year, and scored on the rest of the known ones
+  regions: {north: [41.0, 43.0], centre: [39.5, 41.0], south: [36.0, 39.5]}  # degrees north, from and up to
+  square: 50.0  # km, for the test whether the map and the clock are apart
+  shuffles: 499
+  curve: {thirst: [2, 60, 59], wind: [1, 9, 33], rain: [0, 20, 41]}  # hPa, m/s and mm: from, to, how many points
+  from_to: {thirst: [10, 40], wind: [2, 6], rain: [0, 5]}  # of the factors that the text gives
+  summer: [6, 9]
+  groups: 12  # of hidden box days, from the lowest expected number to the highest
+  every: 3  # of the fires, on the map of the figure
+  shown: ["2012-02-25", "2012-03-28", "2011-10-14", "2012-07-18", "2013-08-23", "2013-08-29", "2014-07-10", "2015-08-08"]  # days on the map
+  seed: 1
+
+dryness:
+  loss: [0.05, 0.01]  # of the water, for each day and hPa: where the search begins, for a quick and a slow store
+  water: [3.0, 30.0]  # mm, the water that starts to matter
+  pull: 0.3  # of each store on the log rate, at the start
+  prior: 2.0  # the spread of the logarithms of the first two
+  least: 1.0e-6  # a day: some water always goes, so that the step can divide
+  steps: 1000
+  memory: 30  # of the search
+  enough: 1.0e-10
+
+fit_dryness:
+  months: {January: 1, April: 4, August: 8}  # their middling thirst
+  cores: 2  # side by side: each fit needs more than a gigabyte
+  hands: [3, 10, 30]  # days: memories of rain and thirst made by hand, that forget over this long
+  neural: {seeds: [0, 1, 2, 3, 4], state: 2, width: 16, pull: 0.3, rate: 0.03, clip: 1.0, steps: 200}
+  halves: [[2001, 2005], [2006, 2010]]
+  against: [[one, today], [two, today], [two, one], [hands, today], [two, hands], [nets, two]]
+  after: {rain: 10.0, days: 30, thirst: [3, 10, 25]}  # mm in one day, and hPa in the days that follow
+  held: 2009  # the neural ODE stops at the step that does best on this year and the next
+  check: {box: 100, days: 200, tolerance: 1.0e-9}
+  spots: {Minho: [41.75, -8.25], Alentejo: [38.25, -8.0]}
+  story: ["2005-01-01", "2005-12-31"]
+  groups: 10
+  seed: 0
+
+fit_sizes:
+  story: "2003-08-01"  # this day and the next
+  north: 41.0  # degrees
+  afternoon: 14  # h UTC
+  hour_waves: [1, 2]  # of a day
+  worst: 10  # days, by hectares
+  above: [10, 100, 1000]  # ha
+  law: lognormal  # of the fires above 10 ha, as 21.4 chose it
+  top: 0.1  # of the hidden fires, those with the highest chances
+  guard: 0.02  # of the boxes and days that are hidden, watched
+  draws: 1000  # of a year, from the law without that year
+  groups: 10  # of the fires along the weather
+  shuffles: 99
+  seed: 0
+
+field:
+  spots: 80.0  # km between the places where the field is held
+  parts:  # where the search begins: how strong, how far [km], how long [days]
+    days: [1.0, 100.0, 4.0]
+    weeks: [0.7, 150.0, 40.0]
+    years: [0.4, 300.0, 700.0]
+  loose: 1.0  # the spread of the logarithms of these numbers
+  own: 2.0  # the shape of the gamma pushes that one box gets on one day
+  newton: 6  # steps for each day
+  jitter: 1.0e-6
+  steps: 60
+  enough: 1.0e-7
+
+fit_field:
+  cores: 3
+  sets: {one: [days], two: [days, weeks], three: [days, weeks, years]}
+
+score_field:
+  main: three  # the set that the page shows: the one with the highest evidence on the known years
+  lags: [1, 7]  # days, for what stays alike
+  leads: [1, 3, 7, 30]  # days from the last known fires to the forecast
+  hand:  # the rival: came over expected near by and lately, with a few made fires so that it can start
+    days: [1.0, 2.0, 5.0, 10.0, 20.0, 40.0]
+    km: [5.0, 10.0, 20.0, 30.0, 60.0, 100.0, 200.0]
+    fires: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+  draws: 1000  # of each hidden day's fires
+  far: [[-1, 1], [1, 40], [40, 80], [80, 160], [160, 300], [300, 600]]  # km, for what stays alike from one day to the next
+  seasons: {winter: [12, 1, 2], summer: [6, 7, 8, 9]}  # months, for the slowest part
+  shown: ["2011-10-14", "2012-03-28", "2013-08-23", "2014-07-10", "2015-04-10", "2015-08-08"]
+  seed: 0
+
+draw_dryness:
+  months: [2, 3]  # the early season, in each hidden year
+  day: "2012-02-25"
+
+fit_season:
+  months: [6, 9]  # of the fire season, from and to
+  years: [2006, 2015]  # the seasons that are forecast, each from the years before it
+  level: {drift: 0.5, span: 5.0, season: 0.3, own: 0.4, loose: 1.0}  # of the log of came over expected: a slow drift and its memory in years, what a season shares, what a month has for itself; loose: the spread of the logarithms of these numbers round these values
+  steps: 4000  # of the search for these numbers
+  few: 0.5  # a fire that is added to what came and to what was expected, so that the log exists
+  draws: 20000
+  teams: [5, 10, 20, 40]  # each of them watches one box for one day
+  at_once: [2, 3, 5, 0]  # teams on call that can be out on one day, as a multiple of the teams; 0: as many as there are boxes
+  shown: {teams: 10, year: 2013}  # in the figures of the days
+  worst: 2003  # the season whose size is left out once
+  above: [100000, 200000, 300000]  # ha in a season, and the worst season itself
+  seed: 0
+
+draw_season:
+  faint: 1.0e-2  # the palest colour is this share of the highest value of a box
+  whole: {year: 2017, area: 540000, october: 200000}  # ha that burned in 2017 and in its October, as Ramos and others (2023) tell it

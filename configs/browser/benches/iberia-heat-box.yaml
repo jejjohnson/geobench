@@ -1,0 +1,25 @@
+# A tutorial report that lets the measured forcing drive the location through one box of heat, and compares it with a line in
+# every cell. Its hidden years are the last ones of each record, so it has no parts and no results.
+id: iberia-heat-box
+problem: extreme-values
+dataset: iberia-hottest-days
+name: An energy balance under the hottest days
+report: xev-forced-heat
+drawn_by: draw_energy_balance
+hidden: The 25 years after 1980, after 1990 and after 2000, from fits that end there. Made-up records with a known delay say what a record can tell about it.
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells, the radiative forcing since 1750, and the temperature of the globe since 1850"
+rival: normal-maxima
+verdict: >-
+  In 64 % of the cells the box explains the record better than a line, by 0.8 nats in the middle one, but on the years after
+  2000 it is ahead in only 43 %. One record hardly knows the delay of the box: 4 years or more in Zaragoza. The delay decides how much is
+  still to come until 2075 if the forcing stays where it is: 0.2 °C with 3 years, and 4.2 °C with 60.
+# The report's figures, by the name of their file: its stage `draw_energy_balance` writes them for this page.
+figures:
+  stove: A box of water on the stove, and the globe
+  record: Zaragoza's hottest days, and a location that a box drives
+  alone: One delay at a time
+  delay: What is known about the delay
+  futures: Three futures
+  map: Box against line, in all of Iberia
+next: >-
+  One box for 41 stations.

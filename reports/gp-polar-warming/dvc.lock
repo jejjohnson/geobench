@@ -1,0 +1,861 @@
+schema: '2.0'
+stages:
+  fit@small:
+    cmd: python fit.py small
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/small.json
+      hash: md5
+      md5: 0146d6d207a1b592f201027c511b5697
+      size: 273
+  fit@large:
+    cmd: python fit.py large
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/large.json
+      hash: md5
+      md5: e7560d36d103a7f6fdae24d4bcbeb945
+      size: 274
+  fit@small_prior:
+    cmd: python fit.py small_prior
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/small_prior.json
+      hash: md5
+      md5: 812c177156aaceee5ac2fdd95b351e6f
+      size: 273
+  fit@large_prior:
+    cmd: python fit.py large_prior
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/large_prior.json
+      hash: md5
+      md5: 67daa3a35848544824e8272225c6952c
+      size: 273
+  fit@thin:
+    cmd: python fit.py thin
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/thin.json
+      hash: md5
+      md5: 62fc155b999ca5b9b85e8d657ee36cd4
+      size: 251
+  fit@north:
+    cmd: python fit.py north
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/north.json
+      hash: md5
+      md5: 28ba3ceb02fa9ef42057edeba0c943fa
+      size: 252
+  fit@days:
+    cmd: python fit.py days
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fit.py
+      hash: md5
+      md5: 5e96865d71d8adf25855b1c5f1155d40
+      size: 3330
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        fit:
+          some: 4000
+          some_of_a_day: 2000
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/days.json
+      hash: md5
+      md5: 8c6afa735ce369266dfbad4974b312ca
+      size: 241
+  compare@line:
+    cmd: python compare.py line
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: compare.py
+      hash: md5
+      md5: 6ae96ad69f95bddea13ac5bf658cf9d0
+      size: 9223
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        compare:
+          day: 15
+          degrees:
+          - 3
+          - 5
+          - 7
+          - 9
+          - 12
+          - 15
+          - 18
+          - 21
+          - 24
+          shown:
+          - 2
+          - 4
+          - 6
+          - 8
+          - 10
+          - 12
+          - 16
+          - 20
+          - 24
+          seed: 0
+          seed_one_day: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/compare_line.json
+      hash: md5
+      md5: 79c9d2f43d62f6e212643cbbbae7ea42
+      size: 71910
+  compare@north:
+    cmd: python compare.py north
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: compare.py
+      hash: md5
+      md5: 6ae96ad69f95bddea13ac5bf658cf9d0
+      size: 9223
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        compare:
+          day: 15
+          degrees:
+          - 3
+          - 5
+          - 7
+          - 9
+          - 12
+          - 15
+          - 18
+          - 21
+          - 24
+          shown:
+          - 2
+          - 4
+          - 6
+          - 8
+          - 10
+          - 12
+          - 16
+          - 20
+          - 24
+          seed: 0
+          seed_one_day: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/compare_north.json
+      hash: md5
+      md5: e048a5725110d72346064391ed73bb9e
+      size: 1121
+  compare_day:
+    cmd: python compare.py day
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: compare.py
+      hash: md5
+      md5: 6ae96ad69f95bddea13ac5bf658cf9d0
+      size: 9223
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        compare:
+          day: 15
+          degrees:
+          - 3
+          - 5
+          - 7
+          - 9
+          - 12
+          - 15
+          - 18
+          - 21
+          - 24
+          shown:
+          - 2
+          - 4
+          - 6
+          - 8
+          - 10
+          - 12
+          - 16
+          - 20
+          - 24
+          seed: 0
+          seed_one_day: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/compare_day.json
+      hash: md5
+      md5: 8f7ce490b5ad86e5b1be788d6166efb5
+      size: 7820
+    - path: fits/compare_day.npz
+      hash: md5
+      md5: 9f9d0aa79a2a6aa5e4495d20864f9605
+      size: 264104
+  hide_others:
+    cmd: python hide.py others
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fits/days.json
+      hash: md5
+      md5: 8c6afa735ce369266dfbad4974b312ca
+      size: 241
+    - path: fits/thin.json
+      hash: md5
+      md5: 62fc155b999ca5b9b85e8d657ee36cd4
+      size: 251
+    - path: hide.py
+      hash: md5
+      md5: 1082c6ec94ac24fb9ece2a0936534708
+      size: 6378
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/hidden_others.npz
+      hash: md5
+      md5: 1296af15e9f2418c75a7aaa99c9ff18e
+      size: 1454526
+  hide_waves:
+    cmd: python hide.py waves
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fits/large.json
+      hash: md5
+      md5: e7560d36d103a7f6fdae24d4bcbeb945
+      size: 274
+    - path: fits/large_prior.json
+      hash: md5
+      md5: 67daa3a35848544824e8272225c6952c
+      size: 273
+    - path: fits/north.json
+      hash: md5
+      md5: 28ba3ceb02fa9ef42057edeba0c943fa
+      size: 252
+    - path: fits/small.json
+      hash: md5
+      md5: 0146d6d207a1b592f201027c511b5697
+      size: 273
+    - path: fits/small_prior.json
+      hash: md5
+      md5: 812c177156aaceee5ac2fdd95b351e6f
+      size: 273
+    - path: fits/thin.json
+      hash: md5
+      md5: 62fc155b999ca5b9b85e8d657ee36cd4
+      size: 251
+    - path: hide.py
+      hash: md5
+      md5: 1082c6ec94ac24fb9ece2a0936534708
+      size: 6378
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/hidden_waves.npz
+      hash: md5
+      md5: 8d8e4f7b3f8ac2ddd3d02d03b6c63dcf
+      size: 4657557
+  hide:
+    cmd: python hide.py score
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fits/hidden_others.npz
+      hash: md5
+      md5: 1296af15e9f2418c75a7aaa99c9ff18e
+      size: 1454526
+    - path: fits/hidden_waves.npz
+      hash: md5
+      md5: 8d8e4f7b3f8ac2ddd3d02d03b6c63dcf
+      size: 4657557
+    - path: hide.py
+      hash: md5
+      md5: 1082c6ec94ac24fb9ece2a0936534708
+      size: 6378
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 638d7f3669d3c48af9cd3407865dd9ec
+      size: 28037
+  pole:
+    cmd: python pole.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: fits/north.json
+      hash: md5
+      md5: 28ba3ceb02fa9ef42057edeba0c943fa
+      size: 252
+    - path: fits/thin.json
+      hash: md5
+      md5: 62fc155b999ca5b9b85e8d657ee36cd4
+      size: 251
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    - path: pole.py
+      hash: md5
+      md5: 2198762a331c436ee65d3922cf1ef849
+      size: 3360
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+        pole:
+          cap: 60.0
+    outs:
+    - path: fits/pole.json
+      hash: md5
+      md5: 4db79fb3008f6f797d6905da2e75bc8d
+      size: 762
+    - path: fits/pole.npz
+      hash: md5
+      md5: 09b9dfb61e50b2bd8afc202cff926829
+      size: 666501
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/land.json
+      hash: md5
+      md5: 5c8aabee0a608fc5f60654caf60eedc8
+      size: 53603
+    - path: data/warming.npz
+      hash: md5
+      md5: 4058016f6eba490996d83923853814e6
+      size: 1814577
+    - path: draw.py
+      hash: md5
+      md5: 52feb991bdddeb34df078e80b91bd04b
+      size: 6141
+    - path: fits/compare_day.json
+      hash: md5
+      md5: 8f7ce490b5ad86e5b1be788d6166efb5
+      size: 7820
+    - path: fits/compare_day.npz
+      hash: md5
+      md5: 9f9d0aa79a2a6aa5e4495d20864f9605
+      size: 264104
+    - path: fits/compare_line.json
+      hash: md5
+      md5: 79c9d2f43d62f6e212643cbbbae7ea42
+      size: 71910
+    - path: fits/hidden.json
+      hash: md5
+      md5: 638d7f3669d3c48af9cd3407865dd9ec
+      size: 28037
+    - path: fits/north.json
+      hash: md5
+      md5: 28ba3ceb02fa9ef42057edeba0c943fa
+      size: 252
+    - path: fits/pole.json
+      hash: md5
+      md5: 4db79fb3008f6f797d6905da2e75bc8d
+      size: 762
+    - path: fits/pole.npz
+      hash: md5
+      md5: 09b9dfb61e50b2bd8afc202cff926829
+      size: 666501
+    - path: model.py
+      hash: md5
+      md5: de9d2016dcef1076e9e147736c635fb2
+      size: 14099
+    - path: sphere.js
+      hash: md5
+      md5: 50833622ded1e9b85aaa4809731daf1f
+      size: 22100
+    params:
+      ../../configs/reports/gp-polar-warming.yaml:
+        draw:
+          a_day: 700
+          seed: 0
+        model:
+          days: 25
+          block: 4096
+          guess:
+            size: 5.0
+            reach: 0.45
+            memory: 5.0
+            noise: 2.0
+          sizes:
+            small:
+            - 10
+            - 6
+            large:
+            - 16
+            - 14
+          beyond: 8.0
+          north: 40
+    outs:
+    - path: html
+      hash: md5
+      md5: 41701ddbcb01d20cd448ffbd8e883870.dir
+      size: 5236557
+      nfiles: 11

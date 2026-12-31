@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: valencia-local-sea
+name: Autumn rain along the coast, and the sea before
+what: "The wettest day of each autumn month at gauges along the Mediterranean coast of Spain, with the temperature of the sea off Valencia in the month before"
+# No file in configs/records/: the report's own script cuts the gauges out of the table of AEMET in the project's storage.
+records: []
+unit: mm
+carrier: GeoMultiTimeSeries
+place: "The coast from Girona to Almería and the Balearic Islands, 22 gauges, and a box of the sea at 38 to 42° N, 0 to 4° E"
+years: "1950 to 2025"
+size: "3,726 months at 22 gauges, and 972 months of the sea"
+source: "AEMET, OpenData; NOAA, ERSST v5"
+reference: {text: "Huang et al. 2017, ERSST v5", url: "https://doi.org/10.1175/JCLI-D-16-0836.1"}
+get: {text: "NOAA, a file a month, no login; the gauges from AEMET OpenData with a free key", url: "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/"}
+used: []
+trap: >-
+  One storm wets many gauges, so 3,726 months are worth far fewer. And the sea as it is follows the calendar: a storm in
+  September finds warmer water than one in November, in every year.

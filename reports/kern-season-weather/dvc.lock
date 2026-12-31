@@ -1,0 +1,208 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../kern-ligurian-sea/data/buoy.npz
+      hash: md5
+      md5: 47bbe481eba893727687d078622e6b19
+      size: 141729
+    - path: ../kern-ligurian-sea/data/station.npz
+      hash: md5
+      md5: d80792ffd1a331531ce8bc85d93a5737
+      size: 13876
+    - path: ../kern-ligurian-sea/fits/base.json
+      hash: md5
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
+    - path: combine.py
+      hash: md5
+      md5: 9ba09f77c16dd02f74f8bd614dff8236
+      size: 1939
+    - path: fit.py
+      hash: md5
+      md5: aea739204d54f7ab5180a5b46b767bfd
+      size: 5799
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-season-weather.yaml:
+        combine:
+          peak: 0.6
+          models_starts:
+            season:
+            - 3
+            - 0.8
+            sum:
+            - 3
+            - 0.8
+            - 1
+            trend:
+            - 3
+            - 0.8
+            - 1
+            - 0.5
+            - 3
+            product:
+            - 3
+            - 0.8
+            - 1
+            - 4
+            amplitude:
+            - 3
+            - 0.8
+            - 1
+            - 0.7
+        fit:
+          told: 20
+          leads: 30
+          every: 10
+          buoy_split: 2012.0
+    outs:
+    - path: fits/combine.json
+      hash: md5
+      md5: dec9aed68e1fd5e9766f85cb5f9818bf
+      size: 59874
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-ligurian-sea/data/station.npz
+      hash: md5
+      md5: d80792ffd1a331531ce8bc85d93a5737
+      size: 13876
+    - path: ../kern-ligurian-sea/fits/base.json
+      hash: md5
+      md5: f61c65fba004fb89145a10c7076c0657
+      size: 3543
+    - path: ../kern-ligurian-sea/model.py
+      hash: md5
+      md5: da05223026d3f65516d2c2736e536bd2
+      size: 1960
+    - path: ../kern-ligurian-sea/recipe.js
+      hash: md5
+      md5: 94cc9b1d9da949718304fc5874fda5dc
+      size: 7167
+    - path: combine.js
+      hash: md5
+      md5: 2938f892a7fa272cd53b0b8e0c8c5f66
+      size: 8061
+    - path: combine.py
+      hash: md5
+      md5: 9ba09f77c16dd02f74f8bd614dff8236
+      size: 1939
+    - path: draw.py
+      hash: md5
+      md5: d905519c75727038ae9928adce8792ec
+      size: 1372
+    - path: fits/combine.json
+      hash: md5
+      md5: dec9aed68e1fd5e9766f85cb5f9818bf
+      size: 59874
+    params:
+      ../../configs/reports/kern-ligurian-sea.yaml:
+        model:
+          year: 365.2422
+          start: 1950.0
+          split: 2002.0
+          centre: 2000.0
+          ell: 0.2
+          ratio: 0.1
+      ../../configs/reports/kern-season-weather.yaml:
+        combine:
+          peak: 0.6
+          models_starts:
+            season:
+            - 3
+            - 0.8
+            sum:
+            - 3
+            - 0.8
+            - 1
+            trend:
+            - 3
+            - 0.8
+            - 1
+            - 0.5
+            - 3
+            product:
+            - 3
+            - 0.8
+            - 1
+            - 4
+            amplitude:
+            - 3
+            - 0.8
+            - 1
+            - 0.7
+    outs:
+    - path: html
+      hash: md5
+      md5: 60b2555a707ae3c84928439e84513726.dir
+      size: 351812
+      nfiles: 6

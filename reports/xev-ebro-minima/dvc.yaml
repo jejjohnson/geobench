@@ -1,0 +1,59 @@
+# The fits and figures of the page on minima: `pixi run dvc repro reports/xev-ebro-minima/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes one minute and `judge` four on four cores.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - data/nights.csv
+      - data/river.csv
+      - fit.py
+      - minima.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-ebro-minima.yaml:
+          - fit
+          - minima
+    outs:
+      - fits/fit.json
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/runs.py
+      - fits/fit.json
+      - judge.py
+      - minima.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-ebro-minima.yaml:
+          - judge
+          - minima
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-block-maxima/blocks.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/nights.csv
+      - data/river.csv
+      - draw.py
+      - ebro.js
+      - fits/fit.json
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-ebro-minima.yaml:
+          - fit
+          - minima
+    outs:
+      - ../../docs/apps/browser/data/ebro-minima
+      - html

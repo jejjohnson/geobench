@@ -1,0 +1,290 @@
+schema: '2.0'
+stages:
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: ../../src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fit.py
+      hash: md5
+      md5: bc47a29858dcc4970c31aa1ca8bd1143
+      size: 5545
+    - path: model.py
+      hash: md5
+      md5: 85d9df545017a966930dd2a3a5428b11
+      size: 5273
+    - path: timing.py
+      hash: md5
+      md5: f60ef5091d27e6237c1536cf6c1aa811
+      size: 1994
+    params:
+      ../../configs/reports/gp-markov-chain.yaml:
+        fit:
+          memories:
+          - 5
+          - 400
+          - 61
+          lags:
+          - 0
+          - 1
+          - 3
+          - 7
+          - 14
+          - 30
+          - 60
+          - 120
+          step: 0.001
+        model:
+          good: 4
+          noise_floor_c: 0.02
+          first_guess:
+          - 0.3
+          - 30.0
+          - 0.05
+          - 0.45
+          halves:
+            early:
+            - '1998-01-01'
+            - '2010-12-31'
+            late:
+            - '2011-01-01'
+            - '2023-12-31'
+        timing:
+          repeats: 20
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: 080be63ebabda9451e85684a5812964b
+      size: 148
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fit.py
+      hash: md5
+      md5: bc47a29858dcc4970c31aa1ca8bd1143
+      size: 5545
+    - path: model.py
+      hash: md5
+      md5: 85d9df545017a966930dd2a3a5428b11
+      size: 5273
+    params:
+      ../../configs/reports/gp-markov-chain.yaml:
+        fit:
+          memories:
+          - 5
+          - 400
+          - 61
+          lags:
+          - 0
+          - 1
+          - 3
+          - 7
+          - 14
+          - 30
+          - 60
+          - 120
+          step: 0.001
+        model:
+          good: 4
+          noise_floor_c: 0.02
+          first_guess:
+          - 0.3
+          - 30.0
+          - 0.05
+          - 0.45
+          halves:
+            early:
+            - '1998-01-01'
+            - '2010-12-31'
+            late:
+            - '2011-01-01'
+            - '2023-12-31'
+    outs:
+    - path: fits/memory.csv
+      hash: md5
+      md5: d67fad9da753be6e0944ea8fddb68003
+      size: 2046
+    - path: fits/settings.csv
+      hash: md5
+      md5: 69e024fd34c57ee55e6e5b0590ffc0ac
+      size: 1087
+    - path: fits/shared.csv
+      hash: md5
+      md5: e8c8c2712cd1fc1f3b6cec764a608ade
+      size: 175
+    - path: fits/years.csv
+      hash: md5
+      md5: 988e051f55f27f9da5d2c777f7a9defc
+      size: 56157
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: fits/settings.csv
+      hash: md5
+      md5: 69e024fd34c57ee55e6e5b0590ffc0ac
+      size: 1087
+    - path: hide.py
+      hash: md5
+      md5: 0db9db10f7d06458c3653781bbc44560
+      size: 5580
+    - path: model.py
+      hash: md5
+      md5: 85d9df545017a966930dd2a3a5428b11
+      size: 5273
+    params:
+      ../../configs/reports/gp-markov-chain.yaml:
+        hide:
+          lengths:
+          - 5
+          - 10
+          - 20
+          - 30
+          - 60
+          - 90
+          - 180
+          around: 365
+          draws: 2000
+          seed: 0
+        model:
+          good: 4
+          noise_floor_c: 0.02
+          first_guess:
+          - 0.3
+          - 30.0
+          - 0.05
+          - 0.45
+          halves:
+            early:
+            - '1998-01-01'
+            - '2010-12-31'
+            late:
+            - '2011-01-01'
+            - '2023-12-31'
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 0d69edb8350e9135edd4caa43ac05877
+      size: 1542449
+    - path: fits/scores.csv
+      hash: md5
+      md5: 436bf3e7b0d6d51197974ebe11e97b04
+      size: 5402
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: chain.js
+      hash: md5
+      md5: 36001b2046e92989bf60bfcc620fd14a
+      size: 19216
+    - path: data/buoy.csv
+      hash: md5
+      md5: 94138ba40e8f30b9f7ae1c64bd7f4157
+      size: 135587
+    - path: data/satellite.csv
+      hash: md5
+      md5: 9978dd4c3deba78b6ee25a7e4c0115e0
+      size: 278082
+    - path: draw.py
+      hash: md5
+      md5: b6f131e46f23bd5923957a0a54343a50
+      size: 2561
+    - path: fit.py
+      hash: md5
+      md5: bc47a29858dcc4970c31aa1ca8bd1143
+      size: 5545
+    - path: fits/memory.csv
+      hash: md5
+      md5: d67fad9da753be6e0944ea8fddb68003
+      size: 2046
+    - path: fits/scores.csv
+      hash: md5
+      md5: 436bf3e7b0d6d51197974ebe11e97b04
+      size: 5402
+    - path: fits/years.csv
+      hash: md5
+      md5: 988e051f55f27f9da5d2c777f7a9defc
+      size: 56157
+    - path: model.py
+      hash: md5
+      md5: 85d9df545017a966930dd2a3a5428b11
+      size: 5273
+    params:
+      ../../configs/reports/gp-markov-chain.yaml:
+        fit:
+          memories:
+          - 5
+          - 400
+          - 61
+          lags:
+          - 0
+          - 1
+          - 3
+          - 7
+          - 14
+          - 30
+          - 60
+          - 120
+          step: 0.001
+        model:
+          good: 4
+          noise_floor_c: 0.02
+          first_guess:
+          - 0.3
+          - 30.0
+          - 0.05
+          - 0.45
+          halves:
+            early:
+            - '1998-01-01'
+            - '2010-12-31'
+            late:
+            - '2011-01-01'
+            - '2023-12-31'
+    outs:
+    - path: html
+      hash: md5
+      md5: d3749afe4aa81d9e76c844b4121ddb86.dir
+      size: 478063
+      nfiles: 9

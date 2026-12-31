@@ -1,0 +1,99 @@
+# The equatorial Pacific in 2020, 200 to 225° E, for the second gate of
+# https://github.com/jejjohnson/sesmax/issues/563: do equatorial waves in the covariance
+# help? Fitted by the evidence on February and August 2020 of the satellites that make the
+# maps; CryoSat-2 judges, and no fit saw it.
+
+record: tracks_2020/equator
+task: reanalysis
+fetch:
+  dataset: cmems_obs-sl_glo_phy-ssh_my_{mission}-l3-duacs_PT1S
+  months: ["2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+           "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12"]
+  topography: cnes_obs-sl_glo_phy-mdt_my_0.125deg_P20Y
+  box: {lon: [196.0, 254.0], lat: [-10.0, 10.0]}
+box: {lon: [198.0, 227.0], lat: [-9.0, 9.0]}
+grid: {lon: [200.0, 225.0, 0.5], lat: [-7.0, 7.0, 0.25]}
+group: 5
+passes: "{mission}.nc"
+missions: [j3, s3a, s3b, h2b]
+topography: {file: mdt.nc, level: {mdt: 1}}
+
+windows:
+  winter: ["2020-01-25", "2020-03-09"]
+  spring: ["2020-04-20", "2020-06-03"]
+  summer: ["2020-07-15", "2020-08-28"]
+  autumn: ["2020-10-15", "2020-11-28"]
+
+score:
+  # CryoSat-2 has another name from August 2020 on, in its new orbit
+  mission: [c2, c2n]
+  box: {lon: [200.5, 224.5], lat: [-6.75, 6.75]}
+  of: sla
+  level: {sla_unfiltered: 1, lwe: -1}
+  # whole blocks of days are redrawn for the range of a gain
+  gain: {block_days: 7, draws: 4000, seed: 0}
+
+fit:
+  windows:
+    - ["2020-02-01", "2020-02-28"]
+    - ["2020-08-01", "2020-08-28"]
+  every: 5
+  spread: 0.7
+  drift_spread: 15.0
+  packet_spread: 1.0
+  max_steps: 250
+
+runs:
+  still:
+    level: {sla_unfiltered: 1}
+    average: 10
+    scales:
+      - {std: 0.028285, days: 6.7786, north: 211.56, east: 244.44}
+      - {std: 0.011444, days: 0.56049, north: 98.828, east: 436.78}
+      - {std: 0.073843, days: 128.67, north: 318.97, east: 2534.2}
+    noise: 0.014385
+    reach: 15.0
+  drift:
+    level: {sla_unfiltered: 1}
+    average: 10
+    scales:
+      - {std: 0.028099, days: 8.8783, north: 205.29, east: 249.21}
+      - {std: 0.010909, days: 0.67102, north: 113.8, east: 560.75}
+      - {std: 0.075239, days: 130.71, north: 322.6, east: 2639.1}
+    drift: [[0.027532, -20.021], [4.835, 3.3495], [0.7183, -7.2202]]
+    noise: 0.015126
+    reach: 15.0
+  waves:
+    level: {sla_unfiltered: 1}
+    average: 10
+    scales:
+      - {std: 0.025067, days: 10.651, north: 183.19, east: 262.08}
+      - {std: 0.011384, days: 0.59173, north: 111.09, east: 532.05}
+      - {std: 0.074167, days: 111.89, north: 351.53, east: 2523.6}
+    drift: [[-1.6546, -21.61], [0.018009, -0.027734], [2.146, -1.7311]]
+    noise: 0.015397
+    reach: 15.0
+    waves: {speed: 2.5216, std: [0.015925, 0.010049, 0.012319], length: [1059.5, 618.51, 467.66], lifetime: [64.105, 35.331, 36.959]}
+
+starts:
+  still: &still
+    # twice as wide as the maps, to see long waves
+    fitted_in: {lon: [198.0, 252.0], lat: [-9.0, 9.0]}
+    level: {sla_unfiltered: 1}
+    average: 10
+    scales: &scales
+      - {std: 0.025, days: 4.1, north: 190.0, east: 190.0}
+      - {std: 0.0165, days: 1.0, north: 38.0, east: 38.0}
+      - {std: 0.062, days: 60.0, north: 526.0, east: 1000.0}
+    noise: 0.0112
+    reach: 15.0
+  drift:
+    <<: *still
+    drift: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+  # the Kelvin wave and the first two Rossby waves beside the drifting scales
+  waves:
+    <<: *still
+    every: 8
+    max_steps: 120
+    drift: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+    waves: {speed: 2.6, std: [0.03, 0.03, 0.02], length: [1000.0, 700.0, 700.0], lifetime: [30.0, 40.0, 40.0]}

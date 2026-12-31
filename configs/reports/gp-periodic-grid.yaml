@@ -1,0 +1,12 @@
+# The settings of reports/gp-periodic-grid, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  others: [s3a, s3b, h2b, c2n, j3n]
+  shortest: 1000  # readings in a row
+
+fit:
+  shape: matern32  # the kernel of the page
+  edges: [12, 17000, 41]  # for np.geomspace; km, of the bins of the spectrum
+
+model:
+  first_guess: [10.0, 100.0, 2.0]  # for np.log

@@ -1,0 +1,136 @@
+# The settings of reports/xev-valencia-hidden-rate, a section for each script (geobench.tutorials.settings reads them). What a wet day is and which years are hidden is in xev-valencia-rain-drivers.yaml.
+
+hidden:
+  prior:
+    high: [-1.0, 1.5]  # the log-rate that 3 % of the days are above: middle and width of its normal prior
+    at: 1.88  # that is so many spreads above the level
+    wave: 1.0  # width of the normal prior of each wave's coefficient
+    spread: 2.0  # of the half-normal prior of s
+    memory: [3.0, 1.0]  # days: the middle of the log-normal prior of ℓ, and the width of the logarithm
+  cells: 121  # of the grid of hidden values
+  fit_cells: 61  # of the grid while the numbers are searched: the log-probability of the record moves by less than 0.001
+  reach: 5.0  # spreads to each side, its ends
+  top: 5.0  # no log-rate is above it: such a day is wet with certainty, and larger ones overflow
+  search:  # of the peak: the high log-rate, the waves, log s, log ℓ
+    start: [-1.0, 0.4, -0.3, -0.7, -0.5, 0.1, 0.3, 1.0, 0.6]
+    bounds: [[-6, 2], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 3], [-3, 2.5], [-1.2, 4]]
+    steps: 60
+  draws: {tails: 5, widen: 1.1, proposed: [2000, 3000], kept: 1000, least: 300, seed: 0}
+
+fit_cox:
+  paths: 400  # draws of the hidden rate of every day
+  scored: 100  # draws of the numbers that the hidden years are scored with
+  windows: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 61, 91, 182, 365]  # days, for the spread of the counts
+  lags: 14  # days, for the chance of another wet day
+  copies: 1000  # made records
+  month: 30  # days
+  busy: [5, 6, 7, 8]  # wet days in a month
+  groups: [0.5, 0.8, 0.95]  # shares of the dry days, by their hidden rate
+  cores: 3
+  seed: 0
+
+judge_cox:
+  records: 40  # of each truth
+  cores: 4
+  seed: 0
+
+draw_cox:
+  toy: {rate: 0.12, spread: 1.2, memory: 12}  # events a day, and where the sliders start
+  weeks: [["Autumn 1957", "1957-09-15", "1957-12-01"], ["Autumn 1989", "1989-09-01", "1989-12-15"], ["Autumn 2024", "2024-09-15", "2024-12-01"]]
+
+months:  # of tutorial 17.2: the days with rain in each month
+  wet: 1.0  # mm in a day: a day with rain
+  days: 30.4  # of a mean month
+  waves: 3  # one, two and three turns a year
+  prior:
+    level: [1.4, 1.0]  # the logarithm of the mean number of days with rain in a month
+    wave: 1.0
+    fast: {spread: 1.0, memory: [0.1, 1.0]}  # half-normal, and log-normal: its middle in years, and the width of the logarithm
+    slow: {spread: 0.5, memory: [5.0, 0.7]}
+  no_memory: 0.005  # years: a curve that is new each month
+  nodes: 32  # of the Gauss-Hermite rule
+  most: 31  # days with rain in a month
+  cells: 61  # of the grid of each curve
+
+fit_kalman:
+  draws: {tails: 5, widen: 1.1, proposed: [400, 1000], kept: 400, least: 150}
+  scored: 200  # draws that the hidden months are scored with
+  drawn: 200  # draws for the curves of the figure
+  copies: 1000  # made records
+  windows: [1, 3, 12, 36, 60]  # months, for the spread of the counts
+  walk: 48  # the last months, for the filter
+  curves: [1, 2, 3]  # that the filter and the grid are timed with
+  timed_spread: 0.2  # of each of them, with memories of 1, 2 and 3 years
+  times: 5  # each is run so often or more, and the median counts
+  compared: 40  # draws that the filter is compared with the grid at
+  bend: {step: 0.01, ridge: 1.0e-6}  # of the second differences at the peak
+  range: [0.05, 0.95]  # of a forecast
+  day_spreads: [0.5, 1, 1.5, 2, 3, 4.5, 6, 8]  # s of the wet days of 17.1
+  cores: 4
+  seed: 0
+
+draw_kalman:
+  update: {count: 6, spread: 0.6, mean: 1.3, day: -3.0, day_spread: 3.5}  # the month, the spread before it, the middle log-rates of a month and of a day, and the spread before a day
+  z: 1.645  # standard deviations to each side of a 90 % range
+
+regimes:  # of tutorial 17.3, in days
+  prior:  # normal, of logarithms: middle and width
+    low: [-5.0, 2.0]  # the event rate of the lowest state
+    step: [-0.5, 1.5]  # from each state to the next one
+    wave: 1.0
+    move: [-1.5, 1.5]  # the rate of moving to each other state
+  starts: 4  # of the search
+  jitter: 0.7
+  draws: {tails: 5, widen: 1.1, proposed: [2000, 3000, 4000], kept: 1000, least: 300}
+  seed: 0
+
+fit_regimes:
+  kinds: [[2, up], [2, rates], [3, up], [3, rates]]  # the number of states, and where the season is
+  scored: 200
+  paths: 100  # draws of the numbers for the regime of each day
+  dry: [[1, 1], [2, 2], [3, 4], [5, 7], [8, 14], [15, 30], [31, 400]]  # days since the last wet one, the groups of a forecast
+  groups: [0.5, 0.8, 0.95]
+  records: 40  # made records, to see if the fit finds their numbers
+  cores: 4
+  seed: 0
+
+draw_regimes:
+  toy: {days_on: 3, days_off: 15, rate: 0.8}  # days, days, events a day: where the sliders start
+  weeks: [["Autumn 1957", "1957-09-15", "1957-12-01"], ["Autumn 1989", "1989-09-01", "1989-12-15"], ["Autumn 2024", "2024-09-15", "2024-12-01"]]
+
+starts:  # of tutorial 17.4
+  width: 16  # of the network f, whose weights have standard normal priors, as the waves and the weights of z in the log-rate
+  depth: 2
+  first_out: 0.3  # how large the weights of z are where the search starts
+  steps: 24  # of the solver in a year
+  nodes: 21  # of the grid of starts for a fit, for each of the two numbers
+  reach: 3  # of that grid, standard deviations
+  parts: 8  # that a fine grid is solved in
+  rate: 0.01  # of Adam
+  updates: 1500
+  made:  # years whose wet season comes early or late
+    middle: 290  # its middle in a usual year, day of the year
+    shift: 25  # days, one standard deviation
+    width: 35  # days
+    high: 3.0  # the logarithm of how much higher the rate is in the middle
+    swing: 0.4  # one standard deviation of the log-rate of a whole year
+  reader: {state: 12, width: 24, years: 64, rate: 0.01, updates: 3000, clip: 1.0}  # the encoder: made years for each update of its weights
+
+fit_starts:
+  grid: [81, 4]  # the finer grid that scores: nodes, reach
+  tries: 3  # searches from other weights, on Valencia
+  made_tries: 2
+  events: [12, 25, 50]  # a usual made year
+  years: [40, 35]  # made, to learn from and to score
+  known: 243  # days until the end of August: then the rest of the year is a forecast
+  figure_events: 50
+  shown: 3  # hidden made years in the figure
+  read: [0, 60, 120, 180, 210, 240, 255, 270, 285, 300, 315, 330, 365]  # days of them that the forecasts know
+  side: [-1.5, 1.5]  # the starts of the figure
+  fan: 9  # of them for each of the two numbers
+  cores: 4
+  seed: 0
+
+draw_starts:
+  each: 3  # days between the points of a curve
+  sums: 7  # days in a bar of events

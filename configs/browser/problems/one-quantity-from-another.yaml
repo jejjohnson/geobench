@@ -1,0 +1,28 @@
+# The page of a problem in the browser: a problem of categories.yaml, with its contract, its
+# scores and its plots. A name in braces is a metric of the bench named under `example`
+# (results/metrics/browser/<example>.json), so no number is typed here.
+id: one-quantity-from-another
+example: argo-lost-salinity
+hard: >-
+  The relation between the two quantities changes with the water. The sensor fails at one moment and
+  stays silent, so we always have to guess in water that we did not learn from.
+contract:
+  give:
+    - {what: Places where both were measured, carrier: "GeoProfiles (temperature, salinity)", here: "two thirds of the float’s {profiles:.0f} good profiles"}
+    - {what: Places where only one was, carrier: GeoProfiles (temperature), here: the other third}
+  ask: {what: The missing quantity at those places, carrier: GeoProfiles, here: "salinity from the surface to 2,000 dbar"}
+  back: {what: Many possible values at each place, carrier: "GeoPoints (draw, reading)", here: "their mean is the guess, and their spread is the range"}
+  hides: The salinity of a whole stretch of the float’s life, and never single readings.
+  left: [whether the two are related at all, what to do when one temperature has two salinities, whether the relation still holds where the sensor failed]
+  call: "EstimateQuantity.predict(both, only_x) -> draws"
+# role: main (what ranks the methods), beside (read with it), or blind (what the main one misses).
+# A score without an `example` is not computed yet.
+scores:
+  - {role: main, name: RMSE in each layer, formula: "√ mean (guess − reading)², above and below 200 dbar", question: "How far off is the guess, and where?", example: "Above: polynomial {polynomial.upper.rmse:.2f}, Gaussian process {gp.upper.rmse:.2f}. Below: {polynomial.below.rmse:.3f} and {gp.below.rmse:.3f}"}
+  - {role: beside, name: "90 % range holds, in each layer", formula: share of readings inside the range, question: "Can I trust the range near the surface?", example: "Gaussian process: {gp.upper.inside:.0f} % above 200 dbar, {gp.below.inside:.0f} % below"}
+  - {role: beside, name: Tries won, formula: "share of the tries in which a method beats the rival; a try is one hidden part and one random draw of the readings to learn from", question: "Is it better, or was it lucky?", example: "Gaussian process: {gp.upper.draws_won:.0f} % above 200 dbar, {gp.below.draws_won:.0f} % below"}
+  - {role: beside, name: Another day’s readings, formula: "RMSE again, with the known quantity of a much later day", question: "Does the known quantity help, or only the depth and the season?"}
+  - {role: blind, name: "Do the two fit together?", formula: share of depths with denser water on top, question: "Could this water exist?"}
+win: It beats the simple rival by more than the gain itself varies from one hidden part to the next, in the layer that you care about.
+links:
+  - {text: "Lexicon: salinity where the float lost its sensor", url: "https://jejjohnson.github.io/geoknowledge/lexicon.html#salinity_where_the_float_lost_its_sensor"}

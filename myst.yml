@@ -15,10 +15,18 @@ project:
     '\op': '\mathrm{#1}'
   toc:
     - file: docs/index
+    - title: Apps
+      children:
+        - file: docs/apps/browser.md
+        - file: docs/apps/plots.md
+        - file: docs/apps/plots-static.md
     - title: Design
       children:
         - file: docs/design/structure
         - file: docs/design/bench_results
+        - file: docs/design/standard_plots
+        - file: docs/design/patched_maps
+        - file: docs/design/mapping_gates
     - title: Toy tests
       children:
         - file: docs/toy/protocol

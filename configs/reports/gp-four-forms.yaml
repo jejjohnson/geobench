@@ -1,0 +1,20 @@
+# The settings of reports/gp-four-forms, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  satellites: [j3n, s6a-lr, s3a, s3b, c2n, h2b, swon]
+  latitude: -57.477
+  start: "2024-02-05"  # for pd.Timestamp; start, days: one repeat cycle of Jason-3
+  days: 9.9156
+
+fit:
+  latitude: -57.477
+  "n": 508
+  pair: [j3n, s6a-lr]
+  settings: {sd: 9.2, length: 75.5, noise: 2.16}  # cm, km, cm: the best Matérn-3/2, rounded
+
+time_forms:
+  sizes:
+    moment: [508, 1016, 2032, 4064]
+    precision: [508, 2032, 8128]
+    spectral: [508, 2032, 8128, 32512]
+    state: [508, 2032, 8128, 32512]

@@ -1,0 +1,46 @@
+# An epidemic and a drug from the same code: `pixi run dvc repro reports/two-small-systems/dvc.yaml`
+# Each stage takes less than a minute on one core. The curves are the data of the plots on the
+# bench's page in the browser of the docs.
+stages:
+  epidemic:
+    cmd: python epidemic.py
+    deps:
+      - ../../data/raw/german_influenza
+      - ../../src/geobench/core/record.py
+      - ../../src/geobench/kb/backends/numpy/stepping.py
+      - ../../src/geobench/scores/rules.py
+      - ../../src/geobench/tutorials/balances.py
+      - ../../src/geobench/tutorials/benches.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/observers/influenza.py
+      - ../../src/geobench/worlds/referees/dynamical_systems.py
+      - epidemic.py
+    params:
+      - ../../configs/reports/two-small-systems.yaml:
+          - epidemic
+    outs:
+      - ../../docs/apps/browser/data/flu-weeks-ahead
+    metrics:
+      - ../../results/metrics/browser/flu-weeks-ahead.json:
+          cache: false
+  drug:
+    cmd: python drug.py
+    deps:
+      - ../../data/raw/theophylline
+      - ../../src/geobench/core/record.py
+      - ../../src/geobench/kb/backends/numpy/stepping.py
+      - ../../src/geobench/scores/rules.py
+      - ../../src/geobench/tutorials/balances.py
+      - ../../src/geobench/tutorials/benches.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/observers/theophylline.py
+      - ../../src/geobench/worlds/referees/dynamical_systems.py
+      - drug.py
+    params:
+      - ../../configs/reports/two-small-systems.yaml:
+          - drug
+    outs:
+      - ../../docs/apps/browser/data/drug-hours-ahead
+    metrics:
+      - ../../results/metrics/browser/drug-hours-ahead.json:
+          cache: false

@@ -1,0 +1,110 @@
+# The settings of reports/xev-drifting-heat, a section for each script (geobench.tutorials.settings reads them).
+
+walk:
+  places: [33.0, 53.0, 0.08]  # degC: the grid of the location, from, to, step
+  scales: [1.0, 2.8, 14]  # degC: from, to, how many, evenly in the logarithm
+  shapes: [-0.6, 0.3, 19]  # from, to, how many
+  steps: [0.05, 1.2, 14]  # degC a year: from, to, how many, evenly in the logarithm; a step of zero is added
+  large: [0.5, 0.01]  # degC a year, none: a step above the first has a chance of the second
+  levels: 25.0  # degC: how far a return level may lie above the location
+
+fit_random_walk:
+  dial: [0.05, 0.1, 0.2, 0.4, 0.8]  # degC a year: one step size at a time
+  shown: 5  # draws from the prior
+  until: 2072
+  asked: [1951, 1986, 2022, 2032, 2072]
+  waves: 40  # directions of the walk around a line that are kept, of the 122 years
+  first_end: 1980  # the first year to stand in, for the score of the next one
+  last: 2026  # the last year after the record
+  judge:  # made-up records of 72 years
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    small: 0.1  # degC a year: the steps of a walk
+    large: 0.25
+    slope: 0.2  # degC per decade
+    jump: 1.5  # degC, in the middle of the record
+    records: 200
+    shown: 8  # which record with a jump is drawn
+    curves: 100  # of the records with a jump, for the whole curve
+    after: [-20, -10, -1, 0, 10, 20, 35]  # years since the jump
+    thin: 2  # every second value of the axes of the grid
+  draws: 4000  # for each step size
+  draws_many: 2000
+  seed: 0
+
+months:
+  until: 2022  # the last year of the record, as on the other pages
+  season: [30.0, 10.0]  # degC: the mean of the locations over the year, and its standard deviation
+  waves: 10.0  # degC: standard deviation of each wave in the location
+  spread: [0.7, 1.0]  # the logarithm of a month's scale in degC: middle and standard deviation
+  spread_waves: 0.5  # of its waves
+  slow: [1.0, 25.0, 0.7]  # degC: half-normal size; years: the middle of the lengthscale, and its spread in the logarithm
+  fast: [1.0, 2.0, 1.0]  # the same for the weather, its memory in months
+  nodes: [6.0, 61]  # standard deviations, points: the sum over the states in the filter
+  passes: 80  # of expectation propagation, at most
+
+fit_markov_gp:
+  begin: [1.0, 0.4, 25.0, 0.8, 2.0]  # log degC, degC, years, degC, months: where the search starts
+  draws: 300  # of the settings
+  proposed: [4000, 8000, 14000]  # settings that are tried, in rounds, whole thousands
+  copies: 20  # draws of the slow state for each of them
+  far: [0.0, 0.3, 0.6]  # how far from the best settings the evidence is sampled, in units of the search
+  paths: 20000  # of the states, for that sample
+  axis: [36.0, 56.05, 0.05]  # degC: the hottest day of a year, from, to, step
+  chains: 2000  # made-up years of weather for the hottest day of a year
+  ahead: 2072
+  first_end: 1980  # the last year that the forecasters' settings see
+  last: 2026
+  july: [2022, 44.0]  # the year whose June we turn, and the degC that its July may pass
+  june: [33.0, 45.0, 0.5]  # degC: from, to, step
+  july_axis: [28.0, 52.05, 0.05]
+  july_nodes: [5.0, 201]
+  seed: 1
+
+fit_filtering:
+  last: 2026  # the last year that arrives
+  first: 1960  # the first year whose forecast is judged
+  asked: [1970, 1995, 2022]  # the years whose maximum we turn
+  turned: [37.0, 49.0, 0.5]  # degC: from, to, step
+  axis: [34.0, 56.0, 0.25]  # degC: the axis of the forecast of a year
+  places: [36.0, 48.05, 0.2]  # degC: the axis of the belief in the location
+  line: 45.0  # degC: the chance of a year above it
+  nodes: [5.0, 41]  # standard deviations, points: the sum over the state, in the bank of filters
+  levels: [30.0, 70.0, 0.05]  # degC: the axis of the return level
+  passed: [0.9, 0.99]  # none: the heights that one year in 10, and one in 100, should pass
+  judge:  # made-up records of 72 years
+    law: [41.8, 1.65, -0.22]  # degC, degC, none
+    slope: 0.3  # degC per decade, from the year `begins` on
+    begins: 36
+    records: 100
+    after: [10, 20, 36, 50, 72]  # years of record
+    thin: 2
+  seed: 0
+
+region:
+  apart: 30  # km between two stations: the longer record stays
+  scale: [0.4, 0.5]  # the logarithm of the common scale in degC: middle and standard deviation
+  differ: 0.5  # half-normal: how much the stations differ from it
+  summer: 1.0  # degC, half-normal: how much the weather of a summer moves all stations
+  nodes: [6.0, 61]  # standard deviations, points: the sum over a location, or a summer
+  begin: [0.5, -1.5, -0.15, -2.3, 0.0, -3.0]  # where the search starts, on its own axis (region.unpack)
+  nothing: 1.0e-4  # degC: the size of what a model doesn't have
+  rounds: 14  # of expectation propagation
+  curve: [0.05, 0.2]  # the step for the curvature at the best settings, and the least curvature that we believe
+  draws: 200  # of the settings
+  copies: 5  # paths of the state for each of them
+  axis: [-5.0, 25.0, 0.02]  # degC above the location: from, to, step
+
+fit_region:
+  since: 1975  # the rise is counted from this year
+  hotter: 3.0  # degC above what we expected, in the year after the record
+  seed: 0
+
+fit_region_tests:
+  folds: 3  # every third station loses its later years, in turn
+  hidden_from: 1996
+  copies: 8  # made-up networks
+  judged: [1975, 2000, 2025]  # the years where the made-up truth is compared
+  seed: 1
+
+draw_region:
+  names: {DONOSTIA: San Sebastián, ALACANT: Alicante, ESTACIÓN: Tortosa, VALÈNCIA: Valencia, SEVILLA: Seville, "PUERTO DE": Navacerrada, "MADRID": Madrid}  # by how a name begins; the others lose what follows a comma, and their airport

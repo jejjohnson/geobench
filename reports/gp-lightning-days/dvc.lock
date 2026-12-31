@@ -1,0 +1,481 @@
+schema: '2.0'
+stages:
+  days:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      days.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: days.py
+      hash: md5
+      md5: 8aa5e6dbb06d2546bd8bf79363788a68
+      size: 11608
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/days.json
+      hash: md5
+      md5: a51e1686e40a50730e367f4e4bf6b14a
+      size: 11138
+    - path: fits/days.npz
+      hash: md5
+      md5: c81d0ce0594ae95f0ffcfd11cb9ec4bc
+      size: 395181
+  exact:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      exact.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: exact.py
+      hash: md5
+      md5: 0379cf24f34adfd545a31de4ce526aea
+      size: 3597
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        exact:
+          sizes:
+          - 1.5
+          - 2.0
+          - 2.75
+          - 3.5
+          - 4.25
+          - 5.0
+          - 6.0
+          particles: 20000
+          runs: 4
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/exact.json
+      hash: md5
+      md5: fe88a4a3fc556faa05c8ce5f4d7193b6
+      size: 2188
+  hide_record:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      hide.py record
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: hide.py
+      hash: md5
+      md5: a83ef0a43c02881f3be21ea066e07b34
+      size: 9101
+    - path: maps.py
+      hash: md5
+      md5: 87a6a31cd42ffa5eb97f4e907b724ca6
+      size: 9510
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        hide:
+          folds: 5
+          year: 2021
+        maps:
+          months:
+            august:
+            - 2021
+            - 8
+            january:
+            - 2021
+            - 1
+          start:
+          - 300.0
+          - 1.0
+          small: 12
+          accept: 0.9
+          warm: 1000
+          keep: 4000
+          chains: 4
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/hide_record.json
+      hash: md5
+      md5: 32c7c983a976b6d3f16700662ca2257b
+      size: 5820
+  hide_map:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      hide.py map
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: hide.py
+      hash: md5
+      md5: a83ef0a43c02881f3be21ea066e07b34
+      size: 9101
+    - path: maps.py
+      hash: md5
+      md5: 87a6a31cd42ffa5eb97f4e907b724ca6
+      size: 9510
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        hide:
+          folds: 5
+          year: 2021
+        maps:
+          months:
+            august:
+            - 2021
+            - 8
+            january:
+            - 2021
+            - 1
+          start:
+          - 300.0
+          - 1.0
+          small: 12
+          accept: 0.9
+          warm: 1000
+          keep: 4000
+          chains: 4
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/hide_map.json
+      hash: md5
+      md5: ae151467ae149ba682ea80266f347399
+      size: 35605
+  maps:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      maps.py
+    deps:
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: maps.py
+      hash: md5
+      md5: 87a6a31cd42ffa5eb97f4e907b724ca6
+      size: 9510
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        maps:
+          months:
+            august:
+            - 2021
+            - 8
+            january:
+            - 2021
+            - 1
+          start:
+          - 300.0
+          - 1.0
+          small: 12
+          accept: 0.9
+          warm: 1000
+          keep: 4000
+          chains: 4
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8a3c41cd504ef6359b2b0204654695
+      size: 449382
+  breaks:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      breaks.py
+    deps:
+    - path: breaks.py
+      hash: md5
+      md5: eac3f57194de3fb5c5d284c3ce4bc753
+      size: 2960
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        breaks:
+          draws: 400
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/breaks.json
+      hash: md5
+      md5: 3461d1bbff19b5a704c1fac3979d937b
+      size: 496
+  cost:
+    cmd: env PYTHONPATH=../../src OPENBLAS_NUM_THREADS=1 uv run --locked python 
+      cost.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: cost.py
+      hash: md5
+      md5: a724d37cd9431d59cb716cc73fe5e456
+      size: 2879
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: model.py
+      hash: md5
+      md5: 4d81ab3e237d368dbd66a8820c31d2e8
+      size: 6845
+    - path: pyproject.toml
+      hash: md5
+      md5: 4012d523984a0c1fa31fff2039d12645
+      size: 2518
+    - path: uv.lock
+      hash: md5
+      md5: f01087da1e13ff3d40ef361797905d85
+      size: 44446
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        cost:
+          site: 0.2
+        model:
+          first:
+          - 1987
+          - 1
+          - 1
+          seed: 116
+          wide: 100.0
+          edge: 150.0
+          spacing: 30.0
+          keep: 4000
+          thin: 10
+          warm: 2000
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: b1bba611c3a4de2ae9f7274388352a2b
+      size: 1439
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 9eeb02771d5b10105ed7d5787f0bd954
+      size: 16597
+    - path: data/lightning.npz
+      hash: md5
+      md5: 9d19095fbc137e3eaddec46cb3de9a3d
+      size: 756667
+    - path: draw.py
+      hash: md5
+      md5: 0ada741d1a4c8358ad81d59b1a665d85
+      size: 5028
+    - path: fast.js
+      hash: md5
+      md5: a3de448685c981483b9998aceb512586
+      size: 22494
+    - path: fits/cost.json
+      hash: md5
+      md5: b1bba611c3a4de2ae9f7274388352a2b
+      size: 1439
+    - path: fits/days.json
+      hash: md5
+      md5: a51e1686e40a50730e367f4e4bf6b14a
+      size: 11138
+    - path: fits/days.npz
+      hash: md5
+      md5: c81d0ce0594ae95f0ffcfd11cb9ec4bc
+      size: 395181
+    - path: fits/exact.json
+      hash: md5
+      md5: fe88a4a3fc556faa05c8ce5f4d7193b6
+      size: 2188
+    - path: fits/maps.json
+      hash: md5
+      md5: a0dbb845fad21c3704f4230a67e9967d
+      size: 10984
+    - path: fits/maps.npz
+      hash: md5
+      md5: 0e8a3c41cd504ef6359b2b0204654695
+      size: 449382
+    params:
+      ../../configs/reports/gp-lightning-days.yaml:
+        draw:
+          years:
+          - 2010
+          - 2020
+          - 2024
+          - 2025
+    outs:
+    - path: html
+      hash: md5
+      md5: f6c4e6d2037beb3a7eb62bc4128bbdf5.dir
+      size: 1466528
+      nfiles: 11

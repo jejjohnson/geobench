@@ -1,0 +1,19 @@
+# The settings of reports/kern-gulf-stream, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  minutes: 6  # one point of the full record in the figures
+
+fetch_data:
+  west: -77.0
+  east: -64.0
+  south: 34.0
+  north: 43.0
+
+model:
+  every: 37.04  # km between two readings: 20 nautical miles, about two hours of this ship
+  ell: 40.0  # ell, size, noise: km, °C, °C
+  size: 4.0
+  noise: 0.3
+  ring: 1200.0  # ring, waves: km around the ring of the penalty, and the waves on it
+  waves: 40
+  edge: 6  # km of bumps beyond both ends

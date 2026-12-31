@@ -1,0 +1,163 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/profiles.npz
+      hash: md5
+      md5: ea7eab5fc67f5f003af531068a37adba
+      size: 1035654
+    - path: fit.py
+      hash: md5
+      md5: 6b5a9145f5806f45f4719831be3a80d9
+      size: 7656
+    - path: layer.py
+      hash: md5
+      md5: c10f10bf107f7c2cbbd6c006fb70be4f
+      size: 2158
+    params:
+      ../../configs/reports/kern-moving-layer.yaml:
+        fit:
+          each: 100
+          many:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          more:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          lengths:
+          - 5.0
+          - 7.5
+          - 10.0
+          - 15.0
+          - 20.0
+          - 30.0
+          - 45.0
+          widths:
+          - 0.5
+          - 1.0
+          - 2.0
+          ridges:
+          - 0.001
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          noises:
+          - 0.0
+          - 2.0
+          shown:
+          - 
+          - 7.5
+          - 15.0
+          - 45.0
+          places: 21
+          days: 16
+          seed: 0
+        layer:
+          learn: 2005
+          choose: 2008
+    outs:
+    - path: fits/layer.json
+      hash: md5
+      md5: bce5168c99cc98b9a23ab7cb60cf1f1e
+      size: 110608
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: bend.js
+      hash: md5
+      md5: 7603280cc7efeb08483d126187f810ec
+      size: 5574
+    - path: data/profiles.npz
+      hash: md5
+      md5: ea7eab5fc67f5f003af531068a37adba
+      size: 1035654
+    - path: draw.py
+      hash: md5
+      md5: 6e70dd15ac1b4f81dd06daccfabaee73
+      size: 1179
+    - path: fits/layer.json
+      hash: md5
+      md5: bce5168c99cc98b9a23ab7cb60cf1f1e
+      size: 110608
+    - path: layer.py
+      hash: md5
+      md5: c10f10bf107f7c2cbbd6c006fb70be4f
+      size: 2158
+    params:
+      ../../configs/reports/kern-moving-layer.yaml:
+        layer:
+          learn: 2005
+          choose: 2008
+    outs:
+    - path: html
+      hash: md5
+      md5: f2e0fbe7b40b39876dcceea256828502.dir
+      size: 845370
+      nfiles: 5

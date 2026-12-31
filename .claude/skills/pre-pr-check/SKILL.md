@@ -58,6 +58,8 @@ pixi run docs                                                 # read the ⛔️ 
 uvx cffconvert --validate -i CITATION.cff   # what citation.yml runs
 ```
 
+After adding data or a plot, check that the apps show it (the table in `.claude/rules/browser.md`), and open `_build/html/apps/browser/` from a local server.
+
 If the theme download is blocked, see the `write-up-results` skill.
 
 ## Before pushing

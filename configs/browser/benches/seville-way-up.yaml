@@ -1,0 +1,26 @@
+# A tutorial report that ranks nothing on held-out data: it compares ways to find the most likely law of
+# one record, and counts on made-up records how often its error bars hold the truth. So it has no parts
+# and no results, and its page shows the report's figures.
+id: seville-way-up
+problem: extreme-values
+dataset: seville-hottest-days
+name: The way to the most likely law
+report: xev-seville-fits
+drawn_by: draw_likelihood
+hidden: Nothing of the record. Made-up records with a known shape say how often the 90 % range holds it.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  From 200 random starts that allow the record, Newton's method with exact derivatives, positive
+  curvature and shorter steps finds the most likely GEV every time, BFGS 98 % of the time, and
+  Newton's method as it is in the books 1 %. One year, 1995, decides much of the shape: without it
+  the shape goes from −0.26 to −0.33. On 4,000 made-up records of 30 years the 90 % range of the
+  shape holds the truth 87 % of the time.
+# The report's figures, by the name of their file: its stage `draw_likelihood` writes them for this page.
+figures:
+  record: What each year says about the law
+  climb: Four ways to the top
+  votes: Who decides the shape?
+  errors: What a short record does to the shape
+next: >-
+  Priors on the shape, for records too short to know it.

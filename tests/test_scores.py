@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -9,8 +10,22 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.core.fields import ForecastMaps, read_fields, write_fields
+from geobench.core.fields import (
+    FilledMaps,
+    FilledSeries,
+    ForecastMaps,
+    MappedSections,
+    read_columns,
+    read_fields,
+    read_filled,
+    read_sections,
+    write_columns,
+    write_fields,
+    write_filled,
+    write_sections,
+)
 from geobench.scores import rules
+from geobench.scores.published import compare_published
 from geobench.scores.rules import Rule, RuleRecord, Scores
 from geobench.worlds.referees.front import FrontWorld
 
@@ -31,6 +46,69 @@ def test_maps_come_back_as_they_were_saved(tmp_path):
     # single precision holds seven digits
     np.testing.assert_allclose(found.rival, maps[1], rtol=1e-6)
     np.testing.assert_array_equal(found.longitudes, np.arange(5.0))
+
+
+def test_filled_maps_come_back_with_their_masks_and_gaps(tmp_path):
+    rng = np.random.default_rng(0)
+    maps = rng.normal(15.0, 3.0, (3, 4, 2, 3))
+    maps[1, 0, 0, 0] = np.nan
+    seen = rng.random((4, 2, 3)) > 0.5
+    saved = FilledMaps(
+        days=np.arange(736695, 736699),
+        splits=np.array([1, 1, 2, 2]),
+        latitudes=np.array([33.0, 34.0]),
+        longitudes=np.array([-65.0, -64.0, -63.0]),
+        prediction=maps[0],
+        rival=maps[1],
+        reference=maps[2],
+        seen=seen,
+        judged=~seen,
+    )
+    write_filled(tmp_path / "a.nc", saved)
+    found = read_filled(tmp_path / "a.nc")
+    for field in dataclasses.fields(FilledMaps):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_allclose(kept, was, atol=1e-5)
+    assert found.seen.dtype == bool
+
+
+def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
+    values = np.random.default_rng(0).normal(32.0, 3.0, (4, 6))
+    values[3, 2] = np.nan
+    seen = np.array([True, True, False, False, True, True])
+    judged = np.array([False, False, False, True, False, False])
+    saved = FilledSeries(
+        np.arange(723600, 723606), *values, seen, judged, np.ones((3, 6))
+    )
+    write_columns(tmp_path / "a.nc", saved)
+    found = read_columns(tmp_path / "a.nc", FilledSeries)
+    for field in dataclasses.fields(FilledSeries):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_array_equal(kept, was)
+    assert found.judged.dtype == bool
+
+
+def test_mapped_sections_come_back_with_their_visits(tmp_path):
+    maps = np.random.default_rng(0).normal(size=(4, 2, 3, 5, 6))
+    saved = MappedSections(
+        days=np.arange(723600, 723605),
+        splits=np.array([1, 1, 1, 2, 2]),
+        longitudes=np.arange(3.0),
+        latitudes=np.arange(6.0),
+        prediction=maps[0],
+        spread=maps[1],
+        visited=maps[0] > 0,
+        rival=maps[2],
+        rival_spread=maps[3],
+        rival_visited=maps[2] > 0,
+        reference=maps[0, 0],
+    )
+    write_sections(tmp_path / "deeper" / "a.nc", saved)
+    found = read_sections(tmp_path / "deeper" / "a.nc")
+    for field in dataclasses.fields(MappedSections):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_array_equal(kept, was)
+        assert kept.dtype == was.dtype
 
 
 # --- the rules ---
@@ -107,7 +185,7 @@ def test_the_eddies_and_the_noise_have_the_size_asked_for():
 def test_every_variant_scored_is_one_whose_maps_are_saved(path):
     entry = yaml.safe_load(path.read_text())
     if "variants" not in entry:
-        pytest.skip("a comparison of rules, which reads another file's variants")
+        pytest.skip("no scenario of ours is scored")
     scenario = ROOT / "configs" / "scenarios" / f"{entry['scenario']}.yaml"
     variants = yaml.safe_load(scenario.read_text())["variants"]
     saved = [v["id"] for v in variants if v.get("save_fields")]
@@ -130,3 +208,37 @@ def test_the_saved_maps_have_the_error_the_scenario_reported(scenario):
         for name in ("rmse", "baseline_rmse"):
             key = f"{variant}.{name}"
             assert scored[key] == pytest.approx(reported[key], rel=1e-5), key
+
+
+# --- the published scores of other people's maps ---
+
+TOLERANCES = {"mu": {"absolute": 0.01}, "wavelength": {"relative": 0.02}}
+
+
+@pytest.mark.parametrize(
+    ("found", "agrees"),
+    [
+        ({"mu": 0.93, "wavelength": 1.44}, 1.0),
+        ({"mu": 0.90, "wavelength": 1.42}, 0.0),
+        ({"mu": 0.92, "wavelength": 1.50}, 0.0),
+        ({"mu": 0.92, "wavelength": np.nan}, 0.0),
+    ],
+)
+def test_our_scores_of_published_maps_agree_within_the_tolerance(found, agrees):
+    published = {"mu": 0.92, "wavelength": 1.42}
+    metrics = compare_published({**found, "sigma": 0.02}, published, TOLERANCES)
+    assert metrics["within_tolerance"] == agrees
+    assert metrics["mu_published"] == 0.92
+    # a score that was not published is reported and not judged
+    assert metrics["sigma"] == 0.02
+    assert "sigma_within_tolerance" not in metrics
+
+
+def test_every_published_score_has_a_tolerance_and_a_benchmark():
+    entry = yaml.safe_load(
+        (ROOT / "configs/scores/mapping_challenges.yaml").read_text()
+    )
+    for name, maps in entry["maps"].items():
+        assert set(maps["published"]) <= set(entry["tolerances"]), name
+        record = entry["benchmarks"][maps["benchmark"]]["record"]
+        assert (ROOT / "configs" / "records" / f"{record}.yaml").is_file()

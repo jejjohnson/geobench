@@ -62,6 +62,7 @@ expected:
 variants:
   - id: baseline
     label: "the noise of each box, against one size for all"
+    save_fields: true
     # The noise was learned well, and the map of a fixed rota hardly uses it: the noise
     # measured on the full maps gains as little.
     predicted: pass
@@ -77,11 +78,13 @@ variants:
     tests: strategy/noise_from_misfits
   - id: against_the_noise_of_the_full_maps
     label: "against the noise measured on the full maps, which no filter has"
+    save_fields: true
     rival: full_maps
     expect: fail
     tests: principle/reference_forecast
   - id: tuned_on_its_own_error_bars
     label: "one size, chosen for the smallest error bars"
+    save_fields: true
     noise: smallest_error_bars
     # the claim: tuned on those, a filter reports a small error and makes a large one
     expect: fail

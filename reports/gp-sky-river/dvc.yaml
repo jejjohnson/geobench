@@ -1,0 +1,105 @@
+# The figures of the page on guide families: `pixi run dvc repro reports/gp-sky-river/dvc.yaml`
+# `race` runs pyrox-gp's own guides in its own environment (`needs.txt`): the default one has no JAX.
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/vapour.npz
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - fit
+          - model
+    outs:
+      - fits/settings.json
+  patch:
+    cmd: python patch.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - patch.py
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - model
+          - patch
+    outs:
+      - fits/patch.json
+      - fits/patch.npz
+  race:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt --overrides needs.txt python race.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - needs.txt
+      - patch.py
+      - race.py
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - model
+          - patch
+          - race
+    outs:
+      - fits/race.json
+  whole:
+    cmd: python whole.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - whole.py
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - model
+          - whole
+    outs:
+      - fits/whole.json
+      - fits/whole.npz
+  passes:
+    cmd: python passes.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - data/vapour.npz
+      - fits/settings.json
+      - model.py
+      - passes.py
+      - patch.py
+      - whole.py
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - model
+          - patch
+          - whole
+    outs:
+      - fits/passes.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/vapour.npz
+      - draw.py
+      - fits/patch.json
+      - fits/patch.npz
+      - fits/race.json
+      - fits/whole.json
+      - fits/whole.npz
+      - model.py
+      - river.js
+    params:
+      - ../../configs/reports/gp-sky-river.yaml:
+          - draw
+          - model
+    outs:
+      - html

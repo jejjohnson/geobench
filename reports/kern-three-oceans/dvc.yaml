@@ -1,0 +1,41 @@
+# The figures of the page on groups: `pixi run dvc repro reports/kern-three-oceans/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - data/profiles.npz
+      - fit.py
+      - groups.py
+    params:
+      - ../../configs/reports/kern-three-oceans.yaml:
+          - fit
+          - groups
+    outs:
+      - fits/groups.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - groups.js
+      - draw.py
+      - fits/groups.json
+      - groups.py
+    params:
+      - ../../configs/reports/kern-three-oceans.yaml:
+          - groups
+    outs:
+      - html

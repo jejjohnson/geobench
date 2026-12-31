@@ -1,0 +1,10 @@
+# The influenza cases that laboratories in Germany confirmed, by week, state and age, from
+# January 2020: the edition of 24 December 2026. Robert Koch-Institut (2026),
+# Laborbestätigte Influenzafälle in Deutschland, https://doi.org/10.5281/zenodo.25591853,
+# CC BY 4.0. It holds counts, and nothing about a person. The institute publishes a new
+# edition each week, and Zenodo keeps every one, so this address never changes.
+id: german_influenza
+files:
+  - url: https://zenodo.org/api/records/25591853/files/IfSG_Influenzafaelle.tsv/content
+    name: IfSG_Influenzafaelle.tsv
+    sha256: ccbe2b95ecc3a6891f86464c4eb605c1d0dda2f4833c6c9694a9c572601a251b

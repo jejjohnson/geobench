@@ -15,7 +15,7 @@ jobs:
           # GeoStack libraries it pins (references/geostack)
           submodules: true
           fetch-depth: 0
-      - uses: prefix-dev/setup-pixi@v0.8.1
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: latest
           cache: true
@@ -32,6 +32,6 @@ jobs:
           pixi run dvc status >> report.md || echo "DVC status unavailable." >> report.md
         continue-on-error: true
       - name: Comment on PR
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           path: report.md

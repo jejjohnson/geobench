@@ -1,0 +1,25 @@
+# A tutorial report that hides nothing: it compares two laws on one record, too little to rank
+# methods by. So it has no parts and no results, and its page shows the report's figures.
+id: valencia-wettest-day
+problem: extreme-values
+dataset: valencia-wettest-days
+name: The wettest day, under a normal law
+report: xev-valencia-wettest-day
+hidden: Nothing for good. One figure stops the record at the end of each year since 1955.
+seen: "the wettest day of each year from 1938 to 2025"
+rival: normal-maxima
+verdict: >-
+  A normal law and a GEV agree on the rain that comes once in ten years, and not on the storm of
+  1956. The report shows where they part, and what each one would have said the year before.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: "Every day in València, and the wettest of each year"
+  days: "A mean and a spread, for every day, wet days and the wettest"
+  laws: "Two laws for the wettest day: the middle and the tail"
+  levels: "How much, how often"
+  check: "Does the law fit?"
+  growing: "What each law said, as the years came in"
+  cities: "The same two laws, for heat and for rain"
+next: >-
+  Many rain gauges, each with its later years hidden, and a score for the tail, such as how many
+  gauges pass the level they were promised.

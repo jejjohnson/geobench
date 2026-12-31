@@ -1,0 +1,43 @@
+# The figures of the page on kernel CCA: `pixi run dvc repro reports/kern-sea-and-rain/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/fields.py
+      - ../../src/geobench/tutorials/kernels.py
+      - data/months.npz
+      - fit.py
+      - pair.py
+    params:
+      - ../../configs/reports/kern-sea-and-rain.yaml:
+          - fit
+          - pair
+    outs:
+      - fits/pair.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/fields.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - pair.js
+      - data/months.npz
+      - draw.py
+      - fits/pair.json
+      - pair.py
+    params:
+      - ../../configs/reports/kern-sea-and-rain.yaml:
+          - draw
+          - pair
+    outs:
+      - html

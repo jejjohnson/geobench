@@ -1,0 +1,22 @@
+# The settings of reports/kern-moving-layer, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  places: [156, 165, 180, 190, 220, 235, 250, 265]  # degrees east
+  depths: [0, 301, 20.0]  # metres, for np.arange
+
+fit:
+  each: 100  # days of each mooring
+  many: [1, 2, 3, 4, 6, 8]  # components
+  more: [1, 2, 4, 8, 16, 32, 64]  # components for the depth of the warm layer
+  lengths: [5.0, 7.5, 10.0, 15.0, 20.0, 30.0, 45.0]  # °C, the kernel of the components
+  widths: [0.5, 1.0, 2.0]  # the kernel of the way back, in typical distances
+  ridges: [0.001, 0.01, 0.1, 1.0, 10.0]
+  noises: [0.0, 2.0]  # °C, added to every thermometer
+  shown: [null, 7.5, 15.0, 45.0]  # lengths in the figure with the plane; null is the dot product
+  places: 21  # of the slider along the first component
+  days: 16  # test days in the figure with the rebuilt profiles
+  seed: 0
+
+layer:
+  learn: 2005  # we learn from the years before
+  choose: 2008  # and choose the settings on the years from there to here

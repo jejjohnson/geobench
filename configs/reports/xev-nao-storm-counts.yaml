@@ -1,0 +1,52 @@
+# The settings of reports/xev-nao-storm-counts, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  box: {south: 25.0, north: 80.0, west: -90.0, east: 45.0}  # degrees, the fixes that are kept
+  years: [1950, 2024]  # of the files; the indices start in 1950
+  sha256: 5e50bf5e7f5897a6f5a663feec2a3ab4d71a2e16e27ce7828b437b2f5cf08808  # of the archive, as its author gives it
+  retrieved: "2026-12-30"  # the day of the two indices, which NOAA extends every month
+
+lows:
+  winters: [1951, 2024]  # by the year of their January
+  months: [12, 1, 2, 3]
+  near: 400.0  # km between a place and the centre of a low
+  places:  # latitude and longitude
+    iceland: [65.0, -19.0]
+    ireland: [53.0, -8.0]
+    portugal: [41.0, -9.0]
+  inside: 0.9  # the share of an interval
+  prior: {level: 1.0, reach: 1.0, effect: 0.5}  # logarithm of the lows a month; the same; per unit of an index
+  steps: 30  # of Newton's method, more than enough
+
+fit:
+  folds: 8  # of the winters, each a block
+  warmup: 1000
+  draws: 1000  # of each chain
+  chains: 4
+  simulated: 2000  # records, for the usual spread of the counts
+  at: [-2.0, 0.0, 2.0]  # of the NAO, for the table
+  many: 5  # lows in a month, for a chance
+  nears: [300.0, 400.0, 500.0]  # km, to see if the choice matters
+  thirds: [-0.5, 0.5]  # of the NAO: low, middle and high months
+  map: {south: 32.5, north: 72.5, west: -65.0, east: 30.0, step: 5.0, fewest: 150}  # degrees; places with fewer lows are left out
+  seed: 0
+
+judge:
+  records: 1000  # for each length
+  winters: [10, 20, 40, 74]
+  place: portugal
+  hidden: [0.0, 0.5]  # the spread of a cause that the model doesn't know, on the logarithm of the rate; first none
+  seed: 1
+
+check:
+  warmup: 500
+  draws: 1000  # of each chain
+  chains: 4
+  near: 0.03  # how far a mean of the coefficients may be from that of the fit
+  seed: 0
+
+draw:
+  winters: [2010, 2015]  # the two that the first figure shows, by their January
+  box: {south: 30.0, north: 76.0, west: -70.0, east: 32.0}  # degrees, of the maps
+  most: 20  # lows in a month, the last bar
+  kept: 300  # draws of the posterior, for the bands

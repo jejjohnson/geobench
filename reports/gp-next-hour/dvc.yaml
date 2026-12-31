@@ -1,0 +1,64 @@
+# The figures of the page on what passes between the layers of a deep GP: `pixi run dvc repro reports/gp-next-hour/dvc.yaml`
+# The fits run in the environment of `gp-ice-edge`, on four cores: `kinds` for about six minutes, `numbers` for
+# about four, `one` for a minute.
+stages:
+  kinds:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project ../gp-ice-edge --locked python sweep.py kinds
+    deps: &fitted
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ice-edge/pyproject.toml
+      - ../gp-ice-edge/uv.lock
+      - data/sun.npz
+      - model.py
+      - sweep.py
+    params:
+      - ../../configs/reports/gp-next-hour.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/kinds.json
+  numbers:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project ../gp-ice-edge --locked python sweep.py numbers
+    deps: *fitted
+    params:
+      - ../../configs/reports/gp-next-hour.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/numbers.json
+  one:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --project ../gp-ice-edge --locked python one.py
+    deps:
+      - ../gp-ice-edge/pyproject.toml
+      - ../gp-ice-edge/uv.lock
+      - data/sun.npz
+      - model.py
+      - one.py
+    params:
+      - ../../configs/reports/gp-next-hour.yaml:
+          - model
+          - one
+    outs:
+      - fits/one.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - between.js
+      - data/sun.npz
+      - draw.py
+      - fits/kinds.json
+      - fits/numbers.json
+      - fits/one.npz
+    params:
+      - ../../configs/reports/gp-next-hour.yaml:
+          - draw
+          - model
+          - one
+          - sweep
+    outs:
+      - html

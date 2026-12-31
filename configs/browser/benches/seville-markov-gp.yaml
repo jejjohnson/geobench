@@ -1,0 +1,25 @@
+# A tutorial report that puts a slow state and a fast one under the hottest day of every month. Its test is the next
+# month of one station, so it has no parts and no results, and its page shows the report's figures.
+id: seville-markov-gp
+problem: extreme-values
+dataset: seville-hottest-days
+name: Two hidden states under Seville's hottest days
+report: xev-drifting-heat
+drawn_by: draw_markov_gp
+hidden: Each month from 1981 to October 2026, predicted from the months before it, with settings from the years up to 1980. Sampling over all months at once says how good the Gaussian in place of each month is.
+seen: "the hottest day of each month from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  The evidence with a Gaussian in place of each month's GEV is within 0.02 nats of the exact one, if the Gaussians come
+  from expectation propagation. On the next month the slow state leads the season alone by 60 ± 9 nats and both states
+  by 62 ± 9. The range of the 100-year level is 1.1 °C wide with all months, and 2.5 with one value a year.
+# The report's figures, by the name of their file: its stage `draw_markov_gp` writes them for this page.
+figures:
+  months: Every month of the record
+  memory: How much two months share
+  swap: A Gaussian in place of a month
+  parts: The slow state and the fast one
+  sharper: One value a year, or twelve
+  july: A hot June, and then
+next: >-
+  Standing in each year, and what the return level was then.

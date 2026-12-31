@@ -1,0 +1,23 @@
+# A tutorial report that lets the location, the scale and the shape of the law move in every cell. It asks how many
+# cells show a trend by luck, so it has no parts and no results, and its page shows the report's figures.
+id: iberia-three-trends
+problem: extreme-values
+dataset: iberia-hottest-days
+name: Three trends under Iberia's hottest days
+report: xev-moving-heat
+drawn_by: draw_all_moving
+hidden: Every eighth year in turn, and the 25 years after 2000 from a fit that ends there. Records with shuffled years say how many cells show a trend by luck, and made-up records what a missed trend does to a level.
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells"
+rival: normal-maxima
+verdict: >-
+  The location rises in 93 % of the cells. The scale shows a trend in 8 % and the shape in 2 %. Of 100
+  records with shuffled years, a third have as many. On hidden years the larger laws are no better in most
+  cells. A moving scale makes the range of a 100-year level 30 % wider, and a moving shape doubles it.
+# The report's figures, by the name of their file: its stage `draw_all_moving` writes them for this page.
+figures:
+  dials: Three lines in one law
+  cell: Madrid, with one, two or three lines
+  luck: How many cells show a trend by luck?
+  map: Three trends in every cell
+next: >-
+  What a return level means when the law moves.

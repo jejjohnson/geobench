@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+from collections.abc import Callable
 
 import numpy as np
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float, Int
 
+from geobench.core.fields import MappedSections
 from geobench.kb.backends.libraries.cycling import noise_from_misfits
 from geobench.kb.backends.numpy import cycling, fields
 from geobench.kb.runners.held_out_years import (
@@ -24,6 +26,8 @@ from geobench.worlds.observers.gridded import DailyMaps
 
 CM_PER_M = 100.0
 Noise = Float[np.ndarray, "run cell"]
+# takes the maps of a variant, to be scored again
+Keep = Callable[[str, MappedSections], None]
 
 
 def section_boxes(maps: DailyMaps, cells_per_box: int) -> np.ndarray:
@@ -100,6 +104,7 @@ class Laboratory:
 
     def __init__(self, scenario: Entry, maps: DailyMaps):
         self.scenario = scenario
+        self.maps = maps
         self.runs = lay_out(scenario, maps)
         self.cells = self.runs.truth.shape[2]
         given = scenario["model"]
@@ -217,6 +222,45 @@ class Laboratory:
             for of in (self.runs.split == s for s in np.unique(self.runs.split))
         ]
 
+    def held_sections(self, values: np.ndarray) -> np.ndarray:
+        """The cycles held out of some values of every run, one split after the other,
+        as an array of (try, section, time, box)."""
+        shape = self.scenario["repeats"], self.maps.longitudes.size
+        parts = []
+        for split in np.unique(self.runs.split):
+            of = self.runs.split == split
+            held = self.runs.held[of][0]
+            parts.append(values[of][:, held].reshape(*shape, held.sum(), self.cells))
+        return np.concatenate(parts, axis=2)
+
+    def mapped(self, plan: cycling.Cycled, rival: cycling.Cycled) -> MappedSections:
+        """The maps of the held-out years, of the plan and of its rival   [cm]."""
+        mean = self.scenario["model"]["mean_cm"]
+
+        def visited(found: cycling.Cycled) -> np.ndarray:
+            read = np.zeros(self.runs.truth.shape, bool)
+            np.put_along_axis(read, found.boxes, True, axis=2)
+            return self.held_sections(read)
+
+        held = [
+            np.flatnonzero(self.runs.held[self.runs.split == split][0])
+            for split in np.unique(self.runs.split)
+        ]
+        cells = self.scenario["cells_per_box"]
+        return MappedSections(
+            days=self.maps.dates[np.concatenate(held)],
+            splits=np.repeat(np.arange(len(held)) + 1, [len(one) for one in held]),
+            longitudes=self.maps.longitudes,
+            latitudes=self.maps.latitudes.reshape(-1, cells).mean(axis=1),
+            prediction=mean + self.held_sections(plan.mean),
+            spread=np.sqrt(self.held_sections(plan.variance)),
+            visited=visited(plan),
+            rival=mean + self.held_sections(rival.mean),
+            rival_spread=np.sqrt(self.held_sections(rival.variance)),
+            rival_visited=visited(rival),
+            reference=mean + self.held_sections(self.runs.truth)[0],
+        )
+
     def outcome(
         self,
         variant: Entry,
@@ -244,7 +288,10 @@ class Laboratory:
 
 
 def run_noise(
-    knowledge_base: KnowledgeBase, scenario: Entry, maps: DailyMaps
+    knowledge_base: KnowledgeBase,
+    scenario: Entry,
+    maps: DailyMaps,
+    keep: Keep | None = None,
 ) -> list[Outcome]:
     """Map the held-out years with the noise learned from the years before, and with the
     rival's.
@@ -253,6 +300,7 @@ def run_noise(
         knowledge_base: The entries.
         scenario: The scenario.
         maps: The sections, one a column   [m].
+        keep: Takes the maps of each variant marked ``save_fields``.
     """
     require_plan(knowledge_base, scenario, ("noise_from_misfits",))
     lab = Laboratory(scenario, maps)
@@ -283,16 +331,18 @@ def run_noise(
                 np.exp(np.sqrt(np.mean(np.log(rival / measured) ** 2)))
             ),
         }
-        outcomes.append(
-            lab.outcome(
-                variant, lab.cycle(noise, memory), lab.cycle(rival, memory), extra
-            )
-        )
+        plan, beside = lab.cycle(noise, memory), lab.cycle(rival, memory)
+        if keep and variant.get("save_fields"):
+            keep(variant["id"], lab.mapped(plan, beside))
+        outcomes.append(lab.outcome(variant, plan, beside, extra))
     return outcomes
 
 
 def run_visits(
-    knowledge_base: KnowledgeBase, scenario: Entry, maps: DailyMaps
+    knowledge_base: KnowledgeBase,
+    scenario: Entry,
+    maps: DailyMaps,
+    keep: Keep | None = None,
 ) -> list[Outcome]:
     """Map the held-out years from the visits the filter chooses, and from the rival's.
 
@@ -300,6 +350,7 @@ def run_visits(
         knowledge_base: The entries.
         scenario: The scenario.
         maps: The sections, one a column   [m].
+        keep: Takes the maps of each variant marked ``save_fields``.
     """
     require_plan(knowledge_base, scenario, ("visits_that_shrink_the_error",))
     lab = Laboratory(scenario, maps)
@@ -357,6 +408,8 @@ def run_visits(
         }
         plan = lab.cycle(noise, memory, shrinks_the_error)
         rival = lab.cycle(rival_noise, memory, rivals[variant.get("rival", "rota")])
+        if keep and variant.get("save_fields"):
+            keep(variant["id"], lab.mapped(plan, rival))
         # the misfit where it looked, and over the whole section
         misfits = (plan.forecast - runs.truth) ** 2
         there = np.take_along_axis(misfits, plan.boxes, axis=2)

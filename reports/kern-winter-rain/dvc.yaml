@@ -1,0 +1,56 @@
+# The figures of the page on the two spaces: `pixi run dvc repro reports/kern-winter-rain/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - data/winters.npz
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/kern-winter-rain.yaml:
+          - fit
+          - model
+    outs:
+      - fits/maps.npz
+      - fits/spaces.json
+  clock:
+    cmd: python clock.py
+    deps:
+      - clock.py
+      - data/winters.npz
+      - model.py
+    params:
+      - ../../configs/reports/kern-winter-rain.yaml:
+          - clock
+          - model
+    outs:
+      - fits/clock.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-gulf-stream/kern.js
+      - ../kern-gulf-stream/module.py
+      - ../kern-world-map/world.js
+      - data/winters.npz
+      - draw.py
+      - fits/clock.json
+      - fits/maps.npz
+      - fits/spaces.json
+      - model.py
+      - spaces.js
+    params:
+      - ../../configs/reports/kern-winter-rain.yaml:
+          - draw
+          - model
+    outs:
+      - html

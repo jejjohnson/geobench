@@ -1,0 +1,275 @@
+schema: '2.0'
+stages:
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-grid-holes/holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: circles.js
+      hash: md5
+      md5: a90cc2c7bc96a104d46ac400df1774c7
+      size: 10006
+    - path: data/fields.npz
+      hash: md5
+      md5: 26ec790dbc9d574437d4b686ad94ffee
+      size: 2391391
+    - path: draw.py
+      hash: md5
+      md5: f08b4478235447eb700cfcd57d36e6fc
+      size: 3009
+    - path: fits/fields.json
+      hash: md5
+      md5: 52edef929b643ee7b8f5a0af00dd5164
+      size: 2789
+    - path: fits/fields.npz
+      hash: md5
+      md5: cf0640834a7a83e7680feed051966db7
+      size: 10515875
+    - path: fits/speed.json
+      hash: md5
+      md5: d90872a629ef031104bd1c29b13a84d1
+      size: 433
+    params:
+      ../../configs/reports/gp-green-circles.yaml:
+        draw:
+          thin: 2
+          every: 2
+          shown:
+          - - 74
+            - 44
+          - - 10
+            - 44
+          rows: 14
+          seed: 0
+        model:
+          level:
+            mean: 0.45
+            spread: 0.3
+          smoothness: 0.5
+          noise: 0.02
+          sizes:
+          - 0.04
+          - 0.6
+          - 9
+          lengths:
+          - 3.0
+          - 1000.0
+          - 15
+          rounds: 300
+          batch: 256
+    outs:
+    - path: html
+      hash: md5
+      md5: d90ad6905099ae8f354bea961e1239f9.dir
+      size: 4001573
+      nfiles: 6
+  hide:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/fields.npz
+      hash: md5
+      md5: 26ec790dbc9d574437d4b686ad94ffee
+      size: 2391391
+    - path: hide.py
+      hash: md5
+      md5: 59b6a9b7bf5fe5cf32e3c38348caf4be
+      size: 3472
+    - path: model.py
+      hash: md5
+      md5: 842204ea196557ff85ca6ead1609b025
+      size: 3853
+    params:
+      ../../configs/reports/gp-green-circles.yaml:
+        hide:
+          every: 4
+          folds: 5
+          spell: 2
+          share: 0.5
+          least_weight: 0.0001
+          looks:
+          - 6
+          - 12
+          - 0
+          seed: 0
+        model:
+          level:
+            mean: 0.45
+            spread: 0.3
+          smoothness: 0.5
+          noise: 0.02
+          sizes:
+          - 0.04
+          - 0.6
+          - 9
+          lengths:
+          - 3.0
+          - 1000.0
+          - 15
+          rounds: 300
+          batch: 256
+    outs:
+    - path: fits/hide.json
+      hash: md5
+      md5: 1b122015bf6e8ac8afe14877ebca8ad1
+      size: 7229
+  fields:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python fields.py
+    deps:
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/fields.npz
+      hash: md5
+      md5: 26ec790dbc9d574437d4b686ad94ffee
+      size: 2391391
+    - path: fields.py
+      hash: md5
+      md5: 69f660dad920c5f7e883a981d9d1c6fd
+      size: 3015
+    - path: model.py
+      hash: md5
+      md5: 842204ea196557ff85ca6ead1609b025
+      size: 3853
+    params:
+      ../../configs/reports/gp-green-circles.yaml:
+        fields:
+          days:
+          - 0
+          - 360
+          - 4
+          top: 8
+          drop: 0.25
+          within: 16
+        model:
+          level:
+            mean: 0.45
+            spread: 0.3
+          smoothness: 0.5
+          noise: 0.02
+          sizes:
+          - 0.04
+          - 0.6
+          - 9
+          lengths:
+          - 3.0
+          - 1000.0
+          - 15
+          rounds: 300
+          batch: 256
+    outs:
+    - path: fits/fields.json
+      hash: md5
+      md5: 52edef929b643ee7b8f5a0af00dd5164
+      size: 2789
+    - path: fits/fields.npz
+      hash: md5
+      md5: cf0640834a7a83e7680feed051966db7
+      size: 10515875
+  speed:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python speed.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/fields.npz
+      hash: md5
+      md5: 26ec790dbc9d574437d4b686ad94ffee
+      size: 2391391
+    - path: fits/fields.json
+      hash: md5
+      md5: 52edef929b643ee7b8f5a0af00dd5164
+      size: 2789
+    - path: model.py
+      hash: md5
+      md5: 842204ea196557ff85ca6ead1609b025
+      size: 3853
+    - path: speed.py
+      hash: md5
+      md5: 5d62bfb56ad5decdcd722ee2a498b590
+      size: 2696
+    params:
+      ../../configs/reports/gp-green-circles.yaml:
+        model:
+          level:
+            mean: 0.45
+            spread: 0.3
+          smoothness: 0.5
+          noise: 0.02
+          sizes:
+          - 0.04
+          - 0.6
+          - 9
+          lengths:
+          - 3.0
+          - 1000.0
+          - 15
+          rounds: 300
+          batch: 256
+        speed:
+          loop: 64
+          counts:
+          - 16
+          - 128
+          - 1024
+          - 16384
+          seconds: 1.0
+    outs:
+    - path: fits/speed.json
+      hash: md5
+      md5: d90872a629ef031104bd1c29b13a84d1
+      size: 433

@@ -8,7 +8,7 @@ import pytest
 
 from geobench.kb.backends.numpy import series
 from geobench.kb.runners import series_gaps
-from geobench.worlds.observers.cable import read_cable_transport
+from geobench.worlds.observers.cable import read_dated_transport
 from geobench.worlds.referees.linear_system import run_system
 
 
@@ -42,6 +42,24 @@ def test_the_smoother_is_the_gaussian_process_given_every_reading():
     dense_mean, dense_variance = series.gaussian_process(days, values, PRIOR)
     np.testing.assert_allclose(mean, dense_mean, atol=1e-9)
     np.testing.assert_allclose(variance, dense_variance, atol=1e-9)
+
+
+def test_the_paths_are_draws_of_the_gaussian_process():
+    days, values = _record(60)
+    # a gap of ten days, across which a path has to hold together
+    values[20:30] = np.nan
+    paths = series.smoother_paths(days, values, PRIOR, 20000, np.random.default_rng(0))
+    mean, variance = series.kalman_smoother(days, values, PRIOR)
+    np.testing.assert_allclose(paths.mean(axis=0), mean, atol=0.1)
+    np.testing.assert_allclose(paths.var(axis=0), variance, rtol=0.06)
+    # two days of one path: the covariance given the readings, by conditioning
+    read = np.isfinite(values)
+    kernel = PRIOR.variance * np.exp(-np.abs(np.subtract.outer(days, days)) / 8.0)
+    noisy = kernel[np.ix_(read, read)] + PRIOR.noise_variance * np.eye(read.sum())
+    given = kernel - kernel[:, read] @ np.linalg.solve(noisy, kernel[read])
+    assert np.cov(paths[:, 23], paths[:, 26])[0, 1] == pytest.approx(
+        given[23, 26], abs=0.15
+    )
 
 
 def test_the_filter_is_the_gaussian_process_given_the_past_alone():
@@ -85,13 +103,13 @@ def test_withheld_blocks_are_whole_and_were_read():
 def test_the_yearly_files_make_one_series_with_every_day(tmp_path):
     (tmp_path / "1998.dat").write_text("% [Sv]\n 1998 12 30 NaN\n 1998 12 31 30.5\n")
     (tmp_path / "2000.dat").write_text("% [Sv]\n 2000 1 1 NaN 2\n 2000 1 2 31.0 1\n")
-    days, values = read_cable_transport(tmp_path.iterdir())
+    dates, values = read_dated_transport(tmp_path.iterdir())
     # 31 December 1998 to 2 January 2000, the year without a file left empty
-    assert days[-1] == 367
+    assert dates[-1] - dates[0] == np.timedelta64(367, "D")
     assert (values[0], values[-1]) == (30.5, 31.0)
     assert np.isnan(values[1:-1]).all()
     with pytest.raises(ValueError, match="two readings"):
-        read_cable_transport([tmp_path / "1998.dat"] * 2)
+        read_dated_transport([tmp_path / "1998.dat"] * 2)
 
 
 def test_a_record_drawn_from_the_covariance_is_held_as_often_as_the_interval_says(
@@ -99,9 +117,17 @@ def test_a_record_drawn_from_the_covariance_is_held_as_often_as_the_interval_say
 ):
     days, values = _record(6000)
     scenario = {**knowledge_base["florida_current_gaps_v1"], "dense_check_days": 200}
+    kept = {}
     baseline, too_long = series_gaps.run_scenario(
-        knowledge_base, scenario, days, values
+        knowledge_base, scenario, days, values, kept.__setitem__
     )
     assert baseline.passed
     assert not too_long.passed
     assert max(baseline.smoother_gap, baseline.filter_gap) < 1e-9
+    # what was saved gives the same score, and keeps the readings that were given
+    assert set(kept) == {"baseline", "time_scale_ten_times_too_long"}
+    saved = kept["baseline"]
+    errors = (saved.prediction - saved.reference)[saved.judged]
+    assert np.sqrt(np.mean(errors**2)) == pytest.approx(baseline.error)
+    np.testing.assert_array_equal(saved.rival[saved.seen], values[saved.seen])
+    np.testing.assert_array_equal(saved.seen, np.isfinite(values) & ~saved.judged)

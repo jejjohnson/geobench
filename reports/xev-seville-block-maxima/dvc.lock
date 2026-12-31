@@ -1,0 +1,480 @@
+schema: '2.0'
+stages:
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/climate.py
+      hash: md5
+      md5: df6e791e1989171c507c86bb8f6418e7
+      size: 4026
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: judge.py
+      hash: md5
+      md5: 94421447126bd65616656dad8c49bd9a
+      size: 4344
+    - path: maxima.py
+      hash: md5
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
+    - path: pyproject.toml
+      hash: md5
+      md5: 0e9dda41252ed5d4f5c287c0775833fb
+      size: 538
+    - path: uv.lock
+      hash: md5
+      md5: d1c3b9181f8e4935e4a593604e070e78
+      size: 53141
+    params:
+      ../../configs/reports/xev-seville-block-maxima.yaml:
+        fit.inside: 0.9
+        fit.period: 100
+        judge:
+          records: 400
+          years: 72
+          many: 200000
+          hot:
+          - 121
+          - 290
+          memory: 0.8
+          tail: 0.95
+          waves: 4
+          settle: 40
+          grid:
+            location:
+            - 40.0
+            - 44.2
+            - 36
+            scale:
+            - 0.8
+            - 3.0
+            - 34
+            shape:
+            - -0.62
+            - 0.42
+            - 34
+          orders:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 10
+          seed: 1
+        maxima:
+          last: 2022
+          most: 10
+          apart: 5
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 52414af2af13b37af77a3b263e3e1b39
+      size: 1803
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: fit.py
+      hash: md5
+      md5: 4b846abde27a8fd2653ab4448f126aee
+      size: 8298
+    - path: maxima.py
+      hash: md5
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
+    - path: pyproject.toml
+      hash: md5
+      md5: 0e9dda41252ed5d4f5c287c0775833fb
+      size: 538
+    - path: uv.lock
+      hash: md5
+      md5: d1c3b9181f8e4935e4a593604e070e78
+      size: 53141
+    params:
+      ../../configs/reports/xev-seville-block-maxima.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          grid:
+            location:
+            - 39.0
+            - 45.0
+            - 61
+            scale:
+            - 0.8
+            - 3.8
+            - 61
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+          shown: 3
+          halves: 1986
+          apart_tried:
+          - 3
+          - 5
+          - 7
+          - 10
+          blocks:
+            week: 7D
+            month: MS
+            season: QS-DEC
+            year: YS
+          blocks_a_year:
+            week: 52.18
+            month: 12
+            season: 4
+            year: 1
+          days_at_least: 80
+          season_prior:
+            centre: 30.0
+            reach: 15.0
+            spread: 5.0
+            shape: 0.2
+          season_grids:
+            winter:
+              location:
+              - 20.5
+              - 24.5
+              - 51
+              scale:
+              - 0.6
+              - 3.6
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+            spring:
+              location:
+              - 31.5
+              - 36.5
+              - 51
+              scale:
+              - 1.4
+              - 5.4
+              - 51
+              shape:
+              - -0.9
+              - 0.5
+              - 57
+            summer:
+              location:
+              - 40.0
+              - 44.0
+              - 51
+              scale:
+              - 0.8
+              - 3.8
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+            autumn:
+              location:
+              - 35.0
+              - 39.0
+              - 51
+              scale:
+              - 1.2
+              - 4.8
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+          draws: 4000
+          averaged_over:
+          - 38.0
+          - 56.0
+          - 3601
+          curve:
+          - 1.5
+          - 1000
+          kept: 40
+          gaps:
+            shares:
+            - 0.05
+            - 0.1
+            - 0.2
+            - 0.3
+            - 0.4
+            - 0.5
+            - 0.6
+            lengths:
+            - 7
+            - 14
+            - 21
+            - 30
+            - 45
+            - 60
+            hot:
+            - 152
+            - 273
+            months:
+            - 6
+            - 7
+            - 8
+            repeats: 100
+          seed: 0
+        maxima:
+          last: 2022
+          most: 10
+          apart: 5
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: 4a7c3c7208a6d9f85205b51d754bfdee
+      size: 159893
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: blocks.js
+      hash: md5
+      md5: cd6ace8f3cfa091990b11e0a762fd655
+      size: 15256
+    - path: draw.py
+      hash: md5
+      md5: 89cbd680aa0d1ba0583027a72360c892
+      size: 4067
+    - path: fits/fit.json
+      hash: md5
+      md5: 4a7c3c7208a6d9f85205b51d754bfdee
+      size: 159893
+    - path: maxima.py
+      hash: md5
+      md5: 560eda70152ab436d71cb3c007167117
+      size: 2682
+    - path: uv.lock
+      hash: md5
+      md5: d1c3b9181f8e4935e4a593604e070e78
+      size: 53141
+    params:
+      ../../configs/reports/xev-seville-block-maxima.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          grid:
+            location:
+            - 39.0
+            - 45.0
+            - 61
+            scale:
+            - 0.8
+            - 3.8
+            - 61
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+          shown: 3
+          halves: 1986
+          apart_tried:
+          - 3
+          - 5
+          - 7
+          - 10
+          blocks:
+            week: 7D
+            month: MS
+            season: QS-DEC
+            year: YS
+          blocks_a_year:
+            week: 52.18
+            month: 12
+            season: 4
+            year: 1
+          days_at_least: 80
+          season_prior:
+            centre: 30.0
+            reach: 15.0
+            spread: 5.0
+            shape: 0.2
+          season_grids:
+            winter:
+              location:
+              - 20.5
+              - 24.5
+              - 51
+              scale:
+              - 0.6
+              - 3.6
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+            spring:
+              location:
+              - 31.5
+              - 36.5
+              - 51
+              scale:
+              - 1.4
+              - 5.4
+              - 51
+              shape:
+              - -0.9
+              - 0.5
+              - 57
+            summer:
+              location:
+              - 40.0
+              - 44.0
+              - 51
+              scale:
+              - 0.8
+              - 3.8
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+            autumn:
+              location:
+              - 35.0
+              - 39.0
+              - 51
+              scale:
+              - 1.2
+              - 4.8
+              - 51
+              shape:
+              - -0.8
+              - 0.6
+              - 57
+          draws: 4000
+          averaged_over:
+          - 38.0
+          - 56.0
+          - 3601
+          curve:
+          - 1.5
+          - 1000
+          kept: 40
+          gaps:
+            shares:
+            - 0.05
+            - 0.1
+            - 0.2
+            - 0.3
+            - 0.4
+            - 0.5
+            - 0.6
+            lengths:
+            - 7
+            - 14
+            - 21
+            - 30
+            - 45
+            - 60
+            hot:
+            - 152
+            - 273
+            months:
+            - 6
+            - 7
+            - 8
+            repeats: 100
+          seed: 0
+        maxima:
+          last: 2022
+          most: 10
+          apart: 5
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/seville-block-maxima
+      hash: md5
+      md5: df0f9876f452ac7eb8d369f113173f32.dir
+      size: 1102203
+      nfiles: 8
+    - path: html
+      hash: md5
+      md5: df0f9876f452ac7eb8d369f113173f32.dir
+      size: 1102203
+      nfiles: 8

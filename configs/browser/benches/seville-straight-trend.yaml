@@ -1,0 +1,26 @@
+# A tutorial report that lets the law of one record move along a line. Its test on hidden years is one
+# station long, so it has no parts and no results, and its page shows the report's figures.
+id: seville-straight-trend
+problem: extreme-values
+dataset: seville-hottest-days
+name: A line under Seville's hottest days
+report: xev-moving-heat
+drawn_by: draw_linear_trend
+hidden: Each year from 1981 to 2026 in turn, predicted from the years before it. Made-up records with a known slope say how long a record has to be.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  The location of the law rises by 0.21 °C in ten years (0.05 to 0.37), so the 100-year level goes from
+  45.7 °C in the climate of 1951 to 47.2 °C in that of 2022. On years to come, the law that moves leads
+  the one that stands still by 1.9 nats, give or take 1.6, nearly all of it since 2016. On made-up records a slope of
+  0.2 °C in ten years shows in 65 % of those with 72 years, and in 10 % of those with 30.
+# The report's figures, by the name of their file: its stage `draw_linear_trend` writes them for this page.
+figures:
+  record: The hottest day of each year, and a line through them
+  dial: Lean the line yourself
+  belief: What a prior on the slope does
+  levels: The 100-year level of each year
+  judge: How long a record has to be
+  ahead: Who predicts the next year better?
+next: >-
+  A curve in place of the line: a line has one slope for all years, and can't say if the warming sped up.

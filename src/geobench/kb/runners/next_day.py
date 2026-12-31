@@ -14,7 +14,7 @@ from geobench.kb.backends.libraries.regression import multilayer_perceptron_regr
 from geobench.kb.backends.numpy import prediction, statistics
 from geobench.kb.runners.held_out_years import (
     Outcome,
-    feasible_plans,
+    require_admitted,
     require_plan,
     score_splits,
     splits,
@@ -243,7 +243,6 @@ def run_rain(
     rains in that calendar month. Each variant names its strategy, one that selection
     admits. Where a curve says nothing the monthly share stands in.
     """
-    admitted = {strategy for (strategy,) in feasible_plans(knowledge_base, scenario)}
     (spread,) = past_days(record.highest - record.lowest, 1).T
     # the curves are of the logarithm, so a range has to be positive
     whole = np.isfinite(record.rain) & (np.nan_to_num(spread) > 0.0)
@@ -252,8 +251,7 @@ def run_rain(
     outcomes = []
     for variant in scenario["variants"]:
         strategy = variant["strategy"]
-        if strategy not in admitted:
-            raise LookupError(f"selection does not admit {strategy}")
+        require_admitted(knowledge_base, scenario, strategy)
         curve = _rain_curve(knowledge_base, strategy)
         months = variant.get("fit_months", list(range(1, 13)))
         scores, baseline_scores, chances, truths, asked = [], [], [], [], []

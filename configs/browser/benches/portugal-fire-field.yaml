@@ -1,0 +1,23 @@
+# A tutorial report on the places of events. Its page shows the report's figures.
+id: portugal-fire-field
+problem: extreme-values
+dataset: portugal-fires
+name: "A smooth surprise in the fires"
+report: xev-portugal-fires
+drawn_by: draw_lgcp
+hidden: "Half of the fires of 2015, and squares of 50 km"
+seen: "The other half of the fires, or the rest of the country"
+rival: map-of-past-events
+verdict: >-
+  A smooth field on top of the features gives a far better map of hidden fires than the features alone, though not for sure in whole hidden squares, and about as good a map as smoothing the same fires. What it adds is a range for each place that nearly holds. How far the field reaches is only settled once each square has a number of its own, for crowds of fires that a smooth field can't make. The slopes of people and rough ground shrink by more than a third, and height and crops join trees as slopes that could be zero.
+# The report's figures, by the name of their file: its stage `draw_lgcp` writes them for this page.
+figures:
+  surprise: "A smooth surprise, drawn from the prior"
+  mesh: "The mesh under the field"
+  field: "The land, the surprise, and both"
+  chance: "Where the rate is high for sure"
+  slopes: "The slopes with and without the field"
+  reach: "The range of the field on finer meshes"
+  scores: "Hidden fires and hidden squares"
+next: >-
+  A field that also changes with time.

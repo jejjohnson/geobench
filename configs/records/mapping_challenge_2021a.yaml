@@ -1,0 +1,13 @@
+# The sea level mapping challenge of 2021 in the Gulf Stream, on real altimeters:
+# https://doi.org/10.24400/527896/a01-2021.005.
+# - the maps for 2017 of DUACS, optimal interpolation (BASELINE), MIOST and 4DVarNet, one
+#   file each, daily;
+# - the passes of CryoSat-2 from December 2016 to January 2018, which no map uses.
+# Free, from AVISO+, with an account of one's own and its licence agreement, so
+# scripts/fetch_record.py cannot download it: put the files into
+# data/raw/mapping_challenge_2021a/ by hand. The page of the challenge says that the
+# 4DVarNet maps of 2022 are not on AVISO+ yet.
+# Described, not downloaded: `files` is empty until the owner says so, and then holds the
+# sha256 of each. No stage of dvc.yaml reads this record.
+id: mapping_challenge_2021a
+files: []

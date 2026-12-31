@@ -219,14 +219,23 @@ def test_visits_go_where_the_noise_is(knowledge_base):
         "against_choosing_with_one_size",
         "against_a_rota_that_spreads_out",
     )
+    kept = {}
     base, turned, spread_out, one_size = sea_sections.run_visits(
-        knowledge_base, scenario, maps
+        knowledge_base, scenario, maps, kept.__setitem__
     )
     assert base.passed and one_size.passed
     assert base.skill > 0.3
     assert turned.skill < 0.0
     # that rota is the scenario's own here, started over with the year held out
     assert spread_out.skill == pytest.approx(base.skill, abs=0.1)
+    # the maps it hands over are those it scored, and only of the variants marked
+    assert set(kept) == {
+        variant["id"] for variant in scenario["variants"] if variant.get("save_fields")
+    }
+    mapped = kept["noise_the_wrong_way_round"]
+    off = mapped.prediction - mapped.reference
+    assert np.sqrt(np.mean(off**2)) == pytest.approx(turned.extra["rmse"])
+    assert np.all(mapped.visited.sum(axis=-1) == scenario["visits"])
 
 
 def test_the_noise_is_learned_and_the_small_error_bars_are_wrong(knowledge_base):

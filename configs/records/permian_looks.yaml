@@ -1,0 +1,19 @@
+# The looks an airborne imaging spectrometer took at the methane sources of the Permian
+# Basin on 30 April to 17 May 2024, the ones that saw no plume among them (Cusworth et al.
+# 2026, Nature Communications, https://doi.org/10.1038/s41467-026-68804-7).
+# https://doi.org/10.5281/zenodo.17862304, CC BY 4.0.
+# sources_2024_perm.json lists each source with every scene that covered it and the plumes
+# seen there, once for plumes grouped within 250 m of one another and once within 500 m.
+# The two tables of plumes say which of them the authors kept. The record holds pickled
+# files as well, which are left out: opening one runs whatever code it holds.
+id: permian_looks
+files:
+  - url: https://zenodo.org/api/records/17862304/files/sources_2024_perm.json/content
+    name: sources_2024_perm.json
+    sha256: 0bdfa940f80b9f320613e40448d17fb286799c27d2a0dee4d47029e8f32e6cb5
+  - url: https://zenodo.org/api/records/17862304/files/plume_download_1.csv/content
+    name: plume_download_1.csv
+    sha256: bb544f9ef831509a2b1dea35b9d21afe4fac53a065e86d27fc2d5ff99fae0a7a
+  - url: https://zenodo.org/api/records/17862304/files/plume_download_2.csv/content
+    name: plume_download_2.csv
+    sha256: 810252a9ca6e8596f8728812bd96e2a2888ffb9ab3b24b7690a7ac99ead0489b

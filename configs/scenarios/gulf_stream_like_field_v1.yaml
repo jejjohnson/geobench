@@ -11,6 +11,8 @@ runner: mapping
 sentence: map_sea_surface_height
 # The card this scenario is scored for (docs/design/structure.md).
 card: ocn.ssh.map
+# Every point is at the instant of the map, so none comes after it (geobench.core.task).
+task: analysis
 parse: interpolate
 realism: toy
 summary: A Gaussian random field sampled along the tracks of four simulated altimeters, at one instant.

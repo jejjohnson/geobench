@@ -1,0 +1,352 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: fit.py
+      hash: md5
+      md5: 56345f321a68c0f73425327f097e9a24
+      size: 1711
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        fit:
+          draws: 8
+          size: 4000
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+  shared:
+    cmd: python shared.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    - path: shared.py
+      hash: md5
+      md5: a40f2ea749935cd89633df46fe3e4d72
+      size: 3174
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+        shared:
+          fewest: 20
+          furthest: 1500.0
+    outs:
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+  day:
+    cmd: env OPENBLAS_NUM_THREADS=2 python day.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: day.py
+      hash: md5
+      md5: 7b3d2dec8abf3912455a1e5e4a642f92
+      size: 3947
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        day:
+          fine: 50.0
+          draws: 400
+          chunk: 5000
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+    outs:
+    - path: fits/day.json
+      hash: md5
+      md5: fb6a39fcb43485379db57a51493e788b
+      size: 2519
+    - path: fits/day.npz
+      hash: md5
+      md5: a8db6c23112ae80dc48867703c6ed245
+      size: 343614
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: explain.py
+      hash: md5
+      md5: 80a837d3e12455460f2cf166bd176c31
+      size: 6341
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        explain:
+          judge: 5000
+          counts:
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+          - 3000
+          wedge_counts:
+          - 10
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          steps:
+          - 800
+          - 565
+          - 400
+          - 283
+          - 200
+          - 141
+          - 100
+          wedge:
+          - 60
+          - 120
+          - 1500.0
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: aba4a2e440c05bb33f400e677842faa5
+      size: 33684
+    - path: fits/explain.npz
+      hash: md5
+      md5: 12d6af7eab66a7fe9282c95a0f5b73b8
+      size: 354663
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: fits/settings.json
+      hash: md5
+      md5: f9afb446d50f1ed7873ad71bb3287267
+      size: 1812
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+    - path: hide.py
+      hash: md5
+      md5: 56c9741dc4cc4a311df77477ddc8b91c
+      size: 5337
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    - path: shared.py
+      hash: md5
+      md5: a40f2ea749935cd89633df46fe3e4d72
+      size: 3174
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        hide:
+          square: 50.0
+          every: 20
+          thin: 1000
+          bins: 24
+          draws: 4000
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+        shared:
+          fewest: 20
+          furthest: 1500.0
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 96f8a7c6e216951b90074c593791c21e
+      size: 336938
+    - path: fits/hidden.json
+      hash: md5
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: bd0046920cd20ed4780e1dcd99b9a3fd
+      size: 18424
+    - path: data/ozone.npz
+      hash: md5
+      md5: 3b9ed5c042d84610d2587b3af20f22d2
+      size: 40074800
+    - path: draw.py
+      hash: md5
+      md5: a6de6a19f602f7c900a69ba265903330
+      size: 5090
+    - path: fits/day.json
+      hash: md5
+      md5: fb6a39fcb43485379db57a51493e788b
+      size: 2519
+    - path: fits/day.npz
+      hash: md5
+      md5: a8db6c23112ae80dc48867703c6ed245
+      size: 343614
+    - path: fits/explain.json
+      hash: md5
+      md5: aba4a2e440c05bb33f400e677842faa5
+      size: 33684
+    - path: fits/explain.npz
+      hash: md5
+      md5: 12d6af7eab66a7fe9282c95a0f5b73b8
+      size: 354663
+    - path: fits/hidden.json
+      hash: md5
+      md5: fecaedb2da18b3cdf023c984c7968167
+      size: 5364
+    - path: fits/shared.json
+      hash: md5
+      md5: b096ce65415f952603d9c778eb67679a
+      size: 815
+    - path: fits/shared.npz
+      hash: md5
+      md5: b42c56abdeed36726aed7894a71faab5
+      size: 38852
+    - path: model.py
+      hash: md5
+      md5: c816c1b44f01fe8e191c2d10ea1beba1
+      size: 10243
+    - path: ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    params:
+      ../../configs/reports/gp-ozone-hole.yaml:
+        draw:
+          pairs:
+          - 0
+          - 3
+          - 7
+          - 12
+          areas:
+          - 19.7
+          - 20.6
+          - 90
+        model:
+          seed: 0
+          hole: 220.0
+          orbits: 14
+          cell: 100.0
+          side: 98
+          block: 50000
+          guess:
+          - 80.0
+          - 1600.0
+          - 10.0
+    outs:
+    - path: html
+      hash: md5
+      md5: 97ffec30d0ddab20be68c9d917012780.dir
+      size: 2974180
+      nfiles: 11

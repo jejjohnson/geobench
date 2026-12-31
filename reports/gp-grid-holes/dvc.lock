@@ -1,0 +1,317 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: fit.py
+      hash: md5
+      md5: a812610717fad35cf33057708983b5e0
+      size: 953
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+    outs:
+    - path: fits/map.npz
+      hash: md5
+      md5: 1af906e4a844833d3bbc3bce00e92a47
+      size: 1177958
+    - path: fits/settings.json
+      hash: md5
+      md5: fe44899d6b3bb8a97cc737df88f8c50b
+      size: 591
+  dineof:
+    cmd: env OPENBLAS_NUM_THREADS=1 python dineof.py
+    deps:
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: dineof.py
+      hash: md5
+      md5: 5714195abf6400b545071220dc4d358e
+      size: 4326
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        dineof:
+          rounds: 4
+          each: 10
+          clouded:
+          - 0.3
+          - 0.9
+          ranks:
+          - 1
+          - 21
+          filters:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          seed: 84
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+    outs:
+    - path: fits/dineof.npz
+      hash: md5
+      md5: 583859e37fca8aa7381a6e8cd025bdc3
+      size: 2065712
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: dineof.py
+      hash: md5
+      md5: 5714195abf6400b545071220dc4d358e
+      size: 4326
+    - path: fits/dineof.npz
+      hash: md5
+      md5: 583859e37fca8aa7381a6e8cd025bdc3
+      size: 2065712
+    - path: hide.py
+      hash: md5
+      md5: ec7ea70b1cc955a258e3c828c1fa92cc
+      size: 7449
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        dineof:
+          rounds: 4
+          each: 10
+          clouded:
+          - 0.3
+          - 0.9
+          ranks:
+          - 1
+          - 21
+          filters:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          seed: 84
+        hide:
+          draws: 32
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: e4d384233b45e9eea7c37b5983e4fa36
+      size: 3715
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 72aa99685c16cda0a8be1956ee7a26f7
+      size: 570449
+  line:
+    cmd: python line.py
+    deps:
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: fits/settings.json
+      hash: md5
+      md5: fe44899d6b3bb8a97cc737df88f8c50b
+      size: 591
+    - path: line.py
+      hash: md5
+      md5: e1801646a247062b34e38104fb35c591
+      size: 4486
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        line:
+          line: 45.6
+          seed: 1
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+    outs:
+    - path: fits/line.json
+      hash: md5
+      md5: 831979657bc7ad7365b3fbb922dd4ab4
+      size: 990
+  times:
+    cmd: python times.py
+    deps:
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: fits/settings.json
+      hash: md5
+      md5: fe44899d6b3bb8a97cc737df88f8c50b
+      size: 591
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    - path: times.py
+      hash: md5
+      md5: 59cddf19aae265307ba499fbef1fce9a
+      size: 5340
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+        times:
+          days: 60
+          places: 200
+          shares:
+          - 0.01
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.85
+          - 0.9
+          - 0.95
+          - 0.98
+          tol: 0.0001
+          rank: 100
+          seed: 60
+    outs:
+    - path: fits/times.csv
+      hash: md5
+      md5: c1a08b388db518c1b119c5e1230e1abd
+      size: 2351
+    - path: fits/times.json
+      hash: md5
+      md5: 73e863069f2b2ffc336e4db9b53b1ef0
+      size: 164
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/bay.npz
+      hash: md5
+      md5: 4c3790254d3894f574c1b764d7f4b616
+      size: 284467
+    - path: draw.py
+      hash: md5
+      md5: aa665e1299714303f10490c4653710b9
+      size: 2595
+    - path: fits/hidden.json
+      hash: md5
+      md5: e4d384233b45e9eea7c37b5983e4fa36
+      size: 3715
+    - path: fits/settings.json
+      hash: md5
+      md5: fe44899d6b3bb8a97cc737df88f8c50b
+      size: 591
+    - path: fits/times.csv
+      hash: md5
+      md5: c1a08b388db518c1b119c5e1230e1abd
+      size: 2351
+    - path: holes.js
+      hash: md5
+      md5: e7397cc577c8a8d778b6febc20ca8b69
+      size: 24944
+    - path: model.py
+      hash: md5
+      md5: 515c6ee86bae935917a4adbeacd97dde
+      size: 12021
+    params:
+      ../../configs/reports/gp-grid-holes.yaml:
+        model:
+          guess:
+            memory: 1.7
+            reach: 215.0
+            size: 0.285
+            noise: 0.01
+          floor: 0.01
+          fewest: 12
+          seed: 0
+          seed_slopes: 0
+          seed_draws: 0
+    outs:
+    - path: html
+      hash: md5
+      md5: fe0f38be043a0c6b1789ba0a8a497966.dir
+      size: 2164890
+      nfiles: 8

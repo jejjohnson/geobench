@@ -1,0 +1,26 @@
+# A tutorial report on a map of the location of a GEV. Its test is gauges that no fit sees, so it has no parts and no
+# results, and its page shows the report's figures.
+id: iberia-gp-location
+problem: extreme-values
+dataset: iberia-wettest-days
+name: The location as a smooth map
+report: xev-spatial-fields
+drawn_by: draw_gp_location
+hidden: "Every year of 596 gauges with shorter records or a longer neighbour, 7,081 wettest days. Made-up networks, with storms of their own and with shared ones, say how often a range holds the truth."
+seen: "the wettest day of each year from 1950 on at 110 stations, and where they stand"
+rival: normal-maxima
+verdict: >-
+  At the unseen gauges a Gaussian process on the location beats a group without a map by 13 nats in 100 years, and the
+  law of the nearest station by 4. The field forgets itself over 202 km (121 to 405). Above 900 m it fails: 18 % of the
+  years pass their 1-in-10 height.
+# The report's figures, by the name of their file: its stage `draw_gp_location` writes them for this page.
+figures:
+  places: Stations that teach, gauges that test
+  wiggles: What a lengthscale means
+  weights: Where a guess comes from
+  field: The map, and how sure it is
+  lengths: One lengthscale at a time
+  tests: Gauges that no fit has seen
+  wrong: Which gauges it gets wrong
+next: >-
+  A map for the scale and the shape too, and a model that knows the height of a place.

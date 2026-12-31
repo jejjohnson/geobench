@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: seville-hottest-days
+name: Hottest days in Seville
+what: "The highest temperature of every month at Seville airport, with the day it came"
+# No file in configs/records/: the report's own script fetches both sources.
+records: []
+unit: °C
+carrier: GeoTimeSeries
+place: Seville airport, 37.4° N, 5.9° W
+years: "January 1951 to December 2022, and NOAA's days of the same station until October 2026"
+size: 864 months, of which four are filled from NOAA
+source: "AEMET, station 5783, and NOAA's GHCN-Daily, station SPE00120512"
+reference: {text: "Menne et al. 2012, GHCN-Daily", url: "https://doi.org/10.7289/V5D21VHZ"}
+get: {text: "NOAA on AWS, every day of the station in one file", url: "https://noaa-ghcn-pds.s3.amazonaws.com/csv/by_station/SPE00120512.csv"}
+used: []
+trap: >-
+  A missing month can hide the hottest day of its year. AEMET's table has no value for June 1965,
+  when it was 45.2 °C, and without it the maximum of 1965 is 2.4 °C too low.

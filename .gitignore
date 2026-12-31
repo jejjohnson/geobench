@@ -61,6 +61,9 @@ results/metrics/*
 !results/metrics/.gitkeep
 !results/metrics/*.json
 # The bench's metrics, one file per scenario (dvc.yaml, kb_scenario).
+!results/metrics/browser/
+results/metrics/browser/*
+!results/metrics/browser/*.json
 !results/metrics/kb/
 results/metrics/kb/*
 !results/metrics/kb/*.json
@@ -74,6 +77,10 @@ results/metrics/kb/costs/*
 !results/metrics/run_costs/
 results/metrics/run_costs/*
 !results/metrics/run_costs/*.json
+# The scores of the sea level maps of real altimeters (dvc.yaml, mapping_table).
+!results/metrics/mapping/
+results/metrics/mapping/*
+!results/metrics/mapping/*.json
 # What the saved maps say of a method, and of the rules for a verdict, outside kb/ for the
 # same reason.
 !results/metrics/diagnostics/

@@ -1,0 +1,218 @@
+# The fits and figures of the pages of chapter 4 of the extremes series: `pixi run dvc repro reports/xev-three-tails/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes much more than a minute on four cores.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The days of Seville are those of `../xev-seville-hottest-day`.
+stages:
+  fit_types:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_types.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_types.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_types
+          - laws
+    outs:
+      - fits/types.json
+  draw_types:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_types.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - draw_types.py
+      - figures.py
+      - fits/types.json
+      - laws.js
+      - laws.py
+      - three_types.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_types
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-three-types
+      - html/three_types
+  fit_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_gumbel.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_gumbel.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_gumbel
+          - laws
+    outs:
+      - fits/gumbel.json
+  draw_gumbel:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_gumbel.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_gumbel.py
+      - figures.py
+      - fits/gumbel.json
+      - laws.js
+      - laws.py
+      - gumbel.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_gumbel
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-straight-line
+      - html/gumbel
+  fit_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_frechet.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - ../xev-valencia-wettest-day/data/station.csv
+      - fit_frechet.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_frechet
+          - laws
+    outs:
+      - fits/frechet.json
+  draw_frechet:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_frechet.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_frechet.py
+      - figures.py
+      - fits/frechet.json
+      - laws.js
+      - laws.py
+      - frechet.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_frechet
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/valencia-power-tail
+      - html/frechet
+  fit_weibull:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_weibull.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_weibull.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_weibull
+          - laws
+    outs:
+      - fits/weibull.json
+  draw_weibull:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_weibull.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_weibull.py
+      - figures.py
+      - fits/weibull.json
+      - laws.js
+      - laws.py
+      - weibull.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_weibull
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-ceiling
+      - html/weibull
+  fit_levels:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_levels.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - fit_levels.py
+      - laws.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_levels
+          - fit_weibull
+          - laws
+    outs:
+      - fits/levels.json
+  draw_levels:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_levels.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_levels.py
+      - figures.py
+      - fits/levels.json
+      - laws.js
+      - laws.py
+      - levels.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-three-tails.yaml:
+          - fit_levels
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/seville-error-bars
+      - html/levels

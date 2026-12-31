@@ -1,0 +1,98 @@
+# Which plots the page of each problem has. The kind of data says how a plot is drawn: the
+# standard plots, docs/design/standard_plots.md. The problem says which plots answer the four
+# questions of a page, and that is this file. Every bench of a problem draws the plots listed
+# for it, or says in its record why one is missing (`tests/test_browser.py`); it may add others.
+# The table for readers is in docs/design/standard_plots.md, and a test compares the two.
+
+# Every plot by its name in docs/apps/browser/plots.js: what it shows, and the standard plot it
+# is drawn as (an id of docs/apps/plots/plots.yaml, or null when there is none yet).
+plots:
+  filled-gap: {what: "the gap with its answer, its range and what was read", standard: filled-gap}
+  error-by-distance: {what: the error by days to the nearest reading, standard: scores-by-lead}
+  calibration: {what: a calibration curve, standard: calibration-curve}
+  coverage-by-split: {what: the share inside the range through time, standard: coverage-series}
+  possible-paths: {what: "a few possible paths across the gap, with the peaks that their mean loses", standard: possible-futures}
+  fill-maps: {what: "what was seen, the answer, the truth and the simple rival, side by side", standard: compare-maps}
+  error-map: {what: a map of the error, standard: error-maps}
+  front-position: {what: "how far the front moved, against how sharp it stayed", standard: null}
+  wavenumber-spectrum: {what: a wavenumber spectrum of the whole maps, standard: wavenumber-spectrum}
+  mean-and-spread: {what: "the map and its spread, with the hidden readings as dots", standard: mean-and-spread}
+  predicted-against-read: {what: predicted against read, standard: density-scatter}
+  error-by-nearest: {what: the error by distance to the nearest reading, standard: error-by-distance}
+  estimated-section: {what: "the section over depth and time, as read and as answered", standard: depth-section}
+  error-by-depth: {what: the error by depth, standard: error-by-depth}
+  inside-by-depth: {what: "the share inside the range, by depth", standard: error-by-depth}
+  ts-diagram: {what: "a temperature-salinity diagram, which shows water that does not exist", standard: ts-diagram}
+  two-instrument-scene: {what: "one scene three times: the first instrument, the answer, the second instrument", standard: null}
+  score-by-group: {what: "the score for each kind of scene, period or decade", standard: scores-by-region}
+  posterior-pair: {what: "the two numbers with their range, and the value from the complete record", standard: posterior-pair}
+  maxima-against-driver: {what: "the maxima against what drives them, with the hidden years on top", standard: warming-maxima}
+  tail-calibration: {what: whether the largest ones are as far out as stated, standard: tail-calibration}
+  flagged-record: {what: "the record with what was found, missed and flagged wrongly", standard: null}
+  hits-and-precision: {what: "hits against false alarms, and the precision", standard: roc}
+  possible-places: {what: "the cloud of possible places, the last message and the true place", standard: null}
+  score-by-lead: {what: "the score by days ahead, against the rival", standard: scores-by-lead}
+  possible-tracks: {what: some possible paths over the real one, standard: drifter-paths}
+  forecast-band: {what: the forecast with its range, standard: forecast-band}
+  hovmoller: {what: "a Hovmöller diagram of the answer and of the truth, with a line at the true speed", standard: hovmoller}
+
+# For each problem of categories.yaml, the plots that answer: does the answer look right
+# (`right`), where is the main score lost (`where`), is the range honest (`range`), and what
+# can the main score not see (`blind`).
+problems:
+  gap-in-a-record:
+    right: [filled-gap]
+    where: [error-by-distance]
+    range: [calibration, coverage-by-split]
+    blind: [possible-paths]
+  hole-in-a-map:
+    right: [fill-maps]
+    where: [error-map]
+    range: [calibration]
+    blind: [front-position, wavenumber-spectrum]
+  spatial-mapping:
+    right: [mean-and-spread, predicted-against-read]
+    where: [error-by-nearest]
+    range: [calibration]
+    blind: [error-map, wavenumber-spectrum]
+  one-quantity-from-another:
+    right: [estimated-section, predicted-against-read]
+    where: [error-by-depth]
+    range: [inside-by-depth]
+    blind: [ts-diagram]
+  instrument-to-instrument:
+    right: [two-instrument-scene]
+    where: [predicted-against-read, score-by-group]
+    range: [calibration]
+    blind: [wavenumber-spectrum]
+  parameters-and-trends:
+    right: [filled-gap]
+    where: [score-by-group]
+    range: [calibration]
+    blind: [posterior-pair]
+  extreme-values:
+    right: [maxima-against-driver]
+    where: [score-by-group]
+    range: [calibration]
+    blind: [tail-calibration]
+  detection:
+    right: [flagged-record]
+    where: [hits-and-precision]
+    # a suspicion is not a probability, so there is no range to check
+    range: []
+    blind: [hits-and-precision]
+  data-assimilation:
+    right: [possible-places]
+    where: [score-by-lead]
+    range: [calibration]
+    blind: [possible-tracks]
+  short-range:
+    right: [forecast-band]
+    where: [score-by-lead]
+    range: [calibration, coverage-by-split]
+    blind: [score-by-lead]
+  medium-range:
+    right: [hovmoller]
+    where: [score-by-lead]
+    range: [calibration]
+    blind: [hovmoller]

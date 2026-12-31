@@ -1,0 +1,495 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: data/floor.csv
+      hash: md5
+      md5: 53aea21b046a430925efbe0f7d20ce8a
+      size: 258608
+    - path: fit.py
+      hash: md5
+      md5: 3aaff4df6e6f734cadbdf581ee3f7052
+      size: 8164
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        fit:
+          step: 40.0
+          reach: 300.0
+          deep: -300.0
+          sweeps: 1200
+          keep: 90
+          seed: 0
+          spans:
+          - 80
+          - 160
+          - 240
+          start:
+          - 0.7
+          - 200
+          - 0.03
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+    outs:
+    - path: fits/drift.csv
+      hash: md5
+      md5: 065881308a0a56e053dbad1a5a38d1aa
+      size: 185
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+  ridge:
+    cmd: python ridge.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    - path: ridge.py
+      hash: md5
+      md5: fd842df78fdb66ae4003de0ff41dff59
+      size: 1174
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+        ridge:
+          sizes:
+          - 0.35
+          - 3.0
+          - 45
+          widths:
+          - 80
+          - 1200
+          - 55
+    outs:
+    - path: fits/ridge.npz
+      hash: md5
+      md5: e5741f39d4e5553c8da54d45324981d5
+      size: 21596
+  gaps:
+    cmd: python gaps.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: gaps.py
+      hash: md5
+      md5: d0b8f7d32bd82daa2c4325684f15df7a
+      size: 5235
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        gaps:
+          floor: -1.93
+          sweeps: 6000
+          warm_up: 1000
+          thin: 10
+          seed: 0
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+    outs:
+    - path: fits/gaps.csv
+      hash: md5
+      md5: aac06d7f20e23c972d0a0ee532adbb3a
+      size: 10335
+    - path: fits/when.csv
+      hash: md5
+      md5: 2a020375624d6e337e34a633fd639391
+      size: 11018
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: hide.py
+      hash: md5
+      md5: c30109df86609a9337a66403910e41b6
+      size: 2834
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        hide:
+          before: -100
+          after: 140
+          sweeps: 600
+          warm_up: 150
+          seed: 1
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: d75206467ede3427fc5ef662aa232e12
+      size: 1991
+  left_out:
+    cmd: python left_out.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: fit.py
+      hash: md5
+      md5: 3aaff4df6e6f734cadbdf581ee3f7052
+      size: 8164
+    - path: left_out.py
+      hash: md5
+      md5: b1f5563a4096efcc10cf4d3e50b84c6f
+      size: 2376
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        fit:
+          step: 40.0
+          reach: 300.0
+          deep: -300.0
+          sweeps: 1200
+          keep: 90
+          seed: 0
+          spans:
+          - 80
+          - 160
+          - 240
+          start:
+          - 0.7
+          - 200
+          - 0.03
+        left_out:
+          sweeps: 600
+          models:
+            '1110':
+            - true
+            - true
+            - true
+            - false
+            '1111':
+            - true
+            - true
+            - true
+            - true
+            '0000':
+            - false
+            - false
+            - false
+            - false
+            '1100':
+            - true
+            - true
+            - false
+            - false
+            '0011':
+            - false
+            - false
+            - true
+            - true
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+    outs:
+    - path: fits/left_out.csv
+      hash: md5
+      md5: e2ad887cb54c046c4411b55255250c16
+      size: 16841
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/floats.csv
+      hash: md5
+      md5: c23b5f64423569a3e2a190682e4cf9f6
+      size: 883083
+    - path: data/floor.csv
+      hash: md5
+      md5: 53aea21b046a430925efbe0f7d20ce8a
+      size: 258608
+    - path: draw.py
+      hash: md5
+      md5: 8263fbd756b248a0324f46d2f3e6b58f
+      size: 5779
+    - path: fits/gaps.csv
+      hash: md5
+      md5: aac06d7f20e23c972d0a0ee532adbb3a
+      size: 10335
+    - path: fits/maps.npz
+      hash: md5
+      md5: 18ebbcbeec5b533c14eca0d28bfb39a1
+      size: 2114159
+    - path: fits/ridge.npz
+      hash: md5
+      md5: e5741f39d4e5553c8da54d45324981d5
+      size: 21596
+    - path: fits/when.csv
+      hash: md5
+      md5: 2a020375624d6e337e34a633fd639391
+      size: 11018
+    - path: model.py
+      hash: md5
+      md5: f9de7ebe2aa338c7e075415af6cbfff6
+      size: 10336
+    - path: unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    params:
+      ../../configs/reports/gp-every-unknown.yaml:
+        draw:
+          shown: 60
+          seed: 0
+        model:
+          radius: 6371.0
+          centre:
+          - -22.5
+          - -64.0
+          fixed:
+          - 1
+          - 2
+          longest: 400
+          drift:
+            speed: 1.5
+            wander: 47.0
+            memory: 41.0
+            fix: 2.0
+          roughness: 400.0
+          priors:
+          - - 0.7
+            - 0.5
+          - - 200.0
+            - 0.7
+          - - 0.05
+            - 1.0
+          trend:
+          - 3.0
+          - 0.5
+          nodes:
+          - -900
+          - 800
+          - 12
+    outs:
+    - path: html
+      hash: md5
+      md5: 8d066e9bc71aaab55bc9afde25c9e605.dir
+      size: 4142591
+      nfiles: 10

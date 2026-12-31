@@ -7,14 +7,26 @@ runs it by hand.
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 from typing import Any, Literal
 
 import cyclopts
+import numpy as np
 from loguru import logger
 
 from geobench.core import record
-from geobench.core.fields import ForecastMaps, write_fields
+from geobench.core.fields import (
+    EstimatedReadings,
+    FilledMaps,
+    FilledSeries,
+    ForecastMaps,
+    MappedSections,
+    write_columns,
+    write_fields,
+    write_filled,
+    write_sections,
+)
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
 from geobench.kb.backends.geostack.methane import GEOSTACK_STEPS
@@ -38,6 +50,7 @@ from geobench.kb.runners import (
     model_run,
     next_day,
     plume_detection,
+    plume_sightings,
     plume_tables,
     sea_height,
     sea_sections,
@@ -46,10 +59,11 @@ from geobench.kb.runners import (
     station_maps,
 )
 from geobench.worlds.observers.argo import Profile, read_float
-from geobench.worlds.observers.cable import read_cable_transport, read_dated_transport
+from geobench.worlds.observers.cable import read_dated_transport
 from geobench.worlds.observers.drifters import read_drift
 from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
+from geobench.worlds.observers.looks import read_next_looks
 from geobench.worlds.observers.plumes import PlumeTable, read_plumes
 from geobench.worlds.observers.station import (
     StationNetwork,
@@ -208,8 +222,15 @@ def _measure_draws(knowledge_base: dict, scenario: dict) -> tuple[dict, list]:
 def _run_series_gaps(knowledge_base: dict, scenario: dict) -> list:
     # a real record, which the stage record@<record> downloads
     folder = RECORDS / scenario["record"]
-    days, values = read_cable_transport(sorted(folder.iterdir()))
-    return series_gaps.run_scenario(knowledge_base, scenario, days, values)
+    dates, values = read_dated_transport(sorted(folder.iterdir()))
+    days = (dates - dates[0]).astype(float)
+    calendar = np.array([date.toordinal() for date in dates.tolist()])
+
+    def keep(variant: str, series: FilledSeries) -> None:
+        dated = dataclasses.replace(series, days=calendar)
+        write_columns(PREDICTIONS / scenario["id"] / f"{variant}.nc", dated)
+
+    return series_gaps.run_scenario(knowledge_base, scenario, days, values, keep)
 
 
 def _run_cable_forecast(knowledge_base: dict, scenario: dict) -> list:
@@ -275,7 +296,11 @@ def _sea_maps(
 def _run_sea_clouds(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "oisst", "sst")
     clear = _sea_maps(scenario, "modis", "sstMasked")
-    return sea_temperature.run_clouds(knowledge_base, scenario, maps, clear)
+
+    def keep(variant: str, fields: FilledMaps) -> None:
+        write_filled(PREDICTIONS / scenario["id"] / f"{variant}.nc", fields)
+
+    return sea_temperature.run_clouds(knowledge_base, scenario, maps, clear, keep)
 
 
 def _run_sea_forecast(knowledge_base: dict, scenario: dict) -> list:
@@ -329,14 +354,23 @@ def _run_sea_shared_patterns(knowledge_base: dict, scenario: dict) -> list:
     )
 
 
+def _keep_sections(scenario: dict) -> sea_sections.Keep:
+    def keep(variant: str, mapped: MappedSections) -> None:
+        write_sections(PREDICTIONS / scenario["id"] / f"{variant}.nc", mapped)
+
+    return keep
+
+
 def _run_sea_noise(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "sla", "sla", None)
-    return sea_sections.run_noise(knowledge_base, scenario, maps)
+    keep = _keep_sections(scenario)
+    return sea_sections.run_noise(knowledge_base, scenario, maps, keep)
 
 
 def _run_sea_visits(knowledge_base: dict, scenario: dict) -> list:
     maps = _sea_maps(scenario, "sla", "sla", None)
-    return sea_sections.run_visits(knowledge_base, scenario, maps)
+    keep = _keep_sections(scenario)
+    return sea_sections.run_visits(knowledge_base, scenario, maps, keep)
 
 
 def _profiles(scenario: dict) -> list[Profile]:
@@ -349,7 +383,11 @@ def _run_float_depths(knowledge_base: dict, scenario: dict) -> list:
 
 
 def _run_float_salinity(knowledge_base: dict, scenario: dict) -> list:
-    return float_profiles.run_salinity(knowledge_base, scenario, _profiles(scenario))
+    def keep(variant: str, estimates: EstimatedReadings) -> None:
+        write_columns(PREDICTIONS / scenario["id"] / f"{variant}.nc", estimates)
+
+    profiles = _profiles(scenario)
+    return float_profiles.run_salinity(knowledge_base, scenario, profiles, keep)
 
 
 def _run_climate_forecast(knowledge_base: dict, scenario: dict) -> list:
@@ -375,6 +413,19 @@ def _run_plume_grouping(knowledge_base: dict, scenario: dict) -> list:
 
 def _run_plume_sizes(knowledge_base: dict, scenario: dict) -> list:
     return plume_tables.run_sizes(knowledge_base, scenario, *_plumes(scenario))
+
+
+def _run_plume_seen_again(knowledge_base: dict, scenario: dict) -> list:
+    folder = RECORDS / scenario["record"]
+    distances = {
+        variant.get("grouped_within_m", scenario["grouped_within_m"])
+        for variant in scenario["variants"]
+    }
+    looks = {
+        distance: read_next_looks(folder, distance, scenario["kept_plumes"])
+        for distance in distances
+    }
+    return plume_sightings.run_seen_again(knowledge_base, scenario, looks)
 
 
 RUNNERS = {
@@ -415,6 +466,7 @@ RUNNERS = {
     "climate_response": _run_climate_response,
     "plume_grouping": _run_plume_grouping,
     "plume_sizes": _run_plume_sizes,
+    "plume_seen_again": _run_plume_seen_again,
 }
 # The runners on a real record that share one outcome, by the start of their names.
 STATION_RUNNERS = (

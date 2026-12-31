@@ -1,0 +1,24 @@
+# A tutorial report on maps of return levels. Its test is gauges that no fit sees, so it has no parts and no results, and
+# its page shows the report's figures.
+id: iberia-level-maps
+problem: extreme-values
+dataset: iberia-wettest-days
+name: Maps of the 100-year level, with their ranges
+report: xev-spatial-fields
+drawn_by: draw_level_maps
+hidden: "Every year of 596 gauges with shorter records or a longer neighbour, 7,081 wettest days, up to their 1-in-1,000 height."
+seen: "the wettest day of each year from 1950 on at 110 stations, and height, coast, hills and forest everywhere"
+rival: normal-maxima
+verdict: >-
+  With the land in the means of the fields, 86 unseen years pass their 1-in-100 height where 71 should, and 9 their
+  1-in-1,000 height where 7 should. Without it, it is 113 and 21. The map of the best guesses is too tame: its highest
+  100-year level is 270 mm, that of a possible map 288 (245 to 360).
+# The report's figures, by the name of their file: its stage `draw_level_maps` writes them for this page.
+figures:
+  levelmap: The 100-year level, and its range
+  possible: The middle map and possible maps
+  land: How much land is above a height
+  pipe: Where is the pipe large enough?
+  rare: Unseen gauges, far out
+next: >-
+  A law that moves with the years, for heat, and storms that hit many places at once.

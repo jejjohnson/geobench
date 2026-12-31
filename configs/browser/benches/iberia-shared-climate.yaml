@@ -1,0 +1,25 @@
+# A tutorial report on many stations that share one signal. Its test is years that are hidden at some of the stations, so
+# it has no parts and no results, and its page shows the report's figures.
+id: iberia-shared-climate
+problem: extreme-values
+dataset: iberia-station-maxima
+name: One climate under 36 stations, and what each does by itself
+report: xev-drifting-heat
+drawn_by: draw_region
+hidden: The years from 1996 to 2025 at every third station, in turn, predicted from its earlier years and from the other stations. Made-up networks say how far off the shared climate and the 100-year levels are.
+seen: "the hottest day of each year from 1950 on at 36 stations that are more than 30 km apart"
+rival: normal-maxima
+verdict: >-
+  A shared walk, a shared weather and a walk of each station lead on 1,046 hidden years by 58 nats over a model with no
+  own walks, and by 297 over stations that are fitted alone. On made-up networks the 90 % ranges hold the truth in 86 to
+  91 % of the cases. At 15 of the 36 stations,
+  such as Alicante, a fit alone is closer to the mean of the hidden years.
+# The report's figures, by the name of their file: its stage `draw_region` writes them for this page.
+figures:
+  together: 36 stations, one climate
+  parts: One hottest day, taken apart
+  hot: One hot station, or all of them
+  map: Who goes its own way
+  hidden: Thirty years without a thermometer
+next: >-
+  A weight for each station, and a signal that fades with the distance.

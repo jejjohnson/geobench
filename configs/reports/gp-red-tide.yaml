@@ -1,0 +1,57 @@
+# The settings of reports/gp-red-tide, a section for each script (geobench.tutorials.settings reads them).
+
+casts:
+  seen: [5, 50, 100, 150, 200, 300, 400, 500, 600, 800, 1000.0]  # for np.array; m
+  poor: 10.0  # µmol/kg: the stations for the oxygen reach a value below this
+  soft: 20.0  # µmol/kg: where the softplus bends
+  noise: {oxygen: 1.0, density: 0.005}
+  steep: 0.01  # how sharp the line between a rising and a falling density is, kg/m³ per unit of log depth
+  rises: 1000000000.0  # the "reading" of a place that only says: rising
+  steps: 40  # places that say it
+
+draw:
+  turn: 28.0  # for np.radians; as in model.py, which needs jax
+  stations: 12  # of each kind of cast
+
+fetch_data:
+  west: -84.5
+  east: -81.0
+  south: 25.0
+  north: 28.9
+  seasons: [1971, 2025]
+  p18: US028034  # the World Ocean Database's name of the cruise
+
+hide:
+  folds: 10
+  piece: 40.0
+  reach: [50.0, 20.0, 40.0]  # for np.array; for the neighbours
+  week: 7  # days
+  steps: 20  # steps, steps_softmax: of a climb without a fold
+  steps_softmax: 15
+
+maps:
+  day: 13.0  # the governor declared a state of emergency
+  keep: 4000
+  thin: 20
+  warm: 2000
+  step: 5.0  # km between two places on the beach
+
+model:
+  seed: 0
+  litres: 0.003  # what the laboratory puts under the microscope
+  fish: 100000.0  # for np.log; cells per litre from which fish probably die
+  turn: 28.0  # for np.radians; the coast runs from the south-east to the north-west
+  jitter: 0.0001
+  start: [8.0, 4.0, 40.0, 15.0, 10.0, 0.0]
+  fixed: {poisson: [5], seen: [5], fish: [5]}  # settings that the likelihood doesn't have
+  start_negbin: 0.4  # its last setting
+
+salinity:
+  odd: [[28, 8.0], [28, 13.2]]  # day and salinity of the two
+
+softmax:
+  kinds: 5
+  level: 9.0  # variance of the constant of each function
+
+storms:
+  bins: [365, 73, 24, 12]  # one day, five days, half a month, a month

@@ -1,0 +1,220 @@
+# The settings of reports/xev-iberia-together, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_days:
+  archive: https://noaa-ghcn-pds.s3.amazonaws.com
+  years: [1950, 2025]
+  south: 35.9  # degrees north: the Canary Islands, Ceuta and Melilla are left out
+  whole: 45  # years' worth of days that a station must have, of heat and of rain
+  positive: [SP000009981]  # Tortosa, whose longitude between 0 and 1 degrees is truly east; the archive has lost the minus sign of the others
+
+together:
+  summer: [6, 7, 8]
+  autumn: [9, 10, 11]
+  centre: {day: 196, year: 1988}  # where the season's and the trend's parabola are centred
+  width: {day: 46.0, year: 38.0}
+  bins: [0, 30, 75, 150, 250, 400, 600]  # km between two stations
+  redrawn: 400  # times that whole years are drawn again
+  ends: [0.05, 0.95]
+  grid: 400  # correlations at which the Gaussian copula is tabulated
+  lowest: -0.9  # the smallest and the largest of them
+  steepest: 0.9995
+  names:
+    SP000003195: Madrid
+    SP000004452: Badajoz
+    SP000006155: Málaga
+    SP000007038: Torrevieja
+    SP000008027: San Sebastián
+    SP000008181: Barcelona
+    SP000008202: Salamanca airport
+    SP000008215: Navacerrada
+    SP000008280: Albacete
+    SP000008410: Córdoba
+    SP000008416: Valencia
+    SP000009434: Zaragoza
+    SP000009981: Tortosa
+    SPE00101035: Alicante airport
+    SPE00101043: Alicante
+    SPE00119711: A Coruña
+    SPE00119729: Santiago
+    SPE00119783: Almería
+    SPE00119792: Avilés
+    SPE00119855: Ibiza
+    SPE00119864: Menorca
+    SPE00119909: Burgos
+    SPE00119936: Cádiz
+    SPE00119945: Jerez
+    SPE00119963: Tarifa
+    SPE00119981: Santander
+    SPE00119990: Santander airport
+    SPE00120035: Ciudad Real
+    SPE00120062: Cuenca
+    SPE00120125: Molina de Aragón
+    SPE00120161: Huesca
+    SPE00120188: Logroño
+    SPE00120224: León
+    SPE00120233: Ponferrada
+    SPE00120260: Lugo
+    SPE00120278: Madrid Barajas
+    SPE00120287: Madrid Cuatro Vientos
+    SPE00120296: Madrid Getafe
+    SPE00120305: Madrid Torrejón
+    SPE00120332: Murcia
+    SPE00120341: San Javier
+    SPE00120350: Pamplona
+    SPE00120368: Ourense
+    SPE00120413: Vigo
+    SPE00120422: Salamanca
+    SPE00120503: Morón
+    SPE00120512: Seville
+    SPE00120521: Soria
+    SPE00120530: Reus
+    SPE00120584: Valencia airport
+    SPE00120602: Valladolid
+    SPE00120611: Bilbao
+    SPE00120620: Zamora
+    SPE00120629: Daroca
+    SPE00119720: A Coruña airport
+    SPE00119747: Vitoria
+    SPE00119801: Gijón
+    SPE00119828: Oviedo
+    SPE00119837: Ávila
+    SPE00119882: Palma
+    SPE00119999: Castellón
+    SPE00120080: Girona
+    SPE00120089: Granada
+    SPE00120359: Pamplona airport
+    SPE00120566: Toledo
+    SPE00120593: Valladolid city
+    SPE00155259: Barcelona Fabra
+
+fit_tail_dependence:
+  levels: [0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.985, 0.99, 0.995]
+  told: [0.9, 0.99]  # the levels that the page quotes
+  seed: 0
+
+fit_gaussian_copula:
+  matched: 0.9  # the level at which the copulas agree with the record
+  levels: [0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998]
+  counted: [0.9, 0.99, 0.998]  # the levels at which stations are counted
+  many: [1, 2, 5, 10, 20, 30]  # stations at once
+  present: 45  # stations that a day must have to be counted
+  days: 400000  # made-up days
+  batch: 20000  # made at a time
+  smallest: 1.0e-4  # eigenvalue of a correlation matrix
+  start: [0.3, 60.0, 600.0]  # the share and the two ranges, km, where the search for the curve starts
+  toy: {correlation: 0.7, levels: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999, 0.9995, 0.9999]}
+  tell:  # how long a record tells a Gaussian copula from one that shares its extremes
+    {years: [10, 20, 40, 76, 150, 300, 600, 1200], days: 30, repeats: 2000, correlation: 0.92, steps: 2000}  # days: independent ones in a summer
+  seed: 0
+
+fit_max_stable:
+  whole: {heat: 0.95, rain: 0.85}  # the share of its days that a season, or a year, must have
+  least: 30  # years that two stations must share
+  quantiles: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+  reach: 600.0  # km: pairs further apart are left out of the likelihood
+  start: {brown_resnick: [300.0, 0.8], schlather: [300.0, 0.8]}  # range in km and power
+  networks: 300  # made up with the gaps of the record
+  redrawn: 100  # times that years are drawn again and the model is fitted again
+  long: 20000  # years of a made-up network without gaps
+  rare: [10, 20, 50, 100]  # return periods, years
+  crowd: [1, 3, 5, 10, 20]  # stations in one year
+  passed: 0.9  # the level that these stations pass in the record and in networks with its gaps
+  scale: 300.0  # km: where the search for the correlation curve starts
+  line: {length: 300.0, places: 101, years: 6, storms: 12, reach: 40.0, power: 1.6}  # km, and a power: a picture of storms smoother than those of the fit
+  seed: 0
+
+fit_hot_and_dry:
+  months: {heat: [6, 7, 8], rain: [5, 6, 7, 8]}  # a dry spring's end already warms a summer
+  whole: {heat: 0.9, rain: 0.9}  # the share of its days that a season must have
+  least: 30  # summers that a station needs
+  centre: 1988  # the year at which the lines in time are centred
+  periods: [3, 5, 10]  # years: a summer among the hottest, and the driest, 1 in so many
+  station: SP000003195  # Madrid, El Retiro
+  prior: {at: [30.0, 9.0], at_spread: [5.0, 4.0], drift: [0.5, 0.5], size: [3.0, 5.0]}  # °C and √mm; a decade
+  chain: {num_chains: 4, num_warmup: 1000, num_samples: 2000}
+  kept: 1000  # draws for the return periods
+  asked: 10  # years
+  events: [2003, 2022, 2025]
+  then: 1965  # the climate that later years are compared with
+  until: 2025
+  first: [1950, 1979]  # the years that say what is hot and what is dry
+  last: 2006  # the first of the last twenty years
+  enough: 20  # summers a station needs in the first years
+  common: 5  # years: 1 in so many
+  seed: 0
+
+fit_joint_flow:
+  flow: {knots: 5, interval: 4, layers: 3, width: 16, rate: 0.01, clip: 1.0, steps: 400}  # of one record; interval in normal scores
+  shared: {knots: 6, interval: 4, layers: 4, width: 24, rate: 0.005, clip: 1.0, steps: 1000, batch: 4096}  # of all pairs, which also sees the distance
+  ends: 6.0  # normal scores: the line on which a flow's law of one value is worked out
+  points: 161
+  between: 32  # distances at which that is done
+  rows: 20000  # scored at a time
+  bounds: {gaussian: [-0.95, 0.99], husler_reiss: [0.02, 40.0]}  # between which the number of a formula is searched
+  folds: 5
+  reach: 600.0  # km
+  middle: 150.0  # km: where the logarithm of the distance is zero
+  pairs: 12  # the closest pairs with a long record
+  long: 60  # years that they share
+  shown: [20, 100, 400]  # km: the distances at which the flow is drawn
+  edge: 3.0  # normal scores
+  net: {side: 2.4, lines: 9, points: 25}  # the net that the layers bend
+  cells: 41
+  levels: [0.5, 0.8, 0.9, 0.95, 0.98, 0.99]
+  draws: 200000
+  seed: 0
+
+fit_joint_flow_tests:
+  truth: {gaussian: 0.75, husler_reiss: 0.8}  # the numbers that make the records: a correlation, and γ
+  years: [40, 76, 150, 300, 600, 1200, 2400, 4800]
+  repeats: 8  # records of each length
+  test: 20000  # years that score them
+  folds: 5
+  seed: 0
+
+fit_heavy_base:
+  spline: {knots: 4, end: 4}  # end: in units of the base
+  prior: {bend: 1.0, scale: 50.0, shape: 0.2}  # none, mm, none: the last two are those of chapter 5
+  walkers: {num_chains: 100, num_warmup: 3000, num_samples: 3000, thinning: 30}
+  stretch: 0.3  # share of the sampler's moves along a line through one other walker; the rest are along the difference of two
+  redrawn: 400  # times that years are drawn again
+  together: 11  # years in a row that are hidden at the same time, as in chapter 5
+  highest: 20000.0  # mm: the end of the grid of excesses
+  periods: [1, 10000, 50]  # years: first, last, how many
+  asked: [10, 100, 1000]  # years
+  seed: 0
+
+fit_heavy_base_tests:  # a made-up record from the generalised Pareto law of chapter 5
+  values: 20000
+  shape: 0.28
+  knots: 8  # of the spline: a long record can feed more than a short one
+  start: {scale: 1.5, shape: 0.1}  # where each search starts, with a straight spline
+  grid: [1.0e-3, 1.0e+5, 4000]  # values at which the tails are worked out: first, last, how many
+  chances: 90  # from 1 to the rarest
+  rarest: 1.0e-9
+  seed: 0
+
+draw_tail_dependence:
+  pairs:  # the two stations of the first figure
+    - [Madrid, Toledo]
+    - [Málaga, Jerez]
+    - [Madrid, Barcelona]
+  start: Málaga  # the station that the map starts with
+  mapped: 0.95  # the level of the map
+
+draw_gaussian_copula:
+  start: Málaga  # the station that the figure of the distances starts with
+
+draw_max_stable:
+  pair: [Valencia, Castellón]  # the two stations of the first figure
+  wet: 1.0  # mm: a wet day
+
+draw_hot_and_dry:
+  periods: [5, 10, 20]  # years: each of the two by itself
+
+fit_plain_tail:
+  draws: 4000
+  seed: 0
+
+draw_heavy_base:
+  furthest: 20.0  # of a base, in its own units

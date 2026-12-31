@@ -1,0 +1,26 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it asks whether a warm sea makes the heaviest
+# rain of the next month heavier. So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-local-sea
+problem: extreme-values
+dataset: valencia-local-sea
+name: "The sea off Valencia and the heaviest rain of the month after"
+report: xev-iberia-drivers
+drawn_by: draw_local_sea
+hidden: "Every eighth year in turn, at all gauges at the same time."
+seen: "the wettest day of each September, October and November from 1950 to 2025 at 22 gauges along the coast, and the sea of the month before"
+rival: normal-maxima
+verdict: >-
+  The gauge of Valencia alone says 7 % more rain for 1 °C in the sea, with a range from −8 to +23, and can't tell. All
+  22 gauges say 9 % (1 to 17), which shuffled years reach in 4 % of the cases. Physics says about 7 %. The globe next to it
+  doesn't take the effect away. Hidden years gain nothing, so it is of no use as a forecast.
+# The figures of the page, by the name of their file: the stage `draw_local_sea` writes them for this page.
+figures:
+  record: "The autumns of Valencia, and the sea before"
+  calendar: "The sea before the storm, and after it"
+  city: "Valencia's rain against the sea of the month before"
+  power: "What one gauge could see"
+  coast: "Every gauge by itself, and all of them together"
+  checks: "The same question in other ways"
+  levels: "The 100-year day of Valencia's autumn"
+next: >-
+  The water vapour that the wind brings in on the day itself, and storms counted by the hour.

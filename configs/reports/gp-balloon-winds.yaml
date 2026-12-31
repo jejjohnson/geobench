@@ -1,0 +1,37 @@
+# The settings of reports/gp-balloon-winds, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  lat: [18.0, 64.0]
+  lon: [-140.0, -50.0]
+  levels: [500, 250]  # hPa
+  hours: [0, 12]  # UTC
+  year: 2026
+
+balloons:
+  box: {lat: [22.0, 57.0], lon: [-130.0, -60.0]}  # stations that are used
+  map: {middle: [40.0, -97.0], parallels: [33.0, 50.0]}  # Lambert's conformal map
+  level: 500  # hPa
+  seasons: [[0, 90], [304, 356]]  # days of the year: January to March, and November to 22 December
+  every: 3  # days between two maps
+  least: 60  # stations with a sounding
+
+model:
+  # prior spreads of what is the same everywhere on a map
+  wind: 30.0  # m/s, of the mean wind
+  height: 300.0  # m, of the mean height
+  slope: 200.0  # m in 1000 km, of the slopes of the height
+  usual: 5500.0  # m, the height that is subtracted
+  # where the optimiser starts: lengths in 1000 km, sizes and noises in m/s, for the height in m
+  start: {size: 12.0, noise: 3.0, height_size: 150.0, height_noise: 8.0, rest_length: 0.8, rest_size: 4.0, other_size: 2.0}
+  lengths: [0.5, 1.0, 2.0]  # 1000 km, where the first length starts: the best of the three ends is kept
+  steps: 100  # of the optimiser, at the most
+  tolerance: 1.0e-7  # relative change of the loss at which it stops
+
+scores:
+  folds: 5  # groups of stations that are hidden in turn
+  counts: [10, 20, 40]  # stations that are left, and also with all others
+  seed: 0
+
+draw:
+  storms: [15, 27, 75, 349]  # days of the year of the maps that are drawn, none of them used for the settings
+  seed: 1  # of the order in which the balloons are hidden

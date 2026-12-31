@@ -11,9 +11,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -21,6 +18,7 @@ import cyclopts
 import yaml
 from loguru import logger
 
+from geobench.core.download import download
 from geobench.worlds.observers.drifters import kept_fixes
 from geobench.worlds.observers.indices import kept_years
 from geobench.worlds.observers.plumes import kept_sheet
@@ -32,21 +30,6 @@ RECORDS = REPOSITORY / "configs" / "records"
 RAW = REPOSITORY / "data" / "raw"
 
 app = cyclopts.App(help="Download a real record and check it against its config.")
-
-
-def _download(url: str, tries: int = 4) -> bytes:
-    for left in reversed(range(tries)):
-        try:
-            with urllib.request.urlopen(url, timeout=300) as answer:
-                return answer.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-            # a server that cuts out what is asked is busy now and then (5xx, or
-            # silence); an address that is wrong (4xx) stays wrong
-            wrong = isinstance(error, urllib.error.HTTPError) and error.code < 500
-            if wrong or not left:
-                raise
-            time.sleep(5.0)
-    raise AssertionError("unreachable: the last try returns or raises")
 
 
 def _kept(content: bytes, keep: dict) -> bytes:
@@ -66,16 +49,16 @@ def _file(file: dict) -> tuple[str, bytes]:
         # one file per station: their kept rows go into one, in the config's order
         urls = [file["url"].format(station=name) for name in keep["stations"]]
         with ThreadPoolExecutor(max_workers=8) as pool:
-            parts = list(pool.map(_download, urls))
+            parts = list(pool.map(download, urls))
         content = b"".join(_kept(part, keep) for part in parts)
         name = "stations.csv"
     elif "chunks" in keep:
         # a store of many small files: the rows kept from the chunks named go into one
-        content = kept_fixes(_download, file["url"], **keep)
+        content = kept_fixes(download, file["url"], **keep)
     elif "stations" in keep:
-        content = kept_stations(_download(file["url"]), keep["stations"])
+        content = kept_stations(download(file["url"]), keep["stations"])
     else:
-        content = _download(file["url"])
+        content = download(file["url"])
         if keep:
             content = _kept(content, keep)
             name = name.removesuffix(".gz")

@@ -1,0 +1,387 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../kern-two-oceans/oceans.py
+      hash: md5
+      md5: b45512672a91038aa14c9ecd308dc858
+      size: 4758
+    - path: data/tracks.npz
+      hash: md5
+      md5: 7ffaa91e7472ff0dedbd02a8b1582843
+      size: 1797248
+    - path: fit.py
+      hash: md5
+      md5: d57869752854de3975083e0e6db9231b
+      size: 5405
+    - path: points.py
+      hash: md5
+      md5: ef81c9b3e14fb560cbabe1aa63a6a393
+      size: 2571
+    params:
+      ../../configs/reports/kern-many-points.yaml:
+        fit:
+          test: s3b
+          lengths:
+          - 100
+          - 200
+          - 300
+          - 400
+          - 600
+          - 800
+          - 1200
+          noises:
+          - 0.0003
+          - 0.001
+          - 0.003
+          - 0.01
+          - 0.03
+          - 0.1
+          settled: 80
+          ks:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 10
+          - 20
+          - 40
+          - 80
+          - 160
+          - 320
+          every: 5
+          apart:
+          - 0.01
+          - 5000
+          - 58
+          pairs: 2000
+          row: 400
+          seed: 32
+      ../../configs/reports/kern-two-oceans.yaml:
+        oceans:
+          steps:
+          - - 0
+            - 1
+          - - 1
+            - 0
+          - - 1
+            - 1
+          - - 1
+            - -1
+          - - 1
+            - 2
+          - - 2
+            - 1
+          - - 1
+            - -2
+          - - 2
+            - -1
+          - - 1
+            - 3
+          - - 3
+            - 1
+          - - 2
+            - 3
+          - - 3
+            - 2
+          - - 1
+            - -3
+          - - 3
+            - -1
+          - - 2
+            - -3
+          - - 3
+            - -2
+          far: 100000.0
+          lengths:
+          - 100
+          - 4000
+          - 18
+          noises:
+          - 0.03
+          - 0.1
+          - 0.3
+    outs:
+    - path: fits/points.json
+      hash: md5
+      md5: 698643cf04ebbf424b2ccf0aa170b560
+      size: 23727
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-two-oceans/oceans.py
+      hash: md5
+      md5: b45512672a91038aa14c9ecd308dc858
+      size: 4758
+    - path: crowd.js
+      hash: md5
+      md5: 687a6d6b88cc6cd0fb4b60b349fa7f82
+      size: 8086
+    - path: data/tracks.npz
+      hash: md5
+      md5: 7ffaa91e7472ff0dedbd02a8b1582843
+      size: 1797248
+    - path: draw.py
+      hash: md5
+      md5: 81276a058c20873a63a594d38fcf52dc
+      size: 2384
+    - path: fit.py
+      hash: md5
+      md5: d57869752854de3975083e0e6db9231b
+      size: 5405
+    - path: fits/points.json
+      hash: md5
+      md5: 698643cf04ebbf424b2ccf0aa170b560
+      size: 23727
+    - path: points.py
+      hash: md5
+      md5: ef81c9b3e14fb560cbabe1aa63a6a393
+      size: 2571
+    params:
+      ../../configs/reports/kern-many-points.yaml:
+        draw:
+          shown: 4
+        fit:
+          test: s3b
+          lengths:
+          - 100
+          - 200
+          - 300
+          - 400
+          - 600
+          - 800
+          - 1200
+          noises:
+          - 0.0003
+          - 0.001
+          - 0.003
+          - 0.01
+          - 0.03
+          - 0.1
+          settled: 80
+          ks:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 10
+          - 20
+          - 40
+          - 80
+          - 160
+          - 320
+          every: 5
+          apart:
+          - 0.01
+          - 5000
+          - 58
+          pairs: 2000
+          row: 400
+          seed: 32
+      ../../configs/reports/kern-two-oceans.yaml:
+        oceans:
+          steps:
+          - - 0
+            - 1
+          - - 1
+            - 0
+          - - 1
+            - 1
+          - - 1
+            - -1
+          - - 1
+            - 2
+          - - 2
+            - 1
+          - - 1
+            - -2
+          - - 2
+            - -1
+          - - 1
+            - 3
+          - - 3
+            - 1
+          - - 2
+            - 3
+          - - 3
+            - 2
+          - - 1
+            - -3
+          - - 3
+            - -1
+          - - 2
+            - -3
+          - - 3
+            - -2
+          far: 100000.0
+          lengths:
+          - 100
+          - 4000
+          - 18
+          noises:
+          - 0.03
+          - 0.1
+          - 0.3
+    outs:
+    - path: html
+      hash: md5
+      md5: 6e90830548d113793fccc9365b215a54.dir
+      size: 1526856
+      nfiles: 5
+  clock:
+    cmd: python clock.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../kern-two-oceans/oceans.py
+      hash: md5
+      md5: b45512672a91038aa14c9ecd308dc858
+      size: 4758
+    - path: clock.py
+      hash: md5
+      md5: 4a856c318eecd6e5e2fb13bf6d84b02f
+      size: 1492
+    - path: data/tracks.npz
+      hash: md5
+      md5: 7ffaa91e7472ff0dedbd02a8b1582843
+      size: 1797248
+    - path: points.py
+      hash: md5
+      md5: ef81c9b3e14fb560cbabe1aa63a6a393
+      size: 2571
+    params:
+      ../../configs/reports/kern-many-points.yaml:
+        clock:
+          ns:
+          - 1000
+          - 3000
+          - 10000
+          - 30000
+          - 97679
+          k: 20
+          runs: 3
+          seed: 0
+      ../../configs/reports/kern-two-oceans.yaml:
+        oceans:
+          steps:
+          - - 0
+            - 1
+          - - 1
+            - 0
+          - - 1
+            - 1
+          - - 1
+            - -1
+          - - 1
+            - 2
+          - - 2
+            - 1
+          - - 1
+            - -2
+          - - 2
+            - -1
+          - - 1
+            - 3
+          - - 3
+            - 1
+          - - 2
+            - 3
+          - - 3
+            - 2
+          - - 1
+            - -3
+          - - 3
+            - -1
+          - - 2
+            - -3
+          - - 3
+            - -2
+          far: 100000.0
+          lengths:
+          - 100
+          - 4000
+          - 18
+          noises:
+          - 0.03
+          - 0.1
+          - 0.3
+    outs:
+    - path: fits/clock.json
+      hash: md5
+      md5: ee9d1d0eb331b90e7b09bd7da793b3f4
+      size: 283

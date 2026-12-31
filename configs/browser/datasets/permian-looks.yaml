@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: permian-looks
+name: Looks at the methane sources of the Permian Basin, 2024
+what: "The methane plumes of 13 flights with their rate, mass, length and wind, and for each source every look that covered it, the ones without a plume too"
+records: [permian_looks]
+unit: kg/h
+carrier: Table
+place: Permian Basin, Texas and New Mexico
+years: "30 April to 17 May 2024"
+size: "3,048 looks at 497 sources, and the 1,222 plumes that the authors kept, in 222 flight strips"
+source: "The imaging spectrometer of the Global Airborne Observatory (GAO)"
+reference: {text: "Cusworth et al. 2026, Nature Communications", url: "https://doi.org/10.1038/s41467-026-68804-7"}
+get: {text: "The sources and the plumes on Zenodo", url: "https://zenodo.org/records/17862304"}
+used: []
+trap: >-
+  A rate is worked out from the wind, so an error of the wind is an error of the rate. And one plume in ten has the
+  longest length that is measured, 285 m, so its real length isn't known.

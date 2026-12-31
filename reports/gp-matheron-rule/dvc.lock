@@ -1,0 +1,198 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: fit.py
+      hash: md5
+      md5: 426d552005980a08876f1413c584a269
+      size: 4554
+    - path: model.py
+      hash: md5
+      md5: bdec56ee5ad16b0e2079bf6478817762
+      size: 6518
+    params:
+      ../../configs/reports/gp-matheron-rule.yaml:
+        fit:
+          draws: 1000
+          seed: 1
+          every: 37
+          sizes:
+          - 100
+          - 1000
+          - 10000
+        model:
+          nx: 96
+          ny: 120
+          first: 10
+          last: 110
+          mile: 1.843
+          start:
+            size: 400.0
+            reach: 25.0
+            noise: 20.0
+          low:
+            size: 10.0
+            reach: 2.0
+            noise: 1.0
+          high:
+            size: 5000.0
+            reach: 300.0
+            noise: 1000.0
+          smooth:
+            1/2: 0.5
+            3/2: 1.5
+            5/2: 2.5
+    outs:
+    - path: fits/passage.json
+      hash: md5
+      md5: 4dfe158a25eef02aa5ae0db9757ae42b
+      size: 2065
+    - path: fits/passage.npz
+      hash: md5
+      md5: cce5613f896d497ce4106f45b918585a
+      size: 74331
+  boxes:
+    cmd: env OPENBLAS_NUM_THREADS=1 python boxes.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: boxes.py
+      hash: md5
+      md5: b0f5355c6fed2fb057042270f23e2fe5
+      size: 3662
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: model.py
+      hash: md5
+      md5: bdec56ee5ad16b0e2079bf6478817762
+      size: 6518
+    params:
+      ../../configs/reports/gp-matheron-rule.yaml:
+        boxes:
+          draws: 1000
+          seed: 2
+        model:
+          nx: 96
+          ny: 120
+          first: 10
+          last: 110
+          mile: 1.843
+          start:
+            size: 400.0
+            reach: 25.0
+            noise: 20.0
+          low:
+            size: 10.0
+            reach: 2.0
+            noise: 1.0
+          high:
+            size: 5000.0
+            reach: 300.0
+            noise: 1000.0
+          smooth:
+            1/2: 0.5
+            3/2: 1.5
+            5/2: 2.5
+    outs:
+    - path: fits/boxes.csv
+      hash: md5
+      md5: c65a660acad80d029fe8b5cf7b4741d0
+      size: 38373
+    - path: fits/boxes.json
+      hash: md5
+      md5: 3854aabb6d5679c10adab81c2e34cd54
+      size: 2181
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/floor.npz
+      hash: md5
+      md5: b99aec72b2f47f696915f182226d08ff
+      size: 1585433
+    - path: draw.py
+      hash: md5
+      md5: 5effd697322e9b4f6670b54b6e33c177
+      size: 2374
+    - path: fits/boxes.csv
+      hash: md5
+      md5: c65a660acad80d029fe8b5cf7b4741d0
+      size: 38373
+    - path: fits/passage.json
+      hash: md5
+      md5: 4dfe158a25eef02aa5ae0db9757ae42b
+      size: 2065
+    - path: fits/passage.npz
+      hash: md5
+      md5: cce5613f896d497ce4106f45b918585a
+      size: 74331
+    - path: matheron.js
+      hash: md5
+      md5: ce82e7ccabdeb1147e2f1d60c792b489
+      size: 29022
+    - path: model.py
+      hash: md5
+      md5: bdec56ee5ad16b0e2079bf6478817762
+      size: 6518
+    params:
+      ../../configs/reports/gp-matheron-rule.yaml:
+        model:
+          nx: 96
+          ny: 120
+          first: 10
+          last: 110
+          mile: 1.843
+          start:
+            size: 400.0
+            reach: 25.0
+            noise: 20.0
+          low:
+            size: 10.0
+            reach: 2.0
+            noise: 1.0
+          high:
+            size: 5000.0
+            reach: 300.0
+            noise: 1000.0
+          smooth:
+            1/2: 0.5
+            3/2: 1.5
+            5/2: 2.5
+    outs:
+    - path: html
+      hash: md5
+      md5: d6412eb9f0460321a785586709c1b7d9.dir
+      size: 924558
+      nfiles: 10

@@ -1,0 +1,15 @@
+# The settings of reports/kern-salt-from-heat, a section for each script (geobench.tutorials.settings reads them).
+
+fit:
+  depths: [10, 600, 800]
+  tiny: 1.0e-08
+
+output:
+  every: 6  # the salinity of one cruise in six is known
+  zero: [2, 2]  # for np.zeros
+  models_starts:
+    alone: {ell: 1, noise_T: 0.4, noise_S: 0.1, size_T: 1, size_S: 1}
+    one: {ell: 1, noise_T: 0.4, noise_S: 0.1, a_T: 1.0, a_S: 0.8}
+    full: {ell: 1, noise_T: 0.4, noise_S: 0.1, a_T: 1.0, a_S: 0.8, a_2: 0.3}
+    cruise: {ell: 1, noise_T: 0.15, noise_S: 0.1, a_T: 1.0, a_S: 0.8, a_cT: 0.3, a_cS: 0.3}
+    fine: {ell: 1, noise_T: 0.4, noise_S: 0.1, size: 1, a_rho: 0.9, rest: 0.4, ell_rest: 1}

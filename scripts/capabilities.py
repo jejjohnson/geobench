@@ -56,6 +56,10 @@ ALLOWED_SHARED_NAMES: dict[str, str] = {
         "one strategy in two notations: one f for the cost batch, f of each cell for "
         "the scenarios"
     ),
+    "effective_draws": (
+        "of one chain in NumPy for the reports, whose environments have no NumPyro; "
+        "of several paths at every time, by NumPyro, for the cost batch"
+    ),
     "logistic_regression": (
         "one strategy in two notations: statsmodels' in the cost batch, NumPy's in "
         "the scenarios"

@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: atlantic-hurricanes
+name: Hurricanes of the Atlantic
+what: "The moment each storm of the North Atlantic became a hurricane, with its name and its strongest wind, whether it reached land or not"
+# No file in configs/records/: the report's own script cuts it out of IBTrACS.
+records: []
+unit: knots
+carrier: Table
+place: North Atlantic, with the Gulf of Mexico and the Caribbean
+years: "1966 to 2025"
+size: "397 hurricanes in 60 seasons"
+source: "IBTrACS v04r01, with the tracks of HURDAT2"
+reference: {text: "Knapp et al. 2010, IBTrACS", url: "https://doi.org/10.1175/2009BAMS2755.1"}
+get: {text: "IBTrACS at NCEI, North Atlantic (58 MB)", url: "https://www.ncei.noaa.gov/products/international-best-track-archive"}
+used: []
+trap: >-
+  Before 1966 no satellite watched the whole basin every day, so ships and planes missed some of the
+  hurricanes that stayed at sea. A count over longer times rises for that reason alone.

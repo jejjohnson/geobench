@@ -1,0 +1,21 @@
+# The settings of reports/kern-winter-rain, a section for each script (geobench.tutorials.settings reads them).
+
+clock:
+  cells: [3, 10, 30, 76, 200, 600, 2000, 5000, 10988]
+  rows: [10, 30, 100, 300, 1000, 3000, 10000]
+  seed: 0
+
+draw:
+  step: 0.05  # °C, one step of the coarse maps
+
+fetch_data:
+  years: [1950, 2027]  # for np.arange; of the Novembers. The winter after the last one is not over yet
+  inch: 25.4  # florida, inch: the state's number, and mm
+
+fit:
+  first: 1990  # the first winter that we forecast from the ones before
+  shuffles: 1000
+  seed: 0
+
+model:
+  ridges: [-2, 2, 41]  # for np.logspace; what we add to the diagonal, °C²

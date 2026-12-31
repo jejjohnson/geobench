@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: permian-plumes
+name: Methane plumes of the Permian Basin, 2019 to 2021
+what: "The methane plumes that two aircraft saw over an oil and gas basin: the second at which the flight strip began, the place and the rate of each"
+records: [permian_plumes]
+unit: kg/h
+carrier: Table
+place: Permian Basin, Texas and New Mexico, 30.5 to 34.5° N, 101 to 105.2° W
+years: "September to November 2019, July 2020, July and August 2021"
+size: "3,067 plumes in 43 flights of 2019, and 1,505 plumes later"
+source: "The imaging spectrometers AVIRIS-NG and Global Airborne Observatory (GAO)"
+reference: {text: "Cusworth et al. 2021, Environmental Science & Technology Letters 8", url: "https://doi.org/10.1021/acs.estlett.1c00173"}
+get: {text: "The list of plumes on Zenodo", url: "https://zenodo.org/records/5610307"}
+used: []
+trap: >-
+  It holds only what was seen. A flight strip without a plume isn't in the table, and neither is the wind, which decides
+  how small a plume can be and still be seen. The authors ask whoever uses it in research to contact them.

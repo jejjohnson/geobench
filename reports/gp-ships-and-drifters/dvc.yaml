@@ -1,0 +1,54 @@
+# The figures of the page on three ways to write a GP: `pixi run dvc repro reports/gp-ships-and-drifters/dvc.yaml`
+# The fits run in their own environment (`uv.lock`): the default one has no JAX. NUTS uses four cores, one per chain.
+stages:
+  ways:
+    cmd: env PYTHONPATH=../../src uv run --locked python ways.py
+    deps:
+      - data/sea.npz
+      - model.py
+      - pyproject.toml
+      - uv.lock
+      - ways.py
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - model
+          - ways
+    outs:
+      - fits/ways.json
+      - fits/ways.npz
+  sweep:
+    cmd: env PYTHONPATH=../../src uv run --locked python sweep.py
+    deps:
+      - data/sea.npz
+      - model.py
+      - pyproject.toml
+      - sweep.py
+      - uv.lock
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - model
+          - sweep
+    outs:
+      - fits/sweep.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/sea.npz
+      - draw.py
+      - fits/sweep.json
+      - fits/ways.json
+      - fits/ways.npz
+      - ways.js
+    params:
+      - ../../configs/reports/gp-ships-and-drifters.yaml:
+          - draw
+    outs:
+      - html

@@ -16,6 +16,7 @@ paths:
 MyST Markdown built by the `mystmd` CLI from `myst.yml` at the repo root (book theme); `pages.yml` builds it (`pixi run docs`) and deploys `_build/html` to GitHub Pages on every push to `main`. No workflow builds the docs on a pull request, so run `pixi run docs` yourself.
 
 - **Pages** live under `docs/` (`notes/` for background and methods, `tutorials/`, `api/`), each listed in the `toc` of `myst.yml`; a page that is not in the toc is not built into the site.
+- **Apps** (`docs/apps/<name>/`) are plain files that `scripts/build_apps.py` copies beside the pages; each has a page in the toc that links to it. New data and plots go into them: [browser.md](browser.md).
 - **Citations**: add the BibTeX entry to `references.bib` and cite it with `[@key]` (or `{cite:t}` / `{cite:p}`).
 - **Figures** from notebooks go to `docs/images/<notebook_name>/`, committed together with the notebook that makes them.
 - **Notebooks** are not rendered into the site; the docs show their saved figures.

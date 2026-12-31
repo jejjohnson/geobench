@@ -1,0 +1,91 @@
+# The figures of the page on prediction caches: `pixi run dvc repro reports/gp-prediction-caches/dvc.yaml`
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=2 python fit.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - data/argo.npz
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-prediction-caches.yaml:
+          - model
+    outs:
+      - fits/settings.json
+  months:
+    cmd: env OPENBLAS_NUM_THREADS=2 python months.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - data/argo.npz
+      - fits/settings.json
+      - model.py
+      - months.py
+    params:
+      - ../../configs/reports/gp-prediction-caches.yaml:
+          - model
+          - months
+    outs:
+      - fits/floats.csv
+      - fits/months.json
+  caches:
+    cmd: env OPENBLAS_NUM_THREADS=4 python caches.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - caches.py
+      - data
+      - fits/settings.json
+      - model.py
+      - months.py
+    params:
+      - ../../configs/reports/gp-prediction-caches.yaml:
+          - caches
+          - model
+          - months
+    outs:
+      - fits/caches.json
+      - fits/caches.npz
+  times:  # on one core
+    cmd: env OPENBLAS_NUM_THREADS=1 python times.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - caches.py
+      - data
+      - fits/settings.json
+      - model.py
+      - months.py
+      - times.py
+    params:
+      - ../../configs/reports/gp-prediction-caches.yaml:
+          - caches
+          - model
+          - months
+          - times
+    outs:
+      - fits/times.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-matheron-rule/matheron.js
+      - caches.js
+      - data
+      - draw.py
+      - fits/caches.json
+      - fits/caches.npz
+      - fits/floats.csv
+      - model.py
+    params:
+      - ../../configs/reports/gp-prediction-caches.yaml:
+          - draw
+          - model
+    outs:
+      - html

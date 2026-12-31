@@ -1,0 +1,414 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: fit.py
+      hash: md5
+      md5: 3f5c30b9704e86d49bdc96aa0137823a
+      size: 3796
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        fit:
+          draws: 4
+          part: 11
+          years:
+          - 2006
+          - 2011
+          - 2016
+          - 2021
+          limits:
+          - - 2
+            - 100
+          - - 100
+            - 5000
+          - - 2
+            - 100
+          - - 50
+            - 3000
+          - - 1
+            - 365
+          - - 1
+            - 50
+          - - 5
+            - 500
+          - - 0.02
+            - 30
+          - - 0.5
+            - 20
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+  quiet:
+    cmd: env OPENBLAS_NUM_THREADS=1 python quiet.py
+    deps:
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: fit.py
+      hash: md5
+      md5: 3f5c30b9704e86d49bdc96aa0137823a
+      size: 3796
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+    - path: hide.py
+      hash: md5
+      md5: 614fd0f4fd3656f1cfc92889a7b64497
+      size: 5011
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    - path: quiet.py
+      hash: md5
+      md5: 1028e0c919f5f3d5752d410988fe614c
+      size: 2332
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        fit:
+          draws: 4
+          part: 11
+          years:
+          - 2006
+          - 2011
+          - 2016
+          - 2021
+          limits:
+          - - 2
+            - 100
+          - - 100
+            - 5000
+          - - 2
+            - 100
+          - - 50
+            - 3000
+          - - 1
+            - 365
+          - - 1
+            - 50
+          - - 5
+            - 500
+          - - 0.02
+            - 30
+          - - 0.5
+            - 20
+        hide:
+          rank: 4000
+          tolerance: 0.01
+          bars: 300
+          draws: 2000
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+        quiet:
+          year_away: 2016
+    outs:
+    - path: fits/quiet.json
+      hash: md5
+      md5: 0fe2821d93688caf2d8c2e240f0dd9f1
+      size: 1118
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+    - path: hide.py
+      hash: md5
+      md5: 614fd0f4fd3656f1cfc92889a7b64497
+      size: 5011
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        hide:
+          rank: 4000
+          tolerance: 0.01
+          bars: 300
+          draws: 2000
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3ce514a3d5832bd41ae4a92e07e78998
+      size: 397049
+    - path: fits/hidden.json
+      hash: md5
+      md5: e63335b17938a7b4b4100d64297b0d94
+      size: 1246
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: explain.py
+      hash: md5
+      md5: 71b97dee9f4fb2c78619fb7b3e2a90b1
+      size: 5084
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        explain:
+          ranks:
+          - 0
+          - 25
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+          shown: 301
+          most: 400
+          probes: 64
+          lanczos: 30
+          day:
+          - 2016
+          - 8
+          - 15
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 97a0d103f2c5679e2226699b576625ab
+      size: 1385
+    - path: fits/explain.npz
+      hash: md5
+      md5: b048f2ff9494b70d091ec5d5b57d2cbb
+      size: 30716
+  maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 python maps.py
+    deps:
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+    - path: maps.py
+      hash: md5
+      md5: da9c4bf079b7039aefc8dbf5d7cea41e
+      size: 2330
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        maps:
+          rank: 4000
+          tolerance: 0.01
+          tight: 0.0001
+          probes: 8
+          days:
+            feb:
+            - 2016
+            - 2
+            - 15
+            aug:
+            - 2016
+            - 8
+            - 15
+          lon:
+          - -69.75
+          - 0
+          - 0.5
+          lat:
+          - 35.25
+          - 65
+          - 0.5
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 4f4b7c83cc686264fed588d794f9744f
+      size: 237
+    - path: fits/maps.npz
+      hash: md5
+      md5: 9300a505a88837c5496f1386df9c3f6a
+      size: 61017
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: cg.js
+      hash: md5
+      md5: 2f04416ec0bf4a18ac9bfc2e8bd75dc1
+      size: 19970
+    - path: data/hourly.npz
+      hash: md5
+      md5: ad4495d1923d07e45ed645262cc4eead
+      size: 1167156
+    - path: data/land.json
+      hash: md5
+      md5: f4896ceace1c1aaaeec2a3c3b3f8f2a8
+      size: 16698
+    - path: draw.py
+      hash: md5
+      md5: d30dfa78cc99c784efb0636add339cc7
+      size: 4549
+    - path: fits/explain.npz
+      hash: md5
+      md5: b048f2ff9494b70d091ec5d5b57d2cbb
+      size: 30716
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3ce514a3d5832bd41ae4a92e07e78998
+      size: 397049
+    - path: fits/maps.npz
+      hash: md5
+      md5: 9300a505a88837c5496f1386df9c3f6a
+      size: 61017
+    - path: fits/settings.json
+      hash: md5
+      md5: 39c5234913e4fee0d326ad82e919adcd
+      size: 1158
+    - path: model.py
+      hash: md5
+      md5: c2f0028a8e3166bbae7d7432b94ae735
+      size: 9643
+    params:
+      ../../configs/reports/gp-preconditioned-cg.yaml:
+        draw:
+          crossing: 642B20160806
+          seasons:
+          - - 1
+            - 2
+            - 3
+          - - 7
+            - 8
+            - 9
+        model:
+          block: 512
+          seed: 0
+          tiny: -80.0
+          first_guess:
+          - 20.0
+          - 800.0
+          - 12.0
+          - 400.0
+          - 30.0
+          - 8.0
+          - 80.0
+          - 1.0
+          - 3.0
+    outs:
+    - path: html
+      hash: md5
+      md5: 158829c15321142f0f51d795ccb6bd43.dir
+      size: 1565214
+      nfiles: 9

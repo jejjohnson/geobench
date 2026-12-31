@@ -1,0 +1,20 @@
+# A tutorial report on intensities that a network reads from the history. Its page shows the report's figures.
+id: central-italy-network
+problem: extreme-values
+dataset: central-italy-quakes
+name: "A network that reads the quakes"
+report: xev-central-italy-history
+drawn_by: draw_history
+hidden: "The ten months after 16 October 2016, with 836 quakes. How much a network has to read is tested on simulated catalogues."
+seen: "202 quakes in two months"
+rival: constant-rate
+verdict: >-
+  Two months of quakes are too few for a network that only knows that rates fall like one over the time: the power law is far better on hidden days.
+  A network that has read many simulated quakes first does nearly as well as the power law.
+# The report's figures, by the name of their file: its stage `draw_history` writes them for this page.
+figures:
+  days: "The rate through two large shocks"
+  after: "What a network learns about one quake"
+  learn: "How many quakes a network needs"
+next: >-
+  A network that has read the catalogues of many regions, and not simulated ones.

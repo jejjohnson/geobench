@@ -1,0 +1,1577 @@
+schema: '2.0'
+stages:
+  fetch_overpasses:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_overpasses.py
+    deps:
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: fetch_overpasses.py
+      hash: md5
+      md5: ff102397f11724aa9ac025fd47164313
+      size: 1857
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        fetch_overpasses:
+          catalogue: https://earth-search.aws.element84.com/v1/search
+          collections:
+            sentinel2: sentinel-2-l2a
+            landsat: landsat-c2-l2
+          place:
+          - -103.69
+          - 32.1
+          wide: 0.001
+          between:
+          - '2024-01-01'
+          - '2024-12-31'
+          most: 500
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: data/overpasses.json
+      hash: md5
+      md5: 1dd4011b2a9af26f6c826b019ee20e90
+      size: 3355
+  fit_on_off:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_on_off.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_on_off.py
+      hash: md5
+      md5: b1a58dbe3c8e14d318d5918f57ab195a
+      size: 4365
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_on_off:
+          gaps:
+          - 1.0
+          - 12.0
+          - 36.0
+          - 60.0
+          - 120.0
+          copies: 200
+          shown:
+          - 0.9
+          - 0.5
+          - 0.1
+          looks_shown: 11
+          after: 3.0
+          points: 8
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/on_off.json
+      hash: md5
+      md5: 29d53c8fffb9130dfd5bf14893d51e39
+      size: 8819
+  fit_kinds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_kinds.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_kinds.py
+      hash: md5
+      md5: 3d3a4c0deaadc410d7d54db6a1b66682
+      size: 4997
+    - path: fits/on_off.json
+      hash: md5
+      md5: 29d53c8fffb9130dfd5bf14893d51e39
+      size: 8819
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_kinds:
+          kinds:
+          - 1
+          - 2
+          - 3
+          starts:
+          - 1
+          - 1
+          - 5
+          copies: 200
+          redrawn: 4000
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/kinds.json
+      hash: md5
+      md5: 28dc36119e462f8f803de452d9976d12
+      size: 13882
+  fit_pairs:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_pairs.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-marks/fits/moving_marks.json
+      hash: md5
+      md5: 7a5d1fe6f604f645e9791fba22ec152d
+      size: 5158
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_pairs.py
+      hash: md5
+      md5: a38bac0f70a1e67eb62196a3688753d4
+      size: 13933
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_pairs:
+          priors:
+            mu:
+            - 5.0
+            - 1.5
+            spread:
+            - 0.0
+            - 0.5
+            alike:
+            - 0.7
+            - 0.7
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+            shift:
+            - 0.0
+            - 1.0
+          nodes: 40
+          newton:
+            steps: 25
+            ridge: 1e-06
+            halvings: 8
+          batch: 200
+          grid:
+          - -3.0
+          - 14.0
+          - 851
+          winds:
+          - 2.0
+          - 4.0
+          - 8.0
+          rates:
+          - 30
+          - 100
+          - 300
+          - 1000
+          sizes:
+          - 150
+          - 500
+          groups:
+          - 100
+          - 200
+          - 500
+          wind_groups:
+          - 2.0
+          - 3.0
+          - 5.0
+          shown: 60
+          made: 100
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/pairs.json
+      hash: md5
+      md5: aa6ee9d8570fd2808915a90fd2f5f448
+      size: 9686
+  draw_detection:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_detection.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-marks/fits/moving_marks.json
+      hash: md5
+      md5: 7a5d1fe6f604f645e9791fba22ec152d
+      size: 5158
+    - path: detection.js
+      hash: md5
+      md5: 40ed6afc7f07fbd0e04707d205b5272e
+      size: 6236
+    - path: draw_detection.py
+      hash: md5
+      md5: b9201827802dd405e35bd68eeac55290
+      size: 3985
+    - path: fits/pairs.json
+      hash: md5
+      md5: aa6ee9d8570fd2808915a90fd2f5f448
+      size: 9686
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        fit_pairs:
+          priors:
+            mu:
+            - 5.0
+            - 1.5
+            spread:
+            - 0.0
+            - 0.5
+            alike:
+            - 0.7
+            - 0.7
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+            shift:
+            - 0.0
+            - 1.0
+          nodes: 40
+          newton:
+            steps: 25
+            ridge: 1e-06
+            halvings: 8
+          batch: 200
+          grid:
+          - -3.0
+          - 14.0
+          - 851
+          winds:
+          - 2.0
+          - 4.0
+          - 8.0
+          rates:
+          - 30
+          - 100
+          - 300
+          - 1000
+          sizes:
+          - 150
+          - 500
+          groups:
+          - 100
+          - 200
+          - 500
+          wind_groups:
+          - 2.0
+          - 3.0
+          - 5.0
+          shown: 60
+          made: 100
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/permian-which-leaks-are-seen
+      hash: md5
+      md5: db5e3fcca6b0f00d43056ce1a476d2e4.dir
+      size: 123556
+      nfiles: 5
+    - path: html/detection
+      hash: md5
+      md5: db5e3fcca6b0f00d43056ce1a476d2e4.dir
+      size: 123556
+      nfiles: 5
+  fit_on_off_study:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_on_off_study.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_on_off_study.py
+      hash: md5
+      md5: 3bfae4e32f38542f30164bbdd26d2091
+      size: 1434
+    - path: fits/on_off.json
+      hash: md5
+      md5: 29d53c8fffb9130dfd5bf14893d51e39
+      size: 8819
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_on_off_study:
+          made: 40
+          seed: 1
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/on_off_study.json
+      hash: md5
+      md5: f62d1c9d574041712df20d5102ff997b
+      size: 297
+  draw_on_off:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_on_off.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw_on_off.py
+      hash: md5
+      md5: 84d6cf416d8fea24d894a0d6f8cd618b
+      size: 1674
+    - path: fits/on_off.json
+      hash: md5
+      md5: 29d53c8fffb9130dfd5bf14893d51e39
+      size: 8819
+    - path: fits/on_off_study.json
+      hash: md5
+      md5: f62d1c9d574041712df20d5102ff997b
+      size: 297
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: on_off.js
+      hash: md5
+      md5: fc13734dfe828441805e42571e9d594e
+      size: 5156
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/permian-sources-that-switch
+      hash: md5
+      md5: c31e9c8263672f16605760493d0fd9b5.dir
+      size: 121736
+      nfiles: 5
+    - path: html/on_off
+      hash: md5
+      md5: c31e9c8263672f16605760493d0fd9b5.dir
+      size: 121736
+      nfiles: 5
+  draw_panel_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_panel_filter.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw_panel_filter.py
+      hash: md5
+      md5: d9098e8b2c214533fc64a72de84c8810
+      size: 1903
+    - path: fits/kinds.json
+      hash: md5
+      md5: 28dc36119e462f8f803de452d9976d12
+      size: 13882
+    - path: fits/on_off.json
+      hash: md5
+      md5: 29d53c8fffb9130dfd5bf14893d51e39
+      size: 8819
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: panel_filter.js
+      hash: md5
+      md5: 06094efb0b05be9b0c2b3f5cf7ab317b
+      size: 4766
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/permian-many-sources
+      hash: md5
+      md5: 5015b5cdcb07414b1bc75e7d12e52852.dir
+      size: 153330
+      nfiles: 5
+    - path: html/panel_filter
+      hash: md5
+      md5: 5015b5cdcb07414b1bc75e7d12e52852.dir
+      size: 153330
+      nfiles: 5
+  fit_schedule:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_schedule.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: data/overpasses.json
+      hash: md5
+      md5: 1dd4011b2a9af26f6c826b019ee20e90
+      size: 3355
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_schedule.py
+      hash: md5
+      md5: 5e5e19a2c771619f7de29c93965532e9
+      size: 8925
+    - path: fits/kinds.json
+      hash: md5
+      md5: 28dc36119e462f8f803de452d9976d12
+      size: 13882
+    - path: fits/pairs.json
+      hash: md5
+      md5: aa6ee9d8570fd2808915a90fd2f5f448
+      size: 9686
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_schedule:
+          since: '2024-01-01'
+          until: '2025-01-01'
+          clear: 0.3
+          lengths:
+          - 0.04
+          - 60.0
+          - 80
+          quantiles: 60
+          satellite:
+          - - 244.0
+            - 0.02
+          - - 1060.0
+            - 0.9
+          made:
+            years: 200
+            rate: 0.5
+            length: 1.0
+          every:
+          - 0.0
+          - 0.5
+          - 4.0
+          redrawn: 40
+          guesses:
+          - 3.0
+          - 24.0
+          - 192.0
+          starts: 3
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/schedule.json
+      hash: md5
+      md5: a75543c07a044dad46cef3d3d8aab4ae
+      size: 9969
+  draw_overpasses:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_overpasses.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw_overpasses.py
+      hash: md5
+      md5: 379967e4fdd90c8d69f4053f0579f4e0
+      size: 1271
+    - path: fits/schedule.json
+      hash: md5
+      md5: a75543c07a044dad46cef3d3d8aab4ae
+      size: 9969
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: overpasses.js
+      hash: md5
+      md5: 01e963c39c0aed30070100ad63a533f4
+      size: 6064
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/permian-overpasses-and-clouds
+      hash: md5
+      md5: bfff3cd383fa8941503c273a318de97e.dir
+      size: 136447
+      nfiles: 5
+    - path: html/overpasses
+      hash: md5
+      md5: bfff3cd383fa8941503c273a318de97e.dir
+      size: 136447
+      nfiles: 5
+  fit_now:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_now.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: fit_now.py
+      hash: md5
+      md5: 5989723287e22185015810e85b41b5d4
+      size: 9527
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_now:
+          weights:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          logistic:
+            steps: 50
+            ridge: 0.001
+          bins: 8
+          redrawn: 4000
+          last_day: '2024-05-17'
+          visits:
+          - 25
+          - 50
+          - 100
+          empties: 8
+          hours_between: 1.0
+          winds:
+          - 2.0
+          - 8.0
+          looked_at: 0.9
+          examples:
+          - 0.95
+          - 0.67
+          - 0.38
+          - 0.1
+          after: 3.0
+          points: 8
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/now.json
+      hash: md5
+      md5: c0b9c3445d0cd9bc39373170f230d42a
+      size: 11630
+  draw_is_it_on:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_is_it_on.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: draw_is_it_on.py
+      hash: md5
+      md5: 061af632227b86ba11b878497eb4f0d7
+      size: 2024
+    - path: fits/now.json
+      hash: md5
+      md5: c0b9c3445d0cd9bc39373170f230d42a
+      size: 11630
+    - path: is_it_on.js
+      hash: md5
+      md5: 05acb11d11205f324bf48ea769693c55
+      size: 4899
+    - path: looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: pyproject.toml
+      hash: md5
+      md5: 00ec904115d8d5ba74d3bf1930285879
+      size: 489
+    - path: shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: uv.lock
+      hash: md5
+      md5: 63b9ef56babcee4efa6b90d4709b2bad
+      size: 48161
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        fit_now:
+          weights:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          logistic:
+            steps: 50
+            ridge: 0.001
+          bins: 8
+          redrawn: 4000
+          last_day: '2024-05-17'
+          visits:
+          - 25
+          - 50
+          - 100
+          empties: 8
+          hours_between: 1.0
+          winds:
+          - 2.0
+          - 8.0
+          looked_at: 0.9
+          examples:
+          - 0.95
+          - 0.67
+          - 0.38
+          - 0.1
+          after: 3.0
+          points: 8
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/permian-is-it-on-now
+      hash: md5
+      md5: 724fec6a0976c4b3da93f9bfd413fa0a.dir
+      size: 141992
+      nfiles: 5
+    - path: html/is_it_on
+      hash: md5
+      md5: 724fec6a0976c4b3da93f9bfd413fa0a.dir
+      size: 141992
+      nfiles: 5

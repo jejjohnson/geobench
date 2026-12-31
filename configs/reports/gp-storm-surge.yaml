@@ -1,0 +1,68 @@
+# The settings of reports/gp-storm-surge, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  lat: [25.9, 30.8]
+  lon: [-98.2, -87.8]
+
+surge:
+  corner: [-98.0, 26.0]  # degrees: the southwest corner of the box
+  middle: 28.5  # degrees north, for the plane and the Coriolis force
+  size: [960, 512]  # km, east and north
+  cells: {fine: 4, coarse: 16}  # km
+  courant: 0.6  # of the largest stable step
+  least_depth: 2.0  # m, of a water cell
+  least_water: 0.3  # m, when the level falls
+  coast: [[-97.3, 27.2], [-96.4, 28.35], [-95.2, 28.95], [-94.7, 29.35], [-93.8, 29.7], [-92.3, 29.53], [-91.3, 29.2], [-90.2, 29.1]]
+  points: 60  # along the coast, where the water level is read
+  heading: 325.0  # degrees from north: where the storms go
+  hours: [-30.0, 9.0]  # around the landfall
+  shape: 1.4  # B of Holland's wind profile
+  surface: 0.85  # of the wind of the profile, near the water
+  inflow: 20.0  # degrees, towards the middle of the storm
+  carried: 0.5  # of the speed of the storm that is added to the strongest wind
+  wind_drag: {still: 0.75e-3, slope: 0.067e-3, most: 3.0e-3}  # s/m for the slope
+  bottom_drag: 0.0025
+
+storms:
+  place: [200.0, 500.0]  # km along the coast
+  drop: [30.0, 100.0]  # hPa
+  radius: [20.0, 70.0]  # km
+  speed: [3.0, 9.0]  # m/s
+  runs: {fine: 48, test: 56, coarse: 512}
+  seeds: {fine: 1, test: 2, coarse: 3}
+
+model:
+  smoothness: 2.5  # of every Matérn kernel
+  # normal priors of the settings, mean and spread. Lengths are in units of the box of storms, sizes in units of a point's spread
+  priors: {log_length: [0.0, 1.0], log_size: [0.0, 1.0], log_rest: [-1.5, 1.0], ratio: [1.0, 0.5], shift: [0.0, 1.0], log_noise: [-4.0, 1.0]}
+  steps: 300  # of the optimiser, at the most
+
+budget:
+  exchange: 54  # coarse runs in the time of a fine one, as measured
+  given: 2  # fine runs that are given up for coarse ones
+  budgets: [6, 12, 24, 48]  # fine runs
+  repeats: 3  # sets of fine runs for each budget, where there are enough
+
+latent:
+  counts: [1, 2, 3, 4, 5, 6, 8, 10, 14]
+
+broken:
+  read: 8  # storms that the broken gauge has seen
+  near: 3  # neighbours on each side
+  points: [18, 48, 3]  # of the coast: first, last, step
+
+line:  # one storm that comes ashore at different places
+  storm: [65.0, 40.0, 5.5]  # hPa, km, m/s
+  places: {fine: [180.0, 520.0, 32], coarse: [180.0, 520.0, 52]}  # km along the coast
+  film: 330.0  # km along the coast: the storm that is shown on the map
+  frames: 26
+  finer: 2  # km: the cells of one more run of this storm, to see what is left of the grid
+
+slice:
+  point: 28  # of the coast, High Island
+  fine: 5  # runs, evenly from those of the line
+
+draw:
+  latents: 8  # in the storms that the reader makes
+  thin: 2  # every so many cells of the fine map, in each direction
+  mixing: 5  # shapes along the coast that are drawn

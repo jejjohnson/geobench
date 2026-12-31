@@ -1,0 +1,188 @@
+# The western half of the Mediterranean over 2017, for the challenge
+# https://github.com/ocean-data-challenges/2024c_DC_4DMedSea-ESA. The two halves overlap
+# from 14 to 18° E, where the scored map goes from one to the other in a straight line.
+#
+# HaiYang-2A in 2017 is the score and nothing else. The settings were compared in
+# 4dmed_west_2018.yaml against SARAL, and those of mediterranean_tuning.yaml stayed: the
+# fit behind them read HaiYang-2A in the winters of 2018 and 2020. `group`, the days
+# that one solve maps, is lower here than there, as six satellites need more memory.
+
+# The tracks are the challenge's, from its `obs.tar.gz`, one file for each satellite.
+record: tracks_4dmed_2017
+task: reanalysis
+days: ["2017-01-01", "2017-12-31"]
+box: {lon: [-6.0, 20.0], lat: [30.0, 46.0]}
+# the Bay of Biscay, mapped apart
+without: [{lon: [-6.0, 0.0], lat: [42.5, 46.0]}]
+grid: {lon: [-6.0, 18.0, 0.1], lat: [30.0, 46.0, 0.1]}
+land: data/processed/4dmed_west_land.nc
+# the broad part, the same for DYMOST and 4DVarQG, is made 12 days at a time and kept
+kept_days: 12
+passes: dt_med_{mission}.nc
+missions: [alg, c2, j2g, j2n, j3, s3a]
+# `cmems_obs-sl_med_phy-mdt_my_l4-0.0417deg_P20Y`, which `fetch_altimeters.py
+# mean-topography` gets for the 2018 experiment
+topography: {file: mdt.nc, level: {mdt: 1}, offset: -0.05}
+
+score:
+  mission: h2ag
+  box: {lon: [-6.0, 16.0], lat: [30.0, 46.0]}
+  of: sla
+  level: {sla_filtered: 1}
+  spectrum: {segment_km: 300.0, spacing_km: 6.386818, overlap: 0.5}
+
+runs:
+  # the settings of the challenge's own optimal interpolation
+  plain:
+    level: &level {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 62.38}]
+    noise: 0.05
+    reach: 14.0
+    group: 5
+  # what the tuning in the Gulf Stream kept, unchanged
+  gulf_stream:
+    level: *level
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+    group: 5
+  # what the tuning kept: fitted on the tracks of 2018 and 2020, points every 20 km
+  improved:
+    level: *level
+    average: 3
+    scales: &fitted
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+      - {std: 0.018853, days: 5.8017, north: 23.214, east: 23.449}
+      - {std: 0.022620, days: 6.4380, north: 353.70, east: 430.61}
+      - {std: 0.060056, days: 6.7192, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.029455, days: 98.049, north: 1674.9, east: 1416.5}
+    noise: 0.015996
+    reach: 16.0
+    group: 2
+  # the published wave packets, unchanged
+  packets_plain:
+    level: *level
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 5
+  # what the tuning kept
+  packets_improved:
+    level: *level
+    average: 3
+    packets:
+      - {km: 60.0, std: 0.0014957, days: 9.2604}
+      - {km: 86.0, std: 0.0023258, days: 10.702}
+      - {km: 123.0, std: 0.0035829, days: 15.658}
+      - {km: 175.0, std: 0.0047242, days: 28.111}
+      - {km: 251.0, std: 0.0025569, days: 61.120}
+      - {km: 359.0, std: 0.0041593, days: 63.625}
+    shape: {overlap: 2, cycles: 2.5}
+    scales:
+      - {std: 0.024245, days: 6.9554, north: 264.99, east: 296.31}
+      - {std: 0.063509, days: 6.8481, north: 1.0e+5, east: 1.0e+5}
+      - {std: 0.024886, days: 90.803, north: 1857.5, east: 1407.8}
+    noise: 0.016882
+    reach: 16.0
+    group: 3
+
+  # the parts of `improved` that are not its large, lasting eddies, and those eddies alone
+  broad: &broad
+    level: *level
+    average: 3
+    scales: *fitted
+    noise: 0.015996
+    reach: 16.0
+    group: 4
+    part: [1, 2, 3, 4]
+  eddies:
+    level: *level
+    average: 3
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.680, east: 44.279}
+    noise: 0.015996
+    reach: 16.0
+    group: 2
+  # DYMOST with the published settings, but for the wave speed of this sea
+  dymost_plain:
+    level: *level
+    average: 5
+    around: plain
+    land: &land data/processed/4dmed_west_land.nc
+    pad: 10
+    wide: &coarse
+      lon: [-6.0, 20.0, 0.2]
+      lat: [30.0, 46.0, 0.2]
+      # both files are from `map_altimeters.py coast 4dmed_west_2017 …`
+      topography: data/processed/4dmed_west_mdt.nc
+    error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
+    noise: 0.01
+    flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+    squares: {size: 9.0, overlap: 1.5, rim: 2.0, reach: 3.0}
+  # what the tuning kept, `dymost_patched` there: 9° at a time, since the time of a fit
+  # grows with the cube of its area
+  dymost_improved:
+    level: *level
+    average: 3
+    broad: broad
+    around: eddies
+    land: *land
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.027721, days: 26.153, north: 44.5, east: 44.5}
+    noise: 0.015996
+    repeats: 1
+    flow: {wave_speed: 0.9, beta: true, spacing: 15.0, shortest: 100.0, every: 5}
+    squares: {size: 9.0, overlap: 1.5, rim: 1.0, reach: 1.5}
+  # 4DVarQG with the published settings, but for the wave speed: QG runs free between its
+  # edges
+  qg_plain:
+    level: *level
+    average: 5
+    around: plain
+    land: *land
+    wide: *coarse
+    windows: {window: 15, overlap: 5, pad: 3}
+    prior: {km: [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3], flux: 0.021, days: 5.0, start: 0.0, slope: 2.0}
+    noise: 0.01
+    physics: {follow: 0.0, wave_speed: 0.9, beta: false, spacing: 15.0, substeps: 3}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # what the tuning kept
+  qg_improved:
+    level: *level
+    average: 3
+    broad: broad
+    around: eddies
+    land: null
+    wide: *coarse
+    windows: {window: 15, overlap: 5, pad: 5}
+    prior: {km: [123.0, 175.0, 251.0, 359.0], flux: 0.0077, days: 40.0, start: 0.0037, slope: 1.5}
+    noise: 0.015996
+    physics: {follow: 0.5, wave_speed: 0.9, beta: true, spacing: 15.0, substeps: 3}
+    descent: *descent
+
+labels:
+  plain: GeoStack OI (plain)
+  gulf_stream: GeoStack OI (Gulf Stream settings)
+  improved: GeoStack OI (improved)
+  packets_plain: GeoStack MIOST (plain)
+  packets_improved: GeoStack MIOST (improved)
+  dymost_plain: GeoStack DYMOST (plain)
+  dymost_improved: GeoStack DYMOST (improved)
+  qg_plain: GeoStack 4DVarQG (plain)
+  qg_improved: GeoStack 4DVarQG (improved)

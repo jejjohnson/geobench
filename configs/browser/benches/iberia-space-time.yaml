@@ -1,0 +1,24 @@
+# A tutorial report on a trend that is a map, in summers that are maps too. Its test is the summers after 2005, so it has no
+# parts and no results, and its page shows the report's figures.
+id: iberia-space-time
+problem: extreme-values
+dataset: iberia-summer-heat
+name: A trend on the map, and summers that are maps
+report: xev-spatial-fields
+drawn_by: draw_space_time
+hidden: "The 20 summers from 2006 on at all stations. Asked of one station at a time, and of the mean over all of them."
+seen: "the hottest day of each summer from 1961 to 2005 at 74 stations, their height and coast, and the warming of the globe"
+rival: normal-maxima
+verdict: >-
+  Mainland Spain and the Balearic Islands warm by 2.7 degC (2.2 to 3.1) on the hottest day of the summer for each degC of the
+  globe. A model without a push of the summer claims a range three times as narrow, and the mean over the stations leaves
+  its 90 % range in 12 of 20 unseen summers, against 1 with a push that is a map. One slope for all is as good as a map of slopes.
+# The report's figures, by the name of their file: its stage `draw_space_time` writes them for this page.
+figures:
+  record: The hottest day of each summer
+  summers: A hot summer is a map
+  trends: How fast each place warms
+  warmer: The map at another climate
+  ahead: Summers that the fit hasn't seen
+next: >-
+  Whether two places get their worst day on the same day, and stations that moved.

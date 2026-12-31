@@ -1,0 +1,51 @@
+# The figures of the page on Matheron's rule: `pixi run dvc repro reports/gp-matheron-rule/dvc.yaml`
+# One thread a process: `boxes` runs four at a time, and the times in `fits/passage.json` are for one core
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - data/floor.npz
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - fit
+          - model
+    outs:
+      - fits/passage.json
+      - fits/passage.npz
+  boxes:
+    cmd: env OPENBLAS_NUM_THREADS=1 python boxes.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - boxes.py
+      - data/floor.npz
+      - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - boxes
+          - model
+    outs:
+      - fits/boxes.csv
+      - fits/boxes.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - data/floor.npz
+      - draw.py
+      - fits/boxes.csv
+      - fits/passage.json
+      - fits/passage.npz
+      - matheron.js
+      - model.py
+    params:
+      - ../../configs/reports/gp-matheron-rule.yaml:
+          - model
+    outs:
+      - html

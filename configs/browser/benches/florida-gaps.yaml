@@ -1,0 +1,83 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The scenario runs the methods and saves the filled record;
+# scripts/score_bench.py scores it (stage browser_bench@florida-gaps), so no number is typed
+# here. .claude/rules/browser.md says what each key is.
+id: florida-gaps
+problem: gap-in-a-record
+dataset: florida-current
+name: Ten silent days in the Florida Current
+scenario: florida_current_gaps_v1
+hidden: "A tenth of the measured days, in blocks of ten: {all.cells:,.0f} days in {gaps:.0f} gaps. Where two blocks meet, the gap lasts twenty."
+seen: "before and after: the other {given:,.0f} measured days"
+rival: straight-line
+# How the splits, numbered from 1, are called on the page, and the year each begins.
+split_name: period
+split_axis: First year of the period
+splits: [1982, 1987, 1992, 1997, 2002, 2007, 2012, 2017]
+score: {name: RMSE, unit: Sv, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  A straight line across the gap misses by {line.all.rmse:.2f} Sv, and a Gaussian process by
+  {gp.all.rmse:.2f} Sv. What the Gaussian process adds is the range: its 90 % range holds
+  {gp.inside:.0f} % of the hidden readings.
+why: >-
+  The memory that the fit finds is a little longer than most of the gaps. Across a gap that short,
+  the best guess of a Gaussian process is nearly a straight line, with a slight pull towards the
+  usual transport. Assume a memory ten times as long and the guess hardly moves, but the 90 % range
+  shrinks until it holds only {gp_long_memory.inside:.0f} % of the readings.
+next: >-
+  Gaps of 1, 30 and 90 days, to see where the Gaussian process pulls away from the line. A method
+  that also sees another record, such as the sea level on both sides of the strait, could guess the
+  movement inside the gap, which nothing here does.
+
+# One score for each part. The first is the one that lists show. `days_away` counts the days to
+# the nearest reading that the method was given.
+parts:
+  - {id: all, label: All hidden days}
+  - {id: edge, label: Next to a reading, days_away: [1, 1]}
+  - {id: middle, label: 4 days or more from a reading, days_away: [4, 1000]}
+  - {id: long, label: In gaps longer than ten days, gap_days: [11, 1000]}
+
+# Who answered. `maps` names the variant of the scenario that holds the answer, and `from` which
+# column of its file it is. `short` is the name in a plot, and `like` names the result whose
+# colour it shares there.
+results:
+  - id: line
+    short: Straight line
+    model: straight-line
+    setup: from the last reading before the gap to the first one after it
+    from: rival
+    maps: {maps: baseline}
+  - id: gp
+    short: Gaussian process
+    model: gp
+    setup: "exponential covariance, fitted to the days that were given, by a Kalman smoother"
+    from: prediction
+    maps: {maps: baseline}
+  - id: gp_long_memory
+    short: "Gaussian process, memory too long"
+    like: gp
+    model: gp
+    setup: the same, with a memory ten times as long as the fitted one
+    from: prediction
+    maps: {maps: time_scale_ten_times_too_long}
+
+# The error by how many days a hidden day lies from the nearest reading   [d].
+ages: [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 10]]
+
+# How many quantiles of a normal distribution its CRPS is taken over.
+crps_levels: 200
+
+# What the page’s plots hold: the gap to start with, counted from 0 (ten days, with an error close
+# to that of all gaps, and no other gap beside it), the days to show on both
+# sides of it, and the step that values are rounded to [Sv].
+shown: {gap: 86, around: 20, step: 0.01, axis: Transport}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: filled-gap}
+  where: {plot: error-by-distance}
+  range: {plot: [calibration, coverage-by-split]}
+  blind: {plot: [possible-paths, movement-kept]}
+  # and the margin: does the gain hold in every period?
+  steady: {plot: error-by-split}

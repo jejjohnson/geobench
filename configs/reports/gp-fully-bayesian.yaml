@@ -1,0 +1,8 @@
+# The settings of reports/gp-fully-bayesian, a section for each script (geobench.tutorials.settings reads them).
+
+draw_spectral:
+  whole: {sizes: [36, 22], half_widths: [10.2, 3.2]}
+  narrow: {half_widths: [3.0, 3.2]}  # the window's box
+  east: [-8.5, 8.7, 0.05]  # for np.arange
+  north: [-2.2, 2.2001, 0.05]  # for np.arange
+  rain_settings: [9.0, 1.4, 2.4, 1.05]  # plain round settings, not a fit

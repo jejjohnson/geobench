@@ -1,0 +1,370 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../xev-seville-hottest-day/data/noaa.csv
+      hash: md5
+      md5: 1d7eb4c9c9e1c1bf12d63a73d4b373d0
+      size: 441627
+    - path: ../xev-seville-hottest-day/fits/fit.json
+      hash: md5
+      md5: cc8c098271e41587dc1e7c1dbc5017b7
+      size: 13115
+    - path: data/inland.csv
+      hash: md5
+      md5: 923b17128c4c2e985ae4b25dee72f24a
+      size: 13940
+    - path: data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/station.csv
+      hash: md5
+      md5: dd3e657c943e591dfb0fd5331d045099
+      size: 71361
+    - path: fit.py
+      hash: md5
+      md5: 0e345e6de269bae261748296dcd37057
+      size: 8381
+    - path: pyproject.toml
+      hash: md5
+      md5: 2b1efb0de3c9e8fb5f56dbf13db9ddd9
+      size: 538
+    - path: rain.py
+      hash: md5
+      md5: 6c15fb94f27b394b7da8c7017ee0d533
+      size: 5335
+    - path: uv.lock
+      hash: md5
+      md5: d0b1d8ff928884a3f13486a6f3618029
+      size: 53141
+    params:
+      ../../configs/reports/xev-seville-hottest-day.yaml:
+        seville:
+          last: 2022
+          months:
+          - 5
+          - 10
+          days_at_least: 20
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+            slope: 1.0
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+      ../../configs/reports/xev-valencia-wettest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          storm: 1956
+          october: 2024-10
+          first_end: 1955
+          grids:
+            gev:
+              location:
+              - 20.0
+              - 130.0
+              - 111
+              scale:
+              - 8.0
+              - 108.0
+              - 101
+              shape:
+              - -0.5
+              - 0.9
+              - 113
+            normal:
+              location:
+              - 10.0
+              - 160.0
+              - 251
+              scale:
+              - 10.0
+              - 135.0
+              - 251
+          seed: 0
+          kept: 2000
+          chance: 1000
+        rain:
+          first: 1938
+          last: 2025
+          wet: 1.0
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: fits/draws.npz
+      hash: md5
+      md5: a37d992806a434c45355b1bc3e6811f8
+      size: 104207
+    - path: fits/fit.json
+      hash: md5
+      md5: ca340516ee5663ff67b5b8bf6b0a7529
+      size: 39817
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: fit.py
+      hash: md5
+      md5: 0e345e6de269bae261748296dcd37057
+      size: 8381
+    - path: fits/fit.json
+      hash: md5
+      md5: ca340516ee5663ff67b5b8bf6b0a7529
+      size: 39817
+    - path: judge.py
+      hash: md5
+      md5: d9853ef75a7bad1f1452d2bb17fa8402
+      size: 2494
+    - path: pyproject.toml
+      hash: md5
+      md5: 2b1efb0de3c9e8fb5f56dbf13db9ddd9
+      size: 538
+    - path: rain.py
+      hash: md5
+      md5: 6c15fb94f27b394b7da8c7017ee0d533
+      size: 5335
+    - path: uv.lock
+      hash: md5
+      md5: d0b1d8ff928884a3f13486a6f3618029
+      size: 53141
+    params:
+      ../../configs/reports/xev-valencia-wettest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          storm: 1956
+          october: 2024-10
+          first_end: 1955
+          grids:
+            gev:
+              location:
+              - 20.0
+              - 130.0
+              - 111
+              scale:
+              - 8.0
+              - 108.0
+              - 101
+              shape:
+              - -0.5
+              - 0.9
+              - 113
+            normal:
+              location:
+              - 10.0
+              - 160.0
+              - 251
+              scale:
+              - 10.0
+              - 135.0
+              - 251
+          seed: 0
+          kept: 2000
+          chance: 1000
+        judge:
+          records: 400
+          years:
+          - 40
+          - 88
+          period: 100
+          inside: 0.9
+          coarser: 3
+          seed: 1
+        rain:
+          first: 1938
+          last: 2025
+          wet: 1.0
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 9fee359e795354885d7acc13b3cf5958
+      size: 1072
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/fits/draws.npz
+      hash: md5
+      md5: 86976bbf5723af4a00c089dd5050a0f9
+      size: 44500
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/station.csv
+      hash: md5
+      md5: dd3e657c943e591dfb0fd5331d045099
+      size: 71361
+    - path: draw.py
+      hash: md5
+      md5: 3cb1814ae3ac78cabf9a6b96c2f54c8f
+      size: 3996
+    - path: fits/draws.npz
+      hash: md5
+      md5: a37d992806a434c45355b1bc3e6811f8
+      size: 104207
+    - path: fits/fit.json
+      hash: md5
+      md5: ca340516ee5663ff67b5b8bf6b0a7529
+      size: 39817
+    - path: rain.js
+      hash: md5
+      md5: 7f882318123f29dc9d2e398f486b873f
+      size: 16488
+    - path: rain.py
+      hash: md5
+      md5: 6c15fb94f27b394b7da8c7017ee0d533
+      size: 5335
+    - path: uv.lock
+      hash: md5
+      md5: d0b1d8ff928884a3f13486a6f3618029
+      size: 53141
+    params:
+      ../../configs/reports/xev-valencia-wettest-day.yaml:
+        fit:
+          period: 100
+          periods:
+          - 10
+          - 50
+          - 100
+          - 500
+          inside: 0.9
+          storm: 1956
+          october: 2024-10
+          first_end: 1955
+          grids:
+            gev:
+              location:
+              - 20.0
+              - 130.0
+              - 111
+              scale:
+              - 8.0
+              - 108.0
+              - 101
+              shape:
+              - -0.5
+              - 0.9
+              - 113
+            normal:
+              location:
+              - 10.0
+              - 160.0
+              - 251
+              scale:
+              - 10.0
+              - 135.0
+              - 251
+          seed: 0
+          kept: 2000
+          chance: 1000
+        rain:
+          first: 1938
+          last: 2025
+          wet: 1.0
+          prior:
+            centre: 60.0
+            reach: 40.0
+            spread: 50.0
+            shape: 0.2
+          warmup: 1000
+          draws: 2000
+          chains: 4
+          accept: 0.95
+          seed: 0
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-wettest-day
+      hash: md5
+      md5: 88a6446711621d468ca3e9945ec2fbc8.dir
+      size: 1847962
+      nfiles: 8
+    - path: html
+      hash: md5
+      md5: 88a6446711621d468ca3e9945ec2fbc8.dir
+      size: 1847962
+      nfiles: 8

@@ -1,0 +1,104 @@
+# The kinds of problem that the browser (docs/apps/browser) introduces, and the problems of
+# each kind. A problem with a file of the same id in problems/ has a page; the others are
+# named here and wait for theirs. .claude/rules/browser.md says what each key is.
+- id: interpolation
+  name: Interpolation
+  question: What would we have measured where nobody measured?
+  intro: >-
+    Some readings are missing, or were never taken, and we want their values. The places we ask
+    about lie among readings that we have: inside a record, inside a map, or between two satellite
+    tracks.
+  have: Readings around the hole
+  want: The readings inside it
+  check: >-
+    Hide readings that we do have. This is the easiest kind to check, if what we hide looks like
+    what is really missing: a cloud takes a whole patch, and not single pixels.
+  tell: Look at where the readings are.
+  kinds:
+    - {id: gap-in-a-record, name: A gap in a record, group: Gap filling, ask: "What did the instrument miss while it was silent?", tell: They lie on two sides in time.}
+    - {id: hole-in-a-map, name: A hole in a map, group: Gap filling, ask: "What is under the clouds?", tell: They lie all around.}
+    - {id: spatial-mapping, name: Spatial mapping, ask: "What does the whole map look like, from scattered readings?", tell: "They are scattered, and most of the map was never seen."}
+    - {id: one-quantity-from-another, name: One quantity from another, group: Multi-sensor fusion, ask: "The salinity sensor died. What can the temperature still tell us?", tell: They measure something else at the same place.}
+    - {id: instrument-to-instrument, name: Instrument to instrument, group: Multi-sensor fusion, ask: "What would the second satellite have seen?", tell: They measure the same thing with another instrument.}
+- id: state-estimation
+  name: State estimation
+  question: What is the hidden thing behind the readings?
+  intro: >-
+    We never measure the thing we want. It can be a number, such as how fast a sea warms, or a
+    place, such as where a lost buoy is. The readings are of something else, and they only hint at
+    it.
+  have: Readings of something else
+  want: A number, a chance, a flag or a place
+  check: >-
+    Harder than interpolation, since the true answer is rarely known. We need a second instrument
+    or a known event. Without one, we test what the estimate predicts.
+  tell: Look at what the hidden thing is.
+  kinds:
+    - {id: parameters-and-trends, name: Parameters and trends, ask: "How fast does it warm, and how sure are we?", tell: A fixed number.}
+    - {id: extreme-values, name: Extreme values, ask: "How hot can the hottest day of a year get?", tell: "The tail: how likely a value is that hardly ever comes."}
+    - {id: detection, name: Detection, ask: "Which readings don’t belong here?", tell: A yes or no for each reading.}
+    - {id: data-assimilation, name: Data assimilation, ask: "Where is the thing now, if a model says how it moves?", tell: A state that moves in time.}
+- id: forecasting
+  name: Forecasting
+  question: What comes after the data end?
+  intro: >-
+    We have readings on one side only, the past. That is what makes it harder than filling a gap,
+    even with the same instrument and the same number of days.
+  have: Everything up to today
+  want: What comes next
+  check: >-
+    Wait, or hide later years. Nothing from those years may leak in, and that includes the settings
+    and the usual season.
+  tell: Look at which simple rival is hard to beat.
+  kinds:
+    - {id: short-range, name: Short-range, ask: "What will it read tomorrow?", tell: "Hours and days: the last reading, fading back to the season."}
+    - {id: medium-range, name: Medium-range, ask: "What will it read in some weeks?", tell: "Weeks: the usual year."}
+- id: emulation
+  name: Emulation
+  question: Can a cheap model replace a simulator?
+  intro: >-
+    A simulator gives the right answer slowly. We pay for a few runs, and a cheap model learns to
+    guess the others.
+  have: A few runs of the simulator
+  want: Its output for any new input
+  check: >-
+    The simulator itself, so we can make as much truth as we can pay for. It tells us if the copy
+    is good, and not if the simulator is right about the ocean.
+  kinds: []
+- id: identification
+  name: Identification
+  question: Which law made the data?
+  intro: >-
+    In every other category the answer is a set of values. Here it is a rule: something we can run
+    on states it never saw. It can be an equation, a table or a network, since we compare what
+    rules do and not how they are written.
+  have: Records of something that moves
+  want: The rule that moves it
+  check: >-
+    A simulation in which we know the true rule. With real data we can only test what the rule
+    predicts.
+  kinds: []
+- id: representation
+  name: Representation
+  question: Is there a short code for the data?
+  intro: >-
+    A temperature profile of an Argo float has a value at each of many depths, and most of them say
+    the same thing. We look for a few numbers that stand for the whole.
+  have: Many samples, and how long the code may be
+  want: A rule that turns a sample into its code
+  check: >-
+    A code has no true value. We can only check a later task that uses it, such as filling in
+    hidden depths.
+  kinds: []
+- id: counterfactual
+  name: Counterfactual
+  question: What if something had been different?
+  intro: >-
+    We ask about a world that never happened: the same heatwave without the warming, or the same
+    years without El Niño. We know what drove the real world, and change one of those things.
+  have: What happened, and what drove it
+  want: What would have happened otherwise
+  check: >-
+    Nobody can measure the other world, so this is the hardest kind to check. We need a stand-in: a
+    simulator run in both worlds, or a cooler period that did happen.
+  kinds: []

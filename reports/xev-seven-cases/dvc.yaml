@@ -1,0 +1,442 @@
+# The fits and figures of the pages of chapter 24 of the extremes series: `pixi run dvc repro reports/xev-seven-cases/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and the slowest (`fit_aftershocks`) takes some 12 minutes on four cores.
+# `fetch_sea.py`, `fetch_wind.py` and `fetch_rain.py` aren't stages: they read open copies on the web and write `data/`, which `data.dvc` holds.
+stages:
+  fit_july:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python fit_july.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-cube/data
+      - ../xev-iberia-drivers/data
+      - ../xev-iberia-drivers/laws.py
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data
+      - ../xev-two-climates/climates.py
+      - cases.py
+      - fit_july.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_warming
+          - laws
+          - maps
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_july
+      - ../../configs/reports/xev-two-climates.yaml:
+          - climates
+    outs:
+      - fits/july.json
+      - fits/july.npz
+  fit_rain:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python fit_rain.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - cases.py
+      - data
+      - fit_rain.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_rain
+    outs:
+      - fits/rain.json
+  fit_sea:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python fit_sea.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-iberia-drivers/data
+      - ../xev-iberia-drivers/maps.py
+      - ../xev-iberia-space-maxima/data
+      - cases.py
+      - data
+      - fit_sea.py
+      - pyproject.toml
+      - sea.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - maps
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_sea
+          - sea
+    outs:
+      - fits/sea.json
+      - fits/sea.npz
+  fit_storms:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python fit_storms.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-nao-storm-counts/data
+      - ../xev-nao-storm-counts/lows.py
+      - cases.py
+      - data
+      - fit_storms.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-nao-storm-counts.yaml:
+          - lows
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_storms
+    outs:
+      - fits/storms.json
+  fit_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python fit_leak.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/chain.py
+      - ../xev-permian-looks/drawing_lots.py
+      - ../xev-permian-looks/looks.py
+      - cases.py
+      - fit_leak.py
+      - leak.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - looks
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_leak
+    outs:
+      - fits/leak.json
+      - fits/leak_draws.npz
+  fit_law:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python fit_law.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - fit_law.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - fit_law
+    outs:
+      - fits/law.json
+  fit_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python fit_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - fit_aftershocks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - fit_aftershocks
+    outs:
+      - fits/aftershocks.json
+      - fits/aftershocks.npz
+  check_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python check_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - check_aftershocks.py
+      - fit_law.py
+      - fits/aftershocks.json
+      - fits/law.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - check_aftershocks
+          - fit_law
+    outs:
+      - fits/aftershock_checks.json
+  check_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python check_leak.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/chain.py
+      - ../xev-permian-looks/drawing_lots.py
+      - ../xev-permian-looks/looks.py
+      - cases.py
+      - check_leak.py
+      - fits/leak_draws.npz
+      - leak.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - looks
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_leak
+    outs:
+      - fits/leak_checks.json
+  draw_july:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_july.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/data
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - cases.py
+      - draw_july.py
+      - fits/july.json
+      - fits/july.npz
+      - july_2022.js
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_july
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/iberia-july-2022
+      - html/july_2022
+  draw_rain:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_rain.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - cases.py
+      - draw_rain.py
+      - fits/rain.json
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+      - valencia_rain.js
+    params:
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fetch_rain
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/valencia-october-2024
+      - html/valencia_rain
+  draw_sea:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_sea.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - cases.py
+      - draw_sea.py
+      - fits/sea.json
+      - fits/sea.npz
+      - marine_heatwaves.js
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - sea.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - panels
+          - sea
+    outs:
+      - ../../docs/apps/browser/data/mediterranean-marine-heatwaves
+      - html/marine_heatwaves
+  draw_storms:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_storms.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-nao-storm-counts/data
+      - ../xev-nao-storm-counts/lows.py
+      - ../xev-seville-hottest-day/seville.js
+      - cases.py
+      - draw_storms.py
+      - fit_storms.py
+      - fits/storms.json
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+      - winter_storms.js
+    params:
+      - ../../configs/reports/xev-nao-storm-counts.yaml:
+          - lows
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_storms
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/north-sea-winter-storms
+      - html/winter_storms
+  draw_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - aftershock_forecast.js
+      - cases.py
+      - draw_aftershocks.py
+      - fits/aftershock_checks.json
+      - fits/aftershocks.json
+      - fits/aftershocks.npz
+      - fits/law.json
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/central-italy-first-hours
+      - html/aftershock_forecast
+  draw_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_leak.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-permian-looks/chain.py
+      - ../xev-permian-looks/drawing_lots.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-seville-hottest-day/seville.js
+      - cases.py
+      - draw_leak.py
+      - fit_leak.py
+      - fits/leak.json
+      - fits/leak_checks.json
+      - leak.py
+      - methane_source.js
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - chain
+          - drawing_lots
+          - looks
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - cases
+          - fit_leak
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/permian-one-source
+      - html/methane_source

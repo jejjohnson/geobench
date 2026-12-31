@@ -1,0 +1,24 @@
+# The figures of the introduction to the GP tutorials: `pixi run dvc repro reports/gp-four-forms/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - data/crossings.csv
+      - fit.py
+    params:
+      - ../../configs/reports/gp-four-forms.yaml:
+          - fit
+    outs:
+      - fits
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - data/land.json
+      - data/times.csv
+      - draw.py
+      - fits
+      - start.css
+      - start.js
+    outs:
+      - html

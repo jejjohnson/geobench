@@ -1,0 +1,330 @@
+# The fits and figures of the pages of chapter 7 of the extremes series: `pixi run dvc repro reports/xev-iberia-drivers/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes more than two minutes on four cores, but for `fit_local_sea` with ten.
+# A page has two stages, `fit_<page>` and `draw_<page>`. The heat is that of `../xev-iberia-space-maxima`.
+stages:
+  fit_warming:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_warming.py
+    deps:
+      - ../xev-iberia-space-maxima/data/days.npz
+      - data/globe.csv
+      - fit_warming.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_warming
+          - laws
+          - maps
+    outs:
+      - fits/warming.json
+      - fits/warming.npz
+  draw_warming:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_warming.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-seville-hottest-day/seville.js
+      - draw_warming.py
+      - drivers.js
+      - figures.py
+      - fits/warming.json
+      - fits/warming.npz
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+      - warming.js
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_warming
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/iberia-warming-heat
+      - html/warming
+  fit_nao:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_nao.py
+    deps:
+      - ../xev-iberia-space-maxima/data/days.npz
+      - data/globe.csv
+      - data/indices.csv
+      - data/rain.npz
+      - fit_nao.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_nao
+          - laws
+          - maps
+          - rain
+    outs:
+      - fits/nao.json
+      - fits/nao.npz
+  draw_nao:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_nao.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-seville-hottest-day/seville.js
+      - data/rain.npz
+      - draw_nao.py
+      - drivers.js
+      - figures.py
+      - fits/nao.json
+      - fits/nao.npz
+      - laws.py
+      - maps.py
+      - nao.js
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_nao
+          - laws
+          - maps
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/iberia-nao-rain
+      - html/nao
+  fit_far:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_far.py
+    deps:
+      - ../xev-iberia-space-maxima/data/days.npz
+      - data/globe.csv
+      - data/indices.csv
+      - data/rain.npz
+      - fit_far.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - rain.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_far
+          - laws
+          - maps
+          - rain
+    outs:
+      - fits/far.json
+      - fits/far.npz
+  draw_far:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_far.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-space-maxima/data/days.npz
+      - ../xev-seville-hottest-day/seville.js
+      - data/rain.npz
+      - draw_far.py
+      - drivers.js
+      - far.js
+      - figures.py
+      - fits/far.json
+      - fits/far.npz
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_far
+          - laws
+          - maps
+          - rain
+    outs:
+      - ../../docs/apps/browser/data/iberia-far-drivers
+      - html/far
+  fit_harmonics:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_harmonics.py
+    deps:
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - fit_harmonics.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - laws
+          - maps
+    outs:
+      - fits/harmonics.json
+  draw_harmonics:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_harmonics.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_harmonics.py
+      - drivers.js
+      - figures.py
+      - fit_harmonics.py
+      - fits/harmonics.json
+      - harmonics.js
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/valencia-monthly-waves
+      - html/harmonics
+  fit_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_which.py
+    deps:
+      - ../xev-iberia-space-maxima/data/days.npz
+      - data/indices.csv
+      - data/rain.npz
+      - fit_which.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - rain.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_which
+          - laws
+          - maps
+          - rain
+    outs:
+      - fits/which.json
+  draw_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_which.py
+      - drivers.js
+      - figures.py
+      - fits/which.json
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+      - which.js
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_which
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/seville-which-index
+      - html/which
+  fit_local_sea:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_local_sea.py
+    deps:
+      - ../xev-seven-cases/data/sea.npz
+      - ../xev-valencia-rain-drivers/data/lows.csv
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - ../../src/geobench/tutorials/globe.py
+      - data/globe.csv
+      - fit_harmonics.py
+      - fit_local_sea.py
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - sea/gauges.csv
+      - sea/water.csv
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - fit_local_sea
+          - laws
+          - maps
+    outs:
+      - fits/local_sea.json
+  fit_local_power:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_local_power.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - fit_harmonics.py
+      - fit_local_power.py
+      - fit_local_sea.py
+      - fits/local_sea.json
+      - laws.py
+      - maps.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_harmonics
+          - fit_local_sea
+          - laws
+          - maps
+    outs:
+      - fits/local_power.json
+  draw_local_sea:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_local_sea.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-valencia-wettest-day/data/noaa.csv
+      - draw_local_sea.py
+      - drivers.js
+      - figures.py
+      - fits/local_power.json
+      - fits/local_sea.json
+      - laws.py
+      - local_sea.js
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-drivers.yaml:
+          - fit_local_sea
+          - laws
+          - maps
+    outs:
+      - ../../docs/apps/browser/data/valencia-local-sea
+      - html/local_sea

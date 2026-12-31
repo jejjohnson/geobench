@@ -1,0 +1,9 @@
+# Sea level along the tracks of six altimeters in 2016, in the box of the 2021a mapping
+# challenge (285 to 315° E, 23 to 53° N), which tunes the maps of 2017.
+# - source: Copernicus Marine, SEALEVEL_GLO_PHY_L3_MY_008_062, version 202411, datasets
+#   cmems_obs-sl_glo_phy-ssh_my_<mission>-l3-duacs_PT1S; it needs a free account;
+# - missions: alg, h2ag, j2, j2n, j3 and s3a, one file each.
+# `scripts/fetch_altimeters.py tracks` makes the files, so `files` is empty: there is no
+# address to download them from as they are. No stage of dvc.yaml reads this record.
+id: tracks_2016
+files: []

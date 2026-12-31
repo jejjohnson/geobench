@@ -1,0 +1,96 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The scenario runs the methods and saves their maps;
+# scripts/score_bench.py scores them (stage browser_bench@gulf-stream-clouds), so no number
+# is typed here. .claude/rules/browser.md says what each key is.
+id: gulf-stream-clouds
+problem: hole-in-a-map
+dataset: gulf-stream-sst
+name: Gulf Stream temperature under real clouds
+scenario: gulf_stream_cloud_gaps_v1
+hidden: "Where the MODIS satellite saw no sea on that day: {all.cells:,.0f} cells are scored, over eight seasons."
+seen: before and after; with the season taken out, also the six years before
+rival: straight-line
+# How the splits, numbered from 1, are called on the page, and when each begins.
+split_name: season
+split_axis: First month of the season
+splits: [Jan 2018, Apr 2018, Jul 2018, Oct 2018, Jan 2019, Apr 2019, Jul 2019, Oct 2019]
+score: {name: RMSE, unit: °C, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  A straight line in time at each cell misses by {line.all.rmse:.2f} °C, and a few patterns by
+  {patterns.all.rmse:.2f} °C. Taking the usual season out first helps both, and the line stays ahead.
+why: >-
+  The patterns are fitted without the order of the days. A line in time knows only that
+  yesterday and tomorrow resemble today, and in this sea that is worth more.
+next: >-
+  A Gaussian process in space and time, which knows both. It would be the first answer here
+  that comes with a range.
+
+# One score for each part. The first is the one that lists show. `truth: readings` scores
+# against the satellite's own readings, which the scenario hid under clouds of a later day.
+parts:
+  - {id: all, label: All hidden cells}
+  - {id: two_days, label: Hidden 1 or 2 days, gap_days: [1, 2]}
+  - {id: ten_days, label: Hidden 10 days or more, gap_days: [10, 1000]}
+  - {id: front, label: "Along the front, the steepest tenth", only_front: true}
+  - {id: readings, label: "Against the satellite’s own readings", truth: readings}
+
+# Who answered. `maps` names the variants of the scenario that hold the answer, and `from`
+# which of the maps in their files it is. Without `readings` the part was not run. `short` is
+# the name in a plot, and `like` names the result whose colour it shares there.
+results:
+  - id: line
+    short: Line in time
+    model: straight-line
+    setup: in time, at each cell
+    from: rival
+    maps: {maps: baseline, readings: satellite_readings}
+  - id: patterns
+    short: Patterns
+    model: dineof
+    setup: "2, 5, 10 or 20 patterns, chosen on clear cells held out"
+    from: prediction
+    maps: {maps: baseline, readings: satellite_readings}
+  - id: one_pattern
+    short: One pattern
+    model: dineof
+    setup: one pattern
+    from: prediction
+    maps: {maps: one_pattern}
+  - id: line_without_season
+    short: "Line, season out"
+    like: line
+    model: straight-line
+    setup: in time, with the usual season taken out first
+    from: rival
+    maps: {maps: season_taken_out}
+  - id: patterns_without_season
+    short: "Patterns, season out"
+    like: patterns
+    model: dineof
+    setup: with the usual season taken out first
+    from: prediction
+    maps: {maps: season_taken_out}
+
+# The error by how many days in a row a cell stayed hidden   [d].
+ages: [[1, 1], [2, 2], [3, 4], [5, 7], [8, 13], [14, 20], [21, 92]]
+
+# How sharp a map is: this quantile of its slopes, over that of the true ones.
+steep_quantile: 0.9
+
+# What the page's maps hold. Of the eight seasons, the sixth (April to June 2019) hides a
+# share of the sea closest to the mean of all. The steps are what values are rounded to
+# [°C].
+shown: {split: 6, day: 45, step: 0.1, error_step: 0.01}
+
+# The wavelengths that the spectrum's upper axis names   [km].
+wavelengths: [1000, 500, 300, 200, 150, 100, 70, 50]
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: fill-maps}
+  where: {plot: [error-by-age, error-map]}
+  range: {none: Neither method gives a range. The first one that does gets a calibration curve here.}
+  blind: {plot: [front-position, wavenumber-spectrum, slope-kept]}
+  # and the margin: does the gain hold in every season?
+  steady: {plot: error-by-split}

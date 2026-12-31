@@ -1,0 +1,389 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/years.py
+      hash: md5
+      md5: 03ef3a491d7e961d3c3294a683e38f98
+      size: 2894
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/nights.csv
+      hash: md5
+      md5: 33dbf2918ec8a021323f4bdb376caea2
+      size: 521017
+    - path: fit.py
+      hash: md5
+      md5: f00e19532ec9e45a67f41296c54bdc12
+      size: 5127
+    - path: pyproject.toml
+      hash: md5
+      md5: 2aa7e261491f95e9d95327b4fdadf224
+      size: 533
+    - path: storms.py
+      hash: md5
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
+    - path: uv.lock
+      hash: md5
+      md5: 362462176cc876c74015980d52ea5480
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-storms.yaml:
+        fit:
+          quiet:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 7
+          - 10
+          - 14
+          - 20
+          - 30
+          storm: 2
+          compared:
+          - 1
+          - 2
+          - 10
+          - 30
+          longest_gap: 20
+          shuffles: 400
+          together: 11
+          seed: 0
+          halves: 2000
+          below: 0.95
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 86
+            shape:
+            - -0.4
+            - 0.9
+            - 66
+        storms:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          period: 100
+          inside: 0.9
+          rates: 9
+    outs:
+    - path: fits/fit.json
+      hash: md5
+      md5: e099f695b5cba37e6caaa50fc16defc1
+      size: 15447
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+    - path: ../../src/geobench/tutorials/climate.py
+      hash: md5
+      md5: df6e791e1989171c507c86bb8f6418e7
+      size: 4026
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/nights.csv
+      hash: md5
+      md5: 33dbf2918ec8a021323f4bdb376caea2
+      size: 521017
+    - path: judge.py
+      hash: md5
+      md5: a17f3bd66c59b8607a66150c99010992
+      size: 1500
+    - path: made.py
+      hash: md5
+      md5: e60e070251b4a09530fa9f7e366c36ee
+      size: 2686
+    - path: pyproject.toml
+      hash: md5
+      md5: 2aa7e261491f95e9d95327b4fdadf224
+      size: 533
+    - path: storms.py
+      hash: md5
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
+    - path: uv.lock
+      hash: md5
+      md5: 362462176cc876c74015980d52ea5480
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-storms.yaml:
+        judge:
+          records: 400
+          years: 88
+          memories:
+          - 0.0
+          - 0.7
+          - 0.9
+          climate:
+            since: 2000
+            season:
+            - 152
+            - 273
+            waves: 6
+            tail: 0.95
+            settle: 60
+          a_year: 3.65
+          quiet:
+          - 1
+          - 3
+          - 10
+          - 30
+          apart:
+          - 3
+          - 10
+          prior:
+            spread: 1.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.1
+            - 1.2
+            - 95
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+          truth_years: 400000
+          jobs: 12
+          cores: 4
+          seed: 1
+        storms:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          period: 100
+          inside: 0.9
+          rates: 9
+    outs:
+    - path: fits/judged.json
+      hash: md5
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/peaks.py
+      hash: md5
+      md5: 58b4c584e237a2803000051c131f32e9
+      size: 3094
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-valencia-wettest-day/data/noaa.csv
+      hash: md5
+      md5: fb19e06a92f862005e8564a44b0b05fb
+      size: 483952
+    - path: data/nights.csv
+      hash: md5
+      md5: 33dbf2918ec8a021323f4bdb376caea2
+      size: 521017
+    - path: draw.py
+      hash: md5
+      md5: 5ff439a94e63200ca20af7ca49de7253
+      size: 3511
+    - path: fits/fit.json
+      hash: md5
+      md5: e099f695b5cba37e6caaa50fc16defc1
+      size: 15447
+    - path: fits/judged.json
+      hash: md5
+      md5: 286e27b4de6866167abcb1d2ab937610
+      size: 4176
+    - path: storms.js
+      hash: md5
+      md5: cb59eb6cb1e1a946123c2e2ede315352
+      size: 11865
+    - path: storms.py
+      hash: md5
+      md5: 6ffbcce5f7f218274d4c59bcf28ad540
+      size: 1979
+    - path: uv.lock
+      hash: md5
+      md5: 362462176cc876c74015980d52ea5480
+      size: 53136
+    params:
+      ../../configs/reports/xev-valencia-storms.yaml:
+        draw:
+          start:
+            rain: 2
+            nights: 1
+          begin:
+            rain: '1989'
+            nights: '2023'
+          scenes:
+            rain:
+              '1989':
+              - '1989-08-25'
+              - 24
+              '1971':
+              - '1971-09-27'
+              - 24
+              '1986':
+              - '1986-09-23'
+              - 24
+              '2007':
+              - '2007-10-01'
+              - 24
+            nights:
+              '2023':
+              - '2023-07-03'
+              - 40
+              '2022':
+              - '2022-07-15'
+              - 40
+              '2003':
+              - '2003-07-15'
+              - 40
+        fit:
+          quiet:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 7
+          - 10
+          - 14
+          - 20
+          - 30
+          storm: 2
+          compared:
+          - 1
+          - 2
+          - 10
+          - 30
+          longest_gap: 20
+          shuffles: 400
+          together: 11
+          seed: 0
+          halves: 2000
+          below: 0.95
+          prior:
+            spread: 50.0
+            shape: 0.2
+          grid:
+            scale:
+            - 5.0
+            - 90.0
+            - 86
+            shape:
+            - -0.4
+            - 0.9
+            - 66
+        judge:
+          records: 400
+          years: 88
+          memories:
+          - 0.0
+          - 0.7
+          - 0.9
+          climate:
+            since: 2000
+            season:
+            - 152
+            - 273
+            waves: 6
+            tail: 0.95
+            settle: 60
+          a_year: 3.65
+          quiet:
+          - 1
+          - 3
+          - 10
+          - 30
+          apart:
+          - 3
+          - 10
+          prior:
+            spread: 1.0
+            shape: 0.2
+          grid:
+            scale:
+            - 0.1
+            - 1.2
+            - 95
+            shape:
+            - -0.8
+            - 0.5
+            - 66
+          truth_years: 400000
+          jobs: 12
+          cores: 4
+          seed: 1
+        storms:
+          years:
+          - 1938
+          - 2025
+          share: 0.99
+          period: 100
+          inside: 0.9
+          rates: 9
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-storms
+      hash: md5
+      md5: a3100fc2a0e49c91cb19d843aca7b26d.dir
+      size: 1195564
+      nfiles: 6
+    - path: html
+      hash: md5
+      md5: a3100fc2a0e49c91cb19d843aca7b26d.dir
+      size: 1195564
+      nfiles: 6

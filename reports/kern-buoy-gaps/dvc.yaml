@@ -1,0 +1,47 @@
+# The figures of the page on kernels from frequencies: `pixi run dvc repro reports/kern-buoy-gaps/dvc.yaml`
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../kern-ligurian-sea/data/buoy.npz
+      - fit.py
+      - spectrum.py
+      - ../kern-ligurian-sea/model.py
+    params:
+      - ../../configs/reports/kern-buoy-gaps.yaml:
+          - fit
+          - spectrum
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - model
+    outs:
+      - fits/spectrum.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../gp-every-unknown/unknowns.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../gp-two-coasts/graph.js
+      - ../kern-ligurian-sea/data/buoy.npz
+      - spectrum.js
+      - draw.py
+      - fits/spectrum.json
+      - ../kern-gulf-stream/kern.js
+      - spectrum.py
+      - ../kern-ligurian-sea/model.py
+      - ../kern-gulf-stream/module.py
+    params:
+      - ../../configs/reports/kern-buoy-gaps.yaml:
+          - spectrum
+      - ../../configs/reports/kern-ligurian-sea.yaml:
+          - model
+    outs:
+      - html

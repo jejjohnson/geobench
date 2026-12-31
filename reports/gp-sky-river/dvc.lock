@@ -1,0 +1,535 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fit.py
+      hash: md5
+      md5: 1bff9f719317128e6b31d68ee8b95f6c
+      size: 1046
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        fit:
+          draws: 8
+          readings: 2500
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+  patch:
+    cmd: python patch.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    - path: patch.py
+      hash: md5
+      md5: ae91b01526724d3086b996a9624f87a9
+      size: 7020
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+        patch:
+          low:
+          - 200.0
+          - -900.0
+          - 42.0
+          high:
+          - 1800.0
+          - 700.0
+          - 78.0
+          steps:
+          - - 400
+            - 400
+            - 12
+          - - 267
+            - 267
+            - 9
+          - - 200
+            - 200
+            - 7.2
+          - - 160
+            - 160
+            - 5.14
+          - - 123
+            - 123
+            - 4
+          shown: 2
+          sides:
+          - 100
+          - 1601
+          - 100
+          noon: 60.0
+          fit: 2000
+    outs:
+    - path: fits/patch.json
+      hash: md5
+      md5: c02da5842c97ad1de2b4c98444951451
+      size: 22600
+    - path: fits/patch.npz
+      hash: md5
+      md5: ee5bb66bb3d58c7a264c2d7adcd0159c
+      size: 770283
+  race:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python race.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    - path: needs.txt
+      hash: md5
+      md5: 1634057caf1604c20439c69462cc87ec
+      size: 1270
+    - path: patch.py
+      hash: md5
+      md5: ae91b01526724d3086b996a9624f87a9
+      size: 7020
+    - path: race.py
+      hash: md5
+      md5: c66aeaced6c66f0d90d6e1f07ca432bd
+      size: 6688
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+        patch:
+          low:
+          - 200.0
+          - -900.0
+          - 42.0
+          high:
+          - 1800.0
+          - 700.0
+          - 78.0
+          steps:
+          - - 400
+            - 400
+            - 12
+          - - 267
+            - 267
+            - 9
+          - - 200
+            - 200
+            - 7.2
+          - - 160
+            - 160
+            - 5.14
+          - - 123
+            - 123
+            - 4
+          shown: 2
+          sides:
+          - 100
+          - 1601
+          - 100
+          noon: 60.0
+          fit: 2000
+        race:
+          batch: 512
+          turns: 1000
+          every: 25
+          rates:
+            values:
+            - 0.03
+            - 0.1
+            - 0.3
+            whitened:
+            - 0.01
+            - 0.03
+            - 0.1
+            natural:
+            - 0.01
+            - 0.03
+            - 0.1
+          repeats: 15
+    outs:
+    - path: fits/race.json
+      hash: md5
+      md5: f056397b6bd34d7c82fe911499eb6bd7
+      size: 20166
+  whole:
+    cmd: python whole.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    - path: whole.py
+      hash: md5
+      md5: 53fd2a345bb604c5c9267696365b74eb
+      size: 9191
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+        whole:
+          step:
+          - 300.0
+          - 300.0
+          - 12.0
+          few:
+          - 600.0
+          - 600.0
+          - 24.0
+          margin: 0.75
+          cell: 100.0
+          map_every: 6
+          coast:
+          - - 25
+            - 42
+          - - 225
+            - 243
+          thinned: 5000
+          sample: 400
+          lone: 100.0
+          near: 3.0
+    outs:
+    - path: fits/whole.json
+      hash: md5
+      md5: 5b9df5365fa12f2a5afc5dd568c27621
+      size: 48730
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4d53e66ce0b3cca67ac87a1849122c6a
+      size: 305184
+  passes:
+    cmd: python passes.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: fits/settings.json
+      hash: md5
+      md5: 905ea8944e3943965a2bd6cae57bd276
+      size: 1085
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    - path: passes.py
+      hash: md5
+      md5: eb82dcdc68c79bccfd868af2ac4e1278
+      size: 2077
+    - path: patch.py
+      hash: md5
+      md5: ae91b01526724d3086b996a9624f87a9
+      size: 7020
+    - path: whole.py
+      hash: md5
+      md5: 53fd2a345bb604c5c9267696365b74eb
+      size: 9191
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+        patch:
+          low:
+          - 200.0
+          - -900.0
+          - 42.0
+          high:
+          - 1800.0
+          - 700.0
+          - 78.0
+          steps:
+          - - 400
+            - 400
+            - 12
+          - - 267
+            - 267
+            - 9
+          - - 200
+            - 200
+            - 7.2
+          - - 160
+            - 160
+            - 5.14
+          - - 123
+            - 123
+            - 4
+          shown: 2
+          sides:
+          - 100
+          - 1601
+          - 100
+          noon: 60.0
+          fit: 2000
+        whole:
+          step:
+          - 300.0
+          - 300.0
+          - 12.0
+          few:
+          - 600.0
+          - 600.0
+          - 24.0
+          margin: 0.75
+          cell: 100.0
+          map_every: 6
+          coast:
+          - - 25
+            - 42
+          - - 225
+            - 243
+          thinned: 5000
+          sample: 400
+          lone: 100.0
+          near: 3.0
+    outs:
+    - path: fits/passes.json
+      hash: md5
+      md5: 7aad49d9728a995e234180084b0d1792
+      size: 3072
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 1e6b9760d056a606042930ab0859390b
+      size: 13157
+    - path: data/vapour.npz
+      hash: md5
+      md5: 35dcb71936aa94b23eb1e10f274a3e63
+      size: 1860029
+    - path: draw.py
+      hash: md5
+      md5: 86beccd2b81d8ebff64b59a3e179d8b1
+      size: 7994
+    - path: fits/patch.json
+      hash: md5
+      md5: c02da5842c97ad1de2b4c98444951451
+      size: 22600
+    - path: fits/patch.npz
+      hash: md5
+      md5: ee5bb66bb3d58c7a264c2d7adcd0159c
+      size: 770283
+    - path: fits/race.json
+      hash: md5
+      md5: f056397b6bd34d7c82fe911499eb6bd7
+      size: 20166
+    - path: fits/whole.json
+      hash: md5
+      md5: 5b9df5365fa12f2a5afc5dd568c27621
+      size: 48730
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4d53e66ce0b3cca67ac87a1849122c6a
+      size: 305184
+    - path: model.py
+      hash: md5
+      md5: 8f92a43d4d2c6f16bb29b4ca926950a6
+      size: 8799
+    - path: river.js
+      hash: md5
+      md5: 4402596612e15a59db8a826d66a4f801
+      size: 18278
+    params:
+      ../../configs/reports/gp-sky-river.yaml:
+        draw:
+          cell: 100.0
+          half:
+          - 3300.0
+          - 2100.0
+          window: 12.0
+          none: 255
+          rain: 254
+        model:
+          seed: 0
+          centre:
+          - 32.0
+          - 215.0
+          hours: 120.0
+          satellites:
+          - NOAA-15
+          - NOAA-16
+          - NOAA-18
+          - NOAA-19
+          - Metop-A
+          jitter: 1e-06
+          block: 4096
+          small_pass: 200
+          guess:
+          - 11.0
+          - 750.0
+          - 33.0
+          - 1.5
+    outs:
+    - path: html
+      hash: md5
+      md5: 7c6783af501870297262610a84e800c8.dir
+      size: 2342701
+      nfiles: 9

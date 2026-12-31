@@ -1,0 +1,98 @@
+# The figures of the page on deep kernels: `pixi run dvc repro reports/gp-two-currents/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX. They use four cores, one fit on each.
+# `cost` measures seconds on one core, so run it on a quiet machine.
+stages:
+  grow:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python grow.py
+    deps:
+      - data/profiles.csv
+      - grow.py
+      - jobs.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - grow
+          - model
+    outs:
+      - fits/grow.json
+  everything:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python everything.py
+    deps:
+      - data/profiles.csv
+      - everything.py
+      - jobs.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - everything
+          - model
+    outs:
+      - fits/everything.json
+  look:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python look.py
+    deps:
+      - data/maps.npz
+      - data/profiles.csv
+      - jobs.py
+      - look.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - look
+          - model
+    outs:
+      - fits/look.json
+  made:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python made.py
+    deps:
+      - data/profiles.csv
+      - jobs.py
+      - made.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - made
+          - model
+    outs:
+      - fits/made.json
+  cost:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 taskset -c 0 uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - cost.py
+      - data/profiles.csv
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - model
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: env PYTHONPATH=../../src XLA_FLAGS=--xla_cpu_multi_thread_eigen=false OPENBLAS_NUM_THREADS=1 uvx --python 3.13 --with-requirements needs.txt python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - data/coast.json
+      - data/profiles.csv
+      - deep_kernel.js
+      - draw.py
+      - fits/grow.json
+      - fits/look.json
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-two-currents.yaml:
+          - draw
+          - model
+    outs:
+      - html

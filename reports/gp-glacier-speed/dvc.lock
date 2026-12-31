@@ -1,0 +1,380 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: fit.py
+      hash: md5
+      md5: 975dba1e885b873dea2e2a4d5c4ef8f4
+      size: 3287
+    - path: model.py
+      hash: md5
+      md5: ac8049b92824c69a369328dfc07faa6c
+      size: 10684
+    params:
+      ../../configs/reports/gp-glacier-speed.yaml:
+        fit:
+          grids:
+          - - 12.0
+            - 120.0
+          - - 8.0
+            - 60.0
+          - - 6.0
+            - 30.0
+          - - 6.0
+            - 15.0
+          few: 3000
+          seed: 1
+        model:
+          share: 10
+          near_days: 30
+          far: 5.0
+          small: 3.0
+          jitter: 1e-09
+          hidden: 45
+          span:
+          - 2013.2
+          - 2025.45
+          length: 48.0
+          start:
+          - 12.0
+          - 40.0
+          - 30.0
+          - 0.25
+          - 2.0
+          - 1.2
+          seed_windows: 3
+          seed_one_in_ten: 4
+          seed_one_of_each_group: 0
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: hide.py
+      hash: md5
+      md5: e135066517061d7e6f4a36f9b94c2971
+      size: 8299
+    - path: model.py
+      hash: md5
+      md5: ac8049b92824c69a369328dfc07faa6c
+      size: 10684
+    params:
+      ../../configs/reports/gp-glacier-speed.yaml:
+        hide:
+          few: 5000
+          grids:
+            coarse:
+            - 12.0
+            - 120.0
+            middle:
+            - 6.0
+            - 45.0
+            fine:
+            - 6.0
+            - 15.0
+          winter:
+          - 11
+          - 1.5
+          seed: 0
+          seed_polar_night: 0
+        model:
+          share: 10
+          near_days: 30
+          far: 5.0
+          small: 3.0
+          jitter: 1e-09
+          hidden: 45
+          span:
+          - 2013.2
+          - 2025.45
+          length: 48.0
+          start:
+          - 12.0
+          - 40.0
+          - 30.0
+          - 0.25
+          - 2.0
+          - 1.2
+          seed_windows: 3
+          seed_one_in_ten: 4
+          seed_one_of_each_group: 0
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 52dbd95192d6aadbf4971724c7ffd8b6
+      size: 21957
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: explain.py
+      hash: md5
+      md5: 76d4538a9de476bb0d4781318ec0fda9
+      size: 7440
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: model.py
+      hash: md5
+      md5: ac8049b92824c69a369328dfc07faa6c
+      size: 10684
+    params:
+      ../../configs/reports/gp-glacier-speed.yaml:
+        explain:
+          grids:
+          - - 12.0
+            - 120.0
+          - - 8.0
+            - 60.0
+          - - 6.0
+            - 45.0
+          - - 6.0
+            - 30.0
+          - - 6.0
+            - 20.0
+          - - 6.0
+            - 15.0
+          steps:
+          - 1
+          - 10000000.0
+          - 57
+          climb:
+          - - 8.0
+            - 60.0
+          - - 6.0
+            - 15.0
+          year: 2021
+          pairs: 100
+          places: 2000
+          seed_judged: 0
+          seed_main: 1
+        model:
+          share: 10
+          near_days: 30
+          far: 5.0
+          small: 3.0
+          jitter: 1e-09
+          hidden: 45
+          span:
+          - 2013.2
+          - 2025.45
+          length: 48.0
+          start:
+          - 12.0
+          - 40.0
+          - 30.0
+          - 0.25
+          - 2.0
+          - 1.2
+          seed_windows: 3
+          seed_one_in_ten: 4
+          seed_one_of_each_group: 0
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 0ed6f5e5c39400d97a6f7ae2e8023f51
+      size: 12340
+  day:
+    cmd: python day.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: day.py
+      hash: md5
+      md5: 07281259542f852719f527602f6bf2fe
+      size: 3797
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: model.py
+      hash: md5
+      md5: ac8049b92824c69a369328dfc07faa6c
+      size: 10684
+    params:
+      ../../configs/reports/gp-glacier-speed.yaml:
+        day:
+          final:
+          - 6.0
+          - 15.0
+          draws: 200
+          seed: 0
+        model:
+          share: 10
+          near_days: 30
+          far: 5.0
+          small: 3.0
+          jitter: 1e-09
+          hidden: 45
+          span:
+          - 2013.2
+          - 2025.45
+          length: 48.0
+          start:
+          - 12.0
+          - 40.0
+          - 30.0
+          - 0.25
+          - 2.0
+          - 1.2
+          seed_windows: 3
+          seed_one_in_ten: 4
+          seed_one_of_each_group: 0
+    outs:
+    - path: fits/map.json
+      hash: md5
+      md5: 0fd75181f26a1a883ec2eed250574906
+      size: 10041
+    - path: fits/map.npz
+      hash: md5
+      md5: 815f765b810ed864d9e16f585734e83b
+      size: 346015
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/mean_speed.npz
+      hash: md5
+      md5: 625447f3585687d5ca632958738b0115
+      size: 156863
+    - path: data/speed.npz
+      hash: md5
+      md5: f50d055ed156fea44a8a6db49f4937e7
+      size: 1109094
+    - path: draw.py
+      hash: md5
+      md5: 971e22df598d08ad804a2b6d4a4f4c47
+      size: 5800
+    - path: fits/explain.json
+      hash: md5
+      md5: 0ed6f5e5c39400d97a6f7ae2e8023f51
+      size: 12340
+    - path: fits/hidden.json
+      hash: md5
+      md5: 52dbd95192d6aadbf4971724c7ffd8b6
+      size: 21957
+    - path: fits/map.npz
+      hash: md5
+      md5: 815f765b810ed864d9e16f585734e83b
+      size: 346015
+    - path: fits/settings.json
+      hash: md5
+      md5: 4a90a429f97fb7fdfd70fd13027bd0b2
+      size: 1916
+    - path: glacier.js
+      hash: md5
+      md5: 2d35e5bef9c0ce119f299107c9c47ba7
+      size: 22154
+    - path: model.py
+      hash: md5
+      md5: ac8049b92824c69a369328dfc07faa6c
+      size: 10684
+    params:
+      ../../configs/reports/gp-glacier-speed.yaml:
+        draw:
+          spots:
+          - 0
+          - 4
+          - 10
+          - 20
+          - 40
+          strip:
+          - 4.0
+          - - 2019.0
+            - 2022.0
+          - 400
+          bin: 10
+          crop:
+          - -196000
+          - -112000
+          - -2300000
+          - -2252000
+          seed: 0
+        model:
+          share: 10
+          near_days: 30
+          far: 5.0
+          small: 3.0
+          jitter: 1e-09
+          hidden: 45
+          span:
+          - 2013.2
+          - 2025.45
+          length: 48.0
+          start:
+          - 12.0
+          - 40.0
+          - 30.0
+          - 0.25
+          - 2.0
+          - 1.2
+          seed_windows: 3
+          seed_one_in_ten: 4
+          seed_one_of_each_group: 0
+    outs:
+    - path: html
+      hash: md5
+      md5: 10a28892d70c3ca8005c86aec15357da.dir
+      size: 2694890
+      nfiles: 9

@@ -1,0 +1,235 @@
+schema: '2.0'
+stages:
+  price:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python price.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/soil.npz
+      hash: md5
+      md5: b9f82053353394762f04bf9797147d32
+      size: 25740
+    - path: model.py
+      hash: md5
+      md5: 6cc3b0102a2bdbedfea272ec85a990e4
+      size: 6674
+    - path: price.py
+      hash: md5
+      md5: 9860ade34767f2fc1ab527296d15251a
+      size: 2388
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        model:
+          season:
+          - 90
+          - 273
+          years:
+          - 2013
+          - 2020
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+            noise:
+            - 0.3
+            - 1.0
+          known: 0.3
+          warmup: 300
+          draws: 300
+          chains: 4
+          seed: 1
+        price:
+          days:
+          - 183
+          - 365
+          - 732
+          - 1281
+          longest: 732
+          runs: 7
+          seed: 0
+    outs:
+    - path: fits/price.json
+      hash: md5
+      md5: e29c1f8581a2798daf41e1a71d48217e
+      size: 2040
+  ways:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters 
+      --locked python ways.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-ships-and-drifters/pyproject.toml
+      hash: md5
+      md5: 8654cce814fb7d72def760d0a2bd49c7
+      size: 2756
+    - path: ../gp-ships-and-drifters/uv.lock
+      hash: md5
+      md5: 0cd731031d8b5c56a6f4d4426e3ea2b8
+      size: 49782
+    - path: data/soil.npz
+      hash: md5
+      md5: b9f82053353394762f04bf9797147d32
+      size: 25740
+    - path: model.py
+      hash: md5
+      md5: 6cc3b0102a2bdbedfea272ec85a990e4
+      size: 6674
+    - path: ways.py
+      hash: md5
+      md5: 773dd551025bfe7a2dc53c5bda5160e8
+      size: 2617
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        model:
+          season:
+          - 90
+          - 273
+          years:
+          - 2013
+          - 2020
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+            noise:
+            - 0.3
+            - 1.0
+          known: 0.3
+          warmup: 300
+          draws: 300
+          chains: 4
+          seed: 1
+        ways:
+          ahead:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 21
+          - 30
+          every: 10
+          free:
+            warmup: 200
+            draws: 200
+          depths:
+            warmup: 200
+            draws: 250
+    outs:
+    - path: fits/ways.json
+      hash: md5
+      md5: 0a47c8c6f19bccc8513cd28ef10e34b1
+      size: 18032
+    - path: fits/ways.npz
+      hash: md5
+      md5: d511f59720dca8c1608c74d5149cdacc
+      size: 127247
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: data/soil.npz
+      hash: md5
+      md5: b9f82053353394762f04bf9797147d32
+      size: 25740
+    - path: draw.py
+      hash: md5
+      md5: 9e82f956bc5b1aab0c310fa073f89c8c
+      size: 4217
+    - path: fits/price.json
+      hash: md5
+      md5: e29c1f8581a2798daf41e1a71d48217e
+      size: 2040
+    - path: fits/ways.json
+      hash: md5
+      md5: 0a47c8c6f19bccc8513cd28ef10e34b1
+      size: 18032
+    - path: fits/ways.npz
+      hash: md5
+      md5: d511f59720dca8c1608c74d5149cdacc
+      size: 127247
+    - path: memory.js
+      hash: md5
+      md5: 51a0e87d6421b29adbd4bd8d99a4387e
+      size: 9191
+    params:
+      ../../configs/reports/gp-soil-memory.yaml:
+        draw:
+          prior:
+            mean:
+            - 30.0
+            - 10.0
+            size:
+            - 7.0
+            - 0.7
+            memory:
+            - 15.0
+            - 1.0
+          ranges:
+            mean:
+            - 14.0
+            - 40.0
+            size:
+            - 4.5
+            - 30.0
+            memory:
+            - 2.5
+            - 110.0
+          first: 90
+          days: 183
+    outs:
+    - path: html
+      hash: md5
+      md5: ca9c3f3f134c3a34fd7d522ae5fbf486.dir
+      size: 489009
+      nfiles: 7

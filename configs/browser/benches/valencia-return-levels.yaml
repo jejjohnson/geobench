@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it takes a return level apart into a
+# rate and a tail. So it has no parts and no results, and its page shows the figures of the page.
+id: valencia-return-levels
+problem: extreme-values
+dataset: valencia-days
+name: "The storm of 100 years, from a rate and a tail"
+report: xev-valencia-peaks
+drawn_by: draw_rate
+hidden: "One half of the record, for the counts that the other half predicts. The levels see every storm."
+seen: "270 storms above 26.5 mm, from 1938 to 2025"
+rival: exponential-excess
+verdict: >-
+  The storm of 100 years is 294 mm (221 to 434): 3.07 storms a year, and a generalised Pareto law for
+  the excess. With the tail known the range at 100 years would be 19 mm wide, and with the rate known
+  212 mm. Each half of the record predicts the number of storms in the other one, above seven levels.
+# The figures of the page, by the name of their file: the stage `draw_rate` writes them for this page.
+figures:
+  knobs: "A rate and a tail"
+  years_with: "Once in ten years, or one year in ten?"
+  bands: "Who makes the range so wide?"
+  rare: "How rare was 1956?"
+  halves: "What does one half say about the other?"
+next: >-
+  The rate and the tail in one model, whose numbers don't depend on the line.

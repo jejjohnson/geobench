@@ -1,0 +1,615 @@
+schema: '2.0'
+stages:
+  shared:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python shared.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    - path: shared.py
+      hash: md5
+      md5: faf76c9f49a6804087ac40fa4074d24a
+      size: 2822
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+        shared:
+          thin: 4
+    outs:
+    - path: fits/shared.json
+      hash: md5
+      md5: 40051853947b816c3d9625f440d9bfce
+      size: 3086
+  fit:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: fit.py
+      hash: md5
+      md5: 841b56d40e932def80ff400c29a21f8a
+      size: 2084
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        fit:
+          runs:
+            grouped_250:
+            - 250
+            - true
+            grouped_500:
+            - 500
+            - true
+            grouped:
+            - 
+            - true
+            alone:
+            - 
+            - false
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+    outs:
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: fits/grouped_250.npz
+      hash: md5
+      md5: 0e0aca6bf4c0a5416d43b0101d33e372
+      size: 477120
+    - path: fits/grouped_500.npz
+      hash: md5
+      md5: 21e592f1602afed66158301049cf2ac5
+      size: 1936158
+  explain:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python explain.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: explain.py
+      hash: md5
+      md5: 5042c7eb8eecdab18ee9976725398592
+      size: 6178
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        explain:
+          count: 4000
+          places: 300
+          sizes:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          many:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          scan:
+          - 18
+          - 24.0
+          seed: 0
+          seed_main: 0
+          repeats: 400
+          steps: 1200
+          batch: 100
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 7512deb38cec1771d6edfc941aa16599
+      size: 26944
+  whole:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python whole.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    - path: whole.py
+      hash: md5
+      md5: 6de48e13985e982b5ca7dfbb60e3a167
+      size: 2752
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+        whole:
+          block: 100000
+          seed: 7
+    outs:
+    - path: fits/whole.json
+      hash: md5
+      md5: 6fcc9868c81849916c0a7efe02a46a22
+      size: 251
+    - path: fits/whole.npz
+      hash: md5
+      md5: 3a2136bfa8d2f705ffb10a11433b6868
+      size: 7732016
+  wake:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python wake.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: data/track.csv
+      hash: md5
+      md5: 658b539c060a175049a07a5d3872d0f6
+      size: 3735
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    - path: wake.py
+      hash: md5
+      md5: 804323be2704de8334b5039f5694824a
+      size: 5260
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+        wake:
+          cell: 40.0
+          wide: 58
+          tall: 50
+          corner:
+          - -1080.0
+          - -960.0
+          before: 6
+          draws: 200
+          from_track: 400.0
+    outs:
+    - path: fits/maps.npz
+      hash: md5
+      md5: 3bff329e84f0a252435b11f94f2b8c2c
+      size: 860108
+    - path: fits/wake.json
+      hash: md5
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
+  hide:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt --overrides needs.txt python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: data/buoy_41043.nc
+      hash: md5
+      md5: 9f274ff634281c262c1cbd127a58db37
+      size: 1372649
+    - path: data/buoy_41044.nc
+      hash: md5
+      md5: 8d24e9f9cf237d332382cbc291c7f98e
+      size: 2189884
+    - path: data/buoy_41046.nc
+      hash: md5
+      md5: e04f857144e680a95ff8d3a75d946cf4
+      size: 2183559
+    - path: data/buoy_41047.nc
+      hash: md5
+      md5: 4c07f8da4645a1b3cb807fa8498b0dd3
+      size: 2198923
+    - path: data/buoy_41048.nc
+      hash: md5
+      md5: b62325af6ac9efbb18da4b349bb35a53
+      size: 1103971
+    - path: data/buoy_41049.nc
+      hash: md5
+      md5: d34e18844459ae46f7d2813523ad18b3
+      size: 2193776
+    - path: data/goes.npz
+      hash: md5
+      md5: 98b7c0c94b1e235649b232ec2d07dd95
+      size: 76040883
+    - path: explain.py
+      hash: md5
+      md5: 5042c7eb8eecdab18ee9976725398592
+      size: 6178
+    - path: fits/alone.npz
+      hash: md5
+      md5: 9ebfbdd91ab30b0fc4ae1a997da7e76b
+      size: 7777287
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/grouped.npz
+      hash: md5
+      md5: 2ab2e38c948d872facd47f749cdde29a
+      size: 7757927
+    - path: hide.py
+      hash: md5
+      md5: d06b3ceb1d64a4abb8c01b940cf41619
+      size: 8371
+    - path: model.py
+      hash: md5
+      md5: 9832d3144d169f34f96e8b7cf5c2f355
+      size: 10682
+    - path: needs.txt
+      hash: md5
+      md5: fbea45cb42843a7af610f522f71a2088
+      size: 1283
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        explain:
+          count: 4000
+          places: 300
+          sizes:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          many:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          scan:
+          - 18
+          - 24.0
+          seed: 0
+          seed_main: 0
+          repeats: 400
+          steps: 1200
+          batch: 100
+        hide:
+          holes: 12
+          radius: 250.0
+          long: 3
+          few: 5000
+        model:
+          seed: 0
+          middle:
+          - 24.0
+          - -63.0
+          hours: 7
+          nights: 25
+          side: 40.0
+          midnight: 0.27
+          batch: 1000
+          places: 1000
+          steps: 600
+          buoys:
+          - '41043'
+          - '41044'
+          - '41046'
+          - '41047'
+          - '41048'
+          - '41049'
+          guess:
+          - 1.0
+          - 500.0
+          - 9.0
+          - 0.25
+          move:
+          - 300.0
+          - 300.0
+          - 6.0
+          seed_first_places: 0
+          mover_rate: 0.02
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: 4d5d86c1d7c6377e9ed98e21a402ada5
+      size: 7351
+    - path: data/track.csv
+      hash: md5
+      md5: 658b539c060a175049a07a5d3872d0f6
+      size: 3735
+    - path: draw.py
+      hash: md5
+      md5: 877aee2a093e4678c504b89801122c3b
+      size: 6088
+    - path: fits/explain.json
+      hash: md5
+      md5: 7512deb38cec1771d6edfc941aa16599
+      size: 26944
+    - path: fits/fit.json
+      hash: md5
+      md5: eb24867d9e80a9d390fe18e9777bc023
+      size: 95167
+    - path: fits/hidden.json
+      hash: md5
+      md5: 35e09a662315fc362166097fa37e3117
+      size: 59833
+    - path: fits/maps.npz
+      hash: md5
+      md5: 3bff329e84f0a252435b11f94f2b8c2c
+      size: 860108
+    - path: fits/shared.json
+      hash: md5
+      md5: 40051853947b816c3d9625f440d9bfce
+      size: 3086
+    - path: fits/wake.json
+      hash: md5
+      md5: 6d166bd278b0e774b6f8009f5a128378
+      size: 11924
+    - path: wake.js
+      hash: md5
+      md5: b176d51f9662b76d0378bb5bbbecdabb
+      size: 23571
+    params:
+      ../../configs/reports/gp-hurricane-wake.yaml:
+        draw:
+          middle:
+          - 24.0
+          - -63.0
+    outs:
+    - path: html
+      hash: md5
+      md5: 28b0cafe158905b2ea84f8579ac84a9e.dir
+      size: 6776956
+      nfiles: 12

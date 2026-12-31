@@ -1,0 +1,25 @@
+# A tutorial report with no scores: it fits one law and hides nothing from it but four years, too
+# few to rank methods by. So it has no parts and no results, and its page shows the report's figures.
+id: seville-hottest-day
+problem: extreme-values
+dataset: seville-hottest-days
+name: The hottest day in a hundred years
+report: xev-seville-hottest-day
+hidden: The hottest days of 2023 to 2026.
+seen: "the hottest day of each year from 1951 to 2022"
+rival: normal-maxima
+verdict: >-
+  How hot is the day that comes once in a hundred years? Nobody has seen a hundred years of this
+  climate, so the answer cannot be scored on one station. The report tests the range on records
+  made from the fitted law instead.
+# The report's figures, by the name of their file: its stage `draw` writes them for this page.
+figures:
+  record: "Every day in Seville, and the hottest of each year"
+  law: Three dials for the law of the hottest day
+  belief: What 72 years say about the shape of the tail
+  levels: "How hot, how often"
+  check: "Does the law fit?"
+  growing: "The 100-year temperature, as the years came in"
+next: >-
+  Many stations, each with its later years hidden, and a score for the tail, such as how many
+  stations pass the level they were promised.

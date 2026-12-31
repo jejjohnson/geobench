@@ -1,0 +1,168 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../kern-split-window/data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: buoys.py
+      hash: md5
+      md5: ba3b0b295bb9e40afba2ea899c2c8559
+      size: 3959
+    - path: fit.py
+      hash: md5
+      md5: c8c1c0f665b7461b90cf06dde40be84e
+      size: 4079
+    params:
+      ../../configs/reports/kern-buoy-map.yaml:
+        buoys:
+          radius: 6371.0
+          seed: 0
+        fit:
+          lengths:
+          - 50.0
+          - 100.0
+          - 150.0
+          - 200.0
+          - 300.0
+          - 400.0
+          - 500.0
+          - 700.0
+          - 1000.0
+          - 1500.0
+          - 2000.0
+          - 3000.0
+          ridges:
+          - 0.001
+          - 0.01
+          - 0.1
+          short:
+          - 25.0
+          - 50.0
+          - 75.0
+          - 100.0
+          - 150.0
+          - 200.0
+          - 300.0
+          - 400.0
+          long:
+          - 1000.0
+          - 2000.0
+          - 4000.0
+          - 8000.0
+          - 16000.0
+          - 32000.0
+    outs:
+    - path: fits/smooth.json
+      hash: md5
+      md5: 9e45c55ae29691ebaf270be7914d4fd9
+      size: 9498
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: ../kern-split-window/data/pairs.npz
+      hash: md5
+      md5: 685df2336998c6db0f3d8d1b5b7a6c1b
+      size: 3936939
+    - path: ../kern-world-map/data/december.npz
+      hash: md5
+      md5: 9d4a8e8a9e8494ce9630fb9690cbedf2
+      size: 712351
+    - path: buoys.py
+      hash: md5
+      md5: ba3b0b295bb9e40afba2ea899c2c8559
+      size: 3959
+    - path: draw.py
+      hash: md5
+      md5: 318ab58d65e7382f602c3c89ab5d144b
+      size: 2343
+    - path: fits/smooth.json
+      hash: md5
+      md5: 9e45c55ae29691ebaf270be7914d4fd9
+      size: 9498
+    - path: smooth.js
+      hash: md5
+      md5: 1bf2956fdcb27e20dae527e2aa9f4940
+      size: 10750
+    params:
+      ../../configs/reports/kern-buoy-map.yaml:
+        buoys:
+          radius: 6371.0
+          seed: 0
+        draw:
+          hour: 8
+          west: -40
+          east: -20
+          south: 25
+    outs:
+    - path: html
+      hash: md5
+      md5: 91f037ff44d26b368efca9baa532886c.dir
+      size: 253203
+      nfiles: 5

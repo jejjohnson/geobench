@@ -4,6 +4,7 @@ profile every few days, from the file its data centre keeps of them all."""
 from __future__ import annotations
 
 import dataclasses
+import datetime
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -20,11 +21,14 @@ class Profile:
         pressure: Where each reading was taken, increasing   [dbar].
         temperature: The temperature of each   [°C].
         salinity: The practical salinity of each, NaN where it is not good.
+        day: The day it was made, as ``datetime.date.toordinal`` counts them, 0 if that
+            is not known   [d].
     """
 
     pressure: Float[np.ndarray, " level"]
     temperature: Float[np.ndarray, " level"]
     salinity: Float[np.ndarray, " level"]
+    day: int = 0
 
     def is_full(self, readings: int, widest_gap: float) -> bool:
         """Whether it has this many readings, and no gap wider than this   [dbar].
@@ -43,7 +47,7 @@ class Profile:
         """The readings whose salinity is good too."""
         good = np.isfinite(self.salinity)
         columns = (self.pressure, self.temperature, self.salinity)
-        return Profile(*(values[good] for values in columns))
+        return Profile(*(values[good] for values in columns), day=self.day)
 
 
 def read_float(path: str | Path, flags: Iterable[int]) -> list[Profile]:
@@ -71,11 +75,15 @@ def read_float(path: str | Path, flags: Iterable[int]) -> list[Profile]:
         pressure, pressure_good = good("PRES")
         temperature, temperature_good = good("TEMP")
         salinity, salinity_good = good("PSAL")
+        # counted from the first day of 1950, as the Argo manual sets it
+        days = np.array(file.variables["JULD"][:], dtype=float)
 
     salinity = np.where(salinity_good, salinity, np.nan)
+    first = datetime.date(1950, 1, 1).toordinal()
     profiles = []
     for row, usable in enumerate(pressure_good & temperature_good):
         order = np.argsort(pressure[row, usable])
         columns = (pressure, temperature, salinity)
-        profiles.append(Profile(*(values[row, usable][order] for values in columns)))
+        read = (values[row, usable][order] for values in columns)
+        profiles.append(Profile(*read, day=first + int(days[row])))
     return profiles

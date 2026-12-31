@@ -1,0 +1,69 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/crossings.csv
+      hash: md5
+      md5: d3ba0f4210e28e069f1331f826cee049
+      size: 68513
+    - path: fit.py
+      hash: md5
+      md5: 19216d44b9d5c2c6d27051eee1a1aaaa
+      size: 4521
+    params:
+      ../../configs/reports/gp-four-forms.yaml:
+        fit:
+          latitude: -57.477
+          n: 508
+          pair:
+          - j3n
+          - s6a-lr
+          settings:
+            sd: 9.2
+            length: 75.5
+            noise: 2.16
+    outs:
+    - path: fits
+      hash: md5
+      md5: d36b8b59d2dde97cde4d606c2c69559b.dir
+      size: 137926
+      nfiles: 2
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: data/land.json
+      hash: md5
+      md5: d5b4f243ed25158c3c45a6ba0cfa59df
+      size: 710259
+    - path: data/times.csv
+      hash: md5
+      md5: 250c9d00201fea076b6b4071418991ea
+      size: 393
+    - path: draw.py
+      hash: md5
+      md5: 52228b781a24256ad3480e9bdd6d5620
+      size: 3751
+    - path: fits
+      hash: md5
+      md5: d36b8b59d2dde97cde4d606c2c69559b.dir
+      size: 137926
+      nfiles: 2
+    - path: start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    outs:
+    - path: html
+      hash: md5
+      md5: 045f16750ac8bf9468eae50590f1ba85.dir
+      size: 870752
+      nfiles: 12

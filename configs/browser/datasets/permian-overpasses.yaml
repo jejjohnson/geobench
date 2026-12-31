@@ -1,0 +1,17 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: permian-overpasses
+name: Satellite flights over the Permian Basin, 2024
+what: "Every scene of Sentinel-2 and of Landsat 8 and 9 that holds one place amid the methane sources, with its time and the share of it that lies in cloud"
+records: []
+unit: "%"
+carrier: Table
+place: Permian Basin, Texas and New Mexico (32.1° N, 103.69° W)
+years: "2024"
+size: "72 scenes of Sentinel-2 and 46 of Landsat"
+source: "The Copernicus Sentinel-2 mission, and Landsat of NASA and the U.S. Geological Survey"
+reference: {text: "Earth Search, an open catalogue of scenes", url: "https://earth-search.aws.element84.com/v1"}
+get: {text: "The catalogue, without an account", url: "https://earth-search.aws.element84.com/v1"}
+used: []
+trap: >-
+  On nine days both satellites flew within the same half hour and saw the same clouds. Such a day is one look, not two.

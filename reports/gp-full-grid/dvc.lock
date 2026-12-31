@@ -1,0 +1,162 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: fit.py
+      hash: md5
+      md5: 9b4705eaea41321e754e4a8650a38409
+      size: 6475
+    - path: model.py
+      hash: md5
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        fit:
+          orders:
+          - - 0.5
+            - 1/2
+          - - 1.5
+            - 3/2
+          window: 40
+          starts:
+          - 60
+          - 140
+          - 220
+          - 300
+          - 450
+          - 520
+          month: 30
+          map_depths:
+          - 0.0
+          - 200.1
+          - 2.5
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
+    outs:
+    - path: fits/alike.csv
+      hash: md5
+      md5: 54e9492ae4e4f5b077081a8e906813aa
+      size: 301
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3b096daf835a5958bde93e44f58ad56f
+      size: 253741
+    - path: fits/kernels.csv
+      hash: md5
+      md5: 9a934679e89b4600bad137069c6cad5f
+      size: 184
+    - path: fits/map.npz
+      hash: md5
+      md5: daf8eb0a159b7f2ef1fe095428f2881a
+      size: 591847
+    - path: fits/settings.json
+      hash: md5
+      md5: 67174bab22d0ada98117a0e2127ad6d4
+      size: 1868
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: draw.py
+      hash: md5
+      md5: 4185bf1a06b759e4a092f13745cc115c
+      size: 3247
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 3b096daf835a5958bde93e44f58ad56f
+      size: 253741
+    - path: fits/map.npz
+      hash: md5
+      md5: daf8eb0a159b7f2ef1fe095428f2881a
+      size: 591847
+    - path: grid.js
+      hash: md5
+      md5: 521731129c5518c55b23a70667e099c7
+      size: 19209
+    - path: model.py
+      hash: md5
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        draw:
+          pattern_days: 2
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
+    outs:
+    - path: html
+      hash: md5
+      md5: 22313d80f5bbea10c8fedd39100dd0c6.dir
+      size: 2272398
+      nfiles: 10
+  timing:
+    cmd: python timing.py
+    deps:
+    - path: ../../src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    - path: data/temperature.csv
+      hash: md5
+      md5: 82d43713886d97065c0eeb0d209ade1d
+      size: 44620
+    - path: fits/settings.json
+      hash: md5
+      md5: 67174bab22d0ada98117a0e2127ad6d4
+      size: 1868
+    - path: model.py
+      hash: md5
+      md5: 09d8c6cbf2ec93dcb5a5a94bdae7de71
+      size: 7918
+    - path: timing.py
+      hash: md5
+      md5: 98522d9d48d15cdd91831554c0110ca4
+      size: 2229
+    params:
+      ../../configs/reports/gp-full-grid.yaml:
+        model:
+          start: '1996-06-01'
+          half_way_m: 50.0
+          spare: 80
+          noise_floor_c: 0.02
+          rough:
+          - 0.5
+          - 0.5
+    outs:
+    - path: fits/timing.csv
+      hash: md5
+      md5: 0ffc65d071e09a9bb52e625ba973b02b
+      size: 198

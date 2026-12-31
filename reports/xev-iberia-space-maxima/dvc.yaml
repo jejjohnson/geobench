@@ -1,0 +1,63 @@
+# The fits and figures of the page on maxima in space: `pixi run dvc repro reports/xev-iberia-space-maxima/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit` takes a minute, and `judge` about five on four cores.
+# The thermometer in Seville is that of `../xev-seville-hottest-day`.
+stages:
+  fit:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - data/days.npz
+      - fit.py
+      - iberia.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-space-maxima.yaml:
+          - fit
+          - iberia
+    outs:
+      - fits/fit.json
+      - fits/maxima.npz
+  judge:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge.py
+    deps:
+      - ../../src/geobench/tutorials/climate.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - data/days.npz
+      - iberia.py
+      - judge.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-space-maxima.yaml:
+          - fit
+          - iberia
+          - judge
+    outs:
+      - fits/judged.json
+  draw:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw.py
+      - fits/fit.json
+      - fits/maxima.npz
+      - space.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-space-maxima.yaml:
+          - draw
+          - fit
+          - iberia
+    outs:
+      - ../../docs/apps/browser/data/iberia-space-maxima
+      - html

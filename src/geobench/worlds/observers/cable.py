@@ -46,11 +46,3 @@ def read_dated_transport(
     dates = np.arange(first, last + 1)
     values = np.array([readings.get(date, np.nan) for date in dates.tolist()])
     return dates, values
-
-
-def read_cable_transport(
-    paths: Iterable[str | Path],
-) -> tuple[Float[np.ndarray, " time"], Float[np.ndarray, " time"]]:
-    """The series of ``read_dated_transport``, its days counted from the first   [d]."""
-    dates, values = read_dated_transport(paths)
-    return (dates - dates[0]).astype(float), values

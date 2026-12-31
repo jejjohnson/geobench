@@ -1,0 +1,130 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/line.npz
+      hash: md5
+      md5: a27175a8423ccd5631885592d1d54a37
+      size: 17649
+    - path: fit.py
+      hash: md5
+      md5: 7d4a862c68ad8094a1abd6338cecdc75
+      size: 3424
+    - path: waves.py
+      hash: md5
+      md5: 0da2d6d47ade4384c2ac7161984f8ed6
+      size: 3824
+    params:
+      ../../configs/reports/kern-cold-waves.yaml:
+        fit:
+          speeds:
+          - -1.0
+          - 1.01
+          - 0.1
+          east:
+          - -24
+          - 25
+          later:
+          - 0
+          - 41
+        waves:
+          every: 3
+          buoys:
+          - 2
+          - 
+          - 12
+          shortest: 0.5
+          equal: 0.1
+    outs:
+    - path: fits/difference.json
+      hash: md5
+      md5: 4b9c7f94c0b7320d4124cb08fa463cc2
+      size: 47064
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-every-unknown/unknowns.js
+      hash: md5
+      md5: 64f4033fd3021761aef559f533d7a51a
+      size: 28317
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: ../kern-gulf-stream/kern.js
+      hash: md5
+      md5: e72a423706a3e1f3cd70c8a1f4f25fb6
+      size: 1454
+    - path: ../kern-gulf-stream/module.py
+      hash: md5
+      md5: f284984a4db7c2aa58f64f8fc9bc76af
+      size: 1574
+    - path: data/line.npz
+      hash: md5
+      md5: a27175a8423ccd5631885592d1d54a37
+      size: 17649
+    - path: difference.js
+      hash: md5
+      md5: 1a54b0e3554fe1b1217528f78183d403
+      size: 10692
+    - path: draw.py
+      hash: md5
+      md5: 06bd42307970fca9ac76cbbbea46c58f
+      size: 1400
+    - path: fits/difference.json
+      hash: md5
+      md5: 4b9c7f94c0b7320d4124cb08fa463cc2
+      size: 47064
+    - path: waves.py
+      hash: md5
+      md5: 0da2d6d47ade4384c2ac7161984f8ed6
+      size: 3824
+    params:
+      ../../configs/reports/kern-cold-waves.yaml:
+        waves:
+          every: 3
+          buoys:
+          - 2
+          - 
+          - 12
+          shortest: 0.5
+          equal: 0.1
+    outs:
+    - path: html
+      hash: md5
+      md5: ea6f7ad67d613d72b08117c208828911.dir
+      size: 293901
+      nfiles: 5

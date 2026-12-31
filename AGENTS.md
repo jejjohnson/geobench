@@ -13,14 +13,18 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 | `src/geobench/core/` | What a run writes (`record`), what a call costs (`timing`) and whether a run fits a budget (`budget`), whatever the bench measures |
 | `src/geobench/worlds/` | The truth of a scenario (`referees/`) and what an instrument sees of it (`observers/`) |
 | `src/geobench/scores/` | What a saved forecast looked like (`fronts`) and which rule turns scores into a verdict (`rules`) |
-| `src/geobench/figures/` | Light figures: HTML pages that hold their own data (`interactive`), and PNGs in 256 colours (`compact`) |
+| `src/geobench/figures/` | Light figures: HTML pages that hold their own data (`interactive`), PNGs in 256 colours (`compact`), and the standard plots (`standard/`) |
+| `src/geobench/tutorials/` | What the tutorial reports share: their settings, the pages of their figures, and small numerics in NumPy |
 | `src/geobench/kb/` | The knowledge base's code: `knowledge.py` reads it, `runners/` puts its plans to a scenario and scores them, `backends/` runs the steps |
 | `configs/scenarios/`, `configs/costs/` | The scenarios and the cost batches, as plain YAML |
+| `reports/`, `configs/reports/` | The tutorial reports, a folder and a DVC pipeline each, and the settings of their scripts, a file per report ([`reports/README.md`](reports/README.md)) |
 | `references/geoknowledge/`, `references/geostack/` | The knowledge base and the GeoStack libraries' commits, as pinned shallow submodules |
 | `scripts/`, `dvc.yaml` | The entry points, and the pipeline that runs them: a stage per scenario and per batch |
 | `results/metrics/kb/` | The committed metrics, one JSON per scenario, which geoknowledge copies as its evidence |
 | `configs/scores/`, `results/metrics/diagnostics/` | Which diagnostics a scenario's saved maps are scored with, and the scores; geoknowledge does not copy them |
+| `results/metrics/mapping/` | The scores of the sea level maps made from real altimeters, with the task and the commits of each run |
 | `results/metrics/run_costs/` | What each scenario took to run, and the speed of the machine that timed it, which `pixi run budget` predicts from |
+| `configs/browser/`, `docs/apps/` | The apps in the docs: the browser of problems, datasets, models, benches and results, whose pages are records in `configs/browser/`. New data and plots go into them in the change that adds them |
 | `docs/` | The site; `docs/kb/results.md` says what the bench measured |
 
 ### Boundaries
@@ -29,7 +33,7 @@ Its first bench runs the plans that the GeoStack knowledge base ([geoknowledge](
 - **Side effects live in scripts.** Choosing paths and writing metrics and figures happen in `scripts/`, through `geobench.core.record`; the package computes. A function that a script and a notebook both need belongs in the package.
 - **`core` and `worlds` know nothing of the knowledge base.** Only `kb/` imports `geokb`, and only `kb/knowledge.py` reads the knowledge base's files.
 - **Library code stays behind a backend.** The GeoStack libraries are imported only in `kb/backends/geostack/`, and scikit-learn, statsmodels, NumPyro, Optax and Dask only in `kb/backends/libraries/`, since only the `geostack` and `libraries` environments have them. One exception: `scores/` may import diagnostix, and no other GeoStack library, so that a diagnostic is not written twice. It never becomes a dependency of a runner.
-- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/`, `results/metrics/diagnostics/` and `results/metrics/run_costs/`: they are DVC outputs or `dvc add` pointers.
+- **Data and results never go into git**, except the `cache: false` metrics JSON under `results/metrics/kb/`, `results/metrics/browser/`, `results/metrics/diagnostics/`, `results/metrics/mapping/` and `results/metrics/run_costs/`: they are DVC outputs or `dvc add` pointers.
 
 ## Rules by path
 
@@ -37,8 +41,9 @@ Claude Code loads a rule file when it opens a matching file. With any other agen
 
 | Before you change… | Read | It holds |
 |---|---|---|
-| `configs/**`, `dvc.yaml`, `dvc.lock`, `scripts/**`, `data/**`, `results/**`, `references/**`, `docs/kb/**` | [`.claude/rules/bench.md`](.claude/rules/bench.md) | Where things are, Scenarios and batches, Stages, Results |
+| `configs/**`, `dvc.yaml`, `dvc.lock`, `scripts/**`, `reports/**`, `data/**`, `results/**`, `references/**`, `docs/kb/**` | [`.claude/rules/bench.md`](.claude/rules/bench.md) | Where things are, Scenarios and batches, Stages, Results |
 | `src/**`, `scripts/**` | [`.claude/rules/code.md`](.claude/rules/code.md) | Module map, The package, Reuse before you write, Python |
+| `configs/browser/**`, `docs/apps/**`, and whatever adds a record, a scenario, a report or a plot | [`.claude/rules/browser.md`](.claude/rules/browser.md) | The rule on new data and plots, Where things are, Records |
 | `tests/**` | [`.claude/rules/tests.md`](.claude/rules/tests.md) | Test tiers, Tests that assert on random draws, What enforces the rules |
 | `docs/**`, `notebooks/**`, `marimo_notebooks/**`, `myst.yml`, `references.bib`, `CITATION.cff`, `README.md` | [`.claude/rules/docs.md`](.claude/rules/docs.md) | Building the site, Notebooks, Prose and diagrams, Maths notation |
 
@@ -140,6 +145,7 @@ The same in every repository of the stack; the plugin's reviewers hold the full 
 - Settings: every value a run uses comes from its scenario or cost batch in `configs/`, or from the knowledge base's entries; no literal in Python.
 - Seeds and the truth: randomness comes from a generator the caller passes, seeded from the scenario; a plan sees only what the scenario lists in `visible_to_solver`.
 - Pipeline: a changed stage lists in `dvc.yaml` every script, module, config key and input it reads and every path it writes.
+- Apps: a change that adds data (a record, a scenario, a report, a variant or a method) or a plot also puts it into the apps of the docs, with its record in `configs/browser/` and its interactive plot in `docs/apps/`. A miss is a High finding, and so is a new line in `configs/browser/not_shown.yaml`, which only shrinks. The table in `.claude/rules/browser.md` says what goes where. The page of a bench has the plots that `configs/browser/plots.yaml` lists for its problem; a `none` needs a reason that is true.
 - Results: a number or figure in the docs or the PR body comes from a pipeline output or a notebook that reads one, and the PR says which.
 
 ### Commands a reviewer may run

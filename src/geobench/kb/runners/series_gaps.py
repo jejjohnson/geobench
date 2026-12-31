@@ -5,12 +5,14 @@ withheld, and how well the plan's estimate and its interval hold on the withheld
 from __future__ import annotations
 
 import dataclasses
+from collections.abc import Callable
 
 import numpy as np
 from geokb._src import selection
 from geokb._src.entries import Entry, KnowledgeBase
 from jaxtyping import Bool, Float
 
+from geobench.core.fields import FilledSeries
 from geobench.kb.backends.numpy import prediction, series
 from geobench.kb.backends.numpy.forecast import mse_skill_score
 
@@ -160,6 +162,7 @@ def run_scenario(
     scenario: Entry,
     days: Float[np.ndarray, " time"],
     values: Float[np.ndarray, " time"],
+    keep: Callable[[str, FilledSeries], None] | None = None,
 ) -> list[Outcome]:
     """Fill the withheld days under every variant, and score them against the readings.
 
@@ -168,6 +171,8 @@ def run_scenario(
         scenario: The scenario.
         days: Every day of the record, in order   [d].
         values: The readings, NaN where there is none.
+        keep: Called with the name and the filled record of every variant marked
+            ``save_fields`` in the scenario, its days as in ``days``.
 
     Raises:
         KeyError: If the bench has no notation of the plan.
@@ -182,7 +187,8 @@ def run_scenario(
     visible, truth = record.visible, values[withheld]
     # --- baseline: a straight line between the days on either side ---
     seen = np.isfinite(visible)
-    line = np.interp(days[withheld], days[seen], visible[seen])
+    filled = np.interp(days, days[seen], visible[seen])
+    line = filled[withheld]
     baseline_error = float(np.sqrt(np.mean((line - truth) ** 2)))
     # --- the plan, its covariance fitted to the visible days ---
     fit = scenario["fit"]
@@ -207,7 +213,21 @@ def run_scenario(
         mean, variance = series.kalman_smoother(days, visible, assumed)
         residual = mean[withheld] - truth
         # a withheld reading carries the reading error too: v + σ_ε²
-        spread = np.sqrt(variance[withheld] + assumed.noise_variance)
+        stated = np.sqrt(variance + assumed.noise_variance)
+        spread = stated[withheld]
+        if keep is not None and variant.get("save_fields"):
+            drawn = scenario["paths"]
+            chance = np.random.default_rng(drawn["seed"])
+            paths = series.smoother_paths(
+                days, visible, assumed, drawn["count"], chance
+            )
+            # as the instrument would read them, its error included
+            noise = np.sqrt(assumed.noise_variance)
+            paths += noise * chance.standard_normal(paths.shape)
+            keep(
+                variant["id"],
+                FilledSeries(days, mean, stated, filled, values, seen, withheld, paths),
+            )
         error = float(np.sqrt(np.mean(residual**2)))
         held = prediction.inside_normal_interval(residual, spread, expected["interval"])
         coverage = float(np.mean(held))

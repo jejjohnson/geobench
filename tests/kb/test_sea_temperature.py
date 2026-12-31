@@ -157,11 +157,13 @@ def test_the_clouds_runner_tells_the_patterns_from_the_line():
     start = datetime.date(2018, 1, 1)
     # the maps begin before the satellite's record does, and say what the season is
     early = np.concatenate([np.full((800, 8, 8), 15.0), values])
+    kept = {}
     outcomes = sea_temperature.run_clouds(
         knowledge_base,
         scenario,
         _maps(early, start - datetime.timedelta(days=800)),
         _maps(clear, start),
+        kept.__setitem__,
     )
     found = {outcome.variant: outcome for outcome in outcomes}
     assert found["baseline"].skill > 0.95
@@ -171,6 +173,18 @@ def test_the_clouds_runner_tells_the_patterns_from_the_line():
     assert found["one_pattern"].skill < found["baseline"].skill
     assert found["season_taken_out"].skill > 0.95
     assert len(found["baseline"].split_skills) == 2
+    # the maps kept score as the run does
+    assert set(kept) == {
+        v["id"] for v in scenario["variants"] if v.get("save_fields", False)
+    }
+    for variant, saved in kept.items():
+        assert saved.prediction.shape == saved.judged.shape
+        assert np.unique(saved.splits).tolist() == [1, 2]
+        assert not (saved.seen & saved.judged).any()
+        for name, maps_of in (("rmse", "prediction"), ("baseline_rmse", "rival")):
+            errors = (getattr(saved, maps_of) - saved.reference)[saved.judged]
+            rmse = np.sqrt(np.mean(errors**2))
+            assert rmse == pytest.approx(found[variant].extra[name])
 
 
 @needs_the_knowledge_base

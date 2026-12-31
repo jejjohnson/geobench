@@ -1,0 +1,99 @@
+# The figures of the page on low rank: `pixi run dvc repro reports/gp-ozone-hole/dvc.yaml`
+# One BLAS thread where a stage runs four orbits or four draws at a time
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+      - data/ozone.npz
+      - fit.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - fit
+          - model
+    outs:
+      - fits/settings.json
+  shared:
+    cmd: python shared.py
+    deps:
+      - data/ozone.npz
+      - model.py
+      - shared.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - model
+          - shared
+    outs:
+      - fits/shared.json
+      - fits/shared.npz
+  explain:
+    cmd: python explain.py
+    deps:
+      - data/ozone.npz
+      - explain.py
+      - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - explain
+          - model
+    outs:
+      - fits/explain.json
+      - fits/explain.npz
+  day:
+    cmd: env OPENBLAS_NUM_THREADS=2 python day.py
+    deps:
+      - data/ozone.npz
+      - day.py
+      - fits/settings.json
+      - fits/shared.json
+      - model.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - day
+          - model
+    outs:
+      - fits/day.json
+      - fits/day.npz
+  hide:
+    cmd: env OPENBLAS_NUM_THREADS=1 python hide.py
+    deps:
+      - data/ozone.npz
+      - fits/settings.json
+      - fits/shared.npz
+      - hide.py
+      - model.py
+      - shared.py
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - hide
+          - model
+          - shared
+    outs:
+      - fits/hidden.csv
+      - fits/hidden.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-two-coasts/graph.js
+      - data/land.json
+      - data/ozone.npz
+      - draw.py
+      - fits/day.json
+      - fits/day.npz
+      - fits/explain.json
+      - fits/explain.npz
+      - fits/hidden.json
+      - fits/shared.json
+      - fits/shared.npz
+      - model.py
+      - ozone.js
+    params:
+      - ../../configs/reports/gp-ozone-hole.yaml:
+          - draw
+          - model
+    outs:
+      - html

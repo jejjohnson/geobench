@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on one hidden part: it puts the warming of the globe into
+# a law for the hottest day. So it has no parts and no results, and its page shows the figures of the page.
+id: iberia-warming-heat
+problem: extreme-values
+dataset: iberia-hottest-days
+name: "The hottest day in a climate that warms"
+report: xev-iberia-drivers
+drawn_by: draw_warming
+hidden: "Every eighth year in turn, and the 25 years after 2000 from a fit that ends there."
+seen: "the hottest day of each year from 1950 to 2025, in 997 cells, and the temperature of the globe"
+rival: normal-maxima
+verdict: >-
+  In the cell of Madrid the hottest day warms by 3.6 °C (2.8 to 4.3) for each degree of the globe, and the
+  100-year level of 2025 is 44.2 °C, where a law that stands still says 42.3 °C. Hidden years like the
+  globe better by 23 nats, and the calendar by 25: the record can't tell them apart.
+# The figures of the page, by the name of their file: the stage `draw_warming` writes them for this page.
+figures:
+  record: "76 summers, and a globe that warms"
+  against: "The hottest day against the warming of the globe"
+  climates: "The same day in two climates"
+  follow: "What the location follows"
+  ahead: "Fitted until 2000, asked about 2001 to 2025"
+  map: "What a degree of the globe means in each cell"
+next: >-
+  A scale and a shape that move too, and cells that learn from their neighbours.

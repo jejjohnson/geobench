@@ -1,0 +1,22 @@
+# A tutorial report on earthquakes in space and time. Its page shows the report's figures.
+id: central-italy-etas
+problem: extreme-values
+dataset: central-italy-quakes
+name: "When and where the next quakes come"
+report: xev-italy-aftershocks
+drawn_by: draw_etas
+hidden: "The ten months after 16 October 2016, for models that were fitted to the two months before"
+seen: "201 quakes in 62 days, in a window of 75 by 110 km"
+rival: constant-rate
+verdict: >-
+  That quakes come in clusters brings most of the gain over an even and constant rate. A long memory in time and a cloud with a long tail in space add to it; magnitudes add a little. A week ahead the model knows much less: strong quakes come without a warning, and most of the others follow them.
+# The report's figures, by the name of their file: its stage `draw_etas` writes them for this page.
+figures:
+  quakes: "The quakes so far"
+  children: "The children of one quake"
+  ladder: "What each step gains on the hidden months"
+  family: "Who is whose child"
+  week: "The next seven days"
+  weeks: "Forty-three weeks ahead"
+next: >-
+  A list of quakes with better magnitudes for the largest shocks, and the shape of each fault.

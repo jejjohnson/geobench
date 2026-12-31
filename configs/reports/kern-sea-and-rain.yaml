@@ -1,0 +1,26 @@
+# The settings of reports/kern-sea-and-rain, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  shown: [[1997, 12], [1988, 12], [1982, 12], [2010, 10], [2015, 11], [2023, 12]]  # year and month
+  kept: 40  # patterns of each set of maps, for the code on the page
+
+fetch_data:
+  first: 1979
+  last: 2025
+  box: [-20, 20, 120, 290]  # degrees: south, north, west, east
+
+fit:
+  lengths:  # in typical distances; null is the dot product
+    linear: [null]
+    rbf: [0.5, 0.7, 1.0, 1.4, 2.0, 4.0]
+  penalties: [-4, 0.1, 0.5]  # powers of ten, for np.arange
+  path: [-8, 0.1, 0.5]  # the same, for the figure
+  pairs: 3
+  shuffles: 20
+  draws: 2000
+  seed_draws: 0
+  seed_shuffles: 1
+
+pair:
+  learn: 2005  # we learn from the years before
+  choose: 2012  # and choose the settings on the years from there to here

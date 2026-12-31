@@ -16,6 +16,7 @@ Read `.claude/rules/bench.md` first, and `docs/design/structure.md` for what a w
 5. **Tests** in `tests/kb/`: each new step or referee against a closed form, unmarked; the whole scenario (every variant `as_expected`), marked `slow`.
 6. **Run it:** `pixi run dvc repro kb_scenario@<id>`, then `pixi run dvc repro -s run_costs@<id>` with nothing else running. If a variant does not behave as expected, find out why before touching the expectation: the scenario states what theory says, not what the code printed.
 7. **The results page.** Add `<!-- table: <id> <kind> -->` and `<!-- end table -->` to `docs/kb/results.md`, with a `kind` that `scripts/results_tables.py` knows (or a new one there), run `pixi run results-tables`, and write the prose around it.
+8. **The browser.** Add the bench in `configs/browser/benches/`, with a score for each part and its interactive plots, and its dataset if it is new ([`.claude/rules/browser.md`](../../rules/browser.md)). `tests/test_browser.py` fails until it is there.
 
 Commit the scenario, `dvc.yaml`, `dvc.lock` and the metrics JSON together. geoknowledge copies the metrics afterwards with `python -m geokb evidence --geobench <checkout>`.
 

@@ -1,0 +1,114 @@
+# The figures of the page on expectation propagation: `pixi run dvc repro reports/gp-smoke-day/dvc.yaml`
+# The fits run in their own environment (`needs.txt`): the default one has no JAX.
+stages:
+  hours:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hours.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/reports.npz
+      - hours.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - hours
+          - model
+    outs:
+      - fits/hours.json
+      - fits/told.npz
+  maps:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python maps.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/places.npz
+      - data/reports.npz
+      - maps.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - maps
+          - model
+    outs:
+      - fits/maps.json
+      - fits/maps.npz
+  others:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python others.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-winter-birds/data/transects.npz
+      - ../gp-winter-birds/data/water.npz
+      - ../gp-winter-birds/fits/ships.json
+      - ../gp-winter-birds/fits/ships.npz
+      - ../gp-winter-birds/fits/surveys.json
+      - ../gp-winter-birds/model.py
+      - model.py
+      - needs.txt
+      - others.py
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - model
+          - others
+      - ../../configs/reports/gp-winter-birds.yaml:
+          - model
+    outs:
+      - fits/others.json
+      - fits/others.npz
+  hide:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python hide.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - data/reports.npz
+      - hide.py
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - hide
+          - model
+    outs:
+      - fits/hidden.json
+  cost:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements needs.txt python cost.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
+      - cost.py
+      - data/reports.npz
+      - fits/maps.json
+      - model.py
+      - needs.txt
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - cost
+          - model
+    outs:
+      - fits/cost.json
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-two-coasts/graph.js
+      - ../gp-winter-birds/fits/surveys.json
+      - data/land.json
+      - draw.py
+      - ep.js
+      - fits/maps.json
+      - fits/maps.npz
+      - fits/others.json
+      - fits/others.npz
+      - fits/told.npz
+    params:
+      - ../../configs/reports/gp-smoke-day.yaml:
+          - draw
+    outs:
+      - html

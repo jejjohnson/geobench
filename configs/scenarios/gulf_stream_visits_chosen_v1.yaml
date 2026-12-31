@@ -78,6 +78,7 @@ variants:
     tests: strategy/visits_that_shrink_the_error
   - id: noise_the_wrong_way_round
     label: "the learned noise turned end to end along the section"
+    save_fields: true
     noise: turned_round
     # the claim: the error map is all it goes by
     expect: fail
@@ -106,6 +107,7 @@ variants:
   # 9, 11 and 13 this one gave the smallest error, so it is the hardest of them to beat.
   - id: against_a_rota_that_spreads_out
     label: "against a rota of three boxes at a time, the best of five"
+    save_fields: true
     added_later: true
     rival: another_rota
     rival_rota_step: 3
@@ -122,6 +124,7 @@ variants:
   # What the learned noise is worth to a filter that chooses its visits.
   - id: against_choosing_with_one_size
     label: "the learned noise against one size, both choosing their visits"
+    save_fields: true
     added_later: true
     rival_noise: one_size
     rival: same_rule
@@ -130,6 +133,7 @@ variants:
   # Added after a review, which found that the round of the noisy half was the poor one too.
   - id: against_the_noisy_half_spread_out
     label: "against a rota of the noisy half that spreads out"
+    save_fields: true
     added_later: true
     rival: rota_of_the_noisy_boxes
     rival_rota_step: 3

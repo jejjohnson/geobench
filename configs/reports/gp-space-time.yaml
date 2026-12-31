@@ -1,0 +1,37 @@
+# The settings of reports/gp-space-time, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  complete: 25  # means of five readings on a pass that crosses the whole box
+
+drift:
+  west: [0.0, 2.0, 4.0, 6.0]  # west, north: km a day
+  north: [0.0, 1.5, 3.0]
+  days: 60
+
+fetch_sea:
+  east: [8.0, 20.0]
+  north: [-44.0, -36.0]
+  days: 60
+  in_a_row: 5
+
+fit:
+  memories: [0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 10, 13, 18, 25, 40, 70, 130, 400]  # days
+
+in_pyrox:
+  limit: 8  # entries of the blocks for each entry of the factor; gaussx has 4
+
+model:
+  west: 8.0  # west, south, km, middle: the corner of the box, km in a degree, the latitude for the km east
+  south: -44.0
+  middle: -40.0
+  h: 50.0  # h, nx, ny, margin: the lattice (km)
+  nx: 28
+  ny: 25
+  margin: 150.0
+  step: 3.0  # step, nt: the steps (days)
+  nt: 21
+  start: {range: 300.0, size: 25.0, memory: 20.0, offset: 2.0, noise: 3.0}  # km, cm, days, cm, cm
+
+trials:
+  models: {space_time: null, no_offsets: null, three_days: 3.0, ten_days: 10.0}
+  days: 60.0

@@ -1,0 +1,380 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fit.py
+      hash: md5
+      md5: 1053139ad370cc33f582e347399d2fe5
+      size: 1704
+    - path: model.py
+      hash: md5
+      md5: 8033e7b8118850f60b1ec01d8ddfc81a
+      size: 6356
+    params:
+      ../../configs/reports/gp-stopping-early.yaml:
+        fit:
+          start:
+          - 0.4
+          - 250.0
+          - 15.0
+          - 0.03
+          every: 3
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+  storm:
+    cmd: python storm.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: data/land.npz
+      hash: md5
+      md5: fb18baa9a6c5e9f6271763539064f1a2
+      size: 6379
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: model.py
+      hash: md5
+      md5: 8033e7b8118850f60b1ec01d8ddfc81a
+      size: 6356
+    - path: storm.py
+      hash: md5
+      md5: d0d56541b54f2721bcff4e72ba92081e
+      size: 5691
+    params:
+      ../../configs/reports/gp-stopping-early.yaml:
+        storm:
+          ways:
+            cg:
+            - 0
+            - 200
+            read:
+            - 1000
+            - 0
+            both:
+            - 300
+            - 60
+          shown:
+            cg:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 5
+            - 8
+            - 10
+            - 15
+            - 20
+            - 30
+            - 40
+            - 50
+            - 75
+            - 100
+            - 150
+            - 200
+            read:
+            - 0
+            - 1
+            - 2
+            - 5
+            - 10
+            - 20
+            - 50
+            - 100
+            - 200
+            - 300
+            - 400
+            - 500
+            - 700
+            - 1000
+            both:
+            - 0
+            - 10
+            - 50
+            - 100
+            - 200
+            - 300
+            - 301
+            - 302
+            - 303
+            - 305
+            - 310
+            - 315
+            - 320
+            - 330
+            - 340
+            - 360
+          fewer:
+          - 100
+          - 50
+          - 30
+          - 20
+          - 15
+          - 10
+          - 7
+          - 5
+          - 4
+          - 3
+          - 2
+          extra: 5
+          ship:
+          - - 45.0
+            - -39.5
+          - - 48.4
+            - -5.5
+          too_high: 9.0
+    outs:
+    - path: fits/storm.json
+      hash: md5
+      md5: fda24d4f0dad4153e6ad9f1aad11177d
+      size: 79428
+    - path: fits/storm.npz
+      hash: md5
+      md5: 02507b1374ec81977554143a767a4542
+      size: 996627
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: hide.py
+      hash: md5
+      md5: a5dfb6c2c80404794f93292f4785f681
+      size: 5348
+    - path: model.py
+      hash: md5
+      md5: 8033e7b8118850f60b1ec01d8ddfc81a
+      size: 6356
+    params:
+      ../../configs/reports/gp-stopping-early.yaml:
+        hide:
+          steps: 40
+          read: 300
+          more: 10
+          every: 2
+          few: 20
+          z: 1.959964
+    outs:
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 838675739fd264231731bf9ec6263ae1
+      size: 78719
+    - path: fits/hidden.json
+      hash: md5
+      md5: d853deee29ca46f8e98c04d62f5ccfc0
+      size: 1601
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: data/waves.npz
+      hash: md5
+      md5: a886e499d532478afb3ee2886e6c3f52
+      size: 2746958
+    - path: draw.py
+      hash: md5
+      md5: 735b5ed3e96b9cbbad3cdd8b6c7fadc5
+      size: 4819
+    - path: fits/hidden.csv
+      hash: md5
+      md5: 838675739fd264231731bf9ec6263ae1
+      size: 78719
+    - path: fits/settings.json
+      hash: md5
+      md5: 4ba22d034349d207fcbafc6818c35376
+      size: 395
+    - path: fits/storm.json
+      hash: md5
+      md5: fda24d4f0dad4153e6ad9f1aad11177d
+      size: 79428
+    - path: fits/storm.npz
+      hash: md5
+      md5: 02507b1374ec81977554143a767a4542
+      size: 996627
+    - path: hide.py
+      hash: md5
+      md5: a5dfb6c2c80404794f93292f4785f681
+      size: 5348
+    - path: model.py
+      hash: md5
+      md5: 8033e7b8118850f60b1ec01d8ddfc81a
+      size: 6356
+    - path: stopping.js
+      hash: md5
+      md5: 06519c7b078dc6652e569077323e0fe8
+      size: 17592
+    - path: storm.py
+      hash: md5
+      md5: d0d56541b54f2721bcff4e72ba92081e
+      size: 5691
+    params:
+      ../../configs/reports/gp-stopping-early.yaml:
+        draw:
+          pass: 0.13333333333333333
+          longest: 2800
+          each: 30
+        hide:
+          steps: 40
+          read: 300
+          more: 10
+          every: 2
+          few: 20
+          z: 1.959964
+        storm:
+          ways:
+            cg:
+            - 0
+            - 200
+            read:
+            - 1000
+            - 0
+            both:
+            - 300
+            - 60
+          shown:
+            cg:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 5
+            - 8
+            - 10
+            - 15
+            - 20
+            - 30
+            - 40
+            - 50
+            - 75
+            - 100
+            - 150
+            - 200
+            read:
+            - 0
+            - 1
+            - 2
+            - 5
+            - 10
+            - 20
+            - 50
+            - 100
+            - 200
+            - 300
+            - 400
+            - 500
+            - 700
+            - 1000
+            both:
+            - 0
+            - 10
+            - 50
+            - 100
+            - 200
+            - 300
+            - 301
+            - 302
+            - 303
+            - 305
+            - 310
+            - 315
+            - 320
+            - 330
+            - 340
+            - 360
+          fewer:
+          - 100
+          - 50
+          - 30
+          - 20
+          - 15
+          - 10
+          - 7
+          - 5
+          - 4
+          - 3
+          - 2
+          extra: 5
+          ship:
+          - - 45.0
+            - -39.5
+          - - 48.4
+            - -5.5
+          too_high: 9.0
+    outs:
+    - path: html
+      hash: md5
+      md5: c4b7200eadbd22ce010e1b7645464aee.dir
+      size: 5363143
+      nfiles: 8

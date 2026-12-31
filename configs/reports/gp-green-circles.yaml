@@ -1,0 +1,45 @@
+# The settings of reports/gp-green-circles, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:
+  tile: MGRS-14SLG  # Sentinel-2, southwest Kansas
+  corner: [322600, 4180960]  # m, UTM zone 14 N: the west and the north edge
+  year: 2023
+  cell: 40  # m
+  cells: 128  # on a side
+  clear: [4, 5, 6]  # of the scene classification: plants, bare ground, water
+
+model:
+  level: {mean: 0.45, spread: 0.3}  # of the index, before a look
+  smoothness: 0.5  # of the Matérn kernel: a harvest takes a day, so the curve may jump
+  noise: 0.02  # of the index: what two looks in winter differ by
+  sizes: [0.04, 0.6, 9]  # of the index: least, largest, how many
+  lengths: [3.0, 1000.0, 15]  # days
+  rounds: 300  # of expectation maximisation
+  batch: 256  # pixels in one call
+
+hide:
+  every: 4  # pixels, in each direction
+  folds: 5
+  spell: 2  # clear dates in a row that are hidden together
+  share: 0.5  # of the box that must be clear for a date to count
+  least_weight: 1.0e-4  # settings below it are left out of a pixel's average
+  looks: [6, 12, 0]  # dates that the fit may use, 0 for all
+  seed: 0
+
+fields:
+  days: [0, 360, 4]  # of the filled maps: first, last, step
+  top: 8  # settings in the average of a pixel, those with the largest weights
+  drop: 0.25  # of the index: a harvest is a fall of this much ...
+  within: 16  # days
+
+speed:
+  loop: 64  # pixels that the slow ways are timed on
+  counts: [16, 128, 1024, 16384]  # pixels, for the batch
+  seconds: 1.0  # of timing, at the least
+
+draw:
+  thin: 2  # every so many pixels, in each direction
+  every: 2  # of the days of the filled maps
+  shown: [[74, 44], [10, 44]]  # row and column of the pixels that are ringed first
+  rows: 14  # pixels in the picture of the batch
+  seed: 0

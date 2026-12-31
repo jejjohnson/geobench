@@ -1,0 +1,24 @@
+# A tutorial report on fields for many stations. Its test is short records that are left out, so it has no parts and no
+# results, and its page shows the report's figures.
+id: iberia-many-places
+problem: extreme-values
+dataset: iberia-wettest-days
+name: Many stations, and fields made of a few shapes
+report: xev-spatial-fields
+drawn_by: draw_many_places
+hidden: "A tenth of all 706 gauges at a time, ten times, and the 596 short records are scored. The dials have seen all of them. For the shapes, the exact field with all 706 gauges is the truth."
+seen: "the wettest day of each year at the other gauges, 5 to 76 years at each"
+rival: normal-maxima
+verdict: >-
+  With the short records the score at hidden gauges rises by 8 nats in 100 years, a part of it from storms that neighbours
+  share. 400 inducing points reach the exact evidence to 8 nats, 400 random features miss 141. Too few features are sure of
+  a wrong map, too few inducing points are unsure of a rough one.
+# The report's figures, by the name of their file: its stage `draw_many_places` writes them for this page.
+figures:
+  bell: A record as a bell curve
+  kernel: A kernel made of a few shapes
+  ladder: How many shapes are enough?
+  shapes: The map from a few shapes
+  clock: What it costs
+next: >-
+  The land in the means, storms that many gauges share, and a network of more than 10,000 stations.

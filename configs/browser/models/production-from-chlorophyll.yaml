@@ -1,0 +1,5 @@
+id: production-from-chlorophyll
+name: Growth from chlorophyll
+kind: Balance
+gives: one number for each day and place
+what: "Multiplies the chlorophyll at the surface by the depth of the lit water, the length of the day and a rate that depends on the temperature."

@@ -1,0 +1,75 @@
+# The settings of reports/xev-two-climates, a section for each script (geobench.tutorials.settings reads them).
+
+climates:
+  never: 1.0e-6  # a chance in one year below this one counts as "practically never", and a ratio above its inverse as "no limit"
+
+fit_probability_ratio:
+  place: madrid
+  before: 0.0  # degC of warming: the climate without it
+  heights: [38.0, 43.0, 51]  # degC: the axis of the ratio
+  asked: [40.0, 41.0]  # degC: easier events, for the table; the event itself comes on top
+  worlds: [0.0, 2.0, 41]  # degC of warming: the climates of the figure
+  bins: [0.0, 6.0, 24]  # of the logarithm of the ratio, base 10
+  draws: 20000
+  kept: 500  # draws, for the figures
+  split: 2001  # the first year that the early fit doesn't see
+  pieces: [[2001, 2012], [2013, 2025]]  # the years after the split, in two halves
+  period: 10  # years: the event whose ratio is tested on the years after the split
+  often: 100  # years: the event of the map, in the climate of the last year
+  map_draws: 1000  # in each cell
+  points: 24  # of the integral for the chance that the last year is the highest
+  power: 5  # its variable is u^5, so that its points lie where u is near 1
+  least: 200  # independent draws that a fit must be worth
+  made:  # records that end with an event that made the news
+    effects: [1.5, 3.5]  # degC per degC of warming
+    records: 400
+    tried: 40000  # records to pick those from
+    draws: 1000
+  seed: 0
+
+fetch_stations:
+  aemet: aemet/extremes/aemet_extremes.parquet  # below AZURE_STORAGE_FOLDER
+  years: [1950, 2025]
+  whole: 65  # years that a station must have
+  months:  # that a year must have, or it doesn't count
+    rain: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    heat: [6, 7, 8, 9]
+  nearest: 0.25  # degrees from the station to the middle of its cell, at most
+
+fit_intensity:
+  place: madrid
+  before: 0.0  # degC of warming: the climate without it
+  asked: [38.0, 40.0]  # degC: milder events, for the table; the event itself comes on top
+  periods: [2, 10, 100, 1000]  # years, for the table
+  curve: [1.2, 1000, 60]  # years: the axis of the change against how rare the event is
+  worlds: [1.5, 2.0, 3.0]  # degC of warming: what the same event would be there
+  draws: 20000
+  kept: 300  # draws, for the figures
+  split: 2001  # the first year that the early fits don't see
+  map_draws: 1000  # in each cell
+  rain_prior: {centre: 1.0, reach: 1.0, effect: 0.5, spread: 1.0, shape: 0.2}  # of a record divided by its mean
+  station: "8416"  # València, at AEMET
+  rain_event: 150.0  # mm in one day
+  resampled: 4000  # times that the years are drawn again
+  smooth: 11  # years, of the lines in the figure
+  least: 200  # independent draws that a fit must be worth
+  seed: 0
+
+fit_records:
+  years: [1951, 2025]  # whole years of NOAA's record of Seville
+  place: seville
+  leap: 59  # the column of 29 February, which most years don't have
+  split: 2001  # the first year that the forecast doesn't see
+  window: 15  # days on each side of a date, whose departures are its weather
+  shuffled: 2000  # orders of the years
+  made: 20000  # records from a law, for the number of records in them
+  level: 0.05  # of a test
+  ahead: 10  # years to come
+  pieces: [[1961, 1980], [1981, 2000], [2001, 2010], [2011, 2020], [2021, 2025]]
+  long: 400  # years of made-up records with a steady drift
+  last: 100  # of them, for the chance of a record in the long run
+  around: 5  # years on each side of the last one of Seville, to smooth the chance there
+  steady: 1975  # the first year of the globe's steady warming
+  late: [2016, 2021]  # first years for the question when the cells had their hottest day
+  least: 200  # independent draws that a fit must be worth
+  seed: 0

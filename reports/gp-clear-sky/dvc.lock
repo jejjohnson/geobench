@@ -1,0 +1,489 @@
+schema: '2.0'
+stages:
+  days:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python days.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: 0c2e3c574ad5cfbf07ae15417f5e424b
+      size: 15345
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: days.py
+      hash: md5
+      md5: 52568fc9f7a7be20e3e4eb6d2792eff8
+      size: 4784
+    - path: model.py
+      hash: md5
+      md5: e137547cf0dc0e9b7653bbd86f5554d6
+      size: 10406
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-clear-sky.yaml:
+        days:
+          rates:
+          - 1.0
+          - 0.7
+          - 0.5
+          few: 5
+          start:
+          - 1.0
+          - 0.7
+          - 80.0
+        model:
+          seed: 0
+          jitter: 0.0001
+          centre:
+          - 9.7
+          - -84.0
+          step: 0.2
+          month: 31
+          box:
+          - - -15
+            - 15
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          start:
+          - 1.0
+          - 0.0
+          - 80.0
+          - 0.0
+          - 80.0
+          damping: 0.7
+          keep: 4000
+          thin: 10
+          warm: 2000
+          rungs: 6
+          rung_keep: 1500
+      ../../configs/reports/gp-smoke-day.yaml:
+        model:
+          seed: 0
+          centre:
+          - 42.0
+          - -75.0
+          jitter: 0.0001
+          open: 1000.0
+          fine:
+          - 0
+          - 0.0625
+          - 0.125
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1
+          - 1.25
+          - 1.5
+          - 1.75
+          - 2
+          - 2.5
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 15
+          - 20
+          - 25
+          - 30
+          - 40
+          - 50
+          - 80
+          summit: KMWN
+          box:
+          - - -6
+            - 12
+          - - -3
+            - 3
+          - - 5
+            - 3000
+          - - 0.02
+            - 3
+          start:
+          - 2.3
+          - 0.0
+          - 150.0
+          - 0.4
+    outs:
+    - path: fits/days.json
+      hash: md5
+      md5: 10d9e0030be1fe7646fbe3939cdb4058
+      size: 251705
+  month:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python month.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: 0c2e3c574ad5cfbf07ae15417f5e424b
+      size: 15345
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: model.py
+      hash: md5
+      md5: e137547cf0dc0e9b7653bbd86f5554d6
+      size: 10406
+    - path: month.py
+      hash: md5
+      md5: 065900a2eb7d18a224d4d7e669bd9436
+      size: 13661
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-clear-sky.yaml:
+        model:
+          seed: 0
+          jitter: 0.0001
+          centre:
+          - 9.7
+          - -84.0
+          step: 0.2
+          month: 31
+          box:
+          - - -15
+            - 15
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          start:
+          - 1.0
+          - 0.0
+          - 80.0
+          - 0.0
+          - 80.0
+          damping: 0.7
+          keep: 4000
+          thin: 10
+          warm: 2000
+          rungs: 6
+          rung_keep: 1500
+        month:
+          chains: 4
+          months:
+            january:
+            - 0
+            - 31
+            february:
+            - 31
+            - 60
+            march:
+            - 60
+            - 91
+          thin: 2
+          ahead: 23
+          seed: 1
+      ../../configs/reports/gp-smoke-day.yaml:
+        model:
+          seed: 0
+          centre:
+          - 42.0
+          - -75.0
+          jitter: 0.0001
+          open: 1000.0
+          fine:
+          - 0
+          - 0.0625
+          - 0.125
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1
+          - 1.25
+          - 1.5
+          - 1.75
+          - 2
+          - 2.5
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 15
+          - 20
+          - 25
+          - 30
+          - 40
+          - 50
+          - 80
+          summit: KMWN
+          box:
+          - - -6
+            - 12
+          - - -3
+            - 3
+          - - 5
+            - 3000
+          - - 0.02
+            - 3
+          start:
+          - 2.3
+          - 0.0
+          - 150.0
+          - 0.4
+    outs:
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: fits/month.npz
+      hash: md5
+      md5: bc6c6dcad6d77a285834e82fcb01f78f
+      size: 1556223
+  cost:
+    cmd: env PYTHONPATH=../../src uvx --python 3.13 --with-requirements 
+      needs.txt python cost.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../gp-smoke-day/model.py
+      hash: md5
+      md5: 0c2e3c574ad5cfbf07ae15417f5e424b
+      size: 15345
+    - path: cost.py
+      hash: md5
+      md5: 021ea374eaaea9e2fef89aea93921725
+      size: 2414
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: model.py
+      hash: md5
+      md5: e137547cf0dc0e9b7653bbd86f5554d6
+      size: 10406
+    - path: month.py
+      hash: md5
+      md5: 065900a2eb7d18a224d4d7e669bd9436
+      size: 13661
+    - path: needs.txt
+      hash: md5
+      md5: 1fba0a3c5aae2f045de0ba27d59e08aa
+      size: 53
+    params:
+      ../../configs/reports/gp-clear-sky.yaml:
+        cost:
+          sizes:
+          - 250
+          - 500
+          - 1000
+          - 2000
+          seed: 0
+        model:
+          seed: 0
+          jitter: 0.0001
+          centre:
+          - 9.7
+          - -84.0
+          step: 0.2
+          month: 31
+          box:
+          - - -15
+            - 15
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          - - -3
+            - 3.5
+          - - 5
+            - 2000
+          start:
+          - 1.0
+          - 0.0
+          - 80.0
+          - 0.0
+          - 80.0
+          damping: 0.7
+          keep: 4000
+          thin: 10
+          warm: 2000
+          rungs: 6
+          rung_keep: 1500
+        month:
+          chains: 4
+          months:
+            january:
+            - 0
+            - 31
+            february:
+            - 31
+            - 60
+            march:
+            - 60
+            - 91
+          thin: 2
+          ahead: 23
+          seed: 1
+      ../../configs/reports/gp-smoke-day.yaml:
+        model:
+          seed: 0
+          centre:
+          - 42.0
+          - -75.0
+          jitter: 0.0001
+          open: 1000.0
+          fine:
+          - 0
+          - 0.0625
+          - 0.125
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1
+          - 1.25
+          - 1.5
+          - 1.75
+          - 2
+          - 2.5
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 15
+          - 20
+          - 25
+          - 30
+          - 40
+          - 50
+          - 80
+          summit: KMWN
+          box:
+          - - -6
+            - 12
+          - - -3
+            - 3
+          - - 5
+            - 3000
+          - - 0.02
+            - 3
+          start:
+          - 2.3
+          - 0.0
+          - 150.0
+          - 0.4
+    outs:
+    - path: fits/cost.json
+      hash: md5
+      md5: b25f887471c9c8276570600b39756f26
+      size: 1151
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-ozone-hole/ozone.js
+      hash: md5
+      md5: 2f14715769bd68c60950e6b0f47fabc1
+      size: 22820
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: ec5746e613ca9894bdf9f48447a073dc
+      size: 6614
+    - path: data/sky.npz
+      hash: md5
+      md5: c23e16dcbf5e9ce7ff5b974da49af54d
+      size: 294994
+    - path: draw.py
+      hash: md5
+      md5: 332c56775fb873f843d0df34d418e858
+      size: 5494
+    - path: fits/days.json
+      hash: md5
+      md5: 10d9e0030be1fe7646fbe3939cdb4058
+      size: 251705
+    - path: fits/month.json
+      hash: md5
+      md5: 39f71f18df1cf1c7112d40eb1d1b5277
+      size: 114420
+    - path: fits/month.npz
+      hash: md5
+      md5: bc6c6dcad6d77a285834e82fcb01f78f
+      size: 1556223
+    - path: vi.js
+      hash: md5
+      md5: 4e453a7b72abd12fdea4a22d29552dbe
+      size: 22946
+    outs:
+    - path: html
+      hash: md5
+      md5: 6c32a14edaac1ca0fd700637a207db55.dir
+      size: 1874507
+      nfiles: 10

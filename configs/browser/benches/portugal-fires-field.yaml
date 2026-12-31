@@ -1,0 +1,22 @@
+# A tutorial report on events in space and time. Its page shows the report's figures.
+id: portugal-fires-field
+problem: extreme-values
+dataset: portugal-fires
+name: "A field that remembers"
+report: xev-fires-by-day
+drawn_by: draw_field
+hidden: "The fires of 2011 to 2015, each day forecast from the fires before it"
+seen: "The fires and the weather of 2001 to 2010, and the fires up to the day of the forecast"
+rival: weather-of-the-day
+verdict: >-
+  The misses of the rate go together over the whole country and last for weeks, so a field that learns from them each evening forecasts the next day clearly better, and its ranges hold. A running mean of came over expected gains as much, but its ranges are too narrow. A third, slow part of the field pleases the evidence and doesn't help the forecast.
+# The report's figures, by the name of their file: its stage `draw_field` writes them for this page.
+figures:
+  made: "A field that reaches and remembers"
+  left: "What the rate leaves over"
+  parts: "Three parts of the field"
+  tomorrow: "The forecast for the next day"
+  field: "The field on one day"
+  ladder: "How far ahead does it help?"
+next: >-
+  Fires that make other fires more likely, on top of the field.

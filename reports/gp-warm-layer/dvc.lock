@@ -1,0 +1,348 @@
+schema: '2.0'
+stages:
+  fit:
+    cmd: env OPENBLAS_NUM_THREADS=1 python fit.py
+    deps:
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fit.py
+      hash: md5
+      md5: d03e444003c893518dec97b52def87eb
+      size: 1721
+    - path: model.py
+      hash: md5
+      md5: 7a95e8ac92824e3eff76c3185bac2688
+      size: 8955
+    params:
+      ../../configs/reports/gp-warm-layer.yaml:
+        fit:
+          subsets: 8
+          visits: 160
+          every: 3
+          seed: 0
+        model:
+          guess:
+            size: 1.2
+            reach: 700.0
+            memory: 1500.0
+            tall: 250.0
+            ripple: 0.25
+            ripple_tall: 60.0
+            noise: 0.05
+          visit: 4
+          southern: -850.0
+    outs:
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+  region:
+    cmd: python region.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/prediction.py
+      hash: md5
+      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
+      size: 8177
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/basin.csv
+      hash: md5
+      md5: d1b9d8eca4142a4a90943febb66d25d4
+      size: 14587
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: deb99bf19e2be268d13258cebcfab9cc
+      size: 6482
+    - path: model.py
+      hash: md5
+      md5: 7a95e8ac92824e3eff76c3185bac2688
+      size: 8955
+    - path: region.py
+      hash: md5
+      md5: 8878d9a7ebb7a320d0ef51890ede58be
+      size: 3759
+    params:
+      ../../configs/reports/gp-warm-layer.yaml:
+        hide:
+          m: 2000
+          f: 1024
+          s: 400
+          seed: 1
+          far:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 1000
+        model:
+          guess:
+            size: 1.2
+            reach: 700.0
+            memory: 1500.0
+            tall: 250.0
+            ripple: 0.25
+            ripple_tall: 60.0
+            noise: 0.05
+          visit: 4
+          southern: -850.0
+        region:
+          s: 200
+          seed: 2
+          cell: 0.0025000000000000005
+          shown: 6
+          warm: 1.0
+          shallow: 300.0
+    outs:
+    - path: fits/region.json
+      hash: md5
+      md5: 19729d607612d1e9737e8774be77d3b1
+      size: 48902
+    - path: fits/region.npz
+      hash: md5
+      md5: a1085d13ad968282f395dfdc780c92e4
+      size: 141390
+  explain:
+    cmd: python explain.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/prediction.py
+      hash: md5
+      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
+      size: 8177
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/basin.csv
+      hash: md5
+      md5: d1b9d8eca4142a4a90943febb66d25d4
+      size: 14587
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: explain.py
+      hash: md5
+      md5: 482e527c71e420a2a916185dbdb31a14
+      size: 5102
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: deb99bf19e2be268d13258cebcfab9cc
+      size: 6482
+    - path: model.py
+      hash: md5
+      md5: 7a95e8ac92824e3eff76c3185bac2688
+      size: 8955
+    params:
+      ../../configs/reports/gp-warm-layer.yaml:
+        explain:
+          visits: 130
+          squares: 60
+          counts:
+          - 100
+          - 200
+          - 400
+          - 800
+          - 1600
+          f: 1024
+          s: 1000
+          more:
+          - 500
+          - 1000
+          - 2000
+          - 3000
+          seed: 0
+        hide:
+          m: 2000
+          f: 1024
+          s: 400
+          seed: 1
+          far:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 1000
+        model:
+          guess:
+            size: 1.2
+            reach: 700.0
+            memory: 1500.0
+            tall: 250.0
+            ripple: 0.25
+            ripple_tall: 60.0
+            noise: 0.05
+          visit: 4
+          southern: -850.0
+    outs:
+    - path: fits/explain.json
+      hash: md5
+      md5: 6291911eacb646d907f4c0934292621e
+      size: 2229
+  hide:
+    cmd: python hide.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/prediction.py
+      hash: md5
+      md5: 73bf6b4da5ea0662d27d7f5c95b7fdff
+      size: 8177
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: fits/settings.json
+      hash: md5
+      md5: 6565113b8313208bc1f38990208d4682
+      size: 3495
+    - path: hide.py
+      hash: md5
+      md5: deb99bf19e2be268d13258cebcfab9cc
+      size: 6482
+    - path: model.py
+      hash: md5
+      md5: 7a95e8ac92824e3eff76c3185bac2688
+      size: 8955
+    params:
+      ../../configs/reports/gp-warm-layer.yaml:
+        hide:
+          m: 2000
+          f: 1024
+          s: 400
+          seed: 1
+          far:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 1000
+        model:
+          guess:
+            size: 1.2
+            reach: 700.0
+            memory: 1500.0
+            tall: 250.0
+            ripple: 0.25
+            ripple_tall: 60.0
+            noise: 0.05
+          visit: 4
+          southern: -850.0
+    outs:
+    - path: fits/hidden.json
+      hash: md5
+      md5: e3df68d9b2787d6d40ac379ed9456e64
+      size: 17921
+    - path: fits/hidden.npz
+      hash: md5
+      md5: 46fa91e4eff225dc66d3eb096e7d50f3
+      size: 101057
+  draw:
+    cmd: python draw.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/kernels.py
+      hash: md5
+      md5: 65c9a4635c14450a03f1439978c69c03
+      size: 9937
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-two-coasts/graph.js
+      hash: md5
+      md5: 02a1006486a06a9db5c6073f260adeb9
+      size: 25010
+    - path: data/land.json
+      hash: md5
+      md5: f21dd0afd95568f498e23dff53c4df72
+      size: 31527
+    - path: data/profiles.npz
+      hash: md5
+      md5: 5e748f35622458f398dacdb34df3cad6
+      size: 2784440
+    - path: draw.py
+      hash: md5
+      md5: 3c7800af2dfb8a539d70672228a15dad
+      size: 4180
+    - path: fits/explain.json
+      hash: md5
+      md5: 6291911eacb646d907f4c0934292621e
+      size: 2229
+    - path: fits/hidden.json
+      hash: md5
+      md5: e3df68d9b2787d6d40ac379ed9456e64
+      size: 17921
+    - path: fits/region.json
+      hash: md5
+      md5: 19729d607612d1e9737e8774be77d3b1
+      size: 48902
+    - path: fits/region.npz
+      hash: md5
+      md5: a1085d13ad968282f395dfdc780c92e4
+      size: 141390
+    - path: model.py
+      hash: md5
+      md5: 7a95e8ac92824e3eff76c3185bac2688
+      size: 8955
+    - path: warm.js
+      hash: md5
+      md5: fd485f4e8dd59a1b9bb425130be86cbe
+      size: 21874
+    params:
+      ../../configs/reports/gp-warm-layer.yaml:
+        draw:
+          shown: 365
+          areas:
+          - 1.2
+          - 2.2
+          - 40
+        model:
+          guess:
+            size: 1.2
+            reach: 700.0
+            memory: 1500.0
+            tall: 250.0
+            ripple: 0.25
+            ripple_tall: 60.0
+            noise: 0.05
+          visit: 4
+          southern: -850.0
+    outs:
+    - path: html
+      hash: md5
+      md5: c558cc2832ef8ea751ab0e6c1b3978c1.dir
+      size: 1900718
+      nfiles: 8

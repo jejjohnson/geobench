@@ -1,0 +1,6 @@
+/data
+__pycache__/
+/.venv
+/html
+!/uv.lock
+/sea

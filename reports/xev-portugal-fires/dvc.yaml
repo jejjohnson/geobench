@@ -1,0 +1,319 @@
+# The fits and figures of the pages of chapter 21 of the extremes series, on the places of events: `pixi run dvc repro reports/xev-portugal-fires/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `data/` was written by `fetch_fires.py`, by hand, since its sources are large. The two fits of the field take the longest.
+stages:
+  fit_randomness:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_randomness.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_randomness
+    outs:
+      - fits/randomness.json
+  draw_randomness:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_randomness.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - data/border.json
+      - data/cells.csv
+      - data/fires.csv
+      - draw_randomness.py
+      - fires.py
+      - fit_randomness.py
+      - fits/randomness.json
+      - land.js
+      - maps.py
+      - pyproject.toml
+      - randomness.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-fire-pattern
+      - html/randomness
+  fit_covariates:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_covariates.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_randomness
+    outs:
+      - fits/covariates.json
+      - fits/covariates.npy
+  draw_covariates:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_covariates.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - covariates.js
+      - data/border.json
+      - data/cells.csv
+      - data/fires.csv
+      - draw_covariates.py
+      - fires.py
+      - fit_covariates.py
+      - fit_randomness.py
+      - fits/covariates.json
+      - fits/covariates.npy
+      - land.js
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-fire-drivers
+      - html/covariates
+  fit_lgcp:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_randomness
+    outs:
+      - fits/lgcp.json
+      - fits/lgcp.npz
+  fit_lgcp_nuts:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_nuts.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_lgcp_nuts.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_lgcp_nuts
+    outs:
+      - fits/lgcp_nuts.json
+      - fits/lgcp_nuts.npz
+  fit_lgcp_reach:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_reach.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_lgcp_reach.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_lgcp_reach
+          - fit_randomness
+    outs:
+      - fits/lgcp_reach.json
+  fit_lgcp_own:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_own.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_lgcp_nuts.py
+      - fit_lgcp_own.py
+      - fit_lgcp_reach.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_lgcp_nuts
+          - fit_lgcp_own
+          - fit_lgcp_reach
+          - fit_randomness
+    outs:
+      - fits/lgcp_own.json
+  draw_lgcp:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_lgcp.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - cox.py
+      - data/border.json
+      - data/cells.csv
+      - data/fires.csv
+      - draw_lgcp.py
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_lgcp_reach.py
+      - fit_randomness.py
+      - fits/lgcp.json
+      - fits/lgcp.npz
+      - fits/lgcp_nuts.json
+      - fits/lgcp_own.json
+      - fits/lgcp_reach.json
+      - land.js
+      - lgcp.js
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_lgcp_reach
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-fire-field
+      - html/lgcp
+  fit_marks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_marks.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_marks.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - fits/marks.json
+      - fits/marks.npz
+  draw_burned:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_burned.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - burned.js
+      - data/border.json
+      - data/cells.csv
+      - data/fires.csv
+      - draw_burned.py
+      - fires.py
+      - fit_covariates.py
+      - fit_marks.py
+      - fit_randomness.py
+      - fits/marks.json
+      - fits/marks.npz
+      - land.js
+      - maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-burned-area
+      - html/burned

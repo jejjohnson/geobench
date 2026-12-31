@@ -1,0 +1,105 @@
+# The plots of the two apps, in the order of the interactive page, and the functions of
+# `geobench.figures.standard` that each one shows (null: the plot is only in the kit).
+calibration-curve: [scores.calibration_curve]
+gappy-series: [series.series_with_gaps]
+forecast-band: [series.forecast_with_bands]
+fitted-curve: [series.curve_with_band]
+scores-by-lead: [series.scores_by_lead]
+coverage-series: [series.coverage_series]
+ssh-map: [maps.field_map, maps.height_map]
+currents: null
+mean-and-spread: [maps.prediction_and_spread]
+difference-maps: [maps.difference_maps]
+wavenumber-spectrum: [spectra.spectrum_lines, spectra.scale_axis, spectra.add_slope]
+hovmoller: [series.hovmoller, series.add_speed_line]
+error-maps: [maps.field_map]
+space-time-score: [spectra.space_time_limits, spectra.space_time_scores]
+coverage-map: [maps.coverage_map]
+depth-section: [profiles.depth_section]
+ts-diagram: [profiles.ts_diagram]
+density-scatter: [scores.density_scatter]
+error-by-depth: [profiles.error_by_depth]
+source-map: [maps.source_map]
+exceedance: [scores.exceedance]
+roc: [scores.roc_and_precision]
+derived-maps: null
+compare-maps: null
+cloud-gaps: null
+swath: null
+track-map: null
+global-map: null
+drifter-paths: null
+data-periods: null
+anomaly-bars: null
+seasonal-range: null
+series-parts: null
+lagged-correlation: null
+eof: null
+regression-map: null
+polar-map: null
+wind-rose: null
+sounding: null
+ridge-decades: [ridges.ridges, ridges.add_reference]
+ridge-seasons: [ridges.ridges]
+ridge-months: [ridges.ridges]
+ridge-ocean: [ridges.ridges, ridges.add_reference]
+ridge-errors: [ridges.ridges, ridges.add_reference]
+ridge-spectra: [ridges.stacked_curves]
+ridge-lines: [ridges.stacked_curves]
+frequency-spectrum: null
+effective-resolution: null
+space-time-spectrum: null
+wavenumber-frequency: null
+wavelet: null
+wavelet-coherence: null
+coherence: null
+rotary-spectrum: null
+rotary-latitude: null
+signal-to-noise: null
+energy-flux: null
+variogram: null
+filled-gap: null
+posterior-pair: null
+taylor-diagram: null
+score-through-time: null
+resolution-map: null
+gain-map: null
+scores-by-region: null
+drift-error: null
+across-swath: null
+value-distribution: null
+rank-histogram: null
+return-levels: null
+block-maxima: [extremes.yearly_maxima]
+peaks-over-threshold: [extremes.peaks_over_threshold]
+threshold-choice: [extremes.threshold_choice]
+fit-check: [extremes.fit_check]
+tail-types: [extremes.tail_types]
+shape-of-tail: [extremes.shape_of_tail]
+warming-maxima: [extremes.maxima_against_driver]
+two-climates: [extremes.return_levels_by_climate]
+moving-level: [extremes.moving_return_level]
+changed-period: [extremes.changed_period]
+events-since: [extremes.events_against_rate]
+station-levels: [extremes.station_levels]
+sorted-stations: [extremes.sorted_stations]
+recalibration: null
+spread-error: null
+sharpness: null
+ordered-intervals: null
+worst-block: null
+error-of-averages: null
+reliability: null
+murphy-diagram: null
+score-plane: null
+tail-calibration: null
+possible-futures: null
+spread-error-maps: null
+possible-maps: null
+map-with-doubt: null
+front-with-doubt: null
+spread-by-scale: null
+skill-map: null
+coverage-section: null
+doubt-sections: null
+error-by-distance: null

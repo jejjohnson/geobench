@@ -1,0 +1,22 @@
+# The environment of every stage: `PYTHONPATH=../../src:../xev-iberia-drivers uv run python fit_<page>.py` in this folder.
+[project]
+name = "xev-forced-heat"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@32f61392ca00f6529dfd28cfee8a02e0825b3e63#subdirectory=packages/pyrox-xtreme",
+    "diffrax==0.7.2",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "optax==0.2.8",
+    "pandas==2.3.3",
+    "pyarrow==22.0.0",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false

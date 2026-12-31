@@ -1,0 +1,26 @@
+# A tutorial report on maxima and thresholds of a cube. Nothing is forecast, so it has no parts and no results, and its
+# page shows the report's figures.
+id: iberia-cube-maxima
+problem: extreme-values
+dataset: iberia-cube
+name: Yearly maxima and thresholds in every cell of a cube
+report: xev-iberia-cube
+drawn_by: draw_cube_maxima
+hidden: "Nothing is hidden. The dates of the yearly maxima are held against those of 67 weather stations."
+seen: "every hour of rain and temperature from 1950 to 2025 in 995 cells, as days"
+rival: normal-maxima
+verdict: >-
+  The code is that of one station, and the work is in four choices. The pieces on the disk must be long in time, a day
+  must start when the gauges are read, a threshold must be a rank and not a height if every cell is to have events, and
+  a mean over a region must come after the maximum unless the question is about the region. For heat a station and its
+  cell mostly agree on the hottest day of a year, and for rain they mostly don't.
+# The report's figures, by the name of their file: its stage `draw_cube_maxima` writes them for this page.
+figures:
+  record: Every day of a cell, and the maximum of each year
+  pieces: How the pieces of a cube lie
+  clock: When does a day start?
+  tops: A maximum for each cell and year
+  lines: Three thresholds for a map
+  order: First the mean, or first the maximum?
+next: >-
+  A law for the maxima of every cell.

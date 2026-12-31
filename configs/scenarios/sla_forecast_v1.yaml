@@ -9,6 +9,9 @@ runner: forecast
 sentence: forecast_sea_level_anomaly
 # The card this scenario is scored for (docs/design/structure.md).
 card: ocn.ssh.forecast
+# The lead is that of the sentence (geobench.core.task).
+task: forecast
+lead_days: 10
 parse: hindcast_then_score
 realism: referee
 summary: Maps of propagating, decaying modes, a year of ten-day hindcasts, and their verdict against persistence.

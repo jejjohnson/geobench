@@ -113,6 +113,67 @@ def steepness(
     return np.hypot(north, east)
 
 
+def surrounded(
+    hidden: Bool[np.ndarray, "time y x"],
+) -> Bool[np.ndarray, "time y x"]:
+    """The hidden cells whose four neighbours are hidden too.
+
+    A slope there is the fill's own, and not the step at the edge of a cloud.
+
+    Examples:
+        >>> hidden = np.ones((1, 3, 3), bool)
+        >>> surrounded(hidden)[0].astype(int).tolist()
+        [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+    """
+    inside = np.zeros_like(hidden)
+    inside[:, 1:-1, 1:-1] = (
+        hidden[:, 1:-1, 1:-1]
+        & hidden[:, :-2, 1:-1]
+        & hidden[:, 2:, 1:-1]
+        & hidden[:, 1:-1, :-2]
+        & hidden[:, 1:-1, 2:]
+    )
+    return inside
+
+
+def steepest(
+    slopes: Float[np.ndarray, "time cell"], share: float
+) -> Bool[np.ndarray, "time cell"]:
+    """|∇T| ≥ Q₁₋ₛ(|∇T|): the steepest share s of all cells and days.
+
+    Examples:
+        >>> steepest(np.arange(4.0)[:, None], 0.25).ravel().tolist()
+        [False, False, False, True]
+    """
+    return slopes >= np.quantile(slopes, 1.0 - share)
+
+
+def slope_kept(
+    estimate: Float[np.ndarray, "time y x"],
+    true_slopes: Float[np.ndarray, "time y x"],
+    cells: Bool[np.ndarray, "time y x"],
+    latitudes: Float[np.ndarray, " y"],
+    longitudes: Float[np.ndarray, " x"],
+) -> float:
+    """r = Σ|∇T̂| / Σ|∇T| over the cells: 1 keeps the slope, less is a blurred map.
+
+    Args:
+        estimate: T̂. A cell with no slope in it is left out.
+        true_slopes: |∇T|, as ``steepness`` gives it.
+        cells: Where to compare.
+
+    Examples:
+        >>> axis = np.arange(3.0)
+        >>> plane = np.broadcast_to(axis[:, None], (1, 3, 3))
+        >>> true = steepness(plane, axis, axis)
+        >>> round(slope_kept(0.5 * plane, true, true > 0, axis, axis), 6)
+        0.5
+    """
+    found = steepness(estimate, latitudes, longitudes)
+    usable = cells & np.isfinite(found)
+    return float(found[usable].sum() / true_slopes[usable].sum())
+
+
 def monthly_departures(
     values: Float[np.ndarray, "time index"],
     months: Int[np.ndarray, " time"],

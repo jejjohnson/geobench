@@ -1,0 +1,54 @@
+# The figures of the page on priors in three fast forms: `pixi run dvc repro reports/gp-soil-memory/dvc.yaml`
+# The fits run in the environment of `../gp-ships-and-drifters` (its `uv.lock`), which chapter 13 shares.
+stages:
+  price:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python price.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/soil.npz
+      - model.py
+      - price.py
+    params:
+      - ../../configs/reports/gp-soil-memory.yaml:
+          - model
+          - price
+    outs:
+      - fits/price.json
+  ways:
+    cmd: env PYTHONPATH=../../src uv run --project ../gp-ships-and-drifters --locked python ways.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../gp-ships-and-drifters/pyproject.toml
+      - ../gp-ships-and-drifters/uv.lock
+      - data/soil.npz
+      - model.py
+      - ways.py
+    params:
+      - ../../configs/reports/gp-soil-memory.yaml:
+          - model
+          - ways
+    outs:
+      - fits/ways.json
+      - fits/ways.npz
+  draw:
+    cmd: python draw.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-ozone-hole/ozone.js
+      - ../gp-red-tide/zoo.js
+      - data/soil.npz
+      - draw.py
+      - fits/price.json
+      - fits/ways.json
+      - fits/ways.npz
+      - memory.js
+    params:
+      - ../../configs/reports/gp-soil-memory.yaml:
+          - draw
+    outs:
+      - html

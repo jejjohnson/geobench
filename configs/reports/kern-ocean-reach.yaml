@@ -1,0 +1,11 @@
+# The settings of reports/kern-ocean-reach, a section for each script (geobench.tutorials.settings reads them).
+
+draw:
+  year: 2015
+
+fit:
+  lengths: [0.2, 16, 25]  # for np.round of np.geomspace; 1,000 km
+  stretches: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]
+
+reach:
+  atlantic: [20, 60, 280, 350]  # latitude and longitude of the busy corner

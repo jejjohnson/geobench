@@ -1,0 +1,218 @@
+# Sea level maps of the Gulf Stream in 2017 from real altimeters: the 2021a mapping
+# challenge, https://doi.org/10.24400/527896/a01-2021.005. The task is reanalysis: the
+# map of a day may use passes from before and after it.
+#
+# scripts/map_altimeters.py reads this file. CryoSat-2 is the score and nothing else.
+
+record: mapping_challenge_2021a
+# the map of a day may use passes from before and after it (geobench.core.task)
+task: reanalysis
+days: ["2017-01-01", "2017-12-31"]
+# the passes come from a margin around the grid, in space and in time
+box: {lon: [294.0, 306.0], lat: [32.0, 44.0]}
+grid: {lon: [295.0, 305.0, 0.2], lat: [33.0, 43.0, 0.2]}
+passes: dt_gulfstream_{mission}_phy_l3_20161201-20180131_285-315_23-53.nc
+missions: [alg, j3, s3a, h2g, j2g, j2n]
+# The mean topography that is added to the maps of the anomaly. The open server of the
+# challenge does not hold its mdt.nc; these maps carry it as ssh − sla, and it is that of
+# the passes to 0.4 mm. Nothing else of them is used.
+topography: {file: OSE_ssh_mapping_convlstm_ssh.nc, level: {ssh: 1, sla: -1}}
+
+score:
+  mission: c2
+  # the grid less 0.25° at each edge, as the challenge does for every method
+  box: {lon: [295.25, 304.75], lat: [33.25, 42.75]}
+  level: {sla_unfiltered: 1, mdt: 1, lwe: -1}
+
+# how the figures are drawn: metres for the level and centimetres for the error
+drawn: {name: Gulf Stream, judge: CryoSat-2, day: "2017-06-15", level: [-0.8, 1.2], contour: 0.2, error: 20}
+
+# Each run is one covariance. A length L here enters as exp(−½ (lag/L)²), so the
+# challenge's exp(−(lag/L)²) with 1° and 7 days is 1°/√2 = 78.6 km north, 62.0 km east
+# at 38° N, and 4.95 days.
+runs:
+  plain:
+    # the settings of the challenge's own optimal interpolation (BASELINE)
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales: [{std: 1.0, days: 4.9497, north: 78.627, east: 61.959}]
+    noise: 0.05
+    reach: 14.0
+  # what the tuning on 2016 kept: `three_scales` of gulf_stream_2016.yaml
+  improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    scales:
+      - {std: 0.20738, days: 8.5656, north: 80.368, east: 87.568}
+      - {std: 0.069505, days: 3.1362, north: 41.597, east: 40.244}
+      - {std: 0.098606, days: 102.89, north: 1363.4, east: 1370.7}
+    noise: 0.021455
+    reach: 21.0
+  # wave packets, as in MIOST, with the settings of `packets_plain` of gulf_stream_2016.yaml
+  miost_plain:
+    level: {sla_unfiltered: 1}
+    average: 5
+    packets:
+      - {km: 80.0, std: 0.0021, days: 2.2}
+      - {km: 114.4, std: 0.0028, days: 4.3}
+      - {km: 163.6, std: 0.0041, days: 7.8}
+      - {km: 233.9, std: 0.0070, days: 14.0}
+      - {km: 334.5, std: 0.0083, days: 16.0}
+      - {km: 478.4, std: 0.0059, days: 15.0}
+      - {km: 684.1, std: 0.0046, days: 16.0}
+      - {km: 978.3, std: 0.0022, days: 15.0}
+    noise: 0.01
+    reach: 15.0
+    group: 6
+  # what the tuning on 2016 kept: `packets_short`
+  miost_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    shape: {overlap: 2, cycles: 2.5}
+    packets:
+      - {km: 80.0, std: 0.0026364, days: 2.5689}
+      - {km: 114.4, std: 0.0060058, days: 3.4572}
+      - {km: 163.6, std: 0.010345, days: 5.354}
+      - {km: 233.9, std: 0.018444, days: 8.5114}
+      - {km: 334.5, std: 0.034175, days: 13.66}
+      - {km: 478.4, std: 0.033537, days: 31.277}
+      - {km: 684.1, std: 0.013927, days: 11.207}
+      - {km: 978.3, std: 0.065436, days: 96.528}
+    noise: 0.019534
+    reach: 15.0
+    group: 6
+
+  # reduced-order 4D-Var around quasi-geostrophic flow (4DVarQG), from the maps of `plain`,
+  # with nothing fitted: QG is free between its edges, as in the published method
+  qg_plain:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: plain
+    wide: &wide
+      lon: [294.0, 306.0, 0.125]
+      lat: [32.0, 44.0, 0.125]
+      # the mean topography that the passes carry, on the wider box, from
+      # `map_altimeters.py topography gulf_stream_2017 <path>`
+      topography: data/processed/gulf_stream_mdt.nc
+    windows: &windows {window: 15, overlap: 5, pad: 3}
+    prior:
+      km: &wavelengths [80.0, 114.4, 163.6, 233.9, 334.5, 478.4, 684.1, 978.3]
+      flux: 0.021
+      days: 5.0
+      start: 0.0
+      slope: 2.0
+    noise: 0.01
+    physics: {follow: 0.0, wave_speed: 2.7, beta: false, spacing: 11.0, substeps: 8}
+    descent: &descent {steps: 3, cg_steps: 15, workers: 1}
+  # what the tuning on 2016 kept: `qg_loud` of gulf_stream_2016.yaml
+  qg_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: *descent
+  # the same with twice the steps of the solver, which stopped too early: in 2016 it lowered
+  # the error in both seasons (geobench issue 123)
+  qg_longer:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    wide: *wide
+    windows: *windows
+    prior: {km: *wavelengths, flux: 0.021, days: 10.0, start: 0.01, slope: 1.5}
+    noise: 0.0215
+    physics: {follow: 0.5, wave_speed: 2.7, beta: true, spacing: 11.0, substeps: 8}
+    descent: {steps: 3, cg_steps: 30, workers: 1}
+
+  # dynamic interpolation (DYMOST) with the settings of Ubelmann et al.: QG carries the
+  # map of a day to the passes of ten days before and after, around the maps of `plain`
+  dymost_plain:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: plain
+    pad: 10
+    wide: &coarse
+      lon: [294.0, 306.0, 0.2]
+      lat: [32.0, 44.0, 0.2]
+      topography: data/processed/gulf_stream_mdt.nc
+    error: {std: 0.2, length: 150.0, trust: 14.0, lasting: 15.0, reach: 10}
+    noise: 0.01
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 100.0}
+  # what the tuning on 2016 kept: `dymost_improved` of gulf_stream_2016.yaml
+  dymost_improved:
+    level: {sla_unfiltered: 1}
+    average: 5
+    around: improved
+    pad: 10
+    wide: *coarse
+    scales:
+      - {std: 0.20738, days: 11.992, north: 84.0, east: 84.0}
+      - {std: 0.0695, days: 4.3904, north: 41.0, east: 41.0}
+    noise: 0.0214
+    repeats: 1
+    flow: {wave_speed: 2.7, beta: true, spacing: 15.0, shortest: 80.0}
+
+  # quasi-geostrophic flow nudged back and forth (BFN-QG) with the settings of Le Guillou et
+  # al. (2021): windows of seven days, and a pull on the nodes under every point of a pass
+  # that lasts for a day, around the maps of `plain`
+  bfn_plain:
+    level: {sla_unfiltered: 1}
+    average: 1
+    around: plain
+    pad: 10
+    wide: *wide
+    points: 1
+    nudging:
+      pull: {gain: 0.7, fade: 1.0}
+      window: 7
+      every: 2
+      sweeps: 2
+      follow: [0.0]
+      wave_speed: 2.7
+      beta: false
+      spacing: 11.0
+      substeps: 8
+  # what the tuning on 2016 kept: `bfn_improved` of gulf_stream_2016.yaml
+  bfn_improved:
+    level: {sla_unfiltered: 1}
+    average: 1
+    around: improved
+    pad: 10
+    wide: *wide
+    points: 3
+    nudging:
+      pull: {length: 40.0, noise: 0.3}
+      window: 10
+      every: 2
+      sweeps: 2
+      both_ways: true
+      follow: [0.5, 0.7]
+      left: [{std: 0.05, days: 4.0, north: 60.0, east: 60.0}]
+      noise: 0.0215
+      reach: 10.0
+      wave_speed: 2.7
+      beta: true
+      spacing: 11.0
+      substeps: 8
+
+# The names that figures and tables give the runs, and the published maps beside them.
+labels:
+  plain: GeoStack OI (plain)
+  improved: GeoStack OI (improved)
+  miost_plain: GeoStack MIOST (plain)
+  miost_improved: GeoStack MIOST (improved)
+  dymost_plain: GeoStack DYMOST (plain)
+  dymost_improved: GeoStack DYMOST (improved)
+  qg_plain: GeoStack 4DVarQG (plain)
+  qg_improved: GeoStack 4DVarQG (improved)
+  qg_longer: GeoStack 4DVarQG (improved, longer fit)
+  bfn_plain: GeoStack BFN-QG (plain)
+  bfn_improved: GeoStack BFN-QG (improved)
+published:
+  DUACS (published): OSE_ssh_mapping_DUACS.nc
+  MIOST (published): OSE_ssh_mapping_MIOST.nc
+  4DVarNet 2022 (published): OSE_ssh_mapping_4dvarNet_2022.nc
