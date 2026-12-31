@@ -1220,6 +1220,10 @@ stages:
       hash: md5
       md5: 333aca59484fd7e65e3bf00ad4d8f56c
       size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -1250,8 +1254,8 @@ stages:
       size: 8962
     - path: fit_every.py
       hash: md5
-      md5: 8612d4d7b160baea9c4ae5dc6f0d8a0c
-      size: 8451
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
     - path: fits/extract.npz
       hash: md5
       md5: a22262a531ed4c048349929ec2e91034
@@ -1556,6 +1560,10 @@ stages:
       hash: md5
       md5: 333aca59484fd7e65e3bf00ad4d8f56c
       size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -1621,8 +1629,8 @@ stages:
       size: 8962
     - path: fit_every.py
       hash: md5
-      md5: 8612d4d7b160baea9c4ae5dc6f0d8a0c
-      size: 8451
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
     - path: fit_maps.py
       hash: md5
       md5: 67920689c266c4b5f6c1ab0c812c09b1
@@ -2537,6 +2545,10 @@ stages:
       hash: md5
       md5: 333aca59484fd7e65e3bf00ad4d8f56c
       size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -2647,8 +2659,8 @@ stages:
       size: 8962
     - path: fit_every.py
       hash: md5
-      md5: 8612d4d7b160baea9c4ae5dc6f0d8a0c
-      size: 8451
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
     - path: fits/every.json
       hash: md5
       md5: ba457d930c76fb012b4f73b9a776dcec
@@ -3042,6 +3054,10 @@ stages:
       hash: md5
       md5: 333aca59484fd7e65e3bf00ad4d8f56c
       size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -3164,8 +3180,8 @@ stages:
       size: 8962
     - path: fit_every.py
       hash: md5
-      md5: 8612d4d7b160baea9c4ae5dc6f0d8a0c
-      size: 8451
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
     - path: fit_maps.py
       hash: md5
       md5: 67920689c266c4b5f6c1ab0c812c09b1

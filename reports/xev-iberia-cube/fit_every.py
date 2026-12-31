@@ -13,6 +13,7 @@ from pyrox_xtreme.primitives import gev_log_prob
 from scipy.special import logsumexp
 from together import redraw
 
+from geobench.tutorials.evidence import shared_evidence_worth
 from geobench.tutorials.settings import read_settings
 
 
@@ -66,26 +67,13 @@ def listening(away, length):
     return np.exp(-0.5 * (away / length) ** 2) if np.isfinite(length) else np.ones_like(away)
 
 
-def honest(total, each):
-    """What a sum over cells that share their storms is worth, as a factor on its nats: near its top, the curvature over the sum of the squared slopes of the years.
-
-    `total` is (cell, shape) and `each` (cell, shape, year). If the cells were strangers, the factor would be 1.
-    """
-    k = np.clip(total.argmax(-1), 1, len(SHAPES) - 2)
-    c = np.arange(len(total))
-    bend = -(total[c, k + 1] - 2 * total[c, k] + total[c, k - 1]) / STEP**2
-    slope = (each[c, k + 1] - each[c, k - 1]) / (2 * STEP)  # (cell, year)
-    slope = slope - slope.mean(-1, keepdims=True)
-    return bend / (slope**2).sum(-1)
-
-
 def believed(fits, years, w):
     """The weights over the shapes in each cell, when it listens to the others with weights `w`."""
     total = w @ fits.evidence
     if (w > 0).sum() == len(w):
         return weights(total + OWN), np.ones(len(w))
     each = np.tensordot(w, years, 1)
-    worth = honest(total, each)
+    worth = shared_evidence_worth(total, each, STEP)
     return weights(worth[:, None] * total + OWN), worth
 
 
@@ -122,7 +110,7 @@ if __name__ == "__main__":
 
     # 3. one shape for all: what it seems to be worth, and what it is worth
     total, each = fits.evidence.sum(0), years.sum(0)
-    worth = honest(total[None], each[None])[0]
+    worth = shared_evidence_worth(total[None], each[None], STEP)[0]
     fair = middle_of(weights(worth * total))
     top = np.clip(total.argmax(), 1, len(SHAPES) - 2)
     naive = [fair[0], STEP / np.sqrt(2 * total[top] - total[top - 1] - total[top + 1])]
