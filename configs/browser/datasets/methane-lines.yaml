@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-lines
+name: The lines of methane near 2.3 µm
+what: "Where methane absorbs light, how strongly, and how the pressure widens each line, with plumes that are made up"
+# No file in configs/records/: the report keeps its own cut of the list of lines.
+records: []
+unit: cm⁻¹
+carrier: a table
+place: "Everywhere: a molecule has the same lines at any place"
+years: "The edition of HITRAN that was online in December 2026"
+size: "21,668 lines from 4195 to 4405 cm⁻¹"
+source: "HITRAN"
+reference: {text: "Gordon et al. 2022, HITRAN2020", url: "https://doi.org/10.1016/j.jqsrt.2021.107949"}
+get: {text: "HITRAN, free, with its Python package HAPI", url: "https://hitran.org/hapi/"}
+used: []
+trap: >-
+  The strengths are for 296 K and for the mix of isotopes found on Earth. At another temperature each line changes by its own factor.
