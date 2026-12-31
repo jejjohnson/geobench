@@ -341,8 +341,8 @@ stages:
       size: 8682
     - path: fit_continuum.py
       hash: md5
-      md5: c9fe25dc4321a3496b26be3e837b1a02
-      size: 4279
+      md5: 850ca9df5f09209eb3741f17c70d3132
+      size: 4287
     - path: lines
       hash: md5
       md5: 14ad443d9158172460f4821c9f1c855f.dir
@@ -427,8 +427,8 @@ stages:
     outs:
     - path: fits/continuum.json
       hash: md5
-      md5: bf5f5355b623089e17cbb5a5861d6a2c
-      size: 35858
+      md5: c7bce9b57e2d517f72d15e4d62666504
+      size: 35861
   draw_line_by_line:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_line_by_line.py
     deps:
@@ -486,8 +486,8 @@ stages:
       size: 357002
     - path: fits/continuum.json
       hash: md5
-      md5: bf5f5355b623089e17cbb5a5861d6a2c
-      size: 35858
+      md5: c7bce9b57e2d517f72d15e4d62666504
+      size: 35861
     - path: line_by_line.js
       hash: md5
       md5: 4a5ed0da9a2ed2f281b55b0ffc2b6901
@@ -548,13 +548,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-line-errors
       hash: md5
-      md5: 86e24af29be1060671d3f53080bacce7.dir
-      size: 949671
+      md5: 12eb24bbc9c0af1c6b6aee88e6c11fcb.dir
+      size: 949727
       nfiles: 7
     - path: html/line_by_line
       hash: md5
-      md5: 86e24af29be1060671d3f53080bacce7.dir
-      size: 949671
+      md5: 12eb24bbc9c0af1c6b6aee88e6c11fcb.dir
+      size: 949727
       nfiles: 7
   fit_tables:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_tables.py

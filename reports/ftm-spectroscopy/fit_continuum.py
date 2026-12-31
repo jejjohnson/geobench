@@ -68,7 +68,7 @@ if __name__ == "__main__":
             under = pedestal(nu, water, air, wetter)
             lines = depth["CH4"] + wetter * depth["H2O"]
             plain, real = (
-                sees @ np.exp(-PATH * d) for d in (lines, lines + own + other)
+                sees @ np.exp(-PATH * d) for d in (lines, lines + own + other - under)
             )
             by_gas = sees @ (-PATH * depth["CH4"] * np.exp(-PATH * lines))
             by_water = sees @ (-PATH * wetter * depth["H2O"] * np.exp(-PATH * lines))
