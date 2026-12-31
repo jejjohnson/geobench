@@ -1,0 +1,22 @@
+# A tutorial report on checking a model of events in space and time. Its page shows the report's figures.
+id: central-italy-space-residuals
+problem: extreme-values
+dataset: central-italy-quakes
+name: "What the quake model leaves over"
+report: xev-italy-aftershocks
+drawn_by: draw_space_residuals
+hidden: "Which view finds which mistake is tested on made years whose mistake is known"
+seen: "1,010 quakes below magnitude 5 in a year, given the nine larger ones"
+rival: constant-rate
+verdict: >-
+  The textbook's test on small cells finds no fault with a model that made years show to be wrong. The directions of the aftershocks say what is wrong: they lie along the fault. With long clouds that is mended, but the map still has patches that the model does not know.
+# The report's figures, by the name of their file: its stage `draw_space_residuals` writes them for this page.
+figures:
+  cells: "Came, expected, and what is left over"
+  usual: "How large is usual?"
+  directions: "Where the children lie, seen from their parent"
+  year: "What is left over through the year"
+  better: "Where long clouds are better than round ones"
+  study: "Which view finds which mistake"
+next: >-
+  A cloud for each fault, with its own length and direction.
