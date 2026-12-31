@@ -4,6 +4,10 @@ stages:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
       fit_etas.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/weighted.py
       hash: md5
       md5: bf042615302f7ca93cf2e83d41b29042
@@ -18,12 +22,12 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fit_etas.py
       hash: md5
-      md5: 8edc765a90cc50dc7aefeb2e24edfeff
-      size: 7621
+      md5: a759f83af226bccd5da07ecd90780539
+      size: 8383
     - path: past_map.py
       hash: md5
       md5: 2e170354ab13bf8526e94407524a4ab1
@@ -146,7 +150,6 @@ stages:
             least: 200.0
             kept: 1000
             batch: 8
-            step: 0.001
           sums:
             delays:
             - 0.0007
@@ -156,6 +159,9 @@ stages:
             - 0.05
             - 60.0
             - 60
+          young:
+          - 0.25
+          - 1.0
           sizes:
           - 3.0
           - 4.0
@@ -170,12 +176,16 @@ stages:
     outs:
     - path: fits/etas.json
       hash: md5
-      md5: 304ea365a378b296c5d464ba376fc746
-      size: 122711
+      md5: 0665b5eaf365de31e9b9deb4ed14450c
+      size: 122886
   fit_forecast:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
       fit_forecast.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -190,12 +200,12 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fit_forecast.py
       hash: md5
-      md5: 110854bcce680fe8b66b36bcb0340eea
-      size: 4969
+      md5: e57f899a95231d171e54e50f84725e9b
+      size: 5240
     - path: pyproject.toml
       hash: md5
       md5: d4c4bbc88f102382837bb973c1a5effd
@@ -337,12 +347,16 @@ stages:
     outs:
     - path: fits/forecast.json
       hash: md5
-      md5: 635ae68327d115ea5ed88233aa248873
-      size: 98313
+      md5: 5c0a087b97d41a77b721de97f65eaae5
+      size: 100331
   fit_residuals:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
       fit_residuals.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -357,20 +371,20 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fit_residuals.py
       hash: md5
-      md5: aa2990f608cc23c205b6f8c8b715f7fe
-      size: 6546
+      md5: dd3defb253cd87037a693f76ed6698b9
+      size: 6558
     - path: pyproject.toml
       hash: md5
       md5: d4c4bbc88f102382837bb973c1a5effd
       size: 492
     - path: residuals.py
       hash: md5
-      md5: 0d32aad593ec18369cf7f4b15b27a8eb
-      size: 5997
+      md5: 25497268177f716bacba59fdc7cf49a4
+      size: 5998
     - path: uv.lock
       hash: md5
       md5: 696b5b50e5499e59ec1648c74996e18a
@@ -478,6 +492,7 @@ stages:
           - etas
           - stretched
           copies: 200
+          few: 5.0
           shown:
             model: etas
             copy: 0
@@ -511,6 +526,10 @@ stages:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
       fit_residuals_study.py
     deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -525,8 +544,8 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fit_residuals_study.py
       hash: md5
       md5: 3411ecbce435fbe4d1723b39e7478271
@@ -537,8 +556,8 @@ stages:
       size: 492
     - path: residuals.py
       hash: md5
-      md5: 0d32aad593ec18369cf7f4b15b27a8eb
-      size: 5997
+      md5: 25497268177f716bacba59fdc7cf49a4
+      size: 5998
     - path: uv.lock
       hash: md5
       md5: 696b5b50e5499e59ec1648c74996e18a
@@ -681,6 +700,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/pages.py
       hash: md5
       md5: f54403b528d628be18533429e11d2309
@@ -701,6 +724,10 @@ stages:
       hash: md5
       md5: 050675c4421c28db86a51a797b41cf00
       size: 23852
+    - path: ../xev-central-italy/branching.js
+      hash: md5
+      md5: 9ab2b7adfd0aa398aa2dbbef117acc4e
+      size: 9027
     - path: ../xev-central-italy/data/quakes.csv
       hash: md5
       md5: bd09bf01c1eca65b8fde741b3b098352
@@ -709,34 +736,38 @@ stages:
       hash: md5
       md5: f9d826b6d563becb367ccc8d5eef4a5b
       size: 8127
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
     - path: draw_etas.py
       hash: md5
-      md5: e9f5d4166a434345bd33d16878e1d712
-      size: 2716
+      md5: 861f678f169e4624f64f0372e3df7bc7
+      size: 2937
     - path: etas.js
       hash: md5
-      md5: c266a1b357ff2b4dd7964c905f3a7080
-      size: 7752
+      md5: 95db24ebe0be23de0f452dca70415fe7
+      size: 7890
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fits/etas.json
       hash: md5
-      md5: 304ea365a378b296c5d464ba376fc746
-      size: 122711
+      md5: 0665b5eaf365de31e9b9deb4ed14450c
+      size: 122886
     - path: fits/forecast.json
       hash: md5
-      md5: 635ae68327d115ea5ed88233aa248873
-      size: 98313
+      md5: 5c0a087b97d41a77b721de97f65eaae5
+      size: 100331
     - path: pyproject.toml
       hash: md5
       md5: d4c4bbc88f102382837bb973c1a5effd
       size: 492
     - path: shared.js
       hash: md5
-      md5: c44ad7644c21008ed174416951875cad
-      size: 3909
+      md5: 9aa06ae6ea51779c20ede5e8a9811d22
+      size: 3466
     - path: uv.lock
       hash: md5
       md5: 696b5b50e5499e59ec1648c74996e18a
@@ -874,13 +905,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/central-italy-etas
       hash: md5
-      md5: b02b8d1786407d66c1c2ad83999708db.dir
-      size: 700005
+      md5: ea305215008943d40cc76f9ed57a2963.dir
+      size: 701643
       nfiles: 7
     - path: html/etas
       hash: md5
-      md5: b02b8d1786407d66c1c2ad83999708db.dir
-      size: 700005
+      md5: ea305215008943d40cc76f9ed57a2963.dir
+      size: 701643
       nfiles: 7
   draw_space_residuals:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
@@ -890,6 +921,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/pages.py
       hash: md5
       md5: f54403b528d628be18533429e11d2309
@@ -910,6 +945,10 @@ stages:
       hash: md5
       md5: 050675c4421c28db86a51a797b41cf00
       size: 23852
+    - path: ../xev-central-italy/branching.js
+      hash: md5
+      md5: 9ab2b7adfd0aa398aa2dbbef117acc4e
+      size: 9027
     - path: ../xev-central-italy/data/quakes.csv
       hash: md5
       md5: bd09bf01c1eca65b8fde741b3b098352
@@ -918,18 +957,22 @@ stages:
       hash: md5
       md5: f9d826b6d563becb367ccc8d5eef4a5b
       size: 8127
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
     - path: draw_etas.py
       hash: md5
-      md5: e9f5d4166a434345bd33d16878e1d712
-      size: 2716
+      md5: 861f678f169e4624f64f0372e3df7bc7
+      size: 2937
     - path: draw_space_residuals.py
       hash: md5
       md5: 52fe415da082cf70a0baf33f59137d23
       size: 2127
     - path: etas.py
       hash: md5
-      md5: 6d5da8f7f754ab8afee3171b15e6ead4
-      size: 12971
+      md5: dd049f2d2fcaca6a317f0a0e75644f3d
+      size: 12892
     - path: fits/residuals.json
       hash: md5
       md5: 50dc1b44f11e72d4029e55a504a8e7f2
@@ -944,8 +987,8 @@ stages:
       size: 492
     - path: shared.js
       hash: md5
-      md5: c44ad7644c21008ed174416951875cad
-      size: 3909
+      md5: 9aa06ae6ea51779c20ede5e8a9811d22
+      size: 3466
     - path: space_residuals.js
       hash: md5
       md5: 64ec6ad858c4a9427cc21e0c2d76f4de
@@ -1096,11 +1139,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/central-italy-space-residuals
       hash: md5
-      md5: c0930fa2f0f0a939fad68bfa45180572.dir
+      md5: e1fa45ae4ece0fad984a4ea2524f9bea.dir
       size: 501287
       nfiles: 7
     - path: html/space_residuals
       hash: md5
-      md5: c0930fa2f0f0a939fad68bfa45180572.dir
+      md5: e1fa45ae4ece0fad984a4ea2524f9bea.dir
       size: 501287
       nfiles: 7

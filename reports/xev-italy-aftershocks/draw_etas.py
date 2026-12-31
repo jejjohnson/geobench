@@ -28,6 +28,8 @@ FIGURES = {
 BORROWED = {
     REPORTS / "gp-many-functions/many.js": ("range", "spaced", "choose"),
     REPORTS / "gp-red-tide/zoo.js": ("quiet",),
+    REPORTS / "xev-central-italy/branching.js": ("rows",),
+    REPORTS / "xev-permian-looks/shared.js": ("uniform",),
 }
 
 
@@ -64,12 +66,14 @@ if __name__ == "__main__":
         ],
         first=int(np.argmax([q["magnitude"] for q in fit["families"]])),
         moments=[
-            {k: q[k] for k in ("day", "range", "strong", "strong_came", "came", "quakes", "sizes")}
+            {k: q[k] for k in ("day", "range", "strong", "strong_came", "came", "quakes", "sizes", "ran_away")}
             | dict(map=np.round(q["map"], 3).tolist())
             for q in ahead["moments"]
         ],
         weeks=[[q["day"], *q["range"], q["came"]] for q in ahead["weeks"]],
         inside=ahead["inside"],
+        futures=FORECAST["futures"],
+        most=read_settings(HERE / "etas.py")["most"],
     )
     print(
         write_page(

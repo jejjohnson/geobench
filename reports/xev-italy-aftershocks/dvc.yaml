@@ -5,6 +5,7 @@ stages:
   fit_etas:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_etas.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/weighted.py
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
@@ -24,6 +25,7 @@ stages:
   fit_forecast:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_forecast.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/runs.py
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
@@ -42,6 +44,7 @@ stages:
   fit_residuals:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_residuals.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/runs.py
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
@@ -62,6 +65,7 @@ stages:
   fit_residuals_study:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_residuals_study.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/runs.py
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
@@ -83,13 +87,16 @@ stages:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_etas.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/pages.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/branching.js
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
+      - ../xev-permian-looks/shared.js
       - draw_etas.py
       - etas.js
       - etas.py
@@ -111,13 +118,16 @@ stages:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_space_residuals.py
     deps:
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/pages.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/branching.js
       - ../xev-central-italy/data/quakes.csv
       - ../xev-central-italy/quakes.py
+      - ../xev-permian-looks/shared.js
       - draw_etas.py
       - draw_space_residuals.py
       - etas.py

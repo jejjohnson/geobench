@@ -8,6 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 from etas import (
     AREA,
+    MODELS,
     SMALLEST,
     WINDOW,
     Quakes,
@@ -43,7 +44,7 @@ def clouds(model, q, sizes):
     """Points that share out the cloud of a quake evenly, and the numbers of its law: [size, point, axis]."""
     law = laws(model, jnp.asarray(q), jnp.asarray(sizes))
     left = np.log1p(-_u)
-    normal = model in ("library", "omori", "normal")
+    normal = "cloud" not in MODELS[model]
     far = -2 * left if normal else np.expm1(-left / float(law.rho))
     far = np.sqrt(far * np.asarray(law.wide)[:, None])
     s, turn = float(law.stretch), float(law.turn)

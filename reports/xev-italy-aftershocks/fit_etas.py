@@ -177,6 +177,21 @@ if __name__ == "__main__":
         for i in strong
     ]
 
+    # how old the parents of the hidden quakes are, and how many came after their week began
+    age = quakes.time[hidden][:, None] - quakes.time
+    began = SEEN + CONFIG["bootstrap"]["days"] * np.floor(
+        (quakes.time[hidden] - SEEN) / CONFIG["bootstrap"]["days"]
+    )
+    parents = dict(
+        young=[
+            float((share[hidden] * (age < days)).sum(1).mean())
+            for days in CONFIG["young"]
+        ],
+        in_the_week=float(
+            (share[hidden] * (quakes.time >= began[:, None])).sum(1).mean()
+        ),
+    )
+
     # the curves of the figures
     grid = lambda three: np.geomspace(three[0], three[1], int(three[2]))
     delays, far = grid(CONFIG["sums"]["delays"]), grid(CONFIG["sums"]["kilometres"])
@@ -210,6 +225,11 @@ if __name__ == "__main__":
         alone=float((base / total[:n]).sum()),
         background_a_year=float(np.exp(q[0]) * CONFIG["year"]),
         families=families,
+        parents=parents,
+        flat=float(rate * (DAYS - SEEN)),
+        times=float(
+            np.exp(models["etas"]["total"] - (rate * (DAYS - SEEN) - models["etas"]["expected"]) / hidden.sum())
+        ),
         curves=dict(delays=delays.tolist(), far=far.tolist(), **curves),
     )
     (HERE / "fits").mkdir(exist_ok=True)

@@ -3,10 +3,8 @@ const Q = DATA.quakes, NQ = Q.t.length, WX = DATA.window[0], WY = DATA.window[1]
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], dateOf = (t) => new Date(dayZero + t * 864e5), dayWords = (t) => { const d = dateOf(t); return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`; }, two = (v) => String(v).padStart(2, "0"), hourWords = (t) => { const d = dateOf(t); return `${dayWords(t)}, ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`; };
 const everyMonths = (step) => { const out = [], first = dateOf(0); for (let k = 1; k < 13; k += step) { const d = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + k, 1)); out.push([(d - dayZero) / 864e5, MONTH[d.getUTCMonth()]]); } return out; };
 const pct = (v, d = 0) => `${num(100 * v, d)} %`, chance = (v) => (v < 0.001 ? "less than 0.1 %" : v > 0.995 ? "more than 99 %" : pct(v, v < 0.1 ? 1 : 0)), radius = (m) => 1.7 + 0.55 * (m - 3) ** 1.75;
-const rows = (f, W, ticks) => ticks.map(([v, w]) => `<line x1="${f.L}" x2="${W - f.R}" y1="${f.Y(v).toFixed(1)}" y2="${f.Y(v).toFixed(1)}" stroke="var(--rule)"/>` + text(f.L - 6, f.Y(v) + 4, w, "end")).join("");
 const halo = 'style="paint-order: stroke; stroke: var(--paper); stroke-width: 4px"', label = (x, y, s, anchor = "start") => text(x, y, s, anchor, "ink").replace("<text", `<text ${halo}`);
 const circle = (x, y, r, colour, o = 1, edge = "var(--paper)") => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--${colour})" fill-opacity="${o.toFixed(2)}" stroke="${edge}" stroke-width="0.5"/>`;
-const uniform = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 // a map of the window: `inside(m)` draws with m.X, m.Y and m.k, the pixels of a km
 function country(parent, alt, inside, towns = true) {
   return plot(parent, alt, (W) => {

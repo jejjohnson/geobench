@@ -13,6 +13,7 @@ from etas import (
     WINDOW,
     all_quakes,
     days_since,
+    described,
     filled,
     fitted,
     make,
@@ -59,7 +60,10 @@ def forecast(day, seed, year=False):
         try:
             made = make("etas", q, beta, before, day, day + AHEAD, rng)
         except OverflowError:
+            # it counts as a week with the most quakes and a strong one, but it has no map
             away += 1
+            many.append(SHARED["most"])
+            strong.append([True] * len(CONFIG["strong"]))
             continue
         many.append(len(made.time))
         strong.append([(made.size >= m - SMALLEST).any() for m in CONFIG["strong"]])
@@ -69,7 +73,8 @@ def forecast(day, seed, year=False):
             near[town] += bool(
                 (np.hypot(*(large - spot).T) < CONFIG["near"]).any()
             )
-    expected, seen = total / len(many), on_map(came.place)
+    kept = len(many) - away
+    expected, seen = total / kept, on_map(came.place)
     older = on_map(before.place)
     week = on_map(before.place[before.time >= day - AHEAD])
     return dict(
@@ -79,13 +84,14 @@ def forecast(day, seed, year=False):
         came=len(came.time),
         strong=np.mean(strong, axis=0).tolist(),
         strong_came=[bool((came.size >= m - SMALLEST).any()) for m in CONFIG["strong"]],
-        towns={k: v / len(many) for k, v in near.items()},
+        towns={k: v / kept for k, v in near.items()},
         best=dict(
             etas=in_best(expected, seen),
             all=in_best(older, seen),
             week=in_best(week + older / (older.sum() + 1), seen),
         ),
         ran_away=away,
+        numbers=described("etas", q),
         map=np.round(expected, 4).tolist(),
         quakes=np.round(came.place, 1).tolist(),
         sizes=np.round(came.size + SMALLEST, 1).tolist(),
@@ -102,7 +108,7 @@ if __name__ == "__main__":
     weekly, rest = found[: len(weeks)], found[len(weeks) :]
     shown, borrowed = rest[: len(moments)], rest[len(moments) :]
     for row in weekly:
-        for key in ("map", "quakes", "sizes", "towns"):
+        for key in ("map", "quakes", "sizes", "towns", "numbers"):
             del row[key]
     came = np.array([r["came"] for r in weekly])
     low, _, high = np.array([r["range"] for r in weekly]).T

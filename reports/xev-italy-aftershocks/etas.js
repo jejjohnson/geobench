@@ -35,7 +35,7 @@ function week(box, alt) {
   let k = 2, came = false, show = false; const M = DATA.moments, one = choose(box, M.map((q, i) => [i, hourWords(q.day)]), k, (i) => { k = i; if (show) go(); }), two_ = choose(box, [["no", "The forecast"], ["yes", "and what came"]], "no", (v) => { came = v === "yes"; if (show) go(); });
   const p = country(box, alt, (m) => tiles(m, M[k].map, (v) => ["f4", v < 0.02 ? 0 : (Math.log10(v) + 2) / 4]) + (came ? M[k].quakes.map(([x, y], i) => circle(m.X(x), m.Y(y), radius(M[k].sizes[i]), "f1", 0.7)).join("") : ""));
   key(box, [["f4", "expected in each cell, darker is more (log scale)", "band"], ["f1", "the quakes that came", "dot"]]); const out = quiet(box);
-  const go = () => { p.redraw(); const q = M[k], [a, b, c] = q.range; say(out, "Forecast: ", [`${count(a)} to ${count(c)} quakes`], `, and a chance of ${chance(q.strong[1])} for one of magnitude 5 or more. `, ...(came ? [[count(q.came)], ` came, ${q.strong_came[1] ? "at least one of them that strong" : "none of them that strong"}.`] : ["Nothing after this hour was used."])); }; show = true; one(); two_();
+  const go = () => { p.redraw(); const q = M[k], [a, b, c] = q.range; say(out, "Forecast: ", [`${count(a)} to ${c < DATA.most ? "" : "more than "}${count(c)} quakes`], `, and a chance of ${chance(q.strong[1])} for one of magnitude 5 or more. `, q.ran_away ? `${pct(q.ran_away / DATA.futures)} of the draws ran away and are not on the map. ` : "", ...(came ? [[count(q.came)], ` came, ${q.strong_came[1] ? "at least one of them that strong" : "none of them that strong"}.`] : ["Nothing after this hour was used."])); }; show = true; one(); two_();
 }
 
 // ---- every week of the hidden months

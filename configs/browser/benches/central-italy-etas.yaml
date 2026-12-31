@@ -9,7 +9,7 @@ hidden: "The ten months after 16 October 2016, for models that were fitted to th
 seen: "201 quakes in 62 days, in a window of 75 by 110 km"
 rival: constant-rate
 verdict: >-
-  A long memory in time and a cloud with a long tail in space bring most of the gain over an even and constant rate; magnitudes add a little. A week ahead the model knows much less: strong quakes come without a warning, and most of the others follow them.
+  That quakes come in clusters brings most of the gain over an even and constant rate. A long memory in time and a cloud with a long tail in space add to it; magnitudes add a little. A week ahead the model knows much less: strong quakes come without a warning, and most of the others follow them.
 # The report's figures, by the name of their file: its stage `draw_etas` writes them for this page.
 figures:
   quakes: "The quakes so far"

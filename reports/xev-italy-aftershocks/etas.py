@@ -13,6 +13,7 @@ import pandas as pd
 from quakes import CONFIG as RECORD, START, one_each, table_of_quakes
 from scipy.optimize import minimize
 
+from geobench.tutorials.globe import local_map
 from geobench.tutorials.settings import read_settings
 
 
@@ -61,9 +62,7 @@ class Quakes(NamedTuple):
 
 def to_km(north, east):
     """Km east and north of the centre. The window is so small that a flat map does."""
-    (lat, lon), scale = CONFIG["centre"], CONFIG["km_per_degree"]
-    east = (np.asarray(east) - lon) * scale * np.cos(np.radians(lat))
-    return np.stack([east, (np.asarray(north) - lat) * scale], -1)
+    return local_map(north, east, CONFIG["centre"], CONFIG["km_per_degree"])
 
 
 def inside(place):

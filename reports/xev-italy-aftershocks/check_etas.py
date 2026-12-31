@@ -25,6 +25,11 @@ from pyrox_xtreme.point_processes.operators import SpatioTemporalHawkes
 from quakes import DAYS
 from residuals import GIVEN, beta_below, counted, fit_small, made_year
 
+from geobench.tutorials.settings import read_settings
+
+
+BLIND = read_settings(HERE / "fit_residuals_study.py")["blind"]
+
 
 if __name__ == "__main__":
     fit = json.loads((HERE / "fits/etas.json").read_text())
@@ -73,8 +78,8 @@ if __name__ == "__main__":
         rng = np.random.default_rng([4, seed])
         made = made_year("etas", q, beta_below(quakes.size), strong, rng)
         after = made.time[:, None] - strong.time
-        soon = ((after > 0) & (after < 0.5)).any(1) & (made.size < GIVEN)
-        some = made.those(~soon | (rng.random(len(soon)) < 0.5))
+        soon = ((after > 0) & (after < BLIND["days"])).any(1) & (made.size < GIVEN)
+        some = made.those(~soon | (rng.random(len(soon)) >= BLIND["share"]))
         fade = [described("etas", fit_small("etas", m, q))["fade"] for m in (made, some)]
         print("exponent with all quakes and with some lost", fade)
         assert fade[1] < fade[0]

@@ -27,8 +27,9 @@ etas:
 fit_etas:
   strong: [5.0, 4.0]  # magnitudes: the family of the ones above the first is shown
   parents: 3  # shown for each strong quake
-  posterior: {proposed: [1000, 3000], least: 200.0, kept: 1000, batch: 8, step: 0.001}  # draws of geobench.tutorials.weighted
+  posterior: {proposed: [1000, 3000], least: 200.0, kept: 1000, batch: 8}  # draws of geobench.tutorials.weighted
   sums: {delays: [0.0007, 3000.0, 60], kilometres: [0.05, 60.0, 60]}  # first, last, points: of the curves in the figures
+  young: [0.25, 1.0]  # days: the share of the hidden quakes with a parent younger than that
   sizes: [3.0, 4.0, 5.0, 6.0, 6.5]  # magnitudes in the figures and the table
   year: 365.0  # days: children are counted until then
   bootstrap: {draws: 2000, days: 7.0}  # weeks of the hidden months are drawn again for the range of a gain
@@ -58,6 +59,7 @@ residuals:
 fit_residuals:
   models: [etas, stretched]
   copies: 200  # made years of each
+  few: 5.0  # expected quakes: with fewer in a cell the limit of the textbook is not meant for it
   shown: {model: etas, copy: 0}  # a made year in the figure, with nothing wrong
   jobs: {cores: 4}
   seed: 2

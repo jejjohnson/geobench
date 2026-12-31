@@ -22,7 +22,8 @@ Ranges are 90 %.
 - A quake has 0.84 children (0.79 to 0.90) within a year on average: 0.3 at magnitude 3, and 155 at 6.5.
 - Forecasts of seven days without updates have the count in their range in 35 of 43 weeks. The ten likeliest of 330 cells catch 25 % of the quakes, those of the week before 24 %.
 - They expect 16 weeks with a magnitude 4 or more, and 9 came. For magnitude 5 it is 2.4 and 3. The chance of a magnitude 5 within seven days was 3 % before Visso, 22 % on the day before Norcia and 93 % after it.
-- Ten hours after Amatrice a fit gives 700 to 17,000 quakes for the next seven days, the numbers of the whole year 63 to 714, and 64 came.
+- Ten hours after Amatrice a fit gives 780 quakes or more for the next seven days, and one draw in six runs away (over 20,000), the numbers of the whole year 63 to 714, and 64 came.
+- Half of the hidden quakes have a parent younger than six hours, and for 74 % the parent came after their week began.
 - With the catalogue's magnitude for Norcia, a hidden quake loses 0.05 nats.
 
 **22.4, residuals.** The nine quakes of magnitude 5 or more are given. The limits come from 200 made years of the model, each fitted again.

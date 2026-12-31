@@ -129,7 +129,7 @@ if __name__ == "__main__":
             ),
             views=numbers_of(counts[model]),
             cells={k: int(a.size) for k, (a, _) in views_of.items()},
-            small={k: float((b < 5).mean()) for k, (_, b) in views_of.items()},
+            small={k: float((b < CONFIG["few"]).mean()) for k, (_, b) in views_of.items()},
             textbook={
                 k: float(stats.chi2.sf(v, views_of[k][0].size - len(use)))
                 for k, v in chi_squares(counts[model]).items()
