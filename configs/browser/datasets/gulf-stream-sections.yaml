@@ -1,0 +1,17 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: gulf-stream-sections
+name: Sea level across the Gulf Stream
+what: Maps of sea level anomaly along four sections across the current, every ten days
+# The files behind it, in configs/records/.
+records: [gulf_stream_sections]
+unit: m
+carrier: GeoMapSeries
+place: Gulf Stream, 33 to 43° N, along 64.9, 61.6, 58.4 and 55.1° W
+years: March 2017 to December 2025
+size: 40 cells on each of 4 sections, 320 times; 51,200 values
+source: NOAA CoastWatch’s daily sea level map from several radar altimeters
+reference: {text: NOAA CoastWatch, url: "https://coastwatch.noaa.gov/cwn/products/sea-level-anomaly-and-geostrophic-currents-multi-mission-global-optimal-interpolation.html"}
+get: {text: NOAA CoastWatch ERDDAP, url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day.html"}
+used: []
+trap: The maps are interpolated between the tracks of the altimeters, so they are smoother than the sea.

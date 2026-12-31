@@ -9183,3 +9183,406 @@ stages:
       md5: b574424fca46d04dd62cbc6e92e8b25c.dir
       size: 749215
       nfiles: 1
+  record@gulf_stream_sections:
+    cmd: python scripts/fetch_record.py gulf_stream_sections
+    deps:
+    - path: configs/records/gulf_stream_sections.yaml
+      hash: md5
+      md5: 64b1706cf2f8a40a8650bec5428f4007
+      size: 885
+    - path: scripts/fetch_record.py
+      hash: md5
+      md5: 842f7de81ae351e64b62b60cd209b37f
+      size: 3489
+    - path: src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: src/geobench/worlds/observers/drifters.py
+      hash: md5
+      md5: 4ad20ea4450e13efbfb424c9df5366bb
+      size: 6473
+    - path: src/geobench/worlds/observers/indices.py
+      hash: md5
+      md5: 4c5797facbcdc53964bc95d92ab783f6
+      size: 3630
+    - path: src/geobench/worlds/observers/plumes.py
+      hash: md5
+      md5: 0e57a272edf9090bfb3a72d97de4b8ca
+      size: 3871
+    - path: src/geobench/worlds/observers/station.py
+      hash: md5
+      md5: a657cf08818b9cf9db400dd6bfb81848
+      size: 11956
+    outs:
+    - path: data/raw/gulf_stream_sections
+      hash: md5
+      md5: af0ffe1defa17eb0da3d75f35055ab91.dir
+      size: 412613
+      nfiles: 1
+  run_costs@gulf_stream_noise_learned_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      gulf_stream_noise_learned_v1
+    deps:
+    - path: configs/scenarios/gulf_stream_noise_learned_v1.yaml
+      hash: md5
+      md5: 04b97e8fc82235ab8cc5ff1c6c7ad2e0
+      size: 5084
+    - path: results/metrics/kb/gulf_stream_noise_learned_v1.json
+      hash: md5
+      md5: 758990f5a50ab3edcb8cfaf39e373e01
+      size: 7930
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 10edaa11c55cf6ff6e45a171c081a24d
+      size: 2896
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/gulf_stream_noise_learned_v1.json
+      hash: md5
+      md5: 3a794c71ae0f4547407e19aaa1972112
+      size: 272
+  run_costs@gulf_stream_visits_chosen_v1:
+    cmd: pixi run -e libraries python scripts/time_scenario.py 
+      gulf_stream_visits_chosen_v1
+    deps:
+    - path: configs/scenarios/gulf_stream_visits_chosen_v1.yaml
+      hash: md5
+      md5: 51a922b0d07c53aaf5d5caa0132e5dfc
+      size: 6539
+    - path: results/metrics/kb/gulf_stream_visits_chosen_v1.json
+      hash: md5
+      md5: f7f9de83a633cfd52c42bc4fc2209d03
+      size: 11795
+    - path: scripts/time_scenario.py
+      hash: md5
+      md5: 10edaa11c55cf6ff6e45a171c081a24d
+      size: 2896
+    - path: src/geobench/core/budget.py
+      hash: md5
+      md5: f394052412f66d5502a6b2e39b030c64
+      size: 7480
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    params:
+      configs/budget.yaml:
+        repeats: 2
+        speed_test:
+          steps: 300000
+          matrix_size: 150
+          solves: 200
+          array_size: 4000000
+          repeats: 9
+    outs:
+    - path: results/metrics/run_costs/gulf_stream_visits_chosen_v1.json
+      hash: md5
+      md5: 54d8d9608e530ddb9f91d00f64e3a2e9
+      size: 271
+  kb_scenario_fields_libraries@gulf_stream_noise_learned_v1:
+    cmd: pixi run -e libraries python scripts/run_scenario.py 
+      gulf_stream_noise_learned_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: 8a34fe33c19ce1d71cf99a5bcb6b638e
+      size: 646
+    - path: configs/scenarios/gulf_stream_noise_learned_v1.yaml
+      hash: md5
+      md5: 04b97e8fc82235ab8cc5ff1c6c7ad2e0
+      size: 5084
+    - path: data/raw/gulf_stream_sections
+      hash: md5
+      md5: af0ffe1defa17eb0da3d75f35055ab91.dir
+      size: 412613
+      nfiles: 1
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: a59b012cc6de78ef0073663706228f5e
+      size: 23312
+    - path: src/geobench/core
+      hash: md5
+      md5: 383411aba310f383115801fd7b5b919f.dir
+      size: 39338
+      nfiles: 8
+    - path: src/geobench/kb
+      hash: md5
+      md5: be1a0ceb8df17a0242d0b633a22bcf1f.dir
+      size: 644706
+      nfiles: 78
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 0ec0c4a3d84fd6632ce38f6acad270e7.dir
+      size: 82847
+      nfiles: 25
+    outs:
+    - path: results/figures/kb/gulf_stream_noise_learned_v1.csv
+      hash: md5
+      md5: eb7a93b30435622bb5ffe4d9b412188a
+      size: 2405
+    - path: results/metrics/kb/gulf_stream_noise_learned_v1.json
+      hash: md5
+      md5: 758990f5a50ab3edcb8cfaf39e373e01
+      size: 7930
+    - path: results/predictions/kb/gulf_stream_noise_learned_v1
+      hash: md5
+      md5: f8bf78f5f825acbf93d7c2e20bb72f5b.dir
+      size: 3357622
+      nfiles: 3
+  kb_scenario_fields_libraries@gulf_stream_visits_chosen_v1:
+    cmd: pixi run -e libraries python scripts/run_scenario.py 
+      gulf_stream_visits_chosen_v1
+    deps:
+    - path: configs/knowledge_base.yaml
+      hash: md5
+      md5: 8a34fe33c19ce1d71cf99a5bcb6b638e
+      size: 646
+    - path: configs/scenarios/gulf_stream_visits_chosen_v1.yaml
+      hash: md5
+      md5: 51a922b0d07c53aaf5d5caa0132e5dfc
+      size: 6539
+    - path: data/raw/gulf_stream_sections
+      hash: md5
+      md5: af0ffe1defa17eb0da3d75f35055ab91.dir
+      size: 412613
+      nfiles: 1
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: scripts/run_scenario.py
+      hash: md5
+      md5: a59b012cc6de78ef0073663706228f5e
+      size: 23312
+    - path: src/geobench/core
+      hash: md5
+      md5: 383411aba310f383115801fd7b5b919f.dir
+      size: 39338
+      nfiles: 8
+    - path: src/geobench/kb
+      hash: md5
+      md5: be1a0ceb8df17a0242d0b633a22bcf1f.dir
+      size: 644706
+      nfiles: 78
+    - path: src/geobench/scores/rules.py
+      hash: md5
+      md5: 95911c41d57a6ebedf1ef46c99fd2cbf
+      size: 7030
+    - path: src/geobench/worlds
+      hash: md5
+      md5: 0ec0c4a3d84fd6632ce38f6acad270e7.dir
+      size: 82847
+      nfiles: 25
+    outs:
+    - path: results/figures/kb/gulf_stream_visits_chosen_v1.csv
+      hash: md5
+      md5: 8834c10e2050ce1eeb4ff9cd9780774c
+      size: 3152
+    - path: results/metrics/kb/gulf_stream_visits_chosen_v1.json
+      hash: md5
+      md5: f7f9de83a633cfd52c42bc4fc2209d03
+      size: 11795
+    - path: results/predictions/kb/gulf_stream_visits_chosen_v1
+      hash: md5
+      md5: 1a97e163b61e31bbcc8e5033a63d56f9.dir
+      size: 5657395
+      nfiles: 4
+  browser_bench@gulf-stream-noise:
+    cmd: pixi run -e geostack python scripts/score_bench.py gulf-stream-noise
+    deps:
+    - path: configs/browser/benches/gulf-stream-noise.yaml
+      hash: md5
+      md5: 8999462deaa3c1c912c0820f132f69f1
+      size: 4332
+    - path: configs/scenarios/gulf_stream_noise_learned_v1.yaml
+      hash: md5
+      md5: 04b97e8fc82235ab8cc5ff1c6c7ad2e0
+      size: 5084
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: results/predictions/kb/gulf_stream_noise_learned_v1
+      hash: md5
+      md5: f8bf78f5f825acbf93d7c2e20bb72f5b.dir
+      size: 3357622
+      nfiles: 3
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 3dfb766afd7c0aec1d67e98a117f2ff6
+      size: 3282
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 51b42c12e7d0d903cab35b274c16a768
+      size: 9638
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: 36a769a862102eb9ca232e396327c6a3
+      size: 10249
+    - path: src/geobench/browser/sections.py
+      hash: md5
+      md5: 6f3dd6750502293c21cce0a6fb4e5ff1
+      size: 8504
+    - path: src/geobench/browser/whole_maps.py
+      hash: md5
+      md5: 376cc9042a1cdf90bb5e04f2071def24
+      size: 4361
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: c66f3467328c11c75cb6b825ce259743
+      size: 11017
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 0d75338725422b0a122890000c6150b1.dir
+      size: 175614
+      nfiles: 23
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: src/geobench/scores/fronts.py
+      hash: md5
+      md5: cdf76a475a7b94c89caf08605149145c
+      size: 6668
+    outs:
+    - path: docs/apps/browser/data/gulf-stream-noise
+      hash: md5
+      md5: c0af52d3b9893a3c8b6f876a1aae3592.dir
+      size: 391202
+      nfiles: 8
+    - path: results/metrics/browser/gulf-stream-noise.json
+      hash: md5
+      md5: f50a0b7db665f95ceb9636645a0c615e
+      size: 6787
+  browser_bench@gulf-stream-visits:
+    cmd: pixi run -e geostack python scripts/score_bench.py gulf-stream-visits
+    deps:
+    - path: configs/browser/benches/gulf-stream-visits.yaml
+      hash: md5
+      md5: 8a3384402f9903e87027559930a9d4bc
+      size: 4779
+    - path: configs/scenarios/gulf_stream_visits_chosen_v1.yaml
+      hash: md5
+      md5: 51a922b0d07c53aaf5d5caa0132e5dfc
+      size: 6539
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: results/predictions/kb/gulf_stream_visits_chosen_v1
+      hash: md5
+      md5: 1a97e163b61e31bbcc8e5033a63d56f9.dir
+      size: 5657395
+      nfiles: 4
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 3dfb766afd7c0aec1d67e98a117f2ff6
+      size: 3282
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 51b42c12e7d0d903cab35b274c16a768
+      size: 9638
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: 36a769a862102eb9ca232e396327c6a3
+      size: 10249
+    - path: src/geobench/browser/sections.py
+      hash: md5
+      md5: 6f3dd6750502293c21cce0a6fb4e5ff1
+      size: 8504
+    - path: src/geobench/browser/whole_maps.py
+      hash: md5
+      md5: 376cc9042a1cdf90bb5e04f2071def24
+      size: 4361
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: c66f3467328c11c75cb6b825ce259743
+      size: 11017
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 0d75338725422b0a122890000c6150b1.dir
+      size: 175614
+      nfiles: 23
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: src/geobench/scores/fronts.py
+      hash: md5
+      md5: cdf76a475a7b94c89caf08605149145c
+      size: 6668
+    outs:
+    - path: docs/apps/browser/data/gulf-stream-visits
+      hash: md5
+      md5: 4c64d72e4b95e4dba5fc8ef2c2265838.dir
+      size: 558283
+      nfiles: 9
+    - path: results/metrics/browser/gulf-stream-visits.json
+      hash: md5
+      md5: 9b4710f8c6504049a8ba083000edce2c
+      size: 8528

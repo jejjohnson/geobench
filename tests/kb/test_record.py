@@ -80,6 +80,7 @@ def test_every_scenario_has_a_stage():
         "kb_scenario_libraries",
         "kb_scenario_records",
         "kb_scenario_fields",
+        "kb_scenario_fields_libraries",
         "kb_scenario_two_records",
         "kb_scenario_records_libraries",
     )
