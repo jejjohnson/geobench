@@ -1,0 +1,23 @@
+# A tutorial report on the bands of methane satellites. Its page shows the report's figures.
+id: methane-bands
+problem: detection
+dataset: hitran-short-wave
+name: "How much of a band's light does a plume of methane take?"
+report: ftm-instrument
+drawn_by: draw_bands
+hidden: "The light at each single colour"
+seen: "The light of ten bands of eight satellites, worked out from the lines of HITRAN"
+rival: average-first
+verdict: >-
+  A plume of 190 ppb takes 0.5 % of the light of Sentinel-2's band 12, 2.6 % of EMIT's best channel and 10 % of
+  TROPOMI's. Averaging the absorption before the light makes these signals 1.3 to 1.5 times too strong, for small plumes
+  too, since the air's own methane has already darkened the strong lines. Weighing with the light that is left repairs it.
+# The report's figures, by the name of their file: its stage `draw_bands` writes them for this page.
+figures:
+  windows: "Eight satellites, and the light that they look at"
+  tune: "Build your own band"
+  order: "Which average comes first?"
+  signals: "How much of a band's light a plume takes"
+  widths: "Wide channels, narrow channels"
+next: >-
+  A measured spectrum in place of a computed one.

@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: algeria-desert
+name: A piece of the Algerian desert, from Sentinel-2
+what: "The light around 2,200 nm that comes back from gravel and dunes, over its mean"
+records: []
+unit: "—"
+carrier: GeoTensor
+place: Near Hassi Messaoud, Algeria (31.72° N, 5.84° E)
+years: "27 September 2024"
+size: "40 by 60 pixels of 20 m"
+source: "The Copernicus Sentinel-2 mission, band B12, surface reflectance"
+reference: {text: "Earth Search, an open catalogue of scenes", url: "https://earth-search.aws.element84.com/v1"}
+get: {text: "The scene S2A_31SGR_20240927_0_L2A, without an account", url: "https://earth-search.aws.element84.com/v1"}
+used: []
+trap: >-
+  Oil and gas are produced all around, and a flare burns some kilometres away. The piece has no plume that we could
+  see, which isn't the same as having none.

@@ -1,0 +1,111 @@
+# The settings of reports/ftm-instrument, a section for each script (geobench.tutorials.settings reads them).
+
+satellites:
+  background: 0.650  # mol/m2: the methane that is above every place anyway (Tanager's paper, AMT 18, 6933)
+  molar_mass: 0.01604  # kg/mol
+  ppb: 1900.0  # the same background as a mixing ratio
+  # `precision` is of one pixel, in % of the background, from good to bad; `limit` is the published smallest leak that is seen, kg/h.
+  # Pixels, precision, returns and most limits are of Jacob et al. 2022 (ACP 22, 9617), tables 1 and 4; `from` says what isn't.
+  # `wind` is the wind of the published limit in m/s, where it isn't that of the rule.
+  # `free` is true where the satellite looks everywhere by itself, false where somebody has to point it.
+  list:
+    TROPOMI: {family: global, pixel: [5500, 7000], swath: 2600, back: 1, fwhm: 0.25, precision: [0.8, 0.8], limit: [8000, 25000], free: true, flies: true, from: "limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023) to Jacob et al."}
+    GOSAT: {family: global, pixel: [8900, 8900], swath: null, back: 3, fwhm: 0.06, precision: [0.7, 0.7], limit: null, free: true, flies: true, from: "circles 10 km wide some 270 km apart"}
+    MethaneSAT: {family: area, pixel: [110, 400], swath: 220, back: 3.5, fwhm: 0.24, precision: [1.05, 1.6], limit: [500, 500], wind: 1.6, free: false, flies: false, from: "Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), Chan Miller et al. 2026"}
+    CO2M: {family: area, pixel: [2000, 2000], swath: 250, back: 5, fwhm: 0.3, precision: [0.6, 0.6], limit: null, free: true, flies: false, from: ""}
+    Sentinel-2: {family: point, pixel: [20, 20], swath: 290, back: 5, fwhm: 200, precision: [30, 90], limit: [1050, 25000], free: true, flies: true, from: "low end: the smallest release that a team found (Sherwin et al. 2024)"}
+    Landsat 8/9: {family: point, pixel: [30, 30], swath: 185, back: 8, fwhm: 200, precision: [30, 90], limit: [1390, 25000], free: true, flies: true, from: "low end: Sherwin et al. 2024"}
+    PRISMA: {family: point, pixel: [30, 30], swath: 30, back: 4, fwhm: 10, precision: [3, 9], limit: [414, 2000], free: false, flies: true, from: "low end: Sherwin et al. 2024"}
+    EnMAP: {family: point, pixel: [30, 30], swath: 30, back: 4, fwhm: 10, precision: [3, 9], limit: [1000, 1100], free: false, flies: true, from: "Sherwin et al. 2024: the smallest release was 1,100, likely below 1,000"}
+    EMIT: {family: point, pixel: [60, 60], swath: 80, back: 3, fwhm: 9, precision: [2, 6], limit: [700, 2220], free: true, flies: true, from: "Jervis 2025: half are seen at 700 where one knows where to look, and at 2,220 in a survey"}
+    GHGSat: {family: point, pixel: [25, 25], swath: 12, back: 4, fwhm: 0.3, precision: [1.08, 1.52], limit: [99, 460], free: false, flies: true, from: "Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99 and, in a survey, at 460"}
+    Tanager-1: {family: point, pixel: [30, 30], swath: 19, back: 7, fwhm: 5.5, precision: [0.94, 1.86], limit: [64, 126], free: false, flies: true, from: "the Tanager paper (AMT 18, 6933): both ends of its modes"}
+
+fit_mappers:
+  # GHGSat's own controlled releases (Ramier et al. 2026, table 4, the heuristic with a lognormal link)
+  release: {z50: 2.89, q50: 94.6, q90: 152.7, wind: 3.0, noise: 7.0, width: 27.0}  # noise in mmol/m2, width in m
+  kept: [publish_ready, valid]  # the marks of the plumes that the authors of the Permian record kept
+  wind: 3.0  # m/s
+  calibrated: GHGSat  # left out when the rule is tested on the others
+  leaks: [100, 1000, 10000, 100000]  # kg/h, of the table
+  field: {emission: 4.0, size: 100.0}  # kg per km2 and hour, and km along the wind: a made field
+  curve: [10.0, 100000.0, 81]  # kg/h, from, to, how many
+  days: [0.1, 100.0, 61]  # how long a leak lasts
+  clear: 0.7  # share of the looks without cloud
+  stubborn: 0.1  # made up: the share of a pixel's noise that does not average out (stripes, the colour of the ground)
+  shown: [TROPOMI, MethaneSAT, Sentinel-2, EMIT, GHGSat, Tanager-1]
+
+draw_mappers:
+  picture: [24, 13]  # pixels of the simulated pictures, across and down
+  source: 3  # pixels between the left edge and the leak
+  grow: [0.08, 0.0001]  # sideways width of a plume at x metres, 0.08 x / sqrt(1 + 0.0001 x): Briggs, open country, neutral air
+  leak: 1000.0  # kg/h, at the start
+  who: {rate: 500.0, wind: 3.0, days: 10.0}  # the start of the last figure
+
+fetch_desert:
+  # Sentinel-2A, 27 September 2024, dunes and gravel near Hassi Messaoud in Algeria; an open copy on AWS
+  scene: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/S/GR/2024/9/S2A_31SGR_20240927_0_L2A
+  band: B12  # 2,190 nm, 20 m
+  corner: [31.7160, 5.8400]  # latitude and longitude of the north-western corner
+  pixel: 20.0  # m
+  size: [40, 60]  # pixels, down and across
+
+picture:
+  step: 5.0  # m, of the fine grid
+  leak: 1000.0  # kg/h
+  wind: 3.0  # m/s
+  plume: {reference_width: 76.0, width_exponent: 0.92, reference_distance: 1000.0}  # Briggs' open country, neutral air, as a power law
+  source: [400.0, 200.0]  # m from the top and from the left
+  loss: 0.1  # made up: 1 % more methane takes 0.1 % of the light of the band
+  blur: 30.0  # m, full width at half maximum, made up
+  pixel: 25.0  # m
+  noise: 7.0  # mmol/m2, of a pixel of 25 m: GHGSat at its releases
+  seed: 10
+
+fit_picture:
+  blurs: [0, 10, 20, 30, 40, 60, 80, 120]  # m
+  pixels: [10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 160, 200]  # m
+  wide: [2400.0, 4800.0]  # m, down and across, of the plume on even ground
+  places: 12  # positions of the leak inside a pixel, along each side
+  read: 1.0  # noise of the electronics over the noise of the light, at 25 m: made up
+  edge: 9  # pixels of the kernel in the test of the edges
+  releases: {rates: [20.0, 500.0, 25], pictures: 400, empty: 2000, window: [1000.0, 1000.0], false_alarm: 0.01, leaks: 60, left: 200.0}  # kg/h from, to, how many; m from the left edge
+  counts: 50.0  # ppb: a pixel with more is a pixel of the plume
+
+fetch_lines:
+  # The lines as HAPI wrote them on 31 December 2026: every isotopologue it has, 3,975 to 6,525 cm-1
+  sha256: {CH4: a8c1a047f62ecf4b10f2710048cd593310959c5bc74ae618489b92a697b254de, H2O: 624cd213899724d6b00172c7fc27285e262e63ed4aa1fd633b4c572c1f7010b1, CO2: ac95a89823b3efe500423d877f0a07632de11fed8b3ff572a85df1983e6bb850}
+  gases: {CH4: 6, H2O: 1, CO2: 2}  # HITRAN's numbers of the molecules
+  windows: {long: [4180.0, 4900.0], short: [5900.0, 6520.0]}  # cm-1: 2,041 to 2,392 nm, and 1,534 to 1,695 nm
+  step: 0.01  # cm-1
+  layers: 8  # of equal weight, from the AFGL US standard atmosphere
+  ch4: 1.9e-6  # mol/mol, everywhere
+  co2: 4.25e-4
+  near: {pressure: 1.0, temperature: 288.0}  # atm and K, of the air that the plume is in
+
+bands:
+  try: 0.01  # the small plume that finds each satellite's best channel, over the methane above every place
+  apart: [0.4, 1.0]  # between two channels that are tried: in widths, and at most in nm
+  sun: 36.4  # degrees from straight up, as over the desert of 10.2; the satellite looks straight down
+  # Gaussian channels, nm: the middle of the best one is searched for inside `where`
+  narrow:
+    EMIT: {fwhm: 8.8, where: [2150, 2380]}
+    PRISMA: {fwhm: 10.0, where: [2150, 2380]}
+    Tanager-1: {fwhm: 5.5, where: [2150, 2380]}
+    TROPOMI: {fwhm: 0.25, where: [2305, 2385]}
+    MethaneSAT: {fwhm: 0.24, where: [1600, 1683]}
+    GHGSat: {fwhm: 0.3, where: [1630, 1675]}
+
+fit_bands:
+  plume: 0.1  # of the methane above every place: 190 ppb
+  plumes: [0.003, 3.0, 25]  # from, to, how many
+  binned: {long: [2060.0, 2388.0, 0.1], short: [1610.0, 1690.0, 0.05]}  # nm: from, to, step of the live figures
+  levels: [0.0, 0.03, 0.1, 0.3, 1.0]  # the plumes of the live figures
+  close: 1.6  # nm to each side of a narrow channel, in the close-up
+  widths: [0.2, 200.0, 30]  # nm, of the channels that share a window
+  windows: {long: [2200.0, 2380.0], short: [1630.0, 1680.0]}  # nm
+  shifts: [0.001, 0.01, 0.1]  # of a channel's width
+  box: {of: Sentinel-2 B12, middle: 2190.0, width: 180.0}  # nm, as the band is often quoted
+  beside: 21  # channels within one width of the best one, for the shifts
+  starts: 8  # where the coarser spectrum may begin
+  steps: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0]  # cm-1, of a coarser spectrum

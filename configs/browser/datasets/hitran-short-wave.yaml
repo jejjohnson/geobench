@@ -1,0 +1,17 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: hitran-short-wave
+name: What air takes from the light near 1.6 and 2.3 µm
+what: "How much methane, water vapour and carbon dioxide of a standard atmosphere take from the light at each wavenumber, and how much the methane of a plume near the ground takes"
+records: []
+unit: "—"
+carrier: Table
+place: A standard atmosphere (AFGL, United States)
+years: "HITRAN2020, lines downloaded on 31 December 2026"
+size: "134,000 wavenumbers, 0.01 cm⁻¹ apart, for three gases"
+source: "HITRAN's list of lines, added up in eight layers of air with HAPI"
+reference: {text: "Gordon et al. 2022, Journal of Quantitative Spectroscopy and Radiative Transfer 277", url: "https://doi.org/10.1016/j.jqsrt.2021.107949"}
+get: {text: "HITRAN online", url: "https://hitran.org"}
+used: []
+trap: >-
+  Real air has more or less water than the standard one, and the lines of water are the strongest of the three.

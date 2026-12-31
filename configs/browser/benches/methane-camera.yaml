@@ -1,0 +1,23 @@
+# A tutorial report on what a camera does to a plume of methane. Its page shows the report's figures.
+id: methane-camera
+problem: detection
+dataset: algeria-desert
+name: "How small a leak is left after blur, pixels and noise?"
+report: ftm-instrument
+drawn_by: draw_picture
+hidden: "Where the leak sits in its pixel, and its rate"
+seen: "Made pictures of a smooth plume over a real desert"
+rival: brightest-pixel
+verdict: >-
+  Blur and pixels move the gas and keep its sum, and the noise hides it. Weighing the whole plume finds leaks six times
+  smaller than looking for one bright pixel. A real satellite lies between the two. With the same telescope,
+  pixels smaller than the blur make the best one worse.
+# The report's figures, by the name of their file: its stage `draw_picture` writes them for this page.
+figures:
+  chain: "From the plume to the picture"
+  blurs: "Blur: the peak falls, the sum stays"
+  places: "Where the leak sits in its pixel"
+  sizes: "Which pixel size is best?"
+  releases: "How many leaks are seen"
+next: >-
+  A plume torn into puffs in place of the smooth one.
