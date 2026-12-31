@@ -30,7 +30,7 @@ A scenario runs the plan the knowledge base chose for a sentence. If no sentence
 - `realism: real_truth`, the `record`, the way of holding out with several splits, and `expected` with the card's pass limits: `skill_above`, and `margin_spreads: 1.0`, the margin a win needs between the held-out parts.
 - `variants`: the method as the baseline variant, and at least one with a broken assumption and `expect: fail`.
 - Commit the file locally before the first run, so that the history shows what was predicted.
-- Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro).
+- Add the id with its record to `kb_scenario_records` in `dvc.yaml`, or to `kb_scenario_records_libraries` when the plan needs a package that only the `libraries` environment has (scikit-learn, statsmodels, NumPyro), and `kb_scenario_fields_libraries` when it also saves its maps.
 
 `configs/scenarios/madrid_rain_tomorrow_v1.yaml` is the one to copy. `held_out_years.score_splits` turns the scores of each split into an outcome.
 

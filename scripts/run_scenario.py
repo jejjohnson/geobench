@@ -21,9 +21,11 @@ from geobench.core.fields import (
     FilledMaps,
     FilledSeries,
     ForecastMaps,
+    MappedSections,
     write_columns,
     write_fields,
     write_filled,
+    write_sections,
 )
 from geobench.kb import knowledge
 from geobench.kb.backends.geostack import mapping as geostack_mapping
@@ -51,6 +53,7 @@ from geobench.kb.runners import (
     plume_sightings,
     plume_tables,
     sea_height,
+    sea_sections,
     sea_temperature,
     series_gaps,
     station_maps,
@@ -284,7 +287,7 @@ def _run_network_rain(knowledge_base: dict, scenario: dict) -> list:
 
 
 def _sea_maps(
-    scenario: dict, product: str, variable: str, days_apart: int = 1
+    scenario: dict, product: str, variable: str, days_apart: int | None = 1
 ) -> DailyMaps:
     paths = (RECORDS / scenario["record"]).glob(f"{product}_*.dods")
     return read_daily_maps(paths, variable, scenario["lowest"], days_apart)
@@ -349,6 +352,25 @@ def _run_sea_shared_patterns(knowledge_base: dict, scenario: dict) -> list:
         _height_box(scenario),
         _temperature_beside(scenario, "oisst", "sst"),
     )
+
+
+def _keep_sections(scenario: dict) -> sea_sections.Keep:
+    def keep(variant: str, mapped: MappedSections) -> None:
+        write_sections(PREDICTIONS / scenario["id"] / f"{variant}.nc", mapped)
+
+    return keep
+
+
+def _run_sea_noise(knowledge_base: dict, scenario: dict) -> list:
+    maps = _sea_maps(scenario, "sla", "sla", None)
+    keep = _keep_sections(scenario)
+    return sea_sections.run_noise(knowledge_base, scenario, maps, keep)
+
+
+def _run_sea_visits(knowledge_base: dict, scenario: dict) -> list:
+    maps = _sea_maps(scenario, "sla", "sla", None)
+    keep = _keep_sections(scenario)
+    return sea_sections.run_visits(knowledge_base, scenario, maps, keep)
 
 
 def _profiles(scenario: dict) -> list[Profile]:
@@ -436,6 +458,8 @@ RUNNERS = {
     "sea_buoys": _run_sea_buoys,
     "sea_carried": _run_sea_carried,
     "sea_shared_patterns": _run_sea_shared_patterns,
+    "sea_noise": _run_sea_noise,
+    "sea_visits": _run_sea_visits,
     "float_depths": _run_float_depths,
     "float_salinity": _run_float_salinity,
     "climate_forecast": _run_climate_forecast,
@@ -468,6 +492,8 @@ STATION_STRATEGIES = {
     "sea_buoys": "f_plane_geostrophy",
     "sea_carried": "semi_lagrangian_advection",
     "sea_shared_patterns": "eof_reconstruction",
+    "sea_noise": "noise_from_misfits",
+    "sea_visits": "visits_that_shrink_the_error",
     "float_depths": "cubic_spline_interpolation",
     "float_salinity": "gaussian_process_regression",
     "climate_forecast": "linear_inverse_model",

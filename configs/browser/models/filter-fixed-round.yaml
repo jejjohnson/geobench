@@ -1,0 +1,5 @@
+id: filter-fixed-round
+name: Filter on a fixed round
+kind: Filter
+gives: a range
+what: "A Kalman filter whose visits go round the places in a fixed order, whatever it finds there."

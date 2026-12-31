@@ -1,0 +1,5 @@
+id: noise-from-misfits
+name: Filter that learns its noise
+kind: Filter
+gives: a range
+what: "The same filter. It learns from its own misses in the past how unpredictable each place is."

@@ -1,0 +1,69 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The scenario runs the methods and saves their maps;
+# scripts/score_bench.py scores them (stage browser_bench@gulf-stream-noise), so no number is
+# typed here. .claude/rules/browser.md says what each key is.
+id: gulf-stream-noise
+problem: spatial-mapping
+dataset: gulf-stream-sections
+name: A filter that learns how unpredictable the Gulf Stream is
+scenario: gulf_stream_noise_learned_v1
+hidden: "Most of each section. It has {boxes:.0f} boxes of about 55 km, and {visits:.0f} of them are visited every ten days. The map after each visit is scored in all of them, for {cycles:.0f} cycles on {sections:.0f} sections, {tries:.0f} times with other reading errors."
+seen: "the visits until then, on a fixed round, with a reading error of 2 cm; the noise is learned from the years before"
+rival: filter-one-noise
+# How the splits, numbered from 1, are called on the page.
+split_name: year
+split_axis: Year mapped
+split_says: In
+splits: [2021, 2022, 2023, 2024, 2025]
+score: {name: RMSE, unit: cm, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  Learning the noise of each box alone hardly helps. The map misses by {learned.all.rmse:.1f} cm,
+  against {one_size.all.rmse:.1f} cm with one size of noise for every box. The scenario asks for 2 % less
+  squared error, and this is less than that, so it counts as a tie.
+why: >-
+  The visits follow a fixed round, so a better noise changes only how far each reading is trusted
+  and spread. The noise itself was learned well: the noise measured on the full maps, which no
+  filter has, gives {full_maps.all.rmse:.1f} cm. A filter tuned to have the smallest error bars says that it
+  misses by {error_bars.stated:.1f} cm, and misses by {error_bars.all.rmse:.1f} cm.
+next: >-
+  Let the filter use the learned noise to choose where to look. The bench “A filter that chooses
+  where to look” does that.
+
+# One score for each part. `boxes: lively` is the half of the boxes of each section whose true
+# height varied the most over the years mapped, and `quiet` the other half.
+parts:
+  - {id: all, label: The whole section, boxes: all, main: true}
+  - {id: lively, label: "The livelier half, near the current", boxes: lively}
+  - {id: quiet, label: The quieter half, boxes: quiet}
+
+# Who answered. `maps` names the variant of the scenario that holds the answer, and `from`
+# which of the maps in its file it is. `short` is the name in a plot, and `like` names the
+# result whose colour it shares there.
+results:
+  - {id: one_size, short: One size, model: filter-one-noise, setup: the size under which the past readings were most probable, from: rival, maps: {maps: baseline}}
+  - {id: learned, short: Learned, model: noise-from-misfits, setup: "one size for each box, from the misfits of the years before", from: prediction, maps: {maps: baseline}}
+  - {id: full_maps, short: From full maps, like: learned, model: noise-from-misfits, setup: "the noise measured on the full maps, which no filter has", from: rival, maps: {maps: against_the_noise_of_the_full_maps}}
+  - {id: error_bars, short: Smallest error bars, model: filter-one-noise, setup: "one size, chosen for the smallest error bars", from: prediction, maps: {maps: tuned_on_its_own_error_bars}}
+
+# The error by how many boxes away the nearest visit of the cycle was, and the share of the
+# range whose hits are counted.
+distances: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 5], [6, 19]]
+interval: 0.9
+
+# What the page's plots hold: the section and the try to start with, counted from 0, the step
+# that values are rounded to and the one that the axes of heights end on   [cm], and the
+# wavelength that the spectrum starts at   [km].
+shown: {section: 1, try: 0, step: 0.1, bin: 10, wavelength: 300, axis: Sea level anomaly}
+
+# The wavelengths that the spectrum's upper axis names   [km].
+wavelengths: [500, 300, 200, 150, 120]
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: [mean-and-spread, predicted-against-read]}
+  where: {plot: error-by-nearest}
+  range: {plot: calibration}
+  blind: {plot: [error-map, wavenumber-spectrum]}
+  # and the margin: does the gain hold in every year?
+  steady: {plot: error-by-split}

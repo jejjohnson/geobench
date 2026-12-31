@@ -1,0 +1,5 @@
+id: filter-one-noise
+name: Filter with one size of noise
+kind: Filter
+gives: a range
+what: "A Kalman filter: a forecast and its error bars, pulled to each new reading. It takes the sea to be equally unpredictable everywhere."

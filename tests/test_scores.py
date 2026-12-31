@@ -14,12 +14,15 @@ from geobench.core.fields import (
     FilledMaps,
     FilledSeries,
     ForecastMaps,
+    MappedSections,
     read_columns,
     read_fields,
     read_filled,
+    read_sections,
     write_columns,
     write_fields,
     write_filled,
+    write_sections,
 )
 from geobench.scores import rules
 from geobench.scores.published import compare_published
@@ -83,6 +86,29 @@ def test_a_filled_record_comes_back_with_its_masks_and_gaps(tmp_path):
         kept, was = getattr(found, field.name), getattr(saved, field.name)
         np.testing.assert_array_equal(kept, was)
     assert found.judged.dtype == bool
+
+
+def test_mapped_sections_come_back_with_their_visits(tmp_path):
+    maps = np.random.default_rng(0).normal(size=(4, 2, 3, 5, 6))
+    saved = MappedSections(
+        days=np.arange(723600, 723605),
+        splits=np.array([1, 1, 1, 2, 2]),
+        longitudes=np.arange(3.0),
+        latitudes=np.arange(6.0),
+        prediction=maps[0],
+        spread=maps[1],
+        visited=maps[0] > 0,
+        rival=maps[2],
+        rival_spread=maps[3],
+        rival_visited=maps[2] > 0,
+        reference=maps[0, 0],
+    )
+    write_sections(tmp_path / "deeper" / "a.nc", saved)
+    found = read_sections(tmp_path / "deeper" / "a.nc")
+    for field in dataclasses.fields(MappedSections):
+        kept, was = getattr(found, field.name), getattr(saved, field.name)
+        np.testing.assert_array_equal(kept, was)
+        assert kept.dtype == was.dtype
 
 
 # --- the rules ---
