@@ -5,7 +5,8 @@ import json
 import numpy as np
 import pandas as pd
 import xarray as xr
-from cube import HERE, by_squares, cell_at, cube, of_iberia, told, where
+from cube import HERE, by_squares, cell_at, cube, of_iberia, where
+from network import told
 from pyrox_xtreme.extraction import (
     decluster_separation,
     exceedance_counts,

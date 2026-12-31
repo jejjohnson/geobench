@@ -8,6 +8,7 @@ stages:
       - ../../src/geobench/core/download.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-space-maxima/fetch_data.py
+      - ../xev-iberia-stations/network.py
       - ../xev-iberia-together/data
       - ../xev-iberia-together/together.py
       - cube.py
@@ -18,11 +19,12 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
-          - cube
           - fetch_cube
           - fit_extract
       - ../../configs/reports/xev-iberia-space-maxima.yaml:
           - fetch_data
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - network
       - ../../configs/reports/xev-iberia-together.yaml:
           - fetch_days
           - together
@@ -36,6 +38,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../xev-iberia-space-maxima/fetch_data.py
       - ../xev-iberia-stations/network.py
+      - ../xev-iberia-together/together.py
       - cube.py
       - every.py
       - fetch_cube.py
@@ -45,7 +48,6 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
-          - cube
           - every
           - fetch_cube
           - fit_every
@@ -53,6 +55,9 @@ stages:
           - fetch_data
       - ../../configs/reports/xev-iberia-stations.yaml:
           - network
+      - ../../configs/reports/xev-iberia-together.yaml:
+          - fetch_days
+          - together
     outs:
       - fits/every.json
       - fits/every.npz
@@ -65,6 +70,7 @@ stages:
       - ../xev-iberia-space-maxima/fetch_data.py
       - ../xev-iberia-stations/data
       - ../xev-iberia-stations/network.py
+      - ../xev-iberia-together/together.py
       - ../xev-spatial-fields/data
       - ../xev-spatial-fields/fields.py
       - ../xev-spatial-fields/fits/levels.npz
@@ -81,7 +87,6 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
-          - cube
           - every
           - fetch_cube
           - fit_every
@@ -90,6 +95,9 @@ stages:
           - fetch_data
       - ../../configs/reports/xev-iberia-stations.yaml:
           - network
+      - ../../configs/reports/xev-iberia-together.yaml:
+          - fetch_days
+          - together
       - ../../configs/reports/xev-spatial-fields.yaml:
           - fields
           - rain
@@ -128,7 +136,6 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
-          - cube
           - every
           - fetch_cube
           - fit_gauges
@@ -169,7 +176,6 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
-          - cube
           - fetch_cube
           - fit_area
       - ../../configs/reports/xev-iberia-space-maxima.yaml:
@@ -196,6 +202,7 @@ stages:
       - ../gp-red-tide/zoo.js
       - ../xev-iberia-drivers/drivers.js
       - ../xev-iberia-space-maxima/fetch_data.py
+      - ../xev-iberia-stations/network.py
       - ../xev-iberia-together/together.py
       - ../xev-moving-heat/maps.py
       - ../xev-moving-heat/moving.js
@@ -219,12 +226,13 @@ stages:
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
           - boards
-          - cube
           - draw_cube_maxima
           - fetch_cube
           - fit_extract
       - ../../configs/reports/xev-iberia-space-maxima.yaml:
           - fetch_data
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - network
       - ../../configs/reports/xev-iberia-together.yaml:
           - fetch_days
           - together
@@ -252,6 +260,7 @@ stages:
       - ../xev-iberia-drivers/drivers.js
       - ../xev-iberia-space-maxima/fetch_data.py
       - ../xev-iberia-stations/network.py
+      - ../xev-iberia-together/together.py
       - ../xev-moving-heat/maps.py
       - ../xev-moving-heat/moving.js
       - ../xev-moving-heat/moving.py
@@ -275,7 +284,6 @@ stages:
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
           - boards
-          - cube
           - draw_every_cell
           - every
           - fetch_cube
@@ -284,6 +292,9 @@ stages:
           - fetch_data
       - ../../configs/reports/xev-iberia-stations.yaml:
           - network
+      - ../../configs/reports/xev-iberia-together.yaml:
+          - fetch_days
+          - together
       - ../../configs/reports/xev-moving-heat.yaml:
           - maps
           - moving
@@ -309,6 +320,7 @@ stages:
       - ../xev-iberia-drivers/drivers.js
       - ../xev-iberia-space-maxima/fetch_data.py
       - ../xev-iberia-stations/network.py
+      - ../xev-iberia-together/together.py
       - ../xev-moving-heat/maps.py
       - ../xev-moving-heat/moving.js
       - ../xev-moving-heat/moving.py
@@ -337,7 +349,6 @@ stages:
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
           - boards
-          - cube
           - draw_reanalysis_maps
           - every
           - fetch_cube
@@ -347,6 +358,9 @@ stages:
           - fetch_data
       - ../../configs/reports/xev-iberia-stations.yaml:
           - network
+      - ../../configs/reports/xev-iberia-together.yaml:
+          - fetch_days
+          - together
       - ../../configs/reports/xev-moving-heat.yaml:
           - maps
           - moving
@@ -407,7 +421,6 @@ stages:
     params:
       - ../../configs/reports/xev-iberia-cube.yaml:
           - boards
-          - cube
           - draw_station_or_cell
           - every
           - fetch_cube

@@ -6,11 +6,12 @@ from functools import partial
 import jax
 import jax.numpy as jnp
 import numpy as np
-from cube import HERE, YEARS, redrawn, told
+from cube import HERE, YEARS
 from every import OWN, SHAPES, allowed, draw, middle_of, score, table, weights
-from network import ALONE, apart, law, level, log_likelihood
+from network import ALONE, apart, law, level, log_likelihood, told
 from pyrox_xtreme.primitives import gev_log_prob
 from scipy.special import logsumexp
+from together import redraw
 
 from geobench.tutorials.settings import read_settings
 
@@ -125,7 +126,7 @@ if __name__ == "__main__":
     fair = middle_of(weights(worth * total))
     top = np.clip(total.argmax(), 1, len(SHAPES) - 2)
     naive = [fair[0], STEP / np.sqrt(2 * total[top] - total[top - 1] - total[top + 1])]
-    again = redrawn(CONFIG["seed"], CONFIG["redrawn"])
+    again = redraw(CONFIG["seed"], CONFIG["redrawn"])
     # years drawn again: the top of the curve moves, and the other two numbers follow to first order
     moved = total + (again - 1) @ each.T
     k = np.clip(moved.argmax(1), 1, len(SHAPES) - 2)

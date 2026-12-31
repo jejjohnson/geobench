@@ -27,7 +27,7 @@ The fits and figures of chapter 23 of the extremes series in pyrox (`docs/xtreme
 **23.3 Return-level maps from a reanalysis**
 
 - **Right about itself**: 10.0 % of the hidden years of the cells pass their 1-in-10 height.
-- **Far too low for a gauge**: of 12,551 gauge-years 38 % pass that height, and 12.6 % the 1-in-100 height.
+- **Far too low for a gauge**: of 12,551 gauge-years 39 % pass that height, and 12.9 % the 1-in-100 height.
 - **A region needs cells that draw the same years**: the mean 100-year level over Iberia is 72.7 to 76.5 mm, and 74.3 to 74.8 if they don't.
 - **The gap shrinks**: a cell has 62 % of its station's wettest day in the 1950s and 73 % in the 2010s, and its hottest day is 2.5 °C too cool in the 1960s and 1.6 today.
 

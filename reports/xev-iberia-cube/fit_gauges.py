@@ -2,18 +2,18 @@
 
 import json
 
-import jax.numpy as jnp
 import numpy as np
 import pandas as pd
 from beside import at_points, gauge_years, numbers, tops
-from cube import FIRST, HERE, YEARS, cube, redrawn, told
+from cube import FIRST, HERE, cube
 from every import OWN, table, weights
 from every import draw as from_table
 from fields import ball, draw, learn, sheet
 from fit_covariates import features
-from network import apart, coastal, level
+from network import apart, coastal, level, told
 from rain import judged, votes_of
 from together import days as station_days
+from together import redraw
 from together import stations as daily_stations
 
 from geobench.tutorials.settings import read_settings
@@ -119,7 +119,7 @@ if __name__ == "__main__":
         pick = np.flatnonzero(some & long)
         t = np.where(np.isfinite(values), values, 0)
         c = np.where(np.isfinite(values), cells, 0)
-        votes = redrawn(CONFIG["seed"])  # whole years, the same ones for all gauges
+        votes = redraw(CONFIG["seed"], CONFIG["redrawn"])  # whole years, the same ones for all gauges
         draws = (votes @ c[pick].T).sum(1) / (votes @ t[pick].T).sum(1)
         out["kept"][name] = dict(gauges=len(pick), ratio=[float(c[pick].sum() / t[pick].sum()), *told(draws)[1:].tolist()], spread=told(kept[pick]).tolist())
 
@@ -152,7 +152,7 @@ if __name__ == "__main__":
     for name, (fit, nats, chance) in results.items():
         gain = np.nanmean(nats - base, 0)  # of a year, the mean over its gauges
         weight = np.isfinite(more).sum(0)
-        votes = redrawn(CONFIG["seed"]) * weight
+        votes = redraw(CONFIG["seed"], CONFIG["redrawn"]) * weight
         many = (votes @ np.nan_to_num(gain)) / votes.sum(1)
         out["models"][name] = dict(
             all=summed(nats, chance), sea=summed(nats, chance, sea_new), inland=summed(nats, chance, ~sea_new),

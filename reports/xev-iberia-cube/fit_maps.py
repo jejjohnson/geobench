@@ -1,20 +1,20 @@
 """The numbers of tutorial 23.3: the 100-year wettest day of every cell, what it's worth over a region, and how it stands next to the gauges."""
 
 import json
-from functools import partial
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 import pandas as pd
-from beside import at_points, gauge_years, numbers, tops
-from cube import HERE, YEARS, by_squares, cell_at, cube, redrawn, told
+from beside import at_points, gauge_years, tops
+from cube import HERE, YEARS, by_squares, cell_at, cube
 from cube import where as cells_of
 from every import draw, table
 from fit_every import believed, by_year, listening
-from network import ALONE, apart, law, level
+from network import ALONE, apart, law, level, told
 from pyrox_xtreme.primitives import gev_log_prob
 from scipy.stats import spearmanr
+from together import redraw
 
 from geobench.tutorials.settings import read_settings
 
@@ -51,7 +51,7 @@ def again(y, start, w):
 def shuffled(draws, like):
     """The draws of each cell in another order: that of `like`, so that a set of years that was wet in one cell stays with the same set in the others. Both are (draw, cell)."""
     if draws.shape != like.shape:
-        raise ValueError("as many sets of years as draws are needed: every.draws and cube.redrawn")
+        raise ValueError("as many sets of years as draws are needed: every.draws and fit_maps.redrawn")
     order = like.argsort(0).argsort(0)
     return np.take_along_axis(np.sort(draws, 0), order, 0)
 
@@ -85,7 +85,7 @@ def by_decades(gauge, cell, ratio):
     else:
         usual = there * ((b - a).sum(1) / there.sum(1))[:, None]
         how = lambda w: ((b - a - usual) @ w).sum(0) / (there @ w).sum(0) + (b - a).sum() / there.sum()
-    votes, out = redrawn(CONFIG["seed"]), []
+    votes, out = redraw(CONFIG["seed"], CONFIG["redrawn"]), []
     for k in range(len(CONFIG["dials"]) + 1):
         now = np.where((period == k) & there.any(0), 1.0, 0.0)
         w = (votes * now).T
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     out["map"] = dict(lowest=float(at[:, 0].min()), highest=float(at[:, 0].max()), wide=told(at[:, 2] / at[:, 1]).tolist(), above=float((y > at[:, :1]).mean()))
 
     # 2. all cells together: years drawn again say which cells go up and down with each other
-    votes = redrawn(CONFIG["seed"])
+    votes = redraw(CONFIG["seed"], CONFIG["redrawn"])
     start = v.mean(0)
     parts = [np.asarray(again(jnp.asarray(y), jnp.asarray(start), jnp.asarray(votes[i : i + CONFIG["block"]]))) for i in range(0, len(votes), CONFIG["block"])]
     moved = np.concatenate(parts)
@@ -125,9 +125,18 @@ if __name__ == "__main__":
     # 3. next to the gauges
     first, tall, new, more = gauge_years()
     where, tall = pd.concat([first, new]), np.concatenate([tall, more])  # (gauge, year)
+    # the map above, and the same at the points in the sea, so that it can be read between the cells at the coast
     box = tops()
-    said = numbers(box)
-    line = {T: box[0].copy(data=level(said, T)) for T in CONFIG["periods"]}
+    points = box.stack(cell=("latitude", "longitude"))
+    away = apart(np.r_[points.latitude, kept["latitude"]], np.r_[points.longitude, kept["longitude"]])[: points.shape[1], points.shape[1] :]
+    around, _ = believed(fits, years, listening(away, CONFIG["length"]))
+    said = draw(table(points.values.T.astype(float)), around, CONFIG["seed"])
+    ours_at, inside = away.argmin(0), np.arange(away.shape[1])
+    line = {}
+    for T in CONFIG["passed"]:
+        here = told(level(said, T))[:, 0]
+        here[ours_at] = curves[inside, CONFIG["periods"].index(T), 0]
+        line[T] = box[0].copy(data=here.reshape(box.shape[1:]))
     out["gauges"] = dict(gauges=len(where), years=int(np.isfinite(tall).sum()), passed={}, count={})
     for T in CONFIG["passed"]:
         above = tall > at_points(line[T], where.lat, where.lon)[:, None]

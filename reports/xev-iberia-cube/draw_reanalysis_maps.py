@@ -44,7 +44,7 @@ if __name__ == "__main__":
             whole={k: rounded(many[k], 2) for k in ("alone", "together")},
             ours=pack(kept["ours"], "u2", scale=10),
             theirs=pack(kept["theirs"], "u2", scale=10),
-            passed=dict(cells=rounded(np.array(list(scores[str(FIT["length"])]["passed"].values())) / 100, 4), gauges=rounded(list(fit["gauges"]["passed"].values()), 4)),
+            passed=dict(cells=rounded(np.array(list(scores[str(FIT["length"])]["passed"].values())) / 100, 5), gauges=rounded(list(fit["gauges"]["passed"].values()), 5)),
             starts=[1950, *FIT["dials"]],
             drift={k: dict(stations=fit[f"{k}_drift"]["stations"], periods=[p and rounded(p, 3) for p in fit[f"{k}_drift"]["periods"]]) for k in ("rain", "heat")},
         ),

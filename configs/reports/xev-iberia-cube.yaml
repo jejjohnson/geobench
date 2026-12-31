@@ -17,10 +17,6 @@ fetch_cube:
   storm: {place: [39.5, -0.5], hours: ["1982-10-18 00:00", "1982-10-23 00:00"]}  # the cell of Valencia, when the dam of Tous broke
   close: {highest: 0.03, rain: 0.1}  # degC and mm: how far the copies may be apart, since they are rounded to 0.05 and 0.1
 
-cube:
-  redrawn: 1000  # times that whole years are drawn again
-  ends: [0.5, 0.05, 0.95]
-
 every:
   shapes: [-0.4, 0.6, 51]  # of the table: from, to, how many
   room: 1.2  # how much wider than needed a fit starts, so that its law allows every value
@@ -84,6 +80,7 @@ fit_area:
   ends: [0.05, 0.95]
 
 fit_gauges:
+  redrawn: 1000  # times that whole years are drawn again
   reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) in those of the reanalysis
   land: [1.0, 0.5]  # and in the features of the land
   rare: [0.1, 0.01]  # how often a year should pass its height
@@ -103,6 +100,7 @@ fit_gauges:
   seed: 0
 
 fit_maps:
+  redrawn: 1000  # times that whole years are drawn again
   length: 100  # km: how far a cell listens about the shape, the choice of tutorial 23.2
   steps: 6  # of Newton, for years drawn again: they start at the fit of the record itself
   halvings: 4
