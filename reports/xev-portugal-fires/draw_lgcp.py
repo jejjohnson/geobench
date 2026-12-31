@@ -76,6 +76,8 @@ if __name__ == "__main__":
                 fires=ladder(reach["fires"]),
                 places=ladder(reach["places"]),
                 own=ladder(own["fires"]),
+                half=ladder(reach["half"]),
+                gain={f"{r['edge']:g}": round(r["gain"], 3) for r in reach["half"]},
                 made=ladder(reach["made"]),
                 crowded=ladder(reach["made with own"]),
                 crowded_own=ladder(own["made"]),

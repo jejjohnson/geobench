@@ -1990,8 +1990,8 @@ stages:
       size: 3859562
     - path: draw_lgcp.py
       hash: md5
-      md5: f0b5a1732b6500422c32b29c87826b43
-      size: 3111
+      md5: 7a96541d130feb59a8be0a98ec949d71
+      size: 3240
     - path: fires.py
       hash: md5
       md5: c0ca71fda4b860c7f56b72c732df4b16
@@ -2038,8 +2038,8 @@ stages:
       size: 4828
     - path: lgcp.js
       hash: md5
-      md5: e3d2d090fe26df6dc3ee31bdac56b477
-      size: 10965
+      md5: 45be3e8e84a8915ca0572628aebbdff3
+      size: 11526
     - path: maps.py
       hash: md5
       md5: 3a1f66b30ed509579da88145a881e53e
@@ -2303,13 +2303,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fire-field
       hash: md5
-      md5: 68c28791366435acc9c565770246f9a8.dir
-      size: 1104637
+      md5: 0b468befb54bf00336c11284f5e9d04e.dir
+      size: 1110349
       nfiles: 8
     - path: html/lgcp
       hash: md5
-      md5: 68c28791366435acc9c565770246f9a8.dir
-      size: 1104637
+      md5: 0b468befb54bf00336c11284f5e9d04e.dir
+      size: 1110349
       nfiles: 8
   fit_lgcp_reach:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_reach.py
