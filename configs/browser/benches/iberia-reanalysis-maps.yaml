@@ -1,0 +1,24 @@
+# A tutorial report on return levels from a reanalysis. Its test is hidden years of the cells and the years of gauges,
+# so it has no parts and no results, and its page shows the report's figures.
+id: iberia-reanalysis-maps
+problem: extreme-values
+dataset: iberia-cube
+name: The 100-year level of a reanalysis, next to gauges
+report: xev-iberia-cube
+drawn_by: draw_reanalysis_maps
+hidden: "Years of the cells, a tenth at a time, and all 12,551 years of 706 rain gauges."
+seen: "the wettest day of each year from 1950 to 2025 in 995 cells"
+rival: normal-maxima
+verdict: >-
+  The map is right about its own cells and far too low for a gauge, and its narrow ranges say nothing about that. For a
+  region the cells must draw the same years, or the range of the mean is several times too narrow. The gap between a
+  cell and its station shrinks from the 1950s to today, for rain and for heat, so trends need the stations.
+# The report's figures, by the name of their file: its stage `draw_reanalysis_maps` writes them for this page.
+figures:
+  levels: The return level of each cell
+  regions: The range of a region
+  beside: The same map from the gauges
+  passed: Who passes the line?
+  drift: Cell against station, decade by decade
+next: >-
+  How much of the gap must be there because a cell is a mean.

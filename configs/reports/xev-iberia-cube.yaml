@@ -1,0 +1,125 @@
+# The settings of reports/xev-iberia-cube, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_cube:
+  hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5  # ERA5 with the hours of a place side by side
+  maps: https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3  # the land and its height, and a check
+  years: [1950, 2025]
+  by_year: 2021  # the last year that has a file to itself; later hours are in files of `chunk` hours, counted from 1970
+  chunk: 504  # hours
+  box: {latitude: [36.0, 44.0], longitude: [-9.75, 4.25]}  # degrees
+  block: 262144  # bytes that are asked for at a time
+  at_once: 4  # years
+  threads: 16  # that ask for each of them
+  rows: 3  # of cells that one of them reads
+  morning: 7  # UTC: when a rain gauge of AEMET is read, so when its day starts and ends
+  land: 0.5  # the share of land that a cell of the map must have
+  checks: ["1957-10-14 03:00", "1982-10-20 18:00", "2003-08-01 15:00", "2012-08-10 15:00"]  # hours that are compared with the other copy
+  storm: {place: [39.5, -0.5], hours: ["1982-10-18 00:00", "1982-10-23 00:00"]}  # the cell of Valencia, when the dam of Tous broke
+  close: {highest: 0.03, rain: 0.1}  # degC and mm: how far the copies may be apart, since they are rounded to 0.05 and 0.1
+
+every:
+  shapes: [-0.4, 0.6, 51]  # of the table: from, to, how many
+  room: 1.2  # how much wider than needed a fit starts, so that its law allows every value
+  known: 1.0e-4  # the spread of a shape that is given
+  shape: 0.2  # the spread of the prior of a cell's own shape, round zero
+  block: 2048  # fits at once
+  draws: 1000
+
+fit_extract:
+  places: {València: [39.5, -0.5], Vigo: [42.25, -8.5], Madrid: [40.5, -3.75], Sevilla: [37.5, -6.0]}  # degrees: the cells of the figures
+  near: 3  # days: two yearly maxima that are not further apart are one storm
+  height: 30  # mm: one threshold for the whole map
+  share: 0.99  # of all days: a threshold for each cell
+  wet: 1.0  # mm: from here on a day is wet
+  wet_share: 0.95  # of the wet days
+  separation: 4  # days between two peaks, at least
+  sides: [1, 3, 5, 9, 15]  # cells along a block
+  land: 0.99  # the share of a block that has to be land
+  same: 1  # days: how far apart the wettest day of a station and that of its cell may be to count as the same
+  whole: 0.95  # of the days that a year of a station must have
+
+fit_every:
+  halvings: [0, 6, 14]  # of a Newton step: how often it may be shortened
+  steps: 12
+  slope: 1.0e-3  # nats for a posterior spread: a fit has arrived when it's flatter than this
+  lengths: [0, 50, 100, 200, 400, .inf]  # km: how far a cell listens to its neighbours about the shape
+  folds: 10
+  redrawn: 2000
+  centres: [-0.1, 0.4, 101]  # of the law that the cells' shapes come from: from, to, how many
+  spreads: [0.01, 0.2, 96]
+  chosen: 100  # km: the choice of the page, which the others are held against
+  period: 100
+  rare: [0.1, 0.01]
+  seed: 0
+
+boards:
+  places: {madrid: [40.5, -3.75], seville: [37.5, -6.0], valència: [39.5, -0.5], barcelona: [41.5, 2.0], bilbao: [43.25, -3.0], lisbon: [38.75, -9.25], granada: [37.25, -3.5], zaragoza: [41.75, -1.0], vigo: [42.25, -8.5]}  # latitude and longitude
+
+draw_cube_maxima:
+  pieces:  # the two copies in the cube that the page's code opens: hours, rows and columns of the whole, and of one piece
+    whole: [438312, 721, 1440]
+    maps: [1, 721, 1440]
+    years: [8736, 12, 12]
+    rows: [[184, 216]]  # from the north, those of Iberia
+    columns: [[1401, 1439], [0, 17]]  # from Greenwich to the east
+
+fit_area:
+  whole: 0.95  # of the days that a year of a station must have
+  common: 5  # whole years that two stations must share
+  far: 100.0  # km: pairs up to here teach the curve
+  round: 80.0  # km: the largest distance in the groups of three stations that test the curve
+  sides: [5, 100, 20]  # km: of the square, from, to, how many
+  cell: [27.8, 21.5]  # km: a cell of a quarter of a degree at 39.5 degrees north
+  points: 2000  # pairs of places in a square, for its mean
+  rare: 10  # years: how the ratio looks in the 1-in-10 years
+  seed: 0
+  start: [4.0, -0.5]  # of the fit: the logarithms of the reach in km and of the power
+  bounds: [[0.0, -2.0], [9.0, 0.7]]
+  redrawn: 1000  # times that the stations are drawn again
+  least: 3  # pairs that such a draw must have
+  ends: [0.05, 0.95]
+
+fit_gauges:
+  redrawn: 1000  # times that whole years are drawn again
+  reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) in those of the reanalysis
+  land: [1.0, 0.5]  # and in the features of the land
+  rare: [0.1, 0.01]  # how often a year should pass its height
+  whole: 15  # years that a gauge must have to be on the map of ratios
+  draws: 2000  # of the maps
+  period: 100
+  town: TUR[IÍ]S  # the gauge of Turís, which saw the storm of 29 October 2024
+  storm: "2024-10-29"
+  city: SP000008416  # the daily station of Valencia
+  cell: [39.5, -0.5]  # and the cell above it
+  periods: [2, 5, 10, 20, 50, 100, 200]
+  same: 1  # days: how far apart the two wettest days may be to count as one
+  read: 0.95  # of the days of a year on which the city's gauge must have been read
+  wet: 1.0  # mm
+  around: 1.0  # degrees round the town in which the reanalysis may have put the storm
+  next_to: 2.0  # km: an unseen gauge that is closer to one that teaches is left out of a second score
+  seed: 0
+
+fit_maps:
+  redrawn: 1000  # times that whole years are drawn again
+  length: 100  # km: how far a cell listens about the shape, the choice of tutorial 23.2
+  steps: 6  # of Newton, for years drawn again: they start at the fit of the record itself
+  halvings: 4
+  least_curvature: 1.0  # of a Newton step
+  block: 40  # sets of years at once
+  period: 100
+  periods: [2, 5, 10, 20, 50, 100, 200, 500]
+  sides: [1, 3, 5, 9, 15]  # cells along a region
+  land: 0.99  # the share of a region that has to be land
+  long: 60  # years that a station must have to be followed through the decades
+  dials: [1960, 1970, 1980, 1990, 2000, 2010, 2020]  # the first year of each period but the first
+  passed: [10, 100]  # years: the heights that the years of the gauges are held against
+  seed: 0
+
+draw_every_cell:
+  ends: [-0.3, 0.3]  # of the colours of the shape
+
+draw_reanalysis_maps:
+  show: 100  # years, of the first map
+
+draw_station_or_cell:
+  ways: {cell: The cell as it is, factor: "ERA5, corrected", map: "Gauges, land", both: "Gauges, land and ERA5"}

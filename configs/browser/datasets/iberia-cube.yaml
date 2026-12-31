@@ -1,0 +1,20 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: iberia-cube
+name: A reanalysis over Iberia, day by day
+what: "The rain and the highest temperature of every day in each cell of ERA5 over mainland Portugal and Spain, made from its hours"
+# No file in configs/records/: the report's own script reads the hours from an open copy and makes the days.
+records: []
+unit: mm and °C
+carrier: GeoMapSeries
+place: "Iberia, 36 to 44° N, 9.75° W to 4.25° E"
+years: "1950 to 2025"
+size: "27,759 days in 995 cells of 0.25°, with days from midnight, days from 7 UTC and the wettest 24 hours"
+source: "ERA5, Copernicus Climate Change Service, through the open copy of Open-Meteo"
+reference: {text: "Hersbach et al. 2020, ERA5", url: "https://doi.org/10.1002/qj.3803"}
+get: {text: "ERA5 in pieces that are long in time, open and without an account", url: "https://github.com/open-meteo/open-data"}
+used: []
+trap: >-
+  The rain is what a weather model makes of the observations, and no rain gauge of Iberia goes into it. A cell is a mean
+  over some 600 km², so its wettest days are far drier than those of a gauge. The gap to the gauges is larger in the
+  1950s than today, so a trend in the extremes of a cell is partly a change in the observations.
