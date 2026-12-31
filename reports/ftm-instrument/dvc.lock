@@ -626,8 +626,8 @@ stages:
       size: 15234
     - path: blur_pixels_noise.js
       hash: md5
-      md5: bcecec1358ac30990de224023dcdf09f
-      size: 10336
+      md5: ae203dff63d4199c7c1bf4e9a1607f6b
+      size: 10528
     - path: data
       hash: md5
       md5: 4bdd357c66ef207f90549e01731e718a.dir
@@ -926,13 +926,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-camera
       hash: md5
-      md5: 86100505e4d25ced46623f537b44563b.dir
-      size: 211708
+      md5: 03e9cf361a3d885e08b0f4570902d7ab.dir
+      size: 212860
       nfiles: 6
     - path: html/blur_pixels_noise
       hash: md5
-      md5: 86100505e4d25ced46623f537b44563b.dir
-      size: 211708
+      md5: 03e9cf361a3d885e08b0f4570902d7ab.dir
+      size: 212860
       nfiles: 6
   fit_bands:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_bands.py
