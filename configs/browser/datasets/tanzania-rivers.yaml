@@ -16,5 +16,5 @@ get: {text: "Zenodo 7890758", url: "https://doi.org/10.5281/zenodo.7890758"}
 used: []
 trap: >-
   The sensor of the Kikuletwa sees no lower than 1.3 m, and gives that value two times out of
-  three. That of the Kikavu gives false echoes: most of its jumps of several metres last an hour or
-  two and leave the water where it was.
+  three. That of the Kikavu gives false echoes: its level jumps by two metres or more 17 times from
+  one reading to the next, and each time it falls back within three readings.

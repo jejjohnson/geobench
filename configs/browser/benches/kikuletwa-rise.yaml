@@ -20,8 +20,9 @@ score: {name: Loss, unit: h, better: low}
 # A name in braces is one of this bench's metrics.
 verdict: >-
   Adding up how far the river stands above usual loses {sum.twelve.loss:.1f} hours for each rise. A
-  fixed alarm level loses {level.twelve.loss:.1f}, and no alarm at all {silence.twelve.loss:.1f}. The
-  method does not earn its place here.
+  fixed alarm level loses {level.twelve.loss:.1f}, and no alarm at all {silence.twelve.loss:.1f}. If a
+  reading counts only once the next is as high, the sum loses {confirmed.twelve.loss:.1f}, a gain that
+  four stretches are too few to be sure of.
 why: >-
   Half the rises go from low to crest in four hours or less, and the river is read once an hour. A sum needs several
   high readings before it passes its limit, and by then the water is nearly at its crest. One high
@@ -53,6 +54,12 @@ results:
     setup: "against the median of the last day, slack 0.5, its limit chosen on the other three stretches"
     from: alarms
     maps: {twelve: baseline, four: cheap_false_alarms}
+  - id: confirmed
+    short: Sum, two in a row
+    model: sum-of-departures
+    setup: "the same, and a reading counts once the next is as high; tried after the first results"
+    from: alarms
+    maps: {twelve: confirmed_readings}
   - id: height
     short: Height above the last day
     model: height-above-usual

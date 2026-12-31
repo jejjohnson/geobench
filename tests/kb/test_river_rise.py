@@ -164,6 +164,30 @@ def _river(seed: int) -> GaugeRecord:
     return GaugeRecord(hours, levels, float(levels.min()))
 
 
+@needs_the_knowledge_base
+@pytest.mark.parametrize("moves", [True, False])
+def test_the_settings_never_see_the_stretch_they_are_judged_on(moves):
+    scenario = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)["river_begins_to_rise_v1"]
+    scenario = scenario | {
+        "limits": {"from": 1.0, "to": 100.0, "count": 5, "spaced": "by_a_factor"},
+        "rivals": {"set_rise": {"from": 0.1, "to": 1.0, "count": 5}},
+    }
+    river, held = _river(2), 1
+    exam, near, _ = river_rise._set_exam(river, scenario, 4)
+    # noise as high as a rise, on the stretch held out alone
+    noise = np.random.default_rng(3).normal(scale=2.0, size=river.levels.size)
+    levels = river.levels + np.where(exam.of_time == held, noise, 0.0)
+    changed = dataclasses.replace(river, levels=levels)
+    usual = scenario["usual"] | {"moves": moves}
+    settings = [
+        river_rise._run_part(
+            held, gauge, exam, near, usual, scenario, {"rival": "set_rise"}, 12.0, 0.5
+        )[2]
+        for gauge in (river, changed)
+    ]
+    assert settings[0] == settings[1]
+
+
 @pytest.mark.slow
 @needs_the_knowledge_base
 def test_the_runner_on_a_river_that_rises_cleanly(tmp_path):

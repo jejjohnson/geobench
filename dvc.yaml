@@ -153,7 +153,8 @@ stages:
         - src/geobench/core
         - src/geobench/worlds
         - src/geobench/kb
-        # the margin a win needs
+        # what an alarm is worth, and the margin a win needs
+        - src/geobench/scores/alarms.py
         - src/geobench/scores/rules.py
         - configs/scenarios/${key}.yaml
         - data/raw/${item.record}
@@ -210,6 +211,7 @@ stages:
         - src/geobench/core/fields.py
         - src/geobench/core/record.py
         - src/geobench/kb/backends/numpy
+        - src/geobench/scores/alarms.py
         - src/geobench/scores/calibration.py
         - src/geobench/scores/fronts.py
         - configs/browser/benches/${key}.yaml

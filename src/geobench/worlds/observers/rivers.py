@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from jaxtyping import Bool, Float, Int
+from scipy.ndimage import median_filter
 
 
 @dataclasses.dataclass(frozen=True)
@@ -92,21 +93,29 @@ def read_gauge(path: str | Path, table: str, lowest_is_missing: bool) -> GaugeRe
     return GaugeRecord(hours[kept], levels[kept], lowest)
 
 
-def running_median(
-    values: Float[np.ndarray, " time"], width: int
-) -> Float[np.ndarray, " time"]:
-    """The median of each reading and its neighbours, ``width`` in all (odd).
+def count_jumps(
+    levels: Float[np.ndarray, " time"], least: float, most_readings: int
+) -> tuple[int, int]:
+    """How often the level jumped from one reading to the next, and how often it soon
+    fell back, as a false echo does and a flood does not.
 
-    The two ends are repeated outwards.
+    Args:
+        levels: The readings   [m].
+        least: The least height of a jump   [m].
+        most_readings: How many readings a jump that fell back may last. It fell back
+            once it lost half of its height.
 
     Examples:
-        >>> running_median(np.array([1.0, 1.0, 9.0, 1.0, 2.0]), 3).tolist()
-        [1.0, 1.0, 1.0, 2.0, 2.0]
+        >>> count_jumps(np.array([1.0, 4.0, 1.0, 1.0, 4.0, 4.0, 4.0]), 2.0, 2)
+        (2, 1)
     """
-    half = width // 2
-    padded = np.pad(values, half, mode="edge")
-    windows = np.lib.stride_tricks.sliding_window_view(padded, width)
-    return np.median(windows, axis=1)
+    jumps = np.flatnonzero(np.diff(levels) >= least) + 1
+    halfway = (levels[jumps] + levels[jumps - 1]) / 2.0
+    short = [
+        bool(np.any(levels[i + 1 : i + 1 + most_readings] < half))
+        for i, half in zip(jumps, halfway, strict=True)
+    ]
+    return jumps.size, sum(short)
 
 
 def _troughs_and_crests(
@@ -161,7 +170,7 @@ def find_rises(
         >>> rises.starts.tolist(), rises.crests.tolist(), rises.heights.tolist()
         ([2.0], [4.0], [1.0])
     """
-    smooth = running_median(gauge.levels, smoothed_over)
+    smooth = median_filter(gauge.levels, smoothed_over, mode="nearest")
     rows = []
     for low, high in _troughs_and_crests(smooth, least_rise, least_fall):
         height = smooth[high] - smooth[low]

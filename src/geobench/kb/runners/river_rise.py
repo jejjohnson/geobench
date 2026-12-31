@@ -13,9 +13,11 @@ from jaxtyping import Bool, Float, Int
 from geobench.core.fields import AlarmedSeries
 from geobench.kb.backends.numpy import alarms as steps
 from geobench.kb.runners.held_out_years import Outcome, require_admitted, score_splits
+from geobench.scores.alarms import hours_lost, match_alarms
 from geobench.worlds.observers.rivers import (
     GaugeRecord,
     Rises,
+    count_jumps,
     find_rises,
     parts_by_rises,
 )
@@ -60,25 +62,24 @@ class Exam:
         An alarm up to ``early`` before the start counts as no delay, and one after the
         crest does not count.
         """
-        raised = self.hours[alarms]
-        found = np.full(self.rises.starts.size, np.nan)
-        pairs = zip(self.rises.starts, self.rises.crests, strict=True)
-        for i, (start, crest) in enumerate(pairs):
-            within = raised[(raised >= start - self.early) & (raised <= crest)]
-            if within.size:
-                found[i] = max(0.0, within[0] - start)
-        return found
+        ends = self.rises.starts, self.rises.crests
+        return match_alarms(self.hours, alarms, *ends, self.early)[1]
 
     def hours_lost(self, alarms: Marks, part: int) -> Float[np.ndarray, " rise"]:
-        """What each rise of a part cost, its share of the false alarms included   [h].
+        """What each rise of a part cost, with its share of the false alarms   [h]."""
+        delays = self.delays(alarms)[self.of_rise == part]
+        false = int(np.sum(alarms & self.judged & (self.of_time == part)))
+        return hours_lost(delays, false, self.missed, self.false_alarm)
 
-        lost_i = min(delay_i, missed) + false_alarm · (false alarms) / (rises)
-        """
-        in_part = self.of_rise == part
-        delays = np.nan_to_num(self.delays(alarms)[in_part], nan=self.missed)
-        false = np.sum(alarms & self.judged & (self.of_time == part))
-        share = self.false_alarm * false / np.sum(in_part)
-        return np.minimum(delays, self.missed) + share
+    def without(self, part: int) -> Exam:
+        """The same exam with the readings of a part taken out of the record."""
+        kept = self.of_time != part
+        return dataclasses.replace(
+            self,
+            hours=self.hours[kept],
+            judged=self.judged[kept],
+            of_time=self.of_time[kept],
+        )
 
     def total_lost(self, alarms: Marks, parts: Sequence[int]) -> float:
         """The hours lost over every rise of these parts   [h]."""
@@ -164,6 +165,42 @@ def _alarms_and_delays(exam: Exam, alarms: Marks, prefix: str) -> dict[str, floa
     }
 
 
+@dataclasses.dataclass(frozen=True)
+class _Rules:
+    # the rules on one stretch of readings; `usual` and `spread` are what was learnt of
+    # the river, and `usual` is None for a usual level that moves
+    hours: Level
+    levels: Level
+    before: Level
+    usual: float | None
+    spread: float
+    slack: float
+    rest: float
+
+    @property
+    def level(self) -> Level:
+        """The usual level at each reading."""
+        return (
+            self.before if self.usual is None else np.full_like(self.before, self.usual)
+        )
+
+    def cusum(self, limit: float) -> Marks:
+        standardised = (self.levels - self.level) / self.spread
+        return steps.cusum_change_point(
+            self.hours, standardised, self.slack, limit, self.rest
+        )
+
+    def fixed_level(self, height: float) -> Marks:
+        return steps.level_crossings(self.hours, self.levels, height, self.rest)
+
+    def set_rise(self, height: float) -> Marks:
+        above = self.levels - self.before
+        return steps.level_crossings(self.hours, above, height, self.rest)
+
+    def silence(self, _: float) -> Marks:
+        return np.zeros(self.hours.size, dtype=bool)
+
+
 def _run_part(
     held: int,
     gauge: GaugeRecord,
@@ -176,42 +213,37 @@ def _run_part(
     slack: float,
 ) -> tuple[Level, tuple[Marks, Marks], tuple[float, float]]:
     # the usual level, the alarms of the method and its rival over the whole record, and
-    # the setting of each, all chosen without the part held out
+    # the setting of each, all chosen on a record without the part held out
     hours, levels = gauge.hours, gauge.levels
     if variant.get("confirmed"):
         # a reading counts once the next is as high, so an echo of one reading is lost
         levels = np.minimum(levels, np.append(levels[:1], levels[:-1]))
-    others = [part for part in range(scenario["parts"]) if part != held]
-    quiet = (exam.of_time != held) & ~near
-    before = steps.previous_median(hours, levels, usual["window_h"], usual["at_least"])
-    level = before if usual["moves"] else np.full(hours.size, np.median(levels[quiet]))
+    kept = exam.of_time != held
+    window = usual["window_h"], usual["at_least"]
+    known, quiet = levels[kept], ~near[kept]
+    before = steps.previous_median(hours[kept], known, *window)
+    fixed = None if usual["moves"] else float(np.median(known[quiet]))
+    others = _Rules(hours[kept], known, before, fixed, np.nan, slack, rest)
     # σ₀ from the quiet hours, the sensor's lowest value left out: it says nothing of
     # how much the water moves
-    seen = quiet & (levels > gauge.lowest) & np.isfinite(level)
-    spread = _MEDIAN_TO_SPREAD * np.median(np.abs(levels - level)[seen])
-    standardised = (levels - level) / spread
+    seen = quiet & (known > gauge.lowest) & np.isfinite(others.level)
+    spread = _MEDIAN_TO_SPREAD * np.median(np.abs(known - others.level)[seen])
+    others = dataclasses.replace(others, spread=float(spread))
 
-    def cusum(limit: float) -> Marks:
-        return steps.cusum_change_point(hours, standardised, slack, limit, rest)
-
-    def fixed_level(height: float) -> Marks:
-        return steps.level_crossings(hours, levels, height, rest)
-
-    def set_rise(height: float) -> Marks:
-        return steps.level_crossings(hours, levels - before, height, rest)
-
-    def silence(_: float) -> Marks:
-        return np.zeros(hours.size, dtype=bool)
+    without = exam.without(held)
+    parts = [part for part in range(scenario["parts"]) if part != held]
 
     def cost(alarms: Marks) -> float:
-        return exam.total_lost(alarms, others)
+        return without.total_lost(alarms, parts)
 
-    limit = variant.get("limit") or tuned(cusum, _grid(scenario["limits"]), cost)
+    limit = variant.get("limit") or tuned(others.cusum, _grid(scenario["limits"]), cost)
     name = variant.get("rival", "fixed_level")
-    rivals = {"fixed_level": fixed_level, "set_rise": set_rise, "silence": silence}
-    rival = rivals[name]
-    height = tuned(rival, _grid(scenario["rivals"][name]), cost)
-    return level, (cusum(limit), rival(height)), (limit, height)
+    height = tuned(getattr(others, name), _grid(scenario["rivals"][name]), cost)
+    # the settings are run on every reading, as an alarm at the river would be
+    before = steps.previous_median(hours, levels, *window)
+    rules = dataclasses.replace(others, hours=hours, levels=levels, before=before)
+    raised = rules.cusum(limit), getattr(rules, name)(height)
+    return rules.level, raised, (limit, height)
 
 
 def run_rise(
@@ -271,6 +303,11 @@ def run_rise(
         limits, heights = zip(*chosen, strict=True)
         extra = {"rises": float(exam.rises.starts.size)}
         extra |= {"rises_left_out": float(rises.starts.size) - extra["rises"]}
+        truth = setting["truth"]
+        jumps, fell_back = count_jumps(
+            gauge.levels, truth["least_jump_m"], truth["most_readings_of_an_echo"]
+        )
+        extra |= {"jumps": float(jumps), "jumps_that_fell_back": float(fell_back)}
         extra |= _alarms_and_delays(exam, alarms, "")
         extra |= _alarms_and_delays(exam, rival_alarms, "rival_")
         extra |= {"limit_min": min(limits), "limit_max": max(limits)}

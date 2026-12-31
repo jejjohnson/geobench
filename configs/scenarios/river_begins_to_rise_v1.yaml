@@ -4,9 +4,12 @@
 # The truth is told afterwards, from the crest that followed: each rise is traced back to
 # the last hour near its foot. The alarms see only the readings up to the hour they judge.
 #
-# Everything below, the predictions included, was written after looking at the two records
-# and at where the rises fall, and before any alarm was run or scored. In the second
-# gauge's record, most jumps of several metres last an hour or two and leave the level
+# The truth, the score, the grids and the predictions were written after looking at the two
+# records and at where the rises fall, and before any alarm was run or scored. What came
+# after the first run: the reasons beside a wrong prediction, whose `predicted` is kept, the
+# variants marked `added_later`, and tuning on a record with the held-out stretch taken
+# out, where it had only been left out of the count. In the second
+# gauge's record, the jumps of two metres and more last a few readings and leave the level
 # where it was: false echoes, not floods. They are left in.
 id: river_begins_to_rise_v1
 layer: domain
@@ -39,6 +42,10 @@ truth:
   # left out: a rise with a longer gap on its way up, or a slower one
   longest_gap_h: 6.0
   longest_rise_h: 48.0
+  # counted to say what a sensor's echoes do, and used by no rule: a jump between two
+  # readings, and how many readings one may last before it falls back
+  least_jump_m: 2.0
+  most_readings_of_an_echo: 3
 
 # The hours lost for each rise: from its start to its alarm, or `missed_h` when none came
 # before the crest, and `false_alarm_h` for each false alarm.
@@ -167,6 +174,7 @@ variants:
     label: "a reading counts once the next one is as high"
     strategy: cusum_change_point
     confirmed: true
+    save_fields: true
     added_later: true
     expect: fail
     tests: strategy/cusum_change_point

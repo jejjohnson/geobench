@@ -1101,13 +1101,13 @@ The record is cut into four stretches with three or four rises each, and each is
 The settings are those of the four stretches, from the lowest to the highest: the sum's limit in usual spreads, and the rival's height in metres.
 
 - **The claim fails here.** We expected the sum to win and it loses, narrowly: it catches as many rises as the fixed level, with as many false alarms, and later.
-- **Neither is worth having at this price.** No alarm at all loses 12 hours for each rise, and neither rule does better than that.
-- **The rises are too steep for a sum.** Half of them go from low to crest in four hours or less, and the river is read once an hour. A sum needs several high readings, and by then the water is nearly at its crest.
-- **What helps is the usual level, not the sum.** An alarm on the height above the last day needs one reading. When a false alarm costs 4 hours, it catches all 13 rises, and it loses fewer hours than the sum at both prices.
-- **The sum does beat the fixed level when false alarms are cheap**, in three stretches of four. The gain varies more from one stretch to the next than it amounts to, so it does not count as a win.
+- **At this price neither beats silence.** No alarm at all loses 12 hours for each rise, and neither rule does better than that.
+- **The rises are steep for a sum.** Half of them go from low to crest in four hours or less, and the river is read once an hour. A sum needs several high readings, and by then the water is nearly at its crest.
+- **The usual level seems to help more than the sum.** An alarm on the height above the last day needs one reading. It loses fewer hours than the sum at both prices, and catches all 13 rises when a false alarm costs 4 hours.
+- **Two high readings in a row are what the sum wants.** Some of its false alarms are echoes of the sensor: one reading more than a metre too high, with ordinary ones before and after it. When a reading counts only once the next one is as high, the sum goes from five false alarms to two, and loses 8.7 hours for each rise. No other rule we ran at this price loses fewer. We tried this after seeing the first results, and only the sum and the fixed level had the help.
+- **None of these gains is a win.** By our rule a gain has to be larger than its spread between the four stretches, and none is: not that of the sum with two readings, not that of the sum over the fixed level when false alarms are cheap, and not that of the height over the sum.
 - **The limit is hard to choose.** With about ten rises to learn from, it lands anywhere from 10 to 50. The textbook limit of 5 gives 14 false alarms.
-- **Some false alarms are echoes**: one reading more than a metre too high, with ordinary ones before and after it. Asking for two high readings in a row takes the sum's false alarms from five to two.
-- **The second gauge is no test.** On the Kikavu most jumps of several metres last an hour or two and leave the water where it was. They are false echoes of the sensor, and no rule here can tell them from a flood.
+- **The second gauge is no test.** The level of the Kikavu jumps by two metres or more 17 times from one reading to the next, and each time it falls back within three readings. These are false echoes, and they pass any limit that a flood passes.
 - **Not tested:** other seasons. All rises but one fall between 16 April and 11 June 2022, so this is one rainy season and not a year of floods.
 - **Tried after the first run**, and marked so in the table: silence, two readings in a row, and the height above the last day at the lower price.
 

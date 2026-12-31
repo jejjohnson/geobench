@@ -13,17 +13,18 @@ from jaxtyping import Bool, Float, Int
 from geobench.browser.fills import Entry
 from geobench.core.fields import AlarmedSeries
 from geobench.figures.packed import pack_field
+from geobench.scores.alarms import hours_lost, match_alarms
 
 
 Marks = Bool[np.ndarray, " time"]
 ReadAlarms = Callable[[str], AlarmedSeries]
 
 
-def runs(marks: Marks) -> Int[np.ndarray, "run 2"]:
+def run_bounds(marks: Marks) -> Int[np.ndarray, "run 2"]:
     """The first and the last index of each run of marks.
 
     Examples:
-        >>> runs(np.array([True, True, False, True])).tolist()
+        >>> run_bounds(np.array([True, True, False, True])).tolist()
         [[0, 1], [3, 3]]
     """
     steps = np.diff(marks.astype(int), prepend=0, append=0)
@@ -47,7 +48,7 @@ class Verdicts:
     false: Marks
 
 
-def match_alarms(series: AlarmedSeries, alarms: Marks, early_h: float) -> Verdicts:
+def judge_alarms(series: AlarmedSeries, alarms: Marks, early_h: float) -> Verdicts:
     """Which rises the alarms caught, how late, and which alarms were false.
 
     Args:
@@ -56,17 +57,9 @@ def match_alarms(series: AlarmedSeries, alarms: Marks, early_h: float) -> Verdic
         early_h: How long before the start an alarm still counts for the rise   [h].
     """
     hours = series.seconds / 3600.0
-    rises = runs(series.rising)
-    raised = np.flatnonzero(alarms)
-    caught = np.full(len(rises), -1)
-    delays = np.full(len(rises), np.nan)
-    for i, (first, last) in enumerate(rises):
-        since = hours[raised] - hours[first]
-        within = raised[(since >= -early_h) & (raised <= last)]
-        if within.size:
-            caught[i] = within[0]
-            # an alarm a little early is no delay
-            delays[i] = max(0.0, hours[within[0]] - hours[first])
+    rises = run_bounds(series.rising)
+    starts, crests = hours[rises].T
+    caught, delays = match_alarms(hours, alarms, starts, crests, early_h)
     return Verdicts(rises, caught, delays, alarms & series.judged)
 
 
@@ -81,7 +74,7 @@ def _answers(
         for part, variant in result["maps"].items():
             price = scenario["score"] | variants[variant].get("score", {})
             series = read(variant)
-            verdicts = match_alarms(
+            verdicts = judge_alarms(
                 series, getattr(series, result["from"]), price["early_h"]
             )
             found[result["id"], part] = series, verdicts, price
@@ -107,9 +100,6 @@ def score_alarms(bench: Entry, scenario: Entry, read: ReadAlarms) -> dict[str, f
     """
     metrics: dict[str, float] = {}
     for (name, part), (series, found, price) in _answers(bench, scenario, read).items():
-        # lost_i = min(delay_i, missed)
-        delays = np.nan_to_num(found.delays, nan=price["missed_h"])
-        lost = np.minimum(delays, price["missed_h"])
         stretch = series.splits[found.rises[:, 0]]
         key = f"{name}.{part}"
         for groups, ending in [
@@ -117,10 +107,11 @@ def score_alarms(bench: Entry, scenario: Entry, read: ReadAlarms) -> dict[str, f
             *((series.splits == k, f"_split_{k}") for k in np.unique(series.splits)),
         ]:
             here = np.isin(stretch, series.splits[groups])
-            # the false alarms are shared out over the rises
-            false = price["false_alarm_h"] * np.sum(found.false & groups)
-            loss = (np.sum(lost[here]) + false) / np.sum(here)
-            metrics[f"{key}.loss{ending}"] = float(loss)
+            false = int(np.sum(found.false & groups))
+            lost = hours_lost(
+                found.delays[here], false, price["missed_h"], price["false_alarm_h"]
+            )
+            metrics[f"{key}.loss{ending}"] = float(np.mean(lost))
         caught, false = np.sum(found.caught >= 0), np.sum(found.false)
         metrics[f"{part}.cells"] = float(len(found.rises))
         metrics[f"{key}.caught"] = float(caught)
@@ -196,7 +187,7 @@ def alarm_files(
             "levels": pack_field(series.levels, shown["step"], (1,)),
             "usual": pack_field(series.usual, shown["step"], (1,)),
             "moments": _moments(
-                series.seconds, runs(series.rising), false, shown["around_h"]
+                series.seconds, run_bounds(series.rising), false, shown["around_h"]
             ),
             "alarms": alarms,
             "delays": delays,
