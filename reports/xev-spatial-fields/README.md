@@ -57,10 +57,10 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 
 **13.7 Slope and facing**
 
-- **One effect of the facing for all of Iberia does nothing** (−3 nats of evidence), since the rain comes from another side in each region. The steepness gives 5 nats and no better score.
-- **A rain wind that is a field** gives 28 nats, and 2.6 nats in 100 years where a whole block of about 110 km is hidden. At single hidden gauges its gain can't be told from zero. Shuffled hillsides lose.
+- **One effect of the facing for all of Iberia does nothing** (−1 nat of evidence), since the rain comes from another side in each region. The steepness gives 5 nats and no better score.
+- **A rain wind that is a field** gives 28 nats, and 2.6 nats in 100 years where a whole block of about 110 km is hidden. At single hidden gauges its gain can't be told from zero. Shuffled hillsides gain nothing.
 - **It is a wind**: it points within 45° of the mean wind of ERA5 on the wettest days at 88 % of the gauges, though the model has seen only rain and terrain.
-- **The lift of the real wind** does the same with one number: 6.6 % (5.6 to 7.7) on the wettest day for each cm/s, 42 nats of evidence, 2.6 nats in 100 years at hidden blocks and 0.6 at hidden gauges.
+- **The lift of the real wind** does the same with one number: 6.8 % (5.7 to 7.9) on the wettest day for each cm/s, 43 nats of evidence, 2.6 nats in 100 years at hidden blocks and 0.6 at hidden gauges.
 - **The hillside is wide**: WIDTHS
 
 | File | What it is |

@@ -12,7 +12,7 @@ rival: normal-maxima
 verdict: >-
   Where a block of 110 km has no gauge, a rain wind that is a field gains 2.6 nats in 100 years, and so does one number for
   the lift of the wind of ERA5. At single hidden gauges the lift gains 0.6 and the rain wind nothing for sure. One wind for all
-  of Iberia, the steepness and shuffled hillsides gain nothing. The two winds agree to 45 degrees at 88 % of the gauges.
+  of Iberia, the steepness and shuffled hillsides gain nothing at hidden blocks. The two winds agree to 45 degrees at 88 % of the gauges.
 # The report's figures, by the name of their file: its stage `draw_hillsides` writes them for this page.
 figures:
   section: How wide is a hillside?
