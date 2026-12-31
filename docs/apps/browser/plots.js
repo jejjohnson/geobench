@@ -799,7 +799,8 @@
       title: labelled(bench.score.name, unit), column: labelled(bench.score.name, unit),
       where: (i, lines) => {
         const [rival, ...others] = bench.results.map((r) => r.short);
-        const ahead = others.map((name) => [name, lines[name].filter((v, k) => v < lines[rival][k]).length]);
+        // a method that this part did not run beat no one, and is not said to have lost
+        const ahead = others.filter((name) => lines[name].some(Number.isFinite)).map((name) => [name, lines[name].filter((v, k) => v < lines[rival][k]).length]);
         return [`${best(lines, i)} leads`, `${marked.length > 1 ? `${part.label}, in the ${bench.split_name} from` : bench.split_says ?? `In the ${bench.split_name} from`} ${bench.splits[i]}, with ${amount(lines[best(lines, i)][i], unit)}. ${rival} is beaten in ${ahead.map(([name, k]) => `${k} of ${lines[rival].length} by ${name}`).join(", ")}.`];
       },
     });
