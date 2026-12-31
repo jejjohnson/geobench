@@ -1,0 +1,34 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_randomness.py` in this folder.
+# A project and not a list of requirements, because the libraries ask for different versions of one another and only a project
+# can overrule them.
+[project]
+name = "xev-portugal-fires"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox",
+    "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-gauss",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-infer",
+    "pyrox-lgm @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-lgm",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-xtreme",
+    "jax==0.10.2",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-infer",
+    "functax[jax] @ git+https://github.com/jejjohnson/functax@6e772eb69c4363dd3a6f40d99522fc118ff323fa",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib@fe9b47d3e5379292f968cc0aa5d2ba50e92437c9",
+    "integrix @ git+https://github.com/jejjohnson/integrix@557bce0db530bb1dc1f201b21aa2c35183240735",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix@fd978d0b1c163fe0af0cac6cad4f3ae6cb8cbeda",
+]
