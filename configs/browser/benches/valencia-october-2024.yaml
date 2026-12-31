@@ -1,0 +1,24 @@
+# A tutorial report on the rain of October 2024 at Turís. Its page shows the report's figures.
+id: valencia-october-2024
+problem: extreme-values
+dataset: valencia-gauges
+name: "How rare was the rain of October 2024 near València?"
+report: xev-seven-cases
+drawn_by: draw_rain
+hidden: "Every eighth year at a time, for the check of the levels"
+seen: "The wettest day of each month at 31 gauges"
+rival: normal-maxima
+verdict: >-
+  The return period of the largest value of a short record is hardly a number: reasonable choices move it by a factor
+  of four hundred. The 100-year level moves by a quarter. Whether the event belongs in the fit follows from the
+  question, and on made records its presence makes such storms look too common.
+# The report's figures, by the name of their file: its stage `draw_rain` writes them for this page.
+figures:
+  gauges: "The gauges round València"
+  record: "The wettest day of each month at Turís"
+  curves: "One law, with and without the event"
+  answers: "The same question, asked fifteen ways"
+  chosen: "Records that somebody studies because of a storm"
+  network: "The rarest rain of each year in the network"
+next: >-
+  A model of the whole storm in space, for the rain over a catchment.

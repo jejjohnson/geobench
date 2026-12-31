@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: valencia-gauges
+name: Rain gauges round València
+what: "The wettest day of each month at the gauges within 100 km of the city, with the flood of October 2024"
+# No file in configs/records/: the report's own script cuts it out of the table of AEMET in the project's storage.
+records: []
+unit: mm
+carrier: GeoMultiTimeSeries
+place: "The province of València and its neighbours, 31 gauges"
+years: "1950 to 2025, most gauges from 2009 on"
+size: "8,350 months at 31 gauges"
+source: "AEMET, OpenData"
+reference: {text: "AEMET OpenData", url: "https://opendata.aemet.es/"}
+get: {text: "AEMET OpenData, the climate of each station by month, with a free key", url: "https://opendata.aemet.es/centrodedescargas/inicio"}
+used: []
+trap: >-
+  Four gauges have no reading for October 2024. And a record that is looked at because of one storm has that storm in it.

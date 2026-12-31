@@ -1,0 +1,23 @@
+# A tutorial report on marine heatwaves in a sea that warms. Its page shows the report's figures.
+id: mediterranean-marine-heatwaves
+problem: extreme-values
+dataset: mediterranean-sst
+name: "Marine heatwaves in a sea that warms"
+report: xev-seven-cases
+drawn_by: draw_sea
+hidden: "The years 2004 to 2025, from the weather until 2003; the line knows the years to 2011"
+seen: "16,071 days in 4,226 cells"
+rival: constant-rate
+verdict: >-
+  In a warmer sea heatwaves first become more, and then they grow together and become fewer. A rate that follows the
+  globe cannot know that and expects far too many. The old weather, shifted by the warming, comes close on the number,
+  and both totals lie in its ranges.
+# The report's figures, by the name of their file: its stage `draw_sea` writes them for this page.
+figures:
+  record: "Every day of the Mediterranean"
+  season: "One year against its line"
+  warmer: "The same weather in a warmer sea"
+  forecast: "Told in 2003, seen by 2025"
+  maps: "Days in a heatwave, cell by cell"
+next: >-
+  A line that moves with the sea, for what is extreme in a warmer climate.
