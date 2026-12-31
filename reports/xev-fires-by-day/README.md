@@ -12,7 +12,7 @@ Every model learns from 2001 to 2010 and is scored on the 17,495 fires of 2011 t
 
 **22.2, burned area.** Half of the hectares are from fires of 67 days. Of the hidden fires above 1,000 ha, 72 % are in the tenth with the highest chance by the weather of their day, and 23 % with the place alone. 2 % of the boxes and days, chosen by expected hectares, hold 53 % of the burned area (35 to 65), and 33 % (19 to 44) if chosen by expected fires. 8 of 15 yearly sums are inside their 90 % range.
 
-**22.5, two stores of water.** They add 0.14 nats (0.09 to 0.21) to the weather of the day. In February and March 2012, 2,369 fires came, against 1,177 with the weather of the day and 2,082 with the stores. Six running means (+0.01, -0.03 to 0.04) and five small neural ODEs (+0.02, -0.02 to 0.06) tie with them.
+**22.5, two stores of water.** They add 0.14 nats (0.09 to 0.21) to the weather of the day. In February and March 2012, 2,369 fires came, against 1,177 with the weather of the day and 2,082 with the stores. Six running means tie with them (+0.01, -0.03 to 0.04), and five small neural ODEs are a little ahead (+0.05, 0.02 to 0.09).
 
 **22.6, a field in space and time.** One day ahead it adds 0.39 nats (0.30 to 0.50) to 22.5, after 30 days 0.08 (0.00 to 0.18). 94 % of the hidden days are inside its 90 % range, and 58 % without it. A running mean of came over expected ties with it at every lead (0.006 behind for the next day, -0.004 to 0.017), but its ranges hold only 84 %.
 

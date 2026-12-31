@@ -41,7 +41,7 @@ function springs(box, alt) {
 function ladder(box, alt) {
   const M = DATA.more, less = (k) => Object.fromEntries(Object.entries(M[k]).map(([w, v]) => [w, [-v[0], -v[2], -v[1]]])), R = [["weather of the day", less("two over today"), "f4"], ["one store", less("two over one"), "f1"], ["six memories", less("two over hands"), "f3"], ["neural ODEs", M["nets over two"], "f2"]];
   let which = "total", show = false; const pick = choose(box, [["total", "Both"], ["when", "When"], ["where", "Where"]], which, (v) => { which = v; if (show) go(); });
-  const p = gains(box, alt, () => R.map(([w, v, c]) => [w, v[which], c]), [-0.22, 0.06], [-0.2, -0.1, 0], "ahead of the two stores, nats a fire", 128), out = quiet(box), go = () => { p.redraw(); const [m, a, b] = M["two over today"][which]; say(out, "The two stores add ", [`${num(m, 2)} nats a fire`], ` (${both([a, b])}) to the weather of the day. Left of zero is behind them.`); }; show = true; pick();
+  const p = gains(box, alt, () => R.map(([w, v, c]) => [w, v[which], c]), [-0.22, 0.12], [-0.2, -0.1, 0, 0.1], "ahead of the two stores, nats a fire", 128), out = quiet(box), go = () => { p.redraw(); const [m, a, b] = M["two over today"][which]; say(out, "The two stores add ", [`${num(m, 2)} nats a fire`], ` (${both([a, b])}) to the weather of the day. Left of zero is behind them.`); }; show = true; pick();
 }
 
 const FIGURES = { store, two, back, sorted, springs, ladder };

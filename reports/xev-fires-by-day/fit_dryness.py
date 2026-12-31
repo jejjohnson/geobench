@@ -65,10 +65,13 @@ class Neural(eqx.Module):
 
 
 def train(seed, choose):
-    """Fit the neural ODE. With `choose`, it learns from the years before `held` and says how each step does on the rest."""
+    """Fit the neural ODE for `choose` steps, on all known days.
+
+    If `choose` is True, it learns from the years before `held` and says how each step does on the rest.
+    """
     days, offset = start()
     terms = columns_of(days)
-    first = np.asarray(days.dates.year < CONFIG["held"]) if choose else days.known
+    first = np.asarray(days.dates.year < CONFIG["held"]) if choose is True else days.known
     rest = days.known & ~first
     seen = lambda v: v[..., : days.known.sum()]  # the known days come first, and training needs no others
     columns = jnp.stack([jnp.broadcast_to(c, days.counts.shape) for c in terms]).astype(jnp.float32)
@@ -85,7 +88,7 @@ def train(seed, choose):
 
     def loss(params, columns, weather):
         lr = eqx.combine(params, static)(weather, columns, off)
-        return -score(lr, first), score(lr, rest)
+        return -score(lr, first), score(lr, rest) if choose is True else 0.0
 
     many = NEURAL["steps"]
     adam = optax.chain(optax.clip_by_global_norm(NEURAL["clip"]), optax.adam(optax.cosine_decay_schedule(NEURAL["rate"], many)))
