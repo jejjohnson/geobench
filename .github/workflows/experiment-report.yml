@@ -31,6 +31,17 @@ jobs:
           echo "## DVC Status" >> report.md
           pixi run dvc status >> report.md || echo "DVC status unavailable." >> report.md
         continue-on-error: true
+      - name: Keep the comment within GitHub's limit
+        # GitHub refuses a comment that is too long: the whole report goes to the
+        # run's summary, and the comment gets its first 60,000 bytes, in whole lines
+        run: |
+          head -c 1000000 report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(wc -c < report.md)" -gt 60000 ]; then
+            head -c 60000 report.md | sed '$d' > comment.md
+            printf '\nCut here: the whole report is in [the summary of this run](%s).\n' \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> comment.md
+            mv comment.md report.md
+          fi
       - name: Comment on PR
         uses: marocchino/sticky-pull-request-comment@v4
         with:

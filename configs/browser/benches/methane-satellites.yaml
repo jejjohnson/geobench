@@ -1,0 +1,25 @@
+# A tutorial report on which leaks each methane satellite sees. Its page shows the report's figures.
+id: methane-satellites
+problem: detection
+dataset: methane-satellites
+name: "Which satellite sees this methane leak?"
+report: ftm-instrument
+drawn_by: draw_mappers
+hidden: "The published limits of eight satellites"
+seen: "The test releases of one satellite, GHGSat"
+rival: smallest-pixel
+verdict: >-
+  One rule, that a leak must stand about three times above the noise of a pixel, is set on GHGSat and gives the limits
+  of the others within a typical factor of 1.6. The size of the pixel alone would put Sentinel-2 first, and it's among
+  the last. Which leaks are seen at all depends as much on the days between two looks.
+# The report's figures, by the name of their file: its stage `draw_mappers` writes them for this page.
+figures:
+  same_leak: "One leak in six kinds of pixel"
+  rule: "One rule for the smallest leak, against what was published"
+  field: "A field without one large leak"
+  clock: "The chance to pass by while it leaks"
+  currencies: "What each satellite spends its light on"
+  basin: "How much of one basin each satellite would see"
+  who: "Who sees this leak?"
+next: >-
+  A limit for each kind of ground, since towns and fields hide more than a desert does.

@@ -1,0 +1,150 @@
+# The fits and figures of chapter 10 of the methane series: `pixi run dvc repro reports/ftm-instrument/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes more than two minutes.
+# `fetch_desert.py` and `fetch_lines.py` aren't stages: they read an open picture and HITRAN's lines, and write `data/`, which `data.dvc` holds.
+stages:
+  fit_mappers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_mappers.py
+    deps:
+      - ../../data/raw/permian_looks
+      - ../../src/geobench/tutorials/settings.py
+      - fit_mappers.py
+      - pyproject.toml
+      - satellites.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - fit_mappers
+          - satellites
+    outs:
+      - fits/mappers.json
+  draw_mappers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_mappers.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_mappers.py
+      - fits/mappers.json
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+      - who_sees_what.js
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - draw_mappers
+    outs:
+      - ../../docs/apps/browser/data/methane-satellites
+      - html/who_sees_what
+  fit_picture:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_picture.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data
+      - fit_picture.py
+      - picture.py
+      - pyproject.toml
+      - satellites.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - fetch_desert
+          - fit_picture
+          - picture
+          - satellites
+    outs:
+      - fits/picture.json
+  draw_picture:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_picture.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - blur_pixels_noise.js
+      - data
+      - draw_picture.py
+      - fits/mappers.json
+      - fits/picture.json
+      - panels.py
+      - pyproject.toml
+      - satellites.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - fetch_desert
+          - fit_mappers
+          - picture
+          - satellites
+    outs:
+      - ../../docs/apps/browser/data/methane-camera
+      - html/blur_pixels_noise
+  fit_bands:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_bands.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - bands.py
+      - data
+      - fit_bands.py
+      - pyproject.toml
+      - satellites.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - bands
+          - fetch_lines
+          - fit_bands
+          - satellites
+    outs:
+      - fits/bands.json
+      - fits/bands.npz
+  draw_bands:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_bands.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - bands.py
+      - data
+      - draw_bands.py
+      - fits/bands.json
+      - fits/bands.npz
+      - panels.py
+      - pyproject.toml
+      - satellites.py
+      - spectral_response.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-instrument.yaml:
+          - bands
+          - fetch_lines
+          - fit_bands
+          - satellites
+    outs:
+      - ../../docs/apps/browser/data/methane-bands
+      - html/spectral_response

@@ -1,0 +1,5 @@
+id: smallest-pixel
+name: The smallest pixel wins
+kind: Average
+gives: an order
+what: "Ranks the satellites by the size of their pixels alone, and doesn't ask for their noise."
