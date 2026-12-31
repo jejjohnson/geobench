@@ -38,7 +38,7 @@ The fits and figures of chapter 9 of the methane series in plumax (`docs/methane
 |---|---|
 | `cut_tables.py`, `fetch_sun.py`, `fetch_city.py`, `fetch_lamp.py` | Write `data/`: the lines of five gases, the Sun, a piece of Madrid and the desert's passes. Not stages: `data.dvc` holds what they wrote. `cut_tables.py` reads the tables of `reports/ftm-spectroscopy/build_tables.py`, and MT_CKD's file and licence are copies of what `fetch_lines.py` there gets |
 | `air.py` | The layers, the gases and the bands |
-| `continuum.py` | The absorption of water between its lines, from the MT_CKD file in `data/` |
+| `continuum.py` | The absorption of water between its lines, from the MT_CKD file in `data/`. It leaves out that MT_CKD also counts the low plinth under each line, an optical depth of 0.0001 near 2.3 µm (chapter 7) |
 | `scatter.py` | Haze: photons one by one, and layers by adding and doubling |
 | `emulator.py` | The network, and its loss on values and slopes |
 | `check_light.py` | Five checks of the light against a finer grid, the published continuum and energy that must be kept. Not a stage |

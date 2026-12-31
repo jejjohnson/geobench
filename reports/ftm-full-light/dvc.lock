@@ -194,6 +194,10 @@ stages:
   draw_sun_to_sensor:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_sun_to_sensor.py
     deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -236,12 +240,12 @@ stages:
       size: 4844
     - path: draw_sun_to_sensor.py
       hash: md5
-      md5: 4c451f25e11167939dfb787d79d10452
-      size: 1749
+      md5: 203208948124af70cf9335d5249afd98
+      size: 1787
     - path: figures.py
       hash: md5
-      md5: a42e65dd54dc8318f8b7bc61c921a007
-      size: 1490
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
     - path: fits/sun_to_sensor.json
       hash: md5
       md5: 3963e87dd8bc6dedbe5df59a5f2b7c7e
@@ -573,6 +577,10 @@ stages:
   draw_layers:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_layers.py
     deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -615,12 +623,12 @@ stages:
       size: 4844
     - path: draw_layers.py
       hash: md5
-      md5: 19a19847e694f7f675e521ce5fd25856
-      size: 1203
+      md5: 0506bb2344c8041e3e5d772d1f4ba407
+      size: 1241
     - path: figures.py
       hash: md5
-      md5: a42e65dd54dc8318f8b7bc61c921a007
-      size: 1490
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
     - path: fits/layers.json
       hash: md5
       md5: 7dbe08cf437b34cb1d89c2b5273e4173
@@ -836,6 +844,10 @@ stages:
   draw_slab_or_layers:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_slab_or_layers.py
     deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -878,12 +890,12 @@ stages:
       size: 4844
     - path: draw_slab_or_layers.py
       hash: md5
-      md5: 9d99d1497370016869d85b17dd76bd83
-      size: 1372
+      md5: 018c8f0edd6be74411c609a95bed2d51
+      size: 1410
     - path: figures.py
       hash: md5
-      md5: a42e65dd54dc8318f8b7bc61c921a007
-      size: 1490
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
     - path: fits/layers.json
       hash: md5
       md5: 7dbe08cf437b34cb1d89c2b5273e4173
@@ -1180,6 +1192,10 @@ stages:
   draw_haze:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_haze.py
     deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -1227,12 +1243,12 @@ stages:
       nfiles: 13
     - path: draw_haze.py
       hash: md5
-      md5: f30df46b4dd2f45188b9b6bf9e6bf6bf
-      size: 2758
+      md5: 1c140204835f4ebf01ded2c9a1976c57
+      size: 2796
     - path: figures.py
       hash: md5
-      md5: a42e65dd54dc8318f8b7bc61c921a007
-      size: 1490
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
     - path: fits/haze.json
       hash: md5
       md5: fa9ec749509df049ed767699d9801d2e
@@ -1765,6 +1781,10 @@ stages:
   draw_slopes:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_slopes.py
     deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
     - path: ../../src/geobench/tutorials/figures.py
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
@@ -1807,12 +1827,12 @@ stages:
       size: 4844
     - path: draw_slopes.py
       hash: md5
-      md5: 57c64be1c5843ecab17fb5cba002d443
-      size: 1554
+      md5: 0c1e9d0be0b17b64db3404ca6265c3cb
+      size: 1592
     - path: figures.py
       hash: md5
-      md5: a42e65dd54dc8318f8b7bc61c921a007
-      size: 1490
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
     - path: fits/emulator.json
       hash: md5
       md5: 69760c2c1f750d94809d0be8f35ec4e4

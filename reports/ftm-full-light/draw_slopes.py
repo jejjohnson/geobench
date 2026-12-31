@@ -1,7 +1,9 @@
 """The figures of tutorial 9.5, from the saved numbers. Nothing is computed here."""
 
 import numpy as np
-from figures import draw, fit, thin
+from figures import draw, fit
+
+from geobench.tutorials.digits import thin
 
 
 FIGURES = {

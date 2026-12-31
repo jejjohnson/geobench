@@ -2,7 +2,9 @@
 
 import numpy as np
 from air import HERE
-from figures import draw, fit, thin
+from figures import draw, fit
+
+from geobench.tutorials.digits import thin
 
 from geobench.tutorials.figures import pack
 from geobench.tutorials.settings import read_settings

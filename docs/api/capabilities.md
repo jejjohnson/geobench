@@ -1362,6 +1362,14 @@ Made-up years with the season, the scatter and the memory of a daily record, who
 |---|---|---|
 | `SimulatedClimate` | class | Seasons like those of a record: the mean and spread of each day of the year, the law of the anomalies, and a memory from one day to the next. |
 
+## `geobench.tutorials.digits`
+
+Numbers for a page, no longer than they need to be.
+
+| Name | Kind | What it does |
+|---|---|---|
+| `thin` | function | Nested numbers with so many digits that count. |
+
 ## `geobench.tutorials.events`
 
 The peak of each event in a daily record, and the day it came.

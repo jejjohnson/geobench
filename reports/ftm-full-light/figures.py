@@ -3,7 +3,6 @@ figure."""
 
 import json
 
-import numpy as np
 from air import HERE
 
 from geobench.tutorials.pages import write_page
@@ -21,19 +20,6 @@ BORROWED = {
 def fit(name):
     """The numbers of `fits/<name>.json`."""
     return json.loads((HERE / f"fits/{name}.json").read_text())
-
-
-def thin(values, digits=4):
-    """Nested numbers with so many digits that count."""
-    if isinstance(values, dict):
-        return {k: thin(v, digits) for k, v in values.items()}
-    if isinstance(values, (list, tuple, np.ndarray)):
-        return [thin(v, digits) for v in values]
-    return (
-        float(f"{values:.{digits}g}")
-        if isinstance(values, (float, np.floating))
-        else values
-    )
 
 
 def draw(name, bench, figures, data):
