@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: the error of a slab for clean air and for a plume of 1,000 ppm m.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-slab-or-layers
+problem: parameters-and-trends
+dataset: methane-line-list
+name: "What one slab gets wrong, for six bands of five satellites"
+report: ftm-full-light
+drawn_by: draw_slab_or_layers
+hidden: "Nothing: the full model says what the light is"
+seen: "the light in the bands of Sentinel-2, EMIT, Tanager-1, TROPOMI and GHGSat, through 49 layers and through a slab"
+rival: straight-line
+verdict: >-
+  A slab at the ground makes the air's own methane 6 to 14 % too dark, and reads a plume 1 to 9 % too small. One slab for the air and one for the plume read a plume of 1,000 ppm m right to 1.5 % in all six bands, with the Sun at 35°, and to 3.1 % with the Sun at 70°.
+# The figures of the page, by the name of their file: the stage `draw_slab_or_layers` writes them for this page.
+figures:
+  lines: "Two wavenumbers of spectrum, by layers and by a slab"
+  clean: "How much too much light a slab takes from clean air"
+  plume: "What a slab makes of a plume"
+  needed: "How many layers each satellite needs"
+next: >-
+  Light that doesn't go straight.

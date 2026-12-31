@@ -1,0 +1,1927 @@
+schema: '2.0'
+stages:
+  fit_sun_to_sensor:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sun_to_sensor.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+    outs:
+    - path: fits/sun_to_sensor.json
+      hash: md5
+      md5: 3963e87dd8bc6dedbe5df59a5f2b7c7e
+      size: 321281
+  draw_sun_to_sensor:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_sun_to_sensor.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: draw_sun_to_sensor.py
+      hash: md5
+      md5: 203208948124af70cf9335d5249afd98
+      size: 1787
+    - path: figures.py
+      hash: md5
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
+    - path: fits/sun_to_sensor.json
+      hash: md5
+      md5: 3963e87dd8bc6dedbe5df59a5f2b7c7e
+      size: 321281
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: sun_to_sensor.js
+      hash: md5
+      md5: e1bc329b9f9bf8cea4f81294819597ac
+      size: 9913
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-sun-to-sensor
+      hash: md5
+      md5: 05d3ee4aea0b76586592c7ab01409e91.dir
+      size: 615222
+      nfiles: 6
+    - path: html/sun_to_sensor
+      hash: md5
+      md5: 05d3ee4aea0b76586592c7ab01409e91.dir
+      size: 615222
+      nfiles: 6
+  fit_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_slopes.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: fit_slopes.py
+      hash: md5
+      md5: 683a2bded6cddb150019e6c7a6dcbfbb
+      size: 3161
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slopes:
+          angles:
+          - 35.0
+          - 0.0
+          bands:
+            a colour between the lines:
+              window: long
+              centre: 2314.25
+              width: 0.25
+          stepped:
+          - 0
+          - 5
+          - 12
+          - 20
+          step: 0.001
+    outs:
+    - path: fits/slopes.json
+      hash: md5
+      md5: 4e479e7579d4479f4c90ecdc266c28e1
+      size: 12576
+  fit_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_layers.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: fit_layers.py
+      hash: md5
+      md5: 9b8b6a0d11c86b99119d55df87cc70ba
+      size: 4972
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_layers:
+          close:
+            centre: 4315.68
+            width: 2.0
+          altitudes:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 16.0
+          - 25.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 8
+          - 10
+          colours:
+            on a strong line:
+              centre: 2317.1
+              width: 0.25
+            between the lines:
+              centre: 2314.25
+              width: 0.25
+          warmer:
+          - -20.0
+          - -10.0
+          - 10.0
+          - 20.0
+          pressures:
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+          - 0.7
+          - 1.0
+    outs:
+    - path: fits/layers.json
+      hash: md5
+      md5: 7dbe08cf437b34cb1d89c2b5273e4173
+      size: 250967
+  draw_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_layers.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: draw_layers.py
+      hash: md5
+      md5: 0506bb2344c8041e3e5d772d1f4ba407
+      size: 1241
+    - path: figures.py
+      hash: md5
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
+    - path: fits/layers.json
+      hash: md5
+      md5: 7dbe08cf437b34cb1d89c2b5273e4173
+      size: 250967
+    - path: layers.js
+      hash: md5
+      md5: da4ff364272d6d4176b3ce55e93b10a4
+      size: 6672
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-layers
+      hash: md5
+      md5: 86b7e28ec7f333210bc14eb4592f129e.dir
+      size: 657242
+      nfiles: 5
+    - path: html/layers
+      hash: md5
+      md5: 86b7e28ec7f333210bc14eb4592f129e.dir
+      size: 657242
+      nfiles: 5
+  fit_slab_or_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_slab_or_layers.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/slab_or_layers.json
+      hash: md5
+      md5: 821f2b5f411e77dd7aac550355b35109
+      size: 31081
+  draw_slab_or_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_slab_or_layers.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: draw_slab_or_layers.py
+      hash: md5
+      md5: 018c8f0edd6be74411c609a95bed2d51
+      size: 1410
+    - path: figures.py
+      hash: md5
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
+    - path: fits/layers.json
+      hash: md5
+      md5: 7dbe08cf437b34cb1d89c2b5273e4173
+      size: 250967
+    - path: fits/slab_or_layers.json
+      hash: md5
+      md5: 821f2b5f411e77dd7aac550355b35109
+      size: 31081
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: slab_or_layers.js
+      hash: md5
+      md5: aeee3b0d30ce05269ac6859842bad37e
+      size: 6506
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-slab-or-layers
+      hash: md5
+      md5: 2b1e67ba54525d393dfb2255bddcb30a.dir
+      size: 161570
+      nfiles: 5
+    - path: html/slab_or_layers
+      hash: md5
+      md5: 2b1e67ba54525d393dfb2255bddcb30a.dir
+      size: 161570
+      nfiles: 5
+  fit_haze:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_haze.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: fit_haze.py
+      hash: md5
+      md5: 998a6b2dc465a21a3a132b9d6df0f5f2
+      size: 9724
+    - path: fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: scatter.py
+      hash: md5
+      md5: c4444a20bfcfff1cf4e7cb9a0538ebb5
+      size: 10520
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_haze:
+          angles:
+          - 35.0
+          - 0.0
+          skies:
+            city haze:
+              depth: 0.3
+              falls: 1.3
+              keeps: 0.9
+              forward: 0.6
+              top: 2.0
+            desert dust:
+              depth: 0.5
+              falls: 0.2
+              keeps: 0.97
+              forward: 0.7
+              top: 4.0
+          channels:
+            centre:
+            - 2280.0
+            - 2360.0
+            step: 7.4
+            width: 8.8
+          streams: 8
+          compare:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          grounds:
+            least: 0.005
+            most: 0.7
+            count: 40
+          examples:
+            water: 0.01
+            asphalt: 0.08
+            grass: 0.12
+            soil: 0.25
+            bright roof: 0.45
+          amounts:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          plume: 1000.0
+          colours:
+            least: 400.0
+            most: 2500.0
+            count: 85
+          suns:
+          - 20.0
+          - 35.0
+          - 50.0
+          - 65.0
+          photons:
+            seed: 9
+            count: 400000
+            bounces: 40
+            depth: 0.376
+            ground: 0.45
+            shown: 60
+            gases:
+            - 0.0
+            - 0.1
+            - 0.3
+            - 1.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/haze.json
+      hash: md5
+      md5: fa9ec749509df049ed767699d9801d2e
+      size: 90197
+  draw_haze:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_haze.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: draw_haze.py
+      hash: md5
+      md5: 5c7a0f56f06ffb0bc3cdeff3a92cbe7b
+      size: 3289
+    - path: figures.py
+      hash: md5
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
+    - path: fits/haze.json
+      hash: md5
+      md5: fa9ec749509df049ed767699d9801d2e
+      size: 90197
+    - path: fits/layers.json
+      hash: md5
+      md5: 7dbe08cf437b34cb1d89c2b5273e4173
+      size: 250967
+    - path: haze.js
+      hash: md5
+      md5: b2f4dfa47f5f8d31b475e06da1ba3492
+      size: 8646
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        draw_haze:
+          leak:
+            rate: 5000.0
+            wind: 3.0
+            source:
+            - 60
+            - 40
+          pixel: 20.0
+        fit_haze:
+          angles:
+          - 35.0
+          - 0.0
+          skies:
+            city haze:
+              depth: 0.3
+              falls: 1.3
+              keeps: 0.9
+              forward: 0.6
+              top: 2.0
+            desert dust:
+              depth: 0.5
+              falls: 0.2
+              keeps: 0.97
+              forward: 0.7
+              top: 4.0
+          channels:
+            centre:
+            - 2280.0
+            - 2360.0
+            step: 7.4
+            width: 8.8
+          streams: 8
+          compare:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          grounds:
+            least: 0.005
+            most: 0.7
+            count: 40
+          examples:
+            water: 0.01
+            asphalt: 0.08
+            grass: 0.12
+            soil: 0.25
+            bright roof: 0.45
+          amounts:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          plume: 1000.0
+          colours:
+            least: 400.0
+            most: 2500.0
+            count: 85
+          suns:
+          - 20.0
+          - 35.0
+          - 50.0
+          - 65.0
+          photons:
+            seed: 9
+            count: 400000
+            bounces: 40
+            depth: 0.376
+            ground: 0.45
+            shown: 60
+            gases:
+            - 0.0
+            - 0.1
+            - 0.3
+            - 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-haze
+      hash: md5
+      md5: 3906aff10481b2ec81856b43ea60d121.dir
+      size: 887117
+      nfiles: 6
+    - path: html/haze
+      hash: md5
+      md5: 3906aff10481b2ec81856b43ea60d121.dir
+      size: 887117
+      nfiles: 6
+  run_model:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_model.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: emulator.py
+      hash: md5
+      md5: a02bac54a0c503c42e902b95459fdb7c
+      size: 4639
+    - path: fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: run_model.py
+      hash: md5
+      md5: ccc387cd352e8ed144b3ff6e0f8a70ca
+      size: 1594
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        emulator:
+          layers: 10
+          channels:
+            centre:
+            - 2280.0
+            - 2360.0
+            step: 7.4
+            width: 8.8
+          box:
+            plume:
+            - 0.0
+            - 10000.0
+            methane:
+            - 0.9
+            - 1.1
+            water:
+            - 0.2
+            - 3.0
+            warmer:
+            - -15.0
+            - 15.0
+            pressure:
+            - 0.8
+            - 1.02
+            sun:
+            - 10.0
+            - 65.0
+          runs:
+            train: 1000
+            test: 300
+            outside: 100
+            seed: 95
+          outside:
+            warmer:
+            - 15.0
+            - 30.0
+          batch: 4
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/runs.npz
+      hash: md5
+      md5: 39bc796bbc2027f06505f576efa8b8c3
+      size: 876571
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: emulator.py
+      hash: md5
+      md5: a02bac54a0c503c42e902b95459fdb7c
+      size: 4639
+    - path: fit_emulator.py
+      hash: md5
+      md5: d36432429a8056e9517bb93c13f471fe
+      size: 4601
+    - path: fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: fits/runs.npz
+      hash: md5
+      md5: 39bc796bbc2027f06505f576efa8b8c3
+      size: 876571
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        emulator:
+          layers: 10
+          channels:
+            centre:
+            - 2280.0
+            - 2360.0
+            step: 7.4
+            width: 8.8
+          box:
+            plume:
+            - 0.0
+            - 10000.0
+            methane:
+            - 0.9
+            - 1.1
+            water:
+            - 0.2
+            - 3.0
+            warmer:
+            - -15.0
+            - 15.0
+            pressure:
+            - 0.8
+            - 1.02
+            sun:
+            - 10.0
+            - 65.0
+          runs:
+            train: 1000
+            test: 300
+            outside: 100
+            seed: 95
+          outside:
+            warmer:
+            - 15.0
+            - 30.0
+          batch: 4
+        fit_emulator:
+          sizes:
+          - 30
+          - 100
+          - 300
+          - 1000
+          width: 48
+          depth: 2
+          steps: 6000
+          rate: 0.003
+          slopes: 1.0
+          seeds:
+          - 0
+          - 1
+          - 2
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/copy.eqx
+      hash: md5
+      md5: b2610451b4b583e340156f199786d1f5
+      size: 27016
+    - path: fits/emulator.json
+      hash: md5
+      md5: 69760c2c1f750d94809d0be8f35ec4e4
+      size: 477707
+  draw_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_slopes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: draw_slopes.py
+      hash: md5
+      md5: 0c1e9d0be0b17b64db3404ca6265c3cb
+      size: 1592
+    - path: figures.py
+      hash: md5
+      md5: 0d97be39d77a10434bdb7e4caf2063de
+      size: 1056
+    - path: fits/emulator.json
+      hash: md5
+      md5: 69760c2c1f750d94809d0be8f35ec4e4
+      size: 477707
+    - path: fits/slopes.json
+      hash: md5
+      md5: 4e479e7579d4479f4c90ecdc266c28e1
+      size: 12576
+    - path: pyproject.toml
+      hash: md5
+      md5: a7fe1c83fdf3cd96154df01df09815d6
+      size: 2896
+    - path: slopes.js
+      hash: md5
+      md5: 91da9e5a100b68d9901097d6994d7dd8
+      size: 7341
+    - path: uv.lock
+      hash: md5
+      md5: 215e5b90c445f4c6b07972e4b8933210
+      size: 90174
+    params:
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-slopes
+      hash: md5
+      md5: 449f59eac759159b0496da99f62e9fb0.dir
+      size: 319130
+      nfiles: 5
+    - path: html/slopes
+      hash: md5
+      md5: 449f59eac759159b0496da99f62e9fb0.dir
+      size: 319130
+      nfiles: 5

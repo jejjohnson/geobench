@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much light the air's methane takes in a band near 2.3 µm, and how many layers are enough.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-layers
+problem: parameters-and-trends
+dataset: methane-line-list
+name: "One column of air in 49 layers, against one slab at the ground"
+report: ftm-full-light
+drawn_by: draw_layers
+hidden: "Nothing: the full model says what the light is"
+seen: "the light of a band 8.5 nm wide and of two narrow channels, through 1 to 49 layers of the US standard atmosphere"
+rival: straight-line
+verdict: >-
+  All methane in one slab at the ground takes 4 % too much light in a band 8.5 nm wide at 2317 nm, and 52 % too much between the lines. Five layers of equal weight are right to 0.3 %.
+# The figures of the page, by the name of their file: the stage `draw_layers` writes them for this page.
+figures:
+  pillar: "A pillar of air, cut into layers of equal weight"
+  voices: "The same methane, heard at every altitude"
+  way_down: "What is left of the light on its way down"
+  enough: "How many layers are enough"
+next: >-
+  The whole chain, with a Sun, a ground and a sensor.
