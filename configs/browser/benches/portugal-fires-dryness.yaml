@@ -1,0 +1,22 @@
+# A tutorial report on events in space and time. Its page shows the report's figures.
+id: portugal-fires-dryness
+problem: extreme-values
+dataset: portugal-fires
+name: "What the ground remembers"
+report: xev-fires-by-day
+drawn_by: draw_dryness
+hidden: "The fires of 2011 to 2015, with their weather"
+seen: "The fires and the weather of 2001 to 2010"
+rival: weather-of-the-day
+verdict: >-
+  Two stores of water that rain fills and thirsty air empties halve the miss of a dry spring and add clearly to the weather of the day. Running means do as well as the law and small neural ODEs a little better, but the law is easier to question. Most of the gain is in when, and hardly any in where.
+# The report's figures, by the name of their file: its stage `draw_dryness` writes them for this page.
+figures:
+  store: "A store of water that you can change"
+  two: "The two stores of the fit"
+  back: "After a day of rain"
+  sorted: "From wet ground to dry ground"
+  springs: "Five early springs"
+  ladder: "Is it better, and than what?"
+next: >-
+  A field that learns from the misses of the last days.

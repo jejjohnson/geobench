@@ -1,0 +1,327 @@
+# The fits and figures of pages 22.1, 22.2, 22.5 and 22.6 of the extremes series, the fires of Portugal by day: `pixi run dvc repro reports/xev-fires-by-day/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `data/` was written by `fetch_weather.py`, by hand. The fires and the land are those of chapter 21 (`../xev-portugal-fires`).
+stages:
+  fit_rate:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python fit_rate.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - fit_rate.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - fit_rate
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - fits/rate.json
+      - fits/rate.npy
+  fit_sizes:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python fit_sizes.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/fit_covariates.py
+      - ../xev-portugal-fires/fit_marks.py
+      - ../xev-portugal-fires/fit_randomness.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - fit_sizes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - fit_sizes
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - fits/sizes.json
+  fit_dryness:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python fit_dryness.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - dryness.py
+      - fit_dryness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - dryness
+          - fit_dryness
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - fits/dryness.json
+      - fits/dryness.npz
+  fit_field:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python fit_field.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - field.py
+      - fit_field.py
+      - fits/dryness.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - field
+          - fit_field
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - fits/field_numbers.json
+  score_field:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python score_field.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - field.py
+      - fit_field.py
+      - fits/dryness.npz
+      - fits/field_numbers.json
+      - pyproject.toml
+      - score_field.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - field
+          - fit_field
+          - score_field
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - fits/field.json
+      - fits/field.npz
+  draw_rate:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_rate.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - ../xev-portugal-fires/data/border.json
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/land.js
+      - ../xev-portugal-fires/maps.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - days.js
+      - draw_rate.py
+      - drawn.py
+      - fit_rate.py
+      - fits/rate.json
+      - fits/rate.npy
+      - pyproject.toml
+      - space_time_rate.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - fit_rate
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - ../../docs/apps/browser/data/portugal-fires-rate
+      - html/space_time_rate
+  draw_sizes:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_sizes.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - ../xev-portugal-fires/data/border.json
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/fit_covariates.py
+      - ../xev-portugal-fires/fit_marks.py
+      - ../xev-portugal-fires/fit_randomness.py
+      - ../xev-portugal-fires/land.js
+      - ../xev-portugal-fires/maps.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - days.js
+      - draw_sizes.py
+      - drawn.py
+      - fit_sizes.py
+      - fits/sizes.json
+      - pyproject.toml
+      - space_time_marks.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - fit_sizes
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+          - fit_covariates
+          - fit_marks
+          - fit_randomness
+    outs:
+      - ../../docs/apps/browser/data/portugal-fires-sizes
+      - html/space_time_marks
+  draw_dryness:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_dryness.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - ../xev-portugal-fires/data/border.json
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/land.js
+      - ../xev-portugal-fires/maps.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - days.js
+      - draw_dryness.py
+      - drawn.py
+      - dryness.py
+      - fit_dryness.py
+      - fits/dryness.json
+      - fits/dryness.npz
+      - pyproject.toml
+      - space_time_ode.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - draw_dryness
+          - dryness
+          - fit_dryness
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - ../../docs/apps/browser/data/portugal-fires-dryness
+      - html/space_time_ode
+  draw_field:
+    cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python draw_field.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/graphs.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-ship-lane/lane.js
+      - ../xev-checked-events/waiting.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-permian-marks/flow_marks.js
+      - ../xev-portugal-fires/data/border.json
+      - ../xev-portugal-fires/data/cells.csv
+      - ../xev-portugal-fires/data/fires.csv
+      - ../xev-portugal-fires/fires.py
+      - ../xev-portugal-fires/land.js
+      - ../xev-portugal-fires/maps.py
+      - by_day.py
+      - data/boxes.csv
+      - data/weather.nc
+      - days.js
+      - draw_field.py
+      - drawn.py
+      - field.py
+      - fit_field.py
+      - fits/field.json
+      - fits/field.npz
+      - pyproject.toml
+      - score_field.py
+      - space_time_gp.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-fires-by-day.yaml:
+          - by_day
+          - field
+          - fit_field
+          - score_field
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - fires
+    outs:
+      - ../../docs/apps/browser/data/portugal-fires-field
+      - html/space_time_gp
