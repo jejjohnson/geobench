@@ -111,7 +111,7 @@ fit_lgcp:
   high: 2.0  # times the mean rate, for the map of chances
   sure: 0.95
   workers: 3
-  tasks: 2  # of a process, before a new one takes its place and gives back the memory
+  tasks: 1  # of a process, before a new one takes its place and gives back the memory
   seed: 2
 
 fit_lgcp_nuts:

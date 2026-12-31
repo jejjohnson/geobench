@@ -9,7 +9,7 @@ hidden: "Half of the fires of 2015, and squares of 50 km"
 seen: "The other half of the fires, or the rest of the country"
 rival: map-of-past-events
 verdict: >-
-  VERDICT
+  A smooth field on top of the features gives a far better map of hidden fires than the features alone, though not for sure in whole hidden squares, and about as good a map as smoothing the same fires. What it adds is a range for each place that nearly holds. The slopes of people and rough ground shrink by more than a third, and height and crops join trees as slopes that could be zero.
 # The report's figures, by the name of their file: its stage `draw_lgcp` writes them for this page.
 figures:
   surprise: "A smooth surprise, drawn from the prior"

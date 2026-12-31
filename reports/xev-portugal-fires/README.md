@@ -6,9 +6,22 @@ The record is that of the Portuguese forest service (ICNF), in the public-domain
 
 ## What came out
 
-Ranges are 90 %, from whole squares of 50 km drawn again.
+Ranges are 90 %, from whole squares of 50 km drawn again, unless we say otherwise.
 
-OUTCOME
+**21.1, random or not.** In 2015 a fire has 28.3 others within 10 km. An even map gives 6.2, and a map of the 14 other summers 22.5, so 16 of the 22 neighbours too many are there because of the map. Pairs less than 1 km apart are 1.62 times as common as that map says. In made patterns without clumps, the test against an even map raises the alarm in 100 of 100 cases, and the one against the uneven map in 6.
+
+**21.2, five features.** From the lowest tenth of the land to the highest, people make 13 times as many fires, and rough ground 6 times. Whole squares drawn again give ranges 6 to 12 times as long as the fit's own.
+
+- On hidden summers the features gain 0.59 nats a fire over an even map, and the best map of past fires 0.90. The difference is 0.31 (0.07 to 0.46).
+- In hidden squares of 50 and 100 km the map seems ahead, at 150 km the features, and none of the three is clear.
+
+**21.3, a smooth field on top.** One summer, 1,747 fires, a mesh with 413 corners. The slope of people falls from 0.83 to 0.52 and that of rough ground from 0.87 to 0.37. Height and crops lose their sign.
+
+- Over the features alone it gains 0.33 nats (0.14 to 0.49) on hidden fires, and 0.26 (-0.06 to 0.49) in hidden squares of 50 km. Over a smoothed map of the same fires it's a tie, 0.03 (-0.01 to 0.07).
+- Of the 20 km squares with 2 or more fires expected, 86 of 94 are inside their range, and 82 of 126 with the features alone.
+- INLA and NUTS agree on slopes and dials. INLA's log rate is 0.10 too high on average, mostly where fires are few. The range of the field depends on the mesh: 76 km with triangles of 20 km, 45 with 12.
+
+**21.4, burned area.** 269 of the 45,382 fires carry half of the burned area. 30 % of the fires pass 10 ha where the fewest people live, and 8 % where the most do. The features gain 0.010 nats (0.005 to 0.019) on whether a fire passes 10 ha, and nothing sure on its size after that. One law for all summers has 6 of 15 sums inside its range, and a law for each summer 13.
 
 ## Files
 

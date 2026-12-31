@@ -9,7 +9,7 @@ import sys
 import jax
 import numpy as np
 from cox import CONFIG as SHARED, NAMES, Cox, mean_rate, passes
-from fires import HERE, Land, features, fit_rate, gain, ranged, squares
+from fires import CONFIG as BASIS, HERE, Land, features, fit_rate, gain, ranged, squares
 from fit_covariates import with_level
 
 from geobench.tutorials.figures import rounded
@@ -253,11 +253,13 @@ def main():
     )
     (HERE / "fits/lgcp.json").write_text(json.dumps(out))
     ground = X[:, 1:] @ np.array([fit["slopes"][k][0] for k in NAMES])
+    # the level is fitted as a step from the middle of its prior
+    base = BASIS["prior"]["middle"] + fit["slopes"]["intercept"][0]
     np.savez(
         HERE / "fits/lgcp.npz",
         mean=fit["mean"],
         sd=fit["sd"],
-        field=fit["mean"] - ground - fit["slopes"]["intercept"][0],
+        field=fit["mean"] - ground - base,
         flat=X @ beta,
         chance=chance,
     )
