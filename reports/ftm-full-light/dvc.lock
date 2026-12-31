@@ -338,8 +338,8 @@ stages:
       size: 1505
     - path: air.py
       hash: md5
-      md5: 3ea8ebec2f56716c410214c3ba6602c0
-      size: 4478
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
     - path: data
       hash: md5
       md5: 82edfc35e1b5b890f327970fd9e81741.dir
@@ -347,8 +347,8 @@ stages:
       nfiles: 13
     - path: fit_slopes.py
       hash: md5
-      md5: 2fd24d08f9cf8e5dfdf73a503e642498
-      size: 3158
+      md5: 683a2bded6cddb150019e6c7a6dcbfbb
+      size: 3161
     - path: pyproject.toml
       hash: md5
       md5: a7fe1c83fdf3cd96154df01df09815d6
@@ -372,12 +372,12 @@ stages:
             Sentinel-2 B12:
               window: long
               srf:
-              - sentinel2
+              - S2A
               - B12
             Sentinel-2 B11:
               window: short
               srf:
-              - sentinel2
+              - S2A
               - B11
             EMIT:
               window: long
@@ -426,6 +426,11 @@ stages:
               window: long
               centre: 2314.25
               width: 0.25
+          stepped:
+          - 0
+          - 5
+          - 12
+          - 20
           step: 0.001
     outs:
     - path: fits/slopes.json
@@ -979,8 +984,8 @@ stages:
       size: 1505
     - path: air.py
       hash: md5
-      md5: 3ea8ebec2f56716c410214c3ba6602c0
-      size: 4478
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
     - path: data
       hash: md5
       md5: 82edfc35e1b5b890f327970fd9e81741.dir
@@ -988,12 +993,12 @@ stages:
       nfiles: 13
     - path: fit_haze.py
       hash: md5
-      md5: 80108208811a02f8805f75bc61f33709
-      size: 9399
+      md5: 998a6b2dc465a21a3a132b9d6df0f5f2
+      size: 9724
     - path: fit_slab_or_layers.py
       hash: md5
-      md5: 163ed008babb0c0d413eb3b5bed85215
-      size: 5049
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
     - path: pyproject.toml
       hash: md5
       md5: a7fe1c83fdf3cd96154df01df09815d6
@@ -1021,12 +1026,12 @@ stages:
             Sentinel-2 B12:
               window: long
               srf:
-              - sentinel2
+              - S2A
               - B12
             Sentinel-2 B11:
               window: short
               srf:
-              - sentinel2
+              - S2A
               - B11
             EMIT:
               window: long
@@ -1130,6 +1135,11 @@ stages:
             depth: 0.376
             ground: 0.45
             shown: 60
+            gases:
+            - 0.0
+            - 0.1
+            - 0.3
+            - 1.0
         fit_slab_or_layers:
           angles:
           - 35.0
@@ -1153,11 +1163,20 @@ stages:
           - 45.0
           - 60.0
           - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
     outs:
     - path: fits/haze.json
       hash: md5
-      md5: a36376b619ace37a3be014b461d69f9b
-      size: 89703
+      md5: fa9ec749509df049ed767699d9801d2e
+      size: 90197
   draw_haze:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_haze.py
     deps:
@@ -1199,8 +1218,8 @@ stages:
       size: 15234
     - path: air.py
       hash: md5
-      md5: 3ea8ebec2f56716c410214c3ba6602c0
-      size: 4478
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
     - path: data
       hash: md5
       md5: 82edfc35e1b5b890f327970fd9e81741.dir
@@ -1216,15 +1235,15 @@ stages:
       size: 1490
     - path: fits/haze.json
       hash: md5
-      md5: a36376b619ace37a3be014b461d69f9b
-      size: 89703
+      md5: fa9ec749509df049ed767699d9801d2e
+      size: 90197
     - path: fits/layers.json
       hash: md5
-      md5: e4c5ca20e24d8442f269f78dfdd0faef
-      size: 250961
+      md5: 7dbe08cf437b34cb1d89c2b5273e4173
+      size: 250967
     - path: haze.js
       hash: md5
-      md5: 17de4bf3dd65c8be3e163240c5c0b17d
+      md5: 7172e4cb0b0a0d02129ea7b1e518e0e1
       size: 9077
     - path: pyproject.toml
       hash: md5
@@ -1249,12 +1268,12 @@ stages:
             Sentinel-2 B12:
               window: long
               srf:
-              - sentinel2
+              - S2A
               - B12
             Sentinel-2 B11:
               window: short
               srf:
-              - sentinel2
+              - S2A
               - B11
             EMIT:
               window: long
@@ -1369,15 +1388,20 @@ stages:
             depth: 0.376
             ground: 0.45
             shown: 60
+            gases:
+            - 0.0
+            - 0.1
+            - 0.3
+            - 1.0
     outs:
     - path: ../../docs/apps/browser/data/methane-haze
       hash: md5
-      md5: 0e3a0a6224454140ddb860de172c15e7.dir
+      md5: 1791c56cc25aed04e4c8f96424279db3.dir
       size: 582845
       nfiles: 6
     - path: html/haze
       hash: md5
-      md5: 0e3a0a6224454140ddb860de172c15e7.dir
+      md5: 1791c56cc25aed04e4c8f96424279db3.dir
       size: 582845
       nfiles: 6
   run_model:
@@ -1559,20 +1583,20 @@ stages:
       size: 1505
     - path: air.py
       hash: md5
-      md5: 3ea8ebec2f56716c410214c3ba6602c0
-      size: 4478
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
     - path: emulator.py
       hash: md5
-      md5: 75cf21ba4867513ef5e87146dce2b38a
-      size: 4607
+      md5: a02bac54a0c503c42e902b95459fdb7c
+      size: 4639
     - path: fit_emulator.py
       hash: md5
       md5: d36432429a8056e9517bb93c13f471fe
       size: 4601
     - path: fit_slab_or_layers.py
       hash: md5
-      md5: 163ed008babb0c0d413eb3b5bed85215
-      size: 5049
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
     - path: fits/runs.npz
       hash: md5
       md5: 39bc796bbc2027f06505f576efa8b8c3
@@ -1600,12 +1624,12 @@ stages:
             Sentinel-2 B12:
               window: long
               srf:
-              - sentinel2
+              - S2A
               - B12
             Sentinel-2 B11:
               window: short
               srf:
-              - sentinel2
+              - S2A
               - B11
             EMIT:
               window: long
@@ -1720,6 +1744,15 @@ stages:
           - 45.0
           - 60.0
           - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
     outs:
     - path: fits/copy.eqx
       hash: md5
@@ -1770,8 +1803,8 @@ stages:
       size: 15234
     - path: air.py
       hash: md5
-      md5: 3ea8ebec2f56716c410214c3ba6602c0
-      size: 4478
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
     - path: draw_slopes.py
       hash: md5
       md5: 57c64be1c5843ecab17fb5cba002d443
@@ -1815,12 +1848,12 @@ stages:
             Sentinel-2 B12:
               window: long
               srf:
-              - sentinel2
+              - S2A
               - B12
             Sentinel-2 B11:
               window: short
               srf:
-              - sentinel2
+              - S2A
               - B11
             EMIT:
               window: long
