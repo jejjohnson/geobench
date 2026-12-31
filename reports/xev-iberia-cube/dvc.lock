@@ -1,0 +1,4365 @@
+schema: '2.0'
+stages:
+  fit_extract:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python fit_extract.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/data
+      hash: md5
+      md5: ad3dcaa253916fcd144c92c4a5be89e9.dir
+      size: 3086634
+      nfiles: 2
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: data
+      hash: md5
+      md5: 18fec4af5595c3c68ad493cb7f389d10.dir
+      size: 122018624
+      nfiles: 2
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_extract.py
+      hash: md5
+      md5: 7ecfbc100d6dc5d62e59d282a2b5c960
+      size: 6757
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_extract:
+          places:
+            València:
+            - 39.5
+            - -0.5
+            Vigo:
+            - 42.25
+            - -8.5
+            Madrid:
+            - 40.5
+            - -3.75
+            Sevilla:
+            - 37.5
+            - -6.0
+          near: 3
+          height: 30
+          share: 0.99
+          wet: 1.0
+          wet_share: 0.95
+          separation: 4
+          sides:
+          - 1
+          - 3
+          - 5
+          - 9
+          - 15
+          land: 0.99
+          same: 1
+          whole: 0.95
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+    outs:
+    - path: fits/extract.json
+      hash: md5
+      md5: 5ed8772858840761829b735e49b85d37
+      size: 2486
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+  fit_area:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python fit_area.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/data
+      hash: md5
+      md5: ad3dcaa253916fcd144c92c4a5be89e9.dir
+      size: 3086634
+      nfiles: 2
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_area.py
+      hash: md5
+      md5: 3f393a3b33406af4c64a371254c9e33f
+      size: 5227
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_area:
+          whole: 0.95
+          common: 5
+          far: 100.0
+          round: 80.0
+          sides:
+          - 5
+          - 100
+          - 20
+          cell:
+          - 27.8
+          - 21.5
+          points: 2000
+          rare: 10
+          seed: 0
+          start:
+          - 4.0
+          - -0.5
+          bounds:
+          - - 0.0
+            - -2.0
+          - - 9.0
+            - 0.7
+          redrawn: 1000
+          least: 3
+          ends:
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+    outs:
+    - path: fits/area.json
+      hash: md5
+      md5: b35f47728e0a9815095189a746d937f4
+      size: 12258
+  fit_gauges:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python fit_gauges.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: ../xev-iberia-stations/group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/data
+      hash: md5
+      md5: ad3dcaa253916fcd144c92c4a5be89e9.dir
+      size: 3086634
+      nfiles: 2
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-spatial-fields/data
+      hash: md5
+      md5: 92848921463b927525704c4e66cfb6ef.dir
+      size: 904684
+      nfiles: 11
+    - path: ../xev-spatial-fields/fields.py
+      hash: md5
+      md5: bfcbd6371979e271cc109abe63d3c049
+      size: 13371
+    - path: ../xev-spatial-fields/fit_covariates.py
+      hash: md5
+      md5: 1276a7020bb684e0d090dd30e8cbfdf9
+      size: 6083
+    - path: ../xev-spatial-fields/fit_location.py
+      hash: md5
+      md5: 998a558a5982a1bd6105ada0e2ba9512
+      size: 8747
+    - path: ../xev-spatial-fields/heat.py
+      hash: md5
+      md5: bbeb20e8a5fa7adc2776322f356aa1a5
+      size: 3013
+    - path: ../xev-spatial-fields/rain.py
+      hash: md5
+      md5: c4b0bad0573fb165d576b00869231dd5
+      size: 2128
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: beside.py
+      hash: md5
+      md5: 8f5995c20f6772d5c2424df6fd4f247a
+      size: 1459
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: data
+      hash: md5
+      md5: 18fec4af5595c3c68ad493cb7f389d10.dir
+      size: 122018624
+      nfiles: 2
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_gauges.py
+      hash: md5
+      md5: 31ad93bd60374dd20d9f8d1a71f717b0
+      size: 9892
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_gauges:
+          redrawn: 1000
+          reach:
+          - 1.0
+          - 0.5
+          land:
+          - 1.0
+          - 0.5
+          rare:
+          - 0.1
+          - 0.01
+          whole: 15
+          draws: 2000
+          period: 100
+          town: TUR[IÍ]S
+          storm: '2024-10-29'
+          city: SP000008416
+          cell:
+          - 39.5
+          - -0.5
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          same: 1
+          read: 0.95
+          wet: 1.0
+          around: 1.0
+          next_to: 2.0
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-moving-heat.yaml:
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-spatial-fields.yaml:
+        fields:
+          kinds:
+            rain:
+              centre:
+              - 3.8
+              - -1.0
+              - 0.0
+              reach:
+              - 1.0
+              - 0.5
+              - 0.2
+              size:
+              - 1.0
+              - 0.5
+              - 0.2
+            heat:
+              centre:
+              - 35.0
+              - 0.6
+              - -0.2
+              reach:
+              - 10.0
+              - 0.5
+              - 0.2
+              size:
+              - 5.0
+              - 0.5
+              - 0.2
+          own: 0.5
+          length:
+          - 5.0
+          - 0.8
+          least_vote: 0.001
+          search: 600
+          rounds: 12
+          good: 0.15
+          last: 3000
+          again: 400
+          tails: 6.0
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+          enough: 20
+          soften: 0.8
+          widen: 1.15
+          cores: 4
+          block: 50
+          jitter: 1e-06
+          draws: 1000
+          each: 10
+        fit_covariates:
+          fade: 50.0
+          reach: 10.0
+          high: 1.0
+          blocks: 6
+          folds: 10
+          seed: 0
+        fit_location:
+          first:
+            mean: 3.7
+            relative: -1.1
+            shape: 0.1
+            size: 0.3
+            own: 0.15
+            length: 150.0
+          below: 0.15
+          warm: 500
+          draws: 500
+          least: 300
+          blocks: 4
+          far:
+          - 0
+          - 15
+          - 30
+          - 45
+          - 200
+          high:
+          - 0
+          - 300
+          - 600
+          - 900
+          - 3000
+          folds: 10
+          dial:
+          - 20.0
+          - 2000.0
+          - 13
+          dial_last: 600
+          dial_draws: 500
+          common: 20
+          alike:
+            strength:
+            - 0.0
+            - 1.0
+            - 41
+            reach:
+            - 10.0
+            - 400.0
+            - 79
+          close: 30
+          seed: 0
+        heat:
+          draws: 4000
+          least: 300
+          spread: 1000.0
+        rain:
+          years:
+          - 1950
+          - 2025
+          draws: 4000
+          rare:
+          - 0.01
+          - 0.1
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: fits/gauges.json
+      hash: md5
+      md5: 9c2e3623a8dd6cbe438b2a0f3ddbadf1
+      size: 10337
+    - path: fits/gauges.npz
+      hash: md5
+      md5: 1af10b3c144a3169cbbb4a0a2ccb7cfd
+      size: 48922
+  fit_every:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python fit_every.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_every.py
+      hash: md5
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_every:
+          halvings:
+          - 0
+          - 6
+          - 14
+          steps: 12
+          slope: 0.001
+          lengths:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 400
+          - .inf
+          folds: 10
+          redrawn: 2000
+          centres:
+          - -0.1
+          - 0.4
+          - 101
+          spreads:
+          - 0.01
+          - 0.2
+          - 96
+          chosen: 100
+          period: 100
+          rare:
+          - 0.1
+          - 0.01
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+    outs:
+    - path: fits/every.json
+      hash: md5
+      md5: ba457d930c76fb012b4f73b9a776dcec
+      size: 4060
+    - path: fits/every.npz
+      hash: md5
+      md5: d345a261a3280ba59ba8b555c6dd5744
+      size: 407406
+  fit_maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python fit_maps.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/data
+      hash: md5
+      md5: f154b68bbcd762a19bd333573138179e.dir
+      size: 368980
+      nfiles: 2
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-spatial-fields/data
+      hash: md5
+      md5: 92848921463b927525704c4e66cfb6ef.dir
+      size: 904684
+      nfiles: 11
+    - path: ../xev-spatial-fields/fields.py
+      hash: md5
+      md5: bfcbd6371979e271cc109abe63d3c049
+      size: 13371
+    - path: ../xev-spatial-fields/fits/levels.npz
+      hash: md5
+      md5: da432c83311810d2314c4c5ca4fb701f
+      size: 281844
+    - path: ../xev-spatial-fields/rain.py
+      hash: md5
+      md5: c4b0bad0573fb165d576b00869231dd5
+      size: 2128
+    - path: beside.py
+      hash: md5
+      md5: 8f5995c20f6772d5c2424df6fd4f247a
+      size: 1459
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: data
+      hash: md5
+      md5: 18fec4af5595c3c68ad493cb7f389d10.dir
+      size: 122018624
+      nfiles: 2
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_every.py
+      hash: md5
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
+    - path: fit_maps.py
+      hash: md5
+      md5: 67920689c266c4b5f6c1ab0c812c09b1
+      size: 8868
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_every:
+          halvings:
+          - 0
+          - 6
+          - 14
+          steps: 12
+          slope: 0.001
+          lengths:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 400
+          - .inf
+          folds: 10
+          redrawn: 2000
+          centres:
+          - -0.1
+          - 0.4
+          - 101
+          spreads:
+          - 0.01
+          - 0.2
+          - 96
+          chosen: 100
+          period: 100
+          rare:
+          - 0.1
+          - 0.01
+          seed: 0
+        fit_maps:
+          redrawn: 1000
+          length: 100
+          steps: 6
+          halvings: 4
+          least_curvature: 1.0
+          block: 40
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          - 500
+          sides:
+          - 1
+          - 3
+          - 5
+          - 9
+          - 15
+          land: 0.99
+          long: 60
+          dials:
+          - 1960
+          - 1970
+          - 1980
+          - 1990
+          - 2000
+          - 2010
+          - 2020
+          passed:
+          - 10
+          - 100
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-spatial-fields.yaml:
+        fields:
+          kinds:
+            rain:
+              centre:
+              - 3.8
+              - -1.0
+              - 0.0
+              reach:
+              - 1.0
+              - 0.5
+              - 0.2
+              size:
+              - 1.0
+              - 0.5
+              - 0.2
+            heat:
+              centre:
+              - 35.0
+              - 0.6
+              - -0.2
+              reach:
+              - 10.0
+              - 0.5
+              - 0.2
+              size:
+              - 5.0
+              - 0.5
+              - 0.2
+          own: 0.5
+          length:
+          - 5.0
+          - 0.8
+          least_vote: 0.001
+          search: 600
+          rounds: 12
+          good: 0.15
+          last: 3000
+          again: 400
+          tails: 6.0
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+          enough: 20
+          soften: 0.8
+          widen: 1.15
+          cores: 4
+          block: 50
+          jitter: 1e-06
+          draws: 1000
+          each: 10
+        rain:
+          years:
+          - 1950
+          - 2025
+          draws: 4000
+          rare:
+          - 0.01
+          - 0.1
+    outs:
+    - path: fits/maps.json
+      hash: md5
+      md5: 1e2c209f477f9512ad6ff7982ac5b9b5
+      size: 2684
+    - path: fits/maps.npz
+      hash: md5
+      md5: fd3fce87b9fee8dd59efa21826592fb2
+      size: 191850
+  draw_cube_maxima:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python draw_cube_maxima.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-spatial-fields/spatial.js
+      hash: md5
+      md5: 8fca78981c7eb01565a7d1e550cc8115
+      size: 1815
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: boards.py
+      hash: md5
+      md5: bb0a464d24273b27fd10e75e23ddbce8
+      size: 1570
+    - path: cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: cube_maxima.js
+      hash: md5
+      md5: cb126d44900ba1c938916aa3d9563abc
+      size: 12688
+    - path: data
+      hash: md5
+      md5: 18fec4af5595c3c68ad493cb7f389d10.dir
+      size: 122018624
+      nfiles: 2
+    - path: draw_cube_maxima.py
+      hash: md5
+      md5: 3ec8666940aa4de4eb032aca8cf29b50
+      size: 2343
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_extract.py
+      hash: md5
+      md5: 7ecfbc100d6dc5d62e59d282a2b5c960
+      size: 6757
+    - path: fits/extract.json
+      hash: md5
+      md5: 5ed8772858840761829b735e49b85d37
+      size: 2486
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        boards:
+          places:
+            madrid:
+            - 40.5
+            - -3.75
+            seville:
+            - 37.5
+            - -6.0
+            valència:
+            - 39.5
+            - -0.5
+            barcelona:
+            - 41.5
+            - 2.0
+            bilbao:
+            - 43.25
+            - -3.0
+            lisbon:
+            - 38.75
+            - -9.25
+            granada:
+            - 37.25
+            - -3.5
+            zaragoza:
+            - 41.75
+            - -1.0
+            vigo:
+            - 42.25
+            - -8.5
+        draw_cube_maxima:
+          pieces:
+            whole:
+            - 438312
+            - 721
+            - 1440
+            maps:
+            - 1
+            - 721
+            - 1440
+            years:
+            - 8736
+            - 12
+            - 12
+            rows:
+            - - 184
+              - 216
+            columns:
+            - - 1401
+              - 1439
+            - - 0
+              - 17
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_extract:
+          places:
+            València:
+            - 39.5
+            - -0.5
+            Vigo:
+            - 42.25
+            - -8.5
+            Madrid:
+            - 40.5
+            - -3.75
+            Sevilla:
+            - 37.5
+            - -6.0
+          near: 3
+          height: 30
+          share: 0.99
+          wet: 1.0
+          wet_share: 0.95
+          separation: 4
+          sides:
+          - 1
+          - 3
+          - 5
+          - 9
+          - 15
+          land: 0.99
+          same: 1
+          whole: 0.95
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-cube-maxima
+      hash: md5
+      md5: f114895441caa8f3ef9e9c9291e64c41.dir
+      size: 8786428
+      nfiles: 7
+    - path: html/cube_maxima
+      hash: md5
+      md5: f114895441caa8f3ef9e9c9291e64c41.dir
+      size: 8786428
+      nfiles: 7
+  draw_every_cell:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python draw_every_cell.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-spatial-fields/spatial.js
+      hash: md5
+      md5: 8fca78981c7eb01565a7d1e550cc8115
+      size: 1815
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: boards.py
+      hash: md5
+      md5: bb0a464d24273b27fd10e75e23ddbce8
+      size: 1570
+    - path: cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: draw_every_cell.py
+      hash: md5
+      md5: 88772aecf7800fdab587f8be3aef04a0
+      size: 1929
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: every_cell.js
+      hash: md5
+      md5: 2bd70eb89203c3d0d39a7fd31d7d95ac
+      size: 7476
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_every.py
+      hash: md5
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
+    - path: fits/every.json
+      hash: md5
+      md5: ba457d930c76fb012b4f73b9a776dcec
+      size: 4060
+    - path: fits/every.npz
+      hash: md5
+      md5: d345a261a3280ba59ba8b555c6dd5744
+      size: 407406
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        boards:
+          places:
+            madrid:
+            - 40.5
+            - -3.75
+            seville:
+            - 37.5
+            - -6.0
+            valència:
+            - 39.5
+            - -0.5
+            barcelona:
+            - 41.5
+            - 2.0
+            bilbao:
+            - 43.25
+            - -3.0
+            lisbon:
+            - 38.75
+            - -9.25
+            granada:
+            - 37.25
+            - -3.5
+            zaragoza:
+            - 41.75
+            - -1.0
+            vigo:
+            - 42.25
+            - -8.5
+        draw_every_cell:
+          ends:
+          - -0.3
+          - 0.3
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_every:
+          halvings:
+          - 0
+          - 6
+          - 14
+          steps: 12
+          slope: 0.001
+          lengths:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 400
+          - .inf
+          folds: 10
+          redrawn: 2000
+          centres:
+          - -0.1
+          - 0.4
+          - 101
+          spreads:
+          - 0.01
+          - 0.2
+          - 96
+          chosen: 100
+          period: 100
+          rare:
+          - 0.1
+          - 0.01
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-every-cell
+      hash: md5
+      md5: 8ae634ade406ed5738d5bec6da3c9381.dir
+      size: 1955072
+      nfiles: 6
+    - path: html/every_cell
+      hash: md5
+      md5: 8ae634ade406ed5738d5bec6da3c9381.dir
+      size: 1955072
+      nfiles: 6
+  draw_reanalysis_maps:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python draw_reanalysis_maps.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/evidence.py
+      hash: md5
+      md5: f2f63ff20da5ec5685e3d0fccc3b4b6f
+      size: 1306
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-spatial-fields/fields.py
+      hash: md5
+      md5: bfcbd6371979e271cc109abe63d3c049
+      size: 13371
+    - path: ../xev-spatial-fields/rain.py
+      hash: md5
+      md5: c4b0bad0573fb165d576b00869231dd5
+      size: 2128
+    - path: ../xev-spatial-fields/spatial.js
+      hash: md5
+      md5: 8fca78981c7eb01565a7d1e550cc8115
+      size: 1815
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: beside.py
+      hash: md5
+      md5: 8f5995c20f6772d5c2424df6fd4f247a
+      size: 1459
+    - path: boards.py
+      hash: md5
+      md5: bb0a464d24273b27fd10e75e23ddbce8
+      size: 1570
+    - path: cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: draw_reanalysis_maps.py
+      hash: md5
+      md5: 1ff20ecab1c0809cbc0c9eed3f51feca
+      size: 2005
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_every.py
+      hash: md5
+      md5: 2d29c4ef019d8026f8dc8f8bbf349887
+      size: 7919
+    - path: fit_maps.py
+      hash: md5
+      md5: 67920689c266c4b5f6c1ab0c812c09b1
+      size: 8868
+    - path: fits/every.json
+      hash: md5
+      md5: ba457d930c76fb012b4f73b9a776dcec
+      size: 4060
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: fits/maps.json
+      hash: md5
+      md5: 1e2c209f477f9512ad6ff7982ac5b9b5
+      size: 2684
+    - path: fits/maps.npz
+      hash: md5
+      md5: fd3fce87b9fee8dd59efa21826592fb2
+      size: 191850
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: reanalysis_maps.js
+      hash: md5
+      md5: c2678b68050ecb0f18684570efbb8c4b
+      size: 7265
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        boards:
+          places:
+            madrid:
+            - 40.5
+            - -3.75
+            seville:
+            - 37.5
+            - -6.0
+            valència:
+            - 39.5
+            - -0.5
+            barcelona:
+            - 41.5
+            - 2.0
+            bilbao:
+            - 43.25
+            - -3.0
+            lisbon:
+            - 38.75
+            - -9.25
+            granada:
+            - 37.25
+            - -3.5
+            zaragoza:
+            - 41.75
+            - -1.0
+            vigo:
+            - 42.25
+            - -8.5
+        draw_reanalysis_maps:
+          show: 100
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_every:
+          halvings:
+          - 0
+          - 6
+          - 14
+          steps: 12
+          slope: 0.001
+          lengths:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 400
+          - .inf
+          folds: 10
+          redrawn: 2000
+          centres:
+          - -0.1
+          - 0.4
+          - 101
+          spreads:
+          - 0.01
+          - 0.2
+          - 96
+          chosen: 100
+          period: 100
+          rare:
+          - 0.1
+          - 0.01
+          seed: 0
+        fit_maps:
+          redrawn: 1000
+          length: 100
+          steps: 6
+          halvings: 4
+          least_curvature: 1.0
+          block: 40
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          - 500
+          sides:
+          - 1
+          - 3
+          - 5
+          - 9
+          - 15
+          land: 0.99
+          long: 60
+          dials:
+          - 1960
+          - 1970
+          - 1980
+          - 1990
+          - 2000
+          - 2010
+          - 2020
+          passed:
+          - 10
+          - 100
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-spatial-fields.yaml:
+        fields:
+          kinds:
+            rain:
+              centre:
+              - 3.8
+              - -1.0
+              - 0.0
+              reach:
+              - 1.0
+              - 0.5
+              - 0.2
+              size:
+              - 1.0
+              - 0.5
+              - 0.2
+            heat:
+              centre:
+              - 35.0
+              - 0.6
+              - -0.2
+              reach:
+              - 10.0
+              - 0.5
+              - 0.2
+              size:
+              - 5.0
+              - 0.5
+              - 0.2
+          own: 0.5
+          length:
+          - 5.0
+          - 0.8
+          least_vote: 0.001
+          search: 600
+          rounds: 12
+          good: 0.15
+          last: 3000
+          again: 400
+          tails: 6.0
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+          enough: 20
+          soften: 0.8
+          widen: 1.15
+          cores: 4
+          block: 50
+          jitter: 1e-06
+          draws: 1000
+          each: 10
+        rain:
+          years:
+          - 1950
+          - 2025
+          draws: 4000
+          rare:
+          - 0.01
+          - 0.1
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-reanalysis-maps
+      hash: md5
+      md5: fa6a840e2f2cdc124274e15e6406ac88.dir
+      size: 595217
+      nfiles: 6
+    - path: html/reanalysis_maps
+      hash: md5
+      md5: fa6a840e2f2cdc124274e15e6406ac88.dir
+      size: 595217
+      nfiles: 6
+  draw_station_or_cell:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-iberia-stations:../xev-iberia-space-maxima:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat
+      uv run --locked python draw_station_or_cell.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/gev.py
+      hash: md5
+      md5: 1c48bcec1baeea7013b3328be5f10909
+      size: 1081
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/fetch_data.py
+      hash: md5
+      md5: 7d5935d753c00c9731f9867b64cb0ccd
+      size: 2185
+    - path: ../xev-iberia-stations/group.py
+      hash: md5
+      md5: 870bcab851e6a6ece7c2cbe6b7095a05
+      size: 4654
+    - path: ../xev-iberia-stations/network.py
+      hash: md5
+      md5: 081e96b9fab8158e368336dbf77fd100
+      size: 7103
+    - path: ../xev-iberia-together/together.py
+      hash: md5
+      md5: eb343205f148d23b33d15bcc4a9aa330
+      size: 5499
+    - path: ../xev-moving-heat/maps.py
+      hash: md5
+      md5: 93981ae18ab832c01dc78b16487b4eec
+      size: 1854
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-moving-heat/moving.py
+      hash: md5
+      md5: f4dfefc64b1a8cda4a2d39b9c57309dc
+      size: 6597
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: ../xev-spatial-fields/fields.py
+      hash: md5
+      md5: bfcbd6371979e271cc109abe63d3c049
+      size: 13371
+    - path: ../xev-spatial-fields/fit_covariates.py
+      hash: md5
+      md5: 1276a7020bb684e0d090dd30e8cbfdf9
+      size: 6083
+    - path: ../xev-spatial-fields/fit_location.py
+      hash: md5
+      md5: 998a558a5982a1bd6105ada0e2ba9512
+      size: 8747
+    - path: ../xev-spatial-fields/heat.py
+      hash: md5
+      md5: bbeb20e8a5fa7adc2776322f356aa1a5
+      size: 3013
+    - path: ../xev-spatial-fields/rain.py
+      hash: md5
+      md5: c4b0bad0573fb165d576b00869231dd5
+      size: 2128
+    - path: ../xev-spatial-fields/spatial.js
+      hash: md5
+      md5: 8fca78981c7eb01565a7d1e550cc8115
+      size: 1815
+    - path: ../xev-three-tails/figures.py
+      hash: md5
+      md5: 8781ae5b9b76a08fc4ba53118ff11187
+      size: 2008
+    - path: ../xev-three-tails/laws.py
+      hash: md5
+      md5: a725384a11b836ebc80a45c2d70a9b80
+      size: 3134
+    - path: beside.py
+      hash: md5
+      md5: 8f5995c20f6772d5c2424df6fd4f247a
+      size: 1459
+    - path: boards.py
+      hash: md5
+      md5: bb0a464d24273b27fd10e75e23ddbce8
+      size: 1570
+    - path: cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: cube.py
+      hash: md5
+      md5: 17e83421f5afabe61e0fe01ae3b75401
+      size: 2022
+    - path: draw_station_or_cell.py
+      hash: md5
+      md5: ee1ade5b82137dc18a55fa79d8042281
+      size: 2322
+    - path: every.py
+      hash: md5
+      md5: 93d8621ca235aec5b4298ce274e20c47
+      size: 4456
+    - path: fetch_cube.py
+      hash: md5
+      md5: fda93e5ad52313cf67d9edf029f84bfe
+      size: 8962
+    - path: fit_gauges.py
+      hash: md5
+      md5: 31ad93bd60374dd20d9f8d1a71f717b0
+      size: 9892
+    - path: fits/area.json
+      hash: md5
+      md5: b35f47728e0a9815095189a746d937f4
+      size: 12258
+    - path: fits/extract.npz
+      hash: md5
+      md5: a22262a531ed4c048349929ec2e91034
+      size: 681439
+    - path: fits/gauges.json
+      hash: md5
+      md5: 9c2e3623a8dd6cbe438b2a0f3ddbadf1
+      size: 10337
+    - path: fits/gauges.npz
+      hash: md5
+      md5: 1af10b3c144a3169cbbb4a0a2ccb7cfd
+      size: 48922
+    - path: pyproject.toml
+      hash: md5
+      md5: e0842a55e66b5cef594b7f9ce86ae50f
+      size: 1887
+    - path: station_or_cell.js
+      hash: md5
+      md5: 27147966f97e4e44241942fdca3e91db
+      size: 8676
+    - path: uv.lock
+      hash: md5
+      md5: f1501155cdd466a22ae706c9c95f802b
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-cube.yaml:
+        boards:
+          places:
+            madrid:
+            - 40.5
+            - -3.75
+            seville:
+            - 37.5
+            - -6.0
+            valència:
+            - 39.5
+            - -0.5
+            barcelona:
+            - 41.5
+            - 2.0
+            bilbao:
+            - 43.25
+            - -3.0
+            lisbon:
+            - 38.75
+            - -9.25
+            granada:
+            - 37.25
+            - -3.5
+            zaragoza:
+            - 41.75
+            - -1.0
+            vigo:
+            - 42.25
+            - -8.5
+        draw_station_or_cell:
+          ways:
+            cell: The cell as it is
+            factor: ERA5, corrected
+            map: Gauges, land
+            both: Gauges, land and ERA5
+        every:
+          shapes:
+          - -0.4
+          - 0.6
+          - 51
+          room: 1.2
+          known: 0.0001
+          shape: 0.2
+          block: 2048
+          draws: 1000
+        fetch_cube:
+          hours: https://openmeteo.s3.amazonaws.com/data/copernicus_era5
+          maps: 
+            https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3
+          years:
+          - 1950
+          - 2025
+          by_year: 2021
+          chunk: 504
+          box:
+            latitude:
+            - 36.0
+            - 44.0
+            longitude:
+            - -9.75
+            - 4.25
+          block: 262144
+          at_once: 4
+          threads: 16
+          rows: 3
+          morning: 7
+          land: 0.5
+          checks:
+          - 1957-10-14 03:00
+          - 1982-10-20 18:00
+          - 2003-08-01 15:00
+          - 2012-08-10 15:00
+          storm:
+            place:
+            - 39.5
+            - -0.5
+            hours:
+            - 1982-10-18 00:00
+            - 1982-10-23 00:00
+          close:
+            highest: 0.03
+            rain: 0.1
+        fit_gauges:
+          redrawn: 1000
+          reach:
+          - 1.0
+          - 0.5
+          land:
+          - 1.0
+          - 0.5
+          rare:
+          - 0.1
+          - 0.01
+          whole: 15
+          draws: 2000
+          period: 100
+          town: TUR[IÍ]S
+          storm: '2024-10-29'
+          city: SP000008416
+          cell:
+          - 39.5
+          - -0.5
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          same: 1
+          read: 0.95
+          wet: 1.0
+          around: 1.0
+          next_to: 2.0
+          seed: 0
+      ../../configs/reports/xev-iberia-space-maxima.yaml:
+        fetch_data:
+          version: 34.0e
+          first: 1950
+          last: 2025
+          box:
+            longitude:
+            - -9.6
+            - 3.4
+            latitude:
+            - 36.0
+            - 43.9
+          pyrenees:
+          - - -1.8
+            - 43.35
+          - - 3.2
+            - 42.4
+          islands:
+            east: 1.0
+            south: 40.4
+          africa:
+            east: -2.0
+            south: 36.5
+      ../../configs/reports/xev-iberia-stations.yaml:
+        group:
+          models:
+            pooled:
+            - 1
+            - 1
+            - 1
+            shape:
+            - 1
+            - 1
+            - 0
+            index:
+            - 1
+            - 0
+            - 0
+          first:
+            centre:
+            - 3.7
+            - -1.1
+            - 0.1
+            spread:
+            - 0.3
+            - 0.2
+            - 0.05
+          accept: 0.9
+          chains: 4
+          warm: 500
+          draws: 500
+          rhat: 1.1
+        network:
+          centre:
+          - 3.8
+          - -1.0
+          - 0.0
+          reach:
+          - 1.0
+          - 0.5
+          - 0.2
+          steps: 12
+          halvings: 14
+          least_curvature: 0.001
+          tails: 5.0
+          proposed: 6000
+          draws: 1000
+          least: 300
+          period: 100
+          periods:
+          - 2
+          - 5
+          - 10
+          - 20
+          - 50
+          - 100
+          - 200
+          near: 60.0
+          coast:
+          - - 42.3
+            - 3.3
+          - - 41.4
+            - 2.2
+          - - 41.1
+            - 1.2
+          - - 40.4
+            - 0.5
+          - - 39.5
+            - -0.3
+          - - 38.8
+            - 0.1
+          - - 38.3
+            - -0.5
+          - - 37.6
+            - -0.9
+          - - 37.4
+            - -1.6
+          - - 36.75
+            - -2.2
+          - - 36.7
+            - -3.5
+          - - 36.7
+            - -4.4
+          - - 36.2
+            - -5.4
+          - - 39.6
+            - 2.7
+          - - 39.9
+            - 4.1
+          - - 39.0
+            - 1.4
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+      ../../configs/reports/xev-iberia-together.yaml:
+        fetch_days:
+          archive: https://noaa-ghcn-pds.s3.amazonaws.com
+          years:
+          - 1950
+          - 2025
+          south: 35.9
+          whole: 45
+          positive:
+          - SP000009981
+        together:
+          summer:
+          - 6
+          - 7
+          - 8
+          autumn:
+          - 9
+          - 10
+          - 11
+          centre:
+            day: 196
+            year: 1988
+          width:
+            day: 46.0
+            year: 38.0
+          bins:
+          - 0
+          - 30
+          - 75
+          - 150
+          - 250
+          - 400
+          - 600
+          redrawn: 400
+          ends:
+          - 0.05
+          - 0.95
+          grid: 400
+          lowest: -0.9
+          steepest: 0.9995
+          names:
+            SP000003195: Madrid
+            SP000004452: Badajoz
+            SP000006155: Málaga
+            SP000007038: Torrevieja
+            SP000008027: San Sebastián
+            SP000008181: Barcelona
+            SP000008202: Salamanca airport
+            SP000008215: Navacerrada
+            SP000008280: Albacete
+            SP000008410: Córdoba
+            SP000008416: Valencia
+            SP000009434: Zaragoza
+            SP000009981: Tortosa
+            SPE00101035: Alicante airport
+            SPE00101043: Alicante
+            SPE00119711: A Coruña
+            SPE00119729: Santiago
+            SPE00119783: Almería
+            SPE00119792: Avilés
+            SPE00119855: Ibiza
+            SPE00119864: Menorca
+            SPE00119909: Burgos
+            SPE00119936: Cádiz
+            SPE00119945: Jerez
+            SPE00119963: Tarifa
+            SPE00119981: Santander
+            SPE00119990: Santander airport
+            SPE00120035: Ciudad Real
+            SPE00120062: Cuenca
+            SPE00120125: Molina de Aragón
+            SPE00120161: Huesca
+            SPE00120188: Logroño
+            SPE00120224: León
+            SPE00120233: Ponferrada
+            SPE00120260: Lugo
+            SPE00120278: Madrid Barajas
+            SPE00120287: Madrid Cuatro Vientos
+            SPE00120296: Madrid Getafe
+            SPE00120305: Madrid Torrejón
+            SPE00120332: Murcia
+            SPE00120341: San Javier
+            SPE00120350: Pamplona
+            SPE00120368: Ourense
+            SPE00120413: Vigo
+            SPE00120422: Salamanca
+            SPE00120503: Morón
+            SPE00120512: Seville
+            SPE00120521: Soria
+            SPE00120530: Reus
+            SPE00120584: Valencia airport
+            SPE00120602: Valladolid
+            SPE00120611: Bilbao
+            SPE00120620: Zamora
+            SPE00120629: Daroca
+            SPE00119720: A Coruña airport
+            SPE00119747: Vitoria
+            SPE00119801: Gijón
+            SPE00119828: Oviedo
+            SPE00119837: Ávila
+            SPE00119882: Palma
+            SPE00119999: Castellón
+            SPE00120080: Girona
+            SPE00120089: Granada
+            SPE00120359: Pamplona airport
+            SPE00120566: Toledo
+            SPE00120593: Valladolid city
+            SPE00155259: Barcelona Fabra
+      ../../configs/reports/xev-moving-heat.yaml:
+        maps:
+          places:
+            madrid:
+            - 40.4
+            - -3.7
+            seville:
+            - 37.4
+            - -6.0
+            valencia:
+            - 39.5
+            - -0.4
+            barcelona:
+            - 41.4
+            - 2.1
+            bilbao:
+            - 43.3
+            - -2.9
+            lisbon:
+            - 38.7
+            - -9.1
+            granada:
+            - 37.2
+            - -3.6
+            zaragoza:
+            - 41.7
+            - -0.9
+        moving:
+          steps: 15
+          halvings: 10
+          least_curvature: 1e-06
+          tails: 6.0
+      ../../configs/reports/xev-spatial-fields.yaml:
+        fields:
+          kinds:
+            rain:
+              centre:
+              - 3.8
+              - -1.0
+              - 0.0
+              reach:
+              - 1.0
+              - 0.5
+              - 0.2
+              size:
+              - 1.0
+              - 0.5
+              - 0.2
+            heat:
+              centre:
+              - 35.0
+              - 0.6
+              - -0.2
+              reach:
+              - 10.0
+              - 0.5
+              - 0.2
+              size:
+              - 5.0
+              - 0.5
+              - 0.2
+          own: 0.5
+          length:
+          - 5.0
+          - 0.8
+          least_vote: 0.001
+          search: 600
+          rounds: 12
+          good: 0.15
+          last: 3000
+          again: 400
+          tails: 6.0
+          ends:
+          - 0.5
+          - 0.05
+          - 0.95
+          enough: 20
+          soften: 0.8
+          widen: 1.15
+          cores: 4
+          block: 50
+          jitter: 1e-06
+          draws: 1000
+          each: 10
+        fit_covariates:
+          fade: 50.0
+          reach: 10.0
+          high: 1.0
+          blocks: 6
+          folds: 10
+          seed: 0
+        fit_location:
+          first:
+            mean: 3.7
+            relative: -1.1
+            shape: 0.1
+            size: 0.3
+            own: 0.15
+            length: 150.0
+          below: 0.15
+          warm: 500
+          draws: 500
+          least: 300
+          blocks: 4
+          far:
+          - 0
+          - 15
+          - 30
+          - 45
+          - 200
+          high:
+          - 0
+          - 300
+          - 600
+          - 900
+          - 3000
+          folds: 10
+          dial:
+          - 20.0
+          - 2000.0
+          - 13
+          dial_last: 600
+          dial_draws: 500
+          common: 20
+          alike:
+            strength:
+            - 0.0
+            - 1.0
+            - 41
+            reach:
+            - 10.0
+            - 400.0
+            - 79
+          close: 30
+          seed: 0
+        heat:
+          draws: 4000
+          least: 300
+          spread: 1000.0
+        rain:
+          years:
+          - 1950
+          - 2025
+          draws: 4000
+          rare:
+          - 0.01
+          - 0.1
+      ../../configs/reports/xev-three-tails.yaml:
+        laws:
+          last: 2022
+          period: 100
+          search:
+            maxiter: 4000
+            xatol: 1e-07
+            fatol: 1e-09
+          inside: 0.9
+          prior:
+            centre: 40.0
+            reach: 5.0
+            spread: 5.0
+            shape: 0.2
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-station-or-cell
+      hash: md5
+      md5: 484c2227b3f422c1b26e482c362ec02b.dir
+      size: 402479
+      nfiles: 7
+    - path: html/station_or_cell
+      hash: md5
+      md5: 484c2227b3f422c1b26e482c362ec02b.dir
+      size: 402479
+      nfiles: 7
