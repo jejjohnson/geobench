@@ -1,0 +1,154 @@
+# The settings of reports/xev-portugal-fires, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_fires:
+  fires: https://raw.githubusercontent.com/centraldedados/incendios/master/data/incendios{}.csv
+  years: [2001, 2015]  # the first with coordinates, and the last of the copy
+  least: 1.0  # ha: smaller ones are left out, since how many of them are written down changes from year to year
+  place: 20790  # EPSG: the grid of the record (Lisbon, Hayford-Gauss), in metres
+  far: 5.0  # km from the border of the map beyond which a fire's place must be a mistake
+  country: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
+  box: [-9.6, 36.9, -6.1, 42.2]  # degrees: west, south, east, north, of the mainland
+  cell: 2.0  # km
+  fine: 0.25  # km, for the share of a cell that is land
+  trees: https://storage.googleapis.com/earthenginepartners-hansen/GFC-2015-v1.3/Hansen_GFC-2015-v1.3_treecover2000_{}N_010W.tif
+  people: https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt
+  cover: "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
+  terrain: https://s3.amazonaws.com/elevation-tiles-prod/terrarium
+  zoom: 10  # pixels of about 115 m
+  crops: 40  # the class of WorldCover
+  rows: 4000  # of a raster, read at once
+  thin: {trees: 2, cover: 8}  # one pixel for so many of the raster, each way: about 60 and 80 m
+
+fires:
+  cell: 2.0  # km, as in fetch_fires
+  months: [6, 9]  # June to September
+  anywhere: 0.01  # the share of a map of past fires that is spread evenly over the country
+  truncate: 5.0  # standard deviations at which a bump ends
+  features: [people, trees, steep, height, crops]
+  prior: {middle: -4.0, level: 5.0, slope: 2.0}  # normal, for the log of the fires in a km2 and summer, and for each slope. pyrox-lgm has one width for both, so cox.py takes that of the slopes
+  newton: {steps: 50, enough: 1.0e-8}
+  drawn: 4.0  # km, the cells of the maps in the figures
+  towns:  # km on the grid of the record, to name a place
+    Lisbon: [112.5, 195.4]
+    Porto: [159.9, 464.6]
+    Braga: [175.5, 508.5]
+    Viseu: [218.5, 409.8]
+    Coimbra: [174.8, 360.3]
+    Guarda: [273.4, 396.8]
+    Faro: [218.1, 5.9]
+    Évora: [219.5, 178.2]
+    Beja: [223.7, 116.5]
+    Bragança: [314.4, 538.3]
+    Leiria: [142.2, 308.6]
+    Castelo Branco: [255.0, 317.3]
+    Vila Real: [232.6, 481.4]
+
+fit_randomness:
+  year: 2015
+  distances: [0.0, 50.0, 101]  # km: first, last, how many
+  rings: [0.0, 1.0, 2.0, 5.0, 10.0, 20.0, 40.0]  # km
+  quoted: [1.0, 5.0, 10.0, 20.0]  # km
+  inside: 0.5  # the share of a cell that must be land to be in the window
+  widths: [0.7, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 10.0, 20.0]  # km, of the bumps in the map of the other summers
+  own_widths: [1.0, 2.0, 4.0, 10.0]  # km, for the map from the same fires, and for the weights in K
+  patterns: 499  # made for each of the two maps
+  own_patterns: 99
+  few_patterns: 5  # for each summer
+  tests: 100  # made patterns of each kind
+  clumps: {children: 3.0, spread: 1.5}  # fires round a parent, and km
+  alarm: 0.05
+  near: [0.0, 1.0, 5.0, 20.0, 50.0]  # km, the ends of the rings for pairs on the same day
+  soon: 24  # hours
+  shuffles: 199  # of the dates
+  quantiles: [0.05, 0.5, 0.95]
+  seed: 0
+
+fit_covariates:
+  train: [2001, 2010]
+  test: [2011, 2015]
+  widths: [0.7, 1.0, 2.0, 4.0, 10.0, 20.0, 40.0, 80.0]  # km, of the maps of past fires
+  block: 50.0  # km, the side of a square that is drawn again
+  hidden: [50.0, 100.0, 150.0]  # km, the sides of the squares that are hidden
+  folds: 10
+  redraws: 400
+  coarse: [4.0, 10.0, 20.0]  # km, of cells that are put together
+  boxes: 20.0  # km, for the counts that are checked
+  least: 5.0  # expected fires of a box, for the check
+  ends: [0.1, 0.9]  # of the land, for how much a feature does
+  bins: 12  # of a feature, with the same land in each
+  chain: {warmup: 500, samples: 1000, chains: 2, target: 0.8}
+  year: 2015  # for K
+  patterns: 199
+  quantiles: [0.05, 0.5, 0.95]
+  seed: 1
+
+cox:
+  edge: 20.0  # km, between the corners of the mesh over the land
+  wider: 2.0  # times that, outside
+  beyond: 80.0  # km that the mesh goes past the land
+  thinnest: 0.01  # the area of a triangle, in squares of the edge: thinner ones on the rim are dropped
+  reach: [20.0, 0.05]  # km: the range is shorter with this chance (penalised-complexity prior)
+  size: [3.0, 0.05]  # the field's standard deviation is larger with this chance
+  start: [60.0, 1.0]  # km and size, where the search begins
+  enough: 0.01  # the slope at which it ends
+  strategy: gaussian
+  integration: eb  # one point for the range and the size, for the many fits that are scored
+
+fit_lgcp:
+  year: 2015
+  part: 0.5  # of the fires, to learn from
+  block: 50.0  # km, the side of a hidden square
+  folds: 5
+  widths: [1.0, 2.0, 4.0, 6.0, 10.0, 15.0, 20.0, 40.0]  # km, of the maps made from the same fires
+  past: [0.7, 1.0, 2.0, 4.0]  # km, of the maps from the other summers
+  boxes: 20.0  # km
+  least: 2.0  # expected fires of a box
+  draws: 2000  # of the posterior
+  redraws: 1000  # of the squares
+  quantiles: [0.05, 0.95]
+  strategy: vb  # corrects the means of the Laplace fit, for the whole summer
+  integration: auto  # and averages over several points for the range and the size
+  high: 2.0  # times the mean rate, for the map of chances
+  sure: 0.95
+  workers: 3
+  tasks: 1  # of a process, before a new one takes its place and gives back the memory
+  seed: 2
+
+fit_lgcp_nuts:
+  year: 2015
+  edges: [20.0, 12.0]  # km: the mesh of the INLA fit, and a finer one
+  warmup: 500
+  samples: 750
+  chains: 2
+  target: 0.85
+  quantiles: [0.025, 0.975]
+  seed: 3
+
+fit_marks:
+  line: 10.0  # ha: below it the areas are rounded, so the law starts here
+  train: [2001, 2010]
+  prior: {level: 10.0, slope: 2.0}  # widths of normal priors round zero, for the level and the other number of a law, and for each slope
+  start: {exponential: [5.0, 0.0], lognormal: [3.0, 0.5], pareto: [3.0, 0.0], tapered: [0.5, 9.0]}
+  enough: 0.001  # the slope at which a search ends, nats
+  near_enough: 0.1  # and at which it still counts, when the steps get too small
+  grid: [1000000.0, 400]  # ha and points, for means and draws of a law
+  points: 60  # of a curve in the figure
+  choose: 2007  # the law is chosen inside the first ten summers: fitted up to this one, scored on the rest
+  parts: [0.5, 0.9, 0.99]
+  tops: [0.001, 0.01, 0.1]
+  above: [10, 100, 1000, 5000, 10000]  # ha
+  block: 50.0  # km, squares that are drawn again
+  redraws: 1000
+  refits: 100  # with the summers drawn again, and as many with the squares
+  quantiles: [0.05, 0.95]
+  bins: 10  # of the fires, along a feature
+  width: 4.0  # km, of a map from past fires
+  wide: 10.0
+  guard: 0.1  # of the land, watched
+  boxes: 20.0  # km
+  least: 10  # fires in a box
+  draws: 1000  # of a summer
+  near: [0.0, 2.0, 5.0, 10.0, 20.0, 50.0]  # km
+  days: 2
+  shuffles: 19
+  seed: 4

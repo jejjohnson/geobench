@@ -1,0 +1,22 @@
+# A tutorial report on the places of events. Its page shows the report's figures.
+id: portugal-fire-drivers
+problem: extreme-values
+dataset: portugal-fires
+name: "What the land says about fires"
+report: xev-portugal-fires
+drawn_by: draw_covariates
+hidden: "The summers of 2011 to 2015, and with them squares of 50, 100 and 150 km"
+seen: "The fires of 2001 to 2010"
+rival: map-of-past-events
+verdict: >-
+  The number of people matters most, then rough ground. But a map of past fires says better where the next summers' fires start, and in hidden squares neither is clearly ahead. The ranges of the fit are far too short, since regions have habits that the five features don't know.
+# The report's figures, by the name of their file: its stage `draw_covariates` writes them for this page.
+figures:
+  land: "The land, and where the fires were"
+  response: "Fires along one feature"
+  slopes: "What each feature does, and how sure that is"
+  scores: "Hidden summers and hidden squares"
+  boxes: "Expected and counted, square by square"
+  clumps: "Is the clumping explained?"
+next: >-
+  Weather, which changes from day to day.

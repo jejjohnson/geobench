@@ -1,0 +1,21 @@
+# A tutorial report on the places of events. Its page shows the report's figures.
+id: portugal-fire-pattern
+problem: extreme-values
+dataset: portugal-fires
+name: "Are fires thrown at random?"
+report: xev-portugal-fires
+drawn_by: draw_randomness
+hidden: "Nothing: the fires of 2015 against made patterns"
+seen: "1,747 fires of the summer of 2015, and 43,635 of the other summers"
+rival: even-map
+verdict: >-
+  Fires have far more neighbours than an even map gives, at every distance up to 20 km. A map of the other summers explains most of that, so most of the clumping is the country and not fires that follow each other. What it doesn't explain is strongest at short distances.
+# The report's figures, by the name of their file: its stage `draw_randomness` writes them for this page.
+figures:
+  record: "A summer of fires, and the neighbours of one"
+  guess: "Which map made these fires?"
+  curves: "K, L and g of the fires"
+  recipes: "Four patterns with a known recipe"
+  summers: "Every summer against the map of the others"
+next: >-
+  Fires of several days in one place, with the time between them.
