@@ -58,6 +58,31 @@ def day_after_day(
     return table[real]
 
 
+def warming(
+    year: pd.Series, anomaly: pd.Series, before: tuple[int, int], smooth: int
+) -> pd.Series:
+    """How much warmer the globe was in each year than in the years ``before``.
+
+    Args:
+        year: The year of each value.
+        anomaly: The temperature of the globe, as an anomaly   [°C].
+        before: The first and the last year that the warming is counted from.
+        smooth: The warming of a year is the mean of so many years, up to it.
+
+    Returns:
+        The warming with the years as its index, without a value at the start, where
+        fewer than ``smooth`` years are known.
+
+    Examples:
+        >>> year = pd.Series([1900, 1900, 1901, 1902])
+        >>> warming(year, pd.Series([0.0, 2.0, 2.0, 4.0]), (1900, 1900), 2).tolist()
+        [nan, 0.5, 2.0]
+    """
+    yearly = anomaly.groupby(year).mean()
+    yearly = yearly - yearly.loc[before[0] : before[1]].mean()
+    return yearly.rolling(smooth).mean()
+
+
 def shuffle_years(
     table: Shaped[np.ndarray, "year date"], together: int, rng: np.random.Generator
 ) -> Shaped[np.ndarray, "year date"]:
