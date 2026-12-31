@@ -94,7 +94,7 @@ def cross_section(nu, lines, t, p, mass, q_ratio, own=0.0, wing=WING, chunk=256)
     """The sum of the lines at each `nu`, cm2/molecule. `mass` and `q_ratio` have a value for each line."""
     s = strength(lines, t, q_ratio)
     gamma = pressure_width(lines, t, p, own)
-    centre = lines.nu + lines.delta_air * p
+    centre = lines.nu + lines.delta_air * p * (1 - own)
     sigma = speed_width(centre, t, mass)
 
     def one(line):

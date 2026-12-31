@@ -57,6 +57,7 @@ stages:
   fit_tables:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_tables.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - column.py
       - fast.py
@@ -167,7 +168,6 @@ stages:
     params:
       - ../../configs/reports/ftm-spectroscopy.yaml:
           - draw_tables
-          - fit_lines
           - fit_shapes
           - fit_tables
     outs:

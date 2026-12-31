@@ -42,8 +42,7 @@ def atmosphere():
 
 def heights(air):
     """The height of the middle of each layer, km."""
-    top = np.cumsum(np.asarray(air.dz_m))
-    return (top - np.asarray(air.dz_m) / 2) / 1e3
+    return np.asarray(air.z_m) / 1e3
 
 
 def gas_lines(gas, low, high, weakest=0.0):

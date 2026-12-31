@@ -11,7 +11,6 @@ from geobench.tutorials.settings import read_settings
 
 SHAPES = read_settings(HERE / "fit_shapes.py")
 TABLES = read_settings(HERE / "fit_tables.py")
-GRID = read_settings(HERE / "fit_lines.py")
 CONFIG = read_settings(__file__)
 FIGURES = {
     "shape": "Speed and collisions, one shape",

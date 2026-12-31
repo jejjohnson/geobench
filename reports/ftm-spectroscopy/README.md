@@ -13,7 +13,7 @@ The tables, fits and figures of chapter 7 of the methane series in plumax (`docs
 - **One line.** From the ground to 30 km the strongest line near 2317 nm gets 19 times taller. Collisions make its width below 19 km, and the speed of the molecules above.
 - **The grid.** With one sample every 0.2 cm⁻¹ the methane is typically off by 9 %, and with one every 0.01 cm⁻¹ by 0.02 %.
 - **The table.** 16 pressures and 8 temperatures are like 0.025 % too much methane.
-- **The list.** Within its own error bars HITRAN moves the methane of a made-up satellite by 2.7 %, six times the noise of the light. A made-up cell of gas in a laboratory brings that to 0.17 %.
+- **The list.** Within its own error bars HITRAN moves the methane of a made-up satellite by 2.7 %, six times the noise of the light. A made-up cell of gas in a laboratory brings that to 0.17 %, if the amount of gas in the cell is known exactly.
 - **Water between its lines** takes 3.7 % of the light near 2.3 µm, and moves the methane by less than 0.1 % once the ground may have a slope.
 
 | File | What it is |

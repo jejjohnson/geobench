@@ -28,6 +28,7 @@ fit_lines:
   share: [0.5, 0.9, 0.99]  # of the summed strength
   temperatures: [200.0, 310.0, 23]  # K: from, to, how many
   cold: 220.0  # K, near 12 km
+  thin: 0.2  # atm, there too: where HAPI's strengths and widths are the check
   dots: 1500  # the strongest lines of TROPOMI's window, for the figure
   warmer: 10.0  # K: a wrong temperature
   look: [4313.0, 4318.0, 0.005]  # cm-1: the stretch with the strongest line
@@ -47,6 +48,7 @@ fit_shapes:
 
 fit_tables:
   knots: {pressures: [15, 5, 3, 1], temperatures: [7, 1]}  # every so many of the table's 16 and 8 are kept, the ends always
+  page: [4313.0, 4318.0]  # cm-1: the colours whose page of the table the figure can show
   shelves: [0, 5, 12]  # km: one shelf for the whole column
   gases: [CH4, H2O, CO2, N2O, CO]
   mean: 1.0  # cm-1: the width of the averages in the picture of the whole range
@@ -60,7 +62,6 @@ fit_backwards:
   step: 0.01  # cm-1
   weakest: 1.0e-24  # cm-1/(molecule cm-2): the 0.6 % of the strength that is in weaker lines is left out
   weakest_water: 1.0e-27  # the same for the lines of water
-  layers: 39
   width: 0.25  # nm, at half the height, of what a pixel sees
   every: 0.1  # nm between pixels
   noise: 0.005  # of the light without gas

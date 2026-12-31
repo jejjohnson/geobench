@@ -216,7 +216,7 @@ if __name__ == "__main__":
         offset=offset.tolist(),
         look=np.asarray(look).tolist(),
         codes=codes,
-        check=against_hapi(whole, ASKED["cold"], 0.2),
+        check=against_hapi(whole, ASKED["cold"], ASKED["thin"]),
     )
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/lines.json").write_text(json.dumps(out))

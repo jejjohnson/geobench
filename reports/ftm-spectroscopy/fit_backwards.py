@@ -158,7 +158,7 @@ if __name__ == "__main__":
     slopes = jax.jit(jax.jacfwd(cell))
     true = prior * rng.standard_normal(prior.size)
     measured = np.asarray(cell(jnp.asarray(true))) + lab["noise"] * rng.standard_normal(
-        3 * cell_nu.size
+        len(lab["pressures"]) * cell_nu.size
     )
     theta = jnp.zeros(prior.size)
     path = []

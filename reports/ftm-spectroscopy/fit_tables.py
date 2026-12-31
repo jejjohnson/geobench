@@ -4,13 +4,13 @@ PYTHONPATH=../../src uv run python fit_tables.py
 """
 
 import json
-import time
 
 import numpy as np
-from column import ATM, HERE, atmosphere, gas_lines
+from column import ATM, HERE, atmosphere, gas_lines, heights
 from fit_shapes import HIGH, LOW, at, column_depth, lost, same_light
 from radtrax.spectroscopy import TableOpacity, load_table
 
+from geobench.tutorials.runs import median_seconds
 from geobench.tutorials.settings import read_settings
 
 
@@ -39,9 +39,8 @@ if __name__ == "__main__":
     ).load()
     nu = LOW + 0.01 * np.arange(short.wavenumber.size)
     gas = gas_lines("CH4", LOW - 25, HIGH + 25)
-    start = time.perf_counter()
     truth = column_depth(nu, gas, air)
-    slow = time.perf_counter() - start
+    slow = median_seconds(lambda: column_depth(nu, gas, air))
     whole = float(lost(truth).mean())
     percent = same_light(truth)
 
@@ -73,16 +72,13 @@ if __name__ == "__main__":
                 )
             )
     read = opacity("CH4", short)
-    read(air).block_until_ready()
-    start = time.perf_counter()
-    read(air).block_until_ready()
-    quick = time.perf_counter() - start
+    quick = median_seconds(lambda: read(air).block_until_ready())
 
     column = float(air.column("CH4"))
     p, t = np.asarray(air.p_pa) / ATM, np.asarray(air.t_k)
     shelves = []
     for height in ASKED["shelves"]:
-        k = int(np.argmin(np.abs(np.cumsum(np.asarray(air.dz_m)) / 1e3 - 0.5 - height)))
+        k = int(np.argmin(np.abs(heights(air) - height)))
         shelves.append(
             dict(
                 height=height,
@@ -107,6 +103,7 @@ if __name__ == "__main__":
         depth = depth_of(name, load_table(name, cache_dir=TABLES).load(), air)
         takes[name] = lost(depth).reshape(-1, every).mean(1).astype("f4")
     knot = short.absorption_cross_section
+    page = slice(*(round((v - LOW) / 0.01) for v in ASKED["page"]))
     z = dict(
         pressure=short.pressure.values.tolist(),
         temperature=short.temperature.values.tolist(),
@@ -130,8 +127,8 @@ if __name__ == "__main__":
         **{
             f"slice_{k}": v
             for k, v in dict(
-                sigma=knot.isel(wavenumber=slice(1300, 1800)).values.astype("f4"),
-                nu=nu[1300:1800],
+                sigma=knot.isel(wavenumber=page).values.astype("f4"),
+                nu=nu[page],
             ).items()
         },
     )

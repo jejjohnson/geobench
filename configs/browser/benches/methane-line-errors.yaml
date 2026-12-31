@@ -10,7 +10,7 @@ hidden: "Nothing: the lines, the laboratory and the satellite are made, so the m
 seen: "the light from 2310 to 2325 nm in 150 channels, with a noise of 0.5 %"
 rival: trusted-list
 verdict: >-
-  Within HITRAN's error bars the list moves the methane by 2.7 %, against 0.45 % from the noise of the light. If all lines err the same way it's 15 %. A cell of gas in a made-up laboratory, measured at three pressures, brings the 2.7 % down to 0.17 %. The absorption of water between its lines takes 3.7 % of the light and moves the methane by less than 0.1 % once the ground may have a slope.
+  Within HITRAN's error bars the list moves the methane by 2.7 %, against 0.45 % from the noise of the light. If all lines err the same way it's 15 %. A cell of gas in a made-up laboratory, measured at three pressures, brings the 2.7 % down to 0.17 %, as long as the amount of gas in the cell is known: a gauge that is 1 % off adds 1 %. The absorption of water between its lines takes 3.7 % of the light and moves the methane by less than 0.1 % once the ground may have a slope.
 # The figures of the page, by the name of their file: the stage `draw_line_by_line` writes them for this page.
 figures:
   pull: "One gradient: what every line does to the methane"

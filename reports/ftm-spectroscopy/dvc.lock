@@ -9,12 +9,12 @@ stages:
       size: 1505
     - path: column.py
       hash: md5
-      md5: 60f8df16a9c2565acf14a6a0d2f4441d
-      size: 3533
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
     - path: fit_lines.py
       hash: md5
-      md5: a09d4084ede03a504089858040579e60
-      size: 8860
+      md5: 23df1f3aa2056ab58c0de8fa271c8da6
+      size: 8870
     - path: lines
       hash: md5
       md5: 14ad443d9158172460f4821c9f1c855f.dir
@@ -22,8 +22,8 @@ stages:
       nfiles: 15
     - path: lines.py
       hash: md5
-      md5: 78515f8a6007ca5ed01179ed69ecaede
-      size: 4347
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
     - path: pyproject.toml
       hash: md5
       md5: edaf6d9ad04493f805352baa3a5b8484
@@ -66,6 +66,7 @@ stages:
           - 310.0
           - 23
           cold: 220.0
+          thin: 0.2
           dots: 1500
           warmer: 10.0
           look:
@@ -85,5 +86,887 @@ stages:
     outs:
     - path: fits/lines.json
       hash: md5
-      md5: 4e027a40431516d9f5298faf3b7bdcdc
-      size: 344877
+      md5: 8cca591e893f2f59305f201b76ec6c09
+      size: 344889
+  fit_shapes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_shapes.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: column.py
+      hash: md5
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
+    - path: fast.py
+      hash: md5
+      md5: 2375b273f6d71a5cc33cbd26ce1072b4
+      size: 3211
+    - path: fit_shapes.py
+      hash: md5
+      md5: 43eca6b35ee9650f67a74f0ea5062ba4
+      size: 4856
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+        fit_shapes:
+          stretch:
+          - 4300.0
+          - 4320.0
+          fine: 0.001
+          weakest: 0.0
+          sun: 45.0
+          steps:
+          - 1.0
+          - 0.5
+          - 0.2
+          - 0.1
+          - 0.05
+          - 0.02
+          - 0.01
+          - 0.005
+          - 0.002
+          pixel: 0.25
+          wings:
+          - 2.0
+          - 5.0
+          - 10.0
+          - 25.0
+          - 100.0
+          slow: 1000.0
+          shown:
+          - 4313.0
+          - 4318.0
+    outs:
+    - path: fits/shapes.json
+      hash: md5
+      md5: c859a95b7749903e3e1e54a80d71bf79
+      size: 2149
+    - path: fits/shapes.npz
+      hash: md5
+      md5: 2f3cf916c68e0f0930da56a04e7f2756
+      size: 216111
+  fit_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: column.py
+      hash: md5
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
+    - path: fit_backwards.py
+      hash: md5
+      md5: 79c3e9b2a199abb3f8808a38dfa5299f
+      size: 8682
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+        fit_backwards:
+          window:
+          - 2310.0
+          - 2325.0
+          step: 0.01
+          weakest: 1e-24
+          weakest_water: 1e-27
+          width: 0.25
+          every: 0.1
+          noise: 0.005
+          bends: 3
+          sun: 45.0
+          water: 1.0
+          slope:
+            step: 0.0001
+            lines: 6
+          half:
+            strength: 0.15
+            gamma_air: 0.075
+            n_air: 0.15
+          shift: 0.0005
+          made: 400
+          lab:
+            pressures:
+            - 0.05
+            - 0.3
+            - 1.0
+            temperature: 296.0
+            column: 2e+19
+            noise: 0.002
+            step: 0.01
+            lines: 120
+            rounds: 5
+            gauge: 0.01
+          seed: 0
+    outs:
+    - path: fits/backwards.json
+      hash: md5
+      md5: f48c86241ef66bcd2b54fab42690b41f
+      size: 357002
+  build_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python build_tables.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: build_tables.py
+      hash: md5
+      md5: 89686617ab3b2dd61f9a99a459a20b94
+      size: 3920
+    - path: column.py
+      hash: md5
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
+    - path: fast.py
+      hash: md5
+      md5: 2375b273f6d71a5cc33cbd26ce1072b4
+      size: 3211
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        build_tables:
+          gases:
+          - CH4
+          - H2O
+          - CO
+          - CO2
+          - N2O
+          grid: v0
+          edition: HITRAN2024, as served by hitran.org on 31 December 2026
+          jobs: 4
+          check:
+            range:
+            - 4300.0
+            - 4320.0
+            knots:
+            - - 300.0
+              - 1.1
+            - - 220.0
+              - 0.0405
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+    outs:
+    - path: fits/checks.json
+      hash: md5
+      md5: 9253cb46a1d2378f917afe59d45c1c90
+      size: 662
+    - path: tables
+      hash: md5
+      md5: 6393a338610294a5c75310f89b45f075.dir
+      size: 464713439
+      nfiles: 5
+  fit_continuum:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_continuum.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: column.py
+      hash: md5
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
+    - path: continuum
+      hash: md5
+      md5: 27d63d0b6f7463c5d2e77615bc6d4531.dir
+      size: 87573
+      nfiles: 3
+    - path: fit_backwards.py
+      hash: md5
+      md5: 79c3e9b2a199abb3f8808a38dfa5299f
+      size: 8682
+    - path: fit_continuum.py
+      hash: md5
+      md5: c9fe25dc4321a3496b26be3e837b1a02
+      size: 4279
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: tables
+      hash: md5
+      md5: 6393a338610294a5c75310f89b45f075.dir
+      size: 464713439
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+        fit_backwards:
+          window:
+          - 2310.0
+          - 2325.0
+          step: 0.01
+          weakest: 1e-24
+          weakest_water: 1e-27
+          width: 0.25
+          every: 0.1
+          noise: 0.005
+          bends: 3
+          sun: 45.0
+          water: 1.0
+          slope:
+            step: 0.0001
+            lines: 6
+          half:
+            strength: 0.15
+            gamma_air: 0.075
+            n_air: 0.15
+          shift: 0.0005
+          made: 400
+          lab:
+            pressures:
+            - 0.05
+            - 0.3
+            - 1.0
+            temperature: 296.0
+            column: 2e+19
+            noise: 0.002
+            step: 0.01
+            lines: 120
+            rounds: 5
+            gauge: 0.01
+          seed: 0
+        fit_continuum:
+          windows:
+            2.3:
+            - 2310.0
+            - 2325.0
+            1.65:
+            - 1640.0
+            - 1655.0
+          wet:
+            standard: 1.0
+            tropical: 3.0
+          bends:
+          - 0
+          - 1
+          - 2
+          - 3
+          mean: 10.0
+    outs:
+    - path: fits/continuum.json
+      hash: md5
+      md5: bf5f5355b623089e17cbb5a5861d6a2c
+      size: 35858
+  draw_line_by_line:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_line_by_line.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_line_by_line.py
+      hash: md5
+      md5: f82d7f7242960dccd6266a48b8ee55ac
+      size: 1916
+    - path: fits/backwards.json
+      hash: md5
+      md5: f48c86241ef66bcd2b54fab42690b41f
+      size: 357002
+    - path: fits/continuum.json
+      hash: md5
+      md5: bf5f5355b623089e17cbb5a5861d6a2c
+      size: 35858
+    - path: line_by_line.js
+      hash: md5
+      md5: 4a5ed0da9a2ed2f281b55b0ffc2b6901
+      size: 11426
+    - path: panels.py
+      hash: md5
+      md5: 723ba8660f03ade1dc23ca8717a743f1
+      size: 1611
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: spectra.js
+      hash: md5
+      md5: c158c7c474d05092c85af48e9f25395b
+      size: 1269
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        fit_backwards:
+          window:
+          - 2310.0
+          - 2325.0
+          step: 0.01
+          weakest: 1e-24
+          weakest_water: 1e-27
+          width: 0.25
+          every: 0.1
+          noise: 0.005
+          bends: 3
+          sun: 45.0
+          water: 1.0
+          slope:
+            step: 0.0001
+            lines: 6
+          half:
+            strength: 0.15
+            gamma_air: 0.075
+            n_air: 0.15
+          shift: 0.0005
+          made: 400
+          lab:
+            pressures:
+            - 0.05
+            - 0.3
+            - 1.0
+            temperature: 296.0
+            column: 2e+19
+            noise: 0.002
+            step: 0.01
+            lines: 120
+            rounds: 5
+            gauge: 0.01
+          seed: 0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-line-errors
+      hash: md5
+      md5: 86e24af29be1060671d3f53080bacce7.dir
+      size: 949671
+      nfiles: 7
+    - path: html/line_by_line
+      hash: md5
+      md5: 86e24af29be1060671d3f53080bacce7.dir
+      size: 949671
+      nfiles: 7
+  fit_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_tables.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: column.py
+      hash: md5
+      md5: 4afb101f85ffb658b9e7d1349c919ee2
+      size: 3478
+    - path: fast.py
+      hash: md5
+      md5: 2375b273f6d71a5cc33cbd26ce1072b4
+      size: 3211
+    - path: fit_shapes.py
+      hash: md5
+      md5: 43eca6b35ee9650f67a74f0ea5062ba4
+      size: 4856
+    - path: fit_tables.py
+      hash: md5
+      md5: 3cdfb2bb7d82294ca7005d07bd7ba3e3
+      size: 4306
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: tables
+      hash: md5
+      md5: 6393a338610294a5c75310f89b45f075.dir
+      size: 464713439
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+        fit_shapes:
+          stretch:
+          - 4300.0
+          - 4320.0
+          fine: 0.001
+          weakest: 0.0
+          sun: 45.0
+          steps:
+          - 1.0
+          - 0.5
+          - 0.2
+          - 0.1
+          - 0.05
+          - 0.02
+          - 0.01
+          - 0.005
+          - 0.002
+          pixel: 0.25
+          wings:
+          - 2.0
+          - 5.0
+          - 10.0
+          - 25.0
+          - 100.0
+          slow: 1000.0
+          shown:
+          - 4313.0
+          - 4318.0
+        fit_tables:
+          knots:
+            pressures:
+            - 15
+            - 5
+            - 3
+            - 1
+            temperatures:
+            - 7
+            - 1
+          page:
+          - 4313.0
+          - 4318.0
+          shelves:
+          - 0
+          - 5
+          - 12
+          gases:
+          - CH4
+          - H2O
+          - CO2
+          - N2O
+          - CO
+          mean: 1.0
+    outs:
+    - path: fits/tables.json
+      hash: md5
+      md5: d5acc726697954715a5c1033f53c9ca2
+      size: 2394
+    - path: fits/tables.npz
+      hash: md5
+      md5: d193c29589487a39ddf85d5dba966196
+      size: 277194
+  draw_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_tables.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_tables.py
+      hash: md5
+      md5: d7e635cdf79f5622ea8e00f04997bb4a
+      size: 2613
+    - path: fits/lines.json
+      hash: md5
+      md5: 8cca591e893f2f59305f201b76ec6c09
+      size: 344889
+    - path: fits/shapes.json
+      hash: md5
+      md5: c859a95b7749903e3e1e54a80d71bf79
+      size: 2149
+    - path: fits/shapes.npz
+      hash: md5
+      md5: 2f3cf916c68e0f0930da56a04e7f2756
+      size: 216111
+    - path: fits/tables.json
+      hash: md5
+      md5: d5acc726697954715a5c1033f53c9ca2
+      size: 2394
+    - path: fits/tables.npz
+      hash: md5
+      md5: d193c29589487a39ddf85d5dba966196
+      size: 277194
+    - path: panels.py
+      hash: md5
+      md5: 723ba8660f03ade1dc23ca8717a743f1
+      size: 1611
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: spectra.js
+      hash: md5
+      md5: c158c7c474d05092c85af48e9f25395b
+      size: 1269
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    - path: voigt_tables.js
+      hash: md5
+      md5: 4a37aaf16e467dfed92f0b1eaee39e50
+      size: 14781
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        draw_tables:
+          zoom:
+          - 4314.6
+          - 4317.0
+          mean: 5
+        fit_shapes:
+          stretch:
+          - 4300.0
+          - 4320.0
+          fine: 0.001
+          weakest: 0.0
+          sun: 45.0
+          steps:
+          - 1.0
+          - 0.5
+          - 0.2
+          - 0.1
+          - 0.05
+          - 0.02
+          - 0.01
+          - 0.005
+          - 0.002
+          pixel: 0.25
+          wings:
+          - 2.0
+          - 5.0
+          - 10.0
+          - 25.0
+          - 100.0
+          slow: 1000.0
+          shown:
+          - 4313.0
+          - 4318.0
+        fit_tables:
+          knots:
+            pressures:
+            - 15
+            - 5
+            - 3
+            - 1
+            temperatures:
+            - 7
+            - 1
+          page:
+          - 4313.0
+          - 4318.0
+          shelves:
+          - 0
+          - 5
+          - 12
+          gases:
+          - CH4
+          - H2O
+          - CO2
+          - N2O
+          - CO
+          mean: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-tables
+      hash: md5
+      md5: 97f518343143ec3e2d4c1df5af17dd3b.dir
+      size: 1677474
+      nfiles: 7
+    - path: html/voigt_tables
+      hash: md5
+      md5: 97f518343143ec3e2d4c1df5af17dd3b.dir
+      size: 1677474
+      nfiles: 7
+  draw_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_lines.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-seven-cases/panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_lines.py
+      hash: md5
+      md5: a95fa5dcc99d5db64961ef7a1aafa7fa
+      size: 2126
+    - path: fits/lines.json
+      hash: md5
+      md5: 8cca591e893f2f59305f201b76ec6c09
+      size: 344889
+    - path: lines.js
+      hash: md5
+      md5: 5d9b78d1c8d84abdc170511d7e1c9ca2
+      size: 11207
+    - path: lines.py
+      hash: md5
+      md5: 823d25ae2b8a6baff20726c993a5cc51
+      size: 4359
+    - path: panels.py
+      hash: md5
+      md5: 723ba8660f03ade1dc23ca8717a743f1
+      size: 1611
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: spectra.js
+      hash: md5
+      md5: c158c7c474d05092c85af48e9f25395b
+      size: 1269
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        fit_lines:
+          bins: 5.0
+          bands:
+            Sentinel-2 B11:
+            - 1565
+            - 1655
+            Sentinel-2 B12:
+            - 2100
+            - 2280
+            TROPOMI:
+            - 2305
+            - 2385
+          near: 0.0001
+          records:
+          - 4315.684704
+          - 4333.669577
+          - 4239.250718
+          - 4254.480078
+          share:
+          - 0.5
+          - 0.9
+          - 0.99
+          temperatures:
+          - 200.0
+          - 310.0
+          - 23
+          cold: 220.0
+          thin: 0.2
+          dots: 1500
+          warmer: 10.0
+          look:
+          - 4313.0
+          - 4318.0
+          - 0.005
+          levels:
+          - 0.0
+          - 5.0
+          - 12.0
+          - 20.0
+          - 30.0
+          zoom:
+          - -0.25
+          - 0.25
+          - 0.001
+    outs:
+    - path: ../../docs/apps/browser/data/methane-lines-hitran
+      hash: md5
+      md5: 2da602b3a4041e245daa0842be73bc93.dir
+      size: 511928
+      nfiles: 6
+    - path: html/lines
+      hash: md5
+      md5: 2da602b3a4041e245daa0842be73bc93.dir
+      size: 511928
+      nfiles: 6
