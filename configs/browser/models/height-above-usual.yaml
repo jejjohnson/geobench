@@ -1,0 +1,5 @@
+id: height-above-usual
+name: Height above the last day
+kind: Alarm
+gives: the hour of an alarm
+what: Raises an alarm when one reading stands a set height above the median of the last day.

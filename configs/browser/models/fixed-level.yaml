@@ -1,0 +1,5 @@
+id: fixed-level
+name: Fixed alarm level
+kind: Alarm
+gives: the hour of an alarm
+what: Raises an alarm when the reading passes one level, the same all year.

@@ -664,6 +664,30 @@ def table(scenario: str, kind: str) -> str:
                 row.append(" to ".join(dict.fromkeys(shown)))
             rows.append(row)
         return _table(header, rows)
+    if kind == "alarms":
+        # what each rule caught, what it flagged wrongly, and the settings it was given
+        header = ["Variant", "Rises"]
+        names = ("Caught", "False alarms", "After the start (h)", "Setting")
+        header += [f"{name}, {who}" for who in ("method", "rival") for name in names]
+        rows = []
+        for v in variants:
+            name = v["id"]
+            row = [v["label"], f"{metrics[f'{name}.rises']:.0f}"]
+            for who, setting in (("", "limit"), ("rival_", "rival")):
+                caught = metrics[f"{name}.{who}caught"]
+                ends = (metrics[f"{name}.{setting}_{end}"] for end in ("min", "max"))
+                # a rival that never raises an alarm has nothing to set
+                silent = v.get("rival") == "silence" and who
+                row += [
+                    f"{caught:.0f}",
+                    f"{metrics[f'{name}.{who}false_alarms']:.0f}",
+                    f"{metrics[f'{name}.{who}delay_h']:.1f}" if caught else "",
+                    ""
+                    if silent
+                    else " to ".join(dict.fromkeys(f"{end:.3g}" for end in ends)),
+                ]
+            rows.append(row)
+        return _table(header, rows)
     if kind == "sizes":
         # what each fit says of the largest leaks, and whether it was a maximum at all
         header = [

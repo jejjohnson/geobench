@@ -1,0 +1,5 @@
+id: no-alarm
+name: No alarm at all
+kind: Alarm
+gives: nothing
+what: Never raises an alarm. A method that loses more than this one does harm.
