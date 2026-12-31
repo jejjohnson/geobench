@@ -61,7 +61,7 @@ The tests of 13.1, 13.2 and 13.4 are 596 gauges with 5 or more whole years that 
 - **A rain wind that is a field** gives 28 nats, and 2.6 nats in 100 years where a whole block of about 110 km is hidden. At single hidden gauges its gain can't be told from zero. Shuffled hillsides gain nothing.
 - **It is a wind**: it points within 45° of the mean wind of ERA5 on the wettest days at 88 % of the gauges, though the model has seen only rain and terrain.
 - **The lift of the real wind** does the same with one number: 6.8 % (5.7 to 7.9) on the wettest day for each cm/s, 43 nats of evidence, 2.6 nats in 100 years at hidden blocks and 0.6 at hidden gauges.
-- **The hillside is wide**: WIDTHS
+- **The hillside is wide**: up to a blur of 5 km the facing is worth nothing, and most at 20 km. That width was picked with all gauges in view, so the tests are not fully blind to it.
 
 | File | What it is |
 |---|---|
