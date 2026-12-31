@@ -523,8 +523,8 @@ stages:
       size: 15234
     - path: draw_where_it_bends.py
       hash: md5
-      md5: 7aadf569f3e5e94faf9c3bf212bcfbe1
-      size: 2119
+      md5: e81b7de725504cd2a802a27b57173c31
+      size: 2462
     - path: figures.py
       hash: md5
       md5: dbf80358e9bd9d287cc04a2e39e06df7
@@ -559,8 +559,8 @@ stages:
       size: 70515
     - path: where_it_bends.js
       hash: md5
-      md5: cce1ba205178b09901704944d5e73811
-      size: 5770
+      md5: 09ce20392e52febab7fe584fab53dc79
+      size: 6352
     params:
       ../../configs/reports/ftm-beer-lambert.yaml:
         fit_bend:
@@ -623,13 +623,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-where-it-bends
       hash: md5
-      md5: 04453db9f268a3575e751a4cc281d5b4.dir
-      size: 231165
+      md5: fb9d40f4c9f50a1d0c2545e0373accba.dir
+      size: 460565
       nfiles: 4
     - path: html/where_it_bends
       hash: md5
-      md5: 04453db9f268a3575e751a4cc281d5b4.dir
-      size: 231165
+      md5: fb9d40f4c9f50a1d0c2545e0373accba.dir
+      size: 460565
       nfiles: 4
   draw_light_path:
     cmd: env PYTHONPATH=../../src PYTHONWARNINGS=ignore uv run --locked python 

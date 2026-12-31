@@ -23,7 +23,9 @@ FIGURES = {
 if __name__ == "__main__":
     fit = json.loads((HERE / "fits/bend.json").read_text())
     slab = json.loads((HERE / "fits/slab.json").read_text())
-    truth = np.load(HERE / "fits/bend.npz")["truth"]  # kg m-2 for 1 kg h-1
+    saved = np.load(HERE / "fits/bend.npz")
+    base, truth = saved["base"], saved["truth"]  # kg m-2 for 1 kg h-1, in cells and in pixels
+    half = base[: (len(base) + 1) // 2]  # the other side of the wind is the same
     every = slice(None, None, 4)
     draw(
         "where_it_bends",
@@ -39,6 +41,8 @@ if __name__ == "__main__":
             tolerance=read_settings(HERE / "fit_bend.py")["tolerance"],
             slant=rounded(slab["slant"][every], 9),
             curve=rounded(slab["curve"][every], 7),
+            extra=[float(f"{x:.6g}") for x in fit["ratio_axis"][every]],  # kg m-2 along the light
+            ratio=rounded(fit["ratio"][every], 9),
             axis=rounded(fit["axis"], 1),
             curves={
                 name: {way: rounded(curve[way], 5) for way in ("taylor", "log", "maclaurin")}
@@ -55,7 +59,8 @@ if __name__ == "__main__":
                 for e in fit["every"]
             ],
             size=[truth.shape[1], truth.shape[0]],
-            top=float(truth.max()),
-            truth=pack(truth / truth.max(), "u2", scale=65535),
+            times=base.shape[1] // truth.shape[1],
+            top=float(base.max()),
+            cells=pack(half / base.max(), "u2", scale=65535),
         ),
     )

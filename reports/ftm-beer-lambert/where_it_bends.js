@@ -25,14 +25,18 @@ function errors(box, alt) {
 
 // ---- a plume seen from above, read by the line
 function picture(box, alt) {
-  const tools = make("div", box, "tools"), E = DATA.every, [nx, ny] = DATA.size, G = unpack(DATA.truth, Uint16Array), S = slider(tools, "The source leaks", 0, E.length - 1, 1, 10, (n) => `${about(E[n].rate)} kg an hour`); let show = 0, at = -1;
-  const before = ofBand(HERE), kA = A * DATA.k, line_ = (x) => (1 - ofBand(HERE + x) / before) / kA;
-  const gas = (i) => (G[i] / 65535) * DATA.top * E[S.value].rate, lost = (i) => { const g = gas(i); return g <= 0 ? 0 : 1 - line_(g) / g; };
-  const shade = (i) => { const g = gas(i), top = DATA.top * E[S.value].rate; if (g < 0.002 * top) return ["f4", 0]; return show === 2 ? ["f1", lost(i)] : ["f4", Math.sqrt((show ? line_(g) : g) / top)]; };
+  const tools = make("div", box, "tools"), E = DATA.every, [nx, ny] = DATA.size, times = DATA.times, F = unpack(DATA.cells, Uint16Array), S = slider(tools, "The source leaks", 0, E.length - 1, 1, 10, (n) => `${about(E[n].rate)} kg an hour`); let show = 0, at = -1, held = [], top = 0;
+  const kA = A * DATA.k, wide = nx * times, tall = ny * times;
+  // the plume is the same on both sides of the wind, so half of its cells are here. A pixel sees the mean light of its cells
+  const cell = (a, x) => (F[Math.min(a, tall - 1 - a) * wide + x] / 65535) * DATA.top;
+  const see = () => { const rate = E[S.value].rate, n = times * times; top = 0; held = Array.from({ length: nx * ny }, (_, i) => { let g = 0, light = 0; for (let k = 0; k < n; k++) { const v = rate * cell(Math.floor(i / nx) * times + Math.floor(k / times), (i % nx) * times + (k % times)); g += v / n; light += between(DATA.extra, DATA.ratio, A * v) / n; } top = Math.max(top, g); return [g, (1 - light) / kA]; }); };
+  const gas = (i) => held[i][0], read = (i) => held[i][1], lost = (i) => (gas(i) <= 0 ? 0 : 1 - read(i) / gas(i));
+  const shade = (i) => { const g = gas(i); if (g < 0.002 * top) return ["f4", 0]; return show === 2 ? ["f1", lost(i)] : ["f4", Math.sqrt((show ? read(i) : g) / top)]; };
   const words = [() => "Darker is more gas, from none to the richest pixel.", () => "The same scale, with the gas that the line reads.", () => "The share of the gas that the line misses, from none to all of it."];
+  see();
   const go = pixelMap(box, alt, nx, ny, shade, (i) => { at = i; tell(); }), hint = quiet(box), out = quiet(box);
-  const tell = () => { const e = E[S.value]; if (at >= 0 && gas(at) / DATA.ppm_m > 1) say(out, "This pixel holds ", [`${about(gas(at) / DATA.ppm_m)} ppm·m`], " and the line reads ", [about(line_(gas(at)) / DATA.ppm_m)], "."); else say(out, `The richest pixel holds ${about(e.top)} ppm·m and loses ${pc(e.darkest)} of its light. Over the whole plume the line misses `, [pc(-e.mass.taylor)], " of the gas, and in that pixel ", [pc(-e.at_top.taylor)], "."); };
-  const draw = () => { S.put(); go(); say(hint, words[show]()); tell(); };
+  const tell = () => { const e = E[S.value]; if (at >= 0 && gas(at) / DATA.ppm_m > 1) say(out, "This pixel holds ", [`${about(gas(at) / DATA.ppm_m)} ppm·m`], " and the line reads ", [about(read(at) / DATA.ppm_m)], "."); else say(out, `The richest pixel holds ${about(e.top)} ppm·m and loses ${pc(e.darkest)} of its light. Over the whole plume the line misses `, [pc(-e.mass.taylor)], " of the gas, and in that pixel ", [pc(-e.at_top.taylor)], "."); };
+  const draw = () => { S.put(); see(); go(); say(hint, words[show]()); tell(); };
   pick(tools, ["the gas", "read by the line", "share missed"], 0, (n) => { show = n; draw(); }); S.input.oninput = () => { at = -1; draw(); }; draw();
 }
 
