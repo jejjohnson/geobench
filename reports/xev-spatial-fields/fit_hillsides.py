@@ -4,16 +4,16 @@ import json
 
 import jax.numpy as jnp
 import numpy as np
-from fields import HERE, Votes, ball, dials, said
+from fields import CONFIG as FIELDS, HERE, Votes, ball, dials, said
 from fit_covariates import design, features
-from hillside import CONFIG as HILLS, LAND, each, blown, foretell, lift, model, network, places, rain_wind, settle, solve, wind_dials, winds, worth_of
+from hillside import CONFIG as HILLS, LAND, each, blown, foretell, lift, model, network, places, rain_wind, settle, slopes, solve, wind_dials, winds, worth_of
 from rain import judged, summed_up
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-ENDS = (0.5, 0.05, 0.95)
+ENDS = tuple(FIELDS["ends"])
 told = lambda draws, axis=0, weights=None: np.moveaxis(np.quantile(draws, ENDS, axis=axis, weights=weights, method="inverted_cdf" if weights is not None else "linear"), 0, -1)
 
 
@@ -24,7 +24,7 @@ class Kind:
         self.name, self.net, self.wind = name, net, wind
         self.model = model(dict(steep=1, one=2, lift=1).get(name, 0), name in ("own", "shuffled"))
         if name == "shuffled":  # each gauge gets the hillside of another one
-            rise = rise[np.random.default_rng(CONFIG["seed"]).permutation(len(rise))]
+            rise = rise[np.random.default_rng([CONFIG["seed"], 1]).permutation(len(rise))]
         self.rise = rise
 
     def more(self, X, rise, teach):
@@ -129,6 +129,8 @@ if __name__ == "__main__":
             )
             maps[f"{name}_{test}"] = guess
         T, rng = jnp.asarray(fit.even(CONFIG["dials"])), np.random.default_rng(seed)
+        if name == "land":
+            maps["land_alone"] = net.land @ np.mean(each(lambda t: np.asarray(slopes(t, kind.model.sheet, kind.model.gust, P, net.votes)), T), 0)
         if name == "own":
             for where, X, rise in (("gauges", net.X, rises), ("cells", C, cell_rises)):
                 draws = []

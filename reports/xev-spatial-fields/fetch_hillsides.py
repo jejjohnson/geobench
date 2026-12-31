@@ -71,12 +71,12 @@ def file_of(hour):
 
 
 def hours(name, days):
-    """The 24 hours of a variable of ERA5 in the cell and on the day of each row of `days`, whose first is the hour at which a gauge is read."""
+    """The 24 hours of a variable of ERA5 in the cell and on the day of each row of `days`. The first is the hour after a gauge is read, since the rain of an hour is what fell in the hour before it."""
     out = np.empty((len(days), 24))
     asked = {}
     for k, row in enumerate(days.itertuples()):
         for h in range(24):
-            file, i = file_of(row.date + (CONFIG["morning"] + h) * HOUR)
+            file, i = file_of(row.date + (CONFIG["morning"] + 1 + h) * HOUR)
             asked.setdefault(file, {}).setdefault(k, []).append((h, i))
 
     def one(file):

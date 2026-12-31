@@ -47,7 +47,7 @@ def model(extra=0, own=False):
     """The fields of 13.4 and `extra` features more in the location, with or without a rain wind for each place."""
     a, b = CONFIG["reach"]
     n = len(LAND)
-    reach = [[a] * (n + extra), [b] * n + [0.0] * extra, [0.0] * (n + extra)]
+    reach = [[a] * n + [CONFIG["gust"]] * extra, [b] * n + [0.0] * extra, [0.0] * (n + extra)]
     return Model(sheet("rain", [1, 1, 1], reach), CONFIG["gust"] if own else 0.0)
 
 
@@ -131,6 +131,12 @@ def worth_of(t, sheet, gust, P, votes):
     return b @ pull[:, 0], jnp.sqrt(sheet.reach[0, -1] ** 2 - seen @ seen)
 
 
+@partial(jax.jit, static_argnames="gust")
+def slopes(t, sheet, gust, P, votes):
+    """The middles of what all features are worth in the location, the constant first."""
+    return sheet.reach[0] ** 2 * (P.F.T @ solve(t, sheet, gust, P, votes)[2][:, 0])
+
+
 class Fit(NamedTuple):
     """Weighted draws of the dials."""
 
@@ -162,7 +168,7 @@ def settle(m, P, votes, *, seed, many=CONFIG["last"], start=None):
     climb = jax.jit(jax.value_and_grad(lambda t: 0.5 * t @ t - ask(t)))
     down = lambda t: tuple(np.asarray(v, float) for v in climb(jnp.asarray(t)))
     first = np.zeros(p) if start is None else np.r_[start, np.zeros(p - len(start))]
-    top = minimize(down, first, jac=True, method="L-BFGS-B", options=dict(gtol=CONFIG["flat"], maxiter=100)).x
+    top = minimize(down, first, jac=True, method="L-BFGS-B", options=dict(gtol=CONFIG["flat"], maxiter=CONFIG["climb"])).x
     e = CONFIG["step"]
     sides = each(lambda d: down(top + d)[1], np.concatenate([e * np.eye(p), -e * np.eye(p)]))
     H = (np.stack(sides[:p]) - np.stack(sides[p:])) / (2 * e)
@@ -170,14 +176,18 @@ def settle(m, P, votes, *, seed, many=CONFIG["last"], start=None):
     # never wider than the prior, a standard normal
     m0, C = top, (turn / np.maximum(size, 1.0)) @ turn.T * CONFIG["widen"] ** 2
     rng, nu = np.random.default_rng(seed), FIELDS["tails"]
+
+    def weighed(draws, m0, C):
+        z = rng.normal(size=(draws, p)) / np.sqrt(rng.chisquare(nu, (draws, 1)) / nu)
+        T = m0 + z @ np.linalg.cholesky(C).T
+        log_w = np.array(each(lambda t: float(ask(jnp.asarray(t))), T))
+        return T, log_w + norm.logpdf(T).sum(1) - multivariate_t.logpdf(T, m0, C, df=nu)
+
     good = False
     for i in range(CONFIG["rounds"] + 1):
         ends = good or i == CONFIG["rounds"]
         draws = many if ends else CONFIG["search"]
-        z = rng.normal(size=(draws, p)) / np.sqrt(rng.chisquare(nu, (draws, 1)) / nu)
-        T = m0 + z @ np.linalg.cholesky(C).T
-        log_w = np.array(each(lambda t: float(ask(jnp.asarray(t))), T))
-        log_w = log_w + norm.logpdf(T).sum(1) - multivariate_t.logpdf(T, m0, C, df=nu)
+        T, log_w = weighed(draws, m0, C)
         w = np.exp(log_w - log_w.max())
         if ends:
             break
@@ -188,6 +198,12 @@ def settle(m, P, votes, *, seed, many=CONFIG["last"], start=None):
             soft = soft ** FIELDS["soften"]
             soft /= soft.sum()
         m0, C = moments(T, soft)
+    # a posterior with two tops needs more draws from the same place
+    for _ in range(CONFIG["again"]):
+        if 1 / ((w / w.sum()) ** 2).sum() >= CONFIG["least"]:
+            break
+        T, log_w = (np.concatenate(v) for v in zip((T, log_w), weighed(many, m0, C), strict=True))
+        w = np.exp(log_w - log_w.max())
     fit = Fit(T, w / w.sum(), float(np.log(w.mean()) + log_w.max()), m, top)
     if fit.worth() < CONFIG["least"]:
         raise ValueError(f"the draws of the dials are worth only {fit.worth():.0f}")

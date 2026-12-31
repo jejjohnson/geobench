@@ -66,7 +66,7 @@ if __name__ == "__main__":
             ],
             winds=dict(rain=rounded(maps["wind_cells"], 3), real=rounded(maps["real_cells"], 1)),
             firm=rounded(maps["firm_cells"], 2),
-            adds=dict(rain=[percent(v) for v in maps["own_cells_adds"]], real=[percent(v) for v in (maps["lift_cells"][:, None] * slope)]),
+            adds=dict(rain=[percent(v) for v in maps["own_cells_adds"]], real=[percent([v * slope[0], *sorted(v * slope[1:])]) for v in maps["lift_cells"]]),
             lift=rounded(maps["lift_cells"], 2),
             widths={k: rounded(np.array(v) - wide["land"][0], 1) for k, v in wide.items() if k not in ("widths", "land", "few")} | dict(at=wide["widths"]),
             gains={k: {t: rounded(v[t]["gain"], 1) for t in ("gauges", "blocks")} for k, v in fit["models"].items() if k != "land"},

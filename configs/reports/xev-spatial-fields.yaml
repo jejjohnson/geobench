@@ -237,9 +237,10 @@ fetch_hillsides:
 hillside:
   reach: [1.0, 0.5]  # the priors of the slopes of log μ and log(σ/μ) for each unit of a feature
   rise: 10.0  # m per km: the unit of the rise of the land
-  gust: 0.5  # the prior size of a rain wind: log μ for each unit of rise
+  gust: 0.5  # the prior size of a rain wind, log μ for each unit of rise, and of the one slope of the steepness and of the lift
   around: 75.0  # km: the bell curve over which the winds of the gauges are averaged
   flat: 0.02  # nats for each unit of a dial: where the climb ends
+  climb: 100  # steps up to the top, at most
   step: 0.05  # of a dial, for the second derivatives
   widen: 1.15
   search: 250  # draws of the dials in a round
@@ -248,13 +249,14 @@ hillside:
   enough: 6  # draws for each dial that must carry the weight, or it is softened
   last: 400  # draws of the last round
   least: 60  # what they must be worth
+  again: 5  # times that so many are added, at most, if they are worth less
   seed: 0
 
 fit_hillsides:
   width: 20  # km: the hillsides of all fits but those of `fit_hillside_widths`
   folds: 10
   block: [1.0, 1.3]  # degrees of latitude and longitude: about 110 km
-  dials: 50  # draws of the dials for the tests and the maps
+  dials: 100  # draws of the dials for the tests and the maps
   draws: 1000  # of the numbers at hidden gauges
   each: 20  # draws of the wind for each of the dials
   redrawn: 2000  # times that the blocks are drawn again
