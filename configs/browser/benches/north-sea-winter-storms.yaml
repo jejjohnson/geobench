@@ -1,0 +1,24 @@
+# A tutorial report on gales over the North Sea and the NAO. Its page shows the report's figures.
+id: north-sea-winter-storms
+problem: extreme-values
+dataset: north-sea-wind
+name: "Winter storms and the NAO"
+report: xev-seven-cases
+drawn_by: draw_storms
+hidden: "Every eighth winter at a time"
+seen: "Every hour of 74 winters at one point, and the NAO of each month"
+rival: constant-rate
+verdict: >-
+  The NAO moves the number of gales, and a little how strong they are, but not the number of lows that pass. On hidden
+  winters nearly all of the gain is in the number. A forecast of the NAO made in November brings only a small part of
+  what the index itself knows.
+# The report's figures, by the name of their file: its stage `draw_storms` writes them for this page.
+figures:
+  gales: "The gales of 74 winters"
+  months: "How many gales a month brings"
+  effects: "What one unit of the NAO does"
+  curves: "How rare a wind is, by the NAO"
+  share: "More gales, or stronger ones"
+  skill: "What a forecast of the NAO is worth"
+next: >-
+  The same for a whole coast, with the water level.
