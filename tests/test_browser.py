@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import ast
 import base64
+import dataclasses
 import datetime
 import json
 import re
@@ -16,8 +17,9 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.browser import estimates, fills, gaps, records, sections
+from geobench.browser import alarms, estimates, fills, gaps, records, sections
 from geobench.core.fields import (
+    AlarmedSeries,
     EstimatedReadings,
     FilledMaps,
     FilledSeries,
@@ -72,7 +74,10 @@ def test_everything_the_repository_holds_is_in_the_browser(shown):
 def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
     scenario = _yaml(ROOT / "configs" / "scenarios" / f"{bench['scenario']}.yaml")
     saved = {v["id"] for v in scenario["variants"] if v.get("save_fields")}
-    used = {name for result in bench["results"] for name in result["maps"].values()}
+    # a scenario may have several benches, such as one for each of its gauges
+    together = [b for b in OF_SCENARIOS if b["scenario"] == bench["scenario"]]
+    results = [result for b in together for result in b["results"]]
+    used = {name for result in results for name in result["maps"].values()}
     # a variant saved and not shown would be new data that nobody sees
     assert used == saved
     stage = _yaml(ROOT / "dvc.yaml")["stages"]["browser_bench"]["foreach"]
@@ -249,6 +254,36 @@ def test_the_sections_have_the_scores_the_scenario_reported(bench, scenario, sam
 
 
 # --- the records ---
+
+
+RIVER = [b for b in OF_SCENARIOS if b["scenario"] == "river_begins_to_rise_v1"]
+
+
+def test_every_variant_of_the_rivers_is_on_a_page():
+    path = ROOT / "configs/scenarios/river_begins_to_rise_v1.yaml"
+    ran = {variant["id"] for variant in yaml.safe_load(path.read_text())["variants"]}
+    shown = {v for b in RIVER for r in b["results"] for v in r["maps"].values()}
+    assert shown == ran
+
+
+@pytest.mark.parametrize("bench", RIVER, ids=lambda bench: bench["id"])
+def test_the_rises_have_the_scores_the_scenario_reported(bench):
+    ran = json.loads(
+        (ROOT / "results/metrics/kb/river_begins_to_rise_v1.json").read_text()
+    )
+    scored = json.loads((METRICS / f"{bench['id']}.json").read_text())
+    for result in bench["results"]:
+        rival = result["from"] == "rival_alarms"
+        for part, variant in result["maps"].items():
+            key, who = f"{result['id']}.{part}", "rival_" if rival else ""
+            loss = "baseline_error" if rival else "error"
+            pairs = [("loss", loss)]
+            pairs += [(name, f"{who}{name}") for name in ("caught", "false_alarms")]
+            for ours, theirs in pairs:
+                assert scored[f"{key}.{ours}"] == pytest.approx(
+                    ran[f"{variant}.{theirs}"]
+                ), (key, ours)
+            assert scored[f"{part}.cells"] == ran[f"{variant}.rises"]
 
 
 def test_a_typed_name_that_is_no_metric_is_an_error():
@@ -716,3 +751,76 @@ def test_the_files_of_the_sections_hold_the_maps_and_the_visits(monkeypatch):
     inside = files["calibration"]["inside"]["chosen"]
     assert (inside[37], inside[38]) == (0.0, 0.25)
     assert inside[98] == 0.75
+
+
+def _marks(*where):
+    return np.isin(np.arange(9), where)
+
+
+# nine hourly readings: a rise from 2 to 4 in the first stretch, and one from 7 to 8
+ALARMED = AlarmedSeries(
+    seconds=3600 * np.arange(9),
+    splits=np.array([1, 1, 1, 1, 1, 2, 2, 2, 2]),
+    levels=np.array([1.0, 1.0, 1.0, 1.5, 2.0, 1.2, 1.0, 1.0, 1.6]),
+    usual=np.ones(9),
+    rising=_marks(2, 3, 4, 7, 8),
+    judged=_marks(0, 5),
+    # an hour early for the second rise, and missing the first with a false one
+    alarms=_marks(0, 5, 6),
+    # an hour late for the first rise, and again before it is over
+    rival_alarms=_marks(3, 4),
+)
+RISES = {
+    "parts": [{"id": "all"}],
+    "results": [
+        {"id": "sum", "from": "alarms", "maps": {"all": "tiny"}},
+        {"id": "level", "from": "rival_alarms", "maps": {"all": "tiny"}},
+    ],
+    "shown": {"step": 0.1, "around_h": 1},
+}
+PRICES = {
+    "score": {"early_h": 1, "missed_h": 12, "false_alarm_h": 12},
+    "variants": [{"id": "tiny", "score": {"false_alarm_h": 6}}],
+}
+
+
+def test_alarms_are_scored_by_hand():
+    metrics = alarms.score_alarms(RISES, PRICES, lambda variant: ALARMED)
+    # the first rise is missed (12) with a false alarm (6); the second is caught
+    # early (0), after a false alarm (6)
+    assert metrics["sum.all.loss_split_1"] == pytest.approx(18)
+    assert metrics["sum.all.loss_split_2"] == pytest.approx(6)
+    assert metrics["sum.all.loss"] == pytest.approx(12)
+    assert (metrics["sum.all.caught"], metrics["sum.all.false_alarms"]) == (1, 2)
+    assert metrics["sum.all.precision"] == pytest.approx(100 / 3)
+    assert metrics["sum.all.delay_h"] == 0
+    # the rival is an hour late for the first rise, and misses the second
+    assert metrics["level.all.loss_split_1"] == pytest.approx(1)
+    assert metrics["level.all.loss_split_2"] == pytest.approx(12)
+    assert metrics["level.all.loss"] == pytest.approx(6.5)
+    assert metrics["level.all.precision"] == pytest.approx(100)
+    assert (metrics["all.cells"], metrics["readings"]) == (2, 9)
+
+
+def test_a_method_that_caught_nothing_has_no_delay():
+    silent = dataclasses.replace(ALARMED, alarms=_marks())
+    metrics = alarms.score_alarms(RISES, PRICES, lambda variant: silent)
+    assert metrics["sum.all.loss"] == pytest.approx(12)
+    assert "sum.all.precision" not in metrics
+    assert "sum.all.delay_h" not in metrics
+
+
+def test_the_file_of_the_alarms_says_what_became_of_each():
+    record = alarms.alarm_files(RISES, PRICES, lambda variant: ALARMED)["record"]
+    assert record["alarms"]["all"]["sum"] == [[0, -1], [5, -1], [6, 1]]
+    assert record["alarms"]["all"]["level"] == [[3, 1], [4, 0]]
+    assert record["delays"]["all"] == {"sum": [None, 0.0], "level": [1.0, None]}
+    # the false alarm of hour 5 is within an hour of a rise, that of hour 0 is not
+    assert record["moments"] == [
+        {"from": 0, "to": 0, "rise": False},
+        {"from": 2, "to": 4, "rise": True},
+        {"from": 7, "to": 8, "rise": True},
+    ]
+    assert record["start"] == 0
+    np.testing.assert_allclose(_unpack(record["minutes"]), [0] + [60] * 8)
+    np.testing.assert_allclose(_unpack(record["levels"]), ALARMED.levels, atol=0.051)

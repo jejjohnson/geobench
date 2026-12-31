@@ -1,0 +1,55 @@
+# A bench of the browser (docs/apps/browser): the second gauge, whose sensor gives false echoes.
+# The scenario is that of kikuletwa-rise.yaml, which says what each key is; scored by
+# scripts/score_bench.py (stage browser_bench@kikavu-rise), so no number is typed here.
+id: kikavu-rise
+problem: detection
+dataset: tanzania-rivers
+name: When the Kikavu begins to rise, under false echoes
+scenario: river_begins_to_rise_v1
+hidden: "When each of the {twelve.cells:.0f} rises began. It is told afterwards, from the crest that came after."
+seen: "the readings up to the hour that is judged, {readings:,.0f} in all"
+rival: fixed-level
+split_name: stretch
+split_axis: First day of the stretch, in 2022
+splits: [1 Apr, 22 Apr, 28 Apr, 27 May]
+score: {name: Loss, unit: h, better: low}
+verdict: >-
+  This gauge can't judge either method. The sum catches {sum.twelve.caught:.0f} of
+  {twelve.cells:.0f} rises and the fixed level {level.twelve.caught:.0f}. They lose
+  {sum.twelve.loss:.1f} and {level.twelve.loss:.1f} hours for each rise, where no alarm at all would
+  lose 12.
+why: >-
+  The sensor gives false echoes: the level jumps by two metres or more from one reading to the next and
+  falls back within three readings. They pass any limit that a flood passes, so the limits
+  that lose least are too high for the floods.
+next: The same record with the echoes taken out first, by a rule that sees only the readings so far.
+
+parts:
+  - {id: twelve, label: A false alarm costs 12 hours, main: true}
+
+results:
+  - id: level
+    short: Fixed level
+    model: fixed-level
+    setup: the level that lost the fewest hours on the other three stretches
+    from: rival_alarms
+    maps: {twelve: other_gauge}
+  - id: sum
+    short: Sum of departures
+    model: sum-of-departures
+    setup: "against the median of the last day, slack 0.5, its limit chosen on the other three stretches"
+    from: alarms
+    maps: {twelve: other_gauge}
+
+# What the page's plots hold: the moment to start with, counted from 0, the hours to show on both
+# sides of it, and the step that levels are rounded to [m].
+shown: {moment: 2, around_h: 48, step: 0.005, axis: Level of the water, unit: m}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: flagged-record}
+  where: {plot: hits-and-precision}
+  range: {none: "An alarm is a yes or a no: no method here says how sure it is."}
+  blind: {plot: hits-and-precision}
+  # and the margin: does the order hold in every stretch?
+  steady: {plot: error-by-split}

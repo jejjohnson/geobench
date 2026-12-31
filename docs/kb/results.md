@@ -1079,6 +1079,66 @@ The 71 % to 76 % of the time on is not the share for the leaks of the basin. A l
 "Missed" also covers a leak that was too weak to see at that moment.
 :::
 
+### When a river begins to rise
+
+The Kikuletwa in northern Tanzania has a sensor that reads its level about once an hour, from April 2022 to April 2023 ([Mdegela et al. 2023](https://doi.org/10.1016/j.dib.2023.109395)).
+How soon after the water begins to rise can an alarm say so?
+
+The method adds up how far each reading stands above the usual level, the median of the last day, in units of the river's usual spread. It raises an alarm when the sum passes a limit ([Page 1954](https://doi.org/10.1093/biomet/41.1-2.100), known as CUSUM).
+Its rival is an alarm at one fixed level.
+A marine heatwave poses the same choice: count how long and how far the sea has been warmer than usual, or wait until it passes a set temperature.
+
+The start of each rise is told afterwards, from its crest. There are 13 rises of 0.3 m or more, and one more is left out because the sensor was silent on its way up.
+The score is the hours lost for each rise: from its start to the alarm, 12 if none came before the crest, plus 12 for each false alarm, shared out over the rises.
+The record is cut into four stretches with three or four rises each, and each is judged with the settings chosen on the other three.
+
+<!-- table: river_begins_to_rise_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the sum of departures from the last day's level | 12.926 | 12.003 | -0.077 | 1 of 4 | fail | pass | the sentence |
+| the sum, against a set height above the last day's level | 12.926 | 10.544 | -0.226 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the sum, with one usual level for the whole year | 14.769 | 12.003 | -0.230 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the sum, with the textbook limit of 5 spreads | 16.312 | 12.003 | -0.359 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the Kikavu, whose sensor gives false echoes | 18.857 | 13.714 | -0.375 | 1 of 4 | fail | fail | the sentence |
+| the usual level from the last two days | 14.925 | 12.003 | -0.243 | 2 of 4 | fail | pass | the sentence |
+| a false alarm costs 4 hours instead of 12 | 8.927 | 10.234 | +0.128 | 3 of 4 | fail | pass | the sentence |
+| a false alarm costs 24 hours instead of 12 | 17.619 | 9.772 | -0.803 | 2 of 4 | fail | pass | the sentence |
+| only rises of half a metre or more count | 16.731 | 12.549 | -0.333 | 0 of 4 | fail | pass | the sentence |
+| the sum, against no alarm at all | 12.926 | 12.000 | -0.077 | 3 of 4 | fail | added later | the sentence |
+| a reading counts once the next one is as high | 8.697 | 10.080 | +0.137 | 3 of 4 | fail | added later | strategy `cusum_change_point` |
+| false alarms at 4 hours, against a set height above the last day's level | 8.927 | 6.388 | -0.397 | 1 of 4 | fail | added later | strategy `cusum_change_point` |
+<!-- end table -->
+
+<!-- table: river_begins_to_rise_v1 alarms -->
+| Variant | Rises | Caught, method | False alarms, method | After the start (h), method | Setting, method | Caught, rival | False alarms, rival | After the start (h), rival | Setting, rival |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| the sum of departures from the last day's level | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the sum, against a set height above the last day's level | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 11 | 5 | 5.7 | 0.44 to 0.6 |
+| the sum, with one usual level for the whole year | 13 | 0 | 3 |  | 100 to 631 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the sum, with the textbook limit of 5 spreads | 13 | 12 | 14 | 2.7 | 5 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the Kikavu, whose sensor gives false echoes | 7 | 1 | 4 | 32.1 | 158 to 1e+03 | 0 | 1 |  | 1.4 to 1.5 |
+| the usual level from the last two days | 13 | 9 | 8 | 6.7 | 1.58 to 50.1 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| a false alarm costs 4 hours instead of 12 | 13 | 12 | 16 | 3.3 | 2.51 to 15.8 | 6 | 5 | 6.5 | 2.25 to 3.05 |
+| a false alarm costs 24 hours instead of 12 | 13 | 8 | 5 | 7.4 | 12.6 to 50.1 | 7 | 1 | 5.9 | 2.65 to 3.05 |
+| only rises of half a metre or more count | 11 | 4 | 6 | 9.5 | 10 to 126 | 8 | 6 | 5.0 | 2.5 to 2.7 |
+| the sum, against no alarm at all | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 0 | 0 |  |  |
+| a reading counts once the next one is as high | 13 | 10 | 2 | 5.3 | 10 to 20 | 7 | 3 | 3.3 | 2.35 to 2.7 |
+| false alarms at 4 hours, against a set height above the last day's level | 13 | 12 | 16 | 3.3 | 2.51 to 15.8 | 13 | 13 | 2.4 | 0.12 to 0.16 |
+<!-- end table -->
+
+The settings are those of the four stretches, from the lowest to the highest: the sum's limit in usual spreads, and the rival's height in metres.
+
+- **The claim fails here.** We expected the sum to win and it loses, narrowly: it catches as many rises as the fixed level, with as many false alarms, and later.
+- **At this price neither beats silence.** No alarm at all loses 12 hours for each rise, and neither rule does better than that.
+- **The rises are steep for a sum.** Half of them go from low to crest in four hours or less, and the river is read once an hour. A sum needs several high readings, and by then the water is nearly at its crest.
+- **The usual level seems to help more than the sum.** An alarm on the height above the last day needs one reading. It loses fewer hours than the sum at both prices, and catches all 13 rises when a false alarm costs 4 hours.
+- **Two high readings in a row are what the sum wants.** Some of its false alarms are echoes of the sensor: one reading more than a metre too high, with ordinary ones before and after it. When a reading counts only once the next one is as high, the sum goes from five false alarms to two, and loses 8.7 hours for each rise. No other rule we ran at this price loses fewer. We tried this after seeing the first results, and only the sum and the fixed level had the help.
+- **None of these gains is a win.** By our rule a gain has to be larger than its spread between the four stretches, and none is: not that of the sum with two readings, not that of the sum over the fixed level when false alarms are cheap, and not that of the height over the sum.
+- **The limit is hard to choose.** With about ten rises to learn from, it lands anywhere from 10 to 50. The textbook limit of 5 gives 14 false alarms.
+- **The second gauge is no test.** The level of the Kikavu jumps by two metres or more 17 times from one reading to the next, and each time it falls back within three readings. These are false echoes, and they pass any limit that a flood passes.
+- **Not tested:** other seasons. All rises but one fall between 16 April and 11 June 2022, so this is one rainy season and not a year of floods.
+- **Tried after the first run**, and marked so in the table: silence, two readings in a row, and the height above the last day at the lower price.
+
 ## 23. The Florida Current again: the days ahead
 
 One question on the daily transport of section 12: what to expect one to ten days ahead, from an average that gives each older reading less weight (exponential smoothing).

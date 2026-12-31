@@ -79,9 +79,16 @@ ${out.length ? `<p class="dim small">Not run for this part: ${out.map((r) => esc
   const facts = (rows) => `<dl class="facts">${rows.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
   const plotPlace = (b, name) => `<div class="plot" data-plot="${esc(name)}" data-bench="${esc(b.id)}"><div class="read"></div><div class="stage"></div><div class="controls"></div></div>`;
   function plots(b) {
+    // a plot that answers two questions is drawn at the first
+    const drawn = {};
+    const place = (name, question) => {
+      if (drawn[name]) return `<p>The plot above, under “${drawn[name]}”, shows this too.</p>`;
+      drawn[name] = question;
+      return plotPlace(b, name);
+    };
     return Object.entries(QUESTIONS).filter(([key]) => b.plots[key]).map(([key, question]) => {
       const { plot, none } = b.plots[key];
-      return `<section><h3>${question}</h3>${none ? `<p>${EMPTY("No plot")} ${esc(none)}</p>` : [plot].flat().map((name) => plotPlace(b, name)).join("")}</section>`;
+      return `<section><h3>${question}</h3>${none ? `<p>${EMPTY("No plot")} ${esc(none)}</p>` : [plot].flat().map((name) => place(name, question)).join("")}</section>`;
     }).join("");
   }
   // the figures of a tutorial report: pages of their own, so each stands in a frame

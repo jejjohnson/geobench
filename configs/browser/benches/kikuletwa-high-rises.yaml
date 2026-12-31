@@ -1,0 +1,52 @@
+# A bench of the browser (docs/apps/browser): only the rises of half a metre or more.
+# The scenario is that of kikuletwa-rise.yaml, which says what each key is; scored by
+# scripts/score_bench.py (stage browser_bench@kikuletwa-high-rises), so no number is typed here.
+id: kikuletwa-high-rises
+problem: detection
+dataset: tanzania-rivers
+name: When a river begins to rise, by half a metre or more
+scenario: river_begins_to_rise_v1
+hidden: "When each of the {twelve.cells:.0f} rises began. It is told afterwards, from the crest that came after."
+seen: "the readings up to the hour that is judged, {readings:,.0f} in all"
+rival: fixed-level
+split_name: stretch
+split_axis: First day of the stretch, in 2022
+splits: [1 Apr, 22 Apr, 30 Apr, 27 May]
+score: {name: Loss, unit: h, better: low}
+verdict: >-
+  With only the higher rises to catch, the sum loses {sum.twelve.loss:.1f} hours for each and a fixed
+  alarm level {level.twelve.loss:.1f}. No alarm at all would lose 12.
+why: >-
+  With {twelve.cells:.0f} rises, two or three to a stretch, the sum's limit has little to be learnt
+  from. It catches {sum.twelve.caught:.0f}, and the fixed level {level.twelve.caught:.0f}.
+next: More years of the same river, so that the limit is chosen on more than eight or nine rises.
+
+parts:
+  - {id: twelve, label: A false alarm costs 12 hours, main: true}
+
+results:
+  - id: level
+    short: Fixed level
+    model: fixed-level
+    setup: the level that lost the fewest hours on the other three stretches
+    from: rival_alarms
+    maps: {twelve: rises_of_half_a_metre}
+  - id: sum
+    short: Sum of departures
+    model: sum-of-departures
+    setup: "against the median of the last day, slack 0.5, its limit chosen on the other three stretches"
+    from: alarms
+    maps: {twelve: rises_of_half_a_metre}
+
+# What the page's plots hold: the moment to start with, counted from 0, the hours to show on both
+# sides of it, and the step that levels are rounded to [m].
+shown: {moment: 1, around_h: 48, step: 0.005, axis: Level of the water, unit: m}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: flagged-record}
+  where: {plot: hits-and-precision}
+  range: {none: "An alarm is a yes or a no: no method here says how sure it is."}
+  blind: {plot: hits-and-precision}
+  # and the margin: does the order hold in every stretch?
+  steady: {plot: error-by-split}

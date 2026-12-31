@@ -1,0 +1,91 @@
+# A bench of the browser (docs/apps/browser): one problem on one dataset, with a fixed part
+# hidden, and a score for each part. The scenario runs the methods and saves their alarms;
+# scripts/score_bench.py scores them (stage browser_bench@kikuletwa-rise), so no number is typed
+# here. .claude/rules/browser.md says what each key is.
+id: kikuletwa-rise
+problem: detection
+dataset: tanzania-rivers
+name: When a river in Tanzania begins to rise
+scenario: river_begins_to_rise_v1
+hidden: "When each of the {twelve.cells:.0f} rises began. It is told afterwards, from the crest that came after."
+seen: "the readings up to the hour that is judged, {readings:,.0f} in all"
+rival: fixed-level
+# How the splits, numbered from 1, are called on the page, and the day each begins.
+split_name: stretch
+split_axis: First day of the stretch, in 2022
+splits: [1 Apr, 25 Apr, 2 May, 27 May]
+# The hours lost for each rise: from its start to its alarm, 12 if none came before the crest,
+# and the price of the false alarms, shared out over the rises.
+score: {name: Loss, unit: h, better: low}
+# A name in braces is one of this bench's metrics.
+verdict: >-
+  Adding up how far the river stands above usual loses {sum.twelve.loss:.1f} hours for each rise. A
+  fixed alarm level loses {level.twelve.loss:.1f}, and no alarm at all {silence.twelve.loss:.1f}. If a
+  reading counts only once the next is as high, the sum loses {confirmed.twelve.loss:.1f}, a gain that
+  four stretches are too few to be sure of.
+why: >-
+  Half the rises go from low to crest in four hours or less, and the river is read once an hour. A sum needs several
+  high readings before it passes its limit, and by then the water is nearly at its crest. One high
+  reading already says it: an alarm on the height above the last day catches
+  {height.four.caught:.0f} of {four.cells:.0f} rises when false alarms are cheap,
+  {height.four.delay_h:.1f} hours after the start, and the sum {sum.four.caught:.0f}, after
+  {sum.four.delay_h:.1f}.
+next: >-
+  A large river that takes days to rise, where the sum has the time to add up. And more years: all
+  rises but one of this record fall between April and June 2022.
+
+# One score for each part, by what a false alarm costs. A missed rise costs 12 hours in all.
+parts:
+  - {id: twelve, label: A false alarm costs 12 hours, main: true}
+  - {id: four, label: A false alarm costs 4 hours, main: true}
+  - {id: day, label: A false alarm costs 24 hours, main: true}
+
+# Who answered. `maps` names, for each part, the variant of the scenario that holds the alarms,
+# and `from` which column of its file they are. `short` is the name in a plot,
+# and `like` names the result whose colour it shares there.
+results:
+  - id: level
+    short: Fixed level
+    model: fixed-level
+    setup: the level that lost the fewest hours on the other three stretches
+    from: rival_alarms
+    maps: {twelve: baseline, four: cheap_false_alarms, day: dear_false_alarms}
+  - id: sum
+    short: Sum of departures
+    model: sum-of-departures
+    setup: "against the median of the last day, slack 0.5, its limit chosen on the other three stretches"
+    from: alarms
+    maps: {twelve: baseline, four: cheap_false_alarms, day: dear_false_alarms}
+  - id: confirmed
+    short: Sum, two in a row
+    like: sum
+    model: sum-of-departures
+    setup: "the same, and a reading counts once the next is as high; tried after the first results"
+    from: alarms
+    maps: {twelve: confirmed_readings}
+  - id: height
+    short: Height above the last day
+    model: height-above-usual
+    setup: "against the median of the last day, its height chosen on the other three stretches"
+    from: rival_alarms
+    maps: {twelve: against_a_set_rise, four: cheap_against_a_set_rise}
+  - id: silence
+    short: No alarm
+    model: no-alarm
+    setup: nothing to set
+    from: rival_alarms
+    # it raises no false alarm, so their price changes nothing
+    maps: {twelve: against_silence, four: against_silence, day: against_silence}
+
+# What the page's plots hold: the moment to start with, counted from 0, the hours to show on both
+# sides of it, and the step that levels are rounded to [m].
+shown: {moment: 1, around_h: 48, step: 0.005, axis: Level of the water, unit: m}
+
+# The plots of the page, by the question each answers. A question with no plot says why.
+plots:
+  right: {plot: flagged-record}
+  where: {plot: hits-and-precision}
+  range: {none: "An alarm is a yes or a no: no method here says how sure it is."}
+  blind: {plot: hits-and-precision}
+  # and the margin: does the order hold in every stretch?
+  steady: {plot: error-by-split}
