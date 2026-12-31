@@ -1,0 +1,139 @@
+# The fits and figures of pages 22.3 and 22.4 of the extremes series, the quakes of Central Italy in space and time: `pixi run dvc repro reports/xev-italy-aftershocks/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The four fits take about three quarters of an hour on four cores.
+# The quakes are those of chapter 16 (`../xev-central-italy`).
+stages:
+  fit_etas:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_etas.py
+    deps:
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - etas.py
+      - fit_etas.py
+      - past_map.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_etas
+    outs:
+      - fits/etas.json
+  fit_forecast:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_forecast.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - etas.py
+      - fit_forecast.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_forecast
+    outs:
+      - fits/forecast.json
+  fit_residuals:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_residuals.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - etas.py
+      - fit_residuals.py
+      - pyproject.toml
+      - residuals.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_residuals
+          - residuals
+    outs:
+      - fits/residuals.json
+  fit_residuals_study:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python fit_residuals_study.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - etas.py
+      - fit_residuals_study.py
+      - pyproject.toml
+      - residuals.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_residuals_study
+          - residuals
+    outs:
+      - fits/residuals_study.json
+  draw_etas:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_etas.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - draw_etas.py
+      - etas.js
+      - etas.py
+      - fits/etas.json
+      - fits/forecast.json
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_forecast
+    outs:
+      - ../../docs/apps/browser/data/central-italy-etas
+      - html/etas
+  draw_space_residuals:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python draw_space_residuals.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-central-italy/data/quakes.csv
+      - ../xev-central-italy/quakes.py
+      - draw_etas.py
+      - draw_space_residuals.py
+      - etas.py
+      - fits/residuals.json
+      - fits/residuals_study.json
+      - pyproject.toml
+      - shared.js
+      - space_residuals.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-italy-aftershocks.yaml:
+          - etas
+          - fit_forecast
+          - fit_residuals_study
+    outs:
+      - ../../docs/apps/browser/data/central-italy-space-residuals
+      - html/space_residuals

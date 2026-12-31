@@ -36,7 +36,7 @@ fit_etas:
 
 fit_forecast:
   days: 7.0  # ahead
-  futures: 200  # made for each forecast
+  futures: 2000  # made for each forecast
   cell: 5.0  # km
   best: 10  # cells: how many of the quakes fall into the likeliest ones
   moments: ["2016-08-24 12:00", "2016-10-26 12:00", "2016-10-29 12:00", "2016-10-30 12:00", "2017-01-18 00:00", "2017-01-18 18:00", "2017-06-01 00:00"]
@@ -45,3 +45,26 @@ fit_forecast:
   near: 10.0  # km from a town
   cores: 4
   seed: 1
+
+residuals:
+  given: 5.0  # magnitude: these quakes are taken as they came, and only the smaller ones are counted
+  points: 2000  # of each quake's cloud, to share its children among the cells
+  cell: 5.0  # km: the side of the fine cells
+  coarse: [3, 2]  # fine cells to the east and to the north in a coarse one
+  spans: 12  # equal parts of the year
+  sectors: 12  # of a half circle: the directions of the children of the given quakes
+  rings: [0.0, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 200.0]  # km from the parent
+
+fit_residuals:
+  models: [etas, stretched]
+  copies: 200  # made years of each
+  shown: {model: etas, copy: 0}  # a made year in the figure, with nothing wrong
+  jobs: {cores: 4}
+  seed: 2
+
+fit_residuals_study:
+  copies: 60  # made years of each kind
+  level: 0.95  # a check gives an alarm above this quantile of the years without a mistake
+  blind: {share: 0.5, days: 0.5}  # of the small quakes this share is missing for so long after a given one
+  jobs: {cores: 4}
+  seed: 3

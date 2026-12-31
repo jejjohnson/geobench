@@ -45,12 +45,12 @@ def in_best(score, came):
     return float(came[sure].sum() + came[tied].sum() * left / tied.sum())
 
 
-def forecast(day, seed):
-    """What the quakes before a day say about the next seven days, and what came."""
+def forecast(day, seed, year=False):
+    """What the quakes before a day say about the next seven days, and what came. `year` takes the numbers of the whole year instead of a fit to the days before."""
     quakes, rng = all_quakes(), np.random.default_rng([CONFIG["seed"], seed])
     before = quakes.those(quakes.time < day)
     came = quakes.those((quakes.time >= day) & (quakes.time < day + AHEAD))
-    q = fitted("etas", filled(quakes, 0.0, day))
+    q = fitted("etas", filled(quakes, 0.0, DAYS if year else day))
     beta = slope_of_sizes(before.size)
     many, strong, total = [], [], np.zeros([len(e) - 1 for e in EDGES])
     near = {k: 0 for k in TOWNS}
@@ -96,10 +96,11 @@ if __name__ == "__main__":
     weeks = np.arange(SEEN, DAYS - AHEAD + 1e-9, AHEAD)
     moments = [days_since(m) for m in CONFIG["moments"]]
     days = [*weeks.tolist(), *moments]
-    found = run_jobs(
-        forecast, [(d, i) for i, d in enumerate(days)], cores=CONFIG["cores"]
-    )
-    weekly, shown = found[: len(weeks)], found[len(weeks) :]
+    tasks = [(d, i) for i, d in enumerate(days)]
+    tasks += [(d, i, True) for d, i in tasks[len(weeks) :]]
+    found = run_jobs(forecast, tasks, cores=CONFIG["cores"])
+    weekly, rest = found[: len(weeks)], found[len(weeks) :]
+    shown, borrowed = rest[: len(moments)], rest[len(moments) :]
     for row in weekly:
         for key in ("map", "quakes", "sizes", "towns"):
             del row[key]
@@ -116,11 +117,11 @@ if __name__ == "__main__":
         ),
         cells=int(np.prod([len(e) - 1 for e in EDGES])),
         moments=[
-            dict(when=when, **row)
-            for when, row in zip(CONFIG["moments"], shown, strict=True)
+            dict(when=when, year=dict(range=b["range"], strong=b["strong"]), **row)
+            for when, row, b in zip(CONFIG["moments"], shown, borrowed, strict=True)
         ],
     )
     (HERE / "fits/forecast.json").write_text(json.dumps(out, indent=1))
     print({k: v for k, v in out.items() if k not in ("weeks", "moments")})
-    for r in weekly + shown:
+    for r in found:
         print({k: v for k, v in r.items() if k not in ("map", "quakes", "sizes")})

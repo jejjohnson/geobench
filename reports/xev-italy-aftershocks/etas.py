@@ -35,6 +35,7 @@ MODELS = {
     "sizes": ("omori", "cloud", "sizes"),
     "etas": ("omori", "cloud", "sizes", "grow"),
     "stretched": ("omori", "cloud", "sizes", "grow", "stretch"),
+    "normal": ("omori", "sizes", "grow"),
 }
 LABELS = {
     "library": [0, 1, 2, 5],
@@ -43,6 +44,7 @@ LABELS = {
     "sizes": [0, 1, 2, 3, 4, 5, 6],
     "etas": [0, 1, 2, 3, 4, 5, 6, 7],
     "stretched": list(range(10)),
+    "normal": [0, 1, 2, 3, 4, 5, 7],
 }
 
 

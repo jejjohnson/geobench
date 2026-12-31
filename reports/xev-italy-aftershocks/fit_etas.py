@@ -38,7 +38,7 @@ from geobench.tutorials.weighted import weighted_draws
 
 
 CONFIG = read_settings(__file__)
-LADDER = [m for m in MODELS if m != "stretched"]
+LADDER = list(MODELS)[:5]  # the others are for 22.4
 
 
 def in_nats(model, q, data, rate):
@@ -172,6 +172,7 @@ if __name__ == "__main__":
                 for j in np.argsort(-share[i])[: CONFIG["parents"]]
             ],
             children=float(share[:, i].sum()),
+            share=np.round(share[:, i], 4).tolist(),
         )
         for i in strong
     ]

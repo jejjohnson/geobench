@@ -1,0 +1,1106 @@
+schema: '2.0'
+stages:
+  fit_etas:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_etas.py
+    deps:
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fit_etas.py
+      hash: md5
+      md5: 8edc765a90cc50dc7aefeb2e24edfeff
+      size: 7621
+    - path: past_map.py
+      hash: md5
+      md5: 2e170354ab13bf8526e94407524a4ab1
+      size: 1270
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_etas:
+          strong:
+          - 5.0
+          - 4.0
+          parents: 3
+          posterior:
+            proposed:
+            - 1000
+            - 3000
+            least: 200.0
+            kept: 1000
+            batch: 8
+            step: 0.001
+          sums:
+            delays:
+            - 0.0007
+            - 3000.0
+            - 60
+            kilometres:
+            - 0.05
+            - 60.0
+            - 60
+          sizes:
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 6.5
+          year: 365.0
+          bootstrap:
+            draws: 2000
+            days: 7.0
+          seed: 0
+    outs:
+    - path: fits/etas.json
+      hash: md5
+      md5: 304ea365a378b296c5d464ba376fc746
+      size: 122711
+  fit_forecast:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_forecast.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fit_forecast.py
+      hash: md5
+      md5: 110854bcce680fe8b66b36bcb0340eea
+      size: 4969
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_forecast:
+          days: 7.0
+          futures: 2000
+          cell: 5.0
+          best: 10
+          moments:
+          - 2016-08-24 12:00
+          - 2016-10-26 12:00
+          - 2016-10-29 12:00
+          - 2016-10-30 12:00
+          - 2017-01-18 00:00
+          - 2017-01-18 18:00
+          - 2017-06-01 00:00
+          strong:
+          - 4.0
+          - 5.0
+          towns:
+            Amatrice:
+            - 42.6295
+            - 13.2905
+            Norcia:
+            - 42.7927
+            - 13.094
+            Visso:
+            - 42.9305
+            - 13.088
+            Camerino:
+            - 43.1355
+            - 13.0686
+          near: 10.0
+          cores: 4
+          seed: 1
+    outs:
+    - path: fits/forecast.json
+      hash: md5
+      md5: 635ae68327d115ea5ed88233aa248873
+      size: 98313
+  fit_residuals:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_residuals.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fit_residuals.py
+      hash: md5
+      md5: aa2990f608cc23c205b6f8c8b715f7fe
+      size: 6546
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: residuals.py
+      hash: md5
+      md5: 0d32aad593ec18369cf7f4b15b27a8eb
+      size: 5997
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_residuals:
+          models:
+          - etas
+          - stretched
+          copies: 200
+          shown:
+            model: etas
+            copy: 0
+          jobs:
+            cores: 4
+          seed: 2
+        residuals:
+          given: 5.0
+          points: 2000
+          cell: 5.0
+          coarse:
+          - 3
+          - 2
+          spans: 12
+          sectors: 12
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 200.0
+    outs:
+    - path: fits/residuals.json
+      hash: md5
+      md5: 50dc1b44f11e72d4029e55a504a8e7f2
+      size: 70951
+  fit_residuals_study:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      fit_residuals_study.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fit_residuals_study.py
+      hash: md5
+      md5: 3411ecbce435fbe4d1723b39e7478271
+      size: 2995
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: residuals.py
+      hash: md5
+      md5: 0d32aad593ec18369cf7f4b15b27a8eb
+      size: 5997
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_residuals_study:
+          copies: 60
+          level: 0.95
+          blind:
+            share: 0.5
+            days: 0.5
+          jobs:
+            cores: 4
+          seed: 3
+        residuals:
+          given: 5.0
+          points: 2000
+          cell: 5.0
+          coarse:
+          - 3
+          - 2
+          spans: 12
+          sectors: 12
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 200.0
+    outs:
+    - path: fits/residuals_study.json
+      hash: md5
+      md5: 5a65f22ebef2e2be7d25fa8509567137
+      size: 1627
+  draw_etas:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      draw_etas.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: draw_etas.py
+      hash: md5
+      md5: e9f5d4166a434345bd33d16878e1d712
+      size: 2716
+    - path: etas.js
+      hash: md5
+      md5: c266a1b357ff2b4dd7964c905f3a7080
+      size: 7752
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fits/etas.json
+      hash: md5
+      md5: 304ea365a378b296c5d464ba376fc746
+      size: 122711
+    - path: fits/forecast.json
+      hash: md5
+      md5: 635ae68327d115ea5ed88233aa248873
+      size: 98313
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: shared.js
+      hash: md5
+      md5: c44ad7644c21008ed174416951875cad
+      size: 3909
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_forecast:
+          days: 7.0
+          futures: 2000
+          cell: 5.0
+          best: 10
+          moments:
+          - 2016-08-24 12:00
+          - 2016-10-26 12:00
+          - 2016-10-29 12:00
+          - 2016-10-30 12:00
+          - 2017-01-18 00:00
+          - 2017-01-18 18:00
+          - 2017-06-01 00:00
+          strong:
+          - 4.0
+          - 5.0
+          towns:
+            Amatrice:
+            - 42.6295
+            - 13.2905
+            Norcia:
+            - 42.7927
+            - 13.094
+            Visso:
+            - 42.9305
+            - 13.088
+            Camerino:
+            - 43.1355
+            - 13.0686
+          near: 10.0
+          cores: 4
+          seed: 1
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-etas
+      hash: md5
+      md5: b02b8d1786407d66c1c2ad83999708db.dir
+      size: 700005
+      nfiles: 7
+    - path: html/etas
+      hash: md5
+      md5: b02b8d1786407d66c1c2ad83999708db.dir
+      size: 700005
+      nfiles: 7
+  draw_space_residuals:
+    cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
+      draw_space_residuals.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-central-italy/data/quakes.csv
+      hash: md5
+      md5: bd09bf01c1eca65b8fde741b3b098352
+      size: 260589
+    - path: ../xev-central-italy/quakes.py
+      hash: md5
+      md5: f9d826b6d563becb367ccc8d5eef4a5b
+      size: 8127
+    - path: draw_etas.py
+      hash: md5
+      md5: e9f5d4166a434345bd33d16878e1d712
+      size: 2716
+    - path: draw_space_residuals.py
+      hash: md5
+      md5: 52fe415da082cf70a0baf33f59137d23
+      size: 2127
+    - path: etas.py
+      hash: md5
+      md5: 6d5da8f7f754ab8afee3171b15e6ead4
+      size: 12971
+    - path: fits/residuals.json
+      hash: md5
+      md5: 50dc1b44f11e72d4029e55a504a8e7f2
+      size: 70951
+    - path: fits/residuals_study.json
+      hash: md5
+      md5: 5a65f22ebef2e2be7d25fa8509567137
+      size: 1627
+    - path: pyproject.toml
+      hash: md5
+      md5: d4c4bbc88f102382837bb973c1a5effd
+      size: 492
+    - path: shared.js
+      hash: md5
+      md5: c44ad7644c21008ed174416951875cad
+      size: 3909
+    - path: space_residuals.js
+      hash: md5
+      md5: 64ec6ad858c4a9427cc21e0c2d76f4de
+      size: 7813
+    - path: uv.lock
+      hash: md5
+      md5: 696b5b50e5499e59ec1648c74996e18a
+      size: 48165
+    params:
+      ../../configs/reports/xev-central-italy.yaml:
+        quakes:
+          start: '2016-08-15'
+          days: 366
+          magnitude: 3.0
+          apart: 10.0
+          inside: 0.9
+          seen: 62
+          window: 1.0
+          reach: 3.0
+          start_at:
+            constant:
+            - 1.0
+            yesterday:
+            - 0.4
+            - 0.8
+            exponential:
+            - 0.4
+            - 0.8
+            - 0.1
+            two:
+            - 0.3
+            - 0.8
+            - 0.02
+            - 1.0
+            - 1.0
+            power:
+            - 0.2
+            - 1.0
+            - 0.01
+            - 0.2
+      ../../configs/reports/xev-italy-aftershocks.yaml:
+        etas:
+          centre:
+          - 42.75
+          - 13.2
+          km_per_degree: 111.2
+          window:
+            x:
+            - -40.0
+            - 35.0
+            y:
+            - -50.0
+            - 60.0
+          other_magnitude:
+            when: '2016-10-30 06:40:18'
+            within: 10.0
+            magnitude: 6.5
+          directions: 180
+          places: 256
+          priors:
+            background:
+            - -1.2
+            - 2.0
+            children:
+            - -0.7
+            - 2.0
+            soon:
+            - -4.6
+            - 3.0
+            fade:
+            - -1.6
+            - 1.0
+            by_size:
+            - 1.0
+            - 1.0
+            near:
+            - 0.7
+            - 1.5
+            far:
+            - 0.0
+            - 1.0
+            grow:
+            - 0.5
+            - 0.7
+            stretch:
+            - 0.5
+            - 1.0
+            turn:
+            - -0.4
+            - 1.0
+          past_map:
+            near:
+            - 0.0
+            - 2.0
+            far:
+            - 0.0
+            - 2.0
+            floor:
+            - 0.0
+            - 2.0
+          largest: 7.0
+          most: 20000
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+        fit_forecast:
+          days: 7.0
+          futures: 2000
+          cell: 5.0
+          best: 10
+          moments:
+          - 2016-08-24 12:00
+          - 2016-10-26 12:00
+          - 2016-10-29 12:00
+          - 2016-10-30 12:00
+          - 2017-01-18 00:00
+          - 2017-01-18 18:00
+          - 2017-06-01 00:00
+          strong:
+          - 4.0
+          - 5.0
+          towns:
+            Amatrice:
+            - 42.6295
+            - 13.2905
+            Norcia:
+            - 42.7927
+            - 13.094
+            Visso:
+            - 42.9305
+            - 13.088
+            Camerino:
+            - 43.1355
+            - 13.0686
+          near: 10.0
+          cores: 4
+          seed: 1
+        fit_residuals_study:
+          copies: 60
+          level: 0.95
+          blind:
+            share: 0.5
+            days: 0.5
+          jobs:
+            cores: 4
+          seed: 3
+    outs:
+    - path: ../../docs/apps/browser/data/central-italy-space-residuals
+      hash: md5
+      md5: c0930fa2f0f0a939fad68bfa45180572.dir
+      size: 501287
+      nfiles: 7
+    - path: html/space_residuals
+      hash: md5
+      md5: c0930fa2f0f0a939fad68bfa45180572.dir
+      size: 501287
+      nfiles: 7
