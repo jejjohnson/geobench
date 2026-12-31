@@ -1208,6 +1208,10 @@ stages:
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
       size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
     - path: ../ftm-beer-lambert/light.js
       hash: md5
       md5: 95d9d1c6fa00d110359d326ce943db33
@@ -1243,8 +1247,8 @@ stages:
       nfiles: 13
     - path: draw_haze.py
       hash: md5
-      md5: 1c140204835f4ebf01ded2c9a1976c57
-      size: 2796
+      md5: 5c7a0f56f06ffb0bc3cdeff3a92cbe7b
+      size: 3289
     - path: figures.py
       hash: md5
       md5: 0d97be39d77a10434bdb7e4caf2063de
@@ -1259,8 +1263,8 @@ stages:
       size: 250967
     - path: haze.js
       hash: md5
-      md5: 7172e4cb0b0a0d02129ea7b1e518e0e1
-      size: 9077
+      md5: b2f4dfa47f5f8d31b475e06da1ba3492
+      size: 8646
     - path: pyproject.toml
       hash: md5
       md5: a7fe1c83fdf3cd96154df01df09815d6
@@ -1336,9 +1340,6 @@ stages:
             source:
             - 60
             - 40
-          grow:
-          - 0.08
-          - 0.0001
           pixel: 20.0
         fit_haze:
           angles:
@@ -1412,13 +1413,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-haze
       hash: md5
-      md5: 1791c56cc25aed04e4c8f96424279db3.dir
-      size: 582845
+      md5: 3906aff10481b2ec81856b43ea60d121.dir
+      size: 887117
       nfiles: 6
     - path: html/haze
       hash: md5
-      md5: 1791c56cc25aed04e4c8f96424279db3.dir
-      size: 582845
+      md5: 3906aff10481b2ec81856b43ea60d121.dir
+      size: 887117
       nfiles: 6
   run_model:
     cmd: env PYTHONPATH=../../src uv run --locked python run_model.py

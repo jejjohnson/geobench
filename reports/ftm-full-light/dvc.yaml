@@ -217,6 +217,7 @@ stages:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-beer-lambert/light.js
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js

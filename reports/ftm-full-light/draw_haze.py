@@ -1,13 +1,13 @@
-"""The figures of tutorial 9.4, from the saved numbers. Nothing is computed here."""
+"""The figures of tutorial 9.4, from the saved numbers, and a plume for its map."""
 
 import numpy as np
 from air import HERE
 from figures import draw, fit
 
 from geobench.tutorials.digits import thin
-
 from geobench.tutorials.figures import pack
 from geobench.tutorials.settings import read_settings
+from geobench.worlds.referees.gaussian_plume import gaussian_plume_column
 
 
 CONFIG = read_settings(__file__)
@@ -20,9 +20,25 @@ FIGURES = {
 }
 
 
+def plume(shape):
+    """A steady plume that drifts to the right, kg m-2 in each pixel, from the bottom
+    up."""
+    leak, pixel = CONFIG["leak"], CONFIG["pixel"]
+    row, column = leak["source"]
+    down, across = (np.arange(n) for n in shape)
+    return gaussian_plume_column(
+        leak["rate"] / 3600,
+        leak["wind"],
+        (across - column + 0.5) * pixel,
+        (down - (shape[0] - 1 - row)) * pixel,
+        pixel,
+    ).T
+
+
 if __name__ == "__main__":
     f = fit("haze")
     ground = np.load(HERE / "data/city.npz")["ground"].astype(float)
+    gas = plume(ground.shape) / (fit("layers")["total"] / 1e3 / f["ppb"])
     draw(
         "haze",
         "methane-haze",
@@ -81,9 +97,7 @@ if __name__ == "__main__":
             top=read_settings(HERE / "fit_haze.py")["skies"]["desert dust"]["top"],
             size=[ground.shape[1], ground.shape[0]],
             leak=CONFIG["leak"],
-            grow=CONFIG["grow"],
-            pixel=CONFIG["pixel"],
-            per_ppb=fit("layers")["total"] / 1e3 / f["ppb"],  # kg m-2 in 1 ppb
+            gas=pack(gas, "u2", scale=10),  # ppb
             # from the bottom up, as the maps are drawn
             city=pack(np.clip(ground[::-1], 0, 1), "u2", scale=65535),
         ),

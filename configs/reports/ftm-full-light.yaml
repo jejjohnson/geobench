@@ -135,5 +135,4 @@ fit_emulator:
 
 draw_haze:
   leak: {rate: 5000.0, wind: 3.0, source: [60, 40]}  # kg/h, m/s, and the pixel of Madrid it is in, from the top and the left: made up
-  grow: [0.08, 0.0001]  # sideways width of a plume at x metres, 0.08 x / sqrt(1 + 0.0001 x): Briggs, open country, neutral air
   pixel: 20.0  # m
