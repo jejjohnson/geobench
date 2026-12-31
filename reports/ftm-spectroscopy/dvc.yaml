@@ -1,0 +1,203 @@
+# The tables, fits and figures of chapter 7 of the methane series: `pixi run dvc repro reports/ftm-spectroscopy/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The tables take about 12 minutes, the shapes 10, the rest less than two each.
+# `fetch_lines.py` isn't a stage: it downloads HITRAN's lines and the continuum of water, which `lines.dvc` and `continuum.dvc` hold.
+stages:
+  build_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python build_tables.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - build_tables.py
+      - column.py
+      - fast.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - build_tables
+          - column
+    outs:
+      - fits/checks.json
+      - tables
+  fit_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lines.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - column.py
+      - fit_lines.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - column
+          - fit_lines
+    outs:
+      - fits/lines.json
+  fit_shapes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_shapes.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - column.py
+      - fast.py
+      - fit_shapes.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - column
+          - fit_shapes
+    outs:
+      - fits/shapes.json
+      - fits/shapes.npz
+  fit_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_tables.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - column.py
+      - fast.py
+      - fit_shapes.py
+      - fit_tables.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - tables
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - column
+          - fit_shapes
+          - fit_tables
+    outs:
+      - fits/tables.json
+      - fits/tables.npz
+  fit_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - column.py
+      - fit_backwards.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - column
+          - fit_backwards
+    outs:
+      - fits/backwards.json
+  fit_continuum:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_continuum.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - column.py
+      - continuum
+      - fit_backwards.py
+      - fit_continuum.py
+      - lines
+      - lines.py
+      - pyproject.toml
+      - tables
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - column
+          - fit_backwards
+          - fit_continuum
+    outs:
+      - fits/continuum.json
+  draw_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_lines.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_lines.py
+      - fits/lines.json
+      - lines.js
+      - lines.py
+      - panels.py
+      - pyproject.toml
+      - spectra.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - fit_lines
+    outs:
+      - ../../docs/apps/browser/data/methane-lines-hitran
+      - html/lines
+  draw_tables:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_tables.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_tables.py
+      - fits/lines.json
+      - fits/shapes.json
+      - fits/shapes.npz
+      - fits/tables.json
+      - fits/tables.npz
+      - panels.py
+      - pyproject.toml
+      - spectra.js
+      - uv.lock
+      - voigt_tables.js
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - draw_tables
+          - fit_lines
+          - fit_shapes
+          - fit_tables
+    outs:
+      - ../../docs/apps/browser/data/methane-tables
+      - html/voigt_tables
+  draw_line_by_line:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_line_by_line.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-seven-cases/panels.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_line_by_line.py
+      - fits/backwards.json
+      - fits/continuum.json
+      - line_by_line.js
+      - panels.py
+      - pyproject.toml
+      - spectra.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-spectroscopy.yaml:
+          - fit_backwards
+    outs:
+      - ../../docs/apps/browser/data/methane-line-errors
+      - html/line_by_line

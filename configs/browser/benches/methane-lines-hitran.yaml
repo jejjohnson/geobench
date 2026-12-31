@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks what a list of lines says about methane at any height.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-lines-hitran
+problem: parameters-and-trends
+dataset: methane-line-list
+name: "What heat and pressure do to the lines of methane"
+report: ftm-spectroscopy
+drawn_by: draw_lines
+hidden: "Nothing: the laws say what each line does, and HITRAN's own code is the check"
+seen: "125,509 lines of methane, and the US standard atmosphere up to 70 km"
+rival: one-spectrum
+verdict: >-
+  From the ground to 30 km the strongest line near 2317 nm gets 19 times taller and its width from collisions 67 times smaller. The width from the speed of the molecules hardly changes, and the two are equal at 19 km. With 10 K more at 220 K, single lines change by −5 to +40 %, and all of TROPOMI's window together by −0.9 %.
+# The figures of the page, by the name of their file: the stage `draw_lines` writes them for this page.
+figures:
+  gases: "Where five gases have their lines"
+  record: "One line of the list, field by field"
+  heat: "Heat moves the strength from line to line"
+  widths: "Collisions below, speed above"
+  levels: "One line of methane at five heights"
+next: >-
+  Lines that mix when they are crowded, and shapes that know the speed of the molecules.

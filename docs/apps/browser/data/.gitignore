@@ -115,6 +115,9 @@
 /methane-satellites
 /methane-camera
 /methane-bands
+/methane-lines-hitran
+/methane-tables
+/methane-line-errors
 /methane-one-slab
 /methane-where-it-bends
 /methane-light-path

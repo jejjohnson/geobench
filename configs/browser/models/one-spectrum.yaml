@@ -1,0 +1,5 @@
+id: one-spectrum
+name: One spectrum for every height
+kind: Average
+gives: a value
+what: "Uses the lines at 296 K and 1 atm at every height, and forgets what heat and pressure do to them."

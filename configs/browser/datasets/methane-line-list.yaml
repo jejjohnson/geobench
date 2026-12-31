@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-line-list
+name: The lines of five gases from 1.54 to 2.5 µm
+what: "Where methane, water vapour, carbon dioxide, nitrous oxide and carbon monoxide absorb light, how strongly, how heat and pressure change each line, and how sure each number is"
+# No file in configs/records/: the report keeps the list as HITRAN's server gave it.
+records: []
+unit: cm⁻¹
+carrier: a table
+place: "Everywhere: a molecule has the same lines at any place"
+years: "HITRAN2024, downloaded on 31 December 2026"
+size: "125,509 lines of methane from 4000 to 6500 cm⁻¹, and those of four other gases"
+source: "HITRAN; the water vapour between the lines is from MT_CKD 4.3"
+reference: {text: "Gordon et al. 2026, HITRAN2024", url: "https://doi.org/10.1016/j.jqsrt.2026.109807"}
+get: {text: "HITRAN, free, with its Python package HAPI", url: "https://hitran.org/hapi/"}
+used: []
+trap: >-
+  The list promises the strength of a strong line of methane only to 10 or 20 %. That error is the same in every pixel, so averaging doesn't remove it.

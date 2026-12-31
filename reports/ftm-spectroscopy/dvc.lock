@@ -1,0 +1,89 @@
+schema: '2.0'
+stages:
+  fit_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lines.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: column.py
+      hash: md5
+      md5: 60f8df16a9c2565acf14a6a0d2f4441d
+      size: 3533
+    - path: fit_lines.py
+      hash: md5
+      md5: a09d4084ede03a504089858040579e60
+      size: 8860
+    - path: lines
+      hash: md5
+      md5: 14ad443d9158172460f4821c9f1c855f.dir
+      size: 65874000
+      nfiles: 15
+    - path: lines.py
+      hash: md5
+      md5: 78515f8a6007ca5ed01179ed69ecaede
+      size: 4347
+    - path: pyproject.toml
+      hash: md5
+      md5: edaf6d9ad04493f805352baa3a5b8484
+      size: 2668
+    - path: uv.lock
+      hash: md5
+      md5: dc1b11eb680384ed4b27d9a4a8507cb9
+      size: 53948
+    params:
+      ../../configs/reports/ftm-spectroscopy.yaml:
+        column:
+          top: 70.0
+          today:
+            CH4: 1.9e-06
+            CO2: 0.000425
+        fit_lines:
+          bins: 5.0
+          bands:
+            Sentinel-2 B11:
+            - 1565
+            - 1655
+            Sentinel-2 B12:
+            - 2100
+            - 2280
+            TROPOMI:
+            - 2305
+            - 2385
+          near: 0.0001
+          records:
+          - 4315.684704
+          - 4333.669577
+          - 4239.250718
+          - 4254.480078
+          share:
+          - 0.5
+          - 0.9
+          - 0.99
+          temperatures:
+          - 200.0
+          - 310.0
+          - 23
+          cold: 220.0
+          dots: 1500
+          warmer: 10.0
+          look:
+          - 4313.0
+          - 4318.0
+          - 0.005
+          levels:
+          - 0.0
+          - 5.0
+          - 12.0
+          - 20.0
+          - 30.0
+          zoom:
+          - -0.25
+          - 0.25
+          - 0.001
+    outs:
+    - path: fits/lines.json
+      hash: md5
+      md5: 4e027a40431516d9f5298faf3b7bdcdc
+      size: 344877
