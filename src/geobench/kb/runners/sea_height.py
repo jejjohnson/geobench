@@ -44,12 +44,6 @@ class HeightBox:
     full_north: DailyMaps
 
 
-def _whole(maps: DailyMaps) -> Float[np.ndarray, "time y x"]:
-    # the few missing values, by a line in time
-    flat = maps.values.reshape(maps.dates.size, -1)
-    return fields.line_in_time(flat, np.isfinite(flat)).reshape(maps.values.shape)
-
-
 def mean_current(
     box: HeightBox, departures: Current
 ) -> Float[np.ndarray, "component 1 y x"]:
@@ -111,7 +105,7 @@ def run_buoys(
     require_plan(knowledge_base, scenario, ("f_plane_geostrophy",))
     maps = box.height
     departures = ocean.slope_currents(
-        _whole(maps), maps.latitudes, _gravity(knowledge_base)
+        fields.without_gaps(maps.values), maps.latitudes, _gravity(knowledge_base)
     )
     mean = mean_current(box, departures)
     outcomes = []
@@ -206,7 +200,9 @@ def run_carried(
     """
     require_plan(knowledge_base, scenario, ("semi_lagrangian_advection",))
     maps, latitudes = box.height, box.height.latitudes
-    departures = ocean.slope_currents(_whole(maps), latitudes, _gravity(knowledge_base))
+    departures = ocean.slope_currents(
+        fields.without_gaps(maps.values), latitudes, _gravity(knowledge_base)
+    )
     mean = mean_current(box, departures)
     first = int(maps.dates[0] - temperature.dates[0])
     shape = maps.values.shape
@@ -322,7 +318,7 @@ def run_shared_patterns(
     tolerance = knowledge_base["eof_reconstruction"]["settings"]["tolerance"]
     maps, every = box.height, scenario["every"]
     days = maps.dates.size
-    coarse = _whole(maps)[:, ::every, ::every]
+    coarse = fields.without_gaps(maps.values)[:, ::every, ::every]
     height = coarse.reshape(days, -1)
     first = int(maps.dates[0] - temperature.dates[0])
     flat, season = _with_season(temperature, first, scenario["harmonics"], every)

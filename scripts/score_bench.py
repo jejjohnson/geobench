@@ -15,13 +15,14 @@ import cyclopts
 import yaml
 from loguru import logger
 
-from geobench.browser import estimates, fills, gaps, whole_maps
+from geobench.browser import estimates, fills, gaps, sections, whole_maps
 from geobench.core import record
 from geobench.core.fields import (
     EstimatedReadings,
     FilledSeries,
     read_columns,
     read_filled,
+    read_sections,
 )
 
 
@@ -60,6 +61,10 @@ def score(bench: str) -> None:
         )
         metrics = estimates.score_estimates(entry, scenario, read)
         files = estimates.profile_files(entry, scenario, read)
+    elif scenario["runner"] in ("sea_noise", "sea_visits"):
+        read = functools.cache(lambda name: read_sections(folder / f"{name}.nc"))
+        metrics = sections.score_sections(entry, read)
+        files = sections.section_files(entry, read)
     else:
         read = functools.cache(lambda name: read_filled(folder / f"{name}.nc"))
         metrics = fills.score_bench(entry, scenario, read)

@@ -74,6 +74,11 @@ def test_a_missing_day_and_another_grid_are_refused(tmp_path):
     second.write_bytes(_dods(datetime.date(2018, 1, 4), values, latitudes))
     with pytest.raises(ValueError, match="a day is missing"):
         gridded.read_daily_maps([first, second], "sst", lowest=-5.0)
+    # every n-th map of an archive that lacks days may step unevenly, but not twice
+    uneven = gridded.read_daily_maps([first, second], "sst", -5.0, days_apart=None)
+    assert np.diff(uneven.dates).tolist() == [1, 2, 1]
+    with pytest.raises(ValueError, match="there twice"):
+        gridded.read_daily_maps([first, first], "sst", -5.0, days_apart=None)
     second.write_bytes(_dods(datetime.date(2018, 1, 3), values, latitudes + 1.0))
     with pytest.raises(ValueError, match="do not share one latitude"):
         gridded.read_daily_maps([first, second], "sst", lowest=-5.0)

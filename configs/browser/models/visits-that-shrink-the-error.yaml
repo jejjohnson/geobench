@@ -1,0 +1,5 @@
+id: visits-that-shrink-the-error
+name: Filter that chooses its visits
+kind: Filter
+gives: a range
+what: "A Kalman filter that sends each visit where the reading would shrink its own error bars the most."
