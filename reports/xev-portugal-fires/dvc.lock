@@ -2022,7 +2022,7 @@ stages:
       size: 4828
     - path: lgcp.js
       hash: md5
-      md5: a9bc3d26b630f5fa5d0d0258734d668b
+      md5: 1e4c26efee616d8b3f032bc9a2dbd644
       size: 8225
     - path: maps.py
       hash: md5
@@ -2253,11 +2253,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fire-field
       hash: md5
-      md5: fa2c620b5bbd2fb1e3d8f1ae626af54b.dir
+      md5: c7d7dd3518c48d97475e430d7e1faea8.dir
       size: 939033
       nfiles: 7
     - path: html/lgcp
       hash: md5
-      md5: fa2c620b5bbd2fb1e3d8f1ae626af54b.dir
+      md5: c7d7dd3518c48d97475e430d7e1faea8.dir
       size: 939033
       nfiles: 7
