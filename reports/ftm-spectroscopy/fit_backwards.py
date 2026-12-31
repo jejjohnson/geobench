@@ -4,7 +4,6 @@ PYTHONPATH=../../src uv run python fit_backwards.py
 """
 
 import json
-import time
 
 import jax
 import jax.numpy as jnp
@@ -12,6 +11,7 @@ import numpy as np
 from column import ATM, HERE, atmosphere, gas_lines, q_ratio
 from lines import cross_section
 
+from geobench.tutorials.runs import median_seconds
 from geobench.tutorials.settings import read_settings
 
 
@@ -94,14 +94,9 @@ if __name__ == "__main__":
         )
     )
     back = jax.jit(jax.grad(wrong, (0, 1)))
-    back(still, 0.0)
-    start = time.perf_counter()
-    slope, heat = jax.block_until_ready(back(still, 0.0))
-    took_back = time.perf_counter() - start
-    wrong(still)
-    start = time.perf_counter()
-    wrong(still).block_until_ready()
-    took = time.perf_counter() - start
+    slope, heat = back(still, 0.0)
+    took_back = median_seconds(lambda: jax.block_until_ready(back(still, 0.0)))
+    took = median_seconds(lambda: wrong(still).block_until_ready())
     checks = []
     order = np.argsort(-np.abs(np.asarray(slope["strength"])))
     for k in KINDS:

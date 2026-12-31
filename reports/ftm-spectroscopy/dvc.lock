@@ -171,6 +171,10 @@ stages:
   fit_backwards:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -181,8 +185,8 @@ stages:
       size: 3478
     - path: fit_backwards.py
       hash: md5
-      md5: 79c3e9b2a199abb3f8808a38dfa5299f
-      size: 8682
+      md5: 9fb24194b89ffc2562a1360aac7fe382
+      size: 8624
     - path: lines
       hash: md5
       md5: 14ad443d9158172460f4821c9f1c855f.dir
@@ -245,8 +249,8 @@ stages:
     outs:
     - path: fits/backwards.json
       hash: md5
-      md5: f48c86241ef66bcd2b54fab42690b41f
-      size: 357002
+      md5: a5471ed8fedcd80353c17744684461c8
+      size: 357001
   build_tables:
     cmd: env PYTHONPATH=../../src uv run --locked python build_tables.py
     deps:
@@ -322,6 +326,10 @@ stages:
   fit_continuum:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_continuum.py
     deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -337,8 +345,8 @@ stages:
       nfiles: 3
     - path: fit_backwards.py
       hash: md5
-      md5: 79c3e9b2a199abb3f8808a38dfa5299f
-      size: 8682
+      md5: 9fb24194b89ffc2562a1360aac7fe382
+      size: 8624
     - path: fit_continuum.py
       hash: md5
       md5: 850ca9df5f09209eb3741f17c70d3132
@@ -482,8 +490,8 @@ stages:
       size: 1916
     - path: fits/backwards.json
       hash: md5
-      md5: f48c86241ef66bcd2b54fab42690b41f
-      size: 357002
+      md5: a5471ed8fedcd80353c17744684461c8
+      size: 357001
     - path: fits/continuum.json
       hash: md5
       md5: c7bce9b57e2d517f72d15e4d62666504

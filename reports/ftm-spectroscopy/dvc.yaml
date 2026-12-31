@@ -79,6 +79,7 @@ stages:
   fit_backwards:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - column.py
       - fit_backwards.py
@@ -95,6 +96,7 @@ stages:
   fit_continuum:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_continuum.py
     deps:
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - column.py
       - continuum
