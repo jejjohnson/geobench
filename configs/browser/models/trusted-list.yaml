@@ -1,0 +1,5 @@
+id: trusted-list
+name: The list as it is
+kind: Average
+gives: a value
+what: "Takes every number of the list of lines as exact, so the only error left is the noise of the light."

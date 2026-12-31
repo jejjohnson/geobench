@@ -1,0 +1,82 @@
+# The settings of `reports/ftm-spectroscopy/`, a section for each script. Chapter 7 of "Follow the methane".
+fetch_lines:
+  server: https://hitran.org
+  gases: [CH4, H2O, CO2, N2O, CO]  # each with all its isotopologues, from HITRAN
+  range: [3975.0, 6525.0]  # cm-1: the tables, and 25 cm-1 more on each side for the feet of the lines
+
+  continuum:  # of water vapour, from its authors
+    repository: https://github.com/AER-RC/MT_CKD_H2O
+    tag: "4.3"
+    files: [data/absco-ref_wv-mt-ckd.nc, run_example/mt_ckd_h2o_output.nc, LICENSE.md]
+
+build_tables:
+  gases: [CH4, H2O, CO, CO2, N2O]
+  grid: v0  # of radtrax: 4000 to 6500 cm-1 in steps of 0.01, 16 pressures, 8 temperatures
+  edition: HITRAN2024, as served by hitran.org on 31 December 2026
+  jobs: 4  # knots at the same time
+  check: {range: [4300.0, 4320.0], knots: [[300.0, 1.1], [220.0, 0.0405]]}  # cm-1, and K and atm: where HAPI adds up the lines too
+
+column:
+  top: 70.0  # km
+  today: {CH4: 1.9e-6, CO2: 4.25e-4}  # mol/mol; the other gases as in the AFGL table
+
+fit_lines:
+  bins: 5.0  # cm-1: the strength of the lines, summed
+  bands: {Sentinel-2 B11: [1565, 1655], Sentinel-2 B12: [2100, 2280], TROPOMI: [2305, 2385]}  # nm, where the instruments look
+  near: 1.0e-4  # cm-1: how close a line must be to the asked one
+  records: [4315.684704, 4333.669577, 4239.250718, 4254.480078]  # cm-1: strong lines that the page reads out
+  share: [0.5, 0.9, 0.99]  # of the summed strength
+  temperatures: [200.0, 310.0, 23]  # K: from, to, how many
+  cold: 220.0  # K, near 12 km
+  thin: 0.2  # atm, there too: where HAPI's strengths and widths are the check
+  dots: 1500  # the strongest lines of TROPOMI's window, for the figure
+  warmer: 10.0  # K: a wrong temperature
+  look: [4313.0, 4318.0, 0.005]  # cm-1: the stretch with the strongest line
+  levels: [0.0, 5.0, 12.0, 20.0, 30.0]  # km
+  zoom: [-0.25, 0.25, 0.001]  # cm-1 from the centre of the strongest line
+
+fit_shapes:
+  stretch: [4300.0, 4320.0]  # cm-1, 2315 to 2326 nm: crowded, with the strongest line
+  fine: 0.001  # cm-1: the step of the truth
+  weakest: 0.0  # cm-1/(molecule cm-2): lines below it are left out
+  sun: 45.0  # degrees from straight up; the satellite looks straight down
+  steps: [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002]  # cm-1
+  pixel: 0.25  # nm: the width of what a fine instrument sees at once
+  wings: [2.0, 5.0, 10.0, 25.0, 100.0]  # cm-1 at which a line is cut
+  slow: 1000.0  # times slower: molecules that hardly move, so that only collisions are left
+  shown: [4313.0, 4318.0]  # cm-1, for the figure
+
+fit_tables:
+  knots: {pressures: [15, 5, 3, 1], temperatures: [7, 1]}  # every so many of the table's 16 and 8 are kept, the ends always
+  page: [4313.0, 4318.0]  # cm-1: the colours whose page of the table the figure can show
+  shelves: [0, 5, 12]  # km: one shelf for the whole column
+  gases: [CH4, H2O, CO2, N2O, CO]
+  mean: 1.0  # cm-1: the width of the averages in the picture of the whole range
+
+draw_tables:
+  zoom: [4314.6, 4317.0]  # cm-1: the stretch that the grid is laid over
+  mean: 5  # steps of 0.001 cm-1 that the figure of the light averages
+
+fit_backwards:
+  window: [2310.0, 2325.0]  # nm: what the made-up instrument sees
+  step: 0.01  # cm-1
+  weakest: 1.0e-24  # cm-1/(molecule cm-2): the 0.6 % of the strength that is in weaker lines is left out
+  weakest_water: 1.0e-27  # the same for the lines of water
+  width: 0.25  # nm, at half the height, of what a pixel sees
+  every: 0.1  # nm between pixels
+  noise: 0.005  # of the light without gas
+  bends: 3  # the ground is a polynomial of this order across the window
+  sun: 45.0  # degrees from straight up
+  water: 1.0  # of the standard atmosphere's, and free in the fit
+  slope: {step: 1.0e-4, lines: 6}  # finite differences to check the gradient with
+  half: {strength: 0.15, gamma_air: 0.075, n_air: 0.15}  # the middle of HITRAN's classes 4, 5 and 4, as shares
+  shift: 5.0e-4  # cm-1/atm, the middle of its class 4
+  made: 400  # line lists drawn within the classes
+  lab: {pressures: [0.05, 0.3, 1.0], temperature: 296.0, column: 2.0e+19, noise: 0.002, step: 0.01, lines: 120, rounds: 5, gauge: 0.01}  # atm, K, molecules/cm2; how many lines are fitted, and how wrong the gauge of the column is
+  seed: 0
+
+fit_continuum:
+  windows: {2.3: [2310.0, 2325.0], 1.65: [1640.0, 1655.0]}  # nm
+  wet: {standard: 1.0, tropical: 3.0}  # times the water of the standard atmosphere
+  bends: [0, 1, 2, 3]  # the order of the ground's polynomial
+  mean: 10.0  # cm-1, for the picture of the whole range

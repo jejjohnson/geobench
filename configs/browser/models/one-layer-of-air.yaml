@@ -1,0 +1,5 @@
+id: one-layer-of-air
+name: One layer of air
+kind: Average
+gives: a value
+what: "Puts all the gas of the column at one pressure and one temperature."
