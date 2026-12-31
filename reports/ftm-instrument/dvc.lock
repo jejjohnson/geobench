@@ -1779,8 +1779,8 @@ stages:
       size: 84525
     - path: who_sees_what.js
       hash: md5
-      md5: 638b8ef209708baa9377b3154118b7b2
-      size: 14226
+      md5: 679659b595b8c604e9de6f22f1ee3e44
+      size: 14227
     params:
       ../../configs/reports/ftm-instrument.yaml:
         draw_mappers:
@@ -1799,11 +1799,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-satellites
       hash: md5
-      md5: f8536c802a5e287d2e3b986f7aa5f3b7.dir
-      size: 320052
+      md5: 97d7d918ff08063ba89cf1c999b0eeab.dir
+      size: 320060
       nfiles: 8
     - path: html/who_sees_what
       hash: md5
-      md5: f8536c802a5e287d2e3b986f7aa5f3b7.dir
-      size: 320052
+      md5: 97d7d918ff08063ba89cf1c999b0eeab.dir
+      size: 320060
       nfiles: 8
