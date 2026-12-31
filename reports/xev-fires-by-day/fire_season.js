@@ -45,11 +45,11 @@ function held(box, alt) {
 }
 
 // ---- what lies outside the window
-function windowed(box, alt) {
+function whole(box, alt) {
   let told = false; const T = DATA.whole, N = S.years.length, inside = S.area.map(sum), out2 = S.years.map((y) => S.outside[y]); let i = 10, f; const pick = choose(box, [["no", "The record"], ["yes", `And ${T.year}`]], "no", (v) => { told = v === "yes"; if (f) go(); });
   const p = plot(box, alt, (W) => { const H = 290, n = N + (told ? 2 : 0), top = told ? 600000 : 500000; f = frame(W, H, [-0.6, n - 0.4], [0, top], { yticks: [], left: 46, xticks: [...S.years.map((y, j) => [j, y]).filter(([j]) => j % 4 === 0), ...(told ? [[N + 1, T.year]] : [])], x: "year", y: "hectares, in thousands" }); const w = 0.7 * (f.X(1) - f.X(0)), pile = (j, a, b, o, c = "f4") => `<rect x="${(f.X(j) - w / 2).toFixed(1)}" y="${f.Y(a).toFixed(1)}" width="${w.toFixed(1)}" height="${(f.Y(0) - f.Y(a)).toFixed(1)}" fill="var(--${c})" opacity="${o}"/><rect x="${(f.X(j) - w / 2).toFixed(1)}" y="${f.Y(a + b).toFixed(1)}" width="${w.toFixed(1)}" height="${(f.Y(a) - f.Y(a + b)).toFixed(1)}" fill="var(--f1)" opacity="${o + 0.1}"/>`; return [H, f.s + rows(f, W, range(0, top, 100000).map((v) => [v, v / 1000])) + S.years.map((_, j) => pile(j, inside[j], out2[j], j === i ? 0.9 : 0.6)).join("") + (told ? pile(N + 1, T.area - T.october, T.october, 0.8, "muted") : "")]; });
   key(box, [["f4", "June to September", "band"], ["f1", "the other months (2017: October)", "band"], ["muted", "2017: all but October"]]); const out = quiet(box), go = () => { p.redraw(); if (told) { say(out, `${T.year}: about ${count(T.area)} ha in the year, `, [`more than ${count(T.october)} of them in October`], ". In the record the largest October has ", `${thousands(Math.max(...Object.values(S.october)))} ha.`); return; } say(out, `${S.years[i]}: ${thousands(inside[i])} ha from June to September, `, [`${thousands(out2[i])} ha in the other months`], "."); };
   hover(p.svg, (x) => { i = clamp(Math.round(f.back(x)), 0, N - 1); go(); }, () => {}); arrows(p.svg, (d) => { i = clamp(i + d, 0, N - 1); go(); }); go(); pick();
 }
 
-const FIGURES = { seasons, ahead, morning, calls, held, window: windowed };
+const FIGURES = { seasons, ahead, morning, calls, held, whole };

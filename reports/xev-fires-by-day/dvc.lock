@@ -3360,8 +3360,8 @@ stages:
       size: 1724
     - path: draw_season.py
       hash: md5
-      md5: 4b8820d9adc873d35bbfd4d823d96fbd
-      size: 2488
+      md5: 046b1475fb1a4f400682b93ea60b0934
+      size: 2487
     - path: drawn.py
       hash: md5
       md5: f02da5199368560f3ea634e2dcc2bf08
@@ -3376,8 +3376,8 @@ stages:
       size: 6589
     - path: fire_season.js
       hash: md5
-      md5: 9360f7f8968fd8f2e97741bae45676eb
-      size: 12324
+      md5: 42772ca9a0d2d53654b9cd4eb3a2c1cb
+      size: 12310
     - path: fit_dryness.py
       hash: md5
       md5: 1404c8052aa8c2212507f7f8500a52fc
@@ -3908,11 +3908,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fire-season
       hash: md5
-      md5: 4a7d508005b335634baadfb52cec37b0.dir
-      size: 993323
+      md5: 77a27d69fb3eb9ce377571b384d6de74.dir
+      size: 993224
       nfiles: 7
     - path: html/fire_season
       hash: md5
-      md5: 4a7d508005b335634baadfb52cec37b0.dir
-      size: 993323
+      md5: 77a27d69fb3eb9ce377571b384d6de74.dir
+      size: 993224
       nfiles: 7

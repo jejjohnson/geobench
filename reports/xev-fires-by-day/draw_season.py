@@ -21,7 +21,7 @@ FIGURES = {
     "morning": "Ten teams on one morning",
     "calls": "The days on which teams are called",
     "held": "How many can be out at once",
-    "window": "Hectares inside and outside the season",
+    "whole": "Hectares inside and outside the season",
 }
 
 
