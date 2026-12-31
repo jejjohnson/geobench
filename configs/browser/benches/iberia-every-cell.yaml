@@ -1,0 +1,24 @@
+# A tutorial report on a GEV in every cell. Its test is years that are hidden in all cells at once, so it has no parts
+# and no results, and its page shows the report's figures.
+id: iberia-every-cell
+problem: extreme-values
+dataset: iberia-cube
+name: A law for the wettest day in every cell
+report: xev-iberia-cube
+drawn_by: draw_every_cell
+hidden: "A tenth of the years at a time, the same ones in all 995 cells, until every year was hidden once."
+seen: "the wettest day of each year from 1950 to 2025 in 995 cells"
+rival: normal-maxima
+verdict: >-
+  Newton's method on all cells at once needs a brake: without it some cells never arrive, and most of those don't say
+  so. Sharing the shape forecasts hidden years a little better than a shape for each cell, and it hardly matters how far
+  it is shared. One shape for all looks far more certain than it is, because the cells share their storms.
+# The report's figures, by the name of their file: its stage `draw_every_cell` writes them for this page.
+figures:
+  cells: A GEV at every cell
+  lost: Cells that never arrived
+  shapes: The shape, alone and shared
+  belief: How sure is one shape for all?
+  scores: Which shape forecasts hidden years best?
+next: >-
+  Maps of return levels, and gauges next to them.
