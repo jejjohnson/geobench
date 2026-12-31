@@ -269,6 +269,7 @@ fit_hillside_widths:
 draw_hillsides:
   ask: [40.25, -5.25]  # the place that the map asks about first: the Sierra de Gredos
   least: 10  # years that a gauge needs to be in the figure of the leftovers
+  loose: 0.3  # of log μ: a gauge whose own record says less than that is not drawn
   close: 0.3  # degrees of longitude: how far from the cut a gauge may lie
   every: 3  # rows and columns of cells for one arrow
   regions:  # degrees: south, north, west, east

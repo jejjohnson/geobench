@@ -33,8 +33,9 @@ if __name__ == "__main__":
     maps, land = np.load(HERE / "fits/hillsides.npz"), np.load(HERE / "hillsides/rises.npz")
     net, _ = gauges()
     middle, sure = (v[:, 0] for v in said(net.votes))
-    where, some = net.where, np.isfinite(net.y).sum(1) >= CONFIG["least"]
-    near = np.flatnonzero((np.abs(where.lon - CUT) < CONFIG["close"]) & (where.lat > land["cut_latitude"][0]) & (where.lat < land["cut_latitude"][-1]))
+    # a record with a loose vote has no middle of its own to speak of
+    where, some = net.where, (np.isfinite(net.y).sum(1) >= CONFIG["least"]) & (sure < CONFIG["loose"])
+    near = np.flatnonzero((np.abs(where.lon - CUT) < CONFIG["close"]) & (where.lat > land["cut_latitude"][0]) & (where.lat < land["cut_latitude"][-1]) & (sure < CONFIG["loose"]))
     slope = np.array(fit["models"]["lift"]["slope"])
     percent = lambda v: np.round(100 * np.expm1(v)).astype(int).tolist()
     show(
