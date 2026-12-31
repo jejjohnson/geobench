@@ -1,0 +1,6 @@
+outs:
+- md5: 516f355a17bec62dcc801029616e56e8.dir
+  size: 555516
+  nfiles: 2
+  hash: md5
+  path: hillsides

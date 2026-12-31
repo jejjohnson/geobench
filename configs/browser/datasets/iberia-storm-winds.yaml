@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: iberia-storm-winds
+name: The wind on the wettest days in Iberia
+what: "The wind 100 m above the ground at each of 706 rain gauges, on the wettest day of each whole year of that gauge: the mean of its 24 hours, weighted by the rain of each hour"
+# No file in configs/records/: the report's own script reads the open copy, with the days from AEMET's table.
+records: []
+unit: m/s
+carrier: GeoMultiTimeSeries
+place: "Mainland Spain and the Balearic Islands, 706 gauges"
+years: "1950 to 2025"
+size: "12,551 days with an eastward and a northward part"
+source: "ERA5, hourly on a grid of 0.25 degrees (Copernicus Climate Change Service)"
+reference: {text: "Hersbach et al. 2020, The ERA5 global reanalysis", url: "https://doi.org/10.1002/qj.3803"}
+get: {text: "The open copy of Open-Meteo, without an account", url: "https://openmeteo.s3.amazonaws.com/data/copernicus_era5"}
+used: []
+trap: >-
+  It is the wind of a model in the cell of the gauge, slowed down and turned by the land. A gauge is read at 7 UTC, so its
+  day runs from 7 to 7. Neighbours are wet in the same storms, so the 12,551 days are only about 4,000 different dates.

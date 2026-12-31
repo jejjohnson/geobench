@@ -1,5 +1,5 @@
 # The fits and figures of the pages of chapter 13 of the extremes series: `pixi run dvc repro reports/xev-spatial-fields/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`), and none takes more than about ten minutes on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`), and none takes more than about ten minutes on four cores, but for those of 13.7, with 25 each.
 # The fields are in `fields.py`, the rain in `rain.py`, the heat in `heat.py`. The stations are those of chapter 12 (`../xev-iberia-stations`).
 stages:
   fit_location:
@@ -620,3 +620,159 @@ stages:
     outs:
       - ../../docs/apps/browser/data/iberia-many-places
       - html/many_places
+  fit_hillsides:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_hillsides.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-stations/data
+      - ../xev-iberia-stations/group.py
+      - ../xev-iberia-stations/network.py
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - data
+      - fields.py
+      - fit_covariates.py
+      - fit_hillsides.py
+      - fit_location.py
+      - heat.py
+      - hillside.py
+      - hillsides
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - group
+          - network
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+      - ../../configs/reports/xev-spatial-fields.yaml:
+          - fields
+          - fit_covariates
+          - fit_hillsides
+          - fit_location
+          - heat
+          - hillside
+          - rain
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/hillsides.json
+      - fits/hillsides.npz
+  fit_hillside_widths:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python fit_hillside_widths.py
+    deps:
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../xev-iberia-stations/data
+      - ../xev-iberia-stations/group.py
+      - ../xev-iberia-stations/network.py
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-three-tails/laws.py
+      - data
+      - fields.py
+      - fit_covariates.py
+      - fit_hillside_widths.py
+      - fit_hillsides.py
+      - fit_location.py
+      - heat.py
+      - hillside.py
+      - hillsides
+      - pyproject.toml
+      - rain.py
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - group
+          - network
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - moving
+      - ../../configs/reports/xev-spatial-fields.yaml:
+          - fields
+          - fit_covariates
+          - fit_hillside_widths
+          - fit_hillsides
+          - fit_location
+          - heat
+          - hillside
+          - rain
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - fits/hillside_widths.json
+  draw_hillsides:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-iberia-stations:../xev-three-tails:../xev-moving-heat:../xev-iberia-drivers uv run --locked python draw_hillsides.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/gev.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-space-maxima/fits/maxima.npz
+      - ../xev-iberia-stations/data
+      - ../xev-iberia-stations/group.py
+      - ../xev-iberia-stations/network.js
+      - ../xev-iberia-stations/network.py
+      - ../xev-iberia-stations/sheets.py
+      - ../xev-moving-heat/maps.py
+      - ../xev-moving-heat/moving.js
+      - ../xev-moving-heat/moving.py
+      - ../xev-seville-hottest-day/data/noaa.csv
+      - ../xev-seville-hottest-day/seville.js
+      - ../xev-three-tails/figures.py
+      - ../xev-three-tails/laws.js
+      - ../xev-three-tails/laws.py
+      - data
+      - draw_hillsides.py
+      - fields.py
+      - fit_covariates.py
+      - fit_hillsides.py
+      - fit_location.py
+      - fits/hillside_widths.json
+      - fits/hillsides.json
+      - fits/hillsides.npz
+      - heat.py
+      - hillside.py
+      - hillsides
+      - hillsides.js
+      - pyproject.toml
+      - rain.py
+      - show.py
+      - spatial.js
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-iberia-stations.yaml:
+          - group
+          - network
+          - sheets
+      - ../../configs/reports/xev-moving-heat.yaml:
+          - maps
+          - moving
+      - ../../configs/reports/xev-spatial-fields.yaml:
+          - draw_hillsides
+          - fetch_hillsides
+          - fields
+          - fit_covariates
+          - fit_hillsides
+          - fit_location
+          - heat
+          - hillside
+          - rain
+      - ../../configs/reports/xev-three-tails.yaml:
+          - laws
+    outs:
+      - ../../docs/apps/browser/data/iberia-hillsides
+      - html/hillsides
