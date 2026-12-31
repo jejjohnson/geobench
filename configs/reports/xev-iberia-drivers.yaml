@@ -130,3 +130,34 @@ fit_which:
   space: {step: 20, columns: [1, 3, 10], sets: 20, draws: 500}  # every so many cells, made-up indices, how often
   least: 50  # independent draws that each fit must be worth
   seed: 0
+
+fetch_local_sea:
+  months: ["1945-01", "2025-12"]
+  water: https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/ersst.v5.{}.nc  # ERSST v5 of NOAA, a file a month
+  threads: 8
+  box: {latitude: [38.0, 42.0], longitude: [0.0, 4.0]}  # degrees: the middles of the 2 degree cells off Valencia, land left out
+  aemet: aemet/extremes/aemet_extremes.parquet  # in the project's storage
+  years: [1950, 2025]
+  autumn: [9, 10, 11]
+  coast: {latitude: [36.5, 42.5], west: -2.6, height: 250.0, reach: 50.0, least: 35}  # degrees, m, km to the nearest sea cell of OISST, and years that a gauge must have
+
+fit_local_sea:
+  city: "8416"  # AEMET's number of the gauge in Valencia
+  autumn: [9, 10, 11]
+  years: [1950, 2025]
+  usual: [1951, 2025]  # the years that give the usual temperature of each month
+  daily: {box: [37.5, 41.5, -1.0, 4.0], usual: [1991, 2020], smooth: 31, before: 10, round: 20, level: [-12, -3], drawn: [238, 336, 7]}  # OISST: south, north, west, east; years; days of the smooth calendar; days before the storm; days shown on either side of it; the days that count as zero; the days of the year of the calendar that is drawn
+  low: 0.15  # of the mean of a month at a gauge: a month with less says just that it was less
+  prior: {centre: 0.5, reach: 0.5, effect: 0.3, spread: 1.0, shape: 0.2}  # in units of that mean; the effect is on the logarithm, for 1 degC
+  physics: 0.07  # per degC: how much more water warm air holds
+  lows: {centre: [38.0, -1.0], reach: 600.0, last: 2024}  # degrees, km, and the last year of the tracks
+  halves: 1988  # the first year of the second half, as in 7.3
+  folds: 8  # every eighth year is hidden at the same time
+  shuffles: 200  # of the years
+  shuffle_draws: 400
+  made: {years: [76, 150, 300, 600, 1200], effects: [0.0, 0.07, 0.14], records: 200, draws: 400}
+  period: 100  # years
+  sea: [-1.0, 2.0, 31]  # degC from the usual: the axis of the levels
+  kept: 400  # draws, for the figures
+  least: 100  # independent draws that each fit must be worth
+  seed: 0
