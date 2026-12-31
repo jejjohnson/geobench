@@ -15,9 +15,10 @@ import cyclopts
 import yaml
 from loguru import logger
 
-from geobench.browser import estimates, fills, gaps, sections, whole_maps
+from geobench.browser import alarms, estimates, fills, gaps, sections, whole_maps
 from geobench.core import record
 from geobench.core.fields import (
+    AlarmedSeries,
     EstimatedReadings,
     FilledSeries,
     read_columns,
@@ -65,6 +66,12 @@ def score(bench: str) -> None:
         read = functools.cache(lambda name: read_sections(folder / f"{name}.nc"))
         metrics = sections.score_sections(entry, read)
         files = sections.section_files(entry, read)
+    elif scenario["runner"] == "river_rise":
+        read = functools.cache(
+            lambda name: read_columns(folder / f"{name}.nc", AlarmedSeries)
+        )
+        metrics = alarms.score_alarms(entry, scenario, read)
+        files = alarms.alarm_files(entry, scenario, read)
     else:
         read = functools.cache(lambda name: read_filled(folder / f"{name}.nc"))
         metrics = fills.score_bench(entry, scenario, read)
@@ -79,9 +86,9 @@ def score(bench: str) -> None:
         text = json.dumps(content, separators=(",", ":"), allow_nan=False)
         (folder / f"{name}.json").write_text(text, encoding="utf-8")
         logger.info(f"{name}.json: {len(text) / 1000:.0f} KB")
-    main = entry["parts"][0]["id"]
+    main = f"{entry['parts'][0]['id']}.{entry['score']['name'].lower()}"
     for result in entry["results"]:
-        error = metrics[f"{result['id']}.{main}.rmse"]
+        error = metrics[f"{result['id']}.{main}"]
         logger.info(f"{result['id']}: {error:.3f} {entry['score']['unit']}")
 
 

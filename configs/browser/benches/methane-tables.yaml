@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks how far a table of cross-sections is from the full sum of the lines.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-tables
+problem: parameters-and-trends
+dataset: methane-line-list
+name: "How fine must a table of cross-sections be?"
+report: ftm-spectroscopy
+drawn_by: draw_tables
+hidden: "Nothing: the sum of 6,525 lines on a grid of 0.001 cm⁻¹ says what the light is"
+seen: "the light between 4300 and 4320 cm⁻¹ through 39 layers of air"
+rival: one-layer-of-air
+verdict: >-
+  A table of 16 pressures and 8 temperatures is like 0.025 % too much methane, and some 350 times faster than the sum. All the methane at the pressure of the ground is like 13 % too much, at 12 km like 18 % too little. One sample every 0.2 cm⁻¹ is typically off by 9 %, and every 0.01 cm⁻¹ by 0.02 %.
+# The figures of the page, by the name of their file: the stage `draw_tables` writes them for this page.
+figures:
+  shape: "Speed and collisions, one shape"
+  without: "The light, with and without each of the two"
+  steps: "How fine must the grid be?"
+  table: "One colour of the table"
+  knots: "How many pressures and temperatures?"
+  whole: "What five gases take from the light"
+next: >-
+  The same tables in the other places where satellites look for methane.

@@ -1,0 +1,5 @@
+id: sum-of-departures
+name: Sum of departures (CUSUM)
+kind: Alarm
+gives: the hour of an alarm
+what: Adds up how far each reading stands above the usual one, less a little slack, and raises an alarm when the sum passes a limit.

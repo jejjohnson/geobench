@@ -17,6 +17,7 @@ from loguru import logger
 
 from geobench.core import record
 from geobench.core.fields import (
+    AlarmedSeries,
     EstimatedReadings,
     FilledMaps,
     FilledSeries,
@@ -52,6 +53,7 @@ from geobench.kb.runners import (
     plume_detection,
     plume_sightings,
     plume_tables,
+    river_rise,
     sea_height,
     sea_sections,
     sea_temperature,
@@ -65,6 +67,7 @@ from geobench.worlds.observers.gridded import DailyMaps, read_daily_maps
 from geobench.worlds.observers.indices import read_indices
 from geobench.worlds.observers.looks import read_next_looks
 from geobench.worlds.observers.plumes import PlumeTable, read_plumes
+from geobench.worlds.observers.rivers import read_gauge
 from geobench.worlds.observers.station import (
     StationNetwork,
     StationRecord,
@@ -428,6 +431,18 @@ def _run_plume_seen_again(knowledge_base: dict, scenario: dict) -> list:
     return plume_sightings.run_seen_again(knowledge_base, scenario, looks)
 
 
+def _run_river_rise(knowledge_base: dict, scenario: dict) -> list:
+    (path,) = (RECORDS / scenario["record"]).glob("*.zip")
+    gauges = {
+        name: read_gauge(path, **gauge) for name, gauge in scenario["gauges"].items()
+    }
+
+    def keep(variant: str, series: AlarmedSeries) -> None:
+        write_columns(PREDICTIONS / scenario["id"] / f"{variant}.nc", series)
+
+    return river_rise.run_rise(knowledge_base, scenario, gauges, keep)
+
+
 RUNNERS = {
     "methane": methane_flux.run_scenario,
     "detection": plume_detection.run_scenario,
@@ -467,6 +482,7 @@ RUNNERS = {
     "plume_grouping": _run_plume_grouping,
     "plume_sizes": _run_plume_sizes,
     "plume_seen_again": _run_plume_seen_again,
+    "river_rise": _run_river_rise,
 }
 # The runners on a real record that share one outcome, by the start of their names.
 STATION_RUNNERS = (
@@ -477,6 +493,7 @@ STATION_RUNNERS = (
     "climate_",
     "plume_",
     "cable_",
+    "river_",
 )
 # The strategy each scenario on a real record measures, unless a variant names its own.
 STATION_STRATEGIES = {
@@ -501,6 +518,7 @@ STATION_STRATEGIES = {
     "plume_grouping": "density_clustering",
     "plume_sizes": "maximum_likelihood",
     "cable_forecast": "exponential_smoothing",
+    "river_rise": "cusum_change_point",
 }
 MEASURES = {
     "methane": _measure_methane,

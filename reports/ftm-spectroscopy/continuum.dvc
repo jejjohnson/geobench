@@ -1,0 +1,6 @@
+outs:
+- md5: 27d63d0b6f7463c5d2e77615bc6d4531.dir
+  size: 87573
+  nfiles: 3
+  hash: md5
+  path: continuum

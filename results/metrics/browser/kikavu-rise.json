@@ -1,0 +1,20 @@
+{
+  "level.twelve.loss": 13.714285714285712,
+  "level.twelve.loss_split_1": 12.0,
+  "level.twelve.loss_split_2": 12.0,
+  "level.twelve.loss_split_3": 12.0,
+  "level.twelve.loss_split_4": 24.0,
+  "twelve.cells": 7.0,
+  "level.twelve.caught": 0.0,
+  "level.twelve.false_alarms": 1.0,
+  "readings": 5644.0,
+  "sum.twelve.loss": 18.857142857142858,
+  "sum.twelve.loss_split_1": 36.0,
+  "sum.twelve.loss_split_2": 12.0,
+  "sum.twelve.loss_split_3": 12.0,
+  "sum.twelve.loss_split_4": 12.0,
+  "sum.twelve.caught": 1.0,
+  "sum.twelve.false_alarms": 4.0,
+  "sum.twelve.precision": 20.0,
+  "sum.twelve.delay_h": 32.116944444482215
+}
