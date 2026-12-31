@@ -1,0 +1,23 @@
+# A tutorial report on the places of events. Its page shows the report's figures.
+id: portugal-burned-area
+problem: extreme-values
+dataset: portugal-fires
+name: "Many fires, or big ones?"
+report: xev-portugal-fires
+drawn_by: draw_burned
+hidden: "The summers of 2011 to 2015, and each summer's sum from the other 14 (the lognormal was chosen on 2001 to 2010)"
+seen: "The places and burned areas of the fires of 2001 to 2010"
+rival: one-law
+verdict: >-
+  Where more people live there are more fires, and smaller ones. The features say a little about whether a fire passes 10 ha, and nothing sure about how large it gets after that. Sums of a summer are only covered when the law may differ between summers, as fires grow large at the same time.
+# The report's figures, by the name of their file: its stage `draw_burned` writes them for this page.
+figures:
+  record: "Every large fire, and the few that carry the area"
+  laws: "Four laws for the burned area"
+  ways: "Where do fires grow?"
+  two: "A map of fires and a map of hectares"
+  watch: "What a tenth of the land catches"
+  sums: "The burned area of each summer, from the others"
+  alike: "Are neighbours alike?"
+next: >-
+  The weather of the day, which neighbours share.
