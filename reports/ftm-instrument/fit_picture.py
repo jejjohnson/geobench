@@ -47,7 +47,7 @@ if __name__ == "__main__":
     seen = methane(pixels(blur(light(ground, extra), wide), side))
     gap = (seen - steps["pixels"][0][..., 0]) * PPB
     here = steps["pixels"][0][..., 0] * PPB > CONFIG["counts"]
-    out["light"] = dict(worst=float(jnp.abs(gap).max()), share=float(jnp.abs(gap)[here].max() / 1), relative=float((jnp.abs(gap)[here] / (steps["pixels"][0][..., 0] * PPB)[here]).max()), kilos=total(seen, side))
+    out["light"] = dict(peak=float(seen.max() * PPB), worst=float(jnp.abs(gap).max()), share=float(jnp.abs(gap)[here].max() / 1), relative=float((jnp.abs(gap)[here] / (steps["pixels"][0][..., 0] * PPB)[here]).max()), kilos=total(seen, side))
     print({k: v for k, v in out.items()})
 
     # even ground, a wide picture: the best pixel and the whole plume, for each pixel size behind the same lens

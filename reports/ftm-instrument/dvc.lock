@@ -282,8 +282,8 @@ stages:
       nfiles: 2
     - path: fit_picture.py
       hash: md5
-      md5: 22e337b4436908cf841d166b7d1dfd55
-      size: 6136
+      md5: e675d2836ea23325a6863d6e8681f618
+      size: 6166
     - path: picture.py
       hash: md5
       md5: e6805b315cee7fb5e596ccc7f42c939e
@@ -571,8 +571,8 @@ stages:
     outs:
     - path: fits/picture.json
       hash: md5
-      md5: d0626090923e969eafd942aef3f93564
-      size: 8832
+      md5: c153ba62f37b4ea9f5b665e614a6d05f
+      size: 8860
   draw_picture:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_picture.py
     deps:
@@ -626,8 +626,8 @@ stages:
       size: 15234
     - path: blur_pixels_noise.js
       hash: md5
-      md5: ae203dff63d4199c7c1bf4e9a1607f6b
-      size: 10528
+      md5: a7aa7d1ec742e806ca7aa0a67017e30d
+      size: 10717
     - path: data
       hash: md5
       md5: 4bdd357c66ef207f90549e01731e718a.dir
@@ -643,8 +643,8 @@ stages:
       size: 21467
     - path: fits/picture.json
       hash: md5
-      md5: d0626090923e969eafd942aef3f93564
-      size: 8832
+      md5: c153ba62f37b4ea9f5b665e614a6d05f
+      size: 8860
     - path: panels.py
       hash: md5
       md5: 10a63fb5700b441a3a9e43506267e526
@@ -926,13 +926,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-camera
       hash: md5
-      md5: 03e9cf361a3d885e08b0f4570902d7ab.dir
-      size: 212860
+      md5: 4bbd861985f205632338bde033cb5c96.dir
+      size: 213994
       nfiles: 6
     - path: html/blur_pixels_noise
       hash: md5
-      md5: 03e9cf361a3d885e08b0f4570902d7ab.dir
-      size: 212860
+      md5: 4bbd861985f205632338bde033cb5c96.dir
+      size: 213994
       nfiles: 6
   fit_bands:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_bands.py
