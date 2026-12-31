@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks what the angles of the Sun and the satellite do to the signal of a plume.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-light-path
+problem: parameters-and-trends
+dataset: methane-lines
+name: "The way of the light through a methane plume"
+report: ftm-beer-lambert
+drawn_by: draw_light_path
+hidden: "Nothing: the plume is made, so the gas in each pixel is known"
+seen: "the light of one band over a made plume at Hassi Messaoud, for the Sun of each day of 2025 at 10:30"
+rival: straight-line
+verdict: >-
+  From June to December the light's path gets 42 % longer and a plume 22 % darker. Without the methane of the air the signal would be 1.5 to 2 times too large. A plume 200 m up throws two shadows: with a low Sun its richest pixel reads 39 % of the truth, and the whole plume 100 %.
+# The figures of the page, by the name of their file: the stage `draw_light_path` writes them for this page.
+figures:
+  path: "Down from the Sun and up to the satellite"
+  year: "The air mass through the year"
+  there: "The same plume, with and without the methane that is in the air anyway"
+  twice: "One plume, crossed twice"
+  shadows: "The plume that a satellite reads"
+next: >-
+  Two paths through a plume over hills.
