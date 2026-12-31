@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-desert-lamp
+name: A piece of desert, seen from above on 82 clear passes
+what: "How bright the same dunes look at 1.6 and 2.2 µm through the air, with the angle of the Sun and the water in the air"
+# No file in configs/records/: the report keeps the means of the pictures.
+records: []
+unit: "a share of the light"
+carrier: a table
+place: "Dunes and gravel near Hassi Messaoud, Algeria, 31.7° N 5.8° E, 2.4 by 3.2 km"
+years: "January to December 2024"
+size: "82 passes of Sentinel-2A and Sentinel-2B"
+source: "Copernicus Sentinel-2"
+reference: {text: "ESA, Sentinel-2 products", url: "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2"}
+get: {text: "Open copies at Google (what the satellite saw) and AWS (the water)", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
+used: []
+trap: >-
+  The bands of Sentinel-2A and 2B are not at the same wavelength (2.2 µm: 17 nm apart), so each one needs its own response and a level of its own.

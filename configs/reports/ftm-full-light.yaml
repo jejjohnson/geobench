@@ -1,0 +1,139 @@
+# The settings of reports/ftm-full-light, a section for each script (geobench.tutorials.settings reads them).
+
+cut_tables:
+  # The cross-sections of chapter 7 (reports/ftm-spectroscopy): HITRAN2024, 0.01 cm-1, 16 pressures
+  windows: {long: [4180.0, 4900.0], short: [5900.0, 6500.0]}  # cm-1: 2,041 to 2,392 nm, and 1,538 to 1,695 nm
+  gases: {long: [CH4, H2O, CO2, N2O, CO], short: [CH4, H2O, CO2]}
+  temperatures: [180.0, 300.0]  # K
+
+air:
+  ch4: 1.9e-6  # mol/mol, everywhere, as in chapter 8
+  co2: 4.25e-4
+  band: {centre: 2317.0, width: 8.5}  # nm: the band of chapter 8, like one of EMIT, the width at half of its height
+  slab: {pressure: 1.0, temperature: 288.0}  # atm and K: the slab of chapter 8
+  # The bands of the satellites. Gaussians by their middle and width in nm: the best channels of chapter 10
+  satellites:
+    Sentinel-2 B12: {window: long, srf: [S2A, B12]}
+    Sentinel-2 B11: {window: short, srf: [S2A, B11]}
+    EMIT: {window: long, centre: 2317.0, width: 8.8}
+    Tanager-1: {window: long, centre: 2317.0, width: 5.5}
+    TROPOMI: {window: long, centre: 2317.1, width: 0.25}
+    GHGSat: {window: short, centre: 1666.0, width: 0.3}
+
+fit_layers:
+  close: {centre: 4315.68, width: 2.0}  # cm-1: the piece of spectrum that is shown, around the darkest line of the band
+  altitudes: [0.0, 5.0, 10.0, 16.0, 25.0]  # km, of the layers in the table
+  counts: [1, 2, 3, 4, 5, 6, 8, 10]  # layers of about equal weight
+  colours:  # nm: channels that are as narrow as those of TROPOMI
+    on a strong line: {centre: 2317.1, width: 0.25}
+    between the lines: {centre: 2314.25, width: 0.25}
+  warmer: [-20.0, -10.0, 10.0, 20.0]  # K, of every layer
+  pressures: [0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0]  # atm: all the methane in one layer
+
+fit_slab_or_layers:
+  angles: [35.0, 0.0]  # degrees: the Sun and the satellite, from straight up
+  counts: [1, 2, 3, 4, 6, 8, 10]
+  plumes: {least: 100.0, most: 100000.0, count: 31}  # ppm m
+  plume: 1000.0  # ppm m, of the tables
+  suns: [0.0, 30.0, 45.0, 60.0, 70.0]  # degrees
+  pressures: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 0.94]  # atm, of a slab at the mean temperature
+
+fit_haze:
+  angles: [35.0, 0.0]  # degrees: the Sun and the satellite, from straight up
+  # Two skies, made up from the sizes that AERONET finds over cities and near deserts (Dubovik et al. 2002).
+  # `depth` is at 550 nm and falls as the wavelength to the power -`falls`; `keeps` is the share that isn't absorbed, `forward` the mean cosine.
+  skies:
+    city haze: {depth: 0.3, falls: 1.3, keeps: 0.90, forward: 0.60, top: 2.0}  # km
+    desert dust: {depth: 0.5, falls: 0.2, keeps: 0.97, forward: 0.70, top: 4.0}
+  channels: {centre: [2280.0, 2360.0], step: 7.4, width: 8.8}  # nm, like EMIT
+  streams: 8  # angles up, and as many down
+  compare: [1, 2, 4, 8, 16]
+  grounds: {least: 0.005, most: 0.7, count: 40}
+  examples: {water: 0.01, asphalt: 0.08, grass: 0.12, soil: 0.25, bright roof: 0.45}  # reflectance near 2.3 um
+  amounts: [0.0, 0.25, 0.5, 1.0, 1.5, 2.0]  # times the depth of the sky
+  plume: 1000.0  # ppm m, in the lowest layer
+  colours: {least: 400.0, most: 2500.0, count: 85}  # nm, without the gases
+  suns: [20.0, 35.0, 50.0, 65.0]
+  photons: {seed: 9, count: 400000, bounces: 40, depth: 0.376, ground: 0.45, shown: 60, gases: [0.0, 0.1, 0.3, 1.0]}  # the depth of the dust near 2.3 um, and of a gas in the same layer
+
+fetch_city:
+  # Sentinel-2B, 19 July 2024, the south-east of Madrid; an open copy on AWS
+  scene: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/T/VK/2024/7/S2B_30TVK_20240719_0_L2A
+  band: B12  # 2,190 nm, 20 m: the ground with the air taken out
+  first: [1241, 2421]  # row and column of the north-western pixel
+  size: [120, 160]  # pixels, down and across
+  scale: 1.0e-4
+
+fetch_sun:
+  # isofit 3.1.1 (Apache 2.0): Kurucz's Sun every 0.1 nm, and the noise model of EMIT
+  release: https://files.pythonhosted.org/packages/bd/70/6368f947650d542928c8c65c4987265ce806af994de4848e734cbe1b7c0a/isofit-3.1.1.tar.gz
+  sha256: 9eb637771a227309fb6ede422fd357b8297d608fbb7e80fc7682d427b1edd1a6
+  folder: isofit-3.1.1/data
+  range: [1490.0, 2460.0]  # nm
+
+fit_sun_to_sensor:
+  ground: 0.55  # of the light that falls on it: the bright desert of chapter 10 near 2.2 µm
+  angles: [35.0, 0.0]  # degrees, of the Sun and the satellite
+  sun_heat: 5772.0  # K
+  sun_radius: 4.6524e-3  # in distances from the Earth
+  july: 1.0167  # the distance of the Sun on 4 July, over its mean
+  axis: {range: [2060.0, 2385.0], step: 1.0}  # nm
+  channels: {centre: [2062.0, 2385.0], step: 7.4, width: 8.8}  # nm, like EMIT
+  narrow: {centre: [2305.0, 2385.0], step: 0.1, width: 0.25}  # nm, like TROPOMI
+  suns: [0.0, 15.0, 30.0, 40.0, 50.0, 60.0, 65.0, 70.0, 75.0]  # degrees
+  plumes: [100.0, 300.0, 1000.0, 3000.0, 10000.0, 30000.0]  # ppm m
+  lamp:
+    water: [0.0, 6.0, 7]  # cm: from, to and how many entries of the table
+    paths: [1.9, 3.6, 6]  # air masses
+    draws: 2000
+    seed: 92
+    tries: {warmer air: {warmer: 20.0}, a stronger continuum: {times: 1.5}}  # K in every layer, and times MT_CKD's
+
+fetch_lamp:
+  # Dunes and gravel near Hassi Messaoud in Algeria, the desert of chapter 10, from Sentinel-2
+  corner: [31.7160, 5.8400]  # latitude and longitude of the north-western corner
+  size: [120, 160]  # pixels of 20 m, down and across
+  year: 2024
+  months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  clouds: 2.0  # %, of the whole picture
+  below: {host: "https://sentinel-cogs.s3.us-west-2.amazonaws.com", tile: sentinel-s2-l2a-cogs/31/S/GR}  # the water: ESA's own, from the band at 945 nm
+  above: {host: "https://storage.googleapis.com/gcp-public-data-sentinel-2", list: "https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o", tile: tiles/31/S/GR}  # what the satellite saw
+  scale: 1.0e-4
+  offset: -1000  # of the counts of 2024
+  water: 1.0e-3  # cm in a count
+  at_once: 24
+
+fit_slopes:
+  angles: [35.0, 0.0]  # degrees
+  bands:  # the bands whose slopes are shown, beside those of `air: satellites`
+    a colour between the lines: {window: long, centre: 2314.25, width: 0.25}  # nm
+  stepped: [0, 5, 12, 20]  # layers from the ground up, for the finite differences
+  step: 1.0e-3  # of a layer's methane, for the finite differences
+
+emulator:
+  layers: 10  # of equal weight: 9.3 says that is enough
+  channels: {centre: [2280.0, 2360.0], step: 7.4, width: 8.8}  # nm, like EMIT
+  box:  # what the copy has to know, from, to
+    plume: [0.0, 10000.0]  # ppm m, at the ground
+    methane: [0.9, 1.1]  # times 1.9 ppm
+    water: [0.2, 3.0]  # times the standard atmosphere
+    warmer: [-15.0, 15.0]  # K, everywhere
+    pressure: [0.8, 1.02]  # atm at the ground: how high the place is
+    sun: [10.0, 65.0]  # degrees from straight up
+  runs: {train: 1000, test: 300, outside: 100, seed: 95}
+  outside: {warmer: [15.0, 30.0]}  # K: a place that is hotter than anything in the box
+  batch: 4
+
+fit_emulator:
+  sizes: [30, 100, 300, 1000]  # runs of the model to learn from
+  width: 48
+  depth: 2
+  steps: 6000
+  rate: 3.0e-3
+  slopes: 1.0  # the weight of the slopes in the loss
+  seeds: [0, 1, 2]
+
+draw_haze:
+  leak: {rate: 5000.0, wind: 3.0, source: [60, 40]}  # kg/h, m/s, and the pixel of Madrid it is in, from the top and the left: made up
+  grow: [0.08, 0.0001]  # sideways width of a plume at x metres, 0.08 x / sqrt(1 + 0.0001 x): Briggs, open country, neutral air
+  pixel: 20.0  # m

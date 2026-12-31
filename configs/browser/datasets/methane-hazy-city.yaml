@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-hazy-city
+name: A piece of Madrid near 2.2 µm
+what: "How much light the ground of a city sends back near 2.2 µm, a pixel of 20 m at a time, with the air taken out"
+# No file in configs/records/: the report keeps the cut of the picture.
+records: []
+unit: "a share of the light"
+carrier: a picture
+place: "The south-east of Madrid, 3.2 by 2.4 km"
+years: "19 July 2024"
+size: "19,200 pixels"
+source: "Copernicus Sentinel-2"
+reference: {text: "ESA, Sentinel-2 products", url: "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2"}
+get: {text: "An open copy on AWS", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
+used: []
+trap: >-
+  Only the ground is real. The haze and the leak over it are made up.

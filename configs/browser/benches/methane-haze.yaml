@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much methane somebody reads who doesn't know about the haze.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-haze
+problem: parameters-and-trends
+dataset: methane-hazy-city
+name: "The methane that haze fakes over a city"
+report: ftm-full-light
+drawn_by: draw_haze
+hidden: "Nothing: the light is computed with the haze, and the reader isn't told"
+seen: "eleven bands like EMIT's over grounds that reflect 0.5 to 70 %, under two made-up skies, and a piece of Madrid"
+rival: straight-line
+verdict: >-
+  Desert dust that is the same everywhere hides 105 ppb over water and fakes 98 ppb over a bright roof. City haze hides 24 and fakes 13. With one angle each way the light of the haze itself comes out 69 % too low, against 400,000 photons, and with eight it is right to 1 %.
+# The figures of the page, by the name of their file: the stage `draw_haze` writes them for this page.
+figures:
+  photons: "Sixty photons through desert dust"
+  colours: "The light that the sky itself sends up, colour by colour"
+  three: "Three ways into the satellite"
+  misread: "The methane that somebody reads who forgot the haze"
+  city: "Madrid, with haze and without"
+next: >-
+  The slopes of the model, and a fast copy of it.

@@ -1,0 +1,266 @@
+# The fits and figures of chapter 9 of the methane series: `pixi run dvc repro reports/ftm-full-light/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). `fit_haze` and `fit_emulator` take about four minutes, the others less than one.
+# `cut_tables.py` and the `fetch_*.py` aren't stages: they read files from elsewhere and write `data/`, which `data.dvc` holds.
+stages:
+  fit_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_layers.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data
+      - fit_layers.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_layers
+    outs:
+      - fits/layers.json
+  fit_sun_to_sensor:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sun_to_sensor.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - continuum.py
+      - data
+      - fit_slab_or_layers.py
+      - fit_sun_to_sensor.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+    outs:
+      - fits/sun_to_sensor.json
+  fit_slab_or_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_slab_or_layers.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data
+      - fit_slab_or_layers.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/slab_or_layers.json
+  fit_haze:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_haze.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data
+      - fit_haze.py
+      - fit_slab_or_layers.py
+      - pyproject.toml
+      - scatter.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_haze
+          - fit_slab_or_layers
+    outs:
+      - fits/haze.json
+  fit_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_slopes.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data
+      - fit_slopes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slopes
+    outs:
+      - fits/slopes.json
+  run_model:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_model.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data
+      - emulator.py
+      - fit_slab_or_layers.py
+      - pyproject.toml
+      - run_model.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - emulator
+          - fit_slab_or_layers
+    outs:
+      - fits/runs.npz
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - emulator.py
+      - fit_emulator.py
+      - fit_slab_or_layers.py
+      - fits/runs.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - emulator
+          - fit_emulator
+          - fit_slab_or_layers
+    outs:
+      - fits/copy.eqx
+      - fits/emulator.json
+  draw_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_layers.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - draw_layers.py
+      - figures.py
+      - fits/layers.json
+      - layers.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+    outs:
+      - ../../docs/apps/browser/data/methane-layers
+      - html/layers
+  draw_sun_to_sensor:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_sun_to_sensor.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - draw_sun_to_sensor.py
+      - figures.py
+      - fits/sun_to_sensor.json
+      - pyproject.toml
+      - sun_to_sensor.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+    outs:
+      - ../../docs/apps/browser/data/methane-sun-to-sensor
+      - html/sun_to_sensor
+  draw_slab_or_layers:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_slab_or_layers.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - draw_slab_or_layers.py
+      - figures.py
+      - fits/layers.json
+      - fits/slab_or_layers.json
+      - pyproject.toml
+      - slab_or_layers.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+    outs:
+      - ../../docs/apps/browser/data/methane-slab-or-layers
+      - html/slab_or_layers
+  draw_haze:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_haze.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data
+      - draw_haze.py
+      - figures.py
+      - fits/haze.json
+      - fits/layers.json
+      - haze.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - draw_haze
+          - fit_haze
+    outs:
+      - ../../docs/apps/browser/data/methane-haze
+      - html/haze
+  draw_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_slopes.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - draw_slopes.py
+      - figures.py
+      - fits/emulator.json
+      - fits/slopes.json
+      - pyproject.toml
+      - slopes.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+    outs:
+      - ../../docs/apps/browser/data/methane-slopes
+      - html/slopes
