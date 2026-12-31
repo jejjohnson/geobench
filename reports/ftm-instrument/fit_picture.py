@@ -16,6 +16,7 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
+DESERT = read_settings(HERE / "fetch_desert.py")
 PPB = SKY["ppb"] / COLUMN  # ppb per kg/m2
 rng = np.random.default_rng(PICTURE["seed"])
 
@@ -34,7 +35,8 @@ if __name__ == "__main__":
     rate, wind, out = PICTURE["leak"], PICTURE["wind"], {}
 
     # the running example, step by step
-    ground = desert((160, 240))
+    fine = tuple(round(v * DESERT["pixel"] / STEP) for v in DESERT["size"])
+    ground = desert(fine)
     extra = plume(ground.shape, PICTURE["source"])
     side, wide = PICTURE["pixel"], PICTURE["blur"]
     truth = extra[..., None]
@@ -44,18 +46,18 @@ if __name__ == "__main__":
     # the same through the light: bright ground counts more
     seen = methane(pixels(blur(light(ground, extra), wide), side))
     gap = (seen - steps["pixels"][0][..., 0]) * PPB
-    here = steps["pixels"][0][..., 0] * PPB > 50
+    here = steps["pixels"][0][..., 0] * PPB > CONFIG["counts"]
     out["light"] = dict(worst=float(jnp.abs(gap).max()), share=float(jnp.abs(gap)[here].max() / 1), relative=float((jnp.abs(gap)[here] / (steps["pixels"][0][..., 0] * PPB)[here]).max()), kilos=total(seen, side))
     print({k: v for k, v in out.items()})
 
-    # even ground, a wide picture: the best pixel and the whole plume, for each pixel size
+    # even ground, a wide picture: the best pixel and the whole plume, for each pixel size behind the same lens
     shape = tuple(round(v / STEP) for v in CONFIG["wide"])
     middle = CONFIG["wide"][0] / 2
     table = []
     for s in CONFIG["pixels"]:
         # the leak in the middle of a pixel's height, and at its left edge
         row = (np.floor(middle / s) + 0.5) * s
-        one = pixels(blur(plume(shape, (row, 4 * s))[..., None], wide * s / side), s)[..., 0]
+        one = pixels(blur(plume(shape, (row, 4 * s))[..., None], wide), s)[..., 0]
         sharp = pixels(plume(shape, (row, 4 * s))[..., None], s)[..., 0]
         q = dict(side=s, formula=float(in_pixel(rate, wind, s) * PPB), sharp=float(sharp.max() * PPB), best=float(one.max() * PPB))
         for name, read in dict(photons=0.0, read=CONFIG["read"]).items():
@@ -74,7 +76,7 @@ if __name__ == "__main__":
 
     # where the leak sits inside its pixel
     n = CONFIG["places"]
-    places = np.array([[float(pixels(blur(plume((160, 240), (16 * side + (i + 0.5) / n * side, 8 * side + (j + 0.5) / n * side))[..., None], wide), side).max() * PPB) for j in range(n)] for i in range(n)])
+    places = np.array([[float(pixels(blur(plume(fine, (16 * side + (i + 0.5) / n * side, 8 * side + (j + 0.5) / n * side))[..., None], wide), side).max() * PPB) for j in range(n)] for i in range(n)])
     out["places"] = dict(low=float(places.min()), high=float(places.max()), mean=float(places.mean()), map=places.tolist())
     print("places", places.min(), places.mean(), places.max())
 
@@ -89,9 +91,9 @@ if __name__ == "__main__":
     R = CONFIG["releases"]
     grid = tuple(round(v / STEP) for v in R["window"])
     cells = tuple(round(v / side) for v in R["window"])
-    phases = [plume(grid, (R["window"][0] / 2 + rng.uniform(0, side), 200 + rng.uniform(0, side)), rate=1.0)[..., None] for _ in range(60)]
+    phases = [plume(grid, (R["window"][0] / 2 + rng.uniform(0, side), R["left"] + rng.uniform(0, side)), rate=1.0)[..., None] for _ in range(R["leaks"])]
     shapes = np.array([pixels(blur(p, wide), side)[..., 0] for p in phases])
-    where = np.array(pixels(blur(plume(grid, (R["window"][0] / 2 + side / 2, 200 + side / 2), rate=1.0)[..., None], wide), side)[..., 0])
+    where = np.array(pixels(blur(plume(grid, (R["window"][0] / 2 + side / 2, R["left"] + side / 2), rate=1.0)[..., None], wide), side)[..., 0])
     weight = where / np.sqrt((where**2).sum())
     empty = rng.normal(size=(R["empty"], *cells)) * NOISE
     ways = dict(best=lambda z: z.max(axis=(1, 2)), whole=lambda z: (z * weight).sum(axis=(1, 2)))

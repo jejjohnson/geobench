@@ -14,8 +14,8 @@ stages:
       size: 1505
     - path: fit_mappers.py
       hash: md5
-      md5: 43359115b1f29727236fafccad172343
-      size: 5421
+      md5: 6ebdf4e96878d15bb229bb50a8aaf450
+      size: 5543
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -120,6 +120,7 @@ stages:
               limit:
               - 500
               - 500
+              wind: 1.6
               free: false
               flies: false
               from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
@@ -265,8 +266,8 @@ stages:
     outs:
     - path: fits/mappers.json
       hash: md5
-      md5: a1d255eb47dba4cd742b0dcc221b9866
-      size: 21033
+      md5: 5a71cd8c5c65f5f5ce34f2d50e6469fd
+      size: 21467
   fit_picture:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_picture.py
     deps:
@@ -281,12 +282,12 @@ stages:
       nfiles: 2
     - path: fit_picture.py
       hash: md5
-      md5: cfcdcb7894102364fcea161c6270029f
-      size: 5979
+      md5: 22e337b4436908cf841d166b7d1dfd55
+      size: 6136
     - path: picture.py
       hash: md5
-      md5: 3388ea338f410d1edb70ac94fb0e92f2
-      size: 2440
+      md5: e6805b315cee7fb5e596ccc7f42c939e
+      size: 2484
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -301,6 +302,17 @@ stages:
       size: 84525
     params:
       ../../configs/reports/ftm-instrument.yaml:
+        fetch_desert:
+          scene: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/S/GR/2024/9/S2A_31SGR_20240927_0_L2A
+          band: B12
+          corner:
+          - 31.716
+          - 5.84
+          pixel: 20.0
+          size:
+          - 40
+          - 60
         fit_picture:
           blurs:
           - 0
@@ -342,6 +354,9 @@ stages:
             - 1000.0
             - 1000.0
             false_alarm: 0.01
+            leaks: 60
+            left: 200.0
+          counts: 50.0
         picture:
           step: 5.0
           leak: 1000.0
@@ -410,6 +425,7 @@ stages:
               limit:
               - 500
               - 500
+              wind: 1.6
               free: false
               flies: false
               from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
@@ -555,8 +571,8 @@ stages:
     outs:
     - path: fits/picture.json
       hash: md5
-      md5: 2fea54357d419e6778a24c5d2a499cc4
-      size: 8834
+      md5: d0626090923e969eafd942aef3f93564
+      size: 8832
   draw_picture:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_picture.py
     deps:
@@ -580,6 +596,10 @@ stages:
       hash: md5
       md5: 3268aa84dfc12d4384eda134f5cddd8f
       size: 42605
+    - path: ../gp-linear-observations/linear.js
+      hash: md5
+      md5: d2a60bf77e112a997e17970c18d49272
+      size: 16446
     - path: ../gp-many-functions/many.js
       hash: md5
       md5: 5c7e8658740d14d25d0fe0312801bab7
@@ -606,8 +626,8 @@ stages:
       size: 15234
     - path: blur_pixels_noise.js
       hash: md5
-      md5: c033af103a55262b44118a7767a2054b
-      size: 10552
+      md5: bcecec1358ac30990de224023dcdf09f
+      size: 10336
     - path: data
       hash: md5
       md5: 4bdd357c66ef207f90549e01731e718a.dir
@@ -619,16 +639,16 @@ stages:
       size: 1581
     - path: fits/mappers.json
       hash: md5
-      md5: a1d255eb47dba4cd742b0dcc221b9866
-      size: 21033
+      md5: 5a71cd8c5c65f5f5ce34f2d50e6469fd
+      size: 21467
     - path: fits/picture.json
       hash: md5
-      md5: 2fea54357d419e6778a24c5d2a499cc4
-      size: 8834
+      md5: d0626090923e969eafd942aef3f93564
+      size: 8832
     - path: panels.py
       hash: md5
-      md5: b3033e5230e46e635f7b9848bb592bca
-      size: 1566
+      md5: 10a63fb5700b441a3a9e43506267e526
+      size: 1626
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -643,6 +663,17 @@ stages:
       size: 84525
     params:
       ../../configs/reports/ftm-instrument.yaml:
+        fetch_desert:
+          scene: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/S/GR/2024/9/S2A_31SGR_20240927_0_L2A
+          band: B12
+          corner:
+          - 31.716
+          - 5.84
+          pixel: 20.0
+          size:
+          - 40
+          - 60
         fit_mappers:
           release:
             z50: 2.89
@@ -749,6 +780,7 @@ stages:
               limit:
               - 500
               - 500
+              wind: 1.6
               free: false
               flies: false
               from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
@@ -894,13 +926,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-camera
       hash: md5
-      md5: bbb27be0b39355ec65513f2466c19cd3.dir
-      size: 211690
+      md5: 86100505e4d25ced46623f537b44563b.dir
+      size: 211708
       nfiles: 6
     - path: html/blur_pixels_noise
       hash: md5
-      md5: bbb27be0b39355ec65513f2466c19cd3.dir
-      size: 211690
+      md5: 86100505e4d25ced46623f537b44563b.dir
+      size: 211708
       nfiles: 6
   fit_bands:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_bands.py
@@ -911,8 +943,8 @@ stages:
       size: 1505
     - path: bands.py
       hash: md5
-      md5: 0200f81fd8c29a83393148fa1b3c3f0e
-      size: 3152
+      md5: d54d91c754d198204cfaa010fc796a1e
+      size: 3302
     - path: data
       hash: md5
       md5: 4bdd357c66ef207f90549e01731e718a.dir
@@ -920,8 +952,8 @@ stages:
       nfiles: 2
     - path: fit_bands.py
       hash: md5
-      md5: dbdfa4f5ac00ccc45701ec13644dc29e
-      size: 6289
+      md5: 0db0ee162a68539d4d7852e1b6098f06
+      size: 6436
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -937,6 +969,10 @@ stages:
     params:
       ../../configs/reports/ftm-instrument.yaml:
         bands:
+          try: 0.01
+          apart:
+          - 0.4
+          - 1.0
           sun: 36.4
           narrow:
             EMIT:
@@ -970,6 +1006,13 @@ stages:
               - 1630
               - 1675
         fetch_lines:
+          sha256:
+            CH4: 
+              a8c1a047f62ecf4b10f2710048cd593310959c5bc74ae618489b92a697b254de
+            H2O: 
+              624cd213899724d6b00172c7fc27285e262e63ed4aa1fd633b4c572c1f7010b1
+            CO2: 
+              ac95a89823b3efe500423d877f0a07632de11fed8b3ff572a85df1983e6bb850
           gases:
             CH4: 6
             H2O: 1
@@ -1012,8 +1055,8 @@ stages:
           close: 1.6
           widths:
           - 0.2
-          - 100.0
-          - 28
+          - 200.0
+          - 30
           windows:
             long:
             - 2200.0
@@ -1030,6 +1073,7 @@ stages:
             middle: 2190.0
             width: 180.0
           beside: 21
+          starts: 8
           steps:
           - 0.01
           - 0.02
@@ -1093,6 +1137,7 @@ stages:
               limit:
               - 500
               - 500
+              wind: 1.6
               free: false
               flies: false
               from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
@@ -1238,8 +1283,8 @@ stages:
     outs:
     - path: fits/bands.json
       hash: md5
-      md5: 95403673af7292997ecf70ba46593e98
-      size: 19396
+      md5: 9177554c5d0003c14d24b39dc934e434
+      size: 19627
     - path: fits/bands.npz
       hash: md5
       md5: 0e12fe99f95668f18dda7f7bed32325e
@@ -1267,6 +1312,10 @@ stages:
       hash: md5
       md5: 3268aa84dfc12d4384eda134f5cddd8f
       size: 42605
+    - path: ../gp-linear-observations/linear.js
+      hash: md5
+      md5: d2a60bf77e112a997e17970c18d49272
+      size: 16446
     - path: ../gp-many-functions/many.js
       hash: md5
       md5: 5c7e8658740d14d25d0fe0312801bab7
@@ -1293,8 +1342,8 @@ stages:
       size: 15234
     - path: bands.py
       hash: md5
-      md5: 0200f81fd8c29a83393148fa1b3c3f0e
-      size: 3152
+      md5: d54d91c754d198204cfaa010fc796a1e
+      size: 3302
     - path: data
       hash: md5
       md5: 4bdd357c66ef207f90549e01731e718a.dir
@@ -1306,16 +1355,16 @@ stages:
       size: 2610
     - path: fits/bands.json
       hash: md5
-      md5: 95403673af7292997ecf70ba46593e98
-      size: 19396
+      md5: 9177554c5d0003c14d24b39dc934e434
+      size: 19627
     - path: fits/bands.npz
       hash: md5
       md5: 0e12fe99f95668f18dda7f7bed32325e
       size: 319556
     - path: panels.py
       hash: md5
-      md5: b3033e5230e46e635f7b9848bb592bca
-      size: 1566
+      md5: 10a63fb5700b441a3a9e43506267e526
+      size: 1626
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -1335,6 +1384,10 @@ stages:
     params:
       ../../configs/reports/ftm-instrument.yaml:
         bands:
+          try: 0.01
+          apart:
+          - 0.4
+          - 1.0
           sun: 36.4
           narrow:
             EMIT:
@@ -1368,6 +1421,13 @@ stages:
               - 1630
               - 1675
         fetch_lines:
+          sha256:
+            CH4: 
+              a8c1a047f62ecf4b10f2710048cd593310959c5bc74ae618489b92a697b254de
+            H2O: 
+              624cd213899724d6b00172c7fc27285e262e63ed4aa1fd633b4c572c1f7010b1
+            CO2: 
+              ac95a89823b3efe500423d877f0a07632de11fed8b3ff572a85df1983e6bb850
           gases:
             CH4: 6
             H2O: 1
@@ -1410,8 +1470,8 @@ stages:
           close: 1.6
           widths:
           - 0.2
-          - 100.0
-          - 28
+          - 200.0
+          - 30
           windows:
             long:
             - 2200.0
@@ -1428,6 +1488,7 @@ stages:
             middle: 2190.0
             width: 180.0
           beside: 21
+          starts: 8
           steps:
           - 0.01
           - 0.02
@@ -1491,6 +1552,7 @@ stages:
               limit:
               - 500
               - 500
+              wind: 1.6
               free: false
               flies: false
               from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
@@ -1636,13 +1698,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-bands
       hash: md5
-      md5: c0c543c2e6be7cdbedf4bcca70e7c96f.dir
-      size: 737032
+      md5: a4426a475c983c76c7f8da5d98c29553.dir
+      size: 738814
       nfiles: 6
     - path: html/spectral_response
       hash: md5
-      md5: c0c543c2e6be7cdbedf4bcca70e7c96f.dir
-      size: 737032
+      md5: a4426a475c983c76c7f8da5d98c29553.dir
+      size: 738814
       nfiles: 6
   draw_mappers:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_mappers.py
@@ -1667,6 +1729,10 @@ stages:
       hash: md5
       md5: 3268aa84dfc12d4384eda134f5cddd8f
       size: 42605
+    - path: ../gp-linear-observations/linear.js
+      hash: md5
+      md5: d2a60bf77e112a997e17970c18d49272
+      size: 16446
     - path: ../gp-many-functions/many.js
       hash: md5
       md5: 5c7e8658740d14d25d0fe0312801bab7
@@ -1693,16 +1759,16 @@ stages:
       size: 15234
     - path: draw_mappers.py
       hash: md5
-      md5: 9542428429f74aead532b919fba6bcef
-      size: 1325
+      md5: dbd5956a89c68efbd8e1a773a157fad7
+      size: 1338
     - path: fits/mappers.json
       hash: md5
-      md5: a1d255eb47dba4cd742b0dcc221b9866
-      size: 21033
+      md5: 5a71cd8c5c65f5f5ce34f2d50e6469fd
+      size: 21467
     - path: panels.py
       hash: md5
-      md5: b3033e5230e46e635f7b9848bb592bca
-      size: 1566
+      md5: 10a63fb5700b441a3a9e43506267e526
+      size: 1626
     - path: pyproject.toml
       hash: md5
       md5: faf8969df0beb4cfc3cceefa23a0d73c
@@ -1713,8 +1779,8 @@ stages:
       size: 84525
     - path: who_sees_what.js
       hash: md5
-      md5: b92cf0baf96c57e64d22ef9bb79a6d58
-      size: 14443
+      md5: 638b8ef209708baa9377b3154118b7b2
+      size: 14226
     params:
       ../../configs/reports/ftm-instrument.yaml:
         draw_mappers:
@@ -1733,11 +1799,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-satellites
       hash: md5
-      md5: 8e64d713de2eb14eed5493ba3c20ead7.dir
-      size: 318196
+      md5: f8536c802a5e287d2e3b986f7aa5f3b7.dir
+      size: 320052
       nfiles: 8
     - path: html/who_sees_what
       hash: md5
-      md5: 8e64d713de2eb14eed5493ba3c20ead7.dir
-      size: 318196
+      md5: f8536c802a5e287d2e3b986f7aa5f3b7.dir
+      size: 320052
       nfiles: 8

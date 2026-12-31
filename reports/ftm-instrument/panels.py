@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parent
 BORROWED = {
     REPORTS / "gp-four-forms/start.js": ("normals",),
+    REPORTS / "gp-linear-observations/linear.js": ("erf",),
     REPORTS / "gp-many-functions/many.js": ("unpack", "range", "spaced", "choose"),
     REPORTS / "gp-red-tide/zoo.js": ("quiet",),
     REPORTS / "xev-seville-hottest-day/seville.js": ("quantile", "upright", "arrows"),

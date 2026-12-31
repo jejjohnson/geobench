@@ -25,6 +25,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
       - ../xev-iberia-drivers/drivers.js
@@ -55,6 +56,7 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/ftm-instrument.yaml:
+          - fetch_desert
           - fit_picture
           - picture
           - satellites
@@ -68,6 +70,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
       - ../xev-iberia-drivers/drivers.js
@@ -85,6 +88,7 @@ stages:
       - uv.lock
     params:
       - ../../configs/reports/ftm-instrument.yaml:
+          - fetch_desert
           - fit_mappers
           - picture
           - satellites
@@ -118,6 +122,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
+      - ../gp-linear-observations/linear.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
       - ../xev-iberia-drivers/drivers.js

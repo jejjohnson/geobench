@@ -22,13 +22,13 @@ FIGURES = {
 
 if __name__ == "__main__":
     fit = json.loads((HERE / "fits/mappers.json").read_text())
-    keep = ("family", "pixel", "swath", "back", "fwhm", "precision", "limit", "free", "flies", "half", "middle", "width", "basin", "field")
+    keep = ("family", "pixel", "swath", "back", "fwhm", "precision", "limit", "free", "flies", "half", "there", "middle", "width", "basin", "field")
     draw(
         "who_sees_what",
         "methane-satellites",
         FIGURES,
         dict(
-            satellites={k: {n: thin(v[n]) for n in keep} for k, v in fit["satellites"].items()},
+            satellites={k: {n: thin(v.get(n)) for n in keep} for k, v in fit["satellites"].items()},
             **{k: thin(fit[k]) for k in ("spread", "factor", "column", "ppb", "wind", "days", "clock", "clear", "calibrated", "curve", "gas", "edge", "made", "permian", "stubborn")},
             start=CONFIG,
         ),

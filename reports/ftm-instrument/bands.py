@@ -4,6 +4,7 @@ from pathlib import Path
 
 import jax
 import numpy as np
+from radtrax.atmosphere import AVOGADRO_PER_MOL, CM2_PER_M2, ViewingGeometry
 from radtrax.geo import landsat_srf, sentinel2_srf
 from radtrax.instrument import SpectralResponseFunction
 from satellites import COLUMN
@@ -17,8 +18,8 @@ HERE = Path(__file__).resolve().parent
 CONFIG = read_settings(__file__)
 LINES = read_settings(HERE / "fetch_lines.py")
 AIR = np.load(HERE / "data/air.npz")
-MOLECULES = SKY["background"] * 6.02214076e23 / 1e4  # of methane above every place, a cm2
-PATH = 1 + 1 / np.cos(np.radians(CONFIG["sun"]))  # down with the sun and up to the satellite
+MOLECULES = SKY["background"] * AVOGADRO_PER_MOL / CM2_PER_M2  # of methane above every place, a cm2
+PATH = float(ViewingGeometry.from_angles(CONFIG["sun"], 0.0).air_mass())  # down with the sun and up to the satellite
 
 
 def window(name):
@@ -53,8 +54,8 @@ def instruments():
     for name, channel in CONFIG["narrow"].items():
         w = "long" if channel["where"][0] > 2000 else "short"
         low, high = channel["where"]
-        middles = np.arange(low, high, min(channel["fwhm"] / 2.5, 1.0))
-        clean, more, best = light(w), light(w, 0.01), (0.0, 0.0)
+        middles = np.arange(low, high, min(channel["fwhm"] * CONFIG["apart"][0], CONFIG["apart"][1]))
+        clean, more, best = light(w), light(w, CONFIG["try"]), (0.0, 0.0)
         for part in np.array_split(middles, len(middles) // 60 + 1):  # a few at a time, or the matrix is too large
             m = gaussian(w, part, channel["fwhm"])
             y = m @ clean

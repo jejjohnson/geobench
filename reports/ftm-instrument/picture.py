@@ -32,7 +32,7 @@ def plume(shape, source, rate=CONFIG["leak"], wind=CONFIG["wind"], step=STEP):
 def desert(shape):
     """The brightness of the ground over its mean, from Sentinel-2's 20 m to the fine grid."""
     light = np.load(HERE / "data/desert.npy")
-    fine = zoom(light, 20.0 / STEP, order=1, mode="nearest", grid_mode=True)
+    fine = zoom(light, read_settings(HERE / "fetch_desert.py")["pixel"] / STEP, order=1, mode="nearest", grid_mode=True)
     return jnp.array(fine[: shape[0], : shape[1]])
 
 

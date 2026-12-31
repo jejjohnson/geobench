@@ -1,6 +1,5 @@
 // ---- tutorial 10.2: a plume over a desert, and what a camera makes of it
 const C = DATA.camera, NY = (DATA.shape[0] * 20) / C.step, NX = (DATA.shape[1] * 20) / C.step, GROUND = Float32Array.from(unpack(DATA.ground, Uint8Array), (v) => v / 200), ppb = (v) => `${v < 10 ? num(v, 1) : count(+v.toPrecision(3))} ppb`, rateOf = (v) => `${count(+v.toPrecision(2))} kg/h`;
-const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), v = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -v : v; };
 
 // ---- the picture, live: plume, blur, pixels, noise
 function plumeOf(rate) { const out = new Float32Array(NX * NY), P = C.plume, g = C.step; for (let i = 0; i < NX; i++) { const d = (i + 0.5) * g - C.source[1]; if (d <= 0) continue; const w = P.reference_width * (d / P.reference_distance) ** P.width_exponent * Math.SQRT2; for (let j = 0; j < NY; j++) { const c = (j + 0.5) * g - C.source[0]; out[j * NX + i] = (((rate / 3600 / C.wind) * (erf((c + g / 2) / w) - erf((c - g / 2) / w))) / (2 * g) / DATA.column) * DATA.ppb; } } return out; }

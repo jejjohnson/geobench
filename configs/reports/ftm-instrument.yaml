@@ -6,11 +6,12 @@ satellites:
   ppb: 1900.0  # the same background as a mixing ratio
   # `precision` is of one pixel, in % of the background, from good to bad; `limit` is the published smallest leak that is seen, kg/h.
   # Pixels, precision, returns and most limits are of Jacob et al. 2022 (ACP 22, 9617), tables 1 and 4; `from` says what isn't.
+  # `wind` is the wind of the published limit in m/s, where it isn't that of the rule.
   # `free` is true where the satellite looks everywhere by itself, false where somebody has to point it.
   list:
     TROPOMI: {family: global, pixel: [5500, 7000], swath: 2600, back: 1, fwhm: 0.25, precision: [0.8, 0.8], limit: [8000, 25000], free: true, flies: true, from: "limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023) to Jacob et al."}
     GOSAT: {family: global, pixel: [8900, 8900], swath: null, back: 3, fwhm: 0.06, precision: [0.7, 0.7], limit: null, free: true, flies: true, from: "circles 10 km wide some 270 km apart"}
-    MethaneSAT: {family: area, pixel: [110, 400], swath: 220, back: 3.5, fwhm: 0.24, precision: [1.05, 1.6], limit: [500, 500], free: false, flies: false, from: "Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), Chan Miller et al. 2026"}
+    MethaneSAT: {family: area, pixel: [110, 400], swath: 220, back: 3.5, fwhm: 0.24, precision: [1.05, 1.6], limit: [500, 500], wind: 1.6, free: false, flies: false, from: "Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), Chan Miller et al. 2026"}
     CO2M: {family: area, pixel: [2000, 2000], swath: 250, back: 5, fwhm: 0.3, precision: [0.6, 0.6], limit: null, free: true, flies: false, from: ""}
     Sentinel-2: {family: point, pixel: [20, 20], swath: 290, back: 5, fwhm: 200, precision: [30, 90], limit: [1050, 25000], free: true, flies: true, from: "low end: the smallest release that a team found (Sherwin et al. 2024)"}
     Landsat 8/9: {family: point, pixel: [30, 30], swath: 185, back: 8, fwhm: 200, precision: [30, 90], limit: [1390, 25000], free: true, flies: true, from: "low end: Sherwin et al. 2024"}
@@ -46,7 +47,8 @@ fetch_desert:
   scene: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/31/S/GR/2024/9/S2A_31SGR_20240927_0_L2A
   band: B12  # 2,190 nm, 20 m
   corner: [31.7160, 5.8400]  # latitude and longitude of the north-western corner
-  size: [40, 60]  # pixels of 20 m, down and across
+  pixel: 20.0  # m
+  size: [40, 60]  # pixels, down and across
 
 picture:
   step: 5.0  # m, of the fine grid
@@ -67,9 +69,12 @@ fit_picture:
   places: 12  # positions of the leak inside a pixel, along each side
   read: 1.0  # noise of the electronics over the noise of the light, at 25 m: made up
   edge: 9  # pixels of the kernel in the test of the edges
-  releases: {rates: [20.0, 500.0, 25], pictures: 400, empty: 2000, window: [1000.0, 1000.0], false_alarm: 0.01}  # kg/h from, to, how many
+  releases: {rates: [20.0, 500.0, 25], pictures: 400, empty: 2000, window: [1000.0, 1000.0], false_alarm: 0.01, leaks: 60, left: 200.0}  # kg/h from, to, how many; m from the left edge
+  counts: 50.0  # ppb: a pixel with more is a pixel of the plume
 
 fetch_lines:
+  # The lines as HAPI wrote them on 31 December 2026: every isotopologue it has, 3,975 to 6,525 cm-1
+  sha256: {CH4: a8c1a047f62ecf4b10f2710048cd593310959c5bc74ae618489b92a697b254de, H2O: 624cd213899724d6b00172c7fc27285e262e63ed4aa1fd633b4c572c1f7010b1, CO2: ac95a89823b3efe500423d877f0a07632de11fed8b3ff572a85df1983e6bb850}
   gases: {CH4: 6, H2O: 1, CO2: 2}  # HITRAN's numbers of the molecules
   windows: {long: [4180.0, 4900.0], short: [5900.0, 6520.0]}  # cm-1: 2,041 to 2,392 nm, and 1,534 to 1,695 nm
   step: 0.01  # cm-1
@@ -79,6 +84,8 @@ fetch_lines:
   near: {pressure: 1.0, temperature: 288.0}  # atm and K, of the air that the plume is in
 
 bands:
+  try: 0.01  # the small plume that finds each satellite's best channel, over the methane above every place
+  apart: [0.4, 1.0]  # between two channels that are tried: in widths, and at most in nm
   sun: 36.4  # degrees from straight up, as over the desert of 10.2; the satellite looks straight down
   # Gaussian channels, nm: the middle of the best one is searched for inside `where`
   narrow:
@@ -95,9 +102,10 @@ fit_bands:
   binned: {long: [2060.0, 2388.0, 0.1], short: [1610.0, 1690.0, 0.05]}  # nm: from, to, step of the live figures
   levels: [0.0, 0.03, 0.1, 0.3, 1.0]  # the plumes of the live figures
   close: 1.6  # nm to each side of a narrow channel, in the close-up
-  widths: [0.2, 100.0, 28]  # nm, of the channels that share a window
+  widths: [0.2, 200.0, 30]  # nm, of the channels that share a window
   windows: {long: [2200.0, 2380.0], short: [1630.0, 1680.0]}  # nm
   shifts: [0.001, 0.01, 0.1]  # of a channel's width
   box: {of: Sentinel-2 B12, middle: 2190.0, width: 180.0}  # nm, as the band is often quoted
   beside: 21  # channels within one width of the best one, for the shifts
+  starts: 8  # where the coarser spectrum may begin
   steps: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0]  # cm-1, of a coarser spectrum

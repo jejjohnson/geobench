@@ -56,7 +56,8 @@ if __name__ == "__main__":
         q = limits(name, wind)
         out[name] = dict(half=q, middle=middle(q), width=width(name), ppb=[float(in_pixel(r, wind, width(name)) / COLUMN * SKY["ppb"]) for r in CONFIG["leaks"]])
         if s["limit"]:
-            out[name]["ratio"] = middle(q) / middle(s["limit"])
+            out[name]["there"] = limits(name, s.get("wind", wind))  # in the wind of the published limit
+            out[name]["ratio"] = middle(out[name]["there"]) / middle(s["limit"])
         print(f"{name:12s} {q[0]:9.0f} {q[1]:9.0f}  published {s['limit']}  ratio {out[name].get('ratio', np.nan):.2f}  ppb {np.round(out[name]['ppb'], 1)}")
     tested = np.sort([v["ratio"] for k, v in out.items() if "ratio" in v and k != CONFIG["calibrated"]])
     factor = float(np.exp(np.sqrt(np.mean(np.log(tested) ** 2))))

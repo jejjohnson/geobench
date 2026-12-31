@@ -3,13 +3,14 @@
 `python fetch_lines.py <folder>` reads HITRAN's lines (HAPI's `.data` and `.header`) from the folder, and writes `data/air.npz`.
 """
 
+import hashlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
 
 import numpy as np
-from radtrax.atmosphere import afgl_us_standard
+from radtrax.atmosphere import ATM_TO_PA, afgl_us_standard
 from radtrax.spectroscopy.hitran import GasConfig, LUTGridConfig, compute_absorption_lut
 
 from geobench.tutorials.settings import read_settings
@@ -17,13 +18,12 @@ from geobench.tutorials.settings import read_settings
 
 HERE = Path(__file__).resolve().parent
 CONFIG = read_settings(__file__)
-ATM = 101325.0  # Pa
 
 
 def layers():
     """The gases of the standard atmosphere in layers of equal weight: molecules/cm2, and their mean pressure (atm) and temperature (K)."""
     air = afgl_us_standard(gases=list(CONFIG["gases"])).with_vmr("CH4", CONFIG["ch4"]).with_vmr("CO2", CONFIG["co2"])
-    pressure, warm, whole = np.asarray(air.p_pa) / ATM, np.asarray(air.t_k), np.asarray(air.air_column())
+    pressure, warm, whole = np.asarray(air.p_pa) / ATM_TO_PA, np.asarray(air.t_k), np.asarray(air.air_column())
     order = np.argsort(pressure)
     above = np.empty_like(whole)
     above[order] = np.cumsum(whole[order]) - whole[order] / 2
@@ -46,6 +46,9 @@ def cross(folder, gas, window, pressure, temperature):
 
 if __name__ == "__main__":
     folder, air, near = sys.argv[1], layers(), CONFIG["near"]
+    for g, known in CONFIG["sha256"].items():
+        if hashlib.sha256((Path(folder) / f"{g}.data").read_bytes()).hexdigest() != known:
+            raise ValueError(f"{g}.data in {folder} holds other lines than those of this report")
     jobs = [(g, w, k) for g, w in product(air, CONFIG["windows"]) for k in range(CONFIG["layers"])] + [("CH4", w, -1) for w in CONFIG["windows"]]
     with ProcessPoolExecutor(4) as pool:
         runs = {j: pool.submit(cross, folder, j[0], j[1], *((air[j[0]][j[2], 1:]) if j[2] >= 0 else (near["pressure"], near["temperature"]))) for j in jobs}

@@ -10,8 +10,8 @@ seen: "Made pictures of a smooth plume over a real desert"
 rival: brightest-pixel
 verdict: >-
   Blur and pixels move the gas and keep its sum, and the noise hides it. Weighing the whole plume finds leaks six times
-  smaller than looking for one bright pixel. A real satellite lies between the two. With the same telescope the best
-  pixel stands equally far above the noise of the light at every pixel size.
+  smaller than looking for one bright pixel. A real satellite lies between the two. With the same telescope,
+  pixels smaller than the blur make the best one worse.
 # The report's figures, by the name of their file: its stage `draw_picture` writes them for this page.
 figures:
   chain: "From the plume to the picture"

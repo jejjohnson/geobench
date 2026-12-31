@@ -18,7 +18,7 @@ The fits and figures of chapter 10 of the methane series in plumax (`docs/methan
 **10.2 Blur, pixels and noise**
 
 - **Blur and pixels move the gas.** The best pixel falls from 1,687 to 316 ppb, and the sum stays at 93 kg.
-- **With the same telescope** the best pixel stands 21 times above the noise of the light, for pixels of 10 to 200 m.
+- **With the same telescope** the best pixel stands 10 times above the noise of the light with pixels of 10 m, 31 times with 60 m and 33 times with 200 m.
 - **Half of the leaks are seen** at 28 kg/h if the whole plume is weighed, and at 164 kg/h if one looks for a bright pixel. GHGSat's own test releases say 95.
 
 **10.3 Who sees what**

@@ -53,7 +53,7 @@ if __name__ == "__main__":
         for step in CONFIG["steps"]:
             k = round(step / CONFIG["steps"][0])
             errors = []
-            for start in np.unique(np.linspace(0, k - 1, 8).astype(int)):
+            for start in np.unique(np.linspace(0, k - 1, CONFIG["starts"]).astype(int)):
                 r = row[start::k]
                 if r.sum() > 0:
                     errors.append(signal(r, clean[w][start::k], (clean[w] * np.exp(-plume * depth[w]))[start::k]) / one - 1)
@@ -64,9 +64,10 @@ if __name__ == "__main__":
 
     # a box in place of the measured band, from the two numbers that people quote
     box = CONFIG["box"]
-    row = np.asarray(SpectralResponseFunction(wavelengths_hr_nm=nm["long"], band_centers_nm=np.array([box["middle"]]), band_widths_nm=np.array([box["width"]]), band_names=("box",), srf_type="rectangular").matrix)[0]
-    out["box"] = float(signal(row, clean["long"], clean["long"] * np.exp(-plume * depth["long"])) / table[box["of"]]["signal"])
-    print(f"a box in place of {box['of']} sees {out['box']:.2f} of the signal")
+    middles = np.array([box["middle"], table[box["of"]]["middle"]])  # as quoted, and as measured
+    rows = np.asarray(SpectralResponseFunction(wavelengths_hr_nm=nm["long"], band_centers_nm=middles, band_widths_nm=np.full(2, box["width"]), band_names=("quoted", "measured"), srf_type="rectangular").matrix)
+    out["box"] = [float(signal(r, clean["long"], clean["long"] * np.exp(-plume * depth["long"])) / table[box["of"]]["signal"]) for r in rows]
+    print(f"a box in place of {box['of']} sees {np.round(out['box'], 3)} of the signal, at {middles} nm")
 
     # how much each gas takes of each window
     out["gases"] = {w: {g: float(light(w, gases=(g,)).mean()) for g in ("CH4", "H2O", "CO2")} for w in names}
