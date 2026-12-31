@@ -1,0 +1,26 @@
+# A tutorial report on events in space and time. Its page shows the report's figures.
+id: portugal-fire-season
+problem: extreme-values
+dataset: portugal-fires
+name: "A fire season, told on 1 June"
+report: xev-fires-by-day
+drawn_by: draw_season
+hidden: "Each season from 2006 to 2015: its fires, its hectares, and where they burned"
+seen: "The fires and the weather of the years before it, and in the season the days until the forecast. The teams see the weather of their day as it was"
+rival: one-law
+verdict: >-
+  The calendar is off by a factor of 2 for a season's fires, and a level that drifts from year to year gives it a
+  range that holds seven or eight seasons in ten. Even with the weather of the whole summer a factor of 1.6 is left.
+  Ten teams that go out every day stand where 27 % of the hectares burn. If their days are saved for the bad mornings,
+  with up to 30 teams out at once, it's 51 %, with two thirds of the team days.
+# The report's figures, by the name of their file: its stage `draw_season` writes them for this page.
+figures:
+  seasons: "Fifteen fire seasons"
+  ahead: "The fires that are still to come"
+  morning: "Ten teams on one morning"
+  calls: "The days on which teams are called"
+  held: "How many can be out at once"
+  window: "Hectares inside and outside the season"
+next: >-
+  The weather forecast of the evening before in the place of the weather that was, and a season that ends when the
+  ground is wet.

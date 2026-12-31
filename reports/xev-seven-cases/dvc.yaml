@@ -1,5 +1,5 @@
 # The fits and figures of the pages of chapter 24 of the extremes series: `pixi run dvc repro reports/xev-seven-cases/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`), and the slowest (`fit_leak`) takes some 3 minutes on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`), and the slowest (`fit_aftershocks`) takes some 12 minutes on four cores.
 # `fetch_sea.py`, `fetch_wind.py` and `fetch_rain.py` aren't stages: they read open copies on the web and write `data/`, which `data.dvc` holds.
 stages:
   fit_july:
@@ -118,6 +118,76 @@ stages:
     outs:
       - fits/leak.json
       - fits/leak_draws.npz
+  fit_law:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python fit_law.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - fit_law.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - fit_law
+    outs:
+      - fits/law.json
+  fit_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python fit_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - fit_aftershocks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - fit_aftershocks
+    outs:
+      - fits/aftershocks.json
+      - fits/aftershocks.npz
+  check_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts:../xev-central-italy uv run --locked python check_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-central-italy/data
+      - ../xev-central-italy/quakes.py
+      - aftershocks.py
+      - cases.py
+      - check_aftershocks.py
+      - fit_law.py
+      - fits/aftershocks.json
+      - fits/law.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - check_aftershocks
+          - fit_law
+    outs:
+      - fits/aftershock_checks.json
   check_leak:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python check_leak.py
     deps:
@@ -286,6 +356,43 @@ stages:
     outs:
       - ../../docs/apps/browser/data/north-sea-winter-storms
       - html/winter_storms
+  draw_aftershocks:
+    cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_aftershocks.py
+    deps:
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-trend-season-space/sums.js
+      - ../xev-iberia-cube/cube.js
+      - ../xev-iberia-drivers/drivers.js
+      - ../xev-iberia-together/together.js
+      - ../xev-moving-heat/moving.js
+      - ../xev-seville-hottest-day/seville.js
+      - aftershock_forecast.js
+      - cases.py
+      - draw_aftershocks.py
+      - fits/aftershock_checks.json
+      - fits/aftershocks.json
+      - fits/aftershocks.npz
+      - fits/law.json
+      - panels.js
+      - panels.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-central-italy.yaml:
+          - quakes
+      - ../../configs/reports/xev-seven-cases.yaml:
+          - aftershocks
+          - cases
+          - panels
+    outs:
+      - ../../docs/apps/browser/data/central-italy-first-hours
+      - html/aftershock_forecast
   draw_leak:
     cmd: env OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts uv run --locked python draw_leak.py
     deps:
