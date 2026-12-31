@@ -34,10 +34,11 @@ next: >-
   A large river that takes days to rise, where the sum has the time to add up. And more years: all
   rises but one of this record fall between April and June 2022.
 
-# One score for each part, by what a false alarm costs. A missed rise costs 12 hours in both.
+# One score for each part, by what a false alarm costs. A missed rise costs 12 hours in all.
 parts:
   - {id: twelve, label: A false alarm costs 12 hours, main: true}
   - {id: four, label: A false alarm costs 4 hours, main: true}
+  - {id: day, label: A false alarm costs 24 hours, main: true}
 
 # Who answered. `maps` names, for each part, the variant of the scenario that holds the alarms,
 # and `from` which column of its file they are. `short` is the name in a plot,
@@ -48,13 +49,13 @@ results:
     model: fixed-level
     setup: the level that lost the fewest hours on the other three stretches
     from: rival_alarms
-    maps: {twelve: baseline, four: cheap_false_alarms}
+    maps: {twelve: baseline, four: cheap_false_alarms, day: dear_false_alarms}
   - id: sum
     short: Sum of departures
     model: sum-of-departures
     setup: "against the median of the last day, slack 0.5, its limit chosen on the other three stretches"
     from: alarms
-    maps: {twelve: baseline, four: cheap_false_alarms}
+    maps: {twelve: baseline, four: cheap_false_alarms, day: dear_false_alarms}
   - id: confirmed
     short: Sum, two in a row
     like: sum
@@ -74,7 +75,7 @@ results:
     setup: nothing to set
     from: rival_alarms
     # it raises no false alarm, so their price changes nothing
-    maps: {twelve: against_silence, four: against_silence}
+    maps: {twelve: against_silence, four: against_silence, day: against_silence}
 
 # What the page's plots hold: the moment to start with, counted from 0, the hours to show on both
 # sides of it, and the step that levels are rounded to [m].

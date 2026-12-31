@@ -74,7 +74,10 @@ def test_everything_the_repository_holds_is_in_the_browser(shown):
 def test_a_bench_agrees_with_its_scenario_and_its_stage(bench):
     scenario = _yaml(ROOT / "configs" / "scenarios" / f"{bench['scenario']}.yaml")
     saved = {v["id"] for v in scenario["variants"] if v.get("save_fields")}
-    used = {name for result in bench["results"] for name in result["maps"].values()}
+    # a scenario may have several benches, such as one for each of its gauges
+    together = [b for b in OF_SCENARIOS if b["scenario"] == bench["scenario"]]
+    results = [result for b in together for result in b["results"]]
+    used = {name for result in results for name in result["maps"].values()}
     # a variant saved and not shown would be new data that nobody sees
     assert used == saved
     stage = _yaml(ROOT / "dvc.yaml")["stages"]["browser_bench"]["foreach"]
@@ -253,12 +256,22 @@ def test_the_sections_have_the_scores_the_scenario_reported(bench, scenario, sam
 # --- the records ---
 
 
-def test_the_kikuletwa_rises_have_the_scores_the_scenario_reported():
+RIVER = [b for b in OF_SCENARIOS if b["scenario"] == "river_begins_to_rise_v1"]
+
+
+def test_every_variant_of_the_rivers_is_on_a_page():
+    path = ROOT / "configs/scenarios/river_begins_to_rise_v1.yaml"
+    ran = {variant["id"] for variant in yaml.safe_load(path.read_text())["variants"]}
+    shown = {v for b in RIVER for r in b["results"] for v in r["maps"].values()}
+    assert shown == ran
+
+
+@pytest.mark.parametrize("bench", RIVER, ids=lambda bench: bench["id"])
+def test_the_rises_have_the_scores_the_scenario_reported(bench):
     ran = json.loads(
         (ROOT / "results/metrics/kb/river_begins_to_rise_v1.json").read_text()
     )
-    scored = json.loads((METRICS / "kikuletwa-rise.json").read_text())
-    bench = next(b for b in OF_SCENARIOS if b["id"] == "kikuletwa-rise")
+    scored = json.loads((METRICS / f"{bench['id']}.json").read_text())
     for result in bench["results"]:
         rival = result["from"] == "rival_alarms"
         for part, variant in result["maps"].items():

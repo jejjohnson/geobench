@@ -195,6 +195,9 @@ stages:
       argo-lost-salinity: {scenario: argo_lost_salinity_v1, environment: default}
       florida-gaps: {scenario: florida_current_gaps_v1, environment: default}
       kikuletwa-rise: {scenario: river_begins_to_rise_v1, environment: default}
+      kikuletwa-rise-settings: {scenario: river_begins_to_rise_v1, environment: default}
+      kikuletwa-high-rises: {scenario: river_begins_to_rise_v1, environment: default}
+      kikavu-rise: {scenario: river_begins_to_rise_v1, environment: default}
       # its spectrum and the shift of its front come from diagnostix, so pixi.lock is a
       # dependency; no method runs again
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1, environment: geostack}

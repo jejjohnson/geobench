@@ -108,6 +108,7 @@ variants:
   - id: one_usual_level
     label: "the sum, with one usual level for the whole year"
     strategy: cusum_change_point
+    save_fields: true
     usual: {moves: false}
     # what the method hides: a wet season is a run of high days with no start in it
     expect: fail
@@ -115,6 +116,7 @@ variants:
   - id: textbook_limit
     label: "the sum, with the textbook limit of 5 spreads"
     strategy: cusum_change_point
+    save_fields: true
     limit: 5.0
     # the limit holds for independent readings, and those of a river are not
     expect: fail
@@ -122,6 +124,7 @@ variants:
   - id: other_gauge
     label: "the Kikavu, whose sensor gives false echoes"
     strategy: cusum_change_point
+    save_fields: true
     gauge: kikavu
     # one echo of four metres passes any limit that a rise passes
     expect: fail
@@ -129,6 +132,7 @@ variants:
   - id: usual_of_two_days
     label: "the usual level from the last two days"
     strategy: cusum_change_point
+    save_fields: true
     usual: {window_h: 48.0}
     # like the baseline: the limit is what is hard to choose
     predicted: pass
@@ -146,6 +150,7 @@ variants:
   - id: dear_false_alarms
     label: "a false alarm costs 24 hours instead of 12"
     strategy: cusum_change_point
+    save_fields: true
     score: {false_alarm_h: 24.0}
     # the fixed level gives one false alarm, and the sum five
     predicted: pass
@@ -154,6 +159,7 @@ variants:
   - id: rises_of_half_a_metre
     label: "only rises of half a metre or more count"
     strategy: cusum_change_point
+    save_fields: true
     truth: {least_rise_m: 0.5}
     # with 11 rises, two or three to a stretch, the limit wanders from 10 to 126
     predicted: pass

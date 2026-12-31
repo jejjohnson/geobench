@@ -9632,8 +9632,8 @@ stages:
       size: 646
     - path: configs/scenarios/river_begins_to_rise_v1.yaml
       hash: md5
-      md5: 7abfee6098ba5a6542ff8c9a782938b8
-      size: 7731
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
     - path: data/raw/kikuletwa_levels
       hash: md5
       md5: 82e7f82b41b38cbfedae4c6824cd6d3e.dir
@@ -9681,29 +9681,29 @@ stages:
       size: 14753
     - path: results/predictions/kb/river_begins_to_rise_v1
       hash: md5
-      md5: 3b30504d767e402082dd9dba0061af60.dir
-      size: 342237
-      nfiles: 6
+      md5: 6598956ddc37018999cbc09f40c8f569.dir
+      size: 691899
+      nfiles: 12
   browser_bench@kikuletwa-rise:
     cmd: pixi run -e default python scripts/score_bench.py kikuletwa-rise
     deps:
     - path: configs/browser/benches/kikuletwa-rise.yaml
       hash: md5
-      md5: ab2122b9ea088cf972f9cc6f894ea35e
-      size: 4462
+      md5: 044b43f0ad0875be9447b84fe8ada731
+      size: 4594
     - path: configs/scenarios/river_begins_to_rise_v1.yaml
       hash: md5
-      md5: 7abfee6098ba5a6542ff8c9a782938b8
-      size: 7731
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
     - path: pixi.lock
       hash: md5
       md5: 40b94fcc06a2b37ea88f6568c90faf6c
       size: 1456579
     - path: results/predictions/kb/river_begins_to_rise_v1
       hash: md5
-      md5: 3b30504d767e402082dd9dba0061af60.dir
-      size: 342237
-      nfiles: 6
+      md5: 6598956ddc37018999cbc09f40c8f569.dir
+      size: 691899
+      nfiles: 12
     - path: scripts/score_bench.py
       hash: md5
       md5: 82408c5edf36138bb3a9df4dce4f600e
@@ -9768,21 +9768,21 @@ stages:
     outs:
     - path: docs/apps/browser/data/kikuletwa-rise
       hash: md5
-      md5: 843f4717e18ba9efbd3438d778e32c80.dir
-      size: 7858
+      md5: 2a201f06d972b925f1f80eaa01dbe3bc.dir
+      size: 8377
       nfiles: 1
     - path: results/metrics/browser/kikuletwa-rise.json
       hash: md5
-      md5: 66cf308654525fc678130240e445bdf1
-      size: 3270
+      md5: c05246edbf1923ebafb50045c23e0b37
+      size: 4232
   run_costs@river_begins_to_rise_v1:
     cmd: pixi run -e default python scripts/time_scenario.py 
       river_begins_to_rise_v1
     deps:
     - path: configs/scenarios/river_begins_to_rise_v1.yaml
       hash: md5
-      md5: 7abfee6098ba5a6542ff8c9a782938b8
-      size: 7731
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
     - path: results/metrics/kb/river_begins_to_rise_v1.json
       hash: md5
       md5: b77c43f74b419a198c3df660ea51823c
@@ -9815,5 +9815,279 @@ stages:
     outs:
     - path: results/metrics/run_costs/river_begins_to_rise_v1.json
       hash: md5
-      md5: 7c47948b007f4f88a4752a17d10088ca
+      md5: f47bc7f474f1b24f1ac0aede65aca3a8
       size: 272
+  browser_bench@kikuletwa-rise-settings:
+    cmd: pixi run -e default python scripts/score_bench.py 
+      kikuletwa-rise-settings
+    deps:
+    - path: configs/browser/benches/kikuletwa-rise-settings.yaml
+      hash: md5
+      md5: 741dc5912eb56531380fceeafab54253
+      size: 3471
+    - path: configs/scenarios/river_begins_to_rise_v1.yaml
+      hash: md5
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: results/predictions/kb/river_begins_to_rise_v1
+      hash: md5
+      md5: 6598956ddc37018999cbc09f40c8f569.dir
+      size: 691899
+      nfiles: 12
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 82408c5edf36138bb3a9df4dce4f600e
+      size: 3624
+    - path: src/geobench/browser/alarms.py
+      hash: md5
+      md5: 5d58b5246a736cdcbb42a8a9fff20efe
+      size: 8055
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 51b42c12e7d0d903cab35b274c16a768
+      size: 9638
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: 36a769a862102eb9ca232e396327c6a3
+      size: 10249
+    - path: src/geobench/browser/sections.py
+      hash: md5
+      md5: 6f3dd6750502293c21cce0a6fb4e5ff1
+      size: 8504
+    - path: src/geobench/browser/whole_maps.py
+      hash: md5
+      md5: 376cc9042a1cdf90bb5e04f2071def24
+      size: 4361
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: 60bc6c76c21be1df03696dec9ed14cd6
+      size: 12056
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 4a863bfc246a8b278a4c69a322b8b008.dir
+      size: 179078
+      nfiles: 24
+    - path: src/geobench/scores/alarms.py
+      hash: md5
+      md5: 55424ed0b77e97575b724fc93d4f4c32
+      size: 2627
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: src/geobench/scores/fronts.py
+      hash: md5
+      md5: cdf76a475a7b94c89caf08605149145c
+      size: 6668
+    outs:
+    - path: docs/apps/browser/data/kikuletwa-rise-settings
+      hash: md5
+      md5: 9538000b7733d2e4333004385050d082.dir
+      size: 6967
+      nfiles: 1
+    - path: results/metrics/browser/kikuletwa-rise-settings.json
+      hash: md5
+      md5: d82ccbf02664413ec1f256dc49195316
+      size: 1963
+  browser_bench@kikuletwa-high-rises:
+    cmd: pixi run -e default python scripts/score_bench.py kikuletwa-high-rises
+    deps:
+    - path: configs/browser/benches/kikuletwa-high-rises.yaml
+      hash: md5
+      md5: 7475042f15da19d8d15a0e6e5cf970a3
+      size: 2403
+    - path: configs/scenarios/river_begins_to_rise_v1.yaml
+      hash: md5
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: results/predictions/kb/river_begins_to_rise_v1
+      hash: md5
+      md5: 6598956ddc37018999cbc09f40c8f569.dir
+      size: 691899
+      nfiles: 12
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 82408c5edf36138bb3a9df4dce4f600e
+      size: 3624
+    - path: src/geobench/browser/alarms.py
+      hash: md5
+      md5: 5d58b5246a736cdcbb42a8a9fff20efe
+      size: 8055
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 51b42c12e7d0d903cab35b274c16a768
+      size: 9638
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: 36a769a862102eb9ca232e396327c6a3
+      size: 10249
+    - path: src/geobench/browser/sections.py
+      hash: md5
+      md5: 6f3dd6750502293c21cce0a6fb4e5ff1
+      size: 8504
+    - path: src/geobench/browser/whole_maps.py
+      hash: md5
+      md5: 376cc9042a1cdf90bb5e04f2071def24
+      size: 4361
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: 60bc6c76c21be1df03696dec9ed14cd6
+      size: 12056
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 4a863bfc246a8b278a4c69a322b8b008.dir
+      size: 179078
+      nfiles: 24
+    - path: src/geobench/scores/alarms.py
+      hash: md5
+      md5: 55424ed0b77e97575b724fc93d4f4c32
+      size: 2627
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: src/geobench/scores/fronts.py
+      hash: md5
+      md5: cdf76a475a7b94c89caf08605149145c
+      size: 6668
+    outs:
+    - path: docs/apps/browser/data/kikuletwa-high-rises
+      hash: md5
+      md5: fbddc1d32fb1b58042ae8fd39b5028a1.dir
+      size: 5910
+      nfiles: 1
+    - path: results/metrics/browser/kikuletwa-high-rises.json
+      hash: md5
+      md5: 5852519fb32f07a32bfa443eaef68892
+      size: 796
+  browser_bench@kikavu-rise:
+    cmd: pixi run -e default python scripts/score_bench.py kikavu-rise
+    deps:
+    - path: configs/browser/benches/kikavu-rise.yaml
+      hash: md5
+      md5: 25eee41b8458a23fef1fecde2b25bd52
+      size: 2535
+    - path: configs/scenarios/river_begins_to_rise_v1.yaml
+      hash: md5
+      md5: 0dca33404609913f9f78456049760984
+      size: 7863
+    - path: pixi.lock
+      hash: md5
+      md5: 40b94fcc06a2b37ea88f6568c90faf6c
+      size: 1456579
+    - path: results/predictions/kb/river_begins_to_rise_v1
+      hash: md5
+      md5: 6598956ddc37018999cbc09f40c8f569.dir
+      size: 691899
+      nfiles: 12
+    - path: scripts/score_bench.py
+      hash: md5
+      md5: 82408c5edf36138bb3a9df4dce4f600e
+      size: 3624
+    - path: src/geobench/browser/alarms.py
+      hash: md5
+      md5: 5d58b5246a736cdcbb42a8a9fff20efe
+      size: 8055
+    - path: src/geobench/browser/estimates.py
+      hash: md5
+      md5: 77e7c1d89ab6d21cd47853b784166ff2
+      size: 8728
+    - path: src/geobench/browser/fills.py
+      hash: md5
+      md5: 51b42c12e7d0d903cab35b274c16a768
+      size: 9638
+    - path: src/geobench/browser/gaps.py
+      hash: md5
+      md5: 36a769a862102eb9ca232e396327c6a3
+      size: 10249
+    - path: src/geobench/browser/sections.py
+      hash: md5
+      md5: 6f3dd6750502293c21cce0a6fb4e5ff1
+      size: 8504
+    - path: src/geobench/browser/whole_maps.py
+      hash: md5
+      md5: 376cc9042a1cdf90bb5e04f2071def24
+      size: 4361
+    - path: src/geobench/core/fields.py
+      hash: md5
+      md5: 60bc6c76c21be1df03696dec9ed14cd6
+      size: 12056
+    - path: src/geobench/core/record.py
+      hash: md5
+      md5: bdf882e1ff666659bad933e0d8896a85
+      size: 4330
+    - path: src/geobench/figures/packed.py
+      hash: md5
+      md5: 9cd8e9a4e29ca1cdde639c1d574b4d81
+      size: 2302
+    - path: src/geobench/figures/standard/style.py
+      hash: md5
+      md5: 9c4fa87b3f596cd74ee196a46492ba8e
+      size: 8466
+    - path: src/geobench/kb/backends/numpy
+      hash: md5
+      md5: 4a863bfc246a8b278a4c69a322b8b008.dir
+      size: 179078
+      nfiles: 24
+    - path: src/geobench/scores/alarms.py
+      hash: md5
+      md5: 55424ed0b77e97575b724fc93d4f4c32
+      size: 2627
+    - path: src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: src/geobench/scores/fronts.py
+      hash: md5
+      md5: cdf76a475a7b94c89caf08605149145c
+      size: 6668
+    outs:
+    - path: docs/apps/browser/data/kikavu-rise
+      hash: md5
+      md5: d95881939662877889268b03219e2cd4.dir
+      size: 9952
+      nfiles: 1
+    - path: results/metrics/browser/kikavu-rise.json
+      hash: md5
+      md5: ef6e92a9f082ea65a97dafb701454633
+      size: 624

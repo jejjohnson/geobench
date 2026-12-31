@@ -625,7 +625,8 @@
       caption: "What each method said here", columns: ["The rise", "False alarms"],
       rows: Object.assign(flagging.map((r) => ({ name: r.short, colour: colours[r.short], mark: "ring" })), { heading: "Method" }),
     });
-    const inside = (r) => alarms[now.part][r.id].filter(([i]) => days[i] >= now.from && days[i] <= now.to);
+    // a method has no alarms in a part that it was not run on
+    const inside = (r) => (alarms[now.part][r.id] ?? []).filter(([i]) => days[i] >= now.from && days[i] <= now.to);
     const plot = new Plot(at.stage, {
       label: "The level of the water around one rise, and the alarms that each method raised", stretch: true,
       seen: (on) => (now.on = on),
@@ -668,12 +669,17 @@
         for (const panel of Object.values(plot.panels)) panel.cross(days[i]);
         plot.panels.main.points([days[i]], [levels[i]], { fill: plot.colour("ink"), edge: plot.colour("ground"), size: 5.5, width: 2 });
         for (const r of flagging) {
-          const late = delays[part][r.id][rise];
+          const ran = delays[part][r.id];
+          if (!ran) {
+            fill(r.short, ["not run", "not run"]);
+            continue;
+          }
+          const late = ran[rise];
           const said = late === null ? "missed" : late < 0.05 ? "caught at once" : `caught after ${late.toFixed(0)} h`;
           fill(r.short, [moment.rise ? said : "none here", String(inside(r).filter(([, state]) => state < 0).length)]);
         }
         const above = levels[i] - usual[i];
-        const raised = flagging.filter((r) => alarms[part][r.id].some(([j]) => j === i)).map((r) => r.short);
+        const raised = flagging.filter((r) => alarms[part][r.id]?.some(([j]) => j === i)).map((r) => r.short);
         show(`${levels[i].toFixed(2)} ${unit}`, `On ${clock(days[i])}${above === above ? `, ${Math.abs(above).toFixed(2)} ${unit} ${above < 0 ? "below" : "above"} the median of the day before` : ""}. ${raised.length ? `Alarm: ${raised.join(", ")}.` : "No alarm in this hour."}`);
       },
       point: (_, x) => { now.cursor = now.own[nearestIn(now.own.map((i) => days[i]), x)]; },
@@ -702,6 +708,12 @@
       return { r, part, k, caught: of("caught"), wrong: of("false_alarms"), right: of("precision"), late: of("delay_h"), loss: scoreIn(bench, r, part) };
     })).filter((one) => one.caught !== undefined);
     const now = { one: all.find((x) => x.r !== bench.results[0]) ?? all[0] };
+    // how a dot says which part it is from
+    const marks = [
+      { name: "Filled dot", look: (tone, ground) => ({ fill: tone, edge: ground, size: 7 }) },
+      { name: "Ring", look: (tone, ground) => ({ fill: ground, edge: tone, size: 6, width: 2.4 }) },
+      { name: "Small dot", look: (tone, ground) => ({ fill: tone, edge: ground, size: 4.5 }) },
+    ];
     const show = readout(at.read);
     const fill = seriesTable(at.controls, {
       caption: "In the part of the dot under the cursor", columns: [`Caught of ${total}`, "False alarms", "Alarms that were right"],
@@ -719,7 +731,7 @@
           const tone = onGround(colours[r.short], at.stage);
           const own = all.filter((one) => one.r === r);
           panel.line(own.map((one) => one.wrong), own.map((one) => one.caught), { colour: tone, width: 1.6, dash: [5, 4] });
-          for (const { k, wrong, caught } of own) panel.points([wrong], [caught], k ? { fill: plot.colour("ground"), edge: tone, size: 6, width: 2.4 } : { fill: tone, edge: plot.colour("ground"), size: 7 });
+          for (const { k, wrong, caught } of own) panel.points([wrong], [caught], marks[k].look(tone, plot.colour("ground")));
           // it shares its colour with another result, so its dots have a hole
           if (dashed.includes(r.short)) panel.points(own.map((one) => one.wrong), own.map((one) => one.caught), { fill: plot.colour("ground"), size: 2.6 });
         }
@@ -728,7 +740,7 @@
       over(plot) {
         const { one } = now;
         plot.panels.main.ring(one.wrong, one.caught);
-        for (const x of all.filter((x) => x.part === one.part)) fill(x.r.short, [String(x.caught), String(x.wrong), x.right === undefined ? "none raised" : `${x.right.toFixed(0)} %`]);
+        for (const x of all.filter((x) => x.part === one.part)) fill(x.r.short, [String(x.caught), String(x.wrong), x.right === undefined && !x.wrong ? "none raised" : `${(x.right ?? 0).toFixed(0)} %`]);
         const late = one.late === undefined ? "It raised no alarm that caught a rise." : `Its alarms came ${one.late.toFixed(1)} h after the start on average, and ${one.right.toFixed(0)} % of them were right.`;
         show(`${one.caught} of ${total} caught, ${one.wrong} false`, `${one.r.short}. ${one.part.label}. ${late} ${bench.score.name}: ${amount(one.loss, unitOf(bench))}.`);
       },
@@ -741,7 +753,7 @@
         now.one = all[(all.indexOf(now.one) + step + all.length) % all.length];
       },
     });
-    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: `Up and to the left is better. ${parts.map((part, k) => `${k ? "Ring" : "Filled dot"}: ${part.label[0].toLowerCase()}${part.label.slice(1)}`).join(". ")}.${dashed.length ? ` With a hole: ${dashed.join(", ")}.` : ""}` }));
+    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: `Up and to the left is better. ${parts.map((part, k) => `${marks[k].name}: ${part.label[0].toLowerCase()}${part.label.slice(1)}`).join(". ")}.${dashed.length ? ` With a hole: ${dashed.join(", ")}.` : ""}` }));
   };
 
   /** The error by how far ahead the reading lies; `leads` of the bench names the part of each. */
