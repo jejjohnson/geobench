@@ -188,6 +188,28 @@ def test_the_settings_never_see_the_stretch_they_are_judged_on(moves):
     assert settings[0] == settings[1]
 
 
+@needs_the_knowledge_base
+def test_a_reading_is_not_confirmed_by_the_stretch_held_out(monkeypatch):
+    scenario = knowledge.load(KNOWLEDGE_BASE, SCENARIOS)["river_begins_to_rise_v1"]
+    river, held, learnt_from = _river(2), 1, []
+    exam, near, _ = river_rise._set_exam(river, scenario, 4)
+
+    def first_setting(rule, settings, cost):
+        learnt_from.append(rule.__self__.levels)
+        return settings[0]
+
+    monkeypatch.setattr(river_rise, "tuned", first_setting)
+    # the reading after the stretch must not take the stretch's last, lower level
+    lower = np.where(exam.of_time == held, river.levels - 5.0, river.levels)
+    for levels in (river.levels, lower):
+        gauge = dataclasses.replace(river, levels=levels)
+        variant = {"confirmed": True}
+        river_rise._run_part(
+            held, gauge, exam, near, scenario["usual"], scenario, variant, 12.0, 0.5
+        )
+    np.testing.assert_array_equal(learnt_from[0], learnt_from[2])
+
+
 @pytest.mark.slow
 @needs_the_knowledge_base
 def test_the_runner_on_a_river_that_rises_cleanly(tmp_path):

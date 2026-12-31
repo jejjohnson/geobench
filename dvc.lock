@@ -9654,8 +9654,8 @@ stages:
       nfiles: 8
     - path: src/geobench/kb
       hash: md5
-      md5: aa7bdc80e5c926a789caeb25cd85d98b.dir
-      size: 661138
+      md5: 033eae0e4c2cbb848a9f50f3a7909b24.dir
+      size: 661306
       nfiles: 80
     - path: src/geobench/scores/alarms.py
       hash: md5

@@ -201,6 +201,11 @@ class _Rules:
         return np.zeros(self.hours.size, dtype=bool)
 
 
+def _confirmed(levels: Level) -> Level:
+    # a reading counts once the next is as high, so an echo of one reading is lost
+    return np.minimum(levels, np.append(levels[:1], levels[:-1]))
+
+
 def _run_part(
     held: int,
     gauge: GaugeRecord,
@@ -214,13 +219,12 @@ def _run_part(
 ) -> tuple[Level, tuple[Marks, Marks], tuple[float, float]]:
     # the usual level, the alarms of the method and its rival over the whole record, and
     # the setting of each, all chosen on a record without the part held out
-    hours, levels = gauge.hours, gauge.levels
-    if variant.get("confirmed"):
-        # a reading counts once the next is as high, so an echo of one reading is lost
-        levels = np.minimum(levels, np.append(levels[:1], levels[:-1]))
-    kept = exam.of_time != held
+    hours, kept = gauge.hours, exam.of_time != held
+    read = _confirmed if variant.get("confirmed") else np.asarray
+    # read after the cut, so that no level held out reaches the readings learnt from
+    levels, known = read(gauge.levels), read(gauge.levels[kept])
     window = usual["window_h"], usual["at_least"]
-    known, quiet = levels[kept], ~near[kept]
+    quiet = ~near[kept]
     before = steps.previous_median(hours[kept], known, *window)
     fixed = None if usual["moves"] else float(np.median(known[quiet]))
     others = _Rules(hours[kept], known, before, fixed, np.nan, slack, rest)

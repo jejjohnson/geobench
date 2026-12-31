@@ -743,6 +743,7 @@
       over(plot) {
         const { one } = now;
         plot.panels.main.ring(one.wrong, one.caught);
+        for (const r of bench.results) fill(r.short, ["not run", "not run", "not run"]);
         for (const x of all.filter((x) => x.part === one.part)) fill(x.r.short, [String(x.caught), String(x.wrong), x.right === undefined && !x.wrong ? "none raised" : `${(x.right ?? 0).toFixed(0)} %`]);
         const late = one.late === undefined ? "It raised no alarm that caught a rise." : `Its alarms came ${one.late.toFixed(1)} h after the start on average, and ${one.right.toFixed(0)} % of them were right.`;
         show(`${one.caught} of ${total} caught, ${one.wrong} false`, `${one.r.short}. ${one.part.label}. ${late} ${bench.score.name}: ${amount(one.loss, unitOf(bench))}.`);
