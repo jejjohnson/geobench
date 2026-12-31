@@ -152,6 +152,64 @@ stages:
     outs:
       - fits/lgcp_nuts.json
       - fits/lgcp_nuts.npz
+  fit_lgcp_reach:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_reach.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_lgcp_reach.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_lgcp_reach
+          - fit_randomness
+    outs:
+      - fits/lgcp_reach.json
+  fit_lgcp_own:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_own.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
+      - cox.py
+      - data/cells.csv
+      - data/fires.csv
+      - fires.py
+      - fit_covariates.py
+      - fit_lgcp.py
+      - fit_lgcp_nuts.py
+      - fit_lgcp_own.py
+      - fit_lgcp_reach.py
+      - fit_randomness.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/xev-portugal-fires.yaml:
+          - cox
+          - fires
+          - fit_covariates
+          - fit_lgcp
+          - fit_lgcp_nuts
+          - fit_lgcp_own
+          - fit_lgcp_reach
+          - fit_randomness
+    outs:
+      - fits/lgcp_own.json
   draw_lgcp:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_lgcp.py
     deps:
@@ -159,6 +217,7 @@ stages:
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/worlds/referees/fourier_field.py
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -175,10 +234,13 @@ stages:
       - fires.py
       - fit_covariates.py
       - fit_lgcp.py
+      - fit_lgcp_reach.py
       - fit_randomness.py
       - fits/lgcp.json
       - fits/lgcp.npz
       - fits/lgcp_nuts.json
+      - fits/lgcp_own.json
+      - fits/lgcp_reach.json
       - land.js
       - lgcp.js
       - maps.py
@@ -190,6 +252,7 @@ stages:
           - fires
           - fit_covariates
           - fit_lgcp
+          - fit_lgcp_reach
           - fit_randomness
     outs:
       - ../../docs/apps/browser/data/portugal-fire-field

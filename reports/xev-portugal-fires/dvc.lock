@@ -29,11 +29,11 @@ stages:
       size: 11138
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -192,11 +192,11 @@ stages:
       size: 11138
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -408,11 +408,11 @@ stages:
       size: 11138
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -737,7 +737,7 @@ stages:
       size: 2637
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: randomness.js
       hash: md5
@@ -745,7 +745,7 @@ stages:
       size: 9044
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -974,11 +974,11 @@ stages:
       size: 2637
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -1256,11 +1256,11 @@ stages:
       size: 2637
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -1547,11 +1547,11 @@ stages:
       size: 11138
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -1770,11 +1770,11 @@ stages:
     outs:
     - path: fits/lgcp.json
       hash: md5
-      md5: 363a70ecc4eee09159e9971f8e2e9e61
-      size: 2802
+      md5: b0b1f091fe0b194e3d981d66e54bf851
+      size: 2809
     - path: fits/lgcp.npz
       hash: md5
-      md5: 2d473a525b46a05cbde6570c1962d635
+      md5: b37cdc1e9f15ea4fbe6031929dc99d2e
       size: 905024
   fit_lgcp_nuts:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_nuts.py
@@ -1805,15 +1805,15 @@ stages:
       size: 6324
     - path: fit_lgcp_nuts.py
       hash: md5
-      md5: df4e12653281d64a484d8ad856acbed8
-      size: 4639
+      md5: 5733858255b6bab13720b6a190f73ca5
+      size: 5604
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -1936,6 +1936,10 @@ stages:
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
       size: 3668
+    - path: ../../src/geobench/worlds/referees/fourier_field.py
+      hash: md5
+      md5: 2c103fa090d154aa7ec3004d2d87cf2b
+      size: 5664
     - path: ../gp-four-forms/start.css
       hash: md5
       md5: da978f8626170ce8976f7eb42b0ed086
@@ -1986,8 +1990,8 @@ stages:
       size: 3859562
     - path: draw_lgcp.py
       hash: md5
-      md5: c747a8ebbf97f63c7f131e4a3ec75805
-      size: 2286
+      md5: f0b5a1732b6500422c32b29c87826b43
+      size: 3111
     - path: fires.py
       hash: md5
       md5: c0ca71fda4b860c7f56b72c732df4b16
@@ -2000,41 +2004,53 @@ stages:
       hash: md5
       md5: 1ce3564984b2e6e460472c78f3a233a8
       size: 9542
+    - path: fit_lgcp_reach.py
+      hash: md5
+      md5: 06b892e103d3844fe160fea1fe01fef0
+      size: 3289
     - path: fit_randomness.py
       hash: md5
       md5: 38eed7c4ac1423693802586ab9290311
       size: 11138
     - path: fits/lgcp.json
       hash: md5
-      md5: 363a70ecc4eee09159e9971f8e2e9e61
-      size: 2802
+      md5: b0b1f091fe0b194e3d981d66e54bf851
+      size: 2809
     - path: fits/lgcp.npz
       hash: md5
-      md5: 2d473a525b46a05cbde6570c1962d635
+      md5: b37cdc1e9f15ea4fbe6031929dc99d2e
       size: 905024
     - path: fits/lgcp_nuts.json
       hash: md5
       md5: 5602561523f2f4de7fdf8f3d40bf4e96
       size: 989
+    - path: fits/lgcp_own.json
+      hash: md5
+      md5: f8300b77b3b46272717889e615612b7c
+      size: 4326
+    - path: fits/lgcp_reach.json
+      hash: md5
+      md5: 2160cff3c1e1df484923bc88e5fb99e2
+      size: 34593
     - path: land.js
       hash: md5
       md5: 973387b39a13241987398f1141d8e012
       size: 4828
     - path: lgcp.js
       hash: md5
-      md5: 1e4c26efee616d8b3f032bc9a2dbd644
-      size: 8225
+      md5: e3d2d090fe26df6dc3ee31bdac56b477
+      size: 10965
     - path: maps.py
       hash: md5
       md5: 3a1f66b30ed509579da88145a881e53e
       size: 2637
     - path: pyproject.toml
       hash: md5
-      md5: e8d4a66b2e9f6f973ebd026c24e4bfec
+      md5: 926be50902b1ddcc43614417eec72c2d
       size: 2320
     - path: uv.lock
       hash: md5
-      md5: 11720cce3737dcf49aedd48d01138018
+      md5: 72951510225191510aad1a8333bfe56e
       size: 54455
     params:
       ../../configs/reports/xev-portugal-fires.yaml:
@@ -2194,6 +2210,40 @@ stages:
           workers: 3
           tasks: 1
           seed: 2
+        fit_lgcp_reach:
+          edges:
+            fires:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            places:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            half:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 5.0
+            made:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+          made:
+            reach: 60.0
+            size: 1.3
+            own: 1.5
+            waves: 4000
+            sets: 3
+          workers: 2
+          seed: 5
         fit_randomness:
           year: 2015
           distances:
@@ -2253,11 +2303,671 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fire-field
       hash: md5
-      md5: c7d7dd3518c48d97475e430d7e1faea8.dir
-      size: 939033
-      nfiles: 7
+      md5: 68c28791366435acc9c565770246f9a8.dir
+      size: 1104637
+      nfiles: 8
     - path: html/lgcp
       hash: md5
-      md5: c7d7dd3518c48d97475e430d7e1faea8.dir
-      size: 939033
-      nfiles: 7
+      md5: 68c28791366435acc9c565770246f9a8.dir
+      size: 1104637
+      nfiles: 8
+  fit_lgcp_reach:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_reach.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/worlds/referees/fourier_field.py
+      hash: md5
+      md5: 2c103fa090d154aa7ec3004d2d87cf2b
+      size: 5664
+    - path: cox.py
+      hash: md5
+      md5: bc522d5eb2487b0fde374e27ea802445
+      size: 5237
+    - path: data/cells.csv
+      hash: md5
+      md5: 6ca6422b484efef5afae99441752a226
+      size: 976392
+    - path: data/fires.csv
+      hash: md5
+      md5: 3b2570e34e90c2ec2f3d03de7296ac85
+      size: 3859562
+    - path: fires.py
+      hash: md5
+      md5: c0ca71fda4b860c7f56b72c732df4b16
+      size: 6324
+    - path: fit_covariates.py
+      hash: md5
+      md5: d38333e91b5858dc272bee66ef8465e7
+      size: 11576
+    - path: fit_lgcp.py
+      hash: md5
+      md5: 1ce3564984b2e6e460472c78f3a233a8
+      size: 9542
+    - path: fit_lgcp_reach.py
+      hash: md5
+      md5: 06b892e103d3844fe160fea1fe01fef0
+      size: 3289
+    - path: fit_randomness.py
+      hash: md5
+      md5: 38eed7c4ac1423693802586ab9290311
+      size: 11138
+    - path: pyproject.toml
+      hash: md5
+      md5: 926be50902b1ddcc43614417eec72c2d
+      size: 2320
+    - path: uv.lock
+      hash: md5
+      md5: 72951510225191510aad1a8333bfe56e
+      size: 54455
+    params:
+      ../../configs/reports/xev-portugal-fires.yaml:
+        cox:
+          edge: 20.0
+          wider: 2.0
+          beyond: 80.0
+          thinnest: 0.01
+          reach:
+          - 20.0
+          - 0.05
+          size:
+          - 3.0
+          - 0.05
+          start:
+          - 60.0
+          - 1.0
+          enough: 0.01
+          strategy: gaussian
+          integration: eb
+        fires:
+          cell: 2.0
+          months:
+          - 6
+          - 9
+          anywhere: 0.01
+          truncate: 5.0
+          features:
+          - people
+          - trees
+          - steep
+          - height
+          - crops
+          prior:
+            middle: -4.0
+            level: 5.0
+            slope: 2.0
+          newton:
+            steps: 50
+            enough: 1e-08
+          drawn: 4.0
+          towns:
+            Lisbon:
+            - 112.5
+            - 195.4
+            Porto:
+            - 159.9
+            - 464.6
+            Braga:
+            - 175.5
+            - 508.5
+            Viseu:
+            - 218.5
+            - 409.8
+            Coimbra:
+            - 174.8
+            - 360.3
+            Guarda:
+            - 273.4
+            - 396.8
+            Faro:
+            - 218.1
+            - 5.9
+            Évora:
+            - 219.5
+            - 178.2
+            Beja:
+            - 223.7
+            - 116.5
+            Bragança:
+            - 314.4
+            - 538.3
+            Leiria:
+            - 142.2
+            - 308.6
+            Castelo Branco:
+            - 255.0
+            - 317.3
+            Vila Real:
+            - 232.6
+            - 481.4
+        fit_covariates:
+          train:
+          - 2001
+          - 2010
+          test:
+          - 2011
+          - 2015
+          widths:
+          - 0.7
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          - 20.0
+          - 40.0
+          - 80.0
+          block: 50.0
+          hidden:
+          - 50.0
+          - 100.0
+          - 150.0
+          folds: 10
+          redraws: 400
+          coarse:
+          - 4.0
+          - 10.0
+          - 20.0
+          boxes: 20.0
+          least: 5.0
+          ends:
+          - 0.1
+          - 0.9
+          bins: 12
+          chain:
+            warmup: 500
+            samples: 1000
+            chains: 2
+            target: 0.8
+          year: 2015
+          patterns: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 1
+        fit_lgcp:
+          year: 2015
+          part: 0.5
+          block: 50.0
+          folds: 5
+          widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 15.0
+          - 20.0
+          - 40.0
+          past:
+          - 0.7
+          - 1.0
+          - 2.0
+          - 4.0
+          boxes: 20.0
+          least: 2.0
+          draws: 2000
+          redraws: 1000
+          quantiles:
+          - 0.05
+          - 0.95
+          strategy: vb
+          integration: auto
+          high: 2.0
+          sure: 0.95
+          workers: 3
+          tasks: 1
+          seed: 2
+        fit_lgcp_reach:
+          edges:
+            fires:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            places:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            half:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 5.0
+            made:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+          made:
+            reach: 60.0
+            size: 1.3
+            own: 1.5
+            waves: 4000
+            sets: 3
+          workers: 2
+          seed: 5
+        fit_randomness:
+          year: 2015
+          distances:
+          - 0.0
+          - 50.0
+          - 101
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          quoted:
+          - 1.0
+          - 5.0
+          - 10.0
+          - 20.0
+          inside: 0.5
+          widths:
+          - 0.7
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 20.0
+          own_widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          patterns: 499
+          own_patterns: 99
+          few_patterns: 5
+          tests: 100
+          clumps:
+            children: 3.0
+            spread: 1.5
+          alarm: 0.05
+          near:
+          - 0.0
+          - 1.0
+          - 5.0
+          - 20.0
+          - 50.0
+          soon: 24
+          shuffles: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/lgcp_reach.json
+      hash: md5
+      md5: 2160cff3c1e1df484923bc88e5fb99e2
+      size: 34593
+  fit_lgcp_own:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lgcp_own.py
+    deps:
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/worlds/referees/fourier_field.py
+      hash: md5
+      md5: 2c103fa090d154aa7ec3004d2d87cf2b
+      size: 5664
+    - path: cox.py
+      hash: md5
+      md5: bc522d5eb2487b0fde374e27ea802445
+      size: 5237
+    - path: data/cells.csv
+      hash: md5
+      md5: 6ca6422b484efef5afae99441752a226
+      size: 976392
+    - path: data/fires.csv
+      hash: md5
+      md5: 3b2570e34e90c2ec2f3d03de7296ac85
+      size: 3859562
+    - path: fires.py
+      hash: md5
+      md5: c0ca71fda4b860c7f56b72c732df4b16
+      size: 6324
+    - path: fit_covariates.py
+      hash: md5
+      md5: d38333e91b5858dc272bee66ef8465e7
+      size: 11576
+    - path: fit_lgcp.py
+      hash: md5
+      md5: 1ce3564984b2e6e460472c78f3a233a8
+      size: 9542
+    - path: fit_lgcp_nuts.py
+      hash: md5
+      md5: 5733858255b6bab13720b6a190f73ca5
+      size: 5604
+    - path: fit_lgcp_own.py
+      hash: md5
+      md5: 1f8b8adba0d1a965db2903f725eb9849
+      size: 1372
+    - path: fit_lgcp_reach.py
+      hash: md5
+      md5: 06b892e103d3844fe160fea1fe01fef0
+      size: 3289
+    - path: fit_randomness.py
+      hash: md5
+      md5: 38eed7c4ac1423693802586ab9290311
+      size: 11138
+    - path: pyproject.toml
+      hash: md5
+      md5: 926be50902b1ddcc43614417eec72c2d
+      size: 2320
+    - path: uv.lock
+      hash: md5
+      md5: 72951510225191510aad1a8333bfe56e
+      size: 54455
+    params:
+      ../../configs/reports/xev-portugal-fires.yaml:
+        cox:
+          edge: 20.0
+          wider: 2.0
+          beyond: 80.0
+          thinnest: 0.01
+          reach:
+          - 20.0
+          - 0.05
+          size:
+          - 3.0
+          - 0.05
+          start:
+          - 60.0
+          - 1.0
+          enough: 0.01
+          strategy: gaussian
+          integration: eb
+        fires:
+          cell: 2.0
+          months:
+          - 6
+          - 9
+          anywhere: 0.01
+          truncate: 5.0
+          features:
+          - people
+          - trees
+          - steep
+          - height
+          - crops
+          prior:
+            middle: -4.0
+            level: 5.0
+            slope: 2.0
+          newton:
+            steps: 50
+            enough: 1e-08
+          drawn: 4.0
+          towns:
+            Lisbon:
+            - 112.5
+            - 195.4
+            Porto:
+            - 159.9
+            - 464.6
+            Braga:
+            - 175.5
+            - 508.5
+            Viseu:
+            - 218.5
+            - 409.8
+            Coimbra:
+            - 174.8
+            - 360.3
+            Guarda:
+            - 273.4
+            - 396.8
+            Faro:
+            - 218.1
+            - 5.9
+            Évora:
+            - 219.5
+            - 178.2
+            Beja:
+            - 223.7
+            - 116.5
+            Bragança:
+            - 314.4
+            - 538.3
+            Leiria:
+            - 142.2
+            - 308.6
+            Castelo Branco:
+            - 255.0
+            - 317.3
+            Vila Real:
+            - 232.6
+            - 481.4
+        fit_covariates:
+          train:
+          - 2001
+          - 2010
+          test:
+          - 2011
+          - 2015
+          widths:
+          - 0.7
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          - 20.0
+          - 40.0
+          - 80.0
+          block: 50.0
+          hidden:
+          - 50.0
+          - 100.0
+          - 150.0
+          folds: 10
+          redraws: 400
+          coarse:
+          - 4.0
+          - 10.0
+          - 20.0
+          boxes: 20.0
+          least: 5.0
+          ends:
+          - 0.1
+          - 0.9
+          bins: 12
+          chain:
+            warmup: 500
+            samples: 1000
+            chains: 2
+            target: 0.8
+          year: 2015
+          patterns: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 1
+        fit_lgcp:
+          year: 2015
+          part: 0.5
+          block: 50.0
+          folds: 5
+          widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 15.0
+          - 20.0
+          - 40.0
+          past:
+          - 0.7
+          - 1.0
+          - 2.0
+          - 4.0
+          boxes: 20.0
+          least: 2.0
+          draws: 2000
+          redraws: 1000
+          quantiles:
+          - 0.05
+          - 0.95
+          strategy: vb
+          integration: auto
+          high: 2.0
+          sure: 0.95
+          workers: 3
+          tasks: 1
+          seed: 2
+        fit_lgcp_nuts:
+          year: 2015
+          edges:
+          - 20.0
+          - 12.0
+          warmup: 500
+          samples: 750
+          chains: 2
+          target: 0.85
+          quantiles:
+          - 0.025
+          - 0.975
+          seed: 3
+        fit_lgcp_own:
+          prior: 1.0
+          begin: 0.7
+          edges:
+            fires:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            made:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+          workers: 3
+        fit_lgcp_reach:
+          edges:
+            fires:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            places:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+            - 5.0
+            - 4.0
+            half:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 5.0
+            made:
+            - 20.0
+            - 12.0
+            - 8.0
+            - 6.0
+          made:
+            reach: 60.0
+            size: 1.3
+            own: 1.5
+            waves: 4000
+            sets: 3
+          workers: 2
+          seed: 5
+        fit_randomness:
+          year: 2015
+          distances:
+          - 0.0
+          - 50.0
+          - 101
+          rings:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          quoted:
+          - 1.0
+          - 5.0
+          - 10.0
+          - 20.0
+          inside: 0.5
+          widths:
+          - 0.7
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          - 6.0
+          - 10.0
+          - 20.0
+          own_widths:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 10.0
+          patterns: 499
+          own_patterns: 99
+          few_patterns: 5
+          tests: 100
+          clumps:
+            children: 3.0
+            spread: 1.5
+          alarm: 0.05
+          near:
+          - 0.0
+          - 1.0
+          - 5.0
+          - 20.0
+          - 50.0
+          soon: 24
+          shuffles: 199
+          quantiles:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/lgcp_own.json
+      hash: md5
+      md5: f8300b77b3b46272717889e615612b7c
+      size: 4326

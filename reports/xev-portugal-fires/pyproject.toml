@@ -8,9 +8,9 @@ requires-python = "==3.13.*"
 dependencies = [
     "pyrox @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox",
     "pyrox-gauss @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-gauss",
-    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-sketch",
-    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-linalg",
-    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-infer",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-infer",
     "pyrox-lgm @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-lgm",
     "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@5d12bf2b8edb7809272db22173840ea4ddf32960#subdirectory=packages/pyrox-xtreme",
     "jax==0.10.2",
@@ -24,9 +24,9 @@ dependencies = [
 [tool.uv]
 package = false
 override-dependencies = [
-    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-sketch",
-    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-linalg",
-    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@00312286bf848aee4e418246c0917916cb46b0fb#subdirectory=packages/gaussx-infer",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#subdirectory=packages/gaussx-infer",
     "functax[jax] @ git+https://github.com/jejjohnson/functax@6e772eb69c4363dd3a6f40d99522fc118ff323fa",
     "kernellib @ git+https://github.com/jejjohnson/kernellib@fe9b47d3e5379292f968cc0aa5d2ba50e92437c9",
     "integrix @ git+https://github.com/jejjohnson/integrix@557bce0db530bb1dc1f201b21aa2c35183240735",

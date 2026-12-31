@@ -5,9 +5,9 @@ requires-python = "==3.13.*"
 [manifest]
 overrides = [
     { name = "functax", extras = ["jax"], git = "https://github.com/jejjohnson/functax?rev=6e772eb69c4363dd3a6f40d99522fc118ff323fa" },
-    { name = "gaussx-infer", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
-    { name = "gaussx-linalg", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
-    { name = "gaussx-sketch", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
+    { name = "gaussx-infer", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
+    { name = "gaussx-linalg", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
+    { name = "gaussx-sketch", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
     { name = "geophysix", git = "https://github.com/jejjohnson/geophysix?rev=fd978d0b1c163fe0af0cac6cad4f3ae6cb8cbeda" },
     { name = "integrix", git = "https://github.com/jejjohnson/integrix?rev=557bce0db530bb1dc1f201b21aa2c35183240735" },
     { name = "kernellib", git = "https://github.com/jejjohnson/kernellib?rev=fe9b47d3e5379292f968cc0aa5d2ba50e92437c9" },
@@ -133,7 +133,7 @@ jax = [
 [[package]]
 name = "gaussx-infer"
 version = "0.11.8"
-source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=00312286bf848aee4e418246c0917916cb46b0fb#00312286bf848aee4e418246c0917916cb46b0fb" }
+source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" }
 dependencies = [
     { name = "einx" },
     { name = "equinox" },
@@ -150,8 +150,8 @@ dependencies = [
 
 [[package]]
 name = "gaussx-linalg"
-version = "0.11.8"
-source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=00312286bf848aee4e418246c0917916cb46b0fb#00312286bf848aee4e418246c0917916cb46b0fb" }
+version = "0.11.9"
+source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" }
 dependencies = [
     { name = "einx" },
     { name = "equinox" },
@@ -168,7 +168,7 @@ dependencies = [
 [[package]]
 name = "gaussx-sketch"
 version = "0.10.2"
-source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=00312286bf848aee4e418246c0917916cb46b0fb#00312286bf848aee4e418246c0917916cb46b0fb" }
+source = { git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf#c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" }
 dependencies = [
     { name = "einx" },
     { name = "equinox" },
@@ -674,9 +674,9 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gaussx-infer", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
-    { name = "gaussx-linalg", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
-    { name = "gaussx-sketch", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=00312286bf848aee4e418246c0917916cb46b0fb" },
+    { name = "gaussx-infer", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-infer&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
+    { name = "gaussx-linalg", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-linalg&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
+    { name = "gaussx-sketch", git = "https://github.com/jejjohnson/gaussx?subdirectory=packages%2Fgaussx-sketch&rev=c8decc856bc4d2801fbb3693d5fdaa109ffcc9bf" },
     { name = "jax", specifier = "==0.10.2" },
     { name = "numpy", specifier = "==2.4.6" },
     { name = "numpyro", specifier = "==0.21.0" },

@@ -9,6 +9,7 @@ import numpy as np
 from cox import CONFIG as COX, triangles
 from fires import CONFIG as SHARED, HERE, Land
 from fit_lgcp import CONFIG as FIT
+from fit_lgcp_reach import CONFIG as REACH
 from maps import Country, dots, show
 
 from geobench.tutorials.figures import pack, rounded
@@ -20,6 +21,7 @@ FIGURES = {
     "field": "The land, the surprise, and both",
     "chance": "Where the rate is high for sure",
     "slopes": "The slopes with and without the field",
+    "reach": "The range of the field on finer meshes",
     "scores": "Hidden fires and hidden squares",
 }
 
@@ -27,6 +29,8 @@ FIGURES = {
 if __name__ == "__main__":
     fit = json.loads((HERE / "fits/lgcp.json").read_text())
     chain = json.loads((HERE / "fits/lgcp_nuts.json").read_text())
+    reach = json.loads((HERE / "fits/lgcp_reach.json").read_text())
+    own = json.loads((HERE / "fits/lgcp_own.json").read_text())
     maps = np.load(HERE / "fits/lgcp.npz")
     land = Land()
     place = Country(land)
@@ -39,6 +43,11 @@ if __name__ == "__main__":
         ),
         axis=0,
     )
+    # the edge of the mesh, which summer, and the range: mean and 95 % range   [km]
+    ladder = lambda rows: [
+        [r["edge"], r.get("one", 0), *rounded(np.delete(r["dials"]["reach"], 1), 1)]
+        for r in rows
+    ]
     layer = lambda v: pack(place.mean(v), "i2", scale=1000)
     show(
         "lgcp",
@@ -62,6 +71,15 @@ if __name__ == "__main__":
             slopes={k: rounded(v, 4) for k, v in fit["slopes"].items()},
             alone=fit["alone"],
             chain=chain[f"{COX['edge']}"]["slopes"],
+            reach=dict(
+                truth=REACH["made"]["reach"],
+                fires=ladder(reach["fires"]),
+                places=ladder(reach["places"]),
+                own=ladder(own["fires"]),
+                made=ladder(reach["made"]),
+                crowded=ladder(reach["made with own"]),
+                crowded_own=ladder(own["made"]),
+            ),
             scores=fit["scores"],
             widths=[f"{km:g}" for km in FIT["widths"]],
             past=[f"{km:g}" for km in FIT["past"]],
