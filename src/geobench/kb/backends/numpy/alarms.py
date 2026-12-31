@@ -1,6 +1,5 @@
-"""Alarms raised while a series is read: a sum of departures that passes a limit, written
-in NumPy as the knowledge base's notation states it, and a fixed level that is
-crossed."""
+"""Alarms raised while a series is read: a sum of departures that passes a limit, as the
+knowledge base states it, and a fixed level that is crossed. In NumPy."""
 
 from __future__ import annotations
 

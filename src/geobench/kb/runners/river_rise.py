@@ -178,6 +178,9 @@ def _run_part(
     # the usual level, the alarms of the method and its rival over the whole record, and
     # the setting of each, all chosen without the part held out
     hours, levels = gauge.hours, gauge.levels
+    if variant.get("confirmed"):
+        # a reading counts once the next is as high, so an echo of one reading is lost
+        levels = np.minimum(levels, np.append(levels[:1], levels[:-1]))
     others = [part for part in range(scenario["parts"]) if part != held]
     quiet = (exam.of_time != held) & ~near
     before = steps.previous_median(hours, levels, usual["window_h"], usual["at_least"])
@@ -197,12 +200,16 @@ def _run_part(
     def set_rise(height: float) -> Marks:
         return steps.level_crossings(hours, levels - before, height, rest)
 
+    def silence(_: float) -> Marks:
+        return np.zeros(hours.size, dtype=bool)
+
     def cost(alarms: Marks) -> float:
         return exam.total_lost(alarms, others)
 
     limit = variant.get("limit") or tuned(cusum, _grid(scenario["limits"]), cost)
     name = variant.get("rival", "fixed_level")
-    rival = {"fixed_level": fixed_level, "set_rise": set_rise}[name]
+    rivals = {"fixed_level": fixed_level, "set_rise": set_rise, "silence": silence}
+    rival = rivals[name]
     height = tuned(rival, _grid(scenario["rivals"][name]), cost)
     return level, (cusum(limit), rival(height)), (limit, height)
 

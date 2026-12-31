@@ -66,6 +66,8 @@ limits: {from: 1.0, to: 1000.0, count: 31, spaced: by_a_factor}
 rivals:
   fixed_level: {from: 1.35, to: 4.0, count: 54}
   set_rise: {from: 0.02, to: 1.0, count: 50}
+  # no alarm, ever: there is nothing to set
+  silence: {from: 0.0, to: 0.0, count: 1}
 
 visible_to_solver: [gauge_level_record, gauge_usual_level, gauge_usual_variance]
 
@@ -81,7 +83,12 @@ variants:
     label: "the sum of departures from the last day's level"
     strategy: cusum_change_point
     save_fields: true
-    expect: pass
+    # The limit that is right for three stretches is wrong for the fourth: it lands
+    # between 10 and 50, and at 10 the winter's lone echoes raise the alarm. Most rises
+    # here end far higher than the water ever stands otherwise, so a fixed level does as
+    # well, and neither does better than silence (`against_silence`).
+    predicted: pass
+    expect: fail
     tests: sentence/when_the_river_began_to_rise
   - id: against_a_set_rise
     label: "the sum, against a set height above the last day's level"
@@ -116,23 +123,59 @@ variants:
     label: "the usual level from the last two days"
     strategy: cusum_change_point
     usual: {window_h: 48.0}
-    expect: pass
+    # like the baseline: the limit is what is hard to choose
+    predicted: pass
+    expect: fail
     tests: sentence/when_the_river_began_to_rise
   - id: cheap_false_alarms
     label: "a false alarm costs 4 hours instead of 12"
     strategy: cusum_change_point
+    save_fields: true
     score: {false_alarm_h: 4.0}
-    expect: pass
+    # it catches 12 of the 13 rises and the fixed level 6, but one stretch goes the other way
+    predicted: pass
+    expect: fail
     tests: sentence/when_the_river_began_to_rise
   - id: dear_false_alarms
     label: "a false alarm costs 24 hours instead of 12"
     strategy: cusum_change_point
     score: {false_alarm_h: 24.0}
-    expect: pass
+    # the fixed level gives one false alarm, and the sum five
+    predicted: pass
+    expect: fail
     tests: sentence/when_the_river_began_to_rise
   - id: rises_of_half_a_metre
     label: "only rises of half a metre or more count"
     strategy: cusum_change_point
     truth: {least_rise_m: 0.5}
-    expect: pass
+    # with 11 rises, two or three to a stretch, the limit wanders from 10 to 126
+    predicted: pass
+    expect: fail
     tests: sentence/when_the_river_began_to_rise
+  # Added after the first run: whether any of this is worth more than keeping silent, what
+  # the lone false echoes cost, and which half of the method helps when false alarms are
+  # cheap.
+  - id: against_silence
+    label: "the sum, against no alarm at all"
+    strategy: cusum_change_point
+    save_fields: true
+    rival: silence
+    added_later: true
+    expect: fail
+    tests: sentence/when_the_river_began_to_rise
+  - id: confirmed_readings
+    label: "a reading counts once the next one is as high"
+    strategy: cusum_change_point
+    confirmed: true
+    added_later: true
+    expect: fail
+    tests: strategy/cusum_change_point
+  - id: cheap_against_a_set_rise
+    label: "false alarms at 4 hours, against a set height above the last day's level"
+    strategy: cusum_change_point
+    save_fields: true
+    rival: set_rise
+    score: {false_alarm_h: 4.0}
+    added_later: true
+    expect: fail
+    tests: strategy/cusum_change_point
