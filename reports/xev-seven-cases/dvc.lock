@@ -1,0 +1,2140 @@
+schema: '2.0'
+stages:
+  fit_july:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python fit_july.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../xev-iberia-cube/data
+      hash: md5
+      md5: 18fec4af5595c3c68ad493cb7f389d10.dir
+      size: 122018624
+      nfiles: 2
+    - path: ../xev-iberia-drivers/data
+      hash: md5
+      md5: 333d500b50db4e4334a9fb2ca7039adc.dir
+      size: 13238026
+      nfiles: 3
+    - path: ../xev-iberia-drivers/laws.py
+      hash: md5
+      md5: 1a1e57975b4f9a749251d981b38401ff
+      size: 7263
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data
+      hash: md5
+      md5: 2a1f890bfba7079977f1fa0169219001.dir
+      size: 45710255
+      nfiles: 1
+    - path: ../xev-two-climates/climates.py
+      hash: md5
+      md5: d868851399d96b7fdf4e0848641f077c
+      size: 1131
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: fit_july.py
+      hash: md5
+      md5: 39c4853b26c365a33c52ffad34b7fd0e
+      size: 9945
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        fit_warming:
+          place: madrid
+          others:
+          - seville
+          - granada
+          - bilbao
+          - lisbon
+          - zaragoza
+          - valencia
+          - barcelona
+          prior:
+            centre: 37.0
+            reach: 8.0
+            effect: 5.0
+            stretch: 0.5
+            spread: 5.0
+            shape: 0.2
+          calendar:
+          - 1987.5
+          - 50
+          period: 100
+          often: 10
+          folds: 8
+          split: 2001
+          bend: 1987
+          warmer:
+          - 0.0
+          - 2.5
+          - 51
+          kept: 500
+          map_draws: 1000
+          least: 200
+          made:
+            records: 400
+            draws: 1000
+            effects:
+            - 0.0
+            - 1.0
+            - 3.5
+          seed: 0
+        laws:
+          inside: 0.9
+          draws: 4000
+          steps: 40
+          halvings: 12
+          least_curvature: 0.001
+          degrees: 5
+          wider: 1.15
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_july:
+          event:
+          - '2022-07-01'
+          - '2022-07-31'
+          year: 2022
+          lengths:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 18
+          - 24
+          - 31
+          sides:
+            one cell: 1
+            125 km: 5
+            275 km: 11
+            525 km: 21
+            all of Iberia: 0
+          centre: madrid
+          cell: 0.25
+          chosen:
+          - all of Iberia
+          - 7
+          draws: 20000
+          table_draws: 4000
+          map_draws: 2000
+          split: 2021
+          globe:
+          - 1.1
+          - 2.0
+          - 46
+          steps:
+          - 1.5
+          - 2.0
+          period: 10
+          rare: 100
+          passed: 0.1
+          periods:
+          - 10
+          - 20
+          - 50
+          range:
+          - 0.05
+          - 0.95
+          redrawn: 2000
+          days:
+          - '2022-07-05'
+          - '2022-07-28'
+          normal:
+          - 1991
+          - 2020
+          window: 15
+          seed: 0
+      ../../configs/reports/xev-two-climates.yaml:
+        climates:
+          never: 1e-06
+    outs:
+    - path: fits/july.json
+      hash: md5
+      md5: 1efbfa0d2ae562b7a37322b799263f4f
+      size: 48845
+    - path: fits/july.npz
+      hash: md5
+      md5: 32dfc5282e15fd0facd6c247e61262e5
+      size: 128517
+  fit_rain:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python fit_rain.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: data
+      hash: md5
+      md5: e5c4e444750042bde94949962d1c8c7c.dir
+      size: 92593128
+      nfiles: 3
+    - path: fit_rain.py
+      hash: md5
+      md5: 27657506f02e195ec7b309a1be949644
+      size: 14141
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_rain:
+          gauge: 8337X
+          city: '8416'
+          event:
+          - 2024
+          - 10
+          before: 2023
+          autumn:
+          - 9
+          - 10
+          - 11
+          share: 0.9
+          others:
+          - 0.8
+          - 0.85
+          - 0.95
+          - 0.98
+          prior:
+            scale:
+            - -0.7
+            - 1.0
+            autumn:
+            - 0.0
+            - 0.5
+            shape:
+            - 0.1
+            - 0.1
+          wide: 0.2
+          news:
+          - 300.0
+          - 500.0
+          fit:
+            steps: 40
+            halvings: 20
+            proposed:
+            - 3000
+            - 6000
+            batch: 200
+          least: 1e-09
+          highest: 100000.0
+          halvings: 60
+          draws: 4000
+          heights:
+          - 50.0
+          - 1000.0
+          - 77
+          period: 100
+          folds: 8
+          passed:
+          - 10
+          - 100
+          redrawn: 4000
+          near:
+          - 2009
+          - 2025
+          made:
+            records: 400
+            storms: 110
+            scale: 1.0
+            shape: 0.1
+            once: 10.0
+            scales:
+            - 0.4
+            - 2.2
+            - 61
+            shapes:
+            - -0.35
+            - 0.65
+            - 61
+          seed: 0
+    outs:
+    - path: fits/rain.json
+      hash: md5
+      md5: 34e8efa8b48af83d1c8519d1488e06ab
+      size: 69291
+  fit_sea:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python fit_sea.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../xev-iberia-drivers/data
+      hash: md5
+      md5: 333d500b50db4e4334a9fb2ca7039adc.dir
+      size: 13238026
+      nfiles: 3
+    - path: ../xev-iberia-drivers/maps.py
+      hash: md5
+      md5: d1f86bf70540dd48c48e100ae4f5e9f4
+      size: 1810
+    - path: ../xev-iberia-space-maxima/data
+      hash: md5
+      md5: 2a1f890bfba7079977f1fa0169219001.dir
+      size: 45710255
+      nfiles: 1
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: data
+      hash: md5
+      md5: e5c4e444750042bde94949962d1c8c7c.dir
+      size: 92593128
+      nfiles: 3
+    - path: fit_sea.py
+      hash: md5
+      md5: 5d66c4c7ddab65b3544d42a3beb1cdc4
+      size: 12532
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: sea.py
+      hash: md5
+      md5: 657968b0f0a11eeefd0ea9c20cfd203d
+      size: 2902
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-iberia-drivers.yaml:
+        maps:
+          years:
+          - 1950
+          - 2025
+          before:
+          - 1850
+          - 1900
+          smooth: 4
+          places:
+            seville:
+            - 37.375
+            - -5.875
+            granada:
+            - 37.125
+            - -3.625
+            madrid:
+            - 40.375
+            - -3.625
+            bilbao:
+            - 43.125
+            - -2.875
+            lisbon:
+            - 38.875
+            - -9.125
+            zaragoza:
+            - 41.625
+            - -0.875
+            valencia:
+            - 39.625
+            - -0.625
+            barcelona:
+            - 41.625
+            - 2.125
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_sea:
+          half: 0.5
+          split: 2003
+          shifts:
+          - 0.0
+          - 3.0
+          - 61
+          counts:
+          - 1982
+          - 1987
+          - 1992
+          - 1997
+          - 2002
+          - 2007
+          - 2012
+          - 2017
+          - 2022
+          globe:
+          - 1.28
+          - 1.5
+          - 2.0
+          famous:
+          - 2003
+          - 2022
+          recent: 2016
+          redrawn: 2000
+          prior:
+            level:
+            - -3.0
+            - 2.0
+            slope:
+            - 0.0
+            - 3.0
+            length:
+            - 3.0
+            - 1.0
+            stretch:
+            - 0.0
+            - 3.0
+          guess:
+          - 1.0
+          - 1.0
+          proposed:
+          - 4000
+          - 4000
+          - 8000
+          draws: 4000
+          points: 60
+          seed: 0
+        sea:
+          baseline:
+          - 1982
+          - 2011
+          window: 5
+          smooth: 31
+          share: 0.9
+          days: 5
+          gap: 2
+    outs:
+    - path: fits/sea.json
+      hash: md5
+      md5: bff6148a12bac48e441865720b3e62f4
+      size: 34855
+    - path: fits/sea.npz
+      hash: md5
+      md5: 29d0e4577445899d46e11f0a78c24450
+      size: 163081
+  fit_storms:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python fit_storms.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../xev-nao-storm-counts/data
+      hash: md5
+      md5: f0f95fdd487f5be41563846ae6b3c9cf.dir
+      size: 10960278
+      nfiles: 4
+    - path: ../xev-nao-storm-counts/lows.py
+      hash: md5
+      md5: f918db843bae2b6e4aa819c46c08288e
+      size: 3911
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: data
+      hash: md5
+      md5: e5c4e444750042bde94949962d1c8c7c.dir
+      size: 92593128
+      nfiles: 3
+    - path: fit_storms.py
+      hash: md5
+      md5: 37fb8c359e93487af7e2ae2cd38c1ee7
+      size: 12168
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-nao-storm-counts.yaml:
+        lows:
+          winters:
+          - 1951
+          - 2024
+          months:
+          - 12
+          - 1
+          - 2
+          - 3
+          near: 400.0
+          places:
+            iceland:
+            - 65.0
+            - -19.0
+            ireland:
+            - 53.0
+            - -8.0
+            portugal:
+            - 41.0
+            - -9.0
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            effect: 0.5
+          steps: 30
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_storms:
+          place: north sea
+          low_at:
+          - 56.0
+          - 4.0
+          gale: 17.2
+          others:
+          - 15.0
+          - 18.5
+          - 20.0
+          apart: 48
+          event:
+          - '1953-01-31'
+          - '1953-02-02'
+          states:
+          - -1.0
+          - 0.0
+          - 1.0
+          period: 50
+          speeds:
+          - 17.5
+          - 28.0
+          - 43
+          prior:
+            scale:
+            - 1.0
+            - 1.0
+            effect:
+            - 0.0
+            - 0.5
+            shape:
+            - 0.0
+            - 0.2
+          guess:
+          - 0.1
+          - 0.1
+          - 0.1
+          proposed:
+          - 4000
+          - 4000
+          - 8000
+          highest: 60.0
+          halvings: 50
+          draws: 4000
+          folds: 8
+          skill:
+          - 0.0
+          - 1.0
+          - 21
+          forecast: 0.62
+          may:
+          - -4.5
+          - 4.5
+          - 61
+          thin: 8
+          least: 0.0001
+          guesses: 400
+          redrawn: 4000
+          seed: 0
+    outs:
+    - path: fits/storms.json
+      hash: md5
+      md5: a61a5ba01b098625682a16bbd8c3afdb
+      size: 50468
+  draw_july:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python draw_july.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-cube/cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-space-maxima/data
+      hash: md5
+      md5: 2a1f890bfba7079977f1fa0169219001.dir
+      size: 45710255
+      nfiles: 1
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: draw_july.py
+      hash: md5
+      md5: cf446c5ae1bffd123c70481ab46508df
+      size: 2251
+    - path: fits/july.json
+      hash: md5
+      md5: 1efbfa0d2ae562b7a37322b799263f4f
+      size: 48845
+    - path: fits/july.npz
+      hash: md5
+      md5: 32dfc5282e15fd0facd6c247e61262e5
+      size: 128517
+    - path: july_2022.js
+      hash: md5
+      md5: 7eeead33eaa0e94c6240351eb0b80318
+      size: 9530
+    - path: panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: panels.py
+      hash: md5
+      md5: e2a632d51ee47f2a5f6ba32fe1496758
+      size: 2240
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_july:
+          event:
+          - '2022-07-01'
+          - '2022-07-31'
+          year: 2022
+          lengths:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 18
+          - 24
+          - 31
+          sides:
+            one cell: 1
+            125 km: 5
+            275 km: 11
+            525 km: 21
+            all of Iberia: 0
+          centre: madrid
+          cell: 0.25
+          chosen:
+          - all of Iberia
+          - 7
+          draws: 20000
+          table_draws: 4000
+          map_draws: 2000
+          split: 2021
+          globe:
+          - 1.1
+          - 2.0
+          - 46
+          steps:
+          - 1.5
+          - 2.0
+          period: 10
+          rare: 100
+          passed: 0.1
+          periods:
+          - 10
+          - 20
+          - 50
+          range:
+          - 0.05
+          - 0.95
+          redrawn: 2000
+          days:
+          - '2022-07-05'
+          - '2022-07-28'
+          normal:
+          - 1991
+          - 2020
+          window: 15
+          seed: 0
+        panels:
+          places:
+            madrid:
+            - 40.42
+            - -3.7
+            seville:
+            - 37.39
+            - -5.99
+            lisbon:
+            - 38.72
+            - -9.14
+            zaragoza:
+            - 41.65
+            - -0.89
+            barcelona:
+            - 41.39
+            - 2.17
+            porto:
+            - 41.15
+            - -8.61
+          seas:
+            the gulf of lion:
+            - 42.6
+            - 4.2
+            the ligurian sea:
+            - 43.6
+            - 9.0
+            the adriatic:
+            - 43.5
+            - 14.8
+            the balearic sea:
+            - 40.0
+            - 2.0
+            the ionian sea:
+            - 37.5
+            - 18.5
+            the aegean:
+            - 38.5
+            - 25.0
+            cyprus:
+            - 34.5
+            - 33.0
+            the gulf of gabes:
+            - 34.2
+            - 11.0
+    outs:
+    - path: ../../docs/apps/browser/data/iberia-july-2022
+      hash: md5
+      md5: 0bf94bf9c66a0c68a791b0aa55388b39.dir
+      size: 1295485
+      nfiles: 7
+    - path: html/july_2022
+      hash: md5
+      md5: 0bf94bf9c66a0c68a791b0aa55388b39.dir
+      size: 1295485
+      nfiles: 7
+  draw_rain:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python draw_rain.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-cube/cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: draw_rain.py
+      hash: md5
+      md5: b38a55e507e59d8e7a3e835ea99df4ed
+      size: 2337
+    - path: fits/rain.json
+      hash: md5
+      md5: 34e8efa8b48af83d1c8519d1488e06ab
+      size: 69291
+    - path: panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: panels.py
+      hash: md5
+      md5: e2a632d51ee47f2a5f6ba32fe1496758
+      size: 2240
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    - path: valencia_rain.js
+      hash: md5
+      md5: 2d83c98075b8bdfa9ba51a2c547cea22
+      size: 8680
+    params:
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fetch_rain:
+          aemet: aemet/extremes/aemet_extremes.parquet
+          years:
+          - 1950
+          - 2025
+          centre:
+          - 39.47
+          - -0.38
+          reach: 100.0
+          months: 96
+        panels:
+          places:
+            madrid:
+            - 40.42
+            - -3.7
+            seville:
+            - 37.39
+            - -5.99
+            lisbon:
+            - 38.72
+            - -9.14
+            zaragoza:
+            - 41.65
+            - -0.89
+            barcelona:
+            - 41.39
+            - 2.17
+            porto:
+            - 41.15
+            - -8.61
+          seas:
+            the gulf of lion:
+            - 42.6
+            - 4.2
+            the ligurian sea:
+            - 43.6
+            - 9.0
+            the adriatic:
+            - 43.5
+            - 14.8
+            the balearic sea:
+            - 40.0
+            - 2.0
+            the ionian sea:
+            - 37.5
+            - 18.5
+            the aegean:
+            - 38.5
+            - 25.0
+            cyprus:
+            - 34.5
+            - 33.0
+            the gulf of gabes:
+            - 34.2
+            - 11.0
+    outs:
+    - path: ../../docs/apps/browser/data/valencia-october-2024
+      hash: md5
+      md5: ef09e68a5317beca8540e2ab70eb85fc.dir
+      size: 284009
+      nfiles: 7
+    - path: html/valencia_rain
+      hash: md5
+      md5: ef09e68a5317beca8540e2ab70eb85fc.dir
+      size: 284009
+      nfiles: 7
+  draw_sea:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python draw_sea.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-cube/cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: draw_sea.py
+      hash: md5
+      md5: a6dc2599b988d2629543a430aa3ed4db
+      size: 1749
+    - path: fits/sea.json
+      hash: md5
+      md5: bff6148a12bac48e441865720b3e62f4
+      size: 34855
+    - path: fits/sea.npz
+      hash: md5
+      md5: 29d0e4577445899d46e11f0a78c24450
+      size: 163081
+    - path: marine_heatwaves.js
+      hash: md5
+      md5: f341ec1ba061b1c0a47b50756be83236
+      size: 9572
+    - path: panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: panels.py
+      hash: md5
+      md5: e2a632d51ee47f2a5f6ba32fe1496758
+      size: 2240
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: sea.py
+      hash: md5
+      md5: 657968b0f0a11eeefd0ea9c20cfd203d
+      size: 2902
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        panels:
+          places:
+            madrid:
+            - 40.42
+            - -3.7
+            seville:
+            - 37.39
+            - -5.99
+            lisbon:
+            - 38.72
+            - -9.14
+            zaragoza:
+            - 41.65
+            - -0.89
+            barcelona:
+            - 41.39
+            - 2.17
+            porto:
+            - 41.15
+            - -8.61
+          seas:
+            the gulf of lion:
+            - 42.6
+            - 4.2
+            the ligurian sea:
+            - 43.6
+            - 9.0
+            the adriatic:
+            - 43.5
+            - 14.8
+            the balearic sea:
+            - 40.0
+            - 2.0
+            the ionian sea:
+            - 37.5
+            - 18.5
+            the aegean:
+            - 38.5
+            - 25.0
+            cyprus:
+            - 34.5
+            - 33.0
+            the gulf of gabes:
+            - 34.2
+            - 11.0
+        sea:
+          baseline:
+          - 1982
+          - 2011
+          window: 5
+          smooth: 31
+          share: 0.9
+          days: 5
+          gap: 2
+    outs:
+    - path: ../../docs/apps/browser/data/mediterranean-marine-heatwaves
+      hash: md5
+      md5: c3feed55a967b0df5fce420b73128cc8.dir
+      size: 1232768
+      nfiles: 6
+    - path: html/marine_heatwaves
+      hash: md5
+      md5: c3feed55a967b0df5fce420b73128cc8.dir
+      size: 1232768
+      nfiles: 6
+  draw_storms:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python draw_storms.py
+    deps:
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-cube/cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-nao-storm-counts/data
+      hash: md5
+      md5: f0f95fdd487f5be41563846ae6b3c9cf.dir
+      size: 10960278
+      nfiles: 4
+    - path: ../xev-nao-storm-counts/lows.py
+      hash: md5
+      md5: f918db843bae2b6e4aa819c46c08288e
+      size: 3911
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: draw_storms.py
+      hash: md5
+      md5: 0d679654f3502f184cb93c8dc3fe6b9c
+      size: 1346
+    - path: fit_storms.py
+      hash: md5
+      md5: 37fb8c359e93487af7e2ae2cd38c1ee7
+      size: 12168
+    - path: fits/storms.json
+      hash: md5
+      md5: a61a5ba01b098625682a16bbd8c3afdb
+      size: 50468
+    - path: panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: panels.py
+      hash: md5
+      md5: e2a632d51ee47f2a5f6ba32fe1496758
+      size: 2240
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    - path: winter_storms.js
+      hash: md5
+      md5: 480f8d270e4022d7e54051e72bf5f1b1
+      size: 8529
+    params:
+      ../../configs/reports/xev-nao-storm-counts.yaml:
+        lows:
+          winters:
+          - 1951
+          - 2024
+          months:
+          - 12
+          - 1
+          - 2
+          - 3
+          near: 400.0
+          places:
+            iceland:
+            - 65.0
+            - -19.0
+            ireland:
+            - 53.0
+            - -8.0
+            portugal:
+            - 41.0
+            - -9.0
+          inside: 0.9
+          prior:
+            level: 1.0
+            reach: 1.0
+            effect: 0.5
+          steps: 30
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_storms:
+          place: north sea
+          low_at:
+          - 56.0
+          - 4.0
+          gale: 17.2
+          others:
+          - 15.0
+          - 18.5
+          - 20.0
+          apart: 48
+          event:
+          - '1953-01-31'
+          - '1953-02-02'
+          states:
+          - -1.0
+          - 0.0
+          - 1.0
+          period: 50
+          speeds:
+          - 17.5
+          - 28.0
+          - 43
+          prior:
+            scale:
+            - 1.0
+            - 1.0
+            effect:
+            - 0.0
+            - 0.5
+            shape:
+            - 0.0
+            - 0.2
+          guess:
+          - 0.1
+          - 0.1
+          - 0.1
+          proposed:
+          - 4000
+          - 4000
+          - 8000
+          highest: 60.0
+          halvings: 50
+          draws: 4000
+          folds: 8
+          skill:
+          - 0.0
+          - 1.0
+          - 21
+          forecast: 0.62
+          may:
+          - -4.5
+          - 4.5
+          - 61
+          thin: 8
+          least: 0.0001
+          guesses: 400
+          redrawn: 4000
+          seed: 0
+        panels:
+          places:
+            madrid:
+            - 40.42
+            - -3.7
+            seville:
+            - 37.39
+            - -5.99
+            lisbon:
+            - 38.72
+            - -9.14
+            zaragoza:
+            - 41.65
+            - -0.89
+            barcelona:
+            - 41.39
+            - 2.17
+            porto:
+            - 41.15
+            - -8.61
+          seas:
+            the gulf of lion:
+            - 42.6
+            - 4.2
+            the ligurian sea:
+            - 43.6
+            - 9.0
+            the adriatic:
+            - 43.5
+            - 14.8
+            the balearic sea:
+            - 40.0
+            - 2.0
+            the ionian sea:
+            - 37.5
+            - 18.5
+            the aegean:
+            - 38.5
+            - 25.0
+            cyprus:
+            - 34.5
+            - 33.0
+            the gulf of gabes:
+            - 34.2
+            - 11.0
+    outs:
+    - path: ../../docs/apps/browser/data/north-sea-winter-storms
+      hash: md5
+      md5: 220a0fa9bec2c337df9fad388c99ec45.dir
+      size: 329538
+      nfiles: 7
+    - path: html/winter_storms
+      hash: md5
+      md5: 220a0fa9bec2c337df9fad388c99ec45.dir
+      size: 329538
+      nfiles: 7
+  fit_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python fit_leak.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: ../xev-permian-looks/drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: fit_leak.py
+      hash: md5
+      md5: eaa2c1981e914ad18dda98b5291c00e9
+      size: 5594
+    - path: leak.py
+      hash: md5
+      md5: 46a0a96ee936c646ed08395299af5ce9
+      size: 5610
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_leak:
+          draws: 200
+          every: 2.0
+          shown:
+          - 0.9
+          - 0.5
+          - 0.2
+          looks_shown: 9
+          made: 20
+          made_draws: 40
+          halves: 2
+          redrawn: 4000
+          most: 12.0
+          fixed:
+            gone:
+            - 0.0
+            - 0.01
+            - 0.0333
+            - 0.1
+            looks_before: 4
+            empties: 10
+            wind: 3.0
+            apart:
+              hour: 1.0
+              day: 24.0
+              week: 168.0
+          seed: 0
+    outs:
+    - path: fits/leak.json
+      hash: md5
+      md5: 673f2b9dfa88be4a8e5a8e2cb6cf87a4
+      size: 126317
+    - path: fits/leak_draws.npz
+      hash: md5
+      md5: 6fc03158c7422d8ad323c226d7f210b2
+      size: 226196
+  check_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python check_leak.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: ../xev-permian-looks/drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: check_leak.py
+      hash: md5
+      md5: e6dfd9c121a34cf0bdd4d13dff24dec2
+      size: 5823
+    - path: fits/leak_draws.npz
+      hash: md5
+      md5: 6fc03158c7422d8ad323c226d7f210b2
+      size: 226196
+    - path: leak.py
+      hash: md5
+      md5: 46a0a96ee936c646ed08395299af5ce9
+      size: 5610
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_leak:
+          draws: 200
+          every: 2.0
+          shown:
+          - 0.9
+          - 0.5
+          - 0.2
+          looks_shown: 9
+          made: 20
+          made_draws: 40
+          halves: 2
+          redrawn: 4000
+          most: 12.0
+          fixed:
+            gone:
+            - 0.0
+            - 0.01
+            - 0.0333
+            - 0.1
+            looks_before: 4
+            empties: 10
+            wind: 3.0
+            apart:
+              hour: 1.0
+              day: 24.0
+              week: 168.0
+          seed: 0
+    outs:
+    - path: fits/leak_checks.json
+      hash: md5
+      md5: b2987164ce7c2415314136133ac45859
+      size: 1250
+  draw_leak:
+    cmd: env OPENBLAS_NUM_THREADS=1 
+      PYTHONPATH=../../src:../xev-permian-looks:../xev-two-climates:../xev-iberia-drivers:../xev-iberia-space-maxima:../xev-iberia-stations:../xev-iberia-together:../xev-spatial-fields:../xev-three-tails:../xev-moving-heat:../xev-nao-storm-counts
+      uv run --locked python draw_leak.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-trend-season-space/sums.js
+      hash: md5
+      md5: c5be391aff366ba304ed207ad1313a4d
+      size: 14825
+    - path: ../xev-iberia-cube/cube.js
+      hash: md5
+      md5: d6b4cb72828ef71f1409965348c4ef1e
+      size: 893
+    - path: ../xev-iberia-drivers/drivers.js
+      hash: md5
+      md5: 195b9a1aa3060cf102703e6b6bf9b505
+      size: 3277
+    - path: ../xev-iberia-together/together.js
+      hash: md5
+      md5: 8c378ded5818baf641d3c3b42fccbfc9
+      size: 1412
+    - path: ../xev-moving-heat/moving.js
+      hash: md5
+      md5: 214c8acc73533cc479aa54c2f84345d5
+      size: 1230
+    - path: ../xev-permian-looks/chain.py
+      hash: md5
+      md5: 8918acc9afa0f3f8c72353732ccefaa4
+      size: 11379
+    - path: ../xev-permian-looks/drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: cases.py
+      hash: md5
+      md5: 14e44085166d820d0fcf1678a3cf54c9
+      size: 805
+    - path: draw_leak.py
+      hash: md5
+      md5: 2bbbe0e99eceffcd4e49bc379dae6d03
+      size: 1866
+    - path: fit_leak.py
+      hash: md5
+      md5: eaa2c1981e914ad18dda98b5291c00e9
+      size: 5594
+    - path: fits/leak.json
+      hash: md5
+      md5: 673f2b9dfa88be4a8e5a8e2cb6cf87a4
+      size: 126317
+    - path: fits/leak_checks.json
+      hash: md5
+      md5: b2987164ce7c2415314136133ac45859
+      size: 1250
+    - path: leak.py
+      hash: md5
+      md5: 46a0a96ee936c646ed08395299af5ce9
+      size: 5610
+    - path: methane_source.js
+      hash: md5
+      md5: 4f980f6f96a03b952ecb261f055dad63
+      size: 8458
+    - path: panels.js
+      hash: md5
+      md5: 4debc13aedfadb58492c44ee88bf3cdc
+      size: 2358
+    - path: panels.py
+      hash: md5
+      md5: e2a632d51ee47f2a5f6ba32fe1496758
+      size: 2240
+    - path: pyproject.toml
+      hash: md5
+      md5: 2cb51ba1b8862d6c7cd4a09f711045ce
+      size: 1866
+    - path: uv.lock
+      hash: md5
+      md5: 21bf40049c368eb95db34b0d22fde800
+      size: 72966
+    params:
+      ../../configs/reports/xev-permian-looks.yaml:
+        chain:
+          kinds: 2
+          levels:
+          - 50.0
+          - 125.0
+          - 300.0
+          - 750.0
+          - 2000.0
+          priors:
+            pace:
+            - 0.0
+            - 2.0
+            duty:
+            - 0.0
+            - 1.5
+            levels:
+            - 0.0
+            - 1.5
+            kinds:
+            - 0.0
+            - 1.5
+            read:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          starts:
+            pace:
+            - -2.0
+            - 3.0
+            duty:
+            - 1.0
+            - -1.0
+            jitter: 1.0
+          grid:
+            duty:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 0.98
+            memory:
+            - 0.1
+            - 1.0
+            - 8.0
+            - 48.0
+            - 300.0
+            turns: 2000
+            extra: 0.1
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-seven-cases.yaml:
+        cases:
+          range:
+          - 0.5
+          - 0.05
+          - 0.95
+        fit_leak:
+          draws: 200
+          every: 2.0
+          shown:
+          - 0.9
+          - 0.5
+          - 0.2
+          looks_shown: 9
+          made: 20
+          made_draws: 40
+          halves: 2
+          redrawn: 4000
+          most: 12.0
+          fixed:
+            gone:
+            - 0.0
+            - 0.01
+            - 0.0333
+            - 0.1
+            looks_before: 4
+            empties: 10
+            wind: 3.0
+            apart:
+              hour: 1.0
+              day: 24.0
+              week: 168.0
+          seed: 0
+        panels:
+          places:
+            madrid:
+            - 40.42
+            - -3.7
+            seville:
+            - 37.39
+            - -5.99
+            lisbon:
+            - 38.72
+            - -9.14
+            zaragoza:
+            - 41.65
+            - -0.89
+            barcelona:
+            - 41.39
+            - 2.17
+            porto:
+            - 41.15
+            - -8.61
+          seas:
+            the gulf of lion:
+            - 42.6
+            - 4.2
+            the ligurian sea:
+            - 43.6
+            - 9.0
+            the adriatic:
+            - 43.5
+            - 14.8
+            the balearic sea:
+            - 40.0
+            - 2.0
+            the ionian sea:
+            - 37.5
+            - 18.5
+            the aegean:
+            - 38.5
+            - 25.0
+            cyprus:
+            - 34.5
+            - 33.0
+            the gulf of gabes:
+            - 34.2
+            - 11.0
+    outs:
+    - path: ../../docs/apps/browser/data/permian-one-source
+      hash: md5
+      md5: ec4f08311172ecbf0773b85517925f97.dir
+      size: 377672
+      nfiles: 6
+    - path: html/methane_source
+      hash: md5
+      md5: ec4f08311172ecbf0773b85517925f97.dir
+      size: 377672
+      nfiles: 6

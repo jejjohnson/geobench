@@ -1,0 +1,39 @@
+# The environment of every stage of this report: `uv run --locked python <script>.py` in this folder.
+[project]
+name = "xev-seven-cases"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "pyrox-gp @ git+https://github.com/jejjohnson/pyrox@20d8c895bbaee545a2eedfdd68f9459b40b8a0fc#subdirectory=packages/pyrox-gp",
+    "pyrox-nn @ git+https://github.com/jejjohnson/pyrox@20d8c895bbaee545a2eedfdd68f9459b40b8a0fc#subdirectory=packages/pyrox-nn",
+    "pyrox-xtreme @ git+https://github.com/jejjohnson/pyrox@20d8c895bbaee545a2eedfdd68f9459b40b8a0fc#subdirectory=packages/pyrox-xtreme",
+    "equinox==0.13.8",
+    "jax==0.10.2",
+    "h5netcdf==1.9.0",
+    "h5py==3.15.1",
+    "numcodecs==0.18.0",
+    "numpy==2.4.6",
+    "numpyro==0.21.0",
+    "omfiles==1.2.0",
+    "optax==0.2.8",
+    "pandas==2.3.3",
+    "pyarrow==22.0.0",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+    "urllib3==2.8.1",
+    "xarray==2025.12.0",
+]
+
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx.git@gaussx-linalg-v0.11.8#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx.git@gaussx-linalg-v0.11.8#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx.git@gaussx-linalg-v0.11.8#subdirectory=packages/gaussx-infer",
+    "geonnax @ git+https://github.com/jejjohnson/geonnax.git@v0.2.0",
+    "functax[jax] @ git+https://github.com/jejjohnson/functax.git@v0.0.17",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib.git@v0.0.31",
+    "integrix @ git+https://github.com/jejjohnson/integrix.git@v0.0.18",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix.git@v0.0.12",
+    "gauss-flows-maps @ git+https://github.com/jejjohnson/gauss_flows.git@gauss-flows-models-v0.3.3#subdirectory=packages/gauss-flows-maps",
+]
