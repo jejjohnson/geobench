@@ -24,7 +24,7 @@ rng = np.random.default_rng(PICTURE["seed"])
 def noise_at(side, read=0.0):
     """The noise of a pixel of `side` metres, kg/m2: the light grows with its area, and `read` comes from the electronics."""
     more = (side / PICTURE["pixel"]) ** 2
-    return NOISE * np.sqrt(1 / more + read**2 / more**2) / np.sqrt(1 + read**2)
+    return NOISE * np.sqrt(1 / more + read**2 / more**2)
 
 
 def total(extra, side):
@@ -67,7 +67,7 @@ if __name__ == "__main__":
         print({k: (round(v, 1) if isinstance(v, float) else v if not isinstance(v, dict) else {a: round(b, 1) for a, b in v.items()}) for k, v in q.items()})
     out["sizes"] = table
 
-    out["blurs"] = []
+    out["blurs"] = []  # on the same wide picture, with the leak in the middle of a pixel's height
     row = (np.floor(middle / side) + 0.5) * side
     for w in CONFIG["blurs"]:
         one = pixels(blur(plume(shape, (row, 8 * side))[..., None], w), side)
