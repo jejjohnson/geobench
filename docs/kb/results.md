@@ -1093,9 +1093,37 @@ The score is the hours lost for each rise: from its start to the alarm, 12 if no
 The record is cut into four stretches with three or four rises each, and each is judged with the settings chosen on the other three.
 
 <!-- table: river_begins_to_rise_v1 network -->
+| Variant | Score | Baseline | Skill | Parts won | Outcome | Predicted | Tests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the sum of departures from the last day's level | 12.926 | 12.003 | -0.077 | 1 of 4 | fail | pass | the sentence |
+| the sum, against a set height above the last day's level | 12.926 | 10.544 | -0.226 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the sum, with one usual level for the whole year | 14.769 | 12.003 | -0.230 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the sum, with the textbook limit of 5 spreads | 16.312 | 12.003 | -0.359 | 1 of 4 | fail | fail | strategy `cusum_change_point` |
+| the Kikavu, whose sensor gives false echoes | 18.857 | 13.714 | -0.375 | 1 of 4 | fail | fail | the sentence |
+| the usual level from the last two days | 14.925 | 12.003 | -0.243 | 2 of 4 | fail | pass | the sentence |
+| a false alarm costs 4 hours instead of 12 | 8.927 | 10.234 | +0.128 | 3 of 4 | fail | pass | the sentence |
+| a false alarm costs 24 hours instead of 12 | 17.619 | 9.772 | -0.803 | 2 of 4 | fail | pass | the sentence |
+| only rises of half a metre or more count | 16.731 | 12.549 | -0.333 | 0 of 4 | fail | pass | the sentence |
+| the sum, against no alarm at all | 12.926 | 12.000 | -0.077 | 3 of 4 | fail | added later | the sentence |
+| a reading counts once the next one is as high | 8.697 | 10.080 | +0.137 | 3 of 4 | fail | added later | strategy `cusum_change_point` |
+| false alarms at 4 hours, against a set height above the last day's level | 8.927 | 6.388 | -0.397 | 1 of 4 | fail | added later | strategy `cusum_change_point` |
 <!-- end table -->
 
 <!-- table: river_begins_to_rise_v1 alarms -->
+| Variant | Rises | Caught, method | False alarms, method | After the start (h), method | Setting, method | Caught, rival | False alarms, rival | After the start (h), rival | Setting, rival |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| the sum of departures from the last day's level | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the sum, against a set height above the last day's level | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 11 | 5 | 5.7 | 0.44 to 0.6 |
+| the sum, with one usual level for the whole year | 13 | 0 | 3 |  | 100 to 631 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the sum, with the textbook limit of 5 spreads | 13 | 12 | 14 | 2.7 | 5 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| the Kikavu, whose sensor gives false echoes | 7 | 1 | 4 | 32.1 | 158 to 1e+03 | 0 | 1 |  | 1.4 to 1.5 |
+| the usual level from the last two days | 13 | 9 | 8 | 6.7 | 1.58 to 50.1 | 8 | 5 | 5.8 | 2.5 to 3.05 |
+| a false alarm costs 4 hours instead of 12 | 13 | 12 | 16 | 3.3 | 2.51 to 15.8 | 6 | 5 | 6.5 | 2.25 to 3.05 |
+| a false alarm costs 24 hours instead of 12 | 13 | 8 | 5 | 7.4 | 12.6 to 50.1 | 7 | 1 | 5.9 | 2.65 to 3.05 |
+| only rises of half a metre or more count | 11 | 4 | 6 | 9.5 | 10 to 126 | 8 | 6 | 5.0 | 2.5 to 2.7 |
+| the sum, against no alarm at all | 13 | 8 | 5 | 7.3 | 10 to 50.1 | 0 | 0 |  |  |
+| a reading counts once the next one is as high | 13 | 10 | 2 | 5.3 | 10 to 20 | 7 | 3 | 3.3 | 2.35 to 2.7 |
+| false alarms at 4 hours, against a set height above the last day's level | 13 | 12 | 16 | 3.3 | 2.51 to 15.8 | 13 | 13 | 2.4 | 0.12 to 0.16 |
 <!-- end table -->
 
 The settings are those of the four stretches, from the lowest to the highest: the sum's limit in usual spreads, and the rival's height in metres.
