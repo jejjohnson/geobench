@@ -692,7 +692,7 @@
   PLOTS["hits-and-precision"] = async (at) => {
     const { bench } = at;
     const { metrics, parts } = bench;
-    const { colours } = looks(bench);
+    const { colours, dashed } = looks(bench);
     const total = metrics[`${parts[0].id}.cells`];
     const all = bench.results.flatMap((r) => parts.map((part, k) => {
       const of = (name) => metrics[`${r.id}.${part.id}.${name}`];
@@ -717,6 +717,8 @@
           const own = all.filter((one) => one.r === r);
           panel.line(own.map((one) => one.wrong), own.map((one) => one.caught), { colour: tone, width: 1.6, dash: [5, 4] });
           for (const { k, wrong, caught } of own) panel.points([wrong], [caught], k ? { fill: plot.colour("ground"), edge: tone, size: 6, width: 2.4 } : { fill: tone, edge: plot.colour("ground"), size: 7 });
+          // it shares its colour with another result, so its dots have a hole
+          if (dashed.includes(r.short)) panel.points(own.map((one) => one.wrong), own.map((one) => one.caught), { fill: plot.colour("ground"), size: 2.6 });
         }
         panel.frame({ box: false });
       },
@@ -736,7 +738,7 @@
         now.one = all[(all.indexOf(now.one) + step + all.length) % all.length];
       },
     });
-    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: `Up and to the left is better. ${parts.map((part, k) => `${k ? "Ring" : "Filled dot"}: ${part.label[0].toLowerCase()}${part.label.slice(1)}`).join(". ")}.` }));
+    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: `Up and to the left is better. ${parts.map((part, k) => `${k ? "Ring" : "Filled dot"}: ${part.label[0].toLowerCase()}${part.label.slice(1)}`).join(". ")}.${dashed.length ? ` With a hole: ${dashed.join(", ")}.` : ""}` }));
   };
 
   /** The error by how far ahead the reading lies; `leads` of the bench names the part of each. */

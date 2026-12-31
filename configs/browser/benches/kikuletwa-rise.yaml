@@ -40,7 +40,8 @@ parts:
   - {id: four, label: A false alarm costs 4 hours, main: true}
 
 # Who answered. `maps` names, for each part, the variant of the scenario that holds the alarms,
-# and `from` which column of its file they are. `short` is the name in a plot.
+# and `from` which column of its file they are. `short` is the name in a plot,
+# and `like` names the result whose colour it shares there.
 results:
   - id: level
     short: Fixed level
@@ -56,6 +57,7 @@ results:
     maps: {twelve: baseline, four: cheap_false_alarms}
   - id: confirmed
     short: Sum, two in a row
+    like: sum
     model: sum-of-departures
     setup: "the same, and a reading counts once the next is as high; tried after the first results"
     from: alarms
