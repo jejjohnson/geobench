@@ -21,7 +21,8 @@ etas:
     turn: [-0.4, 1.0]  # the angle of the long axis, in radians from north to east
   past_map: {near: [0.0, 2.0], far: [0.0, 2.0], floor: [0.0, 2.0]}  # the same for a map of the past quakes: d, rho, and the logarithm of how many quakes the even floor counts for
   largest: 7.0  # magnitude: made quakes are never larger
-  most: 20000  # made quakes: a record with more has run away
+  most: 20000  # made quakes in the window: a record with more has run away
+  largest_mean: 1.0e+12  # children of one quake: NumPy draws no larger ones
   range: [0.05, 0.5, 0.95]  # the quantiles of every range on the pages
 
 fit_etas:

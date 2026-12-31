@@ -5,15 +5,12 @@ pixi run dvc repro reports/xev-italy-aftershocks/dvc.yaml:fit_residuals
 
 import json
 
-import jax.numpy as jnp
 import numpy as np
 from etas import (
-    AREA,
     CONFIG as SHARED,
     HERE,
     LABELS,
     MIDDLE,
-    SMALLEST,
     all_quakes,
     bends,
     described,

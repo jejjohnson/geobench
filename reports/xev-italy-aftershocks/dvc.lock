@@ -22,12 +22,12 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fit_etas.py
       hash: md5
-      md5: a759f83af226bccd5da07ecd90780539
-      size: 8383
+      md5: a2287898a455ae9d0075c5e6cfa72710
+      size: 9672
     - path: past_map.py
       hash: md5
       md5: 2e170354ab13bf8526e94407524a4ab1
@@ -134,6 +134,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5
@@ -176,7 +177,7 @@ stages:
     outs:
     - path: fits/etas.json
       hash: md5
-      md5: 0665b5eaf365de31e9b9deb4ed14450c
+      md5: d6382ebc41709a5778c9d5048f5062bd
       size: 122886
   fit_forecast:
     cmd: env PYTHONPATH=../../src:../xev-central-italy uv run --locked python 
@@ -200,8 +201,8 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fit_forecast.py
       hash: md5
       md5: e57f899a95231d171e54e50f84725e9b
@@ -308,6 +309,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5
@@ -371,12 +373,12 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fit_residuals.py
       hash: md5
-      md5: dd3defb253cd87037a693f76ed6698b9
-      size: 6558
+      md5: b90a7d298ccc327832cd09072a590638
+      size: 6510
     - path: pyproject.toml
       hash: md5
       md5: d4c4bbc88f102382837bb973c1a5effd
@@ -483,6 +485,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5
@@ -544,8 +547,8 @@ stages:
       size: 8127
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fit_residuals_study.py
       hash: md5
       md5: 3411ecbce435fbe4d1723b39e7478271
@@ -656,6 +659,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5
@@ -750,11 +754,11 @@ stages:
       size: 7890
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fits/etas.json
       hash: md5
-      md5: 0665b5eaf365de31e9b9deb4ed14450c
+      md5: d6382ebc41709a5778c9d5048f5062bd
       size: 122886
     - path: fits/forecast.json
       hash: md5
@@ -866,6 +870,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5
@@ -971,8 +976,8 @@ stages:
       size: 2127
     - path: etas.py
       hash: md5
-      md5: dd049f2d2fcaca6a317f0a0e75644f3d
-      size: 12892
+      md5: acbf29a84d81cf463274ca6c569948ea
+      size: 13548
     - path: fits/residuals.json
       hash: md5
       md5: 50dc1b44f11e72d4029e55a504a8e7f2
@@ -1091,6 +1096,7 @@ stages:
             - 2.0
           largest: 7.0
           most: 20000
+          largest_mean: 1000000000000.0
           range:
           - 0.05
           - 0.5

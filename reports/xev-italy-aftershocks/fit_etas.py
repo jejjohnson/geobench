@@ -4,12 +4,14 @@ pixi run dvc repro reports/xev-italy-aftershocks/dvc.yaml:fit_etas
 """
 
 import json
+from itertools import pairwise
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 from etas import (
     AREA,
+    CONFIG as SHARED,
     HERE,
     LABELS,
     MODELS,
@@ -27,9 +29,9 @@ from etas import (
     nearer,
     pairs,
     parts_of,
+    share_inside,
     slope_of_sizes,
 )
-from etas import CONFIG as SHARED
 from past_map import fitted_map, log_density
 from quakes import DAYS, SEEN
 
@@ -49,15 +51,30 @@ def in_nats(model, q, data, rate):
     return when, here[keep] - window[keep] + np.log(AREA), float(expected)
 
 
+def by_week(model, q, data, rate):
+    """The gain over the constant rate for each week of the scored time, in nats: the logarithms at its quakes, less what the week expects more."""
+    here, _, expected = (np.asarray(v) for v in parts_of(model, q, data))
+    edges = np.append(
+        np.arange(data.start, data.end, CONFIG["bootstrap"]["days"]), data.end
+    )
+    law = laws(model, jnp.asarray(q), jnp.asarray(data.size))
+    came = lambda day: come(model, law, jnp.maximum(day - data.time, 0.0))
+    inside = law.children * share_inside(model, law, data.edge) * data.real
+    each = [float((inside * (came(v) - came(u))).sum()) for u, v in pairwise(edges)]
+    each = np.array(each) + float(law.background) * np.diff(edges)
+    if not np.isclose(each.sum(), expected):
+        raise RuntimeError("the weeks don't add up")
+    logs = here[data.counts] - np.log(rate / AREA)
+    week = np.digitize(data.time[data.counts], edges[1:-1])
+    return np.bincount(week, logs, len(each)) - (each - rate * np.diff(edges))
+
+
 def drawn_again(gain, time, rng):
-    """The range of a mean gain when the weeks are drawn again."""
+    """The range of a mean gain a quake when the weeks are drawn again, from its sum in each week."""
     cuts = CONFIG["bootstrap"]
-    week = ((time - time.min()) // cuts["days"]).astype(int)
-    many = week.max() + 1
-    total = np.bincount(week, gain, many)
-    count = np.bincount(week, minlength=many)
-    pick = rng.integers(many, size=(cuts["draws"], many))
-    means = total[pick].sum(1) / count[pick].sum(1)
+    count = np.bincount(((time - SEEN) // cuts["days"]).astype(int), minlength=len(gain))
+    pick = rng.integers(len(gain), size=(cuts["draws"], len(gain)))
+    means = gain[pick].sum(1) / count[pick].sum(1)
     return np.quantile(means, SHARED["range"]).tolist()
 
 
@@ -88,7 +105,7 @@ if __name__ == "__main__":
     for model in LADDER:
         q, full = fitted(model, early), fitted(model, year)
         when, where, expected = in_nats(model, q, late, rate)
-        gains[model], best[model] = when + where, full
+        gains[model], best[model] = by_week(model, q, late, rate), full
         whole = float(loss(full, model, year))
         models[model] = dict(
             when=float(when.mean()),
@@ -110,7 +127,17 @@ if __name__ == "__main__":
     when, own, _ = in_nats("etas", fitted("etas", early), late, rate)
     past = dict(
         where=float(where.mean()),
-        behind=drawn_again(own - where, quakes.time[hidden], rng),
+        behind=drawn_again(
+            np.bincount(
+                ((quakes.time[hidden] - SEEN) // CONFIG["bootstrap"]["days"]).astype(
+                    int
+                ),
+                own - where,
+                len(gains["etas"]),
+            ),
+            quakes.time[hidden],
+            rng,
+        ),
         numbers=np.exp(spot).tolist(),
     )
 

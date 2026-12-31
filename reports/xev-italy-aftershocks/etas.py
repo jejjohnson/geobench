@@ -298,30 +298,41 @@ def make(model, q, beta, past, start, end, rng, largest=None):
 
     def children(of):
         done, all_of = until(start - of.time), until(end - of.time)
-        many = rng.poisson(
-            np.minimum(k * np.exp(alpha * of.size) * (all_of - done), CONFIG["most"])
-        )
-        total = many.sum()
-        if total > CONFIG["most"]:
-            raise OverflowError("the record has run away")
-        late = np.log1p(
-            -np.repeat(done, many) - np.repeat(all_of - done, many) * rng.random(total)
-        )
-        delay = c * (np.expm1(-late / theta) if omori else -late)
-        u, turned = np.log1p(-rng.random(total)), rng.uniform(0, 2 * np.pi, total)
-        far = np.expm1(-u / rho) if power else -2 * u
-        far = np.sqrt(far * np.repeat(wide * np.exp(grow * of.size), many))
-        along = far * np.cos(turned) * np.sqrt(stretch)
-        across = far * np.sin(turned) / np.sqrt(stretch)
-        move = np.stack(
-            [along * sine + across * cosine, along * cosine - across * sine], -1
-        )
-        born = np.repeat(of.time, many) + delay
-        place = np.repeat(of.place, many, axis=0) + move
-        keep = inside(place)
-        return Quakes(
-            born[keep], place[keep], made_sizes(beta, keep.sum(), rng, largest)
-        )
+        # numpy draws no larger mean; such a record runs away below
+        mean = k * np.exp(alpha * of.size) * (all_of - done)
+        many = rng.poisson(np.minimum(mean, CONFIG["largest_mean"]))
+        # a part at a time, since only the children inside the window count towards the limit
+        last, most, found, kept = np.cumsum(many), CONFIG["most"], [], 0
+        for begin in range(0, max(int(many.sum()), 1), most):
+            of_whom = np.searchsorted(
+                last, np.arange(begin, min(begin + most, many.sum())), side="right"
+            )
+            total, size = len(of_whom), of.size[of_whom]
+            late = np.log1p(
+                -done[of_whom] - (all_of - done)[of_whom] * rng.random(total)
+            )
+            delay = c * (np.expm1(-late / theta) if omori else -late)
+            u, turned = np.log1p(-rng.random(total)), rng.uniform(0, 2 * np.pi, total)
+            far = np.expm1(-u / rho) if power else -2 * u
+            far = np.sqrt(far * (wide * np.exp(grow * size)))
+            along = far * np.cos(turned) * np.sqrt(stretch)
+            across = far * np.sin(turned) / np.sqrt(stretch)
+            move = np.stack(
+                [along * sine + across * cosine, along * cosine - across * sine], -1
+            )
+            place = of.place[of_whom] + move
+            keep = inside(place)
+            kept += keep.sum()
+            if kept > most:
+                raise OverflowError("the record has run away")
+            found.append(
+                Quakes(
+                    (of.time[of_whom] + delay)[keep],
+                    place[keep],
+                    made_sizes(beta, keep.sum(), rng, largest),
+                )
+            )
+        return Quakes(*(np.concatenate(v) for v in zip(*found, strict=True)))
 
     many = rng.poisson(background * (end - start))
     now = Quakes(
