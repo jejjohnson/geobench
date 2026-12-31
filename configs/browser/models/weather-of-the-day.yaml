@@ -1,0 +1,5 @@
+id: weather-of-the-day
+name: The weather of the day
+kind: Average
+gives: a rate for each place and day
+what: "A log-linear rate: a map of past events, a clock for each place, and the dryness of the air, the wind and the rain of that one day. It knows nothing of the days before."

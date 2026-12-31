@@ -1,0 +1,23 @@
+# A tutorial report on events in space and time. Its page shows the report's figures.
+id: portugal-fires-rate
+problem: extreme-values
+dataset: portugal-fires
+name: "A map, a clock and the weather"
+report: xev-fires-by-day
+drawn_by: draw_rate
+hidden: "The fires of 2011 to 2015, with their weather"
+seen: "The fires and the weather of 2001 to 2010"
+rival: constant-rate
+verdict: >-
+  The season moves over the map, so a map times a clock doesn't hold. The weather of the day gains nearly twice as much as the whole calendar, and nearly all of it by saying when. Dry air says more than hot air. In the hidden years far fewer fires came than expected, and the weather isn't the reason.
+# The report's figures, by the name of their file: its stage `draw_rate` writes them for this page.
+figures:
+  months: "The fires of each month, on the map"
+  clocks: "One clock for the country, or one for each place"
+  apart: "Is it a map times a clock?"
+  weather: "What the weather of the day does"
+  days: "The rate on one day"
+  daily: "Fires a day in the hidden years"
+  ladder: "What each step is worth"
+next: >-
+  What the ground remembers of the weeks before.
