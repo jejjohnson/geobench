@@ -1079,6 +1079,38 @@ The 71 % to 76 % of the time on is not the share for the leaks of the basin. A l
 "Missed" also covers a leak that was too weak to see at that moment.
 :::
 
+### When a river begins to rise
+
+The Kikuletwa in northern Tanzania has a sensor that reads its level about once an hour, from April 2022 to April 2023 ([Mdegela et al. 2023](https://doi.org/10.1016/j.dib.2023.109395)).
+How soon after the water begins to rise can an alarm say so?
+
+The method adds up how far each reading stands above the usual level, the median of the last day, in units of the river's usual spread. It raises an alarm when the sum passes a limit ([Page 1954](https://doi.org/10.1093/biomet/41.1-2.100), known as CUSUM).
+Its rival is an alarm at one fixed level.
+A marine heatwave poses the same choice: count how long and how far the sea has been warmer than usual, or wait until it passes a set temperature.
+
+The start of each rise is told afterwards, from its crest. There are 13 rises of 0.3 m or more, and one more is left out because the sensor was silent on its way up.
+The score is the hours lost for each rise: from its start to the alarm, 12 if none came before the crest, plus 12 for each false alarm, shared out over the rises.
+The record is cut into four stretches with three or four rises each, and each is judged with the settings chosen on the other three.
+
+<!-- table: river_begins_to_rise_v1 network -->
+<!-- end table -->
+
+<!-- table: river_begins_to_rise_v1 alarms -->
+<!-- end table -->
+
+The settings are those of the four stretches, from the lowest to the highest: the sum's limit in usual spreads, and the rival's height in metres.
+
+- **The claim fails here.** We expected the sum to win and it loses, narrowly: it catches as many rises as the fixed level, with as many false alarms, and later.
+- **Neither is worth having at this price.** No alarm at all loses 12 hours for each rise, and neither rule does better than that.
+- **The rises are too steep for a sum.** Half of them go from low to crest in four hours or less, and the river is read once an hour. A sum needs several high readings, and by then the water is nearly at its crest.
+- **What helps is the usual level, not the sum.** An alarm on the height above the last day needs one reading. When a false alarm costs 4 hours, it catches all 13 rises, and it loses fewer hours than the sum at both prices.
+- **The sum does beat the fixed level when false alarms are cheap**, in three stretches of four. The gain varies more from one stretch to the next than it amounts to, so it does not count as a win.
+- **The limit is hard to choose.** With about ten rises to learn from, it lands anywhere from 10 to 50. The textbook limit of 5 gives 14 false alarms.
+- **Some false alarms are echoes**: one reading more than a metre too high, with ordinary ones before and after it. Asking for two high readings in a row takes the sum's false alarms from five to two.
+- **The second gauge is no test.** On the Kikavu most jumps of several metres last an hour or two and leave the water where it was. They are false echoes of the sensor, and no rule here can tell them from a flood.
+- **Not tested:** other seasons. All rises but one fall between 16 April and 11 June 2022, so this is one rainy season and not a year of floods.
+- **Tried after the first run**, and marked so in the table: silence, two readings in a row, and the height above the last day at the lower price.
+
 ## 23. The Florida Current again: the days ahead
 
 One question on the daily transport of section 12: what to expect one to ten days ahead, from an average that gives each older reading less weight (exponential smoothing).

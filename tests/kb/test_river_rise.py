@@ -187,7 +187,7 @@ def test_the_runner_on_a_river_that_rises_cleanly(tmp_path):
     assert found["baseline"].extra["caught"] == 13.0
     assert found["baseline"].extra["false_alarms"] <= 1.0
     # silence loses the full price of every rise, which is what it is there to show
-    assert found["against_silence"].rival_score == pytest.approx(12.0)
+    assert found["against_silence"].baseline_error == pytest.approx(12.0)
     # what is kept comes back from the file as it was
     assert set(kept) == {"baseline", "against_silence"}
     write_columns(tmp_path / "kept.nc", kept["baseline"])

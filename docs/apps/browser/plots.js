@@ -66,6 +66,7 @@
   }
 
   const unitOf = (bench) => bench.score.unit;
+  const scoreIn = (bench, result, part) => bench.metrics[`${result.id}.${part.id}.${bench.score.name.toLowerCase()}`];
   // a quantity without a unit gets no empty brackets
   const labelled = (text, unit) => (unit ? `${text} [${unit}]` : text);
 
@@ -594,6 +595,150 @@
     if (bench.shown.lines) [...at.controls.querySelectorAll("tbody button")].forEach((button, i) => !bench.shown.lines.includes(bench.results[i].id) && button.click());
   };
 
+  /** A record around one rise after another, with every alarm: those that caught the rise,
+      those that were false, and those that came while the flood was passing. */
+  PLOTS["flagged-record"] = async (at) => {
+    const { bench } = at;
+    const { start, minutes, levels, usual, moments, alarms, delays } = await read(`${bench.id}/record`);
+    const { moment: first, around_h: around, axis: quantity } = bench.shown;
+    const { unit } = bench.shown;
+    const { colours } = looks(bench);
+    const days = new Float64Array(minutes.length);
+    let sum = start;
+    minutes.forEach((step, i) => (days[i] = (sum += step) / 1440));
+    // a method that never raises an alarm has no row
+    const flagging = bench.results.filter((r) => bench.parts.some((part) => alarms[part.id]?.[r.id]?.length));
+    const now = { on: true, part: bench.parts[0].id };
+    const redo = (k) => {
+      const moment = moments[k];
+      const [from, to] = [days[moment.from] - around / 24, days[moment.to] + around / 24];
+      const own = Array.from(days.keys()).filter((i) => days[i] >= from && days[i] <= to);
+      Object.assign(now, { moment, from, to, own, rise: moments.slice(0, k).filter((m) => m.rise).length, cursor: moment.from });
+    };
+    redo(first);
+    const clock = (day) => `${date(day)}, ${new Date(Math.round(day * 1440) * 60000).toISOString().slice(11, 16)} UTC`;
+    const show = readout(at.read);
+    const fill = seriesTable(at.controls, {
+      caption: "What each method said here", columns: ["The rise", "False alarms"],
+      rows: Object.assign(flagging.map((r) => ({ name: r.short, colour: colours[r.short], mark: "ring" })), { heading: "Method" }),
+    });
+    const inside = (r) => alarms[now.part][r.id].filter(([i]) => days[i] >= now.from && days[i] <= now.to);
+    const plot = new Plot(at.stage, {
+      label: "The level of the water around one rise, and the alarms that each method raised", stretch: true,
+      seen: (on) => (now.on = on),
+      height: (width) => (width < 520 ? 420 : clamp(innerHeight * 0.62, 440, 580)),
+      draw(plot) {
+        const { own, from, to } = now;
+        const left = plot.narrow ? 46 : 62;
+        const width = plot.width - left - 14;
+        const rows = 24 * flagging.length + 12;
+        const x = () => axis({ from, to, kind: "time" });
+        const seen = own.flatMap((i) => [levels[i], usual[i]]).filter((v) => v === v);
+        const [low, high] = [Math.min(...seen), Math.max(...seen)];
+        // a quiet stretch is not blown up until its noise looks like a flood
+        const room = Math.max(0.08 * (high - low), (0.6 - (high - low)) / 2);
+        const water = plot.panel("main", { left, top: 10, width, height: plot.height - rows - 72 }, x(), axis({ from: low - room, to: high + room, label: labelled(quantity, unit) }));
+        const lanes = plot.panel("alarms", { left, top: plot.height - rows - 44, width, height: rows }, x(), axis({ from: flagging.length - 0.4, to: -0.6, ticks: [], minors: [] }));
+        const shade = (panel) => moments.filter((m) => m.rise).forEach((m) => {
+          const ends = [days[m.from], days[m.to]];
+          panel.band(ends, [panel.y.low, panel.y.low], [panel.y.high, panel.y.high], { colour: plot.colour("soft"), alpha: 0.2 });
+        });
+        for (const panel of [water, lanes]) panel.grid(), panel.clip(() => shade(panel));
+        const hours = own.map((i) => days[i]);
+        water.clip(() => {
+          water.line(hours, own.map((i) => usual[i]), { colour: plot.colour("soft"), width: 1.6, dash: [6, 5] });
+          water.line(hours, own.map((i) => levels[i]), { colour: plot.colour("ink"), width: 2 });
+          water.points(hours, own.map((i) => levels[i]), { fill: plot.colour("ink"), size: 2.4 });
+        });
+        flagging.forEach((r, k) => {
+          const tone = onGround(colours[r.short], at.stage);
+          for (const [i, state] of inside(r)) {
+            if (state > 0) lanes.points([days[i]], [k], { fill: tone, edge: plot.colour("ground"), size: 7 });
+            else lanes.points([days[i]], [k], { edge: state ? tone : plot.colour("soft"), size: 5.5, width: 2 });
+          }
+        });
+        water.frame({ box: false, x: false });
+        lanes.frame({ box: false, y: false });
+      },
+      over(plot) {
+        const { cursor: i, part, moment, rise } = now;
+        for (const panel of Object.values(plot.panels)) panel.cross(days[i]);
+        plot.panels.main.points([days[i]], [levels[i]], { fill: plot.colour("ink"), edge: plot.colour("ground"), size: 5.5, width: 2 });
+        for (const r of flagging) {
+          const late = delays[part][r.id][rise];
+          const said = late === null ? "missed" : late < 0.05 ? "caught at once" : `caught after ${late.toFixed(0)} h`;
+          fill(r.short, [moment.rise ? said : "none here", String(inside(r).filter(([, state]) => state < 0).length)]);
+        }
+        const above = levels[i] - usual[i];
+        const raised = flagging.filter((r) => alarms[part][r.id].some(([j]) => j === i)).map((r) => r.short);
+        show(`${levels[i].toFixed(2)} ${unit}`, `On ${clock(days[i])}${above === above ? `, ${Math.abs(above).toFixed(2)} ${unit} ${above < 0 ? "below" : "above"} the median of the day before` : ""}. ${raised.length ? `Alarm: ${raised.join(", ")}.` : "No alarm in this hour."}`);
+      },
+      point: (_, x) => { now.cursor = now.own[nearestIn(now.own.map((i) => days[i]), x)]; },
+      step(dx) {
+        if (!dx) return false;
+        now.cursor = clamp(now.cursor + dx, now.own[0], now.own.at(-1));
+      },
+    });
+    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: "Shaded: from the start of a rise to its crest. A filled dot caught the rise, a ring was a false alarm, and a grey ring is neither: the flood was still passing. Dashed: the median of the day before." }));
+    player(at.controls, {
+      count: moments.length, first, name: "Moment", pause: 1600, visible: () => now.on && at.stage.isConnected,
+      print: (k) => `${k + 1} of ${moments.length}, ${moments[k].rise ? "rise" : "false alarm"} on ${date(Math.floor(days[moments[k].from]), "short")}`,
+      change: (k) => (redo(k), plot.redraw()),
+    });
+    choice(at.controls, "Which part", bench.parts.map((x) => [x.id, x.label]), now.part, (id) => ((now.part = id), plot.redraw()));
+  };
+
+  /** A dot for each method and part: how much it caught against how often it was wrong. */
+  PLOTS["hits-and-precision"] = async (at) => {
+    const { bench } = at;
+    const { metrics, parts } = bench;
+    const { colours } = looks(bench);
+    const total = metrics[`${parts[0].id}.cells`];
+    const all = bench.results.flatMap((r) => parts.map((part, k) => {
+      const of = (name) => metrics[`${r.id}.${part.id}.${name}`];
+      return { r, part, k, caught: of("caught"), wrong: of("false_alarms"), right: of("precision"), late: of("delay_h"), loss: scoreIn(bench, r, part) };
+    })).filter((one) => one.caught !== undefined);
+    const now = { one: all.find((x) => x.r !== bench.results[0]) ?? all[0] };
+    const show = readout(at.read);
+    const fill = seriesTable(at.controls, {
+      caption: "In the part of the dot under the cursor", columns: [`Caught of ${total}`, "False alarms", "Alarms that were right"],
+      rows: Object.assign(bench.results.map((r) => ({ name: r.short, colour: colours[r.short], mark: "ring" })), { heading: "Method" }),
+    });
+    const most = Math.max(...all.map((one) => one.wrong));
+    const plot = new Plot(at.stage, {
+      label: "Rises caught against false alarms, a dot for each method and part",
+      height: (width) => (width < 520 ? 380 : clamp(innerHeight * 0.55, 400, 520)),
+      draw(plot) {
+        const left = plot.narrow ? 46 : 62;
+        const panel = plot.panel("main", { left, top: 10, width: plot.width - left - 14, height: plot.height - 64 }, axis({ from: -0.06 * most, to: 1.08 * most, label: "False alarms" }), axis({ from: -0.06 * total, to: 1.06 * total, label: `Caught, of ${total}` }));
+        panel.grid();
+        for (const r of bench.results) {
+          const tone = onGround(colours[r.short], at.stage);
+          const own = all.filter((one) => one.r === r);
+          panel.line(own.map((one) => one.wrong), own.map((one) => one.caught), { colour: tone, width: 1.6, dash: [5, 4] });
+          for (const { k, wrong, caught } of own) panel.points([wrong], [caught], k ? { fill: plot.colour("ground"), edge: tone, size: 6, width: 2.4 } : { fill: tone, edge: plot.colour("ground"), size: 7 });
+        }
+        panel.frame({ box: false });
+      },
+      over(plot) {
+        const { one } = now;
+        plot.panels.main.ring(one.wrong, one.caught);
+        for (const x of all.filter((x) => x.part === one.part)) fill(x.r.short, [String(x.caught), String(x.wrong), x.right === undefined ? "none raised" : `${x.right.toFixed(0)} %`]);
+        const late = one.late === undefined ? "It raised no alarm that caught a rise." : `Its alarms came ${one.late.toFixed(1)} h after the start on average, and ${one.right.toFixed(0)} % of them were right.`;
+        show(`${one.caught} of ${total} caught, ${one.wrong} false`, `${one.r.short}. ${one.part.label}. ${late} ${bench.score.name}: ${amount(one.loss, unitOf(bench))}.`);
+      },
+      point(panel, x, y) {
+        const away = (one) => Math.hypot(panel.px(one.wrong) - panel.px(x), panel.py(one.caught) - panel.py(y));
+        now.one = all.reduce((a, b) => (away(b) < away(a) ? b : a));
+      },
+      step(dx, dy) {
+        const step = Math.sign(dx || dy);
+        now.one = all[(all.indexOf(now.one) + step + all.length) % all.length];
+      },
+    });
+    at.controls.append(Object.assign(document.createElement("p"), { className: "dim small", textContent: `Up and to the left is better. ${parts.map((part, k) => `${k ? "Ring" : "Filled dot"}: ${part.label[0].toLowerCase()}${part.label.slice(1)}`).join(". ")}.` }));
+  };
+
   /** The error by how far ahead the reading lies; `leads` of the bench names the part of each. */
   PLOTS["score-by-lead"] = async (at) => {
     const { bench } = at;
@@ -630,7 +775,7 @@
     let part = marked[0] ?? bench.parts[0];
     const redraw = bySplit(at, {
       label: `Error in each ${bench.split_name}`,
-      key: (r, i) => `${r.id}.${part.id}.rmse_split_${i + 1}`,
+      key: (r, i) => `${r.id}.${part.id}.${bench.score.name.toLowerCase()}_split_${i + 1}`,
       title: labelled(bench.score.name, unit), column: labelled(bench.score.name, unit),
       where: (i, lines) => {
         const [rival, ...others] = bench.results.map((r) => r.short);
