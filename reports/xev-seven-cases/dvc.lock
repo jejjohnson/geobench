@@ -1090,8 +1090,8 @@ stages:
       size: 163081
     - path: marine_heatwaves.js
       hash: md5
-      md5: 47845a1ac73591f712adaefd93496e4b
-      size: 9540
+      md5: f341ec1ba061b1c0a47b50756be83236
+      size: 9572
     - path: panels.js
       hash: md5
       md5: 4debc13aedfadb58492c44ee88bf3cdc
@@ -1176,13 +1176,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/mediterranean-marine-heatwaves
       hash: md5
-      md5: a5bbae28d5d4f5fba59f6870a35c07a3.dir
-      size: 1232576
+      md5: c3feed55a967b0df5fce420b73128cc8.dir
+      size: 1232768
       nfiles: 6
     - path: html/marine_heatwaves
       hash: md5
-      md5: a5bbae28d5d4f5fba59f6870a35c07a3.dir
-      size: 1232576
+      md5: c3feed55a967b0df5fce420b73128cc8.dir
+      size: 1232768
       nfiles: 6
   draw_storms:
     cmd: env OPENBLAS_NUM_THREADS=1 
