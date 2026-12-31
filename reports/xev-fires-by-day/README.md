@@ -1,6 +1,6 @@
 # The forest fires of Portugal, day by day
 
-The fits and figures of four pages of chapter 22 of the extremes series in pyrox: 22.1 "A rate that moves in space and time" (`docs/xtreme/xev_space_time_rate.md`), 22.2 "Where, when, and how large" (`xev_space_time_marks.md`), 22.5 "What the ground remembers" (`xev_space_time_ode.md`) and 22.6 "A field that remembers" (`xev_space_time_gp.md`).
+The fits and figures of four pages of chapter 22 of the extremes series in pyrox: 22.1 "A rate that moves in space and time" (`docs/xtreme/xev_space_time_rate.md`), 22.2 "Where, when, and how large" (`xev_space_time_marks.md`), 22.5 "What the ground remembers" (`xev_space_time_ode.md`) and 22.6 "A field that remembers" (`xev_space_time_gp.md`). And 24.7 "Portugal's fire season" (`xev_fire_season.md`), which puts them together.
 
 The fires are those of chapter 21 (`../xev-portugal-fires`), here with every month: 68,922 fires of a hectare or more, 2001 to 2015. The weather is ERA5 in 193 boxes of 0.25 degrees: for each day the thirst of the air (vapour pressure deficit) in its driest hour, the highest temperature, the wind of the afternoon and the rain.
 
@@ -16,6 +16,8 @@ Every model learns from 2001 to 2010 and is scored on the 17,495 fires of 2011 t
 
 **22.6, a field in space and time.** One day ahead it adds 0.39 nats (0.30 to 0.50) to 22.5, after 30 days 0.08 (0.00 to 0.18). 94 % of the hidden days are inside its 90 % range, and 58 % without it. A running mean of came over expected ties with it at every lead (0.006 behind for the next day, -0.004 to 0.017), but its ranges hold only 84 %.
 
+**24.7, a whole season.** Ten seasons, 2006 to 2015, each told from the years before it. On 1 June the calendar is off by a factor of 2.0 and holds none of them in its 90 % range. With a level that drifts from year to year it's 1.9, and 7 of 10 are inside. With the weather of the whole summer known it would be 1.6. Ten teams that go out every day stand where 27 % of the hectares burn (20 to 31), and if their days are saved for the bad mornings, with up to 30 teams out at once, it's 51 % (39 to 59), in two thirds of the team days. A season of June to September worse than 2003 has a chance of about 2 %, or 1 % without the hectares of 2003. In 2017 more than 200,000 ha burned in October, outside that window.
+
 ## Files
 
 | File | What it is |
@@ -29,6 +31,7 @@ Every model learns from 2001 to 2010 and is scored on the 17,495 fires of 2011 t
 | `field.py` | A GP in space and time on the log rate, filtered day by day with a variational step |
 | `fit_field.py` → `fits/field_numbers.json` | 22.6: the strength, reach and memory of three fields. Half an hour |
 | `score_field.py` → `fits/field.*` | 22.6: what they forecast 1, 3, 7 and 30 days ahead, against a running mean |
+| `fit_season.py` → `fits/season.*` | 24.7: the fires of a season, places for teams, and the hectares |
 | `drawn.py`, `days.js` | What the figures share |
 | `draw_*.py`, `*.js` → `html/` | The figures of each page |
 
