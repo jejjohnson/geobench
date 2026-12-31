@@ -751,8 +751,8 @@ stages:
       size: 8962
     - path: fit_gauges.py
       hash: md5
-      md5: 0d3744d2ab2bdae5d9f8f0ded00e8ee3
-      size: 9810
+      md5: 31ad93bd60374dd20d9f8d1a71f717b0
+      size: 9892
     - path: pyproject.toml
       hash: md5
       md5: e0842a55e66b5cef594b7f9ce86ae50f
@@ -3820,8 +3820,8 @@ stages:
       size: 8962
     - path: fit_gauges.py
       hash: md5
-      md5: 0d3744d2ab2bdae5d9f8f0ded00e8ee3
-      size: 9810
+      md5: 31ad93bd60374dd20d9f8d1a71f717b0
+      size: 9892
     - path: fits/area.json
       hash: md5
       md5: b35f47728e0a9815095189a746d937f4

@@ -53,7 +53,7 @@ MODELS = {  # does it know the reanalysis, the land, and the other gauges?
 
 def summed(nats, chance, some=slice(None)):
     n, c = nats[some], chance[some]
-    seen = np.isfinite(n)
+    seen = ~np.isnan(n)  # a year without a record; a record that no draw allows stays, with minus infinity
     return dict(years=int(seen.sum()), nats=float(n[seen].mean()), passed={str(r): float(100 * (c[seen] < r).mean()) for r in CONFIG["rare"]}, count={str(r): int((c[seen] < r).sum()) for r in CONFIG["rare"]})
 
 
