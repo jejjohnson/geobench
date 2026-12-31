@@ -42,11 +42,16 @@ class Waves:
         return self.U @ (white / (k**2 + self.e)) / t
 
 
-def model_of(cox, counts):
-    """The model for the counts of the cells."""
+def model_of(cox, counts, own=None):
+    """The model for the counts of the cells.
+
+    With `own`, the rate of each cell is multiplied by a gamma number of its own with mean 1. `own` is
+    the rate of the exponential prior of its spread. The counts are then negative binomial.
+    """
     waves = Waves(cox.field)
     prior, area = SHARED["prior"], jnp.asarray(cox.land.area)
     A, Z = cox.field.project_points(cox.land.middle), jnp.asarray(cox.Z)
+    burnt, empty = np.flatnonzero(counts), np.flatnonzero(np.asarray(counts) == 0)
 
     def model():
         dials = numpyro.sample("dials", cox.field.prior_range_sigma)
@@ -59,22 +64,33 @@ def model_of(cox, counts):
         )
         field = numpyro.deterministic("field", waves(dials, white))
         eta = prior["middle"] + level + Z @ slope + A.mv(field)
-        numpyro.factor("fires", counts @ eta - area @ jnp.exp(eta))
+        if own is None:
+            numpyro.factor("fires", counts @ eta - area @ jnp.exp(eta))
+            return
+        spread = numpyro.sample("own", dist.Exponential(own))
+        size, mean = spread**-2, area * jnp.exp(eta)
+        # in most cells there is no fire, and then the law has no gamma functions: 8 times as fast
+        numpyro.factor("empty", -size * jnp.log1p(mean[empty] / size).sum())
+        law = dist.NegativeBinomial2(mean[burnt], size)
+        numpyro.factor("fires", law.log_prob(counts[burnt]).sum())
 
     return model
 
 
-def run(land, counts, edge):
-    """The posterior on one mesh, and the mean and spread of the log rate in the cells."""
+def run(land, counts, edge, own=None, begin=None):
+    """The posterior on one mesh, and the mean and spread of the log rate in the cells.
+
+    `own` is the prior of `model_of`, and `begin` where the search for that spread starts.
+    """
     cox = Cox(land, edge)
     start = dict(
         dials=jnp.array(COX["start"]),
         white=jnp.zeros(cox.nodes),
         level=0.0,
         slope=jnp.zeros(len(NAMES)),
-    )
+    ) | ({} if own is None else dict(own=begin))
     kernel = NUTS(
-        model_of(cox, jnp.asarray(counts)),
+        model_of(cox, jnp.asarray(counts), own),
         target_accept_prob=CONFIG["target"],
         init_strategy=init_to_value(values=start),
     )
@@ -88,7 +104,7 @@ def run(land, counts, edge):
     )
     chain.run(jax.random.key(CONFIG["seed"]))
     draws = chain.get_samples(group_by_chain=True)
-    kept = summary({k: draws[k] for k in ("dials", "level", "slope", "field")})
+    kept = summary({k: v for k, v in draws.items() if k != "white"})
     flat = {k: np.asarray(v).reshape(-1, *v.shape[2:]) for k, v in draws.items()}
     row = lambda v: rounded(
         [v.mean(), v.std(ddof=1), *np.quantile(v, CONFIG["quantiles"])], 4
@@ -111,7 +127,7 @@ def run(land, counts, edge):
         fewest=float(min(np.min(v["n_eff"]) for v in kept.values())),
         diverged=int(chain.get_extra_fields()["diverging"].sum()),
         draws=len(eta),
-    )
+    ) | ({} if own is None else dict(own=row(flat["own"])))
     print(edge, out, flush=True)
     return out, dict(mean=eta.mean(0), sd=eta.std(0, ddof=1))
 

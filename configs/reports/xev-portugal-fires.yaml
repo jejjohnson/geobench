@@ -124,6 +124,24 @@ fit_lgcp_nuts:
   quantiles: [0.025, 0.975]
   seed: 3
 
+fit_lgcp_reach:
+  edges:  # km, of the meshes, coarse to fine
+    fires: [20.0, 12.0, 8.0, 6.0, 5.0, 4.0]
+    places: [20.0, 12.0, 8.0, 6.0, 5.0, 4.0]  # fires with the same place counted once
+    half: [20.0, 12.0, 8.0, 5.0]  # fitted to half of the fires, scored on the rest
+    made: [20.0, 12.0, 8.0, 6.0]
+  made: {reach: 60.0, size: 1.3, own: 1.5, waves: 4000, sets: 3}  # km, size, spread of a cell's own number, waves in the sum, summers
+  workers: 2  # the finest mesh takes several GB
+  seed: 5
+
+fit_lgcp_own:
+  prior: 1.0  # the rate of the exponential prior of the spread of a cell's own number
+  begin: 0.7
+  edges:  # km
+    fires: [20.0, 12.0, 8.0, 6.0]
+    made: [20.0, 12.0, 8.0, 6.0]  # the first made summer with numbers of its own in the cells
+  workers: 3
+
 fit_marks:
   line: 10.0  # ha: below it the areas are rounded, so the law starts here
   train: [2001, 2010]

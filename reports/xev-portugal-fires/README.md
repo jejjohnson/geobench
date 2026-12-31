@@ -18,8 +18,11 @@ Ranges are 90 %, from whole squares of 50 km drawn again, unless we say otherwis
 **21.3, a smooth field on top.** One summer, 1,747 fires, a mesh with 413 corners. The slope of people falls from 0.83 to 0.52 and that of rough ground from 0.87 to 0.37. Height and crops lose their sign.
 
 - Over the features alone it gains 0.33 nats (0.14 to 0.49) on hidden fires, and 0.26 (-0.06 to 0.49) in hidden squares of 50 km. Over a smoothed map of the same fires it's a tie, 0.03 (-0.01 to 0.07).
-- Of the 20 km squares with 2 or more fires expected, 86 of 94 are inside their range, and 82 of 126 with the features alone.
-- INLA and NUTS agree on slopes and dials. INLA's log rate is 0.10 too high on average, mostly where fires are few. The range of the field depends on the mesh: 76 km with triangles of 20 km, 45 with 12.
+- Of the 20 km squares with 2 or more fires expected, 85 of 94 are inside their range, and 82 of 126 with the features alone.
+- INLA and NUTS agree on slopes and dials. INLA's log rate is 0.10 too high on average, mostly where fires are few.
+- The range of the field doesn't settle on finer meshes: 73, 45, 31, 24, 23 and 16 km, with corners 20, 12, 8, 6, 5 and 4 km apart. Single crowded cells can do that. In made summers with a true range of 60 km, the same fit gives back 57 to 71 km on a mesh of 6 km if the field is all there is, and 22 to 37 km if some cells are crowded.
+- With a number of its own for each cell (negative binomial counts) the range comes to rest at 46 km (33 to 65): 84, 60, 49 and 46 with corners 20, 12, 8 and 6 km apart, and 68 to 75 km on every mesh for the made summer. With each place counted once it's 38, 39 and 35 km on the three finest.
+- On hidden fires the finer meshes score no better: 0.90, 0.91, 0.91, and 0.85 with corners 5 km apart.
 
 **21.4, burned area.** 269 of the 45,382 fires carry half of the burned area. 30 % of the fires pass 10 ha where the fewest people live, and 8 % where the most do. The features gain 0.010 nats (0.005 to 0.019) on whether a fire passes 10 ha, and nothing sure on its size after that. One law for all summers has 6 of 15 sums inside its range, and a law for each summer 13.
 
@@ -34,6 +37,8 @@ Ranges are 90 %, from whole squares of 50 km drawn again, unless we say otherwis
 | `cox.py` | The mesh, and the log-Gaussian Cox process in pyrox-lgm |
 | `fit_lgcp.py` → `fits/lgcp.*` | 21.3: the fit by INLA, to the whole summer and with half of the fires or a fifth of the land hidden. A quarter of an hour on four cores |
 | `fit_lgcp_nuts.py` → `fits/lgcp_nuts.*` | 21.3: the same model by NUTS, on two meshes |
+| `fit_lgcp_reach.py` → `fits/lgcp_reach.json` | 21.3: the range of the field on meshes with corners from 20 to 4 km apart, for the fires, for each place once, for half of the fires, and for made summers with a known range. An hour, and 12 GB of memory |
+| `fit_lgcp_own.py` → `fits/lgcp_own.json` | 21.3: NUTS with a number of its own for each cell, on finer and finer meshes. An hour |
 | `fit_marks.py` → `fits/marks.*` | 21.4: laws for the burned area, with and without the features |
 | `maps.py`, `land.js` | What the figures share |
 | `draw_*.py`, `*.js` → `html/` | The figures of each page |
