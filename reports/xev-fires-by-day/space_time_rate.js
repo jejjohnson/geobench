@@ -39,8 +39,8 @@ function days(box, alt) {
 
 // ---- the hidden days, one after the other
 function daily(box, alt) {
-  const Y = [2011, 2012, 2013, 2014, 2015]; let y = 2012, show = false; const pick = choose(box, Y.map((v) => [v, `${v}`]), y, (v) => { y = v; if (show) go(); }), a = () => Math.round((y - 2011) * 365.25 - (y > 2012 ? 0.3 : 0.5));
-  const p = plot(box, alt, (W) => { const H = 270, i = Math.max(0, a()), c = HIDDEN.came.slice(i, i + 365), e = HIDDEN.weather.slice(i, i + 365), s = HIDDEN.season.slice(i, i + 365), f = frame(W, H, [0, 364], [0, 125], { yticks: [], left: 34, xticks: [15, 74, 135, 196, 258, 319].map((d, k) => [d, MONTHS[2 * k]]), x: `${y}`, y: "fires a day" }), px = c.map((_, d) => f.X(d)); return [H, f.s + rows(f, W, [0, 50, 100].map((v) => [v, v])) + c.map((v, d) => (v ? line(`M${px[d].toFixed(1)} ${f.Y(0)}V${f.Y(v).toFixed(1)}`, "muted", 1.2, 'opacity="0.7"') : "")).join("") + line(path(px, e.map(f.Y)), "f4", 1.5) + line(path(px, s.map(f.Y)), "f3", 2)]; });
+  const Y = [2011, 2012, 2013, 2014, 2015]; let y = 2012, show = false; const pick = choose(box, Y.map((v) => [v, `${v}`]), y, (v) => { y = v; if (show) go(); });
+  const p = plot(box, alt, (W) => { const H = 270, cut = (v) => v.slice(newYear(y, 2011), newYear(y + 1, 2011)), c = cut(HIDDEN.came), e = cut(HIDDEN.weather), s = cut(HIDDEN.season), f = frame(W, H, [0, 365], [0, 125], { yticks: [], left: 34, xticks: [15, 74, 135, 196, 258, 319].map((d, k) => [d, MONTHS[2 * k]]), x: `${y}`, y: "fires a day" }), px = c.map((_, d) => f.X(d)); return [H, f.s + rows(f, W, [0, 50, 100].map((v) => [v, v])) + c.map((v, d) => (v ? line(`M${px[d].toFixed(1)} ${f.Y(0)}V${f.Y(v).toFixed(1)}`, "muted", 1.2, 'opacity="0.7"') : "")).join("") + line(path(px, e.map(f.Y)), "f4", 1.5) + line(path(px, s.map(f.Y)), "f3", 2)]; });
   key(box, [["muted", "came"], ["f3", "map and season"], ["f4", "with the weather of the day"]]); const out = quiet(box), go = () => { p.redraw(); const v = DATA.years[y]; say(out, `${y}: ${count(v.came)} fires came, `, [`${count(v.expected)} were expected`], " from what the weather did in 2001 to 2010."); }; show = true; pick();
 }
 

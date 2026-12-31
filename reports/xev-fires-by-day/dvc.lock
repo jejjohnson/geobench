@@ -1081,8 +1081,8 @@ stages:
       size: 18552429
     - path: days.js
       hash: md5
-      md5: d98e0a4d8d3bae7b70154ef270c4e7ea
-      size: 1578
+      md5: a1b989408c1af8ff294acf6face801f9
+      size: 1724
     - path: draw_rate.py
       hash: md5
       md5: 8b82ccff729e023dfdcd5cb0421c5b85
@@ -1109,8 +1109,8 @@ stages:
       size: 2467
     - path: space_time_rate.js
       hash: md5
-      md5: 06743aeeb658666c318fad53414fa07f
-      size: 9625
+      md5: e39c8474deeadebb9dabd1b3dc8b8b04
+      size: 9558
     - path: uv.lock
       hash: md5
       md5: 9cade4d7779a14faf12ae0a24e0a2a8a
@@ -1278,13 +1278,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fires-rate
       hash: md5
-      md5: c61ace92c3992d1b9e24cf31e588f654.dir
-      size: 2158702
+      md5: f6a9c55834aa7a367f46bb9d5fce4b0d.dir
+      size: 2159334
       nfiles: 8
     - path: html/space_time_rate
       hash: md5
-      md5: c61ace92c3992d1b9e24cf31e588f654.dir
-      size: 2158702
+      md5: f6a9c55834aa7a367f46bb9d5fce4b0d.dir
+      size: 2159334
       nfiles: 8
   draw_sizes:
     cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python 
@@ -1388,8 +1388,8 @@ stages:
       size: 18552429
     - path: days.js
       hash: md5
-      md5: d98e0a4d8d3bae7b70154ef270c4e7ea
-      size: 1578
+      md5: a1b989408c1af8ff294acf6face801f9
+      size: 1724
     - path: draw_sizes.py
       hash: md5
       md5: dff608f7e6545a889de189570a3b6203
@@ -1412,8 +1412,8 @@ stages:
       size: 2467
     - path: space_time_marks.js
       hash: md5
-      md5: d69e84411503edd7d9cbae5becd1d411
-      size: 8946
+      md5: b82a64e96bd67328359b3f9cdd2a5970
+      size: 8858
     - path: uv.lock
       hash: md5
       md5: 9cade4d7779a14faf12ae0a24e0a2a8a
@@ -1695,13 +1695,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fires-sizes
       hash: md5
-      md5: fbb46d9ca1a6f4e8081a384da416d121.dir
-      size: 778329
+      md5: c60d81ac3ae73cf6c414893b4b943f18.dir
+      size: 778735
       nfiles: 7
     - path: html/space_time_marks
       hash: md5
-      md5: fbb46d9ca1a6f4e8081a384da416d121.dir
-      size: 778329
+      md5: c60d81ac3ae73cf6c414893b4b943f18.dir
+      size: 778735
       nfiles: 7
   draw_dryness:
     cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python 
@@ -1797,8 +1797,8 @@ stages:
       size: 18552429
     - path: days.js
       hash: md5
-      md5: d98e0a4d8d3bae7b70154ef270c4e7ea
-      size: 1578
+      md5: a1b989408c1af8ff294acf6face801f9
+      size: 1724
     - path: draw_dryness.py
       hash: md5
       md5: 3debd094f60957cbebe80db0f9d1c6f9
@@ -2010,13 +2010,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fires-dryness
       hash: md5
-      md5: e846c83b4490981a936a1ccdb9a14ffb.dir
-      size: 592167
+      md5: a03cd19ca13a1fe3111304a11088258e.dir
+      size: 593189
       nfiles: 7
     - path: html/space_time_ode
       hash: md5
-      md5: e846c83b4490981a936a1ccdb9a14ffb.dir
-      size: 592167
+      md5: a03cd19ca13a1fe3111304a11088258e.dir
+      size: 593189
       nfiles: 7
   draw_field:
     cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python 
@@ -2120,8 +2120,8 @@ stages:
       size: 18552429
     - path: days.js
       hash: md5
-      md5: d98e0a4d8d3bae7b70154ef270c4e7ea
-      size: 1578
+      md5: a1b989408c1af8ff294acf6face801f9
+      size: 1724
     - path: draw_field.py
       hash: md5
       md5: a5b4b6abc4f06ce850955a979dd7ecaa
@@ -2156,8 +2156,8 @@ stages:
       size: 8506
     - path: space_time_gp.js
       hash: md5
-      md5: 02d4374418077cb7cc3c979ab46fb827
-      size: 8649
+      md5: b25711d33c07d84d21005a78d6391662
+      size: 8592
     - path: uv.lock
       hash: md5
       md5: 9cade4d7779a14faf12ae0a24e0a2a8a
@@ -2352,13 +2352,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/portugal-fires-field
       hash: md5
-      md5: 4972bda2d799b0f8128220aabff25cb2.dir
-      size: 1130718
+      md5: bbbaaa5c708c0a8e9e8da8c4d6f57c03.dir
+      size: 1131341
       nfiles: 7
     - path: html/space_time_gp
       hash: md5
-      md5: 4972bda2d799b0f8128220aabff25cb2.dir
-      size: 1130718
+      md5: bbbaaa5c708c0a8e9e8da8c4d6f57c03.dir
+      size: 1131341
       nfiles: 7
   score_field:
     cmd: env PYTHONPATH=../../src:../xev-portugal-fires uv run --locked python 
