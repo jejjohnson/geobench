@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks how much of a plume a straight line misses.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-where-it-bends
+problem: parameters-and-trends
+dataset: methane-lines
+name: "When a straight line will do for a methane plume"
+report: ftm-beer-lambert
+drawn_by: draw_where_it_bends
+hidden: "Nothing: the plume is made, so the gas in each pixel is known"
+seen: "the light of one band over a made plume of 100 to 100,000 kg an hour in a wind of 3 m/s, in pixels of 30 m"
+rival: straight-line
+verdict: >-
+  A line from today's air misses 1.8 % of 1,000 ppm m and 16 % of 10,000. Over a whole plume of 1,000 kg an hour that is 0.7 %. A line from empty air misses 36 % of every plume. The exact law, kept in a table with 201 entries, costs nothing extra.
+# The figures of the page, by the name of their file: the stage `draw_where_it_bends` writes them for this page.
+figures:
+  picture: "A plume from above, read by a line"
+  lines: "The exact law and two straight lines"
+  errors: "How much of a plume each line misses"
+next: >-
+  A real scene, where the ground below the plume has colours of its own.

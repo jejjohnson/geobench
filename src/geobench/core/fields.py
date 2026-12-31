@@ -126,6 +126,37 @@ class EstimatedReadings:
 
 
 @dataclasses.dataclass(frozen=True)
+class MappedSections:
+    """Sections that a filter mapped from a few visits a cycle, and what was there.
+
+    Args:
+        days: The day of each cycle, as ``datetime.date.toordinal`` counts them   [d].
+        splits: Which held-out part each belongs to, from 1.
+        longitudes: Where each section lies   [° east].
+        latitudes: The middle of each box, south to north   [° north].
+        prediction: The method's map after the visits of a cycle.
+        spread: The standard deviation that the method states for it.
+        visited: The boxes that the method read in that cycle.
+        rival: The rival's map.
+        rival_spread: The standard deviation that the rival states.
+        rival_visited: The boxes that the rival read.
+        reference: The true height, the same in every try.
+    """
+
+    days: Int[np.ndarray, " time"]
+    splits: Int[np.ndarray, " time"]
+    longitudes: Float[np.ndarray, " section"]
+    latitudes: Float[np.ndarray, " box"]
+    prediction: Float[np.ndarray, "try section time box"]
+    spread: Float[np.ndarray, "try section time box"]
+    visited: Bool[np.ndarray, "try section time box"]
+    rival: Float[np.ndarray, "try section time box"]
+    rival_spread: Float[np.ndarray, "try section time box"]
+    rival_visited: Bool[np.ndarray, "try section time box"]
+    reference: Float[np.ndarray, "section time box"]
+
+
+@dataclasses.dataclass(frozen=True)
 class AlarmedSeries:
     """A record read as it came in, when a method and its rival raised an alarm, and
     the rises they were to catch.
@@ -246,3 +277,38 @@ def read_columns[Table: (FilledSeries, EstimatedReadings, AlarmedSeries)](
             for field in dataclasses.fields(kind)
         }
     return kind(**columns)
+
+
+_ALONG = {
+    "days": ("time",),
+    "splits": ("time",),
+    "longitudes": ("section",),
+    "latitudes": ("box",),
+    "reference": ("section", "time", "box"),
+}
+_VISITED = ("visited", "rival_visited")
+
+
+def write_sections(path: str | Path, mapped: MappedSections) -> None:
+    """Write mapped sections as one NetCDF file, in double precision, the visits as 0
+    and 1."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    arrays = {f.name: getattr(mapped, f.name) for f in dataclasses.fields(mapped)}
+    arrays |= {name: arrays[name].astype("i1") for name in _VISITED}
+    each = ("try", "section", "time", "box")
+    columns = {name: (_ALONG.get(name, each), v) for name, v in arrays.items()}
+    encoding = {name: {"zlib": True, "complevel": 1} for name in columns}
+    xr.Dataset(columns).to_netcdf(path, encoding=encoding)
+
+
+def read_sections(path: str | Path) -> MappedSections:
+    """Read the sections that ``write_sections`` wrote."""
+    with xr.open_dataset(path) as saved:
+        arrays = {
+            field.name: saved[field.name].to_numpy()
+            for field in dataclasses.fields(MappedSections)
+        }
+    return MappedSections(
+        **arrays | {name: arrays[name].astype(bool) for name in _VISITED}
+    )

@@ -17,12 +17,13 @@ import numpy as np
 import pytest
 import yaml
 
-from geobench.browser import alarms, estimates, fills, gaps, records
+from geobench.browser import alarms, estimates, fills, gaps, records, sections
 from geobench.core.fields import (
     AlarmedSeries,
     EstimatedReadings,
     FilledMaps,
     FilledSeries,
+    MappedSections,
 )
 from geobench.figures.packed import pack_field
 
@@ -212,6 +213,41 @@ def test_the_lost_salinity_has_the_scores_the_scenario_reported():
             f"gp.{part}.draws_won": 100 * reported[f"{variant}.draws_won"],
         }.items():
             assert scored[name] == pytest.approx(expected, rel=1e-6), name
+
+
+@pytest.mark.parametrize(
+    ("bench", "scenario", "same"),
+    [
+        (
+            "gulf-stream-noise",
+            "gulf_stream_noise_learned_v1",
+            {
+                "one_size": "baseline.baseline_rmse",
+                "learned": "baseline.rmse",
+                "full_maps": "against_the_noise_of_the_full_maps.baseline_rmse",
+                "error_bars": "tuned_on_its_own_error_bars.rmse",
+            },
+        ),
+        (
+            "gulf-stream-visits",
+            "gulf_stream_visits_chosen_v1",
+            {
+                "round": "against_a_rota_that_spreads_out.baseline_rmse",
+                "noisy_round": "against_the_noisy_half_spread_out.baseline_rmse",
+                "chosen": "against_a_rota_that_spreads_out.rmse",
+                "one_size": "against_choosing_with_one_size.baseline_rmse",
+                "turned": "noise_the_wrong_way_round.rmse",
+            },
+        ),
+    ],
+)
+def test_the_sections_have_the_scores_the_scenario_reported(bench, scenario, same):
+    kb = ROOT / "results" / "metrics" / "kb" / f"{scenario}.json"
+    reported = json.loads(kb.read_text())
+    scored = json.loads((METRICS / f"{bench}.json").read_text())
+    for result, name in same.items():
+        expected = pytest.approx(reported[name], rel=1e-6)
+        assert scored[f"{result}.all.rmse"] == expected, name
 
 
 # --- the records ---
@@ -610,6 +646,98 @@ def test_the_files_of_the_profiles_hold_every_draw():
     np.testing.assert_allclose(value[1] - truth, [3, 0.3, 3, 0.3], atol=0.0011)
     spread = _unpack(files["answer-rival"]["spread"])
     np.testing.assert_allclose(spread, 0.5, atol=0.0006)
+
+
+# --- sections that a filter maps ---
+
+
+def _mapped() -> MappedSections:
+    # one section of eight boxes over two cycles, a split each, mapped in one try; the
+    # four northern boxes vary ten times as much as the others
+    size = np.repeat([1.0, 10.0], 4)
+    truth = np.array([[size, -size]])
+    errors = np.repeat([1.0, 3.0], 4) * np.array([[1.0], [2.0]])
+    visited = np.zeros((1, 1, 2, 8), bool)
+    visited[..., 0, 0] = visited[..., 1, 7] = True
+    rival_visited = np.zeros_like(visited)
+    rival_visited[..., 0] = True
+    return MappedSections(
+        days=datetime.date(1970, 1, 1).toordinal() + np.array([10, 20]),
+        splits=np.array([1, 2]),
+        longitudes=np.array([-60.0]),
+        latitudes=33.0 + 0.5 * np.arange(8),
+        prediction=(truth + errors)[None],
+        spread=np.full((1, 1, 2, 8), 2.0),
+        visited=visited,
+        rival=truth[None] - 5.0,
+        rival_spread=np.full((1, 1, 2, 8), 1.0),
+        rival_visited=rival_visited,
+        reference=truth,
+    )
+
+
+MAPPED = {
+    "score": {"unit": "cm"},
+    "parts": [{"id": part, "boxes": part} for part in ("all", "lively", "quiet")],
+    "results": [
+        {"id": "round", "from": "rival", "maps": {"maps": "run"}},
+        {"id": "chosen", "from": "prediction", "maps": {"maps": "run"}},
+    ],
+    "distances": [[0, 0], [1, 7]],
+    "interval": 0.9,
+    "shown": {"step": 0.1},
+}
+
+
+def test_mapped_sections_are_scored_by_hand():
+    metrics = sections.score_sections(MAPPED, lambda _: _mapped())
+    counts = [metrics[n] for n in ("tries", "sections", "cycles", "boxes", "visits")]
+    assert counts == [1, 1, 2, 8, 1]
+    assert (metrics["all.cells"], metrics["lively.cells"]) == (16, 8)
+    # off by 1 and by 2 in the quiet half, and by 3 and by 6 in the lively one
+    assert metrics["chosen.quiet.rmse"] == pytest.approx(np.sqrt(2.5))
+    assert metrics["chosen.lively.rmse"] == pytest.approx(np.sqrt(22.5))
+    assert metrics["chosen.all.rmse"] == pytest.approx(np.sqrt(12.5))
+    assert metrics["chosen.all.rmse_split_1"] == pytest.approx(np.sqrt(5))
+    assert metrics["round.lively.rmse"] == pytest.approx(5.0)
+    # one of its two visits went to the lively half, and none of the rival's
+    assert metrics["chosen.lively.visits"] == pytest.approx(50.0)
+    assert metrics["round.lively.visits"] == 0.0
+    # it read a quiet box, off by 1, and then a lively one, off by 6
+    assert metrics["chosen.away_0_to_0.rmse"] == pytest.approx(np.sqrt(18.5))
+    assert metrics["chosen.away_1_to_7.share"] == pytest.approx(87.5)
+    # the range reaches 3.3: every error is inside but the 6
+    assert metrics["chosen.inside"] == pytest.approx(75.0)
+    assert (metrics["chosen.stated"], metrics["round.inside"]) == (2.0, 0.0)
+
+
+def test_the_files_of_the_sections_hold_the_maps_and_the_visits(monkeypatch):
+    # diagnostix is only in the geostack environment
+    monkeypatch.setattr(sections, "_spectrum", lambda *_: (np.ones(1), np.ones(1)))
+    files = sections.section_files(MAPPED, lambda _: _mapped())
+    assert set(files) == {
+        "sections",
+        "answer-round",
+        "answer-chosen",
+        "errors",
+        "calibration",
+        "spectrum",
+    }
+    given, chosen = files["sections"], files["answer-chosen"]
+    assert (given["days"], given["lat"]) == ([10, 20], [33.0, 36.5])
+    assert given["km_per_box"] == pytest.approx(55.6, abs=0.1)
+    mapped = _mapped()
+    np.testing.assert_allclose(_unpack(given["truth"]), mapped.reference, atol=0.051)
+    np.testing.assert_allclose(_unpack(chosen["value"]), mapped.prediction, atol=0.051)
+    np.testing.assert_array_equal(_unpack(chosen["visited"]) == 1, mapped.visited)
+    # a row for each box, a column for the section, over the two cycles
+    rmse = _unpack(files["errors"]["rmse"]["chosen"])
+    expected = np.sqrt(2.5) * np.repeat([1.0, 3.0], 4)
+    np.testing.assert_allclose(rmse[:, 0], expected, atol=0.0051)
+    # an error of half the spread is inside from 38.3 % on, and one of three never
+    inside = files["calibration"]["inside"]["chosen"]
+    assert (inside[37], inside[38]) == (0.0, 0.25)
+    assert inside[98] == 0.75
 
 
 def _marks(*where):

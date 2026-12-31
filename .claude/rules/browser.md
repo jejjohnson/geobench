@@ -35,7 +35,7 @@ paths:
 | `configs/browser/plots.yaml` | Which plots the page of each problem has, by the question they answer, and the standard plot that each is drawn as |
 | `configs/browser/datasets/`, `models/` | A dataset in numbers (carrier, size, reference, download, papers), a model in a line |
 | `configs/browser/benches/` | A bench: one problem on one dataset, a fixed part hidden, a score for each part, who answered, and its plots |
-| `src/geobench/browser/` | `records` (reads and checks the records, and puts the scores in), `fills` (the scores and maps of a bench with holes in maps), `whole_maps` (its front, sharpness and spectrum, on the days that every method filled), `gaps` (the same for a record with gaps), `estimates` (the same for profiles with one quantity estimated from the others), `alarms` (the hours that alarms lost, and the record with each of them) |
+| `src/geobench/browser/` | `records` (reads and checks the records, and puts the scores in), `fills` (the scores and maps of a bench with holes in maps), `whole_maps` (its front, sharpness and spectrum, on the days that every method filled), `gaps` (the same for a record with gaps), `estimates` (the same for profiles with one quantity estimated from the others), `sections` (the same for sections that a filter maps from a few visits a cycle), `alarms` (the hours that alarms lost, and the record with each of them) |
 | `scripts/score_bench.py` | The stage `browser_bench@<bench>`: scores from the maps, or the record, a scenario saved, into `results/metrics/browser/<bench>.json` (committed) and `docs/apps/browser/data/<bench>/` (DVC, on Azure). No method runs again |
 | `scripts/build_apps.py`, `scripts/build_browser.py` | Copy the apps into the built site, and write `records.json` beside the browser; `pixi run docs` runs both |
 | `docs/apps/shared/` | The drawing code and the fonts that every app loads: one copy |
@@ -49,7 +49,7 @@ paths:
 - A bench from a tutorial report with no scores has `figures` in place of `plots`: every figure of the report's `draw.py`, with its title. The stage `draw` writes them into `docs/apps/browser/data/<bench>/` too, and `pages.yml` pulls that stage. A report of several pages has a bench for each, which names its script and stage under `drawn_by` (`draw_types`).
 - A contract assumes nothing about noise, priors, smoothness or dynamics, and its answer is a set of draws.
 - A bench has one score for each part, and none over all parts. Methods are ranked inside one part only. Lists show the first part, or every part marked `main: true` when the answer turns from one to the next.
-- `score_bench.py` chooses `fills`, `gaps`, `estimates` or `alarms` by the scenario's `runner`. A bench of another kind needs a module beside them with the same two functions: the scores, and the files behind the plots. A bench whose module needs the GeoStack libraries, as `whole_maps` does, names the `geostack` environment in the stage's item in `dvc.yaml`.
+- `score_bench.py` chooses `fills`, `gaps`, `estimates`, `sections` or `alarms` by the scenario's `runner`. A bench of another kind needs a module beside them with the same two functions: the scores, and the files behind the plots. A bench whose module needs the GeoStack libraries, as `whole_maps` and `sections` do, names the `geostack` environment in the stage's item in `dvc.yaml`.
 
 ## Look at it
 

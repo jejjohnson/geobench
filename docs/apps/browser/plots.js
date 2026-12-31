@@ -151,18 +151,21 @@
     const { bench } = at;
     const data = await read(`${bench.id}/errors`);
     const { lon, lat } = data;
-    const fields = Object.fromEntries(Object.entries(data.rmse).map(([id, values]) => [id, field(values, lon, lat)]));
+    const fields = Object.fromEntries(Object.entries(data.rmse).map(([id, values]) => [id, field(values, lon, lat, { kernel: data.kernel })]));
     const [rival, ...others] = bench.results;
+    // a map of a few sections shows each as a column, as wide as the space between them
+    const side = data.kernel ? (lon[1] - lon[0]) / (data.rmse[rival.id].shape[1] - 1) / 2 : 0;
+    const row = data.kernel ? (lat[1] - lat[0]) / (data.rmse[rival.id].shape[0] - 1) / 2 : 0;
     let other = others[0];
     const unit = unitOf(bench);
     const plot = mapRow(at, {
       label: "Error of each cell over all the days, for two methods",
-      box: { lon, lat }, scale: colourScale(data.scale),
+      box: { lon: [lon[0] - side, lon[1] + side], lat: [lat[0] - row, lat[1] + row] }, scale: colourScale(data.scale),
       views: [[() => rival.short, () => fields[rival.id]], [() => other.short, () => fields[other.id], "The other method"]],
       say(x, y) {
         const [a, b] = [rival, other].map((r) => fields[r.id].values[cellOf(fields[r.id], x, y)]);
         const better = a <= b ? [rival, a, other, b] : [other, b, rival, a];
-        return [`${a.toFixed(2)} and ${b.toFixed(2)} ${unit}`, `${place(x, y)}, over all days on which this cell was hidden. ${better[0].short} is closer here: ${better[1].toFixed(2)} ${unit} against ${better[3].toFixed(2)} ${unit} for ${better[2].short}.`, b];
+        return [`${a.toFixed(2)} and ${b.toFixed(2)} ${unit}`, `${place(x, y)}, ${data.kernel ? "over all cycles and tries of the section drawn here as a column" : "over all days on which this cell was hidden"}. ${better[0].short} is closer here: ${better[1].toFixed(2)} ${unit} against ${better[3].toFixed(2)} ${unit} for ${better[2].short}.`, b];
       },
     });
     choice(at.controls, "The other method", others.map((r) => [r.id, r.short]), other.id, (id) => ((other = others.find((r) => r.id === id)), plot.redraw()));
@@ -905,7 +908,7 @@
     const times = (ratio) => (ratio < 10 ? ratio.toFixed(2) : ratio.toFixed(0));
     linePlot(at, {
       label: "Power of the filled maps and of the true ones by wavenumber, on log axes",
-      xs: wavenumber, first: nearestIn(wavenumber, 1 / 70),
+      xs: wavenumber, first: nearestIn(wavenumber, 1 / (bench.shown.wavelength ?? 70)),
       x: () => axis({ from: 0.93 * wavenumber[0], to: 1.05 * wavenumber.at(-1), kind: "log", label: "Wavenumber [cycles/km]" }),
       inverse: { ticks: bench.wavelengths, label: "Wavelength [km]" },
       colours: { [truth]: "#191919", ...colours }, dashed,
@@ -915,7 +918,7 @@
       read(i) {
         const [rival] = bench.results;
         const ratio = power[rival.id][i] / power.truth[i];
-        return [`${(1 / wavenumber[i]).toFixed(0)} km`, `At this wavelength the maps of ${rival.short} hold ${times(ratio)} times the power of the true ones. Below 1 a map is too smooth there. Above 1 it holds structure that the true maps do not have, such as a step along the edge of a cloud. Mean over ${wholeDays(bench)} days${leftOut(bench)}.`];
+        return [`${(1 / wavenumber[i]).toFixed(0)} km`, `At this wavelength the maps of ${rival.short} hold ${times(ratio)} times the power of the true ones. Below 1 a map is too smooth there. Above 1 it holds structure that the true maps do not have, ${bench.metrics["whole.days"] ? `such as a step along the edge of a cloud. Mean over ${wholeDays(bench)} days${leftOut(bench)}.` : `such as a step beside a visit. Mean over ${bench.metrics.cycles} cycles of ${bench.metrics.sections} sections.`}`];
       },
     });
   };
@@ -939,6 +942,113 @@
     return { data, cut, answer, valuesOf, name };
   }
   const drawDial = (at, data, first, change) => dial(at.controls, { name: "Random draw of the readings to learn from", low: 1, high: data.draws, step: 1, value: first, print: (v) => `${v} of ${data.draws}`, change });
+
+  /** The sections of a bench: what was true, and for a method its maps, their spread and the
+      boxes it visited, one try after the other. `cut` takes one section of one try, with a row
+      for each box. */
+  async function sectionsOf(bench) {
+    const data = await read(`${bench.id}/sections`);
+    const [sections, cycles, boxes] = data.truth.shape;
+    const cut = (values, section, one = 0) => {
+      const start = (one * sections + section) * cycles * boxes;
+      const out = new Float32Array(boxes * cycles);
+      for (let t = 0; t < cycles; t++) for (let b = 0; b < boxes; b++) out[b * cycles + t] = values[start + t * boxes + b];
+      return Object.assign(out, { shape: [boxes, cycles] });
+    };
+    const answer = (r) => read(`${bench.id}/answer-${r.id}`);
+    data.draws = bench.metrics.tries;
+    return { data, cut, answer, valuesOf: async (r) => (await answer(r)).value };
+  }
+  // the result that a page starts with, the one after the rival if the record names none
+  const firstOf = (bench) => bench.results.find((r) => r.id === bench.shown.result) ?? bench.results[1];
+
+  /** One section through the years: what was true, what a method said from its visits, and the
+      error it states. The visits are dots. */
+  PLOTS["mean-and-spread"] = async (at) => {
+    const { bench } = at;
+    const { data, cut, answer } = await sectionsOf(bench);
+    const { days, splits, lon, lat } = data;
+    const unit = unitOf(bench);
+    const boxes = data.truth.shape[2];
+    const half = (lat[1] - lat[0]) / (boxes - 1) / 2;
+    const rowAt = (b) => lat[0] + 2 * half * b;
+    const now = { result: firstOf(bench), section: bench.shown.section, one: bench.shown.try, year: 0, x: 0, y: 38 };
+    now.values = await answer(now.result);
+    const maps = {};
+    const years = [...new Set(splits)];
+    const redo = () => {
+      const of = (values, one) => field(cut(values, now.section, one), days, lat, { kernel: "nearest" });
+      Object.assign(maps, { truth: of(data.truth), value: of(now.values.value, now.one), spread: of(now.values.spread, now.one), visited: of(now.values.visited, now.one) });
+      now.at = days.map((_, t) => t).filter((t) => splits[t] === years[now.year]);
+      now.x = days[now.at[now.at.length >> 1]];
+    };
+    redo();
+    const [scale, spreads] = [colourScale(data.scale), colourScale(data.spread_scale)];
+    const show = readout(at.read);
+    let bars = [];
+    const plot = new Plot(at.stage, {
+      label: "One section by latitude over a year: the true height, the map of one method with its visits as dots, and the error the method states",
+      height: (width) => 3 * (width < 520 ? 150 : 180) + 262,
+      draw(plot) {
+        const tall = plot.narrow ? 150 : 180;
+        const left = plot.narrow ? 50 : 66;
+        const [first, last] = [days[now.at[0]] - 5, days[now.at.at(-1)] + 5];
+        const wide = Math.min(420, plot.width - left - 20);
+        const views = [["truth", "What was true", scale, 28], ["value", `Map: ${now.result.short}`, scale, 28 + tall + 40], ["spread", `Its error bar: ${now.result.short}`, spreads, 28 + 2 * (tall + 40) + 86]];
+        for (const [key, title, colours, top] of views) {
+          const panel = plot.panel(key, { left, top, width: plot.width - left - 14, height: tall }, axis({ from: first, to: last, kind: "time" }), axis({ from: lat[0] - half, to: lat[1] + half, format: (v) => `${v}° N` }), { field: maps[key] });
+          paint(panel, panel.field, colours);
+          if (key !== "truth") {
+            const visits = now.at.flatMap((t) => Array.from({ length: boxes }, (_, b) => [days[t], rowAt(b), maps.visited.values[b * days.length + t]])).filter((v) => v[2] === 1);
+            panel.points(visits.map((v) => v[0]), visits.map((v) => v[1]), { fill: "#ffffff", edge: "#191919", size: plot.narrow ? 2 : 2.8, width: 1 });
+          }
+          panel.frame({ x: key !== "truth" });
+          plot.write(title, left, top - 24, { colour: "ink", weight: 650 });
+        }
+        bars = [colourBar(plot, scale, { left, top: 28 + 2 * tall + 40 + 38, width: wide, height: 11 }), colourBar(plot, spreads, { left, top: 28 + 3 * tall + 80 + 86 + 38, width: wide, height: 11 })];
+      },
+      over(plot) {
+        const t = now.at[nearestIn(now.at.map((k) => days[k]), now.x)];
+        const b = clamp(Math.round((now.y - lat[0]) / (2 * half)), 0, boxes - 1);
+        const cell = b * days.length + t;
+        for (const panel of Object.values(plot.panels)) panel.ring(days[t], rowAt(b));
+        const [truth, guess, spread, seen] = ["truth", "value", "spread", "visited"].map((key) => maps[key].values[cell]);
+        markBar(plot, bars[0], guess);
+        markBar(plot, bars[1], spread);
+        show(`Off by ${Math.abs(guess - truth).toFixed(1)} ${unit}`, `${place(lon[now.section], rowAt(b))} on ${date(days[t])}. ${now.result.short} says ${guess.toFixed(1)} ${unit}, give or take ${spread.toFixed(1)}, and ${truth.toFixed(1)} ${unit} was true. ${seen === 1 ? "This box was visited on that day." : "This box was not visited on that day."}`);
+      },
+      point: (_, x, y) => Object.assign(now, { x, y }),
+      step(dx, dy) {
+        const j = nearestIn(now.at.map((k) => days[k]), now.x);
+        now.x = days[now.at[clamp(j + dx, 0, now.at.length - 1)]];
+        now.y = clamp(now.y + 2 * half * dy, lat[0], lat[1]);
+      },
+    });
+    const change = (what) => (Object.assign(now, what), redo(), plot.redraw());
+    methodChoice(at, now, answer, () => (redo(), plot.redraw()));
+    choice(at.controls, "Which section", lon.map((v, k) => [k, place(v, 38).split(" ")[1]]), now.section, (section) => change({ section }));
+    choice(at.controls, `Which ${bench.split_name}`, years.map((_, k) => [k, String(bench.splits[k])]), now.year, (year) => change({ year }));
+  };
+
+  PLOTS["error-by-nearest"] = async (at) => {
+    const { bench } = at;
+    const unit = unitOf(bench);
+    const { km_per_box: km } = await read(`${bench.id}/sections`);
+    const xs = bench.distances.map((_, i) => i);
+    const last = xs.length - 1;
+    const far = ([a, b], i) => (i === last ? `${Math.round(a * km)}+` : a === b ? `${Math.round(a * km)}` : `${Math.round(a * km)}–${Math.round(b * km)}`);
+    const name = (r, i) => `${r.id}.away_${bench.distances[i].join("_to_")}`;
+    scoreLines(at, {
+      label: "Error by how far a box lies from the nearest visit of the cycle", xs, first: 2,
+      x: () => axis({ from: -0.3, to: last + 0.3, ticks: xs, minors: [], format: (i) => far(bench.distances[i], i), label: "Distance to the nearest visit [km]" }),
+      key: (r, i) => `${name(r, i)}.rmse`,
+      title: labelled(bench.score.name, unit), caption: "At the distance of the cursor", column: labelled(bench.score.name, unit),
+      where: (i, lines) => {
+        const lead = best(lines, i);
+        return [`${lines[lead][i].toFixed(1)} ${unit}`, `The smallest error ${i ? `${far(bench.distances[i], i)} km from a visit` : "in a box that was visited"}: ${lead}. How many of the boxes lie there: ${bench.results.map((r) => `${bench.metrics[`${name(r, i)}.share`].toFixed(0)} % for ${r.short}`).join(", ")}. A method that chooses its visits also chooses which boxes are far from one.`];
+      },
+    });
+  };
 
   /** One profile: what was read, and what every method said from the other quantities. */
   PLOTS["estimated-profile"] = async (at) => {
@@ -1111,18 +1221,20 @@
   /** What a method said against what was read, as counts of answers: one for each reading and draw. */
   PLOTS["predicted-against-read"] = async (at) => {
     const { bench } = at;
-    const { data, valuesOf: answer } = await profilesOf(bench);
+    // profiles score their parts by depth, and sections have no depths
+    const { data, valuesOf: answer } = await (bench.shown.section === undefined ? profilesOf : sectionsOf)(bench);
     const size = data.truth.length;
     const parts = bench.parts.filter((x) => x.main);
-    const now = { result: bench.results[1], part: parts[0], x: 0, y: 0 };
+    const digits = bench.shown.bin ? 0 : 2;
+    const now = { result: firstOf(bench), part: parts[0], x: 0, y: 0 };
     now.values = await answer(now.result);
     const CELLS = 64;
     const own = bench.shown.axis;
     const redo = () => {
-      const [top, bottom] = now.part.depths;
-      const rows = Array.from({ length: size }, (_, i) => i).filter((i) => data.pressure[i] >= top && data.pressure[i] < bottom);
+      const [top, bottom] = now.part.depths ?? [];
+      const rows = Array.from({ length: size }, (_, i) => i).filter((i) => top === undefined || (data.pressure[i] >= top && data.pressure[i] < bottom));
       const truth = rows.map((i) => data.truth[i]);
-      const step = 0.1;
+      const step = bench.shown.bin ?? 0.1;
       // both axes hold every reading, and an answer beyond them is counted apart
       const [low, high] = [Math.floor(Math.min(...truth) / step - 1) * step, Math.ceil(Math.max(...truth) / step + 1) * step];
       const cell = (v) => Math.floor(((v - low) / (high - low)) * CELLS);
@@ -1172,7 +1284,7 @@
         main.cross(x, y);
         if (count) markBar(plot, bar, count);
         const apart = y - x;
-        show(`${count ? count.toLocaleString("en-GB") : "No"} answer${count === 1 ? "" : "s"}`, `where ${x.toFixed(2)} was read and ${now.result.short} said ${y.toFixed(2)}, ${Math.abs(apart) < now.half ? "which agree" : `${Math.abs(apart).toFixed(2)} too ${apart > 0 ? "high" : "low"}`}. ${now.part.label}, over all ${data.draws} draws: ${bench.score.name} ${amount(bench.metrics[`${now.result.id}.${now.part.id}.rmse`], unitOf(bench))}, mean error ${signed(now.bias, 3)}.${now.beyond ? ` ${now.beyond.toFixed(1)} % of the answers lie beyond the axis.` : ""}`);
+        show(`${count ? count.toLocaleString("en-GB") : "No"} answer${count === 1 ? "" : "s"}`, `where ${x.toFixed(digits)} was read and ${now.result.short} said ${y.toFixed(digits)}, ${Math.abs(apart) < now.half ? "which agree" : `${Math.abs(apart).toFixed(digits)} too ${apart > 0 ? "high" : "low"}`}. ${now.part.label}, over all ${data.draws} ${bench.shown.bin ? "tries" : "draws"}: ${bench.score.name} ${amount(bench.metrics[`${now.result.id}.${now.part.id}.rmse`], unitOf(bench))}, mean error ${signed(now.bias, digits + 1)}.${now.beyond ? ` ${now.beyond.toFixed(1)} % of the answers lie beyond the axis.` : ""}`);
       },
       point: (_, x, y) => Object.assign(now, { x, y }),
       step(dx, dy) {
@@ -1180,7 +1292,7 @@
         now.y = clamp(now.y + 2 * dy * now.half, now.low, now.high);
       },
     });
-    choice(at.controls, "Which part", parts.map((x) => [x.id, x.label]), now.part.id, (id) => ((now.part = parts.find((x) => x.id === id)), redo(), plot.redraw()));
+    if (parts.length > 1) choice(at.controls, "Which part", parts.map((x) => [x.id, x.label]), now.part.id, (id) => ((now.part = parts.find((x) => x.id === id)), redo(), plot.redraw()));
     methodChoice(at, now, answer, () => (redo(), plot.redraw()));
   };
 

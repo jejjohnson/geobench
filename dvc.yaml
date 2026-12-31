@@ -67,6 +67,7 @@ stages:
       - gulf_stream_sst
       - argo_4901707
       - climate_indices
+      - gulf_stream_sections
       - permian_looks
       - german_influenza
       - theophylline
@@ -197,6 +198,9 @@ stages:
       # its spectrum and the shift of its front come from diagnostix, so pixi.lock is a
       # dependency; no method runs again
       gulf-stream-clouds: {scenario: gulf_stream_cloud_gaps_v1, environment: geostack}
+      # as does the spectrum of these two
+      gulf-stream-noise: {scenario: gulf_stream_noise_learned_v1, environment: geostack}
+      gulf-stream-visits: {scenario: gulf_stream_visits_chosen_v1, environment: geostack}
     do:
       cmd: pixi run -e ${item.environment} python scripts/score_bench.py ${key}
       deps:
@@ -205,6 +209,7 @@ stages:
         - src/geobench/browser/estimates.py
         - src/geobench/browser/fills.py
         - src/geobench/browser/gaps.py
+        - src/geobench/browser/sections.py
         - src/geobench/browser/whole_maps.py
         - src/geobench/figures/packed.py
         - src/geobench/figures/standard/style.py
@@ -287,6 +292,31 @@ stages:
         - data/raw/${item.record}
         - configs/knowledge_base.yaml
         - pixi.lock
+      metrics:
+        - results/metrics/kb/${key}.json:
+            cache: false
+      plots:
+        - results/figures/kb/${key}.csv
+  # The same for the scenarios that save their answers too, for a page of the browser.
+  kb_scenario_fields_libraries:
+    foreach:
+      gulf_stream_noise_learned_v1: {record: gulf_stream_sections}
+      gulf_stream_visits_chosen_v1: {record: gulf_stream_sections}
+    do:
+      cmd: pixi run -e libraries python scripts/run_scenario.py ${key}
+      deps:
+        - scripts/run_scenario.py
+        - src/geobench/core
+        - src/geobench/worlds
+        - src/geobench/kb
+        # the margin a win needs
+        - src/geobench/scores/rules.py
+        - configs/scenarios/${key}.yaml
+        - data/raw/${item.record}
+        - configs/knowledge_base.yaml
+        - pixi.lock
+      outs:
+        - results/predictions/kb/${key}
       metrics:
         - results/metrics/kb/${key}.json:
             cache: false
@@ -433,6 +463,8 @@ stages:
       currents_seen_by_buoys_v1: {environment: default}
       temperature_carried_three_days_v1: {environment: default}
       height_helped_by_temperature_v1: {environment: default}
+      gulf_stream_noise_learned_v1: {environment: libraries}
+      gulf_stream_visits_chosen_v1: {environment: libraries}
       river_begins_to_rise_v1: {environment: default}
     do:
       cmd: pixi run -e ${item.environment} python scripts/time_scenario.py ${key}

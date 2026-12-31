@@ -63,7 +63,10 @@ def _arrays(content: bytes) -> dict[str, np.ndarray]:
 
 
 def read_daily_maps(
-    paths: Iterable[str | Path], variable: str, lowest: float, days_apart: int = 1
+    paths: Iterable[str | Path],
+    variable: str,
+    lowest: float,
+    days_apart: int | None = 1,
 ) -> DailyMaps:
     """The maps of several files as one record, day after day.
 
@@ -72,6 +75,8 @@ def read_daily_maps(
         variable: The variable's name.
         lowest: A value below this is the archive's sign for no reading.
         days_apart: How far one map is from the next: 1 unless only some were asked for.
+            ``None`` for every n-th map of an archive that lacks days, whose steps
+            differ.
 
     Raises:
         ValueError: If the files' days, put in order, are not that far apart, or their
@@ -87,7 +92,9 @@ def read_daily_maps(
     # seconds since 1970
     seconds = np.concatenate([part["time"] for part in parts])
     dates = np.floor(seconds / 86400.0).astype(int) + _EPOCH
-    if np.any(np.diff(dates) != days_apart):
+    steps = np.diff(dates)
+    uneven = steps < 1 if days_apart is None else steps != days_apart
+    if np.any(uneven):
         raise ValueError("a day is missing, or there twice")
     rows, columns = np.argsort(first["latitude"]), np.argsort(first["longitude"])
     size = (-1, rows.size, columns.size)

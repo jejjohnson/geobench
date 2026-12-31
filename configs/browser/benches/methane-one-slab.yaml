@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks how much light the methane above the ground takes in one band.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-slab
+problem: parameters-and-trends
+dataset: methane-lines
+name: "How much light one slab of methane takes"
+report: ftm-beer-lambert
+drawn_by: draw_one_slab
+hidden: "Nothing: the exact law says what the light is, and the reading is compared with the gas that was put in"
+seen: "the light of one band behind 1 to 128 times today's methane, from the lines of HITRAN"
+rival: straight-line
+verdict: >-
+  Today's methane takes 12.5 % of the light in a band 8.5 nm wide at 2317 nm. Read with the curve of the band, the gas comes back exactly. Read as if the band had one colour, 16 times today's methane looks like 6 times.
+# The figures of the page, by the name of their file: the stage `draw_one_slab` writes them for this page.
+figures:
+  colours: "Ten wavenumbers of light behind the slab"
+  sheets: "A slab of gas, cut into sheets"
+  growth: "How the darkness of a band grows with the gas"
+  back: "From the darkness back to the gas"
+next: >-
+  The same gas in layers, with the pressure and the temperature of each.
