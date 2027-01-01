@@ -1,0 +1,25 @@
+# A page of a tutorial report. It asks: which passes count as looks, and how much of the leak do they miss?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-clear-looks
+problem: parameters-and-trends
+dataset: methane-oil-field
+name: "Clear looks, misses and false alarms"
+report: ftm-persistency
+drawn_by: draw_clear_looks
+hidden: "2,000 leaks of our own in the same pictures, and 180 places where nothing leaks"
+seen: "121 passes of Sentinel-2 over a leaking well"
+rival: straight-line
+verdict: >-
+  15 of 121 passes show nothing useful, and the cloud label picks the wrong ones ten times. A leak of 3 t/h is seen in 74 % of the looks, and an empty place is called a plume in 3.5 %. Corrected look by look, the well leaks 89 % of the time (80 to 96 %), where plain counting says 69 %. By eye it is 89 to 95 %.
+# The figures of the page, by the name of their file: the stage `draw_clear_looks` writes them for this page.
+figures:
+  looks: "Six passes of a satellite"
+  noise: "Which passes are looks?"
+  misses: "How often a look misses a leak"
+  alarms: "Plumes where nothing leaks"
+  steps: "One record, six shares"
+  ridge: "What the counts can't tell apart"
+  fifteen: "Corrected, and still unsure"
+  trial: "Does it get back what we put in?"
+next: >-
+  A meter at a well, to know when it was on.

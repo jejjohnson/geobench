@@ -1,0 +1,6070 @@
+schema: '2.0'
+stages:
+  plant:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python plant.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/data
+      hash: md5
+      md5: 66e01b3fcf38d769866f6b75b0db47c1.dir
+      size: 59403133
+      nfiles: 4
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/planted.npy
+      hash: md5
+      md5: d843ddfeba1549f6c84d5d5d41cc7c87
+      size: 278528
+    - path: fits/torn.npz
+      hash: md5
+      md5: d006890c691cb24a3157b84abfa360f0
+      size: 2897410
+  read_well:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python read_well.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/data
+      hash: md5
+      md5: 66e01b3fcf38d769866f6b75b0db47c1.dir
+      size: 59403133
+      nfiles: 4
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: read_well.py
+      hash: md5
+      md5: f5e04776e16afe21a1a883f4dd9bb63f
+      size: 487
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+  fit_share:
+    cmd: env 
+      PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
+      uv run --locked python fit_share.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: data/looked.json
+      hash: md5
+      md5: 6360dd2d9c44336e8110b50cda0db0ec
+      size: 4867
+    - path: fit_share.py
+      hash: md5
+      md5: 30bc1efa28f19f717d3f7b903b2aa549
+      size: 5899
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_share:
+          looks: 15
+          lengths:
+          - 5
+          - 15
+          - 50
+          - 150
+          shares: 197
+          draws: 20000
+          nothing:
+          - 5
+          - 10
+          - 15
+          - 30
+          - 60
+          - 100
+          widths:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 75
+          - 100
+          - 150
+          - 200
+          - 300
+          days_at_least: 4
+          resamples: 2000
+          copies: 400
+          seed: 261
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/share.json
+      hash: md5
+      md5: f0c0df1445bac3fad01137c82443c06c
+      size: 83786
+  fit_looks:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python fit_looks.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: data/looked.json
+      hash: md5
+      md5: 6360dd2d9c44336e8110b50cda0db0ec
+      size: 4867
+    - path: fit_looks.py
+      hash: md5
+      md5: 7d67a41d271747eda268abf68d99032e
+      size: 9703
+    - path: fits/planted.npy
+      hash: md5
+      md5: d843ddfeba1549f6c84d5d5d41cc7c87
+      size: 278528
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_looks:
+          seed: 268
+          thirds: 3
+          cloudy: 50
+          clear: 20
+          on_a_plume: 2.0
+          rates:
+          - 0.2
+          - 40.0
+          - 60
+          centres:
+          - -1.0
+          - 3.0
+          - 30
+          widths:
+          - 0.1
+          - 1.3
+          - 13
+          shares: 199
+          worse: 0.1
+          chances: 99
+          example:
+            share: 0.4
+            chance: 0.5
+            looks: 15
+          trial:
+            shares:
+            - 0.1
+            - 0.4
+            - 0.7
+            - 0.95
+            looks:
+            - 15
+            - 106
+            records: 120
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/looks.json
+      hash: md5
+      md5: d56ed4d129600db837a57b7aac3b9df4
+      size: 564094
+  read_field:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python read_field.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-site-map/sites.csv
+      hash: md5
+      md5: a62dd1fb3b2d8a0aa32544f343a3bf6a
+      size: 67679
+    - path: data/field.npz
+      hash: md5
+      md5: eb8a210a035e7e71570c8960d048c004
+      size: 121233941
+    - path: fits/torn.npz
+      hash: md5
+      md5: d006890c691cb24a3157b84abfa360f0
+      size: 2897410
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: read_field.py
+      hash: md5
+      md5: f55925f5b36810b5355ebf0103b7acd1
+      size: 7339
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        fetch_field:
+          search: https://earth-search.aws.element84.com/v1/search
+          archive: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          tile: 13SFR
+          folder: 13/S/FR
+          when:
+          - '2026-01-01T00:00:00Z'
+          - '2026-12-31T23:59:59Z'
+          clouds: 25
+          most: 300
+          bands:
+            ratio:
+            - B11
+            - B12
+            picture: B04
+          step: 0.0001
+          corner:
+          - 647000
+          - 3592000
+          epsg: 32613
+          size:
+          - 2000
+          - 750
+          pixel: 20.0
+          at_once: 12
+        field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        read_field:
+          crafts:
+            S2A: S2A
+            S2B: S2B
+            S2C: S2B
+          view: 5.0
+          threads: 3
+          planted:
+            cases: 240
+            shares:
+            - 0.1
+            - 0.2
+            - 0.4
+            - 0.8
+            rates:
+            - 4.0
+            - 8.0
+            - 16.0
+            shake: 0.1
+            seed: 266
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/field.npz
+      hash: md5
+      md5: 23480c842592c1fdd80143bce3030f1d
+      size: 736483
+    - path: fits/field_planted.npz
+      hash: md5
+      md5: c873ea2cc2c6678db0a4d804518e9b8b
+      size: 98515
+  fit_fools:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python fit_fools.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: fit_fools.py
+      hash: md5
+      md5: b1c5002c25854f580279a3cdb0afdea8
+      size: 10211
+    - path: fits/field.npz
+      hash: md5
+      md5: 23480c842592c1fdd80143bce3030f1d
+      size: 736483
+    - path: fits/field_planted.npz
+      hash: md5
+      md5: c873ea2cc2c6678db0a4d804518e9b8b
+      size: 98515
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
+        fit_fools:
+          seed: 267
+          alarms:
+          - 0.0002
+          - 0.9
+          - 60
+          points: 60
+          sectors: 8
+          grow: 0.5
+          start:
+          - -0.5
+          - 2.5
+          - 2.5
+          - -3.0
+          - 0.5
+          stop:
+            maxiter: 2000
+            xatol: 0.01
+            fatol: 0.01
+          surest: 0.5
+          allowed:
+          - 0.01
+          - 0.05
+          bins:
+          - 0.0
+          - 0.1
+          - 0.3
+          - 0.5
+          - 0.7
+          - 0.9
+          - 1.0
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/fools.json
+      hash: md5
+      md5: c9389560e0017a466feacfb2fbc72792
+      size: 109334
+  fit_rate:
+    cmd: env 
+      PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
+      uv run --locked python fit_rate.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: data/looked.json
+      hash: md5
+      md5: 6360dd2d9c44336e8110b50cda0db0ec
+      size: 4867
+    - path: fit_rate.py
+      hash: md5
+      md5: 7886fd641ae28d07c262c6841a9a37f1
+      size: 6173
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_rate:
+          seed: 263
+          expected: 3.0
+          events: 12
+          pieces:
+          - 5
+          - 10
+          - 20
+          - 50
+          - 200
+          - 1000
+          keep:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          gaps:
+          - 0.0
+          - 0.0417
+          - 0.5
+          - 1.5
+          - 2.5
+          - 5.0
+          - 20.0
+          source: 96
+          seen_again: 0.76
+          spell: 3.3
+          other_spells:
+          - 1.0
+          - 3.3
+          - 10.0
+          - 30.0
+          trial:
+            share: 0.3
+            looks: 50
+            spells:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 1.0
+            - 3.0
+            - 10.0
+            records: 4000
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/rate.json
+      hash: md5
+      md5: 9a31bfa769c48a04991e3b08590a9f25
+      size: 7922
+  fit_wait:
+    cmd: env 
+      PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
+      uv run --locked python fit_wait.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: data/looked.json
+      hash: md5
+      md5: 6360dd2d9c44336e8110b50cda0db0ec
+      size: 4867
+    - path: fit_rate.py
+      hash: md5
+      md5: 7886fd641ae28d07c262c6841a9a37f1
+      size: 6173
+    - path: fit_wait.py
+      hash: md5
+      md5: 1e45643062a1e94ae5a22b2f354f0ad0
+      size: 9057
+    - path: fits/rate.json
+      hash: md5
+      md5: 9a31bfa769c48a04991e3b08590a9f25
+      size: 7922
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_rate:
+          seed: 263
+          expected: 3.0
+          events: 12
+          pieces:
+          - 5
+          - 10
+          - 20
+          - 50
+          - 200
+          - 1000
+          keep:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          gaps:
+          - 0.0
+          - 0.0417
+          - 0.5
+          - 1.5
+          - 2.5
+          - 5.0
+          - 20.0
+          source: 96
+          seen_again: 0.76
+          spell: 3.3
+          other_spells:
+          - 1.0
+          - 3.3
+          - 10.0
+          - 30.0
+          trial:
+            share: 0.3
+            looks: 50
+            spells:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 1.0
+            - 3.0
+            - 10.0
+            records: 4000
+        fit_wait:
+          seed: 264
+          shift: 8.0
+          waits:
+          - 72.0
+          - 145
+          most_empty: 6
+          fewest: 5
+          own: 100
+          parts: 5
+          draws: 2000
+          start:
+            own:
+            - 0.0
+            - 0.0
+            ends:
+            - 0.0
+            - 0.0
+            - -2.0
+            memory:
+            - 1.0
+            - -1.0
+            - 1.0
+          stop:
+            xatol: 0.01
+            fatol: 0.01
+          quiet: 5
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/wait.json
+      hash: md5
+      md5: 9d333473ac81e0f6d5b11d668f6e06df
+      size: 22714
+  draw_seen_k_of_n:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python draw_seen_k_of_n.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: draw_seen_k_of_n.py
+      hash: md5
+      md5: 8d2ae4d1b3db0b1c5b18b8ab105549a0
+      size: 1051
+    - path: figuring.py
+      hash: md5
+      md5: ea80afde837db4eb63cc8387bc75284a
+      size: 1278
+    - path: fits/share.json
+      hash: md5
+      md5: f0c0df1445bac3fad01137c82443c06c
+      size: 83786
+    - path: looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: seen_k_of_n.js
+      hash: md5
+      md5: 8207672ecfc61f01521cf793e7dd9555
+      size: 9000
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-seen-k-of-n
+      hash: md5
+      md5: 069eaa363f9861be56a11eac1a7aa149.dir
+      size: 346998
+      nfiles: 6
+    - path: html/seen_k_of_n
+      hash: md5
+      md5: 069eaa363f9861be56a11eac1a7aa149.dir
+      size: 346998
+      nfiles: 6
+  draw_clear_looks:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python draw_clear_looks.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: clear_looks.js
+      hash: md5
+      md5: 3e4e8eb65e8aa3da6292c0ec7f25c256
+      size: 13533
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: draw_clear_looks.py
+      hash: md5
+      md5: 336814d2119bc1755223387a4c16234b
+      size: 2759
+    - path: figuring.py
+      hash: md5
+      md5: ea80afde837db4eb63cc8387bc75284a
+      size: 1278
+    - path: fit_looks.py
+      hash: md5
+      md5: 7d67a41d271747eda268abf68d99032e
+      size: 9703
+    - path: fits/looks.json
+      hash: md5
+      md5: d56ed4d129600db837a57b7aac3b9df4
+      size: 564094
+    - path: fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        draw_clear_looks:
+          passes:
+          - '20190924'
+          - '20200211'
+          - '20200109'
+          - '20200418'
+          - '20200223'
+          - '20200814'
+          half: 30
+          full: 10
+          steps: 500
+          faint: 0.03
+          published:
+            seen: 101
+            clear: 109
+        fit_looks:
+          seed: 268
+          thirds: 3
+          cloudy: 50
+          clear: 20
+          on_a_plume: 2.0
+          rates:
+          - 0.2
+          - 40.0
+          - 60
+          centres:
+          - -1.0
+          - 3.0
+          - 30
+          widths:
+          - 0.1
+          - 1.3
+          - 13
+          shares: 199
+          worse: 0.1
+          chances: 99
+          example:
+            share: 0.4
+            chance: 0.5
+            looks: 15
+          trial:
+            shares:
+            - 0.1
+            - 0.4
+            - 0.7
+            - 0.95
+            looks:
+            - 15
+            - 106
+            records: 120
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-clear-looks
+      hash: md5
+      md5: 332cbe4fa82b26396c7d15886df32cca.dir
+      size: 2508241
+      nfiles: 9
+    - path: html/clear_looks
+      hash: md5
+      md5: 332cbe4fa82b26396c7d15886df32cca.dir
+      size: 2508241
+      nfiles: 9
+  draw_share_to_rate:
+    cmd: env 
+      PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
+      uv run --locked python draw_share_to_rate.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: draw_share_to_rate.py
+      hash: md5
+      md5: 431943ed0df36873d6c10c702ad28634
+      size: 656
+    - path: figuring.py
+      hash: md5
+      md5: ea80afde837db4eb63cc8387bc75284a
+      size: 1278
+    - path: fit_rate.py
+      hash: md5
+      md5: 7886fd641ae28d07c262c6841a9a37f1
+      size: 6173
+    - path: fits/rate.json
+      hash: md5
+      md5: 9a31bfa769c48a04991e3b08590a9f25
+      size: 7922
+    - path: looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: share_to_rate.js
+      hash: md5
+      md5: 188cab502d37c40e36665a45d33a036a
+      size: 7004
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_rate:
+          seed: 263
+          expected: 3.0
+          events: 12
+          pieces:
+          - 5
+          - 10
+          - 20
+          - 50
+          - 200
+          - 1000
+          keep:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          gaps:
+          - 0.0
+          - 0.0417
+          - 0.5
+          - 1.5
+          - 2.5
+          - 5.0
+          - 20.0
+          source: 96
+          seen_again: 0.76
+          spell: 3.3
+          other_spells:
+          - 1.0
+          - 3.3
+          - 10.0
+          - 30.0
+          trial:
+            share: 0.3
+            looks: 50
+            spells:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 1.0
+            - 3.0
+            - 10.0
+            records: 4000
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/methane-share-to-rate
+      hash: md5
+      md5: 1b386647eb4a11fddca117cbb33205ec.dir
+      size: 204494
+      nfiles: 6
+    - path: html/share_to_rate
+      hash: md5
+      md5: 1b386647eb4a11fddca117cbb33205ec.dir
+      size: 204494
+      nfiles: 6
+  draw_next_leak:
+    cmd: env 
+      PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
+      uv run --locked python draw_next_leak.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: draw_next_leak.py
+      hash: md5
+      md5: 9e460bb39b6f5b16f551fc782de271c2
+      size: 621
+    - path: figuring.py
+      hash: md5
+      md5: ea80afde837db4eb63cc8387bc75284a
+      size: 1278
+    - path: fit_rate.py
+      hash: md5
+      md5: 7886fd641ae28d07c262c6841a9a37f1
+      size: 6173
+    - path: fit_wait.py
+      hash: md5
+      md5: 1e45643062a1e94ae5a22b2f354f0ad0
+      size: 9057
+    - path: fits/wait.json
+      hash: md5
+      md5: 9d333473ac81e0f6d5b11d668f6e06df
+      size: 22714
+    - path: looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: next_leak.js
+      hash: md5
+      md5: 0bcf40b978e9b1635c23ff63894eab0b
+      size: 6871
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        fit_rate:
+          seed: 263
+          expected: 3.0
+          events: 12
+          pieces:
+          - 5
+          - 10
+          - 20
+          - 50
+          - 200
+          - 1000
+          keep:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          gaps:
+          - 0.0
+          - 0.0417
+          - 0.5
+          - 1.5
+          - 2.5
+          - 5.0
+          - 20.0
+          source: 96
+          seen_again: 0.76
+          spell: 3.3
+          other_spells:
+          - 1.0
+          - 3.3
+          - 10.0
+          - 30.0
+          trial:
+            share: 0.3
+            looks: 50
+            spells:
+            - 0.03
+            - 0.1
+            - 0.3
+            - 1.0
+            - 3.0
+            - 10.0
+            records: 4000
+        fit_wait:
+          seed: 264
+          shift: 8.0
+          waits:
+          - 72.0
+          - 145
+          most_empty: 6
+          fewest: 5
+          own: 100
+          parts: 5
+          draws: 2000
+          start:
+            own:
+            - 0.0
+            - 0.0
+            ends:
+            - 0.0
+            - 0.0
+            - -2.0
+            memory:
+            - 1.0
+            - -1.0
+            - 1.0
+          stop:
+            xatol: 0.01
+            fatol: 0.01
+          quiet: 5
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/methane-next-leak
+      hash: md5
+      md5: 8f50e124058e221169e23b1f595f70aa.dir
+      size: 231124
+      nfiles: 6
+    - path: html/next_leak
+      hash: md5
+      md5: 8f50e124058e221169e23b1f595f70aa.dir
+      size: 231124
+      nfiles: 6
+  draw_fools_back:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
+      --locked python draw_fools_back.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: counts.py
+      hash: md5
+      md5: 7ae2b6336c6389d5b107a7742142a489
+      size: 2203
+    - path: data/field.npz
+      hash: md5
+      md5: eb8a210a035e7e71570c8960d048c004
+      size: 121233941
+    - path: draw_fools_back.py
+      hash: md5
+      md5: c3b8263609db75baf1ad1293910593d0
+      size: 2891
+    - path: figuring.py
+      hash: md5
+      md5: ea80afde837db4eb63cc8387bc75284a
+      size: 1278
+    - path: fit_fools.py
+      hash: md5
+      md5: b1c5002c25854f580279a3cdb0afdea8
+      size: 10211
+    - path: fits/field.npz
+      hash: md5
+      md5: 23480c842592c1fdd80143bce3030f1d
+      size: 736483
+    - path: fits/fools.json
+      hash: md5
+      md5: c9389560e0017a466feacfb2fbc72792
+      size: 109334
+    - path: fools_back.js
+      hash: md5
+      md5: 4bf3e14cf83839769b25def5b2da58ce
+      size: 11181
+    - path: looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: pyproject.toml
+      hash: md5
+      md5: f5147188c9b6a54557349b9af03e3f49
+      size: 3018
+    - path: read_field.py
+      hash: md5
+      md5: f55925f5b36810b5355ebf0103b7acd1
+      size: 7339
+    - path: uv.lock
+      hash: md5
+      md5: 576e640d56d8b0e76c8a2b0e96901a9e
+      size: 111609
+    - path: watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        counts:
+          level: 0.9
+          prior:
+          - 0.5
+          - 0.5
+        draw_fools_back:
+          sites:
+          - 764
+          - 825
+          - 386
+          half: 22
+          full: 10
+          steps: 500
+          every: 4
+        fetch_field:
+          search: https://earth-search.aws.element84.com/v1/search
+          archive: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          tile: 13SFR
+          folder: 13/S/FR
+          when:
+          - '2026-01-01T00:00:00Z'
+          - '2026-12-31T23:59:59Z'
+          clouds: 25
+          most: 300
+          bands:
+            ratio:
+            - B11
+            - B12
+            picture: B04
+          step: 0.0001
+          corner:
+          - 647000
+          - 3592000
+          epsg: 32613
+          size:
+          - 2000
+          - 750
+          pixel: 20.0
+          at_once: 12
+        field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
+        fit_fools:
+          seed: 267
+          alarms:
+          - 0.0002
+          - 0.9
+          - 60
+          points: 60
+          sectors: 8
+          grow: 0.5
+          start:
+          - -0.5
+          - 2.5
+          - 2.5
+          - -3.0
+          - 0.5
+          stop:
+            maxiter: 2000
+            xatol: 0.01
+            fatol: 0.01
+          surest: 0.5
+          allowed:
+          - 0.01
+          - 0.05
+          bins:
+          - 0.0
+          - 0.1
+          - 0.3
+          - 0.5
+          - 0.7
+          - 0.9
+          - 1.0
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        read_field:
+          crafts:
+            S2A: S2A
+            S2B: S2B
+            S2C: S2B
+          view: 5.0
+          threads: 3
+          planted:
+            cases: 240
+            shares:
+            - 0.1
+            - 0.2
+            - 0.4
+            - 0.8
+            rates:
+            - 4.0
+            - 8.0
+            - 16.0
+            shake: 0.1
+            seed: 266
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-fools-back
+      hash: md5
+      md5: 3cca1e7bb2cc564d7f143731d0eee882.dir
+      size: 2073305
+      nfiles: 8
+    - path: html/fools_back
+      hash: md5
+      md5: 3cca1e7bb2cc564d7f143731d0eee882.dir
+      size: 2073305
+      nfiles: 8

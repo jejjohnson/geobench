@@ -1,0 +1,153 @@
+# The settings of reports/ftm-persistency, a section for each script (geobench.tutorials.settings reads them).
+
+watch:  # the detector of every page, on the passes of Sentinel-2 that chapter 11 saved
+  first: "20191009"  # the leak began on this day and ended on the next one (Varon et al. 2021, doi:10.5194/amt-14-2771-2021)
+  last: "20200809"
+  clean: ["20190901", "20190909", "20190916", "20190919", "20190924", "20190926", "20190929", "20191001", "20191004", "20191006"]  # clear days before the leak: the ground without gas
+  source: [100, 100]  # row and column of the well, in pixels of 20 m
+  plume:  # the shape that we look for: a steady plume, in `directions` directions
+    wind: 3.0  # m/s. A reading is a leak in t/h as if it blew like this
+    directions: 24
+    half: 25  # pixels: the window is twice as wide
+    faint: 30.0  # ppm m: so little gas that the signal grows in a straight line
+  reach: 3  # pixels: the best place within so many pixels of a site counts
+  places: {edge: 30, step: 10, away: 40}  # pixels: where we look for plumes that can't be there, and how far these places are from the well
+  usable: 1.6  # t/h: a picture in which a typical empty place reads more than this is no look
+  line: 2.0  # a site is called a plume if it reads so many times what a typical empty place reads
+
+plant:  # leaks of our own, put into the same pictures
+  seed: 262
+  torn: 48  # plumes, each in a wind of its own
+  cell: 10.0  # m
+  cells: [120, 200]  # across the wind and along it
+  at: [60, 4]
+  worlds: {wind: [2.0, 7.0], depth: [800.0, 1800.0], strength: [0.4, 0.9]}  # as in `make_leaks` of ftm-attribution
+  each: 16  # leaks a picture, each in a place, direction and plume of its own
+  rates: [0.5, 1.0, 1.5, 2.0, 3.0, 4.5, 6.0, 9.0, 15.0, 30.0]  # t/h, as if it blew with 3 m/s
+
+fetch_field:  # not a stage: `data.dvc` holds what it wrote
+  search: https://earth-search.aws.element84.com/v1/search
+  archive: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+  tile: 13SFR
+  folder: 13/S/FR
+  when: ["2026-01-01T00:00:00Z", "2026-12-31T23:59:59Z"]
+  clouds: 25  # % of the scene, at most
+  most: 300  # scenes in one answer
+  bands: {ratio: [B11, B12], picture: B04}  # the log ratio of two, and one to show the ground
+  step: 1.0e-4  # of the saved log ratio
+  # The ground of chapter 23 (Delaware Basin, New Mexico), in the scene's own map (m): the north-west corner, and its size in pixels of 20 m
+  corner: [647000, 3592000]
+  epsg: 32613
+  size: [2000, 750]
+  pixel: 20.0  # m, of the bands in the ratio
+  at_once: 12
+
+field:  # the same detector over the gas field
+  around: 10  # the nearest passes in time whose middle is the ground without gas
+  usable: 1.6  # times the noise of the typical pass
+  line: 3.0  # times what a typical empty place reads. Higher than at the well: this ground is busier
+  edge: 30  # pixels from the edge of the map that we leave out
+  away: 15  # pixels: how far an empty place is from every pad
+  seed: 265
+
+read_field:
+  crafts: {S2A: S2A, S2B: S2B, S2C: S2B}  # whose bands we take for each satellite. radtrax has no response for Sentinel-2C
+  view: 5.0  # degrees from straight down
+  threads: 3
+  planted:  # leaks of our own at pads, to see if we'd tell them from the pads that only look like one
+    cases: 240
+    shares: [0.1, 0.2, 0.4, 0.8]  # of the time on
+    rates: [4.0, 8.0, 16.0]  # t/h, as if it blew with 3 m/s
+    shake: 0.1  # radians, round the 24 directions that the detector knows
+    seed: 266
+
+counts:  # what the pages share about a share
+  level: 0.9  # of every range on the pages
+  prior: [0.5, 0.5]  # Jeffreys': a beta law that counts as one look
+
+fit_share:
+  looks: 15  # in a short record
+  lengths: [5, 15, 50, 150]  # looks, for the curves of how often a range holds
+  shares: 197  # points of these curves, between zero and one
+  draws: 20000  # short records drawn from the long one
+  nothing: [5, 10, 15, 30, 60, 100]  # looks that saw nothing
+  widths: [5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 300]  # looks, for the curve of how wide a range is
+  days_at_least: 4  # a source needs looks on so many days to be cut in two halves
+  resamples: 2000  # of the sources, for the range of a difference
+  copies: 400  # made records, for what we'd expect of a range that is honest
+  seed: 261
+
+fit_looks:
+  seed: 268
+  thirds: 3  # the planted leaks by the noise of their picture, in so many groups
+  cloudy: 50  # % of the scene, by its own label: would you look at this picture?
+  clear: 20
+  on_a_plume: 2.0  # t/h: from here on we compare a reading with the leak we put in
+  rates: [0.2, 40.0, 60]  # t/h: the grid of leak rates, even in its logarithm
+  centres: [-1.0, 3.0, 30]  # of ln(rate / (t/h)), the grid for the middle of this well's leaks
+  widths: [0.1, 1.3, 13]  # and for how far they spread
+  shares: 199  # the grid of shares, between zero and one
+  worse: 0.1  # a rate of false alarms three times as high, to see what it changes
+  chances: 99  # the grid of chances to see a leak, for what counts alone can tell
+  example: {share: 0.4, chance: 0.5, looks: 15}  # the site in the plan of the chapter
+  trial: {shares: [0.1, 0.4, 0.7, 0.95], looks: [15, 106], records: 120}  # made records, to see if the method gets back what we put in
+
+fit_rate:
+  seed: 263
+  expected: 3.0  # events in the whole stretch of time, for the limit
+  events: 12  # bars of the figure, from no leak on
+  pieces: [5, 10, 20, 50, 200, 1000]  # so many looks at it, back to back
+  keep: [1, 2, 3, 4, 6, 8]  # every look at the well, every second one …
+  gaps: [0.0, 0.0417, 0.5, 1.5, 2.5, 5.0, 20.0]  # days: the steps between two looks at a source of the Permian
+  source: 96  # of the list, seen on 3 of its 13 looks and on 3 of its 9 days
+  seen_again: 0.76  # of looks 9 minutes after another one that saw it: tutorial 20.1 of the series on extremes
+  spell: 3.3  # hours that a leak lasts, for the sources that come and go: tutorial 20.4
+  other_spells: [1.0, 3.3, 10.0, 30.0]  # hours
+  trial:  # made sources: a rate that we choose, then looks
+    share: 0.3  # of the time on
+    looks: 50
+    spells: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0]  # as a share of the gap between two looks
+    records: 4000
+
+fit_wait:
+  seed: 264
+  shift: 8.0  # hours
+  waits: [72.0, 145]  # hours ahead, and points of the curves
+  most_empty: 6  # empty days in a row
+  fewest: 5  # days that a bar of the figure needs
+  own: 100  # points of the grid for the chance that a source has of its own
+  parts: 5  # strips of the basin, from west to east, each hidden in turn
+  draws: 2000  # resampled sets of sources
+  start:  # of the fits: logarithms of the two numbers of the beta law, and the logits of the chances
+    own: [0.0, 0.0]
+    ends: [0.0, 0.0, -2.0]  # … and that a source ends
+    memory: [1.0, -1.0, 1.0]  # that a leak stays, that one begins, that it is seen
+  stop: {xatol: 0.01, fatol: 0.01}  # when a fit is good enough
+  quiet: 5  # empty looks in a row at the well
+
+fit_fools:
+  seed: 267
+  alarms: [0.0002, 0.9, 60]  # the grid of false alarm rates of a site, even in its logarithm
+  points: 60  # points of the grid of shares of looks with a leak that we see, from zero to one
+  sectors: 8  # directions, in so many parts
+  grow: 0.5  # added to each part when we count the directions of the real plumes
+  start: [-0.5, 2.5, 2.5, -3.0, 0.5]  # of the fit: logarithms of the law of the false alarms (two), of how closely mirror images follow it, the logit of the part that leaks, and the logarithm of how freely a fool's directions spread
+  stop: {maxiter: 2000, xatol: 0.01, fatol: 0.01}
+  surest: 0.5  # a site is called a leak from this chance on
+  allowed: [0.01, 0.05]  # of the pads without a leak of ours that we accept as false
+  bins: [0.0, 0.1, 0.3, 0.5, 0.7, 0.9, 1.0]  # of the chance that a site leaks
+
+draw_clear_looks:
+  passes: ["20190924", "20200211", "20200109", "20200418", "20200223", "20200814"]  # what the page shows: before the leak, a strong plume, no look though the label says 17 % cloud, a look though it says 99 %, a miss, and a false alarm after the end
+  half: 30  # pixels around the well
+  full: 10  # % of change: the strongest colour
+  steps: 500  # of the saved maps, to 1 %
+  faint: 0.03  # of the best fit: pairs that fit worse are not drawn
+  published: {seen: 101, clear: 109}  # of the passes, by eye: Varon et al. 2021
+
+draw_fools_back:
+  sites: [764, 825, 386]  # of the pads: three that fool the detector most
+  half: 22  # pixels
+  full: 10  # % of change: the strongest colour
+  steps: 500  # of the saved maps, to 1 %
+  every: 4  # usable passes: one picture out of so many
