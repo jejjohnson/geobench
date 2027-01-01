@@ -13548,8 +13548,8 @@ stages:
       size: 3691
     - path: fit_neighbours.py
       hash: md5
-      md5: 4996a4f56685cdeec3ca6ff77f8721e2
-      size: 7894
+      md5: 7a470e5dd4ee359ff5656656618fa4a6
+      size: 7990
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -13951,8 +13951,8 @@ stages:
     outs:
     - path: fits/neighbours.json
       hash: md5
-      md5: a4502da61ea1eefb5c9d2208378e2148
-      size: 1126833
+      md5: 9303e2b239aa8915fe51e4d13a906c71
+      size: 1126994
   fit_ensemble:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_ensemble.py
     deps:
@@ -16324,8 +16324,8 @@ stages:
       size: 580790
     - path: fits/neighbours.json
       hash: md5
-      md5: a4502da61ea1eefb5c9d2208378e2148
-      size: 1126833
+      md5: 9303e2b239aa8915fe51e4d13a906c71
+      size: 1126994
     - path: masks.js
       hash: md5
       md5: b9ed149413ed874a44cf8dcaaad449ee
@@ -16363,13 +16363,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-neighbours
       hash: md5
-      md5: 5b60dc4f300ac56d278d10d204db36d1.dir
-      size: 649948
+      md5: d5a63613fbbd9e60d3eca23f0ae1210c.dir
+      size: 649958
       nfiles: 5
     - path: html/neighbours
       hash: md5
-      md5: 5b60dc4f300ac56d278d10d204db36d1.dir
-      size: 649948
+      md5: d5a63613fbbd9e60d3eca23f0ae1210c.dir
+      size: 649958
       nfiles: 5
   draw_ensemble:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_ensemble.py

@@ -91,7 +91,7 @@ if __name__ == "__main__":
     print(best)
 
     # 2. the Ising model: no map at all, only neighbours that agree
-    i = c["ising"]
+    i, rng = c["ising"], np.random.default_rng(c["ising"]["seed"])
     out["ising"] = []
     for beta in np.linspace(*i["betas"][:2], i["betas"][2]):
         start = rng.random((i["side"],) * 2) < 0.5
@@ -103,7 +103,7 @@ if __name__ == "__main__":
         print("ising", round(float(beta), 2), round(float(alike), 2), round(float(lean), 2))
 
     # 3. samples: is the chance of a pixel honest, and what does the gas do?
-    g = c["gibbs"]
+    g, rng = c["gibbs"], np.random.default_rng(c["gibbs"]["seed"])
     edges, out["honest"], out["spans"] = np.linspace(0, 1, 11), {}, {}
     for beta, price in [(r["beta"], r["price"]) for r in out["rows"] if r["beta"] == g["weak"]] + [(best["beta"], best["price"])]:
         tally, spans = np.zeros((2, 10)), {}
