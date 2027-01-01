@@ -1,0 +1,107 @@
+# The settings of reports/ftm-mass-balance, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_wind:  # ERA5 above the desert of chapter 12 when the satellite passed (08:19 UTC)
+  store: https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3  # Google's open copy
+  hours: ["2024-10-04T07:00", "2024-10-04T08:00", "2024-10-04T09:00"]
+  variables:  # m s-1, and m
+    east: 10m_u_component_of_wind
+    north: 10m_v_component_of_wind
+    east_100: 100m_u_component_of_wind
+    north_100: 100m_v_component_of_wind
+    depth: boundary_layer_height
+  around: 1  # cells on each side, for how much the wind differs from place to place
+
+make_plumes:
+  seed: 190
+  count: 400
+  size: 39.2  # m, a pixel of the desert scene
+  cells: [120, 150]  # across the wind and along it
+  source: [60, 8]
+  # Each plume has a world of its own: the wind at 10 m (m/s) and the depth of the mixed layer (m), as likely in each octave, and the
+  # strength of the vertical wind (m/s)
+  worlds: {wind: [1.5, 8.0], depth: [500.0, 2500.0], strength: [0.3, 1.0]}
+  rule:  # of geobench.worlds.referees.eddy_plume
+    step: 4.0  # s
+    puffs: 6  # let go in each step
+    roughness: 0.01  # m
+    surface_share: 0.05  # of the mixed layer, where the wind still grows
+    mixing: 1.0  # m2 s-1
+    start: 8.0  # m, the width of a new puff
+    longer: 1.3
+    waves: 96
+    smallest: 16
+    flat: [0.5, 2.0]
+    turns: 1.0
+  # Plumes that the figures show: kg/h are put in later
+  shown:
+    station: {wind: 3.0, depth: 1200.0, strength: 0.6, count: 24, seed: 191}
+
+balance:
+  # The mask that every page uses if it says nothing else: the map blurred over so many pixels, above so many noises of the blurred ground,
+  # in groups of at least so many pixels that come so near to the source
+  blur: 1.0
+  line: 2.0
+  least: 5
+  near: 4
+  blurs: [1.0, 2.0]  # that the noise of the ground is known for
+  circle: 2500.0  # m: the largest circle around a source, as Carbon Mapper has it
+  mostly_clean: 0.95  # the share of a piece of ground that holds no published plume
+  leaks: [500.0, 8000.0]  # kg/h, of the 400 plumes of make_plumes, as likely in each octave
+  seed: 192
+
+fit_mask:  # 19.1
+  station: {plume: 11, rate: 1500.0, rows: [38, 98], seed: 194}  # the compressor station: which plume of make_plumes, kg/h, and the rows that are shown
+  circles: [200.0, 4000.0, 20]  # m: from, to, how many
+  within: 2500.0  # m from the leak: the gas that a mask could hold
+  clean: 200  # pieces of clean ground, for the noise of a sum
+  lines: [0.0, 6.0, 25]  # noises
+  rates: [500.0, 1500.0, 5000.0]
+  sizes: [200.0, 20000.0, 13]  # kg/h
+  recipes:  # blur in pixels (the curve over `sizes` takes that of `balance`), pixels added around, and whether only what touches the source counts
+    every: {blur: 0, grow: 0, touch: false}
+    touching: {blur: 0, grow: 0, touch: true}
+    blurred: {blur: 1.0, grow: 0, touch: true}
+    grown: {blur: 1.0, grow: 2, touch: true}
+  offset: 10.0  # ppm m: a zero that is wrong by so much
+
+fit_mass:  # 19.2
+  smooth: {rate: 1000.0, wind: 3.0, cells: [61, 153], kept: 0.98}  # kg/h, m/s, the picture across the wind and along it, and the share of the gas in the mask
+  strong: 2000.0  # kg/h: the leaks for which the lengths are compared once more
+
+fit_lines:  # 19.3
+  from: 300.0  # m from the leak: nearer, the gas is still lower than the wind that is measured
+  to: 2500.0
+  spans: [0.0, 100.0, 200.0, 400.0, 800.0, 1200.0, 1600.0, 2200.0]  # m: the way over which lines are averaged
+  apart: [0.0, 50.0, 100.0, 200.0, 300.0, 500.0, 800.0, 1200.0]  # m between two lines
+  turned: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]  # degrees between the wind and what we take for it
+  turn: {plumes: 60, least: 2000.0, lines: 22, every: 100.0}  # simulated plumes, kg/h at least, lines, and m between them
+  strips: 2000  # lines across clean ground, for the noise of one
+  real: {names: [A, B, D, G], lines: 20, every: 50.0, box: 60}  # published plumes that lie alone, and pixels around the leak
+
+fit_wind:  # 19.4
+  error: 0.3  # of the wind at 10 m from a weather model, one standard deviation of its logarithm
+  errors: [0.0, 0.1, 0.2, 0.3, 0.5]
+  rules:  # other masks, for a wind that was fitted with the usual one
+    usual: {}
+    strict: {line: 3.0}
+    loose: {line: 1.5}
+    wide: {grow: 2}
+    blurry: {blur: 2.0}
+  sizes: [1000.0, 4000.0]  # kg/h: below, between and above
+  # Published lines: Varon et al. (2018), Eq. 12, a ln(U10) + b for pixels of 50 m, and Guanter et al. (2021), a U10 + b for 30 m
+  varon: [1.0, 0.6]
+  guanter: [0.34, 0.44]
+  levels: [0.5, 0.68, 0.8, 0.9, 0.95]
+  seed: 194
+  floor: {pieces: 200}  # pieces of clean ground, for the noise of a mass
+
+fit_cut:  # 19.5
+  least: 2000.0  # kg/h: the plumes that are cut and broken
+  blowout: {plume: 15, rate: 10000.0, rows: [30, 100], seed: 196}
+  edges: [600.0, 1000.0, 1500.0, 2000.0, 3000.0, 4500.0, 5600.0]  # m from the leak to the edge of the picture
+  blind: {from: 800.0, wide: [0.0, 200.0, 400.0, 800.0, 1200.0]}  # m: where a strip begins in which nothing can be seen, and how wide it is
+  lines: {gap: 300.0, to: 2500.0}  # m: lines so near to a leak are not used, nor those further than the other
+  cone: 30.0  # degrees to each side of the wind: a piece in it belongs to the plume
+  second: {at: 1600.0, aside: 400.0, ratios: [0.25, 0.5, 1.0, 2.0], rate: 4000.0, pairs: 200, shown: 1.0, seed: 197}  # a second leak: m downwind, m aside, its size over the first one's, kg/h of the first; `shown` is the one in the figure
+  margin: 45  # pixels around published leaks that share their gas
+  seed: 195

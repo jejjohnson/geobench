@@ -1,0 +1,303 @@
+# The fits and figures of chapter 19 of the methane series: `pixi run dvc repro reports/ftm-mass-balance/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The 424 plumes take two minutes on four cores, all
+# the rest together another two. `fetch_wind.py` isn't a stage: it reads files from elsewhere and writes `data/`,
+# which `data.dvc` holds.
+stages:
+  make_plumes:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_plumes.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - balance.py
+      - make_plumes.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+    outs:
+      - fits/plumes.npz
+  make_desert:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_desert.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - balance.py
+      - make_desert.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/desert.npz
+      - fits/published.json
+  fit_mask:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_mask.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - balance.py
+      - fit_mask.py
+      - fits/desert.npz
+      - fits/plumes.npz
+      - fits/published.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_mask
+          - make_plumes
+    outs:
+      - fits/mask.json
+  fit_mass:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_mass.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - balance.py
+      - fit_mask.py
+      - fit_mass.py
+      - fits/desert.npz
+      - fits/plumes.npz
+      - fits/published.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_mask
+          - fit_mass
+          - make_plumes
+    outs:
+      - fits/mass.json
+  fit_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_lines.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - balance.py
+      - fit_lines.py
+      - fit_mask.py
+      - fit_mass.py
+      - fits/desert.npz
+      - fits/plumes.npz
+      - fits/published.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_lines
+          - fit_mask
+          - fit_mass
+          - make_plumes
+    outs:
+      - fits/lines.json
+  fit_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_wind.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - balance.py
+      - data
+      - fit_mask.py
+      - fit_mass.py
+      - fit_wind.py
+      - fits/desert.npz
+      - fits/plumes.npz
+      - fits/published.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_lines
+          - fit_mask
+          - fit_mass
+          - fit_wind
+          - make_plumes
+    outs:
+      - fits/wind.json
+  fit_cut:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_cut.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - balance.py
+      - fit_cut.py
+      - fit_mask.py
+      - fit_mass.py
+      - fits/desert.npz
+      - fits/lines.json
+      - fits/plumes.npz
+      - fits/published.json
+      - fits/wind.json
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_cut
+          - fit_mask
+          - fit_mass
+          - make_plumes
+    outs:
+      - fits/cut.json
+  draw_mask_cost:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_mask_cost.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_mask_cost.py
+      - drawing.py
+      - fits/mask.json
+      - mask_cost.js
+      - mass.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/mask_cost
+      - ../../docs/apps/browser/data/methane-mask-cost
+  draw_mass_enhancement:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_mass_enhancement.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_mass_enhancement.py
+      - drawing.py
+      - fits/mask.json
+      - fits/mass.json
+      - mass.js
+      - mass_enhancement.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/mass_enhancement
+      - ../../docs/apps/browser/data/methane-mass-enhancement
+  draw_flux_lines:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_flux_lines.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_flux_lines.py
+      - drawing.py
+      - fits/lines.json
+      - fits/mask.json
+      - fits/mass.json
+      - flux_lines.js
+      - mass.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/flux_lines
+      - ../../docs/apps/browser/data/methane-flux-lines
+  draw_effective_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_effective_wind.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_effective_wind.py
+      - drawing.py
+      - effective_wind.js
+      - fits/wind.json
+      - mass.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/effective_wind
+      - ../../docs/apps/browser/data/methane-effective-wind
+  draw_broken_plumes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_broken_plumes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - broken_plumes.js
+      - draw_broken_plumes.py
+      - drawing.py
+      - fits/cut.json
+      - mass.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/broken_plumes
+      - ../../docs/apps/browser/data/methane-broken-plumes

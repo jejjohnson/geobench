@@ -159,3 +159,8 @@
 /methane-unet
 /methane-labels
 /methane-fair
+/methane-flux-lines
+/methane-mask-cost
+/methane-mass-enhancement
+/methane-broken-plumes
+/methane-effective-wind

@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much does a leak depend on what we call the length of its plume.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-mass-enhancement
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "One mass, three lengths"
+report: ftm-mass-balance
+drawn_by: draw_mass_enhancement
+hidden: "The size of 400 simulated leaks"
+seen: "The gas in a mask, its length and the wind at 10 m"
+rival: straight-line
+verdict: >-
+  With the wind at 10 m, the circle around the leak gives 0.97 times the true leak in the middle, the longest way across 0.89 and the square root of the area 2.57. In the published outlines our masses are within 7 % of Carbon Mapper's for the four plumes that have an outline of their own.
+# The figures of the page, by the name of their file: the stage `draw_mass_enhancement` writes them for this page.
+figures:
+  sofar: "The mass grows with the distance"
+  length: "One mask, three lengths"
+  ensemble: "400 plumes, one wind, three answers"
+  published: "Twelve published plumes, weighed again"
+next: >-
+  Leaks that start and stop.
