@@ -24,7 +24,7 @@ if __name__ == "__main__":
             shown=[dict(rate=r, map=packed(s["map"], 20), truth=bits(s["truth"]), chance=packed(s["chance"], 100),
                         masks=[dict(beta=float(b), on=bits(m)) for b, m in s["masks"].items()], draws=[bits(m) for m in s["draws"]])
                    for r, s in zip((311, 548), f["shown"].values(), strict=True)],
-            honest={k: share(h) for k, h in zip(("weak", "best"), f["honest"].values(), strict=True)},
+            honest={k: share(h) for k, h in zip(("weak", "best"), f["honest"].values(), strict=True)} | dict(edges=[round(100 * e, 1) for e in next(iter(f["honest"].values()))["edges"]]),
             ways=[
                 way("each pixel alone", "f4", alone["test"]),
                 way("neighbours, pieces by evidence", "f1", chosen["test"]),

@@ -56,7 +56,7 @@ def split(parts, a, b, mask):
     mine = x > y
     right = (x[mine].sum() + y[~mine].sum()) / max(some.sum(), 1)
     two = bool(x.sum() and y.sum() and mine.any() and (y > x).any())
-    return two, float(right), mine, int((x + y >= 5).sum())
+    return two, float(right), mine, int((x + y >= RULE["touch"]).sum())
 
 
 def fields(scene, c):

@@ -10483,8 +10483,8 @@ stages:
       size: 2017
     - path: fit_touching.py
       hash: md5
-      md5: 1f618253f5dd234bf7e93e3c5ac7025a
-      size: 7495
+      md5: 491d9fed6bddc4a5cb4f8adac5b97953
+      size: 7507
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -12522,8 +12522,8 @@ stages:
       size: 8399
     - path: fit_touching.py
       hash: md5
-      md5: 1f618253f5dd234bf7e93e3c5ac7025a
-      size: 7495
+      md5: 491d9fed6bddc4a5cb4f8adac5b97953
+      size: 7507
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -16513,8 +16513,8 @@ stages:
       size: 15234
     - path: draw_neighbours.py
       hash: md5
-      md5: c9803bd42b24b1c806f263c2ee8ae5ba
-      size: 1481
+      md5: 810756580737d1dd7d89b7a8b7139c80
+      size: 1566
     - path: drawing.py
       hash: md5
       md5: f38803a580b510cafd2a9b1ac1f41590
@@ -16533,8 +16533,8 @@ stages:
       size: 7865
     - path: neighbours.js
       hash: md5
-      md5: 46f900cec4db20faef68ea82668aad1f
-      size: 4486
+      md5: 6e5a1779f47944cd86491e54337dc61a
+      size: 4542
     - path: pyproject.toml
       hash: md5
       md5: 3c2271166e5e08cabb06a86c6a754382
@@ -16564,13 +16564,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-neighbours
       hash: md5
-      md5: d5a63613fbbd9e60d3eca23f0ae1210c.dir
-      size: 649958
+      md5: 1fc9980f87568640c41fa1f46b503e06.dir
+      size: 650563
       nfiles: 5
     - path: html/neighbours
       hash: md5
-      md5: d5a63613fbbd9e60d3eca23f0ae1210c.dir
-      size: 649958
+      md5: 1fc9980f87568640c41fa1f46b503e06.dir
+      size: 650563
       nfiles: 5
   draw_ensemble:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_ensemble.py
