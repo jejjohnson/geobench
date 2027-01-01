@@ -31,7 +31,7 @@ if __name__ == "__main__":
 
     def lines(team):
         p = logit(np.clip(still[team].mean(0), 1e-7, 1 - 1e-7))
-        grid = np.linspace(-7, 16, 93)
+        grid = np.linspace(*c["lines"])
         return p, line_of(lambda e, v: e > v, p, clean, grid), high_for(p, low, clean, RULE["falses"])
 
     asked = [(size, team, *lines(team)) for size, group in teams.items() for team in group]

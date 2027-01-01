@@ -34,7 +34,7 @@ if __name__ == "__main__":
     c, world = CONFIG, World("desert")
     calm = lambda maps: np.where(world.clean, smooth(maps[0], "gaussian", c["width"]), -9)
     raw = lambda maps: np.where(world.clean, maps[0], -9)
-    grid = np.arange(0.3, 9, 0.02)
+    grid = np.arange(*c["grid"])
     out = dict(areas=[], merge=[])
     for source, map_ in dict(raw=raw, calm=calm).items():
         empty = map_(world.empty)
@@ -98,7 +98,7 @@ if __name__ == "__main__":
             z = v
         lines[w] = z
     counts, rows = [], []
-    for _, k, maps, gas, names in world.leaks("test", [2, 3, 4]):
+    for _, k, maps, gas, names in world.leaks("test", q["rates"]):
         truth = np.where(gas > RULE["seen"], names, 0)
         masks, sure = [], []
         for w, z in lines.items():
@@ -111,6 +111,6 @@ if __name__ == "__main__":
         found = np.setdiff1d(truth[np.any(masks, 0)], [0]).size
         counts.append((k, found, len(masks), len(np.setdiff1d(kept, [0]))))
     counts = np.array(counts)
-    out["scales"] = {k: counts[counts[:, 0] == k, 1:].sum(0).tolist() for k in (2, 3, 4)}
+    out["scales"] = {k: counts[counts[:, 0] == k, 1:].sum(0).tolist() for k in q["rates"]}
     print("found, candidates, kept", out["scales"], lines)
     save("pieces", out)

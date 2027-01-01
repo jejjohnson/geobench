@@ -9529,7 +9529,7 @@ stages:
       size: 3691
     - path: fit_pieces.py
       hash: md5
-      md5: 9ed2a421460ba491a2dc1d7a19e7379b
+      md5: edcbeecda38409fbbc4aab7012b6fa09
       size: 5721
     - path: fit_two_thresholds.py
       hash: md5
@@ -9852,6 +9852,10 @@ stages:
       ../../configs/reports/ftm-segmentation.yaml:
         fit_pieces:
           width: 1.25
+          grid:
+          - 0.3
+          - 9.0
+          - 0.02
           areas:
           - 1
           - 2
@@ -9878,6 +9882,10 @@ stages:
             - 1.25
             - 2.5
             same: 0.3
+            rates:
+            - 2
+            - 3
+            - 4
           piece:
             layout: 1
             rate: 3
@@ -9999,8 +10007,8 @@ stages:
       size: 3691
     - path: fit_morphology.py
       hash: md5
-      md5: c652d82854db52af54bf69c14f04c539
-      size: 3664
+      md5: ceac3f379e1861452be3b42ccd61eab1
+      size: 3665
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -10322,6 +10330,13 @@ stages:
       ../../configs/reports/ftm-segmentation.yaml:
         fit_morphology:
           width: 1.25
+          lines:
+          - 0.6
+          - 1.7
+          grid:
+          - 0.4
+          - 6.0
+          - 0.02
           holes: 20
           blowout:
             rate: 15000.0
@@ -10926,8 +10941,8 @@ stages:
       size: 3691
     - path: fit_level_sets.py
       hash: md5
-      md5: f89bb0662069a14e2773f7fd181e9bd0
-      size: 6180
+      md5: dd03e49b79959f1a3775de34b0b40b68
+      size: 6184
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -11304,6 +11319,11 @@ stages:
             - 40
             - 80
             - 150
+            side: 48
+            lengths:
+            - 0.0
+            - 0.1
+            - 0.4
         fit_two_thresholds:
           width: 1.25
           lows:
@@ -11891,8 +11911,8 @@ stages:
       size: 3691
     - path: fit_network_masks.py
       hash: md5
-      md5: 7bd455354d8e85d81f800e4b1098aaf5
-      size: 9367
+      md5: bc5014b90d1907faa7b87aa2463d81b1
+      size: 9363
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -12307,6 +12327,10 @@ stages:
             core: 40
             doubt: 400
             edge: 0.3
+            cuts:
+            - 0.02
+            - 0.98
+            - 49
         fit_shown:
           leaks:
             straight:
@@ -13034,8 +13058,8 @@ stages:
       size: 3691
     - path: fit_score_masks.py
       hash: md5
-      md5: 7f1b776e7d5cc2f1550277b339aba7a7
-      size: 6896
+      md5: cafc042e5d0d3bfb7a7d826efe358bd2
+      size: 6897
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -13401,6 +13425,10 @@ stages:
             - 600
       ../../configs/reports/ftm-segmentation.yaml:
         fit_score_masks:
+          shown:
+          - 2
+          - 3
+          - 4
           width: 1.25
           two:
           - 0.6
@@ -13548,12 +13576,12 @@ stages:
       size: 3691
     - path: fit_level_sets.py
       hash: md5
-      md5: f89bb0662069a14e2773f7fd181e9bd0
-      size: 6180
+      md5: dd03e49b79959f1a3775de34b0b40b68
+      size: 6184
     - path: fit_neighbours.py
       hash: md5
-      md5: 3f2bff8481437b7ecd3393c6f33bd843
-      size: 8013
+      md5: 51ddf8ea25e24e51a93eee829ead1134
+      size: 8017
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -13938,7 +13966,15 @@ stages:
             - 40
             - 80
             - 150
+            side: 48
+            lengths:
+            - 0.0
+            - 0.1
+            - 0.4
         fit_neighbours:
+          shown:
+          - 2
+          - 3
           prices:
           - 0.0
           - 0.5
@@ -14117,12 +14153,12 @@ stages:
       size: 3691
     - path: fit_ensemble.py
       hash: md5
-      md5: 99a7c728e34f9d4daeca23e74f2474b6
-      size: 6727
+      md5: 921782b168d30c1f89aa118120b60cab
+      size: 6728
     - path: fit_network_masks.py
       hash: md5
-      md5: 7bd455354d8e85d81f800e4b1098aaf5
-      size: 9367
+      md5: bc5014b90d1907faa7b87aa2463d81b1
+      size: 9363
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -14541,6 +14577,10 @@ stages:
           - 0.95
           - 0.98
           - 1.0
+          lines:
+          - -7.0
+          - 16.0
+          - 93
           teams:
           - 2
           - 4
@@ -14590,6 +14630,10 @@ stages:
             core: 40
             doubt: 400
             edge: 0.3
+            cuts:
+            - 0.02
+            - 0.98
+            - 49
         fit_shown:
           leaks:
             straight:
@@ -16102,8 +16146,8 @@ stages:
       size: 7865
     - path: network_masks.js
       hash: md5
-      md5: c7f649900cef7077d73dfecdc0f7704b
-      size: 4457
+      md5: e24015654daa6b6165bd3c4cb14226e7
+      size: 4528
     - path: pyproject.toml
       hash: md5
       md5: 3c2271166e5e08cabb06a86c6a754382
@@ -16133,13 +16177,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-network-masks
       hash: md5
-      md5: 2c496f0ca6492a4da5cf5c5124642afd.dir
-      size: 1770721
+      md5: 07144e4f2e73f88321d21fd4cf17ea31.dir
+      size: 1771076
       nfiles: 5
     - path: html/network_masks
       hash: md5
-      md5: 2c496f0ca6492a4da5cf5c5124642afd.dir
-      size: 1770721
+      md5: 07144e4f2e73f88321d21fd4cf17ea31.dir
+      size: 1771076
       nfiles: 5
   draw_one_each:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_one_each.py
@@ -16534,8 +16578,8 @@ stages:
       size: 2559
     - path: ensemble.js
       hash: md5
-      md5: a2ff8677852e3ab23e9704ed44e94c7e
-      size: 5207
+      md5: 30cfd3cdc5031de9da75b03ffddfc02f
+      size: 5278
     - path: fits/ensemble.json
       hash: md5
       md5: 18793f6758b4d32b6aaef876d87362ab
@@ -16573,13 +16617,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-ensemble
       hash: md5
-      md5: 367174de7c824a268fb75c0b881740ad.dir
-      size: 2508601
+      md5: 8939f3ad09f052bab5af25d35b86a251.dir
+      size: 2508956
       nfiles: 5
     - path: html/ensemble
       hash: md5
-      md5: 367174de7c824a268fb75c0b881740ad.dir
-      size: 2508601
+      md5: 8939f3ad09f052bab5af25d35b86a251.dir
+      size: 2508956
       nfiles: 5
   draw_excursion:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_excursion.py

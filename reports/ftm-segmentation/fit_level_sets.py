@@ -134,11 +134,11 @@ if __name__ == "__main__":
             continue
         for leak in f["leaks"]:
             truth = (names == leak) & (gas > RULE["seen"])
-            box = square(truth, 48)
+            box = square(truth, f["side"])
             m = smooth(maps[0], "gaussian", c["width"])[box]
             r, q = np.unravel_index(np.where(truth[box], m, -9).argmax(), m.shape)
             rows, columns = np.indices(m.shape)
             disc = np.hypot(rows - r, columns - q) <= f["radius"]
-            steps = {n: {str(s): (moved(m, disc, n, s) if s else disc).astype(int).tolist() for s in f["keep"]} for n in (0.0, 0.1, 0.4)}
+            steps = {n: {str(s): (moved(m, disc, n, s) if s else disc).astype(int).tolist() for s in f["keep"]} for n in f["lengths"]}
             out["shown"].append(dict(map=m.round(2).tolist(), truth=truth[box].astype(int).tolist(), steps=steps))
     save("level_sets", out)

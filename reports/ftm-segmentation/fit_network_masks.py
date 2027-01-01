@@ -151,7 +151,7 @@ if __name__ == "__main__":
 
     # 5. the best cut of honest probabilities
     t = c["toy"]
-    grid = np.linspace(0.02, 0.98, 49)
+    grid = np.linspace(*t["cuts"])
     best = []
     for q in grid:
         p = np.concatenate([np.ones(t["core"]), np.full(t["doubt"], q)])

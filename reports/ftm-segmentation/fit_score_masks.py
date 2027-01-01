@@ -64,7 +64,7 @@ if __name__ == "__main__":
             on, t = drawn > 0, truth > 0
             dots[n][k] += (on & t).sum(), on.sum(), t.sum()
             leaks[n].setdefault(k, []).append(compare(mask, maps, gas, names, old[n]))
-            if i == 0 and k in (2, 3, 4):
+            if i == 0 and k in c["shown"]:
                 shown.setdefault(k, dict(truth=real.tolist(), pairs={}))[n] = drawn.tolist()
                 table = overlaps(real, drawn)
                 found = [pairs(table, m) for m in c["needs"]]  # a plume, its piece and their overlap

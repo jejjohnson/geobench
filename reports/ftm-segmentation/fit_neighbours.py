@@ -140,7 +140,7 @@ if __name__ == "__main__":
     # 4. one leak to look at
     layout, leak = SHOWN["leaks"]["split"]
     out["shown"] = {}
-    for i, k, maps, gas, names in world.leaks("test", [2, 3]):
+    for i, k, maps, gas, names in world.leaks("test", c["shown"]):
         if i != layout:
             continue
         box = box_of(names == leak, SHOWN["side"])

@@ -44,13 +44,16 @@ fit_two_thresholds:  # 17.3
 
 fit_pieces:  # 17.4
   width: 1.25
+  grid: [0.3, 9.0, 0.02]  # noises: from, to and the step, to look for the promise
   areas: [1, 2, 3, 5, 8, 12, 20, 30, 50]  # pixels, the smallest piece
   merge: {gaps: [0, 2, 4, 6, 8, 12], line: 5, least: 5}  # pixels between two pieces; `line`: the smallest area whose line is used
-  scales: {widths: [0.7, 1.25, 2.5], same: 0.3}  # blurs that each give candidates, and the overlap from which two are one plume
+  scales: {widths: [0.7, 1.25, 2.5], same: 0.3, rates: [2, 3, 4]}  # blurs that each give candidates, and the overlap from which two are one plume
   piece: {layout: 1, rate: 3, side: 70}
 
 fit_morphology:  # 17.5
   width: 1.25
+  lines: [0.6, 1.7]  # low and high, of 17.3
+  grid: [0.4, 6.0, 0.02]  # noises: from, to and the step, to look for the promise
   holes: 20  # pixels, what is filled after closing
   # one huge leak: kg/h, m/s, pixels of its box, where its source is in the scene, a line on the unsmoothed map, and the holes that are filled
   blowout: {rate: 15000.0, wind: 4.0, reach: 1040, seed: 29, row: 60, column: 100, line: 1.3, holes: 100}
@@ -84,7 +87,7 @@ fit_level_sets:  # 17.7
   steps: 150
   leaks: 12  # of each layout
   flat: {weights: [0.4, 0.5, 0.75, 1.0, 1.5, 2.0], lows: [0.2, 0.3, 0.4, 0.5, 0.6, 0.8]}  # total variation, then two lines
-  front: {layout: 2, rate: 4, leaks: [3, 5, 9], radius: 3, keep: [0, 5, 10, 20, 40, 80, 150]}  # from a small disc on the peak
+  front: {layout: 2, rate: 4, leaks: [3, 5, 9], radius: 3, keep: [0, 5, 10, 20, 40, 80, 150], side: 48, lengths: [0.0, 0.1, 0.4]}  # from a small disc on the peak
 
 fit_wind_cone:  # 17.8
   width: 1.25
@@ -127,7 +130,7 @@ fit_network_masks:  # 17.9
   low: [0.1, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9]  # probabilities, for the line that draws
   shown: [2, 3, 5]  # the indices of the sizes that the figure shows
   rim: 8  # pixels of ground around a plume, for the best cut
-  toy: {core: 40, doubt: 400, edge: 0.3}  # pixels that are surely plume, pixels in doubt, and the chance of these
+  toy: {core: 40, doubt: 400, edge: 0.3, cuts: [0.02, 0.98, 49]}  # pixels that are surely plume, pixels in doubt, and the chance of these
 
 fit_one_each:  # 17.10
   seeds: [1, 2]
@@ -140,15 +143,17 @@ fit_one_each:  # 17.10
   lines: [-7.0, 16.0, 921]  # logits, to look for the promise
 
 fit_score_masks:  # 17.11
+  shown: [2, 3, 4]  # the indices of the sizes in the scene that is shown
   width: 1.25
   two: [0.6]  # the low line
   flat: [0.5, 0.5]  # total variation's weight and its low line
   net: city
-  needs: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]  # the same, for the slider of a figure, in even steps
+  needs: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]  # the overlap a find needs, for the slider of a figure, in even steps
   match: [0.1, 0.25, 0.5]  # the overlap from which a drawn piece and a plume are the same
   shifts: [0, 1, 2, 3]  # pixels
 
 fit_neighbours:  # 17.12
+  shown: [2, 3]  # the indices of the sizes that the figure shows
   prices: [0.0, 0.5, 1.0, 2.0, 3.0]  # beta, the reward for a neighbour that agrees
   low: [-0.5, 0.0, 0.5, 1.0]  # the price of a plume pixel, in nats, before pieces are chosen by their evidence
   gas: [1.5, 1.2]  # noises, the mean and the spread of a plume's pixel, near those of the practice leaks
@@ -159,6 +164,7 @@ fit_neighbours:  # 17.12
 fit_ensemble:  # 17.13
   nets: [desert, desert_b, desert_c, member_4, member_5, member_6, member_7, member_8]
   edges: [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1.0]
+  lines: [-7.0, 16.0, 93]  # logits, to look for the promise
   teams: [2, 4]  # how many are asked together, beside one and all
   draws: 8  # of such teams
   low: 0.9  # the probability at which two lines draw, as 17.9 chose

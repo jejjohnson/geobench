@@ -50,7 +50,7 @@ if __name__ == "__main__":
         raw=lambda maps: np.where(world.clean, maps[0], -9),
         calm=lambda maps: np.where(world.clean, smooth(maps[0], "gaussian", c["width"]), -9),
     )  # fmt: skip
-    grid = np.arange(0.4, 6, 0.02)
+    grid = np.arange(*c["grid"])
     for source, view in views.items():
         still = view(world.empty)
         for name, way in WAYS.items():
@@ -71,7 +71,7 @@ if __name__ == "__main__":
         "close": close_mask(raw),
         "close, then fill": remove_small_holes(close_mask(raw), b["holes"]),
         "open, then close": close_mask(open_mask(raw)),
-        "blur and two lines": grown(smooth(map_, "gaussian", c["width"]), 0.6, 1.7),
+        "blur and two lines": grown(smooth(map_, "gaussian", c["width"]), *c["lines"]),
     }
     size = scene.pixel[0] * scene.pixel[1]  # m2
     for name, mask in dict(truth=truth, **masks).items():
