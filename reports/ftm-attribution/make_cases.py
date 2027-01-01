@@ -62,9 +62,10 @@ def cases(name, part):
 
 
 if __name__ == "__main__":
-    parts = {name: CONFIG.get(name, 0) // CONFIG["part"] for name in SETS[:-1]} | {
-        SETS[-1]: 1
-    }
+    for name in SETS[:-1]:
+        if not CONFIG[name] or CONFIG[name] % CONFIG["part"]:
+            raise ValueError(f"make_cases.{name} must be a multiple of make_cases.part")
+    parts = {name: CONFIG[name] // CONFIG["part"] for name in SETS[:-1]} | {SETS[-1]: 1}
     made = run_jobs(cases, [(name, k) for name in SETS for k in range(parts[name])])
     out = {}
     for name in SETS:
