@@ -2198,8 +2198,8 @@ stages:
       size: 1294
     - path: fit_plume.js
       hash: md5
-      md5: 2f7e115417364a2cededaefca611e804
-      size: 4710
+      md5: fd48b4ebe7fc040671fe90e64cab6b20
+      size: 4766
     - path: fits/picture.json
       hash: md5
       md5: 1506cda4e8c36383527ca7cb5c84fdfa
@@ -2215,13 +2215,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-fit-plume
       hash: md5
-      md5: ec1cadd075f0d65247e189c363d30c3e.dir
-      size: 614246
+      md5: 938848a848b5010f9e7d3fe3b0bb5931.dir
+      size: 614526
       nfiles: 5
     - path: html/fit_plume
       hash: md5
-      md5: ec1cadd075f0d65247e189c363d30c3e.dir
-      size: 614246
+      md5: 938848a848b5010f9e7d3fe3b0bb5931.dir
+      size: 614526
       nfiles: 5
   draw_rate_or_wind:
     cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 

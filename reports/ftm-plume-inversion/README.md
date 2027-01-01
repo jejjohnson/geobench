@@ -16,6 +16,8 @@ Both come from `reports/ftm-mass-balance`: 400 simulated leaks in worlds of thei
 
 The eddies are waves with random phases and not a solution of the equations of motion, so a simulated plume stands in for one from a large-eddy simulation and doesn't replace it.
 
+The pictures that the networks learn from, and the chain, average the gas over 3 x 3 pixels before the filter reads it. The test pictures are read pixel by pixel and averaged after. The filter bends, so the order matters a little: on the test plumes it moves the networks' answers by 0.5 % at 1,500 kg/h and by 2.5 % at 15,000.
+
 The plume of the fits is a chain of smooth puffs, straight or bent. It never saw the eddies. The effective wind and the plume's own error are learned on every second of the 400 plumes, and each score is on the others.
 
 | File | What it is |
