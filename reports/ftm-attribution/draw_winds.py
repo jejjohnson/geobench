@@ -2,7 +2,7 @@
 
 import numpy as np
 from drawing import draw, field, fit, gas
-from field import wrapped
+from field import CELLS, wrapped
 from fit_winds import CONFIG
 
 from geobench.tutorials.digits import thin
@@ -42,7 +42,7 @@ if __name__ == "__main__":
     ways, s = f["ways"], f["shown"]
     row = lambda k, v, **more: dict(words=WORDS[k], value=v, colour=COLOURS[k], **more)
     degrees = lambda a: round(float(np.degrees(a)), 1)
-    spread = np.array(s["std"]).reshape(50, 50)[::-1]
+    spread = np.array(s["std"]).reshape(CELLS, CELLS)[::-1]
     draw(
         "winds",
         "methane-many-winds",

@@ -9,6 +9,7 @@ from air import HERE
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial import cKDTree
 
+from geobench.tutorials.globe import local_map
 from geobench.tutorials.settings import read_settings
 
 
@@ -19,14 +20,12 @@ KINDS = [f"{size}, {tanks}" for tanks in ("no tanks", "tanks") for size in "SML"
 
 def flat(longitude, latitude):
     """Kilometres east and north of the origin."""
-    east, north = CONFIG["origin"]
-    return np.stack(
-        [
-            (np.asarray(longitude, float) - east) * 111.32 * np.cos(np.radians(north)),
-            (np.asarray(latitude, float) - north) * 110.9,
-        ],
-        -1,
+    place = np.asarray(latitude, float), np.asarray(longitude, float)
+    # a degree along the equator is a little longer than one along a meridian
+    east, north = (
+        local_map(*place, CONFIG["origin"][::-1], degree=d) for d in (111.32, 110.9)
     )
+    return np.stack([east[..., 0], north[..., 1]], -1)
 
 
 def read(path):

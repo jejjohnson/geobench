@@ -7,7 +7,7 @@ import numpy as np
 import numpyro
 import numpyro.distributions as dist
 from air import Footprints
-from field import NOISE, Field
+from field import CELLS, NOISE, Field
 from numpyro.infer import MCMC, NUTS, init_to_value
 from plumax.lagrangian import linear_gaussian_inversion
 from positive import one_step, repeated
@@ -152,7 +152,7 @@ if __name__ == "__main__":
             )
             shown = dict(
                 true=true.tolist(),
-                seen=(picture * NOISE).reshape(50, 50).tolist(),
+                seen=(picture * NOISE).reshape(CELLS, CELLS).tolist(),
                 wide=open_.tolist(),
                 width=far.tolist(),
                 once=once.tolist(),

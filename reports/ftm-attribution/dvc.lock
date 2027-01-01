@@ -8,6 +8,10 @@ stages:
       md5: 578e4a4741ff689d93273b0efe440b0e.dir
       size: 2441859
       nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -26,8 +30,8 @@ stages:
       size: 1533772
     - path: make_field.py
       hash: md5
-      md5: 4b769d5c70b768f2a826c5f31f55d8a6
-      size: 6535
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
     - path: pyproject.toml
       hash: md5
       md5: 996851a8b9a1e23739f4b9c56549a259
@@ -909,6 +913,10 @@ stages:
       md5: 578e4a4741ff689d93273b0efe440b0e.dir
       size: 2441859
       nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/groups.py
       hash: md5
       md5: 6f6f08b726f4caefddfef7b7c8349992
@@ -955,8 +963,8 @@ stages:
       size: 779
     - path: make_field.py
       hash: md5
-      md5: 4b769d5c70b768f2a826c5f31f55d8a6
-      size: 6535
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
     - path: pyproject.toml
       hash: md5
       md5: 996851a8b9a1e23739f4b9c56549a259
@@ -1315,6 +1323,10 @@ stages:
       md5: 578e4a4741ff689d93273b0efe440b0e.dir
       size: 2441859
       nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/groups.py
       hash: md5
       md5: 6f6f08b726f4caefddfef7b7c8349992
@@ -1361,8 +1373,8 @@ stages:
       size: 779
     - path: make_field.py
       hash: md5
-      md5: 4b769d5c70b768f2a826c5f31f55d8a6
-      size: 6535
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
     - path: pyproject.toml
       hash: md5
       md5: 996851a8b9a1e23739f4b9c56549a259
@@ -1554,8 +1566,8 @@ stages:
       size: 4242
     - path: fit_positive.py
       hash: md5
-      md5: 5fda636d86b34a19a053b2766d10dad0
-      size: 8117
+      md5: 586705e77a29bfc45b28fa48a6abce4c
+      size: 8130
     - path: fits/footprints.npz
       hash: md5
       md5: cb53f1f456c9a2d2c8822d7bec8889d8
@@ -3026,8 +3038,8 @@ stages:
       size: 4242
     - path: fit_positive.py
       hash: md5
-      md5: 5fda636d86b34a19a053b2766d10dad0
-      size: 8117
+      md5: 586705e77a29bfc45b28fa48a6abce4c
+      size: 8130
     - path: fits/footprints.npz
       hash: md5
       md5: cb53f1f456c9a2d2c8822d7bec8889d8
@@ -3237,6 +3249,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
     - path: ../../src/geobench/tutorials/groups.py
       hash: md5
       md5: 6f6f08b726f4caefddfef7b7c8349992
@@ -3315,8 +3331,8 @@ stages:
       size: 24651
     - path: draw_winds.py
       hash: md5
-      md5: 8a8ec8d993b28c4426c8dd15b87aa97e
-      size: 3156
+      md5: db5e5eb1d4e8e6ac5b39c1cb7a0adddf
+      size: 3169
     - path: drawing.py
       hash: md5
       md5: 033a84854e12ca0bbd97b662ec14a710
@@ -3343,8 +3359,8 @@ stages:
       size: 183711
     - path: make_field.py
       hash: md5
-      md5: 4b769d5c70b768f2a826c5f31f55d8a6
-      size: 6535
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
     - path: pyproject.toml
       hash: md5
       md5: 996851a8b9a1e23739f4b9c56549a259
