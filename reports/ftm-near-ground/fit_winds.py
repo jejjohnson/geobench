@@ -185,9 +185,10 @@ def learn(wind, model_wind):
     def cost(x):
         rule = (np.exp(x[0]), np.exp(x[1]), np.exp(x[2]))
         p = chance_below(high, model_wind, rule) - chance_below(low, model_wind, rule)
-        return -np.mean(np.log(np.maximum(p, 1e-12)))
+        return -np.mean(np.log(np.maximum(p, CONFIG["learn"]["floor"])))
 
-    return np.exp(minimize(cost, np.log([1.0, 1.0, 0.2]), method="Nelder-Mead").x)
+    start = np.log(CONFIG["learn"]["start"])
+    return np.exp(minimize(cost, start, method="Nelder-Mead").x)
 
 
 def held(low_chance, high_chance, rng):

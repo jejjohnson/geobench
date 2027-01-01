@@ -93,7 +93,7 @@ def balloon_winds():
         levels = held["levels"][held["levels"][:, 0] == k]
         up, speed = levels[:, 1] - levels[0, 1], levels[:, 6]
         good = np.isfinite(speed) & np.isfinite(up)
-        if not good[0] or good.sum() < 4:
+        if not good[0] or good.sum() < CONFIG["fewest_levels"]:
             rows.append(np.full(len(heights), np.nan))
             continue
         # the wind on the ground is the airport's, at 10 m

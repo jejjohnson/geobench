@@ -153,7 +153,8 @@ def columns():
         windy = np.isfinite(speed) & np.isfinite(z) & np.isfinite(turn)
         # no wind is made up above the highest one that the balloon sent
         good &= z <= z[windy].max(initial=-1.0)
-        if good.sum() < 4 or windy.sum() < 4 or not (good[0] and windy[0]):
+        few = min(good.sum(), windy.sum()) < CONFIG["fewest_levels"]
+        if few or not (good[0] and windy[0]):
             continue
         # the water in the air makes it lighter
         vapour = rh / 100 * saturation_vapour_pressure(t + 273.15)  # Pa
@@ -242,7 +243,7 @@ def lid_at_work(d, letter):
         half=float(np.median(far)),
         near=float(np.mean(far < rule["far"])),
         depth=np.quantile(depth, WEATHER["range"]),
-        sorted=np.quantile(far, np.linspace(0, 1, 101)),
+        sorted=np.quantile(far, np.linspace(0, 1, CONFIG["shares"])),
     )
 
 

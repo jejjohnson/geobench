@@ -89,8 +89,8 @@ stages:
       size: 401153
     - path: fit_winds.py
       hash: md5
-      md5: f42cff3905e09cc452cb5544e1624e04
-      size: 13322
+      md5: c55eeb4e004cdcf191253b326ec92ec2
+      size: 13368
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -317,6 +317,12 @@ stages:
           - 0.8
           - 0.9
           - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
           flat: 0.3
           seed: 23
           leak:
@@ -386,8 +392,8 @@ stages:
       size: 401153
     - path: fit_profile.py
       hash: md5
-      md5: e478cc8781da614dbdcadcb79547ef37
-      size: 7565
+      md5: 8bccea9eb72e0b299e406e50f885b7d6
+      size: 7587
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -572,6 +578,7 @@ stages:
           - 700
           - 1000
           - 1500
+          fewest_levels: 4
           months:
           - 1
           - 3
@@ -701,8 +708,8 @@ stages:
       size: 1119
     - path: fit_profile.py
       hash: md5
-      md5: e478cc8781da614dbdcadcb79547ef37
-      size: 7565
+      md5: 8bccea9eb72e0b299e406e50f885b7d6
+      size: 7587
     - path: fits/profile.json
       hash: md5
       md5: 9a869a7322616beabc0e91d900a8dd60
@@ -933,6 +940,7 @@ stages:
           - 700
           - 1000
           - 1500
+          fewest_levels: 4
           months:
           - 1
           - 3
@@ -1068,8 +1076,8 @@ stages:
       size: 1119
     - path: fit_winds.py
       hash: md5
-      md5: f42cff3905e09cc452cb5544e1624e04
-      size: 13322
+      md5: c55eeb4e004cdcf191253b326ec92ec2
+      size: 13368
     - path: fits/winds.json
       hash: md5
       md5: 37c37b20c102a962761e225e0d60fe1b
@@ -1304,6 +1312,12 @@ stages:
           - 0.8
           - 0.9
           - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
           flat: 0.3
           seed: 23
           leak:
@@ -1375,8 +1389,8 @@ stages:
       size: 423904
     - path: fit_letters.py
       hash: md5
-      md5: 7f8d21bc96e299883071a70547faef12
-      size: 10100
+      md5: 18b965c62a73cc5e30dfe7f1aa9aac44
+      size: 10152
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -1561,6 +1575,8 @@ stages:
             distance: 1000.0
             height: 1.5
             gas: 0.656
+          fewest_levels: 4
+          shares: 101
           shown_at:
             from: 100.0
             to: 10000.0
@@ -1676,8 +1692,8 @@ stages:
       size: 1119
     - path: fit_letters.py
       hash: md5
-      md5: 7f8d21bc96e299883071a70547faef12
-      size: 10100
+      md5: 18b965c62a73cc5e30dfe7f1aa9aac44
+      size: 10152
     - path: fits/letters.json
       hash: md5
       md5: 5a75da289a38608f5c97b4afbfd61b9b
@@ -1870,6 +1886,8 @@ stages:
             distance: 1000.0
             height: 1.5
             gas: 0.656
+          fewest_levels: 4
+          shares: 101
           shown_at:
             from: 100.0
             to: 10000.0
