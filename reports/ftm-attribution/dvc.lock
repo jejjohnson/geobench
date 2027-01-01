@@ -2013,8 +2013,8 @@ stages:
       size: 24651
     - path: draw_footprint.py
       hash: md5
-      md5: eeb352569b6a69c839af0b51d14721af
-      size: 3070
+      md5: 3383cf65d64fb6bdbc5aa33a0a0f99cf
+      size: 3228
     - path: drawing.py
       hash: md5
       md5: 75538e2fe3c5132bb9d7db8d9e68c701

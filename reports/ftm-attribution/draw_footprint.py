@@ -24,17 +24,19 @@ UNIT = 1e6 * 1000 / 3600  # mg m-2 for 1,000 kg/h, from kg m-2 for 1 kg/s
 if __name__ == "__main__":
     f = fit("footprint")
     film = np.array(f["film"])
-    # 2.5 km to each side of the wind; the torn plumes have 3 km and start 100 m
-    # earlier
-    strip = lambda k: np.squeeze(np.array(f[k]))[:, 15:65] * UNIT
-    torn = lambda k: np.array(f["torn"][k]).T[1:, 5:55] * UNIT / CONFIG["wind"]
+    # 2.5 km to each side of the wind, or less if the footprint is narrower; the torn
+    # plumes start one cell earlier
+    wide = round(min(2500.0, AIR["aside"]) / CELL)
+    crop = lambda m: m[:, m.shape[1] // 2 - wide : m.shape[1] // 2 + wide] * UNIT
+    strip = lambda k: crop(np.squeeze(np.array(f[k])))
+    torn = lambda k: crop(np.array(f["torn"][k]).T[1:]) / CONFIG["wind"]
     maps = dict(
         full=strip("full"), forward=strip("forward"), mean=torn("mean"), one=torn("one")
     )
     size = min(len(m) for m in maps.values()) // 2 * 2
-    half = lambda m: m[:size].reshape(size // 2, 2, 25, 2).mean((1, 3))
+    half = lambda m: m[:size].reshape(size // 2, 2, wide, 2).mean((1, 3))
     small = {k: half(m).T for k, m in maps.items()}
-    middle = lambda m: m[:, 24:26].mean(1)
+    middle = lambda m: m[:, wide - 1 : wide + 1].mean(1)
     errors = np.array(f["noise"])
     share = lambda k: (np.cumsum(f[k]) / np.sum(f[k])).tolist()
     along = {k: middle(maps[k]) for k in ("full", "forward")}
