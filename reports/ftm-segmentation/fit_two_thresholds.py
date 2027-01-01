@@ -24,7 +24,7 @@ def grown(map_, low, high, least=CONFIG["seeds"]):
 def high_for(map_, low, clean, false):
     """The lowest high line that leaves at most so many pieces in the clean ground."""
     parts = pieces((map_ > low) & clean)
-    tops = np.zeros(parts.max() + 1)
+    tops = np.full(parts.max() + 1, -np.inf)
     np.maximum.at(tops, parts.ravel(), map_.ravel())
     tops = np.sort(tops[1:])[::-1]
     return float(max(tops[false], low)) if len(tops) > false else float(low)
