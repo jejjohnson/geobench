@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: whether a model in which neighbours agree draws better than a line, and whether its probabilities are honest.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-neighbours
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A graph cut for plume masks"
+report: ftm-segmentation
+drawn_by: draw_neighbours
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  A minimum cut finds the best mask of a scene. With pieces chosen by their evidence its overlap is 0.52 at 548 kg/h, against 0.46 without neighbours, 0.19 for one line on each pixel and 0.59 for total variation with two lines. Its probabilities are far off: where it says 55 %, it is 10 %.
+# The figures of the page, by the name of their file: the stage `draw_neighbours` writes them for this page.
+figures:
+  ising: "Neighbours that agree, and no map"
+  agree: "How much should neighbours agree?"
+  honest: "Is the chance of a pixel honest?"
+  sizes: "Is it worth it?"
+next: >-
+  A model of noise that hangs together.

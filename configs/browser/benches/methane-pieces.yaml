@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how large a piece must be to count, and when two are one plume.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-pieces
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Pieces of a plume mask"
+report: ftm-segmentation
+drawn_by: draw_pieces
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  With at least 50 touching pixels a line of 1.2 noises does on the raw map, and large plumes are drawn with an overlap of 0.77 in place of 0.64. Small leaks pay for it. A gap of six pixels mends broken plumes and glues 2 to 4 % of the pieces to a neighbour. All settings are compared on the same leaks.
+# The figures of the page, by the name of their file: the stage `draw_pieces` writes them for this page.
+figures:
+  label: "From pixels to pieces"
+  trade: "The smallest piece sets the line"
+  gap: "Join what is near"
+  worth: "Small or large, found and drawn"
+next: >-
+  Gaps that depend on the wind.

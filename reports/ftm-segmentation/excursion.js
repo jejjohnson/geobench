@@ -1,0 +1,27 @@
+// ---- tutorial 17.14: a region that is above a level as a whole
+const D = DATA, RATES = [311, 548, 965, 1700], erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; }, normal = (x) => 0.5 * (1 + erf(x / Math.SQRT2)), perc = (v) => (v > 0.985 && v < 1 ? `${num(v * 100, 1)} %` : pc(v, 0));
+
+// ---- many pixels, each sure
+function coins(box, alt) {
+  const tools = make("div", box, "tools"), a = slider(tools, "Each pixel is right with a chance of", 0.9, 0.999, 0.001, 0.95, (v) => `${num(v * 100, 1)} %`), b = slider(tools, "Pixels that share their luck", 1, 40, 1, 1, (v) => String(v)), N = range(0, 200, 2); let f;
+  const p = plot(box, alt, (W) => { const H = 250, y = N.map((n) => a.value ** Math.max(n / b.value, n ? 1 : 0)); f = frame(W, H, [0, 200], [0, 1.05], { yticks: [], left: 48, xticks: [0, 50, 100, 150, 200].map((v) => [v, String(v)]), x: "pixels in the region", y: "chance that all are right" }); say(out, "For a region of 100 pixels the chance that all are right is ", [perc(a.value ** (100 / b.value))], "."); return [H, f.s + rules(f, W, shareRows) + upright(f, H, f.X(100), "muted") + line(path(N.map(f.X), y.map(f.Y)), "f1", 2.5) + dot(f.X(100), f.Y(a.value ** (100 / b.value)), "f1", 5)]; }); const out = quiet(box);
+  for (const s of [a, b]) s.input.addEventListener("input", () => { s.put(); p.redraw(); }); p.redraw();
+}
+
+// ---- a leak: the map, the guess, two draws, and the regions
+function field(box, alt) {
+  const S = D.shown.map((l) => l.map((s) => ({ ...s, rows: s.map.rows, columns: s.map.columns, M: opened(s.map), G: opened(s.gas), E: opened(s.mean), W: s.draws.map(opened), T: s.together.map(opened) }))), top = make("div", box, "tools"), tools = make("div", box, "tools"); let j = 0, k = 2, v = 1, z = 0, n = 0, go, A, B; const LOOK = ["the map", "the best guess", "a draw", "another draw"], sure = slider(tools, "How sure do you want to be?", 0.5, 0.99, 0.01, 0.95, (x) => pc(x, 0)), host = make("div", box), q = () => S[j][k];
+  key(box, [["ink", "true gas above the level"], ["f2", "all of it above, together"], ["f4", "pixel by pixel"]]); const out = quiet(box);
+  const calc = () => { const s = q(), T = above(s.G, D.levels[z]); A = Uint8Array.from(s.T[z], (x) => (x >= sure.value - 1e-9 ? 1 : 0)); B = Uint8Array.from(s.E, (x) => (normal((x - D.levels[z]) / s.sd) >= sure.value ? 1 : 0)); if (go) go(); let a = 0, b = 0; for (let i = 0; i < T.length; i++) { a += A[i] && !T[i]; b += B[i] && !T[i]; } say(out, "Together: ", [some(sum(A), "pixel")], `, ${a} of them wrong. Pixel by pixel: `, [some(sum(B), "pixel")], `, ${b} wrong. The truth has ${sum(T)}.`); };
+  const show = () => { const s = q(), c = host.querySelector("canvas"); if (c) c.remove(); go = null; calc(); const T = above(s.G, D.levels[z]), value = [s.M, s.E, ...s.W][v]; go = plate(host, alt, s.rows, s.columns, () => ({ value, full: v ? 2.5 : 6, layers: [{ on: T, colour: "ink", wide: 2 }, { on: B, colour: "f4", wide: 2 }, { on: A, colour: "f2", wide: 3, shade: 0.25 }] })); };
+  sure.input.addEventListener("input", () => { sure.put(); calc(); }); const put = (f) => (i) => { f(i); if (++n > 3) show(); }; pick(top, RATES.map(kgs), 2, put((i) => { k = i; })); if (S.length > 1) pick(top, D.names, 0, put((i) => { j = i; })); else n++; pick(top, LOOK, 1, put((i) => { v = i; })); pick(top, D.levels.map((x) => `above ${num(x, 1)} noises`), 0, put((i) => { z = i; }));
+}
+
+function promise(box, alt) {
+  const X = D.own.filter((r) => r.rule === "together").map((r) => r.sure), of = (R, rule, key) => X.map((s) => R.find((r) => r.sure === s && r.rule === rule)[key]), k = D.sizes[2], real = D.real.filter((r) => r.size === k), V = [["smooth gas, as assumed", D.own, "all_right"], ["real plumes", real, "all_right"], ["real plumes, 2 pixels off is fine", real, "nearly"]];
+  views(box, V.map((v) => v[0]), 0, V.map(([w, R, key_]) => (h) => { const a = of(R, "together", key_), b = of(R, "alone", key_); curves(h, `${alt}. Shown: ${w}`, { x: X, first: X.length - 1, ticks: X.map((s) => [s, pc(s, 0)]), xlab: "what we asked for", ylab: "regions that are right everywhere", y: [0, 1.05], rows: shareRows, lines: () => [{ y: a, colour: "f2", dots: true }, { y: b, colour: "f4", dots: true }, { y: X, colour: "muted", dash: true }], keys: [["f2", "together"], ["f4", "pixel by pixel"], ["muted", "the promise (dashed)"]], tell: (i) => [`Asked to be ${pc(X[i], 0)} sure: `, [pc(a[i], 0)], " of the regions drawn together are right everywhere, and ", [pc(b[i], 0)], " of those drawn pixel by pixel."] }); }));
+}
+
+function caught(box, alt) { const P = [0.5, 0.8, 0.95], C = ["f3", "f4", "f2"], y = P.map((p) => D.sizes.map((k) => D.real.find((r) => r.size === k && r.sure === p && r.rule === "together").caught)); curves(box, alt, { x: RATES, log: true, first: 2, ticks: [[300], [500], [1000], [1700]], xlab: "size of the leak, kg/h", ylab: "true pixels that are in the region", y: [0, 1.05], rows: shareRows, lines: () => y.map((v, k) => ({ y: v, colour: C[k], dots: true })), keys: P.map((p, k) => [C[k], `${pc(p, 0)} sure`]), tell: (i) => [`Leaks of ${kgs(RATES[i])}: the region that is 95 % sure holds `, [pc(y[2][i], 0)], " of the true pixels, and the one that is 50 % sure ", [pc(y[0][i], 0)], "."] }); }
+
+const FIGURES = { coins, field, promise, caught };

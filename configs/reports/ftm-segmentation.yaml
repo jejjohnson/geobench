@@ -1,0 +1,180 @@
+# The settings of reports/ftm-segmentation, a section for each script (geobench.tutorials.settings reads them).
+
+worlds:  # pictures with leaks of ours in them, whose every pixel of gas we know
+  rates: [100.0, 3000.0, 7]  # kg/h, from, to, how many; the wind is that of chapter 13, 3 m/s
+  layouts: {practice: 2, test: 6}  # of 24 leaks, for each rate. Settings are chosen on the first and judged on the second
+  seeds: {practice: 171, test: 172}
+  seen: 0.2  # noises: a pixel with this much gas belongs to the plume, as in chapter 16
+  touch: 5  # pixels, the smallest piece that counts
+  falses: 10  # false finds in the clean ground that every method may have, if it isn't said otherwise
+  tries: 400  # of the bootstrap over the leaks
+  redraws: 0  # the seed of these
+
+fit_shown:  # what the pages show: three leaks at every size (the layout of the test part, and the leak), and a piece of desert with many
+  leaks: {straight: [3, 2], bent: [0, 13], split: [3, 8]}
+  side: 80  # pixels
+  field: {layout: 3, rates: [0, 2, 3, 5], rows: [0, 180], columns: [170, 430]}
+
+fit_smooth:  # 17.1
+  widths: [0.0, 0.4, 0.5, 0.6, 0.7, 0.85, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0]  # pixels, of the Gaussian
+  sides: [1, 3, 5, 7]  # pixels, of the median's window
+  weights: [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]  # of total variation
+  piece: {layout: 0, rate: 3, rows: [60, 170], columns: [60, 220]}  # the piece that is shown, in the test leaks
+  cut: {length: 60, edge: [18, 42], high: 2.0, spike: 8, tall: 6.0, rows: 21, seed: 3}  # a made-up block of gas with one bad pixel, in noise of one
+
+fit_one_threshold:  # 17.2
+  width: 1.25  # pixels, of the blur that 17.1 chose
+  percentiles: [95, 98, 99, 99.5, 99.9]
+  fixed: 3.0  # times the blurred map's own noise, the usual rule of thumb
+  lines: [0.3, 3.5, 65]  # noises of the filter, where false pieces and overlap are counted
+  sides: [12, 16, 20, 30, 40, 60, 100, 160, 300]  # pixels, of a square around a plume that Otsu sees
+  same: 0.7  # noises, one line to compare with Otsu's in these squares
+  crops: 4  # the index of the leaks' size for the squares
+  bins: [-3.0, 8.0, 111]  # noises, of the histograms
+  # A plume of some share of a made-up map: a second bell curve so many noises away
+  two: {apart: [1.0, 2.0, 4.0, 8.0], shares: [0.001, 0.003, 0.01, 0.03, 0.1, 0.2, 0.3, 0.5], count: 400000, seed: 4}
+
+fit_two_thresholds:  # 17.3
+  width: 1.25
+  lows: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4]  # noises of the filter
+  seeds: 1  # pixels above the high line that a piece needs
+  flood: {lines: [-0.5, 1.5, 81], sizes: [40, 80, 160, 320], tries: 20, seed: 5}  # the largest piece of pure noise against the low line
+  piece: {layout: 3, rate: 3, side: 70}
+
+fit_pieces:  # 17.4
+  width: 1.25
+  areas: [1, 2, 3, 5, 8, 12, 20, 30, 50]  # pixels, the smallest piece
+  merge: {gaps: [0, 2, 4, 6, 8, 12], line: 5, least: 5}  # pixels between two pieces; `line`: the smallest area whose line is used
+  scales: {widths: [0.7, 1.25, 2.5], same: 0.3}  # blurs that each give candidates, and the overlap from which two are one plume
+  piece: {layout: 1, rate: 3, side: 70}
+
+fit_morphology:  # 17.5
+  width: 1.25
+  holes: 20  # pixels, what is filled after closing
+  # one huge leak: kg/h, m/s, pixels of its box, where its source is in the scene, a line on the unsmoothed map, and the holes that are filled
+  blowout: {rate: 15000.0, wind: 4.0, reach: 1040, seed: 29, row: 60, column: 100, line: 1.3, holes: 100}
+
+fields:  # leaks whose source and wind we keep, for the pages on neighbours and on the wind
+  wind: 3.0  # m/s
+  reach: 120  # pixels, the side of the box of a leak, with the source in the middle
+  own: 0.02  # of the largest value of a leak: a pixel with less isn't its own
+  tries: 20000
+
+fit_touching:  # 17.6
+  width: 1.25
+  lines: [0.6, 1.7]  # low and high, of 17.3
+  apart: [4, 6, 8, 12, 16, 24, 32, 48]  # pixels between two sources in the same wind
+  rates: [[1000.0, 1000.0], [1000.0, 3000.0]]  # kg/h of the two
+  pairs: 10  # in one copy of the scene
+  copies: 4
+  hills: [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]  # noises by which a peak must stand out to count as a plume
+  chosen: [1.5, 3.0]
+  marker: 1  # pixels around a known source that start its basin
+  side: 90  # pixels, of the pair that is shown
+  seed: 176
+
+fit_level_sets:  # 17.7
+  width: 1.25
+  lines: [0.6, 1.7]
+  sides: [16, 24, 32, 48, 64]  # pixels, of the square around a plume for a front that starts as a checkerboard
+  margin: 8  # pixels around the mask of 17.3, for a front that starts there
+  lengths: [0.0, 0.02, 0.05, 0.1, 0.2, 0.4]  # the price of a pixel of edge, on a map scaled from 0 to 1
+  rates: [2, 3, 4, 5]  # the indices of the sizes
+  steps: 150
+  leaks: 12  # of each layout
+  flat: {weights: [0.4, 0.5, 0.75, 1.0, 1.5, 2.0], lows: [0.2, 0.3, 0.4, 0.5, 0.6, 0.8]}  # total variation, then two lines
+  front: {layout: 2, rate: 4, leaks: [3, 5, 9], radius: 3, keep: [0, 5, 10, 20, 40, 80, 150]}  # from a small disc on the peak
+
+fit_wind_cone:  # 17.8
+  width: 1.25
+  lows: [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]
+  half: 30.0  # degrees
+  halves: [10, 20, 30, 45, 60, 90, 180]
+  wide: [0.5, 0.8, 1.0, 1.2]  # low lines for each of these; the best is shown
+  far: 2400.0  # m
+  near: 3  # pixels from the source where the piece has to begin
+  empty: 3000  # places without a leak
+  chances: [0.003, 0.01, 0.03, 0.1]  # of a false alarm at a place without a leak
+  narrow: [15.0, 30.0, 60.0]  # cones that are turned, each with the low line of `wide` that is best with the right wind
+  turns: [0, 10, 20, 30, 45, 60, 90, 135, 180]  # degrees by which the wind is wrong
+  wrong: 0.01  # the chance of a false alarm for these
+  each: 20
+  copies: 6
+  rates: [50.0, 1600.0, 8]
+  shown: {rates: [2, 3, 5], leaks: [0, 3, 5, 8], reach: 55}  # the indices of both
+  seed: 178
+
+crowd:  # 17.10: a network that says for each pixel whose it is
+  kinds: desert
+  copies: 20  # of each of the eight scenes
+  groups: 14  # pads in a copy
+  many: [1, 4]  # leaks of a pad, in one wind
+  apart: [4, 40]  # pixels between two of them
+  rates: [100.0, 3000.0]
+  step: 8.0  # pixels, the longest step towards a source
+  weight: 1.0  # of the steps in the loss, beside the mask
+  steps: 24  # that a pixel follows
+  part: 0.7  # of each step that it takes
+  blur: 2.0  # pixels, for counting who arrives where
+  reach: 8.0  # pixels from an end within which a pixel belongs to it
+
+fit_network_masks:  # 17.9
+  net: desert
+  others: [desert_b, desert_c]  # the same recipe from other starts
+  edges: [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1.0]  # of the groups of probabilities
+  lines: [-7.0, 16.0, 921]  # logits
+  low: [0.1, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9]  # probabilities, for the line that draws
+  shown: [2, 3, 5]  # the indices of the sizes that the figure shows
+  rim: 8  # pixels of ground around a plume, for the best cut
+  toy: {core: 40, doubt: 400, edge: 0.3}  # pixels that are surely plume, pixels in doubt, and the chance of these
+
+fit_one_each:  # 17.10
+  seeds: [1, 2]
+  line: 0.0  # logit, above it a pixel is plume
+  pulls: [5.0, 10.0, 20.0, 40.0, 80.0]  # pixels by which an end must stand out
+  borrows: [0.3, 0.5, 1.0, 1.5]  # pixels, over how many steps are smoothed. The best pair of the two on practice is kept
+  practice: {seed: 1710, sizes: [3, 5]}  # pairs and single leaks for that choice
+  cuts: [2, 3, 4, 5, 6]  # the indices of the sizes whose plumes are counted
+  home: 8.0  # pixels from its own source within which a pixel has arrived
+  lines: [-7.0, 16.0, 921]  # logits, to look for the promise
+
+fit_score_masks:  # 17.11
+  width: 1.25
+  two: [0.6]  # the low line
+  flat: [0.5, 0.5]  # total variation's weight and its low line
+  net: city
+  match: [0.1, 0.25, 0.5]  # the overlap from which a drawn piece and a plume are the same
+  shifts: [0, 1, 2, 3]  # pixels
+
+fit_neighbours:  # 17.12
+  prices: [0.0, 0.5, 1.0, 2.0, 3.0]  # beta, the reward for a neighbour that agrees
+  low: [-0.5, 0.0, 0.5, 1.0]  # the price of a plume pixel, in nats, before pieces are chosen by their evidence
+  gas: [1.5, 1.2]  # noises, the mean and the spread of a plume's pixel, near those of the practice leaks
+  ising: {side: 64, betas: [0.0, 1.6, 17], sweeps: 400, seed: 12}
+  gibbs: {weak: 1.0, sweeps: 200, burn: 50, seed: 13, sizes: [2, 3, 4, 5]}
+  grid: [-3.0, 5.0, 0.05]  # the price of a plume pixel, in nats: from, to and the step, to look for the promise
+
+fit_ensemble:  # 17.13
+  nets: [desert, desert_b, desert_c, member_4, member_5, member_6, member_7, member_8]
+  edges: [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1.0]
+  teams: [2, 4]  # how many are asked together, beside one and all
+  draws: 8  # of such teams
+  low: 0.9  # the probability at which two lines draw, as 17.9 chose
+  cut: 0.5  # the probability above which a network's own mask is, for the gas
+  seed: 14
+
+fit_excursion:  # 17.14
+  side: 96  # pixels, of the square around a leak
+  clean: 0.97  # the share of a square that has to be clean ground
+  empty: 60  # squares without a leak, for the noise
+  layouts: 3  # of the test leaks
+  spreads: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0, 1.4]  # noises, of the field
+  lengths: [1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0]  # pixels, over which it stays alike
+  levels: [0.5, 1.0]  # noises
+  sure: [0.5, 0.8, 0.9, 0.95]  # the chance that a region has to have
+  draws: 300
+  sizes: [2, 3, 4, 5]
+  slack: 2  # pixels around the truth that count as nearly right
+  tries: 100  # of made-up truths
+  shown: [straight, split]
+  seed: 15

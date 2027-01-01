@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what opening and closing do to thin plumes.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-morphology
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Opening and closing a plume mask"
+report: ftm-segmentation
+drawn_by: draw_morphology
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  On a simulated blowout of 15 t/h closing and filling raise the overlap from 0.28 to 0.45, and opening halves it. On ordinary leaks opening loses: half are found from 411 kg/h on, against 231 without. On the raw map opening and then closing draws the largest ones best, 0.61 against 0.50.
+# The figures of the page, by the name of their file: the stage `draw_morphology` writes them for this page.
+figures:
+  stamp: "Shrink and grow, pixel by pixel"
+  blowout: "A huge plume, drawn in six ways"
+  small: "What cleaning does to small leaks"
+next: >-
+  A centreline that follows the wind.

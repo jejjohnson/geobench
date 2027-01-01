@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much smaller a leak is found if the place and the wind are known.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-wind-cone
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A known source and the wind"
+report: ftm-segmentation
+drawn_by: draw_wind_cone
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map, the place of the source and the true mean direction of the plume"
+rival: straight-line
+verdict: >-
+  At one known place with a false alarm in 1 of 10 empty ones, half of the leaks of 104 kg/h are found, and with 1 of 100 those of 187, against 223 on the whole map with ten false pieces. Without the wind it is 146 and 240. Each has the best of four low lines, chosen on the same leaks. The wind is the true mean direction of each plume; if it is off by about 50°, a cone of ±30° is no better than the whole map.
+# The figures of the page, by the name of their file: the stage `draw_wind_cone` writes them for this page.
+figures:
+  cone: "Look where the wind goes"
+  looks: "Ask one place instead of the whole map"
+  width: "How wide a cone?"
+  turned: "When the wind is wrong"
+next: >-
+  Empty places near real stations in place of random spots.

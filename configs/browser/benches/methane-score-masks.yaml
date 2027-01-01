@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which of five ways to draw is best, by five scores.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-score-masks
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "Five scores for a plume mask"
+report: ftm-segmentation
+drawn_by: draw_score_masks
+hidden: "The size of the leaks that are put into the clean ground of the city"
+seen: "The matched filter's map, and for the network how strange and how bright each pixel is"
+rival: straight-line
+verdict: >-
+  The network is first by all five scores. Behind it the order changes: total variation with two lines is last by leaks found, third by pixels, and second by panoptic quality and by the gas at 965 kg/h. A true mask that is moved by one pixel scores 0.48 for a leak of 100 kg/h.
+# The figures of the page, by the name of their file: the stage `draw_score_masks` writes them for this page.
+figures:
+  moved: "The right mask, a little to the side"
+  rims: "A pixel costs a small plume more"
+  pieces: "Which pieces count as a find?"
+  order: "Who wins depends on the question"
+  gas: "A good overlap and the right gas"
+next: >-
+  Outlines that several people drew.

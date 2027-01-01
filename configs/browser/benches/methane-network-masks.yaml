@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which cut of a network's probabilities gives a good mask and few false pieces.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-network-masks
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Where to cut a network's probabilities"
+report: ftm-segmentation
+drawn_by: draw_network_masks
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The filter's map, and how strange and how bright each pixel is"
+rival: straight-line
+verdict: >-
+  At one half the network draws 30 false pieces. With one strict line it keeps to ten and has an overlap of 0.42 at 548 kg/h. With two lines it is 0.69, against 0.59 for total variation; from 1.7 t/h on total variation is ahead.
+# The figures of the page, by the name of their file: the stage `draw_network_masks` writes them for this page.
+figures:
+  says: "Where do you cut a probability?"
+  trust: "Are its probabilities honest?"
+  toy: "The best cut isn't one half"
+  sizes: "One line or two"
+next: >-
+  The same with leaks as rare as in life.

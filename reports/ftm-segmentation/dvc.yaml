@@ -1,0 +1,1329 @@
+# The fits and figures of chapter 17 of the methane series: `pixi run dvc repro reports/ftm-segmentation/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). A network takes fifteen minutes to train on one core,
+# the other fits a minute or two. The pictures with leaks (`worlds/`) and what the networks say about them (`logits/`)
+# are large and quick to make, so they aren't pushed.
+stages:
+  worlds:
+    foreach: [desert, city]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python worlds.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/scenes
+        - ../ftm-matched-filter/target.py
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - worlds
+      outs:
+        - worlds/${item}.npz:
+            push: false
+  fit_members:
+    foreach: [4, 5, 6, 7, 8]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python fit_members.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/ground
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/net.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/target.py
+        - fit_members.py
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - net
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - worlds
+      outs:
+        - nets/member_${item}.eqx
+  fit_crowd:
+    foreach: [1, 2]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python fit_crowd.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/ground
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/net.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/target.py
+        - crowd.py
+        - fit_crowd.py
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - net
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - crowd
+            - worlds
+      outs:
+        - nets/crowd_${item}.eqx
+  logits_desert:
+    foreach: [desert, desert_b, desert_c]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python logits.py desert ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/net.py
+        - ../ftm-learned-detectors/nets/${item}.eqx
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/target.py
+        - logits.py
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+        - worlds/desert.npz
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - net
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - worlds
+      outs:
+        - logits/${item}.npz:
+            push: false
+  logits_members:
+    foreach: [member_4, member_5, member_6, member_7, member_8]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python logits.py desert ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/net.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/target.py
+        - logits.py
+        - nets/${item}.eqx
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+        - worlds/desert.npz
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - net
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - worlds
+      outs:
+        - logits/${item}.npz:
+            push: false
+  logits_city:
+    foreach: [city]
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python logits.py city ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/net.py
+        - ../ftm-learned-detectors/nets/${item}.eqx
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/target.py
+        - logits.py
+        - pyproject.toml
+        - uv.lock
+        - worlds.py
+        - worlds/city.npz
+      params:
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - net
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+        - ../../configs/reports/ftm-segmentation.yaml:
+            - worlds
+      outs:
+        - logits/${item}.npz:
+            push: false
+  fit_shown:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_shown.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_shown.py
+      - pyproject.toml
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_shown
+          - worlds
+    outs:
+      - fits/shown.json
+  fit_smooth:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_smooth.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_smooth.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_smooth
+          - worlds
+    outs:
+      - fits/smooth.json
+  fit_one_threshold:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_threshold.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_one_threshold.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_one_threshold
+          - worlds
+    outs:
+      - fits/one_threshold.json
+  fit_two_thresholds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_two_thresholds.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_two_thresholds.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/two_thresholds.json
+  fit_pieces:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_pieces.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_pieces.py
+      - fit_two_thresholds.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_pieces
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/pieces.json
+  fit_morphology:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_morphology.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - fit_morphology.py
+      - fit_two_thresholds.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_morphology
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/morphology.json
+  fit_touching:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_touching.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - fields.py
+      - fit_touching.py
+      - fit_two_thresholds.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fields
+          - fit_touching
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/touching.json
+  fit_level_sets:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_level_sets.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_level_sets.py
+      - fit_two_thresholds.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_level_sets
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/level_sets.json
+  fit_wind_cone:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_wind_cone.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - fields.py
+      - fit_wind_cone.py
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fields
+          - fit_wind_cone
+          - worlds
+    outs:
+      - fits/wind_cone.json
+  fit_network_masks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_network_masks.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/net.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_network_masks.py
+      - fit_shown.py
+      - fit_two_thresholds.py
+      - logits.py
+      - logits/desert.npz
+      - logits/desert_b.npz
+      - logits/desert_c.npz
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - net
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_network_masks
+          - fit_shown
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/network_masks.json
+  fit_one_each:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_each.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/net.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - crowd.py
+      - fields.py
+      - fit_one_each.py
+      - fit_touching.py
+      - fit_two_thresholds.py
+      - nets/crowd_1.eqx
+      - nets/crowd_2.eqx
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - net
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - crowd
+          - fields
+          - fit_one_each
+          - fit_touching
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/one_each.json
+  fit_score_masks:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_score_masks.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/net.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_score_masks.py
+      - fit_two_thresholds.py
+      - logits.py
+      - logits/city.npz
+      - pyproject.toml
+      - scores.py
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/city.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - net
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_score_masks
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/score_masks.json
+  fit_neighbours:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_neighbours.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_neighbours.py
+      - fit_shown.py
+      - neighbours.py
+      - pyproject.toml
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_neighbours
+          - fit_shown
+          - worlds
+    outs:
+      - fits/neighbours.json
+  fit_ensemble:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_ensemble.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/net.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - fit_ensemble.py
+      - fit_network_masks.py
+      - fit_shown.py
+      - fit_two_thresholds.py
+      - logits.py
+      - logits/desert.npz
+      - logits/desert_b.npz
+      - logits/desert_c.npz
+      - logits/member_4.npz
+      - logits/member_5.npz
+      - logits/member_6.npz
+      - logits/member_7.npz
+      - logits/member_8.npz
+      - pyproject.toml
+      - smoothers.py
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - net
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_ensemble
+          - fit_network_masks
+          - fit_shown
+          - fit_two_thresholds
+          - worlds
+    outs:
+      - fits/ensemble.json
+  fit_excursion:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_excursion.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - excursion.py
+      - fit_excursion.py
+      - fit_shown.py
+      - pyproject.toml
+      - uv.lock
+      - worlds.py
+      - worlds/desert.npz
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_excursion
+          - fit_shown
+          - worlds
+    outs:
+      - fits/excursion.json
+  draw_smooth:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_smooth.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_smooth.py
+      - drawing.py
+      - fits/shown.json
+      - fits/smooth.json
+      - masks.js
+      - pyproject.toml
+      - smooth.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/smooth
+      - ../../docs/apps/browser/data/methane-smooth
+  draw_one_threshold:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_threshold.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_threshold.py
+      - drawing.py
+      - fits/one_threshold.json
+      - fits/shown.json
+      - masks.js
+      - one_threshold.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/one_threshold
+      - ../../docs/apps/browser/data/methane-one-threshold
+  draw_two_thresholds:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_two_thresholds.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_two_thresholds.py
+      - drawing.py
+      - fits/one_threshold.json
+      - fits/shown.json
+      - fits/two_thresholds.json
+      - masks.js
+      - pyproject.toml
+      - two_thresholds.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/two_thresholds
+      - ../../docs/apps/browser/data/methane-two-thresholds
+  draw_pieces:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_pieces.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_pieces.py
+      - drawing.py
+      - fits/pieces.json
+      - fits/shown.json
+      - masks.js
+      - pieces.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/pieces
+      - ../../docs/apps/browser/data/methane-pieces
+  draw_morphology:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_morphology.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_morphology.py
+      - drawing.py
+      - fits/morphology.json
+      - masks.js
+      - morphology.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/morphology
+      - ../../docs/apps/browser/data/methane-morphology
+  draw_touching:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_touching.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_touching.py
+      - drawing.py
+      - fits/touching.json
+      - masks.js
+      - pyproject.toml
+      - touching.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/touching
+      - ../../docs/apps/browser/data/methane-touching
+  draw_level_sets:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_level_sets.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_level_sets.py
+      - drawing.py
+      - fits/level_sets.json
+      - fits/two_thresholds.json
+      - level_sets.js
+      - masks.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/level_sets
+      - ../../docs/apps/browser/data/methane-level-sets
+  draw_wind_cone:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_cone.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_wind_cone.py
+      - drawing.py
+      - fits/wind_cone.json
+      - masks.js
+      - pyproject.toml
+      - uv.lock
+      - wind_cone.js
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/wind_cone
+      - ../../docs/apps/browser/data/methane-wind-cone
+  draw_network_masks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_network_masks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_network_masks.py
+      - drawing.py
+      - fits/level_sets.json
+      - fits/network_masks.json
+      - fits/shown.json
+      - masks.js
+      - network_masks.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/network_masks
+      - ../../docs/apps/browser/data/methane-network-masks
+  draw_one_each:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_each.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_each.py
+      - drawing.py
+      - fits/one_each.json
+      - masks.js
+      - one_each.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/one_each
+      - ../../docs/apps/browser/data/methane-one-each
+  draw_score_masks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_score_masks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_score_masks.py
+      - drawing.py
+      - fits/score_masks.json
+      - fits/shown.json
+      - masks.js
+      - pyproject.toml
+      - score_masks.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/score_masks
+      - ../../docs/apps/browser/data/methane-score-masks
+  draw_neighbours:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_neighbours.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_neighbours.py
+      - drawing.py
+      - fits/level_sets.json
+      - fits/neighbours.json
+      - masks.js
+      - neighbours.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/neighbours
+      - ../../docs/apps/browser/data/methane-neighbours
+  draw_ensemble:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_ensemble.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_ensemble.py
+      - drawing.py
+      - ensemble.js
+      - fits/ensemble.json
+      - masks.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/ensemble
+      - ../../docs/apps/browser/data/methane-ensemble
+  draw_excursion:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_excursion.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_excursion.py
+      - drawing.py
+      - excursion.js
+      - fits/excursion.json
+      - masks.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-segmentation.yaml:
+          - worlds
+    outs:
+      - html/excursion
+      - ../../docs/apps/browser/data/methane-excursion
