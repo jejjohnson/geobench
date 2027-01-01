@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how well two bands and two days show a leak of methane, on a real one and on leaks of our own.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-bands
+problem: parameters-and-trends
+dataset: methane-oil-field
+name: "One leak from two bands, two days, or both"
+report: ftm-band-ratios
+drawn_by: draw_two_bands
+hidden: "Nothing in the real leak, whose size nobody knows. In the leaks of our own the size is known, and each way's mass is compared with it"
+seen: "two bands of Sentinel-2 over a leak in an oil field, on 20 November 2019 and on 4 October before it, and ten days without a leak"
+rival: straight-line
+verdict: >-
+  The empty desert scatters by 7,400 ppm m with two bands on one day, by 6,500 with one band on two days, and by 2,500 with both. A leak of 10 t/h comes back with 0.86 to 1.15 of its mass in two of three tries when both are used, one of 1 t/h with 0.57 to 1.45.
+# The figures of the page, by the name of their file: the stage `draw_two_bands` writes them for this page.
+figures:
+  pictures: "Four pictures, and the leak is in one of them"
+  three: "The same leak in three ways"
+  curve: "From the signal to the gas"
+  planted: "Leaks of a known size"
+  season: "Eleven months of one leak"
+next: >-
+  The same over irrigated fields, where the ground changes.

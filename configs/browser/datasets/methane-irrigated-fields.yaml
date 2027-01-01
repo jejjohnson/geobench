@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-irrigated-fields
+name: Irrigated fields, from above for a year
+what: "How bright the fields look in four bands, on days without much cloud"
+# No file in configs/records/: the report keeps the pictures.
+records: []
+unit: "a share of the light"
+carrier: GeoMapSeries
+place: "Near Binéfar in the north-east of Spain, 41.74° N 0.34° E, 4 by 4 km"
+years: "January to December 2024"
+size: "45 passes of 200 by 200 pixels of 20 m, 31 of them clear"
+source: "Copernicus Sentinel-2"
+reference: {text: "ESA, Sentinel-2 products", url: "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2"}
+get: {text: "Open copy at Google (L1C, what the satellite saw)", url: "https://cloud.google.com/storage/docs/public-datasets/sentinel-2"}
+used: []
+trap: >-
+  The clear days were picked by eye. The bands of Sentinel-2A and 2B are not at the same wavelength.
