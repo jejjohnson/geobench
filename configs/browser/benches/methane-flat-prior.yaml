@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what the matched filter is, seen as a retrieval.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-flat-prior
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The matched filter as a retrieval"
+report: ftm-retrieval
+drawn_by: draw_flat_prior
+hidden: "1,000 ppm m put into every pixel on the computer, and the mass of four published plumes"
+seen: "56 channels from 2,110 to 2,390 nm, real light over the desert"
+rival: straight-line
+verdict: >-
+  One step of a retrieval with a flat guess for the gas is the matched filter, to 11 digits. Over clean desert the filter scatters by 281 ppm m and the full retrieval by 420. Gas that is everywhere reads 0 in the filter and 985 of 1,000 in the retrieval.
+# The figures of the page, by the name of their file: the stage `draw_flat_prior` writes them for this page.
+figures:
+  dial: "The same map under a guess"
+  twins: "The ground in the noise, or in the state"
+  steps: "One step, two steps"
+  duel: "The filter and the full retrieval"
+  few: "How many pixels the filter needs"
+next: >-
+  Farmland, where the ground changes from field to field.
