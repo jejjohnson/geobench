@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what does it take to fit a drawn plume to a picture, and is it better.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-fit-plume
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A plume that predicts the picture"
+report: ftm-plume-inversion
+drawn_by: draw_fit_plume
+hidden: "The size of 200 simulated leaks that did not fit the wind"
+seen: "The picture of each plume, and the true wind at 10 m"
+rival: straight-line
+verdict: >-
+  A chain of puffs fitted to the picture gives 0.97 times the true leak in the middle, 8 of 10 between 0.82 and 1.26, as good as the mass in a mask (0.81 to 1.28). Bends make a better picture and not a better leak. The fit claims 5 % and scatters by 22 %. Started in a wrong direction, it ends on a patch of ground.
+# The figures of the page, by the name of their file: the stage `draw_fit_plume` writes them for this page.
+figures:
+  hand: "Fit the plume by hand"
+  starts: "Where the fit ends depends on where it starts"
+  bends: "A straight plume and one with bends"
+  scores: "The fit beside the mass in a mask"
+next: >-
+  The wind from the picture itself.

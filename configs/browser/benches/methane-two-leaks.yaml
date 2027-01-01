@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how many of four wells leak, and what does the answer hang on.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-leaks
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "One leak or two?"
+report: ftm-plume-inversion
+drawn_by: draw_two_leaks
+hidden: "Which wells leak, and how much"
+seen: "A picture of their plumes, and where the wells are"
+rival: straight-line
+verdict: >-
+  If errors jump from cell to cell, the evidence finds more than one leak in 55 % of the pictures with one. If they come in clumps, as they do, in 15 %. At one false leak in ten, a second leak of the same size is then found in 93 % instead of 77 %, and one half as large in 75 % instead of 40 %.
+# The figures of the page, by the name of their file: the stage `draw_two_leaks` writes them for this page.
+figures:
+  switches: "Turn the wells on and off"
+  belief: "How many leaks does it believe in?"
+  alone: "One leak, and how many it finds"
+  found: "How often the second leak is found"
+  size: "How large is the second leak?"
+next: >-
+  An answer at once, for thousands of pictures.

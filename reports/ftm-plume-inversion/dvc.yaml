@@ -1,0 +1,405 @@
+# The fits and figures of chapter 20 of the methane series: `pixi run dvc repro reports/ftm-plume-inversion/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). On four cores the 3,000 plumes that the networks learn
+# from take ten minutes, the fits of 400 plumes eight, the samplers twenty, the pictures with two leaks ten, the networks fifteen.
+stages:
+  make_training:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python make_training.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/make_plumes.py
+      - inversion.py
+      - make_training.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - inversion
+          - make_training
+    outs:
+      - fits/training.npz
+  make_field:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python make_field.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/make_plumes.py
+      - inversion.py
+      - make_field.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - inversion
+          - make_field
+    outs:
+      - fits/field.npz
+  fit_plumes:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_plumes.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/plumes.npz
+      - fit_plumes.py
+      - inversion.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - inversion
+    outs:
+      - fits/plumes.npz
+  fit_picture:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_picture.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fit_mask.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/plumes.npz
+      - fit_picture.py
+      - fits/plumes.npz
+      - inversion.py
+      - pyproject.toml
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_mask
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_picture
+          - inversion
+          - winds
+    outs:
+      - fits/picture.json
+  fit_tradeoff:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_tradeoff.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fit_mask.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/plumes.npz
+      - fit_tradeoff.py
+      - fits/plumes.npz
+      - inversion.py
+      - pyproject.toml
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_mask
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_tradeoff
+          - inversion
+          - winds
+    outs:
+      - fits/tradeoff.json
+  fit_sample:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_sample.py
+    deps:
+      - ../../src/geobench/scores/calibration.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fit_cut.py
+      - ../ftm-mass-balance/fit_mask.py
+      - ../ftm-mass-balance/fit_mass.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/lines.json
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-mass-balance/fits/published.json
+      - ../ftm-mass-balance/fits/wind.json
+      - fit_sample.py
+      - fits/plumes.npz
+      - inversion.py
+      - pyproject.toml
+      - sampling.py
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_cut
+          - fit_mask
+          - fit_mass
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_sample
+          - inversion
+          - sampling
+          - winds
+    outs:
+      - fits/sample.json
+  fit_two:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_two.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fit_cut.py
+      - ../ftm-mass-balance/fit_mask.py
+      - ../ftm-mass-balance/fit_mass.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/lines.json
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-mass-balance/fits/published.json
+      - ../ftm-mass-balance/fits/wind.json
+      - fit_two.py
+      - fits/field.npz
+      - fits/plumes.npz
+      - inversion.py
+      - pyproject.toml
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_cut
+          - fit_mask
+          - fit_mass
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_two
+          - inversion
+          - winds
+    outs:
+      - fits/two.json
+  fit_networks:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_networks.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/plumes.npz
+      - fit_networks.py
+      - fits/training.npz
+      - inversion.py
+      - network.py
+      - pyproject.toml
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_networks
+          - inversion
+          - network
+          - winds
+    outs:
+      - fits/networks.json
+      - nets
+  fit_amortised:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python fit_amortised.py
+    deps:
+      - ../../src/geobench/scores/calibration.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fit_cut.py
+      - ../ftm-mass-balance/fit_mask.py
+      - ../ftm-mass-balance/fit_mass.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-mass-balance/fits/lines.json
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-mass-balance/fits/published.json
+      - ../ftm-mass-balance/fits/wind.json
+      - fit_amortised.py
+      - fit_networks.py
+      - fit_sample.py
+      - fits/plumes.npz
+      - fits/sample.json
+      - inversion.py
+      - nets
+      - network.py
+      - pyproject.toml
+      - sampling.py
+      - uv.lock
+      - winds.py
+    params:
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - fit_cut
+          - fit_mask
+          - fit_mass
+          - make_plumes
+      - ../../configs/reports/ftm-plume-inversion.yaml:
+          - fit_amortised
+          - fit_networks
+          - fit_sample
+          - inversion
+          - network
+          - sampling
+          - winds
+    outs:
+      - fits/amortised.json
+  draw_fit_plume:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python draw_fit_plume.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.js
+      - draw_fit_plume.py
+      - drawing.py
+      - fit_plume.js
+      - fits/picture.json
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/fit_plume
+      - ../../docs/apps/browser/data/methane-fit-plume
+  draw_rate_or_wind:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python draw_rate_or_wind.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.js
+      - draw_rate_or_wind.py
+      - drawing.py
+      - fits/picture.json
+      - fits/tradeoff.json
+      - pyproject.toml
+      - rate_or_wind.js
+      - uv.lock
+    outs:
+      - html/rate_or_wind
+      - ../../docs/apps/browser/data/methane-rate-or-wind
+  draw_posterior:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python draw_posterior.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.js
+      - draw_posterior.py
+      - drawing.py
+      - fits/picture.json
+      - fits/sample.json
+      - posterior.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/posterior
+      - ../../docs/apps/browser/data/methane-posterior
+  draw_two_leaks:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python draw_two_leaks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/fits/cut.json
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.js
+      - draw_two_leaks.py
+      - drawing.py
+      - fits/two.json
+      - pyproject.toml
+      - two_leaks.js
+      - uv.lock
+    outs:
+      - html/two_leaks
+      - ../../docs/apps/browser/data/methane-two-leaks
+  draw_amortised:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python draw_amortised.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - amortised.js
+      - chain.js
+      - draw_amortised.py
+      - drawing.py
+      - fits/amortised.json
+      - fits/networks.json
+      - fits/sample.json
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/amortised
+      - ../../docs/apps/browser/data/methane-amortised

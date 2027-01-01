@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what can one picture tell apart, and what can't it.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-rate-or-wind
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Leak or wind?"
+report: ftm-plume-inversion
+drawn_by: draw_rate_or_wind
+hidden: "The leak and the wind, one by one"
+seen: "The picture of a plume, and a wind that is 30 % off"
+rival: straight-line
+verdict: >-
+  The picture fixes the leak over the wind and neither of the two alone: with a wind that is 30 % off, the leak is 30 % off. The look of a plume guesses the wind to 33 %, against 49 % without looking. 24 pictures bring the error from 41 % to 10 % if the wind is wrong in a new way each time, and to 29 % if it is wrong in the same way.
+# The figures of the page, by the name of their file: the stage `draw_rate_or_wind` writes them for this page.
+figures:
+  swap: "Change the leak and the wind together"
+  ridge: "Every pair of leak and wind that fits"
+  bars: "What the picture knows, one by one"
+  look: "The wind guessed from the look of the plume"
+  days: "Many pictures of the same leak"
+next: >-
+  Every answer that fits, and bars that hold.

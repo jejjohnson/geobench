@@ -1,0 +1,56 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_<page>.py` in this folder.
+[project]
+name = "ftm-plume-inversion"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "equinox",  # the version that radtrax holds
+    "geophysix",  # the version that plumax holds, below
+    "geonnax",  # the version that plumax holds, below
+    "gaussx-infer",  # the version that plumax holds, below
+    "numpyro",
+    "optax",
+    "h5py==3.15.1",
+    "netcdf4==1.7.4",
+    "numpy==2.4.6",
+    "plumax[geo,inference] @ git+https://github.com/jejjohnson/plumax@cf004b6c73e8a93ce862893a7663ce42da730059",
+    "pyyaml==6.0.3",
+    "radtrax[geo,hitran] @ git+https://github.com/jejjohnson/radtrax@v0.2.5",
+    "rasterio",  # the version that georeader holds
+    "scipy==1.17.1",
+    "xarray==2025.12.0",
+]
+
+# As plumax holds its own graph (`[tool.uv]` of its pyproject.toml).
+[tool.uv]
+package = false
+override-dependencies = [
+    "gaussx @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx",
+    "gaussx-sketch @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-sketch",
+    "gaussx-linalg @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-linalg",
+    "gaussx-infer @ git+https://github.com/jejjohnson/gaussx@gaussx-infer-v0.11.2#subdirectory=packages/gaussx-infer",
+    "geonnax @ git+https://github.com/jejjohnson/geonnax@v0.0.10",
+    "integrix @ git+https://github.com/jejjohnson/integrix@v0.0.19",
+    "functax @ git+https://github.com/jejjohnson/functax@v0.0.22",
+    "argminax @ git+https://github.com/jejjohnson/argminax@v0.1.1",
+    "radiomax @ git+https://github.com/jejjohnson/radiomax@v0.0.18",
+    "geophysix @ git+https://github.com/jejjohnson/geophysix@v0.0.15",
+    "diagnostix @ git+https://github.com/jejjohnson/diagnostix@v0.0.14",
+    "gridax[jax,pipekit] @ git+https://github.com/jejjohnson/gridax@gridax-v0.4.9#subdirectory=packages/gridax",
+    "spectraldiffx @ git+https://github.com/jejjohnson/spectraldiffx.git@0.1.2",
+    "filterax @ git+https://github.com/jejjohnson/filterax@v0.0.10",
+    "kernellib @ git+https://github.com/jejjohnson/kernellib@v0.0.24",
+    "vardax @ git+https://github.com/jejjohnson/vardax@v0.3.10",
+    "pipekit-ops @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-ops",
+    "pipekit-array[compat,numpy,xarray] @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-array",
+    "pipekit-cycle @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-cycle",
+    "pipekit-experiment @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-experiment",
+    "pipekit-jax @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-jax",
+    "pipekit-train[equinox,cache] @ git+https://github.com/jejjohnson/pipekit@pipekit-ops-v0.4.5#subdirectory=packages/pipekit-train",
+    "radtrax[geo,hitran] @ git+https://github.com/jejjohnson/radtrax@v0.2.5",
+    "geotoolz-ops[morph] @ git+https://github.com/jejjohnson/geotoolz@geotoolz-ops-v0.21.0#subdirectory=packages/geotoolz-ops",
+    "geotoolz-array @ git+https://github.com/jejjohnson/geotoolz@geotoolz-ops-v0.21.0#subdirectory=packages/geotoolz-array",
+    "geotoolz-contracts @ git+https://github.com/jejjohnson/geotoolz@geotoolz-ops-v0.21.0#subdirectory=packages/geotoolz-contracts",
+    "geotoolz-products @ git+https://github.com/jejjohnson/geotoolz@geotoolz-ops-v0.21.0#subdirectory=packages/geotoolz-products",
+    "xrtoolz-ops @ git+https://github.com/jejjohnson/geotoolz@geotoolz-ops-v0.21.0#subdirectory=packages/xrtoolz-ops",
+]

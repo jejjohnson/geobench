@@ -1,0 +1,1517 @@
+schema: '2.0'
+stages:
+  make_training:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      make_training.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/make_plumes.py
+      hash: md5
+      md5: 0cad700254d9acfa6f54563e3ce4fecb
+      size: 1610
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: make_training.py
+      hash: md5
+      md5: 412f0fac08eb2c8f7e6d410076f4e26b
+      size: 1100
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        make_training:
+          seed: 200
+          count: 3000
+    outs:
+    - path: fits/training.npz
+      hash: md5
+      md5: 59f0c95d0248813993215907553cbbb6
+      size: 8674887
+  make_field:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      make_field.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/make_plumes.py
+      hash: md5
+      md5: 0cad700254d9acfa6f54563e3ce4fecb
+      size: 1610
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: make_field.py
+      hash: md5
+      md5: 355116ca3ce350a9f9a0e46b8c4e2b33
+      size: 717
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        make_field:
+          seed: 204
+          count: 240
+    outs:
+    - path: fits/field.npz
+      hash: md5
+      md5: c140614ba20fd58a3b51275bbf2e6033
+      size: 5587950
+  fit_plumes:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      fit_plumes.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: fit_plumes.py
+      hash: md5
+      md5: 991b485cf1969259987b81fa40923824
+      size: 1723
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+    outs:
+    - path: fits/plumes.npz
+      hash: md5
+      md5: 47aaa31ec8bb13f014e30f5a2b9f1263
+      size: 745918
+  fit_picture:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      fit_picture.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fit_mask.py
+      hash: md5
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: fit_picture.py
+      hash: md5
+      md5: d5898274549a1e356d0ba1158902b536
+      size: 4558
+    - path: fits/plumes.npz
+      hash: md5
+      md5: 47aaa31ec8bb13f014e30f5a2b9f1263
+      size: 745918
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    - path: winds.py
+      hash: md5
+      md5: b383ea8b607d1ab8ce52af82001dba88
+      size: 1593
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        fit_mask:
+          station:
+            plume: 11
+            rate: 1500.0
+            rows:
+            - 38
+            - 98
+            seed: 194
+          circles:
+          - 200.0
+          - 4000.0
+          - 20
+          within: 2500.0
+          clean: 200
+          lines:
+          - 0.0
+          - 6.0
+          - 25
+          rates:
+          - 500.0
+          - 1500.0
+          - 5000.0
+          sizes:
+          - 200.0
+          - 20000.0
+          - 13
+          recipes:
+            every:
+              blur: 0
+              grow: 0
+              touch: false
+            touching:
+              blur: 0
+              grow: 0
+              touch: true
+            blurred:
+              blur: 1.0
+              grow: 0
+              touch: true
+            grown:
+              blur: 1.0
+              grow: 2
+              touch: true
+          offset: 10.0
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        fit_picture:
+          every: 15
+          sizes:
+          - 1000.0
+          - 4000.0
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        winds:
+          error: 0.3
+          seed: 202
+    outs:
+    - path: fits/picture.json
+      hash: md5
+      md5: 1506cda4e8c36383527ca7cb5c84fdfa
+      size: 692618
+  fit_tradeoff:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      fit_tradeoff.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fit_mask.py
+      hash: md5
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: fit_tradeoff.py
+      hash: md5
+      md5: 627bce2adc66f4b8903d472cdd811e86
+      size: 5517
+    - path: fits/plumes.npz
+      hash: md5
+      md5: 47aaa31ec8bb13f014e30f5a2b9f1263
+      size: 745918
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    - path: winds.py
+      hash: md5
+      md5: b383ea8b607d1ab8ce52af82001dba88
+      size: 1593
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        fit_mask:
+          station:
+            plume: 11
+            rate: 1500.0
+            rows:
+            - 38
+            - 98
+            seed: 194
+          circles:
+          - 200.0
+          - 4000.0
+          - 20
+          within: 2500.0
+          clean: 200
+          lines:
+          - 0.0
+          - 6.0
+          - 25
+          rates:
+          - 500.0
+          - 1500.0
+          - 5000.0
+          sizes:
+          - 200.0
+          - 20000.0
+          - 13
+          recipes:
+            every:
+              blur: 0
+              grow: 0
+              touch: false
+            touching:
+              blur: 0
+              grow: 0
+              touch: true
+            blurred:
+              blur: 1.0
+              grow: 0
+              touch: true
+            grown:
+              blur: 1.0
+              grow: 2
+              touch: true
+          offset: 10.0
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        fit_tradeoff:
+          days:
+            most: 24
+            tries: 2000
+            shared:
+            - 0.0
+            - 0.5
+            - 1.0
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        winds:
+          error: 0.3
+          seed: 202
+    outs:
+    - path: fits/tradeoff.json
+      hash: md5
+      md5: 742d6cb2068cbc7f16dcab8dc7cc2e9f
+      size: 17024
+  fit_sample:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      fit_sample.py
+    deps:
+    - path: ../../src/geobench/scores/calibration.py
+      hash: md5
+      md5: bcbbc4a80ae2c0850a87c61f2ffac78c
+      size: 4062
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fit_cut.py
+      hash: md5
+      md5: 94a6947c9852cdd1ecd228434661ac0f
+      size: 11624
+    - path: ../ftm-mass-balance/fit_mask.py
+      hash: md5
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
+    - path: ../ftm-mass-balance/fit_mass.py
+      hash: md5
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-mass-balance/fits/lines.json
+      hash: md5
+      md5: d32db6fca4cf51029c20b1cae7113428
+      size: 27829
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: ../ftm-mass-balance/fits/published.json
+      hash: md5
+      md5: 3c868095be6ca5d7c4efbd69985e4ace
+      size: 3081
+    - path: ../ftm-mass-balance/fits/wind.json
+      hash: md5
+      md5: d7d06c1990c3578f8e66fbd4087c9092
+      size: 70784
+    - path: fit_sample.py
+      hash: md5
+      md5: 01621f225ded73da5881b37b899d56b6
+      size: 11637
+    - path: fits/plumes.npz
+      hash: md5
+      md5: 47aaa31ec8bb13f014e30f5a2b9f1263
+      size: 745918
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: sampling.py
+      hash: md5
+      md5: 2bd96948c48b3c4f74414ddf92baed0e
+      size: 2852
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    - path: winds.py
+      hash: md5
+      md5: b383ea8b607d1ab8ce52af82001dba88
+      size: 1593
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        fit_cut:
+          least: 2000.0
+          blowout:
+            plume: 15
+            rate: 10000.0
+            rows:
+            - 30
+            - 100
+            seed: 196
+          edges:
+          - 600.0
+          - 1000.0
+          - 1500.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 5600.0
+          blind:
+            from: 800.0
+            wide:
+            - 0.0
+            - 200.0
+            - 400.0
+            - 800.0
+            - 1200.0
+          lines:
+            gap: 300.0
+            to: 2500.0
+          cone: 30.0
+          second:
+            at: 1600.0
+            aside: 400.0
+            ratios:
+            - 0.25
+            - 0.5
+            - 1.0
+            - 2.0
+            rate: 4000.0
+            pairs: 200
+            shown: 1.0
+            seed: 197
+          margin: 45
+          seed: 195
+        fit_mask:
+          station:
+            plume: 11
+            rate: 1500.0
+            rows:
+            - 38
+            - 98
+            seed: 194
+          circles:
+          - 200.0
+          - 4000.0
+          - 20
+          within: 2500.0
+          clean: 200
+          lines:
+          - 0.0
+          - 6.0
+          - 25
+          rates:
+          - 500.0
+          - 1500.0
+          - 5000.0
+          sizes:
+          - 200.0
+          - 20000.0
+          - 13
+          recipes:
+            every:
+              blur: 0
+              grow: 0
+              touch: false
+            touching:
+              blur: 0
+              grow: 0
+              touch: true
+            blurred:
+              blur: 1.0
+              grow: 0
+              touch: true
+            grown:
+              blur: 1.0
+              grow: 2
+              touch: true
+          offset: 10.0
+        fit_mass:
+          smooth:
+            rate: 1000.0
+            wind: 3.0
+            cells:
+            - 61
+            - 153
+            kept: 0.98
+          strong: 2000.0
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        fit_sample:
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          disagree: 1.05
+          sampled: 48
+          replicas: 400
+          roof:
+            row: 22
+            column: 9
+            reading: 15000.0
+          real:
+          - A
+          - B
+          - D
+          - G
+          grow: 3
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        sampling:
+          warmup: 400
+          draws: 400
+          chains: 2
+          seed: 203
+          apart: 0.5
+          freedom: 4.0
+          own:
+          - 100.0
+          - 1.5
+          scale:
+          - 90.0
+          - 1.0
+        winds:
+          error: 0.3
+          seed: 202
+    outs:
+    - path: fits/sample.json
+      hash: md5
+      md5: af55525c1732bf9829f70b2d9f628e4e
+      size: 1032702
+  fit_two:
+    cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python 
+      fit_two.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fit_cut.py
+      hash: md5
+      md5: 94a6947c9852cdd1ecd228434661ac0f
+      size: 11624
+    - path: ../ftm-mass-balance/fit_mask.py
+      hash: md5
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
+    - path: ../ftm-mass-balance/fit_mass.py
+      hash: md5
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-mass-balance/fits/lines.json
+      hash: md5
+      md5: d32db6fca4cf51029c20b1cae7113428
+      size: 27829
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: ../ftm-mass-balance/fits/published.json
+      hash: md5
+      md5: 3c868095be6ca5d7c4efbd69985e4ace
+      size: 3081
+    - path: ../ftm-mass-balance/fits/wind.json
+      hash: md5
+      md5: d7d06c1990c3578f8e66fbd4087c9092
+      size: 70784
+    - path: fit_two.py
+      hash: md5
+      md5: 9af261ed344baca46bef9858c510a15b
+      size: 8204
+    - path: fits/field.npz
+      hash: md5
+      md5: c140614ba20fd58a3b51275bbf2e6033
+      size: 5587950
+    - path: fits/plumes.npz
+      hash: md5
+      md5: 47aaa31ec8bb13f014e30f5a2b9f1263
+      size: 745918
+    - path: inversion.py
+      hash: md5
+      md5: de4c375b6e2c6ad4fb721de6abac054f
+      size: 9648
+    - path: pyproject.toml
+      hash: md5
+      md5: 8dd6c06a0d5890b89ad8ebb94f3d142a
+      size: 3770
+    - path: uv.lock
+      hash: md5
+      md5: 68e63bfacc958ee9d651918828f0c721
+      size: 109586
+    - path: winds.py
+      hash: md5
+      md5: b383ea8b607d1ab8ce52af82001dba88
+      size: 1593
+    params:
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        fit_cut:
+          least: 2000.0
+          blowout:
+            plume: 15
+            rate: 10000.0
+            rows:
+            - 30
+            - 100
+            seed: 196
+          edges:
+          - 600.0
+          - 1000.0
+          - 1500.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 5600.0
+          blind:
+            from: 800.0
+            wide:
+            - 0.0
+            - 200.0
+            - 400.0
+            - 800.0
+            - 1200.0
+          lines:
+            gap: 300.0
+            to: 2500.0
+          cone: 30.0
+          second:
+            at: 1600.0
+            aside: 400.0
+            ratios:
+            - 0.25
+            - 0.5
+            - 1.0
+            - 2.0
+            rate: 4000.0
+            pairs: 200
+            shown: 1.0
+            seed: 197
+          margin: 45
+          seed: 195
+        fit_mask:
+          station:
+            plume: 11
+            rate: 1500.0
+            rows:
+            - 38
+            - 98
+            seed: 194
+          circles:
+          - 200.0
+          - 4000.0
+          - 20
+          within: 2500.0
+          clean: 200
+          lines:
+          - 0.0
+          - 6.0
+          - 25
+          rates:
+          - 500.0
+          - 1500.0
+          - 5000.0
+          sizes:
+          - 200.0
+          - 20000.0
+          - 13
+          recipes:
+            every:
+              blur: 0
+              grow: 0
+              touch: false
+            touching:
+              blur: 0
+              grow: 0
+              touch: true
+            blurred:
+              blur: 1.0
+              grow: 0
+              touch: true
+            grown:
+              blur: 1.0
+              grow: 2
+              touch: true
+          offset: 10.0
+        fit_mass:
+          smooth:
+            rate: 1000.0
+            wind: 3.0
+            cells:
+            - 61
+            - 153
+            kept: 0.98
+          strong: 2000.0
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-plume-inversion.yaml:
+        fit_two:
+          sites:
+          - - 0.0
+            - 0.0
+          - - 1600.0
+            - 400.0
+          - - 900.0
+            - -500.0
+          - - 2600.0
+            - -300.0
+          names:
+          - A
+          - B
+          - C
+          - D
+          chance: 0.1
+          rate: 4000.0
+          ratios:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          pairs: 120
+          shown:
+          - ratio: 1.0
+            number: 39
+          - ratio: 0.0
+            number: 7
+          wrongly: 0.1
+          seed: 205
+        inversion:
+          bin: 3
+          puffs:
+            count: 110
+            every: 75.0
+            start: 25.0
+          bends:
+            count: 10
+            slope: 0.3
+          rate:
+          - 0.15
+          - 1.5
+          turn: 0.35
+          place: 50.0
+          width:
+          - 30.0
+          - 200.0
+          growth:
+          - 0.5
+          - 1.0
+          ground:
+            seed: 201
+            pieces: 200
+          solver:
+            tolerance: 1e-05
+            steps: 60
+            rounds: 4
+            starts:
+            - -20.0
+            - -10.0
+            - 0.0
+            - 10.0
+            - 20.0
+          rings:
+            first: 0.02
+            count: 12
+            least: 0.001
+          own_error:
+          - 5.0
+          - 3000.0
+          - 80
+        winds:
+          error: 0.3
+          seed: 202
+    outs:
+    - path: fits/two.json
+      hash: md5
+      md5: 80f7443fa3b191c2db0c836b31e2f5c5
+      size: 1059864

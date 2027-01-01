@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which leaks fit a picture, and do the bars hold.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-posterior
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Every leak that fits"
+report: ftm-plume-inversion
+drawn_by: draw_posterior
+hidden: "The leak of a pipeline that burst"
+seen: "The picture of its plume, and a wind that is 30 % off"
+rival: straight-line
+verdict: >-
+  VERDICT
+# The figures of the page, by the name of their file: the stage `draw_posterior` writes them for this page.
+figures:
+  cloud: "Every leak that fits the picture"
+  noises: "Three ideas of what an error is"
+  check: "Could the model have made this picture?"
+  cover: "How often the bars hold"
+  roof: "A bright roof in the picture"
+  real: "Four published plumes"
+next: >-
+  Which of four wells leak.
