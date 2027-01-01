@@ -49,11 +49,11 @@ def train(y, noise, code, steps, seed):
     learns = eqx.tree_at(fixed, jax.tree.map(eqx.is_inexact_array, door), (False,) * 4)
     arrays, rest = eqx.partition(door, learns)
     data, weight = jnp.asarray(y), 1 / jnp.asarray(noise)
-    tool = optax.chain(optax.clip_by_global_norm(1.0), optax.adam(optax.cosine_decay_schedule(CONFIG["rate"], steps)))
+    tool = optax.chain(optax.clip_by_global_norm(CONFIG["steepest"]), optax.adam(optax.cosine_decay_schedule(CONFIG["rate"], steps)))
 
     def loss(arrays, rows):
         door = eqx.combine(arrays, rest)
-        return jnp.mean(jnp.minimum(((jax.vmap(door)(data[rows]) - data[rows]) * weight[rows]) ** 2, 100.0))
+        return jnp.mean(jnp.minimum(((jax.vmap(door)(data[rows]) - data[rows]) * weight[rows]) ** 2, CONFIG["wildest"] ** 2))
 
     @jax.jit
     def run(arrays, state):

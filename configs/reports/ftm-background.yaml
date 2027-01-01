@@ -48,6 +48,8 @@ door:
   depth: 2
   batch: 1024
   rate: 2.0e-3
+  steepest: 1.0  # a longer slope is cut to this length
+  wildest: 10.0  # noises: a band that is further off no longer pulls
 
 fit_four:
   scene: farmland

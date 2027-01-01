@@ -233,8 +233,8 @@ stages:
       nfiles: 1
     - path: door.py
       hash: md5
-      md5: 6a7eab506d4f78fd981e5eee0a100b34
-      size: 2949
+      md5: 5fb76919926a8a6648ff0d6126b53778
+      size: 2981
     - path: fit_four.py
       hash: md5
       md5: a1b73ba8769841f2aaac5608fbf2dc19
@@ -270,6 +270,8 @@ stages:
           depth: 2
           batch: 1024
           rate: 0.002
+          steepest: 1.0
+          wildest: 10.0
         fit_four:
           scene: farmland
           leak:
@@ -1094,8 +1096,8 @@ stages:
       size: 52234678
     - path: door.py
       hash: md5
-      md5: 6a7eab506d4f78fd981e5eee0a100b34
-      size: 2949
+      md5: 5fb76919926a8a6648ff0d6126b53778
+      size: 2981
     - path: fit_learn.py
       hash: md5
       md5: f60d567940ada58001ac95c5cef47ded
@@ -1127,6 +1129,8 @@ stages:
           depth: 2
           batch: 1024
           rate: 0.002
+          steepest: 1.0
+          wildest: 10.0
         fit_learn:
           scene: farmland
           codes:
