@@ -295,7 +295,8 @@ if __name__ == "__main__":
     field, rng = Field(DATES["field"]), np.random.default_rng(CONFIG["seed"])
     ours = sites(scenes_of(LISTS["year"]), line=LISTS["lowest"])
     lists = three()
-    places, has = together(lists)
+    places, rows = together(lists)
+    has = rows >= 0
     score = calibrated(field.boxes, ours["boxes"], ours["score"])
     out = dict(
         rates=rates(field.boxes, ours["boxes"], ours["score"]),

@@ -55,15 +55,17 @@ def paired(a, b):
 
 
 def together(lists):
-    """Every place once: the box of the first list that has it, and which lists do."""
-    boxes, has = np.empty((0, 4)), np.empty((0, len(lists)), bool)
+    """Every place once: the box of the first list that has it, and its row in each
+    list, or -1 in a list without it."""
+    boxes, rows = np.empty((0, 4)), np.empty((0, len(lists)), int)
     for k, more in enumerate(lists.values()):
         same = paired(more, boxes) if len(boxes) else np.full(len(more), -1)
-        has[same[same >= 0], k] = True
-        new = np.zeros(((same < 0).sum(), len(lists)), bool)
-        new[:, k] = True
-        boxes, has = np.concatenate([boxes, more[same < 0]]), np.concatenate([has, new])
-    return boxes, has
+        old, new = np.flatnonzero(same >= 0), np.flatnonzero(same < 0)
+        rows[same[old], k] = old
+        fresh = np.full((len(new), len(lists)), -1)
+        fresh[:, k] = new
+        boxes, rows = np.concatenate([boxes, more[new]]), np.concatenate([rows, fresh])
+    return boxes, rows
 
 
 def looked():

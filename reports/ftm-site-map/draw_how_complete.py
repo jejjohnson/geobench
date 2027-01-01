@@ -45,6 +45,7 @@ def examples(boxes, has):
 
 if __name__ == "__main__":
     f = fit("how_complete")
+    places, rows = together(three())
     draw(
         "how_complete",
         "methane-how-complete",
@@ -61,6 +62,6 @@ if __name__ == "__main__":
             drawn=thin(f["drawn"], 4),
             score=thin(f["score"], 4),
             by_eye=thin(f["by_eye"], 4),
-            examples=examples(*together(three())),
+            examples=examples(places, rows >= 0),
         ),
     )

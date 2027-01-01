@@ -12,6 +12,7 @@ from lists import CONFIG as LISTS, paired, three, together
 from merging import HERE, METRE, lonlat, middles, scenes_of, sites
 from read_dates import CONFIG as DATES, piece
 from scipy.spatial import cKDTree
+from scores import inside
 
 from geobench.tutorials.settings import read_settings
 
@@ -45,20 +46,21 @@ def first_years(at):
 
 
 if __name__ == "__main__":
-    lists = three(piece(DATES["field"]))
-    boxes, has = together(lists)
+    ground = piece(DATES["field"])
+    lists = three(ground)
+    boxes, rows = together(lists)
     order = np.lexsort((boxes[:, 1], boxes[:, 0]))  # from north to south
-    boxes, has = boxes[order], has[order]
+    boxes, rows = boxes[order], rows[order]
+    has, k = rows >= 0, rows[:, list(lists).index("finds")]
     at = middles(boxes)
     ours = sites(scenes_of(LISTS["year"]), line=LISTS["lowest"])
     law = json.loads((HERE / "fits/how_complete.json").read_text())["score"]["law"]
-    kept = ours["score"] >= LISTS["line"]  # the same match that made `has`
-    k = np.where(
-        has[:, list(lists).index("finds")], paired(boxes, ours["boxes"][kept]), -1
-    )
-    low = np.flatnonzero(~kept)  # and for the others the weaker finds, if there is one
-    weak = paired(boxes, ours["boxes"][low])
-    k = np.where(k >= 0, np.flatnonzero(kept)[k], np.where(weak >= 0, low[weak], -1))
+    kept = ours["score"] >= LISTS["line"]  # the finds of `three`, in its order
+    kept &= inside(ours["boxes"], *ground)
+    k = np.where(k >= 0, np.flatnonzero(kept)[k], -1)
+    alone, low = np.flatnonzero(k < 0), np.flatnonzero(ours["score"] < LISTS["line"])
+    weak = paired(boxes[alone], ours["boxes"][low])  # a weaker find, if there is one
+    k[alone] = np.where(weak >= 0, low[weak], -1)
     days, score = (np.where(k >= 0, ours[n][k], 0) for n in ("days", "score"))
     chance = np.where(k >= 0, chance_of(score, law), 0)
     lon, lat = lonlat(at)

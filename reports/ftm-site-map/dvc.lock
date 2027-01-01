@@ -2010,12 +2010,12 @@ stages:
       nfiles: 32
     - path: fit_how_complete.py
       hash: md5
-      md5: d92298e59048d2a812813b25df550c19
-      size: 12030
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
     - path: lists.py
       hash: md5
-      md5: a7913027a4a1140f09d84d3f434f8b5e
-      size: 2832
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
     - path: looked/lists.json
       hash: md5
       md5: bc8ab7d4c737d2003ac36cdcef531561
@@ -2673,8 +2673,8 @@ stages:
       nfiles: 32
     - path: fit_how_complete.py
       hash: md5
-      md5: d92298e59048d2a812813b25df550c19
-      size: 12030
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
     - path: fit_since.py
       hash: md5
       md5: 5f5e7a3aaa0132e8c5f730ab72ea801a
@@ -2693,12 +2693,12 @@ stages:
       size: 3915
     - path: list_sites.py
       hash: md5
-      md5: 2431f3ddaf9bcba77052da7bc3dbd5aa
-      size: 3041
+      md5: 95fba40457d0467327c93394298ccdc4
+      size: 3147
     - path: lists.py
       hash: md5
-      md5: a7913027a4a1140f09d84d3f434f8b5e
-      size: 2832
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
     - path: merging.py
       hash: md5
       md5: 83e8be7a8667b93a8ef539c5543a7fdc
@@ -3327,7 +3327,7 @@ stages:
     outs:
     - path: sites.csv
       hash: md5
-      md5: ebe574b2492d29688d0de98934c103de
+      md5: a62dd1fb3b2d8a0aa32544f343a3bf6a
       size: 67679
   fit_one_site:
     cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
@@ -4848,16 +4848,16 @@ stages:
       nfiles: 32
     - path: draw_how_complete.py
       hash: md5
-      md5: 419a72eacfe6a90eb67040885e8201f7
-      size: 2306
+      md5: 70005841b7d10ca9e6da3210ff59d032
+      size: 2342
     - path: figuring.py
       hash: md5
       md5: e6ea941e0e55a75457409cd342702d7c
       size: 1911
     - path: fit_how_complete.py
       hash: md5
-      md5: d92298e59048d2a812813b25df550c19
-      size: 12030
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
     - path: fit_one_site.py
       hash: md5
       md5: d1c3f6557def175bc3628f8d472928ea
@@ -4872,8 +4872,8 @@ stages:
       size: 12117
     - path: lists.py
       hash: md5
-      md5: a7913027a4a1140f09d84d3f434f8b5e
-      size: 2832
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
     - path: looked/lists.json
       hash: md5
       md5: bc8ab7d4c737d2003ac36cdcef531561
