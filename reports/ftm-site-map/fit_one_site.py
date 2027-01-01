@@ -113,9 +113,7 @@ def wrong(site, pad):
         split=int((split & several).sum()),
         sites=len(np.unique(site)),
         lumped=int(lumps.sum()),
-        in_lumps=int(
-            np.isin(np.arange(len(several)), pairs[lumps[pairs[:, 1]], 0]).sum()
-        ),
+        in_lumps=int(several[np.unique(pairs[lumps[pairs[:, 1]], 0])].sum()),
     )
 
 

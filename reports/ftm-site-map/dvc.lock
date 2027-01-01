@@ -3396,8 +3396,8 @@ stages:
       nfiles: 32
     - path: fit_one_site.py
       hash: md5
-      md5: 0361665a05faac996b0f967aa0c79bde
-      size: 7956
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
     - path: merging.py
       hash: md5
       md5: 83e8be7a8667b93a8ef539c5543a7fdc
@@ -3984,7 +3984,7 @@ stages:
     outs:
     - path: fits/one_site.json
       hash: md5
-      md5: 85a4eefb76c3fc1870d1611c1c7904d6
+      md5: 8e3558d1e4686a1c0666a312fc6c8fea
       size: 6837
   draw_one_site:
     cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
@@ -4109,11 +4109,11 @@ stages:
       size: 1911
     - path: fit_one_site.py
       hash: md5
-      md5: 0361665a05faac996b0f967aa0c79bde
-      size: 7956
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
     - path: fits/one_site.json
       hash: md5
-      md5: 85a4eefb76c3fc1870d1611c1c7904d6
+      md5: 8e3558d1e4686a1c0666a312fc6c8fea
       size: 6837
     - path: merging.py
       hash: md5
@@ -4717,12 +4717,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-one-site
       hash: md5
-      md5: d3081683e187daa4b27a274476be0ea6.dir
+      md5: 58ee258c2c077869a90572a04606ca55.dir
       size: 320430
       nfiles: 7
     - path: html/one_site
       hash: md5
-      md5: d3081683e187daa4b27a274476be0ea6.dir
+      md5: 58ee258c2c077869a90572a04606ca55.dir
       size: 320430
       nfiles: 7
   draw_how_complete:
@@ -4860,8 +4860,8 @@ stages:
       size: 12030
     - path: fit_one_site.py
       hash: md5
-      md5: 0361665a05faac996b0f967aa0c79bde
-      size: 7956
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
     - path: fits/how_complete.json
       hash: md5
       md5: bf14c74c1f5fed9156b45a8a181e84db
