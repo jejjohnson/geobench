@@ -1,0 +1,177 @@
+# The settings of reports/ftm-attribution, a section for each script (geobench.tutorials.settings reads them).
+# The worlds of eddies follow the rule of ftm-mass-balance.
+
+air:  # the particle model of plumax, which every page uses
+  depth: 1200.0  # m, of the mixed layer
+  lift: 1.0  # m/s: the speed of the thermals, w*
+  roughness: 0.01  # m
+  surface_share: 0.05  # of the mixed layer, where the wind still grows
+  near_ground: 40.0  # m: a particle below this height counts as near the ground
+  particles: 12000  # for each height
+  step: 4.0  # s
+  # the heights at which the particles start, as the edges of slices of the air above a pixel; thin ones near the ground (m)
+  slices: [0, 10, 20, 40, 70, 110, 170, 250, 350, 480, 620, 780, 980, 1200]
+  cell: 100.0  # m, of the footprint
+  reach: 14000.0  # m, along the wind
+  aside: 4000.0  # m, to each side
+  seed: 240
+
+make_footprints:  # the footprint of a pixel for several winds
+  speeds: [1.0, 1.4, 2.0, 2.8, 4.0, 5.6, 8.0, 11.0]  # m/s at 10 m
+
+make_leaks:  # torn gas of 1 kg/s, each in a world of its own
+  seed: 241
+  count: 400
+  learn: 200  # of these, the first ones: `fit_trust.py` learns on them, and nothing is judged on them
+  cell: 50.0  # m
+  cells: [120, 240]  # across the wind and along it
+  source: [60, 4]
+  # as likely in each octave: the wind at 10 m (m/s) and the depth of the mixed layer (m); and the strength of the vertical wind (m/s)
+  worlds: {wind: [2.0, 7.0], depth: [800.0, 1800.0], strength: [0.4, 0.9]}
+
+make_field:  # the gas field: real pads and real plumes of the Permian
+  origin: [-103.7, 32.05]  # degrees: where the flat map in km has its zero
+  corner: [-16.0, -8.0]  # km from there: the south-west corner of our square
+  side: 10.0  # km
+  merge: 0.2  # km: pads that lie this close together are one site
+  source: 0.15  # km: plumes whose origins lie this close together come from one source
+  near: 0.15  # km: a source this close to a site is that site's
+  inside: {longitude: [-104.2, -103.2], latitude: [31.6, 32.5]}  # of the list of pads
+  hectares: [0.8, 1.5]  # of a site: small below the first, large from the second on
+  blind: {seed: 0, places: 20000}  # places drawn anywhere in the basin: how many are near a site by chance
+  added: 0.5  # a source and the pads that go with it, added to each kind so that no chance is zero
+
+field:  # the pictures of the square, and how wrong a weather model is
+  cells: 50  # on a side
+  noise: 9.3e-5  # kg m-2 in a cell of 200 m: that of EMIT, 3.1e-4 in a pixel of 60 m, averaged over 11 pixels
+  fine: 5  # points on each side of a cell, for its mean
+  wind: {turn: 30.0, speed: 0.3}  # degrees, and of the logarithm of the speed
+  rates: [500.0, 8000.0]  # kg/h, as likely in each octave
+  seen: {line: 3.0, least: 3}  # noises, and touching cells: a plume that somebody would notice
+
+who:  # a chance for every place
+  turns: 48  # directions around the compass
+  speeds: [1.5, 2.5, 4.0, 6.5]  # m/s
+  lines: [30.0, 6000.0, 12]  # kg/h for each m/s: the leak over the wind
+  points: 4  # on each side of a cell, for its mean
+  leak: {middle: 1500.0, spread: 1.0}  # kg/h, and of the logarithm: what we think of a leak before we look
+
+fit_trust:  # how wrong the smooth plume is, learned on one half of the worlds
+  seed: 242
+  pictures: 64
+  torn: [0.5, 0.8, 1.2, 1.8]  # how far off the smooth plume is in a cell, as a share of its own gas
+  trust: [0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0]  # what each cell counts for, since neighbours repeat each other
+  slack: [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 200.0]  # m: how far beside its leak a torn plume seems to start
+  nobody: 0.2  # the share of leaks on no map, while the slack is learned
+
+make_cases:  # pictures of leaks that we know, and how well each place explains them
+  seed: 243
+  sites: 200  # pictures of leaks at our sites, each site as likely as the next
+  part: 200  # pictures that one process makes
+  kinds: 800  # the same, but the kinds of site that leak more often do so here
+  nobody: 200  # leaks at places that are on no map
+  apart: 300.0  # m, of those places from any site
+  again: [24, 8]  # such places, and pictures of each
+  sure: {turn: 5.0, speed: 0.05}  # a wind that we believe too much
+
+fit_footprint:  # 24.1
+  seed: 244
+  wind: 3.0  # m/s at 10 m, towards the east
+  tracks: {count: 90, minutes: 50, every: 60.0}  # particles of the film, and seconds between two frames
+  counts: [100, 300, 1000, 3000]  # particles for each height
+  again: 4  # runs with other particles, for the noise
+  distances: [500.0, 2000.0, 5000.0]  # m upwind of the pixel: where the noise is judged
+  mast: 10.0  # m: a sensor near the ground
+  forward: {particles: 50000, height: 10.0}  # the gas of one leak run forwards, which starts at this height (m)
+  worlds: [2.5, 3.6]  # m/s: the torn plumes that the footprint is compared with
+
+which:  # what the pages after 24.1 share
+  nobody: 0.2  # how likely it is, before we look, that the leak is on no map
+  prior: {rate: 50.0, spread: 1000.0}  # kg/h, of each site in the linear inversion
+  cone: 45.0  # degrees to each side of the wind: what counts as upwind
+  bands: [15.0, 40.0]  # degrees: a good, a usual and a bad wind
+  blur: 1.0  # cells, before the strongest one is looked for
+
+fit_which:  # 24.2
+  shown: {sites: 5, nobody: 2}  # the first pictures of each set with a leak in the middle of the square
+  middle: [2000.0, 8000.0]  # m, of the square, to the east and to the north
+  sure: [0.5, 0.7, 0.9]  # chances that we call fairly sure, sure and very sure
+  play: {site: 8, others: [8, 4, 127, 14], toward: 40.0, wind: 3.5, rate: 2500.0}  # the leak of the figure that turns the wind, smooth and seen with noise
+  bins: [0.0, 0.2, 0.4, 0.6, 0.8, 0.95, 1.0]  # of the chance that the best answer gets
+
+fit_positive:  # 24.5
+  seed: 245
+  leaks: {count: 6, rates: [300.0, 8000.0]}  # kg/h, as likely in each octave, of sites drawn from the field
+  wind: {speed: 3.5, toward: 35.0}  # m/s, and degrees from the east to the north
+  prior: {middle: 20.0, spread: 1.5}  # kg/h and of its logarithm: what we think of any site
+  wide: [0.0, 1000.0]  # kg/h: a bell curve that leaves room for large leaks, its middle and its width
+  trials: 60
+  steps: {count: 40, largest: 1.0}  # of the repeated solve, and how far a logarithm may move in one
+  ratios: [1, 1.5, 2, 3, 5, 10, 30, 100]  # a leak over what we expected
+  middles: [2.0, 5.0, 10.0, 20.0, 50.0, 100.0]  # kg/h: other guesses for any site
+  sampler: {warmup: 500, draws: 500, chains: 2, seed: 0}
+  promise: 0.8
+
+fit_prior:  # 24.3
+  surer: 2.0  # the evidence of the wind, to this power
+  halves: 200  # random halves of the basin, for the test on real plumes
+  seed: 246
+  powers: [-1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0]  # how much we trust the map: 0 is not at all, below it the map is turned round
+  block: 5.0  # km: the squares that go to one half or the other as a whole
+  switches: {sites: 8, leaks: 2, rates: [3000.0, 1200.0], toward: 34.4, wind: 3.5, active: 0.1, mean: 1500.0, std: 1500.0, background: 0.1, warmup: 300, draws: 600, seed: 0}  # kg/h, degrees from the east to the north, m/s, and noises
+
+fit_nobody:  # 24.4
+  region: 0.9  # of the chance: the ground that the detector has to search
+  detector: {finds: 0.75, extra: 0.12}  # of the network of chapter 22: the share of the map's pads that it finds, and its finds in a square kilometre that are no pad (9 % of 767 on 600 km²)
+  real: {far: 0.24, plumes: 2}  # the real sources that we look at: km from any site, and plumes, at least
+  lines: 99  # of the chance of nobody, for the curve of hits and false alarms
+
+fit_winds:  # 24.6
+  seed: 247
+  pictures: 200  # leaks at our sites
+  members: 20  # winds
+  counts: [1, 3, 5, 10, 20, 50]  # members, for the chance that one of them is close to the real wind
+  close: 10.0  # degrees
+  promise: 0.8
+  shown: 15
+  real: {far: 100.0, speeds: [0.0, 2.0, 3.0, 4.0, 6.0, 12.0], share: 0.68}  # m from the origin to the middle of a plume, at least; m/s; and the share of the plumes that a line holds
+
+fit_emulator:  # 24.7
+  seed: 248
+  first: 1000  # the seed of the first run to learn from
+  # a wind that turns: its speed now (m/s at 10 m), the logarithm of what the speed was an hour ago over that, and its turn (degrees in an hour)
+  winds: {now: [2.0, 7.0], change: [-0.4, 0.4], turn: [-60.0, 60.0]}
+  middle: 3.5  # m/s: plumax's simulator keeps one turbulence for all winds
+  cell: 200.0  # m
+  along: [-200.0, 8000.0, 41]  # m against the wind of now, and cells
+  aside: [-5000.0, 5000.0, 50]
+  back: 5400.0  # s
+  step: 6.0  # s
+  particles: 400  # for each height, of a run to learn from
+  cases: [40, 160, 640]  # runs, of which 80 % train
+  parts: 4  # the largest set is run in so many parts, each on a core of its own
+  careful: {particles: 3000, cases: 24}  # the runs that judge
+  network: {width: 64, depth: 2, steps: 4000, batch: 16, rate: 3.0e-3, patience: 15, every: 100}
+  smoothing: [0.0, 1.0e-3, 1.0e-2, 0.1, 1.0, 10.0]  # of the spline that may miss its runs a little; the runs kept aside choose
+  far: 100.0  # degrees in an hour: a wind outside what the network saw
+  leaks: 200  # pictures, for the site that is named
+  rate: [1000.0, 8000.0]  # kg/h
+
+fetch_photos:  # 24.4: what stands at the places without a site
+  search: https://earth-search.aws.element84.com/v1/search
+  collection: sentinel-2-l2a
+  dates: 2024-04-15T00:00:00Z/2024-05-31T00:00:00Z
+  cloud: 5  # percent of a scene, at most
+  cells: 120  # of 10 m, on a side
+  # of the sources with two plumes or more and no site within 240 m, those we looked at; with what we see there, judged by eye
+  places:
+    - {at: [-104.00842, 32.32527], see: a pad or a plant}
+    - {at: [-104.13603, 32.31422], see: a pad or a plant}
+    - {at: [-103.84391, 32.03237], see: open ground}
+    - {at: [-103.81826, 32.02406], see: open ground}
+    - {at: [-103.73349, 32.06492], see: a cleared strip}
+    - {at: [-103.72690, 32.06472], see: a cleared strip}
+    - {at: [-103.59513, 32.06508], see: a cleared strip}
+    - {at: [-103.55041, 32.06518], see: a cleared strip}
+    - {at: [-103.83526, 32.16117], see: a pad or a plant}
+    - {at: [-103.98568, 31.99939], see: a pad or a plant}

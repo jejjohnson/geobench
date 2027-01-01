@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: what happens to a sum of rates when none may be below zero?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-positive-rates
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "Rates can't be negative"
+report: ftm-attribution
+drawn_by: draw_positive
+hidden: "The rates of six leaks among 182 sites"
+seen: "One picture with smooth plumes and the right wind"
+rival: straight-line
+verdict: >-
+  With bell curves the total is 0.98 of the truth, though 86 rates are below zero. With those set to zero it is 2.04, and with logarithms 1.17. Then the quiet sites keep what one thought of them before.
+# The figures of the page, by the name of their file: the stage `draw_positive` writes them for this page.
+figures:
+  map: "Six leaks among 182 sites"
+  total: "Too much, too little, or right"
+  once: "One step isn't enough"
+  steps: "Step after step"
+  guess: "What we think of a quiet site"
+next: >-
+  Quiet sites that do leak a little, as in a real basin.

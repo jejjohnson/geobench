@@ -1,0 +1,5 @@
+outs:
+- md5: 074b74de4cc74434c7f425391b6f701e
+  size: 642152
+  hash: md5
+  path: photos.npz

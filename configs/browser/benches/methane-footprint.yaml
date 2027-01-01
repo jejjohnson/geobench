@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: what can one pixel see, and is a footprint the same as a plume?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-footprint
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "Backwards from the pixel"
+report: ftm-attribution
+drawn_by: draw_footprint
+hidden: "The true gas of a leak, from particles that start at it"
+seen: "Particles that run backwards from one pixel"
+rival: straight-line
+verdict: >-
+  Particles that run backwards from one pixel give 136 mg/m² for a leak 1.9 km upwind, and 134 mg/m² when they start at the leak. With 300 of them the far ground is off by 27 %. Torn plumes carry 0.74 of that gas on their middle line at 2 km.
+# The figures of the page, by the name of their file: the stage `draw_footprint` writes them for this page.
+figures:
+  film: "Ninety particles that run backwards"
+  pixel: "The ground that a pixel listens to"
+  noise: "How many particles it takes"
+  both: "Forwards and backwards"
+  mast: "A mast and a satellite"
+  torn: "One plume, many plumes, one footprint"
+next: >-
+  Footprints of a real wind that changes with height and time.

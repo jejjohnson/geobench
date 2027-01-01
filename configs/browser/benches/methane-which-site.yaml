@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: which of 182 sites leaks, and what if it is none of them?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-which-site
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "Which site, or none of them?"
+report: ftm-attribution
+drawn_by: draw_which
+hidden: "The leaking site, or a leak that is on no map, and the true wind"
+seen: "A picture with a torn plume, the sites, and a wind that is off by about 30°"
+rival: straight-line
+verdict: >-
+  The nearest site is right in 16 % of the pictures, a linear inversion in 41 %, and a chance for each site over all winds in 82 %. With a leak that is on no map, 23 % of the pictures make an innocent site more than 90 % sure. With nobody on the list that is 0.5 %, and the right site is named in 68 % of the first kind.
+# The figures of the page, by the name of their file: the stage `draw_which` writes them for this page.
+figures:
+  blame: "Turn the wind, and somebody else gets the blame"
+  cases: "Seven torn plumes"
+  share: "How often is the right site named?"
+  reliable: "Does a chance mean what it says?"
+  innocent: "When the leak is on no map"
+next: >-
+  Released gas at real sites whose neighbours are known.

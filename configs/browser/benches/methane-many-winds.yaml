@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: does it help to ask twenty winds and not one?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-many-winds
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "The wind is wrong, so ask many winds"
+report: ftm-attribution
+drawn_by: draw_winds
+hidden: "The leaking site, its rate and the true wind"
+seen: "A picture with a torn plume, and winds that are off by about 30°"
+rival: straight-line
+verdict: >-
+  With a wind that is off by about 30°, a linear inversion names the right site in 40 % of 200 pictures. Twenty winds whose disagreement counts as an error give 58 %, and a chance for each site over all winds 82 % (the inversion with the true wind: 71 %). The 80 % bars hold the true rate in 14 %, 28 % and 28 % (one wind, many, the true one), because the plumes are torn.
+# The figures of the page, by the name of their file: the stage `draw_winds` writes them for this page.
+figures:
+  real: "How wrong is the wind of a weather model?"
+  members: "Twenty winds, twenty plumes"
+  together: "Errors that come in groups"
+  ways: "One wind, many winds, and weighing them"
+  count: "How many winds?"
+next: >-
+  Winds of several weather models on the day of a real plume.

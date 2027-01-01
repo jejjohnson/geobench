@@ -1,0 +1,4183 @@
+schema: '2.0'
+stages:
+  make_field:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_field.py
+    deps:
+    - path: ../../data/raw/permian_looks
+      hash: md5
+      md5: 578e4a4741ff689d93273b0efe440b0e.dir
+      size: 2441859
+      nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/sites.csv
+      hash: md5
+      md5: f5ac9704cf04c533fa479e1e96a37001
+      size: 1533772
+    - path: make_field.py
+      hash: md5
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+    outs:
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+  make_footprints:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_footprints.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: make_footprints.py
+      hash: md5
+      md5: e1a678b74fd1f3dc21ab3997cb053077
+      size: 595
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        make_footprints:
+          speeds:
+          - 1.0
+          - 1.4
+          - 2.0
+          - 2.8
+          - 4.0
+          - 5.6
+          - 8.0
+          - 11.0
+    outs:
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+  make_leaks:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_leaks.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: make_leaks.py
+      hash: md5
+      md5: d0f582bd1fb82c4cde42ab9667b8e895
+      size: 1241
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+    outs:
+    - path: fits/leaks.npz
+      hash: md5
+      md5: 43d24e4af038b7df9fdce85da3d6e12f
+      size: 17838566
+  fit_trust:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_trust.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_trust.py
+      hash: md5
+      md5: 225b8fd8fbb4a6a2a11ab3f0baf3d3a9
+      size: 3087
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/leaks.npz
+      hash: md5
+      md5: 43d24e4af038b7df9fdce85da3d6e12f
+      size: 17838566
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_trust:
+          seed: 242
+          pictures: 64
+          torn:
+          - 0.5
+          - 0.8
+          - 1.2
+          - 1.8
+          trust:
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.3
+          - 0.5
+          - 1.0
+          slack:
+          - 0.0
+          - 50.0
+          - 75.0
+          - 100.0
+          - 125.0
+          - 150.0
+          - 200.0
+          nobody: 0.2
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+  make_cases:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_cases.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_trust.py
+      hash: md5
+      md5: 225b8fd8fbb4a6a2a11ab3f0baf3d3a9
+      size: 3087
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/leaks.npz
+      hash: md5
+      md5: 43d24e4af038b7df9fdce85da3d6e12f
+      size: 17838566
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: make_cases.py
+      hash: md5
+      md5: 82b16a9c1d88aa1f3d7b9c072c5380a4
+      size: 2970
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_trust:
+          seed: 242
+          pictures: 64
+          torn:
+          - 0.5
+          - 0.8
+          - 1.2
+          - 1.8
+          trust:
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.3
+          - 0.5
+          - 1.0
+          slack:
+          - 0.0
+          - 50.0
+          - 75.0
+          - 100.0
+          - 125.0
+          - 150.0
+          - 200.0
+          nobody: 0.2
+        make_cases:
+          seed: 243
+          sites: 200
+          part: 200
+          kinds: 800
+          nobody: 200
+          apart: 300.0
+          again:
+          - 24
+          - 8
+          sure:
+            turn: 5.0
+            speed: 0.05
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/cases.npz
+      hash: md5
+      md5: aa563ca094dcab40eab3974d13668131
+      size: 69732078
+  fit_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_which.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_which.py
+      hash: md5
+      md5: c1998d818ad6ce5ef2bf7ee4ed60a306
+      size: 5492
+    - path: fits/cases.npz
+      hash: md5
+      md5: aa563ca094dcab40eab3974d13668131
+      size: 69732078
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_which:
+          shown:
+            sites: 5
+            nobody: 2
+          middle:
+          - 2000.0
+          - 8000.0
+          sure:
+          - 0.5
+          - 0.7
+          - 0.9
+          play:
+            site: 8
+            others:
+            - 8
+            - 4
+            - 127
+            - 14
+            toward: 40.0
+            wind: 3.5
+            rate: 2500.0
+          bins:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 0.95
+          - 1.0
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/which.json
+      hash: md5
+      md5: 096227e85e06aeb8ca92e063801adf8a
+      size: 531054
+  fit_prior:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_prior.py
+    deps:
+    - path: ../../data/raw/permian_looks
+      hash: md5
+      md5: 578e4a4741ff689d93273b0efe440b0e.dir
+      size: 2441859
+      nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: data/sites.csv
+      hash: md5
+      md5: f5ac9704cf04c533fa479e1e96a37001
+      size: 1533772
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_prior.py
+      hash: md5
+      md5: d6c00e82243c35a157ec260be61e3900
+      size: 7040
+    - path: fits/cases.npz
+      hash: md5
+      md5: aa563ca094dcab40eab3974d13668131
+      size: 69732078
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: make_field.py
+      hash: md5
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_prior:
+          surer: 2.0
+          halves: 200
+          seed: 246
+          powers:
+          - -1.0
+          - -0.5
+          - 0.0
+          - 0.25
+          - 0.5
+          - 0.75
+          - 1.0
+          - 1.5
+          - 2.0
+          block: 5.0
+          switches:
+            sites: 8
+            leaks: 2
+            rates:
+            - 3000.0
+            - 1200.0
+            toward: 34.4
+            wind: 3.5
+            active: 0.1
+            mean: 1500.0
+            std: 1500.0
+            background: 0.1
+            warmup: 300
+            draws: 600
+            seed: 0
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/prior.json
+      hash: md5
+      md5: 34ff79217f902fa086790524fc925ec3
+      size: 75025
+  fit_nobody:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_nobody.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_nobody.py
+      hash: md5
+      md5: f18e4779b7af08c1b0a6e507f7604cb0
+      size: 4144
+    - path: fits/cases.npz
+      hash: md5
+      md5: aa563ca094dcab40eab3974d13668131
+      size: 69732078
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_nobody:
+          region: 0.9
+          detector:
+            finds: 0.75
+            extra: 0.12
+          real:
+            far: 0.24
+            plumes: 2
+          lines: 99
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/nobody.json
+      hash: md5
+      md5: 54813059e095a6afc5f1a8a7bd851441
+      size: 564350
+  fit_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_winds.py
+    deps:
+    - path: ../../data/raw/permian_looks
+      hash: md5
+      md5: 578e4a4741ff689d93273b0efe440b0e.dir
+      size: 2441859
+      nfiles: 2
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_winds.py
+      hash: md5
+      md5: d923474ae52d128d871f1c752235f613
+      size: 8016
+    - path: fits/cases.npz
+      hash: md5
+      md5: aa563ca094dcab40eab3974d13668131
+      size: 69732078
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: make_field.py
+      hash: md5
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_winds:
+          seed: 247
+          pictures: 200
+          members: 20
+          counts:
+          - 1
+          - 3
+          - 5
+          - 10
+          - 20
+          - 50
+          close: 10.0
+          promise: 0.8
+          shown: 15
+          real:
+            far: 100.0
+            speeds:
+            - 0.0
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 12.0
+            share: 0.68
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/winds.json
+      hash: md5
+      md5: e17e72b66e8a01da59a3511b11de9d42
+      size: 183711
+  fit_positive:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_positive.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_positive.py
+      hash: md5
+      md5: 586705e77a29bfc45b28fa48a6abce4c
+      size: 8130
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: positive.py
+      hash: md5
+      md5: 8d1be5c87c1cf5e0d9d1d66bfdccd7ee
+      size: 1946
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_positive:
+          seed: 245
+          leaks:
+            count: 6
+            rates:
+            - 300.0
+            - 8000.0
+          wind:
+            speed: 3.5
+            toward: 35.0
+          prior:
+            middle: 20.0
+            spread: 1.5
+          wide:
+          - 0.0
+          - 1000.0
+          trials: 60
+          steps:
+            count: 40
+            largest: 1.0
+          ratios:
+          - 1
+          - 1.5
+          - 2
+          - 3
+          - 5
+          - 10
+          - 30
+          - 100
+          middles:
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          sampler:
+            warmup: 500
+            draws: 500
+            chains: 2
+            seed: 0
+          promise: 0.8
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/positive.json
+      hash: md5
+      md5: 106ef29625a60afeb8efbb2f3223f771
+      size: 230509
+  fit_footprint:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_footprint.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_footprint.py
+      hash: md5
+      md5: bf06203d4171e4024daf0fe7195a7ec5
+      size: 4374
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/leaks.npz
+      hash: md5
+      md5: 43d24e4af038b7df9fdce85da3d6e12f
+      size: 17838566
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_footprint:
+          seed: 244
+          wind: 3.0
+          tracks:
+            count: 90
+            minutes: 50
+            every: 60.0
+          counts:
+          - 100
+          - 300
+          - 1000
+          - 3000
+          again: 4
+          distances:
+          - 500.0
+          - 2000.0
+          - 5000.0
+          mast: 10.0
+          forward:
+            particles: 50000
+            height: 10.0
+          worlds:
+          - 2.5
+          - 3.6
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+    outs:
+    - path: fits/footprint.json
+      hash: md5
+      md5: 95a1ed4a46e18446a72cff59dd0ccfaf
+      size: 751263
+  draw_footprint:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_footprint.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_footprint.py
+      hash: md5
+      md5: 3383cf65d64fb6bdbc5aa33a0a0f99cf
+      size: 3228
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_footprint.py
+      hash: md5
+      md5: bf06203d4171e4024daf0fe7195a7ec5
+      size: 4374
+    - path: fits/footprint.json
+      hash: md5
+      md5: 95a1ed4a46e18446a72cff59dd0ccfaf
+      size: 751263
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: footprint.js
+      hash: md5
+      md5: 593c69f0c173e7f4ae6878109543e4a9
+      size: 8054
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_footprint:
+          seed: 244
+          wind: 3.0
+          tracks:
+            count: 90
+            minutes: 50
+            every: 60.0
+          counts:
+          - 100
+          - 300
+          - 1000
+          - 3000
+          again: 4
+          distances:
+          - 500.0
+          - 2000.0
+          - 5000.0
+          mast: 10.0
+          forward:
+            particles: 50000
+            height: 10.0
+          worlds:
+          - 2.5
+          - 3.6
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+    outs:
+    - path: ../../docs/apps/browser/data/methane-footprint
+      hash: md5
+      md5: d8d454498c25d845b3032c725b8787d1.dir
+      size: 860433
+      nfiles: 7
+    - path: html/footprint
+      hash: md5
+      md5: d8d454498c25d845b3032c725b8787d1.dir
+      size: 860433
+      nfiles: 7
+  draw_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_which.py
+      hash: md5
+      md5: f2b840c8cf316596e917755b20f8f4c8
+      size: 2525
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_trust.py
+      hash: md5
+      md5: 225b8fd8fbb4a6a2a11ab3f0baf3d3a9
+      size: 3087
+    - path: fit_which.py
+      hash: md5
+      md5: c1998d818ad6ce5ef2bf7ee4ed60a306
+      size: 5492
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/which.json
+      hash: md5
+      md5: 096227e85e06aeb8ca92e063801adf8a
+      size: 531054
+    - path: make_cases.py
+      hash: md5
+      md5: 82b16a9c1d88aa1f3d7b9c072c5380a4
+      size: 2970
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.js
+      hash: md5
+      md5: 40f53f7596fd4ef5cf9663e028907761
+      size: 6167
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_trust:
+          seed: 242
+          pictures: 64
+          torn:
+          - 0.5
+          - 0.8
+          - 1.2
+          - 1.8
+          trust:
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.3
+          - 0.5
+          - 1.0
+          slack:
+          - 0.0
+          - 50.0
+          - 75.0
+          - 100.0
+          - 125.0
+          - 150.0
+          - 200.0
+          nobody: 0.2
+        fit_which:
+          shown:
+            sites: 5
+            nobody: 2
+          middle:
+          - 2000.0
+          - 8000.0
+          sure:
+          - 0.5
+          - 0.7
+          - 0.9
+          play:
+            site: 8
+            others:
+            - 8
+            - 4
+            - 127
+            - 14
+            toward: 40.0
+            wind: 3.5
+            rate: 2500.0
+          bins:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 0.95
+          - 1.0
+        make_cases:
+          seed: 243
+          sites: 200
+          part: 200
+          kinds: 800
+          nobody: 200
+          apart: 300.0
+          again:
+          - 24
+          - 8
+          sure:
+            turn: 5.0
+            speed: 0.05
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-which-site
+      hash: md5
+      md5: eafacb6de0b83b810f0e2d66cedccd34.dir
+      size: 783006
+      nfiles: 6
+    - path: html/which
+      hash: md5
+      md5: eafacb6de0b83b810f0e2d66cedccd34.dir
+      size: 783006
+      nfiles: 6
+  draw_prior:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_prior.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_prior.py
+      hash: md5
+      md5: 643fa5a36c14bf2ea529c801305de8db
+      size: 1563
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/prior.json
+      hash: md5
+      md5: 34ff79217f902fa086790524fc925ec3
+      size: 75025
+    - path: prior.js
+      hash: md5
+      md5: 54ddabefe475b255e66811559c8d3d0a
+      size: 4606
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+    outs:
+    - path: ../../docs/apps/browser/data/methane-site-map
+      hash: md5
+      md5: e1312c09d762b4ae4d799c5338496243.dir
+      size: 423095
+      nfiles: 5
+    - path: html/prior
+      hash: md5
+      md5: e1312c09d762b4ae4d799c5338496243.dir
+      size: 423095
+      nfiles: 5
+  draw_nobody:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_nobody.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: data/photos.npz
+      hash: md5
+      md5: 074b74de4cc74434c7f425391b6f701e
+      size: 642152
+    - path: draw_nobody.py
+      hash: md5
+      md5: 0cc6e1eab519138585a1a68d1589b96d
+      size: 2716
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_nobody.py
+      hash: md5
+      md5: f18e4779b7af08c1b0a6e507f7604cb0
+      size: 4144
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/nobody.json
+      hash: md5
+      md5: 54813059e095a6afc5f1a8a7bd851441
+      size: 564350
+    - path: nobody.js
+      hash: md5
+      md5: 4cbed836b2a5d2817cbbad4dda0c920e
+      size: 5260
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        fetch_photos:
+          search: https://earth-search.aws.element84.com/v1/search
+          collection: sentinel-2-l2a
+          dates: 2024-04-15T00:00:00Z/2024-05-31T00:00:00Z
+          cloud: 5
+          cells: 120
+          places:
+          - at:
+            - -104.00842
+            - 32.32527
+            see: a pad or a plant
+          - at:
+            - -104.13603
+            - 32.31422
+            see: a pad or a plant
+          - at:
+            - -103.84391
+            - 32.03237
+            see: open ground
+          - at:
+            - -103.81826
+            - 32.02406
+            see: open ground
+          - at:
+            - -103.73349
+            - 32.06492
+            see: a cleared strip
+          - at:
+            - -103.7269
+            - 32.06472
+            see: a cleared strip
+          - at:
+            - -103.59513
+            - 32.06508
+            see: a cleared strip
+          - at:
+            - -103.55041
+            - 32.06518
+            see: a cleared strip
+          - at:
+            - -103.83526
+            - 32.16117
+            see: a pad or a plant
+          - at:
+            - -103.98568
+            - 31.99939
+            see: a pad or a plant
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_nobody:
+          region: 0.9
+          detector:
+            finds: 0.75
+            extra: 0.12
+          real:
+            far: 0.24
+            plumes: 2
+          lines: 99
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-no-site
+      hash: md5
+      md5: 2e29eb37827dce845cf08319e4c09764.dir
+      size: 4329387
+      nfiles: 6
+    - path: html/nobody
+      hash: md5
+      md5: 2e29eb37827dce845cf08319e4c09764.dir
+      size: 4329387
+      nfiles: 6
+  draw_positive:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_positive.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_positive.py
+      hash: md5
+      md5: caaae9be2a15ba5fe36aa149dd3063d5
+      size: 2687
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_positive.py
+      hash: md5
+      md5: 586705e77a29bfc45b28fa48a6abce4c
+      size: 8130
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/positive.json
+      hash: md5
+      md5: 106ef29625a60afeb8efbb2f3223f771
+      size: 230509
+    - path: positive.js
+      hash: md5
+      md5: 6626de19c75a4d3e7cdf76bf1c65031a
+      size: 4678
+    - path: positive.py
+      hash: md5
+      md5: 8d1be5c87c1cf5e0d9d1d66bfdccd7ee
+      size: 1946
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_positive:
+          seed: 245
+          leaks:
+            count: 6
+            rates:
+            - 300.0
+            - 8000.0
+          wind:
+            speed: 3.5
+            toward: 35.0
+          prior:
+            middle: 20.0
+            spread: 1.5
+          wide:
+          - 0.0
+          - 1000.0
+          trials: 60
+          steps:
+            count: 40
+            largest: 1.0
+          ratios:
+          - 1
+          - 1.5
+          - 2
+          - 3
+          - 5
+          - 10
+          - 30
+          - 100
+          middles:
+          - 2.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 50.0
+          - 100.0
+          sampler:
+            warmup: 500
+            draws: 500
+            chains: 2
+            seed: 0
+          promise: 0.8
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-positive-rates
+      hash: md5
+      md5: 035cb6681cd732e8ade57ba62ae6ddc8.dir
+      size: 517635
+      nfiles: 6
+    - path: html/positive
+      hash: md5
+      md5: 035cb6681cd732e8ade57ba62ae6ddc8.dir
+      size: 517635
+      nfiles: 6
+  draw_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_winds.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_winds.py
+      hash: md5
+      md5: db5e5eb1d4e8e6ac5b39c1cb7a0adddf
+      size: 3169
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_winds.py
+      hash: md5
+      md5: d923474ae52d128d871f1c752235f613
+      size: 8016
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/winds.json
+      hash: md5
+      md5: e17e72b66e8a01da59a3511b11de9d42
+      size: 183711
+    - path: make_field.py
+      hash: md5
+      md5: 7513e6ba35b807c11cbfc8a2d8ee0eb1
+      size: 6654
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    - path: winds.js
+      hash: md5
+      md5: a7d9b9a6624f809be6eb56c16462480f
+      size: 6094
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_winds:
+          seed: 247
+          pictures: 200
+          members: 20
+          counts:
+          - 1
+          - 3
+          - 5
+          - 10
+          - 20
+          - 50
+          close: 10.0
+          promise: 0.8
+          shown: 15
+          real:
+            far: 100.0
+            speeds:
+            - 0.0
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 12.0
+            share: 0.68
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-many-winds
+      hash: md5
+      md5: 830f14d21dff13584aa5fd7f67e9e93b.dir
+      size: 525357
+      nfiles: 6
+    - path: html/winds
+      hash: md5
+      md5: 830f14d21dff13584aa5fd7f67e9e93b.dir
+      size: 525357
+      nfiles: 6
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_emulator.py
+      hash: md5
+      md5: c15404a4e3bc4898a8917ca042b5f308
+      size: 12706
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: fits/trust.json
+      hash: md5
+      md5: 816b5857cc33d8bddf89fb13661c6f3b
+      size: 779
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_emulator:
+          seed: 248
+          first: 1000
+          winds:
+            now:
+            - 2.0
+            - 7.0
+            change:
+            - -0.4
+            - 0.4
+            turn:
+            - -60.0
+            - 60.0
+          middle: 3.5
+          cell: 200.0
+          along:
+          - -200.0
+          - 8000.0
+          - 41
+          aside:
+          - -5000.0
+          - 5000.0
+          - 50
+          back: 5400.0
+          step: 6.0
+          particles: 400
+          cases:
+          - 40
+          - 160
+          - 640
+          parts: 4
+          careful:
+            particles: 3000
+            cases: 24
+          network:
+            width: 64
+            depth: 2
+            steps: 4000
+            batch: 16
+            rate: 0.003
+            patience: 15
+            every: 100
+          smoothing:
+          - 0.0
+          - 0.001
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          far: 100.0
+          leaks: 200
+          rate:
+          - 1000.0
+          - 8000.0
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: fits/emulator.json
+      hash: md5
+      md5: c8f2ef312d158d7b8090ad2d78d6446c
+      size: 3165349
+  draw_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_emulator.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-plume-inversion/chain.js
+      hash: md5
+      md5: 147d4524424ef2756390172f2d7dc07d
+      size: 4158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../gp-three-approximations/approx.js
+      hash: md5
+      md5: d23ed6a9749584543bc3834c75068ebf
+      size: 32849
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
+    - path: data/field.json
+      hash: md5
+      md5: c148823e169a497fe41b39f4239aae27
+      size: 24651
+    - path: draw_emulator.py
+      hash: md5
+      md5: ea9e232ef7eb2d6d4d3904a52cf6d529
+      size: 4525
+    - path: drawing.py
+      hash: md5
+      md5: 75538e2fe3c5132bb9d7db8d9e68c701
+      size: 2993
+    - path: emulator.js
+      hash: md5
+      md5: 71f45aa13c1e71ba556c140e77a9a615
+      size: 6190
+    - path: field.js
+      hash: md5
+      md5: 62a0e1818843ad559842da01583ac32d
+      size: 6778
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
+    - path: fit_emulator.py
+      hash: md5
+      md5: c15404a4e3bc4898a8917ca042b5f308
+      size: 12706
+    - path: fits/emulator.json
+      hash: md5
+      md5: c8f2ef312d158d7b8090ad2d78d6446c
+      size: 3165349
+    - path: fits/footprints.npz
+      hash: md5
+      md5: cb53f1f456c9a2d2c8822d7bec8889d8
+      size: 114915
+    - path: pyproject.toml
+      hash: md5
+      md5: 996851a8b9a1e23739f4b9c56549a259
+      size: 3448
+    - path: uv.lock
+      hash: md5
+      md5: 818454161497251b81d33d58ad17003a
+      size: 240604
+    - path: which.py
+      hash: md5
+      md5: 2aae610a16a3f0350c4046243f7f2286
+      size: 4153
+    - path: who.py
+      hash: md5
+      md5: 8da17facb1c3058f8de69b77388cf33e
+      size: 7089
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        fit_emulator:
+          seed: 248
+          first: 1000
+          winds:
+            now:
+            - 2.0
+            - 7.0
+            change:
+            - -0.4
+            - 0.4
+            turn:
+            - -60.0
+            - 60.0
+          middle: 3.5
+          cell: 200.0
+          along:
+          - -200.0
+          - 8000.0
+          - 41
+          aside:
+          - -5000.0
+          - 5000.0
+          - 50
+          back: 5400.0
+          step: 6.0
+          particles: 400
+          cases:
+          - 40
+          - 160
+          - 640
+          parts: 4
+          careful:
+            particles: 3000
+            cases: 24
+          network:
+            width: 64
+            depth: 2
+            steps: 4000
+            batch: 16
+            rate: 0.003
+            patience: 15
+            every: 100
+          smoothing:
+          - 0.0
+          - 0.001
+          - 0.01
+          - 0.1
+          - 1.0
+          - 10.0
+          far: 100.0
+          leaks: 200
+          rate:
+          - 1000.0
+          - 8000.0
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+        which:
+          nobody: 0.2
+          prior:
+            rate: 50.0
+            spread: 1000.0
+          cone: 45.0
+          bands:
+          - 15.0
+          - 40.0
+          blur: 1.0
+        who:
+          turns: 48
+          speeds:
+          - 1.5
+          - 2.5
+          - 4.0
+          - 6.5
+          lines:
+          - 30.0
+          - 6000.0
+          - 12
+          points: 4
+          leak:
+            middle: 1500.0
+            spread: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-footprint-emulator
+      hash: md5
+      md5: 7bc044ff7f0a1a00811f292f70226995.dir
+      size: 1940752
+      nfiles: 7
+    - path: html/emulator
+      hash: md5
+      md5: 7bc044ff7f0a1a00811f292f70226995.dir
+      size: 1940752
+      nfiles: 7

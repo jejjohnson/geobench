@@ -1,0 +1,645 @@
+# The fits and figures of chapter 24 of the methane series: `pixi run dvc repro reports/ftm-attribution/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). On four cores all of them together take about
+# twenty-five minutes: the particles of the emulator eight of them, the test pictures and the winds five each.
+stages:
+  make_footprints:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_footprints.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - make_footprints.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - make_footprints
+    outs:
+      - fits/footprints.npz
+  make_leaks:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_leaks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - make_leaks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - make_leaks
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+    outs:
+      - fits/leaks.npz
+  make_field:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_field.py
+    deps:
+      - ../../data/raw/permian_looks
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/sites.csv
+      - make_field.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - make_field
+    outs:
+      - data/field.json
+  fit_trust:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_trust.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_trust.py
+      - fits/footprints.npz
+      - fits/leaks.npz
+      - pyproject.toml
+      - uv.lock
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_trust
+          - make_field
+          - make_leaks
+          - who
+    outs:
+      - fits/trust.json
+  make_cases:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_cases.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_trust.py
+      - fits/footprints.npz
+      - fits/leaks.npz
+      - fits/trust.json
+      - make_cases.py
+      - pyproject.toml
+      - uv.lock
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_trust
+          - make_cases
+          - make_field
+          - make_leaks
+          - who
+    outs:
+      - fits/cases.npz
+  fit_footprint:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_footprint.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_footprint.py
+      - fits/footprints.npz
+      - fits/leaks.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_footprint
+          - make_field
+          - make_leaks
+    outs:
+      - fits/footprint.json
+  fit_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_which.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_which.py
+      - fits/cases.npz
+      - fits/footprints.npz
+      - fits/trust.json
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_which
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/which.json
+  fit_prior:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_prior.py
+    deps:
+      - ../../data/raw/permian_looks
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - data/sites.csv
+      - field.py
+      - fit_prior.py
+      - fits/cases.npz
+      - fits/footprints.npz
+      - fits/trust.json
+      - make_field.py
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_prior
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/prior.json
+  fit_nobody:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_nobody.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_nobody.py
+      - fits/cases.npz
+      - fits/footprints.npz
+      - fits/trust.json
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_nobody
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/nobody.json
+  fit_positive:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_positive.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_positive.py
+      - fits/footprints.npz
+      - fits/trust.json
+      - positive.py
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_positive
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/positive.json
+  fit_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_winds.py
+    deps:
+      - ../../data/raw/permian_looks
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_winds.py
+      - fits/cases.npz
+      - fits/footprints.npz
+      - fits/trust.json
+      - make_field.py
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_winds
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/winds.json
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - air.py
+      - data/field.json
+      - field.py
+      - fit_emulator.py
+      - fits/footprints.npz
+      - fits/trust.json
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_emulator
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - fits/emulator.json
+  draw_footprint:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_footprint.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_footprint.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fit_footprint.py
+      - fits/footprint.json
+      - fits/footprints.npz
+      - footprint.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_footprint
+          - make_field
+          - make_leaks
+    outs:
+      - html/footprint
+      - ../../docs/apps/browser/data/methane-footprint
+  draw_which:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_which.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fit_trust.py
+      - fit_which.py
+      - fits/footprints.npz
+      - fits/which.json
+      - make_cases.py
+      - pyproject.toml
+      - uv.lock
+      - which.js
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_trust
+          - fit_which
+          - make_cases
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - html/which
+      - ../../docs/apps/browser/data/methane-which-site
+  draw_prior:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_prior.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_prior.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fits/footprints.npz
+      - fits/prior.json
+      - prior.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - make_field
+          - make_leaks
+    outs:
+      - html/prior
+      - ../../docs/apps/browser/data/methane-site-map
+  draw_nobody:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_nobody.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - data/photos.npz
+      - draw_nobody.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fit_nobody.py
+      - fits/footprints.npz
+      - fits/nobody.json
+      - nobody.js
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - fetch_photos
+          - field
+          - fit_nobody
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - html/nobody
+      - ../../docs/apps/browser/data/methane-no-site
+  draw_positive:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_positive.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_positive.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fit_positive.py
+      - fits/footprints.npz
+      - fits/positive.json
+      - positive.js
+      - positive.py
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_positive
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - html/positive
+      - ../../docs/apps/browser/data/methane-positive-rates
+  draw_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_winds.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_winds.py
+      - drawing.py
+      - field.js
+      - field.py
+      - fit_winds.py
+      - fits/footprints.npz
+      - fits/winds.json
+      - make_field.py
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+      - winds.js
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_winds
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - html/winds
+      - ../../docs/apps/browser/data/methane-many-winds
+  draw_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_emulator.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-plume-inversion/chain.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../gp-three-approximations/approx.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/field.json
+      - draw_emulator.py
+      - drawing.py
+      - emulator.js
+      - field.js
+      - field.py
+      - fit_emulator.py
+      - fits/emulator.json
+      - fits/footprints.npz
+      - pyproject.toml
+      - uv.lock
+      - which.py
+      - who.py
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - fit_emulator
+          - make_field
+          - make_leaks
+          - which
+          - who
+    outs:
+      - html/emulator
+      - ../../docs/apps/browser/data/methane-footprint-emulator

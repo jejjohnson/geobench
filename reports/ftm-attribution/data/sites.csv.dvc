@@ -1,0 +1,5 @@
+outs:
+- md5: f5ac9704cf04c533fa479e1e96a37001
+  size: 1533772
+  hash: md5
+  path: sites.csv
