@@ -11424,8 +11424,8 @@ stages:
       size: 2017
     - path: fit_wind_cone.py
       hash: md5
-      md5: f37ee525e63b491e3acb0e07d7563815
-      size: 8656
+      md5: 13769acc44fa1e5564b5a91465d9f62e
+      size: 7919
     - path: pyproject.toml
       hash: md5
       md5: 3c2271166e5e08cabb06a86c6a754382
@@ -11826,8 +11826,8 @@ stages:
     outs:
     - path: fits/wind_cone.json
       hash: md5
-      md5: 306614e97885122d2f4159bdc457f20d
-      size: 1263443
+      md5: ba3cd8303e3a23298faa35c6b99345b1
+      size: 1263305
   fit_network_masks:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_network_masks.py
     deps:
@@ -15855,8 +15855,8 @@ stages:
       size: 2559
     - path: fits/wind_cone.json
       hash: md5
-      md5: 306614e97885122d2f4159bdc457f20d
-      size: 1263443
+      md5: ba3cd8303e3a23298faa35c6b99345b1
+      size: 1263305
     - path: masks.js
       hash: md5
       md5: b9ed149413ed874a44cf8dcaaad449ee

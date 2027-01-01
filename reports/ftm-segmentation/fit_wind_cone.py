@@ -2,8 +2,7 @@
 
 import numpy as np
 from fields import one_leak, put
-from geoarray import GeoArray
-from plumax.geo import WindAdvectionCone
+from plumax.geo import wind_advection_cone
 from rasterio.transform import from_origin
 from scipy.ndimage import label
 from smoothers import smooth
@@ -19,32 +18,16 @@ TOUCH = np.ones((3, 3))
 
 def cone(shape, size, source, angle, half):
     """The pixels within `half` degrees of the wind, which blows towards `angle`
-    (radians, from the columns to the rows), and at most `far` from the source. It is
-    plumax's cone in NumPy, since we ask for some hundred thousand; `operator` checks it."""
-    rows, columns = np.indices(shape)
-    down, right = (rows - source[0]) * size, (columns - source[1]) * size
-    far = np.hypot(down, right)
-    along = right * np.cos(angle) + down * np.sin(angle)
-    inside = along >= far * np.cos(np.deg2rad(half)) - 1e-9
-    return inside & (far <= CONFIG["far"])
-
-
-def operator(shape, size, source, angle, half):
-    """The same with plumax's `WindAdvectionCone`, on a map in metres."""
-    ground = GeoArray(
-        np.zeros(shape),
-        transform=from_origin(0, 0, size, size),
-        crs="EPSG:32637",
+    (radians, from the columns to the rows), and at most `far` from the source."""
+    return wind_advection_cone(
+        shape,
+        from_origin(0, 0, size, size),
+        source=((source[1] + 0.5) * size, -(source[0] + 0.5) * size),
+        wind_u=float(np.cos(angle)),
+        wind_v=-float(np.sin(angle)),
+        half_angle_deg=half,
+        max_distance=CONFIG["far"],
     )
-    return np.asarray(
-        WindAdvectionCone(
-            source=((source[1] + 0.5) * size, -(source[0] + 0.5) * size),
-            wind_u=float(np.cos(angle)),
-            wind_v=-float(np.sin(angle)),
-            half_angle_deg=half,
-            max_distance=CONFIG["far"],
-        )(ground)
-    ).astype(bool)
 
 
 def close(shape, source, near):
@@ -75,10 +58,6 @@ if __name__ == "__main__":
     reach = int(c["far"] / scene.size) + 2
     calm = lambda m: np.where(scene.clean, smooth(m[0], "gaussian", c["width"]), -9)
     still = calm(empty)
-
-    for angle in (0.3, 2.0, 4.0):  # ours is the library's
-        both = [f((99, 99), scene.size, (40, 52), angle, c["half"]) for f in (cone, operator)]
-        assert (both[0] != both[1]).sum() <= 1
 
     # 1. places without a leak: how large is the largest reading of what begins there
     spots = []
@@ -139,10 +118,12 @@ if __name__ == "__main__":
                 t, masks = tops(m, places, low, half)
                 for p in c["chances"]:
                     got.setdefault((half, low, p), {}).setdefault(j, []).extend(t > lines[half, low][p])
-                v = worth.setdefault((half, low), {}).setdefault(j, [])
+                both = []
                 for k, (box, piece) in enumerate(masks, 1):
                     true = truth[box] & (names[box] == k)
-                    v.append((piece & true).sum() / max((piece | true).sum(), 1))
+                    both.append((piece & true).sum() / max((piece | true).sum(), 1))
+                for p in c["chances"]:  # zero for a leak that isn't found
+                    worth.setdefault((half, low, p), {}).setdefault(j, []).extend(np.where(t > lines[half, low][p], both, 0))
             kept.append((j, (-1) ** copy, m, places))
             if copy == 0 and j in c["shown"]["rates"]:
                 for k in c["shown"]["leaks"]:
@@ -169,7 +150,7 @@ if __name__ == "__main__":
     out = dict(rates=rates.tolist(), whole=dict(share=whole_share, half=float(crossing(rates, np.array(whole_share))), line=whole), rows=[], turned=[], shown=shown, wide=c["wide"])
     print("whole map", np.round(whole_share, 2), round(out["whole"]["half"]))
     for (half, low, p), d in got.items():
-        v = worth[half, low]
+        v = worth[half, low, p]
         out["rows"].append(dict(half_angle=half, low=low, chance=p, line=lines[half, low][p], share=share(d), half=half_of(d), overlap=[float(np.mean(v[j])) for j in range(len(rates))]))
         r = out["rows"][-1]
         print(half, low, p, round(r["line"], 2), np.round(r["share"], 2), round(r["half"]), "overlap", np.round(r["overlap"], 2))
