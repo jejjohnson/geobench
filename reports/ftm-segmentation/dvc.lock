@@ -10468,8 +10468,8 @@ stages:
       size: 2017
     - path: fit_touching.py
       hash: md5
-      md5: 833b2df6ca14ded88f9deab22cdd23fc
-      size: 7499
+      md5: 1f618253f5dd234bf7e93e3c5ac7025a
+      size: 7495
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -10815,6 +10815,12 @@ stages:
             - 3000.0
           pairs: 10
           copies: 4
+          cuts:
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
           hills:
           - 0.5
           - 1.0
@@ -12485,12 +12491,12 @@ stages:
       size: 2017
     - path: fit_one_each.py
       hash: md5
-      md5: 6e0992064dcece084fd9526c4a92004b
-      size: 8377
+      md5: bd2ee4d9aa0d41ce7460874b3f7e29ea
+      size: 8399
     - path: fit_touching.py
       hash: md5
-      md5: 833b2df6ca14ded88f9deab22cdd23fc
-      size: 7499
+      md5: 1f618253f5dd234bf7e93e3c5ac7025a
+      size: 7495
     - path: fit_two_thresholds.py
       hash: md5
       md5: 43677e367d110a2adf670813f2f59d7a
@@ -12893,6 +12899,7 @@ stages:
           - 1.5
           practice:
             seed: 1710
+            copies: 1
             sizes:
             - 3
             - 5
@@ -12928,6 +12935,12 @@ stages:
             - 3000.0
           pairs: 10
           copies: 4
+          cuts:
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
           hills:
           - 0.5
           - 1.0
@@ -14776,8 +14789,8 @@ stages:
       size: 2686
     - path: fit_excursion.py
       hash: md5
-      md5: 2f4c8070beeddc4bbdb2aa882d51dfb6
-      size: 5989
+      md5: 7a004f638b8f5fcf47de5ea5a9306d41
+      size: 6015
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4

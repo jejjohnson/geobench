@@ -151,8 +151,8 @@ if __name__ == "__main__":
     # into how many pieces a flood cuts one plume, by the height that a peak needs
     world, out["cuts"] = World("desert"), []
     for tall in c["hills"]:
-        n = {k: [] for k in range(2, 7)}
-        for i, k, maps, gas, names in world.leaks("practice", range(2, 7)):
+        n = {k: [] for k in c["cuts"]}
+        for i, k, maps, gas, names in world.leaks("practice", c["cuts"]):
             m = smooth(maps[0], "gaussian", c["width"])
             mask = grown(np.where(world.clean, m, -9), low, high)
             parts = flood(m, mask, peaks(m, mask, tall))

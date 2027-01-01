@@ -44,7 +44,7 @@ if __name__ == "__main__":
     # the strength and the length of the field, by size of leak: the most likely on practice
     out, best = dict(settings={}, rows=[]), {}
     for k in c["sizes"]:
-        maps = [m for _, m, _, _ in squares(world, "practice", [k], 2)]
+        maps = [m for _, m, _, _ in squares(world, "practice", [k], RULE["layouts"]["practice"])]
         score = {(s, e): np.mean([Field(m, matern(side, s, e), noise).log_likelihood(m) for m in maps]) for s in c["spreads"] for e in c["lengths"]}
         best[k] = max(score, key=score.get)
         out["settings"][k] = dict(sd=best[k][0], ell=best[k][1], squares=len(maps))

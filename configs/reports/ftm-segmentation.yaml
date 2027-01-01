@@ -71,6 +71,7 @@ fit_touching:  # 17.6
   rates: [[1000.0, 1000.0], [1000.0, 3000.0]]  # kg/h of the two
   pairs: 10  # in one copy of the scene
   copies: 4
+  cuts: [2, 3, 4, 5, 6]  # the indices of the sizes whose plumes are counted
   hills: [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]  # noises by which a peak must stand out to count as a plume
   chosen: [1.5, 3.0]
   marker: 1  # pixels around a known source that start its basin
@@ -137,7 +138,7 @@ fit_one_each:  # 17.10
   line: 0.0  # logit, above it a pixel is plume
   pulls: [5.0, 10.0, 20.0, 40.0, 80.0]  # pixels by which an end must stand out
   borrows: [0.3, 0.5, 1.0, 1.5]  # pixels, over how many steps are smoothed. The best pair of the two on practice is kept
-  practice: {seed: 1710, sizes: [3, 5]}  # pairs and single leaks for that choice
+  practice: {seed: 1710, copies: 1, sizes: [3, 5]}  # pairs and single leaks for that choice
   cuts: [2, 3, 4, 5, 6]  # the indices of the sizes whose plumes are counted
   home: 8.0  # pixels from its own source within which a pixel has arrived
   lines: [-7.0, 16.0, 921]  # logits, to look for the promise

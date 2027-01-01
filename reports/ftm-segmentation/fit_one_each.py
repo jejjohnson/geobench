@@ -87,7 +87,7 @@ def network(seed):
 
     # how many pixels an end needs, and how smooth the steps should be: pairs and single plumes that aren't used again
     fair = {t: dict(pairs=[], single=[]) for t in product(c["pulls"], c["borrows"])}
-    for _, _, _, groups, gas, names, maps in fields(scene, {**PAIRS, "seed": c["practice"]["seed"], "copies": 1}):
+    for _, _, _, groups, gas, names, maps in fields(scene, {**PAIRS, "seed": c["practice"]["seed"], "copies": c["practice"]["copies"]}):
         v = read(net, maps)
         for t, f in fair.items():
             f["pairs"] += [r[0] for r in judged(each(v, t), gas, names, own(v), maps[0], len(groups))]
