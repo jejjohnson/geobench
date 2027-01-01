@@ -1,0 +1,3582 @@
+schema: '2.0'
+stages:
+  fit_light:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_light.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/city.nc
+      hash: md5
+      md5: 611480e57b77b7d7dc5c50d62c5a1974
+      size: 78293456
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: ../ftm-matched-filter/scenes/farmland_later.nc
+      hash: md5
+      md5: 8bead355e1871f55976063ecad4c7453
+      size: 51670600
+    - path: fit_light.py
+      hash: md5
+      md5: 6498d0c101b3bcdda5587a06f63f6207
+      size: 744
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        fit_light:
+          scenes:
+          - farmland
+          - farmland_later
+          - city
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/light_city.npz
+      hash: md5
+      md5: ea60b4fb338e450e69135581a866f782
+      size: 75450
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: fits/light_farmland_later.npz
+      hash: md5
+      md5: c5c660debd3306d1a42ca53554602366
+      size: 75423
+  fit_four:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_four.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: data
+      hash: md5
+      md5: 392fe1d5913e2332e66b4a4baa1cc1e2.dir
+      size: 10405243
+      nfiles: 1
+    - path: door.py
+      hash: md5
+      md5: 5fb76919926a8a6648ff0d6126b53778
+      size: 2981
+    - path: fit_four.py
+      hash: md5
+      md5: a1b73ba8769841f2aaac5608fbf2dc19
+      size: 6764
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: surfaces.py
+      hash: md5
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        door:
+          width: 64
+          depth: 2
+          batch: 1024
+          rate: 0.002
+          steepest: 1.0
+          wildest: 10.0
+        fit_four:
+          scene: farmland
+          leak:
+            rate: 3000.0
+            wind: 3.0
+            source:
+            - 235
+            - 120
+            towards: 60.0
+          hidden: 150.0
+          grow: 3
+          outline: 500.0
+          patterns: 40
+          tile: 21
+          code: 8
+          steps: 4000
+          seed: 141
+          places:
+            count: 40
+            seed: 14
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+        surfaces:
+          known:
+          - - 1545.0
+            - 1625.0
+          - - 2045.0
+            - 2190.0
+          patterns: 12
+          water:
+            start: 1.0
+            spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
+          trust: 0.03
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/four.json
+      hash: md5
+      md5: 469f04a312c06f08ddc9b0d58e94ed6d
+      size: 18097
+    - path: fits/four.npz
+      hash: md5
+      md5: 5479b2e38e105305ee1dd192a8c905d5
+      size: 141528407
+  fit_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_bands.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: fit_bands.py
+      hash: md5
+      md5: 374c93f84e6b873fae0112eeb3778552
+      size: 5803
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: gp.py
+      hash: md5
+      md5: 2510d0bb2ddc814aabf18e15aecfb424
+      size: 3018
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        fit_bands:
+          scene: farmland
+          patterns:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 20
+          - 40
+          - 80
+          - 160
+          chosen: 40
+          features: 12
+          neighbours: 30
+          gp:
+            learn: 600
+            use: 2000
+            steps: 100
+            rate: 0.05
+            seed: 142
+            start:
+              reach: 3.0
+              variance: 0.3
+          dirty:
+            shares:
+            - 0.0
+            - 0.02
+            - 0.05
+            - 0.1
+            - 0.2
+            patterns:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 8
+            - 10
+            - 14
+            gas: 2000.0
+            seed: 3
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/bands.json
+      hash: md5
+      md5: 16eb496a3bad84298307d7896d185959
+      size: 9049
+    - path: fits/bands.npz
+      hash: md5
+      md5: 36fc048805eb5ad829adc7f2eebecae6
+      size: 14376062
+  fit_simulate:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_simulate.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/city.nc
+      hash: md5
+      md5: 611480e57b77b7d7dc5c50d62c5a1974
+      size: 78293456
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: data
+      hash: md5
+      md5: 392fe1d5913e2332e66b4a4baa1cc1e2.dir
+      size: 10405243
+      nfiles: 1
+    - path: fit_simulate.py
+      hash: md5
+      md5: 9f75cba626328ac632837de40edc2c5c
+      size: 7311
+    - path: fits/light_city.npz
+      hash: md5
+      md5: ea60b4fb338e450e69135581a866f782
+      size: 75450
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: surfaces.py
+      hash: md5
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        fit_simulate:
+          scene: city
+          elsewhere: farmland
+          draws: 143
+          judge:
+            most: 300
+            rate: 0.05
+            leaves: 63
+            patterns: 20
+            even: 0.001
+            seed: 0
+            rows: 20
+          tries:
+            the Sun 10° higher:
+              sun: -10.0
+            dry air:
+              water: 0.0
+            the standard water:
+              water: 1.0
+          trust:
+          - 0.003
+          - 0.01
+          - 0.03
+          - 0.06
+          - 0.1
+          ask:
+          - 2200.0
+          - 2250.0
+          - 2300.0
+          - 2350.0
+          - 2375.0
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+        surfaces:
+          known:
+          - - 1545.0
+            - 1625.0
+          - - 2045.0
+            - 2190.0
+          patterns: 12
+          water:
+            start: 1.0
+            spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
+          trust: 0.03
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/simulate.json
+      hash: md5
+      md5: 4c7788fc68a2443d635c31ba5fb9992a
+      size: 71770
+    - path: fits/simulate.npz
+      hash: md5
+      md5: 42715d08743267a47d57742823a330bb
+      size: 2570659
+  fit_learn:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_learn.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: door.py
+      hash: md5
+      md5: 5fb76919926a8a6648ff0d6126b53778
+      size: 2981
+    - path: fit_learn.py
+      hash: md5
+      md5: f60d567940ada58001ac95c5cef47ded
+      size: 5678
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        door:
+          width: 64
+          depth: 2
+          batch: 1024
+          rate: 0.002
+          steepest: 1.0
+          wildest: 10.0
+        fit_learn:
+          scene: farmland
+          codes:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 16
+          steps: 2500
+          seed: 144
+          test:
+          - 0
+          - 1
+          plume: 1000.0
+          patterns: 40
+          context: 6
+          flow:
+            layers: 6
+            bins: 8
+            width: 64
+            interval: 8.0
+            rate: 0.001
+            epochs: 40
+            patience: 6
+            batch: 1024
+          implants:
+          - 500.0
+          - 1000.0
+          - 1500.0
+          - 2000.0
+          - 3000.0
+          alarms:
+          - 0.01
+          - 0.001
+          look:
+            step: 0.25
+            most: 12.0
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/learn.json
+      hash: md5
+      md5: a9af066623a2b4c8de2d79cdaf7689f6
+      size: 4596
+    - path: fits/learn.npz
+      hash: md5
+      md5: fafaff64206ef7b558e21e7cb05c99b8
+      size: 2689903
+  fit_pretrain:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_pretrain.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/city.nc
+      hash: md5
+      md5: 611480e57b77b7d7dc5c50d62c5a1974
+      size: 78293456
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: data
+      hash: md5
+      md5: 392fe1d5913e2332e66b4a4baa1cc1e2.dir
+      size: 10405243
+      nfiles: 1
+    - path: fit_pretrain.py
+      hash: md5
+      md5: 650b6eceb6b384979799aa9a4794768b
+      size: 6639
+    - path: fits/light_city.npz
+      hash: md5
+      md5: ea60b4fb338e450e69135581a866f782
+      size: 75450
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: surfaces.py
+      hash: md5
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        fit_pretrain:
+          scene: city
+          elsewhere: farmland
+          pixels:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          - 3000
+          - 10000
+          corner:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          made: 40000
+          mix: 3
+          water:
+          - 0.6
+          - 1.8
+          shade:
+          - 0.5
+          - 1.2
+          width: 128
+          depth: 2
+          batch: 256
+          steps:
+            long: 6000
+            short: 1500
+          rate:
+            long: 0.001
+            short: 0.0003
+          steepest: 1.0
+          narrowest: 0.01
+          aside:
+            one_in: 5
+            most: 2000
+          long_from: 1000
+          draws:
+            test: 1
+            made: 145
+          seeds:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          patterns:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 20
+          - 40
+          test: 8000
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+        surfaces:
+          known:
+          - - 1545.0
+            - 1625.0
+          - - 2045.0
+            - 2190.0
+          patterns: 12
+          water:
+            start: 1.0
+            spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
+          trust: 0.03
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/pretrain.json
+      hash: md5
+      md5: 0871955aa26b52d2995bff9dc256048c
+      size: 18488
+  fit_error:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python fit_error.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: ../ftm-matched-filter/scenes/farmland_later.nc
+      hash: md5
+      md5: 8bead355e1871f55976063ecad4c7453
+      size: 51670600
+    - path: fit_error.py
+      hash: md5
+      md5: 32820b4956a4d63d433ce922024accd5
+      size: 5158
+    - path: fits/bands.npz
+      hash: md5
+      md5: 36fc048805eb5ad829adc7f2eebecae6
+      size: 14376062
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: fits/light_farmland_later.npz
+      hash: md5
+      md5: c5c660debd3306d1a42ca53554602366
+      size: 75423
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        fit_error:
+          scene: farmland
+          learn: farmland_later
+          patterns: 40
+          leak:
+            rate: 3000.0
+            wind: 3.0
+          least: 500.0
+          full: 0.95
+          places:
+            count: 400
+            seed: 146
+          sizes:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 16
+          - 20
+          reach: 40
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: fits/error.json
+      hash: md5
+      md5: 12cbb8becb53eff2673ec3408c69048b
+      size: 76753
+    - path: fits/error.npz
+      hash: md5
+      md5: 1a83b1f41375ff6952d117442d3e0db6
+      size: 2044575
+  draw_four_backgrounds:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_four_backgrounds.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_four_backgrounds.py
+      hash: md5
+      md5: 37cba49131a50467e2438e53540c40d4
+      size: 2797
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/four.json
+      hash: md5
+      md5: 469f04a312c06f08ddc9b0d58e94ed6d
+      size: 18097
+    - path: fits/four.npz
+      hash: md5
+      md5: 5479b2e38e105305ee1dd192a8c905d5
+      size: 141528407
+    - path: four_backgrounds.js
+      hash: md5
+      md5: d927f86123cf59a548306b36b00eb0dd
+      size: 7082
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        draw_four_backgrounds:
+          window:
+          - 150
+          - 270
+          - 100
+          - 250
+          band: 2320.0
+          looks:
+          - 10000.0
+          - 5000.0
+          - 2000.0
+          - 700.0
+          - 0.0
+        fit_four:
+          scene: farmland
+          leak:
+            rate: 3000.0
+            wind: 3.0
+            source:
+            - 235
+            - 120
+            towards: 60.0
+          hidden: 150.0
+          grow: 3
+          outline: 500.0
+          patterns: 40
+          tile: 21
+          code: 8
+          steps: 4000
+          seed: 141
+          places:
+            count: 40
+            seed: 14
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-four-backgrounds
+      hash: md5
+      md5: 66f61c6c33d7787d6a04b38c81337b3f.dir
+      size: 2641031
+      nfiles: 6
+    - path: html/four_backgrounds
+      hash: md5
+      md5: 66f61c6c33d7787d6a04b38c81337b3f.dir
+      size: 2641031
+      nfiles: 6
+  draw_other_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_other_bands.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/farmland.nc
+      hash: md5
+      md5: 0f0c2876ac408d1cbcd6bb86ce7dcbd9
+      size: 52234678
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_other_bands.py
+      hash: md5
+      md5: 120fd567e4598d4b672912d338791f1f
+      size: 2475
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/bands.json
+      hash: md5
+      md5: 16eb496a3bad84298307d7896d185959
+      size: 9049
+    - path: fits/bands.npz
+      hash: md5
+      md5: 36fc048805eb5ad829adc7f2eebecae6
+      size: 14376062
+    - path: fits/light_farmland.npz
+      hash: md5
+      md5: 1446d9882897f10a48fd9cb55d8771cf
+      size: 75480
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: other_bands.js
+      hash: md5
+      md5: d78f2d0fe83e7d88bf3972d558de3160
+      size: 7699
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        draw_other_bands:
+          band: 2320.0
+          one: 2130.0
+          patterns:
+          - 3
+          - 40
+          dots: 700
+          seed: 1
+        fit_bands:
+          scene: farmland
+          patterns:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 20
+          - 40
+          - 80
+          - 160
+          chosen: 40
+          features: 12
+          neighbours: 30
+          gp:
+            learn: 600
+            use: 2000
+            steps: 100
+            rate: 0.05
+            seed: 142
+            start:
+              reach: 3.0
+              variance: 0.3
+          dirty:
+            shares:
+            - 0.0
+            - 0.02
+            - 0.05
+            - 0.1
+            - 0.2
+            patterns:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 8
+            - 10
+            - 14
+            gas: 2000.0
+            seed: 3
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-other-bands
+      hash: md5
+      md5: 24ea227411d068307ad60c58961df7ba.dir
+      size: 5302431
+      nfiles: 6
+    - path: html/other_bands
+      hash: md5
+      md5: 24ea227411d068307ad60c58961df7ba.dir
+      size: 5302431
+      nfiles: 6
+  draw_simulated_ground:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_simulated_ground.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_simulated_ground.py
+      hash: md5
+      md5: 1c7ba3ee5f7003612693983f49df2541
+      size: 1616
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/simulate.json
+      hash: md5
+      md5: 4c7788fc68a2443d635c31ba5fb9992a
+      size: 71770
+    - path: fits/simulate.npz
+      hash: md5
+      md5: 42715d08743267a47d57742823a330bb
+      size: 2570659
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: simulated_ground.js
+      hash: md5
+      md5: bc67e385744f8a5c201a48861a8e8ca9
+      size: 7136
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        draw_simulated_ground:
+          window:
+          - 100
+          - 230
+          - 264
+          - 394
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-simulated-ground
+      hash: md5
+      md5: 527a5398b6fa13178f025fa60ca312df.dir
+      size: 2700835
+      nfiles: 6
+    - path: html/simulated_ground
+      hash: md5
+      md5: 527a5398b6fa13178f025fa60ca312df.dir
+      size: 2700835
+      nfiles: 6
+  draw_learned_ground:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_learned_ground.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_learned_ground.py
+      hash: md5
+      md5: 2f7ddb36010ef3ec4ecec3f30869159c
+      size: 1147
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/learn.json
+      hash: md5
+      md5: a9af066623a2b4c8de2d79cdaf7689f6
+      size: 4596
+    - path: fits/learn.npz
+      hash: md5
+      md5: fafaff64206ef7b558e21e7cb05c99b8
+      size: 2689903
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: learned_ground.js
+      hash: md5
+      md5: 3025a8bd6924d4dec7f220b44173e848
+      size: 5759
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-learned-ground
+      hash: md5
+      md5: fef26a9171a976b2df3cc3eecd558967.dir
+      size: 3719889
+      nfiles: 5
+    - path: html/learned_ground
+      hash: md5
+      md5: fef26a9171a976b2df3cc3eecd558967.dir
+      size: 3719889
+      nfiles: 5
+  draw_pretrain:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_pretrain.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/city.nc
+      hash: md5
+      md5: 611480e57b77b7d7dc5c50d62c5a1974
+      size: 78293456
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data
+      hash: md5
+      md5: 392fe1d5913e2332e66b4a4baa1cc1e2.dir
+      size: 10405243
+      nfiles: 1
+    - path: draw_pretrain.py
+      hash: md5
+      md5: 1ebc993b5144c6de62e5392ba7c99dc7
+      size: 1471
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/light_city.npz
+      hash: md5
+      md5: ea60b4fb338e450e69135581a866f782
+      size: 75450
+    - path: fits/pretrain.json
+      hash: md5
+      md5: 0871955aa26b52d2995bff9dc256048c
+      size: 18488
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: ground.py
+      hash: md5
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pretrain.js
+      hash: md5
+      md5: d8cf92b2d68fd0321e490467c4f7b6eb
+      size: 5335
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: surfaces.py
+      hash: md5
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        draw_pretrain:
+          surfaces:
+            dark and built: 310
+            bright and built: 872
+            bare soil: 2207
+            green leaves: 2728
+        fit_pretrain:
+          scene: city
+          elsewhere: farmland
+          pixels:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          - 3000
+          - 10000
+          corner:
+          - 10
+          - 30
+          - 100
+          - 300
+          - 1000
+          made: 40000
+          mix: 3
+          water:
+          - 0.6
+          - 1.8
+          shade:
+          - 0.5
+          - 1.2
+          width: 128
+          depth: 2
+          batch: 256
+          steps:
+            long: 6000
+            short: 1500
+          rate:
+            long: 0.001
+            short: 0.0003
+          steepest: 1.0
+          narrowest: 0.01
+          aside:
+            one_in: 5
+            most: 2000
+          long_from: 1000
+          draws:
+            test: 1
+            made: 145
+          seeds:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          patterns:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 20
+          - 40
+          test: 8000
+        ground:
+          feels:
+          - 2195.0
+          - 2375.0
+          free:
+          - - 420.0
+            - 1340.0
+          - - 1470.0
+            - 1625.0
+          - - 1700.0
+            - 1780.0
+          - - 2030.0
+            - 2190.0
+          cloud:
+            nm: 480.0
+            grow: 2
+          dark: 0.05
+          scenes:
+            farmland:
+              cloud: 1.35
+            farmland_later:
+              cloud: 1.35
+            city:
+              cloud: 1.6
+              leave:
+              - 0
+              - 320
+              - 0
+              - 262
+          block: 20
+          folds: 5
+          enough: 0.9
+          lean: 5
+          eye:
+          - 640.0
+          - 550.0
+          - 460.0
+          eye_range:
+          - 1.0
+          - 98.5
+          pixel: 30.0
+          spread:
+            reference_width: 76.0
+            width_exponent: 0.92
+            reference_distance: 1000.0
+          axis:
+          - -20000.0
+          - 32000.0
+          - 521
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+        surfaces:
+          known:
+          - - 1545.0
+            - 1625.0
+          - - 2045.0
+            - 2190.0
+          patterns: 12
+          water:
+            start: 1.0
+            spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
+          trust: 0.03
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-pretrain
+      hash: md5
+      md5: 27fd314426d56b98ca80fbfe45b59655.dir
+      size: 168693
+      nfiles: 4
+    - path: html/pretrain
+      hash: md5
+      md5: 27fd314426d56b98ca80fbfe45b59655.dir
+      size: 168693
+      nfiles: 4
+  draw_error_into_gas:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
+      --locked python draw_error_into_gas.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_error_into_gas.py
+      hash: md5
+      md5: 767fdd59759c6bff156f914982f3c4aa
+      size: 1274
+    - path: error_into_gas.js
+      hash: md5
+      md5: b824d7131c9722abdc8f9d9232ae06a5
+      size: 7488
+    - path: figures.py
+      hash: md5
+      md5: d5bb469622cf1ca05103678d32a0813c
+      size: 1797
+    - path: fits/error.json
+      hash: md5
+      md5: 12cbb8becb53eff2673ec3408c69048b
+      size: 76753
+    - path: fits/error.npz
+      hash: md5
+      md5: 1a83b1f41375ff6952d117442d3e0db6
+      size: 2044575
+    - path: ground.js
+      hash: md5
+      md5: 7b4c1eb917ead8991a6bf1f5a830d234
+      size: 3058
+    - path: light.py
+      hash: md5
+      md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
+      size: 4553
+    - path: pyproject.toml
+      hash: md5
+      md5: 6578a1f7ab1e01c436f51e8d66e566ab
+      size: 3324
+    - path: uv.lock
+      hash: md5
+      md5: a3eadea1e7742a6e3b16c6c936939d1d
+      size: 91710
+    params:
+      ../../configs/reports/ftm-background.yaml:
+        light:
+          layers: 10
+          water:
+          - 0.0
+          - 0.25
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.0
+          plume:
+          - 0.0
+          - 100.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          - 4500.0
+          - 6500.0
+          - 9000.0
+          - 12000.0
+          - 16000.0
+          - 22000.0
+          - 32000.0
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+    outs:
+    - path: ../../docs/apps/browser/data/methane-background-error
+      hash: md5
+      md5: fa84501b9c99b4bf4f75c1f7ea34acc6.dir
+      size: 1686660
+      nfiles: 6
+    - path: html/error_into_gas
+      hash: md5
+      md5: fa84501b9c99b4bf4f75c1f7ea34acc6.dir
+      size: 1686660
+      nfiles: 6

@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which cause gets the blame for the missing light.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-together
+problem: parameters-and-trends
+dataset: methane-spring-fields
+name: "Methane, water and the ground, fitted together"
+report: ftm-retrieval
+drawn_by: draw_together
+hidden: "2,000 ppm m put into 4,000 pixels on the computer, and the water vapour of ERA5"
+seen: "57 channels from 2,110 to 2,390 nm, real light over fields on two days"
+rival: straight-line
+verdict: >-
+  With gas alone crops read 8,140 and 7,630 ppm m more than bare soil on the two days, and with water and five shapes of the ground 63 less and 127 more. The water rises by 48 % in a week, as in ERA5. The level of the methane is 10 % too low on both days.
+# The figures of the page, by the name of their file: the stage `draw_together` writes them for this page.
+figures:
+  causes: "Three reasons to be dark"
+  ways: "The same fields, read in five ways"
+  bends: "How freely the ground may bend"
+  leftover: "The same leftover twice"
+next: >-
+  Take the leftover that every scene shares out of the light before the fit.
