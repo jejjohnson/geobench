@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: whether a region that is said to be gas with 95 % is right everywhere as often as that.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-excursion
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A region that is above a level as a whole"
+report: ftm-segmentation
+drawn_by: draw_excursion
+hidden: "Where the gas of the leaks is above half a noise"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  If the gas is a smooth field, 96 % of the regions that are said to be 95 % sure are right everywhere. With ragged plumes of 965 kg/h it is 7 %, and 91 % if two pixels off is fine. The region holds 27 % of the true pixels there.
+# The figures of the page, by the name of their file: the stage `draw_excursion` writes them for this page.
+figures:
+  coins: "Sure of each, unsure of all"
+  field: "Where is there gas for sure?"
+  promise: "Does the promise hold?"
+  caught: "What a sure region leaves out"
+next: >-
+  A field that can have a sharp edge.

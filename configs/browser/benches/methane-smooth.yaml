@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which smoother lets the faintest plume through a single line.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-smooth
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Smoothing a plume map before the cut"
+report: ftm-segmentation
+drawn_by: draw_smooth
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  With ten false pieces in 282 km², a blur finds leaks no better than the raw map, but it draws them better: for 965 kg/h the overlap with the true plume goes from 0.34 to 0.53, and with total variation to 0.55 (the weight of 1 that the page shows; the one that is best on practice leaks gives 0.61 there and finds fewer).
+# The figures of the page, by the name of their file: the stage `draw_smooth` writes them for this page.
+figures:
+  blurs: "Squint at a leak"
+  cut: "An edge and one bad pixel"
+  noise: "What a blur leaves of the noise"
+  worth: "Found and drawn"
+next: >-
+  The same on a city, where the noise hangs together over roofs.

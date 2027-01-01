@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: whether a network tells two plumes apart better than a flood.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-each
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A network that gives each plume its own mask"
+report: ftm-segmentation
+drawn_by: draw_one_each
+hidden: "Which of two leaks the gas comes from"
+seen: "The filter's map, and how strange and how bright each pixel is"
+rival: straight-line
+verdict: >-
+  At 12 pixels apart the network tells 61 % of the pairs of 1 t/h apart. Touching pixels of its mask tell 9 % apart, and the flood of the watershed page 63 or 95 %, by how high its peaks must be. It cuts 14 to 18 % of the single plumes, and lets a fifth share a part with a neighbour. With the true directions it would be 93 %.
+# The figures of the page, by the name of their file: the stage `draw_one_each` writes them for this page.
+figures:
+  follow: "Walk towards the source"
+  pair: "Two plumes, and what the network makes of them"
+  apart: "How often two are told apart"
+  cuts: "How often one plume is cut"
+next: >-
+  A loss that punishes wrong directions near the border of two plumes.

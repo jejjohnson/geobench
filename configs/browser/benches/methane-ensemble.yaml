@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what the mean and the spread of eight networks add to one.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-ensemble
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Eight networks and their quarrel"
+report: ftm-segmentation
+drawn_by: draw_ensemble
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The filter's map, and how strange and how bright each pixel is"
+rival: straight-line
+verdict: >-
+  The mean of eight networks finds half of the leaks of 155 kg/h, one network those of 167 to 190, and two already 158 to 167. The drawing hardly improves. The eight readings of the gas at 965 kg/h lie within 2 % of each other, and the truth lies between them for 6 % of the leaks.
+# The figures of the page, by the name of their file: the stage `draw_ensemble` writes them for this page.
+figures:
+  members: "Eight opinions about one leak"
+  trust: "Is the mean more honest?"
+  teams: "How many networks do you need?"
+  gas: "Does the quarrel cover the error?"
+next: >-
+  Members that learned from other data.

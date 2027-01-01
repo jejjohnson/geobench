@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: whether a moving front draws better than a line.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-level-sets
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Level sets and total variation around plumes"
+report: ftm-segmentation
+drawn_by: draw_level_sets
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  A front that starts as a chess board has an overlap of 0.56 in a square of 24 pixels around the plume and of 0.21 in one of 64; two lines on a blur have 0.53 on the whole map. Total variation with two lines gives the exact answer to the same question and the best masks without a network: overlaps of 0.38 at 311 kg/h and 0.91 at 3,000.
+# The figures of the page, by the name of their file: the stage `draw_level_sets` writes them for this page.
+figures:
+  front: "An edge that moves"
+  price: "What a longer edge costs"
+  start: "Where the edge starts"
+  worth: "The best mask of this chapter so far"
+next: >-
+  A weight that depends on the size of the plume.

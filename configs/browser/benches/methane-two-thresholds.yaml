@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what a second, lower line adds to a mask.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-thresholds
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Hysteresis on a plume map"
+report: ftm-segmentation
+drawn_by: draw_two_thresholds
+hidden: "The size of the leaks that are put into the clean ground of the desert"
+seen: "The matched filter's map with the leaks in it"
+rival: straight-line
+verdict: >-
+  With lines at 0.6 and 1.7 noises in place of one, and still ten false pieces, the overlap goes from 0.14 to 0.30 for leaks of 311 kg/h and from 0.37 to 0.54 for 548.
+# The figures of the page, by the name of their file: the stage `draw_two_thresholds` writes them for this page.
+figures:
+  grow: "A high line finds, a low line draws"
+  flood: "The largest puddle in plain noise"
+  lows: "How low may the low line go?"
+  worth: "One line or two"
+next: >-
+  A low line that follows the ground.

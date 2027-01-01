@@ -1,0 +1,26 @@
+// ---- tutorial 17.13: eight networks
+const D = DATA;
+
+function members(box, alt) {
+  const S = D.shown.map((s) => ({ rate: s.rate, rows: s.map.rows, columns: s.map.columns, T: bits(s.truth), P: s.members.map(opened) })), N = S[0].P.length, top = make("div", box, "tools"), host = make("div", box), LOOK = ["the mean", "how many say plume", ...range(1, N, 1).map((i) => `no. ${i}`)]; let k = 1, v = 1, n = 0;
+  key(box, [["ink", "the true plume"], ["f2", "drawn at one half"]]); const out = quiet(box), votes = (s) => Float32Array.from(s.T, (_, i) => s.P.reduce((a, p) => a + (p[i] > 0.5 ? 1 : 0), 0) / N), mean = (s) => Float32Array.from(s.T, (_, i) => s.P.reduce((a, p) => a + p[i], 0) / N);
+  const show = () => { const s = S[k], c = host.querySelector("canvas"), m = v === 0 ? mean(s) : v === 1 ? votes(s) : s.P[v - 2], on = above(m, 0.5), sizes = s.P.map((p) => sum(above(p, 0.5))); if (c) c.remove(); plate(host, alt, s.rows, s.columns, () => ({ value: m, full: 1.3, layers: [{ on: s.T, colour: "ink", wide: 2 }, { on, colour: "f2", wide: 3 }] })); say(out, v < 2 ? "The eight masks have " : `Number ${v - 1} draws `, [v < 2 ? `${Math.min(...sizes)} to ${Math.max(...sizes)} pixels` : some(sizes[v - 2], "pixel")], ` in this frame, the truth has ${sum(s.T)}. The overlap of ${v < 2 ? (v ? "what most of them say" : "the mean") : "this one"} is `, [num(iou(on, s.T), 2)], "."); };
+  pick(top, S.map((s) => kgs(s.rate)), 1, (i) => { k = i; if (++n > 1) show(); }); pick(top, LOOK, 1, (i) => { v = i; show(); });
+}
+
+function trust(box, alt) {
+  const A = D.trust.one, B = D.trust.all; const match = () => B[nearest(B.map((t) => t.said), A[i].said)]; let i = 7, f; const curve = (S, c) => line(path(S.map((t) => f.X(t.said)), S.map((t) => f.Y(t.was))), c, 2.3) + S.map((t) => dot(f.X(t.said), f.Y(t.was), c, 4)).join("");
+  const p = plot(box, alt, (W) => { const H = 300; f = frame(W, H, [0, 1.02], [0, 1.02], { yticks: [], left: 48, xticks: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, pc(v, 0)]), x: "what is said", y: "share of these pixels with our gas" }); return [H, f.s + rules(f, W, shareRows) + upright(f, H, f.X(A[i].said), "muted") + line(path([f.X(0), f.X(1)], [f.Y(0), f.Y(1)]), "muted", 1.5, 'stroke-dasharray="5 4"') + curve(A, "f4") + curve(B, "f1")]; });
+  key(box, [["f4", "one network"], ["f1", "the mean of eight"], ["muted", "an honest forecast"]]); const out = quiet(box), go = () => { p.redraw(); say(out, `Where one network says about ${pc(A[i].said, 0)}, `, [pc(A[i].was, 0)], " of the pixels have our gas. Where the mean of eight says ", [pc(match().said, 0)], ", it's ", [pc(match().was, 0)], "."); };
+  hover(p.svg, (x) => { i = nearest(A.map((t) => t.said), f.back(x)); go(); }, () => {}); arrows(p.svg, (d) => { i = clamp(i + d, 0, A.length - 1); go(); }); go();
+}
+
+// ---- a dot for each team
+function teams(box, alt) {
+  const T = D.teams, all = T.flatMap((t) => t.half), V = [["leaks found", "half", "leak found half of the time, kg/h", [Math.floor(Math.min(...all) / 20) * 20 - 10, Math.ceil(Math.max(...all) / 20) * 20 + 10], (v) => `${v} kg/h`], ["overlap", "overlap", "mean overlap over all sizes", null, (v) => num(v, 3)]];
+  views(box, V.map((v) => v[0]), 0, V.map(([, k, label, span, show]) => (h) => { let i = T.length - 1, f; const y = T.flatMap((t) => t[k]), lo = Math.min(...y), hi = Math.max(...y), S = span || [lo - (hi - lo) * 0.2, hi + (hi - lo) * 0.2], mid = (t) => [...t[k]].sort((a, b) => a - b), step = (S[1] - S[0]) / 4; const p = plot(h, alt, (W) => { const H = 260; f = frame(W, H, [-0.5, T.length - 0.5], S, { yticks: [], left: 48, xticks: T.map((t, j) => [j, String(t.size)]), x: "networks that are asked together", y: label }); return [H, f.s + rules(f, W, [0, 1, 2, 3, 4].map((j) => S[0] + j * step).map((v) => [v, k === "half" ? num(v, 0) : num(v, 2)])) + T.map((t, j) => t[k].map((v, q) => dot(f.X(j + (t[k].length > 1 ? (q / (t[k].length - 1) - 0.5) * 0.4 : 0)), f.Y(v), j === i ? "f1" : "f4", 4)).join("")).join("")]; }); const out = quiet(h), go = () => { p.redraw(); const m = mid(T[i]); say(out, `${T[i].size === 1 ? "One network" : `${T[i].size} networks`}: `, [m.length > 1 ? `${show(m[0])} to ${show(m[m.length - 1])}` : show(m[0])], m.length > 1 ? `, in ${m.length} ${T[i].size === 1 ? "trainings" : "teams"}.` : "."); }; hover(p.svg, (x) => { i = clamp(Math.round(f.back(x)), 0, T.length - 1); go(); }, () => {}); arrows(p.svg, (d) => { i = clamp(i + d, 0, T.length - 1); go(); }); go(); }));
+}
+
+function gas(box, alt) { const G = D.gas, X = G.map((g) => SIZES[g.rate]); curves(box, alt, { x: X, log: true, first: 2, ticks: [[100], [300], [1000], [3000]], xlab: "size of the leak, kg/h", ylab: "leaks", y: [0, 1.05], rows: shareRows, lines: () => [{ y: G.map((g) => g.inside), colour: "f1", dots: true }, { y: G.map((g) => g.under), colour: "f4", dots: true }], keys: [["f1", "the true gas lies between the eight"], ["f4", "the reading under the true mask does"]], tell: (i) => [`Leaks of ${count(X[i])} kg/h: from the least to the most, the eight readings span `, [pc(G[i].width, 1)], " of the true gas. The truth lies between them for ", [pc(G[i].inside, 0)], " of the leaks, and what the map reads under the true mask for ", [pc(G[i].under, 0)], "."] }); }
+
+const FIGURES = { members, trust, teams, gas };

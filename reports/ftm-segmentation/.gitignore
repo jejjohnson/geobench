@@ -1,0 +1,6 @@
+/html
+/.venv
+/worlds
+/logits
+__pycache__/
+!/uv.lock
