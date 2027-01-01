@@ -151,6 +151,8 @@ def columns():
         z = z - z[0]
         good = np.isfinite(z) & np.isfinite(t) & np.isfinite(rh)
         windy = np.isfinite(speed) & np.isfinite(z) & np.isfinite(turn)
+        # no wind is made up above the highest one that the balloon sent
+        good &= z <= z[windy].max(initial=-1.0)
         if good.sum() < 4 or windy.sum() < 4 or not (good[0] and windy[0]):
             continue
         # the water in the air makes it lighter
@@ -210,13 +212,17 @@ def lids():
     return out
 
 
+def distances(rule):
+    return np.geomspace(rule["from"], rule["to"], rule["count"])
+
+
 def reach(letter, top):
     """How far from the leak the plume is `top` metres tall."""
-    far = np.geomspace(10, 1e5, 4000)
+    far = distances(CONFIG["search"])
     tall = np.asarray(
         calculate_briggs_dispersion(far, BRIGGS_DISPERSION_PARAMS[letter])[1]
     )
-    return float(far[np.argmax(tall >= top)]) if tall.max() >= top else 1e5
+    return float(far[np.argmax(tall >= top)]) if tall.max() >= top else far[-1]
 
 
 def lid_at_work(d, letter):
@@ -243,7 +249,7 @@ def lid_at_work(d, letter):
 if __name__ == "__main__":
     d = year()
     both, share, letter = two_ways(d)
-    far = np.geomspace(100, 10000, 41)
+    far = distances(CONFIG["shown_at"])
     plumes = {
         k: dict(
             zip(

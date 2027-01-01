@@ -101,7 +101,8 @@ def balloon_winds():
         # its parts, so that a wind that turns is right between two levels
         turn = np.radians(levels[good, 5])
         parts = [
-            np.interp(heights, up, f(turn) * speed[good]) for f in (np.sin, np.cos)
+            np.interp(heights, up, f(turn) * speed[good], right=np.nan)
+            for f in (np.sin, np.cos)
         ]
         rows.append(np.hypot(*parts))
     return held["let_go"], np.array(rows)
@@ -158,6 +159,7 @@ def balloons():
 def plumes():
     """The wind that a plume feels, over the wind at 10 m, as it grows upwards."""
     rule = CONFIG["plume"]
+    steps = rule["steps"]
     z0, out = rule["roughness"], dict(spreads=rule["spreads"])
     for name, flux in rule["airs"].items():
         star, inverse = scales(
@@ -168,7 +170,7 @@ def plumes():
             if name == "night" and s > rule["stable_top"]:
                 rows.append(None)
                 continue
-            z = np.linspace(z0, 4 * s, 4000)
+            z = np.linspace(z0, steps["up_to"] * s, steps["count"])
             gas = np.exp(-0.5 * (z / s) ** 2)
             wind = shape(z, float(inverse), z0)
             rows.append(

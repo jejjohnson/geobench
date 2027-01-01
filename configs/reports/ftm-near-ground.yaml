@@ -25,7 +25,7 @@ fetch_weather:  # the year of weather that every page uses, from open archives
     bronte: {at: [32.041, -100.250], mast: TX_Bronte_11_NNE}
   airports: https://noaa-global-hourly-pds.s3.amazonaws.com
   masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
-  balloons: {url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por, station: USM00072357, top: 5000.0}  # m: no level above it is kept
+  balloons: {url: "https://www.ncei.noaa.gov/pub/data/igra/data/data-por", station: USM00072357, top: 5000.0}  # m: no level above it is kept
   era5:  # NCAR's open copy, a file a month and variable
     store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
     variables: {u10: 128_165_10u, v10: 128_166_10v, u100: 228_246_100u, v100: 228_247_100v, depth: 128_159_blh, flux: 128_231_ishf, temperature: 128_167_2t, pressure: 128_134_sp}
@@ -60,6 +60,7 @@ fit_profile:  # 2.1
     pressure: 1.0e+5  # Pa
     airs: {sunny: 250.0, cloudy: 0.0, night: -12.0}  # W/m2 from the ground
     spreads: [2, 5, 10, 15, 20, 30, 40, 50, 70, 100]  # m, the height of the plume
+    steps: {up_to: 4.0, count: 4000}  # the mean over heights goes up to so many times the plume's own, in so many steps
     stable_top: 30.0  # m: above it the law means nothing on such a night
   rough: {roughness: 0.5, wind: 3.0, heights: [10.0, 50.0]}
 
@@ -67,6 +68,8 @@ fit_letters:  # 2.2
   sun: {edges: [925.0, 675.0, 175.0], winds: [2.0, 3.0, 5.0, 6.0], day: [AABD, ABCD, BBCD, CCDD, CDDD], night: [EF, EF, DE, DD, DD], dark: 20.0}  # W/m2 and m/s: EPA's table for the day, Turner's for the night (cloudy, clear)
   roughness: {low: 0.03, usual: 0.1, high: 0.3}  # m
   plume: {wind: 3.0, rate: 1000.0, distance: 1000.0, height: 1.5, gas: 0.656}  # m/s, kg/h, m downwind, m above the ground (a nose), kg in a cubic metre of methane
+  shown_at: {from: 100.0, to: 10000.0, count: 41}  # m downwind, in the figure
+  search: {from: 10.0, to: 1.0e+5, count: 4000}  # m downwind: where a plume reaches a height is looked up on these
   critical: [0.1, 0.25, 0.5]
   usual: 0.25
   far_off: 3.0  # times: a letter that changes the answer by more

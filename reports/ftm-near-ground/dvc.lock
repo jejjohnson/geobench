@@ -386,8 +386,8 @@ stages:
       size: 401153
     - path: fit_profile.py
       hash: md5
-      md5: 3d3191e54618b6c20e1a932de061d0b5
-      size: 7490
+      md5: e478cc8781da614dbdcadcb79547ef37
+      size: 7565
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -604,6 +604,9 @@ stages:
             - 50
             - 70
             - 100
+            steps:
+              up_to: 4.0
+              count: 4000
             stable_top: 30.0
           rough:
             roughness: 0.5
@@ -698,8 +701,8 @@ stages:
       size: 1119
     - path: fit_profile.py
       hash: md5
-      md5: 3d3191e54618b6c20e1a932de061d0b5
-      size: 7490
+      md5: e478cc8781da614dbdcadcb79547ef37
+      size: 7565
     - path: fits/profile.json
       hash: md5
       md5: 9a869a7322616beabc0e91d900a8dd60
@@ -962,6 +965,9 @@ stages:
             - 50
             - 70
             - 100
+            steps:
+              up_to: 4.0
+              count: 4000
             stable_top: 30.0
           rough:
             roughness: 0.5
@@ -1369,8 +1375,8 @@ stages:
       size: 423904
     - path: fit_letters.py
       hash: md5
-      md5: 8ebd0a66b0281df351d2031bec70fae8
-      size: 9886
+      md5: 7f8d21bc96e299883071a70547faef12
+      size: 10100
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -1555,6 +1561,14 @@ stages:
             distance: 1000.0
             height: 1.5
             gas: 0.656
+          shown_at:
+            from: 100.0
+            to: 10000.0
+            count: 41
+          search:
+            from: 10.0
+            to: 100000.0
+            count: 4000
           critical:
           - 0.1
           - 0.25
@@ -1662,8 +1676,8 @@ stages:
       size: 1119
     - path: fit_letters.py
       hash: md5
-      md5: 8ebd0a66b0281df351d2031bec70fae8
-      size: 9886
+      md5: 7f8d21bc96e299883071a70547faef12
+      size: 10100
     - path: fits/letters.json
       hash: md5
       md5: 5a75da289a38608f5c97b4afbfd61b9b
@@ -1856,6 +1870,14 @@ stages:
             distance: 1000.0
             height: 1.5
             gas: 0.656
+          shown_at:
+            from: 100.0
+            to: 10000.0
+            count: 41
+          search:
+            from: 10.0
+            to: 100000.0
+            count: 4000
           critical:
           - 0.1
           - 0.25
