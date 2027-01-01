@@ -99,6 +99,9 @@ fit_pretrain:
   batch: 256
   steps: {long: 6000, short: 1500}
   rate: {long: 1.0e-3, short: 3.0e-4}
+  steepest: 1.0  # a longer slope is cut to this length
+  narrowest: 0.01  # the smallest spread, of ln light, that a band is divided by
+  aside: {one_in: 5, most: 2000}  # real pixels that only say when to stop
   long_from: 1000  # real pixels: with so many, a new network trains for long
   draws: {test: 1, made: 145}  # seeds of the tested pixels and of the simulated ones
   seeds: [0, 1, 2, 3, 4]

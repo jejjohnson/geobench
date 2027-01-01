@@ -33,18 +33,18 @@ def begin(x, y, seed):
     """An untrained network that knows the mean and the spread of its first pixels."""
     flat, out = x - x.mean(1, keepdims=True), y - x.mean(1, keepdims=True)
     net = eqx.nn.MLP(x.shape[1] + 1, y.shape[1], CONFIG["width"], CONFIG["depth"], jnp.tanh, key=jax.random.key(seed))
-    floor = lambda v: jnp.asarray(np.maximum(v, 1e-2))
+    floor = lambda v: jnp.asarray(np.maximum(v, CONFIG["narrowest"]))
     return Guess(net, jnp.asarray(flat.mean(0)), floor(flat.std(0)), jnp.asarray(out.mean(0)), floor(out.std(0)))
 
 
 def train(model, x, y, steps, rate, seed, tested=None):
     """Adam on the squared error. A fifth of the pixels only says when it was best."""
     order = np.random.default_rng(seed).permutation(len(x))
-    away, used = order[: max(len(x) // 5, 2)], order[max(len(x) // 5, 2) :]
+    away, used = order[: max(len(x) // CONFIG["aside"]["one_in"], 2)], order[max(len(x) // CONFIG["aside"]["one_in"], 2) :]
     x, y = jnp.asarray(x), jnp.asarray(y)
     arrays, rest = eqx.partition(model, eqx.is_inexact_array)
     fixed = lambda m: (m.low, m.wide, m.mean, m.spread)
-    tool = optax.chain(optax.clip_by_global_norm(1.0), optax.adam(optax.cosine_decay_schedule(rate, steps)))
+    tool = optax.chain(optax.clip_by_global_norm(CONFIG["steepest"]), optax.adam(optax.cosine_decay_schedule(rate, steps)))
 
     def loss(arrays, rows):
         m = eqx.combine(arrays, rest)
@@ -57,7 +57,7 @@ def train(model, x, y, steps, rate, seed, tested=None):
             arrays, state, best, low = carry
             rows = jnp.asarray(used)[jax.random.randint(key, (min(CONFIG["batch"], 4 * len(used)),), 0, len(used))]
             slope = jax.grad(loss)(arrays, rows)
-            now = loss(arrays, jnp.asarray(away[:2000]))
+            now = loss(arrays, jnp.asarray(away[: CONFIG["aside"]["most"]]))
             better = now < low
             best = jax.tree.map(lambda a, b: jnp.where(better, a, b), arrays, best)
             change, state = tool.update(slope, state)
@@ -72,7 +72,7 @@ def train(model, x, y, steps, rate, seed, tested=None):
 def straight(x, y, seed):
     """The straight line of 14.2 on so many pixels: a fifth of them says how many patterns."""
     order = np.random.default_rng(seed).permutation(len(x))
-    away, used = order[: max(len(x) // 5, 2)], order[max(len(x) // 5, 2) :]
+    away, used = order[: max(len(x) // CONFIG["aside"]["one_in"], 2)], order[max(len(x) // CONFIG["aside"]["one_in"], 2) :]
     fits = {k: linear(k) for k in CONFIG["patterns"] if k < len(used) - 1}
     off = {k: np.mean((f(x[used], y[used], x[away]) - y[away]) ** 2) for k, f in fits.items()}
     return lambda new: fits[min(off, key=off.get)](x[used], y[used], new)

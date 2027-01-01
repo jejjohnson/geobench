@@ -1389,8 +1389,8 @@ stages:
       nfiles: 1
     - path: fit_pretrain.py
       hash: md5
-      md5: b898aa580ad13db5c197d230ad6360be
-      size: 6493
+      md5: 650b6eceb6b384979799aa9a4794768b
+      size: 6639
     - path: fits/light_city.npz
       hash: md5
       md5: ea60b4fb338e450e69135581a866f782
@@ -1455,6 +1455,11 @@ stages:
           rate:
             long: 0.001
             short: 0.0003
+          steepest: 1.0
+          narrowest: 0.01
+          aside:
+            one_in: 5
+            most: 2000
           long_from: 1000
           draws:
             test: 1
@@ -3136,6 +3141,11 @@ stages:
           rate:
             long: 0.001
             short: 0.0003
+          steepest: 1.0
+          narrowest: 0.01
+          aside:
+            one_in: 5
+            most: 2000
           long_from: 1000
           draws:
             test: 1
