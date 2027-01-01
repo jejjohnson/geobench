@@ -7,9 +7,6 @@ import numpy as np
 from sky import Air, retrieve, save, scene, shapes
 
 from air import Bands, kilograms, opacity
-from argminax.curvature import gauss_newton
-from argminax.diagnose import averaging_kernel
-import lineax as lx
 from radtrax.atmosphere import ATM_TO_PA
 from radtrax.retrieval.var3d import run_gauss_newton
 
@@ -97,17 +94,12 @@ if __name__ == "__main__":
 
     # a strong plume, step by step, and the same with radtrax
     y = true(CONFIG["strong"]) + noise * rng.normal(size=len(noise))
-    walk, spread, kernel = retrieve(model, y, weight, guess, wide, CONFIG["steps"])
+    walk, spread, _ = retrieve(model, y, weight, guess, wide, CONFIG["steps"])
     parts = lambda x: (weight * (y - model(x)), (x - guess) / wide)
     library = run_gauss_newton(
         residual_fn=lambda x: jnp.concatenate(parts(x)), initial_state=guess
     )
-    laplace = gauss_newton(lambda x, _: parts(x), jnp.asarray(library.state))
-    A = averaging_kernel(laplace, lx.DiagonalLinearOperator(wide**2)).as_matrix()
-    agree = dict(
-        answer=float(1e4 * abs(library.state[0] - walk[-1, 0])),
-        kernel=float(np.abs(np.asarray(A) - np.asarray(kernel)).max()),
-    )
+    agree = float(1e4 * abs(library.state[0] - walk[-1, 0]))  # ppm m
     cost = lambda x: float(0.5 * sum((r**2).sum() for r in parts(x)))
     places = [guess, *walk]
     bare = np.asarray(true(0.0))

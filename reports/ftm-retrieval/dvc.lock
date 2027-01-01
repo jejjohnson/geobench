@@ -35,16 +35,16 @@ stages:
       size: 3691
     - path: fit_optimal_estimation.py
       hash: md5
-      md5: abf760858c8c058cdc9fc6be7b355c44
-      size: 7206
+      md5: 3c10290ff0420d08b964a1ccd77a7503
+      size: 6839
     - path: pyproject.toml
       hash: md5
       md5: 00f994e69ce945db1f64ed1ad7cd8fdc
       size: 2998
     - path: sky.py
       hash: md5
-      md5: b8a8afc47d4154fe9fddd075a3688c40
-      size: 6974
+      md5: 5cbe7ced8ff64f6bb5ff5ad2ed84d137
+      size: 7360
     - path: uv.lock
       hash: md5
       md5: 5179846cf253ff1141d8e1b1d79022a6
@@ -184,8 +184,8 @@ stages:
     outs:
     - path: fits/optimal_estimation.json
       hash: md5
-      md5: e43f162b0860fe9fdffd2512dfffc6b6
-      size: 41421
+      md5: 5905e59347d6fa98d5ab04fc8cdaa923
+      size: 41381
   fit_together:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_together.py
     deps:
@@ -240,8 +240,8 @@ stages:
       size: 2998
     - path: sky.py
       hash: md5
-      md5: b8a8afc47d4154fe9fddd075a3688c40
-      size: 6974
+      md5: 5cbe7ced8ff64f6bb5ff5ad2ed84d137
+      size: 7360
     - path: uv.lock
       hash: md5
       md5: 5179846cf253ff1141d8e1b1d79022a6
@@ -395,8 +395,8 @@ stages:
     outs:
     - path: fits/together.json
       hash: md5
-      md5: 54ba824ddc1ccaca376986b4b9b3114d
-      size: 3564817
+      md5: 34877d78aa83eaf1d17650e9d380656b
+      size: 3564822
   fit_flat_prior:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_flat_prior.py
     deps:
@@ -443,8 +443,8 @@ stages:
       size: 2998
     - path: sky.py
       hash: md5
-      md5: b8a8afc47d4154fe9fddd075a3688c40
-      size: 6974
+      md5: 5cbe7ced8ff64f6bb5ff5ad2ed84d137
+      size: 7360
     - path: uv.lock
       hash: md5
       md5: 5179846cf253ff1141d8e1b1d79022a6
@@ -654,8 +654,8 @@ stages:
     outs:
     - path: fits/flat_prior.json
       hash: md5
-      md5: 7211dd05766cbf92a8338649a69ddffd
-      size: 347306
+      md5: 80b76a8cbe5afd1dd34d248c72fe272f
+      size: 347296
   draw_flat_prior:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_flat_prior.py
     deps:
@@ -717,8 +717,8 @@ stages:
       size: 1136
     - path: fits/flat_prior.json
       hash: md5
-      md5: 7211dd05766cbf92a8338649a69ddffd
-      size: 347306
+      md5: 80b76a8cbe5afd1dd34d248c72fe272f
+      size: 347296
     - path: flat_prior.js
       hash: md5
       md5: 7f9ec58f83c583e5d01d62f9470ed2d2
@@ -824,8 +824,8 @@ stages:
       size: 1136
     - path: fits/optimal_estimation.json
       hash: md5
-      md5: e43f162b0860fe9fdffd2512dfffc6b6
-      size: 41421
+      md5: 5905e59347d6fa98d5ab04fc8cdaa923
+      size: 41381
     - path: optimal_estimation.js
       hash: md5
       md5: 8df940d1b7e6036f9b50abdd0014c640
@@ -976,8 +976,8 @@ stages:
       size: 1136
     - path: fits/together.json
       hash: md5
-      md5: 54ba824ddc1ccaca376986b4b9b3114d
-      size: 3564817
+      md5: 34877d78aa83eaf1d17650e9d380656b
+      size: 3564822
     - path: pyproject.toml
       hash: md5
       md5: 00f994e69ce945db1f64ed1ad7cd8fdc

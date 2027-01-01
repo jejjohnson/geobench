@@ -7,11 +7,15 @@ from pathlib import Path
 
 import jax
 import jax.numpy as jnp
+import lineax as lx
 import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
 sys.path += [str(HERE.parent / r) for r in ("ftm-matched-filter", "ftm-full-light")]
+
+from argminax.curvature import gauss_newton  # noqa: E402
+from argminax.diagnose import averaging_kernel  # noqa: E402
 
 from air import GASES, kilograms, opacity  # noqa: E402
 from continuum import continuum  # noqa: E402
@@ -118,19 +122,23 @@ def retrieve(model, y, weight, guess, width, steps):
     standard deviation of each part of the guess, or the whole S_a. Returns every step,
     the covariance of the answer, and its averaging kernel.
     """
-    lean = (lambda v: weight @ v) if weight.ndim == 2 else (lambda v: (weight * v.T).T)
-    prior = jnp.linalg.inv(width) if width.ndim == 2 else jnp.diag(width**-2.0)
+    lean = (lambda v: weight @ v) if weight.ndim == 2 else (lambda v: weight * v)
+    if width.ndim == 1:
+        loose, prior = lambda v: v / width, lx.DiagonalLinearOperator(width**2)
+    else:
+        root = jnp.linalg.inv(jnp.linalg.cholesky(width))
+        loose, prior = lambda v: root @ v, lx.MatrixLinearOperator(width)
+    parts = lambda x, _=None: (lean(y - model(x)), loose(x - guess))
+    cost = lambda x: 0.5 * sum((r**2).sum() for r in parts(x))
 
     def step(x, _):
-        J = lean(jax.jacfwd(model)(x))
-        left = lean(y - model(x))
-        x = x + jnp.linalg.solve(J.T @ J + prior, J.T @ left - prior @ (x - guess))
+        x = x - gauss_newton(parts, x).covariance().mv(jax.grad(cost)(x))
         return x, x
 
     x, walk = jax.lax.scan(step, guess, None, length=steps)
-    J = lean(jax.jacfwd(model)(x))
-    spread = jnp.linalg.inv(J.T @ J + prior)
-    return walk, spread, spread @ J.T @ J
+    posterior = gauss_newton(parts, x)
+    kernel = averaging_kernel(posterior, prior).as_matrix()
+    return walk, posterior.covariance().as_matrix(), kernel
 
 
 def joint(air, terms, water=True):
