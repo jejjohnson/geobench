@@ -138,12 +138,13 @@ def finds(map_, line, clean=True, least=CONFIG["touch"]):
 
 def line_for(map_, clean, false):
     """The line that leaves at most so many false finds in clean ground, and so does
-    every line above it. It comes down from above, because a low line joins finds into
-    one and so counts few again."""
-    low = high = 50.0
-    while low > 0.01 and finds(map_, low, clean)[1] <= false:
-        low, high = low / 1.02, low
-    for _ in range(30):
+    every line above it. It comes down in steps of 0.2 %, because finds that join on a
+    low line count as one: the number of finds goes up and down."""
+    high, step = float(map_[clean].max()), 1.002
+    while high > 0.01 and finds(map_, high / step, clean)[1] <= false:
+        high /= step
+    low = high / step
+    for _ in range(20):  # the edge inside the last step
         middle = (low + high) / 2
         if finds(map_, middle, clean)[1] > false:
             low = middle

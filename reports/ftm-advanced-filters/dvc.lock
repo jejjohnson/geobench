@@ -51,8 +51,8 @@ stages:
       size: 6958
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -265,8 +265,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: nearby.py
       hash: md5
       md5: 229535f8c64e822de9a945f9f70f334a
@@ -476,8 +476,8 @@ stages:
     outs:
     - path: fits/local_windows.json
       hash: md5
-      md5: 63fff9491bc3d438c4092f9d0a3c2ffe
-      size: 4948672
+      md5: 9fdeb9a185dde27b6323f7ef754255ef
+      size: 4948670
   fit_many_scenes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_many_scenes.py
     deps:
@@ -534,8 +534,8 @@ stages:
       size: 6774
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -842,8 +842,8 @@ stages:
       size: 5523
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -989,8 +989,8 @@ stages:
     outs:
     - path: fits/sparse.json
       hash: md5
-      md5: 0609b2384b1547df035b49eb1d9b8a5e
-      size: 1545106
+      md5: d3a5dff02298acf42c430f399aabec36
+      size: 1545107
   fit_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_clusters.py
     deps:
@@ -1046,8 +1046,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1231,7 +1231,7 @@ stages:
     outs:
     - path: fits/clusters.json
       hash: md5
-      md5: 363288962e336ac90bd4a5fe1cb936e5
+      md5: a3ae4699e4865a929af12309f0e75798
       size: 2968291
   fit_how_many_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python 
@@ -1293,8 +1293,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1478,8 +1478,8 @@ stages:
     outs:
     - path: fits/how_many_clusters.json
       hash: md5
-      md5: 3ea6229d22fe31060d9dc76bc4656464
-      size: 14586
+      md5: fc9f783083d4e81137b2a03ccaeff062
+      size: 14585
   fit_heavy_tails:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_heavy_tails.py
     deps:
@@ -1535,8 +1535,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1740,8 +1740,8 @@ stages:
     outs:
     - path: fits/heavy_tails.json
       hash: md5
-      md5: 0de50f309edeef8d0db707d85931f3ea
-      size: 162160
+      md5: 80ea5c51b7a0105923737505d6c01bd5
+      size: 162163
   fit_two_passes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_two_passes.py
     deps:
@@ -1793,8 +1793,8 @@ stages:
       size: 7574
     - path: hunt.py
       hash: md5
-      md5: 121734ae4cdc3b93248207882486cf1f
-      size: 10083
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -2008,8 +2008,8 @@ stages:
       size: 2236
     - path: fits/how_many_clusters.json
       hash: md5
-      md5: 3ea6229d22fe31060d9dc76bc4656464
-      size: 14586
+      md5: fc9f783083d4e81137b2a03ccaeff062
+      size: 14585
     - path: how_many_clusters.js
       hash: md5
       md5: 8825c2442ebf38fb7ff33d68cbda142c
@@ -2094,7 +2094,7 @@ stages:
       size: 2236
     - path: fits/clusters.json
       hash: md5
-      md5: 363288962e336ac90bd4a5fe1cb936e5
+      md5: a3ae4699e4865a929af12309f0e75798
       size: 2968291
     - path: kit.js
       hash: md5
@@ -2172,8 +2172,8 @@ stages:
       size: 2236
     - path: fits/sparse.json
       hash: md5
-      md5: 0609b2384b1547df035b49eb1d9b8a5e
-      size: 1545106
+      md5: d3a5dff02298acf42c430f399aabec36
+      size: 1545107
     - path: kit.js
       hash: md5
       md5: eb9ee7948be0058e1d98badaf8c3ac36
@@ -2193,12 +2193,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-sparse
       hash: md5
-      md5: e52ee1581e21ad2da229ae53845e25b1.dir
+      md5: 7f86c847b64b767526bb872337662bf1.dir
       size: 1487380
       nfiles: 5
     - path: html/sparse
       hash: md5
-      md5: e52ee1581e21ad2da229ae53845e25b1.dir
+      md5: 7f86c847b64b767526bb872337662bf1.dir
       size: 1487380
       nfiles: 5
   draw_heavy_tails:
@@ -2254,8 +2254,8 @@ stages:
       size: 2236
     - path: fits/heavy_tails.json
       hash: md5
-      md5: 0de50f309edeef8d0db707d85931f3ea
-      size: 162160
+      md5: 80ea5c51b7a0105923737505d6c01bd5
+      size: 162163
     - path: heavy_tails.js
       hash: md5
       md5: e61d8ffadfb11738443fc0073626ff9f
@@ -2275,12 +2275,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-heavy-tails
       hash: md5
-      md5: 6e7b076fd40a8a637a3969e318c439a9.dir
+      md5: bbd8e363637c314ddabb1042da619432.dir
       size: 271548
       nfiles: 4
     - path: html/heavy_tails
       hash: md5
-      md5: 6e7b076fd40a8a637a3969e318c439a9.dir
+      md5: bbd8e363637c314ddabb1042da619432.dir
       size: 271548
       nfiles: 4
   draw_many_scenes:
@@ -2500,8 +2500,8 @@ stages:
       size: 2236
     - path: fits/local_windows.json
       hash: md5
-      md5: 63fff9491bc3d438c4092f9d0a3c2ffe
-      size: 4948672
+      md5: 9fdeb9a185dde27b6323f7ef754255ef
+      size: 4948670
     - path: kit.js
       hash: md5
       md5: eb9ee7948be0058e1d98badaf8c3ac36
