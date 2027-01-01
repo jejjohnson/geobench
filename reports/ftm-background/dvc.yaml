@@ -1,0 +1,451 @@
+# The fits and figures of chapter 14 of the methane series: `pixi run dvc repro reports/ftm-background/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The fits take about an hour on four cores, most of it `fit_bands` and `fit_pretrain`.
+# `fetch_surfaces.py` isn't a stage: it reads files from elsewhere and writes `data/`, which `data.dvc` holds. The scenes and the lines of the gases are data of chapters 12 and 9.
+stages:
+  fit_light:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_light.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/city.nc
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - ../ftm-matched-filter/scenes/farmland_later.nc
+      - fit_light.py
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - fit_light
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/light_city.npz
+      - fits/light_farmland.npz
+      - fits/light_farmland_later.npz
+  fit_four:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_four.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - data
+      - door.py
+      - fit_four.py
+      - fits/light_farmland.npz
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - surfaces.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - door
+          - fit_four
+          - ground
+          - light
+          - surfaces
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/four.json
+      - fits/four.npz
+  fit_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_bands.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - fit_bands.py
+      - fits/light_farmland.npz
+      - gp.py
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - fit_bands
+          - ground
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/bands.json
+      - fits/bands.npz
+  fit_simulate:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_simulate.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/city.nc
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - data
+      - fit_simulate.py
+      - fits/light_city.npz
+      - fits/light_farmland.npz
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - surfaces.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - fit_simulate
+          - ground
+          - light
+          - surfaces
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/simulate.json
+      - fits/simulate.npz
+  fit_learn:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_learn.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - door.py
+      - fit_learn.py
+      - fits/light_farmland.npz
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - door
+          - fit_learn
+          - ground
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/learn.json
+      - fits/learn.npz
+  fit_pretrain:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_pretrain.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/city.nc
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - data
+      - fit_pretrain.py
+      - fits/light_city.npz
+      - fits/light_farmland.npz
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - surfaces.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - fit_pretrain
+          - ground
+          - light
+          - surfaces
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/pretrain.json
+  fit_error:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python fit_error.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - ../ftm-matched-filter/scenes/farmland_later.nc
+      - fit_error.py
+      - fits/bands.npz
+      - fits/light_farmland.npz
+      - fits/light_farmland_later.npz
+      - ground.py
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - fit_error
+          - ground
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - fits/error.json
+      - fits/error.npz
+  draw_four_backgrounds:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_four_backgrounds.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_four_backgrounds.py
+      - figures.py
+      - fits/four.json
+      - fits/four.npz
+      - four_backgrounds.js
+      - ground.js
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - draw_four_backgrounds
+          - fit_four
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-four-backgrounds
+      - html/four_backgrounds
+  draw_other_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_other_bands.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/farmland.nc
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_other_bands.py
+      - figures.py
+      - fits/bands.json
+      - fits/bands.npz
+      - fits/light_farmland.npz
+      - ground.js
+      - ground.py
+      - light.py
+      - other_bands.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - draw_other_bands
+          - fit_bands
+          - ground
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-other-bands
+      - html/other_bands
+  draw_simulated_ground:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_simulated_ground.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_simulated_ground.py
+      - figures.py
+      - fits/simulate.json
+      - fits/simulate.npz
+      - ground.js
+      - light.py
+      - pyproject.toml
+      - simulated_ground.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - draw_simulated_ground
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-simulated-ground
+      - html/simulated_ground
+  draw_learned_ground:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_learned_ground.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_learned_ground.py
+      - figures.py
+      - fits/learn.json
+      - fits/learn.npz
+      - ground.js
+      - learned_ground.js
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-learned-ground
+      - html/learned_ground
+  draw_pretrain:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_pretrain.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/city.nc
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - data
+      - draw_pretrain.py
+      - figures.py
+      - fits/light_city.npz
+      - fits/pretrain.json
+      - ground.js
+      - ground.py
+      - light.py
+      - pretrain.js
+      - pyproject.toml
+      - surfaces.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - draw_pretrain
+          - fit_pretrain
+          - ground
+          - light
+          - surfaces
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-pretrain
+      - html/pretrain
+  draw_error_into_gas:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run --locked python draw_error_into_gas.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_error_into_gas.py
+      - error_into_gas.js
+      - figures.py
+      - fits/error.json
+      - fits/error.npz
+      - ground.js
+      - light.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-background.yaml:
+          - light
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+    outs:
+      - ../../docs/apps/browser/data/methane-background-error
+      - html/error_into_gas
