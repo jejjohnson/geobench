@@ -1,0 +1,302 @@
+# The data and the figures of chapter 25 of the methane series: `pixi run dvc repro reports/ftm-detection/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The leaks are put in with the modules and scenes of earlier chapters.
+# `make_hidden` and `make_implants` take about four minutes each on four cores, the rest a minute or less. `dvc pull` brings all of it.
+stages:
+  make_implants:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_implants.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - make_implants.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-detection.yaml:
+          - make_implants
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables.gases
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - implants/grounds.csv
+      - implants/suns.csv
+  make_hidden:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python make_hidden.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - data/casa_grande.json
+      - data/casa_grande.npz
+      - data/ehrenberg.json
+      - data/ehrenberg.npz
+      - make_hidden.py
+      - pictures.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes.bands
+          - gas
+      - ../../configs/reports/ftm-detection.yaml:
+          - make_hidden
+          - pictures
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables.gases
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes.rule
+    outs:
+      - implants/hidden.csv
+  fit_curves:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_curves.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - curves.py
+      - data/releases.csv
+      - fit_curves.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - fit_curves
+    outs:
+      - fits/curves.json
+  fit_conditions:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_conditions.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - curves.py
+      - data/releases.csv
+      - data/satellites.csv
+      - fit_conditions.py
+      - fit_curves.py
+      - implants/grounds.csv
+      - implants/suns.csv
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - fit_conditions
+          - fit_curves
+    outs:
+      - fits/conditions.json
+  fit_metered:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_metered.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - curves.py
+      - data/casa_grande.json
+      - data/casa_grande.npz
+      - data/ehrenberg.json
+      - data/ehrenberg.npz
+      - data/releases.csv
+      - data/satellites.csv
+      - fit_conditions.py
+      - fit_curves.py
+      - fit_metered.py
+      - implants/hidden.csv
+      - pictures.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - fit_conditions
+          - fit_curves
+          - fit_metered
+          - pictures
+    outs:
+      - fits/metered.json
+  fit_least:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_least.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../xev-permian-looks/data/overpasses.json
+      - curves.py
+      - data/releases.csv
+      - data/winds.csv
+      - fit_conditions.py
+      - fit_curves.py
+      - fit_least.py
+      - fit_metered.py
+      - fits/conditions.json
+      - fits/curves.json
+      - fits/metered.json
+      - pictures.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - fit_conditions
+          - fit_curves
+          - fit_least
+          - fit_metered
+          - pictures
+    outs:
+      - fits/least.json
+  draw_detection_curve:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_detection_curve.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - detection_curve.js
+      - draw_detection_curve.py
+      - figuring.py
+      - fits/curves.json
+      - odds.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - draw_detection_curve
+          - fit_curves
+    outs:
+      - html/detection_curve
+      - ../../docs/apps/browser/data/methane-detection-curve
+  draw_conditions:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_conditions.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - conditions.js
+      - draw_conditions.py
+      - figuring.py
+      - fits/conditions.json
+      - odds.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - fit_conditions
+          - make_implants
+    outs:
+      - html/conditions
+      - ../../docs/apps/browser/data/methane-conditions
+  draw_metered:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_metered.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_metered.py
+      - figuring.py
+      - fits/metered.json
+      - metered.js
+      - odds.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - draw_metered
+          - fit_metered
+          - pictures
+    outs:
+      - html/metered
+      - ../../docs/apps/browser/data/methane-metered
+  draw_at_least_one:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_at_least_one.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - at_least_one.js
+      - draw_at_least_one.py
+      - figuring.py
+      - fits/least.json
+      - odds.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-detection.yaml:
+          - curves
+          - draw_at_least_one
+          - fit_least
+    outs:
+      - html/at_least_one
+      - ../../docs/apps/browser/data/methane-at-least-one

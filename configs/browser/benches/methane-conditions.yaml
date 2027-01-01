@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: which conditions move the curve: wind, ground or Sun?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-conditions
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "What moves the curve"
+report: ftm-detection
+drawn_by: draw_conditions
+hidden: "The rate of 381 metered passes and of 5,760 leaks that we put into 16 scenes of Tanager-1"
+seen: "Hits and misses, the wind, and the brightness and noise of each scene"
+rival: straight-line
+verdict: >-
+  The half-point of Insight M goes with the wind to the power 0.82 (0.52 to 1.05); rate over wind takes the log-score of unseen rates from -0.152 to -0.083. Over 16 scenes it goes from 91 to 937 kg/h in 3 m/s. On scenes that the fit hasn't seen, one number, rate over wind, noise and line, scores -0.164, as well as all conditions together, and the rate alone -0.354.
+# The figures of the page, by the name of their file: the stage `draw_conditions` writes them for this page.
+figures:
+  wind: "The line that tilts with the wind"
+  calm: "A curve from calm air, used in wind"
+  grounds: "The same leak over sixteen places"
+  one_number: "How many conditions do you need?"
+  suns: "The same ground under a lower Sun"
+next: >-
+  Metered releases over other ground than gravel in Arizona.
