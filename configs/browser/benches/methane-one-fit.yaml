@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what does a fit to the light give that a fit to a map of gas doesn't?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-fit
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The plume inside the light model"
+report: ftm-one-model
+drawn_by: draw_one_fit
+hidden: "The size of 96 simulated leaks, and three planted mistakes"
+seen: "The light of every pixel in 56 channels, and the true wind at 10 m"
+rival: straight-line
+verdict: >-
+  For torn leaks under 2,000 kg/h a map of gas and the light give the same rate (0.92 times the truth both). Above 8,000 kg/h the map reads 0.82 and the light 0.93. What is left of the light shows wavelengths that are off, and doesn't show a line list that is 10 % wrong.
+# The figures of the page, by the name of their file: the stage `draw_one_fit` writes them for this page.
+figures:
+  pixel: "One pixel, and three ideas of its light"
+  maps: "The light that is missing, and the light that a plume predicts"
+  handovers: "What a map loses, by the size of the leak"
+  scores: "Map or light, on 96 torn plumes"
+  blame: "What the leftovers say about a mistake"
+next: >-
+  Real leaks in the light of a scene whose line list is checked on the ground.

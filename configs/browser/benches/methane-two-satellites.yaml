@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what is a second satellite worth if both have a hidden offset?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-satellites
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Two satellites, one rate"
+report: ftm-one-model
+drawn_by: draw_two_satellites
+hidden: "The offset of each satellite, and the true leak"
+seen: "Two rates, or two pictures with flagged clouds"
+rival: straight-line
+verdict: >-
+  With hidden offsets of 10 % and a noise of 3 %, a 95 % bar for the mean of two satellites holds the truth in 43 %. With the offsets admitted it holds 95 %, and it is 3.5 times as long. Leaks that both have seen tell their difference and never what they have in common.
+# The figures of the page, by the name of their file: the stage `draw_two_satellites` writes them for this page.
+figures:
+  mornings: "Thirty pairs of satellites"
+  promise: "How often a 95 % bar holds the truth"
+  learned: "What two satellites learn from each other"
+  more: "What more pictures can buy"
+  wait: "How long until the gas forgets?"
+  cloud: "A cloud over the plume"
+next: >-
+  Offsets of real pairs of satellites over leaks of a known size.

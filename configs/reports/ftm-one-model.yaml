@@ -1,0 +1,119 @@
+# The settings of reports/ftm-one-model, a section for each script (geobench.tutorials.settings reads them).
+# The pixels and the worlds of the simulated plumes are those of ftm-mass-balance, and the smooth plume is that of ftm-plume-inversion.
+
+sky:  # what the light model and the fits of 21.1 share
+  frame: {rows: [30, 90], columns: [0, 110]}  # of the pictures of ftm-mass-balance: what a fit looks at
+  fine: 3  # parts on each side of a pixel, for the light inside it
+  directions: 6  # that the whitened spectra of any amount of gas lie in
+  mostly_clean: 0.95  # the share of a piece of ground that holds no published plume
+  seed: 210
+  solver: {tolerance: 1.0e-5, steps: 40, rounds: 3, starts: [-12, 0, 12]}  # starts in degrees
+  own_error: [5.0, 20000.0, 60]  # ppm m: how far off a plume can be in a pixel, the values that are tried
+
+make_sky:  # the table from gas to light, and two ways to be wrong about methane
+  more: [6.0e+5, 20]  # ppm m: the table of ftm-advanced-filters goes on to this, in so many steps
+  shift: 0.5  # nm that the wavelengths are off
+  stronger: 1.1  # times the strength of its lines that we believe in
+
+make_fine:  # ragged plumes in pixels a third as wide
+  seed: 211
+  count: 96
+  rates: [500.0, 30000.0]  # kg/h, as likely in each octave
+
+fit_ragged:  # each simulated plume, fitted in three ways
+  seed: 212
+
+fit_one_fit:  # 21.1
+  station: {rate: 10000.0, wind: 3.0, z: [0.25, 0.0, 0.0, 0.3, 0.0], seed: 234}  # a smooth leak: its turn, place, width and growth as standard normal numbers
+  ragged: 76  # the plume of make_fine that stands beside it
+  shown: {ways: [150, 500, 1500], ground: [-800, 2000]}  # m: pixels downwind of the leak, and one beside the plume
+  sizes: [300, 1000, 3000, 10000, 30000, 100000]  # kg/h
+  pixels: [20.0, 40.0, 60.0]  # m
+  finest: 5.0  # m: the parts of a pixel in that sweep
+  core: 1000.0  # ppm m: the pixels whose leftovers are judged
+  classes: [2000, 8000]  # kg/h
+  published: [A, B, D, G]  # the plumes that stand alone
+  around: [[-35, 45], [-25, 65]]  # the pixels around a published leak, rows and columns
+
+window:  # what the scripts of 21.2 share: a gas well that lets go of more for half an hour
+  # a picture every 15 minutes for three hours; the gas that is in the air at the start left up to 50 minutes before
+  times: [0, 180, 15]  # min: the first, the last, the step
+  before: 50  # min
+  every: 5  # min between two rates that are looked for
+  leak: {usual: 500.0, burst: 5000.0, from: 60, to: 90}  # kg/h, and min
+  cells: [30, 80]  # across the wind and along it
+  size: 100.0  # m
+  source: [15, 4]  # the cell of the well
+  noise: 5.2e-5  # kg m-2 in a cell, half a percent of the methane that is always there
+  background: 5.2e-5  # kg m-2: how far off the gas that is always there is, by picture
+  grid: {wind: 3.5, mixing: [80.0, 10.0], top: 500.0, layers: 5, height: 50.0, radius: 100.0, step: 12.0, scheme: weno3}  # m/s, m2/s, m, s
+  prior: {mean: 1500.0, spread: 2000.0, minutes: 15}  # kg/h, and how long a rate remembers
+
+make_pictures:  # torn gas in worlds of their own, all with one weather
+  seed: 214
+  count: 64
+  world: {wind: 3.0, depth: 1200.0, strength: 0.6}
+
+make_runs:  # the grid model, once for each rate
+  winds: [0.8, 1.0, 1.2]  # times the wind that fits
+
+fit_changing:  # 21.2
+  seed: 215
+  event: [50, 100]  # min: the burst and ten minutes on each side
+  hours: [0, 165]  # min: the rates that are judged, seen by a picture at least 15 minutes later
+  waits: [15, 30, 60]  # min between two pictures
+  rounds: 5  # of finding how far off the model is in each picture
+  own: [1.0e-5, 5.0e-3, 60]  # kg m-2: how far off it can be in a cell, the values that are tried
+  shown: 41  # the world that the figures show
+  tape: 6  # the picture whose gas is dated
+  near: 1500.0  # m: how far one picture looks for a rate of its own
+  promise: 0.8  # of the bars
+
+make_waits:  # torn gas of a steady leak, seen every minute
+  seed: 216
+  count: 64
+  # a picture every minute; the leak has run for 50 minutes at the first
+  times: [0, 20, 1]  # min
+  before: 50  # min
+  cells: [40, 100]  # across the wind and along it
+  size: 60.0  # m
+  source: [20, 4]
+  world: {wind: 3.0, depth: 1200.0, strength: 0.6}
+
+fit_two_satellites:  # 21.3
+  seed: 217
+  leak: {rate: 1500.0, wind: 3.0, width: 70.0, growth: 0.8}  # kg/h, m/s, m at 1 km, and its power
+  ground: [3000.0, 5000.0]  # m across the wind and along it, from 500 m before the leak
+  # A looks like Tanager-1 over this desert, B like EMIT (Jacob et al. 2022 give 2 to 6 % of the background, which is 0.0104 kg m-2)
+  satellites:
+    A: {pixel: 39.2, noise: 1.3e-4}  # m, kg m-2
+    B: {pixel: 60.0, noise: 3.1e-4}
+  lift: 3.3e-5  # kg m-2: how far off a whole map is, 50 ppm m
+  prior: [2000.0, 3000.0]  # kg/h
+  # of the truth: what the fit of chapter 20 claims for one picture, and how far off all that a satellite says is
+  noise: 0.03
+  offset: 0.10
+  trials: 200000
+  promise: 0.95
+  mornings: 30  # that the figure shows
+  seen: [1, 2, 3, 5, 10, 20]  # leaks that both satellites look at
+  far: [1000.0, 2000.0, 4000.0]  # m: how much of the torn plume counts
+  cloud: {from: 400.0, to: 1400.0, reads: 0.0, flagged: 0.8}  # m along B's picture; of the gas that is there; the share of it that carries a flag
+  widen: 10.0  # times the variance of a pixel with a flag
+
+fit_no_slopes:  # 21.4
+  seed: 218
+  steps: 16  # in which the picture is let in
+  members: [5, 7, 10, 15, 20, 30, 50, 100, 200]  # of the sweep
+  again: 24  # times, with other first guesses
+  shown: {members: 50, seed: 2}
+  slopes: {along: 1500.0, aside: [-120.0, 120.0], spread: 0.2}  # m from the leak and from the middle of the plume: two cells; how far apart the guesses are, in standard deviations of what we thought before
+  torn:
+    guess: 0.5  # of the first guess of the mask: how far off it may be
+    members: [20, 50, 200]
+    angle: 35.0  # degrees to each side of the wind: the gas that counts
+    until: 4.5  # km
+    cuts: [1, 3, 9]  # parts of that way, a number for each
+    blocks: [8, 4, 1]  # cells on a side of a block, if the picture is not cut along the way
+    used: 3  # the number of parts that the page goes on with
+    draws: 400  # pieces of clean ground
