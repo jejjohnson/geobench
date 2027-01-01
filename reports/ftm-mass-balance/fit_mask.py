@@ -5,12 +5,14 @@ import json
 
 import numpy as np
 from balance import (
+    CONFIG as USUAL,
     HERE,
     SOURCE,
     Ground,
     Plumes,
     distance,
     draw_mask,
+    published_mask,
     save,
 )
 from scipy.ndimage import gaussian_filter
@@ -86,14 +88,11 @@ def published(ground):
     """Our mass inside the published outlines and circles, beside the published one."""
     out = []
     for p in json.loads((HERE / "fits/published.json").read_text()):
-        at = p["row"], p["column"]
-        way = distance(ground.clean.shape, at, ground.size)[0]
-        mask = ground.outline & (way <= p["fetch"])
-        mass = float(ground.reading[mask].sum() * ground.kg)
+        mask = published_mask(ground, p)
         out.append(
             dict(
                 name=p["name"],
-                ours=mass,
+                ours=ground.mass(mask),
                 theirs=p["mass"],
                 pixels=int(mask.sum()),
                 offset=float(mask.sum() * CONFIG["offset"] * ground.kg),
@@ -117,7 +116,7 @@ if __name__ == "__main__":
             station=dict(
                 gas=gas[rows].tolist(),
                 reading=reading[rows].tolist(),
-                soft=gaussian_filter(reading, 1.0)[rows].tolist(),
+                soft=gaussian_filter(reading, USUAL["blur"])[rows].tolist(),
                 source=[SOURCE[0] - rows.start, SOURCE[1]],
                 rate=CONFIG["station"]["rate"],
                 total=float(gas[way].sum() * ground.kg),
@@ -127,7 +126,7 @@ if __name__ == "__main__":
                 most=float(reading.max()),
             ),
             noise=ground.noise,
-            soft=ground.soft[1.0],
+            soft=ground.soft[USUAL["blur"]],
             kg=ground.kg,
             size=ground.size,
             unit=ground.unit,
@@ -139,7 +138,13 @@ if __name__ == "__main__":
                 for n, recipe in CONFIG["recipes"].items()
             },
             sizes=dict(rates=sizes.tolist())
-            | balance(ground, plumes, sizes, [2.0], CONFIG["recipes"]["blurred"]),
+            | balance(
+                ground,
+                plumes,
+                sizes,
+                [USUAL["line"]],
+                CONFIG["recipes"]["blurred"] | {"blur": USUAL["blur"]},
+            ),
             published=published(ground),
         ),
     )

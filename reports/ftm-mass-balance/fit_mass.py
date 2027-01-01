@@ -8,10 +8,10 @@ from balance import (
     SOURCE,
     Ground,
     Plumes,
-    distance,
     draw_mask,
     leaks,
     mass_and_length,
+    published_mask,
     save,
     spread,
     winds_that_fit,
@@ -77,10 +77,7 @@ def published(ground):
     out = []
     plumes = json.loads((HERE / "fits/published.json").read_text())
     for p in plumes:
-        at = p["row"], p["column"]
-        way = distance(ground.clean.shape, at, ground.size)[0]
-        mask = ground.outline & (way <= p["fetch"])
-        mass = float(ground.reading[mask].sum() * ground.kg)
+        mass = ground.mass(published_mask(ground, p))
         out.append(
             dict(
                 name=p["name"],

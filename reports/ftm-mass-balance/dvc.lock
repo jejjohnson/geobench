@@ -56,8 +56,8 @@ stages:
       size: 3691
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: make_desert.py
       hash: md5
       md5: 7c3c5c1e1daa6926654b34f6762437cc
@@ -268,12 +268,12 @@ stages:
       size: 1505
     - path: ../../src/geobench/worlds/referees/eddy_plume.py
       hash: md5
-      md5: 04136474ae919a21ad0a9788e101e1b6
-      size: 7891
+      md5: a07992d5cef2656ef38f40ee708d279f
+      size: 7855
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: make_plumes.py
       hash: md5
       md5: 0cad700254d9acfa6f54563e3ce4fecb
@@ -374,20 +374,20 @@ stages:
       nfiles: 4
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: fit_lines.py
       hash: md5
-      md5: 5951ae28d8d5b3bd96f2ba7fcedffa29
-      size: 6130
+      md5: 7ae95f3a41535e4d30400368e01735d8
+      size: 7339
     - path: fit_mask.py
       hash: md5
-      md5: 0088806244f6ef5d0a00db1a50222115
-      size: 5401
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
     - path: fit_mass.py
       hash: md5
-      md5: 103c83d0b807e09b47a3a94fde95a132
-      size: 5121
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
     - path: fits/desert.npz
       hash: md5
       md5: 4099a4653bbd5995261dee9b709b21d7
@@ -457,6 +457,7 @@ stages:
             least: 2000.0
             lines: 22
             every: 100.0
+          strips: 2000
           real:
             names:
             - A
@@ -465,6 +466,7 @@ stages:
             - G
             lines: 20
             every: 50.0
+            box: 60
         fit_mask:
           station:
             plume: 11
@@ -562,8 +564,8 @@ stages:
     outs:
     - path: fits/lines.json
       hash: md5
-      md5: ae2d4ad88873338185272580be627f25
-      size: 24029
+      md5: d32db6fca4cf51029c20b1cae7113428
+      size: 27829
   fit_mask:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_mask.py
     deps:
@@ -577,12 +579,12 @@ stages:
       size: 1505
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: fit_mask.py
       hash: md5
-      md5: 0088806244f6ef5d0a00db1a50222115
-      size: 5401
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
     - path: fits/desert.npz
       hash: md5
       md5: 4099a4653bbd5995261dee9b709b21d7
@@ -707,8 +709,8 @@ stages:
     outs:
     - path: fits/mask.json
       hash: md5
-      md5: 807a61d21b1a5a86456f1101516155af
-      size: 639515
+      md5: 1f249212c44039a5ccf123d64d0b2578
+      size: 639518
   fit_mass:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_mass.py
     deps:
@@ -726,16 +728,16 @@ stages:
       size: 3275
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: fit_mask.py
       hash: md5
-      md5: 0088806244f6ef5d0a00db1a50222115
-      size: 5401
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
     - path: fit_mass.py
       hash: md5
-      md5: 103c83d0b807e09b47a3a94fde95a132
-      size: 5121
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
     - path: fits/desert.npz
       hash: md5
       md5: 4099a4653bbd5995261dee9b709b21d7
@@ -869,8 +871,8 @@ stages:
     outs:
     - path: fits/mass.json
       hash: md5
-      md5: 31a72dca236db6bfe00092a2f0507802
-      size: 79882
+      md5: 209989d14649657f7cd29593708a48a4
+      size: 79884
   draw_flux_lines:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_flux_lines.py
     deps:
@@ -932,20 +934,20 @@ stages:
       size: 1440
     - path: fits/lines.json
       hash: md5
-      md5: ae2d4ad88873338185272580be627f25
-      size: 24029
+      md5: d32db6fca4cf51029c20b1cae7113428
+      size: 27829
     - path: fits/mask.json
       hash: md5
-      md5: 807a61d21b1a5a86456f1101516155af
-      size: 639515
+      md5: 1f249212c44039a5ccf123d64d0b2578
+      size: 639518
     - path: fits/mass.json
       hash: md5
-      md5: 31a72dca236db6bfe00092a2f0507802
-      size: 79882
+      md5: 209989d14649657f7cd29593708a48a4
+      size: 79884
     - path: flux_lines.js
       hash: md5
-      md5: 0840f8fd21642a0e0a03d774a5059aef
-      size: 5828
+      md5: dd6b2e3d2760f684d51002a6e5c1f2b9
+      size: 5999
     - path: mass.js
       hash: md5
       md5: 0a984bc56dc833f50267b8b62da03a56
@@ -961,13 +963,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-flux-lines
       hash: md5
-      md5: a89a86df02ebe02c7c5e2b1678e7ddf2.dir
-      size: 435346
+      md5: 285b16b0a87c25ee74cd80237f3b066b.dir
+      size: 437536
       nfiles: 6
     - path: html/flux_lines
       hash: md5
-      md5: a89a86df02ebe02c7c5e2b1678e7ddf2.dir
-      size: 435346
+      md5: 285b16b0a87c25ee74cd80237f3b066b.dir
+      size: 437536
       nfiles: 6
   fit_wind:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wind.py
@@ -982,16 +984,16 @@ stages:
       size: 1505
     - path: ../../src/geobench/worlds/referees/eddy_plume.py
       hash: md5
-      md5: 04136474ae919a21ad0a9788e101e1b6
-      size: 7891
+      md5: a07992d5cef2656ef38f40ee708d279f
+      size: 7855
     - path: ../../src/geobench/worlds/referees/gaussian_plume.py
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: data
       hash: md5
       md5: 8428f493ced0beeb7ec263801fb4db5d.dir
@@ -999,16 +1001,16 @@ stages:
       nfiles: 1
     - path: fit_mask.py
       hash: md5
-      md5: 0088806244f6ef5d0a00db1a50222115
-      size: 5401
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
     - path: fit_mass.py
       hash: md5
-      md5: 103c83d0b807e09b47a3a94fde95a132
-      size: 5121
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
     - path: fit_wind.py
       hash: md5
-      md5: 8e84429178cd1b2d2aa98857d80ef7d0
-      size: 7585
+      md5: 88cd1e57513c145b42569df6843d43bb
+      size: 7519
     - path: fits/desert.npz
       hash: md5
       md5: 4099a4653bbd5995261dee9b709b21d7
@@ -1078,6 +1080,7 @@ stages:
             least: 2000.0
             lines: 22
             every: 100.0
+          strips: 2000
           real:
             names:
             - A
@@ -1086,6 +1089,7 @@ stages:
             - G
             lines: 20
             every: 50.0
+            box: 60
         fit_mask:
           station:
             plume: 11
@@ -1219,8 +1223,8 @@ stages:
     outs:
     - path: fits/wind.json
       hash: md5
-      md5: 27376c5560c9621db5bfc67a2d710354
-      size: 70709
+      md5: d7d06c1990c3578f8e66fbd4087c9092
+      size: 70784
   fit_cut:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_cut.py
     deps:
@@ -1238,28 +1242,28 @@ stages:
       size: 3275
     - path: balance.py
       hash: md5
-      md5: dfa88596d61f39cd70f8d537786e5bed
-      size: 7374
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
     - path: fit_cut.py
       hash: md5
-      md5: 3a360897d32bbf0220ef93465f800cae
-      size: 11217
+      md5: 94a6947c9852cdd1ecd228434661ac0f
+      size: 11624
     - path: fit_mask.py
       hash: md5
-      md5: 0088806244f6ef5d0a00db1a50222115
-      size: 5401
+      md5: 79e5883df8f9bac554b58802fd6046fc
+      size: 5436
     - path: fit_mass.py
       hash: md5
-      md5: 103c83d0b807e09b47a3a94fde95a132
-      size: 5121
+      md5: 63cc570f535c5fc2db7b747b458c2308
+      size: 4970
     - path: fits/desert.npz
       hash: md5
       md5: 4099a4653bbd5995261dee9b709b21d7
       size: 728283
     - path: fits/lines.json
       hash: md5
-      md5: ae2d4ad88873338185272580be627f25
-      size: 24029
+      md5: d32db6fca4cf51029c20b1cae7113428
+      size: 27829
     - path: fits/plumes.npz
       hash: md5
       md5: 08a91747e983efa52e1c69bbaf46bb10
@@ -1270,8 +1274,8 @@ stages:
       size: 3081
     - path: fits/wind.json
       hash: md5
-      md5: 27376c5560c9621db5bfc67a2d710354
-      size: 70709
+      md5: d7d06c1990c3578f8e66fbd4087c9092
+      size: 70784
     - path: pyproject.toml
       hash: md5
       md5: d6a743c386349e05f82f03cebbfb9d47
@@ -1436,8 +1440,8 @@ stages:
     outs:
     - path: fits/cut.json
       hash: md5
-      md5: ce9522e96d415327e104d93fb2cc243d
-      size: 2015910
+      md5: d6940b8eb53965e0dfc84f51b214b660
+      size: 2017599
   draw_mask_cost:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_mask_cost.py
     deps:
@@ -1499,8 +1503,8 @@ stages:
       size: 1440
     - path: fits/mask.json
       hash: md5
-      md5: 807a61d21b1a5a86456f1101516155af
-      size: 639515
+      md5: 1f249212c44039a5ccf123d64d0b2578
+      size: 639518
     - path: mask_cost.js
       hash: md5
       md5: a4756dbbc859e5f68335ea7706bbaef2
@@ -1590,12 +1594,12 @@ stages:
       size: 1440
     - path: fits/mask.json
       hash: md5
-      md5: 807a61d21b1a5a86456f1101516155af
-      size: 639515
+      md5: 1f249212c44039a5ccf123d64d0b2578
+      size: 639518
     - path: fits/mass.json
       hash: md5
-      md5: 31a72dca236db6bfe00092a2f0507802
-      size: 79882
+      md5: 209989d14649657f7cd29593708a48a4
+      size: 79884
     - path: mass.js
       hash: md5
       md5: 0a984bc56dc833f50267b8b62da03a56
@@ -1615,13 +1619,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-mass-enhancement
       hash: md5
-      md5: e7da15083afe6c4077900593580eef70.dir
-      size: 343725
+      md5: 9c052aae3e8cfc58559f6ca5d593ed48.dir
+      size: 343720
       nfiles: 5
     - path: html/mass_enhancement
       hash: md5
-      md5: e7da15083afe6c4077900593580eef70.dir
-      size: 343725
+      md5: 9c052aae3e8cfc58559f6ca5d593ed48.dir
+      size: 343720
       nfiles: 5
   draw_broken_plumes:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_broken_plumes.py
@@ -1688,8 +1692,8 @@ stages:
       size: 1440
     - path: fits/cut.json
       hash: md5
-      md5: ce9522e96d415327e104d93fb2cc243d
-      size: 2015910
+      md5: d6940b8eb53965e0dfc84f51b214b660
+      size: 2017599
     - path: mass.js
       hash: md5
       md5: 0a984bc56dc833f50267b8b62da03a56
@@ -1705,13 +1709,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-broken-plumes
       hash: md5
-      md5: aa27833696c17fb48ca18c2148afb47d.dir
-      size: 2413476
+      md5: cf4a63dd4a0734dbae6e8d84d254a6cb.dir
+      size: 2418096
       nfiles: 7
     - path: html/broken_plumes
       hash: md5
-      md5: aa27833696c17fb48ca18c2148afb47d.dir
-      size: 2413476
+      md5: cf4a63dd4a0734dbae6e8d84d254a6cb.dir
+      size: 2418096
       nfiles: 7
   draw_effective_wind:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_effective_wind.py
@@ -1778,8 +1782,8 @@ stages:
       size: 6842
     - path: fits/wind.json
       hash: md5
-      md5: 27376c5560c9621db5bfc67a2d710354
-      size: 70709
+      md5: d7d06c1990c3578f8e66fbd4087c9092
+      size: 70784
     - path: mass.js
       hash: md5
       md5: 0a984bc56dc833f50267b8b62da03a56
@@ -1795,11 +1799,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-effective-wind
       hash: md5
-      md5: ed54172b4632f82137f8206b61b7ed99.dir
-      size: 408025
+      md5: fb096bb79b6000d6cb90e03193b630e7.dir
+      size: 408017
       nfiles: 8
     - path: html/effective_wind
       hash: md5
-      md5: ed54172b4632f82137f8206b61b7ed99.dir
-      size: 408025
+      md5: fb096bb79b6000d6cb90e03193b630e7.dir
+      size: 408017
       nfiles: 8

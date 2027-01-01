@@ -10,7 +10,7 @@ hidden: "The size of 400 simulated leaks"
 seen: "The gas along lines across the wind"
 rival: straight-line
 verdict: >-
-  One line is off by 76 %, the mean over 800 m of plume by 39 % and over 2.2 km by 15 %. Lines 300 m apart know nothing of each other. With a wind that is 20° wrong the mean is 4 % too high, at 50° 36 %. On published plumes the lines are within 8 % of Carbon Mapper's rate for three, and 27 % below it for the fourth.
+  One line scatters by 76 %, the mean over 800 m of plume by 39 % and over 2.2 km by 15 %. Lines 50 m apart are nearly the same line. With the wind at 10 m the lines beyond 300 m read 15 % too low. With a direction that is 20° wrong the lines that meet the plume read 4 % too high, at 50° 36 %. On published plumes the lines are within 8 % of Carbon Mapper's rate for three, and 27 % below it for the fourth.
 # The figures of the page, by the name of their file: the stage `draw_flux_lines` writes them for this page.
 figures:
   line: "One line across the plume"

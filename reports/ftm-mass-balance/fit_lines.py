@@ -6,11 +6,14 @@ import sys
 import numpy as np
 from balance import (
     HERE,
+    LEARN,
     SOURCE,
     Ground,
     Plumes,
     draw_mask,
     leaks,
+    own_outline,
+    published_mask,
     readings,
     save,
     spread,
@@ -56,9 +59,11 @@ def flux(reading, mask, ground, source, wind, turn, lines, every):
 
 
 def turned(ground, plumes, sizes):
-    """What a wrong direction of the wind does to the mean over the lines."""
+    """What a wrong direction of the wind does to the mean over the lines that meet the
+    mask, and to the mean over all of them."""
     rule = CONFIG["turn"]
     out = {t: [] for t in CONFIG["turned"]}
+    every = {t: [] for t in out}
     some = np.flatnonzero(sizes > rule["least"])[: rule["plumes"]]
     for i, (_, reading) in enumerate(readings(plumes, ground, sizes)):
         if i not in some:
@@ -76,8 +81,12 @@ def turned(ground, plumes, sizes):
                 rule["every"],
             )
             out[t].append(through[through > 0].mean() / sizes[i])
-    straight = np.array(out[CONFIG["turned"][0]])
-    return [dict(turn=t) | spread(np.array(v) / straight) for t, v in out.items()]
+            every[t].append(through.mean() / sizes[i])
+    over = lambda q, t: np.array(q[t]) / q[CONFIG["turned"][0]]
+    return [
+        dict(turn=t, all=float(np.median(over(every, t)))) | spread(over(out, t))
+        for t in out
+    ]
 
 
 def real(ground):
@@ -86,11 +95,11 @@ def real(ground):
     for p in json.loads((HERE / "fits/published.json").read_text()):
         if p["name"] not in rule["names"]:
             continue
-        at, box = (p["row"], p["column"]), 60
+        at, box = (p["row"], p["column"]), rule["box"]
         r, c = max(at[0] - box, 0), max(at[1] - box, 0)
         piece = slice(r, at[0] + box), slice(c, at[1] + box)
         here = at[0] - r, at[1] - c
-        mask = ground.outline[piece]
+        mask = own_outline(ground, p)[piece]
         way = p["from"] - 270  # from the west is to the right, 0
         far, through = flux(
             ground.reading[piece],
@@ -103,12 +112,20 @@ def real(ground):
             rule["every"],
         )
         inside = far <= p["fetch"]
+        # the gas upwind of the first line, which no line counts
+        angle = np.deg2rad(way + tilt())
+        rows, columns = np.indices(mask.shape)
+        along = (columns - here[1]) * np.cos(angle) + (rows - here[0]) * np.sin(angle)
+        kg, within = ground.reading[piece], published_mask(ground, p)[piece]
+        missed = within & (along * ground.size < rule["every"] / 2)
         out.append(
             dict(
                 name=p["name"],
                 distance=far.tolist(),
                 flux=through.tolist(),
                 mean=float(through[inside].mean()),
+                later=float(through[inside & (far >= CONFIG["from"])].mean()),
+                missed=float(kg[missed].sum() / kg[within].sum()),
                 scatter=float(through[inside].std() / through[inside].mean()),
                 rate=p["rate"],
                 spread=p["spread"],
@@ -155,7 +172,11 @@ if __name__ == "__main__":
         apart.append(dict(apart=d, alike=float(pairs / (rest**2).mean())))
     # the noise alone: a strip as wide as the mask, on clean ground
     wide = int(np.median(mask.sum(0)[mask.any(0)]))
-    alone = ground.noise * ground.kg / size * np.sqrt(wide) * WIND * HOUR
+    rng = np.random.default_rng(MASK["station"]["seed"])
+    strips = [
+        ground.piece(rng, (wide, 1)).sum() * ground.kg / size * WIND * HOUR
+        for _ in range(CONFIG["strips"])
+    ]
     save(
         "lines",
         dict(
@@ -165,12 +186,17 @@ if __name__ == "__main__":
             true=(through_lines(gas, every, ground) * WIND * HOUR).tolist(),
             read=(through_lines(reading, mask, ground) * WIND * HOUR).tolist(),
             middle=share.mean(0).tolist(),
+            # the same from the plumes that fit the wind in 19.4
+            learned=share[LEARN].mean(0).tolist(),
             low=np.quantile(share, 0.1, axis=0).tolist(),
             high=np.quantile(share, 0.9, axis=0).tolist(),
+            # the mean over the longest stretch, over the leak
+            level=float(part.mean()),
+            wrong=float(np.sqrt(((part.mean(1) - 1) ** 2).mean())),
             single=float(part.std(0).mean() / part.mean()),
             spans=spans,
             apart=apart,
-            noise=dict(pixels=wide, flux=float(alone)),
+            noise=dict(pixels=wide, flux=float(np.std(strips))),
             turned=turned(ground, plumes, sizes),
             real=real(ground),
             tilt=tilt(),

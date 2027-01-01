@@ -57,7 +57,7 @@ fit_mask:  # 19.1
   lines: [0.0, 6.0, 25]  # noises
   rates: [500.0, 1500.0, 5000.0]
   sizes: [200.0, 20000.0, 13]  # kg/h
-  recipes:  # blur in pixels, pixels added around, and whether only what touches the source counts
+  recipes:  # blur in pixels (the curve over `sizes` takes that of `balance`), pixels added around, and whether only what touches the source counts
     every: {blur: 0, grow: 0, touch: false}
     touching: {blur: 0, grow: 0, touch: true}
     blurred: {blur: 1.0, grow: 0, touch: true}
@@ -75,7 +75,8 @@ fit_lines:  # 19.3
   apart: [0.0, 50.0, 100.0, 200.0, 300.0, 500.0, 800.0, 1200.0]  # m between two lines
   turned: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0]  # degrees between the wind and what we take for it
   turn: {plumes: 60, least: 2000.0, lines: 22, every: 100.0}  # simulated plumes, kg/h at least, lines, and m between them
-  real: {names: [A, B, D, G], lines: 20, every: 50.0}  # published plumes that lie alone
+  strips: 2000  # lines across clean ground, for the noise of one
+  real: {names: [A, B, D, G], lines: 20, every: 50.0, box: 60}  # published plumes that lie alone, and pixels around the leak
 
 fit_wind:  # 19.4
   error: 0.3  # of the wind at 10 m from a weather model, one standard deviation of its logarithm

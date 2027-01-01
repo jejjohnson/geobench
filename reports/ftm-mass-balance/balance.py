@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from plumax.geo.plume_array import plume_length, plume_mask
+from plumax.geo.plume_array import plume_length, plume_mask, wind_advection_cone
 from rasterio import Affine
 from scipy.ndimage import binary_dilation, gaussian_filter
 from scipy.optimize import least_squares
@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = read_settings(__file__)
 MADE = read_settings(HERE / "make_plumes.py")
 SOURCE = tuple(MADE["source"])  # the pixel of the leak in a simulated picture
+LEARN = np.arange(MADE["count"]) % 2 == 0  # half of the plumes fit, the rest test
 
 
 class Ground:
@@ -40,6 +41,10 @@ class Ground:
             b: float(gaussian_filter(self.empty, b)[self.clean].std())
             for b in CONFIG["blurs"]
         }
+
+    def mass(self, mask):
+        """The kg that the map holds in a mask."""
+        return float(self.reading[mask].sum() * self.kg)
 
     def read(self, gas):
         """What the filter reads of some gas, ppm m. It knows where the plume is, so it
@@ -98,6 +103,34 @@ def beside(mask, source):
     return np.isin(names, own)
 
 
+def own_outline(ground, p):
+    """The published outline that a leak lies in, without those of its neighbours."""
+    names, _ = touching_groups(ground.outline)
+    r, c = p["row"], p["column"]
+    n = CONFIG["near"]
+    near = names[max(r - n, 0) : r + n + 1, max(c - n, 0) : c + n + 1]
+    return names == np.bincount(near[near > 0]).argmax()
+
+
+def published_mask(ground, p):
+    """The pixels that count for a published leak: its outline, up to its length."""
+    way = distance(ground.clean.shape, (p["row"], p["column"]), ground.size)[0]
+    return own_outline(ground, p) & (way <= p["fetch"])
+
+
+def cone(shape, size, half):
+    """The pixels downwind of the source, up to `half` degrees to each side."""
+    return wind_advection_cone(
+        shape,
+        Affine(size, 0, 0, 0, -size, 0),
+        source=((SOURCE[1] + 0.5) * size, -(SOURCE[0] + 0.5) * size),
+        wind_u=1.0,
+        wind_v=0.0,
+        half_angle_deg=half,
+        max_distance=size * sum(shape),
+    )
+
+
 def distance(shape, source, size):
     """How far each pixel is from the source: in a straight line, and downwind [m]."""
     rows, columns = np.indices(shape)
@@ -142,6 +175,11 @@ def calibrate(wind, effective, form="linear"):
     start = np.polyfit(x, effective, 1)
     miss = lambda k: np.log(np.maximum(k[0] * x + k[1], 1e-3) / effective)
     return least_squares(miss, start).x
+
+
+def line(k, wind, form="linear"):
+    """The wind that goes with a length, for a wind at 10 m [m/s]."""
+    return k[0] * (np.log(wind) if form == "log" else wind) + k[1]
 
 
 def spread(ratios):

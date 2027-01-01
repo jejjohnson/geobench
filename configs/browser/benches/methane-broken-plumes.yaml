@@ -10,7 +10,7 @@ hidden: "The size of 91 simulated leaks, and of a second leak downwind"
 seen: "The part of the plume that is not hidden"
 rival: straight-line
 verdict: >-
-  Cut 1 km from the leak, the square root of the area gives 0.69 times the leak and the other lengths 0.91 to 0.96. With 800 m hidden, forgetting the hole gives 0.60, taking its length off 0.87, the first piece alone 1.00. A second leak as large as the first comes out between 0.15 and 1.70 times its size in 8 of 10 pairs. Two published leaks 229 m apart share 590 of 639 pixels.
+  Cut 1 km from the leak, the square root of the area gives 0.69 times the leak and the other lengths 0.91 to 0.96. With 800 m hidden, forgetting the hole gives 0.60, taking its length off 0.87, the first piece alone 1.00. A second leak as large as the first comes out between 0.13 and 1.66 times its size in 8 of 10 pairs. Two published leaks 229 m apart share 590 of 639 pixels.
 # The figures of the page, by the name of their file: the stage `draw_broken_plumes` writes them for this page.
 figures:
   edge: "A plume that leaves the picture"

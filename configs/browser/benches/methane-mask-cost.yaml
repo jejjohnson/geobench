@@ -10,7 +10,7 @@ hidden: "The gas of simulated leaks that is put over the clean desert"
 seen: "The desert as the filter reads it, with the gas in it"
 rival: straight-line
 verdict: >-
-  With a line at two noises of the blurred map, a leak of 1,500 kg/h keeps 80 % of its gas within 2.5 km and picks up 12 % of false gas from the ground. At 500 kg/h it is 54 % and 25 %. With no mask, the ground alone is off by 240 kg in a circle of 3.8 km, ten times what independent pixels would give.
+  With a line at two noises of the blurred map, a leak of 1,500 kg/h keeps 80 % of its gas within 2.5 km and picks up 12 % of false gas from the ground. At 500 kg/h it is 54 % and 25 %. With no mask, the ground alone is off by 240 kg in a circle with a radius of 3.8 km, eleven times what independent pixels would give.
 # The figures of the page, by the name of their file: the stage `draw_mask_cost` writes them for this page.
 figures:
   mask: "Move the line, and the mass moves"

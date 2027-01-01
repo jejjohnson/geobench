@@ -6,15 +6,20 @@ import json
 import numpy as np
 from balance import (
     HERE,
+    LEARN,
     MADE,
     SOURCE,
     Ground,
     Plumes,
     beside,
+    cone,
     distance,
     draw_mask,
     leaks,
+    line,
     mass_and_length,
+    own_outline,
+    published_mask,
     readings,
     save,
     spread,
@@ -31,40 +36,32 @@ WINDS = json.loads((HERE / "fits/wind.json").read_text())["fits"]
 LINES = json.loads((HERE / "fits/lines.json").read_text())
 
 
-def speed(wind, name):
-    """The wind that goes with a length, from the line of 19.4 [m/s]."""
-    a, b = WINDS[name]["linear"]
-    return a * wind + b
-
-
 def rate(wind, name, mass, long):
     """kg/h from a mass, its length and the wind at 10 m."""
-    return HOUR * speed(wind, name) * mass / long
+    return HOUR * line(WINDS[name]["linear"], wind) * mass / long
 
 
 def downwind(mask, size):
     """The pieces of a mask that touch the source, and those that lie downwind of it, in
     a cone around the wind."""
     names, count = touching_groups(mask)
-    _, along = distance(mask.shape, SOURCE, size)
-    across = np.abs(np.arange(mask.shape[0]) - SOURCE[0])[:, None] * size
-    cone = across <= along * np.tan(np.deg2rad(CONFIG["cone"]))
+    there = cone(mask.shape, size, CONFIG["cone"])
     keep = beside(mask, SOURCE)
     for n in range(1, count + 1):
         piece = names == n
-        if cone[piece].mean() > 0.5:
+        if there[piece].mean() > 0.5:
             keep |= piece
     return keep
 
 
 def by_lines(reading, mask, ground, wind, seen):
     """kg/h through each column of `seen`, with the share of the wind at 10 m that gas
-    so far from its leak moves with (19.3)."""
+    so far from its leak moves with (19.3), learned from the plumes of 19.4's fit."""
     return (
         through_lines(reading, mask, ground)[seen]
         * wind
         * HOUR
-        / np.array(LINES["middle"])[seen]
+        / np.array(LINES["learned"])[seen]
     )
 
 
@@ -79,8 +76,11 @@ def cut(reading, ground, wind, edge):
         for n, (mass, long) in mass_and_length(part, mask, ground).items()
     }
     rule = CONFIG["lines"]
-    seen = np.flatnonzero((way >= rule["gap"]) & (way <= min(edge, rule["to"])))
-    out["lines"] = float(by_lines(part, mask, ground, wind, seen).mean())
+    # up to the end of the mask, as in 19.3
+    last = way[np.flatnonzero(mask.any(0))[-1]] if mask.any() else 0
+    seen = np.flatnonzero((way >= rule["gap"]) & (way <= min(last, rule["to"])))
+    through = by_lines(part, mask, ground, wind, seen)
+    out["lines"] = float(through.mean()) if len(seen) else 0.0
     return out, mask
 
 
@@ -122,14 +122,32 @@ def broken(reading, ground, wind, wide):
     ), dict(first=first, all=all_of_it, every=every, dark=dark, reading=part)
 
 
+def all_gas(gas, parts, ground, wind):
+    """kg/h of a plume with a blind strip if we saw all the gas outside it, without
+    desert or mask: as far as the first piece goes, and as far as all pieces go."""
+    way, along = distance(gas.shape, SOURCE, ground.size)
+    gas = np.where(parts["dark"], 0, gas)
+    out = {}
+    for n in ("first", "all"):
+        far = mass_and_length(gas, parts[n], ground)["circle"][1]
+        hidden = float((parts["dark"] & (along[0] <= far)).sum() * ground.size)
+        hidden = hidden if n == "all" else 0
+        mass = gas[way <= far].sum() * ground.kg
+        out[f"gas of {n}"] = rate(wind, "circle", mass, far - hidden)
+    return out
+
+
 def strips(ground, plumes, sizes, some):
     """The leak over the truth for blind strips of some widths."""
     out = {w: {} for w in CONFIG["blind"]["wide"]}
-    for i, (_, reading) in enumerate(readings(plumes, ground, sizes)):
+    for i, (gas, reading) in enumerate(readings(plumes, ground, sizes)):
         if i not in some:
             continue
         for w, of in out.items():
-            for n, q in broken(reading, ground, plumes.wind[i], w)[0].items():
+            wind = plumes.wind[i]
+            found, parts = broken(reading, ground, wind, w)
+            found |= all_gas(gas, parts, ground, wind)
+            for n, q in found.items():
                 of.setdefault(n, []).append(q / sizes[i])
     return [
         dict(wide=w, of={n: spread(v) for n, v in of.items()}) for w, of in out.items()
@@ -198,26 +216,16 @@ def around(ground, plumes, mask):
 def shared(ground):
     """Published plumes whose outlines touch: the mass of each, and the mass of the gas
     when every pixel counts once."""
-    names, _ = touching_groups(ground.outline)
     groups = {}
     for p in json.loads((HERE / "fits/published.json").read_text()):
-        r, c = p["row"], p["column"]
-        near = names[max(r - 4, 0) : r + 5, max(c - 4, 0) : c + 5]
-        groups.setdefault(int(np.bincount(near[near > 0]).argmax()), []).append(p)
+        own = own_outline(ground, p)
+        groups.setdefault(int(own.argmax()), (own, []))[1].append(p)
     out = []
-    for own, plumes in groups.items():
+    for own, plumes in groups.values():
         if len(plumes) < 2:
             continue
-        inside = [
-            (names == own)
-            & (
-                distance(names.shape, (p["row"], p["column"]), ground.size)[0]
-                <= p["fetch"]
-            )
-            for p in plumes
-        ]
+        inside = [published_mask(ground, p) for p in plumes]
         once = np.any(inside, axis=0)
-        kg = lambda m: float(ground.reading[m].sum() * ground.kg)
         out.append(
             dict(
                 names=[p["name"] for p in plumes],
@@ -231,11 +239,11 @@ def shared(ground):
                 published=[p["mass"] for p in plumes],
                 rates=[p["rate"] for p in plumes],
                 fetch=[p["fetch"] for p in plumes],
-                each=[kg(m) for m in inside],
-                once=kg(once),
+                each=[ground.mass(m) for m in inside],
+                once=ground.mass(once),
                 pixels=int(once.sum()),
                 twice=int(np.all(inside, axis=0).sum()),
-                picture=around(ground, plumes, names == own),
+                picture=around(ground, plumes, own),
             )
         )
     return out
@@ -286,7 +294,7 @@ if __name__ == "__main__":
     plumes = Plumes(ground.unit)
     sizes = leaks()
     # large leaks, without the plumes that fitted the wind in 19.4
-    some = np.flatnonzero((sizes > CONFIG["least"]) & (np.arange(len(sizes)) % 2 == 1))
+    some = np.flatnonzero((sizes > CONFIG["least"]) & ~LEARN)
     save(
         "cut",
         dict(

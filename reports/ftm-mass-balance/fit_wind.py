@@ -6,6 +6,7 @@ import json
 import numpy as np
 from balance import (
     HERE,
+    LEARN,
     MADE,
     Ground,
     Plumes,
@@ -13,7 +14,9 @@ from balance import (
     distance,
     draw_mask,
     leaks,
+    line,
     mass_and_length,
+    published_mask,
     save,
     spread,
     winds_that_fit,
@@ -27,7 +30,6 @@ from geobench.worlds.referees.eddy_plume import wind_with_height
 
 CONFIG = read_settings(__file__)
 NAMES = ("square", "longest", "circle")
-LEARN = np.arange(MADE["count"]) % 2 == 0  # half of the plumes fit the wind
 
 
 def heights(plumes):
@@ -39,10 +41,6 @@ def heights(plumes):
     )
     era = json.loads((HERE / "data/wind.json").read_text())
     return dict(height=z.tolist(), wind=wind.tolist(), era5=era)
-
-
-def line(k, wind, form="linear"):
-    return k[0] * (np.log(wind) if form == "log" else wind) + k[1]
 
 
 def budget(found, plumes, rates, seed):
@@ -146,10 +144,9 @@ def published(ground, fits, owns):
         if p["name"] not in read_settings(HERE / "fit_lines.py")["real"]["names"]:
             continue
         at = p["row"], p["column"]
-        way = distance(ground.clean.shape, at, ground.size)[0]
         masks = dict(
             mine=draw_mask(ground.reading, ground, near=at),
-            theirs=ground.outline & (way <= p["fetch"]),
+            theirs=published_mask(ground, p),
         )
         out.append(
             {k: p[k] for k in ("name", "rate", "spread")}
@@ -210,6 +207,8 @@ if __name__ == "__main__":
             swap=swap,
             others=others,
             sizes=by_size,
+            # how long the plumes of each size are, in a circle [m]
+            lengths=[float(np.median(found["circle"][g, 2])) for g in groups],
             budget=money,
             levels=list(CONFIG["levels"]),
             known={k: CONFIG[k] for k in ("varon", "guanter")},
