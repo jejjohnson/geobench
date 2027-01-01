@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how sure is the gas of a pixel and of a whole plume?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-background-error
+problem: parameters-and-trends
+dataset: methane-dutch-fields
+name: "From a wrong background to the kilograms"
+report: ftm-background
+drawn_by: draw_error_into_gas
+hidden: "That there is no gas: whatever is read is wrong"
+seen: "The false gas, and that of a week later"
+rival: straight-line
+verdict: >-
+  The total of a plume of 1,700 pixels is off by 41 kg. Pixels that err on their own would give 15 kg, and the reach of the errors, learned a week later, 54 kg.
+# The figures of the page, by the name of their file: the stage `draw_error_into_gas` writes them for this page.
+figures:
+  bands: "Noise of the camera and error of the background"
+  bar: "Three error bars for one pixel"
+  reach: "False gas has neighbours"
+  squares: "The mean of a square of pixels"
+  total: "The kilograms of a plume that isn't there"
+next: >-
+  The same over a town, where the errors reach less far or further.

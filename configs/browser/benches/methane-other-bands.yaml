@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what do the bands of methane show, if only the other bands can be trusted?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-other-bands
+problem: one-quantity-from-another
+dataset: methane-dutch-fields
+name: "The bands of methane from the other ones"
+report: ftm-background
+drawn_by: draw_other_bands
+hidden: "The 36 bands that feel methane, in squares of 600 m"
+seen: "The 263 other bands there, and all bands elsewhere"
+rival: straight-line
+verdict: >-
+  Forty patterns and a straight line are off by 1.7 %, the mean of thirty lookalikes by 9.9 %. A Gaussian process on top is hardly closer, but its error bar is at most 34 % too small in any tenth of the pixels, sorted from sure to unsure.
+# The figures of the page, by the name of their file: the stage `draw_other_bands` writes them for this page.
+figures:
+  cloud: "A methane band, guessed from the other bands"
+  sweep: "More patterns, less left over"
+  sure: "The fields, the false gas and the error bar"
+  honest: "What the error bar says, and what is true"
+  eaten: "Patterns of all bands draw the plume too"
+next: >-
+  A process that learns from more than 2,000 pixels.

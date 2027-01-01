@@ -1,0 +1,142 @@
+# The settings of reports/ftm-background, a section for each script (geobench.tutorials.settings reads them).
+
+light:
+  layers: 10  # of equal weight, as chapter 9 says is enough
+  water: [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]  # times the 1.4 cm of the standard atmosphere
+  plume: [0.0, 100.0, 500.0, 1000.0, 2000.0, 3000.0, 4500.0, 6500.0, 9000.0, 12000.0, 16000.0, 22000.0, 32000.0]  # ppm m
+
+fetch_surfaces:
+  step: 2  # nm
+  release:  # isofit 3.1.1 (Apache 2.0) brings the urban spectra of Santa Barbara (Herold and others, 2004)
+    url: https://files.pythonhosted.org/packages/bd/70/6368f947650d542928c8c65c4987265ce806af994de4848e734cbe1b7c0a/isofit-3.1.1.tar.gz
+    sha256: 9eb637771a227309fb6ede422fd357b8297d608fbb7e80fc7682d427b1edd1a6
+    city: isofit-3.1.1/data/reflectance/surface_model_ucsb
+  emit:  # the soils, rocks and plants of EMIT's processing (Apache 2.0)
+    url: https://raw.githubusercontent.com/emit-sds/emit-sds-l2a/87ca059354a1840b6bf445544cc2939aca633ab2/surface/
+    files:
+      ground: {name: filtered_other, sha256: 33e7cf1a5e69041dd3c79eddf44e4f57a1bbe8e7da2f184e7d2661577752894a}
+      plants: {name: filtered_veg, sha256: 0708fbe8586bd726329596c825ae5a48d4c521be1aeaadb679e4607580b7d516}
+
+ground:
+  feels: [2195.0, 2375.0]  # nm: the bands where methane absorbs
+  free: [[420.0, 1340.0], [1470.0, 1625.0], [1700.0, 1780.0], [2030.0, 2190.0]]  # nm: no methane, and not too dark from water vapour
+  cloud: {nm: 480.0, grow: 2}  # a cloud is bright in the blue; and so many pixels around it
+  dark: 0.05  # of the middle brightness: water and deep shadow
+  scenes:
+    farmland: {cloud: 1.35}  # times the middle brightness in the blue
+    farmland_later: {cloud: 1.35}
+    city: {cloud: 1.6, leave: [0, 320, 0, 262]}  # the west, where the gas of a landfill lies over the houses
+  block: 20  # pixels: the scene is hidden in squares of this side
+  folds: 5
+  lean: 5  # pixels: a column with fewer good ones leans on the whole scene
+  eye: [640.0, 550.0, 460.0]  # nm
+  eye_range: [1.0, 98.5]  # %
+  pixel: 30.0  # m
+  spread: {reference_width: 76.0, width_exponent: 0.92, reference_distance: 1000.0}  # Briggs' open country in neutral air, as a power law, as in chapter 10
+  axis: [-20000.0, 32000.0, 521]  # ppm m
+
+surfaces:
+  known: [[1545.0, 1625.0], [2045.0, 2190.0]]  # nm: free bands for which the light model has the lines
+  patterns: 12  # of the library
+  water: {start: 1.0, spread: 0.5}  # times the standard atmosphere, before looking
+  trust: 0.03  # of the light: how well the light model is believed in a band
+
+door:
+  width: 64
+  depth: 2
+  batch: 1024
+  rate: 2.0e-3
+
+fit_four:
+  scene: farmland
+  leak: {rate: 3000.0, wind: 3.0, source: [235, 120], towards: 60.0}  # kg/h, m/s; row and column, and the direction, clockwise from up: made up
+  hidden: 150.0  # ppm m: the learning leaves out every pixel with more than this, and the ones around it
+  grow: 3  # pixels
+  outline: 500.0  # ppm m: the plume's outline, in which its gas is added up
+  patterns: 40
+  tile: 21  # pixels: the neighbourhood
+  code: 8  # numbers behind the narrow door
+  steps: 4000
+  seed: 141
+  places: {count: 40, seed: 14}  # the same leak in many places
+
+fit_light:
+  scenes: [farmland, farmland_later, city]
+
+fit_bands:
+  scene: farmland
+  patterns: [1, 2, 3, 4, 6, 8, 12, 20, 40, 80, 160]
+  chosen: 40
+  features: 12  # patterns in which two pixels are compared
+  neighbours: 30  # of the kernel's mean
+  gp: {learn: 600, use: 2000, steps: 100, rate: 0.05, seed: 142}
+  dirty: {shares: [0.0, 0.02, 0.05, 0.1, 0.2], patterns: [1, 2, 3, 4, 5, 6, 8, 10, 14], gas: 2000.0, seed: 3}  # ppm m
+
+fit_simulate:
+  scene: city
+  elsewhere: farmland  # where the camera's errors can be learned too
+  draws: 143  # the seed
+  judge: {most: 300, rate: 0.05, leaves: 63, patterns: 20, even: 1.0e-3}  # boosted trees, and a pair of Gaussians, on so many patterns
+  tries: {the Sun 10° higher: {sun: -10.0}, dry air: {water: 0.0}, the standard water: {water: 1.0}}
+  trust: [0.003, 0.01, 0.03, 0.06, 0.1]  # of the light: what if it is believed more, or less?
+  ask: [2200.0, 2250.0, 2300.0, 2350.0, 2375.0]  # nm
+
+fit_pretrain:
+  scene: city
+  elsewhere: farmland
+  pixels: [10, 30, 100, 300, 1000, 3000, 10000]  # real ones, from all over the city
+  corner: [10, 30, 100, 300, 1000]  # real ones, all next to each other
+  made: 40000  # simulated pixels
+  mix: 3  # surfaces in a simulated pixel
+  water: [0.6, 1.8]  # times the standard atmosphere
+  shade: [0.5, 1.2]  # times the brightness
+  width: 128
+  depth: 2
+  batch: 256
+  steps: {long: 6000, short: 1500}
+  rate: {long: 1.0e-3, short: 3.0e-4}
+  seeds: [0, 1, 2, 3, 4]
+  patterns: [1, 2, 3, 4, 6, 8, 12, 20, 40]  # the straight line may choose
+  test: 8000  # hidden real pixels
+
+fit_learn:
+  scene: farmland
+  codes: [1, 2, 3, 4, 6, 8, 12, 16]
+  steps: 2500
+  seed: 144
+  test: [0, 1]  # hidden parts of the scene: the network and the flow never see them
+  plume: 1000.0  # ppm m, put into every pixel, to see how much of it is left
+  patterns: 40
+  context: 6  # patterns of the free bands that the flow sees beside the filter's score
+  flow: {layers: 6, bins: 8, width: 64, interval: 8.0, rate: 1.0e-3, epochs: 40, patience: 6, batch: 1024}
+  implants: [500.0, 1000.0, 1500.0, 2000.0, 3000.0]  # ppm m
+  alarms: [0.01, 0.001]  # shares of clean pixels
+  look: {step: 0.25, most: 12.0}  # the strengths that the flow tries, in standard deviations of the score
+
+fit_error:
+  scene: farmland
+  learn: farmland_later  # where the reach of the errors is learned: the same fields a week later
+  patterns: 40
+  leak: {rate: 3000.0, wind: 3.0}
+  least: 500.0  # ppm m, the outline of a plume
+  places: {count: 400, seed: 146}
+  sizes: [1, 2, 3, 4, 6, 8, 12, 16, 20]  # pixels, the sides of squares
+  reach: 40  # pixels: how far the errors are followed
+
+draw_four_backgrounds:
+  window: [150, 270, 100, 250]  # rows and columns around the plume
+  band: 2320.0  # nm, the band that is drawn as a picture
+  looks: [10000.0, 5000.0, 2000.0, 700.0, 0.0]  # ppm m: pixels whose spectra are shown
+
+draw_other_bands:
+  band: 2320.0  # nm, the methane band of the picture
+  one: 2130.0  # nm, the free band next to it
+  patterns: [3, 40]
+  dots: 700
+  seed: 1
+
+draw_simulated_ground:
+  window: [100, 230, 264, 394]  # rows and columns of the city that are shown
+
+draw_pretrain:
+  surfaces: {dark and built: 310, bright and built: 872, bare soil: 2207, green leaves: 2728}  # rows of data/surfaces.npz

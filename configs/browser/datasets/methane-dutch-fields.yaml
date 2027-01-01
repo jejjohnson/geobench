@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-dutch-fields
+name: Dutch fields without a leak, in 426 colours
+what: "The light that farmland sends up, from 376 to 2,499 nm in steps of 5 nm, on two days a week apart"
+# No file in configs/records/: the report keeps the cut of the scene.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "Flevoland, the Netherlands, 9 by 9 km"
+years: "26 April and 3 May 2025"
+size: "90,000 pixels, 426 channels, twice"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  No leak is known here, which isn't the same as no leak. The plumes of the tutorials are made up and put in.

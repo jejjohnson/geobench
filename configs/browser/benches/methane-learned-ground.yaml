@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what does a network learn of a scene, and does it learn the gas as well?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-learned-ground
+problem: parameters-and-trends
+dataset: methane-dutch-fields
+name: "A network that knows what is normal"
+report: ftm-background
+drawn_by: draw_learned_ground
+hidden: "33,224 pixels in squares of 600 m, and plumes put over them"
+seen: "50,242 other pixels"
+rival: straight-line
+verdict: >-
+  An autoencoder with 8 numbers leaves 34 % of a plume. A flow that knows the ground finds 25 % of the plumes of 1,500 ppm m with one false alarm in 1,000 pixels, the matched filter 2 %.
+# The figures of the page, by the name of their file: the stage `draw_learned_ground` writes them for this page.
+figures:
+  doors: "How narrow should the door be?"
+  tail: "The filter's score, where there is no gas"
+  rare: "The pixels that the flow has hardly ever seen"
+  found: "A plume in one pixel: how often is it found?"
+next: >-
+  The flow on neighbouring pixels together.
