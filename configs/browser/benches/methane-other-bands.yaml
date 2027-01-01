@@ -10,7 +10,7 @@ hidden: "The 36 bands that feel methane, in squares of 600 m"
 seen: "The 263 other bands there, and all bands elsewhere"
 rival: straight-line
 verdict: >-
-  Forty patterns and a straight line are off by 1.7 %, the mean of thirty lookalikes by 9.9 %. A Gaussian process on top is hardly closer, but its error bar is at most 34 % too small in any tenth of the pixels, sorted from sure to unsure.
+  Forty patterns and a straight line are off by 1.7 %, the mean of thirty lookalikes by 9.9 %. A Gaussian process on top is hardly closer, but in every tenth of the pixels, sorted from sure to unsure, the error is at most 34 % larger than its bar says.
 # The figures of the page, by the name of their file: the stage `draw_other_bands` writes them for this page.
 figures:
   cloud: "A methane band, guessed from the other bands"

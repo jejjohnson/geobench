@@ -10,6 +10,7 @@ from gauss_flows_models.inference import fit_gaussianization_flow
 from ground import linear, load, patterns, read_gas, spread
 from light import save
 from paramax import unwrap
+from scipy.stats import multivariate_normal
 
 from geobench.tutorials.settings import read_settings
 
@@ -37,7 +38,7 @@ def doors(g, learn, test):
             gas, _ = read_gas(g, see(y[test]) - level, cov)
             more, _ = read_gas(g, see(y[test] + shadow) - level, cov)
             kept = float(np.median(more - gas) / CONFIG["plume"])
-            row[name] = dict(miss=float((see(y[test]) - level).std()), false=float(gas.std()), middle=spread(gas), kept=kept, honest=spread(gas) / kept)
+            row[name] = dict(miss=float((see(y[test]) - level).std()), false=float(gas.std()), middle=spread(gas), kept=kept, honest=float(gas.std()) / kept)
         rows.append(row)
         print({k: v if k == "code" else {a: round(b, 3) for a, b in v.items()} for k, v in row.items()}, flush=True)
     return rows
@@ -45,7 +46,7 @@ def doors(g, learn, test):
 
 def scores(g, learn):
     """The filter's score of every pixel in standard deviations, and the numbers that say what ground it is on."""
-    guess = g.even(g.hide(linear(CONFIG["patterns"])))
+    guess = g.even(g.hide(linear(CONFIG["patterns"]), seen=learn), seen=learn)
     e = g.y - guess
     cov = np.cov(e[learn].T)
     w = np.linalg.solve(cov, g.target)
@@ -63,14 +64,16 @@ if __name__ == "__main__":
     score, where, per = scores(g, learn)
     c = CONFIG["flow"]
     data = np.concatenate([score[..., None], where], -1)
-    flow = coupling_gaussianization_flow(jax.random.key(CONFIG["seed"]), n_dims=data.shape[-1], n_layers=c["layers"], n_bins=c["bins"], nn_width=c["width"], interval=c["interval"])
-    flow, _ = fit_gaussianization_flow(jax.random.key(CONFIG["seed"] + 1), flow, data[learn], learning_rate=c["rate"], max_epochs=c["epochs"], max_patience=c["patience"], batch_size=c["batch"], show_progress=False)
-    density = eqx.filter_jit(lambda v: unwrap(flow).log_prob(v))
-    ln = lambda v: np.concatenate([np.asarray(density(jnp.asarray(v[i : i + 8192]))) for i in range(0, len(v), 8192)])
-    normal = lambda v: -0.5 * (v**2).sum(1) - 0.5 * v.shape[1] * np.log(2 * np.pi)
-    m, s = data[learn].mean(0), np.cov(data[learn].T)
-    white = np.linalg.cholesky(np.linalg.inv(s))
-    gauss = lambda v: normal((v - m) @ white) + np.linalg.slogdet(white)[1]
+
+    def taught(v, seed):
+        """ln density of a flow that learned from the rows of `v`."""
+        flow = coupling_gaussianization_flow(jax.random.key(seed), n_dims=v.shape[-1], n_layers=c["layers"], n_bins=c["bins"], nn_width=c["width"], interval=c["interval"])
+        flow, _ = fit_gaussianization_flow(jax.random.key(seed + 1), flow, v, learning_rate=c["rate"], max_epochs=c["epochs"], max_patience=c["patience"], batch_size=c["batch"], show_progress=False)
+        density = eqx.filter_jit(lambda v: unwrap(flow).log_prob(v))
+        return lambda v: np.concatenate([np.asarray(density(jnp.asarray(v[i : i + 8192]))) for i in range(0, len(v), 8192)])
+
+    ln = taught(data[learn], CONFIG["seed"])
+    gauss = multivariate_normal(data[learn].mean(0), np.cov(data[learn].T)).logpdf
     held = data[test]
     bits = dict(flow=float(ln(held).mean()), gauss=float(gauss(held).mean()))
     print("ln likelihood of hidden pixels", bits, flush=True)
@@ -103,12 +106,14 @@ if __name__ == "__main__":
         found[str(alarm)] = rows
         print(alarm, np.round(rows, 3).tolist(), flush=True)
 
-    # the pixels that the flow has hardly ever seen
+    # strange ground: a flow that knows the ground only, and never the score
+    ground = taught(data[learn][:, 1:], CONFIG["seed"])
     every = np.full(g.good.shape, np.nan)
-    every[g.good] = ln(data[g.good])
-    rare = np.quantile(every[g.good], 0.01)
-    loud = np.abs(score) > np.quantile(np.abs(score[g.good]), 0.99)
-    both = dict(loud_in_rare=float(loud[g.good & (every < rare)].mean()), by_chance=0.01)
+    every[g.good] = ground(data[g.good][:, 1:])
+    rare = every[test] < np.quantile(every[test], 0.01)
+    size = np.abs(score[test])
+    loud = size > np.quantile(size, 0.99)
+    both = dict(loud_in_rare=float(loud[rare].mean()), by_chance=0.01, size_in_rare=float(score[test][rare].std()), size_elsewhere=float(score[test][~rare].std()))
     print(both)
     save("learn", dict(doors=doors(g, learn, test), likelihood=bits, found=found, tail=tail, rare=both, per=float(1 / per), pixels=[int(learn.sum()), int(test.sum())]))
     np.savez_compressed("fits/learn.npz", good=g.good, rgb=g.rgb, score=score, like=every)

@@ -3,11 +3,11 @@
 import hashlib
 import io
 import tarfile
-from urllib.request import urlopen
 
 import numpy as np
 from light import HERE
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -17,7 +17,7 @@ NM = np.arange(350, 2501)
 
 def checked(url, sha256):
     """The bytes behind an address, if they are the ones that were checked."""
-    data = urlopen(url, timeout=120).read()
+    data = download(url)
     if hashlib.sha256(data).hexdigest() != sha256:
         raise ValueError(f"{url} is not the file that was checked")
     return data

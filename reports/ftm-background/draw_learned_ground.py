@@ -10,7 +10,7 @@ from geobench.tutorials.figures import pack
 FIGURES = {
     "doors": "How narrow should the door be?",
     "tail": "The filter's score, where there is no gas",
-    "rare": "The pixels that the flow has hardly ever seen",
+    "rare": "Ground that the flow has hardly ever seen",
     "found": "A plume in one pixel: how often is it found?",
 }
 

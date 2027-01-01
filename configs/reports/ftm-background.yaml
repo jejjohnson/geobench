@@ -28,6 +28,7 @@ ground:
     city: {cloud: 1.6, leave: [0, 320, 0, 262]}  # the west, where the gas of a landfill lies over the houses
   block: 20  # pixels: the scene is hidden in squares of this side
   folds: 5
+  enough: 0.9  # of the pixels of a made-up plume have to be good ones
   lean: 5  # pixels: a column with fewer good ones leans on the whole scene
   eye: [640.0, 550.0, 460.0]  # nm
   eye_range: [1.0, 98.5]  # %
@@ -38,7 +39,8 @@ ground:
 surfaces:
   known: [[1545.0, 1625.0], [2045.0, 2190.0]]  # nm: free bands for which the light model has the lines
   patterns: 12  # of the library
-  water: {start: 1.0, spread: 0.5}  # times the standard atmosphere, before looking
+  water: {start: 1.0, spread: 0.5, step: 0.05, range: [0.05, 3.9]}  # times the standard atmosphere, before looking; the step of its slope, and how far it may go
+  black: 0.003  # a spectrum with a darker band is left out
   trust: 0.03  # of the light: how well the light model is believed in a band
 
 door:
@@ -69,14 +71,14 @@ fit_bands:
   chosen: 40
   features: 12  # patterns in which two pixels are compared
   neighbours: 30  # of the kernel's mean
-  gp: {learn: 600, use: 2000, steps: 100, rate: 0.05, seed: 142}
+  gp: {learn: 600, use: 2000, steps: 100, rate: 0.05, seed: 142, start: {reach: 3.0, variance: 0.3}}
   dirty: {shares: [0.0, 0.02, 0.05, 0.1, 0.2], patterns: [1, 2, 3, 4, 5, 6, 8, 10, 14], gas: 2000.0, seed: 3}  # ppm m
 
 fit_simulate:
   scene: city
   elsewhere: farmland  # where the camera's errors can be learned too
   draws: 143  # the seed
-  judge: {most: 300, rate: 0.05, leaves: 63, patterns: 20, even: 1.0e-3}  # boosted trees, and a pair of Gaussians, on so many patterns
+  judge: {most: 300, rate: 0.05, leaves: 63, patterns: 20, even: 1.0e-3, seed: 0, rows: 20}  # boosted trees, and a pair of Gaussians, on so many patterns
   tries: {the Sun 10° higher: {sun: -10.0}, dry air: {water: 0.0}, the standard water: {water: 1.0}}
   trust: [0.003, 0.01, 0.03, 0.06, 0.1]  # of the light: what if it is believed more, or less?
   ask: [2200.0, 2250.0, 2300.0, 2350.0, 2375.0]  # nm
@@ -95,6 +97,8 @@ fit_pretrain:
   batch: 256
   steps: {long: 6000, short: 1500}
   rate: {long: 1.0e-3, short: 3.0e-4}
+  long_from: 1000  # real pixels: with so many, a new network trains for long
+  draws: {test: 1, made: 145}  # seeds of the tested pixels and of the simulated ones
   seeds: [0, 1, 2, 3, 4]
   patterns: [1, 2, 3, 4, 6, 8, 12, 20, 40]  # the straight line may choose
   test: 8000  # hidden real pixels
@@ -119,6 +123,7 @@ fit_error:
   patterns: 40
   leak: {rate: 3000.0, wind: 3.0}
   least: 500.0  # ppm m, the outline of a plume
+  full: 0.95  # of a square have to be good pixels
   places: {count: 400, seed: 146}
   sizes: [1, 2, 3, 4, 6, 8, 12, 16, 20]  # pixels, the sides of squares
   reach: 40  # pixels: how far the errors are followed

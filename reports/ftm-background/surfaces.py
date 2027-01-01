@@ -15,7 +15,7 @@ def library(nm, kinds=("city", "ground", "plants")):
     f = np.load(HERE / "data/surfaces.npz")
     chosen = np.isin(f["kind"], kinds)
     spectra = f["spectra"][chosen]
-    spectra = spectra[(spectra > 0.003).all(1)]
+    spectra = spectra[(spectra > CONFIG["black"]).all(1)]
     return np.log(np.stack([np.interp(nm, f["nm"], s) for s in spectra]))
 
 
@@ -44,12 +44,12 @@ class Simulator:
         error = np.median(noise[:, self.bands][:, k], 0) ** 2 + trust**2
         water = np.full(len(y), w["start"])
         for _ in range(3):  # the light bends with the water: look again from the last answer
-            step = 0.05
+            step = w["step"]
             slope = ((self.air(water.mean() + step) - self.air(water.mean() - step)) / 2 / step)[k]
             a = np.column_stack([self.p[k], slope])
             before = np.append(1 / self.size, 1 / w["spread"] ** 2)
             left = y - (self.sun + self.air(water) + self.mean)[:, k] + water[:, None] * slope
             right = (left / error) @ a + before * np.append(np.zeros(len(self.size)), w["start"])
             state = np.linalg.solve(a.T @ (a / error[:, None]) + np.diag(before), right.T).T
-            water = np.clip(state[:, -1], 0.05, 3.9)
+            water = np.clip(state[:, -1], *w["range"])
         return state[:, :-1], water

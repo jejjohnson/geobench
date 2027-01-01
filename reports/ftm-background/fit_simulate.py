@@ -24,18 +24,11 @@ def judged(real, made, half):
     z = (x - mean) @ p / np.sqrt(size)
     out = {}
     for name, judge in {
-        "trees": HistGradientBoostingClassifier(max_iter=c["most"], learning_rate=c["rate"], max_leaf_nodes=c["leaves"], random_state=0),
+        "trees": HistGradientBoostingClassifier(max_iter=c["most"], learning_rate=c["rate"], max_leaf_nodes=c["leaves"], random_state=c["seed"]),
         "gaussians": QuadraticDiscriminantAnalysis(reg_param=c["even"]),
     }.items():
         judge.fit(z[half], label[half])
         out[name] = float(roc_auc_score(label[~half], judge.predict_proba(z[~half])[:, 1]))
-    return out
-
-
-def missed(g, model, z, water):
-    """What the simulator misses in the bands of methane, (rows, columns, bands)."""
-    out = np.full((*g.good.shape, g.feels.sum()), np.nan)
-    out[g.good] = model(z, water)[:, model.feels]
     return out
 
 
@@ -72,7 +65,7 @@ if __name__ == "__main__":
         "the noise": fitted + camera + noise * draw,
         "what is left over": fitted + camera + noise * draw + rng.normal(size=error.shape) @ root.T,
     }
-    half = np.nonzero(g.good)[0] % 40 < 20
+    half = np.nonzero(g.good)[0] % (2 * CONFIG["judge"]["rows"]) < CONFIG["judge"]["rows"]
     judge, faked = {}, {}
     for name, made in steps.items():
         judge[name] = judged(known, made, half)

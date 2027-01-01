@@ -15,10 +15,10 @@ The fits and figures of chapter 14 of the methane series in plumax (`docs/methan
 
 - **14.1**: of four backgrounds for a leak of 3,000 kg/h, an autoencoder is closest to the truth (1.3 %) and finds 38 % of the gas. Forty patterns of the bands without methane and a straight line are off by 1.7 % and find all of it.
 - **14.2**: one best lookalike is off by 12 %, the mean of thirty by 9.9 %, the line by 1.7 %. A Gaussian process on top brings the false gas from 616 to 569 ppm m, most of it through an error bar for each pixel.
-- **14.3**: a city computed from 2,671 measured surfaces is off by 7.1 % in methane's bands, and by 2.7 % once the mean error of each band is taken out. Believing the light model more makes it worse: 19.5 % at a trust of 0.3 % of the light.
+- **14.3**: a city computed from 2,671 measured surfaces is off by 7.1 % in methane's bands, by 3.6 % with each band's mean error learned over Dutch fields, and by 2.7 % with the city's own. Believing the light model more makes it worse: 19.5 % at a trust of 0.3 % of the light.
 - **14.4**: the wider the autoencoder's door, the less is left of a plume: 34 % with 8 numbers, 5 % with 16. A flow that knows the kind of ground finds 25 % of the plumes of 1,500 ppm m with one false alarm in 1,000 pixels, the matched filter 2 %.
-- **14.5**: learning on simulated pixels first adds nothing with 30 real pixels from all over the city. With 30 from one corner it cuts the miss from 8.2 to 3.2 %, and to 2.5 % if they only correct the mean of each band.
-- **14.6**: the false gas summed over a plume of 1,700 pixels is ± 41 kg. Pixels that err on their own would give ± 15 kg.
+- **14.5**: learning on simulated pixels first adds nothing with 30 real pixels from all over the city. With 30 from one corner it cuts the miss from 8.2 to 3.2 %, as real fields from another country do, and to 2.5 % if they only correct the mean of each band.
+- **14.6**: the false gas summed over a plume of 1,700 pixels is ± 40 kg. Pixels that err on their own would give ± 15 kg.
 
 | File | What it is |
 |---|---|

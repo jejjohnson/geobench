@@ -29,11 +29,11 @@ def psd(matrix):
     return lx.MatrixLinearOperator(matrix, lx.positive_semidefinite_tag)
 
 
-def learn(x, y, h, steps, rate):
-    """The settings with the highest marginal likelihood. x (n, features), y (n, outputs), h (n,) the noise variance of the light over its middle."""
+def learn(x, y, h, steps, rate, begin):
+    """The settings with the highest marginal likelihood. x (n, features), y (n, outputs), h (n,) the noise variance of the light over its middle, `begin` the first length scale and variance."""
     x, y, h = map(jnp.asarray, (x, y, h))
     n = y.shape[1]
-    start = Process(jnp.full(x.shape[1], jnp.log(3.0)), jnp.full(n, jnp.log(0.3)), jnp.full(n, jnp.log(0.3)), jnp.full(n, jnp.log(0.3)))
+    start = Process(jnp.full(x.shape[1], jnp.log(begin["reach"])), *(jnp.full(n, jnp.log(begin["variance"])) for _ in range(3)))
     tool = optax.adam(rate)
 
     def loss(p):

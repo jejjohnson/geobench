@@ -10,7 +10,7 @@ hidden: "The 36 bands that feel methane"
 seen: "The bands that don't, the Sun, and 2,671 measured surfaces"
 rival: straight-line
 verdict: >-
-  The copy is off by 7.1 % in the bands of methane, and by 2.7 % once the mean error of each band is taken out. A judge that learned from half of the pixels tells it from the real city 97 times in 100.
+  The copy is off by 7.1 % in the bands of methane, by 3.6 % with the camera's errors learned over Dutch fields, and by 2.7 % with the city's own. With those, noise and leftovers added, a judge still tells it from the real city 97 times in 100.
 # The figures of the page, by the name of their file: the stage `draw_simulated_ground` writes them for this page.
 figures:
   build: "One pixel of Buenos Aires, built from its parts"

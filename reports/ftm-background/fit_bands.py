@@ -2,7 +2,7 @@
 
 import numpy as np
 from gp import learn, predict
-from ground import linear, load, patterns, read_gas, spread
+from ground import by_sureness, linear, load, patterns, read_gas, spread
 from light import save
 from scipy.spatial import cKDTree
 
@@ -54,7 +54,7 @@ class Gaussian:
         f = features(x)
         order = np.random.default_rng(c["seed"] + k).permutation(len(x))
         some, more = order[: c["learn"]], order[: c["use"]]
-        p, values = learn(f(x[some]), left[some] @ white, h[some], c["steps"], c["rate"])
+        p, values = learn(f(x[some]), left[some] @ white, h[some], c["steps"], c["rate"], c["start"])
         mean, var = predict(p, f(x[more]), left[more] @ white, h[more], f(g.x[new]), self.h[new])
         ground = np.exp(p.ground) / (np.exp(p.ground) + np.exp(p.flat) + np.exp(p.light))
         print("fold", k, "loss", values[[0, -1]].round(3), "reach", np.exp(p.reach).round(1), "ground", np.sort(ground)[::-1][:6].round(2), flush=True)
@@ -115,10 +115,9 @@ if __name__ == "__main__":
     ways["process"] |= dict(false_own=own["false"], false_own_middle=own["false_middle"])
     print("process", {k: round(v, 3) for k, v in ways["process"].items() if k != "by_band"})
     z = gas / sure
-    edges = np.quantile(sure, np.linspace(0, 1, 11))
-    bins = [[float(np.sqrt((sure[m] ** 2).mean())), float(gas[m].std()), float((np.abs(z[m]) < 1.96).mean())] for a, b in zip(edges[:-1], edges[1:], strict=True) for m in [(sure >= a) & (sure <= b)]]
+    bins = by_sureness(gas, sure, sure)
     line = maps["line"]
-    flat = [float(line[(sure >= a) & (sure <= b)].std()) for a, b in zip(edges[:-1], edges[1:], strict=True)]
+    flat = [b[1] for b in by_sureness(line, sure, sure)]
     print("inside 95 %:", (np.abs(z) < 1.96).mean(), "bins", np.round(bins, 2).tolist())
     np.savez_compressed("fits/bands.npz", gas=gas, sure=sure, line=line, good=g.good, rgb=g.rgb, guess=guess.astype("f4"))
     save("bands", dict(nm=g.nm[g.feels].tolist(), noise=np.sqrt((g.r[g.good] ** 2).mean(0)).tolist(), ways=ways, sweep=sweep, inside=float((np.abs(z) < 1.96).mean()), bins=bins, flat=flat, flat_inside=float((np.abs(line) < 1.96 * line.std()).mean()), eaten=eaten(g), pixels=int(g.good.sum())))

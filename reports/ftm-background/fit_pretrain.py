@@ -98,18 +98,19 @@ if __name__ == "__main__":
     pick = lambda s: (s.ln[s.good][:, model.bands][:, model.know], s.ln[s.good][:, model.bands][:, model.feels])
     x, y = pick(g)
     hidden = g.fold[g.good] == 0
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(c["draws"]["test"])
     test = rng.permutation(np.flatnonzero(hidden))[: c["test"]]
     pool = np.flatnonzero(~hidden)
     rms = lambda m: float(np.sqrt(np.mean((np.asarray(eqx.filter_jit(jax.vmap(m))(jnp.asarray(x[test]))) - y[test]) ** 2)))
 
     long, short = ((c["steps"][k], c["rate"][k]) for k in ("long", "short"))
-    sx, sy = made_up(model, noise, 145)
+    sx, sy = made_up(model, noise, c["draws"]["made"])
     fx, fy = pick(h)
     first = {}
     for name, (a, b) in {"simulated": (sx, sy), "another place": (fx, fy)}.items():
         first[name] = train(begin(a, b, 0), a, b, *long, 0)[0]
         print(name, "untouched", rms(first[name]), flush=True)
+    untouched = {name: np.asarray(jax.vmap(m)(jnp.asarray(x[test]))) for name, m in first.items()}
     place = np.argwhere(g.good)
     rows = []
     for where, n in [*(("everywhere", n) for n in c["pixels"]), *(("one corner", n) for n in c["corner"])]:
@@ -120,13 +121,14 @@ if __name__ == "__main__":
             else:  # a pixel and the ones around it
                 some = pool[np.argsort(((place[pool] - place[draw.choice(pool)]) ** 2).sum(1))[:n]]
             a, b = x[some], y[some]
-            row = dict(where=where, n=n, seed=seed, nothing=rms(train(begin(a, b, seed), a, b, *(long if n >= 1000 else short), seed)[0]))
+            row = dict(where=where, n=n, seed=seed, nothing=rms(train(begin(a, b, seed), a, b, *(long if n >= c["long_from"] else short), seed)[0]))
             row["line"] = float(np.sqrt(np.mean((straight(a, b, seed)(x[test]) - y[test]) ** 2)))
             for name, m in first.items():
                 row[name] = rms(train(m, a, b, *short, seed)[0])
             # a mean error a band, and nothing else learned
-            miss = (b - np.asarray(jax.vmap(first["simulated"])(jnp.asarray(a)))).mean(0)
-            row["simulated, shifted"] = float(np.sqrt(np.mean((np.asarray(jax.vmap(first["simulated"])(jnp.asarray(x[test]))) + miss - y[test]) ** 2)))
+            for name, m in first.items():
+                miss = (b - np.asarray(jax.vmap(m)(jnp.asarray(a)))).mean(0)
+                row[f"{name}, shifted"] = float(np.sqrt(np.mean((untouched[name] + miss - y[test]) ** 2)))
             rows.append(row)
         print(rows[-1], flush=True)
     save("pretrain", dict(rows=rows, untouched={k: rms(m) for k, m in first.items()}, noise=float(np.sqrt((g.r[g.good][test] ** 2).mean())), test=len(test)))

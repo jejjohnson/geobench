@@ -154,6 +154,13 @@ def spread(values):
     return float((high - low) / 1.349)
 
 
+def by_sureness(gas, sure, by, groups=10):
+    """Pixels in groups from sure to unsure, by the error bars `by`: what the error bars `sure` say in each, how much false gas there is, and how much of it lies in the 95 % range."""
+    edges = np.quantile(by, np.linspace(0, 1, groups + 1))
+    parts = [(by >= a) & (by <= b) for a, b in zip(edges[:-1], edges[1:], strict=True)]
+    return [[float(np.sqrt((sure[m] ** 2).mean())), float(gas[m].std()), float((np.abs(gas[m] / sure[m]) < 1.96).mean())] for m in parts]
+
+
 def patterns(x, count):
     """The mean and the first patterns of rows, (bands,) and (bands, count)."""
     mean = x.mean(0)
@@ -179,7 +186,7 @@ def footprint(gas, least, grow):
     return inside, binary_dilation(inside, iterations=grow)
 
 
-def places(ground, count, seed, leak, least, enough=0.9):
+def places(ground, count, seed, leak, least):
     """The same leak in many places and directions, on pixels that can be trusted: the gas of each, ppm m."""
     rng = np.random.default_rng(seed)
     rows, columns = ground.good.shape
@@ -189,6 +196,6 @@ def places(ground, count, seed, leak, least, enough=0.9):
         gas = plume((rows, columns), source, rng.uniform(0, 360), leak["rate"], leak["wind"])
         inside = gas > least
         edge = inside[[0, -1]].any() or inside[:, [0, -1]].any()
-        if inside.any() and not edge and ground.good[inside].mean() > enough:
+        if inside.any() and not edge and ground.good[inside].mean() > CONFIG["enough"]:
             found.append(gas)
     return found

@@ -30,7 +30,7 @@ def neighbours(g, ln, hidden, where):
 
 
 def simulated(g):
-    """The free bands say which surface and how much water; the light model says the rest. Not yet corrected."""
+    """The free bands say which surface and how much water; the light model says the rest. Not yet corrected: it learns nothing from the scene."""
     model = Simulator(g)
     z, water = model.fit(g.ln[g.good], g.noise[g.good])
     out = np.full((*g.good.shape, g.feels.sum()), np.nan)
@@ -38,13 +38,13 @@ def simulated(g):
     return out, water
 
 
-def doors(g, seed):
-    """A door for each hidden part of the scene, from the pixels outside it."""
+def doors(g, ln, seen, seed):
+    """A door for each hidden part of the scene, from the pixels outside it that `seen` leaves."""
     used = g.feels | g.free
     made = []
     for k in range(g.fold.max() + 1):
-        learn = g.good & (g.fold != k)
-        made.append(train(g.ln[learn][:, used], g.noise[learn][:, used], CONFIG["code"], CONFIG["steps"], seed + k)[0])
+        learn = g.good & seen & (g.fold != k)
+        made.append(train(ln[learn][:, used], g.noise[learn][:, used], CONFIG["code"], CONFIG["steps"], seed + k)[0])
     return made
 
 
@@ -72,30 +72,35 @@ if __name__ == "__main__":
     gas = plume(g.good.shape, leak["source"], leak["towards"], leak["rate"], leak["wind"])
     inside = gas > CONFIG["outline"]
     _, hidden = footprint(gas, CONFIG["hidden"], CONFIG["grow"])
+    ln, seen = with_gas(g, gas), ~hidden
     raw, water = simulated(g)
-    made = doors(g, CONFIG["seed"])
-    nothing = np.zeros_like(hidden)
-    plain = learned(g, made, g.ln, g.good)
-    around = neighbours(g, g.y, nothing, g.good)
-    clean = {
-        "neighbours": g.even(around),
-        "bands": g.even(g.hide(linear(CONFIG["patterns"]))),
-        "simulated": g.even(raw),
-        "learned": g.even(plain),
-    }
-    cov = {n: np.cov((g.y - c)[g.good].T) for n, c in clean.items()}
+    line = lambda ln, seen: g.hide(linear(CONFIG["patterns"]), y=ln[..., g.feels], seen=seen)
+    level = lambda guess, ln, seen: g.even(guess, y=ln[..., g.feels], seen=seen) - guess  # a mean error a band and column
+
+    # everything that learns sees the scene with the plume in it, without the pixels around the plume
+    made = doors(g, ln, seen, CONFIG["seed"])
+    around, plain, bands = neighbours(g, g.y, hidden, g.good), learned(g, made, g.ln, g.good), line(ln, seen)
+    levels = {n: level(v, ln, seen) for n, v in {"neighbours": around, "bands": bands, "simulated": raw, "learned": plain}.items()}
+    clean = {"neighbours": around + levels["neighbours"], "bands": bands + levels["bands"], "simulated": raw + levels["simulated"], "learned": plain + levels["learned"]}
+    cov = {n: np.cov((g.y - c)[g.good & seen].T) for n, c in clean.items()}
 
     def background(ln, hidden, where):
-        """The four guesses for a scene with a plume that nobody told them about, only where to look."""
+        """The four guesses for the same leak in another place. The line and the levels of the simulation learn again; the network and its levels keep what they learned, because forty times five trainings take hours."""
+        seen = ~hidden
+        again = line(ln, seen)
         return {
-            "neighbours": neighbours(g, ln[..., g.feels], hidden, where) + clean["neighbours"] - around,
-            "bands": clean["bands"],  # it never looks at the bands of methane where it guesses
-            "simulated": clean["simulated"],
-            "learned": learned(g, made, ln, where) + clean["learned"] - plain,
+            "neighbours": neighbours(g, ln[..., g.feels], hidden, where) + levels["neighbours"],
+            "bands": again + level(again, ln, seen),
+            "simulated": raw + level(raw, ln, seen),
+            "learned": learned(g, made, ln, where) + levels["learned"],
         }
 
-    ln = with_gas(g, gas)
-    guess = background(ln, hidden, g.good)
+    guess = {
+        "neighbours": neighbours(g, ln[..., g.feels], hidden, g.good) + levels["neighbours"],
+        "bands": clean["bands"],  # neither looks at the bands of methane where it guesses
+        "simulated": clean["simulated"],
+        "learned": learned(g, made, ln, g.good) + levels["learned"],
+    }
     ways, maps = {}, {}
     for n in WAYS:
         error = (g.y - clean[n])[g.good]
