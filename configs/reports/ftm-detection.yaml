@@ -3,8 +3,8 @@
 fetch_releases:
   # Two public repositories with the data of Stanford's controlled releases, and the commits that were read
   repositories:
-    satellites: {url: https://github.com/esherwin/SatelliteTesting, commit: 4d7c182acee290014d9e0fa8ec95dcc06d79cd27}
-    aircraft: {url: https://github.com/sahar-elabbadi/SU-Controlled-Releases-2022, commit: cd8d50e6eed32bef8accae4547b13f6bafa781d3}
+    satellites: {url: "https://github.com/esherwin/SatelliteTesting", commit: 4d7c182acee290014d9e0fa8ec95dcc06d79cd27}
+    aircraft: {url: "https://github.com/sahar-elabbadi/SU-Controlled-Releases-2022", commit: cd8d50e6eed32bef8accae4547b13f6bafa781d3}
   average: 60  # s: the wind over the minute before an aircraft's pass
   average_satellite: 300  # s: the wind over the five minutes before a satellite's pass
   hour: "18:15"  # UTC, when Sentinel-2 is over Casa Grande
