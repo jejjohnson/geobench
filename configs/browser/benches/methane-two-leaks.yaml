@@ -10,7 +10,7 @@ hidden: "Which wells leak, and how much"
 seen: "A picture of their plumes, and where the wells are"
 rival: straight-line
 verdict: >-
-  If errors jump from cell to cell, the evidence finds more than one leak in 55 % of the pictures with one. If they come in clumps, as they do, in 15 %. At one false leak in ten, a second leak of the same size is then found in 93 % instead of 77 %, and one half as large in 75 % instead of 40 %.
+  If errors jump from cell to cell, the evidence finds more than one leak in 52 % of the pictures with one. If they come in clumps, as they do, in 13 %. With a bar aimed at one false leak in ten, a second leak of the same size is then found in 93 % instead of 82 %, and one half as large in 72 % instead of 35 %.
 # The figures of the page, by the name of their file: the stage `draw_two_leaks` writes them for this page.
 figures:
   switches: "Turn the wells on and off"

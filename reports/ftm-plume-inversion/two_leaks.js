@@ -29,7 +29,7 @@ function alone(box, alt) { const P = KIND.map(([k]) => D[k].of[0].leaks); bars2(
 // ---- found
 function found(box, alt) {
   const x = D.white.of.map((o) => o.ratio), line_ = (get) => KIND.map(([k, words, colour]) => ({ y: D[k].of.map(get), colour, words, dots: true }));
-  views(box, ["as the evidence says", "at most 1 in 10 false"], 1, [line_((o) => (o.ratio ? o.found : o.second)), line_((o) => (o.ratio ? o.found_over : o.over))].map((L, v) => (h) => curves(h, alt, { x, first: 3, ticks: [0, 0.5, 1, 1.5, 2].map((t) => [t, String(t)]), xlab: "second leak over the first (0: there is none)", ylab: "a second leak is found", y: [0, 1], rows: shareRows, lines: () => L, keys: KIND.map(([, w, c]) => [c, w]), tell: (i) => [i ? `Second leak ${x[i]} times the first: it says "B leaks" in ` : "No second leak, and yet it finds one somewhere in ", ...L.flatMap((l, k) => [k ? ", " : "", [pc(l.y[i], 0)], ` (${l.words})`]), " of the pictures."] })));
+  views(box, ["as the evidence says", "aimed at 1 in 10 false"], 1, [line_((o) => (o.ratio ? o.found : o.second)), line_((o) => (o.ratio ? o.found_over : o.over))].map((L, v) => (h) => curves(h, alt, { x, first: 3, ticks: [0, 0.5, 1, 1.5, 2].map((t) => [t, String(t)]), xlab: "second leak over the first (0: there is none)", ylab: "a second leak is found", y: [0, 1], rows: shareRows, lines: () => L, keys: KIND.map(([, w, c]) => [c, w]), tell: (i) => [i ? `Second leak ${x[i]} times the first: it says "B leaks" in ` : "No second leak, and yet it finds one somewhere in ", ...L.flatMap((l, k) => [k ? ", " : "", [pc(l.y[i], 0)], ` (${l.words})`]), " of the pictures."] })));
 }
 
 // ---- size

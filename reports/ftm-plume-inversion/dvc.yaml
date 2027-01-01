@@ -1,6 +1,6 @@
 # The fits and figures of chapter 20 of the methane series: `pixi run dvc repro reports/ftm-plume-inversion/dvc.yaml`
 # Every stage runs in the environment of this folder (`uv.lock`). On four cores the 3,000 plumes that the networks learn
-# from take ten minutes, the fits of 400 plumes eight, the samplers twenty, the pictures with two leaks ten, the networks fifteen.
+# from take ten minutes, the fits of 400 plumes and the samplers twenty each, the pictures with two leaks fifteen, the networks ten.
 stages:
   make_training:
     cmd: env PYTHONPATH=../../src:../ftm-mass-balance uv run --locked python make_training.py

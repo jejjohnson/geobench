@@ -6,7 +6,7 @@ import equinox as eqx
 import jax
 import jax.numpy as jnp
 import numpy as np
-from balance import LEARN, MADE, Ground, Plumes, leaks, line, readings
+from balance import LEARN, MADE, SOURCE, Ground, Plumes, leaks, line, readings
 from fit_mask import CONFIG as MASK, station
 from fit_networks import CONFIG as NETS
 from fit_sample import CONFIG as SAMPLE, draws, first, window
@@ -159,6 +159,34 @@ def strangers(ground, reader, nets, rng):
     )
 
 
+def stopped(plumes, ground, nets, rng):
+    """The ragged test plumes with a leak of one rate, whole and with all gas gone
+    beyond some way from the leak, as if it had just begun: the estimate over the truth,
+    and the least share of its gas that a whole plume has beyond the first kilometre."""
+    rule, test = CONFIG["stopped"], np.flatnonzero(~LEARN)
+    at = lambda way: SOURCE[1] + round(way / MADE["size"])
+    gas = [a for a, _ in readings(plumes, ground, np.full(len(LEARN), rule["rate"]))]
+    gas = np.array([gas[i] for i in test])
+    short = np.where(np.arange(gas.shape[-1]) < at(rule["way"]), gas, 0.0)
+    far = gas[..., at(1000.0) :].sum((1, 2)) / gas[..., SOURCE[1] :].sum((1, 2))
+    out = dict(far=float(far.min()))
+    for name, some in (("whole", gas), ("short", short)):
+        pictures = [cells(ground.read(a) + ground.piece(rng, a.shape)) for a in some]
+        out[name] = {
+            n: np.exp(
+                np.quantile(
+                    np.median(
+                        drawn(net, np.array(pictures), plumes.wind[test], rng)[0], 1
+                    )
+                    - np.log(rule["rate"]),
+                    [0.1, 0.5, 0.9],
+                )
+            ).tolist()
+            for n, net in nets.items()
+        }
+    return out
+
+
 def seen(p, pieces):
     """The drawing of a published plume on pieces of clean ground, and its wind."""
     return np.array(p["model"]) + np.array(pieces), np.full(len(pieces), p["wind"])
@@ -280,6 +308,9 @@ if __name__ == "__main__":
                 sampler=median_seconds(lambda: draws(mcmc, 1, start, *given)),
             ),
             strangers=strangers(ground, reader, nets, rng),
+            stopped=stopped(
+                plumes, ground, nets, np.random.default_rng(CONFIG["seed"])
+            ),
             leans=leans(net, pictures, plumes, rates, rng),
             beyond=beyond(ground, plumes, net, rng),
             published=published(ground, nets, rng),

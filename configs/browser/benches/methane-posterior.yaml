@@ -10,7 +10,7 @@ hidden: "The leak of a pipeline that burst"
 seen: "The picture of its plume, and a wind that is 30 % off"
 rival: straight-line
 verdict: >-
-  VERDICT
+  With a wind 30 % off, bars that promise 80 % hold in 72 % of 200 simulated leaks if they only know the picture and the wind, and in 82 % with the plume's own error of 20 %. With a heavy tail for the error, the plume itself is thrown out as a mistake: 570 kg/h for a leak of 10,000. On four published plumes the middles agree with Carbon Mapper's within 14 %.
 # The figures of the page, by the name of their file: the stage `draw_posterior` writes them for this page.
 figures:
   cloud: "Every leak that fits the picture"

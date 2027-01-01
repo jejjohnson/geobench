@@ -93,5 +93,6 @@ fit_amortised:  # 20.5
   smooth: 200  # even plumes, as the second kind of network learns from
   rates: [500.0, 10000.0]  # kg/h of them
   pieces: 20  # of clean ground under them and under the drawings of 20.3
+  stopped: {rate: 3000.0, way: 800.0}  # kg/h, and the way from the leak [m] after which its gas is gone
   beyond: [1500.0, 5000.0, 15000.0, 40000.0, 100000.0]  # kg/h; the network learned up to 20,000
   seed: 208
