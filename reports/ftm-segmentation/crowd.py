@@ -11,6 +11,7 @@ from geonnax.unet import UNet
 from geoops.segment import Watershed
 from grounds import look
 from net import CONFIG as NET
+from net import read as read_one
 from net import wrong
 from puffs import ragged
 from scipy.ndimage import center_of_mass, gaussian_filter, label, map_coordinates
@@ -159,26 +160,19 @@ def train(net, made, seed):
     return eqx.combine(arrays, rest), np.array(path)
 
 
-@eqx.filter_jit
-def _tiles(net, x):
-    return jax.lax.map(net, x, batch_size=16)
+class Map(eqx.Module):
+    """One of the three maps of the network, as a network of its own."""
+
+    net: UNet
+    which: jax.Array
+
+    def __call__(self, x):
+        return self.net(x)[self.which]
 
 
 def read(net, pictures):
-    """The three maps of a whole scene, from tiles that overlap, as chapter 16 reads."""
-    side, over = NET["tile"], NET["tile"] // 4
-    step, shape = side - over, pictures.shape[1:]
-    more = [(over, over + (side - 2 * over - n) % step) for n in shape]
-    x = np.pad(pictures, [(0, 0), *more], mode="reflect")
-    corners = [(r, c) for r in range(0, x.shape[1] - side + 1, step) for c in range(0, x.shape[2] - side + 1, step)]
-    hill = np.sin(np.pi * (np.arange(side) + 0.5) / side) ** 2
-    hill = np.outer(hill, hill)
-    total, weight = np.zeros((3, *x.shape[1:])), np.zeros(x.shape[1:])
-    cut = np.stack([x[:, r : r + side, c : c + side] for r, c in corners])
-    for (r, c), one in zip(corners, np.asarray(_tiles(net, cut)), strict=True):
-        total[:, r : r + side, c : c + side] += hill * one
-        weight[r : r + side, c : c + side] += hill
-    return (total / weight)[:, over : over + shape[0], over : over + shape[1]]
+    """The three maps of a whole scene, each read as chapter 16 reads its one."""
+    return np.stack([read_one(Map(net, jnp.asarray(k)), pictures) for k in range(3)])
 
 
 def follow(maps, mask, borrow):

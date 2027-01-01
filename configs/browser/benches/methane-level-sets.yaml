@@ -10,7 +10,7 @@ hidden: "The size of the leaks that are put into the clean ground of the desert"
 seen: "The matched filter's map with the leaks in it"
 rival: straight-line
 verdict: >-
-  A front that starts as a chess board draws well in a square of 16 pixels (0.65) and is lost in one of 64 (0.21). Total variation with two lines gives the exact answer to the same question and the best masks without a network: overlaps of 0.38 at 311 kg/h and 0.91 at 3,000.
+  A front that starts as a chess board has an overlap of 0.56 in a square of 24 pixels around the plume and of 0.21 in one of 64; two lines on a blur have 0.53 on the whole map. Total variation with two lines gives the exact answer to the same question and the best masks without a network: overlaps of 0.38 at 311 kg/h and 0.91 at 3,000.
 # The figures of the page, by the name of their file: the stage `draw_level_sets` writes them for this page.
 figures:
   front: "An edge that moves"

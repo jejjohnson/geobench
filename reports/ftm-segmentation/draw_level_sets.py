@@ -14,7 +14,7 @@ FIGURES = {
 if __name__ == "__main__":
     f, two = fit("level_sets"), fit("two_thresholds")
     best = next(r for r in f["flat"] if r["part"] == "test" and (r["weight"], r["low"]) == (f["best"]["weight"], f["best"]["low"]))
-    mean = lambda v: thin(sum(v) / len(v), 3)
+    mean = lambda v: thin(sum(v) / len(v), 4)
     test = f["test"]
     draw(
         "level_sets",

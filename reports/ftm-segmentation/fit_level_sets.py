@@ -54,6 +54,13 @@ def square(truth, side):
     return slice(a, a + side), slice(b, b + side)
 
 
+def whole(on, box, shape):
+    """A mask of one box as a mask of the scene, with nothing outside the box."""
+    out = np.zeros(shape, bool)
+    out[box] = on
+    return out
+
+
 def fronts(part):
     """The overlap of each front with the truth, and of the two lines, by size."""
     c, world, tally = CONFIG, World("desert"), {}
@@ -67,7 +74,7 @@ def fronts(part):
                 box = square(truth, side)
                 m = calm[box]
                 on = np.asarray(ChanVese(max_num_iter=c["steps"])(m)) > 0
-                add(f"checkerboard {side}", overlap(touched(side_of_gas(on, m), truth[box]), truth[box]))
+                add(f"checkerboard {side}", overlap(whole(touched(side_of_gas(on, m), truth[box]), box, truth.shape), truth))
             start = touched(ours, truth)
             if not start.any():  # a missed leak counts as no overlap
                 for way in ("two lines", *(f"front {length:g}" for length in c["lengths"])):
@@ -76,9 +83,10 @@ def fronts(part):
             on, more = np.argwhere(start), c["margin"]
             low, high = np.maximum(on.min(0) - more, 0), on.max(0) + more + 1
             box = slice(low[0], high[0]), slice(low[1], high[1])
-            add("two lines", overlap(start[box], truth[box]))
+            add("two lines", overlap(start, truth))
             for length in c["lengths"]:
-                add(f"front {length:g}", overlap(touched(moved(calm[box], start[box], length), truth[box]), truth[box]))
+                front = touched(moved(calm[box], start[box], length), truth[box])
+                add(f"front {length:g}", overlap(whole(front, box, truth.shape), truth))
     return {w: [float(np.mean(v[k])) for k in c["rates"]] for w, v in tally.items()}
 
 

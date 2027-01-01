@@ -2995,8 +2995,8 @@ stages:
       size: 3691
     - path: crowd.py
       hash: md5
-      md5: a7840dbe855705096fb1ec4cb6e65b91
-      size: 9715
+      md5: 352886396e283f1d2d942ae4ced3bfc1
+      size: 9090
     - path: fit_crowd.py
       hash: md5
       md5: 40bf15c1514122e028bd489a57903953
@@ -3448,8 +3448,8 @@ stages:
       size: 3691
     - path: crowd.py
       hash: md5
-      md5: a7840dbe855705096fb1ec4cb6e65b91
-      size: 9715
+      md5: 352886396e283f1d2d942ae4ced3bfc1
+      size: 9090
     - path: fit_crowd.py
       hash: md5
       md5: 40bf15c1514122e028bd489a57903953
@@ -10925,8 +10925,8 @@ stages:
       size: 3691
     - path: fit_level_sets.py
       hash: md5
-      md5: a264a9607ba43e1a0fe53fc1ef33c6be
-      size: 5944
+      md5: f89bb0662069a14e2773f7fd181e9bd0
+      size: 6180
     - path: fit_two_thresholds.py
       hash: md5
       md5: e4e9b9ca8fafc8c5cb0ab53b03da3411
@@ -11355,8 +11355,8 @@ stages:
     outs:
     - path: fits/level_sets.json
       hash: md5
-      md5: e305712c1c9734576b691d7b2c0f819e
-      size: 580785
+      md5: 10b66333074324d63598dad369bb926e
+      size: 580790
   fit_wind_cone:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wind_cone.py
     deps:
@@ -12452,8 +12452,8 @@ stages:
       size: 3691
     - path: crowd.py
       hash: md5
-      md5: a7840dbe855705096fb1ec4cb6e65b91
-      size: 9715
+      md5: 352886396e283f1d2d942ae4ced3bfc1
+      size: 9090
     - path: fields.py
       hash: md5
       md5: f220ee21e517e45ca8e7d840796e79d3
@@ -15754,7 +15754,7 @@ stages:
       size: 15234
     - path: draw_level_sets.py
       hash: md5
-      md5: bda2511a023deb528e295c982f10e460
+      md5: daea723c70dc36ee0148f537bdcd5beb
       size: 1450
     - path: drawing.py
       hash: md5
@@ -15762,8 +15762,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: e305712c1c9734576b691d7b2c0f819e
-      size: 580785
+      md5: 10b66333074324d63598dad369bb926e
+      size: 580790
     - path: fits/two_thresholds.json
       hash: md5
       md5: 7d6c66f0dcad15b193343c7566f3f8d6
@@ -15805,13 +15805,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-level-sets
       hash: md5
-      md5: 1a447ae3130b7784676e18ab4a4cbbd8.dir
-      size: 397205
+      md5: 810968179aa8f401a13dfca036d2bb48.dir
+      size: 397295
       nfiles: 5
     - path: html/level_sets
       hash: md5
-      md5: 1a447ae3130b7784676e18ab4a4cbbd8.dir
-      size: 397205
+      md5: 810968179aa8f401a13dfca036d2bb48.dir
+      size: 397295
       nfiles: 5
   draw_wind_cone:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_cone.py
@@ -15982,8 +15982,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: e305712c1c9734576b691d7b2c0f819e
-      size: 580785
+      md5: 10b66333074324d63598dad369bb926e
+      size: 580790
     - path: fits/network_masks.json
       hash: md5
       md5: d0541fc7bf71154c64dcd9397eb483b1
@@ -16318,8 +16318,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: e305712c1c9734576b691d7b2c0f819e
-      size: 580785
+      md5: 10b66333074324d63598dad369bb926e
+      size: 580790
     - path: fits/neighbours.json
       hash: md5
       md5: a4502da61ea1eefb5c9d2208378e2148
