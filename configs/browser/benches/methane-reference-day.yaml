@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much methane the ground alone can fake, and which day to compare with.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-reference-day
+problem: parameters-and-trends
+dataset: methane-irrigated-fields
+name: "Which day to compare with, and the leaks that aren't there"
+report: ftm-band-ratios
+drawn_by: draw_reference_day
+hidden: "Nothing: we know of no large leak over the fields, so all the gas that is found is false"
+seen: "two bands of Sentinel-2 over 4 by 4 km of fields on 31 clear days of 2024, and over the desert of the other page for a year"
+rival: straight-line
+verdict: >-
+  Over fields a pixel scatters by 41,000 ppm m when the two days are at most five days apart, and by 306,000 after two months, which is worse than no other day at all. The desert stays at 2,400 to 3,100. In a wind of 3 m/s the fields fake a leak of 39 t/h within five days. The desert fakes 1.3 t/h, and 12 if the other day has a small flame in it.
+# The figures of the page, by the name of their file: the stage `draw_reference_day` writes them for this page.
+figures:
+  fields: "Pick a day, and a day to compare it with"
+  lag: "How far apart may the two days be?"
+  frame: "A scale factor that has seen the leak"
+  ghosts: "A reference day with gas in it"
+next: >-
+  A background predicted from the other bands.
