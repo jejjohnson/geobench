@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: how far off, how incomplete and how old are the outlines of the open map, and what does that do to a detector?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-open-maps
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "Labels from open maps"
+report: ftm-infrastructure
+drawn_by: draw_open_maps
+hidden: "The pads that experts drew, and the outlines before we spoiled them"
+seen: "The open map, and Sentinel-2"
+rival: straight-line
+verdict: >-
+  In the three fields that experts drew, the map has 74 to 94 % of their pads. A detector that learns from half of the outlines finds as many pads (77 %) once its line is lowered; with each outline moved by 30 m, 55 % of its finds are wrong, and at 60 m 88 %.
+# The figures of the page, by the name of their file: the stage `draw_open_maps` writes them for this page.
+figures:
+  outlines: "What the open map says, on the picture"
+  shift: "How far the outlines lie from the pads"
+  missing: "Pads that the open map doesn't have"
+  age: "When the outlines were last edited"
+  holes: "What is in an empty tile?"
+  worse: "What worse labels do to a detector"
+next: >-
+  Public registers of wells, which know more sites but give points only.

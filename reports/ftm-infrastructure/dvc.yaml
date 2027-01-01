@@ -1,0 +1,906 @@
+# The data, the networks and the figures of chapter 22 of the methane series: `pixi run dvc repro reports/ftm-infrastructure/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). On four cores the 18 networks of `fit_nets` take
+# about three hours, their readings one, the classifiers of `fit_tiles` and `fit_regions` one, the fetching half an
+# hour, and the rest minutes. `dvc pull` brings all of it.
+stages:
+  fetch_fields:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_fields.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - archives.py
+      - fetch_fields.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+    outs:
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+  fetch_radar:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_radar.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fetch_radar.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_radar
+          - fields
+    outs:
+      - fields/radar.npz
+  fetch_lights:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_lights.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - fetch_lights.py
+      - fields.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_lights
+          - fields
+    outs:
+      - lights.npz
+  fetch_tiles:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_tiles.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - archives.py
+      - fetch_tiles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_tiles
+    outs:
+      - tiles.npz
+  fetch_checked:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_checked.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - archives.py
+      - fetch_checked.py
+      - fetch_tiles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_checked
+          - fetch_fields
+          - fetch_tiles
+    outs:
+      - checked.npz
+  fetch_guide:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_guide.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - archives.py
+      - fetch_guide.py
+      - fetch_tiles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_guide
+          - fetch_tiles
+    outs:
+      - guide.npz
+  fetch_experts:
+    cmd: env PYTHONPATH=../../src uv run --locked python fetch_experts.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - fetch_experts.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_experts
+          - fetch_fields
+          - fields
+    outs:
+      - experts.json
+  fit_nets:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_nets.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/radar.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - finder.py
+      - fit_nets.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - scores
+    outs:
+      - nets
+  read_fields:
+    cmd: env PYTHONPATH=../../src uv run --locked python read_fields.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/radar.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - finder.py
+      - fit_nets.py
+      - nets
+      - pyproject.toml
+      - read_fields.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - read_fields
+          - scores
+    outs:
+      - maps
+  fit_above:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_above.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fit_above.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - fit_above
+    outs:
+      - fits/above.json
+  fit_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_maps.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - experts.json
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fit_maps.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - fit_maps
+    outs:
+      - fits/maps.json
+  fit_worse:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_worse.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - finder.py
+      - fit_nets.py
+      - fit_where.py
+      - fit_worse.py
+      - maps
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - fit_worse
+          - scores
+    outs:
+      - fits/worse.json
+  fit_tiles:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_tiles.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - checked.npz
+      - fields.py
+      - fit_tiles.py
+      - judge_tile.py
+      - pyproject.toml
+      - scores.py
+      - tiles.npz
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - fit_tiles
+          - judge_tile
+          - scores
+    outs:
+      - fits/tiles
+  fit_kinds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_kinds.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - checked.npz
+      - fields.py
+      - fit_kinds.py
+      - fit_tiles.py
+      - fits/tiles
+      - judge_tile.py
+      - pyproject.toml
+      - scores.py
+      - tiles.npz
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - fit_kinds
+          - fit_tiles
+          - judge_tile
+          - scores
+    outs:
+      - fits/kinds.json
+  fit_where:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_where.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - finder.py
+      - fit_where.py
+      - maps
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_where
+          - scores
+    outs:
+      - fits/where.json
+  fit_count:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_count.py
+    deps:
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/radar.npz
+      - finder.py
+      - fit_count.py
+      - fit_where.py
+      - maps
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_count
+          - fit_where
+          - scores
+    outs:
+      - fits/count.json
+  fit_beyond:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_beyond.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/settings.py
+      - fetch_lights.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/radar.npz
+      - finder.py
+      - fit_beyond.py
+      - fit_count.py
+      - fit_where.py
+      - lights.npz
+      - maps
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_lights
+          - fields
+          - finder
+          - fit_beyond
+          - fit_count
+          - fit_where
+          - scores
+    outs:
+      - fits/beyond.json
+  fit_regions:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fit_regions.py
+      - judge_tile.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fetch_tiles
+          - fields
+          - fit_regions
+          - judge_tile
+          - scores
+    outs:
+      - fits/regions.json
+  fit_country:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_country.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - finder.py
+      - fit_country.py
+      - fit_nets.py
+      - fit_where.py
+      - fits/where.json
+      - maps
+      - pyproject.toml
+      - read_fields.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_country
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+    outs:
+      - fits/country.json
+  draw_from_above:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_from_above.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_from_above.py
+      - drawing.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fits/above.json
+      - from_above.js
+      - guide.npz
+      - pyproject.toml
+      - sites.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_from_above
+          - fetch_fields
+          - fields
+    outs:
+      - html/from_above
+      - ../../docs/apps/browser/data/methane-from-above
+  draw_open_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_open_maps.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_open_maps.py
+      - drawing.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - fits/maps.json
+      - fits/worse.json
+      - open_maps.js
+      - pyproject.toml
+      - sites.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_open_maps
+          - fetch_fields
+          - fields
+          - fit_maps
+          - fit_worse
+    outs:
+      - html/open_maps
+      - ../../docs/apps/browser/data/methane-open-maps
+  draw_tile:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_tile.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_tile.py
+      - drawing.py
+      - fields.py
+      - fits/kinds.json
+      - fits/tiles
+      - judge_tile.py
+      - pyproject.toml
+      - scores.py
+      - sites.js
+      - tile.js
+      - tiles.npz
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_tile
+          - fetch_fields
+          - fields
+          - fit_kinds
+          - fit_tiles
+          - judge_tile
+          - scores
+    outs:
+      - html/tile
+      - ../../docs/apps/browser/data/methane-tile
+  draw_where:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_where.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_where.py
+      - drawing.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - finder.py
+      - fit_where.py
+      - fits/where.json
+      - looked.json
+      - maps
+      - pyproject.toml
+      - scores.py
+      - sites.js
+      - uv.lock
+      - where.js
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_where
+          - fetch_fields
+          - fields
+          - finder
+          - fit_where
+          - scores
+    outs:
+      - html/where
+      - ../../docs/apps/browser/data/methane-where
+  draw_count_tanks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_count_tanks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - count_tanks.js
+      - draw_count_tanks.py
+      - drawing.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/radar.npz
+      - finder.py
+      - fit_count.py
+      - fit_where.py
+      - fits/count.json
+      - maps
+      - pyproject.toml
+      - scores.py
+      - sites.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_count_tanks
+          - fetch_fields
+          - fields
+          - finder
+          - fit_count
+          - fit_where
+          - scores
+    outs:
+      - html/count_tanks
+      - ../../docs/apps/browser/data/methane-count-tanks
+  draw_beyond_colour:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_beyond_colour.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/kernels.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - beyond_colour.js
+      - draw_beyond_colour.py
+      - drawing.py
+      - fetch_lights.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/radar.npz
+      - finder.py
+      - fit_beyond.py
+      - fit_count.py
+      - fit_where.py
+      - fits/beyond.json
+      - lights.npz
+      - pyproject.toml
+      - scores.py
+      - sites.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_beyond_colour
+          - fetch_fields
+          - fetch_lights
+          - fields
+          - finder
+          - fit_beyond
+          - fit_count
+          - fit_where
+          - scores
+    outs:
+      - html/beyond_colour
+      - ../../docs/apps/browser/data/methane-beyond-colour
+  draw_new_country:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_new_country.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - archives.py
+      - draw_new_country.py
+      - drawing.py
+      - fetch_fields.py
+      - fields.py
+      - fields/bakken.json
+      - fields/bakken.npz
+      - fields/barnett.json
+      - fields/barnett.npz
+      - fields/delaware.json
+      - fields/delaware.npz
+      - fields/denver.json
+      - fields/denver.npz
+      - fields/hassi.json
+      - fields/hassi.npz
+      - fields/midland.json
+      - fields/midland.npz
+      - fields/neuquen.json
+      - fields/neuquen.npz
+      - fields/rumaila.json
+      - fields/rumaila.npz
+      - fields/surgut.json
+      - fields/surgut.npz
+      - finder.py
+      - fit_where.py
+      - fits/country.json
+      - fits/regions.json
+      - maps
+      - new_country.js
+      - pyproject.toml
+      - scores.py
+      - sites.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - draw_new_country
+          - fetch_fields
+          - fields
+          - finder
+          - fit_country
+          - fit_where
+          - scores
+    outs:
+      - html/new_country
+      - ../../docs/apps/browser/data/methane-new-country
+  list_finds:
+    cmd: env PYTHONPATH=../../src uv run --locked python list_finds.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fields.py
+      - fields/delaware.json
+      - fields/delaware.npz
+      - finder.py
+      - fit_country.py
+      - fit_nets.py
+      - fit_where.py
+      - fits/where.json
+      - list_finds.py
+      - maps
+      - pyproject.toml
+      - read_fields.py
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_country
+          - fit_nets
+          - fit_where
+          - list_finds
+          - read_fields
+          - scores
+    outs:
+      - detected.csv

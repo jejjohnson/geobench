@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: is a detector of well pads still good in fields that it has never seen?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-new-country
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "A new country"
+report: ftm-infrastructure
+drawn_by: draw_new_country
+hidden: "The open map's pads in eight other fields"
+seen: "Six bands of Sentinel-2, and the open map of one or five American fields"
+rival: straight-line
+verdict: >-
+  Average precision 75 % at home, 77 % in Argentina, 38 % in Siberia, 20 % in Iraq and 4 % in Algeria. Learning from five fields did not help; 28 labelled pads took Siberia from 20 to 53 %. Tested on random tiles a small classifier is right in 76 %, on held-out fields in 70 % (always no: 68 %).
+# The figures of the page, by the name of their file: the stage `draw_new_country` writes them for this page.
+figures:
+  abroad: "The same network in nine places"
+  transfer: "What it is worth away from home"
+  lines: "The line from home, and the best line"
+  few: "A few labels from the new field"
+  split: "Tested on tiles, tested on fields"
+next: >-
+  More fields to learn from, on every continent.

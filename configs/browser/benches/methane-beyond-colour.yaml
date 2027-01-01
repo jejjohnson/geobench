@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: what do radar, heat at night and light at night say about an oil field?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-beyond-colour
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "Radar, heat and night lights"
+report: ftm-infrastructure
+drawn_by: draw_beyond_colour
+hidden: "The tanks of the open map, and 53 flames that Sentinel-2 saw by day"
+seen: "Sentinel-1, and VIIRS in five nights"
+rival: straight-line
+verdict: >-
+  The loudest radar pixel of a pad with tanks is 14 dB above the ground, without tanks 6 dB. At night, 8 cells were 5 K too warm in two of five nights, all near a flame, but only 14 of 53 flames had such a cell (5 K was picked from the whole table). Radar does not help the pad finder (average precision 73 %, with colour alone 74 to 76 %).
+# The figures of the page, by the name of their file: the stage `draw_beyond_colour` writes them for this page.
+figures:
+  ground: "The same ground in colour and in radar"
+  echo: "How loud the loudest pixel is"
+  finder: "What radar adds to the finder"
+  night: "The oil field at night"
+  hot: "Hot spots at night, flames by day"
+  flame: "A flame, close up"
+next: >-
+  More nights, and more mornings of Sentinel-2.

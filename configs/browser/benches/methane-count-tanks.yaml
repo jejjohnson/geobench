@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: can tanks be counted that are smaller than a pixel?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-count-tanks
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "Outline the pad, count the tanks"
+report: ftm-infrastructure
+drawn_by: draw_count_tanks
+hidden: "The tanks that the open map has on 583 pads"
+seen: "Colours and radar in pixels of 10 m"
+rival: straight-line
+verdict: >-
+  The outlines overlap the map by 0.55. The network is off by 2.0 to 2.5 tanks a pad, a straight line from size, colour and radar by 1.6, and always saying "no tanks" by 1.9.
+# The figures of the page, by the name of their file: the stage `draw_count_tanks` writes them for this page.
+figures:
+  masks: "Is this pixel part of a pad?"
+  split: "One mask, several pads"
+  tanks: "The tanks that a 10 m pixel sees"
+  guess: "Tanks on each pad, guessed and mapped"
+  errors: "How far off each way of counting is"
+next: >-
+  Pixels of 3 m.

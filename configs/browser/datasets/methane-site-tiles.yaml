@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-site-tiles
+name: Tiles with seven kinds of sites that leak methane
+what: "Sentinel-2 in six bands over well pads, feedlots, landfills, mines, refineries, gas plants, sewage plants, and places with none of them"
+# No file in configs/records/: the report keeps the tiles.
+records: []
+unit: "share of the sunlight, times 10,000"
+carrier: a picture
+place: "70 scenes all over the United States, and 803 places that experts checked"
+years: "June to September 2026"
+size: "6,040 tiles of 64 by 64 pixels of 10 m"
+source: "Copernicus Sentinel-2 (L2A); places from METER-ML, pads from OpenStreetMap through Overture Maps"
+reference: {text: "Zhu and others 2022, METER-ML", url: "https://arxiv.org/abs/2207.11166"}
+get: {text: "The places at Zenodo", url: "https://zenodo.org/records/6911013"}
+used: []
+trap: >-
+  One tile in ten is a landfill here. Outside it is less than one in thousands, and a score on these tiles says nothing about that.

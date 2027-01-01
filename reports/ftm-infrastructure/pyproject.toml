@@ -1,0 +1,25 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_<page>.py` in this folder.
+[project]
+name = "ftm-infrastructure"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "aiohttp",
+    "h5py",
+    "equinox",
+    "fsspec",
+    "geonnax @ git+https://github.com/jejjohnson/geonnax@v0.2.1",
+    "numpy==2.4.6",
+    "optax",
+    "pillow",
+    "pyarrow",
+    "pyproj",
+    "pyyaml==6.0.3",
+    "rasterio",
+    "requests",
+    "scipy==1.17.1",
+    "shapely",
+]
+
+[tool.uv]
+package = false

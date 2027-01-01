@@ -1,0 +1,340 @@
+# The settings of reports/ftm-infrastructure, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_fields:
+  # Sentinel-2, level 2A (reflectance at the ground), from Element 84's open archive; outlines from Overture Maps, which takes them from OpenStreetMap
+  scenes: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+  overture: https://overturemaps-us-west-2.s3.amazonaws.com
+  release: "2026-12-16.0"
+  bands: [B02, B03, B04, B08, B11, B12]  # blue, green, red and near infrared in pixels of 10 m, and two bands of 20 m that are cut into four
+  # A square of `side` km, `corner` is its north-west corner in the scene's own map (m)
+  fields:
+    delaware: {scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A, epsg: 32613, corner: [622000, 3592000], side: 40, where: "Permian, Delaware Basin"}
+    midland: {scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A, epsg: 32613, corner: [706000, 3600000], side: 20, where: "Permian, Midland Basin"}
+    denver: {scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A, epsg: 32613, corner: [514000, 4458000], side: 20, where: "Colorado"}
+    bakken: {scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A, epsg: 32613, corner: [652000, 5328000], side: 20, where: "North Dakota"}
+    barnett: {scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A, epsg: 32614, corner: [640000, 3666000], side: 20, where: "North Texas"}
+    neuquen: {scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A, epsg: 32719, corner: [500000, 5724000], side: 20, where: "Argentina"}
+    surgut: {scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A, epsg: 32643, corner: [412000, 6846000], side: 20, where: "Siberia"}
+    rumaila: {scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A, epsg: 32638, corner: [716000, 3360000], side: 20, where: "Iraq"}
+    hassi: {scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A, epsg: 32631, corner: [782000, 3522000], side: 20, where: "Algeria"}
+  kinds:  # of Overture's outlines: the theme's type, the class, and the name here
+    - [land_use, industrial, industrial]
+    - [land_use, landfill, landfill]
+    - [land_use, quarry, quarry]
+    - [infrastructure, storage_tank, tank]
+
+fetch_tiles:
+  # Places of seven kinds in the United States. Six kinds and the empty ones are those of METER-ML (CC BY 4.0), the pads are Overture's
+  places: https://zenodo.org/api/records/6911013/files/train_dataset.geojson/content
+  search: https://earth-search.aws.element84.com/v1/search
+  archive: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+  when: ["2026-06-01", "2026-09-30"]
+  clouds: 2.0  # %, at most
+  empty: 2.0  # % of a scene without data, at most
+  scenes: 70  # chosen one by one, each time where most of what is missing can be had
+  pixels: 64  # of 10 m, the side of a tile
+  # How many tiles of each kind we want, and how many of them one scene may give
+  wanted: {none: 1400, feedlot: 450, landfill: 450, mine: 450, refinery: 450, plant: 450, sewage: 450, pad: 450}
+  each: {none: 40, feedlot: 16, landfill: 16, mine: 16, refinery: 16, plant: 16, sewage: 16, pad: 14}
+  names: {Negative: none, CAFOs: feedlot, Landfills: landfill, Mines: mine, RefineriesAndTerminals: refinery, ProcessingPlants: plant, WWTreatment: sewage}
+  pads: [oil, gas, natural_gas, wellsite, well_cluster, fracking]  # Overture's `industrial` tags that we take for a pad
+  hectares: [0.3, 8.0]  # a pad's area
+  shift: 120.0  # m: the site is at most so far from the middle of its tile
+  seed: 0
+
+fields:  # what every script of chapters 22.2 to 22.7 takes for a pad, and how it cuts a field
+  unit: 10.0  # m, the side of a pixel
+  tags: [oil, gas, natural_gas, wellsite, well_cluster, fracking, gas_plant]
+  untagged: [midland, neuquen, hassi, rumaila, surgut]  # fields whose mappers often leave the tag out: there an industrial area of these sizes is a pad too
+  hectares: [0.1, 20.0]  # smaller ones are valves and poles: neither a pad nor empty ground
+  light: {dark: 50, scale: 10000.0}  # a pixel is ln(reflectance), which is at least dark / scale
+  radar: {middle: [40.3, 33.3], spread: 2.0}  # the same for the radar's two bands, in decibels: both are set when they are first read
+  look: {middle: [-2.6, -2.2, -1.85, -1.4, -1.15, -1.3], spread: 0.45}  # what the networks subtract from each band, and divide by
+
+finder:  # the network of 22.4, 22.5 and 22.7: one U-Net with six maps
+  tile: 128  # pixels, the side of what it sees in training
+  dim: 16
+  heads: 2  # of its attention
+  levels: [1, 2, 4]  # times `dim` channels, at each halving of the picture
+  groups: 8
+  hill: 1.5  # pixels: the width of the hill on each middle
+  rare: 0.02  # the share of pixels that an untrained network calls a middle or a pad
+  side: 2.0  # ln(pixels): every box, before training
+  clip: [-15.0, 5.0]  # ln(tanks in a pixel) is kept between these
+  few: 0.002  # tanks in a pixel, before training
+  # How much each part of the loss counts
+  parts: {hills: 1.0, box: 0.3, pad: 1.0, tanks: 20.0}
+  focal: {sure: 2.0, near: 4.0}  # the powers of the loss on hills: what is easy counts less, and so does what is near a middle
+  batch: 8
+  steps: 900
+  rate: 2.0e-3
+  warm: 100
+  steepest: 1.0
+  gain: 0.25  # each tile is made brighter or darker by a random share of so much, and each band by a third of it
+  blank: 32  # pixels that two tiles share when a whole field is read
+  peak: 3  # pixels: of two middles so close, the stronger one is kept
+  overlap: 0.3  # of two boxes that overlap by more, the stronger one is kept
+  worth: 0.05  # finds with a lower score are dropped at once
+  most: 20000  # finds kept of a field, the best ones
+  # Which ground of the Delaware field is for what: squares of `block` pixels (5 km), by row and column
+  block: 500
+  test: [[0, 5], [0, 6], [0, 7], [1, 5], [1, 6], [1, 7], [2, 5], [2, 6], [2, 7], [3, 5], [3, 6], [3, 7], [4, 5], [4, 6], [4, 7], [5, 5], [5, 6], [5, 7]]  # 15 by 30 km in the north-east
+  practice: [[6, 5], [6, 6], [6, 7], [7, 5], [7, 6], [7, 7]]  # to choose lines and settings
+
+fit_nets:  # what each network learns from. `fields` without `blocks` are used whole, and the Delaware field always without its blocks for practice and test
+  nets:
+    field_0: {fields: [delaware], seed: 0}
+    field_1: {fields: [delaware], seed: 1}
+    field_2: {fields: [delaware], seed: 2}
+    # the labels made worse: each pad moved by `moved` m in a direction of its own, or a share `lost` of them left out
+    moved_30: {fields: [delaware], seed: 0, moved: 30}
+    moved_60: {fields: [delaware], seed: 0, moved: 60}
+    moved_120: {fields: [delaware], seed: 0, moved: 120}
+    lost_50: {fields: [delaware], seed: 0, lost: 0.5}
+    lost_75: {fields: [delaware], seed: 0, lost: 0.75}
+    # with two more bands from Sentinel-1's radar
+    radar_0: {fields: [delaware], seed: 0, radar: true}
+    radar_1: {fields: [delaware], seed: 1, radar: true}
+    # from one field to five, and a few blocks of a new one: from `start`, or from nothing
+    us: {fields: [delaware, midland, denver, bakken, barnett], seed: 0}
+    us_long: {fields: [delaware, midland, denver, bakken, barnett], seed: 0, steps: 1800}  # twice as long as all others
+    neuquen_1: {fields: [neuquen], seed: 0, start: us, steps: 200, blocks: {neuquen: [[2, 0]]}}
+    neuquen_4: {fields: [neuquen], seed: 0, start: us, steps: 300, blocks: {neuquen: [[0, 0], [1, 0], [2, 0], [3, 0]]}}
+    neuquen_alone: {fields: [neuquen], seed: 0, steps: 600, blocks: {neuquen: [[0, 0], [1, 0], [2, 0], [3, 0]]}}
+    surgut_1: {fields: [surgut], seed: 0, start: us, steps: 200, blocks: {surgut: [[1, 0]]}}
+    surgut_4: {fields: [surgut], seed: 0, start: us, steps: 300, blocks: {surgut: [[0, 0], [1, 0], [2, 0], [3, 0]]}}
+    surgut_alone: {fields: [surgut], seed: 0, steps: 600, blocks: {surgut: [[0, 0], [1, 0], [2, 0], [3, 0]]}}
+
+fetch_radar:
+  # Sentinel-1's ground-range pictures from the European Commission's open archive, both polarisations, over the Delaware field
+  archive: https://sentinel-s1-l1c.s3.eu-central-1.amazonaws.com
+  passes:  # from both sides: looking east in the evening (up), west in the morning (down)
+    up_1: GRD/2026/9/3/IW/DV/S1C_IW_GRDH_1SDV_20260903T005112_20260903T005137_009276_0126FA_AA46
+    up_2: GRD/2026/9/15/IW/DV/S1C_IW_GRDH_1SDV_20260915T005112_20260915T005137_009451_012CCE_6818
+    up_3: GRD/2026/9/27/IW/DV/S1C_IW_GRDH_1SDV_20260927T005113_20260927T005138_009626_01328F_5D5C
+    down_1: GRD/2026/9/9/IW/DV/S1D_IW_GRDH_1SDV_20260909T125450_20260909T125515_004501_0085C8_3D79
+    down_2: GRD/2026/9/21/IW/DV/S1D_IW_GRDH_1SDV_20260921T125451_20260921T125516_004676_008BC9_1FC7
+  around: 1500  # pixels of the radar's picture that we read beyond the field
+  reach: 0.6  # degrees: the archive's own control points that place the picture are taken from so far around the field
+  blur: 1.5  # pixels, and `cap` a percentile: both pictures are smoothed and their edges cut off there before they are compared
+  cap: 99
+  slide: 12  # pixels: the radar's picture is moved by at most so many, until its roads and pads lie on those of Sentinel-2
+
+judge_tile:  # the network of 22.3 and the splits of 22.3 and 22.7
+  kinds: [none, feedlot, landfill, mine, refinery, plant, sewage, pad]
+  wide: [24, 48, 96, 96]  # channels after each halving
+  groups: 8
+  drop: 0.3  # the share of the last numbers that training leaves out
+  batch: 64
+  passes: 16  # times through the tiles
+  rate: 2.0e-3
+  decay: 0.05  # of the weights
+  warm: 0.1  # of the steps
+  gain: 0.25  # as in `finder`
+
+fetch_lights:
+  # Three bands of VIIRS on NOAA-20 at night, from NOAA's open archive: light (0.7 um, pixels of 750 m) and heat (3.7 and 11.5 um, 375 m). Each granule is named by its start
+  archive: https://noaa-nesdis-n20-pds.s3.amazonaws.com
+  nights:  # around the new moon of 11 September 2026, from 01:56 to 03:38 local time
+    "20260909": t0756365
+    "20260910": t0918415
+    "20260911": t0859464
+    "20260912": t0840513
+    "20260913": t0821562
+  far: 0.008  # degrees: a cell whose nearest pixel is further away stays empty
+  box: [-104.9, 31.2, -102.4, 33.0]  # west, south, east, north, in degrees
+  step: 0.004  # degrees, the side of a cell
+
+scores:
+  overlap: 0.3  # a find has found a pad if their boxes share at least so much of the area that either covers
+
+read_fields:
+  columns: [1, 3]  # of blocks, from the first to before the second: the 10 by 20 km of each other field that are read and judged. The networks with few labels learn from column 0
+  reads:  # which network reads which fields
+    field_0: [delaware, midland, denver, bakken, barnett, neuquen, surgut, rumaila, hassi]
+    field_1: [delaware, midland, denver, bakken, barnett, neuquen, surgut, rumaila, hassi]
+    field_2: [delaware, midland, denver, bakken, barnett, neuquen, surgut, rumaila, hassi]
+    moved_30: [delaware]
+    moved_60: [delaware]
+    moved_120: [delaware]
+    lost_50: [delaware]
+    lost_75: [delaware]
+    radar_0: [delaware]
+    radar_1: [delaware]
+    us: [delaware, neuquen, surgut, rumaila, hassi]
+    us_long: [delaware, neuquen, surgut, rumaila, hassi]
+    neuquen_1: [neuquen]
+    neuquen_4: [neuquen]
+    neuquen_alone: [neuquen]
+    surgut_1: [surgut]
+    surgut_4: [surgut]
+    surgut_alone: [surgut]
+
+fetch_experts:
+  # Well pads in two American basins, by Ramachandran et al. (2024), CC BY 4.0
+  archive: https://zenodo.org/api/records/11660152/files/permian_denver_data.zip/content
+  pixels: 640  # the side of each labelled picture
+  fields: {delaware: permian, midland: permian, denver: denver}  # and the basin it lies in
+
+fit_maps:
+  far: 8  # pixels: an outline is moved by at most so much
+  ring: 3  # pixels: how wide the ring round a pad is
+  least: 20  # pixels: a smaller pad is left out
+  clear: 2.0  # scatters of the ring: how much brighter a pad must be for its move to count
+  covered: 0.3  # of a pad's box: the map has a pad if its outlines cover so much of it
+  half: 0.5  # of a pad that a labelled picture must show for the pad to be looked up in it
+  astray: 25  # m: an outline further away is called far off
+  tile: 64  # pixels, for the holes in the map
+  kept: [0.9, 0.75, 0.5, 0.25]  # shares of pads that stay on the map
+  redraws: 20
+  seed: 0
+
+fetch_guide:
+  pixels: 320  # of 10 m, the side of each picture
+  places:  # longitude and latitude
+    refinery: {at: [-101.415, 32.272]}  # Big Spring, Texas
+    landfill: {at: [-118.513, 34.328]}  # Sunshine Canyon, Los Angeles
+    mine: {at: [-105.29, 43.66]}  # Black Thunder, Wyoming
+    feedlot: {at: [-120.27, 36.31]}  # Coalinga, California
+    sewage: {at: [-118.431, 33.926]}  # Hyperion, Los Angeles
+    plant: {at: [-103.535, 32.209]}  # New Mexico
+
+fit_above:
+  clear: 3  # pixels: ground so close to an outline is left out
+  least: 50  # pixels with a tank that a field needs to be shown
+  pixels: 20000  # of each kind and field, at most
+  seed: 0
+
+fetch_checked:
+  places: https://zenodo.org/api/records/6911013/files/test_dataset.geojson/content
+  at_once: 8  # cells of one degree that are read at the same time
+
+fit_tiles:
+  folds: 3
+  seed: 0
+  apart: 2.0  # km: a checked place so close to one of our tiles is left out
+  variants:  # the bands it sees, and how much rare kinds count: (the mean count / the kind's count) to the power `rare`
+    all: {bands: [0, 1, 2, 3, 4, 5], rare: 0.5}
+    colour: {bands: [0, 1, 2], rare: 0.5}
+    even: {bands: [0, 1, 2, 3, 4, 5], rare: 0.0}
+
+fit_where:
+  nets: [field_0, field_1, field_2]
+  points: 120  # of each curve of precision against recall
+  sides: [50, 75, 100, 150]  # m: where the groups of pads by size are split
+  overlaps: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+  full: 0.5  # of its box that a bright patch fills, or else it is a road
+  bright:  # the rival without a network; `wide` and `line` are chosen on practice
+    wide: [15, 25, 41, 61]  # pixels: the ground that a pixel is compared with
+    line: [0.3, 0.5, 0.7, 0.9, 1.2, 1.5]  # how much brighter, in the units of `fields.look`
+    least: 10  # pixels
+
+draw_from_above:
+  order: [pad, tanks, flare, plant, refinery, mine, landfill, feedlot, sewage]
+  half: 32  # pixels: half the side of a picture from the Delaware field
+  spots: {pad: [3036, 1357], tanks: [3264, 571], flare: [1794, 1346]}  # rows and columns
+  hot: 9000  # the reflectance (times 10,000) that is white in the picture of the flare
+
+fit_worse:
+  nets: [field_0, field_1, field_2, moved_30, moved_60, moved_120, lost_50, lost_75]
+  line: 0.3  # one line for all, beside the one that is best for each on practice
+
+draw_open_maps:
+  side: 100  # pixels of each picture
+  spots:  # the field, and the picture's first row and column
+    right: [bakken, 565, 1622]
+    shifted: [midland, 640, 400]
+    missing: [rumaila, 1791, 1567]
+    elsewhere: [bakken, 502, 487]
+    gone: [denver, 33, 1117]
+
+draw_where:
+  net: field_0  # whose finds are shown
+  side: 120  # pixels of each piece of the test ground
+  pieces: [[600, 3580], [720, 2500], [540, 3400]]  # the first row and column
+  least: 0.05  # the lowest score that a find may have to be shown
+  half: 24  # pixels: half the side of a picture of a mistake
+  examples:  # of the mistakes in looked.json, by their number
+    finds: {pad: 11, part: 6, none: 12, unclear: 9}
+    misses: {seen: 27, gone: 30, joined: 39}
+
+fit_count:
+  nets: [field_0, field_1, field_2]
+  lines: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]  # on how likely a pixel is a pad; the best one on practice is taken
+  least: 8  # pixels: a smaller piece is no pad
+  seed: 0.3  # the score of a find that may split a piece
+  round: 1.0  # pixels that an outline is widened by when its tanks are counted
+  # Numbers of a pad for a linear guess of its tanks
+  few: 3  # its loudest pixels in the radar that count one by one
+  dark: [0.35, 0.7]  # how much darker than the pad a pixel must be to be counted, in the units of `fields.look`
+  loud: [1.5, 3.0]  # how loud, in those of `fields.radar`
+  ridge: 10.0  # keeps the weights small
+  numbers: {size: [size], colour: [size, colour], radar: [size, radar], both: [size, colour, radar]}
+
+fit_beyond:
+  nets: [field_0, field_1, field_2, radar_0, radar_1]
+  least: 12  # pixels: a smaller pad is left out
+  decibels: [0.0, 26.0, 1.0]  # the edges of the groups: from, to, step
+  hot: {ratio: 1.15, floor: 500, least: 5000}  # a flame sends so many times more light at 2.2 um than at 1.6 um (which counts as `floor` at least), and no less than `least` (times 10,000)
+  around: 15  # cells: a hot cell is compared with the middle one of a square so wide
+  lines: [1.5, 2.0, 3.0, 4.0, 5.0, 7.0]  # K
+  reach: 600  # m: a hot cell and a flame this close belong together
+  by_pad: 150  # m from a flame to the middle of a pad
+  pads: [1, 3, 6, 10]  # where the groups of cells by the number of pads near them are split
+  seed: 0
+
+draw_count_tanks:
+  net: field_0
+  side: 120  # pixels
+  pieces: [[600, 3580], [720, 2500], [540, 3400]]  # as in draw_where
+  close: 40  # pixels
+  pads: [[3244, 551], [3016, 1337], [1357, 1981]]  # pads with many tanks: the first row and column of each picture
+  seed: 0  # moves the points of a figure a little, so that they don't hide each other
+
+draw_beyond_colour:
+  side: 120  # pixels
+  pieces: [[3200, 500], [2980, 1290], [720, 2500]]
+  echo: [-2.0, 7.0]  # black and white of the radar's picture, in the units of `fields.radar`
+  light: [0.5, 60.0]  # black and white of the night's picture, in nW/cm2/sr
+  flame: [1794, 1346]  # row and column
+  shown: [5.0, 2]  # K and nights: where the figure of hot cells starts
+  close: 32  # pixels: half the side of its picture
+  hot: 9000  # as in draw_from_above
+  towns: {Carlsbad: [-104.23, 32.42], Hobbs: [-103.14, 32.7], Pecos: [-103.49, 31.42]}
+
+fit_regions:  # does a tile of 640 m hold a pad? Judged on tiles of the same fields, or on a field that was left out
+  tiles: 600  # from each field
+  passes: 5  # times through the tiles
+  folds: 4  # of the split by tile
+  seed: 0
+
+fit_kinds:
+  percentiles: [5, 50, 95]  # of each band in a tile, for the rule without a network
+  ridge: 1.0e-4  # keeps its weights small
+  steps: 300  # at most
+  same: 0.64  # km: two tiles so close show the same ground
+  found: [0.25, 0.5, 0.75]  # shares of a kind's tiles that a line lets pass
+
+fit_country:
+  nets: [field_0, field_1, field_2, us, us_long, neuquen_1, neuquen_4, neuquen_alone, surgut_1, surgut_4, surgut_alone]
+  line: 0.3  # for a network that has no practice ground at home
+
+draw_tile:
+  ranks: [0.75, 0.25]  # of a kind's tiles, by the chance that the network gave to the truth: an easy one and a hard one of each
+
+list_finds:
+  net: field_0  # whose finds the later chapters get
+
+draw_new_country:
+  nets: [field_0, us_long]  # whose finds are shown
+  side: 120  # pixels of each piece
+  pieces:  # the first row and column: in each field a place where the first network does about as well as in all of it
+    delaware: [277, 3867]
+    midland: [1189, 927]
+    denver: [33, 1027]
+    bakken: [602, 946]
+    barnett: [820, 746]
+    neuquen: [813, 1015]
+    surgut: [903, 665]
+    rumaila: [799, 1340]
+    hassi: [1164, 836]

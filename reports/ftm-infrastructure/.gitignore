@@ -1,0 +1,12 @@
+/html
+/.venv
+/maps
+__pycache__/
+!/uv.lock
+/lights.npz
+/tiles.npz
+/checked.npz
+/guide.npz
+/experts.json
+/nets
+/detected.csv

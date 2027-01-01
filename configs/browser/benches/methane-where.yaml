@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: can a network put a box on each well pad?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-where
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "Where exactly? Centres and boxes"
+report: ftm-infrastructure
+drawn_by: draw_where
+hidden: "The open map's pads on 15 by 30 km"
+seen: "Six bands of Sentinel-2, and the open map west and south of there"
+rival: straight-line
+verdict: >-
+  On 583 pads of ground it has not seen, a small U-Net finds 77 % with 75 % of its finds on the open map (bright patches: 55 and 70 %). Of 40 finds that are not on the map, 26 are pads by eye.
+# The figures of the page, by the name of their file: the stage `draw_where` writes them for this page.
+figures:
+  hills: "A small hill on every site"
+  finds: "What the network finds"
+  overlap: "When is a box right?"
+  curve: "Right finds against found pads"
+  sizes: "Large pads are easier"
+  looked: "We looked at its mistakes"
+next: >-
+  Learn again with the pads that it found and the map lacks.
