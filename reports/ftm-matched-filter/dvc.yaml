@@ -1,0 +1,205 @@
+# The fits and figures of chapter 12 of the methane series: `pixi run dvc repro reports/ftm-matched-filter/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`) and takes about a minute or less.
+# `cut_scenes.py` isn't a stage: it reads files from elsewhere and writes `scenes/`, which `scenes.dvc` holds.
+stages:
+  fit_matched_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_matched_filter.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - fit_matched_filter.py
+      - ground.py
+      - pyproject.toml
+      - scene.py
+      - scenes/desert.nc
+      - target.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_matched_filter
+          - ground
+    outs:
+      - fits/matched_filter.json
+  fit_target:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_target.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - fit_target.py
+      - ground.py
+      - pyproject.toml
+      - scene.py
+      - scenes/desert.nc
+      - target.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_target
+          - ground
+    outs:
+      - fits/target.json
+  fit_covariance:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_covariance.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - fit_covariance.py
+      - ground.py
+      - pyproject.toml
+      - scene.py
+      - scenes/desert.nc
+      - target.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_covariance
+          - ground
+    outs:
+      - fits/covariance.json
+  fit_smallest_plume:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_smallest_plume.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - fit_smallest_plume.py
+      - ground.py
+      - pyproject.toml
+      - scene.py
+      - scenes/desert.nc
+      - target.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_smallest_plume
+          - ground
+    outs:
+      - fits/smallest_plume.json
+  draw_matched_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_matched_filter.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_matched_filter.py
+      - figures.py
+      - fits/matched_filter.json
+      - maps.js
+      - matched_filter.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_matched_filter
+          - ground
+    outs:
+      - ../../docs/apps/browser/data/methane-matched-filter
+      - html/matched_filter
+  draw_target:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_target.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_target.py
+      - figures.py
+      - fits/target.json
+      - maps.js
+      - pyproject.toml
+      - target.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_target
+          - ground
+    outs:
+      - ../../docs/apps/browser/data/methane-target
+      - html/target
+  draw_covariance:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_covariance.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - covariance.js
+      - draw_covariance.py
+      - figures.py
+      - fits/covariance.json
+      - fits/matched_filter.json
+      - maps.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - fit_covariance
+          - ground
+    outs:
+      - ../../docs/apps/browser/data/methane-covariance
+      - html/covariance
+  draw_smallest_plume:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_smallest_plume.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_smallest_plume.py
+      - figures.py
+      - fits/smallest_plume.json
+      - maps.js
+      - pyproject.toml
+      - smallest_plume.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - ../../docs/apps/browser/data/methane-smallest-plume
+      - html/smallest_plume

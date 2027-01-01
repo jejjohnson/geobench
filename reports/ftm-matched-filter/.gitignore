@@ -1,0 +1,6 @@
+__pycache__/
+/.venv
+/html
+/raw
+/scenes
+!/uv.lock

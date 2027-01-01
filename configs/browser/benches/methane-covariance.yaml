@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how to learn the ground's covariance from few pixels.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-covariance
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The ground of a desert, learned from few pixels"
+report: ftm-matched-filter
+drawn_by: draw_covariance
+hidden: "The covariance of all 183,140 clean pixels"
+seen: "30 to 20,000 pixels, drawn at random"
+rival: straight-line
+verdict: >-
+  From 120 pixels the filter has 1.35 times the least noise. Shrinkage with Ledoit and Wolf's pull makes that 2.23, ten patterns with a floor 1.12, and the instrument's noise added to the plain covariance 1.14.
+# The figures of the page, by the name of their file: the stage `draw_covariance` writes them for this page.
+figures:
+  values: "Few patterns hold nearly all the variance"
+  few: "The price of too few pixels"
+  pull: "How hard to pull"
+  maps: "The same desert, learned from 120 pixels"
+next: >-
+  The same test over a city, where the ground is not one kind.

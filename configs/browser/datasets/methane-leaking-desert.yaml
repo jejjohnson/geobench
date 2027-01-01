@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-leaking-desert
+name: A desert with leaking oil wells, in 426 colours
+what: "The light that a desert sends up, from 376 to 2,499 nm in steps of 5 nm, with twelve published plumes of methane in it"
+# No file in configs/records/: the report keeps the cut of the scene.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "North of the Euphrates near Deir ez-Zor, Syria, 12.8 by 23.3 km"
+years: "4 October 2024"
+size: "194,240 pixels, 426 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  Ground that is clean here is ground without a published plume. Small leaks may still be in it, and each column of the detector has a zero of its own.
