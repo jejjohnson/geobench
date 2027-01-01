@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a p-value from copies of the outline keep its promise.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-null
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "Copies of the shape, and an honest p-value"
+report: ftm-vetting
+drawn_by: draw_null
+hidden: "Which candidates have no gas"
+seen: "The misfit of the candidate and of its copies in the same scene"
+rival: straight-line
+verdict: >-
+  Against copies in random places, 33 % of the false finds in the fields, 37 % in the city and 60 % in the desert have a p-value of at most 5 %. Against places that the filter nearly chose it is 0, 13 and 7 %, and 56, 80 and 71 % of the leaks pass.
+# The figures of the page, by the name of their file: the stage `draw_null` writes them for this page.
+figures:
+  copies: "Copies of one candidate over its scene"
+  honest: "Is the p-value honest?"
+  passes: "What a p-value of 5 % lets through"
+  fewer: "How many copies do you need?"
+next: >-
+  Copies on the same kind of ground only.

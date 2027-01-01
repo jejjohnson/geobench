@@ -1,0 +1,838 @@
+# The fits and figures of chapter 18 of the methane series: `pixi run dvc repro reports/ftm-vetting/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The candidates of a scene (`fit_zoo`) take 10 to
+# 30 minutes, the connected areas 7, the rest a minute or two each. `fetch_wind.py` isn't a stage: it reads files
+# from elsewhere and writes `wind.json`, which `wind.json.dvc` holds.
+stages:
+  fit_zoo:
+    foreach:
+      - desert
+      - city
+      - farmland
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python fit_zoo.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/tutorials/settings.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/ground
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/published.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/scenes
+        - ../ftm-matched-filter/target.py
+        - candidates.py
+        - fit_zoo.py
+        - pyproject.toml
+        - uv.lock
+      params:
+        - ../../configs/reports/ftm-vetting.yaml:
+            - candidates
+            - fit_zoo
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - published
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+      outs:
+        - fits/zoo_${item}.json
+        - fits/zoo_${item}.npz
+  fit_fools:
+    foreach:
+      - desert
+      - city
+      - farmland
+      - surfaces
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python fit_fools.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/tutorials/settings.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-background/data/surfaces.npz
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/ground
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/published.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/scenes
+        - ../ftm-matched-filter/target.py
+        - candidates.py
+        - fit_fools.py
+        - pyproject.toml
+        - uv.lock
+      params:
+        - ../../configs/reports/ftm-vetting.yaml:
+            - candidates
+            - fit_fools
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - published
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+      outs:
+        - fits/fools_${item}.json
+  fit_null:
+    foreach:
+      - desert
+      - city
+      - farmland
+    do:
+      cmd: env PYTHONPATH=../../src uv run --locked python fit_null.py ${item}
+      deps:
+        - ../../src/geobench/tutorials/groups.py
+        - ../../src/geobench/tutorials/settings.py
+        - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
+        - ../ftm-advanced-filters/hunt.py
+        - ../ftm-full-light/air.py
+        - ../ftm-full-light/continuum.py
+        - ../ftm-full-light/data
+        - ../ftm-learned-detectors/ground
+        - ../ftm-learned-detectors/grounds.py
+        - ../ftm-learned-detectors/published.py
+        - ../ftm-learned-detectors/puffs.py
+        - ../ftm-learned-detectors/trials.py
+        - ../ftm-matched-filter/ground.py
+        - ../ftm-matched-filter/scene.py
+        - ../ftm-matched-filter/scenes
+        - ../ftm-matched-filter/target.py
+        - candidates.py
+        - fit_null.py
+        - fit_ratio.py
+        - fits/zoo_${item}.json
+        - fits/zoo_${item}.npz
+        - pyproject.toml
+        - uv.lock
+      params:
+        - ../../configs/reports/ftm-vetting.yaml:
+            - candidates
+            - fit_null
+            - fit_ratio
+            - fit_zoo
+        - ../../configs/reports/ftm-advanced-filters.yaml:
+            - hunt
+        - ../../configs/reports/ftm-full-light.yaml:
+            - air
+            - cut_tables
+        - ../../configs/reports/ftm-learned-detectors.yaml:
+            - fetch_grounds.scenes
+            - grounds
+            - published
+            - puffs
+            - trials
+        - ../../configs/reports/ftm-matched-filter.yaml:
+            - ground
+      outs:
+        - fits/null_${item}.json
+  fit_seeds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_seeds.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_seeds.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_seeds
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/seeds.json
+  fit_ratio:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_ratio.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_ratio.py
+      - fits/zoo_city.json
+      - fits/zoo_city.npz
+      - fits/zoo_desert.json
+      - fits/zoo_desert.npz
+      - fits/zoo_farmland.json
+      - fits/zoo_farmland.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_ratio
+          - fit_zoo
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/ratio.json
+  fit_shape:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_shape.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_shape.py
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_shape
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/shape.json
+  fit_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_wind.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_wind.py
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+      - wind.json
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_wind
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/wind.json
+  fit_area:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_area.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_area.py
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_area
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/area.json
+  fit_forest:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_forest.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_forest.py
+      - fit_shape.py
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_forest
+          - fit_shape
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/features.csv
+  fit_trees:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_trees.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_shape.py
+      - fit_trees.py
+      - fits/features.csv
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_forest
+          - fit_shape
+          - fit_trees
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/forest.json
+  fit_decide:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_decide.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_decide.py
+      - fit_ratio.py
+      - fits/zoo_city.json
+      - fits/zoo_city.npz
+      - fits/zoo_desert.json
+      - fits/zoo_desert.npz
+      - fits/zoo_farmland.json
+      - fits/zoo_farmland.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_decide
+          - fit_ratio
+          - fit_zoo
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/decide.json
+  fit_whole:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_whole.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/ground
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-learned-detectors/published.py
+      - ../ftm-learned-detectors/puffs.py
+      - ../ftm-learned-detectors/trials.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes
+      - ../ftm-matched-filter/target.py
+      - candidates.py
+      - fit_whole.py
+      - fit_wind.py
+      - fits/null_desert.json
+      - fits/wind.json
+      - masks.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-vetting.yaml:
+          - candidates
+          - fit_whole
+          - fit_wind
+          - masks
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds.scenes
+          - grounds
+          - published
+          - puffs
+          - trials
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+    outs:
+      - fits/whole.json
+  draw_fools:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_fools.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_fools.py
+      - drawing.py
+      - fits/fools_city.json
+      - fits/fools_desert.json
+      - fits/fools_farmland.json
+      - fits/fools_surfaces.json
+      - fools.js
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+    outs:
+      - html/fools
+      - ../../docs/apps/browser/data/methane-fools
+  draw_seeds:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_seeds.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_seeds.py
+      - drawing.py
+      - fits/seeds.json
+      - pyproject.toml
+      - seeds.js
+      - uv.lock
+      - vet.js
+    outs:
+      - html/seeds
+      - ../../docs/apps/browser/data/methane-seeds
+  draw_ratio:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_ratio.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_ratio.py
+      - drawing.py
+      - fits/ratio.json
+      - pyproject.toml
+      - ratio.js
+      - uv.lock
+      - vet.js
+    outs:
+      - html/ratio
+      - ../../docs/apps/browser/data/methane-ratio
+  draw_null:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_null.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_null.py
+      - drawing.py
+      - fits/null_city.json
+      - fits/null_desert.json
+      - fits/null_farmland.json
+      - null.js
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+    outs:
+      - html/null
+      - ../../docs/apps/browser/data/methane-null
+  draw_shape:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_shape.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_shape.py
+      - drawing.py
+      - fits/shape.json
+      - pyproject.toml
+      - shape.js
+      - uv.lock
+      - vet.js
+    outs:
+      - html/shape
+      - ../../docs/apps/browser/data/methane-shape
+  draw_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wind.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_wind.py
+      - drawing.py
+      - fits/wind.json
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+      - wind.js
+    outs:
+      - html/wind
+      - ../../docs/apps/browser/data/methane-wind
+  draw_area:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_area.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - area.js
+      - draw_area.py
+      - drawing.py
+      - fits/area.json
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+    outs:
+      - html/area
+      - ../../docs/apps/browser/data/methane-area
+  draw_forest:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_forest.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_forest.py
+      - drawing.py
+      - fits/forest.json
+      - forest.js
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+    outs:
+      - html/forest
+      - ../../docs/apps/browser/data/methane-forest
+  draw_decide:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_decide.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - decide.js
+      - draw_decide.py
+      - drawing.py
+      - fits/decide.json
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+    outs:
+      - html/decide
+      - ../../docs/apps/browser/data/methane-decide
+  draw_whole:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_whole.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_whole.py
+      - drawing.py
+      - fits/whole.json
+      - pyproject.toml
+      - uv.lock
+      - vet.js
+      - whole.js
+    outs:
+      - html/whole
+      - ../../docs/apps/browser/data/methane-whole

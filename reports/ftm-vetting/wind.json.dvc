@@ -1,0 +1,5 @@
+outs:
+- md5: 150a641b495c28948f575da3c1f4b146
+  size: 6164
+  hash: md5
+  path: wind.json
