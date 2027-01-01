@@ -545,8 +545,8 @@ stages:
       size: 10345
     - path: fit_fools.py
       hash: md5
-      md5: 82e63a04f0e3a1ff413e612d8e0bc229
-      size: 6255
+      md5: 36c5ec8eaede6b6ca5351c4906229339
+      size: 6290
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -1509,8 +1509,8 @@ stages:
       size: 10345
     - path: fit_fools.py
       hash: md5
-      md5: 82e63a04f0e3a1ff413e612d8e0bc229
-      size: 6255
+      md5: 36c5ec8eaede6b6ca5351c4906229339
+      size: 6290
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -2002,8 +2002,8 @@ stages:
       size: 10345
     - path: fit_fools.py
       hash: md5
-      md5: 82e63a04f0e3a1ff413e612d8e0bc229
-      size: 6255
+      md5: 36c5ec8eaede6b6ca5351c4906229339
+      size: 6290
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -2409,7 +2409,7 @@ stages:
     outs:
     - path: fits/fools_desert.json
       hash: md5
-      md5: 2a38005097290126a838fc9a2194013c
+      md5: 072102f77f8af8e41531edc73f7a4170
       size: 331248
   fit_fools@farmland:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_fools.py farmland
@@ -2495,8 +2495,8 @@ stages:
       size: 10345
     - path: fit_fools.py
       hash: md5
-      md5: 82e63a04f0e3a1ff413e612d8e0bc229
-      size: 6255
+      md5: 36c5ec8eaede6b6ca5351c4906229339
+      size: 6290
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -2902,7 +2902,7 @@ stages:
     outs:
     - path: fits/fools_farmland.json
       hash: md5
-      md5: 00d6d27f7c1cb1b6ba8fe3d807f59049
+      md5: 5f64ef1f9df4d8f35ec1f8ea2f0f4091
       size: 295783
   fit_shape:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_shape.py
@@ -3455,11 +3455,11 @@ stages:
       size: 217024
     - path: fits/fools_desert.json
       hash: md5
-      md5: 2a38005097290126a838fc9a2194013c
+      md5: 072102f77f8af8e41531edc73f7a4170
       size: 331248
     - path: fits/fools_farmland.json
       hash: md5
-      md5: 00d6d27f7c1cb1b6ba8fe3d807f59049
+      md5: 5f64ef1f9df4d8f35ec1f8ea2f0f4091
       size: 295783
     - path: fits/fools_surfaces.json
       hash: md5
@@ -3484,12 +3484,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-fools
       hash: md5
-      md5: 52f2facbaa1107b3f615f283feef278c.dir
+      md5: 362188312960df4859495d11b5042635.dir
       size: 1260164
       nfiles: 5
     - path: html/fools
       hash: md5
-      md5: 52f2facbaa1107b3f615f283feef278c.dir
+      md5: 362188312960df4859495d11b5042635.dir
       size: 1260164
       nfiles: 5
   draw_seeds:
@@ -9169,8 +9169,8 @@ stages:
       size: 10345
     - path: fit_decide.py
       hash: md5
-      md5: 8ab202558d12428aa05b21aa4eaf2937
-      size: 7499
+      md5: b505dc4bfece525c24e8224d7cee9468
+      size: 7496
     - path: fit_ratio.py
       hash: md5
       md5: 84d0394d62e81930931963b96c495cd0
@@ -9546,6 +9546,7 @@ stages:
           - farmland
           degree: 4
           rounds: 3
+          floor: 1e-12
           cut: 0.3
           level: 0.05
           passes:
@@ -9634,7 +9635,7 @@ stages:
     outs:
     - path: fits/decide.json
       hash: md5
-      md5: 3738dda21ed9a49a429a97eb0981408c
+      md5: 1863a37e939af75f4473e144562afdb6
       size: 354038
   draw_ratio:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_ratio.py
@@ -9791,7 +9792,7 @@ stages:
       size: 1287
     - path: fits/decide.json
       hash: md5
-      md5: 3738dda21ed9a49a429a97eb0981408c
+      md5: 1863a37e939af75f4473e144562afdb6
       size: 354038
     - path: pyproject.toml
       hash: md5
@@ -9808,12 +9809,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-decide
       hash: md5
-      md5: 9c0c95764f9805c54747720670e60780.dir
+      md5: c8020e6b7cba6e478b14cdb0c5b0e3cc.dir
       size: 486369
       nfiles: 5
     - path: html/decide
       hash: md5
-      md5: 9c0c95764f9805c54747720670e60780.dir
+      md5: c8020e6b7cba6e478b14cdb0c5b0e3cc.dir
       size: 486369
       nfiles: 5
   fit_whole:

@@ -14,7 +14,7 @@ CONFIG = read_settings(__file__)
 KEEP = ("kind", "rate", "name", "pixels", "top", "p", "gas", "at")
 
 
-def covariance(ln, of, floor=1e-12):
+def covariance(ln, of):
     """What ln(ratio) does where no candidate is, and how loud it is for each
     candidate: the copies of a small candidate scatter more, so each has its scale."""
     names = np.unique(of)
@@ -22,7 +22,7 @@ def covariance(ln, of, floor=1e-12):
     scale = np.array([np.sqrt((g**2).mean()) for g in groups])
     for _ in range(CONFIG["rounds"]):
         even = np.concatenate([g / s for g, s in zip(groups, scale, strict=True)])
-        inverse = np.linalg.inv(np.cov(even.T) + floor * np.eye(ln.shape[1]))
+        inverse = np.linalg.inv(np.cov(even.T) + CONFIG["floor"] * np.eye(ln.shape[1]))
         scale = np.array([loudness(g, inverse) for g in groups])
     return inverse, np.cov(even.T)
 

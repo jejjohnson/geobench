@@ -3,7 +3,7 @@
 import sys
 
 import numpy as np
-from candidates import HERE, TEST, Wide, misfit, save
+from candidates import HERE, TEST, Wide, groups_of, misfit, save
 from hunt import Scene, even, weigh
 from scipy.ndimage import binary_dilation
 
@@ -99,7 +99,9 @@ def one_scene(name):
         shown[words] = show(seen, found[int(np.argmin(near))], taken, own)
     # The same line once every pixel is measured in its own noise as well
     honest = np.where(own > 1, seen.z / own, seen.z)
-    still = sum((honest[m] > line).sum() >= CONFIG["touch"] for m in false)
+    still = sum(
+        bool(groups_of(m & (honest > line), CONFIG["touch"])) for m in false
+    )
     flares = []
     for row, column in CONFIG["flares"][name]:
         edge = CONFIG["around"]
