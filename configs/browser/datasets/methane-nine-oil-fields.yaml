@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-nine-oil-fields
+name: Nine oil and gas fields from above, with the outlines of the open map
+what: "Reflectance at the ground in six bands, and the outlines of well pads, tanks, quarries and landfills"
+# No file in configs/records/: the report keeps its cuts of the scenes.
+records: []
+unit: "share of the sunlight, times 10,000"
+carrier: GeoMapSeries
+place: "Delaware Basin (40 by 40 km), Midland Basin, Colorado, North Dakota, North Texas, Argentina, Siberia, Iraq, Algeria (20 by 20 km each)"
+years: "15 February to 1 October 2026, one picture each"
+size: "48 million pixels of 10 m, 7,796 pads"
+source: "Copernicus Sentinel-2 (L2A); OpenStreetMap through Overture Maps, release 2026-12-16.0"
+reference: {text: "Ramachandran and others 2024, whose experts drew pads in three of the fields", url: "https://doi.org/10.1038/s41467-024-50334-9"}
+get: {text: "Overture Maps, and Sentinel-2 on AWS by Element 84", url: "https://docs.overturemaps.org/getting-data/"}
+used: []
+trap: >-
+  The outlines are © OpenStreetMap contributors (ODbL). 6 to 26 % of the pads that experts drew are not on the map, so a find without an outline is often a pad.

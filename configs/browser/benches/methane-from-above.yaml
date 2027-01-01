@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: how large are the sites that leak methane, and do they stand out from their ground?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-from-above
+problem: parameters-and-trends
+dataset: methane-nine-oil-fields
+name: "Sites that leak, from above"
+report: ftm-infrastructure
+drawn_by: draw_from_above
+hidden: "Nothing: the map's outlines are taken as they are"
+seen: "Sentinel-2 in six bands and the outlines of the open map"
+rival: straight-line
+verdict: >-
+  The middle pad is 77 m wide, and the middle tank 4.6 m, a sixth of a pixel of 10 m. In eight of nine fields pads are paler than their ground in every band; in Algeria they are darker in the infrared.
+# The figures of the page, by the name of their file: the stage `draw_from_above` writes them for this page.
+figures:
+  guide: "Nine sites that leak, from above"
+  coarse: "The same sites in larger pixels"
+  sizes: "How large they are, against a pixel"
+  mixed: "A tank in a pixel"
+  light: "What colour they are"
+next: >-
+  Pixels of 3 m, where a tank can be seen.

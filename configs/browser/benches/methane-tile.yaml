@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: can a small network say which kind of site a tile of 640 m holds?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-tile
+problem: parameters-and-trends
+dataset: methane-site-tiles
+name: "What is in this tile?"
+report: ftm-infrastructure
+drawn_by: draw_tile
+hidden: "The kind of each tile in scenes that were held out, and in 726 places that experts checked"
+seen: "Six bands of Sentinel-2"
+rival: straight-line
+verdict: >-
+  On scenes it has not seen the network names 45 % of 6,040 tiles right (always "nothing": 39 %), feedlots and refineries two in three, landfills and mines one in ten. Average precision over eight kinds is 35 %, with the colours alone 33 %, and 27 % for a rule from a few numbers of each tile.
+# The figures of the page, by the name of their file: the stage `draw_tile` writes them for this page.
+figures:
+  softmax: "From scores to chances"
+  guess: "Your guess against the network's"
+  weights: "What the weights do for rare kinds"
+  table: "What is taken for what"
+  bands: "Colours, six bands, or a few numbers"
+  rare: "How many alarms are true"
+next: >-
+  One yes or no for each kind, and tiles with no site in them from many more places.
