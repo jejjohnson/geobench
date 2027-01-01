@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-polder-fields
+name: Fields of a polder, in 426 colours
+what: "The light that farmland sends up in spring, from 376 to 2,499 nm in steps of 5 nm"
+# No file in configs/records/: the reports keep their cuts of the scenes.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "Flevoland, the Netherlands"
+years: "26 April 2025"
+size: "90,000 pixels, 426 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  Nobody has published a leak here, which does not prove that there is none. The fields are a few hundred metres wide, so a window of pixels nearly always holds more than one.

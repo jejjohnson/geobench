@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what does a price on gas do to finds and to mass.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-sparse
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A price on gas that should be rare"
+report: ftm-advanced-filters
+drawn_by: draw_sparse
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The map of a matched filter with its real noise"
+rival: straight-line
+verdict: >-
+  A price of one noise takes the error of a pixel from 199 to 54 ppm m in a scene with leaks of 100 kg/h. The finds stay the same pixels, and a leak of 234 kg/h reads 38 % of its gas in place of 93 %.
+# The figures of the page, by the name of their file: the stage `draw_sparse` writes them for this page.
+figures:
+  rule: "The price of a reading"
+  mass: "What the price does to a leak's mass"
+  maps: "Four plumes of the desert, read with a price"
+  ground: "The same gas on dark and on bright ground"
+next: >-
+  A prior that plumes hang together, so that neighbours help.

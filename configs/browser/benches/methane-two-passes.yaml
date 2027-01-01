@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how much of a plume is lost in its own background.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-passes
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The plume in its own background"
+report: ftm-advanced-filters
+drawn_by: draw_two_passes
+hidden: "The gas of the leaks that are put into small pieces of clean desert"
+seen: "The light of the pieces with the leaks in them, and no word on where they are"
+rival: straight-line
+verdict: >-
+  With a zero for each detector column, the first pass reads 68 % of a leak of 10 t/h across the columns and 16 % of one along them. Leaving out what looks like gas brings 94 % after one more pass across, and 96 % after three more along. The twelve published plumes read 8 to 16 % too little in the first pass.
+# The figures of the page, by the name of their file: the stage `draw_two_passes` writes them for this page.
+figures:
+  rounds: "Round after round, the plume comes back"
+  share: "How much of the gas is read"
+  real: "The twelve real plumes, read twice"
+next: >-
+  Zeros from another scene of the same week, for plumes that fill a column.

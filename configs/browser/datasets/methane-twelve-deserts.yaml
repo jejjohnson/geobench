@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-twelve-deserts
+name: Twelve deserts, in the channels of methane
+what: "The light of twelve deserts from 2,110 to 2,390 nm, a strip of each"
+# No file in configs/records/: the reports keep their cuts of the scenes.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "Nevada (three), Arizona, Texas, Mexico, Senegal, Sudan, Niger, South Africa, Yemen and Saudi Arabia"
+years: "September 2024 to September 2025"
+size: "712,587 clean pixels, 56 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  The stripes of the detector turned upside down between October 2024 and February 2025, so its zeros do not carry from one scene to another.

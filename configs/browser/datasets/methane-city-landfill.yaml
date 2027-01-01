@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-city-landfill
+name: A city with a leaking landfill, in 426 colours
+what: "The light that a city sends up, from 376 to 2,499 nm in steps of 5 nm"
+# No file in configs/records/: the reports keep their cuts of the scenes.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "The north of Buenos Aires, Argentina, with the Norte III landfill"
+years: "13 March 2025"
+size: "128,000 pixels, 426 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  The landfill leaks a broad plume to the north-west. Mask it if you need clean ground.
