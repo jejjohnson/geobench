@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how to weigh the channels so that the ground cancels and methane stays.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-matched-filter
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Methane over a desert, from a weighted sum of channels"
+report: ftm-matched-filter
+drawn_by: draw_matched_filter
+hidden: "Nothing: the ground's mean and covariance come from all pixels without a published plume"
+seen: "56 channels from 2,110 to 2,390 nm over 194,240 pixels"
+rival: straight-line
+verdict: >-
+  A pixel of clean desert reads 0 ± 5,830 ppm m of methane in the best single channel, ± 12,900 with methane's fingerprint as the weights, and ± 313 with the matched filter. The instrument's own noise makes 228 of the 313.
+# The figures of the page, by the name of their file: the stage `draw_matched_filter` writes them for this page.
+figures:
+  pixel: "One pixel of the plume, and ground like it"
+  two: "Two channels, before and after whitening"
+  weights: "Three ways to weigh the channels"
+  channels: "How many channels it takes"
+  map: "The same desert, scored three ways"
+next: >-
+  Several kinds of ground, each with a covariance of its own.

@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how small a leak may be before it is lost in the noise.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-smallest-plume
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The smallest leak that shows over a desert"
+report: ftm-matched-filter
+drawn_by: draw_smallest_plume
+hidden: "The size of the leaks that are put into the clean desert"
+seen: "the map of the matched filter's scores, with its real noise"
+rival: straight-line
+verdict: >-
+  With five touching pixels above 3 noises, half of the leaks of 246 kg/h are found in a wind of 3 m/s, and there are 12 false finds in 282 km². Clean desert has 110 pixels above 4 noises, where a bell curve expects 6.
+# The figures of the page, by the name of their file: the stage `draw_smallest_plume` writes them for this page.
+figures:
+  spread: "What clean desert reads"
+  leak: "Put a leak of your own in the desert"
+  chance: "The chance to find a leak"
+  finds: "Plumes, and things that only look like one"
+next: >-
+  Plumes with real turbulence in place of the smooth cone.

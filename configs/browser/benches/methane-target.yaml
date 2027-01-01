@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which shape the matched filter should look for.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-target
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Methane's fingerprint, computed and seen"
+report: ftm-matched-filter
+drawn_by: draw_target
+hidden: "The amount of gas that is put into clean pixels on the computer"
+seen: "56 channels from 2,110 to 2,390 nm, and the angles of the Sun and the satellite"
+rival: straight-line
+verdict: >-
+  With the logarithm of the light 1,000 ppm m read as 993 over dark and bright ground alike. With the light itself they read as 727 to 1,130. Of 10,000 ppm m the logarithm reads 94 %, and the light 87 %.
+# The figures of the page, by the name of their file: the stage `draw_target` writes them for this page.
+figures:
+  print: "Methane's fingerprint in 56 channels"
+  seen: "The fingerprint that the satellite saw"
+  strong: "Strong plumes read too small"
+  bright: "The same gas over bright and dark ground"
+next: >-
+  Heavier gases beside the methane, since the plumes are darker than methane explains.
