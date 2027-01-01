@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: where is the curve of an instrument, how steep is it, and does its shape matter?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-detection-curve
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "Detection curves"
+report: ftm-detection
+drawn_by: draw_detection_curve
+hidden: "The rate on the meter of 784 passes over open gas, in five tests"
+seen: "Whether each pass saw the leak"
+rival: straight-line
+verdict: >-
+  Insight M sees 5.3 kg/h half of the time (4.5 to 6.1) and 9.1 in nine of ten (7.6 to 11.8). Log-logistic, probit and cloglog forecast unseen rates equally well (log-score -0.150 to -0.155, a hard limit -0.314), but of 10,000 leaks of 1 kg/h they expect 12, 0 and 70 finds. Carbon Mapper's hits and misses don't overlap, so its slope has no best value.
+# The figures of the page, by the name of their file: the stage `draw_detection_curve` writes them for this page.
+figures:
+  by_hand: "Fit the curve yourself"
+  curve: "Five tests with a meter on the gas"
+  shapes: "Four shapes through the same dots"
+  reaches: "One instrument, three limits"
+  separated: "When nothing overlaps"
+next: >-
+  Passes over leaks far below the half-point, where the shapes part.

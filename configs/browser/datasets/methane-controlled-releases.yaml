@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-controlled-releases
+name: Methane let go with a meter on it, and who saw it
+what: "The rate and the wind of each pass of an aircraft or a satellite over Stanford's valves, and whether it saw the plume; with Sentinel-2 pictures of two of the sites"
+# No file in configs/records/: the report keeps its tables and its cuts of the pictures.
+records: []
+unit: "kg/h, m/s, and seen or not"
+carrier: Table
+place: "California in 2019, Ehrenberg in 2021 and Casa Grande in 2022, both in Arizona"
+years: "2019, 2021 and 2022"
+size: "784 passes of aircraft over open gas and 68 over a shut valve; 84 pictures of Sentinel-2"
+source: "Stanford University's single-blind tests; Copernicus Sentinel-2 (L2A)"
+reference: {text: "El Abbadi and others 2024, the test of 2022", url: "https://doi.org/10.1021/acs.est.4c02439"}
+get: {text: "the repository of the test of 2022", url: "https://github.com/sahar-elabbadi/SU-Controlled-Releases-2022"}
+used: []
+trap: >-
+  GHGSat's table of 2021 has a wind for each of its 148 finds and for none of its 20 misses: drop the rows without a wind, and all misses are gone.

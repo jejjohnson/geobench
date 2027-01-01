@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: do leaks that we put in give the curve of real ones?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-metered
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "Releases and implanted leaks"
+report: ftm-detection
+drawn_by: draw_metered
+hidden: "The rate on the meter of nine clear passes of Sentinel-2, and of 1,200 leaks of our own"
+seen: "Pictures of two test sites, 2021 and 2022"
+rival: straight-line
+verdict: >-
+  Our own leaks give a half-point of 3,540 kg/h in 3 m/s (3,320 to 3,780), 2,560 at one site and 5,100 at the other. They expect 2.4 finds in the nine metered passes, and there were 2: real leaks have 1.2 times our half-point (0.67 to 2.4). The teams who read the same pictures needed 1,120 kg/h, at a rate of false finds that we don't know. Without its misses, a plane's half-point falls from 5.3 to 1.9 kg/h.
+# The figures of the page, by the name of their file: the stage `draw_metered` writes them for this page.
+figures:
+  finds_only: "Lose the misses, lose the curve"
+  design: "Where should forty passes go?"
+  pictures: "Twelve days over the pad"
+  implants: "Our own leaks against the metered ones"
+  shift: "How far are ours from the real ones?"
+next: >-
+  More metered passes near the half-point, at a working site.

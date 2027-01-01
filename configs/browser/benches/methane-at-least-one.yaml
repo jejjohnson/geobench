@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: do several looks at a leak fail together?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-at-least-one
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "Seen by at least one"
+report: ftm-detection
+drawn_by: draw_at_least_one
+hidden: "The rate on the meter under two sensors on one plane, and under nine pictures that several teams read"
+seen: "The answer of each sensor and each team, and the clouds of 2024 over the Permian Basin"
+rival: straight-line
+verdict: >-
+  In 35 passes over 3 to 10 kg/h the two sensors disagreed 3 times. With one chance for all passes it should be 17, with the rate 13, and with rate and wind 3.8: what they share is the size and the wind. Sentinel-2 and Landsat on one day are both blind over 24 to 31 % of the ground, against 12 % if their cloudy days were unrelated. Twelve passes see a leak of 1,500 kg/h with a chance of 44 %, not the 51 % of the average chance.
+# The figures of the page, by the name of their file: the stage `draw_at_least_one` writes them for this page.
+figures:
+  two_looks: "Two looks, and the luck that they share"
+  eyes: "Two eyes on one plane"
+  readers: "Nine pictures, four or five readers"
+  clouds: "Two satellites under one sky"
+  looks: "Does one more look help?"
+  fleet: "A month over the compressor station"
+next: >-
+  Two satellites over one metered leak within minutes.

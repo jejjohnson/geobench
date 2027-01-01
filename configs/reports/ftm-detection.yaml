@@ -1,0 +1,134 @@
+# The settings of reports/ftm-detection, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_releases:
+  # Two public repositories with the data of Stanford's controlled releases, and the commits that were read
+  repositories:
+    satellites: {url: "https://github.com/esherwin/SatelliteTesting", commit: 4d7c182acee290014d9e0fa8ec95dcc06d79cd27}
+    aircraft: {url: "https://github.com/sahar-elabbadi/SU-Controlled-Releases-2022", commit: cd8d50e6eed32bef8accae4547b13f6bafa781d3}
+  average: 60  # s: the wind over the minute before an aircraft's pass
+  average_satellite: 300  # s: the wind over the five minutes before a satellite's pass
+  hour: "18:15"  # UTC, when Sentinel-2 is over Casa Grande
+  foot: 0.3048  # m
+  mile: 0.44704  # m/s in one mile an hour
+  cubic_foot: 0.01916  # kg of methane in a standard cubic foot (1 atm, 60 °F)
+  hours: 24.0
+  # Sentinel-2 over the two test sites, read as chapter 11 reads it
+  places:
+    casa_grande: {tile: 12/S/VB, middle: [32.8218489, -111.7857599], half: 100, from: "20220901", to: "20221215", clouds: 100.0}
+    ehrenberg: {tile: 11/S/QT, middle: [33.630637, -114.489480], half: 100, from: "20210901", to: "20211215", clouds: 100.0}
+
+curves:
+  half: [3.0, 2.0]  # the prior of the log of the half-point (kg/h): its mean and standard deviation
+  slope: [1.4, 0.7]  # the prior of the log of the slope
+  rough: {maxiter: 4000, maxfev: 4000, xatol: 1.0e-5, fatol: 1.0e-7}  # the first search of the best curve, by Nelder-Mead
+  step: 1.0e-3  # of the differences for the curvature at the peak
+  draws: {proposed: [4000, 8000], kept: 2000, least: 300.0}
+  band: [0.05, 0.5, 0.95]
+  wind: 3.0  # m/s, the usual wind: rates are counted as if it blew
+  floor: 1.0e-9  # a chance is at least this far from 0 and 1 in a log-score
+
+fit_curves:
+  seed: 25
+  aircraft:  # the tests, by the name on the page: the year, the aircraft, and the grid of rates (log10 kg/h)
+    insight: {test: "2022", aircraft: Insight M}
+    kairos: {test: "2019", aircraft: Kairos}
+    ghgsat: {test: "2021", aircraft: GHGSat-AV}
+    ghgsat_2022: {test: "2022", aircraft: GHGSat-AV}
+    carbon_mapper: {test: "2022", aircraft: Carbon Mapper}
+  blank: 0.01  # kg/h: below this the valve was shut
+  grid: [-0.5, 3.5, 161]
+  plain: [0.5, -1.0]  # where the curve in the rate itself starts: the half-point over the median rate, and the log of the slope
+  bracket: [-50, 50]  # where the inverse of a shape is looked for
+  bins: [0.0, 3.0, 5.0, 7.5, 10.0, 15.0, 30.0, 100.0, 300.0, 10000.0]
+  shares: [0.1, 0.5, 0.9, 0.99]
+  tiny: 1.0  # kg/h: the leak below everything that was tested
+  wells: 10000  # how many of them a field has
+
+make_implants:  # leaks that we put into scenes of Tanager-1
+  seed: 251
+  workers: 4
+  kinds: [desert, city]  # of the scenes of ftm-learned-detectors
+  layouts: 15  # of `each` leaks in each scene
+  each: 24
+  wind: [1.0, 10.0]  # m/s, drawn evenly in the logarithm, one for a layout
+  rates: [30.0, 10000.0]  # kg/h, drawn evenly in the logarithm, one for a leak
+  # The same ground under a lower Sun: degrees from the zenith (0 leaves it where it was)
+  sun: {scenes: [desert, city, farmland], angles: [0.0, 45.0, 55.0, 65.0, 72.0, 78.0], layouts: 5, seed: 252, wind: 3.0}
+
+pictures:  # a detector of our own for Sentinel-2 over a place that is known
+  # Days that are never used as ground without gas: a meter shows some within the hour before Sentinel-2 came
+  # (data of the two repositories; on days in the time of the test without a file of the meter nothing was tested)
+  open:
+    ehrenberg: ["20211019", "20211022", "20211024", "20211027", "20211029", "20211103"]
+    casa_grande: ["20221011", "20221024", "20221026", "20221029", "20221031", "20221103", "20221108", "20221110", "20221115", "20221118", "20221123", "20221128", "20221130"]
+  sources: {ehrenberg: [100, 100], casa_grande: [100, 100]}  # the row and column of the pad
+  clouds: 20.0  # %, the cloudiest picture that is used
+  calm: 0.02  # of ln(B12/B11), robust: a picture that scatters more isn't used
+  before: 6  # other pictures of the same orbit that say what the ground looks like, the nearest in time
+  least: 0.008  # of ln(B12/B11), the noise that a pixel has at least
+  blur: 1.0  # pixels
+  blur_own: 1.0  # pixels, for the noise of each pixel
+  halvings: 14  # of the search for the highest line that still finds a leak
+  touch: 5  # pixels that touch
+  near: 15  # pixels from the source that a find may begin at
+  wrong: 0.05  # of the empty places that may have a find
+  about: 40  # pixels from the source that empty and implanted places are drawn from
+  empties: 40  # places in each empty picture, to set the line
+
+make_hidden:  # leaks that we put into Sentinel-2 pictures of the test sites, on days without a release
+  seed: 253
+  workers: 4
+  parts: 4  # for each site
+  each: 150  # leaks in each part
+  rates: [200.0, 20000.0]  # kg/h, drawn evenly in the logarithm
+  # A world for each plume: the wind at 10 m (m/s), the depth of the mixed layer (m) and the strength of the vertical wind (m/s)
+  worlds: {wind: [1.0, 8.0], depth: [500.0, 2000.0], strength: [0.3, 1.0]}
+  box: [40, 60]  # pixels of 20 m, across the wind and along it
+  start: 8  # the pixel of the box along the wind that the source is in
+
+fit_conditions:
+  seed: 254
+  aircraft: [insight, kairos]  # the tests with a wind for every pass
+  power: [0.0, 1.0]  # the prior of each condition's power: mean and standard deviation
+  winds: [0.0, 2.0, 4.0, 10.0]  # m/s, the classes of the figures
+  calm: 2.5  # m/s: a curve is fitted below this wind
+  windy: 4.0  # and used above this one
+  usual: {light: 4.0, noise: 300.0, line: 2.6}  # the middle that the conditions are measured from: m/s, mW m-2 nm-1 sr-1, ppm m and noises
+  nothing: 50.0  # kg/h: satellites that passed over less than this aren't counted
+  leak: 500.0  # kg/h
+  around: {rate: 1.4, wind: 1.2}  # leaks of the example: within these factors
+  ends: {calm: [1.0, 3.0], windy: 8.0}  # m/s, of the plan's example
+  grid: [1.0, 4.3, 133]  # log10 kg/h
+
+fit_metered:
+  seed: 255
+  shift: [0.0, 1.0]  # the prior of the shift between our leaks and the metered ones, in logs: mean and standard deviation
+  tries: {reach: 4, many: 801, every: 8}  # shifts, out to `reach` standard deviations on each side, and which of them are saved
+  kept: [200, 2000]  # draws of the curve of our leaks that are saved, and of the shifted one
+  free: 2.0  # the standard deviation of the half-point's prior (in logs) where the metered passes stand alone
+  misses: [1.0, 0.5, 0.25, 0.0]  # shares of the misses that reach the one who fits
+  nothing: 50.0  # kg/h: a pass over less than this counts as one without gas
+  grid: [2.0, 4.6, 131]  # log10 kg/h
+  show: {half: 30}  # pixels on each side of the pad
+  # Where should 40 metered passes go? Tests made up with the curve of Insight M
+  design: {passes: 40, times: 400, aims: {wide: 100.0, near: 3.0, close: 1.3}, astray: 3.0, shares: [0.5, 0.9]}  # the rates go from the half-point over the factor to the half-point times the factor; `astray` is how far too high the last test aims
+
+fit_least:
+  seed: 256
+  station: {rate: 1500.0, wind: 3.0}  # kg/h and m/s: the compressor station of the series
+  many: 12  # looks, at most
+  near: [3.0, 10.0]  # kg/h, where the two sensors may differ
+  slip: 0.01  # the share of strong leaks that a sensor misses for a reason of its own
+  correlation: {from: -0.95, to: 0.99, count: 98, nodes: 40}  # of the two sensors
+
+draw_metered:
+  full: 8.0  # noises, where the map has its full colour
+
+draw_detection_curve:
+  start: {half: 15.0, slope: 1.5}  # where the sliders of the fit by hand begin: kg/h and no unit
+  ends: {half: [1.0, 60.0], slope: [0.5, 15.0]}
+
+draw_at_least_one:
+  pair: [0.5, 0.5, 0.0]  # the chance of each of two looks, and how much luck they share
+  month: {sentinel: 6, tanager: 1, insight: 0}  # passes in a month
+  taken: 0.5  # the share of the asked-for pictures that are taken
