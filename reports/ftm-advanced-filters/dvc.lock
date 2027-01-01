@@ -2184,8 +2184,8 @@ stages:
       size: 3025
     - path: sparse.js
       hash: md5
-      md5: 659ffec698fceea053d635250221f565
-      size: 4235
+      md5: c0bd94cc2df3140cc25dd852ad36541c
+      size: 4257
     - path: uv.lock
       hash: md5
       md5: 3dc2cba5b42badb70bf28139b422b782
@@ -2193,13 +2193,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-sparse
       hash: md5
-      md5: 7f86c847b64b767526bb872337662bf1.dir
-      size: 1487380
+      md5: 78972dcc32a852f25b42595c80187ea8.dir
+      size: 1487490
       nfiles: 5
     - path: html/sparse
       hash: md5
-      md5: 7f86c847b64b767526bb872337662bf1.dir
-      size: 1487380
+      md5: 78972dcc32a852f25b42595c80187ea8.dir
+      size: 1487490
       nfiles: 5
   draw_heavy_tails:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_heavy_tails.py
@@ -2594,8 +2594,8 @@ stages:
       size: 3025
     - path: several_gases.js
       hash: md5
-      md5: 27aaa90e2058c86166e616e49286fe38
-      size: 4406
+      md5: a42f03a2d4f0809edf79d06edb14b39a
+      size: 4428
     - path: uv.lock
       hash: md5
       md5: 3dc2cba5b42badb70bf28139b422b782
@@ -2603,11 +2603,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-several-gases
       hash: md5
-      md5: 9450b05c9d8ca0047a32c0337a73fa63.dir
-      size: 139561
+      md5: ee5d065f2fed80f76e5ee9f80c528183.dir
+      size: 139649
       nfiles: 4
     - path: html/several_gases
       hash: md5
-      md5: 9450b05c9d8ca0047a32c0337a73fa63.dir
-      size: 139561
+      md5: ee5d065f2fed80f76e5ee9f80c528183.dir
+      size: 139649
       nfiles: 4
