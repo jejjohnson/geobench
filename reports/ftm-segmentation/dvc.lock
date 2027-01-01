@@ -10925,8 +10925,8 @@ stages:
       size: 3691
     - path: fit_level_sets.py
       hash: md5
-      md5: b615e00a7a547bc31af1a203394e0fb1
-      size: 5779
+      md5: a264a9607ba43e1a0fe53fc1ef33c6be
+      size: 5944
     - path: fit_two_thresholds.py
       hash: md5
       md5: e4e9b9ca8fafc8c5cb0ab53b03da3411
@@ -11355,8 +11355,8 @@ stages:
     outs:
     - path: fits/level_sets.json
       hash: md5
-      md5: f3fb512164eadd37bea6f3ea803c6459
-      size: 580781
+      md5: e305712c1c9734576b691d7b2c0f819e
+      size: 580785
   fit_wind_cone:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wind_cone.py
     deps:
@@ -13033,8 +13033,8 @@ stages:
       size: 3691
     - path: fit_score_masks.py
       hash: md5
-      md5: 92cd0ebc737c84d0e8a2d7b514f3bd17
-      size: 6595
+      md5: 7f1b776e7d5cc2f1550277b339aba7a7
+      size: 6896
     - path: fit_two_thresholds.py
       hash: md5
       md5: e4e9b9ca8fafc8c5cb0ab53b03da3411
@@ -13407,6 +13407,25 @@ stages:
           - 0.5
           - 0.5
           net: city
+          needs:
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.25
+          - 0.3
+          - 0.35
+          - 0.4
+          - 0.45
+          - 0.5
+          - 0.55
+          - 0.6
+          - 0.65
+          - 0.7
+          - 0.75
+          - 0.8
+          - 0.85
+          - 0.9
           match:
           - 0.1
           - 0.25
@@ -13468,8 +13487,8 @@ stages:
     outs:
     - path: fits/score_masks.json
       hash: md5
-      md5: 2d0581ad73398dfe8831d574849282cf
-      size: 6990440
+      md5: fca6ac408aa10b3d1e78630750486ffa
+      size: 7031789
   fit_neighbours:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_neighbours.py
     deps:
@@ -15743,8 +15762,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: f3fb512164eadd37bea6f3ea803c6459
-      size: 580781
+      md5: e305712c1c9734576b691d7b2c0f819e
+      size: 580785
     - path: fits/two_thresholds.json
       hash: md5
       md5: 7d6c66f0dcad15b193343c7566f3f8d6
@@ -15786,13 +15805,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-level-sets
       hash: md5
-      md5: 6a4bfb5bf5d7dd3a92a0286e42e965a7.dir
-      size: 397215
+      md5: 1a447ae3130b7784676e18ab4a4cbbd8.dir
+      size: 397205
       nfiles: 5
     - path: html/level_sets
       hash: md5
-      md5: 6a4bfb5bf5d7dd3a92a0286e42e965a7.dir
-      size: 397215
+      md5: 1a447ae3130b7784676e18ab4a4cbbd8.dir
+      size: 397205
       nfiles: 5
   draw_wind_cone:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_cone.py
@@ -15963,8 +15982,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: f3fb512164eadd37bea6f3ea803c6459
-      size: 580781
+      md5: e305712c1c9734576b691d7b2c0f819e
+      size: 580785
     - path: fits/network_masks.json
       hash: md5
       md5: d0541fc7bf71154c64dcd9397eb483b1
@@ -16179,16 +16198,16 @@ stages:
       size: 15234
     - path: draw_score_masks.py
       hash: md5
-      md5: 8977bd4a5464ee3f8ec6bc6c8304872f
-      size: 2105
+      md5: 93582f0b9ec07b552d8b5ca2ceef2bee
+      size: 2135
     - path: drawing.py
       hash: md5
       md5: f38803a580b510cafd2a9b1ac1f41590
       size: 2559
     - path: fits/score_masks.json
       hash: md5
-      md5: 2d0581ad73398dfe8831d574849282cf
-      size: 6990440
+      md5: fca6ac408aa10b3d1e78630750486ffa
+      size: 7031789
     - path: fits/shown.json
       hash: md5
       md5: ff53bde0cf87795e422900b1927c20e9
@@ -16203,8 +16222,8 @@ stages:
       size: 3720
     - path: score_masks.js
       hash: md5
-      md5: 4a29f0cc55f2afa1339c3a67c95614d8
-      size: 8060
+      md5: 81e93e29ea419d413734a31ec29f07d7
+      size: 7723
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -16230,13 +16249,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-score-masks
       hash: md5
-      md5: 16b020010eefee6e6cff477ca73ab64f.dir
-      size: 1464157
+      md5: 17b34ec7aba0a73688efdba222a8d87c.dir
+      size: 1580059
       nfiles: 6
     - path: html/score_masks
       hash: md5
-      md5: 16b020010eefee6e6cff477ca73ab64f.dir
-      size: 1464157
+      md5: 17b34ec7aba0a73688efdba222a8d87c.dir
+      size: 1580059
       nfiles: 6
   draw_neighbours:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_neighbours.py
@@ -16299,8 +16318,8 @@ stages:
       size: 2559
     - path: fits/level_sets.json
       hash: md5
-      md5: f3fb512164eadd37bea6f3ea803c6459
-      size: 580781
+      md5: e305712c1c9734576b691d7b2c0f819e
+      size: 580785
     - path: fits/neighbours.json
       hash: md5
       md5: a4502da61ea1eefb5c9d2208378e2148

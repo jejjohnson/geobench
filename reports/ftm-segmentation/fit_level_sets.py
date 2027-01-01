@@ -69,7 +69,9 @@ def fronts(part):
                 on = np.asarray(ChanVese(max_num_iter=c["steps"])(m)) > 0
                 add(f"checkerboard {side}", overlap(touched(side_of_gas(on, m), truth[box]), truth[box]))
             start = touched(ours, truth)
-            if not start.any():
+            if not start.any():  # a missed leak counts as no overlap
+                for way in ("two lines", *(f"front {length:g}" for length in c["lengths"])):
+                    add(way, 0.0)
                 continue
             on, more = np.argwhere(start), c["margin"]
             low, high = np.maximum(on.min(0) - more, 0), on.max(0) + more + 1

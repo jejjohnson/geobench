@@ -38,7 +38,7 @@ if __name__ == "__main__":
         dict(
             leaks=[leak(n) for n in ("straight", "split")],
             rims=thin(f["shifts"], 3),
-            scene={k: dict(rows=len(s["truth"]), columns=len(s["truth"][0]), truth=runs(s["truth"]), ways=[dict(words=w, drawn=runs(s[n])) for n, w in WAYS.items()]) for k, s in f["shown"].items()},
+            scene={k: dict(rows=len(s["truth"]), columns=len(s["truth"][0]), truth=runs(s["truth"]), ways=[dict(words=w, drawn=runs(s[n]), pairs=thin(s["pairs"][n], 3)) for n, w in WAYS.items()]) for k, s in f["shown"].items()},
             order=[
                 dict(words=w, half=rows[n]["half"], likely=rows[n]["likely"], pixels=rows[n]["all_pixels"], leaks=float(np.mean(rows[n]["all"])),
                      f1={m: v["f1"] for m, v in rows[n]["whole"].items()}, panoptic={m: v["panoptic"] for m, v in rows[n]["whole"].items()},

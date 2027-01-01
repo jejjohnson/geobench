@@ -5,7 +5,7 @@ from fit_two_thresholds import grown, high_for
 from logits import Said
 from scipy.special import expit
 from scipy.stats import spearmanr
-from scores import overlaps, rates, report
+from scores import overlaps, pairs, rates, report
 from smoothers import smooth
 from worlds import CONFIG as RULE
 from worlds import RATES, World, compare, line_for, pieces, save, summary
@@ -65,7 +65,10 @@ if __name__ == "__main__":
             dots[n][k] += (on & t).sum(), on.sum(), t.sum()
             leaks[n].setdefault(k, []).append(compare(mask, maps, gas, names, old[n]))
             if i == 0 and k in (2, 3, 4):
-                shown.setdefault(k, dict(truth=real.tolist()))[n] = drawn.tolist()
+                shown.setdefault(k, dict(truth=real.tolist(), pairs={}))[n] = drawn.tolist()
+                table = overlaps(real, drawn)
+                found = [pairs(table, m) for m in c["needs"]]  # a plume, its piece and their overlap
+                shown[k]["pairs"][n] = [[[int(a) + 1, int(b) + 1, float(table[a, b])] for a, b in zip(*f, strict=True)] for f in found]
     out = dict(rows={}, shifts=[], shown=shown)
     out["perfect"] = [float(np.median(np.concatenate(perfect[k]))) for k in range(len(RATES))]
     every = np.all([np.stack([np.concatenate(leaks[n][k]) for k in range(len(RATES))])[..., 0] > 0 for n in ways], 0)
