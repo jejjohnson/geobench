@@ -76,8 +76,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_seeds.py
       hash: md5
       md5: 8899e2abe6682167307188522a9a0140
@@ -541,8 +541,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_fools.py
       hash: md5
       md5: 82e63a04f0e3a1ff413e612d8e0bc229
@@ -1030,8 +1030,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_wind.py
       hash: md5
       md5: 710ebe55b3edfa8294f33e83e83a9a16
@@ -1505,8 +1505,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_fools.py
       hash: md5
       md5: 82e63a04f0e3a1ff413e612d8e0bc229
@@ -1998,8 +1998,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_fools.py
       hash: md5
       md5: 82e63a04f0e3a1ff413e612d8e0bc229
@@ -2491,8 +2491,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_fools.py
       hash: md5
       md5: 82e63a04f0e3a1ff413e612d8e0bc229
@@ -2980,8 +2980,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_shape.py
       hash: md5
       md5: 3835a440c7fe10d93b3d2213923b2ab4
@@ -3479,18 +3479,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-fools
       hash: md5
-      md5: 897a84f9fafac7b9c7f9263a5e5da7ab.dir
-      size: 1259974
+      md5: 52f2facbaa1107b3f615f283feef278c.dir
+      size: 1260164
       nfiles: 5
     - path: html/fools
       hash: md5
-      md5: 897a84f9fafac7b9c7f9263a5e5da7ab.dir
-      size: 1259974
+      md5: 52f2facbaa1107b3f615f283feef278c.dir
+      size: 1260164
       nfiles: 5
   draw_seeds:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_seeds.py
@@ -3569,18 +3569,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-seeds
       hash: md5
-      md5: 1bf2b7a63e9ba51aeaf920f6bed21f95.dir
-      size: 419926
+      md5: 6cd5cb86270a337869c1c157a0acca50.dir
+      size: 420078
       nfiles: 4
     - path: html/seeds
       hash: md5
-      md5: 1bf2b7a63e9ba51aeaf920f6bed21f95.dir
-      size: 419926
+      md5: 6cd5cb86270a337869c1c157a0acca50.dir
+      size: 420078
       nfiles: 4
   draw_shape:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_shape.py
@@ -3659,18 +3659,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-shape
       hash: md5
-      md5: 28d48bd52ab0f0c750f8a95c98081aaa.dir
-      size: 394272
+      md5: b1607ab5c5dc9be0ccfba8b2cee0444c.dir
+      size: 394462
       nfiles: 5
     - path: html/shape
       hash: md5
-      md5: 28d48bd52ab0f0c750f8a95c98081aaa.dir
-      size: 394272
+      md5: b1607ab5c5dc9be0ccfba8b2cee0444c.dir
+      size: 394462
       nfiles: 5
   draw_wind:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wind.py
@@ -3745,8 +3745,8 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     - path: wind.js
       hash: md5
       md5: 22cdd225de418643e1b9ae197ed45c48
@@ -3754,13 +3754,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-wind
       hash: md5
-      md5: 9846f5546d81dae059e9163110cf8b1a.dir
-      size: 1112187
+      md5: 0fd835d91af060acbc66f57881df3b0c.dir
+      size: 1112377
       nfiles: 5
     - path: html/wind
       hash: md5
-      md5: 9846f5546d81dae059e9163110cf8b1a.dir
-      size: 1112187
+      md5: 0fd835d91af060acbc66f57881df3b0c.dir
+      size: 1112377
       nfiles: 5
   fit_zoo@farmland:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_zoo.py farmland
@@ -3838,8 +3838,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_zoo.py
       hash: md5
       md5: 37b1a0856fa19d6905b2829e99bc3087
@@ -4285,8 +4285,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_forest.py
       hash: md5
       md5: a066d5a3d505114c33de4aef63befdcf
@@ -4820,8 +4820,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_zoo.py
       hash: md5
       md5: 37b1a0856fa19d6905b2829e99bc3087
@@ -5267,8 +5267,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_shape.py
       hash: md5
       md5: 3835a440c7fe10d93b3d2213923b2ab4
@@ -5752,8 +5752,8 @@ stages:
     outs:
     - path: fits/forest.json
       hash: md5
-      md5: ae18389e2e42bc5bd73f6d20c1d3457f
-      size: 138319
+      md5: 6757e45c111f0690a4e9d290caf62d69
+      size: 138313
   fit_area:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_area.py
     deps:
@@ -5830,8 +5830,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_area.py
       hash: md5
       md5: 1b02a45a6c5c04dfd0d4b225c0fa5e58
@@ -6335,8 +6335,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_null.py
       hash: md5
       md5: be1441e4c041aba6bd7908efa390dc97
@@ -6867,8 +6867,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_null.py
       hash: md5
       md5: be1441e4c041aba6bd7908efa390dc97
@@ -7400,18 +7400,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-area
       hash: md5
-      md5: 4b2c99b342a82c4437c651b8ed9e5df2.dir
-      size: 256190
+      md5: 6dd84a0c6c08f8ab696cea964baf0f21.dir
+      size: 256342
       nfiles: 4
     - path: html/area
       hash: md5
-      md5: 4b2c99b342a82c4437c651b8ed9e5df2.dir
-      size: 256190
+      md5: 6dd84a0c6c08f8ab696cea964baf0f21.dir
+      size: 256342
       nfiles: 4
   draw_forest:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_forest.py
@@ -7474,8 +7474,8 @@ stages:
       size: 1287
     - path: fits/forest.json
       hash: md5
-      md5: ae18389e2e42bc5bd73f6d20c1d3457f
-      size: 138319
+      md5: 6757e45c111f0690a4e9d290caf62d69
+      size: 138313
     - path: forest.js
       hash: md5
       md5: 8a89f3c4a08e53e45c351d4bdcc6f13e
@@ -7490,18 +7490,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-forest
       hash: md5
-      md5: b266e6c0383f05ddce15bb25ecac4004.dir
-      size: 390075
+      md5: 7d80df73c500c9eac5543df5f0fb3db4.dir
+      size: 390265
       nfiles: 5
     - path: html/forest
       hash: md5
-      md5: b266e6c0383f05ddce15bb25ecac4004.dir
-      size: 390075
+      md5: 7d80df73c500c9eac5543df5f0fb3db4.dir
+      size: 390265
       nfiles: 5
   fit_zoo@desert:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_zoo.py desert
@@ -7579,8 +7579,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_zoo.py
       hash: md5
       md5: 37b1a0856fa19d6905b2829e99bc3087
@@ -8026,8 +8026,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_null.py
       hash: md5
       md5: be1441e4c041aba6bd7908efa390dc97
@@ -8558,8 +8558,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_ratio.py
       hash: md5
       md5: 84d0394d62e81930931963b96c495cd0
@@ -9076,18 +9076,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-null
       hash: md5
-      md5: 51bc418d588a14b1b07cb0e9e915c195.dir
-      size: 537202
+      md5: b1e2b22c4eede38c347c11034421a062.dir
+      size: 537392
       nfiles: 5
     - path: html/null
       hash: md5
-      md5: 51bc418d588a14b1b07cb0e9e915c195.dir
-      size: 537202
+      md5: b1e2b22c4eede38c347c11034421a062.dir
+      size: 537392
       nfiles: 5
   fit_decide:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_decide.py
@@ -9165,8 +9165,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_decide.py
       hash: md5
       md5: 8ab202558d12428aa05b21aa4eaf2937
@@ -9634,7 +9634,7 @@ stages:
     outs:
     - path: fits/decide.json
       hash: md5
-      md5: 0a1fa65cbee87bc91ebc678458b98319
+      md5: 3738dda21ed9a49a429a97eb0981408c
       size: 354038
   draw_ratio:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_ratio.py
@@ -9689,8 +9689,8 @@ stages:
       size: 15234
     - path: draw_ratio.py
       hash: md5
-      md5: fbf82f9614eea4720beb12bbe1fc308c
-      size: 1467
+      md5: 8d9629f4e52bc55a545a45279146bb20
+      size: 1487
     - path: drawing.py
       hash: md5
       md5: a9e415aec5aebbbcdc393fc3e7a0914a
@@ -9705,26 +9705,26 @@ stages:
       size: 3183
     - path: ratio.js
       hash: md5
-      md5: edf39e3a4ecdcb9b8538ac0007179bcd
-      size: 5929
+      md5: 3519386f7a5e6ed13d5381ec517b9b50
+      size: 5906
     - path: uv.lock
       hash: md5
       md5: 36b9d58572554e1fa35cb9e1d7ce88b3
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-ratio
       hash: md5
-      md5: 5e79e3b1b9b556ed3ff55f3adfc4503d.dir
-      size: 515652
+      md5: a5865544b06856aac85cfbc560d8c910.dir
+      size: 515687
       nfiles: 5
     - path: html/ratio
       hash: md5
-      md5: 5e79e3b1b9b556ed3ff55f3adfc4503d.dir
-      size: 515652
+      md5: a5865544b06856aac85cfbc560d8c910.dir
+      size: 515687
       nfiles: 5
   draw_decide:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_decide.py
@@ -9791,7 +9791,7 @@ stages:
       size: 1287
     - path: fits/decide.json
       hash: md5
-      md5: 0a1fa65cbee87bc91ebc678458b98319
+      md5: 3738dda21ed9a49a429a97eb0981408c
       size: 354038
     - path: pyproject.toml
       hash: md5
@@ -9803,18 +9803,18 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     outs:
     - path: ../../docs/apps/browser/data/methane-decide
       hash: md5
-      md5: f6e68adb31567b8082303ed52ecd2262.dir
-      size: 486179
+      md5: 9c0c95764f9805c54747720670e60780.dir
+      size: 486369
       nfiles: 5
     - path: html/decide
       hash: md5
-      md5: f6e68adb31567b8082303ed52ecd2262.dir
-      size: 486179
+      md5: 9c0c95764f9805c54747720670e60780.dir
+      size: 486369
       nfiles: 5
   fit_whole:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_whole.py
@@ -9892,8 +9892,8 @@ stages:
       size: 3691
     - path: candidates.py
       hash: md5
-      md5: df79e8a1629f3490f1b6f40d46da3ac4
-      size: 10595
+      md5: 13840a54d659fe7b2e24dca525992b39
+      size: 10345
     - path: fit_whole.py
       hash: md5
       md5: a86b139f65b0d19940e550fda8bd6ad4
@@ -10381,8 +10381,8 @@ stages:
       size: 106847
     - path: vet.js
       hash: md5
-      md5: fecc7a2a024933c6a81433f47071b9fe
-      size: 5170
+      md5: 6001584e9cd5a2255d5f779649f7842b
+      size: 5208
     - path: whole.js
       hash: md5
       md5: aa84b0847b134bbd766c7c9dc90f99dd
@@ -10390,11 +10390,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-whole
       hash: md5
-      md5: 30d2ce1410b9bce69032acea5bd932cf.dir
-      size: 672402
+      md5: 9cd5e1352273df2053bf6c8bc78e0673.dir
+      size: 672554
       nfiles: 4
     - path: html/whole
       hash: md5
-      md5: 30d2ce1410b9bce69032acea5bd932cf.dir
-      size: 672402
+      md5: 9cd5e1352273df2053bf6c8bc78e0673.dir
+      size: 672554
       nfiles: 4

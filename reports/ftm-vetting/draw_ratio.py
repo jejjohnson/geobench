@@ -35,7 +35,7 @@ if __name__ == "__main__":
                 for w, v in f["shown"].items()
             },
             pairs=thin(f["pairs"], 3),
-            rates=thin(f["rates"]),
+            rates=[round(rate) for rate in f["rates"]],
             zoo={
                 s: [
                     [r["kind"], round(r["rate"]), r["name"], round(r["found"])]

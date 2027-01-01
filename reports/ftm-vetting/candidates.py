@@ -18,7 +18,12 @@ sys.path.append(str(HERE.parent / "ftm-learned-detectors"))  # chapter 16
 
 from grounds import HUNT, Ground, look  # noqa: E402, F401
 from hunt import Scene, line_for  # noqa: E402
-from plumax.vetting import null_masks, vet_candidate  # noqa: E402
+from plumax.vetting import (  # noqa: E402
+    background_pool,
+    null_masks,
+    select_seeds,
+    vet_candidate,
+)
 from published import beside  # noqa: E402, F401
 from radtrax import DegenerateInputError  # noqa: E402
 from radtrax.retrieval.absorption import (  # noqa: E402
@@ -154,24 +159,17 @@ class Seen:
             **how,
         )
 
-    def seeds(self, mask, k=TEST["k"], grow=1, cap=99.0):
-        """`plumax.vetting.select_seeds` in NumPy."""
-        spots = np.flatnonzero(mask)
-        values = self.reading.ravel()[spots]
-        spots = spots[values <= np.percentile(values, cap)]
-        order = np.argsort(-self.reading.ravel()[spots], kind="stable")[:k]
-        out = np.zeros(mask.size, bool)
-        out[spots[order]] = True
-        out = out.reshape(mask.shape)
-        for _ in range(grow):
-            out = binary_dilation(out, np.ones((3, 3))) & mask
-        return out
+    def seeds(self, mask, k=TEST["k"], grow=1):
+        """plumax's seeds of a candidate, on the whole scene, whose shape never changes:
+        compiled once."""
+        return np.asarray(select_seeds(self.reading, mask, k=k, grow=grow))
 
     def pool(self, seeds, taken, calm=TEST["calm"], box=TEST["box"]):
-        """`plumax.vetting.background_pool` in NumPy."""
-        near = np.zeros(seeds.shape, bool)
-        near[around(seeds, box)] = True
-        return near & ~seeds & ~taken & (np.abs(self.reading) < calm)
+        """plumax's background near the seeds, on the whole scene."""
+        pool = background_pool(
+            self.reading, seeds, threshold=calm, exclude=taken[None], box=box
+        )
+        return np.asarray(pool)
 
     def quick(self, mask, taken, *, degree=TEST["degree"], k=TEST["k"], grow=1, **pool):
         """The same test without a compilation for every new shape, for the thousands of
