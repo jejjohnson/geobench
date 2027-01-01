@@ -1,0 +1,6 @@
+/html
+/.venv
+/ground
+__pycache__/
+!/uv.lock
+/nets/try_*

@@ -1,0 +1,6 @@
+outs:
+- md5: 52151f87113904d989c661e8d8c9778a.dir
+  size: 238890609
+  nfiles: 21
+  hash: md5
+  path: ground

@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how small a leak does a filter find, and does it depend on the shape of the plume.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-implant
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "How small a leak a detector finds"
+report: ftm-learned-detectors
+drawn_by: draw_implant
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The light of the desert with the leaks in it"
+rival: straight-line
+verdict: >-
+  At ten false finds in 282 km², the filter finds half of the leaks of 210 kg/h if the plumes are smooth, 230 if they are ragged, and 406 if they have the shape of published plumes. With 24 leaks of each size the answer is known to about 12 %. It finds 11 of the 12 published plumes.
+# The figures of the page, by the name of their file: the stage `draw_implant` writes them for this page.
+figures:
+  put: "One leak, put into the desert"
+  quiz: "Which one is real?"
+  found: "How often a leak is found, by its size and shape"
+  counts: "How many leaks a good curve needs"
+  checks: "The published plumes against the curve"
+next: >-
+  Leaks where real ones are: on wells, tanks and roads.

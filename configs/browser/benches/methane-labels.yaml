@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what does a network lose on another kind of ground, and with published or wrong labels.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-labels
+problem: parameters-and-trends
+dataset: methane-twenty-grounds
+name: "What a plume detector learns from its teacher"
+report: ftm-learned-detectors
+drawn_by: draw_labels
+hidden: "The size of the leaks that are put into the clean ground of a city"
+seen: "The filter's map, and how strange and how bright each pixel is"
+rival: straight-line
+verdict: >-
+  In the city at ten false finds: trained on deserts 355 kg/h, on cities 190, on both 228, on made-up noise 1,190; the filter needs 581. At thirty the networks from deserts and from cities are level. With the shapes of published plumes that no network saw: simulated plumes alone 353, 16 published plumes alone 1,142, half and half 402, half of the plumes without a label 511.
+# The figures of the page, by the name of their file: the stage `draw_labels` writes them for this page.
+figures:
+  places: "Trained here, tested there"
+  carried: "The same line on another ground"
+  rim: "Where the published outline stops"
+  masks: "One leak, five teachers"
+  mixtures: "Simulated, published, or both"
+next: >-
+  Published plumes over cities, to tell a wrong ground from too few plumes.
