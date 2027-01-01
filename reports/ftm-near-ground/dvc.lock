@@ -1,0 +1,1872 @@
+schema: '2.0'
+stages:
+  fit_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_winds.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/airport_artesia.npz
+      hash: md5
+      md5: 4e4a5449ce9124f6ca9fdb9f59b38a0f
+      size: 75038
+    - path: data/airport_carlsbad.npz
+      hash: md5
+      md5: c75f3735f147e958987777b936d59bf4
+      size: 29691
+    - path: data/airport_fort_stockton.npz
+      hash: md5
+      md5: 04f3d07bd4ff66e12d77090a67f0f491
+      size: 28872
+    - path: data/airport_gaines.npz
+      hash: md5
+      md5: 3b39f5ccd3607b126a6687669baecb82
+      size: 71318
+    - path: data/airport_hobbs.npz
+      hash: md5
+      md5: 92c754d9c8d42e0eb58b2720b8604678
+      size: 51392
+    - path: data/airport_midland.npz
+      hash: md5
+      md5: 3847a89cf320983abb6a8a85d8e66830
+      size: 28148
+    - path: data/airport_odessa.npz
+      hash: md5
+      md5: 94ee370acb4ab4d24c7d6fa6ee29da3c
+      size: 25192
+    - path: data/airport_pecos.npz
+      hash: md5
+      md5: 74a75862c69c7d3e7127d0692f910410
+      size: 68265
+    - path: data/airport_roswell.npz
+      hash: md5
+      md5: b282a63a94fa6798a414919c1549a627
+      size: 29059
+    - path: data/airport_wink.npz
+      hash: md5
+      md5: 50141332b147888f3d1f1f7c57515d2d
+      size: 27706
+    - path: data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: data/hrrr.npz
+      hash: md5
+      md5: c3a79f5f6c28f969415b3098c7c990f2
+      size: 1994359
+    - path: data/mast_bronte.npz
+      hash: md5
+      md5: 1e5ebb8cf942a7575a767619bbf49c92
+      size: 410592
+    - path: data/mast_goodwell.npz
+      hash: md5
+      md5: 6596778eb4e25bb62ec4f9a45f18d1ae
+      size: 432368
+    - path: data/mast_las_cruces.npz
+      hash: md5
+      md5: 55adb68cee450756aa22a248c505093f
+      size: 292013
+    - path: data/mast_monahans.npz
+      hash: md5
+      md5: ae46fff7959382cc307e87f1d008690d
+      size: 434856
+    - path: data/mast_muleshoe.npz
+      hash: md5
+      md5: 8bdc6a208fe0f57fce88d3852c79bbda
+      size: 435501
+    - path: data/mast_socorro.npz
+      hash: md5
+      md5: d2260371c5406ddedc73fb19c69c384c
+      size: 432225
+    - path: data/mast_stillwater_mast.npz
+      hash: md5
+      md5: 24cd51d07f25d31c731a00bd5c108026
+      size: 423904
+    - path: data/mast_stillwater_other.npz
+      hash: md5
+      md5: b24c90a041788452d32912e022195c88
+      size: 401153
+    - path: fit_winds.py
+      hash: md5
+      md5: 9bac4f04258c92c6d081145c3f1337d7
+      size: 12452
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-16T18
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: fits/winds.json
+      hash: md5
+      md5: c0f6ea9aadb7db9e28a213c72b9e6a21
+      size: 23067
+  fit_profile:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_profile.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/airport_stillwater.npz
+      hash: md5
+      md5: 51f22f97c0c45d76b0c60ddbb0cb106e
+      size: 28642
+    - path: data/balloons.npz
+      hash: md5
+      md5: fa5a00a7b357360aaeb69ca63460f4f5
+      size: 468344
+    - path: data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: data/mast_stillwater_mast.npz
+      hash: md5
+      md5: 24cd51d07f25d31c731a00bd5c108026
+      size: 423904
+    - path: data/mast_stillwater_other.npz
+      hash: md5
+      md5: b24c90a041788452d32912e022195c88
+      size: 401153
+    - path: fit_profile.py
+      hash: md5
+      md5: bc9005bb34ae7dc630696f6fdbf2d30c
+      size: 7466
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_profile:
+          first_roughness: 0.1
+          passes: 4
+          neutral:
+            inverse: 0.002
+            wind: 5.0
+          edges:
+          - -10.0
+          - -0.1
+          - -0.05
+          - -0.02
+          - -0.01
+          - -0.005
+          - -0.002
+          - 0.002
+          - 0.005
+          - 0.01
+          - 0.02
+          - 0.04
+          - 10.0
+          heights:
+          - 10
+          - 30
+          - 50
+          - 75
+          - 100
+          - 150
+          - 200
+          - 300
+          - 400
+          - 500
+          - 700
+          - 1000
+          - 1500
+          months:
+          - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          jet:
+            height: 300
+            times: 2.0
+            least: 0.5
+          high: 100.0
+          plume:
+            roughness: 0.1
+            wind: 3.0
+            temperature: 295.0
+            pressure: 100000.0
+            airs:
+              sunny: 250.0
+              cloudy: 0.0
+              night: -12.0
+            spreads:
+            - 2
+            - 5
+            - 10
+            - 15
+            - 20
+            - 30
+            - 40
+            - 50
+            - 70
+            - 100
+            stable_top: 30.0
+          rough:
+            roughness: 0.5
+            wind: 3.0
+            heights:
+            - 10.0
+            - 50.0
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: fits/profile.json
+      hash: md5
+      md5: 605048d943eabffef91c6de7628a5f22
+      size: 13796
+  draw_wind_profile:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_profile.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: draw_wind_profile.py
+      hash: md5
+      md5: 9f96fef58c2e5271b6756357d3117d36
+      size: 1645
+    - path: drawing.py
+      hash: md5
+      md5: a4da346dc726c554e9f73d4d73481a5f
+      size: 1119
+    - path: fit_profile.py
+      hash: md5
+      md5: bc9005bb34ae7dc630696f6fdbf2d30c
+      size: 7466
+    - path: fits/profile.json
+      hash: md5
+      md5: 605048d943eabffef91c6de7628a5f22
+      size: 13796
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    - path: wind_profile.js
+      hash: md5
+      md5: b4d558c074a6cc88f4e16250fdf3b9f0
+      size: 7299
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        draw_wind_profile:
+          winds:
+          - 1.0
+          - 1.5
+          - 2.0
+          - 2.5
+          - 3.0
+          - 3.5
+          - 4.0
+          - 4.5
+          - 5.0
+          - 5.5
+          - 6.0
+          - 7.0
+          - 8.0
+          - 9.0
+          - 10.0
+          fluxes:
+          - -40.0
+          - -30.0
+          - -20.0
+          - -15.0
+          - -10.0
+          - -5.0
+          - 0.0
+          - 10.0
+          - 25.0
+          - 50.0
+          - 100.0
+          - 150.0
+          - 200.0
+          - 250.0
+          - 300.0
+          - 400.0
+          grounds:
+            short grass: 0.03
+            shrubs: 0.1
+            trees and houses: 0.5
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_profile:
+          first_roughness: 0.1
+          passes: 4
+          neutral:
+            inverse: 0.002
+            wind: 5.0
+          edges:
+          - -10.0
+          - -0.1
+          - -0.05
+          - -0.02
+          - -0.01
+          - -0.005
+          - -0.002
+          - 0.002
+          - 0.005
+          - 0.01
+          - 0.02
+          - 0.04
+          - 10.0
+          heights:
+          - 10
+          - 30
+          - 50
+          - 75
+          - 100
+          - 150
+          - 200
+          - 300
+          - 400
+          - 500
+          - 700
+          - 1000
+          - 1500
+          months:
+          - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          jet:
+            height: 300
+            times: 2.0
+            least: 0.5
+          high: 100.0
+          plume:
+            roughness: 0.1
+            wind: 3.0
+            temperature: 295.0
+            pressure: 100000.0
+            airs:
+              sunny: 250.0
+              cloudy: 0.0
+              night: -12.0
+            spreads:
+            - 2
+            - 5
+            - 10
+            - 15
+            - 20
+            - 30
+            - 40
+            - 50
+            - 70
+            - 100
+            stable_top: 30.0
+          rough:
+            roughness: 0.5
+            wind: 3.0
+            heights:
+            - 10.0
+            - 50.0
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: ../../docs/apps/browser/data/methane-wind-profile
+      hash: md5
+      md5: 291ba8ab59ecdc69bd8125bdd41eab4b.dir
+      size: 301178
+      nfiles: 6
+    - path: html/wind_profile
+      hash: md5
+      md5: 291ba8ab59ecdc69bd8125bdd41eab4b.dir
+      size: 301178
+      nfiles: 6
+  draw_which_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which_wind.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: draw_which_wind.py
+      hash: md5
+      md5: aefb41f4f657c03bb1efd40d7295cd30
+      size: 1393
+    - path: drawing.py
+      hash: md5
+      md5: a4da346dc726c554e9f73d4d73481a5f
+      size: 1119
+    - path: fit_winds.py
+      hash: md5
+      md5: 9bac4f04258c92c6d081145c3f1337d7
+      size: 12452
+    - path: fits/winds.json
+      hash: md5
+      md5: c0f6ea9aadb7db9e28a213c72b9e6a21
+      size: 23067
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    - path: which_wind.js
+      hash: md5
+      md5: 1284196c7cb0afe4d15458c91f391085
+      size: 9511
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-16T18
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: ../../docs/apps/browser/data/methane-which-wind
+      hash: md5
+      md5: c63cb50ee63e286b37e5ddd08f073b37.dir
+      size: 405150
+      nfiles: 9
+    - path: html/which_wind
+      hash: md5
+      md5: c63cb50ee63e286b37e5ddd08f073b37.dir
+      size: 405150
+      nfiles: 9
+  fit_letters:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_letters.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/airport_stillwater.npz
+      hash: md5
+      md5: 51f22f97c0c45d76b0c60ddbb0cb106e
+      size: 28642
+    - path: data/balloons.npz
+      hash: md5
+      md5: fa5a00a7b357360aaeb69ca63460f4f5
+      size: 468344
+    - path: data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: data/mast_stillwater_mast.npz
+      hash: md5
+      md5: 24cd51d07f25d31c731a00bd5c108026
+      size: 423904
+    - path: fit_letters.py
+      hash: md5
+      md5: fe80e7c0616bf140506360e9590cd964
+      size: 9465
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_letters:
+          sun:
+            edges:
+            - 925.0
+            - 675.0
+            - 175.0
+            winds:
+            - 2.0
+            - 3.0
+            - 5.0
+            - 6.0
+            day:
+            - AABD
+            - ABCD
+            - BBCD
+            - CCDD
+            - CDDD
+            night:
+            - EF
+            - EF
+            - DE
+            - DD
+            - DD
+            dark: 20.0
+          roughness:
+            low: 0.03
+            usual: 0.1
+            high: 0.3
+          plume:
+            wind: 3.0
+            rate: 1000.0
+            distance: 1000.0
+            height: 1.5
+            gas: 0.656
+          critical:
+          - 0.1
+          - 0.25
+          - 0.5
+          usual: 0.25
+          ceiling: 3000.0
+          shown_day: 15
+          lid:
+            share: 0.47
+            hours:
+            - 10
+            - 14
+            far: 3000.0
+          shown:
+          - 1
+          - 4
+          - 7
+          - 10
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: fits/letters.json
+      hash: md5
+      md5: 7a6c82ab54512d2d9c3796633ca3fdc6
+      size: 64410
+  draw_six_letters:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_six_letters.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: draw_six_letters.py
+      hash: md5
+      md5: 0955cdf52c6944f843c96b0ad38abf55
+      size: 1326
+    - path: drawing.py
+      hash: md5
+      md5: a4da346dc726c554e9f73d4d73481a5f
+      size: 1119
+    - path: fit_letters.py
+      hash: md5
+      md5: fe80e7c0616bf140506360e9590cd964
+      size: 9465
+    - path: fits/letters.json
+      hash: md5
+      md5: 7a6c82ab54512d2d9c3796633ca3fdc6
+      size: 64410
+    - path: pyproject.toml
+      hash: md5
+      md5: f3a8c380674d22c1c720b56eb820ef07
+      size: 3613
+    - path: six_letters.js
+      hash: md5
+      md5: 55295708e6941eac01184e0c00dc49c8
+      size: 8771
+    - path: uv.lock
+      hash: md5
+      md5: 50ee6d9d37324c1e3e2711d09440e9b9
+      size: 107436
+    - path: weather.py
+      hash: md5
+      md5: f4b1cb0e703b3be5d3f832668425a0ba
+      size: 4290
+    params:
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_letters:
+          sun:
+            edges:
+            - 925.0
+            - 675.0
+            - 175.0
+            winds:
+            - 2.0
+            - 3.0
+            - 5.0
+            - 6.0
+            day:
+            - AABD
+            - ABCD
+            - BBCD
+            - CCDD
+            - CDDD
+            night:
+            - EF
+            - EF
+            - DE
+            - DD
+            - DD
+            dark: 20.0
+          roughness:
+            low: 0.03
+            usual: 0.1
+            high: 0.3
+          plume:
+            wind: 3.0
+            rate: 1000.0
+            distance: 1000.0
+            height: 1.5
+            gas: 0.656
+          critical:
+          - 0.1
+          - 0.25
+          - 0.5
+          usual: 0.25
+          ceiling: 3000.0
+          shown_day: 15
+          lid:
+            share: 0.47
+            hours:
+            - 10
+            - 14
+            far: 3000.0
+          shown:
+          - 1
+          - 4
+          - 7
+          - 10
+        weather:
+          near: 10
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+    outs:
+    - path: ../../docs/apps/browser/data/methane-six-letters
+      hash: md5
+      md5: e8c17886d42b4fd435ed6d772a83d937.dir
+      size: 460357
+      nfiles: 8
+    - path: html/six_letters
+      hash: md5
+      md5: e8c17886d42b4fd435ed6d772a83d937.dir
+      size: 460357
+      nfiles: 8

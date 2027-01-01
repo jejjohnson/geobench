@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-year-of-weather
+name: A year of weather near the ground, measured and from two models
+what: "The wind at eleven airports and eight masts, the balloons of one station, and ERA5 and HRRR at the same places"
+# No file in configs/records/: the report keeps its own cut of the archives.
+records: []
+unit: "m/s, W/m² and m"
+carrier: GeoMultiTimeSeries
+place: "Oklahoma, Texas and New Mexico, mostly the Permian Basin"
+years: "2024, by the hour; the masts every five minutes"
+size: "8,784 hours at 20 places; about 720 balloons"
+source: "NOAA Global Hourly, US Climate Reference Network, IGRA and HRRR; ERA5 by the Copernicus Climate Change Service"
+reference: {text: "Hersbach and others 2020, for ERA5", url: "https://doi.org/10.1002/qj.3803"}
+get: {text: "ERA5 on AWS by NCAR", url: "https://registry.opendata.aws/nsf-ncar-era5/"}
+used: []
+trap: >-
+  A balloon that the archive calls 00 UTC is let go about an hour before. HRRR's archive keeps some hours in two bytes a number and others in four, whatever its description says.
