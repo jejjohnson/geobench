@@ -2,17 +2,23 @@
 mixing."""
 
 import numpy as np
-from diagnostix.columns import boundary_layer_height
-from geophysix.thermo import potential_temperature
+from diagnostix.columns import boundary_layer_height, bulk_richardson
+from geophysix.thermo import (
+    potential_temperature,
+    saturation_vapour_pressure,
+    virtual_temperature,
+)
+from geophysix.wind import wind_components
 from plumax.gauss_plume import (
     BRIGGS_DISPERSION_PARAMS,
     STABILITY_CLASSES,
     golder_stability_class,
+    plume_concentration,
 )
 from plumax.gauss_plume.dispersion import calculate_briggs_dispersion
 from scipy.stats import spearmanr
 from weather import (
-    HERE,
+    CONFIG as WEATHER,
     airport,
     clock,
     days,
@@ -28,7 +34,7 @@ from weather import (
 from geobench.tutorials.settings import read_settings
 
 
-CONFIG = read_settings(HERE / "fit_letters.py")
+CONFIG = read_settings(__file__)
 LETTERS = "".join(STABILITY_CLASSES)
 
 
@@ -67,14 +73,13 @@ def year():
 def nose(letter, distance):
     """What a nose smells downwind of a leak on the ground, in kg/m3, and how wide and
     tall the plume is there, in m."""
-    rule = CONFIG["plume"]
-    wide, tall = (
-        float(v)
-        for v in calculate_briggs_dispersion(distance, BRIGGS_DISPERSION_PARAMS[letter])
-    )
+    rule, widths = CONFIG["plume"], BRIGGS_DISPERSION_PARAMS[letter]
+    wide, tall = (float(v) for v in calculate_briggs_dispersion(distance, widths))
     rate = rule["rate"] / 3600
-    smell = rate / (np.pi * rule["wind"] * wide * tall)
-    return smell * np.exp(-0.5 * (rule["height"] / tall) ** 2), wide, tall
+    smell = plume_concentration(
+        distance, 0.0, rule["height"], 0.0, 0.0, 0.0, rule["wind"], 0.0, rate, widths
+    )
+    return float(smell), wide, tall
 
 
 def two_ways(d):
@@ -94,7 +99,7 @@ def two_ways(d):
             same=float(np.mean(sun == flux)),
             near=float(np.mean(np.abs(sun - flux) <= 1)),
             factor=float(np.exp(np.mean(factor))),
-            threefold=float(np.mean(factor > np.log(3))),
+            threefold=float(np.mean(factor > np.log(CONFIG["far_off"]))),
         )
     share = lambda v: [
         [float(np.mean(v[d["clock"] == h] == k)) for h in range(24)] for k in range(6)
@@ -113,23 +118,27 @@ def two_ways(d):
 def felt(d, flux):
     """The wind at 10 m over the one at 1.5 m, as measured, in the hours of each letter.
     The Sun's letter is taken with ERA5's wind here, so that no letter has seen the
-    winds that it's judged by."""
-    sun, out = from_the_sun(d["era"], d["sun"], d["cloudy"]), {}
-    for name, letter in dict(sun=sun, flux=flux).items():
-        out[name] = [
-            dict(
-                count=int((letter == k).sum()),
-                **ranged(
-                    lambda w, k=k, letter=letter: (
-                        (w @ (d["wind"] * (letter == k)))
-                        / (w @ (d["low"] * (letter == k)))
-                    ),
-                    d["day"],
-                ),
-            )
-            for k in range(6)
-        ]
-    return out
+    winds that it's judged by. A letter that is given out less often is purer, so there are
+    two checks of F: as many hours of the heat flux, its coldest ones for their wind, and
+    the nights with as little wind in ERA5 but with clouds."""
+    sun = from_the_sun(d["era"], d["sun"], d["cloudy"])
+
+    def over(here):
+        value = lambda w: (w @ (d["wind"] * here)) / (w @ (d["low"] * here))
+        return dict(count=int(here.sum()), **ranged(value, d["day"]))
+
+    out = {
+        name: [over(letter == k) for k in range(6)]
+        for name, letter in dict(sun=sun, flux=flux).items()
+    }
+    many = out["sun"][5]["count"]
+    still = -d["flux"] / d["era"] ** 3
+    dark = d["sun"] < CONFIG["sun"]["dark"]
+    calm = dark & (d["era"] < CONFIG["sun"]["winds"][1])
+    return out | dict(
+        strict=over(still >= np.sort(still)[-many]),
+        clouds=over(calm & (d["cloudy"] > 0)),
+    )
 
 
 def columns():
@@ -145,19 +154,14 @@ def columns():
         if good.sum() < 4 or windy.sum() < 4 or not (good[0] and windy[0]):
             continue
         # the water in the air makes it lighter
-        vapour = rh / 100 * 6.112 * np.exp(17.67 * t / (t + 243.5))
-        mixed = 0.622 * vapour / (p - 0.378 * vapour)
-        theta = potential_temperature(t + 273.15, p * 100.0) * (1 + 0.61 * mixed)
+        vapour = rh / 100 * saturation_vapour_pressure(t + 273.15)  # Pa
+        humid = 0.622 * vapour / (p * 100.0 - 0.378 * vapour)  # kg of water per kg
+        theta = virtual_temperature(potential_temperature(t + 273.15, p * 100.0), humid)
         u, v = (
-            np.interp(z[good], z[windy], -f(np.radians(turn[windy])) * speed[windy])
-            for f in (np.sin, np.cos)
+            np.interp(z[good], z[windy], part)
+            for part in wind_components(speed[windy], turn[windy])
         )
-        yield when, z[good], theta[good], u, v
-
-
-def richardson(z, theta, u, v):
-    calm = np.maximum((u - u[0]) ** 2 + (v - v[0]) ** 2, 1e-6)
-    return 9.81 * z * (theta - theta[0]) / (theta[0] * calm)
+        yield when, z[good], np.asarray(theta)[good], u, v
 
 
 def lids():
@@ -181,7 +185,7 @@ def lids():
                 z=z[low],
                 theta=theta[low] - 273.15,
                 wind=np.hypot(u, v)[low],
-                number=np.minimum(richardson(z, theta, u, v), 99)[low],
+                number=np.clip(bulk_richardson(theta, u, v, z), -99, 99)[low],
                 lid=h[names.index(CONFIG["usual"])],
                 era=float(depth[max(k, 0)]),
             )
@@ -200,7 +204,7 @@ def lids():
             half=np.median(r[:, 3:], 0),
             era_half=float(np.median(r[:, 2])),
             over=float(np.median(r[:, usual] / r[:, 2])),
-            twofold=float(np.mean(off < np.log(2))),
+            twofold=float(np.mean(off < np.log(CONFIG["close"]))),
             rank=float(spearmanr(r[:, 2], r[:, usual]).statistic),
         )
     return out
@@ -231,7 +235,7 @@ def lid_at_work(d, letter):
         count=int(here.sum()),
         half=float(np.median(far)),
         near=float(np.mean(far < rule["far"])),
-        depth=np.quantile(depth, [0.1, 0.5, 0.9]),
+        depth=np.quantile(depth, WEATHER["range"]),
         sorted=np.quantile(far, np.linspace(0, 1, 101)),
     )
 

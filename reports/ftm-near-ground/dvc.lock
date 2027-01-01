@@ -89,8 +89,8 @@ stages:
       size: 401153
     - path: fit_winds.py
       hash: md5
-      md5: 9bac4f04258c92c6d081145c3f1337d7
-      size: 12452
+      md5: f42cff3905e09cc452cb5544e1624e04
+      size: 13322
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -101,8 +101,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -271,7 +271,17 @@ stages:
           - 2024-02-14T18
           - 2024-04-20T18
           - 2024-07-10T18
-          - 2024-10-16T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
           edges:
           - 0.0
           - 1.0
@@ -341,11 +351,12 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: fits/winds.json
       hash: md5
-      md5: c0f6ea9aadb7db9e28a213c72b9e6a21
-      size: 23067
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
   fit_profile:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_profile.py
     deps:
@@ -375,8 +386,8 @@ stages:
       size: 401153
     - path: fit_profile.py
       hash: md5
-      md5: bc9005bb34ae7dc630696f6fdbf2d30c
-      size: 7466
+      md5: 3d3191e54618b6c20e1a932de061d0b5
+      size: 7490
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -387,8 +398,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -612,11 +623,12 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: fits/profile.json
       hash: md5
-      md5: 605048d943eabffef91c6de7628a5f22
-      size: 13796
+      md5: 9a869a7322616beabc0e91d900a8dd60
+      size: 13813
   draw_wind_profile:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_profile.py
     deps:
@@ -678,20 +690,20 @@ stages:
       size: 3497
     - path: draw_wind_profile.py
       hash: md5
-      md5: 9f96fef58c2e5271b6756357d3117d36
-      size: 1645
+      md5: 516cab60e814b886512404eda047483d
+      size: 1656
     - path: drawing.py
       hash: md5
       md5: a4da346dc726c554e9f73d4d73481a5f
       size: 1119
     - path: fit_profile.py
       hash: md5
-      md5: bc9005bb34ae7dc630696f6fdbf2d30c
-      size: 7466
+      md5: 3d3191e54618b6c20e1a932de061d0b5
+      size: 7490
     - path: fits/profile.json
       hash: md5
-      md5: 605048d943eabffef91c6de7628a5f22
-      size: 13796
+      md5: 9a869a7322616beabc0e91d900a8dd60
+      size: 13813
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -702,12 +714,12 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     - path: wind_profile.js
       hash: md5
-      md5: b4d558c074a6cc88f4e16250fdf3b9f0
-      size: 7299
+      md5: ffeffabe605dce6bbce5254d3d210433
+      size: 7305
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         draw_wind_profile:
@@ -969,16 +981,17 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: ../../docs/apps/browser/data/methane-wind-profile
       hash: md5
-      md5: 291ba8ab59ecdc69bd8125bdd41eab4b.dir
-      size: 301178
+      md5: ee6e5776eba836741cd71daca3170245.dir
+      size: 301304
       nfiles: 6
     - path: html/wind_profile
       hash: md5
-      md5: 291ba8ab59ecdc69bd8125bdd41eab4b.dir
-      size: 301178
+      md5: ee6e5776eba836741cd71daca3170245.dir
+      size: 301304
       nfiles: 6
   draw_which_wind:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_which_wind.py
@@ -1049,12 +1062,12 @@ stages:
       size: 1119
     - path: fit_winds.py
       hash: md5
-      md5: 9bac4f04258c92c6d081145c3f1337d7
-      size: 12452
+      md5: f42cff3905e09cc452cb5544e1624e04
+      size: 13322
     - path: fits/winds.json
       hash: md5
-      md5: c0f6ea9aadb7db9e28a213c72b9e6a21
-      size: 23067
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -1065,12 +1078,12 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     - path: which_wind.js
       hash: md5
-      md5: 1284196c7cb0afe4d15458c91f391085
-      size: 9511
+      md5: 558a592c84ffe8f3393e2c81f7e44126
+      size: 9539
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -1239,7 +1252,17 @@ stages:
           - 2024-02-14T18
           - 2024-04-20T18
           - 2024-07-10T18
-          - 2024-10-16T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
           edges:
           - 0.0
           - 1.0
@@ -1309,16 +1332,17 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: ../../docs/apps/browser/data/methane-which-wind
       hash: md5
-      md5: c63cb50ee63e286b37e5ddd08f073b37.dir
-      size: 405150
+      md5: 04b1bef6ead857b255f340f4ae002ef4.dir
+      size: 411891
       nfiles: 9
     - path: html/which_wind
       hash: md5
-      md5: c63cb50ee63e286b37e5ddd08f073b37.dir
-      size: 405150
+      md5: 04b1bef6ead857b255f340f4ae002ef4.dir
+      size: 411891
       nfiles: 9
   fit_letters:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_letters.py
@@ -1345,8 +1369,8 @@ stages:
       size: 423904
     - path: fit_letters.py
       hash: md5
-      md5: fe80e7c0616bf140506360e9590cd964
-      size: 9465
+      md5: 8ebd0a66b0281df351d2031bec70fae8
+      size: 9886
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -1357,8 +1381,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -1536,6 +1560,8 @@ stages:
           - 0.25
           - 0.5
           usual: 0.25
+          far_off: 3.0
+          close: 2.0
           ceiling: 3000.0
           shown_day: 15
           lid:
@@ -1561,11 +1587,12 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: fits/letters.json
       hash: md5
-      md5: 7a6c82ab54512d2d9c3796633ca3fdc6
-      size: 64410
+      md5: 5a75da289a38608f5c97b4afbfd61b9b
+      size: 64596
   draw_six_letters:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_six_letters.py
     deps:
@@ -1635,12 +1662,12 @@ stages:
       size: 1119
     - path: fit_letters.py
       hash: md5
-      md5: fe80e7c0616bf140506360e9590cd964
-      size: 9465
+      md5: 8ebd0a66b0281df351d2031bec70fae8
+      size: 9886
     - path: fits/letters.json
       hash: md5
-      md5: 7a6c82ab54512d2d9c3796633ca3fdc6
-      size: 64410
+      md5: 5a75da289a38608f5c97b4afbfd61b9b
+      size: 64596
     - path: pyproject.toml
       hash: md5
       md5: f3a8c380674d22c1c720b56eb820ef07
@@ -1655,8 +1682,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: f4b1cb0e703b3be5d3f832668425a0ba
-      size: 4290
+      md5: 83918ece8bf04226aca97972cfc2df23
+      size: 4304
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -1834,6 +1861,8 @@ stages:
           - 0.25
           - 0.5
           usual: 0.25
+          far_off: 3.0
+          close: 2.0
           ceiling: 3000.0
           shown_day: 15
           lid:
@@ -1859,14 +1888,15 @@ stages:
           - 0.1
           - 0.9
           seed: 20
+          rounds: 40
     outs:
     - path: ../../docs/apps/browser/data/methane-six-letters
       hash: md5
-      md5: e8c17886d42b4fd435ed6d772a83d937.dir
-      size: 460357
+      md5: 6a92471bdcffe0b88aec0a085ff5c57e.dir
+      size: 461261
       nfiles: 8
     - path: html/six_letters
       hash: md5
-      md5: e8c17886d42b4fd435ed6d772a83d937.dir
-      size: 460357
+      md5: 6a92471bdcffe0b88aec0a085ff5c57e.dir
+      size: 461261
       nfiles: 8

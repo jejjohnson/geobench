@@ -17,7 +17,7 @@ FIGURES = {
     "balloons": "The wind above, morning and evening",
     "plume": "The wind that a plume feels",
 }
-CONFIG = read_settings(HERE / "draw_wind_profile.py")
+CONFIG = read_settings(__file__)
 
 
 def solved():
@@ -42,6 +42,7 @@ if __name__ == "__main__":
             solved=dict(
                 winds=CONFIG["winds"], fluxes=CONFIG["fluxes"], grounds=solved()
             ),
+            hardly=f["hardly"],
             groups=thin(f["groups"], 4),
             balloons=thin(f["balloons"], 4),
             plume=f["plume"]

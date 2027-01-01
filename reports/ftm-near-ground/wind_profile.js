@@ -22,7 +22,7 @@ function law(box, alt) {
 
 // ---- the check against two masts
 function check(box, alt) {
-  const G = D.groups, x = G.map((_, i) => i), L = (v) => `${v < 0 ? "−" : ""}${about(Math.abs(1 / v))} m`, kind = (v) => (v < -0.002 ? "warm ground" : v > 0.002 ? "cold ground" : "hardly any heat");
+  const G = D.groups, x = G.map((_, i) => i), L = (v) => `${v < 0 ? "−" : ""}${about(Math.abs(1 / v))} m`, kind = (v) => (v < -D.hardly ? "warm ground" : v > D.hardly ? "cold ground" : "hardly any heat");
   const one = (seen, says, top, words, step, other) => (h) => curves(h, other || alt, { x, first: 11, ticks: [[1, "warm ground"], [6, "no heat"], [10.2, "cold ground"]], xlab: "hours of the year, sorted by 1/L", ylab: words, y: [1, top], rows: range(1, Math.floor(top), step).map((v) => [v, num(v, step < 1 ? 1 : 0)]), lines: () => [{ y: G.map(says), colour: "ink", dash: true }, { y: G.map((g) => g[seen].half ?? g[seen]), colour: "f1", dots: true, ...(G[0][seen].likely ? { lo: G.map((g) => g[seen].likely[0]), hi: G.map((g) => g[seen].likely[1]) } : {}) }], keys: [["f1", seen === "high" ? "ERA5" : "measured"], ["ink", "the law"]], tell: (i) => [`${kind(G[i].inverse)[0].toUpperCase() + kind(G[i].inverse).slice(1)}, L near ${L(G[i].inverse)}, ${count(G[i].count)} hours: `, [`${num(G[i][seen].half ?? G[i][seen], 2)} times`], `, and the law says ${num(says(G[i]), 2)}.`] });
   views(box, ["mast 1", "mast 2", "up to 100 m"], 0, [
     one("seen", (g) => g.says, 3.25, "wind at 10 m over wind at 1.5 m", 0.5),

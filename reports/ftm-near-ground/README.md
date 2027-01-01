@@ -22,7 +22,7 @@ One year, 2024, by the hour, from open archives. `fetch_weather.py` writes `data
 
 ## What it says
 
-- The wind at 10 m is 1.4 (warm ground) to 2.7 times (cold ground) that at 1.5 m. Monin and Obukhov's law with one fitted roughness says 1.6 to 2.5. At a second mast 2 km away it fails at night: 6.7 measured, 3.8 by the law.
+- The wind at 10 m is 1.4 (warm ground) to 2.7 times (cold ground) that at 1.5 m. Monin and Obukhov's law with one fitted roughness says 1.6 to 2.5. At a second mast 2 km away it is off in strong sun (1.7 measured, 2.3 by the law) and far off at night: 6.7 measured, 3.8 by the law.
 - The letter from sun and wind and the one from the Obukhov length agree in 47 % of 8,639 hours, and within one letter in 86 %.
 - ERA5's mixing height is within a factor of two of the balloons in 86 % of the cases before sunset and in 66 % at sunrise. There the choice of the critical number changes the height by a factor of six.
 
@@ -31,10 +31,10 @@ One year, 2024, by the hour, from open archives. `fetch_weather.py` writes `data
 | scatter, as a share of the mean wind | 36 % | 26 % | 39 % |
 | correlation, mean over the airports | 0.83 | 0.91 | 0.78 |
 | correlation, mean over eight masts that HRRR probably doesn't read | 0.78 | 0.82 | 0.78 |
-| an 80 % bar of "30 %" holds, model below 3 m/s | 49 % | 57 % | |
-| an 80 % bar of an unknown arrow holds, model below 3 m/s | 78 % | 79 % | |
+| an 80 % bar of "30 %" holds, model below 3 m/s | 49 % | 57 % | 46 % |
+| an 80 % bar of an unknown arrow holds, model below 3 m/s | 78 % | 79 % | 79 % |
 
-The bars are fitted on nine airports and tried on the tenth, in turn. The airports are not independent of HRRR's analysis, which reads them.
+The bars are fitted on nine airports and tried on the tenth, in turn. The airports are not independent of HRRR's analysis, which reads them, so its bar is a lower limit elsewhere; the forecast's is the safe one. HRRR's winds follow the lines of its Lambert map: `fit_winds.py` turns them to the north (3 to 4 degrees here).
 
 | File | What it is |
 |---|---|

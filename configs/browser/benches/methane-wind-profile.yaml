@@ -10,7 +10,7 @@ hidden: "The wind at 1.5 m at two masts, at 100 m in ERA5 and up to 1,500 m from
 seen: "The wind at 10 m and the heat from the ground"
 rival: straight-line
 verdict: >-
-  The wind at 10 m is 1.4 to 2.7 times that at 1.5 m, from warm to cold ground, and the law says 1.6 to 2.5. At a second mast 2 km away it fails at night, with 6.7 against 3.8. At 100 m it agrees with ERA5 over warm ground and says twice as much on still nights.
+  The wind at 10 m is 1.4 to 2.7 times that at 1.5 m, from warm to cold ground, and the law says 1.6 to 2.5. At a second mast 2 km away it fails at night, with 6.7 against 3.8. At 100 m it agrees with ERA5 over warm ground and says twice as much over cold ground.
 # The figures of the page, by the name of their file: the stage `draw_wind_profile` writes them for this page.
 figures:
   day: "A day of wind, at three heights"

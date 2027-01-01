@@ -103,7 +103,7 @@ def scales(wind, flux, temperature, pressure, roughness, height=TOP):
         temperature,
         dry_air_density(pressure, temperature),
         stable_limit="cap",
-        n_iterations=40,
+        n_iterations=CONFIG["rounds"],
     )
 
 

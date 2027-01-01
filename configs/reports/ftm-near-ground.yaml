@@ -42,6 +42,7 @@ weather:  # what every page reads the same way
   draws: 400  # redraws of the days, for the range of a number
   range: [0.1, 0.9]
   seed: 20
+  rounds: 40  # in which the friction velocity and the Obukhov length settle
 
 fit_profile:  # 2.1
   first_roughness: 0.1  # m: to start with, before the pair of masts says better
@@ -68,6 +69,8 @@ fit_letters:  # 2.2
   plume: {wind: 3.0, rate: 1000.0, distance: 1000.0, height: 1.5, gas: 0.656}  # m/s, kg/h, m downwind, m above the ground (a nose), kg in a cubic metre of methane
   critical: [0.1, 0.25, 0.5]
   usual: 0.25
+  far_off: 3.0  # times: a letter that changes the answer by more
+  close: 2.0  # times: two heights that agree
   ceiling: 3000.0  # m: the balloons are shown up to here
   shown_day: 15
   lid: {share: 0.47, hours: [10, 14], far: 3000.0}  # the lid begins to matter where the plume is this share of it tall (Turner); m
@@ -77,7 +80,10 @@ fit_winds:  # 2.3
   airports: [carlsbad, hobbs, midland, wink, artesia, roswell, pecos, fort_stockton, odessa, gaines]
   masts: [monahans, muleshoe, las_cruces, socorro, goodwell, bronte, stillwater_mast, stillwater_other]
   hours: [17, 18, 19, 20]  # UTC: 10 to 13 by the Sun, when satellites that map methane pass
-  shown: ["2024-02-14T18", "2024-04-20T18", "2024-07-10T18", "2024-10-16T18"]
+  shown: ["2024-02-14T18", "2024-04-20T18", "2024-07-10T18", "2024-10-23T18"]
+  grid: {touches: 38.5, middle: -97.5}  # degrees: the Lambert map of HRRR, whose winds follow its lines and not the north
+  parts: [0.1, 0.25, 0.5, 0.75, 0.9]  # of the measured winds in a group
+  usual: 0.68  # this share of the directions is within the angle we give
   edges: [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 20.0]  # m/s of the model
   knot: 0.514444  # m/s: airports write whole knots
   calm: 2.5  # knots: below it they write 0

@@ -1,15 +1,40 @@
 """The numbers of tutorial 2.3: how far the wind of a weather model is from the wind."""
 
 import numpy as np
+from geophysix.earth import great_circle_distance
+from geophysix.wind import wind_components, wind_direction
 from scipy.optimize import minimize
 from scipy.stats import norm, rice
-from weather import HERE, PLACES, airport, days, hours, mast, model, ranged, save
+from weather import (
+    CONFIG as WEATHER,
+    PLACES,
+    airport,
+    days,
+    hours,
+    mast,
+    model,
+    ranged,
+    save,
+)
 
 from geobench.tutorials.settings import read_settings
 
 
-CONFIG = read_settings(HERE / "fit_winds.py")
+CONFIG = read_settings(__file__)
 KNOT = CONFIG["knot"]
+
+
+def turned_north(east, north, place):
+    """HRRR's parts follow the lines of its own map, which lean away from the north the
+    further a place lies from the middle of the map."""
+    grid = CONFIG["grid"]
+    lean = np.radians(
+        np.sin(np.radians(grid["touches"])) * (PLACES[place]["at"][1] - grid["middle"])
+    )
+    return (
+        np.cos(lean) * east + np.sin(lean) * north,
+        np.cos(lean) * north - np.sin(lean) * east,
+    )
 
 
 def winds_of(place):
@@ -19,11 +44,12 @@ def winds_of(place):
     for k, hour in enumerate(CONFIG["hours"]):
         for n in ahead:
             ahead[n][hour::24] = fine[f"{n}_ahead"][:, k]
+    now = turned_north(fine["u10"], fine["v10"], place)
     return dict(
         era=(era["u10"], era["v10"]),
-        fine=(fine["u10"], fine["v10"]),
-        ahead=(ahead["u10"], ahead["v10"]),
-        both=((era["u10"] + fine["u10"]) / 2, (era["v10"] + fine["v10"]) / 2),
+        fine=now,
+        ahead=turned_north(ahead["u10"], ahead["v10"], place),
+        both=((era["u10"] + now[0]) / 2, (era["v10"] + now[1]) / 2),
     )
 
 
@@ -41,10 +67,7 @@ def noon(places, kind):
         parts = winds_of(place)
         row = dict(wind=seen["wind"], turn=seen["turn"])
         row |= {k: np.hypot(*v) for k, v in parts.items()}
-        row |= {
-            f"{k}_turn": np.degrees(np.arctan2(-v[0], -v[1])) % 360
-            for k, v in parts.items()
-        }
+        row |= {f"{k}_turn": np.asarray(wind_direction(*v)) for k, v in parts.items()}
         row |= dict(
             place=np.full(len(when), number),
             day=days("permian"),
@@ -66,7 +89,7 @@ def against(d, name):
         here = (d[name] >= a) & (d[name] < b)
         if here.sum() < CONFIG["fewest"]:
             continue
-        q = np.quantile(d["wind"][here], [0.1, 0.25, 0.5, 0.75, 0.9])
+        q = np.quantile(d["wind"][here], CONFIG["parts"])
         rows.append(
             dict(model=float(d[name][here].mean()), count=int(here.sum()), seen=q)
         )
@@ -76,7 +99,7 @@ def against(d, name):
         rms=float(np.sqrt(np.mean(off**2))),
         scatter=float(off.std() / mean),
         fit=float(np.corrcoef(d[name], d["wind"])[0, 1]),
-        turned=float(np.quantile(turned, 0.68)) if len(turned) else None,
+        turned=float(np.quantile(turned, CONFIG["usual"])) if len(turned) else None,
         bins=rows,
     )
 
@@ -203,11 +226,11 @@ def bars(d, name):
 def leaks(rule):
     """The rate that a leak may have when the model's wind is all we know of the wind, for
     a rate that grows in step with the wind."""
-    rows = []
+    rows, (low, high) = [], WEATHER["range"]
     for wind in CONFIG["leak"]["winds"]:
         stretch, still, grows = rule
         spread = np.sqrt(still**2 + (grows * wind) ** 2)
-        q = rice.ppf([0.1, 0.5, 0.9], stretch * wind / spread, scale=spread)
+        q = rice.ppf([low, 0.5, high], stretch * wind / spread, scale=spread)
         rows.append(dict(wind=wind, rates=CONFIG["leak"]["rate"] * q / wind))
     return rows
 
@@ -217,11 +240,11 @@ def helps(d):
     """The error of ways to guess the wind of an airport, each airport in its turn not
     used to set the guess."""
     spots = np.array([PLACES[p]["at"] for p in CONFIG["airports"]])
-    east = 111.2 * np.cos(np.radians(spots[:, 0].mean()))
-    away = np.hypot(
-        111.2 * (spots[:, None, 0] - spots[None, :, 0]),
-        east * (spots[:, None, 1] - spots[None, :, 1]),
+    lat, lon = spots.T
+    away = np.asarray(
+        great_circle_distance(lon[:, None], lat[:, None], lon[None], lat[None]) / 1e3
     )
+    away = away.copy()
     np.fill_diagonal(away, np.inf)
     table = np.full((len(spots), len(hours())), np.nan)
     table[d["place"], d["hour"]] = d["wind"]
@@ -242,9 +265,12 @@ def helps(d):
         guess = np.zeros(len(d["wind"]))
         for p in np.unique(d["place"]):
             test = d["place"] == p
+            # its wind may not teach through its neighbours either
+            learn_on = ~test & (near[d["place"]] != p)
             x = np.stack([np.ones(len(guess)), *[d[k] for k in used]], 1)
             guess[test] = (
-                x[test] @ np.linalg.lstsq(x[~test], d["wind"][~test], rcond=None)[0]
+                x[test]
+                @ np.linalg.lstsq(x[learn_on], d["wind"][learn_on], rcond=None)[0]
             )
         out[name] = float(np.sqrt(np.mean((guess - d["wind"]) ** 2)) / d["wind"].mean())
     return dict(ways=out, count=len(d["wind"]), away=[float(a) for a in away.min(1)])
@@ -269,7 +295,14 @@ def many_days(d, name):
         float(d[name][d["place"] == p].mean() / d["wind"][d["place"] == p].mean())
         for p in np.unique(d["place"])
     ]
-    return dict(days=CONFIG["days"], off=out, places=places)
+    ratio = np.array(places)
+    return dict(
+        days=CONFIG["days"],
+        off=out,
+        places=places,
+        shared=float(ratio.mean() - 1),
+        own=float(ratio.std()),
+    )
 
 
 def maps():
@@ -280,9 +313,9 @@ def maps():
         rows = []
         for place in CONFIG["airports"]:
             seen, parts = airport(place), winds_of(place)
-            speed, turn = seen["wind"][k], np.radians(seen["turn"][k])
+            speed, turn = seen["wind"][k], seen["turn"][k]
             ok = np.isfinite(speed) and (np.isfinite(turn) or speed == 0)
-            own = [-speed * f(turn) if speed else 0.0 for f in (np.sin, np.cos)]
+            own = [float(v) for v in wind_components(speed, turn)] if speed else [0, 0]
             rows.append(
                 dict(
                     place=place,
@@ -307,7 +340,7 @@ if __name__ == "__main__":
         )
         for kind, d in dict(airports=fields, masts=masts).items()
     }
-    bar = {n: bars(fields, n) for n in ("era", "fine")}
+    bar = {n: bars(fields, n) for n in ("era", "fine", "ahead")}
     save(
         "winds",
         dict(

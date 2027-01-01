@@ -10,11 +10,11 @@ hidden: "The wind at ten airports and eight masts"
 seen: "The winds of ERA5 and of HRRR at the same hours"
 rival: straight-line
 verdict: >-
-  ERA5 is off by 36 % of the mean wind at the airports and HRRR by 26 %, but HRRR reads those airports. At eight masts its lead in correlation is half as large. An error of 30 % for every wind makes an 80 % bar hold 49 and 57 % on calm days, and an unknown arrow of 1.0 to 1.4 m/s makes it hold 78 and 79 %.
+  ERA5 is off by 36 % of the mean wind at the airports and HRRR by 26 %, but HRRR reads those airports. At eight masts its lead in correlation is half as large. An error of 30 % for every wind makes an 80 % bar hold 49 and 57 % on calm days, and an unknown arrow, whose two parts each scatter by 1.0 to 1.4 m/s in calm air, makes it hold 78 and 79 %.
 # The figures of the page, by the name of their file: the stage `draw_which_wind` writes them for this page.
 figures:
   map: "One hour, ten airports, two models"
-  off: "The model's wind against the airport's"
+  "off": "The model's wind against the airport's"
   follow: "A judge that the model has read"
   gap: "A wind from some minutes earlier"
   bar: "Does the bar hold?"

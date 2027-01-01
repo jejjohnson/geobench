@@ -3,7 +3,6 @@
 import numpy as np
 from weather import (
     CONFIG as WEATHER,
-    HERE,
     LOW,
     TOP,
     airport,
@@ -23,7 +22,7 @@ from weather import (
 from geobench.tutorials.settings import read_settings
 
 
-CONFIG = read_settings(HERE / "fit_profile.py")
+CONFIG = read_settings(__file__)
 
 
 def year():
@@ -195,6 +194,7 @@ if __name__ == "__main__":
             other_roughness=other,
             neutral=neutral,
             groups=groups(d, inverse, z0, other),
+            hardly=CONFIG["neutral"]["inverse"],
             balloons=balloons(),
             plume=plumes(),
             rough=float(
