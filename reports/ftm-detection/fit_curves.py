@@ -49,7 +49,9 @@ def plain(rate, seen):
     loss = lambda q: np.logaddexp(
         0, -np.where(seen, 1, -1) * np.exp(q[1]) * (rate - q[0])
     ).sum()
-    return minimize(loss, [np.median(rate) / 2, -1.0], method="Nelder-Mead").x
+    share, slope = CONFIG["plain"]
+    start = [np.median(rate) * share, slope]
+    return minimize(loss, start, method="Nelder-Mead").x
 
 
 def plain_chance(rate, seen, new):
@@ -79,7 +81,10 @@ def curve(rate, seen, shape, grid, rng):
     shares = np.array(CONFIG["shares"])
     # where the curve reaches each share
     at = np.array(
-        [brentq(lambda u, s=s: SHAPES[shape][0](u) - s, -50, 50) for s in shares]
+        [
+            brentq(lambda u, s=s: SHAPES[shape][0](u) - s, *CONFIG["bracket"])
+            for s in shares
+        ]
     )
     sizes = np.exp(q[:, :1] + at / np.exp(q[:, 1:]))
     tiny = c.chance(q, np.log([CONFIG["tiny"]]))[:, 0]

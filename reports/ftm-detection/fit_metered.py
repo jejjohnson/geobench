@@ -130,7 +130,8 @@ def shifted(curve, passes, rng):
     x = np.array([in_usual_wind(p["rate"], p["wind"]) for p in passes])
     seen = np.array([p["seen"] for p in passes], bool)
     middle, wide = CONFIG["shift"]
-    tries = np.linspace(middle - 4 * wide, middle + 4 * wide, CONFIG["tries"])
+    reach, many, every = (CONFIG["tries"][k] for k in ("reach", "many", "every"))
+    tries = np.linspace(middle - reach * wide, middle + reach * wide, many)
     _, yes, no = SHAPES["logistic"]
     u = np.exp(q[:, 1])[:, None, None] * (x - q[:, :1, None] - tries[:, None])
     logs = np.where(seen, yes(u), no(u)).sum(-1)  # (draws, tries)
@@ -149,8 +150,8 @@ def shifted(curve, passes, rng):
             high=float(np.exp(high)),
         ),
         half=band(half),
-        tries=np.exp(tries[::8]).tolist(),
-        density=(share[::8] / share.max()).tolist(),
+        tries=np.exp(tries[::every]).tolist(),
+        density=(share[::every] / share.max()).tolist(),
         # draws of the half-point and the slope of real leaks, which belong together
         draws=np.stack([half, np.exp(q[which, 1])], 1).round(4).tolist(),
     )

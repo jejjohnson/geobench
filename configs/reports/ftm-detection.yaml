@@ -20,6 +20,8 @@ fetch_releases:
 curves:
   half: [3.0, 2.0]  # the prior of the log of the half-point (kg/h): its mean and standard deviation
   slope: [1.4, 0.7]  # the prior of the log of the slope
+  rough: {maxiter: 4000, maxfev: 4000, xatol: 1.0e-5, fatol: 1.0e-7}  # the first search of the best curve, by Nelder-Mead
+  step: 1.0e-3  # of the differences for the curvature at the peak
   draws: {proposed: [4000, 8000], kept: 2000, least: 300.0}
   band: [0.05, 0.5, 0.95]
   wind: 3.0  # m/s, the usual wind: rates are counted as if it blew
@@ -35,6 +37,8 @@ fit_curves:
     carbon_mapper: {test: "2022", aircraft: Carbon Mapper}
   blank: 0.01  # kg/h: below this the valve was shut
   grid: [-0.5, 3.5, 161]
+  plain: [0.5, -1.0]  # where the curve in the rate itself starts: the half-point over the median rate, and the log of the slope
+  bracket: [-50, 50]  # where the inverse of a shape is looked for
   bins: [0.0, 3.0, 5.0, 7.5, 10.0, 15.0, 30.0, 100.0, 300.0, 10000.0]
   shares: [0.1, 0.5, 0.9, 0.99]
   tiny: 1.0  # kg/h: the leak below everything that was tested
@@ -99,7 +103,7 @@ fit_conditions:
 fit_metered:
   seed: 255
   shift: [0.0, 1.0]  # the prior of the shift between our leaks and the metered ones, in logs: mean and standard deviation
-  tries: 801  # shifts, out to four standard deviations on each side
+  tries: {reach: 4, many: 801, every: 8}  # shifts, out to `reach` standard deviations on each side, and which of them are saved
   kept: [200, 2000]  # draws of the curve of our leaks that are saved, and of the shifted one
   free: 2.0  # the standard deviation of the half-point's prior (in logs) where the metered passes stand alone
   misses: [1.0, 0.5, 0.25, 0.0]  # shares of the misses that reach the one who fits

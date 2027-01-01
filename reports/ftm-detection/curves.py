@@ -92,7 +92,9 @@ class Curve:
         f = self.log_density if prior else lambda q: self.pointwise(q).sum(1)
         start = self.prior[:, 0].copy()
         start[0] = np.median(self.x)
-        rough = minimize(lambda q: -f(q)[0], start, method="Nelder-Mead", options=ROUGH)
+        rough = minimize(
+            lambda q: -f(q)[0], start, method="Nelder-Mead", options=CONFIG["rough"]
+        )
         return minimize(lambda q: -f(q)[0], rough.x, method="BFGS").x
 
     def draws(self, rng, **more):
@@ -107,11 +109,9 @@ class Curve:
         )
 
 
-ROUGH = dict(maxiter=4000, maxfev=4000, xatol=1e-5, fatol=1e-7)
-
-
-def hessian(f, q, step=1e-3):
+def hessian(f, q):
     """Second derivatives by differences."""
+    step = CONFIG["step"]
     size = len(q)
     e = np.eye(size) * step
     out = np.zeros((size, size))
